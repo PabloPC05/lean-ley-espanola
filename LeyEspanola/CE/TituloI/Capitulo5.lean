@@ -53,10 +53,13 @@ Simplificaciones:
 Interpretaciones:
 * El art. 55.1 enumera artículos enteros (17, 19, 21) y apartados sueltos (18.2, 18.3, 20.1.a,
   20.1.d, 20.5, 28.2, 37.2). Un derecho referido sin apartado (`apartado := none`) es el artículo
-  entero: por eso «el artículo 17» comprende el 17.3 y no puede suspenderse así en estado de
-  excepción, mientras que sus apartados 1, 2 y 4 sí pueden suspenderse por separado.
-  Caso: un detenido en estado de excepción conserva la asistencia de abogado del art. 17.3; en estado
-  de sitio podría perderla.
+  entero, y la excepción que el art. 55.1 abre en estado de excepción se anuda al apartado 3 y no al
+  artículo: suspender «el artículo 17» en estado de excepción vale para el 17.1, el 17.2 y el 17.4, y
+  no alcanza al 17.3, que solo cede si se le nombra y únicamente en estado de sitio.
+  Caso: declarado el estado de excepción con suspensión del art. 17, la Autoridad gubernativa puede
+  detener hasta diez días (17.1) y ampliar el plazo de la detención preventiva (17.2), mientras el
+  detenido conserva la información y la asistencia de abogado del 17.3; en estado de sitio el 17.3 sí
+  cede.
   Fuente: texto del art. 55.1, LO 4/1981, arts. 16.1 y 32.3
   (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55
   (https://constitucion.congreso.es/detalle-articulo?numero=55).
@@ -79,10 +82,10 @@ término del modelo es `Derecho` y no `Precepto`: `dePrecepto` traduce un precep
 `Derecho`, `dePrecepto`, `preceptosDe` y `Comprende` se declaran en `Nucleo/Derechos.lean`, porque
 los necesita cualquier precepto que suspenda o limite derechos. -/
 
-/-- ¿La referencia alcanza al apartado 3 del art. 17, que el art. 55.1 exceptúa en estado de
-excepción? -/
-def incluye17_3 (d : Derecho) : Bool :=
-  d.articulo == 17 && (d.apartado == none || d.apartado == some 3)
+/-- ¿La referencia es la del apartado 3 del art. 17, el único que el art. 55.1 exceptúa en estado de
+excepción? Se compara con `some 3`: «el artículo 17» sin apartado no es el 17.3. -/
+def es17_3 (d : Derecho) : Bool :=
+  d.articulo == 17 && d.apartado == some 3
 
 /-! ## Estado de excepción y de sitio (art. 55.1) -/
 
@@ -104,12 +107,14 @@ def listaSuspendibles : List Derecho :=
 en la lista cerrada del art. 55.1. -/
 def suspendible (d : Derecho) : Bool := listaSuspendibles.any (fun r => Comprende r d)
 
-/-- [CE 55.1] La suspensión solo cabe en estado de excepción o de sitio, nunca en estado de alarma,
-y en estado de excepción se exceptúa el apartado 3 del art. 17. -/
+/-- [CE 55.1] [CE 116.2] La suspensión solo cabe en estado de excepción o de sitio, nunca en estado
+de alarma, cuyo decreto solo puede acordar medidas de limitación y no de suspensión (LO 4/1981,
+art. 11). En estado de excepción se exceptúa el apartado 3 del art. 17, no el artículo entero
+(LO 4/1981, art. 16.1). -/
 def suspendibleEn (e : EstadoExcepcional) (d : Derecho) : Bool :=
   match e with
   | .alarma => false
-  | .excepcion => suspendible d && !(incluye17_3 d)
+  | .excepcion => suspendible d && !(es17_3 d)
   | .sitio => suspendible d
 
 /-- La lista del art. 55.1 solo contiene derechos del Título I. -/
@@ -120,8 +125,10 @@ theorem lista_en_el_titulo_i : listaSuspendibles.all (fun d => d.articulo.enTitu
 theorem lista_suspendible : listaSuspendibles.all (fun d => suspendibleEn .sitio d) = true := by
   decide
 
-/-- Ningún derecho se suspende en estado de alarma: el art. 55.1 solo lo permite en los estados de
-excepción y de sitio. -/
+/-- Ningún derecho se suspende en estado de alarma: el art. 55.1 solo permite suspender en los
+estados de excepción y de sitio, y el decreto de alarma del art. 116.2 solo puede acordar las medidas
+de limitación del art. 11 de la LO 4/1981 (circulación, requisas, ocupación transitoria de industrias,
+racionamiento), no la suspensión. -/
 theorem nada_se_suspende_en_alarma (d : Derecho) : suspendibleEn .alarma d = false := by
   simp [suspendibleEn]
 
@@ -146,10 +153,11 @@ theorem art17_3_no_se_suspende_en_excepcion :
     suspendibleEn .excepcion { articulo := 17, apartado := some 3 } = false := by
   decide
 
-/-- Tampoco puede suspenderse «el artículo 17» en bloque en estado de excepción, porque comprende el
-apartado 3; hay que suspender los apartados 1, 2 y 4 por separado. -/
-theorem art17_entero_no_se_suspende_en_excepcion :
-    suspendibleEn .excepcion { articulo := 17 } = false := by
+/-- En estado de excepción sí puede suspenderse «el artículo 17» entero: la excepción del art. 55.1
+alcanza al apartado 3 y no al artículo, de modo que la referencia sin apartado suspende el 17.1, el
+17.2 y el 17.4 (LO 4/1981, art. 16.1). -/
+theorem art17_entero_se_suspende_en_excepcion :
+    suspendibleEn .excepcion { articulo := 17 } = true := by
   decide
 
 /-- En estado de excepción sí se suspende el 17.2: el plazo máximo de setenta y dos horas de la

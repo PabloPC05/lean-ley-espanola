@@ -51,16 +51,28 @@ Interpretaciones:
   189/2005 y 104/2015; para el decreto legislativo, el art. 82.4. Para el art. 132.3, Sinopsis del
   art. 132; para el art. 129.1, Sinopsis del art. 129 y STC 39/1986.
 * El art. 134.3 dice «al menos tres meses antes de la expiración» y no da una cifra en días: como el
-  ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha a fecha desde el 1 de
-  enero dan 92 días, que es la conversión de los casos. La cifra entra como parámetro
-  `diasPorTresMeses`, no como constante, porque el texto no fija la equivalencia; lo mismo vale para
-  los cinco meses del art. 161.2, que se formalizan en el Título IX.
+  ejercicio económico acaba siempre el 31 de diciembre, la presentación más tardía es el 30 de
+  septiembre y del 30 de septiembre al 31 de diciembre van 92 días, que es la conversión de los casos.
+  La cifra entra como parámetro `diasPorTresMeses`, no como constante, porque el texto no fija la
+  equivalencia; lo mismo vale para los cinco meses del art. 161.2, que se formalizan en el Título IX.
   Caso: unos Presupuestos presentados el 1 de octubre, con un ejercicio que expira el 31 de diciembre,
   quedan a 91 días: fuera de plazo con la conversión de 92 y dentro con una de 90.
   Fuente: Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los
   Presupuestos «entrarán en vigor el 1 de enero del ejercicio siguiente», y no da regla de cómputo;
   RCD 90.1 (los plazos por meses, de fecha a fecha) y LOTC 80 (el cómputo de plazos, supletoriamente,
   por la LOPJ y la LEC). El rango «de 89 a 92 días» es genérico y no tiene fuente.
+* El art. 134.7 prohíbe que la Ley de Presupuestos cree tributos y solo permite modificarlos cuando una
+  ley tributaria sustantiva lo prevea; no contiene, en cambio, el límite material de contenido de esa
+  ley —que no es cauce de cualquier materia—, que deriva de los arts. 66.2 y 134.1 y de la doctrina del
+  Tribunal Constitucional. Ese límite no se modela aquí: el módulo comprueba la creación y la
+  modificación de tributos y nada más.
+  Caso: una Ley de Presupuestos que, junto a la habilitación de los gastos, regula el régimen de una
+  profesión titulada no crea ni modifica tributos, así que cumple el art. 134.7 tal como aquí se
+  formaliza; su tacha, si la hay, sería el límite material de los arts. 66.2 y 134.1, que este módulo
+  no comprueba.
+  Fuente: SSTC 27/1981 y 76/1992, sobre la función y los límites de la Ley de Presupuestos; Sinopsis del
+  art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134), que trata el contenido de
+  esa ley y su límite material.
 * El art. 135.2 mide el déficit estructural en relación con el producto interior bruto; se modela
   como un número natural en décimas de punto del PIB, con el margen de la Unión Europea como
   `Option Nat` (el texto dice «en su caso») y el de la ley orgánica como dato. El apartado 2 solo
@@ -781,9 +793,9 @@ structure Presentacion where
 Generales del Estado al menos tres meses antes de la expiración de los del año anterior.
 
 El texto no da la duración de tres meses en días, así que la conversión entra como parámetro
-`diasPorTresMeses`. Como el ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha
-a fecha hasta esa fecha son 92 días, que es la cifra que usan los casos; el rango «de 89 a 92» es
-genérico y no tiene fuente.
+`diasPorTresMeses`. Como el ejercicio económico acaba siempre el 31 de diciembre, la presentación más
+tardía es el 30 de septiembre y del 30 de septiembre al 31 de diciembre van 92 días, que es la cifra
+que usan los casos; el rango «de 89 a 92» es genérico y no tiene fuente.
 Caso: presentarlos el 1 de octubre para un ejercicio que expira el 31 de diciembre deja 91 días: fuera
 de plazo con 92 y dentro con 90.
 Fuente: Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los
@@ -866,30 +878,56 @@ structure Iniciativa where
   disminuyeIngresos : Bool := false
   /-- ¿Ha dado su conformidad el Gobierno? -/
   conformidadDelGobierno : Bool := false
+  /-- ¿Recae sobre créditos ya presupuestados, y no sobre gasto nuevo que los Presupuestos no
+  consignan? -/
+  recaeEnCreditosPresupuestados : Bool := true
+  /-- ¿La disconformidad del Gobierno está motivada? -/
+  disconformidadMotivada : Bool := true
   deriving Repr, DecidableEq
 
 /-- [CE 134.6] Toda proposición o enmienda que suponga aumento de los créditos o disminución de los
-ingresos presupuestarios requiere la conformidad del Gobierno para su tramitación. -/
+ingresos presupuestarios requiere la conformidad del Gobierno para su tramitación.
+Interpretación: la exigencia mira a los créditos ya presupuestados —aumentarlos o mermar los ingresos
+que los financian—, no al gasto nuevo que la iniciativa crea al margen de ellos; y la conformidad
+tiene por término una disconformidad motivada del Gobierno, de modo que una negativa sin razones no
+impide la tramitación. Son los campos `recaeEnCreditosPresupuestados` y `disconformidadMotivada`.
+Caso: una enmienda que crea un programa nuevo con gasto que los Presupuestos no consignan
+(`recaeEnCreditosPresupuestados := false`) no necesita la conformidad del Gobierno; una que sube la
+dotación de un programa ya consignado, sí; y esa subida se tramita si, faltando la conformidad, la
+disconformidad del Gobierno no está motivada.
+Fuente: CE 134.6; STC 34/2018 (BOE-A-2018-6826) y SSTC 223/2006 y 242/2006, sobre el alcance de la
+conformidad del Gobierno y de la disconformidad motivada en las iniciativas con efectos
+presupuestarios. El texto no enumera los supuestos ni fija la forma de la motivación, que entra como
+dato. -/
 def Iniciativa.RequiereConformidadDelGobierno (i : Iniciativa) : Prop :=
-  i.clase ≠ .proyectoDeLey ∧ (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
+  i.clase ≠ .proyectoDeLey ∧ i.recaeEnCreditosPresupuestados = true ∧
+    (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
 
 instance (i : Iniciativa) : Decidable i.RequiereConformidadDelGobierno :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Un proyecto de ley del Gobierno que aumenta el gasto. -/
-def proyectoDeLeyDelGobierno : Iniciativa := ⟨.proyectoDeLey, true, true, false, false⟩
+def proyectoDeLeyDelGobierno : Iniciativa := ⟨.proyectoDeLey, true, true, false, false, true, true⟩
 
-example : (⟨.enmienda, true, true, false, false⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+example :
+    (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example :
-    ¬ (⟨.enmienda, true, false, false, false⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    ¬ (⟨.enmienda, true, false, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example : ¬ proyectoDeLeyDelGobierno.RequiereConformidadDelGobierno := by decide
+/-- Una enmienda que crea gasto nuevo sin crédito presupuestado no requiere la conformidad del
+Gobierno ([CE 134.6]). -/
+example :
+    ¬ (⟨.enmienda, true, true, false, false, false, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+  decide
 
-/-- [CE 134.6] Una iniciativa es tramitable si, cuando requiere conformidad del Gobierno, la tiene.
+/-- [CE 134.6] Una iniciativa es tramitable si, cuando requiere conformidad del Gobierno, la tiene o
+el Gobierno no ha motivado su disconformidad.
 -/
 def Iniciativa.Tramitable (i : Iniciativa) : Prop :=
-  i.RequiereConformidadDelGobierno → i.conformidadDelGobierno = true
+  i.RequiereConformidadDelGobierno →
+    (i.conformidadDelGobierno = true ∨ i.disconformidadMotivada = false)
 
 instance (i : Iniciativa) : Decidable i.Tramitable := inferInstanceAs (Decidable (_ → _))
 
@@ -908,38 +946,45 @@ instance (i : Iniciativa) : Decidable i.HabilitadaPorEl1345 := by
   infer_instance
 
 example : proyectoDeLeyDelGobierno.HabilitadaPorEl1345 := by decide
-example : ¬ (⟨.enmienda, true, true, false, false⟩ : Iniciativa).HabilitadaPorEl1345 := by decide
-example : ¬ (⟨.proyectoDeLey, false, true, false, false⟩ : Iniciativa).HabilitadaPorEl1345 := by
+example :
+    ¬ (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+  decide
+example :
+    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
   decide
 /-- Un proyecto del Gobierno que no aumenta el gasto ni disminuye los ingresos no es de los del
 art. 134.5. -/
-example : ¬ (⟨.proyectoDeLey, true, false, false, false⟩ : Iniciativa).HabilitadaPorEl1345 := by
+example :
+    ¬ (⟨.proyectoDeLey, true, false, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
   decide
 
-example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true⟩ := by decide
-example : ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false⟩ := by decide
-example : Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false⟩ := by decide
-example : Iniciativa.Tramitable ⟨.enmienda, true, false, false, false⟩ := by decide
-
-/-- Una enmienda que aumenta el gasto sin la conformidad del Gobierno no se puede tramitar
+example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, true, true⟩ := by decide
+example : ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
+example : Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
+example : Iniciativa.Tramitable ⟨.enmienda, true, false, false, false, true, true⟩ := by decide
+/-- Sin conformidad del Gobierno, la disconformidad no motivada no impide tramitar la iniciativa
 ([CE 134.6]). -/
+example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, false⟩ := by decide
+
+/-- Una enmienda que aumenta el gasto sin la conformidad del Gobierno, y con la disconformidad de
+éste motivada, no se puede tramitar ([CE 134.6]). -/
 theorem enmienda_que_aumenta_el_gasto_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
 
-/-- Una proposición de ley que disminuye los ingresos tampoco, sin conformidad del Gobierno
-([CE 134.6]). -/
+/-- Una proposición de ley que disminuye los ingresos tampoco, sin conformidad del Gobierno y con su
+disconformidad motivada ([CE 134.6]). -/
 theorem proposicion_que_disminuye_ingresos_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, false⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, false, true, true⟩ := by decide
 
 /-- El proyecto de ley del Gobierno no necesita conformidad de sí mismo: la exigencia del art.
 134.6 alcanza a proposiciones y enmiendas ([CE 134.6]). -/
 theorem el_proyecto_del_gobierno_no_necesita_conformidad :
-    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false⟩ := by decide
+    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
 
 /-- Sin los Presupuestos aprobados no se da el supuesto del art. 134.5: la facultad de presentar
 proyectos que aumenten el gasto del mismo ejercicio presupone que se hayan aprobado ([CE 134.5]). -/
 theorem sin_presupuestos_aprobados_no_hay_facultad_del_134_5 :
-    ¬ (⟨.proyectoDeLey, false, true, false, false⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
   decide
 
 /-- Una ley de presupuestos y sus efectos sobre los tributos. -/

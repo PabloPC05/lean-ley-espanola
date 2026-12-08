@@ -1285,8 +1285,10 @@ structure IntervencionSenado where
 /-- [CE 90.2] [CE 90.3] Plazo del Senado en días de cómputo reglamentario: `dosMeses` es la
 conversión a días de los dos meses del art. 90.2, que no es un número fijo (RC art. 90.1: «de fecha a
 fecha») y se cuenta solo sobre los días del período de sesiones, con prórroga al día hábil siguiente
-si acaba en inhábil (RS arts. 106.2 y 134); el plazo urgente son veinte días naturales, que sí son de
-calendario porque así lo dice el propio texto (art. 90.3 y RS art. 133). `dias` es, por tanto, el
+si acaba en inhábil (RS arts. 106.2 y 134); el plazo urgente son los veinte días naturales del
+art. 90.3, que el art. 134 RS refiere también al período ordinario de sesiones —con los días del
+siguiente período si acaba fuera y prórroga al día hábil siguiente—, de modo que tampoco aquí son
+veinte días corridos. `dias` es, por tanto, el
 número de días que el Reglamento computa desde la recepción del texto, no el de días corridos.
 
 Caso: un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días
@@ -1322,7 +1324,7 @@ son 61 días.
 Fuente: RC art. 90.1 («los señalados por meses de fecha a fecha»); RS arts. 133 y 134. -/
 def IntervencionSenado.EnPlazoEntre (i : IntervencionSenado) (cal : Calendario)
     (recepcion dia : Dia) : Prop :=
-  if i.urgente then Calendario.naturales.DentroDeHabiles recepcion dia 20
+  if i.urgente then cal.DentroDeHabiles recepcion dia 20
   else cal.DentroDeMeses recepcion dia 2
 
 instance (i : IntervencionSenado) (cal : Calendario) (recepcion dia : Dia) :

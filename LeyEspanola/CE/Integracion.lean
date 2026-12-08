@@ -244,7 +244,7 @@ theorem el_17_3_solo_se_suspende_en_el_estado_de_sitio (c : Coyuntura)
   | some e =>
     cases e <;>
       simp_all [TituloI.Capitulo5.suspendidoEnCoyuntura, TituloI.Capitulo5.suspendibleEn,
-        TituloI.Capitulo5.incluye17_3]
+        TituloI.Capitulo5.es17_3]
 
 /-- [CE 55.1] [CE 116.5] Mientras un derecho está suspendido —lo que solo ocurre bajo los estados de
 excepción o de sitio— no puede procederse a la disolución del Congreso ni, con él, a la de las Cortes
@@ -448,23 +448,30 @@ example : procedimientoTrasReformarEl168 false { articulos := [57] } = .ordinari
 /-- Laguna: [CE 155.1] El precepto exige «previo requerimiento al Presidente de la Comunidad Autónoma y,
 en el caso de no ser atendido», la aprobación del Senado por mayoría absoluta, pero no fija plazo al
 requerimiento ni exige esperar un tiempo a la respuesta: nada impide, según el texto, adoptar las medidas
-el mismo día del requerimiento. El modelo recibe el plazo como parámetro, porque la Constitución no lo da.
-Caso: con plazo cero, el Gobierno requiere el día 100 y adopta las medidas ese mismo día: la coacción es
-habilitada; con un plazo de tres días, las medidas del día 104 quedan fuera.
+el mismo día del requerimiento. El modelo recibe el plazo como parámetro, porque la Constitución no lo da,
+y lo lee como el plazo que tiene la Comunidad para atender: habilitado el supuesto, la coacción procede
+una vez transcurrido, no antes.
+Caso: con plazo cero, el Gobierno requiere el día 100, adopta las medidas ese mismo día y la coacción es
+habilitada; con un plazo de tres días, las medidas del día 102 no proceden y las del 104, sí.
 Fuente: texto del art. 155.1 y Sinopsis del art. 155
 (https://constitucion.congreso.es/detalle-articulo?numero=155), que no fija plazo al requerimiento. -/
 def CoaccionEnPlazo (plazoParaAtender : Nat) (r : TituloVIII.Coaccion) (requerido medidas : Dia) :
     Prop :=
-  r.Habilitada ∧ DentroDeDias requerido medidas plazoParaAtender
+  r.Habilitada ∧ AlMenosDias requerido medidas plazoParaAtender
 
 instance (n : Nat) (r : TituloVIII.Coaccion) (a b : Dia) : Decidable (CoaccionEnPlazo n r a b) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Requerimiento del día 100 y medidas del mismo día: el art. 155.1 no lo impide ([CE 155.1]). -/
+/-- Requerimiento del día 100 y medidas del mismo día, con plazo cero: el art. 155.1 no lo impide
+([CE 155.1]). -/
 example : CoaccionEnPlazo 0 TituloVIII.coaccionDePrueba 100 100 := by decide
 
-/-- Con un plazo de tres días, las medidas del día 104 no caben dentro del requerimiento ([CE 155.1]). -/
-example : ¬ CoaccionEnPlazo 3 TituloVIII.coaccionDePrueba 100 104 := by decide
+/-- Con un plazo de tres días, las medidas del día 102 son prematuras: el requerimiento no ha vencido
+([CE 155.1]). -/
+example : ¬ CoaccionEnPlazo 3 TituloVIII.coaccionDePrueba 100 102 := by decide
+
+/-- Vencido el plazo de tres días, las medidas del día 104 sí proceden ([CE 155.1]). -/
+example : CoaccionEnPlazo 3 TituloVIII.coaccionDePrueba 100 104 := by decide
 
 /-- Laguna: [CE 116.2] El precepto fija un plazo máximo de quince días a la declaración del estado de
 alarma y exige autorización del Congreso para prorrogar «dicho plazo», pero no fija plazo máximo a la

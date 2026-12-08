@@ -45,7 +45,7 @@ Sinopsis del Congreso y la jurisprudencia verificada del Tribunal Constitucional
 
 ### Art. 97 — Potestad reglamentaria e ilegalidad (`LeyEspanola/CE/TituloIV.lean`)
 - **Hilo Legálitas:** `583db353-fc1e-44bf-80ba-e773fd6994ba`
-- **Veredicto:** `CORREGIR` (en aplicación).
+- **Veredicto:** `CORREGIR` → aplicado en `f136a93`.
 - **Justificación:** Legálitas confirmó que una disposición reglamentaria ilegal es nula de pleno derecho `ab initio` (art. 47.2 Ley 39/2015), pero que esa regla **no** alcanza a los actos singulares de la función ejecutiva: sin causa tasada del art. 47.1, el acto singular ilegal es anulable (art. 48.1) y se presume válido hasta su anulación (art. 39.1). El modelo pasa a distinguir `esDisposicion` en `Actuacion`.
 
 ### Art. 102 — Responsabilidad penal del Gobierno (`LeyEspanola/CE/TituloIV.lean`)
@@ -202,3 +202,93 @@ Sinopsis del Congreso y la jurisprudencia verificada del Tribunal Constitucional
 - **Hilo Legálitas:** `8050f1cd-acf1-4909-8993-f7f7db5e7070`
 - **Veredicto:** `MANTENER`.
 - **Justificación:** Confirmados el criterio parametrizado sobre la reforma del propio art. 168 (`reformaDel168PorEl168 := false` por lectura literal con laguna documentada), doble aprobación por 2/3, disolución, referéndum obligatorio y límites del art. 169.
+
+### Art. 15 — Vida, integridad y abolición de la pena de muerte (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `925b5817-2aac-48a3-9322-3819e33e1487`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** `PenaDeMuerte.admisible` es fiel al tenor constitucional («salvo lo que puedan disponer las leyes penales militares para tiempos de guerra»), pero el registro omitía que la LO 11/1995 (y el Protocolo n.º 13 CEDH) la abolió también en tiempos de guerra. Se mantuvo `admisible` y se añadió la segunda capa `PenaDeMuerte.vigente` con `penaDeMuerteMilitarAbolidaPorLey` y teorema `no_hay_pena_de_muerte_vigente`.
+
+### Art. 16 — Libertad ideológica, religiosa y de culto (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `0b766247-0bf4-4b28-a626-caf46702814d`
+- **Veredicto:** `MANTENER`.
+- **Justificación:** Confirmados la cláusula de orden público protegido por la ley (16.1), la prohibición de obligar a declarar sobre ideología, religión o creencias (16.2) y la aconfesionalidad con relaciones de cooperación con las confesiones (16.3, LO 7/1980).
+
+### Art. 17 — Libertad personal, detención preventiva y habeas corpus (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `30da67bc-2c63-4540-a064-b701550f8daa`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** El modelo trataba las 72 horas del 17.2 como tope absoluto sin excepción, contradiciendo la prórroga de hasta 48 horas por investigación de bandas armadas o terrorismo (art. 55.2 CE y art. 520 bis LECrim, con solicitud en las primeras 48 h y autorización judicial en las 24 h siguientes; Sinopsis art. 17 y STC 182/2015 FJ 3). Se añadió `ProrrogaTerrorista` y `horasProrrogadas` manteniendo «tiempo estrictamente necesario» y habeas corpus (LO 6/1984).
+
+### Art. 18 — Honor, intimidad, domicilio y secreto de comunicaciones (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `3c2af683-1863-48ca-b616-49499423d6db`
+- **Veredicto:** `MANTENER` lógica / docstrings reforzados.
+- **Justificación:** Confirmadas las reglas de inviolabilidad del domicilio (consentimiento, resolución judicial o flagrante delito, 18.2) y secreto de las comunicaciones (resolución judicial, 18.3), incorporando la doctrina verificada de la STC 49/1999 FJ 11 en los docstrings.
+
+### Art. 28 — Libertad sindical y derecho de huelga (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `7c299dab-4b90-483f-8ee5-66e07089517f`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** `RegulacionDeLaHuelga` no exigía ley estatal orgánica y permitía que una ley autonómica regulara el derecho de huelga, contra el art. 81.1 CE y la STC 11/1981 FJ 18. Se añadió `EsLeyEstatal` al predicado y la documentación de soporte.
+
+### Art. 31 — Sistema tributario y prestaciones patrimoniales públicas (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `021b6eb8-6da9-40cb-ab49-e1e2d5693892`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** La reserva relativa del art. 31.3 exige que la ley fije los elementos esenciales de la prestación patrimonial pública (no basta una habilitación reglamentaria en blanco; SSTC 221/1992 y 185/1995). Se añadió `leyFijaLosElementosEsenciales` y el teorema `prestacion_sin_elementos_esenciales`.
+
+### Art. 33 — Propiedad privada, función social y expropiación (`LeyEspanola/CE/TituloI/Capitulo2.lean`)
+- **Hilo Legálitas:** `55e555f6-550d-4736-8941-419e60de20db`
+- **Veredicto:** `MANTENER` lógica / docstrings reforzados.
+- **Justificación:** Confirmado que el art. 33.3 no impone constitucionalmente el pago *previo* de la indemnización (STC 166/1986 FJ 13, expropiaciones urgentes y legislativas) y que la exigencia de causa justificada de utilidad pública o interés social, correspondiente indemnización y conformidad con la ley está correctamente formalizada.
+
+### Art. 55 — Suspensión de derechos (`LeyEspanola/CE/TituloI/Capitulo5.lean`, `LeyEspanola/CE/Integracion.lean`)
+- **Hilo Legálitas:** `8093ff1a-93bd-4523-978e-14f2040ea970`
+- **Veredicto:** `CORREGIR` (55.1) / `MANTENER` (55.2 y alarma).
+- **Justificación:** Confirmada la lista del 55.1, que el estado de alarma no suspende derechos (SSTC 148/2021 y 183/2021) y la suspensión individual del 55.2. Corregido `incluye17_3` → `es17_3`: el código anterior impedía suspender `{ articulo := 17 }` (apartado `none`) en estado de excepción, cuando solo queda excluido el art. 17.3.
+
+### Arts. 64 y 65 — Refrendo de los actos del Rey y Casa del Rey (`LeyEspanola/CE/TituloII.lean`)
+- **Hilo Legálitas:** `70e5828f-f033-4603-bba8-b172a6923854`
+- **Veredicto:** `CORREGIR` (64.1) / `MANTENER` (56.3 y 65).
+- **Justificación:** Confirmados la lista cerrada del Presidente del Congreso (arts. 99.1, 99.3 y 99.5), la exención única del art. 65.2 y el refrendo de la distribución del 65.1. Corregido `refrendantesValidos`: antes permitía que un Ministro competente refrendara `.disolverCortes` (art. 115.1, «bajo su exclusiva responsabilidad») y `.convocarReferendum` (art. 92.2), restringidos ahora a `[.presidenteDelGobierno]`.
+
+### Arts. 66 y 67 — Cortes Generales e inviolabilidad/incompatibilidades (`LeyEspanola/CE/TituloIII/Camaras.lean`)
+- **Hilo Legálitas:** `beb3e4dc-d3c7-4788-88eb-7bf37c595d9c`
+- **Veredicto:** `MANTENER` lógica / docstrings reforzados.
+- **Justificación:** Confirmadas la prohibición de doble pertenencia y acumulación de actas autonómicas para Diputados (67.1) y la prohibición de mandato imperativo (67.2), precisando los docstrings con la Sinopsis y la LOREG.
+
+### Art. 69 — Composición del Senado (`LeyEspanola/CE/TituloIII/Camaras.lean`)
+- **Hilo Legálitas:** `79ca0691-456a-427d-87e4-34fd77f3ddd0`
+- **Veredicto:** `MANTENER` lógica / docstrings precisados.
+- **Justificación:** Confirmada la composición provincial, insular (incluyendo la reforma de 2026 de Ibiza y Formentera en el 69.3), Ceuta/Melilla y designación autonómica del 69.5, precisando las citas de LOREG art. 165.4 y `[CE 69.5]`.
+
+### Art. 81 — Leyes orgánicas (`LeyEspanola/CE/TituloIII/Leyes.lean`)
+- **Hilo Legálitas:** `974956d8-1de4-410f-b0a9-fb7d810e912d`
+- **Veredicto:** `MANTENER`.
+- **Justificación:** Confirmadas la reserva material estricta (derechos fundamentales de la Sección 1.ª del Capítulo II, Estatutos de Autonomía, régimen electoral general y demás previstos en la CE; STC 76/1983) y la exigencia de mayoría absoluta del Congreso en votación final sobre el conjunto del proyecto (81.2).
+
+### Art. 90 — Trámite legislativo en el Senado (`LeyEspanola/CE/TituloIII/Leyes.lean`)
+- **Hilo Legálitas:** `f41a678b-f64d-4490-bb13-70e7f9eb0d2d`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** Confirmados el veto por mayoría absoluta, el levantamiento (absoluta inmediata o simple pasados dos meses) y el tratamiento del acuerdo tardío como laguna documentada. Corregido `IntervencionSenado.EnPlazoEntre` y el docstring de `diasDePlazo`: conforme al art. 134 RS, también los 20 días naturales del plazo urgente (art. 90.3) se refieren al período ordinario de sesiones y deben evaluarse sobre el parámetro `cal`, no sobre `Calendario.naturales` fijo.
+
+### Arts. 112 y 114 — Cuestión de confianza y dimisión del Gobierno (`LeyEspanola/CE/TituloV.lean`)
+- **Hilo Legálitas:** `0d174967-e7e1-4379-86a6-a18aed5c62fa`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** Verificado frente a los arts. 173–174 RC (descartando cita errónea de la IA al art. 80 RC): `efectoDeLaNegativa` omitía exigir `c.BienPlanteada`, de modo que una cuestión sin deliberación previa del Consejo de Ministros (RC 174.1) parecía forzar la dimisión. Corregido `efectoDeLaNegativa`, conectado `situacionTrasPerdidaDeLaConfianza` con `TituloIV` y documentado con RC arts. 174.1 y 174.5.
+
+### Art. 115 — Disolución de las Cámaras (`LeyEspanola/CE/TituloV.lean`)
+- **Hilo Legálitas:** `54850432-de59-4882-8b99-59008257f484`
+- **Veredicto:** `CORREGIR` (documentación) / `MANTENER` lógica.
+- **Justificación:** Confirmados el objeto de la disolución (115.1), el cómputo del año desde la disolución anterior (115.3, Sinopsis art. 115) y el alcance del 115.2 (la prohibición en trámite de moción de censura alcanza también a la disolución del Senado solo). Añadida la justificación `Interpretación:`/`Caso:`/`Fuente:` en `Disolucion.PermitidaPorCensura`.
+
+### Art. 134 — Presupuestos Generales del Estado (`LeyEspanola/CE/TituloVII.lean`)
+- **Hilo Legálitas:** `18f0d613-e1bb-45e3-975b-f56a9348a7d4`
+- **Veredicto:** `CORREGIR` (134.6 y docstrings 134.3/134.7) / `MANTENER` (134.1–134.5).
+- **Justificación:** Conforme a la STC 34/2018 (conflicto 355-2017), la conformidad presupuestaria del Gobierno (134.6) exige vinculación estricta a los créditos e ingresos ya consignados en el presupuesto en vigor y disconformidad motivada; se añadieron `recaeEnCreditosPresupuestados` y `disconformidadMotivada` en `Iniciativa`. Se corrigió la redacción del plazo del 134.3 (tres meses de fecha a fecha, no «92 días») y se anotó el alcance del 134.7.
+
+### Art. 150 — Leyes marco, transferencia y armonización (`LeyEspanola/CE/TituloVIII.lean`, `LeyEspanola/Pruebas/AdversarialesB.lean`)
+- **Hilo Legálitas:** `0f803dea-4885-4658-bb46-070d9ae97137`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** Verificado frente a la STC 76/1983 (FJ 3.b y FJ 50, BOE-T-1983-22276): las leyes de armonización del art. 150.3 son norma de cierre residual cuando el Estado carece de título competencial suficiente. Se añadió `elEstadoCareceDeTitulo` a `Armonizacion` y `NecesidadApreciada`, con teorema `sin_titulo_estatal_no_hay_armonizacion` y prueba adversarial; y se documentó la simplificación de «susceptibles por su propia naturaleza» en `Transferencia` (150.2).
+
+### Art. 155 — Coacción estatal sobre Comunidades Autónomas (`LeyEspanola/CE/TituloVIII.lean`, `LeyEspanola/CE/Integracion.lean`)
+- **Hilo Legálitas:** `3cae47b0-30b3-4e01-b04a-c9beada266e9`
+- **Veredicto:** `CORREGIR`.
+- **Justificación:** Detectado error real en `Integracion.lean`: `CoaccionEnPlazo` usaba `DentroDeDias` (exigiendo que el Senado aprobase las medidas *antes* de vencer el plazo del requerimiento previo), cuando la lógica del art. 155.1 y la STC 89/2019 exige que haya transcurrido el plazo concedido al Presidente autonómico (`AlMenosDias`). Corregido junto con el docstring de la STC 89/2019.

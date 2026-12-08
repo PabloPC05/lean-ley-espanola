@@ -3,6 +3,7 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 import LeyEspanola.CE.TituloX
 
@@ -19,15 +20,15 @@ fundaciones.
 Se formaliza:
 * el catálogo de los derechos y deberes del capítulo con su titular, su clase y su ubicación, y la
   regla del art. 14 sobre los motivos de discriminación ([CE 14]);
-* la abolición de la pena de muerte con su única excepción y la prohibición absoluta de la tortura
-  ([CE 15]);
+* la abolición de la pena de muerte con su única excepción tal como la escribe el texto y su
+  abolición por ley, y la prohibición absoluta de la tortura ([CE 15]);
 * los límites de la libertad ideológica, religiosa y de culto, la prohibición de obligar a declarar
   sobre creencias, la prohibición de confesiones estatales y el mandato de cooperación con las
   confesiones ([CE 16.1], [CE 16.2], [CE 16.3]);
 * la privación de libertad, los dos límites de la detención preventiva —el tiempo estrictamente
-  necesario para las averiguaciones y, en todo caso, setenta y dos horas—, la información y las
-  garantías del detenido y el plazo de la prisión provisional ([CE 17.1], [CE 17.2], [CE 17.3],
-  [CE 17.4]);
+  necesario para las averiguaciones y, en todo caso, setenta y dos horas— con la prórroga por
+  terrorismo y sus dos condiciones, la información y las garantías del detenido y el plazo de la
+  prisión provisional ([CE 17.1], [CE 17.2], [CE 17.3], [CE 17.4]);
 * los tres títulos que permiten entrar y registrar un domicilio, el único que permite intervenir
   comunicaciones y la reserva del honor y la intimidad ([CE 18.1], [CE 18.2], [CE 18.3]);
 * la libertad de residencia y circulación y la prohibición de limitar la salida por motivos políticos
@@ -114,6 +115,16 @@ Simplificaciones:
   Caso: el art. 18.1 reconoce el derecho al honor, pero sin una regla sobre qué es una intromisión no
   hay dato finito que lo decida.
   Fuente: no encontrada en las fuentes admitidas.
+* `PrivacionDeBienes.indemnizacion` comprueba que se abone una indemnización, no que su cuantía
+  guarde proporción con el valor del bien privado: el modelo no lleva precios ni valores, así que no
+  puede medir el «proporcional equilibrio» que el Tribunal exige entre uno y otra, y una
+  indemnización simbólica pasa el filtro.
+  Caso: un euro de indemnización por una finca de gran valor no se detecta como incumplimiento del
+  art. 33.3, aunque un jurista lo tendría por contrario al precepto.
+  Fuente: Sinopsis del art. 33 (https://constitucion.congreso.es/detalle-articulo?numero=33), que
+  recoge que la indemnización «debe corresponder con el valor económico del bien o derecho
+  expropiado, siendo por ello preciso que entre este y la cuantía de la indemnización exista un
+  proporcional equilibrio», y lo atribuye a la STC 166/1986, FJ 13.
 
 Interpretaciones:
 * «Todos» y «toda persona» se leen como titularidad de españoles y extranjeros; el régimen de
@@ -247,6 +258,17 @@ Interpretaciones:
   fija el marco y el reglamento lo completa, sí.
   Fuente: Sinopsis del art. 33 (https://constitucion.congreso.es/detalle-articulo?numero=33), que
   cita la STC 37/1987 contra toda operación de deslegalización de la materia.
+* El art. 33.3 no exige el pago previo. El apartado pide causa justificada, indemnización y
+  conformidad con las leyes, pero no fija el orden entre privar e indemnizar, y el Tribunal
+  Constitucional ha declarado expresamente que no reclama el pago anticipado. El modelo no tiene
+  dato temporal en `PrivacionDeBienes`, así que no distingue una expropiación que paga antes de
+  ocupar de la que paga después.
+  Caso: una expropiación urgente que ocupa el bien y abona después el precio no incumple el art. 33.3
+  por ese solo orden; una privación sin indemnización, aunque se pagara antes, sí.
+  Fuente: STC 166/1986, de 19 de diciembre, FJ 13
+  (https://www.boe.es/buscar/doc.php?id=BOE-T-1987-161): «el art. 33.3 de la Constitución no exige el
+  previo pago de la indemnización»; Sinopsis del art. 33
+  (https://constitucion.congreso.es/detalle-articulo?numero=33), que glosa esa doctrina.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo2
@@ -475,7 +497,22 @@ theorem art14_fuera_de_la_seccion_primera : Articulo.enSeccion 14 .i 2 1 = false
 /-! ## Art. 15. Vida e integridad -/
 
 /-- [CE 15] Pena de muerte: el precepto la abole salvo lo que puedan disponer las leyes penales
-militares para tiempos de guerra. -/
+militares para tiempos de guerra.
+
+Interpretación: el apartado tiene dos capas y el modelo no las mezcla. El texto deja una excepción
+abierta —la ley penal militar en tiempo de guerra— y `admisible` la lee tal cual: es la Constitución
+la que habla, y su excepción es una habilitación al legislador, no una reserva que la ley no pueda
+suprimir. Pero esa habilitación ya está cerrada por la ley, de modo que ninguna pena de muerte está
+en vigor: la vigencia la decide `penaDeMuerteMilitarAbolidaPorLey`, no el texto constitucional. La
+segunda capa no corrige la primera, la completa: por eso el art. 15 no necesita reforma para que la
+pena de muerte desaparezca del ordenamiento, y por eso una lectura de `admisible` sola no acredita
+que hoy quepa imponerla.
+Caso: un consejo de guerra impone la pena de muerte por traición en tiempo de guerra. El caso sigue
+siendo `admisible` en los términos del art. 15 —el precepto lo contempla— pero no es `vigente`: la LO
+11/1995 suprimió la última excepción y el Protocolo 13 obliga a España a no aplicar la pena de muerte
+en ningún caso, ni en guerra.
+Fuente: CE 15; LO 11/1995 (BOE-A-1995-25714), exposición de motivos y arts. primero y segundo;
+Protocolo 13 al CEDH (BOE-A-2010-5208), art. 1. -/
 structure PenaDeMuerte where
   /-- La impone una ley penal militar. -/
   leyPenalMilitar : Bool
@@ -505,6 +542,35 @@ theorem pena_de_muerte_abolida (p : PenaDeMuerte) (h : p.leyPenalMilitar = false
 theorem pena_de_muerte_militar_en_paz (p : PenaDeMuerte) (h : p.tiempoDeGuerra = false) :
     ¬ p.admisible := by
   simp [PenaDeMuerte.admisible, h]
+
+/-- La pena de muerte militar en tiempo de guerra está abolida por ley: la única excepción que el
+texto deja al legislador ya no está en vigor. Es un dato del Derecho vigente y no del texto
+constitucional, y por eso se modela aparte de `PenaDeMuerte.admisible`. -/
+def penaDeMuerteMilitarAbolidaPorLey : Bool := true
+
+/-- [CE 15] Segunda capa del art. 15: la pena de muerte que el texto admite no está vigente, porque la
+ley a la que el propio precepto remite ya la abolió. `admisible` lee la Constitución; `vigente` lee el
+Derecho vigente. -/
+def PenaDeMuerte.vigente (p : PenaDeMuerte) : Prop :=
+  p.admisible ∧ penaDeMuerteMilitarAbolidaPorLey = false
+
+instance (p : PenaDeMuerte) : Decidable p.vigente := by
+  unfold PenaDeMuerte.vigente; infer_instance
+
+/-- La excepción del art. 15 ya no rige: la pena de muerte militar en tiempo de guerra no está
+vigente, aunque siga siendo la única que el texto admite. -/
+example : ¬ ({ leyPenalMilitar := true, tiempoDeGuerra := true } : PenaDeMuerte).vigente := by decide
+
+/-- Tampoco está vigente la pena de muerte que el art. 15 no admitía siquiera. -/
+example : ¬ ({ leyPenalMilitar := false, tiempoDeGuerra := false } : PenaDeMuerte).vigente := by decide
+
+/-- Hoy no hay ninguna pena de muerte en vigor, ni siquiera la que el art. 15 deja al legislador
+militar ([CE 15]). -/
+theorem no_hay_pena_de_muerte_vigente (p : PenaDeMuerte) : ¬ p.vigente := by
+  intro h
+  have hf : penaDeMuerteMilitarAbolidaPorLey = false := h.2
+  rw [show penaDeMuerteMilitarAbolidaPorLey = true from rfl] at hf
+  exact absurd hf (by decide)
 
 /-- [CE 15] Trato infligido a una persona. -/
 structure Trato where
@@ -713,8 +779,47 @@ inductive DestinoDeLaDetencion where
   | sinLibertadNiJuez
   deriving Repr, DecidableEq
 
+/-- [CE 17.2] Prórroga de la detención por terrorismo: la petición dentro de las primeras cuarenta y
+ocho horas, la autorización del juez en las veinticuatro siguientes y las horas que se conceden. -/
+structure ProrrogaTerrorista where
+  /-- Se solicitó dentro de las primeras cuarenta y ocho horas desde la detención. -/
+  solicitadaEnLasPrimeras48 : Bool := false
+  /-- El juez la autorizó dentro de las veinticuatro horas siguientes a la solicitud. -/
+  autorizadaPorElJuezEn24 : Bool := false
+  /-- Horas de prórroga que se conceden. -/
+  horas : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- [CE 17.2] [CE 55.2] Horas en que la prórroga extiende el plazo de la detención: ninguna si no se
+pidió en las primeras cuarenta y ocho horas o si el juez no la autorizó en las veinticuatro
+siguientes, y nunca más de cuarenta y ocho.
+
+Interpretación: el apartado cierra el plazo en «en todo caso, setenta y dos horas» y no menciona
+prórroga alguna; la ampliación no sale de una lectura extensiva del art. 17.2, sino de la ley que lo
+desarrolla: el art. 520 bis de la LECrim permite prolongar la detención por terrorismo hasta otras
+cuarenta y ocho horas y lo hace en desarrollo del art. 55.2 CE, el precepto que admite suspender
+individualmente el art. 17.2 con intervención judicial. Por eso la prórroga no es un plazo que la
+policía o el juez puedan tomar a su medida: el modelo la ata a las dos condiciones del precepto legal
+y recorta a cuarenta y ocho horas lo que se conceda por encima, de modo que sólo las horas válidas
+suman al plazo. Las dos condiciones son copulativas y no se compensan entre sí: pedirla tarde no se
+salva con la autorización del juez, ni la autorización tardía se salva por haberla pedido en plazo,
+ni una u otra se convalidan después de consumado el exceso.
+Caso: una detención de ciento veinte horas con una prórroga de cuarenta y ocho solicitada el primer día
+y autorizada por el juez veinticuatro horas después es conforme —setenta y dos más cuarenta y ocho—;
+las mismas ciento veinte horas con la prórroga idéntica pero sin autorización judicial, o pedida al
+cuarto día, no lo son: la prórroga no cuenta y el plazo vuelve a ser de setenta y dos horas.
+Fuente: CE 17.2, que cierra el plazo en setenta y dos horas; CE 55.2, que reserva a la ley orgánica la
+suspensión individualizada y con intervención judicial del art. 17.2; art. 520 bis de la LECrim, que
+fija la prórroga en otras cuarenta y ocho horas con esas dos condiciones; Sinopsis del art. 17
+(https://constitucion.congreso.es/detalle-articulo?numero=17), que recoge la prórroga como desarrollo
+del art. 55.2 y recuerda que el plazo de setenta y dos horas no es prorrogable a voluntad —ni por las
+dificultades de la investigación ni por un auto confirmatorio posterior—, con cita de la STC 182/2015,
+de 7 de septiembre, FJ 3. -/
+def ProrrogaTerrorista.horasEfectivas (p : ProrrogaTerrorista) : Nat :=
+  if p.solicitadaEnLasPrimeras48 && p.autorizadaPorElJuezEn24 then min p.horas 48 else 0
+
 /-- [CE 17.2] Detención preventiva: lo que dura, lo que resulta estrictamente necesario para las
-averiguaciones y cómo termina, si ha terminado. -/
+averiguaciones, la prórroga por terrorismo si la hay y cómo termina, si ha terminado. -/
 structure Detencion where
   /-- Horas transcurridas desde la detención. -/
   horas : Nat
@@ -725,31 +830,60 @@ structure Detencion where
   terminada : Bool := false
   /-- Situación en que queda el detenido cuando la detención termina. -/
   destino : DestinoDeLaDetencion := .enLibertad
+  /-- Prórroga de la detención por terrorismo, si la hay. Sólo cuenta la que cumple las condiciones
+  del art. 520 bis de la LECrim. -/
+  prorroga : Option ProrrogaTerrorista := none
   deriving Repr, DecidableEq
 
+/-- [CE 17.2] Horas en que una prórroga válida extiende el plazo de la detención: ninguna si no hay
+prórroga. -/
+def Detencion.horasProrrogadas (d : Detencion) : Nat :=
+  match d.prorroga with
+  | none => 0
+  | some p => p.horasEfectivas
+
 /-- [CE 17.2] La detención es conforme si no pasa del tiempo estrictamente necesario para las
-averiguaciones ni, en todo caso, de setenta y dos horas, y si al terminar deja al detenido en libertad
-o a disposición de la autoridad judicial. Una detención en curso dentro de plazo es conforme aunque
-todavía no haya terminado. -/
+averiguaciones ni, en todo caso, de setenta y dos horas más las que añada una prórroga válida por
+terrorismo, y si al terminar deja al detenido en libertad o a disposición de la autoridad judicial.
+Una detención en curso dentro de plazo es conforme aunque todavía no haya terminado. -/
 def Detencion.conforme (d : Detencion) : Prop :=
-  d.horas ≤ d.horasNecesarias ∧ d.horas ≤ 72 ∧
+  d.horas ≤ d.horasNecesarias ∧ d.horas ≤ 72 + d.horasProrrogadas ∧
     (d.terminada = true → d.destino ≠ .sinLibertadNiJuez)
 
 instance (d : Detencion) : Decidable d.conforme := by
   unfold Detencion.conforme; infer_instance
 
-example : Detencion.conforme ⟨72, 80, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
-example : Detencion.conforme ⟨72, 72, true, .enLibertad⟩ := by decide
+example : Detencion.conforme ⟨72, 80, true, .aDisposicionDeLaAutoridadJudicial, none⟩ := by decide
+example : Detencion.conforme ⟨72, 72, true, .enLibertad, none⟩ := by decide
 example : Detencion.conforme { horas := 5, horasNecesarias := 20 } := by decide
 example : Detencion.conforme { horas := 5, horasNecesarias := 20, terminada := true } := by decide
-example : ¬ Detencion.conforme ⟨73, 100, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
-example : ¬ Detencion.conforme ⟨10, 5, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
-example : ¬ Detencion.conforme ⟨10, 20, true, .sinLibertadNiJuez⟩ := by decide
+example : ¬ Detencion.conforme ⟨73, 100, true, .aDisposicionDeLaAutoridadJudicial, none⟩ := by decide
+example : ¬ Detencion.conforme ⟨10, 5, true, .aDisposicionDeLaAutoridadJudicial, none⟩ := by decide
+example : ¬ Detencion.conforme ⟨10, 20, true, .sinLibertadNiJuez, none⟩ := by decide
+
+/-- Ciento veinte horas con la prórroga pedida en las primeras cuarenta y ocho horas y autorizada por
+el juez: setenta y dos más cuarenta y ocho ([CE 17.2]). -/
+example : Detencion.conforme
+    { horas := 120, horasNecesarias := 200, prorroga := some ⟨true, true, 48⟩ } := by decide
+
+/-- Cien horas con la prórroga pedida en plazo pero sin autorización judicial: la prórroga no cuenta y
+el plazo sigue siendo de setenta y dos horas ([CE 17.2]). -/
+example : ¬ Detencion.conforme
+    { horas := 100, horasNecesarias := 200, prorroga := some ⟨true, false, 48⟩ } := by decide
+
+/-- Cien horas con la prórroga autorizada por el juez pero pedida fuera de las primeras cuarenta y
+ocho horas: tampoco prorroga nada ([CE 17.2]). -/
+example : ¬ Detencion.conforme
+    { horas := 100, horasNecesarias := 200, prorroga := some ⟨false, true, 48⟩ } := by decide
+
+/-- Pedir más de cuarenta y ocho horas no amplía más: el tope lo pone el art. 520 bis de la LECrim,
+no lo que se solicite ([CE 17.2]). -/
+example : (⟨true, true, 72⟩ : ProrrogaTerrorista).horasEfectivas = 48 := by decide
 
 /-- Una detención que pasa de setenta y dos horas es contraria al art. 17.2, aunque el detenido acabe
-a disposición del juez. -/
-theorem detencion_mas_de_setenta_y_dos_horas (d : Detencion) (h : 72 < d.horas) :
-    ¬ d.conforme := by
+a disposición del juez, si no hay prórroga que amplíe el plazo ([CE 17.2]). -/
+theorem detencion_mas_de_setenta_y_dos_horas (d : Detencion) (hp : d.horasProrrogadas = 0)
+    (h : 72 < d.horas) : ¬ d.conforme := by
   intro hd
   have := hd.2.1
   omega
@@ -771,7 +905,8 @@ theorem detencion_sin_salida (d : Detencion) (ht : d.terminada = true)
 /-- La detención en curso dentro de los dos límites del art. 17.2 es conforme, aunque todavía no haya
 terminado y no conste destino alguno ([CE 17.2]). -/
 theorem detencion_en_curso_conforme (d : Detencion) (hc : d.terminada = false)
-    (hn : d.horas ≤ d.horasNecesarias) (h72 : d.horas ≤ 72) : d.conforme := by
+    (hn : d.horas ≤ d.horasNecesarias) (h72 : d.horas ≤ 72 + d.horasProrrogadas) :
+    d.conforme := by
   refine ⟨hn, h72, ?_⟩
   rw [hc]
   intro h
@@ -884,7 +1019,23 @@ inductive TituloDeEntrada where
   | otroTitulo
   deriving Repr, DecidableEq
 
-/-- [CE 18.2] El domicilio es inviolable: la entrada o registro sólo cabe por estos tres títulos. -/
+/-- [CE 18.2] El domicilio es inviolable: la entrada o registro sólo cabe por estos tres títulos.
+
+Interpretación: la lista del apartado es cerrada y la regla es negativa —fuera de esos tres títulos
+no se entra—, de modo que `otroTitulo` no es un cuarto título que el precepto admita: es el cajón
+donde entra todo lo demás (la orden administrativa, la resolución policial, un interés público
+genérico) y existe para poder comprobar que no abre el domicilio. La entrada sin ninguno de los tres
+títulos no se convierte por ello en injerencia antijurídica: si concurre una causa de justificación
+—los bomberos en un incendio, quien auxilia a una persona en peligro— el art. 18.2 no llega a
+aplicarse, porque no hay lesión injustificada del derecho. La causa de justificación queda fuera del
+ámbito del precepto y no lo amplía.
+Caso: los bomberos entran en una vivienda en llamas sin consentimiento, sin juez y sin flagrante
+delito: el modelo no los mete en `admiteEntrada` —no hay título del apartado—, pero tampoco los tiene
+por infractores del art. 18.2, porque están en estado de necesidad; una orden de la Administración
+para inspeccionar esa misma vivienda sí cae en `otroTitulo` y no abre el domicilio.
+Fuente: Sinopsis del art. 18 (https://constitucion.congreso.es/detalle-articulo?numero=18), que habla
+de «la regla canónica de las tres y exclusivas situaciones en las que se permite la injerencia»; CE
+18.2, que enuncia los títulos sin cláusula de cierre. -/
 def TituloDeEntrada.admiteEntrada : TituloDeEntrada → Prop
   | .consentimientoDelTitular | .resolucionJudicial | .flagranteDelito => True
   | .otroTitulo => False
@@ -920,7 +1071,25 @@ inductive TituloDeIntervencion where
   deriving Repr, DecidableEq
 
 /-- [CE 18.3] El secreto de las comunicaciones sólo cede ante resolución judicial: no hay aquí la
-excepción de flagrante delito que el apartado 2 admite para el domicilio. -/
+excepción de flagrante delito que el apartado 2 admite para el domicilio.
+
+Interpretación: el título es único y ha de ser previo. No lo sustituye el flagrante delito —que el
+apartado 2 sí admite para el domicilio, y que el modelo conserva entre las alternativas para poder
+comprobar que no basta—, ni la orden policial o administrativa, ni una intervención acordada sin juez
+y convalidada después: el apartado reserva la decisión al juez y la sustrae al arbitrio de los poderes
+públicos, de modo que la autorización ha de existir cuando la injerencia se produce. El precepto no
+dice «auto motivado» ni «en el curso de un proceso penal»: eso lo añade la ley procesal, y el modelo
+comprueba sólo la exigencia constitucional.
+Caso: la policía interviene unas comunicaciones por decisión propia y el juez las convalida semanas
+después, al recibir su resultado: no hubo resolución judicial previa, así que la intervención no se
+ampara en el art. 18.3 aunque lo obtenido se aporte al proceso.
+Fuente: art. 579 LECrim, que en la redacción aplicada por la STC 49/1999 ya exigía resolución judicial
+motivada para intervenir las comunicaciones y hoy se completa con los arts. 588 bis a y siguientes
+LECrim, que someten la intervención de comunicaciones a autorización judicial por auto
+(https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036); STC 49/1999, de 5 de abril, FJ 11
+(https://www.boe.es/buscar/doc.php?id=BOE-T-1999-9293), que hace de la autorización judicial previa una
+exigencia constitucional y no sólo legal: «no es meramente de carácter legal; sino que procede de la
+Constitución». -/
 def TituloDeIntervencion.admiteIntervencion : TituloDeIntervencion → Prop
   | .resolucionJudicial => True
   | .flagranteDelito | .ordenPolicial | .ordenAdministrativa => False
@@ -2025,7 +2194,23 @@ def autonomiaUniversitaria : Derecho :=
 
 /-! ## Art. 28. Sindicación y huelga -/
 
-/-- [CE 28.1] Cuerpo al que pertenece quien quiere sindicarse. -/
+/-- [CE 28.1] Cuerpo al que pertenece quien quiere sindicarse.
+
+Interpretación: la lista del apartado es cerrada. La ley sólo puede limitar o exceptuar el ejercicio de
+la libertad sindical de las Fuerzas o Institutos armados y de los demás Cuerpos sometidos a disciplina
+militar, y para los funcionarios públicos sólo puede regular las peculiaridades de su ejercicio. Jueces,
+magistrados y fiscales no son ninguna de esas categorías, de modo que el art. 28.1 no autoriza a
+excluirlos de la sindicación: la prohibición de pertenecer a un sindicato mientras se hallen en activo la
+impone el art. 127.1, formalizado en `CE/TituloVI.lean`.
+Caso: una ley que excluyera de la libertad sindical al personal estatutario de la sanidad no se ampararía
+en el art. 28.1 —no es Fuerza o Instituto armado ni Cuerpo sometido a disciplina militar—, mientras que
+excluir a un Instituto armado sí cabe; y la prohibición de que un Juez en activo pertenezca a un
+sindicato no sale de este apartado, sino del art. 127.1.
+Fuente: CE 28.1 y 127.1; Sinopsis del art. 28
+(https://constitucion.congreso.es/detalle-articulo?numero=28): la titularidad del derecho «aparece ya
+delimitada en el precepto» por la cláusula de las Fuerzas o Institutos armados y los Cuerpos sometidos a
+disciplina militar, y «el artículo 127.1 es tajante» al excluir a Jueces, Magistrados y Fiscales de
+partidos y sindicatos; `LeyEspanola/CE/TituloVI.lean` (`Situacion.Prohibida`). -/
 inductive Cuerpo where
   | fuerzasOInstitutosArmados
   | cuerposSometidosADisciplinaMilitar
@@ -2108,20 +2293,46 @@ theorem el_contenido_de_la_libertad_sindical :
   decide
 
 /-- [CE 28.2] La ley que regule la huelga debe establecer garantías para el mantenimiento de los
-servicios esenciales de la comunidad. -/
+servicios esenciales de la comunidad.
+
+Interpretación: el apartado manda dos cosas a la norma que regule el ejercicio del derecho: que sea ley
+del Estado —ordinaria u orgánica, porque el texto dice «la ley» sin calificarla— y que establezca las
+garantías. Cuáles sean los servicios esenciales y qué garantías basten queda a la ley: el texto no fija
+catálogo de servicios ni cuota de actividad, de modo que el modelo comprueba la clase de norma y que la
+garantía exista, no su contenido.
+Caso: un real decreto que fija los servicios mínimos de una huelga concreta no es la regulación del art.
+28.2, porque no es ley; una ley ordinaria que garantice el mantenimiento de los servicios esenciales sí
+lo es, y una ley orgánica también.
+Fuente: CE 28.2; STC 11/1981, de 8 de abril, FJ 18 (https://www.boe.es/buscar/doc.php?id=BOE-T-1981-9433):
+el Tribunal no fija el catálogo de servicios esenciales, sino el límite de las garantías, entre las que
+enumera «la imposibilidad de que las garantías en cuestión vacíen de contenido el derecho de huelga». -/
 structure RegulacionDeLaHuelga where
+  /-- Norma que regula el ejercicio del derecho. -/
+  norma : TipoNorma := .leyOrdinaria
   garantizaServiciosEsencialesDeLaComunidad : Bool
   deriving Repr, DecidableEq
 
 /-- [CE 28.2] -/
 def RegulacionDeLaHuelga.conforme (r : RegulacionDeLaHuelga) : Prop :=
-  r.garantizaServiciosEsencialesDeLaComunidad = true
+  EsLeyEstatal r.norma ∧ r.garantizaServiciosEsencialesDeLaComunidad = true
 
-instance (r : RegulacionDeLaHuelga) : Decidable r.conforme :=
-  inferInstanceAs (Decidable (_ = _))
+instance (r : RegulacionDeLaHuelga) : Decidable r.conforme := by
+  unfold RegulacionDeLaHuelga.conforme
+  infer_instance
 
-example : RegulacionDeLaHuelga.conforme ⟨true⟩ := by decide
-example : ¬ RegulacionDeLaHuelga.conforme ⟨false⟩ := by decide
+/-- Una ley ordinaria del Estado que garantiza el mantenimiento de los servicios esenciales cumple el
+art. 28.2. -/
+example : RegulacionDeLaHuelga.conforme ⟨.leyOrdinaria, true⟩ := by decide
+
+/-- Y una ley orgánica también: el apartado dice «la ley» sin calificarla. -/
+example : RegulacionDeLaHuelga.conforme ⟨.leyOrganica, true⟩ := by decide
+
+/-- Un reglamento no puede sustituir a la ley que el art. 28.2 manda dictar, aunque garantice los
+servicios esenciales. -/
+example : ¬ RegulacionDeLaHuelga.conforme ⟨.reglamento, true⟩ := by decide
+
+/-- Y una ley que no garantiza el mantenimiento de los servicios esenciales incumple el apartado. -/
+example : ¬ RegulacionDeLaHuelga.conforme ⟨.leyOrdinaria, false⟩ := by decide
 
 /-- Una ley de huelga sin garantías de servicios esenciales incumple el art. 28.2. -/
 theorem huelga_sin_servicios_esenciales (r : RegulacionDeLaHuelga)
@@ -2338,29 +2549,70 @@ theorem gasto_sin_economia (g : GastoPublico) (h : g.economia = false) : ¬ g.co
   simp [GastoPublico.conforme, h]
 
 /-- [CE 31.3] Prestación personal o patrimonial de carácter público: sólo puede establecerse con
-arreglo a la ley. -/
+arreglo a la ley.
+
+Interpretación: el apartado no impone que una ley regule la prestación en todos sus extremos, pero
+tampoco se satisface con una ley que se limite a habilitar al reglamento. La reserva es relativa: la
+ley ha de crear la prestación y fijar sus elementos esenciales —los que configuran su identidad—, y el
+reglamento puede colaborar en su desarrollo en términos de subordinación y complemento. Por eso el
+modelo separa dos preguntas: si hay ley (`arregloALaLey`) y si esa ley fija los elementos esenciales
+(`leyFijaLosElementosEsenciales`). Una ley meramente habilitatoria responde que sí a la primera y que
+no a la segunda, y no basta.
+Caso: una ley que crea una tasa por expedición de certificados, define el hecho imponible y fija la
+cuantía, dejando al reglamento el procedimiento de liquidación, cumple el art. 31.3; una ley que sólo
+autoriza al Gobierno a fijar las contraprestaciones de los servicios y deja el supuesto de hecho y la
+cuantía al reglamento no lo cumple, aunque haya ley.
+Fuente: Sinopsis del art. 31 (https://constitucion.congreso.es/detalle-articulo?numero=31): «la
+reserva de ley no es, como ha señalado el Tribunal Constitucional, de carácter absoluto»; «la reserva
+no afecta por igual a todos los elementos integrantes del tributo (SSTC 221/1992 y 185/1995), y sí a
+la creación ex-novo de un tributo y a la modificación de los elementos esenciales o configuradores de
+su identidad», admitiéndose la colaboración del reglamento «en términos de subordinación, desarrollo
+y complementariedad»; Sinopsis del art. 133
+(https://constitucion.congreso.es/detalle-articulo?numero=133), que ancla la reserva en el art. 133.1. -/
 structure PrestacionPublica where
   caracterPublico : Bool
   arregloALaLey : Bool
+  /-- La ley fija los elementos esenciales de la prestación y no se limita a habilitar al reglamento
+  para que los fije él. -/
+  leyFijaLosElementosEsenciales : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 31.3] Si la prestación es de carácter público, necesita ley; si es privada, el precepto no la
-alcanza. -/
+/-- [CE 31.3] Una prestación de carácter público sólo es admisible si hay ley que la establezca y que
+fije sus elementos esenciales; si es privada, el precepto no la alcanza. -/
 def PrestacionPublica.admisible (p : PrestacionPublica) : Prop :=
-  p.caracterPublico = false ∨ p.arregloALaLey = true
+  p.caracterPublico = false ∨ (p.arregloALaLey = true ∧ p.leyFijaLosElementosEsenciales = true)
 
-instance (p : PrestacionPublica) : Decidable p.admisible :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (p : PrestacionPublica) : Decidable p.admisible := by
+  unfold PrestacionPublica.admisible
+  infer_instance
 
-example : PrestacionPublica.admisible ⟨true, true⟩ := by decide
-example : PrestacionPublica.admisible ⟨false, false⟩ := by decide
-example : ¬ PrestacionPublica.admisible ⟨true, false⟩ := by decide
+/-- Una prestación de carácter público establecida por ley que fija sus elementos esenciales cumple el
+art. 31.3. -/
+example : PrestacionPublica.admisible ⟨true, true, true⟩ := by decide
+
+/-- Una prestación privada queda fuera del precepto, aunque no haya ley ni se fijen elementos
+esenciales. -/
+example : PrestacionPublica.admisible ⟨false, false, false⟩ := by decide
+
+/-- Sin ley que la establezca, la prestación pública no se ampara en el art. 31.3. -/
+example : ¬ PrestacionPublica.admisible ⟨true, false, true⟩ := by decide
+
+/-- Con una ley que no fija los elementos esenciales tampoco: el art. 31.3 no se conforma con una
+mera habilitación al reglamento. -/
+example : ¬ PrestacionPublica.admisible ⟨true, true, false⟩ := by decide
 
 /-- Una prestación de carácter público sin ley no está amparada por el art. 31.3; una prestación
 privada queda fuera del precepto y la falta de ley no la afecta. -/
 theorem prestacion_publica_sin_ley (p : PrestacionPublica) (hc : p.caracterPublico = true)
     (h : p.arregloALaLey = false) : ¬ p.admisible := by
   simp [PrestacionPublica.admisible, hc, h]
+
+/-- Una prestación de carácter público cuya ley no fija los elementos esenciales no está amparada por
+el art. 31.3, aunque exista una ley habilitatoria (SSTC 221/1992 y 185/1995). -/
+theorem prestacion_sin_elementos_esenciales (p : PrestacionPublica)
+    (hc : p.caracterPublico = true) (ha : p.arregloALaLey = true)
+    (h : p.leyFijaLosElementosEsenciales = false) : ¬ p.admisible := by
+  simp [PrestacionPublica.admisible, hc, ha, h]
 
 /-- [CE 31.1] Deber de contribuir al sostenimiento de los gastos públicos. -/
 def contribucionAGastosPublicos : Derecho :=
@@ -2653,7 +2905,7 @@ theorem servicios_esenciales_en_ambas_leyes (h : RegulacionDeLaHuelga)
     (c : RegulacionDelConflictoColectivo) (hh : h.conforme) (hc : c.conforme) :
     h.garantizaServiciosEsencialesDeLaComunidad = true ∧
     c.garantizaServiciosEsencialesDeLaComunidad = true :=
-  ⟨hh, hc⟩
+  ⟨hh.2, hc⟩
 
 /-- [CE 37.1] Derecho a la negociación colectiva laboral. -/
 def negociacionColectivaLaboral : Derecho :=

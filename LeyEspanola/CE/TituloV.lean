@@ -61,8 +61,8 @@ Simplificaciones:
   «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 169.3, 177.5 y 204.4;
   LOPJ, art. 567.2. (El
   art. 174.5, en su redacción de 2025, escribe «mayoría simple de los miembros de la Cámara» para la
-  investidura; la Sinopsis del art. 112 lee la mayoría simple como «más votos a favor que en contra»,
-  que es la que usa `Mayoria.simple`.)
+  cuestión de confianza; la Sinopsis del art. 112 lee la mayoría simple como «más votos a favor que en
+  contra», que es la que usa `Mayoria.simple`.)
 * El «periodo de sesiones» del art. 113.4 se identifica con un número. El Reglamento del Congreso
   imputa al período siguiente el de la moción presentada entre períodos (art. 179), y así se anota en
   el campo `sesion` de cada moción.
@@ -419,8 +419,16 @@ def CuestionDeConfianza.BienPlanteada (c : CuestionDeConfianza) : Prop :=
 instance (c : CuestionDeConfianza) : Decidable c.BienPlanteada :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-/-- [CE 112] La confianza se entiende otorgada cuando vota a favor la mayoría simple de los Diputados.
--/
+/-- [CE 112] La confianza se entiende otorgada cuando vota a favor de la misma la mayoría simple de los
+Diputados.
+Interpretación: «mayoría simple de los Diputados» se lee como más votos a favor que en contra, que es
+la mayoría que cuenta `Mayoria.simple`; las abstenciones no suman ni restan, porque la confianza no se
+mide sobre los miembros de la Cámara.
+Caso: 120 votos a favor, 100 en contra y 130 abstenciones sobre 350 diputados: la confianza se entiende
+otorgada, aunque las abstenciones sean más numerosas que los votos a favor.
+Fuente: Reglamento del Congreso, art. 174.1 (quién la plantea y ante qué Cámara) y art. 174.5 (mayoría
+simple); Sinopsis del art. 112 (https://constitucion.congreso.es/detalle-articulo?numero=112), que lee
+la mayoría simple como «más votos a favor que en contra» y no cuenta las abstenciones. -/
 def CuestionDeConfianza.Otorgada (c : CuestionDeConfianza) : Prop :=
   Mayoria.simple.Alcanza c.votacion
 
@@ -852,26 +860,34 @@ structure EfectoConfianzaNegada where
 
 /-- [CE 114.1] «Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey,
 procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el
-artículo 99». El efecto solo se produce si la confianza se niega: si se otorga ([CE 112]), el Gobierno
-no dimite y no hay nueva designación. -/
+artículo 99». El efecto solo se produce si la confianza se niega sobre una cuestión bien planteada: si
+se otorga ([CE 112]), el Gobierno no dimite y no hay nueva designación.
+Interpretación: el art. 114.1 presupone la cuestión de confianza del art. 112, de modo que una cuestión
+mal planteada —la que no reúne los requisitos de `CuestionDeConfianza.BienPlanteada`— no abre el
+procedimiento del art. 99 aunque la votación sea adversa al Gobierno.
+Caso: cuestión planteada ante el Senado con 100 votos a favor y 140 en contra: no hay negativa de
+confianza del Congreso y el Gobierno no dimite.
+Fuente: CE 112 y 114.1, que remiten el primero al planteamiento «ante el Congreso de los Diputados» y
+el segundo a «si el Congreso niega su confianza»; Reglamento del Congreso, art. 174.1. -/
 def efectoDeLaNegativa (c : CuestionDeConfianza) : Option EfectoConfianzaNegada :=
-  if c.Otorgada then none else some ⟨true, true⟩
+  if c.BienPlanteada ∧ ¬ c.Otorgada then some ⟨true, true⟩ else none
 
 /-- [CE 114.1] Negada la confianza, el Gobierno presenta su dimisión y se procede a la designación del
 art. 99. -/
-theorem confianza_negada_dimite_y_vuelve_al_art99 (c : CuestionDeConfianza) (h : ¬ c.Otorgada) :
+theorem confianza_negada_dimite_y_vuelve_al_art99 (c : CuestionDeConfianza)
+    (hb : c.BienPlanteada) (h : ¬ c.Otorgada) :
     ∃ e, efectoDeLaNegativa c = some e ∧ e.dimisionDelGobierno = true ∧
       e.designacionSegunArt99 = true := by
   refine ⟨⟨true, true⟩, ?_, rfl, rfl⟩
   simp only [efectoDeLaNegativa]
-  rw [ite_eq_right h]
+  rw [ite_eq_left ⟨hb, h⟩]
 
 /-- [CE 112] [CE 114.1] Otorgada la confianza, no hay dimisión ni nueva designación: el art. 114.1 solo
 regula la negativa. -/
 theorem confianza_otorgada_no_hay_dimision (c : CuestionDeConfianza) (h : c.Otorgada) :
     efectoDeLaNegativa c = none := by
   simp only [efectoDeLaNegativa]
-  rw [ite_eq_left h]
+  rw [ite_eq_right (fun hc : c.BienPlanteada ∧ ¬ c.Otorgada => hc.2 h)]
 
 /-- [CE 114.1] Una cuestión de confianza otorgada por mayoría simple no hace dimitir al Gobierno. -/
 example :
@@ -887,6 +903,26 @@ example :
         votacion := { miembros := 350, aFavor := 170, enContra := 175 } } =
         some ⟨true, true⟩ := by
   decide
+
+/-- [CE 112] [CE 114.1] Una cuestión mal planteada no abre el art. 114.1: la confianza negada ante el
+Senado —Cámara que no es la llamada por el art. 112— no hace dimitir al Gobierno ni vuelve al art. 99. -/
+example :
+    efectoDeLaNegativa
+      { quienPlantea := .presidenteGobierno, deliberacionConsejo := true, camara := .senado
+        votacion := { miembros := 265, aFavor := 100, enContra := 140 } } = none := by
+  decide
+
+/-- [CE 114.1] [CE 101.1] [CE 101.2] Perdida la confianza, el Gobierno cesa: es uno de los sucesos del
+art. 101.1, y desde el cese hasta la toma de posesión del nuevo Gobierno continúa en funciones. La
+situación es la que fija `TituloIV.situacionDelGobierno` para el suceso de la pérdida de confianza. -/
+def situacionTrasPerdidaDeLaConfianza (nuevoEnPosesion : Bool) :=
+  TituloIV.situacionDelGobierno .perdidaDeConfianza nuevoEnPosesion
+
+/-- Negada la confianza y sin nuevo Gobierno en posesión, el cesante sigue en funciones. -/
+example : situacionTrasPerdidaDeLaConfianza false = .enFunciones := by decide
+
+/-- Tomado posesión el nuevo Gobierno, el que perdió la confianza deja de estar en funciones. -/
+example : situacionTrasPerdidaDeLaConfianza true = .enPleno := by decide
 
 /-- [CE 114.1] [CE 114.2] Vía por la que se nombra Presidente del Gobierno. -/
 inductive ViaNombramiento where
@@ -1086,7 +1122,15 @@ instance (d : Disolucion) : Decidable d.Requisitos :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
 
 /-- [CE 115.2] La propuesta de disolución no puede presentarse cuando está en trámite una moción de
-censura. -/
+censura.
+Interpretación: el apartado 2 no nombra objeto, de modo que la prohibición no se limita a la Cámara
+ante la que se plantea la censura: alcanza a las tres del apartado 1, también a la disolución que solo
+afecte al Senado, y cubre toda la tramitación de la moción.
+Caso: calificada una moción de censura en el Congreso, la propuesta de disolver solo el Senado no
+cabe; leída la prohibición como referida únicamente al Congreso, cabría y el Gobierno convocaría
+elecciones al Senado mientras se debate su censura.
+Fuente: CE 115.2; Sinopsis del art. 115
+(https://constitucion.congreso.es/detalle-articulo?numero=115). -/
 def Disolucion.PermitidaPorCensura (_ : Disolucion) (censuraEnTramite : Bool) : Prop :=
   censuraEnTramite = false
 

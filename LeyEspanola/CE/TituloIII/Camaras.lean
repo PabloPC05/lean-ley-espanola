@@ -92,7 +92,7 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 79.2: «la mayoría de los miembros presentes». `false` = más votos a favor que en contra,
+  /-- [CE 79.2] Art. 79.2: «la mayoría de los miembros presentes». `false` = más votos a favor que en contra,
   con las abstenciones indiferentes (`Mayoria.simple`), que es la mayoría simple de los Reglamentos
   y la práctica parlamentaria (lectura adoptada por defecto); `true` = lectura literal, más de la
   mitad de los presentes, de modo que las abstenciones cuentan para el total y no como favorables.
@@ -104,16 +104,19 @@ structure Criterios where
   (https://constitucion.congreso.es/detalle-articulo?numero=79): desde 1978 la práctica excluye las
   abstenciones. -/
   abstencionesCuentanEnContra : Bool := false
-  /-- Art. 69.5: «uno por cada millón de habitantes». `false` = millones completos, de modo que una
-  Comunidad con 6.700.000 habitantes designa siete senadores (lectura adoptada por defecto); `true`
-  = la fracción de millón cuenta como millón, y designa ocho.
+  /-- [CE 69.5] Art. 69.5: «uno por cada millón de habitantes». `false` = millones completos, de
+  modo que una Comunidad con 6.700.000 habitantes designa siete senadores (lectura adoptada por
+  defecto); `true` = la fracción de millón cuenta como millón, y designa ocho.
   Caso: una Comunidad con 6.700.000 habitantes designa siete senadores contando millones completos y
   ocho contando la fracción.
   Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se
-  establece regla alguna para las fracciones; LOREG art. 165.4: el número de Senadores «se determinará
-  tomando como referencia el censo de población de derecho vigente en el momento de celebrarse las
-  últimas elecciones generales al Senado», y esa cifra de habitantes es un dato oficial que publica el
-  INE, de modo que lo único que queda abierto es qué se hace con la fracción de millón. -/
+  establece regla alguna para las fracciones; LOREG art. 165.4: «Las Comunidades Autónomas designan
+  además un Senador y otro más para cada millón de habitantes de su respectivo territorio» y, a
+  efectos de la designación, «el número concreto de Senadores que corresponda a cada Comunidad
+  Autónoma se determinará tomando como referencia el censo de población de derecho vigente en el
+  momento de celebrarse las últimas elecciones generales al Senado»: esa cifra de habitantes es un
+  dato oficial que publica el INE, de modo que lo único que queda abierto es qué se hace con la
+  fracción de millón. -/
   fraccionDeMillonCuentaComoMillon : Bool := false
 
 /-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. La bifurcación va
@@ -224,8 +227,12 @@ example : Cargos.Compatible { diputado := true } := by decide
 example : ¬ Cargos.Compatible { diputado := true, senador := true } := by decide
 example : ¬ Cargos.Compatible { diputado := true, parlamentarioAutonomico := true } := by decide
 
-/-- Lectura literal del art. 67.1: lo prohibido es acumular el acta autonómica con la de
-Diputado al Congreso; con la de Senador no hay prohibición constitucional. -/
+/-- [CE 67.1] Interpretación: lo prohibido es acumular el acta autonómica con la de Diputado al
+Congreso; con la de Senador no hay prohibición constitucional, y la ley electoral no la añade.
+Caso: un diputado autonómico designado senador por su Comunidad sigue siendo diputado autonómico; lo
+tiene por lícito esta lectura y lo presupone la LOREG.
+Fuente: CE 67.1; LOREG arts. 155.3 y 155.4 (BOE-A-1985-11672: «Los Senadores designados por las
+Comunidades Autónomas, sean o no simultáneamente miembros de las Asambleas Legislativas de éstas»). -/
 theorem senador_y_autonomico_compatible :
     Cargos.Compatible { senador := true, parlamentarioAutonomico := true } := by decide
 
@@ -241,7 +248,13 @@ structure Mandato where
   deriving Repr, DecidableEq
 
 /-- [CE 67.2] Sin mandato imperativo: el voto vale por sí, emitido, y no depende de las
-instrucciones recibidas ni de su revocación. -/
+instrucciones recibidas ni de su revocación.
+Simplificación: se modela solo la consecuencia negativa (la validez del voto emitido), porque la
+Constitución no fija cauce para revocar el mandato; queda fuera la prohibición positiva de instruir
+de forma vinculante o sancionar la disciplina de voto.
+Caso: un senador vota contra el acuerdo de su grupo y el grupo le sanciona; el voto sigue siendo
+válido, que es lo único que `VotoValido` afirma.
+Fuente: CE 67.2. -/
 def Mandato.VotoValido (m : Mandato) : Prop := m.haVotado = true
 
 instance (m : Mandato) : Decidable m.VotoValido := inferInstanceAs (Decidable (_ = true))
@@ -876,8 +889,9 @@ theorem son_once_islas : islasConSenadores = 11 := by decide
 circunscripciones distintas (redacción de 2026 ya eficaz) y siete mientras subsista la agrupación
 que la disposición transitoria única de la Reforma de 19 de mayo de 2026 mantiene hasta las
 primeras elecciones posteriores a su entrada en vigor, porque entonces ambas islas eligen un solo
-Senador entre las dos. `separadas` es un dato: el texto consolidado no dice cuál de las dos
-situaciones rige en cada momento. -/
+Senador entre las dos. `separadas` es un dato: el texto consolidado fija el criterio —las primeras
+elecciones al Senado posteriores a la entrada en vigor de la Reforma—, pero no la fecha de esas
+elecciones. -/
 def senadoresDeLasIslasMenores (separadas : Bool) : Nat :=
   if separadas then IslaMenor.todas.length else IslaMenor.todas.length - 1
 

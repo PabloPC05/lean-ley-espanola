@@ -1604,11 +1604,20 @@ Caso: el Rey nombra a un miembro de su Casa: no necesita refrendo; si disuelve l
 art. 99.5, lo refrenda el Presidente del Congreso y no el del Gobierno.
 Fuente: Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), cuya
 asignación de refrendantes coincide con la del modelo y añade las excepciones del art. 65.2 y los
-actos de carácter estrictamente privado. -/
+actos de carácter estrictamente privado.
+Interpretación: el Ministro competente no alcanza a los actos que la Constitución imputa en
+exclusiva al Presidente del Gobierno: la disolución del art. 115.1 (que propone «bajo su exclusiva
+responsabilidad») y la convocatoria de referéndum del art. 92.2 (que propone el Presidente previa
+autorización del Congreso), cuyo refrendo corresponde al Presidente del Gobierno.
+Caso: un real decreto de disolución de las Cortes (art. 115.1) o de convocatoria de referéndum
+(art. 92.2) refrendado por un Ministro en vez del Presidente del Gobierno no es un refrendo válido.
+Fuente: CE arts. 64.1, 64.2, 92.2 y 115.1; Sinopsis del art. 64
+(https://constitucion.congreso.es/detalle-articulo?numero=64). -/
 def refrendantesValidos : FuncionDelRey → List Refrendante
   | .proponerCandidatoAPresidente | .nombrarPresidente | .disolverCortesArticulo99 =>
     [.presidenteDelCongreso]
   | .nombrarYRelevarLaCasa => []
+  | .convocarReferendum | .disolverCortes => [.presidenteDelGobierno]
   | _ => [.presidenteDelGobierno, .ministroCompetente]
 
 /-- La pregunta del refrendo en `Bool`, para los ejemplos y las estructuras. -/
@@ -1652,12 +1661,17 @@ example : RefrendoValido ⟨.nombrarPresidente, .presidenteDelCongreso⟩ := by 
 example : ¬ RefrendoValido ⟨.nombrarPresidente, .presidenteDelGobierno⟩ := by decide
 example : RefrendoValido ⟨.disolverCortesArticulo99, .presidenteDelCongreso⟩ := by decide
 example : RefrendoValido ⟨.nombrarYRelevarLaCasa, .ministroCompetente⟩ := by decide
+example : ¬ RefrendoValido ⟨.convocarReferendum, .ministroCompetente⟩ := by decide
+example : ¬ RefrendoValido ⟨.disolverCortes, .ministroCompetente⟩ := by decide
+example : RefrendoValido ⟨.convocarReferendum, .presidenteDelGobierno⟩ := by decide
 
 /-- El Ministro competente refrenda los actos ordinarios del Rey: el art. 64.1 lo prevé junto al
-Presidente del Gobierno, y no solo como una posibilidad teórica ([CE 64.1]). -/
+Presidente del Gobierno, salvo los actos reservados al refrendo del Presidente del Congreso, los
+exentos del art. 65.2 y los atribuidos en exclusiva al Presidente del Gobierno ([CE 64.1]). -/
 theorem el_ministro_competente_refrenda (f : FuncionDelRey)
     (h : f ≠ .proponerCandidatoAPresidente) (h2 : f ≠ .nombrarPresidente)
-    (h3 : f ≠ .disolverCortesArticulo99) (h4 : f ≠ .nombrarYRelevarLaCasa) :
+    (h3 : f ≠ .disolverCortesArticulo99) (h4 : f ≠ .nombrarYRelevarLaCasa)
+    (h5 : f ≠ .convocarReferendum) (h6 : f ≠ .disolverCortes) :
     RefrendoValido ⟨f, .ministroCompetente⟩ := by
   cases f <;> simp_all [RefrendoValido, necesitaRefrendo, refrendantesValidos]
 

@@ -284,13 +284,19 @@ example : ¬ TituloVIII.Provincia151.Ratificada ⟨100, 75, 600, 1000, 500⟩ :=
 -- Fuente: CE 151.2.5.º: en el referéndum del estatuto basta la mayoría de los votos válidos.
 example : TituloVIII.ReferendumProvincial.Aprobado ⟨1000, 501⟩ := by decide
 example : ¬ TituloVIII.ReferendumProvincial.Aprobado ⟨1000, 500⟩ := by decide
--- Fuente: CE 150.3: mayoría absoluta de cada Cámara (Congreso 350, Senado 265).
+-- Fuente: CE 150.3: mayoría absoluta de cada Cámara (Congreso 350, Senado 265) y norma de cierre
+-- (STC 76/1983, FJ 3: solo si el Estado no tiene otro título).
 def armonizacion (c s : Nat) : TituloVIII.Armonizacion :=
-  { interesGeneral := true, congreso := { miembros := 350, aFavor := c, enContra := 350 - c },
+  { interesGeneral := true, elEstadoCareceDeTitulo := true,
+    congreso := { miembros := 350, aFavor := c, enContra := 350 - c },
     senado := { miembros := 265, aFavor := s, enContra := 265 - s } }
 example : (armonizacion 176 133).NecesidadApreciada := by decide
 example : ¬ (armonizacion 175 133).NecesidadApreciada := by decide
 example : ¬ (armonizacion 176 132).NecesidadApreciada := by decide
+-- LOAPA, título VI (función pública): el 149.1.18.ª bastaba, así que no había armonización aunque
+-- las dos Cámaras votaran a favor.
+example : ¬ ({ armonizacion 176 133 with elEstadoCareceDeTitulo := false }).NecesidadApreciada := by
+  decide
 -- Fuente: CE 116.4: el estado de sitio lo declara la mayoría absoluta del Congreso.
 def sitio (aFavor : Nat) : TituloV.Sitio :=
   { propuestaExclusivaGobierno := true, determinadosPorElCongreso := true,

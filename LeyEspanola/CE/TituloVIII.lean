@@ -1955,7 +1955,19 @@ example : ¬ (⟨true, true, false⟩ : LeyMarco).Valida := by decide
 
 /-- [CE 150.2] transferencia o delegación de facultades correspondientes a materia de titularidad
 estatal, mediante ley orgánica, con previsión de medios financieros y de las formas de control que
-se reserve el Estado. -/
+se reserve el Estado.
+
+Simplificación: «que por su propia naturaleza sean susceptibles de transferencia o delegación» es un
+juicio que ni el texto ni la Sinopsis cierran; `susceptible` es un dato de quien aplica la norma y el
+modelo solo comprueba que se afirme.
+Caso: la transferencia a Galicia de competencias sobre aeropuertos de interés general —materia
+exclusiva del Estado por el art. 149.1.20.ª— se presentó como proposición de ley orgánica del art.
+150.2; con `susceptible := true` la ley vale y con `false` no, y el modelo no puede decidir cuál de
+las dos lecturas es la buena.
+Fuente: Sinopsis del art. 150 (https://constitucion.congreso.es/detalle-articulo?numero=150):
+califica la expresión de «un tanto equívoca», separa las facultades transferibles de las materias
+transferibles y concluye que «se trata de una cuestión sobre la que no hay una única respuesta, y
+sobre la que tampoco ha tenido oportunidad de pronunciarse el Tribunal Constitucional». -/
 structure Transferencia where
   /-- ¿La materia es de titularidad estatal? -/
   materiaDeTitularidadEstatal : Bool
@@ -1990,8 +2002,26 @@ theorem la_transferencia_exige_ley_organica (t : Transferencia) (h : t.norma ≠
   simp [Transferencia.Valida, h]
 
 /-- [CE 150.3] Ley de armonización: el Estado dicta los principios para armonizar disposiciones
-normativas de las Comunidades, incluso en materias suyas, cuando lo exija el interés general. -/
+normativas de las Comunidades, incluso en materias suyas, cuando lo exija el interés general.
+
+Interpretación: el art. 150.3 no es un título competencial más, sino una norma de cierre del
+sistema: solo cabe cuando el Estado no dispone de otro título constitucional para dictar esas normas
+o el que tiene no basta para garantizar la armonía que el interés general exige.
+`elEstadoCareceDeTitulo` recoge la primera rama —que el texto no menciona y la doctrina del TC sí—;
+la segunda, la insuficiencia del título existente, queda fuera del modelo.
+Caso: el título VI de la LOAPA regulaba la función pública autonómica, materia que ya cubría el art.
+149.1.18.ª; por muchas mayorías que la respaldaran no era ley de armonización, y el modelo lo
+reproduce: con `elEstadoCareceDeTitulo := false` es falsa `NecesidadApreciada` aunque las dos Cámaras
+voten a favor.
+Fuente: STC 76/1983, de 5 de agosto, FJ 3 (BOE-T-1983-22276, «BOE» núm. 197, de 18 de agosto de 1983,
+https://www.boe.es/buscar/doc.php?id=BOE-T-1983-22276): el art. 150.3 «constituye una norma de cierre
+del sistema, aplicable sólo a aquellos supuestos en que el legislador estatal no disponga de otros
+cauces constitucionales»; su FJ 50 niega el carácter armonizador al título VI porque «la competencia
+asignada al Estado en el artículo 149.1.18 de la Constitución es suficiente»; Sinopsis del art. 150
+(https://constitucion.congreso.es/detalle-articulo?numero=150). -/
 structure Armonizacion where
+  /-- ¿Carece el Estado de título competencial sobre las disposiciones que se armonizan? -/
+  elEstadoCareceDeTitulo : Bool
   /-- ¿Lo exige el interés general? -/
   interesGeneral : Bool
   /-- Votación del Congreso sobre la apreciación de la necesidad. -/
@@ -2001,26 +2031,34 @@ structure Armonizacion where
   deriving Repr
 
 /-- [CE 150.3] La apreciación de la necesidad corresponde a las Cortes Generales por mayoría
-absoluta de cada Cámara. Las votaciones han de ser coherentes: no se aprecia con más votos que
-miembros tiene la Cámara. -/
+absoluta de cada Cámara, y solo procede si el Estado carece de título sobre la materia. Las
+votaciones han de ser coherentes: no se aprecia con más votos que miembros tiene la Cámara. -/
 def Armonizacion.NecesidadApreciada (a : Armonizacion) : Prop :=
-  a.interesGeneral = true ∧ Mayoria.absoluta.Alcanza a.congreso ∧ a.congreso.Coherente ∧
-    Mayoria.absoluta.Alcanza a.senado ∧ a.senado.Coherente
+  a.interesGeneral = true ∧ a.elEstadoCareceDeTitulo = true ∧ Mayoria.absoluta.Alcanza a.congreso ∧
+    a.congreso.Coherente ∧ Mayoria.absoluta.Alcanza a.senado ∧ a.senado.Coherente
 
 instance (a : Armonizacion) : Decidable a.NecesidadApreciada := by
   unfold Armonizacion.NecesidadApreciada
   infer_instance
 
-def armonizacionDePrueba (interesGeneral : Bool) (congreso senado : Votacion) : Armonizacion :=
-  { interesGeneral := interesGeneral, congreso := congreso, senado := senado }
+def armonizacionDePrueba (interesGeneral elEstadoCareceDeTitulo : Bool)
+    (congreso senado : Votacion) : Armonizacion :=
+  { interesGeneral := interesGeneral, elEstadoCareceDeTitulo := elEstadoCareceDeTitulo,
+    congreso := congreso, senado := senado }
 
-example : (armonizacionDePrueba true { miembros := 350, aFavor := 200, enContra := 100 }
+example : (armonizacionDePrueba true true { miembros := 350, aFavor := 200, enContra := 100 }
     { miembros := 265, aFavor := 140, enContra := 120 }).NecesidadApreciada := by
   decide
-example : ¬ (armonizacionDePrueba true { miembros := 350, aFavor := 200, enContra := 100 }
+example : ¬ (armonizacionDePrueba true true { miembros := 350, aFavor := 200, enContra := 100 }
     { miembros := 265, aFavor := 132, enContra := 130 }).NecesidadApreciada := by
   decide
-example : ¬ (armonizacionDePrueba false { miembros := 350, aFavor := 300, enContra := 1 }
+example : ¬ (armonizacionDePrueba false true { miembros := 350, aFavor := 300, enContra := 1 }
+    { miembros := 265, aFavor := 200, enContra := 1 }).NecesidadApreciada := by
+  decide
+example : (armonizacionDePrueba true true { miembros := 350, aFavor := 300, enContra := 1 }
+    { miembros := 265, aFavor := 200, enContra := 1 }).NecesidadApreciada := by
+  decide
+example : ¬ (armonizacionDePrueba true false { miembros := 350, aFavor := 300, enContra := 1 }
     { miembros := 265, aFavor := 200, enContra := 1 }).NecesidadApreciada := by
   decide
 
@@ -2028,6 +2066,12 @@ example : ¬ (armonizacionDePrueba false { miembros := 350, aFavor := 300, enCon
 con la mayoría simple del Senado. -/
 theorem la_armonizacion_exige_las_dos_camaras (a : Armonizacion)
     (h : ¬ Mayoria.absoluta.Alcanza a.senado) : ¬ a.NecesidadApreciada := by
+  simp [Armonizacion.NecesidadApreciada, h]
+
+/-- La armonización es norma de cierre del sistema: si el Estado tiene título competencial sobre la
+materia, no hay armonización por muchas mayorías que la respalden (caso LOAPA, art. 149.1.18.ª). -/
+theorem sin_titulo_estatal_no_hay_armonizacion (a : Armonizacion)
+    (h : a.elEstadoCareceDeTitulo = false) : ¬ a.NecesidadApreciada := by
   simp [Armonizacion.NecesidadApreciada, h]
 
 /-! ## La vía reforzada de acceso (art. 151) -/
@@ -2619,7 +2663,25 @@ structure Coaccion where
 /-- [CE 155.1] El Gobierno puede adoptar las medidas necesarias si la Comunidad incumple sus
 obligaciones o atenta gravemente al interés general, previo requerimiento al Presidente de la
 Comunidad y, de no ser atendido, con la aprobación por mayoría absoluta del Senado. La votación ha
-de ser coherente: no se aprueba con más votos que senadores. -/
+de ser coherente: no se aprueba con más votos que senadores.
+
+Interpretación: el art. 155 no es un título ordinario de intervención, sino un remedio subsidiario
+—solo para los supuestos del precepto—, extraordinario y temporal, sujeto al fin de restablecer el
+orden constitucional: no caben las medidas que supriman la autonomía ni las que la limiten
+indefinidamente en el tiempo, ni las que priven de vigencia a las normas autonómicas. `Habilitada`
+comprueba los presupuestos y el trámite, no el contenido de las medidas, porque `Coaccion` no lo
+recoge: ese límite queda fuera del modelo.
+Caso: el acuerdo del Senado de 27 de octubre de 2017 hacía depender de autorización estatal la
+validez de las normas y actos publicados en el diario oficial de la Generalitat; los campos de
+`Coaccion` de ese caso —incumplimiento, requerimiento desatendido y mayoría absoluta del Senado— dan
+`Habilitada` con independencia del contenido de las medidas, y la STC 89/2019 anuló esa previsión por
+dejar sin vigencia normas autonómicas.
+Fuente: STC 89/2019, de 2 de julio (BOE-A-2019-11901,
+https://www.boe.es/buscar/doc.php?id=BOE-A-2019-11901), que califica la coerción de subsidiaria,
+extraordinaria y temporal y anula la previsión de falta de vigencia de las normas de la Generalitat;
+Sinopsis del art. 155 (https://constitucion.congreso.es/detalle-articulo?numero=155); RS art. 189
+(fuentes/es/BOE-A-1994-10830.md), que obliga al Gobierno a justificar ante el Senado el
+requerimiento y su incumplimiento. -/
 def Coaccion.Habilitada (c : Coaccion) : Prop :=
   (c.incumplimiento = true ∨ c.atentaAlInteresGeneral = true) ∧
     c.requerimientoAlPresidente = true ∧ c.atendidoElRequerimiento = false ∧
