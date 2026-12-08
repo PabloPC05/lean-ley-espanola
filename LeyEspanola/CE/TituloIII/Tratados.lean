@@ -3,6 +3,7 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -114,11 +115,6 @@ theorem un_decreto_ley_no_autoriza_la_atribucion : ¬ AtribucionDeCompetencias.A
     { leyDeAutorizacion := .decretoLey, garante := .gobierno } := by decide
 
 /-! ## Art. 94. Tratados que exigen autorización previa de las Cortes -/
-
-/-- ¿Alguno de estos artículos está en el título `t` de la Constitución? -/
--- ENLACE: CE art. 86 (TituloIII.Leyes) usa el mismo criterio para el decreto-ley.
-def AfectaTitulo (articulos : List Articulo) (t : Titulo) : Bool :=
-  articulos.any (fun a => a.enTitulo t)
 
 /-- [CE 94.1] Rasgos de un tratado o convenio que la Constitución toma en cuenta para exigir la
 previa autorización de las Cortes Generales. La atribución de competencias del art. 93 se modela
@@ -471,15 +467,18 @@ theorem la_denuncia_de_los_demas_solo_exige_informar (d : Denuncia) (c : Criteri
 
 /-! ## Propuestas para el núcleo
 
-* `AfectaTitulo` (arts. 94.1.c y 86.1): el criterio de comprobar por número de artículo si una norma
-  toca un título entero aparece en este capítulo y en el segundo; hoy está duplicado en
-  `TituloIII/Leyes.lean`.
-* `Tratado` con sus rasgos del art. 94.1 y `Tratado.RequiereAutorizacionPrevia`: lo usan el art. 94,
-  el art. 95 y el art. 96.2, y lo usarán los títulos que remitan a tratados (arts. 63.2, 97, 149.1.3).
-* `PuedeRequerir` (art. 95.2) y la legitimación ante el Tribunal Constitucional del art. 162.1: la
-  misma lista de legitimados se repite en el Título IX.
-* `ModoDeModificacion` (art. 96.1): la regla de que una ley interna no deroga un tratado es una
-  pieza estable del ordenamiento y conviene tenerla en un solo sitio.
--/
+Atendida:
+* `AfectaTitulo` vive en `Nucleo/Fuentes.lean` y lo usan este módulo (art. 94.1.c) y el segundo
+  capítulo (art. 86.1).
 
+Pendientes:
+* `Tratado` con sus rasgos del art. 94.1 y `Tratado.RequiereAutorizacionPrevia`: los usa este módulo
+  y los necesitará el Título II al fijar el consentimiento del art. 63.2, que hoy lleva el dato «exige
+  autorización» como booleano suelto. Subirlos exige decidir antes cómo se relacionan los dos modelos
+  del tratado, que no son iguales.
+* `PuedeRequerir` (art. 95.2) no se unifica con la legitimación del art. 162.1: son listas distintas
+  —aquí el Gobierno y las Cámaras, allí el Presidente, el Defensor, 50 Diputados y 50 Senadores— y
+  fusionarlas cambiaría el significado.
+* `ModoDeModificacion` (art. 96.1) seguirá aquí hasta que otro título modifique tratados.
+-/
 end LeyEspanola.CE.TituloIII.Tratados

@@ -3,6 +3,8 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Listas
+import LeyEspanola.Nucleo.TribunalConstitucional
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -41,42 +43,13 @@ Simplificaciones e interpretaciones:
   lexicográfica, porque el núcleo cuenta el tiempo en días desde un origen arbitrario.
 * Los plazos en años y meses se guardan como `Plazo` y se comprueban con su valor en años cuando el
   precepto no fija una fecha.
-* Los conceptos que también se formalizan en `LeyEspanola.CE.TituloVIII` (plazo de cinco años,
-  listas de utilidades) se repiten aquí en su versión mínima y marcados con `-- ENLACE:`.
+* El plazo de cinco años ([CE 143.3], [CE 148.2], [CE DT4.2]) y las utilidades de listas son los
+  mismos que usa el Título VIII: viven en `Nucleo/Tiempo.lean` y `Nucleo/Listas.lean`.
 -/
 
 namespace LeyEspanola.CE.Disposiciones
 
 open LeyEspanola
-
-/-! ## Utilidades
-
-Versión mínima de las utilidades de `TituloVIII`: las dos copias se unificarán en el núcleo o en un
-módulo común.
-
--- ENLACE: LeyEspanola.CE.TituloVIII (estaEn, contieneATodos) -/
-
-/-- ¿Aparece `x` en la lista `l`? -/
-def estaEn [DecidableEq α] (x : α) (l : List α) : Bool :=
-  l.any (fun y => decide (x = y))
-
-/-- ¿Aparecen todos los elementos de `todos` en `hay`? -/
-def contieneATodos [DecidableEq α] (hay todos : List α) : Bool :=
-  todos.all (fun x => estaEn x hay)
-
-/-- [CE 143.3] [CE 148.2] [CE DT4.2] El plazo de cinco años de estos preceptos es el mismo.
-
--- ENLACE: LeyEspanola.CE.TituloVIII (plazoCincoAnios, CincoAniosCumplidos) -/
-def plazoCincoAnios : Plazo := .anios 5
-
-/-- Los cinco años del plazo, para poder compararlos con `decide`. -/
-def aniosDelPlazo : Nat := 5
-
-/-- Han transcurrido los cinco años. -/
-def CincoAniosCumplidos (anios : Nat) : Prop := anios ≥ aniosDelPlazo
-
-instance (anios : Nat) : Decidable (CincoAniosCumplidos anios) :=
-  inferInstanceAs (Decidable (_ ≥ _))
 
 /-! ## Disposiciones adicionales -/
 
@@ -758,23 +731,6 @@ theorem en_las_excepciones_rige_la_constitucion (_disolucion _desarrollados : Bo
       SeAplicaLaConstitucion .edadParaElVoto ∧ SeAplicaLaConstitucion .composicionDelSenado := by
   exact ⟨trivial, trivial, trivial⟩
 
-/-- Procedencia de un miembro del Tribunal Constitucional según quién lo propuso. -/
-inductive ProcedenciaTC where
-  | congreso
-  | senado
-  | gobierno
-  | consejoGeneralPoderJudicial
-  deriving Repr, DecidableEq
-
-/-- Miembros que corresponden a cada procedencia.
-
--- ENLACE: CE art. 159.1 (TituloIX) -/
-def miembrosPorProcedencia : ProcedenciaTC → Nat
-  | .congreso => 4
-  | .senado => 4
-  | .gobierno => 2
-  | .consejoGeneralPoderJudicial => 2
-
 /-- Grupos de la misma procedencia electiva a efectos del sorteo de la DT9. -/
 inductive GrupoTC where
   | congreso
@@ -784,12 +740,12 @@ inductive GrupoTC where
   | gobiernoYConsejo
   deriving Repr, DecidableEq
 
-/-- Miembros de cada grupo del sorteo. -/
+/-- Miembros de cada grupo del sorteo: el reparto del art. 159.1, que se declara en el núcleo. -/
 def miembrosDelGrupo : GrupoTC → Nat
-  | .congreso => miembrosPorProcedencia .congreso
-  | .senado => miembrosPorProcedencia .senado
+  | .congreso => OrigenDeLaPropuesta.congreso.Miembros
+  | .senado => OrigenDeLaPropuesta.senado.Miembros
   | .gobiernoYConsejo =>
-    miembrosPorProcedencia .gobierno + miembrosPorProcedencia .consejoGeneralPoderJudicial
+    OrigenDeLaPropuesta.gobierno.Miembros + OrigenDeLaPropuesta.consejoGeneralPoderJudicial.Miembros
 
 /-- [CE DT9] Todos los grupos del sorteo tienen cuatro miembros: de ahí que el sorteo designe «un grupo
 de cuatro miembros de la misma procedencia electiva». -/
@@ -1026,11 +982,12 @@ theorem la_publicacion_en_las_demas_lenguas_es_obligada (p : PublicacionOficial)
 
 /-! ## Propuestas para el núcleo
 
-* `estaEn` y `contieneATodos` (listas) se repiten en `TituloVIII` y aquí: son candidatas a
-  `LeyEspanola/Nucleo/Listas.lean`.
-* `plazoCincoAnios`, `aniosDelPlazo` y `CincoAniosCumplidos` aparecen en los dos ficheros y los usan
-  además los arts. 143.3, 148.2 y la DT4.2: deberían vivir en `Nucleo/Tiempo.lean`.
-* `Mayoria.absoluta.Alcanza` ya cubre las mayorías de la DT1, DT2, DT5, 151.2 y 155.1, sin cambios.
+Atendidas:
+* `estaEn` y `contieneATodos` viven en `Nucleo/Listas.lean` y los importan este módulo y el
+  Título VIII.
+* `plazoCincoAnios`, `aniosDelPlazo` y `CincoAniosCumplidos` viven en `Nucleo/Tiempo.lean`.
+* El reparto del art. 159.1 (`ProcedenciaTC` y su número de miembros) se sustituye por
+  `OrigenDeLaPropuesta` y `OrigenDeLaPropuesta.Miembros`, del núcleo, que usa también el Título IX.
+* `Mayoria.absoluta.Alcanza` sigue cubriendo las mayorías de la DT1, DT2, DT5, 151.2 y 155.1.
 -/
-
 end LeyEspanola.CE.Disposiciones

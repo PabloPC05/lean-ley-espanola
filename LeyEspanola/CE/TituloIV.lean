@@ -3,6 +3,7 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -1101,12 +1102,6 @@ def DependenciaFuerzasSeguridad : Organo := .gobierno
 example : DependenciaFuerzasSeguridad = .gobierno := by decide
 example : DependenciaFuerzasSeguridad ≠ .camara .congreso := by decide
 
-/-- ¿Puede una norma de tipo `t` regular una materia reservada a ley orgánica? -/
-def ReservaOrganica (t : TipoNorma) : Prop := t = .leyOrganica
-
-instance (t : TipoNorma) : Decidable (ReservaOrganica t) :=
-  inferInstanceAs (Decidable (_ = _))
-
 /-- [CE 104.2] Una ley orgánica determina las funciones, los principios básicos de actuación y los
 estatutos de las Fuerzas y Cuerpos de seguridad. -/
 def ReservaFuerzasSeguridad (t : TipoNorma) : Prop := t.rangoDeLey = true ∧ t = .leyOrganica
@@ -1278,21 +1273,18 @@ theorem el_consejo_de_estado_se_regula_por_ley_organica :
     ¬ ReservaConsejoDeEstado .leyOrdinaria := by
   decide
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-!
-* `ReservaOrganica` (auxiliar usado por [CE 104.2] y [CE 107]): la noción de materia reservada a ley
-  orgánica la usan también los arts. 28.2, 81, 104.2, 107, 116.1, 122, 127 y 165, así que encaja
-  como `TipoNorma.esLeyOrganica` en `Nucleo/Normas.lean`.
+Atendidas:
+* `ReservaOrganica` vive en `Nucleo/Fuentes.lean`, con `Materia`, `MateriaOrganica` y
+  `EsLeyEstatal`.
+* `AlMenosDias` (plazo mínimo de los arts. 99.3 y 102.2) está en `Nucleo/Tiempo.lean`.
+
+Pendientes:
 * `Candidato`, `VotacionInvestidura`, `Propuesta` y `Proceso`: el procedimiento de investidura del
-  art. 99 lo reutilizan los arts. 114.1 y 114.2 (Título V) y el 115.3 (art. 99.5). Debería vivir en
-  un `Nucleo/Investidura.lean` común a los Títulos IV y V.
-* Un plazo «mínimo»: `Nucleo/Tiempo.lean` tiene `DentroDeDias` (dentro de un plazo), pero los arts.
-  99.3 (cuarenta y ocho horas), 102.2 y 113.3 (cinco días) necesitan lo contrario, que hayan
-  transcurrido al menos `n` días. Convendría añadir `AlMenosDias inicio fin n := inicio + n ≤ fin`.
-* El cómputo de plazos en meses o años en días aparece aquí (art. 99.5), en el art. 115.3 (un año) y
-  en los arts. 161.2 y 134.3 (cinco y tres meses): `Nucleo/Tiempo.lean` debería tener una estructura
-  `ComputoDeMeses` con la equivalencia que se adopte, en vez de repetir parámetros sueltos.
+  art. 99 lo reutilizan los arts. 114.1 y 114.2 (Título V) y el 115.3 (art. 99.5), y exige mover a la
+  vez los tipos del Título V (`Mocion`, `Fase`, `Paso`), que no se han tocado.
+* El cómputo de plazos en meses o años en días aparece aquí (art. 99.5) con el parámetro
+  `diasDeDosMeses`: una estructura común cambiaría el enunciado de los teoremas que lo reciben.
 -/
-
 end LeyEspanola.CE.TituloIV

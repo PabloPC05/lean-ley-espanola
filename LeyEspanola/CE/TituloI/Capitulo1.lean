@@ -3,6 +3,8 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Personas
+import LeyEspanola.Nucleo.Sufragio
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -73,25 +75,6 @@ namespace LeyEspanola.CE.TituloI.Capitulo1
 open LeyEspanola
 
 /-! ## Nacionalidad (art. 11) -/
-
-/-- [CE 11.1] Situaciones de nacionalidad. El art. 11.1 remite a la ley cómo se adquiere, se conserva
-y se pierde la nacionalidad española: el modelo registra las situaciones, no las reglas legales que
-llevan de una a otra. -/
-inductive Condicion where
-  /-- Español desde el origen (la categoría la define la ley). -/
-  | espanolDeOrigen
-  /-- Español que no lo es de origen: naturalizado o adquirido por otra vía que fije la ley. -/
-  | espanolNaturalizado
-  /-- Nacional de otro Estado. -/
-  | extranjero
-  /-- Sin nacionalidad. -/
-  | apatrida
-  deriving Repr, DecidableEq
-
-/-- ¿Tiene la nacionalidad española? -/
-def Condicion.esEspanol : Condicion → Bool
-  | .espanolDeOrigen | .espanolNaturalizado => true
-  | .extranjero | .apatrida => false
 
 example : Condicion.espanolDeOrigen.esEspanol = true := by decide
 example : Condicion.extranjero.esEspanol = false := by decide
@@ -212,16 +195,16 @@ theorem conservar_exige_pais_vinculado {p : Pais} (h : ConservaNacionalidadAlNat
   rw [hp] at h
   exact h
 
-/-! ## Mayoría de edad (art. 12) -/
+/-! ## Mayoría de edad (art. 12)
 
-/-- [CE 12] Edad a la que se alcanza la mayoría de edad. -/
-def mayoriaDeEdad : Nat := 18
+`mayoriaDeEdad` y `EsMayorDeEdad` viven en `Nucleo/Personas.lean`, porque los usa también el Título
+II (arts. 59.4, 60.1 y 61.2). `MayorDeEdad` se conserva como el nombre del art. 12 en este Capítulo. -/
 
 /-- [CE 12] Los españoles son mayores de edad a los dieciocho años. -/
-def MayorDeEdad (edad : Nat) : Prop := mayoriaDeEdad ≤ edad
+def MayorDeEdad (edad : Nat) : Prop := EsMayorDeEdad edad
 
 instance (edad : Nat) : Decidable (MayorDeEdad edad) :=
-  inferInstanceAs (Decidable (mayoriaDeEdad ≤ edad))
+  inferInstanceAs (Decidable (EsMayorDeEdad edad))
 
 example : MayorDeEdad 18 := by decide
 example : MayorDeEdad 19 := by decide
@@ -269,39 +252,8 @@ theorem regimen_sin_tratado_ni_ley (r : RegimenDeExtranjeria) (ht : r.porTratado
 
 /-! ## Sufragio de los extranjeros (art. 13.2) -/
 
-/-- [CE 13.2] Comicio en el que se plantea la titularidad del sufragio. La excepción del precepto
-sólo alcanza a las elecciones municipales. -/
-inductive Comicio where
-  | municipales
-  | generales
-  /-- Elecciones al parlamento de una comunidad autónoma. -/
-  | autonomicas
-  deriving Repr, DecidableEq
-
-/-- [CE 13.2] Derechos reconocidos en el art. 23: la excepción del precepto alcanza solo al sufragio
-activo y pasivo, no al acceso a funciones y cargos públicos del art. 23.2. -/
-inductive DerechoDel23 where
-  /-- Art. 23.1: sufragio activo. -/
-  | sufragioActivo
-  /-- Art. 23.1: sufragio pasivo. -/
-  | sufragioPasivo
-  /-- Art. 23.2: acceder en condiciones de igualdad a las funciones y cargos públicos. -/
-  | accesoAFuncionesYCargosPublicos
-  deriving Repr, DecidableEq
-
-/-- [CE 13.2] Supuesto de titularidad: quién, en qué comicio, con qué derecho del art. 23 y si
-concurren el tratado o la ley y la reciprocidad. -/
-structure TitularidadDelSufragio where
-  condicion : Condicion
-  comicio : Comicio
-  derecho : DerechoDel23
-  /-- Un tratado atribuye el derecho a los extranjeros. -/
-  tratado : Bool
-  /-- Una ley lo atribuye. -/
-  ley : Bool
-  /-- Se atiende a criterios de reciprocidad. -/
-  reciprocidad : Bool
-  deriving Repr, DecidableEq
+-- `Comicio`, `DerechoDel23` y `TitularidadDelSufragio` viven en `Nucleo/Sufragio.lean`, con la regla
+-- del art. 13.2, que recibe el criterio de reciprocidad como parámetro.
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
@@ -311,58 +263,41 @@ structure Criterios where
   reciprocidadComoRequisito : Bool := true
   deriving Repr, DecidableEq
 
-/-- [CE 13.2] La excepción del precepto: sufragio activo o pasivo en las elecciones municipales,
-establecido por tratado o por ley y, con el criterio por defecto, con reciprocidad. -/
-def TitularidadDelSufragio.excepcionMunicipal (t : TitularidadDelSufragio)
-    (c : Criterios := {}) : Prop :=
-  t.comicio = .municipales ∧ t.derecho ≠ .accesoAFuncionesYCargosPublicos ∧
-    (t.tratado = true ∨ t.ley = true) ∧
-      (c.reciprocidadComoRequisito = false ∨ t.reciprocidad = true)
-
-instance (t : TitularidadDelSufragio) (c : Criterios) : Decidable (t.excepcionMunicipal c) :=
-  inferInstanceAs (Decidable (_ ∧ _))
-
-/-- [CE 13.2] Sólo los españoles son titulares de los derechos del art. 23, salvo lo que, atendiendo
-a criterios de reciprocidad, establezca un tratado o una ley para el sufragio activo y pasivo en las
-elecciones municipales. -/
-def TitularidadDelSufragio.esTitular (t : TitularidadDelSufragio) (c : Criterios := {}) : Prop :=
-  t.condicion.esEspanol = true ∨ t.excepcionMunicipal c
-
-instance (t : TitularidadDelSufragio) (c : Criterios) : Decidable (t.esTitular c) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+-- [CE 13.2] La regla, con la bifurcación del criterio como parámetro, se declara en
+-- `Nucleo/Sufragio.lean` (`TitularidadDelSufragio.CumpleExcepcionMunicipal` y `.EsTitular`): aquí se le
+-- pasa el valor de `reciprocidadComoRequisito`.
 
 /-- Un español vota en las municipales sin necesidad de tratado ni ley. -/
-example : TitularidadDelSufragio.esTitular
+example : TitularidadDelSufragio.EsTitular
     ⟨.espanolDeOrigen, .municipales, .sufragioActivo, false, false, false⟩ := by decide
 
 /-- Un extranjero residente vota en las municipales al amparo de tratado y reciprocidad. -/
-example : TitularidadDelSufragio.esTitular
+example : TitularidadDelSufragio.EsTitular
     ⟨.extranjero, .municipales, .sufragioActivo, true, false, true⟩ := by decide
 
 /-- El mismo extranjero puede ser candidato en las municipales. -/
-example : TitularidadDelSufragio.esTitular
+example : TitularidadDelSufragio.EsTitular
     ⟨.extranjero, .municipales, .sufragioPasivo, false, true, true⟩ := by decide
 
 /-- Sin reciprocidad no hay excepción, aunque haya tratado: es la lectura por defecto. -/
-example : ¬ TitularidadDelSufragio.esTitular
+example : ¬ TitularidadDelSufragio.EsTitular
     ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ := by decide
 
 /-- Con el otro criterio, la reciprocidad no es requisito y el extranjero sí es titular. -/
-example : TitularidadDelSufragio.esTitular
-    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩
-      { reciprocidadComoRequisito := false } := by decide
+example : TitularidadDelSufragio.EsTitular
+    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ false := by decide
 
 /-- La excepción del art. 13.2 no alcanza al acceso a funciones y cargos públicos del art. 23.2. -/
-example : ¬ TitularidadDelSufragio.esTitular
+example : ¬ TitularidadDelSufragio.EsTitular
     ⟨.extranjero, .municipales, .accesoAFuncionesYCargosPublicos, true, true, true⟩ := by decide
 
 /-- Un extranjero no es titular del sufragio en las elecciones generales, con tratado o sin él. -/
 theorem extranjero_sin_sufragio_en_generales (t : TitularidadDelSufragio)
-    (hc : t.condicion.esEspanol = false) (hg : t.comicio = .generales) : ¬ t.esTitular := by
+    (hc : t.condicion.esEspanol = false) (hg : t.comicio = .generales) : ¬ t.EsTitular := by
   intro h
   rcases h with h | h
   · rw [hc] at h; exact absurd h (by decide)
-  · unfold TitularidadDelSufragio.excepcionMunicipal at h
+  · unfold TitularidadDelSufragio.CumpleExcepcionMunicipal at h
     rw [hg] at h
     exact absurd h.1 (by decide)
 
@@ -370,31 +305,31 @@ theorem extranjero_sin_sufragio_en_generales (t : TitularidadDelSufragio)
 art. 13.2. -/
 theorem sin_reciprocidad_no_hay_titularidad (t : TitularidadDelSufragio) (c : Criterios)
     (hc : t.condicion.esEspanol = false) (h : t.reciprocidad = false)
-    (hreq : c.reciprocidadComoRequisito = true) : ¬ t.esTitular c := by
+    (hreq : c.reciprocidadComoRequisito = true) :
+    ¬ t.EsTitular c.reciprocidadComoRequisito := by
   intro ht
   rcases ht with h1 | h2
   · rw [hc] at h1; exact absurd h1 (by decide)
-  · simp [TitularidadDelSufragio.excepcionMunicipal, h, hreq] at h2
+  · simp [TitularidadDelSufragio.CumpleExcepcionMunicipal, h, hreq] at h2
 
 /-- La bifurcación de la reciprocidad cambia el resultado: el mismo extranjero es titular con un
 criterio y no lo es con el otro ([CE 13.2]). -/
 theorem la_reciprocidad_cambia_el_resultado :
-    ¬ TitularidadDelSufragio.esTitular
+    ¬ TitularidadDelSufragio.EsTitular
         ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ ∧
-      TitularidadDelSufragio.esTitular
-        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩
-        { reciprocidadComoRequisito := false } := by
+      TitularidadDelSufragio.EsTitular
+        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ false := by
   decide
 
 /-- El acceso a funciones y cargos públicos del art. 23.2 no admite la excepción municipal del
 art. 13.2: el extranjero no es titular de ese derecho ([CE 13.2]). -/
 theorem acceso_a_cargos_sin_excepcion (t : TitularidadDelSufragio) (c : Criterios)
     (hc : t.condicion.esEspanol = false) (hd : t.derecho = .accesoAFuncionesYCargosPublicos) :
-    ¬ t.esTitular c := by
+    ¬ t.EsTitular c.reciprocidadComoRequisito := by
   intro ht
   rcases ht with h1 | h2
   · rw [hc] at h1; exact absurd h1 (by decide)
-  · simp [TitularidadDelSufragio.excepcionMunicipal, hd] at h2
+  · simp [TitularidadDelSufragio.CumpleExcepcionMunicipal, hd] at h2
 
 /-! ## Extradición (art. 13.3) -/
 
@@ -497,15 +432,17 @@ theorem asilo_solo_para_no_espanoles (c : Condicion) (h : PuedeGozarDeAsilo c) :
     c.esEspanol = false := by
   cases c <;> simp_all [PuedeGozarDeAsilo, Condicion.esEspanol]
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-
-`Condicion` (español de origen, español no de origen, extranjero, apátrida) y `Condicion.esEspanol`
-los usan también el Capítulo segundo (arts. 23, 29, 30, 35), el art. 56 y el 68. Deberían vivir en
-`LeyEspanola/Nucleo/`, con el nombre que se acuerde, para no repetirlos.
+Atendidas:
+* `Condicion` y `Condicion.esEspanol` viven en `Nucleo/Personas.lean`, con la mayoría de edad y el
+  sexo.
+* `Comicio`, `DerechoDel23` y `TitularidadDelSufragio` viven en `Nucleo/Sufragio.lean`, con la regla
+  del art. 13.2 (`CumpleExcepcionMunicipal` y `EsTitular`), que recibe el criterio de reciprocidad como
+  parámetro.
 
-`Comicio`, `DerechoDel23`, `Criterios` y `TitularidadDelSufragio` los necesitará también el Título
-III (arts. 68 y 69) y el Capítulo segundo del Título I al tratar del art. 23.
+Pendiente:
+* El Título III necesitará `Comicio` para los arts. 68 y 69, pero hoy no lo usa: su modelo del
+  sufragio es `Sufragio` y `Persona`. La definición está ya en el núcleo para cuando haga falta.
 -/
-
 end LeyEspanola.CE.TituloI.Capitulo1

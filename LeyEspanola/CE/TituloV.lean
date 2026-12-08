@@ -1357,22 +1357,22 @@ theorem ningun_estado_suspende_la_responsabilidad :
     ¬ ContenidoResponsabilidad.Admisible .suspende := by
   decide
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-!
+Atendida:
+* `AlMenosDias` (plazo mínimo) está en `Nucleo/Tiempo.lean`, junto a `DentroDeDias`, y la usa el
+  art. 134.3 del Título VII.
+
+Pendientes:
 * `Mocion`, `Fase`, `Paso` y `transicion`: el procedimiento de la moción de censura lo reutilizan los
-  arts. 114 y 115.2, y es el mismo esquema que la investidura del art. 99 (`TituloIV`). Convendría un
-  `Nucleo/Investidura.lean` con `Candidato`, el procedimiento de investidura y el de censura.
-* `ViaNombramiento` y `Nombramiento`: el nombramiento del Presidente del Gobierno interesa a los
-  arts. 99, 114 y 115; encaja como tipo del núcleo.
-* `Nucleo/Tiempo.lean` solo tiene `DentroDeDias` («dentro de un plazo»). El art. 113.3 necesita lo
-  contrario —«no antes de cinco días»—, y lo mismo el art. 99.3 con las cuarenta y ocho horas:
-  convendría añadir `AlMenosDias inicio fin n := inicio + n ≤ fin`, que aquí se escribe a mano.
+  arts. 114 y 115.2 y es el mismo esquema que la investidura del art. 99 (`TituloIV`). Un
+  `Nucleo/Investidura.lean` exige mover a la vez los tipos del Título IV, que no se han tocado.
+* `ViaNombramiento` y `Nombramiento` (arts. 99, 114 y 115): encajan en el mismo módulo de investidura
+  pendiente.
 * `Disolucion` y `Contexto` podrían compartirse con el Título II (disolución de las Cámaras por el
-  Rey) y el Título IV (art. 99.5), que hoy no tienen un tipo común de disolución.
+  Rey) y el Título IV (art. 99.5), que tampoco tienen hoy un tipo común de disolución.
 * El cómputo en días de los plazos en meses o años aparece aquí (art. 115.3) y en los arts. 99.5,
-  161.2 y 134.3: `Nucleo/Tiempo.lean` debería tener una estructura `ComputoDeMeses` con la
-  equivalencia que se adopte, en vez de repetir parámetros sueltos.
+  161.2 y 134.3: `Nucleo/Tiempo.lean` tiene ya `Plazo` y `DiasPorAnio`, pero no una equivalencia
+  meses-días que los cuatro puedan compartir sin cambiar el parámetro de sus enunciados.
 -/
-
 end LeyEspanola.CE.TituloV

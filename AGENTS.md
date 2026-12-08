@@ -67,8 +67,11 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
    casos se comprueben con `decide`.
 7. **Remisiones a otros títulos.** Para remitir a partes enteras de la Constitución usa
    `CE/Estructura.lean` (`ubicacion`, `Articulo.enTitulo`, `enCapitulo`, `enSeccion`). Si
-   necesitas un concepto que se formaliza en otro título, define una versión mínima en tu fichero
-   y márcala con un comentario `-- ENLACE: CE art. 87 (TituloIII.Leyes)`; se unificará después.
+   necesitas un concepto que se formaliza en otro título, la remisión es una dependencia real, por
+   este orden: (a) si lo comparten varios títulos, vive en `Nucleo/` y los dos lo importan; (b) si
+   es de un solo título y no hay ciclo de imports, importa ese módulo y usa su definición. Solo si
+   ninguna de las dos cabe sin cambiar el significado se deja una versión mínima marcada con
+   `-- ENLACE: CE art. 87 (TituloIII.Leyes)` y se explica por qué en el docstring.
 8. **Propuestas para el núcleo.** Si algo debería ir en `Nucleo/` porque lo usan varios títulos,
    defínelo en tu fichero y añade al final una sección `/-! ## Propuestas para el núcleo -/` que lo
    explique.
@@ -98,6 +101,18 @@ fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un 
 scripts/norma.py         texto por artículo, estructura generada, cobertura
 scripts/comprobar.sh     compilar + atajos prohibidos + cobertura
 scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md
-LeyEspanola/Nucleo/      vocabulario común: votaciones y mayorías, órganos, normas, plazos...
+LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por tema:
+  Votacion.lean          `Votacion`, tipos de `Mayoria` y umbrales
+  Quorum.lean            quórum de asistencia (art. 79.1) y mayoría de los presentes (art. 79.2)
+  Organos.lean           cámaras, órganos del Estado y sujetos de la iniciativa legislativa
+  TribunalConstitucional.lean  composición (art. 159.1) y legitimación (art. 162.1.a)
+  Normas.lean            clases de norma y rango de ley
+  Fuentes.lean           qué es «ley», materia reservada a ley orgánica y remisión a títulos
+  Derechos.lean          referencia a un derecho (artículo, apartado, letra) y amparo (art. 53.2)
+  Personas.lean          nacionalidad, sexo y mayoría de edad
+  Sufragio.lean          caracteres del sufragio y titularidad del art. 13.2
+  Excepcion.lean         estados del art. 116 y coyuntura
+  Tiempo.lean            días, `Plazo`, cómputos y plazos con nombre
+  Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
 ```

@@ -378,10 +378,10 @@ theorem estructura_sin_funcionamiento (o : OrganizacionProfesional)
 
 /-! ## Propuestas para el núcleo
 
-`MateriaRemitida` y `NormaDeDesarrollo` describen un patrón que se repite fuera de este Capítulo: la
-Constitución remite una materia a la ley y, a veces, a una clase concreta de ley («ley orgánica»,
-«ley penal»). El Título III (arts. 81, 86) y el Título VI (art. 122.1) hacen lo mismo. Convendría un
-vocabulario común `LeyEspanola.ReservaLey` con la materia, la clase de norma exigida y la clase de
-norma admitida, en lugar de repetir `NormaDeDesarrollo` en cada módulo. -/
-
+Pendiente, sin atender:
+* `MateriaRemitida` y `NormaDeDesarrollo` describen un patrón que se repite fuera de este Capítulo: la
+  Constitución remite una materia a la ley y, a veces, a una clase concreta de ley. `Nucleo/Fuentes.lean`
+  tiene ya la clase de norma y la materia reservada, pero no el patrón de la remisión; unificarlo
+  exige tocar los arts. 81, 86 y 122.1 a la vez, que hoy se modelan con predicados propios.
+-/
 end LeyEspanola.CE.TituloI.Capitulo3

@@ -3,7 +3,9 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloX
 
 /-!
 # Título III. Capítulo segundo. De la elaboración de las leyes (arts. 81-92)
@@ -38,7 +40,7 @@ Simplificaciones:
   días entra como parámetro (`dosMeses`) y el plazo urgente se cuenta en días naturales, como dice
   el texto ([CE 90.3]).
 * El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación
-  se modela con el tipo local `VehiculoDeLaDelegacion` (ver «Propuestas para el núcleo»).
+  se modela con el tipo local `VehiculoDeLaDelegacion`.
 * Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo
   ([CE 87.3], [CE 92.3]) se modela como parámetro o comprobando solo lo que fija la Constitución.
 * El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la
@@ -89,47 +91,6 @@ structure Criterios where
   tituloIEnteroEnElDecretoLey : Bool := false
 
 /-! ## Art. 81. Las leyes orgánicas -/
-
-/-- [CE 81.1] Materias que la Constitución reserva a ley orgánica: el desarrollo de los derechos
-fundamentales y de las libertades públicas, la aprobación de los Estatutos de Autonomía, el régimen
-electoral general y las demás previstas en la Constitución. -/
-inductive MateriaOrganica where
-  /-- [CE 81.1] Desarrollo de los derechos fundamentales y de las libertades públicas. -/
-  | desarrolloDerechosFundamentales
-  /-- [CE 81.1] Aprobación de los Estatutos de Autonomía. -/
-  | estatutosDeAutonomia
-  /-- [CE 81.1] Régimen electoral general. -/
-  | regimenElectoralGeneral
-  /-- [CE 81.1] Las demás materias que la Constitución reserva expresamente a ley orgánica (arts.
-  8.2, 54, 55.2, 57.5, 87.3, 92.3, 122, 148.1...). -/
-  | otrasPrevistas
-  deriving Repr, DecidableEq
-
-/-- Materia sobre la que puede versar una norma con rango de ley. Las reservadas a ley orgánica se
-agrupan en `.organica`; las demás son las que el art. 87.3 nombra además de las orgánicas. -/
-inductive Materia where
-  /-- Materia no reservada a ley orgánica. -/
-  | ordinaria
-  /-- [CE 81.1] Materia reservada a ley orgánica. -/
-  | organica (m : MateriaOrganica)
-  /-- [CE 87.3] Materia tributaria. -/
-  | tributaria
-  /-- [CE 87.3] Materia de carácter internacional. -/
-  | deCaracterInternacional
-  /-- [CE 87.3] Prerrogativa de gracia. -/
-  | prerrogativaDeGracia
-  deriving Repr, DecidableEq
-
-/-- ¿Es de las materias del art. 81.1? -/
-def Materia.esOrganica : Materia → Bool
-  | .organica _ => true
-  | _ => false
-
-/-- [CE 81.1] La materia está reservada a ley orgánica. -/
-def Materia.ReservadaALeyOrganica (m : Materia) : Prop := m.esOrganica = true
-
-instance (m : Materia) : Decidable m.ReservadaALeyOrganica :=
-  inferInstanceAs (Decidable (m.esOrganica = true))
 
 /-- [CE 81.2] Votación final del Congreso sobre el conjunto del proyecto de ley orgánica. -/
 structure VotacionLeyOrganica where
@@ -184,7 +145,7 @@ inductive ClaseDelegacion where
 
 /-- [CE 82.2] Vehículo de la delegación legislativa: el texto solo admite dos, la ley de bases para
 los textos articulados y la ley ordinaria para el refundido. `Nucleo/Normas.lean` no tiene
-constructor de ley de bases, así que se declara aquí (ver «Propuestas para el núcleo»). -/
+constructor de ley de bases, así que se declara aquí. -/
 inductive VehiculoDeLaDelegacion where
   /-- [CE 82.2] [CE 82.4] [CE 83] Ley de bases. -/
   | leyDeBases
@@ -513,10 +474,6 @@ theorem solo_hay_decreto_legislativo_con_delegacion (c : Bool)
 
 /-! ## Art. 86. Decretos-leyes -/
 
-/-- ¿Alguno de estos artículos está en el título `t` de la Constitución? -/
-def AfectaTitulo (articulos : List Articulo) (t : Titulo) : Bool :=
-  articulos.any (fun a => a.enTitulo t)
-
 /-- [CE 86.1] Ámbito material de una disposición del Gobierno: los preceptos constitucionales que
 afecta y las materias que el texto nombra sin número de artículo. -/
 structure Ambito where
@@ -771,7 +728,6 @@ theorem fuera_de_plazo_no_hay_tramitacion_como_proyecto (dia : Nat) (h : 30 < di
 
 /-! ## Art. 87. La iniciativa legislativa -/
 
--- ENLACE: CE art. 166 (TituloX) replica esta regla en su propia versión de `PuedeIniciar`.
 /-- [CE 87.1] Los sujetos de la iniciativa legislativa del art. 87.1: el Gobierno, el Congreso y el
 Senado. La Constitución remite su ejercicio a los Reglamentos de las Cámaras, que aquí no se
 modelan. -/
@@ -785,6 +741,14 @@ instance : (s : SujetoIniciativa) → Decidable (IniciativaSinRequisitos s)
   | .senado => isTrue trivial
   | .asambleaAutonomica => isFalse (by simp [IniciativaSinRequisitos])
   | .popular => isFalse (by simp [IniciativaSinRequisitos])
+
+/-- [CE 87.1] [CE 87.2] [CE 166] Quien puede iniciar una reforma constitucional por el art. 166 está
+en la lista de la iniciativa legislativa del art. 87: el art. 166 se remite a sus apartados 1 y 2 y
+deja fuera la iniciativa popular. -/
+theorem la_iniciativa_de_reforma_cabe_en_el_art87 (s : SujetoIniciativa)
+    (h : LeyEspanola.CE.TituloX.PuedeIniciar s) :
+    IniciativaSinRequisitos s ∨ s = .asambleaAutonomica := by
+  cases s <;> simp_all [IniciativaSinRequisitos, LeyEspanola.CE.TituloX.PuedeIniciar]
 
 /-- [CE 87.1] [CE 87.3] El Gobierno está en la lista del art. 87.1; la iniciativa popular no, tiene
 su propio régimen. -/
@@ -1397,18 +1361,20 @@ theorem el_referendum_se_regula_por_ley_organica (t : TipoNorma)
 
 /-! ## Propuestas para el núcleo
 
-* `Materia`, `Materia.esOrganica` y `Materia.ReservadaALeyOrganica` (arts. 81.1, 82.1 y 87.3): el
-  reparto entre ley orgánica y ley ordinaria lo usan varios títulos, y el art. 87.3 añade las
-  materias tributarias, internacionales y la prerrogativa de gracia.
-* `AfectaTitulo` (arts. 86.1 y 94.1.c): comprobar por número de artículo si una norma afecta a un
-  título entero. Hoy se repite en `TituloIII/Tratados.lean`.
-* `VehiculoDeLaDelegacion` (art. 82.2): `TipoNorma` debería tener un constructor de ley de bases,
-  porque el art. 82.2 distingue la ley de bases de la ley ordinaria y el art. 83 les pone límites
-  propios. Hoy se declara aquí para no tocar el núcleo.
-* `VotacionLeyOrganica` y la mayoría absoluta del art. 81.2 podrían vivir con `Núcleo/Votacion`,
-  junto a la matriz de dos cámaras que ya usa el Título X.
-* Los plazos de treinta días, dos meses y quince días (arts. 86.2, 90.2, 90.3 y 91) podrían
-  registrarse en `Núcleo/Tiempo` como plazos con nombre.
--/
+Atendidas:
+* `MateriaOrganica`, `Materia`, `Materia.esOrganica` y `Materia.ReservadaALeyOrganica` (arts. 81.1 y
+  87.3) viven en `Nucleo/Fuentes.lean`.
+* `AfectaTitulo` (arts. 86.1 y 94.1.c) vive en `Nucleo/Fuentes.lean`.
+* La regla de la iniciativa del art. 87 se enlaza con la del art. 166 por el teorema
+  `la_iniciativa_de_reforma_cabe_en_el_art87`, que usa `TituloX.PuedeIniciar`.
 
+Pendientes:
+* `VehiculoDeLaDelegacion` (art. 82.2): `TipoNorma` debería tener un constructor de ley de bases. Se
+  deja aquí porque añadirlo cambia todas las coincidencias exhaustivas sobre `TipoNorma` de los demás
+  módulos.
+* `VotacionLeyOrganica` y la mayoría absoluta del art. 81.2 podrían vivir junto al quórum del núcleo,
+  pero la votación final sobre el conjunto es del precepto y ningún otro título la repite.
+* Los plazos de treinta días, dos meses y quince días (arts. 86.2, 90.2, 90.3 y 91) siguen como
+  parámetros locales del módulo.
+-/
 end LeyEspanola.CE.TituloIII.Leyes

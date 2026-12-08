@@ -3,6 +3,8 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Listas
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -89,18 +91,6 @@ structure Criterios where
   entiende la doctrina del Tribunal Constitucional (SSTC 118/1996, 61/1997), que niega a la cláusula
   el carácter de título competencial. -/
   supletoriedadSinExcepciones : Bool := true
-
-/-! ## Utilidades de listas
-
-Para que las comprobaciones con `decide` no dependan de instancias de `BEq`. -/
-
-/-- ¿Aparece `x` en la lista `l`? -/
-def estaEn [DecidableEq α] (x : α) (l : List α) : Bool :=
-  l.any (fun y => decide (x = y))
-
-/-- ¿Aparecen todos los elementos de `todos` en `hay`? -/
-def contieneATodos [DecidableEq α] (hay todos : List α) : Bool :=
-  todos.all (fun x => estaEn x hay)
 
 /-! ## La planta territorial (arts. 137-142) -/
 
@@ -654,18 +644,6 @@ theorem fuera_de_plazo_no_hay_iniciativa (diasPorSeisMeses : Nat) (i : Iniciativ
   intro hv
   exact absurd hv.2.2.2.2 (Nat.not_le.mpr h)
 
-/-- [CE 143.3] [CE 148.2] [CE DT4.2] El plazo de cinco años de estos preceptos es el mismo. -/
-def plazoCincoAnios : Plazo := .anios 5
-
-/-- Los cinco años del plazo, para poder compararlos con `decide`. -/
-def aniosDelPlazo : Nat := 5
-
-/-- Han transcurrido los cinco años. -/
-def CincoAniosCumplidos (anios : Nat) : Prop := anios ≥ aniosDelPlazo
-
-instance (anios : Nat) : Decidable (CincoAniosCumplidos anios) :=
-  inferInstanceAs (Decidable (_ ≥ _))
-
 /-- [CE 143.3] La iniciativa que no prospera solamente puede reiterarse pasados cinco años.
 
 Interpretación: el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido
@@ -923,8 +901,8 @@ theorem la_asamblea_no_admite_ajenos (a : AsambleaDelEstatuto) (h : a.ajenos ≠
   simp [AsambleaDelEstatuto.BienCompuesta, h]
 
 /-- [CE 146] El proyecto de Estatuto elaborado por la asamblea se eleva a las Cortes Generales para
-su tramitación como ley. El precepto no fija la clase de ley; el Estatuto se aprueba por ley orgánica
-(art. 81.2), que no se modela en este título. -/
+su tramitación como ley. El precepto no fija la clase de ley: la aprobación del Estatuto figura entre
+las materias que el art. 81.1 reserva a ley orgánica, que se declara en `Nucleo/Fuentes.lean`. -/
 structure ElevacionALasCortes where
   /-- Órgano que recibe el proyecto. -/
   organoQueRecibe : Organo := .cortesGenerales
@@ -933,9 +911,7 @@ structure ElevacionALasCortes where
   deriving Repr
 
 /-- [CE 146] El proyecto se eleva a las Cortes Generales para su tramitación como ley: no lo aprueba
-la asamblea ni el Gobierno.
-
--- ENLACE: CE art. 81.2 (TituloIII.Leyes) -/
+la asamblea ni el Gobierno. -/
 def ElevacionALasCortes.Conforme (e : ElevacionALasCortes) : Prop :=
   e.organoQueRecibe = .cortesGenerales ∧ e.seTramitaComoLey = true
 
@@ -950,6 +926,13 @@ example : ¬ (⟨.cortesGenerales, false⟩ : ElevacionALasCortes).Conforme := b
 theorem el_proyecto_de_estatuto_va_a_las_cortes (e : ElevacionALasCortes)
     (h : e.organoQueRecibe = .gobierno) : ¬ e.Conforme := by
   simp [ElevacionALasCortes.Conforme, h]
+
+/-- [CE 146] [CE 81.1] El proyecto de Estatuto que el art. 146 manda tramitar como ley desemboca en
+una ley orgánica: la aprobación de los Estatutos es una de las materias reservadas por el art. 81.1. -/
+theorem el_estatuto_se_aprueba_por_ley_organica :
+    (Materia.organica .estatutosDeAutonomia).ReservadaALeyOrganica ∧
+      ReservaOrganica .leyOrganica := by
+  decide
 
 /-! ## Los Estatutos (art. 147) -/
 

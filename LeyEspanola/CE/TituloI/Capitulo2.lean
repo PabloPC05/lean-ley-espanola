@@ -4,6 +4,7 @@ import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloX
 
 /-!
 # Título I. Capítulo segundo. Derechos y libertades (arts. 14-38)
@@ -185,7 +186,7 @@ structure Derecho where
   deriving Repr, DecidableEq
 
 /-- ¿Está el derecho en la Sección 1.ª del Capítulo segundo (arts. 15-29)? Es el bloque cuya reforma
-exige el procedimiento agravado del art. 168.1 (ENLACE: CE art. 168.1, `CE.TituloX`). -/
+exige el procedimiento agravado del art. 168.1, que se declara en `LeyEspanola.CE.TituloX.Protegido`. -/
 def Derecho.enSeccionPrimera (d : Derecho) : Bool :=
   d.articulo.enSeccion .i 2 1
 
@@ -236,7 +237,7 @@ def igualdad : Derecho :=
   { nombre := "Igualdad ante la ley", articulo := 14, clase := .derecho, titular := .espanoles }
 
 /-- El art. 14 está en el Capítulo segundo pero fuera de su Sección 1.ª: reformarlo no exige el
-procedimiento agravado del art. 168.1 (ENLACE: `CE.TituloX`). -/
+procedimiento agravado del art. 168.1. -/
 theorem art14_fuera_de_la_seccion_primera : Articulo.enSeccion 14 .i 2 1 = false := by decide
 
 /-! ## Art. 15. Vida e integridad -/
@@ -1157,7 +1158,8 @@ theorem requisito_sin_ley (a : AccesoAFuncionesPublicas) (h : a.requisitosSenala
   simp [AccesoAFuncionesPublicas.conforme, h]
 
 /-- [CE 23.1] Derecho a participar en los asuntos públicos. El art. 13.2 reserva este derecho a los
-españoles salvo el sufragio municipal (ENLACE: CE art. 13.2, `TituloI.Capitulo1`). -/
+españoles salvo el sufragio municipal, que se formaliza en `TituloI.Capitulo1`
+(`TitularidadDelSufragio`, en `Nucleo/Sufragio.lean`). -/
 def participacionEnAsuntosPublicos : Derecho :=
   { nombre := "Participación en los asuntos públicos", articulo := 23, apartado := some 1,
     clase := .derecho, titular := .espanoles }
@@ -2310,9 +2312,17 @@ theorem universidades_no_son_personas :
     autonomiaUniversitaria.alcanzaExtranjeros = none := by decide
 
 /-- El bloque de artículos 15 a 29 es exactamente la Sección 1.ª del Capítulo segundo, la que el
-art. 168.1 protege con el procedimiento agravado de reforma (ENLACE: CE art. 168.1, `CE.TituloX`). -/
+art. 168.1 protege con el procedimiento agravado de reforma. -/
 theorem bloque15_29_es_la_seccion_primera :
     ((List.range 15).map (fun i => i + 15)).all (fun a => Articulo.enSeccion a .i 2 1) := by
+  decide
+
+/-- [CE 168.1] La Sección 1.ª del Capítulo segundo es materia del procedimiento agravado: la reforma
+de cualquiera de sus artículos lo exige, y la del art. 14, que queda fuera, no. -/
+theorem la_seccion_primera_exige_el_procedimiento_agravado :
+    LeyEspanola.CE.TituloX.procedimiento { articulos := [14] } = .ordinario ∧
+      LeyEspanola.CE.TituloX.procedimiento { articulos := [15] } = .agravado ∧
+      LeyEspanola.CE.TituloX.procedimiento { articulos := [29] } = .agravado := by
   decide
 
 /-- El art. 30 abre la Sección 2.ª: la protección agravada del art. 168.1 no alcanza a los arts. 30
@@ -2324,17 +2334,21 @@ protección reforzada. -/
 theorem seccion_primera_del_catalogo :
     (registro.filter (fun d => d.enSeccionPrimera)).length = 26 := by decide
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-
-`Clase`, `Titular` y `Derecho`, con `Derecho.enSeccionPrimera` y `Derecho.alcanzaExtranjeros`, son
-vocabulario que van a necesitar el Título II (Corona y sucesión), el Título III (participación
-política y sufragio), el Título VI (jueces) y la Sección 2.ª del Título I. Deberían subir a
-`LeyEspanola/Nucleo/`, junto a `Condicion` del Capítulo primero, para registrarlos una sola vez.
+Atendida en parte:
+* La referencia a un derecho y sus derivados (`Derecho`, `dePrecepto`, `preceptosDe` y `Comprende`)
+  están en `Nucleo/Derechos.lean`, y con ellos el amparo del art. 53.2.
+* La protección agravada del art. 168.1 se declara en `CE/TituloX.lean`, que este módulo importa.
 
-La idea de «título que habilita» (entrada en domicilio, intervención de comunicaciones, secuestro,
-disolución de asociaciones) se repite cuatro veces aquí con la misma forma: un tipo inductivo con la
-lista cerrada de títulos y un predicado de admisión. Merece un `Nucleo/Titulos.lean` genérico.
+Pendientes:
+* `Clase`, `Titular` y el `Derecho` del catálogo (nombre, artículo, apartado, clase y titular) siguen
+  aquí: los usa solo el catálogo de este Capítulo. El `Derecho` del núcleo es otra cosa —una
+  referencia a un precepto— y fusionarlos cambiaría el modelo; el Título III modela el sufragio con
+  `Persona` y `Sufragio`, no con el catálogo.
+* La idea de «título que habilita» (entrada en domicilio, intervención de comunicaciones, secuestro,
+  disolución de asociaciones) se repite cuatro veces aquí con la misma forma: merece un
+  `Nucleo/Titulos.lean` genérico, que no se ha hecho porque exigiría rehacer los cuatro tipos de este
+  módulo.
 -/
-
 end LeyEspanola.CE.TituloI.Capitulo2

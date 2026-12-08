@@ -3,7 +3,9 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Derechos
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloIX
 
 /-!
 # Título I. Capítulo cuarto. Garantías de las libertades y derechos fundamentales (arts. 53-54)
@@ -18,8 +20,9 @@ Se formaliza:
 * la institución del Defensor del Pueblo y el ámbito de su defensa ([CE 54]).
 
 Simplificaciones:
-* El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX: aquí solo se registra a qué
-  preceptos alcanza ese enjuiciamiento, no la legitimación ni el procedimiento (`-- ENLACE`).
+* El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX y cuyo módulo se importa:
+  aquí solo se registra a qué preceptos alcanza ese enjuiciamiento, no la legitimación ni el
+  procedimiento.
 * El art. 54 se formaliza con los datos que el precepto nombra —norma reguladora, designación por las
   Cortes, condición de alto comisionado, supervisión de la Administración y deber de dar cuenta—; son
   datos del caso, no órganos del modelo, y `Defensor.Conforme` comprueba su conjunción.
@@ -56,12 +59,6 @@ def enCapituloTercero (p : Precepto) : Bool := p.articulo.enCapitulo .i 3
 
 /-- El precepto está en la Sección 1.ª del Capítulo segundo (arts. 15 a 29). -/
 def enSeccionPrimera (p : Precepto) : Bool := p.articulo.enSeccion .i 2 1
-
-/-- Los preceptos citables de un artículo: sus apartados o, si no tiene, el artículo entero. -/
-def preceptosDe (a : Articulo) : List Precepto :=
-  match numApartados a with
-  | 0 => [{ articulo := a }]
-  | n => (List.range n).map (fun i => { articulo := a, apartado := some (i + 1) })
 
 /-! ## Vinculación de los poderes públicos (art. 53.1) -/
 
@@ -120,8 +117,8 @@ theorem sin_rango_de_ley_no_hay_regulacion (r : Regulacion) (h : r.norma.rangoDe
 
 /-- [CE 53.1] Los derechos del Capítulo segundo se tutelan de acuerdo con lo previsto en el art.
 161.1.a: una norma con rango de ley que los regule sin respetar el contenido esencial queda sujeta
-a ese enjuiciamiento.
--- ENLACE: CE art. 161.1.a (TituloIX) -/
+a ese enjuiciamiento. El objeto del recurso lo determina el Título IX
+(`TituloIX.ObjetoDelRecursoDeInconstitucionalidad`). -/
 def TuteladoPorRecurso (p : Precepto) (r : Regulacion) : Prop :=
   Vincula p ∧ ¬ r.Valida
 
@@ -138,17 +135,18 @@ example : TuteladoPorRecurso { articulo := 15 }
 example : ¬ TuteladoPorRecurso { articulo := 45 }
     { norma := .leyOrdinaria, contenidoEsencial := false } := by decide
 
+/-- [CE 53.1] [CE 161.1.a] El enjuiciamiento al que remite el art. 53.1 solo alcanza a las normas con
+rango de ley: un reglamento que regule el ejercicio de un derecho del Capítulo segundo no entra por la
+vía del art. 161.1.a. -/
+theorem el_reglamento_no_es_objeto_del_recurso :
+    ¬ LeyEspanola.CE.TituloIX.ObjetoDelRecursoDeInconstitucionalidad .reglamento ∧
+      LeyEspanola.CE.TituloIX.ObjetoDelRecursoDeInconstitucionalidad .leyOrdinaria := by
+  decide
+
 /-! ## Procedimiento preferente y sumario y recurso de amparo (art. 53.2) -/
 
-/-- [CE 53.2] Tutela ante los tribunales ordinarios por un procedimiento basado en los principios de
-preferencia y sumariedad: el art. 14 y la Sección 1.ª del Capítulo segundo. -/
-def preferenteYSumario (p : Precepto) : Bool :=
-  (p.articulo == 14) || enSeccionPrimera p
-
-/-- [CE 53.2] Recurso de amparo ante el Tribunal Constitucional: el art. 14, la Sección 1.ª del
-Capítulo segundo y la objeción de conciencia reconocida en el art. 30.2. -/
-def amparo (p : Precepto) : Bool :=
-  preferenteYSumario p || (p == { articulo := 30, apartado := some 2 })
+-- [CE 53.2] `preferenteYSumario` y `amparo` se declaran en `Nucleo/Derechos.lean`, porque el Título
+-- IX (art. 161.1.b) delimita con ellos el recurso de amparo.
 
 /-- El art. 14 tiene el procedimiento preferente y sumario y el amparo, aunque no esté en la Sección
 1.ª. -/
@@ -353,9 +351,12 @@ theorem defensor_mas_amplio_que_amparo :
 
 /-! ## Propuestas para el núcleo
 
-`amparo` y `preferenteYSumario` los usan también el Título IX (art. 161.1.b regula el recurso de
-amparo ante el Tribunal Constitucional) y los títulos que citan el art. 53.2 al hablar de tutela de
-derechos. Convendría un vocabulario común `LeyEspanola.Tutela` con la clasificación de los
-preceptos del Título I y el tipo `Garantias`. -/
+Atendida:
+* `preferenteYSumario` y `amparo` viven en `Nucleo/Derechos.lean`, y el Título IX delimita con ellos
+  el recurso de amparo del art. 161.1.b.
 
+Pendiente:
+* `Garantias` (vinculación, reserva de ley, procedimiento preferente y amparo) sigue aquí: describe
+  la posición de cada precepto del Título I y ningún otro título la compone.
+-/
 end LeyEspanola.CE.TituloI.Capitulo4

@@ -3,6 +3,7 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Derechos
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -44,37 +45,14 @@ open LeyEspanola
 /-! ## Los derechos y su referencia
 
 El art. 55 habla de artículos enteros, de apartados y, en el art. 20.1, de letras. Por eso el
-término del modelo es `Derecho` y no `Precepto`: `dePrecepto` traduce un precepto a esa
-referencia. -/
-
-/-- Un derecho del Título I con la precisión que usa el art. 55. `apartado := none` es el artículo
-entero; `letra` solo se usa donde el texto distingue letras (art. 20.1). -/
-structure Derecho where
-  articulo : Articulo
-  apartado : Option Nat := none
-  letra : Option Char := none
-  deriving Repr, DecidableEq
-
-/-- El derecho que corresponde a un precepto: mismo artículo y apartado, sin letra. -/
-def dePrecepto (p : Precepto) : Derecho := ⟨p.articulo, p.apartado, none⟩
+término del modelo es `Derecho` y no `Precepto`: `dePrecepto` traduce un precepto a esa referencia.
+`Derecho`, `dePrecepto`, `preceptosDe` y `Comprende` se declaran en `Nucleo/Derechos.lean`, porque
+los necesita cualquier precepto que suspenda o limite derechos. -/
 
 /-- ¿La referencia alcanza al apartado 3 del art. 17, que el art. 55.1 exceptúa en estado de
 excepción? -/
-def Derecho.incluye17_3 (d : Derecho) : Bool :=
+def incluye17_3 (d : Derecho) : Bool :=
   d.articulo == 17 && (d.apartado == none || d.apartado == some 3)
-
-/-- Los preceptos citables de un artículo: sus apartados o, si no tiene, el artículo entero. -/
-def preceptosDe (a : Articulo) : List Precepto :=
-  match numApartados a with
-  | 0 => [{ articulo := a }]
-  | n => (List.range n).map (fun i => { articulo := a, apartado := some (i + 1) })
-
-/-- La referencia `r` del texto comprende al derecho `d`: mismo artículo y, cuando la referencia
-precisa apartado o letra, los mismos. -/
-def Comprende (r d : Derecho) : Bool :=
-  r.articulo == d.articulo &&
-  (r.apartado == none || r.apartado == d.apartado) &&
-  (r.letra == none || r.letra == d.letra)
 
 /-! ## Estado de excepción y de sitio (art. 55.1) -/
 
@@ -101,7 +79,7 @@ y en estado de excepción se exceptúa el apartado 3 del art. 17. -/
 def suspendibleEn (e : EstadoExcepcional) (d : Derecho) : Bool :=
   match e with
   | .alarma => false
-  | .excepcion => suspendible d && !(d.incluye17_3)
+  | .excepcion => suspendible d && !(incluye17_3 d)
   | .sitio => suspendible d
 
 /-- La lista del art. 55.1 solo contiene derechos del Título I. -/
@@ -345,13 +323,5 @@ penal. -/
 theorem uso_no_justificado_penal (u : UsoFacultades) (h : u ≠ .justificado) :
     UsoFacultades.ResponsabilidadPenal u := by
   cases u <;> simp_all [UsoFacultades.ResponsabilidadPenal]
-
-/-! ## Propuestas para el núcleo
-
-`Derecho` (artículo, apartado y letra) hace falta en todo lo que suspende o limita derechos, no solo
-en el art. 55: el Título V declara los estados del art. 116 y las limitaciones que los acompañan, y el
-Título IX enjuicia las normas que afectan a esos derechos. Convendría subirlo a `Nucleo` junto con
-`Comprende`, `dePrecepto` y `preceptosDe` (los preceptos citables de un artículo, a partir de
-`Estructura.numApartados`), que también sirven a los arts. 53 y 161. -/
 
 end LeyEspanola.CE.TituloI.Capitulo5

@@ -4,6 +4,7 @@ import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
+import LeyEspanola.Nucleo.Personas
 import LeyEspanola.CE.TituloX
 
 /-!
@@ -66,25 +67,13 @@ structure Criterios where
   madreAntesQueElPadre : Bool := false
   deriving Repr, DecidableEq
 
-/-! ## Datos comunes: edad, sexo y persona -/
+/-! ## Datos comunes: edad, sexo y persona
 
-/-- Mayoría de edad a los dieciocho años (`-- ENLACE: CE art. 12 (TituloI.Capitulo1)`). La usan el
-art. 59.4, el art. 60.1 y el art. 61.2. -/
-def mayoriaDeEdad : Nat := 18
-
-/-- ¿Es mayor de edad quien tiene `edad` años? -/
-def EsMayorDeEdad (edad : Nat) : Prop := mayoriaDeEdad ≤ edad
-
-instance (edad : Nat) : Decidable (EsMayorDeEdad edad) := inferInstanceAs (Decidable (_ ≤ _))
+La mayoría de edad y el sexo son los del art. 12 y el art. 57.1, que se declaran con la condición de
+nacionalidad en `Nucleo/Personas.lean`: los usan también los arts. 59.4, 60.1 y 61.2 y el Título I. -/
 
 example : EsMayorDeEdad 18 := by decide
 example : ¬ EsMayorDeEdad 17 := by decide
-
-/-- [CE 57.1] Sexo, a efectos de la preferencia del art. 57.1. -/
-inductive Sexo where
-  | varon
-  | mujer
-  deriving Repr, DecidableEq
 
 /-- Persona con los datos que usan los arts. 57 a 61: sexo, edad, nacionalidad y cargos. -/
 structure Persona where
@@ -1443,17 +1432,19 @@ theorem reformar_la_sucesion_exige_la_agravada :
 theorem todo_el_titulo_ii_esta_protegido :
     [56, 57, 58, 59, 60, 61, 62, 63, 64, 65].all TituloX.Protegido = true := by decide
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-!
-* `mayoriaDeEdad` y `EsMayorDeEdad` repiten el art. 12 (TituloI.Capitulo1) y los usan los arts. 59,
-  60, 61, 91 y 167: deberían vivir en `Nucleo/`, como se hizo con `Votacion` y `Mayoria`.
-* `Persona` y `Sexo` los usarán el Título I (art. 23 y art. 30) y el Título III: son vocabulario
-  común, no de la Corona.
-* `FuncionDelRey`, `refrendantesValidos` y `Refrendo` los necesitan los arts. 62, 63, 64 y 91
-  (sanción y promulgación) y el Título III (art. 91 y art. 96): conviene unificarlos en `Nucleo/`.
-* La reforma agravada ya no se duplica aquí: `TituloX.procedimiento` y `TituloX.Protegido` son los
-  únicos predicados de la materia en el repositorio.
+Atendidas:
+* `mayoriaDeEdad`, `EsMayorDeEdad` y `Sexo` viven ya en `Nucleo/Personas.lean`, con `Condicion` del
+  art. 11.1, y los importan este título y el Título I.
+* La reforma agravada no se duplica: `TituloX.procedimiento` y `TituloX.Protegido` siguen siendo los
+  únicos predicados de la materia.
+
+Pendientes:
+* `Persona` no ha subido al núcleo porque no tiene un equivalente: la del art. 68.5 (elector) vive en
+  `TituloIII/Camaras.lean` con otros campos y otros predicados. El título que la necesite tendrá que
+  decidir cuál de las dos nociones usa.
+* `FuncionDelRey`, `refrendantesValidos` y `Refrendo` (arts. 62, 63, 64 y 91) siguen aquí: el
+  Título III no los usa todavía, porque su art. 91 sanciona y promulga sin modelar el refrendo.
 -/
-
 end LeyEspanola.CE.TituloII
