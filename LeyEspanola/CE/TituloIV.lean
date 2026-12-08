@@ -3,6 +3,7 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Calendario
 import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 
@@ -36,12 +37,27 @@ No formalizado:
   seguridad del art. 104.1) quedan explicados en el docstring de la declaración que los recoge.
 
 Simplificaciones:
-* El tiempo se cuenta en días (`Dia`); «cuarenta y ocho horas» son dos días. Los dos meses del
-  art. 99.5 no se convierten en una constante: su cómputo en días es el parámetro
-  `diasDeDosMeses`, porque la Constitución no fija la equivalencia.
+* El tiempo se cuenta en días (`Dia`): el modelo no distingue horas dentro del día, de modo que
+  «cuarenta y ocho horas» (art. 99.3) son dos días. Los dos meses del art. 99.5 no se convierten en
+  una constante: se cuentan de fecha a fecha con el `Calendario` que recibe el proceso (Reglamento
+  del Congreso, art. 90.1).
+  Caso: una segunda votación de investidura a las veinticuatro horas de la primera cuenta como un día
+  después; y una investidura que llega el día sesenta y uno desde la primera votación está dentro de
+  plazo si los dos meses se cuentan de fecha a fecha (sesenta y dos días), y fuera si se cuentan como
+  sesenta.
+  Fuente: Reglamento del Congreso, arts. 171.5 (cuarenta y ocho horas), 172.2 (dos meses a partir de
+  la primera votación) y 90.1 (plazos por días, hábiles; por meses, de fecha a fecha).
 * Candidatos y diputados se identifican con números.
+  Caso: dos candidatos distintos con el mismo número serían el mismo para el modelo; no tiene
+  consecuencia jurídica, porque ningún precepto del título compara candidatos por su identidad.
+  Fuente: no encontrada en las fuentes admitidas.
 * Las remisiones a leyes de desarrollo se dejan como parámetro (campos `Bool` o `TipoNorma`): la
   Constitución fija la reserva, no el contenido.
+  Caso: la reserva de ley del art. 98.4 se comprueba por el rango de la norma que regula el estatuto
+  de los miembros del Gobierno, no por lo que esa norma diga: el contenido está en la Ley 50/1997 y
+  en la Ley 3/2015.
+  Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el
+  contenido se desarrolla en la Ley 50/1997, del Gobierno, y en la Ley 3/2015, de altos cargos.
 -/
 
 namespace LeyEspanola.CE.TituloIV
@@ -52,10 +68,53 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
+  /-- Art. 97: «ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución
+  y las leyes». `true` = la actuación contraria a Derecho no es ejercicio válido de esas funciones
+  (lectura adoptada); `false` = lo es mientras no se anule, porque la ilegalidad solo se aprecia por
+  los tribunales (art. 106.1).
+  Caso: un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado todavía:
+  con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras esté vigente.
+  Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de
+  acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la
+  vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez. -/
+  laIlegalidadInvalidaPorSiMisma : Bool := true
+  /-- Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la
+  anterior». `false` = ha de celebrarse exactamente dos días después (lectura adoptada); `true` = cabe
+  también más tarde, porque las cuarenta y ocho horas son un plazo mínimo.
+  Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art.
+  99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+  Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99
+  (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que
+  la Presidencia debe fijar lo más cerca posible de él. -/
+  segundaVotacionPuedeSerPosterior : Bool := false
   /-- Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio
   de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la
-  traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado. -/
+  traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado.
+  Caso: un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada,
+  la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí.
+  Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y
+  Reglamento del Congreso, art. 169: ninguno de los dos analiza el alcance del inciso. -/
   elIncisoAlcanzaTambienALaTraicion : Bool := true
+  /-- Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface
+  la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface,
+  porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos
+  estructurales de una institución básica.
+  Caso: un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la
+  lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3.
+  Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
+  reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita
+  varias leyes que regulan la materia y no dice si el decreto-ley la satisface. -/
+  decretoLeySatisfaceLaReservaDelArt103_3 : Bool := true
+  /-- Art. 105: «la ley regulará» la audiencia de los ciudadanos, el acceso a archivos y registros y
+  el procedimiento de producción de los actos. `true` = el decreto-ley satisface la reserva, porque
+  tiene rango de ley (lectura adoptada); `false` = no la satisface, por la misma razón que en el art.
+  103.3.
+  Caso: un decreto-ley que fija el trámite de audiencia de un procedimiento administrativo: con la
+  lectura adoptada la reserva queda satisfecha; con la otra, no.
+  Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la
+  Ley 19/2013, ordinaria, desarrolla el apartado b, y el legislador ha extendido la audiencia a
+  anteproyectos y decretos-leyes; la Sinopsis no dice si el decreto-ley satisface la reserva. -/
+  decretoLeySatisfaceLaReservaDelArt105 : Bool := true
 
 /-! ## Art. 97: lo que el Gobierno dirige y ejerce -/
 
@@ -93,19 +152,32 @@ structure Actuacion where
 
 /-- [CE 97] «Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y
 las leyes»: la actuación que no se ajusta a Derecho no es ejercicio válido de esas funciones.
-Interpretación: el «de acuerdo con» se modela como condición de validez de la actuación. -/
-def Actuacion.Valida (a : Actuacion) : Prop := a.conformeADerecho = true
+Interpretación: el «de acuerdo con» se modela como condición de validez de la actuación; si la
+ilegalidad la invalida por sí misma o solo tras el control judicial es el criterio
+`laIlegalidadInvalidaPorSiMisma`.
+Caso: un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado: con la
+lectura adoptada no es actuación válida; con la otra, sí lo es mientras no se anule.
+Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de
+acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la
+vía contencioso-administrativa; la Sinopsis no precisa los efectos de la ilegalidad sobre la validez.
+-/
+def Actuacion.Valida (c : Criterios) (a : Actuacion) : Prop :=
+  c.laIlegalidadInvalidaPorSiMisma = false ∨ a.conformeADerecho = true
 
-instance (a : Actuacion) : Decidable a.Valida := inferInstanceAs (Decidable (_ = true))
+instance (c : Criterios) (a : Actuacion) : Decidable (a.Valida c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-example : Actuacion.Valida ⟨true⟩ := by decide
-example : ¬ Actuacion.Valida ⟨false⟩ := by decide
+example : Actuacion.Valida {} ⟨true⟩ := by decide
+example : ¬ Actuacion.Valida {} ⟨false⟩ := by decide
+/-- Con la otra lectura, el reglamento ilegal que aún no ha sido anulado sí es actuación válida. -/
+example : Actuacion.Valida { laIlegalidadInvalidaPorSiMisma := false } ⟨false⟩ := by decide
 
 /-- [CE 97] Una actuación que no se ajusta a Derecho no es ejercicio válido de la función ejecutiva ni
-de la potestad reglamentaria. -/
-theorem actuacion_ilegal_no_valida (a : Actuacion) (h : a.conformeADerecho = false) :
-    ¬ a.Valida := by
-  simp [Actuacion.Valida, h]
+de la potestad reglamentaria, si se acepta que la ilegalidad invalida por sí misma. -/
+theorem actuacion_ilegal_no_valida (c : Criterios) (a : Actuacion)
+    (hc : c.laIlegalidadInvalidaPorSiMisma = true) (h : a.conformeADerecho = false) :
+    ¬ a.Valida c := by
+  simp [Actuacion.Valida, hc, h]
 
 /-! ## Art. 98: composición y estatuto del Gobierno -/
 
@@ -142,7 +214,12 @@ structure Composicion where
 /-- [CE 98.1] Composición válida: Presidente y Ministros; los Vicepresidentes son «en su caso» y los
 demás miembros solo si los establece la ley.
 Interpretación: los Ministros figuran en la enumeración sin condición, de modo que un Gobierno sin
-ningún Ministro no es el del art. 98.1. -/
+ningún Ministro no es el del art. 98.1.
+Caso: un Gobierno de Presidente y Vicepresidentes, sin ningún Ministro, no es válido; con un solo
+Ministro, sí.
+Fuente: Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98), que llama
+miembros «necesarios» al Presidente y a los Ministros; Ley 50/1997, art. 1.2: el Gobierno «se compone
+del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros». -/
 def Composicion.Valida (c : Composicion) (leyEstableceOtros : Bool) : Prop :=
   c.presidente = true ∧ 0 < c.ministros ∧ (c.otros = 0 ∨ leyEstableceOtros = true)
 
@@ -177,7 +254,15 @@ inductive DecisionPresidente where
 /-- [CE 98.2] La dirección y la coordinación se ejercen «sin perjuicio de la competencia y
 responsabilidad directa de éstos en su gestión»: el Presidente puede dar directrices, pero no
 sustituir al miembro titular en su gestión.
-Interpretación: «sin perjuicio» se modela como límite a la coordinación. -/
+Interpretación: «sin perjuicio» se modela como límite a la coordinación; el cese y la separación del
+miembro tienen su cauce en los arts. 100 y 101.1 y no son «sustitución en la gestión».
+Caso: el Presidente firma él mismo una orden ministerial de Hacienda en lugar del Ministro: el modelo
+lo rechaza, porque la competencia sobre el departamento es del titular; si el Presidente lo separa
+(art. 100), no lo sustituye y el modelo nada objeta.
+Fuente: Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): la
+dirección se entiende «sin perjuicio de la competencia y responsabilidad directa de éstos en su
+gestión», y los Ministros son superiores jerárquicos de sus departamentos; la Sinopsis no afirma que
+la sustitución esté expresamente prohibida. -/
 def DecisionPresidente.Admite : DecisionPresidente → Prop
   | .directriz => True
   | .sustitucion => False
@@ -226,7 +311,15 @@ theorem mercantil_incompatible :
 /-- [CE 98.4] El estatuto y las incompatibilidades de los miembros del Gobierno se regulan por ley: la
 materia está reservada a la ley, de modo que un reglamento no basta.
 Interpretación: el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva se
-satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos. -/
+satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos.
+`rangoDeLey` admite también el decreto-ley, con el límite del art. 86.1: no puede regular los
+elementos estructurales de las instituciones básicas del Estado (STC 60/1986, que solo admite aspectos
+parciales).
+Caso: un real decreto que fije las incompatibilidades de los Ministros no basta; una ley ordinaria sí.
+Fuente: Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): el
+Anteproyecto preveía ley orgánica y el texto definitivo dice solo «la ley»; el estatuto está en los
+arts. 11 a 14 de la Ley 50/1997 y las incompatibilidades en la Ley 3/2015. STC 60/1986, FJ 2, citada
+por la Sinopsis del art. 86. -/
 def ReservaEstatutoMiembros (t : TipoNorma) : Prop := t.rangoDeLey = true
 
 instance (t : TipoNorma) : Decidable (ReservaEstatutoMiembros t) :=
@@ -370,19 +463,29 @@ structure Propuesta where
 
 /-- [CE 99.3] La segunda votación versa sobre la misma propuesta y se somete cuarenta y ocho horas —
 dos días— después de la anterior, y solo si esta no alcanzó la mayoría absoluta.
-Interpretación: se cuenta en días, de modo que cuarenta y ocho horas son dos días. -/
-def Propuesta.SegundaConforme (p : Propuesta) : Prop :=
+Interpretación: se cuenta en días, de modo que cuarenta y ocho horas son dos días, porque el modelo no
+distingue horas dentro del día (el Reglamento del Congreso, art. 171.5, habla de horas, y su art. 90.1
+solo rige para los plazos señalados por días). Si la segunda votación ha de ser exactamente dos días
+después o cabe más tarde es el criterio `segundaVotacionPuedeSerPosterior`.
+Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art.
+99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99
+(https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la
+Presidencia debe fijar lo más cerca posible de él. -/
+def Propuesta.SegundaConforme (c : Criterios) (p : Propuesta) : Prop :=
   ∀ s ∈ p.segunda,
-    s.candidato = p.candidato ∧ s.orden = .segunda ∧ s.dia = p.primera.dia + 2 ∧
+    s.candidato = p.candidato ∧ s.orden = .segunda ∧
+      (if c.segundaVotacionPuedeSerPosterior then p.primera.dia + 2 ≤ s.dia
+        else s.dia = p.primera.dia + 2) ∧
       ¬ Mayoria.absoluta.Alcanza p.primera.votos
 
-instance (p : Propuesta) : Decidable p.SegundaConforme := by
+instance (c : Criterios) (p : Propuesta) : Decidable (p.SegundaConforme c) := by
   unfold Propuesta.SegundaConforme
   infer_instance
 
 /-- [CE 99.3] Propuesta con una segunda votación conforme. -/
 example :
-    Propuesta.SegundaConforme
+    Propuesta.SegundaConforme {}
       { candidato := 0
         primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
         segunda := [⟨0, .segunda, 2, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
@@ -390,27 +493,40 @@ example :
 
 /-- La segunda votación no puede celebrarse tres días después: son cuarenta y ocho horas. -/
 example :
-    ¬ Propuesta.SegundaConforme
+    ¬ Propuesta.SegundaConforme {}
         { candidato := 0
           primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
           segunda := [⟨0, .segunda, 3, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
   decide
 
+/-- Con la otra lectura del plazo, la segunda votación tres días después sí es la del art. 99.3: la
+decisión no es indiferente. -/
+example :
+    Propuesta.SegundaConforme { segundaVotacionPuedeSerPosterior := true }
+      { candidato := 0
+        primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
+        segunda := [⟨0, .segunda, 3, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
+  decide
+
 /-- [CE 99.3] Propuesta coherente: la primera votación es la primera de la propuesta y recae sobre el
 candidato propuesto; hay como mucho una segunda votación, que ha de cumplir el art. 99.3.
 Interpretación: la segunda votación versa sobre «la misma propuesta», de modo que ha de recaer sobre el
-candidato propuesto y no sobre otro. -/
-def Propuesta.Coherente (p : Propuesta) : Prop :=
+candidato propuesto y no sobre otro.
+Caso: primera votación sobre el candidato A y segunda sobre el B: no es «la misma propuesta», y hay que
+tramitar una propuesta sucesiva tras las dos votaciones.
+Fuente: CE 99.3 y Reglamento del Congreso, arts. 171.5 y 172.1: agotadas las dos votaciones sin
+confianza «se tramitarán sucesivas propuestas». -/
+def Propuesta.Coherente (c : Criterios) (p : Propuesta) : Prop :=
   p.primera.orden = .primera ∧ p.primera.candidato = p.candidato ∧ p.segunda.length ≤ 1 ∧
-    p.SegundaConforme
+    p.SegundaConforme c
 
-instance (p : Propuesta) : Decidable p.Coherente :=
+instance (c : Criterios) (p : Propuesta) : Decidable (p.Coherente c) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
 /-- Una propuesta con una sola segunda votación, dos días después y tras fallar la primera: coherente.
 -/
 example :
-    Propuesta.Coherente
+    Propuesta.Coherente {}
       { candidato := 0
         primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
         segunda := [⟨0, .segunda, 2, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
@@ -419,14 +535,14 @@ example :
 /-- Una primera votación que recae sobre otro candidato distinto del propuesto no es la del art. 99.3.
 -/
 example :
-    ¬ Propuesta.Coherente
+    ¬ Propuesta.Coherente {}
         { candidato := 0
           primera := ⟨5, .primera, 0, { miembros := 350, aFavor := 200, enContra := 100 }⟩ } := by
   decide
 
 /-- Dos segundas votaciones sobre la misma propuesta: no es la del art. 99.3. -/
 example :
-    ¬ Propuesta.Coherente
+    ¬ Propuesta.Coherente {}
         { candidato := 0
           primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
           segunda :=
@@ -436,7 +552,7 @@ example :
 
 /-- [CE 99.3] En una propuesta coherente, si la confianza se obtuvo en la segunda votación, la primera
 no había alcanzado la mayoría absoluta. -/
-theorem segunda_solo_tras_fallar_la_primera (p : Propuesta) (hc : p.Coherente)
+theorem segunda_solo_tras_fallar_la_primera (c : Criterios) (p : Propuesta) (hc : p.Coherente c)
     (h : ∃ s ∈ p.segunda, s.OtorgaConfianza) : ¬ Mayoria.absoluta.Alcanza p.primera.votos := by
   obtain ⟨s, hs, _⟩ := h
   exact (hc.2.2.2 s hs).2.2.2
@@ -444,24 +560,31 @@ theorem segunda_solo_tras_fallar_la_primera (p : Propuesta) (hc : p.Coherente)
 /-- [CE 99.3] La confianza se otorga por mayoría absoluta en la primera votación o, fallida esta,
 por mayoría simple en la segunda.
 Interpretación: solo cuentan las votaciones del art. 99.3, de modo que una segunda votación celebrada
-antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza. -/
-def Propuesta.ObtuvoConfianza (p : Propuesta) : Prop :=
-  p.Coherente ∧ (p.primera.OtorgaConfianza ∨ ∃ s ∈ p.segunda, s.OtorgaConfianza)
+antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza. La base de las
+mayorías es la de los diputados de pleno derecho en el momento de la votación y no el número legal de
+escaños: es lo que documenta el campo `miembros` de `Votacion`.
+Caso: un Congreso de 350 escaños con tres diputados suspendidos que no votan: la mayoría absoluta se
+mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
+Fuente: Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la
+mayoría absoluta «debe calcularse sobre el número efectivo, y no sobre el teórico, de diputados» y
+«siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 172.1. -/
+def Propuesta.ObtuvoConfianza (c : Criterios) (p : Propuesta) : Prop :=
+  p.Coherente c ∧ (p.primera.OtorgaConfianza ∨ ∃ s ∈ p.segunda, s.OtorgaConfianza)
 
-instance (p : Propuesta) : Decidable p.ObtuvoConfianza := by
+instance (c : Criterios) (p : Propuesta) : Decidable (p.ObtuvoConfianza c) := by
   unfold Propuesta.ObtuvoConfianza
   infer_instance
 
 /-- Investidura por mayoría absoluta en la primera votación. -/
 example :
-    Propuesta.ObtuvoConfianza
+    Propuesta.ObtuvoConfianza {}
       { candidato := 0
         primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 176, enContra := 174 }⟩ } := by
   decide
 
 /-- Investidura por mayoría simple en la segunda votación. -/
 example :
-    Propuesta.ObtuvoConfianza
+    Propuesta.ObtuvoConfianza {}
       { candidato := 0
         primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
         segunda := [⟨0, .segunda, 2, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
@@ -469,7 +592,7 @@ example :
 
 /-- Dos votaciones fallidas: no hay investidura y se tramitan sucesivas propuestas ([CE 99.4]). -/
 example :
-    ¬ Propuesta.ObtuvoConfianza
+    ¬ Propuesta.ObtuvoConfianza {}
         { candidato := 0
           primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
           segunda := [⟨0, .segunda, 2, { miembros := 350, aFavor := 160, enContra := 190 }⟩] } := by
@@ -477,7 +600,7 @@ example :
 
 /-- Una segunda votación a las veinticuatro horas no es la del art. 99.3: no otorga la confianza. -/
 example :
-    ¬ Propuesta.ObtuvoConfianza
+    ¬ Propuesta.ObtuvoConfianza {}
         { candidato := 0
           primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
           segunda := [⟨0, .segunda, 1, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
@@ -519,20 +642,21 @@ inductive EfectoConfianza where
 /-- [CE 99.3] [CE 99.4] Otorgada la confianza, el Rey nombra Presidente al candidato; si la primera
 votación falló y la segunda está pendiente, procede la nueva votación; y si se efectuaron las dos sin
 confianza, se tramitan sucesivas propuestas. -/
-def EfectoConfianza.De (p : Propuesta) : EfectoConfianza :=
-  if p.ObtuvoConfianza then .nombradoPresidente p.candidato
+def EfectoConfianza.De (c : Criterios) (p : Propuesta) : EfectoConfianza :=
+  if p.ObtuvoConfianza c then .nombradoPresidente p.candidato
   else if p.segunda.length = 0 then .nuevaVotacion
   else .sucesivasPropuestas
 
 /-- [CE 99.3] Una propuesta que obtiene la confianza hace Presidente a su candidato. -/
-theorem confianza_hace_presidente (p : Propuesta) (h : p.ObtuvoConfianza) :
-    EfectoConfianza.De p = .nombradoPresidente p.candidato := by
+theorem confianza_hace_presidente (c : Criterios) (p : Propuesta) (h : p.ObtuvoConfianza c) :
+    EfectoConfianza.De c p = .nombradoPresidente p.candidato := by
   simp [EfectoConfianza.De, h]
 
 /-- [CE 99.3] Fallada la primera votación y pendiente la segunda, no se pasa a sucesivas propuestas: se
 somete la misma propuesta a nueva votación. -/
-theorem sin_segunda_votacion_hay_nueva_votacion (p : Propuesta) (hs : p.segunda = [])
-    (h : ¬ p.ObtuvoConfianza) : EfectoConfianza.De p = .nuevaVotacion := by
+theorem sin_segunda_votacion_hay_nueva_votacion (c : Criterios) (p : Propuesta)
+    (hs : p.segunda = []) (h : ¬ p.ObtuvoConfianza c) :
+    EfectoConfianza.De c p = .nuevaVotacion := by
   have hl : p.segunda.length = 0 := by simp [hs]
   simp [EfectoConfianza.De, h, hl]
 
@@ -546,24 +670,24 @@ instance (p : Propuesta) : Decidable p.HechasLasDosVotaciones :=
 
 /-- [CE 99.4] Propuesta fallida: se efectuaron las dos votaciones del art. 99.3 y no otorgaron la
 confianza. Es el supuesto que el art. 99.4 exige para tramitar sucesivas propuestas. -/
-def Propuesta.Fallida (p : Propuesta) : Prop :=
-  p.HechasLasDosVotaciones ∧ ¬ p.ObtuvoConfianza
+def Propuesta.Fallida (c : Criterios) (p : Propuesta) : Prop :=
+  p.HechasLasDosVotaciones ∧ ¬ p.ObtuvoConfianza c
 
-instance (p : Propuesta) : Decidable p.Fallida :=
+instance (c : Criterios) (p : Propuesta) : Decidable (p.Fallida c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 99.4] Efectuadas las dos votaciones sin confianza, se tramitan sucesivas propuestas. -/
-theorem votaciones_agotadas_sucesivas (p : Propuesta) (h : p.Fallida) :
-    EfectoConfianza.De p = .sucesivasPropuestas := by
+theorem votaciones_agotadas_sucesivas (c : Criterios) (p : Propuesta) (h : p.Fallida c) :
+    EfectoConfianza.De c p = .sucesivasPropuestas := by
   have hl : ¬ p.segunda.length = 0 := by have := h.1.2; omega
   simp [EfectoConfianza.De, h.2, hl]
 
 /-- [CE 99.4] Sucesión de propuestas: cada propuesta posterior presupone que la anterior efectuó las
 dos votaciones del art. 99.3 sin obtener la confianza. -/
-def sucesionConforme : List Propuesta → Bool
+def sucesionConforme (c : Criterios) : List Propuesta → Bool
   | [] => true
   | [_] => true
-  | p :: q :: resto => decide p.Fallida && sucesionConforme (q :: resto)
+  | p :: q :: resto => decide (p.Fallida c) && sucesionConforme c (q :: resto)
 
 /-- Proceso de investidura: la primera propuesta, las sucesivas y el desenlace del art. 99.5. -/
 structure Proceso where
@@ -585,16 +709,16 @@ def Proceso.propuestas (pr : Proceso) : List Propuesta := pr.primera :: pr.suces
 /-- [CE 99.4] La sucesión de propuestas es conforme si cada una se tramita «en la forma prevista en los
 apartados anteriores» —es decir, es coherente con el art. 99.3— y ninguna de las sucesivas sigue a una
 propuesta que no haya efectuado las dos votaciones sin obtener la confianza. -/
-def Proceso.PropuestasSucesivas (pr : Proceso) : Prop :=
-  sucesionConforme pr.propuestas = true ∧ ∀ p ∈ pr.propuestas, p.Coherente
+def Proceso.PropuestasSucesivas (c : Criterios) (pr : Proceso) : Prop :=
+  sucesionConforme c pr.propuestas = true ∧ ∀ p ∈ pr.propuestas, p.Coherente c
 
-instance (pr : Proceso) : Decidable pr.PropuestasSucesivas := by
+instance (c : Criterios) (pr : Proceso) : Decidable (pr.PropuestasSucesivas c) := by
   unfold Proceso.PropuestasSucesivas
   infer_instance
 
 /-- Dos propuestas fallidas —cada una con sus dos votaciones— se suceden conforme al art. 99.4. -/
 example :
-    Proceso.PropuestasSucesivas
+    Proceso.PropuestasSucesivas {}
       { primera :=
           { candidato := 0
             primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
@@ -608,7 +732,7 @@ example :
 /-- Si la primera propuesta obtuvo la confianza, no cabe tramitar una segunda: con 176 diputados a
 favor ya hay investidura. -/
 example :
-    ¬ Proceso.PropuestasSucesivas
+    ¬ Proceso.PropuestasSucesivas {}
         { primera :=
             { candidato := 0
               primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 176, enContra := 174 }⟩ }
@@ -620,7 +744,7 @@ example :
 /-- Con solo la primera votación no se pasa a las sucesivas: el art. 99.4 exige que se hayan efectuado
 las dos votaciones del art. 99.3. -/
 example :
-    ¬ Proceso.PropuestasSucesivas
+    ¬ Proceso.PropuestasSucesivas {}
         { primera :=
             { candidato := 0
               primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩ }
@@ -631,28 +755,47 @@ example :
 
 /-- [CE 99.5] `ConfianzaHasta p fin`: la propuesta obtuvo la confianza en una votación celebrada no
 después del día `fin`. Se mira el día de la votación que la otorga —la primera o la segunda—, no el de
-la primera votación de la propuesta. -/
-def Propuesta.ConfianzaHasta (p : Propuesta) (fin : Dia) : Prop :=
-  p.Coherente ∧
+la primera votación de la propuesta. La coherencia de la propuesta se aprecia con el criterio del
+art. 99.3. -/
+def Propuesta.ConfianzaHasta (c : Criterios) (p : Propuesta) (fin : Dia) : Prop :=
+  p.Coherente c ∧
     ((p.primera.OtorgaConfianza ∧ p.primera.dia ≤ fin) ∨
       ∃ s ∈ p.segunda, s.OtorgaConfianza ∧ s.dia ≤ fin)
 
-instance (p : Propuesta) (fin : Dia) : Decidable (p.ConfianzaHasta fin) := by
+instance (c : Criterios) (p : Propuesta) (fin : Dia) : Decidable (p.ConfianzaHasta c fin) := by
   unfold Propuesta.ConfianzaHasta
   infer_instance
+
+/-- [CE 99.5] Vencimiento de los dos meses contados «a partir de la primera votación de investidura»:
+se cuentan de fecha a fecha con el `Calendario` que se pasa (Reglamento del Congreso, art. 90.1).
+Interpretación: el plazo se cuenta desde la primera votación de investidura del proceso, no desde la
+última propuesta tramitada; los dos meses se miden de fecha a fecha y no como un número fijo de días.
+Caso: primera votación el 1 de enero de un año no bisiesto: el plazo acaba el 1 de marzo, cincuenta y
+nueve días después; si la primera votación es el 1 de julio, acaba el 1 de septiembre, sesenta y dos
+días después.
+Fuente: Reglamento del Congreso, art. 172.2 (dos meses a partir de la primera votación de investidura)
+y art. 90.1 (los plazos por meses se cuentan de fecha a fecha). -/
+def Proceso.finDelPlazoDeInvestidura (pr : Proceso) (cal : Calendario) : Dia :=
+  cal.masMeses pr.primera.primera.dia 2
 
 /-- [CE 99.5] Transcurrido el plazo de dos meses contado «a partir de la primera votación de
 investidura» sin que ningún candidato hubiera obtenido la confianza del Congreso, procede la disolución
 de ambas Cámaras y la convocatoria de nuevas elecciones.
-`diasDeDosMeses` es un parámetro con el cómputo en días de los dos meses, y `hoy` el instante en que se
+`cal` es el calendario con que se cuentan esos dos meses de fecha a fecha y `hoy` el día en que se
 aprecia que el plazo ha transcurrido: sin él no puede decirse que haya vencido.
 Interpretación: una investidura posterior al vencimiento no impide la disolución, porque al vencer el
-plazo ningún candidato había obtenido la confianza. -/
-def Proceso.ProcedeDisolucion (pr : Proceso) (diasDeDosMeses : Nat) (hoy : Dia) : Prop :=
-  pr.primera.primera.dia + diasDeDosMeses < hoy ∧
-    ∀ p ∈ pr.propuestas, ¬ p.ConfianzaHasta (pr.primera.primera.dia + diasDeDosMeses)
+plazo ningún candidato había obtenido la confianza.
+Caso: primera votación el 1 de julio y confianza de otra candidatura el 1 de septiembre: de fecha a
+fecha los dos meses acaban ese mismo día y no procede disolver; contados sesenta días, el plazo habría
+vencido el 30 de agosto y procedería disolver antes de esa investidura.
+Fuente: Reglamento del Congreso, arts. 90.1 y 172.2; Sinopsis del art. 99
+(https://constitucion.congreso.es/detalle-articulo?numero=99), que no fija el método de cómputo. -/
+def Proceso.ProcedeDisolucion (c : Criterios) (pr : Proceso) (cal : Calendario) (hoy : Dia) : Prop :=
+  pr.finDelPlazoDeInvestidura cal < hoy ∧
+    ∀ p ∈ pr.propuestas, ¬ p.ConfianzaHasta c (pr.finDelPlazoDeInvestidura cal)
 
-instance (pr : Proceso) (ddm : Nat) (hoy : Dia) : Decidable (pr.ProcedeDisolucion ddm hoy) := by
+instance (c : Criterios) (pr : Proceso) (cal : Calendario) (hoy : Dia) :
+    Decidable (pr.ProcedeDisolucion c cal hoy) := by
   unfold Proceso.ProcedeDisolucion
   infer_instance
 
@@ -679,39 +822,77 @@ def procesoConConfianzaFueraDePlazo : Proceso :=
     convocatoria := true
     refrendo := true }
 
-/-- Con dos meses contados como 60 días desde la primera votación de investidura (día 0), la confianza
-del día 61 llega fuera de plazo: procede la disolución el día 62. -/
-example : procesoConConfianzaFueraDePlazo.ProcedeDisolucion 60 62 := by
+/-- Calendario de ejemplo de un año no bisiesto numerado desde el 1 de enero (día 0): los meses se
+cuentan de fecha a fecha, de modo que dos meses desde el 1 de enero acaban el 1 de marzo (día 59) y
+desde el 1 de julio, el 1 de septiembre (día 243). Sirve para comprobar el cómputo del art. 99.5. -/
+def deFechaAFecha : Calendario where
+  habil _ := true
+  masMeses d m := if m = 2 ∧ d = 0 then 59 else if m = 2 ∧ d = 181 then 243 else d + 30 * m
+
+/-- Los dos meses del art. 99.5, «de fecha a fecha»: cincuenta y nueve días desde el 1 de enero y
+sesenta y dos desde el 1 de julio (del día 181 al 243). -/
+example : deFechaAFecha.masMeses 0 2 = 59 ∧ deFechaAFecha.masMeses 181 2 = 181 + 62 := by decide
+
+/-- Calendario de ejemplo con meses de cuarenta y cinco días: dos meses son noventa días. -/
+def deMesesLargos : Calendario where
+  habil _ := true
+  masMeses d m := d + 45 * m
+
+/-- De fecha a fecha, los dos meses desde la primera votación (día 0 = 1 de enero) acaban el día 59, de
+modo que la confianza del día 61 llega fuera de plazo: procede la disolución. -/
+example : procesoConConfianzaFueraDePlazo.ProcedeDisolucion {} deFechaAFecha 60 := by
   decide
 
-/-- La confianza del día 61 está dentro del plazo si el cómputo de los dos meses da 90 días: entonces
-no procede la disolución. -/
-example : ¬ procesoConConfianzaFueraDePlazo.ProcedeDisolucion 90 92 := by
+/-- Si el cómputo de los dos meses diera noventa días, la confianza del día 61 estaría dentro de plazo y
+no procedería la disolución: el calendario cambia el resultado. -/
+example : ¬ procesoConConfianzaFueraDePlazo.ProcedeDisolucion {} deMesesLargos 92 := by
   decide
 
 /-- Sin que el plazo haya transcurrido no procede la disolución, aunque no haya habido investidura. -/
-example : ¬ procesoConConfianzaFueraDePlazo.ProcedeDisolucion 60 60 := by
+example : ¬ procesoConConfianzaFueraDePlazo.ProcedeDisolucion {} deFechaAFecha 59 := by
   decide
 
 /-- La procedencia de la disolución y su ejecución conforme son cuestiones distintas: aquí procede,
 pero falta el refrendo. -/
 example :
-    procesoConConfianzaFueraDePlazo.ProcedeDisolucion 60 62 ∧
+    procesoConConfianzaFueraDePlazo.ProcedeDisolucion {} deFechaAFecha 60 ∧
       ¬ { procesoConConfianzaFueraDePlazo with refrendo := false }.DisolucionConforme := by
   decide
 
+/-- Proceso cuya primera votación de investidura es el 1 de julio (día 181) y en el que la confianza
+llega el 1 de septiembre (día 243), con una segunda propuesta. -/
+def procesoIniciadoEl1DeJulio : Proceso :=
+  { primera :=
+      { candidato := 0
+        primera := ⟨0, .primera, 181, { miembros := 350, aFavor := 130, enContra := 220 }⟩
+        segunda := [⟨0, .segunda, 183, { miembros := 350, aFavor := 160, enContra := 190 }⟩] }
+    sucesivas :=
+      [{ candidato := 1
+         primera := ⟨1, .primera, 243, { miembros := 350, aFavor := 176, enContra := 174 }⟩ }] }
+
+/-- De fecha a fecha, los dos meses desde el 1 de julio acaban el 1 de septiembre (día 243): la
+investidura de ese mismo día está en plazo y no procede la disolución. -/
+example : ¬ procesoIniciadoEl1DeJulio.ProcedeDisolucion {} deFechaAFecha 244 := by
+  decide
+
+/-- Contados sesenta días, el plazo habría vencido el día 241 y la investidura del 243 llegaría tarde:
+procede la disolución. Es el caso en que la equivalencia en días cambia el resultado. -/
+example : procesoIniciadoEl1DeJulio.ProcedeDisolucion {} Calendario.naturales 244 := by
+  decide
+
 /-- [CE 99.5] Si una propuesta obtuvo la confianza dentro de los dos meses, no procede la disolución. -/
-theorem con_investidura_en_plazo_no_procede_disolucion (pr : Proceso) (ddm : Nat) (hoy : Dia)
-    (p : Propuesta) (hp : p ∈ pr.propuestas)
-    (h : p.ConfianzaHasta (pr.primera.primera.dia + ddm)) : ¬ pr.ProcedeDisolucion ddm hoy :=
+theorem con_investidura_en_plazo_no_procede_disolucion (c : Criterios) (pr : Proceso)
+    (cal : Calendario) (hoy : Dia) (p : Propuesta) (hp : p ∈ pr.propuestas)
+    (h : p.ConfianzaHasta c (pr.finDelPlazoDeInvestidura cal)) :
+    ¬ pr.ProcedeDisolucion c cal hoy :=
   fun hDis => hDis.2 p hp h
 
 /-- [CE 99.5] La disolución por agotamiento del plazo exige que el plazo haya transcurrido y que
 ninguna propuesta haya obtenido la confianza dentro de él. -/
-theorem disolucion_exige_plazo_vencido_y_sin_investidura (pr : Proceso) (ddm : Nat) (hoy : Dia)
-    (h : pr.ProcedeDisolucion ddm hoy) :
-    pr.primera.primera.dia + ddm < hoy ∧
-      ∀ p ∈ pr.propuestas, ¬ p.ConfianzaHasta (pr.primera.primera.dia + ddm) := h
+theorem disolucion_exige_plazo_vencido_y_sin_investidura (c : Criterios) (pr : Proceso)
+    (cal : Calendario) (hoy : Dia) (h : pr.ProcedeDisolucion c cal hoy) :
+    pr.finDelPlazoDeInvestidura cal < hoy ∧
+      ∀ p ∈ pr.propuestas, ¬ p.ConfianzaHasta c (pr.finDelPlazoDeInvestidura cal) := h
 
 /-- [CE 99.5] Sin el refrendo del Presidente del Congreso la disolución no es conforme. -/
 theorem sin_refrendo_no_hay_disolucion (pr : Proceso) (h : pr.refrendo = false) :
@@ -772,9 +953,17 @@ inductive Suceso where
 /-- [CE 101.1] ¿Hace cesar al Gobierno este suceso? El Gobierno cesa tras la celebración de elecciones
 generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por
 dimisión o fallecimiento de su Presidente.
-Interpretación: la enumeración es taxativa, de modo que la disolución de las Cámaras ([CE 115]) no
-hace cesar al Gobierno, que continúa en funciones ([CE 101.2]), ni el cese de un miembro distinto del
-Presidente hace cesar al Gobierno entero. -/
+Interpretación: la enumeración es taxativa, de modo que ni la disolución de las Cámaras ([CE 115]) ni el
+cese de un miembro distinto del Presidente hacen cesar al Gobierno entero. El estado «en funciones»
+([CE 101.2]) empieza con el cese, no con la disolución: disueltas las Cámaras y antes de las
+elecciones, el Gobierno conserva sus facultades plenas.
+Caso: el Presidente propone la disolución el 1 de mayo y las elecciones se celebran el 30 de junio: el
+15 de mayo el Gobierno no está en funciones; lo está desde el 30 de junio hasta que toma posesión el
+nuevo Gobierno.
+Fuente: Sinopsis del art. 101 (https://constitucion.congreso.es/detalle-articulo?numero=101): el cese
+afecta al Gobierno «en su conjunto» y la remodelación de sus miembros «puede acordarse en cualquier
+momento por el Presidente»; el Gobierno cesante sigue en funciones hasta la toma de posesión del nuevo
+(art. 21.2 de la Ley 50/1997, citado por la Sinopsis). -/
 def Suceso.ProvocaCese : Suceso → Bool
   | .eleccionesGenerales | .perdidaDeConfianza | .dimisionDelPresidente
   | .fallecimientoDelPresidente => true
@@ -811,6 +1000,10 @@ example : situacionDelGobierno .dimisionDelPresidente true = .enPleno := by deci
 /-- La disolución de las Cámaras no es un suceso del art. 101.1: el Gobierno no queda en funciones. -/
 example : situacionDelGobierno .disolucionDeLasCamaras false = .enPleno := by decide
 
+/-- Celebradas las elecciones y antes de la toma de posesión del nuevo Gobierno, el cesante continúa en
+funciones: es el estado que empieza con el cese. -/
+example : situacionDelGobierno .eleccionesGenerales false = .enFunciones := by decide
+
 /-- [CE 101.2] Entre el cese y la toma de posesión del nuevo Gobierno, el cesante está en funciones. -/
 theorem cesante_sigue_en_funciones (s : Suceso) (h : s.ProvocaCese = true)
     (hn : nuevoEnPosesion = false) : situacionDelGobierno s nuevoEnPosesion = .enFunciones := by
@@ -828,7 +1021,16 @@ inductive Sala where
 ante la Sala de lo Penal del Tribunal Supremo.
 Interpretación: la función devuelve el mismo tribunal para todos los miembros; es una comprobación de
 consistencia de que el precepto no distingue entre el Presidente y los demás, no una regla que decida
-un caso. -/
+un caso. Solo alcanza al Gobierno central: los miembros de los gobiernos autonómicos no están cubiertos
+por el apartado, porque su fuero lo fijan los Estatutos. Según la STC 22/1997, el fuero no se mantiene
+automáticamente cuando el miembro ha dejado el cargo: lo decide la ley procesal, y el modelo no tiene
+dimensión temporal.
+Caso: un ministro querellado por malversación en el ejercicio de su cargo se juzga en la Sala de lo
+Penal del Supremo y no en la Audiencia Provincial; un consejero de una Comunidad Autónoma, no.
+Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102): la
+prerrogativa «únicamente comprende al Presidente y a los demás miembros del Gobierno central», alcanza
+a todos los ministros con o sin cartera (Ley 50/1997, art. 4.2) y no es un privilegio sustantivo
+(STC 22/1997). -/
 def TribunalCompetente (_ : MiembroGobierno) : Organo × Sala := (.tribunalSupremo, .penal)
 
 /-- [CE 102.1] Para todos los miembros del Gobierno es competente la Sala de lo Penal. -/
@@ -889,7 +1091,14 @@ instance (c : Criterios) (a : Acusacion) : Decidable (a.RequiereRequisitoEspecia
 de la cuarta parte de los miembros del Congreso y con la aprobación de la mayoría absoluta del mismo. La
 cuarta parte se cuenta sobre los miembros de derecho del Congreso, que son los de la votación.
 Interpretación: el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los
-demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. -/
+demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La
+base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento.
+Caso: con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la
+Cámara vote por unanimidad; y por un delito distinto de los del apartado 2 puede acusarse por las vías
+ordinarias, sin pasar por el Congreso.
+Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y
+Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte
+de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3). -/
 def Acusacion.Procedente (c : Criterios) (a : Acusacion) : Prop :=
   a.RequiereRequisitoEspecial c →
     4 * a.iniciativa ≥ a.votacion.miembros ∧ Mayoria.absoluta.Alcanza a.votacion
@@ -998,7 +1207,13 @@ structure ActoAdministrativo where
 actuar al margen de la ley.
 Interpretación: el servicio objetivo a los intereses generales y el catálogo de principios
 (`PrincipioAdministracion`) son mandatos de actuación sin supuesto de hecho; la regla comprobable del
-apartado es el sometimiento pleno, que se modela como condición de validez del acto. -/
+apartado es el sometimiento pleno, que se modela como condición de validez del acto. La eficacia es el
+objetivo de la actuación y no un supuesto de hecho: no hay manera de comprobar si un acto es eficaz.
+Caso: un acto administrativo ilegal pero muy eficaz no es conforme; uno legal pero poco eficaz sí lo
+es, porque la eficacia no tiene supuesto de hecho comprobable.
+Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
+eficacia es «el objetivo a alcanzar» y los demás principios son instrumentos; la Sinopsis no da un
+criterio de comprobación de la eficacia. -/
 def ActoAdministrativo.Conforme (a : ActoAdministrativo) : Prop := a.sometidoALaLey = true
 
 instance (a : ActoAdministrativo) : Decidable a.Conforme :=
@@ -1018,7 +1233,10 @@ structure CreacionOrgano where
 /-- [CE 103.2] Los órganos de la Administración del Estado son creados, regidos y coordinados «de
 acuerdo con la ley».
 Interpretación: el precepto no reserva esa creación a una norma con rango de ley ni prohíbe el
-reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley. -/
+reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley.
+Caso: un ministerio crea una subdirección general por real decreto que respeta la ley: el modelo lo da
+por conforme; si la Constitución exigiera ley formal para crear órganos, no lo sería.
+Fuente: no encontrada en las fuentes admitidas. -/
 def CreacionOrgano.Conforme (c : CreacionOrgano) : Prop := c.conformeALaLey = true
 
 instance (c : CreacionOrgano) : Decidable c.Conforme := inferInstanceAs (Decidable (_ = true))
@@ -1068,35 +1286,65 @@ inductive MateriaEstatutoFuncionarios where
 
 /-- [CE 103.3] «La ley regulará»: las cinco materias del apartado están reservadas a la ley, de modo que
 un reglamento no basta.
-Interpretación: el precepto dice «la ley» sin calificarla de orgánica; la reserva se satisface con ley
-ordinaria o con ley orgánica, y el modelo no excluye ninguna de las dos. -/
-def MateriaEstatutoFuncionarios.ReservadaALaLey (_ : MateriaEstatutoFuncionarios) (t : TipoNorma) :
-    Prop := t.rangoDeLey = true
+Interpretación: el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva la
+satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el
+reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la
+reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el
+decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`.
+Caso: una materia de sindicación de funcionarios regulada por decreto-ley: con la lectura adoptada la
+reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley
+formal.
+Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
+reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC
+235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.
+-/
+def MateriaEstatutoFuncionarios.ReservadaALaLey (c : Criterios) (_ : MateriaEstatutoFuncionarios)
+    (t : TipoNorma) : Prop :=
+  t.rangoDeLey = true ∧
+    (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt103_3 = true)
 
-instance (m : MateriaEstatutoFuncionarios) (t : TipoNorma) : Decidable (m.ReservadaALaLey t) :=
-  inferInstanceAs (Decidable (_ = true))
+instance (c : Criterios) (m : MateriaEstatutoFuncionarios) (t : TipoNorma) :
+    Decidable (m.ReservadaALaLey c t) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-example : MateriaEstatutoFuncionarios.estatutoDeLosFuncionarios.ReservadaALaLey .leyOrdinaria := by
+example : MateriaEstatutoFuncionarios.estatutoDeLosFuncionarios.ReservadaALaLey {} .leyOrdinaria := by
   decide
-example : MateriaEstatutoFuncionarios.peculiaridadesDelDerechoDeSindicacion.ReservadaALaLey
+example : MateriaEstatutoFuncionarios.peculiaridadesDelDerechoDeSindicacion.ReservadaALaLey {}
     .leyOrganica := by
   decide
-example : ¬ MateriaEstatutoFuncionarios.garantiasDeImparcialidad.ReservadaALaLey .reglamento := by
+/-- Con la lectura adoptada, el decreto-ley satisface la reserva del apartado: tiene rango de ley. -/
+example : MateriaEstatutoFuncionarios.sistemaDeIncompatibilidades.ReservadaALaLey {} .decretoLey := by
+  decide
+/-- Con la otra lectura, el decreto-ley no basta: la reserva se entiende de ley formal. -/
+example :
+    ¬ MateriaEstatutoFuncionarios.sistemaDeIncompatibilidades.ReservadaALaLey
+        { decretoLeySatisfaceLaReservaDelArt103_3 := false } .decretoLey := by
+  decide
+example : ¬ MateriaEstatutoFuncionarios.garantiasDeImparcialidad.ReservadaALaLey {} .reglamento := by
   decide
 
 /-- [CE 103.3] Tampoco un reglamento puede regular las peculiaridades del ejercicio del derecho de
 sindicación de los funcionarios: la materia está reservada a la ley. -/
-theorem la_sindicacion_de_los_funcionarios_se_regula_por_ley :
-    ¬ MateriaEstatutoFuncionarios.peculiaridadesDelDerechoDeSindicacion.ReservadaALaLey
+theorem la_sindicacion_de_los_funcionarios_se_regula_por_ley (c : Criterios) :
+    ¬ MateriaEstatutoFuncionarios.peculiaridadesDelDerechoDeSindicacion.ReservadaALaLey c
         .reglamento := by
-  decide
+  intro h
+  exact absurd h.1 (by decide)
 
 /-! ## Art. 104: Fuerzas y Cuerpos de seguridad -/
 
 /-- [CE 104.1] Las Fuerzas y Cuerpos de seguridad están bajo la dependencia del Gobierno.
 Interpretación: su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la
 seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla
-comprobable; se recoge en este docstring y la regla del apartado es la dependencia. -/
+comprobable; se recoge en este docstring y la regla del apartado es la dependencia. El modelo recoge
+solo las Fuerzas y Cuerpos estatales: cada policía autonómica depende de su gobierno (STC 154/2017,
+según la Sinopsis) y las policías locales, de su ayuntamiento.
+Caso: una orden dirigida a la Guardia Civil por el Congreso de los Diputados no es de su cadena de
+mando: la da el Gobierno. Un cuerpo policial autonómico, en cambio, no depende del Gobierno del Estado.
+Fuente: Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la misión
+define una policía civil bajo el Gobierno (STC 55/1990) y la LO 2/1986, de Fuerzas y Cuerpos de
+Seguridad, desarrolla el marco y distingue los cuerpos del Estado, las policías autonómicas y las
+locales. -/
 def DependenciaFuerzasSeguridad : Organo := .gobierno
 
 example : DependenciaFuerzasSeguridad = .gobierno := by decide
@@ -1133,17 +1381,33 @@ inductive MateriaProcedimiento where
 
 /-- [CE 105] «La ley regulará»: las tres materias están reservadas a la ley, de modo que un reglamento
 no basta.
-Interpretación: el precepto no distingue entre ley ordinaria y orgánica, y `rangoDeLey` incluye también
-el decreto-ley; el modelo no decide si la reserva del art. 105 admite decreto-ley, porque el texto no lo
-dice. -/
-def MateriaProcedimiento.ReservadaALaLey (_ : MateriaProcedimiento) (t : TipoNorma) : Prop :=
-  t.rangoDeLey = true
+Interpretación: el precepto no distingue entre ley ordinaria y orgánica, y basta la ley ordinaria (la
+Ley 19/2013, de transparencia, desarrolla el apartado b). Si el decreto-ley satisface la reserva es el
+criterio `decretoLeySatisfaceLaReservaDelArt105`: la lectura adoptada lo admite porque tiene rango de
+ley, y la reserva no impide al reglamento desarrollar la materia.
+Caso: un decreto-ley que fija el trámite de audiencia en un procedimiento: con la lectura adoptada la
+reserva queda satisfecha; con la otra, no, y hace falta ley formal.
+Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley
+19/2013 es ley ordinaria y desarrolla el apartado b, el legislador ha extendido la audiencia a
+anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por norma inferior; la Sinopsis
+no dice si el decreto-ley satisface la reserva. -/
+def MateriaProcedimiento.ReservadaALaLey (c : Criterios) (_ : MateriaProcedimiento) (t : TipoNorma) :
+    Prop :=
+  t.rangoDeLey = true ∧ (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt105 = true)
 
-instance (m : MateriaProcedimiento) (t : TipoNorma) : Decidable (m.ReservadaALaLey t) :=
-  inferInstanceAs (Decidable (_ = true))
+instance (c : Criterios) (m : MateriaProcedimiento) (t : TipoNorma) :
+    Decidable (m.ReservadaALaLey c t) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-example : MateriaProcedimiento.audienciaDeLosCiudadanos.ReservadaALaLey .leyOrdinaria := by decide
-example : ¬ MateriaProcedimiento.procedimientoDeLosActos.ReservadaALaLey .reglamento := by decide
+example : MateriaProcedimiento.audienciaDeLosCiudadanos.ReservadaALaLey {} .leyOrdinaria := by decide
+/-- Con la lectura adoptada, el decreto-ley satisface la reserva del art. 105. -/
+example : MateriaProcedimiento.audienciaDeLosCiudadanos.ReservadaALaLey {} .decretoLey := by decide
+/-- Con la otra, no: la reserva se entiende de ley formal. -/
+example :
+    ¬ MateriaProcedimiento.audienciaDeLosCiudadanos.ReservadaALaLey
+        { decretoLeySatisfaceLaReservaDelArt105 := false } .decretoLey := by
+  decide
+example : ¬ MateriaProcedimiento.procedimientoDeLosActos.ReservadaALaLey {} .reglamento := by decide
 
 /-- [CE 105.b] Motivos que excluyen el acceso a los archivos y registros administrativos. -/
 inductive MotivoExclusion where
@@ -1185,8 +1449,14 @@ theorem motivo_excluye_el_acceso (s : SolicitudAcceso) (m : MotivoExclusion)
 administrativa, así como el sometimiento de ésta a los fines que la justifican: es controlable la
 actuación ilegal y la que persigue fines distintos de los que justifican la potestad (desviación de
 poder).
-Interpretación: el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad—, que
-queda a la ley. -/
+Interpretación: el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad— ni el
+alcance de la sentencia, que quedan a la ley.
+Caso: un reglamento contrario a la ley: un juez puede inaplicarlo en el pleito concreto o un tribunal
+anularlo con efectos generales; la Constitución no escoge, lo hace la ley.
+Fuente: Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): el control
+abarca reglamentos y actos, incluida la desviación de poder, y la consecuencia —anulación con efectos
+generales (LJCA, art. 46) o solo para el caso (LOPJ, art. 6)— la fija la ley; la nulidad y la
+anulabilidad están en los arts. 47 y 48 de la Ley 39/2015. -/
 def ActoAdministrativo.Controlable (a : ActoAdministrativo) : Prop :=
   a.sometidoALaLey = false ∨ a.conformeALosFines = false
 
@@ -1227,7 +1497,14 @@ structure Lesion where
 /-- [CE 106.2] Hay derecho a indemnización por toda lesión en cualesquiera bienes y derechos que sea
 consecuencia del funcionamiento de los servicios públicos, salvo en los casos de fuerza mayor.
 Interpretación: la ley fija «los términos» del derecho; aquí se formaliza el supuesto de hecho que
-determina la Constitución y no esos términos. -/
+determina la Constitución y no esos términos. La lesión ha de ser además antijurídica, efectiva,
+evaluable económicamente e individualizada, pero la Sinopsis sitúa esos requisitos en la ley de
+desarrollo (Ley 40/2015, art. 34.1) y no en el texto constitucional, de modo que el modelo no los pide.
+Caso: una farola que cae por mantenimiento defectuoso es indemnizable aunque nadie fuera culpable; una
+riada imprevisible y extraordinaria es fuerza mayor y no lo es.
+Fuente: Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): la
+responsabilidad es objetiva, «sin culpa»; solo se excluye la fuerza mayor, entendida como acontecimiento
+imprevisible y extraño (STC 15/2016). -/
 def Lesion.Indemnizable (l : Lesion) : Prop :=
   l.consecuenciaDeLosServiciosPublicos = true ∧ l.fuerzaMayor = false
 
