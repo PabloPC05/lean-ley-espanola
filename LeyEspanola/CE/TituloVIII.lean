@@ -61,15 +61,38 @@ No formalizado:
 
 Simplificaciones:
 * El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se
-  hace por funciones (legislación, bases, desarrollo, ejecución). Lo que el Estatuto asuma dentro
-  de ese alcance no se decide aquí: los campos `asumida` son datos.
+  hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan
+  una competencia estatal plena con bases o con legislación completa (11.ª, 13.ª, 16.ª, 17.ª, 18.ª y
+  30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único. Lo que el
+  Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
+  Caso: la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la
+  ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de
+  bases, la Comunidad podría normar sobre la convertibilidad de divisas.
+  Fuente: texto del art. 149.1; Sinopsis del art. 149
+  (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente
+  mencionan la materia» son exclusivas totales y las que mezclan bases con una función ejecutiva
+  específica son «divisiones funcionales de carácter parcial».
 * Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
+  Caso: 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con
+  división entera (2·10/3 = 6) se daría por bueno el 6.
+  Fuente: CE 143.2 («las dos terceras partes de los municipios cuya población represente, al menos, la
+  mayoría del censo electoral»); `Mayoria.Alcanza` usa multiplicación cruzada.
 * Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se comparan con
   `DentroDeDias` recibiendo la conversión a días como parámetro: su duración depende del calendario
-  y el texto no la fija.
+  y el texto no la fija. La lectura de fecha a fecha (RCD 90.1) es la que se adopta para indicar la
+  cifra en los casos, sin que haya una fuente que la imponga a las Corporaciones locales.
+  Caso: primer acuerdo el 15 de enero: el plazo de seis meses vence el 15 de julio (181 días) contado
+  de fecha a fecha y a los 180 días contado como seis meses de treinta.
+  Fuente: Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143): el
+  plazo corre «desde el primer acuerdo adoptado» y la Sinopsis no regula el cómputo de los meses.
 * El art. 139.1 se modela sobre el contenido básico de los derechos, no sobre la extensión
   territorial del derecho: el propio texto admite diferencias territoriales (derechos forales del
   art. 149.1.8.ª, DA1 y DA2, competencias autonómicas).
+  Caso: el derecho civil foral de Navarra, distinto del Código Civil, no vulnera el art. 139.1.
+  Fuente: Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): la
+  STC 37/1981, FJ 2, rechaza «una rigurosa y monolítica uniformidad del ordenamiento» y la STC
+  247/2007, FJ 13, describe «un principio de igualdad sustancial susceptible de modulaciones
+  diferenciadas».
 -/
 
 namespace LeyEspanola.CE.TituloVIII
@@ -78,18 +101,17 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 139.1: «Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte
-  del territorio del Estado». `true` = igualdad en las posiciones jurídicas básicas, que admite las
-  diferencias territoriales que la propia Constitución prevé (derechos civiles forales del art.
-  149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149) — lectura adoptada
-  y sostenida por la doctrina del Tribunal Constitucional (SSTC 37/1981, 76/1983, 319/1993);
-  `false` = uniformidad absoluta del régimen de los derechos en todo el territorio. -/
-  igualdadSinUniformidadTerritorial : Bool := true
   /-- Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades
   Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice);
-  `false` = la supletoriedad solo opera en las materias en que el Estado tiene competencia, como
-  entiende la doctrina del Tribunal Constitucional (SSTC 118/1996, 61/1997), que niega a la cláusula
-  el carácter de título competencial. -/
+  `false` = la supletoriedad solo opera donde el Estado tiene competencia, como entiende la doctrina
+  del Tribunal Constitucional, que niega a la cláusula el carácter de título competencial.
+  Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con
+  `true` se aplica el derecho estatal y con `false` no.
+  Fuente: Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC
+  147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de
+  la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del
+  ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997
+  que citaba antes este fichero no figuran en la Sinopsis consultada. -/
   supletoriedadSinExcepciones : Bool := true
 
 /-! ## La planta territorial (arts. 137-142) -/
@@ -179,41 +201,43 @@ territorio del Estado: es conforme una diferencia territorial que no afecte al c
 derecho o que la Constitución ampare, y no lo es la que, afectándolo, carezca de cobertura
 constitucional.
 
-El precepto no impone uniformidad: el propio texto constitucional mantiene regímenes distintos por
-territorio (arts. 149.1.8.ª, DA1 y DA2, competencias autonómicas). La alternativa de lectura
-uniforme queda en el criterio `igualdadSinUniformidadTerritorial`. -/
-def RegimenDeDerecho.Conforme (c : Criterios) (r : RegimenDeDerecho) : Prop :=
-  r.afectaAlContenidoBasicoDelDerecho = false ∨
-    (c.igualdadSinUniformidadTerritorial = true ∧ r.amparadaPorLaConstitucion = true)
+No es una bifurcación: el precepto no impone uniformidad, porque el propio texto constitucional
+mantiene regímenes distintos por territorio (arts. 149.1.8.ª, DA1 y DA2, competencias autonómicas), y
+así lo tiene asentado el Tribunal Constitucional.
+Caso: el derecho civil foral de Navarra, distinto del Código Civil, no vulnera el art. 139.1; que un
+derecho fundamental se reconozca en Madrid y se niegue en Cádiz sí lo vulneraría.
+Fuente: Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): STC
+37/1981, FJ 2 (en igualdad de circunstancias se tienen los mismos derechos y obligaciones, sin
+«rigurosa y monolítica uniformidad» del ordenamiento) y STC 247/2007, FJ 13 («un principio de igualdad
+sustancial susceptible de modulaciones diferenciadas»). -/
+def RegimenDeDerecho.Conforme (r : RegimenDeDerecho) : Prop :=
+  r.afectaAlContenidoBasicoDelDerecho = false ∨ r.amparadaPorLaConstitucion = true
 
-instance (c : Criterios) (r : RegimenDeDerecho) : Decidable (r.Conforme c) :=
+instance (r : RegimenDeDerecho) : Decidable r.Conforme :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-example : RegimenDeDerecho.Conforme {} ⟨false, false⟩ := by decide
+example : RegimenDeDerecho.Conforme ⟨false, false⟩ := by decide
 /-- El derecho civil foral, distinto por territorio, es conforme: la Constitución lo ampara
 (art. 149.1.8.ª). -/
-example : RegimenDeDerecho.Conforme {} ⟨true, true⟩ := by decide
+example : RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
 /-- Una diferencia que afecte al contenido básico del derecho y no esté amparada no lo es. -/
-example : ¬ RegimenDeDerecho.Conforme {} ⟨true, false⟩ := by decide
-/-- Con la lectura de uniformidad absoluta tampoco lo sería la diferencia amparada. -/
-example : ¬ RegimenDeDerecho.Conforme { igualdadSinUniformidadTerritorial := false } ⟨true, true⟩ := by
-  decide
+example : ¬ RegimenDeDerecho.Conforme ⟨true, false⟩ := by decide
+/-- Una diferencia que afecte al contenido básico pero esté amparada por la Constitución tampoco
+vulnera el art. 139.1: el precepto no impone uniformidad. -/
+example : RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
 
 /-- Un régimen que afecte al contenido básico de un derecho constitucional y no esté amparado por la
-Constitución no cumple el art. 139.1 en ninguna de las dos lecturas: la uniformidad no es la única
-razón por la que es inconstitucional. -/
-theorem un_regimen_no_amparado_no_es_conforme (c : Criterios) (r : RegimenDeDerecho)
+Constitución no cumple el art. 139.1: la falta de cobertura constitucional basta para la infracción,
+sin necesidad de leer el precepto como uniformidad absoluta. -/
+theorem un_regimen_no_amparado_no_es_conforme (r : RegimenDeDerecho)
     (h : r.afectaAlContenidoBasicoDelDerecho = true) (h2 : r.amparadaPorLaConstitucion = false) :
-    ¬ r.Conforme c := by
-  cases c with
-  | mk igualdad =>
-    cases igualdad <;> simp [RegimenDeDerecho.Conforme, h, h2]
+    ¬ r.Conforme := by
+  simp [RegimenDeDerecho.Conforme, h, h2]
 
-/-- La diferencia territorial que la Constitución ampara no vulnera el art. 139.1 con la lectura
-adoptada: el precepto no impone uniformidad, y por eso el derecho foral puede seguir vigente solo en
-parte del territorio. -/
+/-- La diferencia territorial que la Constitución ampara no vulnera el art. 139.1: el precepto no
+impone uniformidad, y por eso el derecho foral puede seguir vigente solo en parte del territorio. -/
 theorem el_139_1_no_impone_uniformidad :
-    RegimenDeDerecho.Conforme {} ⟨true, true⟩ := by decide
+    RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
 
 /-- Una medida de una autoridad que afecta a la circulación de personas o bienes. -/
 structure MedidaDeCirculacion where
@@ -358,7 +382,13 @@ example : ¬ (⟨true⟩ : AgrupacionDeMunicipios).Admisible := by decide
 orgánica del art. 141.1.
 
 Interpretación: el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación
-distinta de la alteración de límites del apartado 1. -/
+distinta de la alteración de límites del apartado 1.
+Caso: una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias,
+sí.
+Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 141
+(https://constitucion.congreso.es/detalle-articulo?numero=141) explica la ley orgánica del apartado 1
+por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen
+Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`. -/
 theorem agrupar_municipios_no_es_alterar_limites (a : AgrupacionDeMunicipios)
     (h : a.coincideConLaProvincia = false) : a.Admisible := by
   simp [AgrupacionDeMunicipios.Admisible, h]
@@ -422,7 +452,12 @@ proceder de esos dos recursos.
 
 Interpretación: se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una
 parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
--/
+Caso: un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos no se
+nutre «fundamentalmente» de ellos con este umbral, y sí con uno que exija alcanzar la mitad.
+Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 142
+(https://constitucion.congreso.es/detalle-articulo?numero=142) no da ningún umbral porcentual: solo
+cita «fundamentalmente, mediante tributos propios» en la STC 126/2019, y ni el `>` ni el `≥` tienen
+respaldo. -/
 def HaciendaLocal.NutridaFundamentalmente (umbral : Fraccion) (h : HaciendaLocal) : Prop :=
   h.Coherente ∧ umbral.den * (h.tributosPropios + h.participacion) > umbral.num * h.total
 
@@ -647,7 +682,14 @@ theorem fuera_de_plazo_no_hay_iniciativa (diasPorSeisMeses : Nat) (i : Iniciativ
 /-- [CE 143.3] La iniciativa que no prospera solamente puede reiterarse pasados cinco años.
 
 Interpretación: el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido
-al cumplirse el quinto. -/
+al cumplirse el quinto. El hecho que inicia el cómputo —el primer acuerdo o el vencimiento del plazo
+de seis meses— lo elige quien llama: el precepto no lo dice.
+Caso: si la iniciativa fracasa al vencer los seis meses (15 de julio de 2026), reiterarla el 15 de
+julio de 2031 es posible contando desde el primer acuerdo de enero de 2026 y no lo es contando desde
+el vencimiento.
+Fuente: no encontrada en las fuentes admitidas: la Sinopsis del art. 143
+(https://constitucion.congreso.es/detalle-articulo?numero=143) solo dice que «no podría reiterarse
+hasta transcurridos cinco años», sin precisar desde cuándo. -/
 def PuedeReiterarse (aniosDesdeLaIniciativaFallida : Nat) : Prop :=
   CincoAniosCumplidos aniosDesdeLaIniciativaFallida
 
@@ -810,7 +852,14 @@ Generales en el carácter y con los efectos que el Estatuto determine; en los de
 acuerdos de cooperación necesitan la autorización de las Cortes Generales.
 
 Interpretación: «en los demás supuestos» se lee como los no previstos en los Estatutos, de modo que
-también un convenio no previsto necesita autorización. -/
+también un convenio no previsto necesita autorización.
+Caso: dos Comunidades firman un convenio de gestión de servicios que ningún Estatuto prevé: necesita
+autorización de las Cortes, aunque sea un convenio y no un acuerdo de cooperación.
+Fuente: Sinopsis del art. 145 (https://constitucion.congreso.es/detalle-articulo?numero=145): los
+convenios previstos en los Estatutos tienen un régimen «de mera comunicación», y los acuerdos, que el
+texto define «de manera puramente residual («en los demás supuestos»)», requieren «autorización previa
+de las Cortes Generales»; si un convenio es en realidad un acuerdo, «puede exigirse la correspondiente
+autorización parlamentaria estatal». -/
 def Convenio.NecesitaAutorizacionDeLasCortes (c : Convenio) : Prop :=
   ¬ (c.tipo = .convenio ∧ c.previstoEnEstatuto = true)
 
@@ -883,7 +932,12 @@ structure AsambleaDelEstatuto where
 provincias afectadas y de los Diputados y Senadores elegidos en ellas; no admite otros miembros.
 
 Interpretación: se exige que las dos representaciones tengan algún miembro, porque la asamblea las
-compone y una de ellas vacía no compondría nada. -/
+compone y una de ellas vacía no compondría nada.
+Caso: una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador no elabora el
+proyecto; con una lectura menos exigente, sí.
+Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 146
+(https://constitucion.congreso.es/detalle-articulo?numero=146) reproduce la composición y no dice si
+han de estar presentes las dos representaciones; el «y» del texto es conjuntivo. -/
 def AsambleaDelEstatuto.BienCompuesta (a : AsambleaDelEstatuto) : Prop :=
   a.ajenos = 0 ∧ 0 < a.miembrosDeLasDiputaciones ∧ 0 < a.diputadosYSenadores
 
@@ -1102,7 +1156,9 @@ theorem el_148_1_enumera_veintidos_materias : materias148.length = 22 := rfl
 theorem todas_las_materias_del_148_1_estan (m : Materia148) : estaEn m materias148 = true := by
   cases m <;> decide
 
-/-- Materias sobre las que el Estado tiene competencia exclusiva ([CE 149.1]). -/
+/-- Materias sobre las que el Estado tiene competencia exclusiva ([CE 149.1]). Las letras que el texto
+divide en funciones —11.ª, 13.ª, 16.ª, 17.ª, 18.ª y 30.ª— se modelan como una sub-materia por función,
+para no darles un alcance único. -/
 inductive Materia149 where
   /-- 1.ª Condiciones básicas de igualdad en el ejercicio de los derechos y deberes. -/
   | condicionesBasicasIgualdad
@@ -1124,24 +1180,41 @@ inductive Materia149 where
   | propiedadIntelectualEIndustrial
   /-- 10.ª Régimen aduanero y arancelario; comercio exterior. -/
   | regimenAduanero
-  /-- 11.ª Sistema monetario; bases de la ordenación de crédito, banca y seguros. -/
+  /-- 11.ª, primera parte: sistema monetario, divisas, cambio y convertibilidad. -/
   | sistemaMonetario
+  /-- 11.ª, segunda parte: bases de la ordenación de crédito, banca y seguros. -/
+  | basesDeCreditoBancaYSeguros
   /-- 12.ª Pesas y medidas; determinación de la hora oficial. -/
   | pesasYMedidas
-  /-- 13.ª Bases y coordinación de la planificación general de la actividad económica. -/
-  | planificacionEconomica
+  /-- 13.ª, primera parte: bases de la planificación general de la actividad económica. -/
+  | basesDeLaPlanificacionEconomica
+  /-- 13.ª, segunda parte: coordinación general de esa planificación. -/
+  | coordinacionDeLaPlanificacionEconomica
   /-- 14.ª Hacienda general y Deuda del Estado. -/
   | haciendaGeneralYDeuda
   /-- 15.ª Fomento y coordinación general de la investigación científica y técnica. -/
   | investigacionCientifica
-  /-- 16.ª Sanidad exterior; bases y coordinación general de la sanidad; productos
-  farmacéuticos. -/
+  /-- 16.ª, primera parte: sanidad exterior. -/
   | sanidadExterior
-  /-- 17.ª Legislación básica y régimen económico de la Seguridad Social. -/
-  | seguridadSocial
-  /-- 18.ª Bases del régimen jurídico de las Administraciones públicas; procedimiento administrativo
-  común; expropiación forzosa; contratos y responsabilidad de las Administraciones. -/
-  | regimenJuridicoAdministraciones
+  /-- 16.ª, segunda parte: bases y coordinación general de la sanidad. -/
+  | basesYCoordinacionDeLaSanidad
+  /-- 16.ª, tercera parte: legislación sobre productos farmacéuticos. -/
+  | productosFarmaceuticos
+  /-- 17.ª, primera parte: legislación básica de la Seguridad Social. -/
+  | legislacionBasicaDeLaSeguridadSocial
+  /-- 17.ª, segunda parte: régimen económico de la Seguridad Social. -/
+  | regimenEconomicoDeLaSeguridadSocial
+  /-- 18.ª, primera parte: bases del régimen jurídico de las Administraciones públicas y del régimen
+  estatutario de sus funcionarios. -/
+  | basesDelRegimenJuridicoDeLasAdministraciones
+  /-- 18.ª, segunda parte: procedimiento administrativo común, sin perjuicio de las especialidades
+  derivadas de la organización propia de las Comunidades. -/
+  | procedimientoAdministrativoComun
+  /-- 18.ª, tercera parte: legislación sobre expropiación forzosa. -/
+  | expropiacionForzosa
+  /-- 18.ª, cuarta parte: legislación básica sobre contratos y concesiones administrativas y sobre el
+  sistema de responsabilidad de todas las Administraciones públicas. -/
+  | legislacionBasicaSobreContratosYResponsabilidad
   /-- 19.ª Pesca marítima, sin perjuicio de las competencias autonómicas en la ordenación del
   sector. -/
   | pescaMaritima
@@ -1162,7 +1235,7 @@ inductive Materia149 where
   | regimenMineroYEnergia
   /-- 26.ª Régimen de producción, comercio, tenencia y uso de armas y explosivos. -/
   | armasYExplosivos
-  /-- 27.ª Normas básicas del régimen de prensa, radio, televisión y medios de comunicación
+  /-- 27.ª Normas básicas del régimen de prensa, radio y televisión y de los medios de comunicación
   social. -/
   | mediosDeComunicacion
   /-- 28.ª Defensa del patrimonio cultural contra la exportación y la expoliación; museos, bibliotecas
@@ -1170,28 +1243,86 @@ inductive Materia149 where
   | patrimonioCultural
   /-- 29.ª Seguridad pública, sin perjuicio de las policías autonómicas. -/
   | seguridadPublica
-  /-- 30.ª Títulos académicos y profesionales y normas básicas de desarrollo del art. 27. -/
+  /-- 30.ª, primera parte: regulación de las condiciones de obtención, expedición y homologación de
+  títulos académicos y profesionales. -/
   | titulosAcademicos
+  /-- 30.ª, segunda parte: normas básicas para el desarrollo del art. 27. -/
+  | normasBasicasParaElDesarrolloDel27
   /-- 31.ª Estadística para fines estatales. -/
   | estadistica
   /-- 32.ª Autorización de consultas populares por vía de referéndum. -/
   | consultasPopulares
   deriving Repr, DecidableEq
 
-/-- Las treinta y dos materias del art. 149.1, en el orden del precepto. -/
+/-- Las cuarenta y una sub-materias del art. 149.1, en el orden del precepto. -/
 def materias149 : List Materia149 :=
   [.condicionesBasicasIgualdad, .nacionalidadEInmigracion, .relacionesInternacionales, .defensa,
     .administracionDeJusticia, .legislacionMercantilPenal, .legislacionLaboral, .legislacionCivil,
-    .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario, .pesasYMedidas,
-    .planificacionEconomica, .haciendaGeneralYDeuda, .investigacionCientifica, .sanidadExterior,
-    .seguridadSocial, .regimenJuridicoAdministraciones, .pescaMaritima, .marinaMercante,
-    .ferrocarrilesYTransportes, .recursosHidraulicos, .medioAmbiente, .obrasPublicas,
+    .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario,
+    .basesDeCreditoBancaYSeguros, .pesasYMedidas, .basesDeLaPlanificacionEconomica,
+    .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda, .investigacionCientifica,
+    .sanidadExterior, .basesYCoordinacionDeLaSanidad, .productosFarmaceuticos,
+    .legislacionBasicaDeLaSeguridadSocial, .regimenEconomicoDeLaSeguridadSocial,
+    .basesDelRegimenJuridicoDeLasAdministraciones, .procedimientoAdministrativoComun,
+    .expropiacionForzosa, .legislacionBasicaSobreContratosYResponsabilidad, .pescaMaritima,
+    .marinaMercante, .ferrocarrilesYTransportes, .recursosHidraulicos, .medioAmbiente, .obrasPublicas,
     .regimenMineroYEnergia, .armasYExplosivos, .mediosDeComunicacion, .patrimonioCultural,
-    .seguridadPublica, .titulosAcademicos, .estadistica, .consultasPopulares]
+    .seguridadPublica, .titulosAcademicos, .normasBasicasParaElDesarrolloDel27, .estadistica,
+    .consultasPopulares]
 
-/-- [CE 149.1] La lista de materias de competencia exclusiva del Estado tiene treinta y dos
-apartados. -/
-theorem el_149_1_enumera_treinta_y_dos_materias : materias149.length = 32 := rfl
+/-- Letra del art. 149.1 de la que procede cada sub-materia. -/
+def letra149 : Materia149 → Nat
+  | .condicionesBasicasIgualdad => 1
+  | .nacionalidadEInmigracion => 2
+  | .relacionesInternacionales => 3
+  | .defensa => 4
+  | .administracionDeJusticia => 5
+  | .legislacionMercantilPenal => 6
+  | .legislacionLaboral => 7
+  | .legislacionCivil => 8
+  | .propiedadIntelectualEIndustrial => 9
+  | .regimenAduanero => 10
+  | .sistemaMonetario => 11
+  | .basesDeCreditoBancaYSeguros => 11
+  | .pesasYMedidas => 12
+  | .basesDeLaPlanificacionEconomica => 13
+  | .coordinacionDeLaPlanificacionEconomica => 13
+  | .haciendaGeneralYDeuda => 14
+  | .investigacionCientifica => 15
+  | .sanidadExterior => 16
+  | .basesYCoordinacionDeLaSanidad => 16
+  | .productosFarmaceuticos => 16
+  | .legislacionBasicaDeLaSeguridadSocial => 17
+  | .regimenEconomicoDeLaSeguridadSocial => 17
+  | .basesDelRegimenJuridicoDeLasAdministraciones => 18
+  | .procedimientoAdministrativoComun => 18
+  | .expropiacionForzosa => 18
+  | .legislacionBasicaSobreContratosYResponsabilidad => 18
+  | .pescaMaritima => 19
+  | .marinaMercante => 20
+  | .ferrocarrilesYTransportes => 21
+  | .recursosHidraulicos => 22
+  | .medioAmbiente => 23
+  | .obrasPublicas => 24
+  | .regimenMineroYEnergia => 25
+  | .armasYExplosivos => 26
+  | .mediosDeComunicacion => 27
+  | .patrimonioCultural => 28
+  | .seguridadPublica => 29
+  | .titulosAcademicos => 30
+  | .normasBasicasParaElDesarrolloDel27 => 30
+  | .estadistica => 31
+  | .consultasPopulares => 32
+
+/-- [CE 149.1] El precepto enumera treinta y dos letras: las cuarenta y una sub-materias del modelo se
+reparten en esas treinta y dos. -/
+theorem el_149_1_tiene_treinta_y_dos_letras :
+    (materias149.map letra149).eraseDups.length = 32 := by
+  decide
+
+/-- [CE 149.1] Las letras que el texto divide en funciones dan cuarenta y una sub-materias: nueve más
+que las treinta y dos letras. -/
+theorem el_149_1_da_cuarenta_y_una_submaterias : materias149.length = 41 := rfl
 
 /-- [CE 149.1] El tipo no se deja ninguna materia del precepto. -/
 theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias149 = true := by
@@ -1213,14 +1344,28 @@ inductive Alcance149 where
   | exclusivaConSalvedadAutonomica
   deriving Repr, DecidableEq
 
-/-- [CE 149.1] Alcance de cada una de las treinta y dos materias, letra por letra.
+/-- [CE 149.1] Alcance de cada una de las cuarenta y una sub-materias, letra por letra.
 
-Interpretación: tres letras mezclan un núcleo de competencia estatal plena con una parte de bases o de
-legislación básica (11.ª, sistema monetario junto a las bases de crédito, banca y seguros; 16.ª,
-sanidad exterior y productos farmacéuticos junto a las bases y coordinación general de la sanidad;
-17.ª, régimen económico de la Seguridad Social junto a su legislación básica). Se les asigna el
-alcance más favorable a la Comunidad —el de bases—, que es el que el precepto permite comprobar sin
-decidir qué parte de la materia cae en cada mitad. -/
+Interpretación: las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es
+sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 16.ª
+es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos
+farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la
+Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las
+Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo
+común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las
+normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal
+propia.
+Caso: una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título:
+el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre
+productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la
+sanidad desarrolla y ejecuta si su Estatuto lo asume.
+Fuente: texto del art. 149.1; Sinopsis del art. 149
+(https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan
+la materia» son exclusivas totales, y las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una
+función ejecutiva específica, dentro de las «divisiones funcionales de carácter parcial». Para el
+régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo
+califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades
+Autónomas», se lee como legislación estatal con ejecución autonómica. -/
 def alcance149 : Materia149 → Alcance149
   | .condicionesBasicasIgualdad => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .nacionalidadEInmigracion => .exclusivaPlena
@@ -1232,14 +1377,23 @@ def alcance149 : Materia149 → Alcance149
   | .legislacionCivil => .exclusivaConSalvedadAutonomica
   | .propiedadIntelectualEIndustrial => .exclusivaPlena
   | .regimenAduanero => .exclusivaPlena
-  | .sistemaMonetario => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .sistemaMonetario => .exclusivaPlena
+  | .basesDeCreditoBancaYSeguros => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .pesasYMedidas => .exclusivaPlena
-  | .planificacionEconomica => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .basesDeLaPlanificacionEconomica => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .coordinacionDeLaPlanificacionEconomica => .exclusivaPlena
   | .haciendaGeneralYDeuda => .exclusivaPlena
   | .investigacionCientifica => .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .sanidadExterior => .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .seguridadSocial => .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .regimenJuridicoAdministraciones => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .sanidadExterior => .exclusivaPlena
+  | .basesYCoordinacionDeLaSanidad => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .productosFarmaceuticos => .legislacionEstatalEjecucionAutonomica
+  | .legislacionBasicaDeLaSeguridadSocial => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .regimenEconomicoDeLaSeguridadSocial => .legislacionEstatalEjecucionAutonomica
+  | .basesDelRegimenJuridicoDeLasAdministraciones => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .procedimientoAdministrativoComun => .legislacionEstatalEjecucionAutonomica
+  | .expropiacionForzosa => .legislacionEstatalEjecucionAutonomica
+  | .legislacionBasicaSobreContratosYResponsabilidad =>
+    .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .pescaMaritima => .exclusivaConSalvedadAutonomica
   | .marinaMercante => .exclusivaPlena
   | .ferrocarrilesYTransportes => .exclusivaPlena
@@ -1251,32 +1405,51 @@ def alcance149 : Materia149 → Alcance149
   | .mediosDeComunicacion => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .patrimonioCultural => .legislacionEstatalEjecucionAutonomica
   | .seguridadPublica => .exclusivaConSalvedadAutonomica
-  | .titulosAcademicos => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .titulosAcademicos => .legislacionEstatalEjecucionAutonomica
+  | .normasBasicasParaElDesarrolloDel27 => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .estadistica => .exclusivaPlena
   | .consultasPopulares => .exclusivaPlena
 
-/-- [CE 149.1] Las quince materias de competencia exclusiva entera del Estado. -/
+/-- [CE 149.1] Las sub-materias de competencia exclusiva entera del Estado. -/
 def materias149Exclusivas : List Materia149 :=
   [.nacionalidadEInmigracion, .relacionesInternacionales, .defensa, .administracionDeJusticia,
-    .propiedadIntelectualEIndustrial, .regimenAduanero, .pesasYMedidas, .haciendaGeneralYDeuda,
-    .marinaMercante, .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas,
-    .armasYExplosivos, .estadistica, .consultasPopulares]
+    .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario, .pesasYMedidas,
+    .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda, .sanidadExterior, .marinaMercante,
+    .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas, .armasYExplosivos, .estadistica,
+    .consultasPopulares]
 
-/-- [CE 149.1] Las materias en que el Estado solo fija bases o legislación básica. -/
+/-- [CE 149.1] Las sub-materias en que el Estado solo fija bases o legislación básica. -/
 def materias149DeBases : List Materia149 :=
-  [.condicionesBasicasIgualdad, .sistemaMonetario, .planificacionEconomica, .investigacionCientifica,
-    .sanidadExterior, .seguridadSocial, .regimenJuridicoAdministraciones, .medioAmbiente,
-    .regimenMineroYEnergia, .mediosDeComunicacion, .titulosAcademicos]
+  [.condicionesBasicasIgualdad, .basesDeCreditoBancaYSeguros, .basesDeLaPlanificacionEconomica,
+    .investigacionCientifica, .basesYCoordinacionDeLaSanidad, .legislacionBasicaDeLaSeguridadSocial,
+    .basesDelRegimenJuridicoDeLasAdministraciones, .legislacionBasicaSobreContratosYResponsabilidad,
+    .medioAmbiente, .regimenMineroYEnergia, .mediosDeComunicacion, .normasBasicasParaElDesarrolloDel27]
 
-example : materias149Exclusivas.length = 15 := by decide
-example : materias149DeBases.length = 11 := by decide
-example : alcance149 .sanidadExterior = .basesEstatalesDesarrolloYEjecucionAutonomicos := by decide
+example : materias149Exclusivas.length = 18 := by decide
+example : materias149DeBases.length = 12 := by decide
+example : alcance149 .sanidadExterior = .exclusivaPlena := by decide
 example : alcance149 .defensa = .exclusivaPlena := by decide
 example : alcance149 .legislacionCivil = .exclusivaConSalvedadAutonomica := by decide
 example : alcance149 .legislacionLaboral = .legislacionEstatalEjecucionAutonomica := by decide
 
-/-- [CE 149.1] El alcance no es el mismo para las treinta y dos materias: la competencia exclusiva
-entera solo alcanza a quince de ellas. -/
+/-- [CE 149.1] 11.ª: el sistema monetario no es de bases; solo las bases de la ordenación de crédito,
+banca y seguros dejan desarrollo a la Comunidad. -/
+example : alcance149 .sistemaMonetario = .exclusivaPlena ∧
+    alcance149 .basesDeCreditoBancaYSeguros = .basesEstatalesDesarrolloYEjecucionAutonomicos := by
+  decide
+/-- [CE 149.1] 16.ª: la sanidad exterior es del Estado entero; la sanidad interior, de bases. -/
+example : alcance149 .productosFarmaceuticos = .legislacionEstatalEjecucionAutonomica ∧
+    alcance149 .basesYCoordinacionDeLaSanidad = .basesEstatalesDesarrolloYEjecucionAutonomicos := by
+  decide
+/-- [CE 149.1] 18.ª: el procedimiento administrativo común y la expropiación forzosa son legislación
+estatal completa; el régimen jurídico de las Administraciones, solo bases. -/
+example : alcance149 .procedimientoAdministrativoComun = .legislacionEstatalEjecucionAutonomica ∧
+    alcance149 .basesDelRegimenJuridicoDeLasAdministraciones =
+      .basesEstatalesDesarrolloYEjecucionAutonomicos := by
+  decide
+
+/-- [CE 149.1] El alcance no es el mismo para todas las sub-materias: la competencia exclusiva entera
+solo alcanza a dieciocho de ellas. -/
 theorem el_149_1_no_atribuye_lo_mismo_a_todas_las_materias :
     alcance149 .defensa = .exclusivaPlena ∧
       alcance149 .medioAmbiente = .basesEstatalesDesarrolloYEjecucionAutonomicos := by
@@ -1293,49 +1466,87 @@ inductive Materia where
   | noEnumerada
   deriving Repr, DecidableEq
 
+/-- Situación de una materia en el reparto: qué asume el Estatuto de la Comunidad y si concurre el
+supuesto que la letra del art. 149.1 exige para que el Estado tenga título. -/
+structure Reparto where
+  materia : Materia
+  /-- ¿La ha asumido el Estatuto de la Comunidad? -/
+  asumida : Bool
+  /-- ¿Concurre el supuesto que la letra del art. 149.1 añade a la materia del art. 148.1 (interés
+  general, afección a más de una Comunidad, titularidad estatal, pesca marítima, seguridad pública)?
+  Sin él, el Estado no tiene título sobre la materia. -/
+  alcanzaLoEstatal : Bool := false
+  deriving Repr, DecidableEq
+
 /-- [CE 148.1] [CE 149.1] Título que el Estado conserva sobre la materia que el art. 148.1 permite
 asumir. Donde el art. 149.1 vuelve sobre la materia, la Comunidad no la tiene en exclusiva: el
 Estado conserva el alcance de esa letra y su norma prevalece ([CE 149.3]). Donde no lo hay, la
 materia asumida es de la exclusiva competencia de la Comunidad.
 
-Interpretación: se toma el título estatal que la letra del art. 149.1 da sobre el género de la
-materia; los límites territoriales o de interés general que alguna letra lleva dentro (obras de
-interés general, aguas que discurren por más de una Comunidad, puertos de interés general) son datos
-de cada caso y no se deciden aquí. -/
-def alcanceDelEstadoSobre148 : Materia148 → Option Alcance149
+Interpretación: las letras del art. 149.1 que vuelven sobre una materia del art. 148.1 lo hacen solo
+cuando concurre el supuesto que ellas mismas añaden —interés general o afección a más de una
+Comunidad, en las obras públicas (24.ª), los ferrocarriles y transportes (21.ª), las aguas (22.ª) y
+los puertos (20.ª); pesca marítima y no fluvial (19.ª); titularidad estatal o defensa contra la
+exportación y la expoliación del patrimonio cultural (28.ª); seguridad pública del 29.ª—. Ese
+supuesto entra como dato en `Reparto.alcanzaLoEstatal`: sin él, el Estado no tiene título sobre la
+materia y el art. 148.1 se queda entero.
+Caso: una autovía cuyo itinerario va entero por Galicia (art. 148.1.5.ª) no tiene prevalencia
+estatal: sin el dato, el Estado no tiene título sobre ella y es de la exclusiva competencia de la
+Comunidad; una carretera que pasa por Galicia y Asturias sí lo tiene (art. 149.1.21.ª).
+Fuente: CE 148.1.4.ª («obras públicas de interés de la Comunidad Autónoma en su propio territorio»)
+frente a 149.1.24.ª («de interés general o cuya realización afecte a más de una Comunidad»);
+148.1.5.ª frente a 149.1.21.ª («que transcurran por el territorio de más de una Comunidad»);
+148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»); 148.1.11.ª
+frente a 149.1.19.ª («pesca marítima»); 148.1.15.ª y 16.ª frente a 149.1.28.ª. Sinopsis del art. 148
+(https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura
+sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª. -/
+def alcanceDelEstadoSobre148 (alcanzaLoEstatal : Bool) : Materia148 → Option Alcance149
   | .institucionesDeAutogobierno => none
   | .terminosMunicipales => some .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .ordenacionDelTerritorio => none
-  | .obrasPublicas => some .exclusivaPlena
-  | .ferrocarrilesYCable => some .exclusivaPlena
-  | .puertosDeportivos => some .exclusivaPlena
+  | .obrasPublicas => if alcanzaLoEstatal then some .exclusivaPlena else none
+  | .ferrocarrilesYCable => if alcanzaLoEstatal then some .exclusivaPlena else none
+  | .puertosDeportivos => if alcanzaLoEstatal then some .exclusivaPlena else none
   | .agriculturaYGanaderia => some .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .montes => some .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .medioAmbiente => some .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .aprovechamientosHidraulicos => some .exclusivaPlena
-  | .pescaYCaza => some .exclusivaConSalvedadAutonomica
+  | .aprovechamientosHidraulicos => if alcanzaLoEstatal then some .exclusivaPlena else none
+  | .pescaYCaza => if alcanzaLoEstatal then some .exclusivaConSalvedadAutonomica else none
   | .feriasInteriores => none
   | .fomentoDelDesarrollo => some .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .artesania => none
-  | .museosYBibliotecas => some .legislacionEstatalEjecucionAutonomica
-  | .patrimonioMonumental => some .legislacionEstatalEjecucionAutonomica
+  | .museosYBibliotecas =>
+    if alcanzaLoEstatal then some .legislacionEstatalEjecucionAutonomica else none
+  | .patrimonioMonumental =>
+    if alcanzaLoEstatal then some .legislacionEstatalEjecucionAutonomica else none
   | .fomentoDeLaCultura => none
   | .turismo => none
   | .deporteYOcio => none
   | .asistenciaSocial => none
   | .sanidadEHigiene => some .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .vigilanciaDeEdificios => some .exclusivaConSalvedadAutonomica
+  | .vigilanciaDeEdificios => if alcanzaLoEstatal then some .exclusivaConSalvedadAutonomica else none
 
-/-- [CE 149.1] Título que la Constitución atribuye al Estado sobre la materia, si lo hay. -/
-def alcanceDelEstado : Materia → Option Alcance149
+/-- [CE 149.1] Título que la Constitución atribuye al Estado sobre el reparto, si lo hay. En las
+materias del art. 149.1 la letra ya lleva dentro sus propios límites; en las del art. 148.1 decide el
+dato `alcanzaLoEstatal`. -/
+def alcanceDelEstado (r : Reparto) : Option Alcance149 :=
+  match r.materia with
   | .del149 m => some (alcance149 m)
-  | .del148 m => alcanceDelEstadoSobre148 m
+  | .del148 m => alcanceDelEstadoSobre148 r.alcanzaLoEstatal m
   | .noEnumerada => none
 
-example : alcanceDelEstado (.del148 .sanidadEHigiene) =
+example : alcanceDelEstado { materia := .del148 .sanidadEHigiene, asumida := true } =
     some .basesEstatalesDesarrolloYEjecucionAutonomicos := by decide
-example : alcanceDelEstado (.del148 .turismo) = none := by decide
-example : alcanceDelEstado .noEnumerada = none := by decide
+example : alcanceDelEstado { materia := .del148 .turismo, asumida := true } = none := by decide
+example : alcanceDelEstado { materia := .noEnumerada, asumida := true } = none := by decide
+/-- Una carretera cuyo itinerario va entero por la Comunidad, que el Estatuto asume. -/
+def carreteraDeLaComunidad : Reparto :=
+  { materia := .del148 .ferrocarrilesYCable, asumida := true }
+
+/-- La misma materia, cuando el itinerario transcurre por más de una Comunidad. -/
+def carreteraInterautonomica : Reparto :=
+  { materia := .del148 .ferrocarrilesYCable, asumida := true, alcanzaLoEstatal := true }
+
 
 /-- Función pública sobre una materia, tal como la reparten los arts. 148 y 149. -/
 inductive Funcion where
@@ -1358,13 +1569,6 @@ inductive Titularidad where
   | noAtribuida
   deriving Repr, DecidableEq
 
-/-- Situación de una materia en el reparto: qué asume el Estatuto de la Comunidad. -/
-structure Reparto where
-  materia : Materia
-  /-- ¿La ha asumido el Estatuto de la Comunidad? -/
-  asumida : Bool
-  deriving Repr, DecidableEq
-
 /-- [CE 149.1] [CE 149.3] Titular de cada función sobre la materia. En las materias del art. 149.1
 el reparto es el de la letra: la legislación (plena o de bases) es del Estado, y la Comunidad solo
 puede tener desarrollo o ejecución en el ámbito que la letra le deje y que su Estatuto haya asumido;
@@ -1372,7 +1576,7 @@ lo que el Estatuto no asuma lo cubre el Estado por la cláusula residual del art
 materias sin título estatal, todas las funciones son de la Comunidad si el Estatuto las asume y del
 Estado si no. -/
 def titular (r : Reparto) (f : Funcion) : Titularidad :=
-  match alcanceDelEstado r.materia, f with
+  match alcanceDelEstado r, f with
   | none, _ => if r.asumida then .comunidad else .estado
   | some .exclusivaPlena, .bases => .noAtribuida
   | some .exclusivaPlena, _ => .estado
@@ -1393,7 +1597,7 @@ def titular (r : Reparto) (f : Funcion) : Titularidad :=
 sobre la materia y el Estatuto la ha asumido. Las materias del art. 149.1 nunca lo son, ni siquiera
 las de bases: el Estado conserva la suya y su norma prevalece en ese ámbito. -/
 def exclusivaDeLaComunidad (r : Reparto) : Bool :=
-  (alcanceDelEstado r.materia).isNone && r.asumida
+  (alcanceDelEstado r).isNone && r.asumida
 
 /-- [CE 149.3] En caso de conflicto prevalecen las normas del Estado, salvo en lo atribuido a la
 exclusiva competencia de la Comunidad. -/
@@ -1412,23 +1616,31 @@ example : titular { materia := .del149 .defensa, asumida := true } .legislacion 
 
 /-- [CE 149.1] 16.ª: el Estado fija las bases y la coordinación general de la sanidad, y la Comunidad
 puede desarrollar y ejecutar si su Estatuto lo asume. -/
-example : titular { materia := .del149 .sanidadExterior, asumida := true } .bases = .estado := by
-  decide
-example : titular { materia := .del149 .sanidadExterior, asumida := true } .desarrollo = .comunidad :=
-  by decide
-example : titular { materia := .del149 .sanidadExterior, asumida := true } .ejecucion = .comunidad :=
-  by decide
-/-- [CE 149.1] 18.ª: las bases del régimen jurídico de las Administraciones públicas son del Estado. -/
-example : titular { materia := .del149 .regimenJuridicoAdministraciones, asumida := true } .bases =
+example : titular { materia := .del149 .basesYCoordinacionDeLaSanidad, asumida := true } .bases =
     .estado := by decide
+example : titular { materia := .del149 .basesYCoordinacionDeLaSanidad, asumida := true } .desarrollo =
+    .comunidad := by decide
+example : titular { materia := .del149 .basesYCoordinacionDeLaSanidad, asumida := true } .ejecucion =
+    .comunidad := by decide
+/-- [CE 149.1] 16.ª: la sanidad exterior es del Estado entero: la Comunidad no legisla, ni desarrolla,
+ni ejecuta. -/
+example : titular { materia := .del149 .sanidadExterior, asumida := true } .ejecucion = .estado := by
+  decide
+/-- [CE 149.1] 18.ª: las bases del régimen jurídico de las Administraciones públicas son del Estado. -/
+example :
+    titular { materia := .del149 .basesDelRegimenJuridicoDeLasAdministraciones, asumida := true }
+        .bases = .estado := by
+  decide
 /-- [CE 149.1] 23.ª: la legislación básica del medio ambiente es del Estado y la Comunidad desarrolla
 y puede añadir normas adicionales de protección. -/
 example : titular { materia := .del149 .medioAmbiente, asumida := true } .bases = .estado := by decide
 example : titular { materia := .del149 .medioAmbiente, asumida := true } .desarrollo = .comunidad := by
   decide
 /-- [CE 149.1] 17.ª: la ejecución de los servicios de la Seguridad Social es de la Comunidad. -/
-example : titular { materia := .del149 .seguridadSocial, asumida := true } .ejecucion = .comunidad := by
-  decide
+example : titular { materia := .del149 .legislacionBasicaDeLaSeguridadSocial, asumida := true }
+    .ejecucion = .comunidad := by decide
+example : titular { materia := .del149 .regimenEconomicoDeLaSeguridadSocial, asumida := true }
+    .ejecucion = .comunidad := by decide
 /-- [CE 149.1] 7.ª: la Comunidad ejecuta la legislación laboral, pero no la dicta. -/
 example : titular { materia := .del149 .legislacionLaboral, asumida := true } .ejecucion = .comunidad :=
   by decide
@@ -1461,9 +1673,25 @@ competencia, y ahí no prevalece la norma estatal. -/
 example : exclusivaDeLaComunidad { materia := .noEnumerada, asumida := true } = true := by decide
 example : prevaleceLaNormaEstatal { materia := .noEnumerada, asumida := true } = false := by decide
 
+/-- [CE 148.1] [CE 149.1] Una carretera cuyo itinerario va entero por la Comunidad no tiene título
+estatal: falta el supuesto del 149.1.21.ª y el art. 148.1.5.ª se queda entero, de modo que es de la
+exclusiva competencia de la Comunidad y no hay prevalencia estatal. -/
+theorem la_carretera_de_la_comunidad_no_tiene_titulo_estatal :
+    alcanceDelEstado carreteraDeLaComunidad = none ∧
+      exclusivaDeLaComunidad carreteraDeLaComunidad = true ∧
+        prevaleceLaNormaEstatal carreteraDeLaComunidad = false := by
+  decide
+
+/-- La misma carretera, si transcurre por más de una Comunidad, sí tiene título estatal y la norma
+del Estado prevalece ([CE 149.1.21.ª], [CE 149.3]). -/
+theorem la_carretera_interautonomica_es_del_estado :
+    alcanceDelEstado carreteraInterautonomica = some .exclusivaPlena ∧
+      prevaleceLaNormaEstatal carreteraInterautonomica = true := by
+  decide
+
 /-- [CE 149.3] La cláusula residual atribuye al Estado una materia que ningún Estatuto ha asumido. -/
 theorem la_clausula_residual_atribuye_al_estado (r : Reparto) (f : Funcion)
-    (he : alcanceDelEstado r.materia = none) (ha : r.asumida = false) :
+    (he : alcanceDelEstado r = none) (ha : r.asumida = false) :
     titular r f = .estado := by
   unfold titular
   rw [he]
@@ -1490,11 +1718,12 @@ theorem el_estatuto_puede_asumir_el_desarrollo_y_la_ejecucion (m : Materia149) (
 /-- [CE 149.1] 16.ª, 18.ª y 23.ª: el Estado no puede quedarse con el desarrollo ni con la ejecución
 de las materias de bases si el Estatuto las asume. -/
 theorem en_las_materias_de_bases_el_estado_solo_tiene_las_bases :
-    titular { materia := .del149 .sanidadExterior, asumida := true } .bases = .estado ∧
-      titular { materia := .del149 .sanidadExterior, asumida := true } .desarrollo = .comunidad ∧
+    titular { materia := .del149 .basesYCoordinacionDeLaSanidad, asumida := true } .bases = .estado ∧
+      titular { materia := .del149 .basesYCoordinacionDeLaSanidad, asumida := true } .desarrollo =
+        .comunidad ∧
         titular { materia := .del149 .medioAmbiente, asumida := true } .desarrollo = .comunidad ∧
-          titular { materia := .del149 .regimenJuridicoAdministraciones, asumida := true } .bases =
-            .estado := by
+          titular { materia := .del149 .basesDelRegimenJuridicoDeLasAdministraciones, asumida := true }
+              .bases = .estado := by
   decide
 
 /-- [CE 149.1] Lo que el Estatuto no asume lo cubre el Estado: en una materia de bases, si la
@@ -1506,10 +1735,10 @@ theorem lo_no_asumido_lo_cubre_el_estado (m : Materia149)
 
 /-- [CE 149.3] Una materia sin título estatal que el Estatuto asume es de la exclusiva competencia de
 la Comunidad. -/
-theorem la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad (m : Materia)
-    (he : alcanceDelEstado m = none) :
-    exclusivaDeLaComunidad { materia := m, asumida := true } = true := by
-  simp [exclusivaDeLaComunidad, he]
+theorem la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad (r : Reparto)
+    (ha : r.asumida = true) (he : alcanceDelEstado r = none) :
+    exclusivaDeLaComunidad r = true := by
+  simp [exclusivaDeLaComunidad, he, ha]
 
 /-- [CE 149.3] Las materias del art. 149.1 nunca son de la exclusiva competencia de la Comunidad: el
 Estado conserva el título que la letra le da, aunque solo sea de bases, y su norma prevalece. -/
@@ -1545,14 +1774,12 @@ theorem la_supletoriedad_depende_del_criterio (r : Reparto)
 /-- [CE 149.3] La supletoriedad literal no es un título competencial: sirve para integrar, no para
 desplazar la competencia de la Comunidad, que por eso mantiene la suya en las materias sin título
 estatal. -/
-theorem la_supletoriedad_no_atribuye_competencia (m : Materia) (asumida : Bool)
-    (he : alcanceDelEstado m = none) (ha : asumida = true) :
-    derechoEstatalSupletorio { supletoriedadSinExcepciones := false }
-        { materia := m, asumida := asumida } = false ∧
-      exclusivaDeLaComunidad { materia := m, asumida := asumida } = true := by
-  subst ha
-  exact ⟨by simp [derechoEstatalSupletorio, exclusivaDeLaComunidad, he],
-    la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad m he⟩
+theorem la_supletoriedad_no_atribuye_competencia (r : Reparto)
+    (he : alcanceDelEstado r = none) (ha : r.asumida = true) :
+    derechoEstatalSupletorio { supletoriedadSinExcepciones := false } r = false ∧
+      exclusivaDeLaComunidad r = true := by
+  exact ⟨by simp [derechoEstatalSupletorio, exclusivaDeLaComunidad, he, ha],
+    la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad r ha he⟩
 
 /-- [CE 148.2] Una ampliación de competencias al amparo del art. 148.2. -/
 structure Ampliacion where
