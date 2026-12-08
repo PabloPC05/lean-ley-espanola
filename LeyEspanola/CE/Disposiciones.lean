@@ -89,12 +89,12 @@ structure SituacionForal where
   /-- ¿Está amparada por los derechos forales en el ámbito del Derecho privado? -/
   amparadaPorElFuero : Bool := false
   /-- ¿La declaración de mayoría de edad del art. 12 la modifica o la extingue? -/
-  laAlcanzaLaReglaDelArt12 : Bool := false
+  afectadaPorArt12 : Bool := false
   deriving Repr
 
 /-- [CE DA2] ¿Queda la situación perjudicada por la declaración de mayoría de edad del art. 12? -/
 def SituacionForal.AfectadaPorElArt12 (s : SituacionForal) : Prop :=
-  s.laAlcanzaLaReglaDelArt12 = true
+  s.afectadaPorArt12 = true
 
 instance (s : SituacionForal) : Decidable s.AfectadaPorElArt12 :=
   inferInstanceAs (Decidable (_ = true))
@@ -105,7 +105,7 @@ regla general no la alcanza.
 
 -- ENLACE: CE art. 12 (TituloI.Capitulo1) -/
 def SituacionForal.Conforme (s : SituacionForal) : Prop :=
-  s.amparadaPorElFuero = true → s.laAlcanzaLaReglaDelArt12 = false
+  s.amparadaPorElFuero = true → s.afectadaPorArt12 = false
 
 instance (s : SituacionForal) : Decidable s.Conforme :=
   inferInstanceAs (Decidable (_ → _))
@@ -117,7 +117,7 @@ example : ¬ (⟨true, true⟩ : SituacionForal).Conforme := by decide
 
 /-- El fuero desplaza a la regla general del art. 12: la situación amparada no queda afectada. -/
 theorem el_fuero_prevalece_sobre_el_art_12 (s : SituacionForal)
-    (h : s.amparadaPorElFuero = true) (h2 : s.laAlcanzaLaReglaDelArt12 = true) : ¬ s.Conforme := by
+    (h : s.amparadaPorElFuero = true) (h2 : s.afectadaPorArt12 = true) : ¬ s.Conforme := by
   simp [SituacionForal.Conforme, h, h2]
 
 /-- Quién informa el proyecto de modificación del régimen económico y fiscal de Canarias. -/

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - constitucion
+  pull_request:
+
+# Una sola ejecución por rama: la nueva cancela la anterior.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: comprobar.sh
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      # La toolchain la fija lean-toolchain; la clave de caché la sigue, de modo que un cambio
+      # de versión de Lean invalida la caché. `.lake/build` se restaura con clave parcial:
+      # lake recompila solo lo que haya cambiado.
+      - name: Caché de elan y de artefactos de lake
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            .lake/build
+          key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
+          restore-keys: |
+            elan-${{ runner.os }}-
+
+      # `--default-toolchain none`: no instala ninguna toolchain por defecto, así que el primer
+      # `lean` que se ejecuta es el que pide lean-toolchain.
+      - name: Instalar elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSfL \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Comprobar la versión de Lean
+        run: |
+          elan show
+          lean --version
+
+      - name: Compilar, atajos prohibidos, cobertura, remisiones y desfase
+        run: ./scripts/comprobar.sh
