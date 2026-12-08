@@ -64,7 +64,23 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
 8. **Propuestas para el núcleo.** Si algo debería ir en `Nucleo/` porque lo usan varios títulos,
    defínelo en tu fichero y añade al final una sección `/-! ## Propuestas para el núcleo -/` que lo
    explique.
-9. **Terminar.** `scripts/comprobar.sh <tu módulo> --rango <tu rango>` debe acabar en `OK`, sin
+9. **Criterios interpretativos.** Cuando el texto admite más de una lectura razonable y la
+   diferencia cambia resultados, no la fijes en silencio: cada módulo que lo necesite define
+   ```lean
+   /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+   structure Criterios where
+     /-- Art. 113.3: ... `true` = lectura X (adoptada por defecto), `false` = lectura Y. -/
+     nombreDelCriterio : Bool := true
+   ```
+   y las definiciones afectadas reciben `(c : Criterios := {})`. Los teoremas que salen del texto
+   literal se enuncian `∀ c : Criterios`; los que dependen de una lectura lo dicen en su
+   hipótesis o en su enunciado. Lo que el texto fija sin ambigüedad no es un criterio: se modela
+   tal cual. Cifras que el texto no da (p. ej. «fundamentalmente», «tres meses» en días) son
+   parámetros, no constantes inventadas.
+10. **Teoremas con contenido.** Un teorema cuyo enunciado se cumple para cualquier dato
+   (p. ej. «la moción aprobada hace Presidente al candidato» demostrado sin usar que fue aprobada)
+   no comprueba nada: la hipótesis que da sentido al nombre debe aparecer y usarse.
+11. **Terminar.** `scripts/comprobar.sh <tu módulo> --rango <tu rango>` debe acabar en `OK`, sin
    apartados de tu rango sin citar. Luego haz commit de tus ficheros.
 
 ## Estructura
