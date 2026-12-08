@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Informe de auditoría jurídica: todas las interpretaciones, dudas y criterios de la
+formalización, en Markdown y sin Lean, para que los revise un jurista.
+
+  scripts/auditoria.py                    escribe auditoria/CE.md
+  scripts/auditoria.py --salida -         lo imprime
+  scripts/auditoria.py --pendientes       solo las notas sin «Caso:» o sin «Fuente:»
+
+Extrae de los docstrings los fragmentos que empiezan por «Interpretación:» o «Duda:», y todos
+los campos de las estructuras `Criterios` (bifurcaciones interpretativas parametrizadas). Para
+cada uno da: artículo citado, declaración, fichero:línea, la decisión tomada, el caso concreto
+(«Caso: …») y la fuente que la respalda («Fuente: …», p. ej. Sinopsis del Congreso, LOTC,
+Reglamento del Congreso, STC).
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+CITA = re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]")
+CLAVES = ("Interpretación:", "Simplificación:", "Duda:", "Caso:", "Fuente:")
+LISTAS = {"Interpretaciones:": "Interpretación", "Simplificaciones:": "Simplificación", "Dudas:": "Duda"}
+ART_PROSA = re.compile(r"\barts?\.\s*(\d+)(?:\.(\d+))?")
+DECL = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+    r"(def|theorem|lemma|structure|inductive|abbrev|instance|example|class)\s+([^\s:(\[{]*)"
+)
+CAMPO = re.compile(r"^\s+([a-zA-Z_][\w']*)\s*:\s*([^:=]+?)(?::=\s*(.+))?$")
+
+
+@dataclass
+class Nota:
+    tipo: str                    # "Interpretación", "Simplificación", "Duda" o "Criterio"
+    fichero: str
+    linea: int
+    declaracion: str
+    citas: list[str]
+    texto: str
+    caso: str = ""
+    fuente: str = ""
+    defecto: str = ""
+    extra: list[str] = field(default_factory=list)
+
+    @property
+    def orden(self) -> tuple:
+        c = self.citas[0] if self.citas else "999"
+        base = c.split(".")[0]
+        num = int(base) if base.isdigit() else 1000
+        return (num, c, self.fichero, self.linea)
+
+
+def limpiar(t: str) -> str:
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def trozos(doc: str) -> dict[str, list[str]]:
+    """Parte el docstring por las palabras clave. Cada trozo llega hasta la siguiente clave o
+    hasta un párrafo en blanco."""
+    res: dict[str, list[str]] = {}
+    patron = re.compile("(" + "|".join(re.escape(k) for k in CLAVES) + ")")
+    for parrafo in re.split(r"\n\s*\n", doc):
+        partes = patron.split(parrafo)
+        for i in range(1, len(partes), 2):
+            clave = partes[i][:-1]
+            res.setdefault(clave, []).append(limpiar(partes[i + 1]))
+    return res
+
+
+def listas(doc: str) -> list[tuple[str, str]]:
+    """Viñetas bajo «Interpretaciones:», «Simplificaciones:» o «Dudas:»."""
+    res = []
+    tipo = None
+    actual: list[str] = []
+    def cerrar():
+        if tipo and actual:
+            res.append((tipo, limpiar(" ".join(actual))))
+    for l in doc.splitlines():
+        e = l.strip()
+        if e in LISTAS:
+            cerrar(); actual = []; tipo = LISTAS[e]; continue
+        if tipo is None:
+            continue
+        if e.startswith(("* ", "- ")):
+            cerrar(); actual = [e[2:]]
+        elif e and actual and l.startswith((" ", "\t")):
+            actual.append(e)
+        else:
+            cerrar(); actual = []; tipo = None
+    cerrar()
+    return res
+
+
+def citas_de(doc: str) -> list[str]:
+    vistas = []
+    for m in CITA.finditer(doc):
+        c = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+        if c not in vistas:
+            vistas.append(c)
+    if not vistas:
+        for m in ART_PROSA.finditer(doc):
+            c = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+            if c not in vistas:
+                vistas.append(c)
+    return vistas
+
+
+def analizar(f: Path) -> list[Nota]:
+    rel = str(f.relative_to(RAIZ))
+    lineas = f.read_text(encoding="utf-8").splitlines()
+    notas: list[Nota] = []
+    i = 0
+    estructura_actual = ""
+    while i < len(lineas):
+        l = lineas[i]
+        if m := re.match(r"^\s*structure\s+(\w+)", l):
+            estructura_actual = m.group(1)
+        elif re.match(r"^\S", l) and not l.startswith("/-"):
+            if not re.match(r"^\s*structure", l):
+                estructura_actual = estructura_actual if l.startswith(" ") else ""
+        ini = l.find("/--")
+        ini_mod = l.find("/-!")
+        if ini < 0 and ini_mod < 0:
+            i += 1
+            continue
+        # recoger el docstring
+        inicio = i
+        cuerpo = [l[(ini if ini >= 0 else ini_mod) + 3:]]
+        while "-/" not in cuerpo[-1]:
+            i += 1
+            if i >= len(lineas):
+                break
+            cuerpo.append(lineas[i])
+        cuerpo[-1] = cuerpo[-1].split("-/")[0]
+        doc = "\n".join(cuerpo)
+        # declaración que documenta
+        j = i + 1
+        while j < len(lineas) and not lineas[j].strip():
+            j += 1
+        sig = lineas[j] if j < len(lineas) else ""
+        decl = ""
+        defecto = ""
+        es_campo_criterio = False
+        if m := DECL.match(sig):
+            decl = f"{m.group(1)} {m.group(2)}".strip()
+            if m.group(1) == "structure":
+                estructura_actual = m.group(2)
+        elif (m := CAMPO.match(sig)) and estructura_actual == "Criterios":
+            decl = f"Criterios.{m.group(1)}"
+            defecto = (m.group(3) or "").strip()
+            es_campo_criterio = True
+        elif ini_mod >= 0:
+            decl = "(módulo)"
+        t = trozos(doc)
+        citas = citas_de(doc)
+        caso = " / ".join(t.get("Caso", []))
+        fuente = " / ".join(t.get("Fuente", []))
+        if es_campo_criterio:
+            texto = limpiar(CITA.sub("", doc)) if not t.get("Interpretación") else " ".join(t["Interpretación"])
+            notas.append(Nota("Criterio", rel, inicio + 1, decl, citas, texto, caso, fuente, defecto))
+        else:
+            for tipo in ("Interpretación", "Simplificación", "Duda"):
+                for texto in t.get(tipo, []):
+                    notas.append(Nota(tipo, rel, inicio + 1, decl, citas, texto, caso, fuente))
+            for tipo, texto in listas(doc):
+                c2 = citas_de(texto) or citas
+                t2 = trozos(texto)
+                base = texto.split("Caso:")[0].split("Fuente:")[0].strip()
+                notas.append(Nota(tipo, rel, inicio + 1, decl, c2, base,
+                                  " / ".join(t2.get("Caso", [])), " / ".join(t2.get("Fuente", []))))
+        i += 1
+    return notas
+
+
+def informe(notas: list[Nota]) -> str:
+    total = len(notas)
+    sin_caso = sum(1 for n in notas if not n.caso)
+    sin_fuente = sum(1 for n in notas if not n.fuente)
+    por_tipo = {t: sum(1 for n in notas if n.tipo == t) for t in ("Criterio", "Interpretación", "Simplificación", "Duda")}
+    out = [
+        "# Auditoría jurídica de la formalización de la Constitución",
+        "",
+        "Generado por `scripts/auditoria.py` a partir de los docstrings del código Lean. No editar a",
+        "mano: se corrige en el código y se regenera.",
+        "",
+        "Cada entrada es una decisión que el texto constitucional no zanja por sí solo:",
+        "",
+        "- **Criterio**: bifurcación parametrizada en una estructura `Criterios`; la formalización",
+        "  admite las dos lecturas y los teoremas dicen de cuál dependen.",
+        "- **Interpretación**: lectura fijada en el código.",
+        "- **Simplificación**: parte del precepto que se deja fuera o se modela de forma más pobre.",
+        "- **Duda**: cuestión abierta que se ha dejado anotada.",
+        "",
+        f"Total: {total} ({por_tipo['Criterio']} criterios, {por_tipo['Interpretación']} interpretaciones, "
+        f"{por_tipo['Simplificación']} simplificaciones, {por_tipo['Duda']} dudas). Sin caso concreto: {sin_caso}. Sin fuente que la respalde: {sin_fuente}.",
+        "",
+        "Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso "
+        "(https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del "
+        "Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.",
+        "",
+    ]
+    actual = None
+    for n in sorted(notas, key=lambda n: n.orden):
+        art = n.citas[0].split(".")[0] if n.citas else "sin cita"
+        if art != actual:
+            actual = art
+            titulo = f"Artículo {art}" if art.isdigit() else ("Sin cita" if art == "sin cita" else f"Disposición {art}")
+            out += ["", f"## {titulo}", ""]
+        citas = " ".join(f"[CE {c}]" for c in n.citas) or "—"
+        out.append(f"### {n.tipo} · {citas} · `{n.declaracion or '?'}`")
+        out.append("")
+        out.append(f"- **Dónde:** `{n.fichero}:{n.linea}`")
+        if n.tipo == "Criterio":
+            out.append(f"- **Bifurcación:** {n.texto}")
+            out.append(f"- **Lectura por defecto:** `{n.defecto or '?'}`")
+        else:
+            out.append(f"- **Decisión:** {n.texto}")
+        out.append(f"- **Caso:** {n.caso or '_falta_'}")
+        out.append(f"- **Fuente:** {n.fuente or '_sin contrastar_'}")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--salida", default=str(RAIZ / "auditoria/CE.md"))
+    ap.add_argument("--pendientes", action="store_true")
+    a = ap.parse_args()
+    notas = []
+    for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
+        notas += analizar(f)
+    if a.pendientes:
+        notas = [n for n in notas if not n.caso or not n.fuente]
+    texto = informe(notas)
+    if a.salida == "-":
+        sys.stdout.write(texto)
+    else:
+        p = Path(a.salida)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(texto, encoding="utf-8")
+        print(f"Escrito {p.relative_to(RAIZ) if p.is_relative_to(RAIZ) else p}: {len(notas)} notas")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

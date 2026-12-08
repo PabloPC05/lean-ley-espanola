@@ -49,6 +49,14 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
    «Interpretación:». Si una regla depende de una ley de desarrollo (p. ej. «en los términos que
    establezca una ley orgánica»), modela lo que fija la Constitución y deja lo demás como
    parámetro o campo, explicándolo.
+   Cada «Interpretación:», «Simplificación:» o «Duda:» (y cada campo de `Criterios`) lleva detrás
+   `Caso: …` (un ejemplo concreto en español llano donde la decisión cambia el resultado) y
+   `Fuente: …` cuando la respalde algo verificable: la Sinopsis del Congreso del artículo
+   (https://constitucion.congreso.es/detalle-articulo?numero=N), la LOTC, la LO 4/1981, los
+   Reglamentos del Congreso o del Senado, otra ley de desarrollo o una STC, con su cita. No se usa
+   como fuente la memoria del modelo. Lo que zanje una ley de desarrollo o doctrina asentada del TC
+   se modela así y se cita; lo que siga siendo opinable se deja en `Criterios`.
+   `scripts/auditoria.py` reúne todo esto en `auditoria/CE.md` para revisarlo sin leer Lean.
 4. **Prohibido**: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`. Los
    conceptos que la Constitución no define se modelan como parámetros, campos de estructuras o
    tipos inductivos, nunca como axiomas.
@@ -89,6 +97,7 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
 fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un commit
 scripts/norma.py         texto por artículo, estructura generada, cobertura
 scripts/comprobar.sh     compilar + atajos prohibidos + cobertura
+scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md
 LeyEspanola/Nucleo/      vocabulario común: votaciones y mayorías, órganos, normas, plazos...
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
 ```
