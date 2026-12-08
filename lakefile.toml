@@ -1,0 +1,5 @@
+name = "LeyEspanola"
+defaultTargets = ["LeyEspanola"]
+
+[[lean_lib]]
+name = "LeyEspanola"

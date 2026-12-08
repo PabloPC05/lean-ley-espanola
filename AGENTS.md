@@ -1,0 +1,78 @@
+# Reglas para formalizar la ley española en Lean
+
+Este repositorio formaliza normas españolas en Lean 4 (sin Mathlib). Empezamos por la
+Constitución (CE). Estas reglas valen para personas y agentes.
+
+## Qué significa «formalizar» aquí
+
+No se traduce el texto palabra por palabra. Se convierte en Lean **lo que tiene una regla
+comprobable**: quién puede hacer qué, con qué mayoría, en qué plazo, qué norma o procedimiento
+corresponde, qué órganos existen y cómo se componen, qué remite a qué. Lo que es una
+proclamación de valores o un mandato sin regla concreta se **registra como no formalizado**, con
+el motivo.
+
+Cada regla formalizada viene con **comprobaciones**: casos concretos (`example ... := by decide`),
+al menos uno que cumple y otro que no, y teoremas con consecuencias que un jurista reconocería
+(p. ej. «el art. 14 no exige reforma agravada»). Son lo que demuestra que la formalización dice
+lo que dice el texto: si un caso razonable da el resultado equivocado, el modelo está mal.
+
+## El modelo a seguir
+
+`LeyEspanola/CE/TituloX.lean` es el ejemplo de referencia. Léelo entero antes de empezar y copia
+su estilo: docstring de módulo con lo formalizado y las simplificaciones, una sección por bloque,
+`def` + instancia `Decidable` + `example`s + teoremas.
+
+## Herramientas
+
+- `scripts/norma.py articulo 87 88 DT4` — texto oficial de esos preceptos y las citas que les
+  corresponden. **Trabaja siempre sobre este texto**, no de memoria: está consolidado a 2026 (el
+  art. 69.3 se reformó en 2026, el 49 en 2024, el 135 en 2011, el 13.2 en 1992).
+- `scripts/comprobar.sh LeyEspanola.CE.TituloIII.Camaras --rango 66-80` — compila tu módulo,
+  busca atajos prohibidos y dice qué apartados de tu rango faltan por citar.
+- `lake build` compila todo.
+
+## Reglas obligatorias
+
+1. **Toca solo tus ficheros.** No edites `LeyEspanola/Nucleo/`, `CE/Estructura.lean` (es
+   generado), `LeyEspanola.lean` ni los ficheros de otros títulos.
+2. **Citas.** Cada apartado de tu rango tiene que aparecer como `[CE 87.1]` (o `[CE 166]` si el
+   artículo no tiene apartados numerados; `[CE DT4.1]`, `[CE DA1]`, `[CE DD.3]`, `[CE DF]` en las
+   disposiciones):
+   - en el docstring de la declaración que lo formaliza, o
+   - en la lista «No formalizado» del docstring del módulo, con este formato exacto y el motivo:
+     `- [CE 1.1] no formalizado: proclama valores superiores sin regla comprobable.`
+   El objetivo es formalizar todo lo que tenga regla; marca como no formalizado solo lo que de
+   verdad no la tiene. Un apartado puede estar en parte formalizado y en parte no: cítalo en la
+   declaración y explica en el docstring qué queda fuera.
+3. **Fidelidad.** No añadas contenido que no esté en el texto. Si interpretas algo (una mayoría
+   que el texto no fija, una palabra ambigua), escríbelo en el docstring empezando por
+   «Interpretación:». Si una regla depende de una ley de desarrollo (p. ej. «en los términos que
+   establezca una ley orgánica»), modela lo que fija la Constitución y deja lo demás como
+   parámetro o campo, explicándolo.
+4. **Prohibido**: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`. Los
+   conceptos que la Constitución no define se modelan como parámetros, campos de estructuras o
+   tipos inductivos, nunca como axiomas.
+5. **Nombres en español**, sin tildes ni eñes en los identificadores (`anios`, `Camara`).
+   Proposiciones y estructuras en `UpperCamelCase` (`AprobadaOrdinaria`), funciones y datos en
+   `lowerCamelCase` (`procedimiento`). Namespace: el que trae tu fichero.
+6. **Decidibilidad.** Todo predicado sobre datos finitos lleva instancia `Decidable` para que los
+   casos se comprueben con `decide`.
+7. **Remisiones a otros títulos.** Para remitir a partes enteras de la Constitución usa
+   `CE/Estructura.lean` (`ubicacion`, `Articulo.enTitulo`, `enCapitulo`, `enSeccion`). Si
+   necesitas un concepto que se formaliza en otro título, define una versión mínima en tu fichero
+   y márcala con un comentario `-- ENLACE: CE art. 87 (TituloIII.Leyes)`; se unificará después.
+8. **Propuestas para el núcleo.** Si algo debería ir en `Nucleo/` porque lo usan varios títulos,
+   defínelo en tu fichero y añade al final una sección `/-! ## Propuestas para el núcleo -/` que lo
+   explique.
+9. **Terminar.** `scripts/comprobar.sh <tu módulo> --rango <tu rango>` debe acabar en `OK`, sin
+   apartados de tu rango sin citar. Luego haz commit de tus ficheros.
+
+## Estructura
+
+```
+fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un commit
+scripts/norma.py         texto por artículo, estructura generada, cobertura
+scripts/comprobar.sh     compilar + atajos prohibidos + cobertura
+LeyEspanola/Nucleo/      vocabulario común: votaciones y mayorías, órganos, normas, plazos...
+LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
+```
