@@ -23,23 +23,57 @@ Simplificaciones:
 * El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX y cuyo módulo se importa:
   aquí solo se registra a qué preceptos alcanza ese enjuiciamiento, no la legitimación ni el
   procedimiento.
+  Caso: una ley que lesiona un derecho del Capítulo segundo se enjuicia por recurso de
+  inconstitucionalidad; el modelo solo registra que ese enjuiciamiento existe.
+  Fuente: texto del art. 53.1, que se remite expresamente al art. 161.1.a.
 * El art. 54 se formaliza con los datos que el precepto nombra —norma reguladora, designación por las
   Cortes, condición de alto comisionado, supervisión de la Administración y deber de dar cuenta—; son
   datos del caso, no órganos del modelo, y `Defensor.Conforme` comprueba su conjunción.
+  Caso: un Defensor designado por el Gobierno, aunque lo regule una ley orgánica, no es conforme con
+  el art. 54.
+  Fuente: Sinopsis del art. 54 (https://constitucion.congreso.es/detalle-articulo?numero=54), que
+  describe la institución como encargada de supervisar la actuación administrativa y obligada a dar
+  cuenta a las Cortes mediante informe anual.
 * El art. 53.2 deja a la ley el procedimiento preferente y sumario y el recurso de amparo: se
-  formaliza a qué preceptos alcanzan, no cómo se tramitan. Queda fuera la exigencia de agotar la vía
-  ordinaria que expresa el «en su caso» del precepto.
-* El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fija la
-  ley orgánica que lo desarrolla. Se modela la designación por las Cortes, sin mayoría.
+  formaliza a qué preceptos alcanzan, no cómo se tramitan. El «en su caso» del precepto —que el amparo
+  exige agotar la vía judicial previa— lo concreta la ley que lo regula, y se modela tal como ella lo
+  fija: `RecursoDeAmparo.admisible` exige el agotamiento y el plazo de la LOTC (arts. 43.1 y 44.1.a
+  para el agotamiento; 43.2 y 44.2 para los veinte y treinta días). El plazo llega como parámetro,
+  porque lo pone la ley.
+  Caso: un ciudadano a quien se deniega una manifestación acude directamente al Tribunal
+  Constitucional sin haber recurrido ante los tribunales: el amparo no es admisible.
+  Fuente: LOTC, arts. 43.1, 43.2, 44.1.a y 44.2 (fuentes/es/BOE-A-1979-23709.md), y Sinopsis del
+  art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que describe el amparo como
+  recurso complementario que requiere el agotamiento de la vía judicial previa.
+* El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fija la ley
+  orgánica que lo desarrolla, y el modelo la recibe como parámetro (`mayoriaDeDesignacion`, tres
+  quintos de cada Cámara). Se modela la designación con esa mayoría y no sin ninguna.
+  Caso: un candidato con 190 diputados a favor —mayoría absoluta, pero por debajo de los 210 que son
+  tres quintos de 350— y 130 senadores no queda designado.
+  Fuente: LO 3/1981, del Defensor del Pueblo, art. 2.4 (fuentes/es/BOE-A-1981-10325.md), que exige
+  una votación favorable de las tres quintas partes de los miembros del Congreso y su ratificación por
+  la misma mayoría del Senado; la Sinopsis del art. 54
+  (https://constitucion.congreso.es/detalle-articulo?numero=54) lo resume en sendas mayorías de tres
+  quintos de cada Cámara.
 
-Interpretación:
+Interpretaciones:
 * «Sólo por ley» (art. 53.1) se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las
   exclusiones adicionales —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la
   materia la exige (art. 81)— son reglas de esos artículos y el modelo no las duplica: aquí un
   decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
+  Caso: la regulación de un derecho de la Sección 1.ª por reglamento no cumple el art. 53.1, y por
+  decreto-ley depende del límite del art. 86.1.
+  Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que
+  remite al art. 86.1 para el decreto-ley y exige ley orgánica para el desarrollo de los derechos
+  fundamentales y libertades públicas.
 * El art. 53.2 atribuye el procedimiento preferente y sumario al art. 14 y a la Sección 1.ª del
   Capítulo segundo. «Este último recurso» se lee como el recurso de amparo solo: la objeción de
   conciencia del art. 30.2 tiene amparo pero no el procedimiento preferente y sumario.
+  Caso: un objetor de conciencia puede acudir al amparo, pero no tiene el procedimiento preferente y
+  sumario del art. 53.2.
+  Fuente: LOTC, art. 41.1 (fuentes/es/BOE-A-1979-23709.md), que extiende el amparo a los arts. 14 a
+  29 y a la objeción de conciencia del art. 30, y Sinopsis del art. 53
+  (https://constitucion.congreso.es/detalle-articulo?numero=53).
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo4
@@ -188,6 +222,45 @@ example : amparo { articulo := 24, apartado := some 1 } = true := by decide
 /-- El derecho a la negociación colectiva del art. 37.2 no la tiene: está en la Sección 2.ª. -/
 example : amparo { articulo := 37, apartado := some 2 } = false := by decide
 
+/-- [CE 53.2] Supuesto de recurso de amparo, con lo que la ley que lo regula exige para admitirlo. -/
+structure RecursoDeAmparo where
+  /-- ¿Se ha agotado la vía judicial previa? Es el «en su caso» del precepto, que desarrolla la LOTC. -/
+  agotadaViaJudicial : Bool
+  /-- Días transcurridos desde la notificación de la resolución judicial. -/
+  diasDesdeLaNotificacion : Nat
+  /-- Plazo máximo en días que fija la ley para interponerlo (LOTC, arts. 43.2 y 44.2: veinte y
+  treinta días). Es un parámetro, porque lo pone la ley. -/
+  plazoMaximoEnDias : Nat
+  deriving Repr, DecidableEq
+
+/-- [CE 53.2] El amparo es subsidiario: exige haber agotado la vía judicial procedente y presentarlo
+dentro del plazo que la ley fija. Artículos aplicados: LOTC, arts. 43.1 y 44.1.a (agotamiento) y
+43.2 y 44.2 (veinte y treinta días). -/
+def RecursoDeAmparo.admisible (r : RecursoDeAmparo) : Prop :=
+  r.agotadaViaJudicial = true ∧ r.diasDesdeLaNotificacion ≤ r.plazoMaximoEnDias
+
+instance (r : RecursoDeAmparo) : Decidable r.admisible :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Con la vía agotada y dentro de plazo, el amparo es admisible. -/
+example : RecursoDeAmparo.admisible ⟨true, 20, 20⟩ := by decide
+/-- Acudir directamente al Tribunal Constitucional sin recurrir antes a los tribunales no lo es. -/
+example : ¬ RecursoDeAmparo.admisible ⟨false, 5, 20⟩ := by decide
+/-- Fuera del plazo de la ley, tampoco. -/
+example : ¬ RecursoDeAmparo.admisible ⟨true, 31, 30⟩ := by decide
+
+/-- Sin agotar la vía judicial previa el amparo no es admisible: es la subsidiariedad que el «en su
+caso» del art. 53.2 desarrolla la LOTC ([CE 53.2]). -/
+theorem sin_agotar_la_via_no_hay_amparo (r : RecursoDeAmparo) (h : r.agotadaViaJudicial = false) :
+    ¬ r.admisible := by
+  simp [RecursoDeAmparo.admisible, h]
+
+/-- Presentado fuera del plazo que fija la ley, el amparo tampoco es admisible ([CE 53.2]). -/
+theorem fuera_de_plazo_no_hay_amparo (r : RecursoDeAmparo)
+    (h : r.plazoMaximoEnDias < r.diasDesdeLaNotificacion) : ¬ r.admisible := by
+  simp [RecursoDeAmparo.admisible]
+  omega
+
 /-! ## Alegación de los principios rectores (art. 53.3) -/
 
 /-- [CE 53.3] El reconocimiento, el respeto y la protección de los principios del Capítulo tercero
@@ -323,12 +396,61 @@ theorem sin_ley_organica_no_hay_defensor (d : Defensor) (h : d.normaReguladora �
     ¬ d.Conforme := by
   simp [Defensor.Conforme, h]
 
+/-- [CE 54] Mayoría con la que las Cortes Generales designan al Defensor del Pueblo. El art. 54 no la
+fija: la fija la ley orgánica que lo desarrolla, y aquí se recibe con su valor legal, tres quintos de
+los miembros de cada Cámara (LO 3/1981, art. 2.4). Es un parámetro, porque otra ley podría cambiarla. -/
+def mayoriaDeDesignacion : Mayoria := .tresQuintos
+
+/-- [CE 54] La designación del Defensor del Pueblo por las dos Cámaras, con la mayoría que exige la
+ley orgánica. -/
+structure DesignacionDelDefensor where
+  congreso : Votacion
+  senado : Votacion
+  /-- Mayoría que la ley orgánica exige en cada Cámara. -/
+  mayoria : Mayoria := mayoriaDeDesignacion
+  deriving Repr, DecidableEq
+
+/-- [CE 54] La designación es válida si cada Cámara alcanza la mayoría que fija la ley orgánica. -/
+def DesignacionDelDefensor.valida (d : DesignacionDelDefensor) : Prop :=
+  d.mayoria.Alcanza d.congreso ∧ d.mayoria.Alcanza d.senado
+
+instance (d : DesignacionDelDefensor) : Decidable d.valida :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Con tres quintos en las dos Cámaras, el Defensor queda designado. -/
+example : DesignacionDelDefensor.valida
+    { congreso := { miembros := 350, aFavor := 210, enContra := 100 },
+      senado := { miembros := 260, aFavor := 156, enContra := 100 } } := by decide
+
+/-- La mayoría absoluta no basta: 190 diputados y 130 senadores no llegan a los tres quintos de cada
+Cámara ([CE 54]). -/
+theorem no_basta_la_mayoria_absoluta :
+    ¬ DesignacionDelDefensor.valida
+      { congreso := { miembros := 350, aFavor := 190, enContra := 100 },
+        senado := { miembros := 260, aFavor := 130, enContra := 100 } } := by
+  decide
+
+/-- Basta con que una Cámara no alcance la mayoría para que la designación no valga, aunque la otra la
+supere: hacen falta las dos ([CE 54]). -/
+theorem basta_que_una_camara_no_la_alcance (d : DesignacionDelDefensor)
+    (h : ¬ d.mayoria.Alcanza d.senado) : ¬ d.valida := by
+  simp [DesignacionDelDefensor.valida, h]
+
+/-- La mayoría de designación es la de la ley orgánica, no la del texto constitucional: el modelo la
+recibe de la LO 3/1981 ([CE 54]). -/
+theorem la_mayoria_la_fija_la_ley_organica : mayoriaDeDesignacion = .tresQuintos := rfl
+
 /-- [CE 54] El Defensor del Pueblo actúa en defensa de los derechos «comprendidos en este Título», es
 decir, del Título I entero: los arts. 10 a 55, incluidos los principios rectores del Capítulo
 tercero y los preceptos del Capítulo primero.
 Interpretación: el art. 54 no dice «derechos fundamentales» ni se limita a los amparables; el modelo
-lee «este Título» como el Título I completo, que es la lectura de la ley orgánica que lo desarrolla
-(LO 3/1981) y la única que respeta el texto. -/
+lee «este Título» como el Título I completo, que es la única lectura que respeta el texto, y la ley
+orgánica que lo desarrolla lo confirma al hablar de los derechos comprendidos en el Título I.
+Caso: una queja por la falta de una política de vivienda (art. 47, principio rector): el Defensor
+puede actuar según el modelo.
+Fuente: texto del art. 54 y LO 3/1981, art. 1 (fuentes/es/BOE-A-1981-10325.md), que lo define como
+alto comisionado de las Cortes para la defensa de los derechos comprendidos en el Título I de la
+Constitución. -/
 def AlcanceDelDefensor (p : Precepto) : Prop := p.articulo.enTitulo .i = true
 
 instance (p : Precepto) : Decidable (AlcanceDelDefensor p) := inferInstanceAs (Decidable (_ = true))
