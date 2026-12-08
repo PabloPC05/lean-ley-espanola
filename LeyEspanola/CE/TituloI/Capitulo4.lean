@@ -20,6 +20,9 @@ Se formaliza:
 Simplificaciones:
 * El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX: aquí solo se registra a qué
   preceptos alcanza ese enjuiciamiento, no la legitimación ni el procedimiento (`-- ENLACE`).
+* El art. 54 se formaliza con los datos que el precepto nombra —norma reguladora, designación por las
+  Cortes, condición de alto comisionado, supervisión de la Administración y deber de dar cuenta—; son
+  datos del caso, no órganos del modelo, y `Defensor.Conforme` comprueba su conjunción.
 * El art. 53.2 deja a la ley el procedimiento preferente y sumario y el recurso de amparo: se
   formaliza a qué preceptos alcanzan, no cómo se tramitan. Queda fuera la exigencia de agotar la vía
   ordinaria que expresa el «en su caso» del precepto.
@@ -322,8 +325,12 @@ theorem sin_ley_organica_no_hay_defensor (d : Defensor) (h : d.normaReguladora �
     ¬ d.Conforme := by
   simp [Defensor.Conforme, h]
 
-/-- [CE 54] El Defensor del Pueblo actúa en defensa de los derechos comprendidos en el Título I: los
-arts. 10 a 55, incluidos los principios rectores del Capítulo tercero. -/
+/-- [CE 54] El Defensor del Pueblo actúa en defensa de los derechos «comprendidos en este Título», es
+decir, del Título I entero: los arts. 10 a 55, incluidos los principios rectores del Capítulo
+tercero y los preceptos del Capítulo primero.
+Interpretación: el art. 54 no dice «derechos fundamentales» ni se limita a los amparables; el modelo
+lee «este Título» como el Título I completo, que es la lectura de la ley orgánica que lo desarrolla
+(LO 3/1981) y la única que respeta el texto. -/
 def AlcanceDelDefensor (p : Precepto) : Prop := p.articulo.enTitulo .i = true
 
 instance (p : Precepto) : Decidable (AlcanceDelDefensor p) := inferInstanceAs (Decidable (_ = true))

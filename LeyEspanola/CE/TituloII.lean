@@ -4,49 +4,67 @@ import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloX
 
 /-!
 # Título II. De la Corona (arts. 56-65)
 
 Se formaliza:
-* la Jefatura del Estado ([CE 56.1]), el título del Rey ([CE 56.2]) y su inviolabilidad
-  ([CE 56.3]);
-* el orden regular de primogenitura y representación como comparación por línea, grado, sexo y
-  edad sobre una lista de descendientes, y el llamamiento al trono ([CE 57.1]); la dignidad de
-  Príncipe de Asturias ([CE 57.2]); la sucesión por las Cortes Generales extinguidas las líneas
-  ([CE 57.3]); la exclusión por matrimonio prohibido ([CE 57.4]) y la reserva de ley orgánica
-  ([CE 57.5]);
+* la Jefatura del Estado ([CE 56.1]), el título del Rey ([CE 56.2]) y el refrendo sin el cual sus
+  actos carecen de validez ([CE 56.3]);
+* el orden regular de primogenitura y representación como orden lexicográfico sobre la ruta de cada
+  descendiente en el árbol de la sucesión, con representación en todos los niveles ([CE 57.1]); la
+  dignidad de Príncipe de Asturias ([CE 57.2]); la sucesión por las Cortes Generales extinguidas
+  las líneas ([CE 57.3]); la exclusión por matrimonio prohibido, que alcanza a la rama ([CE 57.4]) y
+  la reserva de ley orgánica ([CE 57.5]);
 * la incapacidad del consorte para asumir funciones constitucionales ([CE 58]);
 * la Regencia: por minoría ([CE 59.1]), por inhabilitación ([CE 59.2]), nombrada por las Cortes
   ([CE 59.3]), sus requisitos ([CE 59.4]) y su ejercicio en nombre del Rey ([CE 59.5]);
 * el orden de llamamiento a la tutela del Rey menor, la acumulación de Regencia y tutela y la
   incompatibilidad con cargos políticos ([CE 60.1], [CE 60.2]);
 * el contenido y el momento del juramento ([CE 61.1], [CE 61.2]);
-* las funciones del Rey y los requisitos con que se ejercen ([CE 62]);
-* la acreditación de diplomáticos, el consentimiento en tratados y la declaración de guerra
-  ([CE 63.1], [CE 63.2], [CE 63.3]);
-* el refrendo: quién refrenda cada acto y quién responde de él ([CE 64.1], [CE 64.2]);
+* las funciones del Rey, con el precepto que atribuye cada una, y los requisitos con que se
+  ejercen ([CE 62]);
+* la acreditación de diplomáticos, el consentimiento en tratados y la declaración de guerra y de
+  paz ([CE 63.1], [CE 63.2], [CE 63.3]);
+* el refrendo: quiénes pueden refrendar cada acto y quién responde de él ([CE 64.1], [CE 64.2]);
 * la asignación y la Casa del Rey ([CE 65.1], [CE 65.2]).
 
 No formalizado: ninguno del rango. Lo que no tiene regla en estos artículos (la descripción del Rey
-como «símbolo de su unidad y permanencia» del [CE 56.1] y la decisión de las Cortes sobre la
-sucesión del [CE 57.3]) queda explicado en el docstring de la declaración correspondiente.
+como «símbolo de su unidad y permanencia» del [CE 56.1], la inviolabilidad como inmunidad procesal
+del [CE 56.3] y la decisión de las Cortes sobre la sucesión del [CE 57.3]) queda explicado en el
+docstring de la declaración correspondiente.
 
 Simplificaciones:
-* El refrendo se modela con el refrendante que el precepto nombra (`refrendante`); el «en su caso»
-  de los Ministros competentes del [CE 64.1] depende de la materia y queda fuera.
+* El refrendo se modela con los refrendantes que el precepto admite para cada acto
+  (`refrendantesValidos`); cuál de los Ministros es el «competente» del [CE 64.1] depende de la
+  materia y queda fuera, así que se admite a cualquiera de ellos.
 * El tutor del art. 60 y el consorte del art. 58 no son órganos: son personas con los datos que el
-  texto les exige, para poder comprobarlos.
+  texto les exige, para poder comprobarlos. `FuncionConstitucional` es el catálogo de funciones que
+  el modelo distingue para aplicar el art. 58, no una lista cerrada del texto.
+* Los datos `Bool` de las estructuras de entrada (arts. 59.5, 62, 63.2, 64 y 65) son datos del caso:
+  el modelo comprueba la conjunción de lo que el precepto exige, sin conectarlos con los módulos que
+  regulan esas materias.
 
-Interpretación: la línea se identifica con la del hijo del Rey de la que desciende el candidato,
-ordenada por el mismo criterio del [CE 57.1], y el grado es la distancia en generaciones. Con eso
-la representación opera entre líneas (los descendientes de una línea anterior van antes que los de
-la posterior) y dentro de la línea manda el grado, que es la lectura literal del precepto.
+Interpretación: la representación del art. 57.1 opera en todos los niveles. Cada descendiente se
+sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico
+sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en
+que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija
+el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos.
+`RutasConformes` comprueba que las posiciones de la ruta respetan ese orden.
 -/
 
 namespace LeyEspanola.CE.TituloII
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 59.1: «el padre o la madre del Rey» no fija orden entre ambos. `false` = se prefiere al
+  padre, que es el orden en que los nombra el precepto (lectura adoptada por defecto); `true` = se
+  prefiere a la madre. -/
+  madreAntesQueElPadre : Bool := false
+  deriving Repr, DecidableEq
 
 /-! ## Datos comunes: edad, sexo y persona -/
 
@@ -84,13 +102,16 @@ structure Persona where
 /-! ## Artículo 57. La sucesión en la Corona -/
 
 /-- [CE 57.1] En el mismo grado —hermanos— prefiere el varón a la mujer y, en el mismo sexo, la
-persona de más edad: es el criterio que fija el orden de las líneas. -/
+persona de más edad. -/
 def PrefiereEntreHermanos (a b : Persona) : Prop :=
   (a.sexo = .varon ∧ b.sexo = .mujer) ∨ (a.sexo = b.sexo ∧ b.edad < a.edad)
 
 instance (a b : Persona) : Decidable (PrefiereEntreHermanos a b) := by
   unfold PrefiereEntreHermanos
   infer_instance
+
+/-- La misma preferencia, en `Bool`, para poder comprobarla en los datos. -/
+def prefiereEntreHermanos (a b : Persona) : Bool := decide (PrefiereEntreHermanos a b)
 
 example :
     PrefiereEntreHermanos { nombre := "hijo", sexo := .varon, edad := 20 }
@@ -113,149 +134,125 @@ def ordenaHermanos : List Persona → List Persona
   | [] => []
   | a :: as => insertaHermano a (ordenaHermanos as)
 
-/-- Numeración de una lista de mayor a menor, desde 1. -/
-def numerados : List Persona → Nat → List (Nat × Persona)
-  | [], _ => []
-  | a :: as, n => (n, a) :: numerados as (n + 1)
-
-/-- [CE 57.1] Las líneas de la sucesión, con su número: la 1 es la del hijo del Rey que encabeza el
-orden entre sus hermanos. Es lo que el art. 57.1 llama preferir «la línea anterior a las
-posteriores». -/
-def lineas (hijos : List Persona) : List (Nat × Persona) := numerados (ordenaHermanos hijos) 1
-
 def hijo : Persona := { nombre := "hijo", sexo := .varon, edad := 25 }
 def hijaMayor : Persona := { nombre := "hija mayor", sexo := .mujer, edad := 30 }
 def hijaMenor : Persona := { nombre := "hija menor", sexo := .mujer, edad := 20 }
 
-/-- Con tres hijos, el varón encabeza la primera línea aunque su hermana sea mayor, y las líneas se
-numeran 1, 2, 3 en el orden del art. 57.1. -/
-example : (lineas [hijaMayor, hijo, hijaMenor]).map (·.2.nombre) =
+/-- Con tres hijos, el varón va antes que sus hermanas y, entre ellas, la mayor antes que la menor:
+es el orden que fija el art. 57.1 dentro de un mismo grado. -/
+example : (ordenaHermanos [hijaMenor, hijo, hijaMayor]).map (·.nombre) =
     ["hijo", "hija mayor", "hija menor"] := by
   decide
 
-example : (lineas [hijaMayor, hijo, hijaMenor]).map (·.1) = [1, 2, 3] := by decide
+/-- La preferencia no depende de la antigüedad: el varón va antes que su hermana mayor ([CE 57.1]). -/
+theorem el_varon_menor_va_antes_que_la_hija_mayor :
+    ordenaHermanos [hijaMayor, hijo] = [hijo, hijaMayor] := by decide
 
-/-- La línea no depende de la antigüedad: la hija mayor queda en la línea 2 si hay un hijo varón
-([CE 57.1]). -/
-theorem la_hija_mayor_no_encabeza_la_primera_linea :
-    (lineas [hijaMayor, hijo]).head? = some (1, hijo) ∧
-      (lineas [hijaMayor, hijo]).map (·.2.nombre) = ["hijo", "hija mayor"] := by
-  decide
-
-/-- [CE 57.1] Un descendiente del Rey con su posición en el árbol de la descendencia: la línea de
-la que desciende, numerada como en `lineas`, y el grado. -/
-structure Candidato extends Persona where
-  /-- Línea: 1 es la del hijo del Rey que encabeza el orden entre sus hermanos. -/
-  linea : Nat
-  /-- Grado: 1 es hijo del Rey, 2 nieto, 3 bisnieto. -/
-  grado : Nat
+/-- [CE 57.1] Un descendiente del Rey, con la ruta que lo sitúa en el árbol de la descendencia: la
+lista de posiciones entre hermanos, de la generación más próxima al Rey a la más remota. `[0]` es el
+hijo del Rey que encabeza el orden entre sus hermanos; `[0, 1]`, el segundo hijo de ese primero. -/
+structure Descendiente where
+  persona : Persona
+  /-- Ruta desde el Rey, por posiciones entre hermanos. -/
+  ruta : List Nat
+  /-- ¿Vive? Quien ha premuerto no hereda, pero su rama representa su lugar. -/
+  vivo : Bool := true
   /-- ¿Está excluido por el art. 57.4, por sí y por sus descendientes? -/
   excluido : Bool := false
   deriving Repr, DecidableEq
 
-/-- Atajo para escribir los casos concretos. -/
-def candidato (nombre : String) (sexo : Sexo) (edad linea grado : Nat) : Candidato :=
-  { nombre := nombre, sexo := sexo, edad := edad, linea := linea, grado := grado }
+/-- Atajo para escribir los casos: una persona viva en la ruta indicada. -/
+def descendiente (nombre : String) (sexo : Sexo) (edad : Nat) (ruta : List Nat) : Descendiente :=
+  { persona := { nombre := nombre, sexo := sexo, edad := edad }, ruta := ruta }
 
-/-- [CE 57.1] Orden regular de primogenitura y representación: se prefiere siempre la línea anterior
-a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el
-varón a la mujer; y en el mismo sexo, la persona de más edad a la de menos. -/
-def Precede (a b : Candidato) : Prop :=
-  a.linea < b.linea ∨
-    (a.linea = b.linea ∧ a.grado < b.grado) ∨
-    (a.linea = b.linea ∧ a.grado = b.grado ∧ a.sexo = .varon ∧ b.sexo = .mujer) ∨
-    (a.linea = b.linea ∧ a.grado = b.grado ∧ a.sexo = b.sexo ∧ b.edad < a.edad)
+/-- Atajo: quien ha premuerto. Su rama sigue llamada por representación. -/
+def premuerto (nombre : String) (sexo : Sexo) (edad : Nat) (ruta : List Nat) : Descendiente :=
+  { descendiente nombre sexo edad ruta with vivo := false }
 
-instance (a b : Candidato) : Decidable (Precede a b) := by
-  unfold Precede
-  infer_instance
+/-- Atajo: quien queda excluido por el art. 57.4. -/
+def excluidoPorMatrimonio (nombre : String) (sexo : Sexo) (edad : Nat) (ruta : List Nat) :
+    Descendiente :=
+  { descendiente nombre sexo edad ruta with excluido := true }
 
--- El varón precede a la mujer del mismo grado, aunque ella sea mayor.
-example : Precede (candidato "hijo" .varon 20 1 1) (candidato "hija" .mujer 30 1 1) := by decide
-example : ¬ Precede (candidato "hija" .mujer 30 1 1) (candidato "hijo" .varon 20 1 1) := by decide
+/-- ¿Es la ruta `r` un prefijo propio de `s`? Es la relación «ser ascendiente» en el árbol. -/
+def esPrefijoPropio : List Nat → List Nat → Bool
+  | [], [] => false
+  | [], _ :: _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => a == b && esPrefijoPropio as bs
 
--- La línea manda sobre el grado: un nieto de la primera línea va antes que el segundo hijo.
-example : Precede (candidato "nieto" .varon 5 1 2) (candidato "segundo hijo" .varon 50 2 1) := by
-  decide
-example : ¬ Precede (candidato "segundo hijo" .varon 50 2 1) (candidato "nieto" .varon 5 1 2) := by
-  decide
+/-- Comparación lexicográfica de rutas: el prefijo propio —la línea anterior— va antes que sus
+extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es
+la que fija el orden varón/mujer y edad del art. 57.1. -/
+def rutaMenor : List Nat → List Nat → Bool
+  | [], [] => false
+  | [], _ :: _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a < b then true else if b < a then false else rutaMenor as bs
 
--- En el mismo grado y sexo, la persona de más edad.
-example : Precede (candidato "mayor" .mujer 30 1 1) (candidato "menor" .mujer 20 1 1) := by decide
-example : ¬ Precede (candidato "menor" .mujer 20 1 1) (candidato "mayor" .mujer 30 1 1) := by decide
+/-- [CE 57.1] Orden regular de primogenitura y representación: se prefiere la línea anterior a las
+posteriores y, dentro de cada línea, el grado más próximo al más remoto, con representación en todos
+los niveles. -/
+def Precede (a b : Descendiente) : Prop := rutaMenor a.ruta b.ruta = true
 
-/-- La línea anterior prefiere a las posteriores con independencia del grado ([CE 57.1]). -/
-theorem la_linea_manda (a b : Candidato) (h : a.linea < b.linea) : Precede a b :=
-  Or.inl h
+instance (a b : Descendiente) : Decidable (Precede a b) :=
+  inferInstanceAs (Decidable (rutaMenor a.ruta b.ruta = true))
 
-/-- En la misma línea, el grado más próximo prefiere al más remoto ([CE 57.1]). -/
-theorem el_grado_manda_en_la_linea (a b : Candidato) (hl : a.linea = b.linea)
-    (hg : a.grado < b.grado) : Precede a b :=
-  Or.inr (Or.inl ⟨hl, hg⟩)
-
-/-- En el mismo grado, el varón prefiere a la mujer ([CE 57.1]). -/
-theorem el_varon_precede_a_la_mujer (a b : Candidato) (hl : a.linea = b.linea)
-    (hg : a.grado = b.grado) (ha : a.sexo = .varon) (hb : b.sexo = .mujer) : Precede a b :=
-  Or.inr (Or.inr (Or.inl ⟨hl, hg, ha, hb⟩))
-
-/-- El varón del mismo grado precede a la mujer aunque ella sea mayor: la edad solo decide entre
-personas del mismo sexo ([CE 57.1]). -/
-theorem el_varon_precede_aunque_ella_sea_mayor (a b : Candidato) (hl : a.linea = b.linea)
-    (hg : a.grado = b.grado) (ha : a.sexo = .varon) (hb : b.sexo = .mujer)
-    (_hedad : a.edad < b.edad) : Precede a b :=
-  el_varon_precede_a_la_mujer a b hl hg ha hb
-
-/-- La mujer del mismo grado no precede al varón: la preferencia del art. 57.1 es de un solo
-sentido. -/
-theorem la_mujer_no_precede_al_varon (a b : Candidato) (hl : a.linea = b.linea)
-    (hg : a.grado = b.grado) (ha : a.sexo = .varon) (hb : b.sexo = .mujer) : ¬ Precede b a := by
-  unfold Precede
-  rintro (h | ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩)
-  · omega
-  · omega
-  · rw [hb] at h3
-    cases h3
-  · rw [hb, ha] at h3
-    cases h3
-
-/-- Nadie se precede a sí mismo: el orden del art. 57.1 es irreflexivo. -/
-theorem nadie_se_precede_a_si_mismo (a : Candidato) : ¬ Precede a a := by
-  unfold Precede
-  rintro (h | ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩)
-  · omega
-  · omega
-  · rw [h3] at h4
-    cases h4
-  · omega
-
-/-- Inserta un candidato en su lugar según el orden del art. 57.1. -/
-def inserta (a : Candidato) : List Candidato → List Candidato
+/-- Inserta un descendiente en su lugar según el orden del art. 57.1. -/
+def inserta (a : Descendiente) : List Descendiente → List Descendiente
   | [] => [a]
   | b :: bs => if Precede a b then a :: b :: bs else b :: inserta a bs
 
 /-- [CE 57.1] El orden de sucesión que resulta de aplicar el orden regular a una lista de
 descendientes del Rey. -/
-def ordenSucesion : List Candidato → List Candidato
+def ordenSucesion : List Descendiente → List Descendiente
   | [] => []
   | a :: as => inserta a (ordenSucesion as)
 
-/-- [CE 57.1] [CE 57.4] Orden de sucesión una vez fuera los excluidos por el art. 57.4. -/
-def sucesion (l : List Candidato) : List Candidato :=
-  ordenSucesion (l.filter fun c => c.excluido == false)
+/-- ¿Está excluido por el art. 57.4 él o alguno de sus ascendientes? La exclusión alcanza «por sí y
+sus descendientes»: quien desciende de un excluido queda fuera con él. -/
+def ExcluidoEnLaRama (l : List Descendiente) (d : Descendiente) : Bool :=
+  d.excluido || l.any (fun e => e.excluido && esPrefijoPropio e.ruta d.ruta)
+
+/-- [CE 57.1] [CE 57.4] Orden de sucesión: los vivos que no están excluidos, en el orden regular. La
+lista ha de contener todos los sucesores vivos de la dinastía, porque la exclusión del art. 57.4 se
+propaga por sus rutas. -/
+def sucesion (l : List Descendiente) : List Descendiente :=
+  ordenSucesion (l.filter fun d => d.vivo && !(ExcluidoEnLaRama l d))
 
 /-- El llamado a la Corona: el primero del orden de sucesión. -/
-def heredero (l : List Candidato) : Option Candidato := (sucesion l).head?
+def heredero (l : List Descendiente) : Option Persona := (sucesion l).head?.map (·.persona)
+
+/-- ¿Son hermanos? Comparten la ruta hasta el último paso, que es la posición entre ellos. -/
+def sonHermanos (a b : Descendiente) : Bool := a.ruta.dropLast == b.ruta.dropLast
+
+/-- Posición entre hermanos: el último paso de la ruta. -/
+def posicionEntreHermanos : List Nat → Nat
+  | [] => 0
+  | [a] => a
+  | _ :: as => posicionEntreHermanos as
+
+/-- [CE 57.1] Las rutas de la familia respetan el orden del precepto: entre hermanos, la posición en
+la ruta coincide con el orden varón/mujer y edad. Es lo que ata los datos de entrada al orden regular
+y no a la voluntad de quien escribe el caso. -/
+def RutasConformes (l : List Descendiente) : Prop :=
+  l.all (fun a => l.all (fun b =>
+    !sonHermanos a b || !prefiereEntreHermanos a.persona b.persona ||
+      posicionEntreHermanos a.ruta < posicionEntreHermanos b.ruta)) = true
+
+instance (l : List Descendiente) : Decidable (RutasConformes l) :=
+  inferInstanceAs (Decidable (_ = true))
 
 /-- Una descendencia de ejemplo: un hijo varón, una hija y el hijo del primero. -/
-def descendencia : List Candidato :=
-  [candidato "hijo mayor" .varon 40 1 1,
-   candidato "hija segunda" .mujer 38 2 1,
-   candidato "nieto de la primera linea" .varon 10 1 2]
+def descendencia : List Descendiente :=
+  [descendiente "hijo mayor" .varon 40 [0],
+   descendiente "hija segunda" .mujer 38 [1],
+   descendiente "nieto de la primera linea" .varon 10 [0, 0]]
 
-/-- El orden de sucesión de la descendencia de ejemplo: el nieto de la primera línea va antes que
-la hija segunda. -/
+/-- El orden de sucesión de la descendencia de ejemplo: el nieto de la primera línea va antes que la
+hija segunda, porque representa a su padre. -/
 example :
-    (sucesion descendencia).map (·.nombre) =
+    (sucesion descendencia).map (·.persona.nombre) =
       ["hijo mayor", "nieto de la primera linea", "hija segunda"] := by
   decide
 
@@ -265,31 +262,129 @@ example : (heredero descendencia).map (·.nombre) = some "hijo mayor" := by deci
 /-- Sin descendientes, no hay llamado. -/
 theorem sin_descendientes_no_hay_heredero : heredero [] = none := rfl
 
-/-- [CE 57.4] Si el hijo mayor queda excluido, el llamamiento pasa al siguiente del orden. -/
-theorem el_excluido_deja_paso_al_siguiente :
-    (heredero [{ candidato "hijo mayor" .varon 40 1 1 with excluido := true },
-               candidato "hija segunda" .mujer 38 2 1]).map (·.nombre) = some "hija segunda" := by
+/-- El caso central del art. 57.1: el Rey tiene dos hijos, A (el mayor) y B; A tiene a A1 (el mayor)
+y A2; A1 tiene a A1a. Han muerto A y A1. La representación opera en todos los niveles: A1a ocupa el
+lugar de su padre A1 y, con él, el de su abuelo A, y precede a A2 —hermano menor de su padre— y a B
+—hermano de su abuelo—. -/
+def casoRepresentacion : List Descendiente :=
+  [premuerto "A" .varon 60 [0],
+   premuerto "A1" .varon 40 [0, 0],
+   descendiente "A1a" .varon 5 [0, 0, 0],
+   descendiente "A2" .varon 30 [0, 1],
+   descendiente "B" .mujer 55 [1]]
+
+/-- Hereda A1a: el descendiente del premuerto representa su lugar frente a los hermanos de este. -/
+example : (heredero casoRepresentacion).map (·.nombre) = some "A1a" := by decide
+
+/-- El orden completo del caso: A1a, A2 y B. -/
+example : (sucesion casoRepresentacion).map (·.persona.nombre) = ["A1a", "A2", "B"] := by decide
+
+/-- Las rutas del caso anterior respetan el orden del art. 57.1 entre hermanos. -/
+example : RutasConformes casoRepresentacion := by decide
+
+/-- La representación aplica en cada nivel el criterio del mismo grado: A (varón) tiene a A2 (varón)
+y a A1 (mujer, la mayor), y cada uno un hijo. Han muerto A, A1 y A2. Entre A1 y A2 el precepto
+prefiere al varón, así que la rama de A2 va antes y hereda A2a, no A1a, aunque A1a sea varón. -/
+def casoVarones : List Descendiente :=
+  [premuerto "A" .varon 60 [0],
+   premuerto "A2" .varon 35 [0, 0],
+   descendiente "A2a" .mujer 5 [0, 0, 0],
+   premuerto "A1" .mujer 40 [0, 1],
+   descendiente "A1a" .varon 5 [0, 1, 0]]
+
+/-- Hereda A2a: el sexo de su padre decide la rama, no el sexo del propio nieto. -/
+example : (heredero casoVarones).map (·.nombre) = some "A2a" := by decide
+
+example : RutasConformes casoVarones := by decide
+
+/-- La representación opera ya en el primer nivel: muerto A, su hijo A1 ocupa su lugar y hereda antes
+que B, hermano menor de A, aunque B sea de grado más próximo al Rey ([CE 57.1]). -/
+example :
+    (heredero [premuerto "A" .varon 60 [0], descendiente "A1" .varon 30 [0, 0],
+               descendiente "B" .mujer 55 [1]]).map (·.nombre) = some "A1" := by
   decide
 
-/-- Un excluido por el art. 57.4 no entra en el orden de sucesión ni aunque sea el único. -/
-theorem el_excluido_queda_fuera (c : Candidato) (h : c.excluido = true) :
-    sucesion [c] = [] := by
-  simp [sucesion, ordenSucesion, h]
+/-- La línea anterior se prefiere a las posteriores dentro de la misma rama: el hijo vivo hereda
+antes que su propio hijo, que es grado más remoto ([CE 57.1]). -/
+example :
+    (heredero [descendiente "A" .varon 60 [0], descendiente "A1" .varon 30 [0, 0]]).map
+        (·.nombre) = some "A" := by
+  decide
 
-/-- [CE 57.2] El Príncipe heredero, desde su nacimiento o desde el llamamiento, tiene la dignidad
-de Príncipe de Asturias: la tiene el primero del orden de sucesión. -/
-def TieneDignidadDePrincipe (l : List Candidato) (c : Candidato) : Prop := heredero l = some c
+/-- [CE 57.4] La exclusión alcanza a los descendientes: si A queda excluido, A1 no hereda aunque no
+esté marcado, y el llamamiento pasa a B. -/
+def casoExclusion : List Descendiente :=
+  [excluidoPorMatrimonio "A" .varon 60 [0],
+   descendiente "A1" .varon 35 [0, 0],
+   descendiente "B" .mujer 55 [1]]
 
-instance (l : List Candidato) (c : Candidato) : Decidable (TieneDignidadDePrincipe l c) :=
+example : (heredero casoExclusion).map (·.nombre) = some "B" := by decide
+
+/-- Con las posiciones trocadas el caso no es conforme al art. 57.1: la hija mayor no puede ocupar la
+posición 0 teniendo un hermano varón. -/
+example :
+    ¬ RutasConformes [descendiente "hija" .mujer 30 [0], descendiente "hijo" .varon 20 [1]] := by
+  decide
+
+/-- Un descendiente único y vivo es el llamado ([CE 57.1]). -/
+theorem el_hijo_unico_hereda (d : Descendiente) (hv : d.vivo = true) (he : d.excluido = false) :
+    heredero [d] = some d.persona := by
+  simp [heredero, sucesion, ordenSucesion, inserta, ExcluidoEnLaRama, hv, he]
+
+/-- [CE 57.4] La exclusión de un ascendiente deja fuera a toda su rama, aunque el descendiente no esté
+marcado. -/
+theorem la_exclusion_deja_la_rama_fuera (a a1 : Descendiente) (ha : a.excluido = true)
+    (hruta : esPrefijoPropio a.ruta a1.ruta = true) : sucesion [a, a1] = [] := by
+  simp [sucesion, ordenSucesion, ExcluidoEnLaRama, ha, hruta]
+
+/-- Un prefijo propio va antes que sus extensiones en el orden lexicográfico de rutas. -/
+theorem prefijo_es_menor : ∀ (r s : List Nat), esPrefijoPropio r s = true → rutaMenor r s = true
+  | [], [], h => by simp [esPrefijoPropio] at h
+  | [], _ :: _, _ => by simp [rutaMenor]
+  | _ :: _, [], h => by simp [esPrefijoPropio] at h
+  | a :: as, b :: bs, h => by
+    simp only [esPrefijoPropio, Bool.and_eq_true, beq_iff_eq] at h
+    obtain ⟨rfl, hrec⟩ := h
+    have hecuacion : rutaMenor (a :: as) (a :: bs) = rutaMenor as bs := by simp [rutaMenor]
+    rw [hecuacion]
+    exact prefijo_es_menor as bs hrec
+
+/-- El ascendiente precede a su descendiente: es la representación del art. 57.1, que hace que la
+rama de quien habría precedido herede en su lugar. -/
+theorem el_ancestro_precede_a_su_descendiente (a d : Descendiente)
+    (h : esPrefijoPropio a.ruta d.ruta = true) : Precede a d :=
+  prefijo_es_menor a.ruta d.ruta h
+
+/-- Ninguna ruta es menor que sí misma. -/
+theorem rutaMenor_irrefl : ∀ r : List Nat, rutaMenor r r = false
+  | [] => rfl
+  | a :: as => by
+    have hecuacion : rutaMenor (a :: as) (a :: as) = rutaMenor as as := by simp [rutaMenor]
+    rw [hecuacion]
+    exact rutaMenor_irrefl as
+
+/-- Nadie se precede a sí mismo: el orden del art. 57.1 es irreflexivo. -/
+theorem nadie_se_precede_a_si_mismo (d : Descendiente) : ¬ Precede d d := by
+  unfold Precede
+  rw [rutaMenor_irrefl d.ruta]
+  intro h
+  exact Bool.noConfusion h
+
+/-- [CE 57.2] El Príncipe heredero, desde su nacimiento o desde el llamamiento, tiene la dignidad de
+Príncipe de Asturias: la tiene el primero del orden de sucesión. -/
+def TieneDignidadDePrincipe (l : List Descendiente) (p : Persona) : Prop := heredero l = some p
+
+instance (l : List Descendiente) (p : Persona) : Decidable (TieneDignidadDePrincipe l p) :=
   inferInstanceAs (Decidable (_ = _))
 
-example : TieneDignidadDePrincipe descendencia (candidato "hijo mayor" .varon 40 1 1) := by decide
-example : ¬ TieneDignidadDePrincipe descendencia (candidato "hija segunda" .mujer 38 2 1) := by
+example : TieneDignidadDePrincipe descendencia (descendiente "hijo mayor" .varon 40 [0]).persona := by
   decide
+example : ¬ TieneDignidadDePrincipe descendencia (descendiente "hija segunda" .mujer 38 [1]).persona :=
+  by decide
 
 /-- La dignidad de Príncipe de Asturias es de uno solo: no la tienen dos personas a la vez
 ([CE 57.2]). -/
-theorem la_dignidad_es_de_uno_solo (l : List Candidato) (a b : Candidato)
+theorem la_dignidad_es_de_uno_solo (l : List Descendiente) (a b : Persona)
     (ha : TieneDignidadDePrincipe l a) (hb : TieneDignidadDePrincipe l b) : a = b := by
   unfold TieneDignidadDePrincipe at ha hb
   rw [ha] at hb
@@ -305,20 +400,23 @@ inductive Via where
 
 /-- [CE 57.3] Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveen a la
 sucesión «en la forma que más convenga a los intereses de España»: el modelo solo comprueba cuándo
-se pasa a las Cortes, porque el contenido de esa decisión no es una regla comprobable. -/
-def via (l : List Candidato) : Via :=
+se pasa a las Cortes, porque el contenido de esa decisión no es una regla comprobable.
+Interpretación: el art. 57.1 llama a todos los sucesores de Juan Carlos I, no solo a los
+descendientes del Rey reinante, así que `l` ha de contener todos los sucesores vivos de la dinastía;
+extinguida esa lista, deciden las Cortes. -/
+def via (l : List Descendiente) : Via :=
   if sucesion l = [] then .cortesGenerales else .ordenRegular
 
 example : via [] = .cortesGenerales := by decide
 example : via descendencia = .ordenRegular := by decide
-example : via [{ candidato "unico" .varon 20 1 1 with excluido := true }] = .cortesGenerales := by
+example : via [{ descendiente "unico" .varon 20 [0] with excluido := true }] = .cortesGenerales := by
   decide
 
 /-- Sin líneas llamadas en Derecho, la sucesión la proveen las Cortes Generales ([CE 57.3]). -/
 theorem sin_lineas_deciden_las_cortes : via [] = .cortesGenerales := by decide
 
 /-- Mientras haya un llamado, no deciden las Cortes ([CE 57.3]). -/
-theorem con_lineas_no_deciden_las_cortes (l : List Candidato) (h : sucesion l ≠ []) :
+theorem con_lineas_no_deciden_las_cortes (l : List Descendiente) (h : sucesion l ≠ []) :
     via l = .ordenRegular := by
   unfold via
   simp [h]
@@ -334,9 +432,9 @@ structure Matrimonio where
   deriving Repr, DecidableEq
 
 /-- [CE 57.4] Quien teniendo derecho a la sucesión contrae matrimonio contra la expresa prohibición
-del Rey y de las Cortes Generales queda excluido, por sí y por sus descendientes.
-Interpretación: el texto exige la prohibición de ambos («del Rey y de las Cortes Generales»); la
-exclusión de los descendientes no se deriva aquí y se marca en el dato `excluido`. -/
+del Rey y de las Cortes Generales queda excluido por sí y por sus descendientes.
+Interpretación: el texto exige la prohibición de ambos («del Rey y de las Cortes Generales»). La
+exclusión de los descendientes la aplica `ExcluidoEnLaRama`, no este predicado. -/
 def ExcluidoPorMatrimonio (m : Matrimonio) : Prop :=
   m.prohibicionDelRey = true ∧ m.prohibicionDeLasCortes = true ∧ m.contraido = true
 
@@ -368,13 +466,10 @@ def NormaResolutoria : CuestionSucesoria → TipoNorma := fun _ => .leyOrganica
 theorem la_abdicacion_se_resuelve_por_ley_organica :
     NormaResolutoria .abdicacion = .leyOrganica := rfl
 
-theorem ninguna_cuestion_sucesoria_por_reglamento (c : CuestionSucesoria) :
-    NormaResolutoria c ≠ .reglamento := by
-  cases c <;> decide
-
-/-- Ni las abdicaciones ni las renuncias ni las dudas se resuelven por ley ordinaria ([CE 57.5]). -/
+/-- Ni las abdicaciones ni las renuncias ni las dudas se resuelven por ley ordinaria ni por
+reglamento ([CE 57.5]). -/
 theorem nada_de_la_sucesion_por_ley_ordinaria (c : CuestionSucesoria) :
-    NormaResolutoria c ≠ .leyOrdinaria := by
+    NormaResolutoria c ≠ .leyOrdinaria ∧ NormaResolutoria c ≠ .reglamento := by
   cases c <;> decide
 
 /-! ## Artículo 56. El Rey -/
@@ -396,8 +491,7 @@ example : ¬ EsJefeDelEstado .cortesGenerales := by decide
 theorem solo_el_rey_es_jefe_del_estado (o : Organo) (h : EsJefeDelEstado o) : o = .rey := by
   cases o <;> simp_all [EsJefeDelEstado]
 
-/-- [CE 56.1] [CE 62] [CE 63] [CE 65] Funciones que la Constitución atribuye expresamente al Rey.
-La lista cerrada es la de los arts. 62, 63 y 65 y la sanción y promulgación de leyes. -/
+/-- [CE 56.1] [CE 62] [CE 63] [CE 65] Funciones que el Rey ejerce. -/
 inductive FuncionDelRey where
   | sancionarLeyes
   | promulgarLeyes
@@ -424,35 +518,37 @@ inductive FuncionDelRey where
   | hacerLaPaz
   | nombrarYRelevarLaCasa
   | distribuirLaAsignacion
-  /-- No es función del Rey: la potestad legislativa corresponde a las Cortes Generales. -/
-  | legislar
   deriving Repr, DecidableEq
 
-/-- [CE 56.1] El Rey ejerce las funciones que le atribuyen expresamente la Constitución y las
-leyes: fuera de esa lista no tiene funciones, y aprobar leyes no es una de ellas. -/
-def AtribuidaExpresamente : FuncionDelRey → Prop
-  | .legislar => False
-  | _ => True
+/-- [CE 56.1] Precepto que atribuye expresamente cada función del Rey: el art. 62 para las que
+enumera su lista, el art. 63 para las relaciones internacionales y la guerra, y el art. 65 para la
+Casa y la asignación. El art. 56.1 dice que el Rey ejerce «las funciones que le atribuyen
+expresamente la Constitución y las leyes»: esta es la tabla que lo comprueba.
+Simplificación: el modelo se limita a los arts. 62, 63 y 65; el texto atribuye además funciones al
+Rey en otros preceptos (arts. 92.2, 99, 100, 115, 117.2, 122.3, 123.2, 124.4, 159.1 y 160) y remite
+a «las leyes», que no se pueden enumerar aquí. -/
+def preceptoQueLaAtribuye : FuncionDelRey → Precepto
+  | .acreditarEmbajadores | .manifestarConsentimientoEnTratados
+  | .declararLaGuerra | .hacerLaPaz => { articulo := 63 }
+  | .nombrarYRelevarLaCasa | .distribuirLaAsignacion => { articulo := 65 }
+  | _ => { articulo := 62 }
 
-instance : DecidablePred AtribuidaExpresamente := fun f => by
-  cases f <;> simp only [AtribuidaExpresamente] <;> infer_instance
+/-- Toda función que el modelo registra está atribuida expresamente por uno de los preceptos que la
+Constitución dedica a las funciones del Rey ([CE 56.1]). -/
+theorem toda_funcion_esta_atribuida (f : FuncionDelRey) :
+    (preceptoQueLaAtribuye f).articulo = 62 ∨ (preceptoQueLaAtribuye f).articulo = 63 ∨
+      (preceptoQueLaAtribuye f).articulo = 65 := by
+  cases f <;> decide
 
-example : AtribuidaExpresamente .sancionarLeyes := by decide
-example : AtribuidaExpresamente .declararLaGuerra := by decide
-example : ¬ AtribuidaExpresamente .legislar := by decide
+/-- La sanción y la promulgación de las leyes son funciones del Rey por el art. 62, no por el 56.1:
+el 56.1 se remite a lo que otros preceptos le atribuyen ([CE 56.1], art. 62.a). -/
+theorem sancionar_esta_atribuida_por_el_62 :
+    preceptoQueLaAtribuye .sancionarLeyes = { articulo := 62 } := rfl
 
-/-- El Rey no legisla: sanciona y promulga lo que aprueban las Cortes Generales ([CE 56.1]). -/
-theorem el_rey_no_legisla : ¬ AtribuidaExpresamente .legislar := by decide
-
-/-- [CE 56.1] Queda fuera del modelo la descripción del Rey como «símbolo de su unidad y
-permanencia», que «arbitra y modera el funcionamiento regular de las instituciones» y que «asume la
-más alta representación del Estado español en las relaciones internacionales»: son
-caracterizaciones de la Jefatura del Estado sin regla comprobable. Los actos concretos de esa
-representación se formalizan en los arts. 63.1 a 63.3, y lo que sí regula el apartado —que el Rey
-ejerce solo las funciones atribuidas expresamente— en `AtribuidaExpresamente`. -/
-theorem el_rey_solo_tiene_funciones_atribuidas (f : FuncionDelRey)
-    (h : ¬ AtribuidaExpresamente f) : f = .legislar := by
-  cases f <;> simp_all [AtribuidaExpresamente]
+/-- Declarar la guerra no está entre las funciones del art. 62: la atribuye el art. 63.3 ([CE 56.1],
+[CE 63.3]). -/
+theorem declarar_la_guerra_esta_atribuida_por_el_63 :
+    preceptoQueLaAtribuye .declararLaGuerra = { articulo := 63 } := rfl
 
 /-- [CE 56.2] El título del Rey es el de Rey de España; podrá utilizar los demás que correspondan
 a la Corona. -/
@@ -472,23 +568,13 @@ example : TitulacionConforme ⟨"Rey de España", []⟩ := by decide
 example : TitulacionConforme ⟨"Rey de España", ["otro titulo de la Corona"]⟩ := by decide
 example : ¬ TitulacionConforme ⟨"Presidente de la Republica", []⟩ := by decide
 
-/-- [CE 56.3] La persona del Rey es inviolable y no está sujeta a responsabilidad: no responde de
-ninguno de sus actos. -/
-def RespondeElReyPor : FuncionDelRey → Prop := fun _ => False
-
-instance : DecidablePred RespondeElReyPor := fun _ => inferInstanceAs (Decidable False)
-
-example : ¬ RespondeElReyPor .sancionarLeyes := by decide
-example : ¬ RespondeElReyPor .declararLaGuerra := by decide
-example : ¬ RespondeElReyPor .nombrarYRelevarLaCasa := by decide
-
-/-- El Rey no responde de ningún acto: la responsabilidad es de quien lo refrenda ([CE 56.3]). -/
-theorem el_rey_no_responde (f : FuncionDelRey) : ¬ RespondeElReyPor f := by
-  simp [RespondeElReyPor]
+/-! [CE 56.3] Queda fuera del modelo la inviolabilidad como inmunidad procesal: no tiene regla
+comprobable más allá de la responsabilidad, que el art. 64.2 pone en quien refrenda, y del refrendo
+sin el cual los actos carecen de validez, que formaliza `ActoValido`. -/
 
 /-! ## Artículo 58. La Reina consorte y el consorte de la Reina -/
 
-/-- [CE 58] Funciones constitucionales que el consorte no puede asumir. -/
+/-- [CE 58] Funciones constitucionales del catálogo del modelo. -/
 inductive FuncionConstitucional where
   | jefaturaDelEstado
   | refrendo
@@ -496,28 +582,34 @@ inductive FuncionConstitucional where
   | regencia
   deriving Repr, DecidableEq
 
-/-- [CE 58] La Reina consorte o el consorte de la Reina no podrán asumir funciones
-constitucionales, salvo lo dispuesto para la Regencia. -/
-def ConsortePuedeAsumir : FuncionConstitucional → Prop
-  | .regencia => True
-  | _ => False
+/-- [CE 58] La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales,
+salvo lo dispuesto para la Regencia: la Regencia solo la asume cuando el art. 59 le llama. -/
+def ConsortePuedeAsumir (f : FuncionConstitucional) (llamadoPorElArt59 : Bool) : Prop :=
+  f = .regencia ∧ llamadoPorElArt59 = true
 
-instance : DecidablePred ConsortePuedeAsumir := fun f => by
-  cases f <;> simp only [ConsortePuedeAsumir] <;> infer_instance
+instance (f : FuncionConstitucional) (l : Bool) : Decidable (ConsortePuedeAsumir f l) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-example : ConsortePuedeAsumir .regencia := by decide
-example : ¬ ConsortePuedeAsumir .jefaturaDelEstado := by decide
-example : ¬ ConsortePuedeAsumir .refrendo := by decide
-example : ¬ ConsortePuedeAsumir .sancionDeLeyes := by decide
+example : ConsortePuedeAsumir .regencia true := by decide
+example : ¬ ConsortePuedeAsumir .regencia false := by decide
+example : ¬ ConsortePuedeAsumir .jefaturaDelEstado true := by decide
+example : ¬ ConsortePuedeAsumir .refrendo true := by decide
+example : ¬ ConsortePuedeAsumir .sancionDeLeyes true := by decide
 
 /-- El consorte no puede asumir ninguna función constitucional salvo la Regencia ([CE 58]). -/
-theorem el_consorte_solo_puede_ser_regente (f : FuncionConstitucional)
-    (h : ConsortePuedeAsumir f) : f = .regencia := by
-  cases f <;> simp_all [ConsortePuedeAsumir]
+theorem el_consorte_solo_puede_ser_regente (f : FuncionConstitucional) (l : Bool)
+    (h : ConsortePuedeAsumir f l) : f = .regencia := h.1
+
+/-- La Regencia del consorte no es libre: sin el llamamiento del art. 59 no puede asumirla
+([CE 58]). -/
+theorem sin_llamamiento_no_hay_regencia_del_consorte (f : FuncionConstitucional) :
+    ¬ ConsortePuedeAsumir f false := by
+  rintro ⟨_, h⟩
+  exact Bool.noConfusion h
 
 /-- El consorte no es Jefe del Estado: la Jefatura del Estado es del Rey ([CE 58], [CE 56.1]). -/
 theorem el_consorte_no_es_jefe_del_estado :
-    ¬ ConsortePuedeAsumir .jefaturaDelEstado := by decide
+    ¬ ConsortePuedeAsumir .jefaturaDelEstado true := by decide
 
 /-! ## Artículo 59. La Regencia -/
 
@@ -550,8 +642,10 @@ theorem un_extranjero_no_es_regente (p : Persona) (h : p.espanol = false) :
 
 /-- [CE 59.1] Candidatos a la Regencia en la minoría del Rey: el padre o la madre y, en su defecto,
 los parientes llamados a suceder en el orden del art. 57.1. -/
-def candidatosARegencia (padre madre : Option Persona) (l : List Candidato) : List Persona :=
-  padre.toList ++ madre.toList ++ (sucesion l).map (fun c => c.toPersona)
+def candidatosARegencia (padre madre : Option Persona) (l : List Descendiente)
+    (c : Criterios := {}) : List Persona :=
+  (if c.madreAntesQueElPadre then madre.toList ++ padre.toList else padre.toList ++ madre.toList) ++
+    (sucesion l).map (fun d => d.persona)
 
 /-- ¿Puede ejercer la Regencia? En `Bool`, para poder buscarlo en una lista. -/
 def puedeEjercerLaRegencia (p : Persona) : Bool := decide (PuedeEjercerLaRegencia p)
@@ -559,25 +653,47 @@ def puedeEjercerLaRegencia (p : Persona) : Bool := decide (PuedeEjercerLaRegenci
 /-- [CE 59.1] [CE 59.4] Entra a ejercer la Regencia el padre o la madre del Rey y, en su defecto, el
 pariente mayor de edad más próximo a suceder en la Corona según el orden establecido en la
 Constitución; solo pueden ejercerla quienes son españoles y mayores de edad. -/
-def regentePorMinoria (padre madre : Option Persona) (l : List Candidato) : Option Persona :=
-  (candidatosARegencia padre madre l).find? puedeEjercerLaRegencia
+def regentePorMinoria (padre madre : Option Persona) (l : List Descendiente)
+    (c : Criterios := {}) : Option Persona :=
+  (candidatosARegencia padre madre l c).find? puedeEjercerLaRegencia
 
 def elPadre : Persona := { nombre := "el padre", sexo := .varon, edad := 45 }
 def laMadre : Persona := { nombre := "la madre", sexo := .mujer, edad := 40 }
-def elTio : Candidato := candidato "el tio" .varon 50 1 1
+def elTio : Descendiente := descendiente "el tio" .varon 50 [1]
 
 example : regentePorMinoria (some elPadre) (some laMadre) [elTio] = some elPadre := by decide
-example : regentePorMinoria none none [elTio] = some elTio.toPersona := by decide
+example : regentePorMinoria none none [elTio] = some elTio.persona := by decide
 /-- Si el padre es menor de edad, no puede ser Regente y entra el pariente siguiente. -/
 example :
     regentePorMinoria (some { nombre := "padre menor", sexo := .varon, edad := 17 }) none [elTio] =
-      some elTio.toPersona := by
+      some elTio.persona := by
+  decide
+
+/-- El texto no ordena al padre y a la madre: el criterio del módulo decide entre ellos, y el
+resultado cambia. -/
+example :
+    regentePorMinoria (some elPadre) (some laMadre) [elTio] { madreAntesQueElPadre := true } =
+      some laMadre := by
+  decide
+
+/-- Con el criterio por defecto, el padre entra antes que la madre ([CE 59.1]). -/
+theorem con_el_criterio_por_defecto_entra_el_padre :
+    regentePorMinoria (some elPadre) (some laMadre) [elTio] = some elPadre := by decide
+
+/-- La elección entre el padre y la madre depende del criterio, no de otra cosa: con el criterio
+cambiado entra la madre ([CE 59.1]). -/
+theorem el_orden_entre_padre_y_madre_depende_del_criterio :
+    regentePorMinoria (some elPadre) (some laMadre) [elTio] { madreAntesQueElPadre := true } =
+        some laMadre ∧
+      regentePorMinoria (some elPadre) (some laMadre) [elTio] { madreAntesQueElPadre := false } =
+        some elPadre := by
   decide
 
 /-- Quien ejerce la Regencia por el art. 59.1 cumple siempre lo que exige el art. 59.4: es español y
 mayor de edad. -/
-theorem el_regente_cumple_los_requisitos (padre madre : Option Persona) (l : List Candidato)
-    (r : Persona) (h : regentePorMinoria padre madre l = some r) : PuedeEjercerLaRegencia r := by
+theorem el_regente_cumple_los_requisitos (padre madre : Option Persona) (l : List Descendiente)
+    (c : Criterios) (r : Persona) (h : regentePorMinoria padre madre l c = some r) :
+    PuedeEjercerLaRegencia r := by
   unfold regentePorMinoria at h
   have hb : puedeEjercerLaRegencia r = true := List.find?_some h
   exact of_decide_eq_true (by simpa [puedeEjercerLaRegencia] using hb)
@@ -586,12 +702,12 @@ theorem el_regente_cumple_los_requisitos (padre madre : Option Persona) (l : Lis
 imposibilidad, y la ejerce el Príncipe heredero si es mayor de edad; si no lo es, se procede como
 en el art. 59.1 hasta que la alcance. -/
 def regentePorInhabilitacion (reconocidaPorLasCortes : Bool) (heredero : Option Persona)
-    (padre madre : Option Persona) (l : List Candidato) : Option Persona :=
+    (padre madre : Option Persona) (l : List Descendiente) (c : Criterios := {}) : Option Persona :=
   if reconocidaPorLasCortes = false then none
   else
     match heredero with
-    | some h => if PuedeEjercerLaRegencia h then some h else regentePorMinoria padre madre l
-    | none => regentePorMinoria padre madre l
+    | some h => if PuedeEjercerLaRegencia h then some h else regentePorMinoria padre madre l c
+    | none => regentePorMinoria padre madre l c
 
 example : regentePorInhabilitacion false (some elPadre) none none [elTio] = none := by decide
 example : regentePorInhabilitacion true (some elPadre) none none [elTio] = some elPadre := by
@@ -599,16 +715,16 @@ example : regentePorInhabilitacion true (some elPadre) none none [elTio] = some 
 /-- Si el Príncipe heredero es menor, se procede como en el art. 59.1. -/
 example :
     regentePorInhabilitacion true (some { nombre := "heredero menor", sexo := .varon, edad := 12 })
-      none none [elTio] = some elTio.toPersona := by
+      none none [elTio] = some elTio.persona := by
   decide
 
 /-- Sin reconocimiento de las Cortes Generales no hay Regencia por inhabilitación, por grave que sea
 la imposibilidad ([CE 59.2]). -/
 theorem sin_las_cortes_no_hay_regencia (h : Option Persona) (padre madre : Option Persona)
-    (l : List Candidato) : regentePorInhabilitacion false h padre madre l = none := rfl
+    (l : List Descendiente) (c : Criterios) :
+    regentePorInhabilitacion false h padre madre l c = none := rfl
 
-/-- [CE 59.3] Si no hubiere ninguna persona a quien corresponda, la Regencia la nombran las Cortes
-Generales y se compone de una, tres o cinco personas. -/
+/-- [CE 59.3] Número de personas que pueden componer la Regencia nombrada por las Cortes. -/
 def NumeroDeRegentesValido (n : Nat) : Prop := n = 1 ∨ n = 3 ∨ n = 5
 
 instance (n : Nat) : Decidable (NumeroDeRegentesValido n) := by
@@ -627,9 +743,41 @@ theorem la_regencia_colegiada_es_impar (n : Nat) (h : NumeroDeRegentesValido n) 
     n % 2 = 1 := by
   rcases h with rfl | rfl | rfl <;> decide
 
-/-- No hay Regencia de dos ni de cuatro personas ([CE 59.3]). -/
-theorem no_hay_regencia_de_dos_ni_de_cuatro :
-    ¬ NumeroDeRegentesValido 2 ∧ ¬ NumeroDeRegentesValido 4 := by decide
+/-- [CE 59.3] Regencia nombrada por las Cortes Generales, con lo que el precepto exige. -/
+structure RegenciaPorLasCortes where
+  /-- ¿Hay persona a quien corresponda la Regencia por el art. 59.1 o el 59.2? -/
+  hayPersonaALaQueCorresponde : Bool
+  /-- Número de personas que la componen. -/
+  numeroDeRegentes : Nat
+  /-- ¿La nombran las Cortes Generales? -/
+  nombradaPorLasCortes : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 59.3] La Regencia de las Cortes solo procede «si no hubiere ninguna persona a quien
+corresponda», la nombran ellas y se compone de una, tres o cinco personas. -/
+def RegenciaPorLasCortes.Conforme (r : RegenciaPorLasCortes) : Prop :=
+  r.hayPersonaALaQueCorresponde = false ∧ r.nombradaPorLasCortes = true ∧
+    NumeroDeRegentesValido r.numeroDeRegentes
+
+instance (r : RegenciaPorLasCortes) : Decidable r.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Las Cortes nombran tres Regentes cuando no hay persona a quien corresponda la Regencia. -/
+example : RegenciaPorLasCortes.Conforme ⟨false, 3, true⟩ := by decide
+
+/-- Con una persona a quien corresponde la Regencia no deciden las Cortes, aunque nombren tres. -/
+example : ¬ RegenciaPorLasCortes.Conforme ⟨true, 3, true⟩ := by decide
+
+/-- Dos Regentes no valen: la composición ha de ser una, tres o cinco personas ([CE 59.3]). -/
+example : ¬ RegenciaPorLasCortes.Conforme ⟨false, 2, true⟩ := by decide
+
+/-- Mientras haya persona a quien corresponda la Regencia, las Cortes Generales no la nombran
+([CE 59.3]). -/
+theorem con_persona_llamada_no_deciden_las_cortes (r : RegenciaPorLasCortes)
+    (h : r.hayPersonaALaQueCorresponde = true) : ¬ r.Conforme := by
+  rintro ⟨h1, _⟩
+  rw [h] at h1
+  cases h1
 
 /-- [CE 59.5] Acto de la Regencia. -/
 structure ActoDeLaRegencia where
@@ -639,7 +787,8 @@ structure ActoDeLaRegencia where
   enNombreDelRey : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 59.5] La Regencia se ejerce por mandato constitucional y siempre en nombre del Rey. -/
+/-- [CE 59.5] La Regencia se ejerce por mandato constitucional y siempre en nombre del Rey: no es un
+poder propio del Regente. -/
 def RegenciaConforme (a : ActoDeLaRegencia) : Prop :=
   a.porMandatoConstitucional = true ∧ a.enNombreDelRey = true
 
@@ -655,73 +804,6 @@ theorem el_regente_actua_en_nombre_del_rey (a : ActoDeLaRegencia) (h : RegenciaC
     a.enNombreDelRey = true := h.2
 
 /-! ## Artículo 60. La tutela del Rey menor -/
-
-/-- [CE 60.1] Tutor testamentario: ha de ser mayor de edad y español de nacimiento. -/
-def TutorTestamentarioValido (p : Persona) : Prop :=
-  EsMayorDeEdad p.edad ∧ p.espanolDeNacimiento = true
-
-instance (p : Persona) : Decidable (TutorTestamentarioValido p) :=
-  inferInstanceAs (Decidable (_ ∧ _))
-
-example : TutorTestamentarioValido { nombre := "abuelo", sexo := .varon, edad := 70 } := by decide
-example : ¬ TutorTestamentarioValido { nombre := "menor", sexo := .varon, edad := 15 } := by decide
-example :
-    ¬ TutorTestamentarioValido
-        { nombre := "no nacido en Espana", sexo := .mujer, edad := 50, espanolDeNacimiento := false } :=
-  by decide
-
-/-- [CE 60.1] Datos del llamamiento a la tutela del Rey menor. -/
-structure Tutela where
-  /-- Tutor nombrado en el testamento del Rey difunto. -/
-  testamentario : Option Persona := none
-  padre : Option Persona := none
-  madre : Option Persona := none
-  /-- ¿Permanece viudo el padre? -/
-  padreViudo : Bool := false
-  /-- ¿Permanece viuda la madre? -/
-  madreViuda : Bool := false
-  /-- Tutor nombrado por las Cortes Generales. -/
-  porLasCortes : Option Persona := none
-  deriving Repr, DecidableEq
-
-/-- [CE 60.1] Candidatos a la tutela, en el orden del precepto: el nombrado en el testamento del
-Rey difunto si es mayor de edad y español de nacimiento; si no lo hay, el padre o la madre mientras
-permanezcan viudos; y, en su defecto, el nombrado por las Cortes Generales. -/
-def Tutela.candidatos (t : Tutela) : List Persona :=
-  (match t.testamentario with
-    | some p => if TutorTestamentarioValido p then [p] else []
-    | none => []) ++
-  (match t.padre with
-    | some p => if t.padreViudo = true then [p] else []
-    | none => []) ++
-  (match t.madre with
-    | some p => if t.madreViuda = true then [p] else []
-    | none => []) ++
-  t.porLasCortes.toList
-
-/-- [CE 60.1] Tutor del Rey menor: el primero de los llamados en el orden del precepto. -/
-def tutor (t : Tutela) : Option Persona := (Tutela.candidatos t).head?
-
-def elAbuelo : Persona := { nombre := "el abuelo", sexo := .varon, edad := 70 }
-
-example : tutor { testamentario := some elAbuelo } = some elAbuelo := by decide
-example : tutor { padre := some elPadre, padreViudo := true } = some elPadre := by decide
-example : tutor { madre := some laMadre, madreViuda := true, porLasCortes := some elAbuelo } =
-    some laMadre := by decide
-/-- Un tutor testamentario menor de edad no sirve: entra el padre mientras permanezca viudo. -/
-example :
-    tutor { testamentario := some { nombre := "tutor menor", sexo := .varon, edad := 15 },
-            padre := some elPadre, padreViudo := true } = some elPadre := by
-  decide
-/-- El padre que ha dejado de estar viudo no es tutor; tampoco una madre no viuda. -/
-example : tutor { padre := some elPadre, madre := some laMadre, porLasCortes := some elAbuelo } =
-    some elAbuelo := by decide
-
-/-- El testamento del Rey difunto no basta por sí solo: si el nombrado no es mayor de edad y español
-de nacimiento, el llamamiento pasa al siguiente ([CE 60.1]). -/
-theorem el_testamento_no_basta :
-    tutor { testamentario := some { nombre := "tutor menor", sexo := .varon, edad := 15 },
-            porLasCortes := some elAbuelo } = some elAbuelo := by decide
 
 /-- [CE 60.1] Parentesco del tutor con el Rey, a efectos de acumular Regencia y tutela. -/
 inductive Parentesco where
@@ -749,6 +831,139 @@ example : PuedeAcumularRegenciaYTutela .ascendienteDirecto := by decide
 example : ¬ PuedeAcumularRegenciaYTutela .hermano := by decide
 example : ¬ PuedeAcumularRegenciaYTutela .tio := by decide
 
+/-- [CE 60.2] El ejercicio de la tutela es incompatible con todo cargo o representación política. -/
+def TutelaSinCargoPolitico (p : Persona) : Prop := p.cargoPolitico = false
+
+instance (p : Persona) : Decidable (TutelaSinCargoPolitico p) :=
+  inferInstanceAs (Decidable (_ = false))
+
+example : TutelaSinCargoPolitico { nombre := "el abuelo", sexo := .varon, edad := 70 } := by decide
+example :
+    ¬ TutelaSinCargoPolitico { nombre := "ministra", sexo := .mujer, edad := 50,
+                               cargoPolitico := true } := by
+  decide
+
+/-- Quien ejerce un cargo o representación política no puede ser tutor del Rey ([CE 60.2]). -/
+theorem un_cargo_politico_no_es_tutor (p : Persona) (h : p.cargoPolitico = true) :
+    ¬ TutelaSinCargoPolitico p := by
+  unfold TutelaSinCargoPolitico
+  rw [h]
+  intro h2
+  cases h2
+
+/-- [CE 60.1] Tutor testamentario: ha de ser mayor de edad y español de nacimiento. -/
+def TutorTestamentarioValido (p : Persona) : Prop :=
+  EsMayorDeEdad p.edad ∧ p.espanolDeNacimiento = true
+
+instance (p : Persona) : Decidable (TutorTestamentarioValido p) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : TutorTestamentarioValido { nombre := "abuelo", sexo := .varon, edad := 70 } := by decide
+example : ¬ TutorTestamentarioValido { nombre := "menor", sexo := .varon, edad := 15 } := by decide
+example :
+    ¬ TutorTestamentarioValido
+        { nombre := "no nacido en Espana", sexo := .mujer, edad := 50, espanolDeNacimiento := false } :=
+  by decide
+
+/-- [CE 60.1] [CE 60.2] Una persona llamada a la tutela: quién es, su parentesco con el Rey y si
+ejerce además la Regencia. -/
+structure CandidatoATutor where
+  persona : Persona
+  parentesco : Parentesco := .otro
+  /-- ¿Es Regente del Rey menor? La acumulación solo cabe en el padre, la madre o los ascendientes
+  directos ([CE 60.1]). -/
+  esRegente : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 60.1] [CE 60.2] Puede ser tutor quien no ejerce cargo ni representación política y, si es
+Regente, es padre, madre o ascendiente directo del Rey: la acumulación de cargos no se admite fuera
+de esos casos. -/
+def CandidatoATutor.Valido (l : CandidatoATutor) : Prop :=
+  TutelaSinCargoPolitico l.persona ∧
+    (l.esRegente = false ∨ PuedeAcumularRegenciaYTutela l.parentesco)
+
+instance (l : CandidatoATutor) : Decidable l.Valido := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 60.1] Datos del llamamiento a la tutela del Rey menor. -/
+structure Tutela where
+  /-- Tutor nombrado en el testamento del Rey difunto. -/
+  testamentario : Option CandidatoATutor := none
+  padre : Option CandidatoATutor := none
+  madre : Option CandidatoATutor := none
+  /-- ¿Permanece viudo el padre? -/
+  padreViudo : Bool := false
+  /-- ¿Permanece viuda la madre? -/
+  madreViuda : Bool := false
+  /-- Tutor nombrado por las Cortes Generales. -/
+  porLasCortes : Option CandidatoATutor := none
+  deriving Repr, DecidableEq
+
+/-- [CE 60.1] Candidatos a la tutela, en el orden del precepto: el nombrado en el testamento del
+Rey difunto si es mayor de edad y español de nacimiento; si no lo hay, el padre o la madre mientras
+permanezcan viudos; y, en su defecto, el nombrado por las Cortes Generales. En todos los casos se
+exige lo que piden los arts. 60.1 y 60.2 (`CandidatoATutor.Valido`).
+Interpretación: el texto dice «si no lo hubiese nombrado»; el modelo lee que un tutor testamentario
+que no reúne los requisitos del precepto no es tutor y el llamamiento pasa al siguiente. -/
+def Tutela.candidatos (t : Tutela) : List Persona :=
+  (match t.testamentario with
+    | some l => if TutorTestamentarioValido l.persona ∧ l.Valido then [l.persona] else []
+    | none => []) ++
+  (match t.padre with
+    | some l => if t.padreViudo = true ∧ l.Valido then [l.persona] else []
+    | none => []) ++
+  (match t.madre with
+    | some l => if t.madreViuda = true ∧ l.Valido then [l.persona] else []
+    | none => []) ++
+  (match t.porLasCortes with
+    | some l => if l.Valido then [l.persona] else []
+    | none => [])
+
+/-- [CE 60.1] Tutor del Rey menor: el primero de los llamados en el orden del precepto. -/
+def tutor (t : Tutela) : Option Persona := (Tutela.candidatos t).head?
+
+def elAbuelo : CandidatoATutor := { persona := { nombre := "el abuelo", sexo := .varon, edad := 70 } }
+def elPadreTutor : CandidatoATutor := { persona := elPadre, parentesco := .padre }
+def laMadreTutora : CandidatoATutor := { persona := laMadre, parentesco := .madre }
+
+/-- Un tutor testamentario que ejerce cargo político ([CE 60.2]). -/
+def laMinistra : CandidatoATutor :=
+  { persona := { nombre := "ministra", sexo := .mujer, edad := 50, cargoPolitico := true } }
+
+/-- Un tutor testamentario que no es mayor de edad ([CE 60.1]). -/
+def elTutorMenor : CandidatoATutor :=
+  { persona := { nombre := "tutor menor", sexo := .varon, edad := 15 } }
+
+example : tutor { testamentario := some elAbuelo } = some elAbuelo.persona := by decide
+example : tutor { padre := some elPadreTutor, padreViudo := true } = some elPadre := by decide
+example :
+    tutor { madre := some laMadreTutora, madreViuda := true, porLasCortes := some elAbuelo } =
+      some laMadre := by
+  decide
+/-- Un tutor testamentario menor de edad no sirve: entra el padre mientras permanezca viudo. -/
+example :
+    tutor { testamentario := some elTutorMenor, padre := some elPadreTutor, padreViudo := true } =
+      some elPadre := by
+  decide
+/-- El padre que ha dejado de estar viudo no es tutor; tampoco una madre no viuda. -/
+example :
+    tutor { padre := some elPadreTutor, madre := some laMadreTutora, porLasCortes := some elAbuelo } =
+      some elAbuelo.persona := by
+  decide
+
+/-- [CE 60.2] Un tutor con cargo o representación política no puede serlo, ni siquiera si es el
+nombrado por el testamento del Rey difunto. -/
+theorem un_tutor_con_cargo_politico_no_es_tutor :
+    tutor { testamentario := some laMinistra, porLasCortes := some elAbuelo } =
+      some elAbuelo.persona := by
+  decide
+
+/-- El testamento del Rey difunto no basta por sí solo: si el nombrado no es mayor de edad y español
+de nacimiento, el llamamiento pasa al siguiente ([CE 60.1]). -/
+theorem el_testamento_no_basta :
+    tutor { testamentario := some elTutorMenor, porLasCortes := some elAbuelo } =
+      some elAbuelo.persona := by
+  decide
+
 /-- [CE 60.1] Lo que las Cortes Generales pueden acordar al nombrar tutor: nombrar a quien no es
 Regente o, si lo es, a quien es padre, madre o ascendiente directo del Rey. -/
 def NombramientoPorLasCortesValido (esRegente : Bool) (parentesco : Parentesco) : Prop :=
@@ -768,25 +983,16 @@ directo del Rey ([CE 60.1]). -/
 theorem las_cortes_no_pueden_acumular_en_el_tio :
     ¬ NombramientoPorLasCortesValido true .tio := by decide
 
-/-- [CE 60.2] El ejercicio de la tutela es incompatible con todo cargo o representación política. -/
-def TutelaSinCargoPolitico (p : Persona) : Prop := p.cargoPolitico = false
-
-instance (p : Persona) : Decidable (TutelaSinCargoPolitico p) :=
-  inferInstanceAs (Decidable (_ = false))
-
-example : TutelaSinCargoPolitico elAbuelo := by decide
-example :
-    ¬ TutelaSinCargoPolitico { nombre := "ministra", sexo := .mujer, edad := 50,
-                               cargoPolitico := true } := by
-  decide
-
-/-- Quien ejerce un cargo o representación política no puede ser tutor del Rey ([CE 60.2]). -/
-theorem un_cargo_politico_no_es_tutor (p : Persona) (h : p.cargoPolitico = true) :
-    ¬ TutelaSinCargoPolitico p := by
-  unfold TutelaSinCargoPolitico
-  rw [h]
-  intro h2
-  cases h2
+/-- [CE 60.1] La regla de acumulación no vale solo para el tutor que nombran las Cortes: alcanza a
+cualquier tutor que sea a la vez Regente. -/
+theorem la_acumulacion_no_cabe_en_el_hermano (l : CandidatoATutor)
+    (h : l.esRegente = true) (hp : l.parentesco = .hermano) : ¬ l.Valido := by
+  rintro ⟨_, h2⟩
+  rcases h2 with h2 | h2
+  · rw [h] at h2
+    cases h2
+  · rw [hp] at h2
+    exact absurd h2 (by decide)
 
 /-! ## Artículo 61. El juramento -/
 
@@ -882,18 +1088,26 @@ inductive Requisito where
   | propuestaDelPresidente
   /-- A petición del Presidente del Gobierno (letra g). -/
   | peticionDelPresidente
+  /-- Que los decretos estén acordados en el Consejo de Ministros (letra f). -/
+  | acordadoEnConsejoDeMinistros
   /-- Con arreglo a las leyes (letras f e i). -/
   | conArregloALaLey
+  /-- Con autorización previa de las Cortes Generales (art. 63.3). -/
+  | previaAutorizacionDeLasCortes
   deriving Repr, DecidableEq
 
 /-- [CE 62] Lo que el precepto añade a cada función: nombrar y separar a los miembros del Gobierno,
 a propuesta de su Presidente (letra e); presidir el Consejo de Ministros, a petición del Presidente
-del Gobierno (letra g); expedir decretos, conferir empleos, conceder honores y ejercer el derecho
-de gracia, con arreglo a las leyes (letras f e i). -/
+del Gobierno (letra g); expedir los decretos acordados en el Consejo de Ministros (letra f); y
+conferir empleos, conceder honores y ejercer el derecho de gracia con arreglo a las leyes (letras f e
+i). «Con arreglo a las leyes» no alcanza a los decretos de la letra f, cuyo requisito es el acuerdo
+del Consejo de Ministros. -/
 def RequisitoDe : FuncionDelRey → Requisito
   | .nombrarMinistros | .separarMinistros => .propuestaDelPresidente
   | .presidirConsejoDeMinistros => .peticionDelPresidente
-  | .expedirDecretos | .conferirEmpleos | .concederHonores | .derechoDeGracia => .conArregloALaLey
+  | .expedirDecretos => .acordadoEnConsejoDeMinistros
+  | .conferirEmpleos | .concederHonores | .derechoDeGracia => .conArregloALaLey
+  | .declararLaGuerra | .hacerLaPaz => .previaAutorizacionDeLasCortes
   | _ => .ninguno
 
 /-- [CE 62] Ejercicio de una función del Rey, con lo que se ha cumplido y si el acto es general. -/
@@ -905,22 +1119,31 @@ structure Ejercicio where
   indultoGeneral : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 62] El ejercicio es conforme si se cumple el requisito del precepto y si no se indulta con
-carácter general: el derecho de gracia no puede autorizar indultos generales. -/
+/-- [CE 62] El ejercicio es conforme si se cumple la condición que el precepto pide para esa función
+—cuando pide alguna— y si no se indulta con carácter general: el derecho de gracia no puede
+autorizar indultos generales. -/
 def EjercicioConforme (e : Ejercicio) : Prop :=
-  e.requisitoCumplido = true ∧ ¬ (e.funcion = .derechoDeGracia ∧ e.indultoGeneral = true)
+  (RequisitoDe e.funcion = .ninguno ∨ e.requisitoCumplido = true) ∧
+    ¬ (e.funcion = .derechoDeGracia ∧ e.indultoGeneral = true)
 
 instance (e : Ejercicio) : Decidable (EjercicioConforme e) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 example : EjercicioConforme ⟨.nombrarMinistros, true, false⟩ := by decide
 example : ¬ EjercicioConforme ⟨.nombrarMinistros, false, false⟩ := by decide
+example : EjercicioConforme ⟨.sancionarLeyes, false, false⟩ := by decide
 example : EjercicioConforme ⟨.derechoDeGracia, true, false⟩ := by decide
 example : ¬ EjercicioConforme ⟨.derechoDeGracia, true, true⟩ := by decide
 
 /-- El Rey no puede autorizar indultos generales: el derecho de gracia se ejerce con arreglo a la
 ley ([CE 62]). -/
 theorem no_hay_indultos_generales : ¬ EjercicioConforme ⟨.derechoDeGracia, true, true⟩ := by decide
+
+/-- Las funciones para las que el art. 62 no pide ninguna condición previa se ejercen sin acreditar
+requisito alguno: la conformidad no puede exigir lo que el precepto no pide. -/
+theorem sin_requisito_no_hay_nada_que_acreditar (f : FuncionDelRey) (h : RequisitoDe f = .ninguno) :
+    EjercicioConforme ⟨f, false, false⟩ := by
+  cases f <;> simp_all [RequisitoDe, EjercicioConforme]
 
 /-- Nombrar a los miembros del Gobierno exige propuesta de su Presidente ([CE 62]). -/
 theorem los_ministros_los_nombra_el_rey_a_propuesta_del_presidente :
@@ -930,9 +1153,18 @@ theorem los_ministros_los_nombra_el_rey_a_propuesta_del_presidente :
 theorem presidir_el_consejo_exige_peticion_del_presidente :
     RequisitoDe .presidirConsejoDeMinistros = .peticionDelPresidente := rfl
 
-/-- Expedir decretos exige que haya acuerdo del Consejo de Ministros y ley que lo ampare
-([CE 62]). -/
-theorem expedir_decretos_exige_ley : RequisitoDe .expedirDecretos = .conArregloALaLey := rfl
+/-- Expedir decretos exige que estén acordados en el Consejo de Ministros; lo que el precepto añade
+no es una ley que los ampare ([CE 62]). -/
+theorem expedir_decretos_exige_acuerdo_del_consejo :
+    RequisitoDe .expedirDecretos = .acordadoEnConsejoDeMinistros := rfl
+
+/-- Conferir empleos y conceder honores sí exigen ley que los ampare ([CE 62]). -/
+theorem conferir_empleos_exige_ley : RequisitoDe .conferirEmpleos = .conArregloALaLey := rfl
+
+/-- Declarar la guerra no es una función libre: el art. 63.3 exige previa autorización de las Cortes
+Generales, y el modelo lo registra como requisito de la función ([CE 62], [CE 63.3]). -/
+theorem declarar_la_guerra_exige_autorizacion_previa :
+    RequisitoDe .declararLaGuerra = .previaAutorizacionDeLasCortes := rfl
 
 /-! ## Artículo 63. Relaciones internacionales y guerra -/
 
@@ -988,11 +1220,25 @@ def PuedeDeclararLaGuerra (autorizadoPorLasCortes : Bool) : Prop :=
 instance (autorizadoPorLasCortes : Bool) : Decidable (PuedeDeclararLaGuerra autorizadoPorLasCortes) :=
   inferInstanceAs (Decidable (_ = true))
 
+/-- [CE 63.3] Hacer la paz exige la misma autorización previa que declarar la guerra. -/
+def PuedeHacerLaPaz (autorizadoPorLasCortes : Bool) : Prop := autorizadoPorLasCortes = true
+
+instance (autorizadoPorLasCortes : Bool) : Decidable (PuedeHacerLaPaz autorizadoPorLasCortes) :=
+  inferInstanceAs (Decidable (_ = true))
+
 example : PuedeDeclararLaGuerra true := by decide
 example : ¬ PuedeDeclararLaGuerra false := by decide
+example : PuedeHacerLaPaz true := by decide
+example : ¬ PuedeHacerLaPaz false := by decide
 
-/-- La guerra no se declara sin autorización previa de las Cortes Generales ([CE 63.3]). -/
-theorem la_guerra_exige_autorizacion_de_las_cortes : ¬ PuedeDeclararLaGuerra false := by decide
+/-- Ni la guerra ni la paz se deciden sin autorización previa de las Cortes Generales ([CE 63.3]). -/
+theorem la_guerra_y_la_paz_exigen_autorizacion_de_las_cortes :
+    ¬ PuedeDeclararLaGuerra false ∧ ¬ PuedeHacerLaPaz false := by decide
+
+/-- Los requisitos del art. 62 para la guerra y la paz son los mismos que impone el art. 63.3: la
+autorización previa de las Cortes Generales. -/
+theorem guerra_y_paz_tienen_el_mismo_requisito :
+    RequisitoDe .declararLaGuerra = RequisitoDe .hacerLaPaz := rfl
 
 /-! ## Artículo 64. El refrendo -/
 
@@ -1003,22 +1249,23 @@ inductive Refrendante where
   | presidenteDelCongreso
   deriving Repr, DecidableEq
 
-/-- [CE 64.1] [CE 65.2] Refrendante que la Constitución designa para cada acto del Rey: el
-Presidente del Gobierno y, en su caso, los Ministros competentes; la propuesta y el nombramiento del
-Presidente del Gobierno y la disolución prevista en el art. 99, por el Presidente del Congreso. El
-nombramiento y relevo de los miembros de la Casa no se refrenda (art. 56.3, en relación con el
-art. 65.2).
-Simplificación: se fija el refrendante que el precepto nombra; el «en su caso» de los Ministros
-competentes depende de la materia y queda fuera del modelo. -/
-def refrendante : FuncionDelRey → Option Refrendante
-  | .proponerCandidatoAPresidente => some .presidenteDelCongreso
-  | .nombrarPresidente => some .presidenteDelCongreso
-  | .disolverCortesArticulo99 => some .presidenteDelCongreso
-  | .nombrarYRelevarLaCasa => none
-  | _ => some .presidenteDelGobierno
+/-- [CE 64.1] Refrendantes que la Constitución admite para cada acto del Rey: el Presidente del
+Gobierno y, en su caso, los Ministros competentes; la propuesta y el nombramiento del Presidente del
+Gobierno y la disolución prevista en el art. 99, por el Presidente del Congreso. El nombramiento y
+relevo de los miembros de la Casa no se refrenda (art. 56.3, en relación con el art. 65.2).
+Simplificación: cuál sea el Ministro competente depende de la materia y queda fuera del modelo. -/
+def refrendantesValidos : FuncionDelRey → List Refrendante
+  | .proponerCandidatoAPresidente | .nombrarPresidente | .disolverCortesArticulo99 =>
+    [.presidenteDelCongreso]
+  | .nombrarYRelevarLaCasa => []
+  | _ => [.presidenteDelGobierno, .ministroCompetente]
 
-/-- [CE 64.1] ¿Necesita refrendo este acto del Rey? -/
-def NecesitaRefrendo (f : FuncionDelRey) : Prop := (refrendante f).isSome = true
+/-- La pregunta del refrendo en `Bool`, para los ejemplos y las estructuras. -/
+def necesitaRefrendo (f : FuncionDelRey) : Bool := !(refrendantesValidos f).isEmpty
+
+/-- [CE 64.1] ¿Necesita refrendo este acto del Rey? Solo el nombramiento y relevo de los miembros de
+la Casa queda fuera (art. 56.3, en relación con el art. 65.2). -/
+def NecesitaRefrendo (f : FuncionDelRey) : Prop := necesitaRefrendo f = true
 
 instance (f : FuncionDelRey) : Decidable (NecesitaRefrendo f) :=
   inferInstanceAs (Decidable (_ = true))
@@ -1031,7 +1278,7 @@ example : ¬ NecesitaRefrendo .nombrarYRelevarLaCasa := by decide
 ([CE 64.1], art. 56.3). -/
 theorem todo_acto_se_refrenda_salvo_la_casa (f : FuncionDelRey)
     (h : f ≠ .nombrarYRelevarLaCasa) : NecesitaRefrendo f := by
-  cases f <;> simp_all [NecesitaRefrendo, refrendante]
+  cases f <;> simp_all [NecesitaRefrendo, necesitaRefrendo, refrendantesValidos]
 
 /-- [CE 64.1] Un acto del Rey con la firma que lo refrenda. -/
 structure Refrendo where
@@ -1039,23 +1286,29 @@ structure Refrendo where
   firmante : Refrendante
   deriving Repr, DecidableEq
 
-/-- [CE 64.1] El refrendo es válido cuando firma quien la Constitución designa. Los actos que no
-necesitan refrendo son válidos sin él (art. 56.3). -/
+/-- [CE 64.1] El refrendo es válido cuando firma uno de los refrendantes que la Constitución admite
+para ese acto. Los actos que no necesitan refrendo son válidos sin él (art. 56.3). -/
 def RefrendoValido (r : Refrendo) : Prop :=
-  match refrendante r.funcion with
-  | some f => r.firmante = f
-  | none => True
+  necesitaRefrendo r.funcion = false ∨ r.firmante ∈ refrendantesValidos r.funcion
 
-instance (r : Refrendo) : Decidable (RefrendoValido r) := by
-  unfold RefrendoValido
-  split <;> infer_instance
+instance (r : Refrendo) : Decidable (RefrendoValido r) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
 example : RefrendoValido ⟨.sancionarLeyes, .presidenteDelGobierno⟩ := by decide
+example : RefrendoValido ⟨.sancionarLeyes, .ministroCompetente⟩ := by decide
 example : ¬ RefrendoValido ⟨.sancionarLeyes, .presidenteDelCongreso⟩ := by decide
 example : RefrendoValido ⟨.nombrarPresidente, .presidenteDelCongreso⟩ := by decide
 example : ¬ RefrendoValido ⟨.nombrarPresidente, .presidenteDelGobierno⟩ := by decide
 example : RefrendoValido ⟨.disolverCortesArticulo99, .presidenteDelCongreso⟩ := by decide
-example : RefrendoValido ⟨.nombrarYRelevarLaCasa, .presidenteDelGobierno⟩ := by decide
+example : RefrendoValido ⟨.nombrarYRelevarLaCasa, .ministroCompetente⟩ := by decide
+
+/-- El Ministro competente refrenda los actos ordinarios del Rey: el art. 64.1 lo prevé junto al
+Presidente del Gobierno, y no solo como una posibilidad teórica ([CE 64.1]). -/
+theorem el_ministro_competente_refrenda (f : FuncionDelRey)
+    (h : f ≠ .proponerCandidatoAPresidente) (h2 : f ≠ .nombrarPresidente)
+    (h3 : f ≠ .disolverCortesArticulo99) (h4 : f ≠ .nombrarYRelevarLaCasa) :
+    RefrendoValido ⟨f, .ministroCompetente⟩ := by
+  cases f <;> simp_all [RefrendoValido, necesitaRefrendo, refrendantesValidos]
 
 /-- La propuesta y el nombramiento del Presidente del Gobierno no los refrenda el Presidente del
 Gobierno, sino el Presidente del Congreso ([CE 64.1]). -/
@@ -1065,12 +1318,14 @@ theorem el_nombramiento_del_presidente_no_lo_refrenda_el_presidente :
 /-- La disolución del art. 99 la refrenda el Presidente del Congreso; las demás, el del Gobierno
 ([CE 64.1]). -/
 theorem la_disolucion_del_99_la_refrenda_el_presidente_del_congreso :
-    refrendante .disolverCortesArticulo99 = some .presidenteDelCongreso ∧
-      refrendante .disolverCortes = some .presidenteDelGobierno := by
+    RefrendoValido ⟨.disolverCortesArticulo99, .presidenteDelCongreso⟩ ∧
+      RefrendoValido ⟨.disolverCortes, .presidenteDelGobierno⟩ := by
   decide
 
-/-- [CE 64.2] De los actos del Rey son responsables las personas que los refrendan. -/
-def Responsable (r : Refrendo) : Refrendante := r.firmante
+/-- [CE 64.2] De los actos del Rey son responsables las personas que los refrendan: la que firma,
+cuando el acto se refrenda, y nadie cuando el acto no se refrenda (arts. 56.3 y 65.2). -/
+def Responsable (r : Refrendo) : Option Refrendante :=
+  if necesitaRefrendo r.funcion then some r.firmante else none
 
 /-- [CE 56.3] Un acto del Rey, con su refrendo, es válido si se refrenda en la forma del art. 64.1;
 los actos de los arts. 65.2 y 56.3 no se refrendan y son válidos por sí mismos. -/
@@ -1080,6 +1335,7 @@ instance (r : Refrendo) : Decidable (ActoValido r) :=
   inferInstanceAs (Decidable (RefrendoValido r))
 
 example : ActoValido ⟨.sancionarLeyes, .presidenteDelGobierno⟩ := by decide
+example : ActoValido ⟨.sancionarLeyes, .ministroCompetente⟩ := by decide
 example : ¬ ActoValido ⟨.sancionarLeyes, .presidenteDelCongreso⟩ := by decide
 example : ActoValido ⟨.nombrarYRelevarLaCasa, .ministroCompetente⟩ := by decide
 
@@ -1088,14 +1344,30 @@ válido, el acto era de los que lo necesitan. -/
 theorem sin_refrendo_no_hay_acto (r : Refrendo) (h : ¬ ActoValido r) :
     NecesitaRefrendo r.funcion := by
   unfold ActoValido RefrendoValido NecesitaRefrendo at *
-  cases hr : refrendante r.funcion with
-  | none => rw [hr] at h; exact absurd trivial h
-  | some f => simp
+  by_cases hn : necesitaRefrendo r.funcion = true
+  · exact hn
+  · exact absurd (by simp [hn]) h
 
-/-- De los actos del Rey responde quien los refrenda, nunca el Rey ([CE 64.2], [CE 56.3]). -/
-theorem la_responsabilidad_es_del_refrendante (r : Refrendo) :
-    Responsable r = r.firmante ∧ ¬ RespondeElReyPor r.funcion :=
-  ⟨rfl, el_rey_no_responde r.funcion⟩
+/-- [CE 64.2] Si el acto se refrenda, responde quien lo firma, y si el refrendo es válido, la firma
+es la de un refrendante que el art. 64.1 prevé para ese acto. -/
+theorem la_responsabilidad_es_del_refrendante (r : Refrendo)
+    (hn : NecesitaRefrendo r.funcion) (h : RefrendoValido r) :
+    Responsable r = some r.firmante ∧ r.firmante ∈ refrendantesValidos r.funcion := by
+  have hn' : necesitaRefrendo r.funcion = true := hn
+  refine ⟨?_, ?_⟩
+  · unfold Responsable
+    simp [hn']
+  · rcases h with h | h
+    · rw [hn'] at h
+      exact absurd h (by decide)
+    · exact h
+
+/-- [CE 64.2] Un acto que no se refrenda no tiene responsable: nadie responde de lo que la
+Constitución no manda refrendar (arts. 56.3 y 65.2). -/
+theorem sin_refrendo_no_hay_responsable (r : Refrendo)
+    (h : necesitaRefrendo r.funcion = false) : Responsable r = none := by
+  unfold Responsable
+  simp [h]
 
 /-! ## Artículo 65. La Familia y la Casa del Rey -/
 
@@ -1161,21 +1433,15 @@ theorem nadie_propone_los_miembros_de_la_casa (n : NombramientoDeLaCasa)
 
 /-! ## Protección de reforma -/
 
-/-- ¿Exige el procedimiento agravado de reforma? El Título II entero está protegido por el
-art. 168.1 (`-- ENLACE: CE art. 168.1 (TituloX)`): reformar la Corona no cabe por el procedimiento
-ordinario. -/
-def ExigeProcedimientoAgravado (a : Articulo) : Bool := a.enTitulo .ii
+/-- Reformar el orden de sucesión exige el procedimiento agravado del art. 168.1. Se comprueba con el
+predicado único del repositorio, `TituloX.procedimiento`, que cubre el Título preliminar, la Sección
+1.ª del Capítulo II del Título I y este Título II, sin duplicar la regla. -/
+theorem reformar_la_sucesion_exige_la_agravada :
+    TituloX.procedimiento { articulos := [57] } = .agravado := by decide
 
-example : ExigeProcedimientoAgravado 57 = true := by decide
-example : ExigeProcedimientoAgravado 5 = false := by decide
-
-/-- Reformar el orden de sucesión exige el procedimiento agravado del art. 168.1. -/
-theorem reformar_la_sucesion_exige_la_agravada : ExigeProcedimientoAgravado 57 = true := by
-  decide
-
-/-- Todo el Título II, arts. 56 a 65, está protegido por el procedimiento agravado. -/
+/-- Todo el Título II, arts. 56 a 65, está protegido por el procedimiento agravado del art. 168.1. -/
 theorem todo_el_titulo_ii_esta_protegido :
-    [56, 57, 58, 59, 60, 61, 62, 63, 64, 65].all ExigeProcedimientoAgravado = true := by decide
+    [56, 57, 58, 59, 60, 61, 62, 63, 64, 65].all TituloX.Protegido = true := by decide
 
 /-! ## Propuestas para el núcleo -/
 
@@ -1184,10 +1450,10 @@ theorem todo_el_titulo_ii_esta_protegido :
   60, 61, 91 y 167: deberían vivir en `Nucleo/`, como se hizo con `Votacion` y `Mayoria`.
 * `Persona` y `Sexo` los usarán el Título I (art. 23 y art. 30) y el Título III: son vocabulario
   común, no de la Corona.
-* `FuncionDelRey`, `refrendante` y `Refrendo` los necesitan los arts. 62, 63, 64 y 91 (sanción y
-  promulgación) y el Título III (art. 91 y art. 96): conviene unificarlos en `Nucleo/`.
-* `ExigeProcedimientoAgravado` duplica `TituloX.Protegido`: es el candidato más claro a
-  `Nucleo/` o a `CE/Estructura.lean` (que ya tiene `ubicacion` y `enTitulo`).
+* `FuncionDelRey`, `refrendantesValidos` y `Refrendo` los necesitan los arts. 62, 63, 64 y 91
+  (sanción y promulgación) y el Título III (art. 91 y art. 96): conviene unificarlos en `Nucleo/`.
+* La reforma agravada ya no se duplica aquí: `TituloX.procedimiento` y `TituloX.Protegido` son los
+  únicos predicados de la materia en el repositorio.
 -/
 
 end LeyEspanola.CE.TituloII
