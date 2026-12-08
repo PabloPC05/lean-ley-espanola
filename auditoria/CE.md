@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 253 (25 criterios, 152 interpretaciones, 65 simplificaciones, 0 dudas, 7 lagunas, 4 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 254 (25 criterios, 153 interpretaciones, 65 simplificaciones, 0 dudas, 7 lagunas, 4 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 916. Casos (`example`): 2663.
+Estado de `lake build`: compila. Teoremas: 917. Casos (`example`): 2668.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -42,7 +42,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
 | `LeyEspanola/CE/TituloI/Capitulo2.lean` | 102 | 216 |
 | `LeyEspanola/CE/TituloI/Capitulo3.lean` | 13 | 24 |
-| `LeyEspanola/CE/TituloI/Capitulo4.lean` | 20 | 30 |
+| `LeyEspanola/CE/TituloI/Capitulo4.lean` | 20 | 31 |
 | `LeyEspanola/CE/TituloI/Capitulo5.lean` | 21 | 24 |
 | `LeyEspanola/CE/TituloII.lean` | 70 | 133 |
 | `LeyEspanola/CE/TituloIII/Camaras.lean` | 99 | 160 |
@@ -61,7 +61,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Nucleo/Excepcion.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Fuentes.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Listas.lean` | 0 | 0 |
-| `LeyEspanola/Nucleo/Normas.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Normas.lean` | 1 | 4 |
 | `LeyEspanola/Nucleo/Organos.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Personas.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Quorum.lean` | 1 | 2 |
@@ -83,7 +83,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 253; con fuente verificable: 234; sin ella: 19.
+- Decisiones interpretativas en el código: 254; con fuente verificable: 234; sin ella: 20.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -243,7 +243,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 11.3] · `def ConservaNacionalidadAlNaturalizarse`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:251`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:252`
 - **Decisión:** el precepto habilita expresamente esos tratados y esa conservación; no dice que con los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley.
 - **Caso:** un español de origen se naturaliza en Brasil sin tratado de doble nacionalidad; la Constitución no lo ampara y la conservación depende de lo que diga la ley.
 - **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que extiende la figura a los países con particular vinculación con España, y el Código Civil, art. 24.1, que enumera los iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses.
@@ -285,7 +285,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 13.1] · `structure RegimenDeExtranjeria`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:304`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:305`
 - **Decisión:** el precepto nombra «los tratados y la ley» sin decir si basta una de las dos o hacen falta las dos, de modo que la bifurcación se registra en `Criterios` en lugar de fijarse en silencio.
 - **Caso:** la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura adoptada (cualquiera de las dos) hay términos que aplicar; con la acumulativa, no.
 - **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no resuelve si las dos normas son acumulativas.
@@ -667,7 +667,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 54] · `def AlcanceDelDefensor`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:498`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:502`
 - **Decisión:** el art. 54 no dice «derechos fundamentales» ni se limita a los amparables; el modelo lee «este Título» como el Título I completo, que es la única lectura que respeta el texto, y la ley orgánica que lo desarrolla lo confirma al hablar de los derechos comprendidos en el Título I.
 - **Caso:** una queja por la falta de una política de vivienda (art. 47, principio rector): el Defensor puede actuar según el modelo.
 - **Fuente:** texto del art. 54 y LO 3/1981, art. 1 (fuentes/es/BOE-A-1981-10325.md), que lo define como alto comisionado de las Cortes para la defensa de los derechos comprendidos en el Título I de la Constitución.
@@ -1584,6 +1584,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** El estado del art. 116 en vigor se toma del `Coyuntura` del núcleo, no de las estructuras de declaración del Título V: los dos módulos describen el mismo hecho desde lados distintos y aquí se enlazan solo donde el texto lo exige (qué estados suspenden derechos y cuáles no).
 - **Caso:** declarado el estado de alarma, ningún derecho del art. 55.1 queda suspendido aunque la declaración sea conforme con el art. 116.2.
 - **Fuente:** texto de los arts. 55.1 y 116.2; LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
+
+#### Interpretación · [CE 116] [CE 161.1] [CE 11.1] [CE 53.1] [CE 86.1] [CE 1] · `def TipoNorma.satisfaceReservaDeLey`
+
+- **Dónde:** `LeyEspanola/Nucleo/Normas.lean:51`
+- **Decisión:** el decreto de alarma o de excepción tiene «rango o valor de ley» a efectos de su control por el Tribunal Constitucional, pero no es una fuente con la que el Gobierno pueda desarrollar las materias reservadas a la ley: su contenido lo acota la LO 4/1981 y se limita a la situación excepcional. Por eso `rangoDeLey` (objeto del control del art. 161.1.a) y esta función (fuente apta para una reserva) se separan.
+- **Caso:** un real decreto de declaración del estado de alarma no puede regular con carácter general la adquisición de la nacionalidad (art. 11.1, «de acuerdo con lo establecido por la ley») ni el ejercicio de un derecho del Capítulo segundo (art. 53.1); un decreto-ley sí cuenta como ley, con los límites del art. 86.1.
+- **Fuente:** Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que cita el ATC 7/2012 y la STC 83/2016 para el «rango o valor de ley» del decreto de alarma «a efectos de control»; LO 4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), que acotan su contenido. La exclusión como fuente de las reservas es lectura del modelo: no encontrada en las fuentes admitidas como regla expresa.
 
 #### Laguna · [CE 116.2] · `def duracionDeLaAlarmaConProrroga`
 

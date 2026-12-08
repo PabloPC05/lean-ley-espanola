@@ -156,7 +156,7 @@ Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?
 (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826); `Nucleo/Fuentes.lean` (`EsLeyEstatal`). -/
 def Regulacion.Valida (r : Regulacion) : Prop :=
   r.contenidoEsencial = true ∧
-    (EsLeyEstatal r.norma ∨ (r.norma.rangoDeLey = true ∧ r.aspectoParcial = true))
+    (EsLeyEstatal r.norma ∨ (r.norma.satisfaceReservaDeLey = true ∧ r.aspectoParcial = true))
 
 instance (r : Regulacion) : Decidable r.Valida := by
   unfold Regulacion.Valida
@@ -197,12 +197,16 @@ example : ¬ ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial 
 theorem esLeyEstatal_imp_rango {t : TipoNorma} (h : EsLeyEstatal t) : t.rangoDeLey = true := by
   cases t <;> simp_all [EsLeyEstatal, TipoNorma.rangoDeLey]
 
+/-- El decreto de declaración del estado de alarma tiene rango de ley a efectos de control, pero no
+cumple la reserva del art. 53.1 ni para un aspecto parcial (`TipoNorma.satisfaceReservaDeLey`). -/
+example : ¬ (⟨.decretoDeEstadoExcepcional, true, true⟩ : Regulacion).Valida := by decide
+
 /-- Sin rango de ley no hay regulación válida del ejercicio, sea cual sea el contenido. -/
 theorem sin_rango_de_ley_no_hay_regulacion (r : Regulacion) (h : r.norma.rangoDeLey = false) :
     ¬ r.Valida := by
   rintro ⟨-, hs | ⟨hr, -⟩⟩
   · exact Bool.noConfusion (h ▸ esLeyEstatal_imp_rango hs)
-  · exact Bool.noConfusion (h ▸ hr)
+  · exact Bool.noConfusion (h ▸ TipoNorma.rangoDeLey_de_satisfaceReserva hr)
 
 /-- [CE 53.1] Los derechos del Capítulo segundo se tutelan de acuerdo con lo previsto en el art.
 161.1.a: una norma con rango de ley que los regule sin respetar el contenido esencial queda sujeta

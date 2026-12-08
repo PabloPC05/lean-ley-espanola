@@ -208,7 +208,7 @@ Fuente: texto del art. 149.1.6 de la Constitución, que atribuye al Estado la le
 Sinopsis del art. 46 (https://constitucion.congreso.es/detalle-articulo?numero=46) concreta la
 garantía penal en los arts. 321 a 324 del Código Penal y no excluye la ley autonómica. -/
 def MateriaRemitida.CumplidaPor (m : MateriaRemitida) (n : NormaDeDesarrollo) : Prop :=
-  n.tipo.rangoDeLey = true ∧
+  n.tipo.satisfaceReservaDeLey = true ∧
     (m.exigeLeyPenal = false ∨ (n.penal = true ∧ n.tipo ≠ .leyAutonomica))
 
 instance (m : MateriaRemitida) (n : NormaDeDesarrollo) : Decidable (m.CumplidaPor n) :=
@@ -243,7 +243,10 @@ example : MateriaRemitida.comercioInterior.CumplidaPor
 /-- Sin rango de ley no se atiende ninguna de las remisiones del Capítulo tercero. -/
 theorem sin_rango_de_ley_no_hay_desarrollo (m : MateriaRemitida) (n : NormaDeDesarrollo)
     (h : n.tipo.rangoDeLey = false) : ¬ m.CumplidaPor n := by
-  simp [MateriaRemitida.CumplidaPor, h]
+  intro hc
+  have hs : n.tipo.satisfaceReservaDeLey = true := by
+    simp only [MateriaRemitida.CumplidaPor] at hc; exact hc.1
+  exact Bool.noConfusion (h ▸ TipoNorma.rangoDeLey_de_satisfaceReserva hs)
 
 /-- La remisión del art. 46 no se atiende con ley autonómica: la legislación penal es del Estado
 (art. 149.1.6). -/

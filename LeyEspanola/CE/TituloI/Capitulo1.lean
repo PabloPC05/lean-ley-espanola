@@ -165,7 +165,7 @@ inductive MomentoDeLaNacionalidad where
 puede quedar en manos de un reglamento ni de un tratado. Se exige norma con rango de ley
 (`TipoNorma.rangoDeLey`), que es el mismo criterio que usan los Capítulos tercero y cuarto. El
 precepto no exige ley orgánica. -/
-def RegulablePorLey (n : TipoNorma) : Prop := n.rangoDeLey = true
+def RegulablePorLey (n : TipoNorma) : Prop := n.satisfaceReservaDeLey = true
 
 instance (n : TipoNorma) : Decidable (RegulablePorLey n) :=
   inferInstanceAs (Decidable (_ = true))
@@ -198,7 +198,8 @@ example : ¬ (⟨.conservacion, .reglamento⟩ : CambioDeNacionalidad).conforme 
 reglamento: el art. 11.1 exige ley. -/
 theorem nacionalidad_solo_por_ley (c : CambioDeNacionalidad) (h : c.norma = .reglamento) :
     ¬ c.conforme := by
-  simp [CambioDeNacionalidad.conforme, RegulablePorLey, TipoNorma.rangoDeLey, h]
+  simp [CambioDeNacionalidad.conforme, RegulablePorLey, TipoNorma.satisfaceReservaDeLey,
+    TipoNorma.rangoDeLey, h]
 
 /-- [CE 11.2] Supuesto de privación de la nacionalidad española. Sólo se plantea respecto de quien la
 tiene: el precepto prohíbe la privación del español de origen y calla en los demás casos, que decide

@@ -320,7 +320,7 @@ Fuente: Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?
 Anteproyecto preveía ley orgánica y el texto definitivo dice solo «la ley»; el estatuto está en los
 arts. 11 a 14 de la Ley 50/1997 y las incompatibilidades en la Ley 3/2015. STC 60/1986, FJ 2, citada
 por la Sinopsis del art. 86. -/
-def ReservaEstatutoMiembros (t : TipoNorma) : Prop := t.rangoDeLey = true
+def ReservaEstatutoMiembros (t : TipoNorma) : Prop := t.satisfaceReservaDeLey = true
 
 instance (t : TipoNorma) : Decidable (ReservaEstatutoMiembros t) :=
   inferInstanceAs (Decidable (_ = true))
@@ -1328,7 +1328,7 @@ reserva «tiene un alcance relativo» y el reglamento puede complementarla dentr
 -/
 def MateriaEstatutoFuncionarios.ReservadaALaLey (c : Criterios) (_ : MateriaEstatutoFuncionarios)
     (t : TipoNorma) : Prop :=
-  t.rangoDeLey = true ∧
+  t.satisfaceReservaDeLey = true ∧
     (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt103_3 = true)
 
 instance (c : Criterios) (m : MateriaEstatutoFuncionarios) (t : TipoNorma) :
@@ -1421,7 +1421,7 @@ anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por n
 no dice si el decreto-ley satisface la reserva. -/
 def MateriaProcedimiento.ReservadaALaLey (c : Criterios) (_ : MateriaProcedimiento) (t : TipoNorma) :
     Prop :=
-  t.rangoDeLey = true ∧ (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt105 = true)
+  t.satisfaceReservaDeLey = true ∧ (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt105 = true)
 
 instance (c : Criterios) (m : MateriaProcedimiento) (t : TipoNorma) :
     Decidable (m.ReservadaALaLey c t) :=

@@ -48,4 +48,33 @@ def TipoNorma.rangoDeLey : TipoNorma → Bool
   | .constitucion | .tratadoInternacional | .reglamentoParlamentario
   | .reglamentoDeAsambleaAutonomica | .reglamento => false
 
+/-- ¿Puede esta norma cumplir una reserva de ley («sólo por ley», «la ley regulará», «mediante
+ley»)? Las de rango de ley, salvo el decreto con que se declara un estado del art. 116.
+Interpretación: el decreto de alarma o de excepción tiene «rango o valor de ley» a efectos de su
+control por el Tribunal Constitucional, pero no es una fuente con la que el Gobierno pueda
+desarrollar las materias reservadas a la ley: su contenido lo acota la LO 4/1981 y se limita a la
+situación excepcional. Por eso `rangoDeLey` (objeto del control del art. 161.1.a) y esta función
+(fuente apta para una reserva) se separan.
+Caso: un real decreto de declaración del estado de alarma no puede regular con carácter general la
+adquisición de la nacionalidad (art. 11.1, «de acuerdo con lo establecido por la ley») ni el
+ejercicio de un derecho del Capítulo segundo (art. 53.1); un decreto-ley sí cuenta como ley, con los
+límites del art. 86.1.
+Fuente: Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que
+cita el ATC 7/2012 y la STC 83/2016 para el «rango o valor de ley» del decreto de alarma «a efectos
+de control»; LO 4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), que acotan su contenido. La
+exclusión como fuente de las reservas es lectura del modelo: no encontrada en las fuentes admitidas
+como regla expresa. -/
+def TipoNorma.satisfaceReservaDeLey (t : TipoNorma) : Bool :=
+  t.rangoDeLey && t != .decretoDeEstadoExcepcional
+
+example : TipoNorma.decretoDeEstadoExcepcional.rangoDeLey = true := by decide
+example : TipoNorma.decretoDeEstadoExcepcional.satisfaceReservaDeLey = false := by decide
+example : TipoNorma.decretoLey.satisfaceReservaDeLey = true := by decide
+example : TipoNorma.reglamento.satisfaceReservaDeLey = false := by decide
+
+/-- Lo que cumple una reserva de ley tiene rango de ley. -/
+theorem TipoNorma.rangoDeLey_de_satisfaceReserva {t : TipoNorma} (h : t.satisfaceReservaDeLey = true) :
+    t.rangoDeLey = true := by
+  cases t <;> simp_all [TipoNorma.satisfaceReservaDeLey, TipoNorma.rangoDeLey]
+
 end LeyEspanola
