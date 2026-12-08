@@ -88,9 +88,50 @@ Fuente: LIRPF art. 84.6 y, para el redondeo al céntimo, el art. 11 de la Ley 46
 `LeyEspanola/IRPF/Tipos.lean`.
 
 No formalizado: ninguno del rango 82 a 84; todos los apartados se citan en las declaraciones que los
-formalizan. Lo que el Título IX remite a otros artículos de la misma ley —arts. 52, 53, 54, 57, 58, 60, 61,
-63 y disposición adicional undécima— se modela con los importes de esos artículos que el texto consolidado
-fija y se marca con `-- ENLACE` allí donde su módulo propio aún no existe.
+formalizan. Lo que el Título IX remite a otros artículos de la misma ley se formaliza en sus módulos
+propios: `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` (arts. 15 y 44 a 55 y disposición adicional
+undécima, con el orden de las reducciones), `LeyEspanola/IRPF/Minimos.lean` (arts. 56 a 61) y
+`LeyEspanola/IRPF/CuotaYEscalas.lean` (arts. 62 a 66). Las cuantías que necesita el art. 84.2 se recogen
+aquí y se marcan con `-- ENLACE` a esos módulos.
+
+Simplificación: el art. 84.2.3.º y el art. 84.2.4.º sitúan la reducción por tributación conjunta en la base
+imponible «con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición
+adicional undécima». Este módulo la aplica sobre la base imponible que recibe y no modela el orden frente a
+esas otras reducciones, cuyos límites y cuantías están en
+`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`: la prioridad del precepto se traduce en que la reducción
+conjunta se calcula sobre la base sin minorar y en que su remanente pasa a la base del ahorro antes de
+aquellas.
+Caso: base imponible general de 2.000 €, aportación de 1.500 € a un plan de pensiones (art. 51) y reducción
+conjunta de 3.400 €: por el orden del precepto los 2.000 € de la base general los absorbe la reducción
+conjunta, 1.400 € de remanente minoran la base del ahorro y la aportación al plan ya no reduce nada; con el
+orden inverso la aportación absorbería 1.500 €, la reducción conjunta solo 500 € y pasarían 2.900 € al
+ahorro.
+Fuente: LIRPF arts. 84.2.3.º y 84.2.4.º, texto consolidado (BOE-A-2006-20764): «la base imponible, con
+carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición adicional
+undécima de esta Ley, se reducirá en 3.400 euros anuales».
+
+Duda: el art. 83.2 prohíbe modificar la opción «una vez finalizado el plazo reglamentario de declaración»,
+pero no fija ese plazo ni su cómputo: los deja a la normativa de desarrollo, que no está en `fuentes/`. El
+modelo recibe el dato como hecho (`Modificacion.trasElPlazoReglamentario`) y no lo calcula; el carácter
+estricto del precepto se mantiene, sin margen para una modificación tardía del mismo período.
+Caso: opción por la conjunta ejercitada en la declaración de 2025 y declaración individual presentada
+después del plazo reglamentario de ese mismo período: no es admisible, porque el precepto no permite
+modificar la opción del período una vez vencido el plazo.
+Fuente: LIRPF art. 83.2, párrafo segundo, texto consolidado (BOE-A-2006-20764): «La opción ejercitada para
+un período impositivo no podrá ser modificada con posterioridad respecto del mismo una vez finalizado el
+plazo reglamentario de declaración».
+
+Simplificación: las cuantías del mínimo que el Título IX remite —los 5.550 € del art. 57.1, los incrementos
+por edad del art. 57.2, el mínimo por discapacidad del art. 60.1 y la tabla del mínimo por descendientes del
+art. 58.1— se repiten aquí en versión mínima y autocontenida en lugar de importar
+`LeyEspanola/IRPF/Minimos.lean`, porque `Pruebas/AdversarialesIRPF.lean` comprueba
+`TributacionConjunta.minimoDelContribuyente` como cuantía suelta (`Centimos`) y porque el art. 84.2.2.º
+necesita el mínimo del contribuyente sin la edad incorporada, que es la forma que tiene aquí y no la de
+`Minimos.minimoDelContribuyente`, que la recibe como argumento.
+Caso: `TributacionConjunta.minimoDelContribuyente` vale 5.550 € y se aplica una sola vez por la unidad
+familiar, mientras que `Minimos.minimoDelContribuyente 66` vale 6.700 € porque ya suma el incremento por
+edad.
+Fuente: LIRPF arts. 57.1, 57.2, 58.1 y 60.1, texto consolidado (BOE-A-2006-20764).
 -/
 
 namespace LeyEspanola.IRPF.TributacionConjunta
@@ -236,6 +277,11 @@ def matrimonioConDosHijos : List Persona :=
 
 /-- Unidad familiar monoparental: madre separada legalmente con un hijo menor. -/
 def monoparental : List Persona := [progenitorSeparado 10, hijoMenor 11]
+
+/-- Unidad familiar monoparental incompleta: la madre separada declara como miembros a ella y a un hijo
+menor, y deja fuera de la lista a otro hijo menor que convive con ella. -/
+def monoparentalConUnHijoFueraDeLaUnidad : Hogar :=
+  { miembros := [progenitorSeparado 10, hijoMenor 11], convivientes := [hijoMenor 12] }
 
 /-- [LIRPF 82.1.1.ª] Un matrimonio con dos hijos menores forma una unidad familiar de la modalidad 1.ª. -/
 example : esModalidad1 matrimonioConDosHijos = true := by decide
@@ -407,13 +453,33 @@ example : miembrosDelPeriodo hijoQueSeIndependizaEnJulio 2024 = [conyuge 1, cony
 def todosSonContribuyentes (miembros : List Persona) : Bool :=
   miembros.all (·.contribuyente)
 
-/-- [LIRPF 83.1] Puede optarse por la tributación conjunta en un período impositivo si las personas están
-integradas en una unidad familiar del art. 82.1 y todos sus miembros son contribuyentes del impuesto. -/
+/-- [LIRPF 82.1] [LIRPF 83.2] Personas que conviven en el hogar sin figurar entre los `miembros` de la
+unidad familiar y que, sin embargo, el art. 82.1 integra en ella: los hijos que reúnen los requisitos de la
+regla 1.ª —con la convivencia que exige la modalidad 2.ª— y, en la modalidad 1.ª, el cónyuge no separado
+legalmente. Una lista de miembros que las deja fuera no es la unidad familiar del precepto, que comprende a
+todos los hijos, sino parte de ella. -/
+def excluidosDeLaUnidad (h : Hogar) (c : Criterios := {}) : List Persona :=
+  match modalidadDe h.miembros c with
+  | none => []
+  | some .primera =>
+    h.convivientes.filter
+      (fun p => (!contiene h.miembros p) && (p.conyugeNoSeparado || p.cumpleRequisitosHijo c))
+  | some .segunda =>
+    h.convivientes.filter
+      (fun p => (!contiene h.miembros p) && p.cumpleRequisitosHijo c && p.convive)
+
+/-- [LIRPF 83.1] [LIRPF 83.2] Puede optarse por la tributación conjunta en un período impositivo si las
+personas están integradas en una unidad familiar completa del art. 82.1 y todos sus miembros son
+contribuyentes del impuesto: la opción abarca a la totalidad de los miembros, de modo que no cabe dejar
+fuera a ninguno de los que el art. 82.1 integra en la unidad familiar. -/
 def PuedeOptar (h : Hogar) (c : Criterios := {}) : Prop :=
-  modalidadDe h.miembros c ≠ none ∧ todosSonContribuyentes h.miembros = true
+  modalidadDe h.miembros c ≠ none ∧ todosSonContribuyentes h.miembros = true ∧
+    excluidosDeLaUnidad h c = []
 
 instance (h : Hogar) (c : Criterios) : Decidable (PuedeOptar h c) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs
+    (Decidable (modalidadDe h.miembros c ≠ none ∧ todosSonContribuyentes h.miembros = true ∧
+      excluidosDeLaUnidad h c = []))
 
 /-- [LIRPF 83.1] Un matrimonio con dos hijos menores, todos contribuyentes, puede optar por la conjunta. -/
 example : PuedeOptar { miembros := matrimonioConDosHijos } := by decide
@@ -425,6 +491,33 @@ example : ¬ PuedeOptar { miembros := [progenitorSeparado 10] } := by decide
 /-- [LIRPF 83.1] Un hijo que no es contribuyente impide la opción por la conjunta de toda la unidad. -/
 example : ¬ PuedeOptar { miembros := matrimonioConDosHijos ++ [{ id := 20, hijo := true, contribuyente := false }] } := by
   decide
+
+/-- [LIRPF 82.1] [LIRPF 83.2] La unidad familiar comprende a todos los hijos y la opción debe abarcarlos a
+todos: una unidad monoparental que deja fuera a un hijo menor que convive con el progenitor está incompleta
+y no puede optar. -/
+example : ¬ PuedeOptar monoparentalConUnHijoFueraDeLaUnidad := by decide
+
+/-- [LIRPF 82.1] [LIRPF 83.2] El impedimento no está en la composición —el hogar es de la modalidad 2.ª—
+sino en el hijo que falta: reúne los requisitos de la regla 1.ª y convive con el progenitor. -/
+example : modalidadDe monoparentalConUnHijoFueraDeLaUnidad.miembros = some .segunda ∧
+    excluidosDeLaUnidad monoparentalConUnHijoFueraDeLaUnidad = [hijoMenor 12] := by decide
+
+/-- [LIRPF 83.2] Con ese mismo hijo dentro de los miembros, la unidad está completa y sí puede optar. -/
+example : PuedeOptar { miembros := [progenitorSeparado 10, hijoMenor 11, hijoMenor 12] } := by decide
+
+/-- [LIRPF 82.1] Quien convive sin formar parte de la unidad familiar —el otro progenitor del hijo, un
+ascendiente— no la incompleta: el matrimonio con dos hijos y un progenitor conviviente puede optar. -/
+example : PuedeOptar { miembros := matrimonioConDosHijos, convivientes := [{ id := 13, progenitor := true }] } := by
+  decide
+
+/-- [LIRPF 83.2] La opción por la conjunta exige la totalidad de los miembros: si alguien a quien el
+art. 82.1 integra en la unidad familiar se ha quedado fuera de ella, no cabe optar. -/
+theorem nadiePuedeQuedarFueraDeLaUnidad (h : Hogar) (c : Criterios) (p : Persona)
+    (hp : p ∈ excluidosDeLaUnidad h c) : ¬ PuedeOptar h c := by
+  unfold PuedeOptar
+  rintro ⟨_, _, hcompleta⟩
+  rw [hcompleta] at hp
+  cases hp
 
 /-- [LIRPF 83.1] La opción se ejerce en un período impositivo y no vincula para los sucesivos: cualquier
 combinación de opciones de dos años consecutivos es posible. -/
@@ -651,7 +744,8 @@ theorem elImporteNoDependeDelNumeroDeMiembros (i : Centimos) (n m : Nat) :
 se aplica su límite máximo individual, sea cual sea el número de miembros de la unidad familiar.
 
 -- ENLACE: LIRPF arts. 52, 53 y 54 y disposición adicional undécima (límites de reducción por aportaciones),
-que aún no tienen módulo propio; el importe del límite entra como parámetro. -/
+formalizados en `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`; el art. 84.2.1.º solo añade que el límite
+se aplique individualmente, y por eso el importe entra aquí como parámetro. -/
 def reduccionDeUnParticipe (aportacion limiteIndividual : Centimos) : Centimos :=
   minCentimos aportacion limiteIndividual
 
@@ -676,7 +770,9 @@ theorem elLimiteNoSeTransfiereEntreConyuges (limite aportacion : Centimos) (h : 
 
 /-- [LIRPF 84.2.2.º] [LIRPF 57.1] Mínimo del contribuyente con carácter general: 5.550 € anuales.
 
--- ENLACE: LIRPF art. 57.1 (mínimo del contribuyente), que aún no tiene módulo propio. -/
+-- ENLACE: LIRPF art. 57.1 (mínimo del contribuyente), formalizado en `LeyEspanola/IRPF/Minimos.lean`
+(`importeGeneralArt57`); aquí se repite la cuantía suelta, sin la edad incorporada, porque el
+art. 84.2.2.º la aplica una sola vez por la unidad familiar. -/
 def minimoDelContribuyente : Centimos :=
   euros 5550
 
@@ -692,7 +788,9 @@ structure Conyuge where
 /-- [LIRPF 57.2] Incremento del mínimo del contribuyente por edad: 1.150 € anuales si tiene más de 65 años y
 1.400 € anuales más si tiene más de 75.
 
--- ENLACE: LIRPF art. 57.2 (incremento por edad), que aún no tiene módulo propio. -/
+-- ENLACE: LIRPF art. 57.2 (incremento por edad), formalizado en `LeyEspanola/IRPF/Minimos.lean`
+(`incrementoPorEdad`); aquí se repite para no depender de ese módulo, por la razón que explica la
+simplificación del docstring de este módulo sobre las cuantías del mínimo. -/
 def incrementoPorEdad (edad : Nat) : Centimos :=
   if 75 < edad then euros 1150 + euros 1400
   else if 65 < edad then euros 1150
@@ -702,8 +800,10 @@ def incrementoPorEdad (edad : Nat) : Centimos :=
 superior al 65 %, más 3.000 € en concepto de gastos de asistencia cuando acredite necesitar ayuda de
 terceras personas, movilidad reducida o un grado igual o superior al 65 %.
 
--- ENLACE: LIRPF arts. 60.1 y 60.3 (mínimo por discapacidad del contribuyente y grado relevante), que aún
-no tienen módulo propio. -/
+-- ENLACE: LIRPF arts. 60.1 y 60.3 (mínimo por discapacidad del contribuyente y grado relevante),
+formalizados en `LeyEspanola/IRPF/Minimos.lean` (`minimoPorDiscapacidadDelContribuyente`, sobre la
+estructura `Discapacidad`); aquí se expresan sobre `GradoDiscapacidad`, el grado acreditado que ya usa
+`LeyEspanola/IRPF/Tipos.lean`. -/
 def minimoPorDiscapacidadDelContribuyente : GradoDiscapacidad → Centimos
   | .ninguna => 0
   | .grado33 => euros 3000
@@ -739,7 +839,10 @@ example : minimoDelContribuyenteConjunto [{ edad := 40 }, { edad := 40, grado :=
 /-- [LIRPF 58.1] Mínimo por descendientes: 2.400 € por el primero, 2.700 € por el segundo, 4.000 € por el
 tercero y 4.500 € por el cuarto y siguientes (`orden` = 0 si no hay descendiente).
 
--- ENLACE: LIRPF art. 58.1 (mínimo por descendientes), que aún no tiene módulo propio. -/
+-- ENLACE: LIRPF art. 58.1 (mínimo por descendientes), formalizado en `LeyEspanola/IRPF/Minimos.lean`
+(`importePorOrdenDescendiente`); aquí se repite la tabla de cuantías por orden del descendiente, sin el
+aumento del art. 58.2 (menor de tres años y adopción o acogimiento) ni la cuantía del art. 61, norma 4.ª,
+por fallecimiento del descendiente, que el art. 84.2.2.º no altera. -/
 def minimoPorDescendiente : Nat → Centimos
   | 0 => 0
   | 1 => euros 2400
@@ -851,7 +954,14 @@ def remanenteDeLaReduccion (reduccion general : Centimos) : Centimos :=
 
 /-- [LIRPF 84.2.3.º] [LIRPF 84.2.4.º] Aplicación de la reducción por tributación conjunta: primero a la base
 imponible general, sin que pueda resultar negativa, y el remanente a la base imponible del ahorro, que
-tampoco puede resultar negativa. -/
+tampoco puede resultar negativa.
+
+Se aplica «con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición
+adicional undécima», de modo que recibe la base imponible sin minorar por ellas y su remanente minora la
+base del ahorro antes de que operen.
+
+-- ENLACE: LIRPF arts. 51, 52, 53 y 54 y disposición adicional undécima (reducciones de la base imponible),
+formalizados en `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`. -/
 def aplicarReduccion (reduccion : Centimos) (b : BasesImponibles) : BasesImponibles :=
   { general := minorarBaseGeneral reduccion b.general
     ahorro :=
@@ -902,7 +1012,11 @@ theorem laReduccionCeroNoAlteraLasBases (b : BasesImponibles) : aplicarReduccion
   simp [minCentimos, Nat.sub_zero]
 
 /-- Escala meramente ilustrativa de dos tramos, al 20 % hasta 20.000 € y al 30 % el exceso; no reproduce las
-escalas reales, que fija cada año la ley de presupuestos (arts. 63 y 66 LIRPF). -/
+escalas reales, que fija cada año la ley de presupuestos (arts. 63 y 66 LIRPF).
+
+-- ENLACE: LIRPF arts. 63 y 66 (escala general estatal y escalas autonómicas), formalizados en
+`LeyEspanola/IRPF/CuotaYEscalas.lean` (`escalaGeneralEstatal` y las escalas autonómicas); aquí solo se toma
+una escala cualquiera para comprobar la mecánica del art. 84.1. -/
 def escalaIlustrativa : List TramoEscala :=
   [{ hasta := 0, cuotaPrevia := 0, tipoPB := 2000 },
     { hasta := euros 20000, cuotaPrevia := euros 4000, tipoPB := 3000 }]

@@ -47,7 +47,9 @@ Se formaliza:
   ganancias con retención, 1.000 euros de imputaciones, letras del Tesoro y subvenciones, el límite
   conjunto de 1.000 euros con pérdidas inferiores a 500 euros, la obligación en todo caso de los
   autónomos de RETA y RETM y las causas del apartado 4 ([LIRPF 96.1], [LIRPF 96.2], [LIRPF 96.3],
-  [LIRPF 96.4]);
+  [LIRPF 96.4]), con las cifras de 15.876 y 1.500 euros vigentes tras la Resolución de 22 de enero de
+  2025 (BOE-A-2025-1136), que dejó sin efecto la modificación del apartado 3 por el Real Decreto-ley
+  9/2024, de 23 de diciembre;
 * la autoliquidación y sus reglas de pago, sucesión, fraccionamiento y suspensión entre cónyuges
   ([LIRPF 97.1], [LIRPF 97.2], [LIRPF 97.3], [LIRPF 97.4], [LIRPF 97.5], [LIRPF 97.6]);
 * el borrador de declaración: fuentes admitidas, exclusiones para suscribirlo y confirmación
@@ -230,7 +232,7 @@ structure Criterios where
   Caso: perceptor del ingreso mínimo vital de 8.000 € anuales sin otras rentas. Con `false` el
   art. 96 no le obliga a declarar y solo lo hará si otra norma lo impone; con `true` queda obligado
   en todo caso, como el autónomo de alta en el RETA.
-  Fuente: art. 96.2 LIRPF (BOE-A-2006-20764), cuyo párrafo tercero solo obliga «en cualquier caso» a
+  Fuente: art. 96.2 LIRPF (BOE-A-2006-20764), cuyo último párrafo solo obliga «en cualquier caso» a
   quienes hayan estado de alta como trabajadores por cuenta propia en el RETA o en el RETM; el
   ingreso mínimo vital se regula en la Ley 19/2021, de 20 de diciembre, y su exención en el art.
   7.y) LIRPF, sin que el título XI lo haga causa de declaración obligatoria. -/
@@ -260,17 +262,17 @@ theorem aplicarPB_noCrece (b : Centimos) : aplicarPB b 10000 = b := aplicarPB_ci
 /-- El mínimo de dos importes no excede del primero. -/
 theorem minCentimos_izquierda (a b : Centimos) : minCentimos a b ≤ a := by
   by_cases h : a ≤ b
-  · rw [minCentimos, if_pos h]
+  · rw [minCentimos, ite_eq_left h]
     exact Nat.le_refl a
-  · rw [minCentimos, if_neg h]
+  · rw [minCentimos, ite_eq_right h]
     exact Nat.le_of_lt (Nat.not_le.mp h)
 
 /-- El mínimo de dos importes no excede del segundo. -/
 theorem minCentimos_derecha (a b : Centimos) : minCentimos a b ≤ b := by
   by_cases h : a ≤ b
-  · rw [minCentimos, if_pos h]
+  · rw [minCentimos, ite_eq_left h]
     exact h
-  · rw [minCentimos, if_neg h]
+  · rw [minCentimos, ite_eq_right h]
     exact Nat.le_refl b
 
 /-- [LIRPF 101.1] La reducción del 60 % deja el tipo en el 40 % del original: nunca lo aumenta. -/
@@ -440,7 +442,7 @@ theorem partes_iguales_no_superan_el_total (n : Nat) (h : 1 ≤ n) :
     n * porcentajeAtribucion none n ≤ 10000 := by
   have hn : ¬ (n = 0) := by omega
   unfold porcentajeAtribucion
-  simp only [hn, if_false]
+  simp only [hn, ite_false]
   exact Nat.mul_div_le 10000 n
 
 /-- [LIRPF 89.2] Retención soportada por la entidad, deducible por cada miembro en la misma
@@ -478,9 +480,9 @@ theorem sin_exceso_se_computa_la_diferencia (p n : Centimos) (h : n ≤ p) :
     excesoNegativoExtranjero p n = 0 ∧ rentaNetaExtranjera p n = p - n := by
   constructor
   · unfold excesoNegativoExtranjero
-    rw [if_neg (Nat.not_lt.mpr h)]
+    rw [ite_eq_right (Nat.not_lt.mpr h)]
   · unfold rentaNetaExtranjera
-    rw [if_pos h]
+    rw [ite_eq_left h]
 
 /-- [LIRPF 89.1.3.ª] Si las rentas negativas exceden de las positivas, la renta neta computable es cero
 y el exceso queda para los cuatro años siguientes. -/
@@ -488,9 +490,9 @@ theorem con_exceso_la_renta_neta_es_cero (p n : Centimos) (h : p < n) :
     rentaNetaExtranjera p n = 0 ∧ excesoNegativoExtranjero p n = n - p := by
   constructor
   · unfold rentaNetaExtranjera
-    rw [if_neg (Nat.not_le.mpr h)]
+    rw [ite_eq_right (Nat.not_le.mpr h)]
   · unfold excesoNegativoExtranjero
-    rw [if_pos h]
+    rw [ite_eq_left h]
 
 /-! ## Obligaciones de información de las entidades en atribución (art. 90) -/
 
@@ -684,9 +686,9 @@ example : mesesComputablesDelEjercicio 18 = 12 := by decide
 theorem meses_computables_tope_doce (meses : Nat) : mesesComputablesDelEjercicio meses ≤ 12 := by
   unfold mesesComputablesDelEjercicio mesesMaximosDelEjercicio
   by_cases h : meses ≤ 12
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact h
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     omega
 
 /-- [LIRPF 91.12] En una jurisdicción no cooperativa se presume, salvo prueba en contrario, que la
@@ -1021,14 +1023,14 @@ example : retencionDesplazados (euros 700000) = euros 191000 := by decide
 theorem retencion_hasta_el_umbral (r : Centimos) (h : r ≤ euros 600000) :
     retencionDesplazados r = aplicarPB r 2400 := by
   unfold retencionDesplazados
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 /-- [LIRPF 93.2.f)] Por encima de 600.000 euros la retención es la del tramo anterior más el 47 % del
 exceso. -/
 theorem retencion_sobre_el_exceso (r : Centimos) (h : euros 600000 < r) :
     retencionDesplazados r = euros 144000 + aplicarPB (r - euros 600000) 4700 := by
   unfold retencionDesplazados
-  rw [if_neg (Nat.not_le.mpr h)]
+  rw [ite_eq_right (Nat.not_le.mpr h)]
 
 /-- [LIRPF 93.3] Vínculo del familiar que puede optar por el régimen con el contribuyente principal. -/
 inductive Vinculo where
@@ -1311,29 +1313,45 @@ intereses de demora y sin recargo. -/
 def recargoDeLaComplementaria : Centimos := 0
 
 /-- [LIRPF 95bis.3.b)] Valoración de los valores no admitidos a negociación: el mayor entre el
-patrimonio neto del último balance y la capitalización al 20 % del promedio de los resultados de los
-tres ejercicios cerrados. -/
+patrimonio neto del último balance y el que resulte de capitalizar al 20 % el promedio de los
+resultados de los tres ejercicios sociales cerrados con anterioridad al devengo. Capitalizar al 20 %
+es dividir entre 0,20, es decir, multiplicar el promedio por cinco: un promedio de 100.000 euros se
+capitaliza en 500.000 euros. -/
 def valorCapitalizacion (promedioResultados : Centimos) : Centimos :=
-  aplicarPB promedioResultados 2000
+  promedioResultados * 5
 
 /-- [LIRPF 95bis.3.b)] Valor de mercado de los valores no admitidos a negociación. -/
 def valorMercadoNoCotizado (patrimonioNeto promedioResultados : Centimos) : Centimos :=
   if patrimonioNeto ≤ valorCapitalizacion promedioResultados then valorCapitalizacion promedioResultados
   else patrimonioNeto
 
-example : valorCapitalizacion (euros 100000) = euros 20000 := by decide
-example : valorMercadoNoCotizado (euros 50000) (euros 100000) = euros 50000 := by decide
-example : valorMercadoNoCotizado (euros 10000) (euros 100000) = euros 20000 := by decide
+example : valorCapitalizacion (euros 100000) = euros 500000 := by decide
+example : valorMercadoNoCotizado (euros 600000) (euros 100000) = euros 600000 := by decide
+example : valorMercadoNoCotizado (euros 400000) (euros 100000) = euros 500000 := by decide
 
 /-- [LIRPF 95bis.3.b)] El valor de mercado de los valores no cotizados nunca es inferior al patrimonio
 neto del último balance. -/
 theorem valor_no_cotizado_no_baja_del_patrimonio_neto (pn pr : Centimos) :
     pn ≤ valorMercadoNoCotizado pn pr := by
   by_cases h : pn ≤ valorCapitalizacion pr
-  · rw [valorMercadoNoCotizado, if_pos h]
+  · rw [valorMercadoNoCotizado, ite_eq_left h]
     exact h
-  · rw [valorMercadoNoCotizado, if_neg h]
+  · rw [valorMercadoNoCotizado, ite_eq_right h]
     exact Nat.le_refl pn
+
+/-- [LIRPF 95bis.3.b)] Capitalizar al 20 % el promedio de los tres últimos ejercicios multiplica ese
+promedio por cinco, de modo que el valor de mercado de los valores no cotizados nunca queda por debajo
+del promedio de resultados: con 100.000 euros de promedio, el valor es de al menos 500.000 euros. -/
+theorem valor_no_cotizado_no_baja_del_promedio (pn pr : Centimos) :
+    pr ≤ valorMercadoNoCotizado pn pr := by
+  have hcap : pr ≤ valorCapitalizacion pr := by
+    unfold valorCapitalizacion
+    exact Nat.le_mul_of_pos_right pr (by decide)
+  by_cases h : pn ≤ valorCapitalizacion pr
+  · rw [valorMercadoNoCotizado, ite_eq_left h]
+    exact hcap
+  · rw [valorMercadoNoCotizado, ite_eq_right h]
+    exact Nat.le_trans hcap (Nat.le_of_lt (Nat.lt_of_not_le h))
 
 /-- [LIRPF 95bis.4] Plazo de cinco ejercicios para recuperar la condición de contribuyente sin haber
 transmitido las participaciones, con posible ampliación de otros cinco por desplazamiento laboral. -/
@@ -1497,7 +1515,7 @@ theorem exencion_total_hasta_10000 (g : Centimos) (h : g ≤ exencionMaximaDeLaC
   unfold gananciaExentaDeLaCuenta
   have hmin : minCentimos g exencionMaximaDeLaCuenta = g := by
     unfold minCentimos
-    rw [if_pos h]
+    rw [ite_eq_left h]
   rw [hmin, Nat.sub_self, aplicarPB_base_cero, Nat.add_zero]
 
 /-- [LIRPF 95ter.4] El régimen exige que las aportaciones hayan permanecido más de cinco años en la
@@ -1530,11 +1548,18 @@ theorem sin_regimen_no_hay_exencion (incumple : Bool) (h : incumple = true) :
 def limiteTrabajoUnPagador : Centimos := euros 22000
 
 /-- [LIRPF 96.3] Límite de los rendimientos del trabajo cuando concurre alguno de los supuestos del
-apartado 3: 15.876 euros. -/
+apartado 3: 15.876 euros. Es la cifra vigente: la Resolución de 22 de enero de 2025 dejó sin efecto la
+modificación del apartado 3 que había hecho el art. 6.Primero.1 del Real Decreto-ley 9/2024, de 23 de
+diciembre, al derogarse este último, de modo que rige el texto consolidado del apartado 3.
+Fuente: art. 96.3 LIRPF (BOE-A-2006-20764), nota de consolidación: «Se deja sin efecto la modificación
+del apartado 3 por Resolución de 22 de enero de 2025, que publica el Acuerdo del Congreso de los
+Diputados por el que se deroga el Real Decreto-ley 9/2024, de 23 de diciembre» (BOE-A-2025-1136). -/
 def limiteTrabajoVariosPagadores : Centimos := euros 15876
 
 /-- [LIRPF 96.3.a).1.º] Suma máxima del segundo y restantes pagadores que permite mantener los 22.000
-euros: 1.500 euros anuales. -/
+euros: 1.500 euros anuales, en la redacción del apartado 3 vigente tras la Resolución de 22 de enero de
+2025 (BOE-A-2025-1136), que dejó sin efecto la modificación de ese apartado por el Real Decreto-ley
+9/2024, de 23 de diciembre. -/
 def limiteSegundoYRestantesPagadores : Centimos := euros 1500
 
 /-- [LIRPF 96.2.b)] Límite conjunto de capital mobiliario y ganancias sometidos a retención: 1.600
@@ -1595,7 +1620,7 @@ structure Rentas where
   perdidasIndividuales : List Centimos := []
   /-- Rentas de fuentes distintas de las enumeradas en el art. 96.2, que rompen la exclusividad. -/
   otrasFuentes : Bool := false
-  /-- Art. 96.2, párrafo cuarto: alta como trabajador por cuenta propia en el RETA o en el RETM en
+  /-- Art. 96.2, último párrafo: alta como trabajador por cuenta propia en el RETA o en el RETM en
   cualquier momento del período impositivo. -/
   altaRETAoRETM : Bool := false
   /-- Art. 96.4: derecho a deducción por doble imposición internacional. -/
@@ -1616,16 +1641,37 @@ def concurreSupuestoDelApartado3 (r : Rentas) : Bool :=
 
 /-- [LIRPF 96.3.a).1.º] [LIRPF 96.3.a).2.º] Excepciones que mantienen el límite de 22.000 euros: que el
 segundo y restantes pagadores no superen 1.500 euros, o las prestaciones pasivas con procedimiento
-especial de retención. -/
+especial de retención. Las dos excepciones son subapartados de la letra a) y solo neutralizan el
+supuesto de más de un pagador: las letras b), c) y d) del apartado 3 rebajan el límite a 15.876 euros
+aunque se den las prestaciones pasivas del subapartado 2.º. -/
 def seMantieneElLimiteDeLosVeintidosMil (r : Rentas) : Bool :=
-  (decide (1 < r.numeroPagadores) && decide (r.segundoYRestantesPagadores ≤ limiteSegundoYRestantesPagadores)) ||
-    r.prestacionesPasivasProcedimientoEspecial
+  decide (1 < r.numeroPagadores) &&
+    (decide (r.segundoYRestantesPagadores ≤ limiteSegundoYRestantesPagadores) ||
+      r.prestacionesPasivasProcedimientoEspecial)
 
 /-- [LIRPF 96.3] Límite aplicable a los rendimientos del trabajo: 22.000 euros o 15.876 euros. -/
 def limiteTrabajo (r : Rentas) : Centimos :=
   if concurreSupuestoDelApartado3 r && !seMantieneElLimiteDeLosVeintidosMil r then
     limiteTrabajoVariosPagadores
   else limiteTrabajoUnPagador
+
+example : limiteTrabajo { trabajo := euros 22000, numeroPagadores := 1 } = euros 22000 := by decide
+example : limiteTrabajo
+    { trabajo := euros 20000, numeroPagadores := 2, segundoYRestantesPagadores := euros 5000 } =
+    euros 15876 := by decide
+example : limiteTrabajo
+    { trabajo := euros 20000, numeroPagadores := 2, segundoYRestantesPagadores := euros 1500 } =
+    euros 22000 := by decide
+example : limiteTrabajo
+    { trabajo := euros 20000, numeroPagadores := 2, segundoYRestantesPagadores := euros 5000,
+      prestacionesPasivasProcedimientoEspecial := true } = euros 22000 := by decide
+
+/-- [LIRPF 96.3.c)] [LIRPF 96.3.a).2.º] Las prestaciones pasivas con procedimiento especial no rescatan
+el límite de 22.000 euros cuando el supuesto concurrente es el de la letra c) (pagador no obligado a
+retener): con 20.000 euros y un solo pagador, el límite es el de 15.876 euros. -/
+example : limiteTrabajo
+    { trabajo := euros 20000, numeroPagadores := 1, pagadorNoObligadoARetener := true,
+      prestacionesPasivasProcedimientoEspecial := true } = euros 15876 := by decide
 
 /-- [LIRPF 96.2.a)] Los rendimientos del trabajo no exceden del límite aplicable. -/
 def trabajoDentroDelLimite (r : Rentas) : Bool :=
@@ -1697,7 +1743,7 @@ def obligadoEnTodoCaso (r : Rentas) (c : Criterios := {}) : Bool :=
 
 /-- [LIRPF 96.1] [LIRPF 96.2] Obligación de presentar y suscribir declaración: no existe si las rentas
 proceden exclusivamente de las fuentes exentas dentro de sus límites, y existe en todo caso en los
-supuestos del art. 96.2, párrafo cuarto, y del art. 96.4. -/
+supuestos del art. 96.2, último párrafo, y del art. 96.4. -/
 def obligadoADeclarar (r : Rentas) (c : Criterios := {}) : Bool :=
   if obligadoEnTodoCaso r c then true
   else if cumpleLaExencionDelApartado2 r then false
@@ -1725,6 +1771,13 @@ example : obligadoADeclarar
 example : obligadoADeclarar
     { trabajo := euros 20000, numeroPagadores := 2, segundoYRestantesPagadores := euros 1501 } = true := by
   decide
+
+/-- [LIRPF 96.3.c)] [LIRPF 96.3.a).2.º] Con 20.000 euros, un solo pagador no obligado a retener y
+prestaciones pasivas con procedimiento especial, el límite es de 15.876 euros y hay que declarar: la
+excepción de las prestaciones pasivas no alcanza a la letra c). -/
+example : obligadoADeclarar
+    { trabajo := euros 20000, numeroPagadores := 1, pagadorNoObligadoARetener := true,
+      prestacionesPasivasProcedimientoEspecial := true } = true := by decide
 example : obligadoADeclarar { capitalMobiliarioConRetencion := euros 1600 } = false := by decide
 example : obligadoADeclarar { capitalMobiliarioConRetencion := euros 1601 } = true := by decide
 example : obligadoADeclarar
@@ -1753,7 +1806,7 @@ example : obligadoADeclarar { trabajo := euros 30000, numeroPagadores := 1 } = t
 example : obligadoADeclarar
     { trabajo := euros 22000, numeroPagadores := 1, dobleImposicionInternacional := true } = true := by decide
 
-/-- [LIRPF 96.2, párrafo cuarto] El alta en el RETA o en el RETM en cualquier momento del período
+/-- [LIRPF 96.2, último párrafo] El alta en el RETA o en el RETM en cualquier momento del período
 obliga a declarar, sea cual sea el importe de las rentas. -/
 theorem autonomo_siempre_obligado (r : Rentas) (c : Criterios)
     (h : r.altaRETAoRETM = true) : obligadoADeclarar r c = true := by
@@ -1785,6 +1838,17 @@ theorem un_pagador_sin_otros_supuestos_limite_de_22_000 (r : Rentas) (h : r.nume
   have h1 : ¬ (1 < r.numeroPagadores) := by omega
   rw [decide_eq_false_iff_not.mpr h1, hb, hc, hd]
   rfl
+
+/-- [LIRPF 96.3.a)] Los subapartados 1.º y 2.º de la letra a) presuponen más de un pagador: si alguna
+de las dos excepciones mantiene el límite de 22.000 euros, el contribuyente tiene necesariamente más de
+un pagador y ninguno de los supuestos de las letras b), c) y d) es el concurrente. -/
+theorem mantener_los_veintidosmil_exige_varios_pagadores (r : Rentas)
+    (h : seMantieneElLimiteDeLosVeintidosMil r = true) : 1 < r.numeroPagadores := by
+  unfold seMantieneElLimiteDeLosVeintidosMil at h
+  by_cases hn : 1 < r.numeroPagadores
+  · exact hn
+  · rw [decide_eq_false_iff_not.mpr hn] at h
+    simp at h
 
 /-- [LIRPF 96.2.a)] 22.000 euros exactos con un pagador no obligan a declarar. -/
 theorem veintidosmil_exactos_no_obligan :
@@ -2341,7 +2405,7 @@ example : tipoConReduccionDeCeutaYMelilla 2400 true = 960 := by decide
 theorem ceuta_y_melilla_reduce_al_cuarenta_por_ciento (t : PuntosBasicos) :
     tipoConReduccionDeCeutaYMelilla t true = 4000 * t / 10000 := by
   unfold tipoConReduccionDeCeutaYMelilla reducirSesentaPorCiento
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   rw [Nat.mul_comm 4000 t]
 
 /-! ## Liquidación provisional (art. 102) -/

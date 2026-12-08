@@ -33,11 +33,12 @@ Se formaliza:
 * las reducciones por sistemas de previsión social ([LIRPF 51] y [LIRPF 52]): el límite conjunto del
   30 % de la suma de los rendimientos netos del trabajo y de actividades económicas y de 1.500 euros
   anuales ([LIRPF 52.1]), los incrementos de 8.500 euros (contribuciones empresariales y aportaciones
-  del trabajador con el cuadro del art. 52.1.1.º), de 4.250 euros (autónomos) y de 5.000 euros
-  (primas de seguros colectivos de dependencia satisfechas por la empresa), el tope conjunto de
-  8.500 euros de los dos primeros incrementos, el límite de 1.500 euros de las primas de dependencia
-  de todas las personas que las satisfacen ([LIRPF 51.5]), las aportaciones a favor del cónyuge
-  ([LIRPF 51.7]) y el traslado del exceso a los cinco ejercicios siguientes ([LIRPF 52.2]);
+  del trabajador al mismo instrumento, incluida la que la empresa hace por decisión del trabajador,
+  dentro del cuadro del [LIRPF 52.1.1.º]), de 4.250 euros (autónomos) y de 5.000 euros (primas de
+  seguros colectivos de dependencia satisfechas por la empresa), el tope conjunto de 8.500 euros de los
+  dos primeros incrementos, el límite de 1.500 euros de las primas de dependencia de todas las personas
+  que las satisfacen ([LIRPF 51.5]), las aportaciones a favor del cónyuge ([LIRPF 51.7]) y el traslado
+  del exceso a los cinco ejercicios siguientes ([LIRPF 52.2]);
 * los sistemas constituidos a favor de personas con discapacidad ([LIRPF 53.1], [LIRPF 53.2]) y las
   aportaciones a patrimonios protegidos ([LIRPF 54.1], [LIRPF 54.2], [LIRPF 54.4], [LIRPF 54.5]);
 * las pensiones compensatorias a favor del cónyuge y las anualidades por alimentos distintas de las
@@ -103,6 +104,27 @@ Interpretaciones:
   proporcional da 20.208 y 4.041 céntimos y el reparto por partes iguales 10.000 y 10.000 euros una vez
   aplicados los topes por aportante.
   Fuente: LIRPF art. 53.1.b), texto consolidado BOE-A-2006-20764.
+* El art. 52.1.1.º condiciona el incremento del límite de hasta 8.500 euros, no el tratamiento de lo
+  aportado: el cuadro de coeficientes decide qué parte de la aportación del trabajador al mismo instrumento
+  amplía el límite, y una vez fijado éste se contrasta con el total de lo aportado, que no se recorta por el
+  cuadro.
+  Caso: con una contribución empresarial de 500 euros, una aportación del trabajador de 3.000 y 20.000 de
+  rendimientos netos del trabajo, el cuadro limita el incremento a 1.250 euros y el límite conjunto sube a
+  3.250 (1.500 más 500 más 1.250); como lo aportado son 3.500, la reducción es 3.250 y no los 1.750 que
+  saldrían si el cuadro recortara también el total.
+  Fuente: LIRPF art. 52.1.1.º («por importe igual o inferior a las cantidades que resulten del siguiente
+  cuadro») y art. 52.1, texto consolidado BOE-A-2006-20764.
+* Las cantidades aportadas por la empresa que deriven de una decisión del trabajador se computan como
+  aportaciones del trabajador y no como contribución empresarial: se suman a la aportación de éste para
+  medirla contra el cuadro y no engordan la base sobre la que el cuadro se aplica. Se modelan en un campo
+  aparte (`aportacionesEmpresaPorDecisionTrabajador`), distinto de la contribución empresarial ordinaria,
+  para no computarlas dos veces.
+  Caso: con 500 euros de contribución empresarial ordinaria y 4.000 euros más aportados por la empresa por
+  decisión del trabajador, el cuadro de los 500 euros admite 1.250 y la reducción es 3.250 euros; computar
+  esos 4.000 como contribución empresarial daría un incremento de 4.500 y una reducción de 4.500.
+  Fuente: LIRPF art. 52.1.1.º, párrafo final («las cantidades aportadas por la empresa que deriven de una
+  decisión del trabajador tendrán la consideración de aportaciones del trabajador»), texto consolidado
+  BOE-A-2006-20764.
 
 No formalizado:
 
@@ -862,7 +884,7 @@ theorem base_ahorro_suma_si_no_hay_perdidas (s : SaldosAhorro)
   rw [minCentimos_eq_izquierda (Nat.zero_le _), minCentimos_eq_izquierda (Nat.zero_le _)]
   simp
 
-/-- [LIRPF 49.2] La compensación cruzada nunca supera el 25 por ciento del saldo positivo del otro
+/-- [LIRPF 49.1] La compensación cruzada nunca supera el 25 por ciento del saldo positivo del otro
 compartimento. -/
 theorem la_compensacion_cruzada_no_supera_el_veinticinco (s : SaldosAhorro) :
     s.compensacionDeRendimientos ≤ limiteVeinticinco s.gananciasPerdidasTransmision :=
@@ -1205,17 +1227,37 @@ structure AportacionesPrevisionSocial where
   contribucionEmpresarial : ContribucionEmpresarial := ⟨0, 0⟩
   /-- Aportaciones del trabajador al mismo instrumento de previsión social. -/
   aportacionTrabajadorMismoInstrumento : Centimos := 0
+  /-- [LIRPF 52.1.1.º] Cantidades aportadas por la empresa al mismo instrumento que derivan de una
+  decisión del trabajador, distintas de la contribución empresarial ordinaria del campo anterior: el
+  precepto las tiene por aportaciones del trabajador. -/
+  aportacionesEmpresaPorDecisionTrabajador : Centimos := 0
   /-- Aportaciones del art. 52.1.2.º de autónomos y empresarios individuales. -/
   aportacionesAutonomo : Centimos := 0
   /-- Primas de seguros colectivos de dependencia satisfechas por la empresa (art. 51.5). -/
   primasSegurosColectivosDependencia : Centimos := 0
   deriving Repr, DecidableEq
 
+/-- [LIRPF 52.1.1.º] Aportaciones del trabajador al mismo instrumento de previsión social, entendiendo por
+tales las suyas y las que aporte la empresa por una decisión suya, que el precepto le atribuye: «las
+cantidades aportadas por la empresa que deriven de una decisión del trabajador tendrán la consideración de
+aportaciones del trabajador». -/
+def aportacionTrabajadorComputable (a : AportacionesPrevisionSocial) : Centimos :=
+  a.aportacionTrabajadorMismoInstrumento + a.aportacionesEmpresaPorDecisionTrabajador
+
 /-- [LIRPF 52.1.1.º] Incremento del límite por contribuciones empresariales y aportaciones del trabajador
-al mismo instrumento, dentro del cuadro del precepto. -/
+al mismo instrumento, dentro del cuadro del precepto.
+
+Interpretación: el cuadro condiciona el incremento de hasta 8.500 euros y no el importe de lo aportado; aquí
+sólo se computa la aportación del trabajador hasta el máximo del cuadro y su exceso queda para
+`totalAportacionesPrevisionSocial`.
+Caso: con una contribución empresarial de 500 euros y 3.000 de aportación del trabajador, el incremento es
+1.750 (500 más los 1.250 del cuadro) y el límite 3.250, de modo que la reducción llega a 3.250 y no a los
+1.750 que saldrían si el cuadro recortara también lo aportado.
+Fuente: LIRPF art. 52.1.1.º («por importe igual o inferior a las cantidades que resulten del siguiente
+cuadro») y art. 52.1, texto consolidado BOE-A-2006-20764. -/
 def incrementoEmpresarialArt52 (a : AportacionesPrevisionSocial) : Centimos :=
   a.contribucionEmpresarial.importe +
-    minCentimos a.aportacionTrabajadorMismoInstrumento
+    minCentimos (aportacionTrabajadorComputable a)
       (aportacionMaximaTrabajador a.contribucionEmpresarial)
 
 /-- [LIRPF 52.1.2.º] Incremento del límite por aportaciones de autónomos y empresarios individuales, con
@@ -1239,11 +1281,19 @@ def limiteArt52 (rendimientosNetosTrabajo rendimientosNetosActividades : Saldo)
     + minCentimos a.primasSegurosColectivosDependencia (euros 5000)
 
 /-- [LIRPF 51] Total de las aportaciones y contribuciones del ejercicio que pueden dar derecho a
-reducción. -/
+reducción.
+
+Interpretación: el cuadro del art. 52.1.1.º no recorta aquí la aportación del trabajador, porque condiciona
+el incremento del límite y no el importe de lo aportado; el exceso sobre el cuadro sigue compitiendo por el
+límite general del art. 52.1, que es la menor entre el 30 por ciento de los rendimientos netos y 1.500 euros
+más los incrementos.
+Caso: con una contribución empresarial de 500 euros y 3.000 aportados por el trabajador, lo aportado son
+3.500 y la reducción 3.250; truncando la aportación del trabajador por el cuadro (1.250) lo aportado serían
+1.750 y la reducción se quedaría en 1.750.
+Fuente: LIRPF arts. 51 (aportaciones que dan derecho a reducción) y 52.1 (límite conjunto de la menor entre
+el 30 por ciento y 1.500 euros más los incrementos), texto consolidado BOE-A-2006-20764. -/
 def totalAportacionesPrevisionSocial (a : AportacionesPrevisionSocial) : Centimos :=
-  a.aportacionesPropias + a.contribucionEmpresarial.importe +
-    minCentimos a.aportacionTrabajadorMismoInstrumento
-      (aportacionMaximaTrabajador a.contribucionEmpresarial) +
+  a.aportacionesPropias + a.contribucionEmpresarial.importe + aportacionTrabajadorComputable a +
     a.aportacionesAutonomo + a.primasSegurosColectivosDependencia
 
 /-- [LIRPF 51] [LIRPF 52.1] Reducción por previsión social: lo aportado, hasta el límite del art. 52.1. -/
@@ -1271,6 +1321,33 @@ límite. -/
 example : limiteArt52 (eurosInt 20000) 0
     { contribucionEmpresarial := ⟨euros 500, 0⟩,
       aportacionTrabajadorMismoInstrumento := euros 3000 } = euros 3250 := by decide
+
+/-- [LIRPF 52.1] Pero el exceso del trabajador sobre el cuadro no se pierde: queda en el total de lo
+aportado y compite por el límite general, de modo que con 500 euros de contribución empresarial y 3.000
+aportados por el trabajador la reducción es 3.250 euros (1.500 de la letra b), más 500 de la contribución,
+más 1.250 del cuadro) y no 1.750. -/
+example : reduccionPrevisionSocial (eurosInt 20000) 0
+    { contribucionEmpresarial := ⟨euros 500, 0⟩,
+      aportacionTrabajadorMismoInstrumento := euros 3000 } = euros 3250 := by decide
+
+/-- [LIRPF 52.1] Sin contribución empresarial el cuadro vale cero, pero la aportación del trabajador sigue
+reduciendo dentro del límite general de 1.500 euros. -/
+example : reduccionPrevisionSocial (eurosInt 20000) 0
+    { aportacionTrabajadorMismoInstrumento := euros 300 } = euros 300 := by decide
+
+/-- [LIRPF 52.1.1.º] Las cantidades aportadas por la empresa que derivan de una decisión del trabajador
+computan como aportaciones suyas y ocupan el cuadro: con 500 euros de contribución empresarial, 1.250
+aportados así suben el límite a 3.250 euros. -/
+example : limiteArt52 (eurosInt 20000) 0
+    { contribucionEmpresarial := ⟨euros 500, 0⟩,
+      aportacionesEmpresaPorDecisionTrabajador := euros 1250 } = euros 3250 := by decide
+
+/-- [LIRPF 52.1.1.º] Y no engordan la contribución empresarial que sirve de base al cuadro: 4.000 euros
+aportados por la empresa por decisión del trabajador, junto a 500 de contribución ordinaria, dejan la
+reducción en 3.250 euros y no en los 4.500 que daría computarlos como contribución de la empresa. -/
+example : reduccionPrevisionSocial (eurosInt 20000) 0
+    { contribucionEmpresarial := ⟨euros 500, 0⟩,
+      aportacionesEmpresaPorDecisionTrabajador := euros 4000 } = euros 3250 := by decide
 
 /-- [LIRPF 52.1.2.º] Con una contribución empresarial de 8.500 euros y 4.250 de autónomos no se suman
 12.750: los dos incrementos comparten el tope de 8.500 y el límite es 10.000 euros. -/
@@ -1310,12 +1387,37 @@ theorem la_reduccion_no_supera_lo_aportado (rnt rnae : Saldo) (a : AportacionesP
     reduccionPrevisionSocial rnt rnae a ≤ totalAportacionesPrevisionSocial a :=
   minCentimos_le_izquierda _ _
 
-/-- [LIRPF 52.1.1.º] El importe que se computa del trabajador nunca excede el máximo del cuadro. -/
-theorem la_aportacion_del_trabajador_se_corta_por_el_cuadro (a : AportacionesPrevisionSocial) :
-    minCentimos a.aportacionTrabajadorMismoInstrumento
-        (aportacionMaximaTrabajador a.contribucionEmpresarial) ≤
-      aportacionMaximaTrabajador a.contribucionEmpresarial :=
-  minCentimos_le_derecha _ _
+/-- [LIRPF 52.1.1.º] El cuadro recorta el incremento del límite, no lo aportado: la parte del incremento
+que proviene de la aportación computable del trabajador nunca excede el máximo del cuadro. -/
+theorem el_cuadro_recorta_el_incremento (a : AportacionesPrevisionSocial) :
+    incrementoEmpresarialArt52 a ≤
+      a.contribucionEmpresarial.importe + aportacionMaximaTrabajador a.contribucionEmpresarial := by
+  unfold incrementoEmpresarialArt52
+  exact Nat.add_le_add_left (minCentimos_le_derecha _ _) _
+
+/-- [LIRPF 52.1] El exceso de la aportación del trabajador sobre el cuadro no se pierde: si el límite
+conjunto no aprieta, la reducción supera el máximo que el cuadro habría admitido. Caso: sin contribución
+empresarial el cuadro vale cero y, aun así, 300 euros aportados por el trabajador se reducen enteros. -/
+theorem el_exceso_del_trabajador_llega_a_la_reduccion (rnt rnae : Saldo)
+    (a : AportacionesPrevisionSocial)
+    (hlim : totalAportacionesPrevisionSocial a ≤ limiteArt52 rnt rnae a)
+    (hcuadro : aportacionMaximaTrabajador a.contribucionEmpresarial < aportacionTrabajadorComputable a) :
+    aportacionMaximaTrabajador a.contribucionEmpresarial < reduccionPrevisionSocial rnt rnae a := by
+  unfold reduccionPrevisionSocial
+  rw [minCentimos_eq_izquierda hlim]
+  refine Nat.lt_of_lt_of_le hcuadro ?_
+  unfold totalAportacionesPrevisionSocial
+  omega
+
+/-- [LIRPF 52.1.1.º] Las cantidades aportadas por la empresa por decisión del trabajador son, a estos
+efectos, aportaciones suyas: dos situaciones con la misma contribución empresarial y la misma suma de
+aportaciones del trabajador dan el mismo incremento, reparta como reparta la aportación entre ambos. -/
+theorem la_decision_del_trabajador_no_cambia_el_incremento (a b : AportacionesPrevisionSocial)
+    (hc : a.contribucionEmpresarial = b.contribucionEmpresarial)
+    (hs : aportacionTrabajadorComputable a = aportacionTrabajadorComputable b) :
+    incrementoEmpresarialArt52 a = incrementoEmpresarialArt52 b := by
+  unfold incrementoEmpresarialArt52
+  rw [hc, hs]
 
 /-- [LIRPF 52.1] Sin contribuciones empresariales, aportaciones del trabajador ni aportaciones de
 autónomos no hay incremento del límite. -/

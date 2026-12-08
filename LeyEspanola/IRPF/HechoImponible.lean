@@ -31,11 +31,11 @@ Se formaliza:
   susceptibles de generar rendimientos del trabajo o del capital ([LIRPF 6.5]);
 * los contribuyentes: personas físicas con residencia habitual en territorio español o con
   residencia habitual en el extranjero por las circunstancias del art. 10 ([LIRPF 8.1]); la
-  cuarentena fiscal por el cambio de residencia a un paraíso fiscal, con el período impositivo del
-  cambio y los cuatro siguientes ([LIRPF 8.2]); la exclusión de las sociedades civiles no sujetas al
-  Impuesto sobre Sociedades, herencias yacentes, comunidades de bienes y demás entidades del
-  art. 35.4 de la Ley 58/2003, con atribución de sus rentas a socios, herederos, comuneros o
-  partícipes ([LIRPF 8.3]);
+  cuarentena fiscal por el cambio de residencia a un paraíso fiscal, que solo alcanza a las personas
+  físicas y cubre el período impositivo del cambio y los cuatro siguientes ([LIRPF 8.2]); la exclusión
+  de las sociedades civiles no sujetas al Impuesto sobre Sociedades, herencias yacentes, comunidades
+  de bienes y demás entidades del art. 35.4 de la Ley 58/2003, con atribución de sus rentas a socios,
+  herederos, comuneros o partícipes ([LIRPF 8.3]);
 * la residencia habitual en territorio español: permanencia de más de 183 días durante el año
   natural con el cómputo de las ausencias esporádicas, la salvaguarda de la residencia fiscal
   acreditada en otro país y la prueba de permanencia en el paraíso fiscal ([LIRPF 9.1.a]); el núcleo
@@ -85,6 +85,26 @@ Simplificaciones:
   Fuente: arts. 4.2 y 8.2 LIRPF: «regímenes tributarios forales de concierto y convenio económico en
   vigor» y «un país o territorio considerado como paraíso fiscal», sin enumeración de territorios ni
   de regímenes en el texto.
+* El art. 9.1.b habla de que el núcleo o la base radiquen en España «de forma directa o indirecta».
+  El dato `arraigoDeFormaIndirecta` recoge esa forma, pero no interviene en el cálculo: como la letra
+  b) equipara las dos, el resultado es el mismo y solo el núcleo o la base —uno u otro— deciden.
+  Caso: un contribuyente que solo tiene en España el interés indirecto de una sociedad a la que
+  pertenecen sus inmuebles es residente igual que si los tuviera a su nombre; y quien no tiene
+  ninguno de los dos no lo es por más que su arraigo sea indirecto.
+  Fuente: art. 9.1.b LIRPF (BOE-A-2006-20764): «Que radique en España el núcleo principal o la base de
+  sus actividades o intereses económicos, de forma directa o indirecta».
+* El art. 10.1 se modela con un vínculo por sujeto (`VinculoConElTitular`): el cónyuge no separado
+  legalmente y los hijos menores de edad se tratan como contribuyentes propios por el art. 10 si no
+  incurren en la exclusión de la letra b) del apartado 2, sin comprobar la convivencia efectiva con el
+  titular en el extranjero ni exigir que el propio titular sea contribuyente.
+  Caso: el cónyuge de un miembro de una oficina consular española computa como contribuyente por el
+  art. 10 aunque el modelo no verifique que vive con él en el extranjero; si ya residía fuera antes de
+  la adscripción, la letra b) del apartado 2 lo excluye.
+  Fuente: art. 10.1 y 10.2.b LIRPF (BOE-A-2006-20764): «las personas de nacionalidad española, su
+  cónyuge no separado legalmente e hijos menores de edad que tuviesen su residencia habitual en el
+  extranjero» y «En el caso de los cónyuges no separados legalmente o hijos menores de edad, cuando
+  tuvieran su residencia habitual en el extranjero con anterioridad a la adquisición por el cónyuge,
+  el padre o la madre, de las condiciones enumeradas en el apartado 1 de este artículo».
 
 Interpretaciones:
 * El art. 9.1.b, párrafo 2.º, se lee como criterio autónomo de residencia y no como mera regla de
@@ -116,6 +136,24 @@ Interpretaciones:
   patrimonio.
   Fuente: art. 6.4 LIRPF: «No estará sujeta a este impuesto la renta que se encuentre sujeta al
   Impuesto sobre Sucesiones y Donaciones».
+* El art. 10.1 se lee distribuyendo la exigencia de nacionalidad española solo sobre «las personas»,
+  y no sobre el cónyuge y los hijos que el precepto enumera a continuación: el cónyuge no separado
+  legalmente y los hijos menores de edad siguen al titular sin que el texto les pida nacionalidad.
+  Caso: el cónyuge francés de un funcionario español destinado en el extranjero es contribuyente por
+  el art. 10; si la nacionalidad se exigiera también a él, no lo sería y sus rentas quedarían fuera
+  del Impuesto.
+  Fuente: art. 10.1 LIRPF (BOE-A-2006-20764): «se considerarán contribuyentes las personas de
+  nacionalidad española, su cónyuge no separado legalmente e hijos menores de edad que tuviesen su
+  residencia habitual en el extranjero», que solo califica de españolas a las primeras.
+* El art. 11.5, párrafo 3.º, se lee como alternativa ordenada y no como concurrencia: la ganancia de
+  una adquisición que no deriva de una transmisión previa se atribuye a la persona a quien corresponda
+  el derecho a su obtención y, solo si no hay tal persona, a quien la haya ganado directamente; el
+  precepto no reparte la ganancia entre ambas ni permite elegir.
+  Caso: un premio de juego ganado materialmente por un hijo con el décimo comprado por su padre se
+  atribuye a quien sea titular del derecho al premio, sin dividirlo entre los dos ni dejarlo a su
+  elección.
+  Fuente: art. 11.5, párrafo 3.º, LIRPF (BOE-A-2006-20764): «se considerarán ganancias patrimoniales
+  de la persona a quien corresponda el derecho a su obtención o que las haya ganado directamente».
 
 Criterios:
 * Cuatro bifurcaciones del texto se parametrizan en `Criterios` (cómputo de las ausencias no
@@ -130,7 +168,11 @@ Dudas:
   modela como dato (`ClaseJurisdiccion`), no como definición.
   Caso: el mismo traslado de residencia a dos territorios distintos produce cuarentena de cinco
   ejercicios en uno y ninguna en el otro, sin que el texto permita decidir cuál es cuál.
-  Fuente: arts. 8.2, 9.1.a y 95bis.7 LIRPF (BOE-A-2006-20764).
+  Fuente: arts. 8.2, 9.1.a y 95bis.7 LIRPF (BOE-A-2006-20764) y art. 6, requisito 2.º, del Reglamento
+  del Impuesto sobre la Renta de las Personas Físicas, aprobado por el Real Decreto 439/2007, de 30 de
+  marzo (BOE-A-2007-6820), que confirma el carácter reglamentario de la calificación al hablar de «un
+  país o territorio calificado reglamentariamente como paraíso fiscal»: la Ley no enumera territorios
+  ni fija el instrumento, y este módulo los recibe como dato.
 
 No formalizado:
 * [LIRPF 3.1] no formalizado en parte: se formaliza que la cesión es parcial y que la competencia
@@ -338,7 +380,8 @@ inductive ClaseEnLaOficinaConsular where
 
 /-- [LIRPF 10.1] Vínculo con el titular de la condición del apartado 1: el artículo alcanza a las
 personas de nacionalidad española y a su cónyuge no separado legalmente y a sus hijos menores de
-edad. -/
+edad. Cada vínculo se modela como sujeto propio y la convivencia con el titular no se comprueba: la
+lectura de la nacionalidad y la simplificación están explicadas en la cabecera del módulo. -/
 inductive VinculoConElTitular where
   /-- El propio titular de la condición del art. 10.1. -/
   | titular
@@ -374,7 +417,10 @@ structure DatosDeResidencia where
   nucleoPrincipalDeActividadesEnEspana : Bool := false
   /-- [LIRPF 9.1.b)] Radica en España la base de sus intereses económicos. -/
   baseDeInteresesEconomicosEnEspana : Bool := false
-  /-- [LIRPF 9.1.b)] El arraigo se manifiesta de forma indirecta y no solo directa. -/
+  /-- [LIRPF 9.1.b)] El arraigo se manifiesta de forma indirecta y no solo directa. Se recoge como dato
+  pero no interviene en `residePorArraigo`, porque la letra b) equipara las dos formas y el resultado no
+  cambia (lo comprueba `arraigo_indiferenteALaForma`); la simplificación está explicada en la cabecera
+  del módulo. -/
   arraigoDeFormaIndirecta : Bool := false
   /-- [LIRPF 9.1.b, párrafo 2.º] El cónyuge no separado legalmente reside habitualmente en España
   conforme a los criterios del apartado 1. -/
@@ -1255,10 +1301,20 @@ example : esContribuyenteArt81 { residencia := { diasDePresencia := 10 }, esPers
 example : esContribuyenteArt81 { residencia := { diasDePresencia := 10 }, enElExtranjero := { condicion := .misionDiplomatica } } = true := by decide
 example : esContribuyenteArt81 { residencia := { diasDePresencia := 200 }, nacionalidadEspanola := false, residenciaConsecuenciaDelArt101 := true } = false := by decide
 
-/-- [LIRPF 8.1.a)] El criterio de la letra a) basta por sí solo: la residencia habitual en territorio
-español hace contribuyente, sin necesidad de acudir a la letra b), a la persona física no excluida por
-la reciprocidad del art. 9.2. -/
+/-- [LIRPF 8.1.a) y 9.2] El criterio de la letra a) basta por sí solo: la residencia habitual en
+territorio español hace contribuyente a la persona física que no quede excluida por la reciprocidad del
+art. 9.2, sin necesidad de acudir a la letra b) y sin que la nacionalidad española sea una condición,
+porque el art. 8.1.a) no la exige y el art. 9.2 solo excluye a los nacionales extranjeros. -/
 theorem residenciaEnEspana_basta (p : Persona) (c : Criterios)
+    (h : resideHabitualmenteEnEspana p.residencia c = true) (hf : p.esPersonaFisica = true)
+    (he : excluidoPorReciprocidad p = false) : esContribuyenteArt81 p c = true := by
+  simp [esContribuyenteArt81, h, hf, he]
+
+/-- [LIRPF 8.1.a) y 9.2] El nacional español con residencia habitual en España es contribuyente: la
+reciprocidad del art. 9.2 no le alcanza porque se refiere a «los nacionales extranjeros», de modo que la
+nacionalidad española no es una hipótesis del art. 8.1.a) sino un caso particular en que la exclusión no
+opera. -/
+theorem espanolResidente_esContribuyente (p : Persona) (c : Criterios)
     (h : resideHabitualmenteEnEspana p.residencia c = true) (hf : p.esPersonaFisica = true)
     (hn : p.nacionalidadEspanola = true) : esContribuyenteArt81 p c = true := by
   simp [esContribuyenteArt81, excluidoPorReciprocidad, h, hf, hn]
@@ -1288,7 +1344,8 @@ def dentroDeLaCuarentenaFiscal (anioDelCambio anio : Nat) : Bool :=
 
 /-- [LIRPF 8.2] Cuarentena fiscal: quien acredita su nueva residencia fiscal en un paraíso fiscal no
 pierde la condición de contribuyente en el período impositivo en que se efectúa el cambio ni en los
-cuatro siguientes. -/
+cuatro siguientes. La regla habla de «personas físicas», de modo que la condición de persona física no
+se comprueba aquí sino al aplicarla, en `esContribuyenteEnElPeriodo` (arts. 8.2 y 8.3). -/
 def enCuarentenaFiscal (k : CambioDeResidencia) (anio : Nat) (c : Criterios := {}) : Bool :=
   k.nacionalidadEspanola && k.acreditaLaNuevaResidenciaFiscal &&
     (if c.cuarentenaRequiereCondicionPrevia then k.eraContribuyenteAntesDelCambio else true) &&
@@ -1340,11 +1397,32 @@ theorem cuarentena_sinCondicionPrevia (k : CambioDeResidencia) (anio : Nat) (c :
     (h : k.eraContribuyenteAntesDelCambio = false) : enCuarentenaFiscal k anio c = false := by
   simp [enCuarentenaFiscal, hc, h]
 
-/-- [LIRPF 8.1 y 8.2] ¿Es contribuyente en el período impositivo `anio`? A la condición general del
-art. 8.1 se añade la cuarentena fiscal del apartado 2, que la mantiene durante cinco períodos. -/
+/-- [LIRPF 8.1, 8.2 y 8.3] ¿Es contribuyente en el período impositivo `anio`? A la condición general
+del art. 8.1 se añade la cuarentena fiscal del apartado 2, que la mantiene durante cinco períodos.
+La cuarentena solo puede retener a una persona física: el art. 8.2 se refiere a «las personas físicas
+de nacionalidad española» y el art. 8.3 excluye de la condición de contribuyente a las sociedades
+civiles no sujetas al Impuesto sobre Sociedades, herencias yacentes, comunidades de bienes y demás
+entidades del art. 35.4 de la Ley 58/2003, de modo que una entidad no realiza el hecho imponible por
+esta vía aunque quien figure tras ella haya trasladado su residencia a un paraíso fiscal. -/
 def esContribuyenteEnElPeriodo (p : Persona) (k : CambioDeResidencia) (anio : Nat)
     (c : Criterios := {}) : Bool :=
-  esContribuyenteArt81 p c || enCuarentenaFiscal k anio c
+  esContribuyenteArt81 p c || (p.esPersonaFisica && enCuarentenaFiscal k anio c)
+
+example : esContribuyenteEnElPeriodo { residencia := { diasDePresencia := 200 } } {} 2024 = true := by decide
+example : esContribuyenteEnElPeriodo {} { anioDelCambio := 2020 } 2021 = true := by decide
+example : esContribuyenteEnElPeriodo { esPersonaFisica := false } { anioDelCambio := 2020 } 2021 =
+    false := by decide
+example :
+    esContribuyenteEnElPeriodo { residencia := { diasDePresencia := 10 }, esPersonaFisica := false }
+      { anioDelCambio := 2020 } 2021 = false := by decide
+
+/-- [LIRPF 8.1, 8.2 y 8.3] La cuarentena solo alcanza a las personas físicas: una entidad del art. 8.3 no
+queda retenida como contribuyente en ningún período impositivo, ni siquiera el del cambio de residencia
+de quien figure tras ella, porque el apartado 2 habla de «personas físicas» y el apartado 3 excluye a
+esas entidades. -/
+theorem entidad_noEsContribuyenteEnElPeriodo (p : Persona) (k : CambioDeResidencia) (anio : Nat)
+    (c : Criterios) (h : p.esPersonaFisica = false) : esContribuyenteEnElPeriodo p k anio c = false := by
+  simp [esContribuyenteEnElPeriodo, esContribuyenteArt81, h]
 
 /-- [LIRPF 8.1 y 8.2] La cuarentena solo añade sujeción: quien ya era contribuyente por el art. 8.1
 sigue siéndolo en el período de que se trate. -/
@@ -1364,15 +1442,22 @@ example : hechoImponible { residencia := { diasDePresencia := 200 } } { componen
 example : hechoImponible { residencia := { diasDePresencia := 200 } } { componente := .rendimientosDelTrabajo, sujetaAlISD := true } {} 2024 = false := by decide
 example : hechoImponible { residencia := { diasDePresencia := 10 } } { componente := .rendimientosDelTrabajo } {} 2024 = false := by decide
 example : hechoImponible {} { componente := .gananciasYPerdidasPatrimoniales } { anioDelCambio := 2020 } 2023 = true := by decide
+example :
+    hechoImponible { esPersonaFisica := false } { componente := .gananciasYPerdidasPatrimoniales }
+      { anioDelCambio := 2020 } 2023 = false := by decide
+example :
+    hechoImponible { esPersonaFisica := false, residencia := { diasDePresencia := 200 } }
+      { componente := .gananciasYPerdidasPatrimoniales } { anioDelCambio := 2020 } 2023 = false := by
+  decide
 
-/-- [LIRPF 6.1, 8.1 y 8.2] El hecho imponible se realiza cuando la renta está materialmente sujeta y su
-perceptor es contribuyente por el art. 8.1 o queda retenido por la cuarentena del art. 8.2: la
-sujeción personal y la material concurren, en cualquier orden. -/
+/-- [LIRPF 6.1, 8.1, 8.2 y 8.3] El hecho imponible se realiza cuando la renta está materialmente sujeta
+y su perceptor es contribuyente por el art. 8.1 o, siendo persona física, queda retenido por la
+cuarentena del art. 8.2: la sujeción personal y la material concurren, en cualquier orden. -/
 theorem hechoImponible_equivale (p : Persona) (r : Renta) (k : CambioDeResidencia) (anio : Nat)
     (c : Criterios) :
     hechoImponible p r k anio c =
       (sujetaMaterialmente r &&
-        (esContribuyenteArt81 p c || enCuarentenaFiscal k anio c)) := by
+        (esContribuyenteArt81 p c || (p.esPersonaFisica && enCuarentenaFiscal k anio c))) := by
   simp [hechoImponible, esContribuyenteEnElPeriodo, Bool.and_comm]
 
 /-- [LIRPF 6.1] No hay hecho imponible sin contribuyente: la obtención de renta por quien no lo es no
@@ -1389,13 +1474,23 @@ theorem rentaSujetaAlISD_noRealizaElHechoImponible (p : Persona) (r : Renta)
     hechoImponible p r k anio c = false := by
   simp [hechoImponible, sujetaMaterialmente, noSujetaPorISD, h]
 
-/-- [LIRPF 6.1 y 8.2] La cuarentena fiscal mantiene el hecho imponible: la renta de quien ha trasladado
-su residencia a un paraíso fiscal sigue sujeta durante los cinco períodos. -/
+/-- [LIRPF 6.1, 8.2 y 8.3] La cuarentena fiscal mantiene el hecho imponible: la renta de la persona
+física que ha trasladado su residencia a un paraíso fiscal sigue sujeta durante los cinco períodos. La
+condición de persona física es una de las hipótesis porque la cuarentena no alcanza a las entidades del
+art. 8.3. -/
 theorem cuarentena_mantieneElHechoImponible (p : Persona) (r : Renta) (k : CambioDeResidencia)
     (c : Criterios) (hk : enCuarentenaFiscal k k.anioDelCambio c = true)
-    (hr : sujetaMaterialmente r = true) :
+    (hr : sujetaMaterialmente r = true) (hf : p.esPersonaFisica = true) :
     hechoImponible p r k k.anioDelCambio c = true := by
-  simp [hechoImponible, esContribuyenteEnElPeriodo, hk, hr]
+  simp [hechoImponible, esContribuyenteEnElPeriodo, hk, hr, hf]
+
+/-- [LIRPF 6.1, 8.2 y 8.3] Una entidad del art. 8.3 no realiza el hecho imponible por la cuarentena del
+art. 8.2, ni en el período del cambio de residencia de su titular ni en los cuatro siguientes: la
+cuarentena retiene a «personas físicas» y la entidad no es contribuyente. -/
+theorem entidad_noRealizaElHechoImponiblePorCuarentena (p : Persona) (r : Renta)
+    (k : CambioDeResidencia) (anio : Nat) (c : Criterios) (h : p.esPersonaFisica = false) :
+    hechoImponible p r k anio c = false := by
+  simp [hechoImponible, esContribuyenteEnElPeriodo, esContribuyenteArt81, h]
 
 /-! ## Individualización de rentas (art. 11) -/
 
@@ -1475,7 +1570,9 @@ theorem trabajoEnGananciales_noSeReparte (r : RendimientoDelTrabajoIndividualiza
 
 /-- [LIRPF 11.3] Elemento patrimonial productor de rendimientos del capital. -/
 structure ElementoDelCapital where
-  /-- Titular conforme a las normas sobre titularidad jurídica aplicables en cada caso. -/
+  /-- Titular conforme a las normas sobre titularidad jurídica aplicables en cada caso; lo consume
+  `titularDelCapitalPorTitularidadJuridica`, que atribuye el rendimiento al titular jurídico del
+  elemento (párrafo 1.º del art. 11.3). -/
   titularJuridico : SujetoId := 0
   /-- El bien o derecho es común a ambos cónyuges conforme al régimen económico matrimonial. -/
   comunAAmbosConyuges : Bool := false
@@ -1497,6 +1594,62 @@ def cuotaDelTitular (e : ElementoDelCapital) : PuntosBasicos :=
     | none => 5000
   else 10000
 
+example : cuotaDelTitular {} = 10000 := by decide
+example : cuotaDelTitular { comunAAmbosConyuges := true } = 5000 := by decide
+example : cuotaDelTitular { comunAAmbosConyuges := true, cuotaJustificada := some 7000 } = 7000 := by decide
+
+/-- [LIRPF 11.3, párrafo 1.º] Titular del rendimiento del capital por la titularidad jurídica del
+elemento: el rendimiento se atribuye a los contribuyentes que sean titulares de los elementos
+patrimoniales, bienes o derechos, de que provenga, según las normas sobre titularidad jurídica aplicables
+en cada caso, que es lo que recoge el campo `titularJuridico`; si la titularidad no resulte debidamente
+acreditada y la Administración acuda al registro fiscal o público, la atribución recae sobre quien figure
+en él (párrafo 4.º). La cuota que a ese titular corresponde la fija `cuotaDelTitular`. -/
+def titularDelCapitalPorTitularidadJuridica (e : ElementoDelCapital)
+    (laAdministracionAcudeAlRegistro : Bool) : SujetoId :=
+  if e.titularidadNoAcreditada && laAdministracionAcudeAlRegistro then e.titularSegunElRegistro
+  else e.titularJuridico
+
+example : titularDelCapitalPorTitularidadJuridica { titularJuridico := 7 } true = 7 := by decide
+example : titularDelCapitalPorTitularidadJuridica { titularJuridico := 7, titularSegunElRegistro := 5 }
+    false = 7 := by decide
+example :
+    titularDelCapitalPorTitularidadJuridica
+      { titularJuridico := 7, titularidadNoAcreditada := true, titularSegunElRegistro := 5 } true =
+        5 := by decide
+example :
+    titularDelCapitalPorTitularidadJuridica
+      { titularJuridico := 7, titularidadNoAcreditada := true, titularSegunElRegistro := 5 } false =
+        7 := by decide
+
+/-- [LIRPF 11.3, párrafo 1.º] Acreditada la titularidad, el rendimiento del capital se atribuye al
+titular jurídico del elemento —el que resulta de las normas sobre titularidad jurídica y de las pruebas—
+y no a quien figure en el registro: el registro solo decide cuando la titularidad no está acreditada. -/
+theorem titularidadJuridica_atribuyeAlTitular (e : ElementoDelCapital)
+    (ha : e.titularidadNoAcreditada = false) (t : Bool) :
+    titularDelCapitalPorTitularidadJuridica e t = e.titularJuridico := by
+  simp [titularDelCapitalPorTitularidadJuridica, ha]
+
+/-- [LIRPF 11.3, párrafo 1.º] La titularidad jurídica decide la atribución: dos elementos iguales en todo
+salvo en su titular jurídico reciben el rendimiento cada uno el suyo. -/
+theorem titularidadJuridica_distingueTitulares (a b : ElementoDelCapital) (t : Bool)
+    (ha : a.titularidadNoAcreditada = false) (hb : b.titularidadNoAcreditada = false)
+    (h : a.titularJuridico ≠ b.titularJuridico) :
+    titularDelCapitalPorTitularidadJuridica a t ≠ titularDelCapitalPorTitularidadJuridica b t := by
+  simp [titularDelCapitalPorTitularidadJuridica, ha, hb, h]
+
+/-- [LIRPF 11.3, párrafo 3.º] Cuotas del rendimiento del capital que corresponden a los dos cónyuges, en
+puntos básicos: la primera al titular jurídico del elemento y la segunda al otro cónyuge. En un bien
+propio el titular computa la totalidad y el otro cónyuge nada; en un bien común, el titular computa su
+cuota justificada —o la mitad si no se justifica otra— y el otro cónyuge el resto. -/
+def cuotasDeLosConyuges (e : ElementoDelCapital) : PuntosBasicos × PuntosBasicos :=
+  if e.comunAAmbosConyuges then (cuotaDelTitular e, 10000 - cuotaDelTitular e)
+  else (cuotaDelTitular e, 0)
+
+example : cuotasDeLosConyuges {} = (10000, 0) := by decide
+example : cuotasDeLosConyuges { comunAAmbosConyuges := true } = (5000, 5000) := by decide
+example : cuotasDeLosConyuges { comunAAmbosConyuges := true, cuotaJustificada := some 7000 } =
+    (7000, 3000) := by decide
+
 /-- [LIRPF 11.3, párrafo 4.º] Cuando no resulte debidamente acreditada la titularidad, la Administración
 tributaria tiene derecho a considerar titular a quien figure como tal en un registro fiscal u otros de
 carácter público. -/
@@ -1505,9 +1658,6 @@ def titularCuandoNoSeAcredita (e : ElementoDelCapital) (laAdministracionAcudeAlR
   if e.titularidadNoAcreditada && laAdministracionAcudeAlRegistro then e.titularSegunElRegistro
   else titularSegunLasPruebas
 
-example : cuotaDelTitular {} = 10000 := by decide
-example : cuotaDelTitular { comunAAmbosConyuges := true } = 5000 := by decide
-example : cuotaDelTitular { comunAAmbosConyuges := true, cuotaJustificada := some 7000 } = 7000 := by decide
 example : titularCuandoNoSeAcredita { titularidadNoAcreditada := true, titularSegunElRegistro := 5 } true 9 = 5 := by decide
 example : titularCuandoNoSeAcredita { titularidadNoAcreditada := true, titularSegunElRegistro := 5 } false 9 = 9 := by decide
 example : titularCuandoNoSeAcredita { titularidadNoAcreditada := false, titularSegunElRegistro := 5 } true 9 = 9 := by decide
@@ -1529,19 +1679,46 @@ theorem cuotaJustificada_prevalece (e : ElementoDelCapital) (q : PuntosBasicos)
     cuotaDelTitular e = q := by
   simp [cuotaDelTitular, hc, hq]
 
-/-- [LIRPF 11.3] En un bien común sin cuota justificada, las cuotas de los dos cónyuges suman el
-rendimiento entero: el reparto por mitad no deja parte sin atribuir. -/
+/-- [LIRPF 11.3, párrafo 3.º] En un bien común sin cuota justificada, las cuotas de los dos cónyuges
+suman el rendimiento entero: el reparto por mitad no deja parte sin atribuir ni atribuye al titular más
+de lo que le corresponde, porque el otro cónyuge computa la mitad restante. -/
 theorem cuotasDeLosConyuges_sumanElTotal (e : ElementoDelCapital)
     (hc : e.comunAAmbosConyuges = true) (hq : e.cuotaJustificada = none) :
-    cuotaDelTitular e + cuotaDelTitular e = 10000 := by
-  simp [cuotaDelTitular, hc, hq]
+    (cuotasDeLosConyuges e).1 + (cuotasDeLosConyuges e).2 = 10000 ∧
+      (cuotasDeLosConyuges e).1 = 5000 ∧ (cuotasDeLosConyuges e).2 = 5000 := by
+  simp [cuotasDeLosConyuges, cuotaDelTitular, hc, hq]
 
-/-- [LIRPF 11.3, párrafos 2.º y 3.º] El régimen económico del matrimonio no entra en el cálculo de la
-cuota: un bien propio se atribuye entero en gananciales y en separación de bienes, y la regla del
-reparto por mitad solo alcanza a los bienes que sean comunes a ambos cónyuges. -/
-theorem regimenEconomico_noAlteraElBienPropio (origen : SujetoId) :
-    cuotaDelTitular { titularJuridico := origen, comunAAmbosConyuges := false } = 10000 := by
-  simp [cuotaDelTitular]
+/-- [LIRPF 11.3, párrafo 3.º] La cuota justificada distinta de la mitad se reparte entre los dos cónyuges
+sin merma: lo que no computa el titular lo computa el otro cónyuge, siempre que la cuota no exceda del
+total, como corresponde a una «cuota de participación». -/
+theorem cuotasDeLosConyuges_cuotaJustificada (e : ElementoDelCapital) (q : PuntosBasicos)
+    (hc : e.comunAAmbosConyuges = true) (hq : e.cuotaJustificada = some q) (hq10000 : q ≤ 10000) :
+    (cuotasDeLosConyuges e).1 = q ∧ (cuotasDeLosConyuges e).2 = 10000 - q ∧
+      (cuotasDeLosConyuges e).1 + (cuotasDeLosConyuges e).2 = 10000 := by
+  have h1 : (cuotasDeLosConyuges e).1 = q := by
+    simp [cuotasDeLosConyuges, cuotaDelTitular, hc, hq]
+  have h2 : (cuotasDeLosConyuges e).2 = 10000 - q := by
+    simp [cuotasDeLosConyuges, cuotaDelTitular, hc, hq]
+  refine ⟨h1, h2, ?_⟩
+  rw [h1, h2]
+  exact Nat.add_sub_of_le hq10000
+
+/-- [LIRPF 11.1 y 11.3, párrafos 2.º y 3.º] El régimen económico del matrimonio no altera la atribución de
+un bien propio: en gananciales y en separación de bienes, el cónyuge titular del elemento computa su
+rendimiento entero y el otro cónyuge ninguno, mientras que el mismo régimen aplicado a un bien que sea
+común a ambos reparte el rendimiento por mitad. La diferencia la marca la comunidad del bien, no el
+régimen económico. -/
+theorem regimenEconomico_noAlteraElBienPropio (origen : SujetoId)
+    (a b : RegimenEconomicoMatrimonial) :
+    cuotasDeLosConyuges { titularJuridico := titularPorElOrigen origen a, comunAAmbosConyuges := false } =
+        (10000, 0) ∧
+      cuotasDeLosConyuges
+          { titularJuridico := titularPorElOrigen origen b, comunAAmbosConyuges := false } =
+        (10000, 0) ∧
+      cuotasDeLosConyuges
+          { titularJuridico := titularPorElOrigen origen a, comunAAmbosConyuges := true } =
+        (5000, 5000) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [cuotasDeLosConyuges, cuotaDelTitular]
 
 /-- [LIRPF 11.3, párrafo 4.º] Sin titularidad acreditada, la Administración puede considerar titular a
 quien figure en el registro fiscal o público. -/
@@ -1628,7 +1805,9 @@ structure GananciaPatrimonialIndividualizable where
 derechos y demás elementos patrimoniales de que provengan, según las normas sobre titularidad jurídica
 del apartado 3; las ganancias no justificadas, a quien sea titular de los bienes o derechos en que se
 manifiesten, y las adquisiciones que no derivan de una transmisión previa, a quien corresponda el
-derecho a su obtención o que las haya ganado directamente. -/
+derecho a su obtención o que las haya ganado directamente. La disyuntiva del párrafo 3.º se lee como
+alternativa ordenada —primero el derechohabiente, después quien la ganó—, según la interpretación
+explicada en la cabecera del módulo. -/
 def titularDeLaGanancia (g : GananciaPatrimonialIndividualizable) : SujetoId :=
   match g.origen with
   | .alteracionPatrimonial => g.titularDelElemento
@@ -1727,6 +1906,11 @@ example : EnCuarentenaFiscal { anioDelCambio := 2020 } 2023 := by decide
 example : ¬ EnCuarentenaFiscal { anioDelCambio := 2020 } 2025 := by decide
 example : EsContribuyenteEnElPeriodo { residencia := { diasDePresencia := 200 } } {} 2024 := by decide
 example : ¬ EsContribuyenteEnElPeriodo {} {} 2024 := by decide
+example : EsContribuyenteEnElPeriodo {} { anioDelCambio := 2020 } 2021 := by decide
+example : ¬ EsContribuyenteEnElPeriodo { esPersonaFisica := false } { anioDelCambio := 2020 } 2021 := by
+  decide
+example : ¬ EsContribuyenteEnElPeriodo { esPersonaFisica := true } { anioDelCambio := 2020 } 2026 := by
+  decide
 example : SujetaMaterialmente { componente := .rendimientosDelTrabajo } := by decide
 example : ¬ SujetaMaterialmente { componente := .rendimientosDelTrabajo, sujetaAlISD := true } := by decide
 

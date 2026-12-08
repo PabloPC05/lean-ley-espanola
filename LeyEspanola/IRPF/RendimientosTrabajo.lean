@@ -79,10 +79,13 @@ Interpretaciones:
 * La reducción del art. 20 se resta del rendimiento neto del art. 19.1, que ya incluye los 2.000
   euros de la letra f), mientras que los tramos se miden sobre la base del propio art. 20, que
   excluye la letra f); el saldo se trunca en cero porque el último párrafo prohíbe que sea negativo.
-  Caso: con 16.000 euros de rendimiento íntegro y 2.200 euros de gastos de las letras a) a e), la base
-  del art. 20 es 13.800 euros, la reducción 7.302 euros y el saldo 4.498 euros; medir los tramos
-  sobre el neto con la letra f) (14.000 euros) daría la misma reducción por coincidir en el tramo de
-  la letra a).
+  Caso: con 16.000 euros de rendimiento íntegro, 2.200 euros de gastos de las letras a) a e) y los
+  2.000 euros de la letra f), la base del art. 20 es 13.800 euros, la reducción 7.302 euros y el
+  saldo 4.498 euros, siendo el neto del art. 19.1 de 11.800 euros; medir los tramos sobre ese neto
+  daría la misma reducción por coincidir en el tramo de la letra a). La diferencia aparece con
+  18.000 euros de íntegro y 2.500 euros de gastos de las letras a) a e): la base del art. 20 es
+  15.500 euros, en el tramo de la letra b), y la reducción 6.168 euros, mientras que el neto con la
+  letra f) es 13.500 euros y, medido ahí, caería en el tramo de la letra a) y daría 7.302 euros.
   Fuente: LIRPF art. 19.1, art. 19.2.f) y art. 20, párrafos 2.º y 3.º (texto consolidado
   BOE-A-2006-20764).
 
@@ -108,16 +111,18 @@ open LeyEspanola.IRPF
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 18.2, párrafos 5.º a 7.º: ¿la parte exenta de la indemnización (art. 7.e) computa en la
-  «cuantía total del rendimiento del trabajo» que decide si el límite de 300.000 euros se reduce?
-  `false` = no computa, porque la cuantía a computar es la de los rendimientos a los que se aplica
-  la reducción y la parte exenta no es rendimiento sujeto (lectura adoptada); `true` = computa el
-  importe bruto de la indemnización.
-  Caso: despido con 800.000 euros de indemnización de los que 300.000 están exentos: con `false` la
-  cuantía es 500.000 euros, el límite sigue en 300.000 y la reducción es 90.000 euros; con `true` la
-  cuantía es 800.000, el límite baja a 200.000 y la reducción a 60.000 euros.
+  «cuantía total del rendimiento del trabajo a computar» que decide si el límite de 300.000 euros se
+  reduce? `true` = computa el importe bruto de la indemnización, porque el párrafo 7.º define esa
+  cuantía como la «suma aritmética de los rendimientos del trabajo anteriormente indicados» sin
+  descontar la parte exenta (lectura adoptada); `false` = no computa, porque la cuantía se refiere a
+  los rendimientos a los que se aplica la reducción y la parte exenta no es rendimiento sujeto.
+  Caso: despido con 800.000 euros de indemnización de los que 300.000 están exentos, de modo que el
+  rendimiento sujeto es 500.000: con `true` la cuantía es 800.000, el límite baja a 200.000 y la
+  reducción es 60.000 euros; con `false` la cuantía es 500.000, el límite sigue en 300.000 y la
+  reducción 90.000 euros.
   Fuente: LIRPF art. 7.e y art. 18.2, párrafos 5.º a 7.º (texto consolidado BOE-A-2006-20764, última
   actualización 25/11/2026). -/
-  parteExentaComputaEnLaCuantia : Bool := false
+  parteExentaComputaEnLaCuantia : Bool := true
 
 /-! ## Constantes legales -/
 
@@ -700,10 +705,12 @@ def limiteBaseReduccion (r : RendimientoIrregular) (c : Criterios := {}) : Centi
       (r.cuantiaTotal - (if c.parteExentaComputaEnLaCuantia then 0 else r.parteExenta))
   else limiteBaseReduccion185
 
-/-- [LIRPF 18.2] Reducción del 30 % sobre la parte del rendimiento íntegro que no supere el límite. -/
+/-- [LIRPF 18.2] Reducción del 30 % sobre la parte del rendimiento sujeto que no supere el límite. La
+reducción se aplica sobre el rendimiento íntegro minorado en la parte exenta del art. 7.e), que no
+es rendimiento del trabajo a computar, y no sobre el importe bruto de la indemnización. -/
 def reduccion18_2 (r : RendimientoIrregular) (c : Criterios := {}) : Centimos :=
   if r.aplicaReduccion then
-    aplicarPorcentaje (minCentimos r.importe (limiteBaseReduccion r c)) 30
+    aplicarPorcentaje (minCentimos (r.importe - r.parteExenta) (limiteBaseReduccion r c)) 30
   else 0
 
 /-- Rendimiento con período de generación de tres años, imputado en un único período impositivo y sin
@@ -738,6 +745,18 @@ example : limiteBaseReduccion { rendimientoBase (euros 800000) with
 /-- [LIRPF 18.2] La reducción correspondiente a ese límite es de 60.000 euros. -/
 example : reduccion18_2 { rendimientoBase (euros 800000) with
     derivaDeExtincionDeLaRelacion := true } = euros 60000 := by decide
+
+/-- [LIRPF 18.2] La reducción se aplica sobre el rendimiento sujeto, no sobre el bruto: una
+indemnización de 800.000 euros con 180.000 exentos por el art. 7.e) deja 620.000 sujetos, el límite
+de la escala es de 200.000 —la cuantía computable es 800.000— y la reducción de 60.000 euros. -/
+example : reduccion18_2 { rendimientoBase (euros 800000) with
+    derivaDeExtincionDeLaRelacion := true, parteExenta := euros 180000 } = euros 60000 := by decide
+
+/-- [LIRPF 18.2] El 30 % no alcanza a la parte exenta: 200.000 euros brutos con 180.000 exentos
+dejan 20.000 sujetos y la reducción es de 6.000 euros, no de los 60.000 que daría aplicar el
+porcentaje al importe bruto de la indemnización. -/
+example : reduccion18_2 { rendimientoBase (euros 200000) with
+    derivaDeExtincionDeLaRelacion := true, parteExenta := euros 180000 } = euros 6000 := by decide
 
 /-- [LIRPF 18.2] Frontera inferior de la escala: en 700.000 euros justos el límite sigue siendo
 300.000. -/
@@ -811,16 +830,16 @@ example : limiteBaseReduccion { rendimientoBase (euros 200000) with
     derivaDeExtincionDeLaRelacion := true,
     otrosRendimientosDelGrupo := [euros 200000] } = euros 300000 := by decide
 
-/-- [LIRPF 18.2] Con la lectura de que la parte exenta computa en la cuantía, una indemnización de
-800.000 euros con 300.000 exentos baja el límite a 200.000. -/
+/-- [LIRPF 18.2] Con la lectura adoptada, la parte exenta computa en la cuantía y una indemnización
+de 800.000 euros con 300.000 exentos baja el límite a 200.000. -/
+example : limiteBaseReduccion { rendimientoBase (euros 800000) with
+    derivaDeExtincionDeLaRelacion := true, parteExenta := euros 300000 } = euros 200000 := by decide
+
+/-- [LIRPF 18.2] Con la lectura alternativa, la parte exenta no computa y el límite sigue en
+300.000. -/
 example : limiteBaseReduccion { rendimientoBase (euros 800000) with
     derivaDeExtincionDeLaRelacion := true, parteExenta := euros 300000 }
-    { parteExentaComputaEnLaCuantia := true } = euros 200000 := by decide
-
-/-- [LIRPF 18.2] Con la lectura adoptada, la parte exenta no computa y el límite sigue en 300.000. -/
-example : limiteBaseReduccion { rendimientoBase (euros 800000) with
-    derivaDeExtincionDeLaRelacion := true, parteExenta := euros 300000 } = euros 300000 := by
-  decide
+    { parteExentaComputaEnLaCuantia := false } = euros 300000 := by decide
 
 /-- [LIRPF 18.2] La escala nunca eleva el límite por encima de 300.000 euros. -/
 theorem limiteEscalaReduccion_no_supera_el_general (cuantia : Centimos) :
@@ -832,10 +851,10 @@ theorem limiteEscalaReduccion_no_supera_el_general (cuantia : Centimos) :
     · exact Nat.sub_le _ _
     · exact Nat.zero_le _
 
-/-- [LIRPF 18.2] La reducción del 30 % nunca supera el 30 % del rendimiento íntegro, para cualquier
-criterio interpretativo. -/
+/-- [LIRPF 18.2] La reducción del 30 % nunca supera el 30 % del rendimiento sujeto —el íntegro
+minorado en la parte exenta del art. 7.e—, para cualquier criterio interpretativo. -/
 theorem reduccion18_2_acotada (r : RendimientoIrregular) (c : Criterios) :
-    reduccion18_2 r c ≤ aplicarPorcentaje r.importe 30 := by
+    reduccion18_2 r c ≤ aplicarPorcentaje (r.importe - r.parteExenta) 30 := by
   unfold reduccion18_2
   split
   · exact aplicarPorcentaje_monotona (minCentimos_es_menor_que_el_primero _ _) 30
@@ -1246,6 +1265,17 @@ example : saldoTrasReduccion20 (eurosInt 5000) (euros 7302) = 0 := by decide
 
 /-- [LIRPF 20] Con 16.000 euros de íntegro y los gastos de `gastosBase`, el saldo es de 4.498 euros. -/
 example : rendimientoNetoTrasReduccion20 gastosBase (euros 16000) 0 = eurosInt 4498 := by decide
+
+/-- [LIRPF 20] [LIRPF 20.b] Los tramos se miden sin la letra f): con 18.000 euros de íntegro y 2.500
+euros de gastos de las letras a) a e) la base del art. 20 es 15.500 euros —tramo de la letra b)— y la
+reducción 6.168 euros. -/
+example : reduccionPorObtencionDeRendimientos { cotizacionesSeguridadSocial := euros 2500 }
+    (euros 18000) 0 = euros 6168 := by decide
+
+/-- [LIRPF 20] Medir los tramos sobre el neto del art. 19.1, que ya incluye la letra f) —13.500
+euros en el caso anterior— llevaría al tramo de la letra a) y daría 7.302 euros. -/
+example : reduccion20 (partePositiva (rendimientoNeto { cotizacionesSeguridadSocial := euros 2500 }
+    (euros 18000))) 0 = euros 7302 := by decide
 
 /-- [LIRPF 20] Sin derecho a la reducción el saldo es el rendimiento neto del art. 19.1. -/
 example : rendimientoNetoTrasReduccion20 gastosBase (euros 16000) (euros 6501)

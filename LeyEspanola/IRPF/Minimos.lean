@@ -72,26 +72,29 @@ Simplificaciones:
 Interpretaciones:
 
 * El art. 61 norma 1.ª dice «salvo que éstos no tengan rentas anuales, excluidas las exentas,
-  superiores a 8.000 euros». El modelo lee el plural en sentido literal: para que el mínimo se quede
-  en el grado más cercano, todos los contribuyentes de ese grado han de superar los 8.000 euros, y si
-  alguno no los supera el mínimo pasa al grado siguiente. La otra lectura queda en
+  superiores a 8.000 euros». El modelo entiende que basta con que uno de los contribuyentes del grado
+  más cercano supere los 8.000 euros para que el mínimo se quede en ese grado y se prorratee por partes
+  iguales entre todos los del grado, y que solo pasa al grado siguiente cuando ninguno de los del grado
+  más cercano los supera. La otra lectura, que el plural exige que los superen todos, queda en
   `Criterios.exigeTodasLasRentasAlGradoMasCercano`.
-  Caso: una hija (grado 1) con 3.000 euros de rentas y dos hermanos (grado 2) con 20.000 euros: con
-  la lectura adoptada el mínimo se aplica en el grado 2; con la otra, la hija lo conserva.
+  Caso: dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000:
+  con la lectura adoptada el mínimo se queda en el grado 1 y se prorratea entre los dos; con la otra,
+  pasa al grado 2.
   Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 
 * El art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del grado
-  más cercano no superan los 8.000 euros. Si tampoco los del siguiente los superan, el texto no dice
-  a quién corresponde el mínimo; el modelo lo mantiene en el grado más cercano, porque la norma no
-  construye una cadena indefinida.
-  Caso: un padre (grado 1) con 5.000 euros de rentas y un abuelo (grado 2) con 6.000: el modelo
-  atribuye el mínimo al padre.
+  más cercano no superan los 8.000 euros. El modelo aplica esa regla grado a grado: si tampoco los del
+  siguiente los superan, el mínimo pasa al primer grado que sí los supere. Cuando no los supera ningún
+  grado, el texto no dice a quién corresponde el mínimo y el modelo lo deja en el grado más cercano.
+  Caso: con 5.000 euros en el grado 1, 6.000 en el grado 2 y 20.000 en el grado 3, el modelo atribuye el
+  mínimo a los del grado 3; con 5.000, 6.000 y 7.000 se queda en el grado 1.
   Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 
 * El art. 61 norma 4.ª da 2.400 euros por el descendiente y 1.150 euros por el ascendiente fallecidos
   «no obstante lo dispuesto en el apartado anterior». El modelo entiende que esa cuantía sustituye a
   la del art. 58.1 o 59.1 y también al aumento del art. 58.2, y que los descendientes que sobreviven
-  se ordenan entre sí, porque el texto no dice qué número de orden ocupaba el fallecido.
+  se ordenan entre sí, porque el texto no dice qué número de orden ocupaba el fallecido; la otra
+  lectura, que conserva el puesto del fallecido, queda en `Criterios.elFallecidoConservaSuOrden`.
   Caso: de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido y
   2.400 y 2.700 por los otros dos; si el fallecido conservara el segundo puesto del art. 58.1, serían
   2.400 y 4.000.
@@ -100,10 +103,14 @@ Interpretaciones:
 * El art. 60.3 considera acreditado un grado igual o superior al 65 por ciento cuando la incapacidad
   sea declarada judicialmente «aunque no alcance dicho grado». El modelo lo recoge como una marca
   (`incapacidadDeclaradaJudicialmente`) que eleva el grado a los efectos del art. 60.1 y 60.2 y que
-  además acredita la condición de persona con discapacidad.
+  además acredita la condición de persona con discapacidad. Con la Ley 8/2021, que suprimió la
+  incapacitación judicial, el modelo asimila a esa marca la curatela representativa y mantiene fuera la
+  curatela meramente asistencial.
   Caso: una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente
-  aplica 9.000 euros más 3.000 de gastos de asistencia, no 3.000.
-  Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764).
+  aplica 9.000 euros más 3.000 de gastos de asistencia, no 3.000; con curatela representativa, lo
+  mismo; con curatela meramente asistencial, 3.000.
+  Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764); Ley 8/2021, de 2 de junio; INFORMA de
+  la AEAT 134574.
 
 * El art. 59.1 asimila a la convivencia el internamiento en centro especializado solo respecto de los
   ascendientes «con discapacidad que, dependiendo del mismo, sean internados». El modelo exige las dos
@@ -139,13 +146,22 @@ open LeyEspanola.IRPF
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 61 norma 1.ª: cuando varios contribuyentes con distinto grado de parentesco concurren sobre
-  el mismo ascendiente o descendiente, ¿basta con que uno de los del grado más cercano supere los
-  8.000 euros de rentas para que el mínimo se quede en ese grado? `true` = no basta, han de superarlos
-  todos (lectura literal del plural, adoptada); `false` = basta con uno.
-  Caso: una hija (grado 1) con 3.000 euros y dos hermanos (grado 2) con 20.000: con `true` el mínimo
-  va al grado 2; con `false` se queda en la hija.
+  el mismo ascendiente o descendiente, ¿han de superar los 8.000 euros de rentas todos los del grado
+  más cercano para que el mínimo se quede en ese grado? `false` = no, basta con que uno los supere
+  (lectura adoptada); `true` = sí, han de superarlos todos.
+  Caso: dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000:
+  con `false` el mínimo se queda en el grado 1 y se prorratea entre los dos; con `true` va al grado 2.
   Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764). -/
-  exigeTodasLasRentasAlGradoMasCercano : Bool := true
+  exigeTodasLasRentasAlGradoMasCercano : Bool := false
+  /-- Art. 61 norma 4.ª: el descendiente que fallece en el período impositivo, ¿conserva su número de
+  orden del art. 58.1, de modo que los supervivientes se ordenan como si siguiera vivo? `false` = no lo
+  conserva (adoptado): los supervivientes se ordenan entre sí; `true` = lo conserva y su puesto queda
+  vacío, de modo que el que le sigue pasa a la cuantía del orden que ocupa.
+  Caso: de tres hijos fallece el segundo, de dos años: con `false` el mínimo por descendientes es de
+  7.500 euros (2.400 del fallecido más 2.400 y 2.700 de los otros dos); con `true`, de 8.800 (2.400 del
+  fallecido más 2.400 y 4.000, la cuantía del tercer orden).
+  Fuente: LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764). -/
+  elFallecidoConservaSuOrden : Bool := false
 
 /-! ## La persona con discapacidad (art. 60.3) -/
 
@@ -158,7 +174,19 @@ incapacidad sea declarada judicialmente «aunque no alcance dicho grado», de mo
 grado a los efectos de los arts. 60.1 y 60.2.
 Caso: una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente aplica
 9.000 euros más 3.000 de gastos de asistencia, no 3.000.
-Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764). -/
+Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764).
+
+Interpretación: la Ley 8/2021, de 2 de junio, suprimió la incapacitación judicial y la sustituyó por las
+medidas de apoyo del Código Civil; el art. 60.3 sigue hablando de «personas cuya incapacidad sea declarada
+judicialmente» y la AEAT asimila a ese supuesto la curatela representativa establecida por resolución
+judicial, pero no la curatela meramente asistencial, que no acredita por sí sola ni la condición de persona
+con discapacidad ni el grado del 65 por ciento.
+Caso: con grado reconocido del 33 por ciento y curatela representativa se aplican 9.000 euros más 3.000 de
+gastos de asistencia; con curatela meramente asistencial y el mismo grado, solo 3.000.
+Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764); Ley 8/2021, de 2 de junio, por la que se
+reforma la legislación civil y procesal para el apoyo a las personas con discapacidad en el ejercicio de su
+capacidad jurídica; INFORMA de la AEAT 134574, «Acreditación condición de discapacitado: incapacidad
+judicial». -/
 structure Discapacidad where
   /-- Grado de discapacidad reconocido (art. 60.3: igual o superior al 33 por ciento). -/
   grado : GradoDiscapacidad := .ninguna
@@ -174,20 +202,28 @@ structure Discapacidad where
   pensionClasesPasivas : Bool := false
   /-- Incapacidad declarada judicialmente (art. 60.3). -/
   incapacidadDeclaradaJudicialmente : Bool := false
+  /-- Curatela representativa establecida por resolución judicial (Ley 8/2021), que la AEAT asimila a la
+  incapacidad declarada judicialmente del art. 60.3. -/
+  curatelaRepresentativa : Bool := false
+  /-- Curatela meramente asistencial (Ley 8/2021), que el art. 60.3 no asimila a la incapacidad declarada
+  judicialmente: no acredita por sí sola la condición de persona con discapacidad ni el grado del 65 por
+  ciento. -/
+  curatelaMeramenteAsistencial : Bool := false
   deriving Repr, DecidableEq
 
 /-- [LIRPF 60.3] ¿Es el sujeto una persona con discapacidad? Lo es con grado igual o superior al 33 por
 ciento, con pensión de incapacidad permanente de la Seguridad Social, con pensión de clases pasivas por
-incapacidad permanente para el servicio y con incapacidad declarada judicialmente. -/
+incapacidad permanente para el servicio, con incapacidad declarada judicialmente y con curatela
+representativa (Ley 8/2021), pero no por la sola curatela meramente asistencial. -/
 def Discapacidad.esPersonaConDiscapacidad (d : Discapacidad) : Bool :=
   d.grado.esDiscapacitado || d.pensionIncapacidadPermanente || d.pensionClasesPasivas ||
-    d.incapacidadDeclaradaJudicialmente
+    d.incapacidadDeclaradaJudicialmente || d.curatelaRepresentativa
 
 /-- [LIRPF 60.3] ¿Alcanza el sujeto el grado igual o superior al 65 por ciento? Lo alcanza con ese grado
-reconocido y también con la incapacidad declarada judicialmente, que el precepto tiene por acreditada
-«aunque no alcance dicho grado». -/
+reconocido, con la incapacidad declarada judicialmente, que el precepto tiene por acreditada «aunque no
+alcance dicho grado», y con la curatela representativa, que la AEAT asimila a ella. -/
 def Discapacidad.alcanzaElSesentaYCinco (d : Discapacidad) : Bool :=
-  d.grado == .grado65OMas || d.incapacidadDeclaradaJudicialmente
+  d.grado == .grado65OMas || d.incapacidadDeclaradaJudicialmente || d.curatelaRepresentativa
 
 /-- [LIRPF 60.1] ¿Acredita el sujeto necesitar ayuda de terceras personas o movilidad reducida? La marca
 de grado `grado33MovilidadOAsistencia` de `Tipos` ya describe uno de los dos hechos. -/
@@ -218,6 +254,15 @@ example : ({ grado := .grado33 } : Discapacidad).alcanzaElSesentaYCinco = false 
 example : ({ grado := .grado65OMas } : Discapacidad).alcanzaElSesentaYCinco = true := by decide
 example : ({ grado := .grado33, incapacidadDeclaradaJudicialmente := true } : Discapacidad).alcanzaElSesentaYCinco =
     true := by decide
+example : ({ curatelaRepresentativa := true } : Discapacidad).esPersonaConDiscapacidad = true := by decide
+example : ({ grado := .grado33, curatelaRepresentativa := true } : Discapacidad).alcanzaElSesentaYCinco =
+    true := by decide
+example : ({ grado := .grado33, curatelaMeramenteAsistencial := true } : Discapacidad).esPersonaConDiscapacidad =
+    true := by decide
+example : ({ grado := .grado33, curatelaMeramenteAsistencial := true } : Discapacidad).alcanzaElSesentaYCinco =
+    false := by decide
+example : ({ curatelaMeramenteAsistencial := true } : Discapacidad).esPersonaConDiscapacidad = false := by
+  decide
 example : ({ grado := .grado33 } : Discapacidad).gastosDeAsistencia = false := by decide
 example : ({ grado := .grado33MovilidadOAsistencia } : Discapacidad).gastosDeAsistencia = true := by
   decide
@@ -759,10 +804,19 @@ def descendientesVivos (ds : List Descendiente) : List Descendiente :=
 def descendientesFallecidos (ds : List Descendiente) : List Descendiente :=
   (descendientesComputables ds).filter (fun d => d.fallecioEnElPeriodo)
 
-/-- [LIRPF 58.2] Aumentos por menor de tres años y por adopción o acogimiento: 2.800 euros por cada
+/-- [LIRPF 58.1] Aumentos por menor de tres años y por adopción o acogimiento: 2.800 euros por cada
 descendiente que los devengue. -/
 def incrementosArt582 (ds : List Descendiente) : Centimos :=
   ((descendientesVivos ds).filter (·.procedeAumentoArt582)).length * incrementoMenorDeTres
+
+/-- [LIRPF 58.1] Suma de las cuantías por orden de los descendientes que generan derecho, recorriendo la
+lista en su orden y contando el puesto del que ha fallecido: el vivo que le sigue toma la cuantía del orden
+que ocupa contando al fallecido, de modo que el puesto de este queda vacío. -/
+def sumaPorOrdenConElPuestoDelFallecido : Nat → List Descendiente → Centimos
+  | _, [] => 0
+  | n, d :: resto =>
+    sumaPorOrdenConElPuestoDelFallecido (n + 1) resto +
+      (if d.fallecioEnElPeriodo then 0 else importePorOrdenDescendiente (n + 1))
 
 /-- [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] Mínimo por descendientes: la suma de las cuantías por orden del
 art. 58.1 de los descendientes que generan derecho y no han fallecido, los 2.400 euros del art. 61 norma
@@ -771,13 +825,16 @@ que lo devengue.
 
 Interpretación: el art. 61 norma 4.ª da 2.400 euros por el descendiente fallecido «no obstante lo
 dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 58.1 y al aumento del
-art. 58.2; los descendientes que sobreviven se ordenan entre sí porque el texto no dice qué número de
-orden ocupaba el fallecido.
+art. 58.2. El texto no dice qué número de orden ocupaba el fallecido: el modelo entiende que los
+descendientes que sobreviven se ordenan entre sí, y la lectura contraria, que conserva el puesto del
+fallecido y lo deja vacío, queda en `Criterios.elFallecidoConservaSuOrden`.
 Caso: de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido más 2.400 y
 2.700 por los otros dos, en total 7.500; si el fallecido conservara el segundo puesto, serían 8.800.
 Fuente: LIRPF art. 61 norma 4.ª y art. 58.1 y 58.2, texto consolidado (BOE-A-2006-20764). -/
-def minimoPorDescendientes (ds : List Descendiente) : Centimos :=
-  sumaPorOrdenDescendientes (descendientesVivos ds).length +
+def minimoPorDescendientes (ds : List Descendiente) (c : Criterios := {}) : Centimos :=
+  (if c.elFallecidoConservaSuOrden then
+      sumaPorOrdenConElPuestoDelFallecido 0 (descendientesComputables ds)
+    else sumaPorOrdenDescendientes (descendientesVivos ds).length) +
     importeFallecimientoDescendiente * (descendientesFallecidos ds).length +
       incrementosArt582 ds
 
@@ -798,6 +855,8 @@ example : minimoPorDescendientes [{ edad := 10 }, { edad := 8, fallecioEnElPerio
     euros 2400 + euros 2400 := by decide
 example : minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
     { edad := 8 }] = euros 7500 := by decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
+    { edad := 8 }] { elFallecidoConservaSuOrden := true } = euros 8800 := by decide
 
 /-- [LIRPF 58.2] Un descendiente de dos años aporta 2.400 euros por ser el primero más los 2.800 del
 aumento. -/
@@ -817,6 +876,14 @@ entre sí y suman 2.400 y 2.700 euros, más los 2.400 del fallecido; en total 7.
 theorem elFallecidoNoDesplazaElOrdenDeLosDemas :
     minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
       { edad := 8 }] = euros 7500 := by
+  decide
+
+/-- [LIRPF 61] Norma 4.ª: con la otra lectura, el fallecido conserva el segundo puesto del art. 58.1 y el
+superviviente que le sigue pasa a la cuantía del tercer orden: 2.400 euros por el fallecido más 2.400 y
+4.000 por los otros dos, en total 8.800. -/
+theorem elFallecidoQueConservaSuOrdenDesplazaALosDemas :
+    minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
+      { edad := 8 }] { elFallecidoConservaSuOrden := true } = euros 8800 := by
   decide
 
 /-- [LIRPF 58.1] Cuatro descendientes suman 2.400 + 2.700 + 4.000 + 4.500 euros: 13.600. -/
@@ -1036,7 +1103,16 @@ def minimoPorDiscapacidadDeUnDependiente (d : Discapacidad) : Centimos :=
 
 /-- [LIRPF 60.2] Mínimo por discapacidad de los descendientes y ascendientes que generan derecho: 3.000
 euros por cada uno de ellos que sea persona con discapacidad, 9.000 si alcanza el 65 por ciento y 3.000 más
-por cada uno que acredite ayuda de terceras personas, movilidad reducida o el grado del 65 por ciento. -/
+por cada uno que acredite ayuda de terceras personas, movilidad reducida o el grado del 65 por ciento.
+
+Interpretación: el art. 60.2 exige que el ascendiente o descendiente «genere derecho a la aplicación del
+mínimo a que se refieren los artículos 58 y 59»; el que ha fallecido en el período lo genera por la norma
+4.ª del art. 61, de modo que también aporta el mínimo por discapacidad aunque el fallecimiento reduzca su
+mínimo por descendientes o ascendientes a los 2.400 o 1.150 euros.
+Caso: un hijo con grado del 65 por ciento que fallece en el período aporta los 2.400 euros de la norma 4.ª
+y, además, 9.000 euros más 3.000 de gastos de asistencia del art. 60.2; si el fallecido no computara aquí,
+solo serían 2.400 euros.
+Fuente: LIRPF art. 60.2, art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764). -/
 def minimoPorDiscapacidadDeDependientes (ds : List Descendiente) (as : List Ascendiente) : Centimos :=
   ((ds.filter (·.generaDerecho)).map (fun d => minimoPorDiscapacidadDeUnDependiente d.discapacidad)).sum +
     ((as.filter (·.generaDerecho)).map (fun a => minimoPorDiscapacidadDeUnDependiente a.discapacidad)).sum
@@ -1056,6 +1132,10 @@ example : importeDiscapacidad { grado := .grado33, ayudaDeTercerasPersonas := tr
 example : importeDiscapacidad { grado := .grado33, movilidadReducida := true } = euros 6000 := by decide
 example : importeDiscapacidad { grado := .grado33, incapacidadDeclaradaJudicialmente := true } =
     euros 12000 := by decide
+example : importeDiscapacidad { grado := .grado33, curatelaRepresentativa := true } = euros 12000 := by
+  decide
+example : importeDiscapacidad { grado := .grado33, curatelaMeramenteAsistencial := true } =
+    euros 3000 := by decide
 example : importeDiscapacidad { pensionIncapacidadPermanente := true } = euros 3000 := by decide
 example : importeDiscapacidad { pensionClasesPasivas := true } = euros 3000 := by decide
 example : minimoPorDiscapacidadDeDependientes [] [] = 0 := by decide
@@ -1065,6 +1145,11 @@ example : minimoPorDiscapacidadDeDependientes [{ edad := 10, convive := false, d
     0 := by decide
 example : minimoPorDiscapacidadDeDependientes [] [{ edad := 70, discapacidad := { grado := .grado65OMas } }] =
     euros 12000 := by decide
+example :
+    minimoPorDiscapacidadDeDependientes
+        [{ edad := 10, fallecioEnElPeriodo := true, discapacidad := { grado := .grado65OMas } }] [] =
+      euros 12000 := by
+  decide
 example : minimoPorDiscapacidad { grado := .grado33 } [] [] = euros 3000 := by decide
 
 /-- [LIRPF 60] Los arts. 60.1 y 60.2 dan la misma cuantía al contribuyente y a los ascendientes y
@@ -1112,6 +1197,17 @@ theorem elGradoAltoAportaMas :
     importeDiscapacidad { grado := .grado33 } < importeDiscapacidad { grado := .grado65OMas } := by
   decide
 
+/-- [LIRPF 60.3] La curatela representativa de la Ley 8/2021 se asimila a la incapacidad declarada
+judicialmente: las dos marcas dan por sí solas el grado del 65 por ciento y, con él, 12.000 euros en lugar
+de 3.000. La curatela meramente asistencial no produce ese efecto y se queda en la cuantía del grado
+acreditado. -/
+theorem laCuratelaRepresentativaSeAsimilaALaIncapacidadJudicial :
+    importeDiscapacidad { grado := .grado33, curatelaRepresentativa := true } =
+        importeDiscapacidad { grado := .grado33, incapacidadDeclaradaJudicialmente := true } ∧
+      importeDiscapacidad { grado := .grado33, curatelaMeramenteAsistencial := true } =
+        importeDiscapacidad { grado := .grado33 } := by
+  decide
+
 /-! ## Normas comunes del art. 61 -/
 
 /-- [LIRPF 61] Norma 1.ª: umbral de rentas anuales, excluidas las exentas, que decide el grado de
@@ -1143,7 +1239,8 @@ def concurrentesDelGrado (cs : List Concurrente) (g : Nat) : List Concurrente :=
   cs.filter (·.grado == g)
 
 /-- [LIRPF 61] Norma 1.ª: ¿tienen los contribuyentes de este grado rentas anuales superiores a 8.000
-euros? Con el criterio por defecto han de superarlas todos; con la otra lectura basta uno. -/
+euros? Con el criterio por defecto basta con que uno las supere; con la otra lectura han de superarlas
+todos. -/
 def elGradoSuperaElUmbral (cs : List Concurrente) (g : Nat) (c : Criterios := {}) : Bool :=
   let grupo := concurrentesDelGrado cs g
   if c.exigeTodasLasRentasAlGradoMasCercano then
@@ -1159,15 +1256,15 @@ rentas. -/
 def gradoMasCercanoConRentas (cs : List Concurrente) (c : Criterios := {}) : Option Nat :=
   ((gradosDeLosConcurrentes cs).filter (fun g => elGradoSuperaElUmbral cs g c)).foldr menorGrado none
 
-/-- [LIRPF 61] Norma 1.ª: grado de parentesco al que corresponde el mínimo. Es el más cercano con rentas
-superiores a 8.000 euros y, si ninguno las tiene, el más cercano.
+/-- [LIRPF 61] Norma 1.ª: grado de parentesco al que corresponde el mínimo. Es el más cercano cuyos
+contribuyentes superan el umbral de rentas de 8.000 euros y, si no lo supera ninguno, el más cercano.
 
 Interpretación: el art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del
-grado más cercano no superan los 8.000 euros; si tampoco los del siguiente los superan, el texto no dice a
-quién corresponde el mínimo y el modelo lo mantiene en el grado más cercano, porque la norma no construye
-una cadena indefinida.
-Caso: un padre (grado 1) con 5.000 euros de rentas y un abuelo (grado 2) con 6.000: el modelo atribuye el
-mínimo al padre.
+grado más cercano no superan los 8.000 euros. El modelo aplica esa regla grado a grado, de modo que el
+mínimo pasa al siguiente y, si tampoco este los supera, al primero que sí los supere; solo cuando no los
+supera ningún grado se queda en el más cercano, porque el texto no dice entonces a quién corresponde.
+Caso: con 5.000 euros en el grado 1, 6.000 en el grado 2 y 20.000 en el grado 3, el modelo atribuye el
+mínimo a los del grado 3; con 5.000, 6.000 y 7.000 lo deja en el grado 1.
 Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764). -/
 def gradoQueAplica (cs : List Concurrente) (c : Criterios := {}) : Option Nat :=
   match gradoMasCercanoConRentas cs c with
@@ -1255,10 +1352,10 @@ example : (prorrateo (euros 2401) [{ grado := 1, rentasAnuales := euros 20000 },
     240099 := by decide
 example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
     { grado := 1, rentasAnuales := euros 20000 }, { grado := 2, rentasAnuales := euros 30000 }] =
-    [euros 2400] := by decide
+    [euros 1200, euros 1200] := by decide
 example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
     { grado := 1, rentasAnuales := euros 20000 }, { grado := 2, rentasAnuales := euros 30000 }]
-    { exigeTodasLasRentasAlGradoMasCercano := false } = [euros 1200, euros 1200] := by decide
+    { exigeTodasLasRentasAlGradoMasCercano := true } = [euros 2400] := by decide
 example : (prorrateo (euros 2400) [{ grado := 2, rentasAnuales := 0 },
     { grado := 2, rentasAnuales := 0 }]).sum = euros 2400 := by decide
 
@@ -1281,17 +1378,24 @@ theorem sinRentasEnNingunGradoSeQuedaElMasCercano :
       { grado := 2, rentasAnuales := euros 6000 }] = some 1 := by
   decide
 
+example : gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 2, rentasAnuales := euros 6000 }, { grado := 3, rentasAnuales := euros 20000 }] =
+    some 3 := by decide
+example : gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 2, rentasAnuales := euros 6000 }, { grado := 3, rentasAnuales := euros 7000 }] =
+    some 1 := by decide
+
 /-- [LIRPF 61] Norma 1.ª: el criterio sobre las rentas del grado más cercano cambia el grado que aplica y el
-reparto. Con la lectura adoptada —han de superar el umbral todos— el mínimo va al grado 2; con la otra, se
-queda en el grado 1 y se prorratea entre sus dos contribuyentes. -/
+reparto. Con la lectura adoptada —basta con que uno supere el umbral— el mínimo se queda en el grado 1 y se
+prorratea entre sus dos contribuyentes; con la otra, va al grado 2. -/
 theorem elCriterioDecideElGradoYElReparto :
     gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
         { grado := 1, rentasAnuales := euros 20000 },
-        { grado := 2, rentasAnuales := euros 30000 }] = some 2 ∧
+        { grado := 2, rentasAnuales := euros 30000 }] = some 1 ∧
       gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
         { grado := 1, rentasAnuales := euros 20000 },
         { grado := 2, rentasAnuales := euros 30000 }]
-        { exigeTodasLasRentasAlGradoMasCercano := false } = some 1 := by
+        { exigeTodasLasRentasAlGradoMasCercano := true } = some 2 := by
   decide
 
 /-- [LIRPF 61] Norma 2.ª: umbral de rentas de la declaración del ascendiente o descendiente. -/

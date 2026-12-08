@@ -31,26 +31,38 @@ Se formaliza:
 * la comprobación de la situación patrimonial como requisito de la deducción del art. 68.1
   ([LIRPF 70.1], [LIRPF 70.2]);
 * la deducción por maternidad: 100 € al mes por hijo menor de tres años, requisitos de alta y
-  cotización, incremento por gastos de custodia con su límite y efecto del abono anticipado
-  ([LIRPF 81.1], [LIRPF 81.2], [LIRPF 81.3], [LIRPF 81.4]);
+  cotización —con las dos lecturas de «en este último caso» como criterio—, el derecho del padre o
+  tutor por fallecimiento de la madre o guarda y custodia exclusiva, la exclusión mes a mes del
+  complemento de ayuda para la infancia, el incremento por gastos de custodia con su límite y el
+  efecto del abono anticipado ([LIRPF 81.1], [LIRPF 81.2], [LIRPF 81.3], [LIRPF 81.4]);
 * las deducciones por familia numerosa o personas con discapacidad a cargo: los cuatro conceptos del
-  apartado 1, el incremento del 100 % de categoría especial, los 600 € por hijo excedente, el
-  prorrateo entre contribuyentes, el abono anticipado y el límite de cotizaciones del apartado 2,
-  aplicado de forma independiente por cada persona con discapacidad ([LIRPF 81bis]);
+  apartado 1 —incluido el ascendiente separado legalmente o sin vínculo matrimonial con dos hijos sin
+  derecho a anualidades por alimentos y con derecho a la totalidad del mínimo del art. 58—, el
+  incremento del 100 % de categoría especial, los 600 € por hijo excedente, el prorrateo entre
+  contribuyentes, el abono anticipado y el límite de cotizaciones del apartado 2, aplicado de forma
+  independiente por cada persona con discapacidad y sin alcanzar a los perceptores de prestaciones por
+  desempleo o pensiones públicas ([LIRPF 81bis]);
 * la deducción de las unidades familiares con residentes en otros Estados miembros del EEE, su
   reparto entre cuota estatal y autonómica y la exigencia de traducción de la documentación
   ([LIRPF DA48]);
 * las tres modalidades de deducción por obras de mejora de la eficiencia energética, con sus bases
-  máximas, el arrastre de cuatro ejercicios y el tope acumulado de 15.000 € ([LIRPF DA50]);
-* la deducción por adquisición de vehículos eléctricos enchufables y de pila de combustible y por
-  puntos de recarga ([LIRPF DA58]);
+  máximas, el arrastre de cuatro ejercicios —con el límite anual de 5.000 € y el tope acumulado de
+  15.000 €—, la incompatibilidad entre modalidades por una misma obra, la exclusión de garajes,
+  trasteros y equipos de combustible fósil y la validez de dos años del certificado previo
+  ([LIRPF DA50]);
+* la deducción por adquisición de vehículos eléctricos enchufables y de pila de combustible —con el
+  plazo de matriculación propio de la modalidad de entrega a cuenta— y por puntos de recarga
+  ([LIRPF DA58]);
 * la deducción por obtención de rendimientos del trabajo ([LIRPF DA61]);
-* la deducción por instalación de sistemas de autoconsumo renovable ([LIRPF DA62]);
+* la deducción por instalación de sistemas de autoconsumo renovable, incluidos el inmueble propio, el
+  pago por medios no efectivos y las autorizaciones y el certificado eléctrico ([LIRPF DA62]);
 * el orden de cierre de la cuota íntegra estatal: las deducciones de las DAs 50.ª, 58.ª y 62.ª se
   restan después de las de los apartados 1 a 6 del art. 68, y la de la DA 61.ª después de la del
   art. 80 ([LIRPF DA50.6], [LIRPF DA58.5], [LIRPF DA62.6], [LIRPF DA61.2]);
 * los regímenes transitorios de la deducción por alquiler de la vivienda habitual ([LIRPF DT15]) y
-  por inversión en vivienda habitual ([LIRPF DT18]).
+  por inversión en vivienda habitual ([LIRPF DT18]), incluida la excepción del último párrafo de la
+  DT 18.ª.1 para quien no practicó la deducción antes de 2013 pero le resultó de aplicación el
+  art. 68.1.2.ª en su redacción vigente a 31 de diciembre de 2012.
 
 No formalizado:
 - [LIRPF 80bis] no formalizado: el artículo está suprimido por el art. 1.55 de la Ley 26/2014, de 27
@@ -80,6 +92,17 @@ Simplificaciones:
   Caso: una permanencia de tres años y seis meses (42 meses) cumple el art. 68.1.3.º.a); una de doce
   años exactos (144 meses) no cumple, porque el texto exige un plazo inferior a doce años.
   Fuente: LIRPF art. 68.1.3.º.a) (BOE-A-2006-20764, texto consolidado).
+* La DA 50.ª.4 enumera los elementos que no dan derecho a las deducciones del 20 % y del 40 % —partes
+  afectas a una actividad económica, plazas de garaje, trasteros, jardines, parques, piscinas,
+  instalaciones deportivas y otros análogos— y la DA 50.ª.3 asimila a viviendas las plazas de garaje y
+  trasteros adquiridos con ella. Se agrupan en un único campo (`enGarajeTrasteroOJardin`) porque todos
+  producen el mismo efecto: la pérdida íntegra de la deducción de los apartados 1 y 2.
+  Caso: una obra de la DA 50.ª.1 en la piscina de la vivienda no da derecho al 20 %, igual que la
+  realizada en una plaza de garaje.
+  Fuente: LIRPF DA 50.ª.4 (BOE-A-2006-20764): «No darán derecho a practicar las deducciones previstas en
+  los apartados 1 y 2 anteriores, cuando la obra se realice en las partes de las viviendas afectas a una
+  actividad económica, plazas de garaje, trasteros, jardines, parques, piscinas e instalaciones
+  deportivas y otros elementos análogos».
 
 Interpretaciones:
 * La DA 61.ª del texto consolidado de `fuentes/` figura con los importes de la redacción que
@@ -132,17 +155,6 @@ structure Criterios where
   Fuente: LIRPF art. 69.1 (BOE-A-2006-20764): «no podrá exceder para cada una de ellas del 10 por
   ciento de la base liquidable del contribuyente». -/
   limiteBaseConjunto : Bool := false
-  /-- DA 50.ª.3: «sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000
-  euros». `true` = el tope se aplica a la base acumulada incluida la del propio ejercicio (lectura
-  adoptada); `false` = solo a las cantidades pendientes de los cuatro ejercicios siguientes.
-  Caso: 12.000 € de base no deducidos por exceso en 2023 y 4.000 € en 2026: con `true` la base
-  acumulada (16.000 €) se corta en 15.000 €; con `false` se deducen los 4.000 € del ejercicio y
-  hasta 15.000 € del arrastre.
-  Fuente: LIRPF DA 50.ª.3 (BOE-A-2006-20764): «las cantidades satisfechas no deducidas por exceder de
-  la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios
-  siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000
-  euros». -/
-  topeAcumuladoDa50IncluyeEjercicio : Bool := true
   /-- DA 48.ª.1.4.º: «el resto minorará la cuota íntegra estatal y autonómica por partes iguales».
   `true` = el céntimo impar de la división por dos se imputa a la cuota estatal (lectura adoptada);
   `false` = a la autonómica. La disposición no fija el redondeo.
@@ -153,6 +165,19 @@ structure Criterios where
   de la cuantía total ... y el resto minorará la cuota íntegra estatal y autonómica por partes
   iguales». -/
   redondeoDa48AlEstado : Bool := true
+  /-- Art. 81.1: «o que en dicho momento o en cualquier momento posterior estén dadas de alta en el
+  régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último
+  caso, de 30 días cotizados». `true` = los 30 días solo se exigen cuando el alta es posterior al
+  nacimiento, porque «en este último caso» se refiere a «en cualquier momento posterior» (lectura
+  adoptada); `false` = se exigen siempre que el título sea el alta, porque se refiere al alta con su
+  período mínimo.
+  Caso: alta coetánea al nacimiento con 20 días cotizados y sin prestación por desempleo: con `true`
+  la deducción es de 1.200 €; con `false`, de 0 €.
+  Fuente: LIRPF art. 81.1 (BOE-A-2006-20764): «que en el momento del nacimiento del menor perciban
+  prestaciones contributivas o asistenciales del sistema de protección de desempleo, o que en dicho
+  momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la
+  Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados». -/
+  treintaDiasSoloSiAltaPosterior : Bool := true
 
 /-! ## Utilidades de cálculo -/
 
@@ -1055,7 +1080,7 @@ theorem deduccionAlquiler686_sinBase (a : AlquilerVivienda)
 theorem deduccionAlquiler686_le (a : AlquilerVivienda) :
     deduccionAlquiler686 a ≤ euros 1163 := by
   by_cases h : decide (a.baseImponible < limiteBaseImponibleAlquiler) && a.cumpleRequisito
-  · simp only [deduccionAlquiler686, h, if_true]
+  · simp only [deduccionAlquiler686, h, ite_true]
     exact Nat.le_trans
       (aplicarPB_monoBase 1000
         (Nat.le_trans (minCentimos_le_der _ _) (baseMaximaAlquiler686_le a.baseImponible)))
@@ -1255,52 +1280,86 @@ structure Maternidad where
   mutualidad. -/
   altaSeguridadSocial : Bool := true
   /-- [LIRPF 81.1] El alta es posterior al nacimiento del menor, supuesto en que se exigen 30 días
-  cotizados. -/
+  cotizados según la lectura de `Criterios.treintaDiasSoloSiAltaPosterior`. -/
   altaPosteriorAlNacimiento : Bool := false
   /-- [LIRPF 81.1] Días cotizados en el régimen o mutualidad. -/
   diasCotizados : Nat := 30
-  /-- [LIRPF 81.3] Meses del período impositivo con derecho al mínimo por descendientes por ese menor
-  y sin percibir el complemento de ayuda para la infancia. -/
+  /-- [LIRPF 81.1, párrafo 3.º] La madre ha fallecido. -/
+  fallecimientoMadre : Bool := false
+  /-- [LIRPF 81.1, párrafo 3.º] La guarda y custodia del menor se atribuye de forma exclusiva al padre
+  o, en su caso, a un tutor. -/
+  guardaCustodiaExclusivaPadreOTutor : Bool := false
+  /-- [LIRPF 81.1, párrafo 3.º] La deducción la practica el padre o el tutor en lugar de la madre. -/
+  practicaPadreOTutor : Bool := false
+  /-- [LIRPF 81.3] Meses del período impositivo con derecho al mínimo por descendientes por ese menor. -/
   mesesConDerecho : Nat := 12
+  /-- [LIRPF 81.3] Meses, de entre los anteriores, en que alguno de los progenitores percibe por ese
+  descendiente el complemento de ayuda para la infancia de la Ley 19/2021. El complemento excluye la
+  deducción solo respecto de esos meses: «siempre que durante dichos meses no se perciba». -/
+  mesesComplementoInfancia : Nat := 0
+  /-- [LIRPF 81.1, párrafo 3.º] Meses de la deducción ya practicados por la madre, que el padre o el
+  tutor no pueden volver a practicar porque solo les corresponde «la deducción pendiente». -/
+  mesesYaPracticadosPorLaMadre : Nat := 0
   /-- [LIRPF 81.2] Meses con gastos de custodia del menor en guardería o centro de educación infantil
   autorizados. En el período en que el menor cumple tres años alcanza a los gastos posteriores hasta
   el mes anterior al comienzo del segundo ciclo de educación infantil. -/
   mesesCustodia : Nat := 0
   /-- [LIRPF 81.2] Gastos de custodia efectivos no subvencionados satisfechos en el período. -/
   gastoEfectivoCustodia : Centimos := 0
-  /-- [LIRPF 81.3] Alguno de los progenitores percibe el complemento de ayuda para la infancia de la
-  Ley 19/2021 por ese descendiente. -/
-  percibeComplementoInfancia : Bool := false
   /-- [LIRPF 81.4] Se solicita el abono anticipado del importe de la deducción. -/
   abonoAnticipado : Bool := false
   deriving Repr, DecidableEq
 
+/-- [LIRPF 81.1, párrafo 3.º] El padre o el tutor solo practican la deducción cuando ha fallecido la
+madre o cuando la guarda y custodia se le ha atribuido de forma exclusiva. -/
+def Maternidad.titularidadValida (m : Maternidad) : Bool :=
+  !m.practicaPadreOTutor || m.fallecimientoMadre || m.guardaCustodiaExclusivaPadreOTutor
+
 /-- [LIRPF 81.1 y 81.3] Requisitos subjetivos: menor de tres años con derecho al mínimo por
 descendientes —o, en adopción y acogimiento, dentro de los tres años siguientes a la inscripción—,
 prestación de desempleo al nacer o alta en la Seguridad Social —con 30 días cotizados si el alta es
-posterior— y ausencia del complemento de ayuda para la infancia. -/
-def Maternidad.cumpleRequisitos (m : Maternidad) : Bool :=
+posterior, según la lectura de `Criterios.treintaDiasSoloSiAltaPosterior`— y titularidad de la
+deducción por la madre o, en los supuestos del párrafo 3.º del apartado 1, por el padre o el tutor.
+El complemento de ayuda para la infancia no se exige aquí porque el apartado 3 lo computa mes a mes
+(`Maternidad.mesesComputables`). -/
+def Maternidad.cumpleRequisitos (m : Maternidad) (c : Criterios := {}) : Bool :=
   m.derechoMinimoDescendientes &&
     (decide (m.mesesEdad < mesesMenorTresAnios) ||
       (m.derivadaDeAdopcion && decide (m.mesesDesdeInscripcion < mesesMenorTresAnios))) &&
     (m.prestacionDesempleoAlNacer ||
       (m.altaSeguridadSocial &&
-        (!m.altaPosteriorAlNacimiento || decide (diasCotizacionMinimos ≤ m.diasCotizados)))) &&
-    !m.percibeComplementoInfancia
+        ((c.treintaDiasSoloSiAltaPosterior && !m.altaPosteriorAlNacimiento) ||
+          decide (diasCotizacionMinimos ≤ m.diasCotizados)))) &&
+    m.titularidadValida
 
-/-- [LIRPF 81.1 y 81.3] Meses del período impositivo con derecho a la deducción: los declarados, sin
-pasar de doce. -/
+/-- [LIRPF 81.3] Meses del período impositivo con derecho a la deducción: los que tienen derecho al
+mínimo por descendientes por ese menor y en los que no se percibe el complemento de ayuda para la
+infancia, sin pasar de doce. En el supuesto del párrafo 3.º del apartado 1 se descuentan además los
+meses ya practicados por la madre, porque al padre o al tutor solo le corresponde «la deducción
+pendiente». -/
 def Maternidad.mesesComputables (m : Maternidad) : Nat :=
-  minCentimos m.mesesConDerecho mesesPeriodoImpositivo
+  if m.practicaPadreOTutor then
+    minCentimos (m.mesesConDerecho - m.mesesComplementoInfancia) mesesPeriodoImpositivo -
+      m.mesesYaPracticadosPorLaMadre
+  else minCentimos (m.mesesConDerecho - m.mesesComplementoInfancia) mesesPeriodoImpositivo
 
-/-- [LIRPF 81.1] Deducción por maternidad: 100 € por cada mes con derecho, hasta 1.200 € al año. -/
-def deduccionMaternidad (m : Maternidad) : Centimos :=
-  if m.cumpleRequisitos then importeMensualMaternidad * m.mesesComputables else 0
+/-- [LIRPF 81.3] Los meses computables nunca exceden de los doce del período impositivo. -/
+theorem Maternidad.mesesComputables_le (m : Maternidad) :
+    m.mesesComputables ≤ mesesPeriodoImpositivo := by
+  unfold Maternidad.mesesComputables
+  split
+  · exact Nat.le_trans (Nat.sub_le _ _) (minCentimos_le_der _ _)
+  · exact minCentimos_le_der _ _
+
+/-- [LIRPF 81.1 y 81.3] Deducción por maternidad: 100 € por cada mes con derecho, hasta 1.200 € al
+año. -/
+def deduccionMaternidad (m : Maternidad) (c : Criterios := {}) : Centimos :=
+  if m.cumpleRequisitos c then importeMensualMaternidad * m.mesesComputables else 0
 
 /-- [LIRPF 81.2 y 81.3] Incremento por gastos de custodia: proporcional a los meses con gasto, con el
 límite del gasto efectivo no subvencionado y el máximo de 1.000 € anuales. -/
-def incrementoGuarderia (m : Maternidad) : Centimos :=
-  if m.cumpleRequisitos then
+def incrementoGuarderia (m : Maternidad) (c : Criterios := {}) : Centimos :=
+  if m.cumpleRequisitos c then
     minCentimos
       (incrementoMaximoGuarderia * minCentimos m.mesesCustodia mesesPeriodoImpositivo /
         mesesPeriodoImpositivo)
@@ -1309,16 +1368,16 @@ def incrementoGuarderia (m : Maternidad) : Centimos :=
 
 /-- [LIRPF 81.3] Incremento de 150 € en el mes en que se cumplen los 30 días de cotización, cuando el
 alta en la Seguridad Social es posterior al nacimiento. -/
-def incrementoCotizacion (m : Maternidad) : Centimos :=
-  if m.cumpleRequisitos && m.altaPosteriorAlNacimiento &&
+def incrementoCotizacion (m : Maternidad) (c : Criterios := {}) : Centimos :=
+  if m.cumpleRequisitos c && m.altaPosteriorAlNacimiento &&
       decide (diasCotizacionMinimos ≤ m.diasCotizados) then
     incrementoMesCotizacion
   else 0
 
 /-- [LIRPF 81.1 a 81.3] Importe total de la deducción por maternidad: la cuantía mensual, el
 incremento por gastos de custodia y el incremento del mes de cotización. -/
-def deduccionMaternidadTotal (m : Maternidad) : Centimos :=
-  deduccionMaternidad m + incrementoGuarderia m + incrementoCotizacion m
+def deduccionMaternidadTotal (m : Maternidad) (c : Criterios := {}) : Centimos :=
+  deduccionMaternidad m c + incrementoGuarderia m c + incrementoCotizacion m c
 
 /-- [LIRPF 81.4] Con abono anticipado no se minora la cuota diferencial del impuesto. -/
 def Maternidad.minoraCuotaDiferencial (m : Maternidad) : Bool :=
@@ -1344,7 +1403,30 @@ example :
 example :
     deduccionMaternidad
       { altaPosteriorAlNacimiento := true, diasCotizados := 30 } = euros 1200 := by decide
-example : deduccionMaternidad { percibeComplementoInfancia := true } = 0 := by decide
+example : deduccionMaternidad { mesesComplementoInfancia := 12 } = 0 := by decide
+example : deduccionMaternidad { mesesComplementoInfancia := 3 } = euros 900 := by decide
+example : deduccionMaternidad { mesesConDerecho := 6, mesesComplementoInfancia := 2 } = euros 400 :=
+  by decide
+example : deduccionMaternidad { practicaPadreOTutor := true } = 0 := by decide
+example :
+    deduccionMaternidad { practicaPadreOTutor := true, fallecimientoMadre := true } = euros 1200 :=
+  by decide
+example :
+    deduccionMaternidad
+      { practicaPadreOTutor := true, guardaCustodiaExclusivaPadreOTutor := true } = euros 1200 :=
+  by decide
+example :
+    deduccionMaternidad
+      { practicaPadreOTutor := true, fallecimientoMadre := true,
+        mesesYaPracticadosPorLaMadre := 3 } = euros 900 := by decide
+example :
+    deduccionMaternidad
+      { altaPosteriorAlNacimiento := false, diasCotizados := 20 } = euros 1200 := by decide
+example :
+    deduccionMaternidad
+      { altaPosteriorAlNacimiento := false, diasCotizados := 20,
+        prestacionDesempleoAlNacer := false } { treintaDiasSoloSiAltaPosterior := false } =
+      0 := by decide
 example : incrementoGuarderia { gastoEfectivoCustodia := euros 1000, mesesCustodia := 12 } = euros 1000 := by decide
 example :
     incrementoGuarderia { gastoEfectivoCustodia := euros 1500, mesesCustodia := 12 } = euros 1000 := by decide
@@ -1364,10 +1446,10 @@ años: 100 € por mes, con el período impositivo limitado a doce meses. -/
 theorem deduccionMaternidad_le (m : Maternidad) :
     deduccionMaternidad m ≤ limiteAnualMaternidad := by
   by_cases h : m.cumpleRequisitos
-  · simp only [deduccionMaternidad, h, if_true]
+  · simp only [deduccionMaternidad, h, ite_true]
     calc importeMensualMaternidad * m.mesesComputables
         ≤ importeMensualMaternidad * mesesPeriodoImpositivo :=
-          Nat.mul_le_mul_left _ (minCentimos_le_der _ _)
+          Nat.mul_le_mul_left _ m.mesesComputables_le
       _ = limiteAnualMaternidad := by decide
   · simp [deduccionMaternidad, h]
 
@@ -1376,7 +1458,7 @@ satisfecho. -/
 theorem incrementoGuarderia_le (m : Maternidad) :
     incrementoGuarderia m ≤ incrementoMaximoGuarderia := by
   by_cases h : m.cumpleRequisitos
-  · simp only [incrementoGuarderia, h, if_true]
+  · simp only [incrementoGuarderia, h, ite_true]
     refine Nat.le_trans (minCentimos_le_izq _ _) ?_
     calc incrementoMaximoGuarderia * minCentimos m.mesesCustodia mesesPeriodoImpositivo /
           mesesPeriodoImpositivo
@@ -1405,12 +1487,43 @@ theorem maternidad_tresAnios (m : Maternidad) (h : m.mesesEdad = 36)
     (ha : m.derivadaDeAdopcion = false) : m.cumpleRequisitos = false := by
   simp [Maternidad.cumpleRequisitos, mesesMenorTresAnios, h, ha]
 
-/-- [LIRPF 81.3] Percibir el complemento de ayuda para la infancia excluye la deducción. -/
-theorem maternidad_complementoInfancia (m : Maternidad)
-    (h : m.percibeComplementoInfancia = true) : deduccionMaternidad m = 0 := by
+/-- [LIRPF 81.3] La exclusión del complemento de ayuda para la infancia opera mes a mes: si se percibe
+en todos los meses con derecho al mínimo por descendientes, la deducción es cero. -/
+theorem maternidad_complementoTodosLosMeses (m : Maternidad)
+    (h : m.mesesConDerecho ≤ m.mesesComplementoInfancia) : deduccionMaternidad m = 0 := by
+  have h0 : minCentimos (m.mesesConDerecho - m.mesesComplementoInfancia) mesesPeriodoImpositivo =
+      0 := by
+    rw [Nat.sub_eq_zero_of_le h, minCentimos_izq 0 mesesPeriodoImpositivo (Nat.zero_le _)]
+  have hm : m.mesesComputables = 0 := by
+    unfold Maternidad.mesesComputables
+    rw [h0]
+    split
+    · exact Nat.zero_sub _
+    · rfl
+  by_cases hc : m.cumpleRequisitos
+  · simp [deduccionMaternidad, hc, hm]
+  · simp [deduccionMaternidad, hc]
+
+/-- [LIRPF 81.1, párrafo 3.º] El padre o el tutor no pueden practicar la deducción si la madre no ha
+fallecido y la guarda y custodia no se le ha atribuido de forma exclusiva. -/
+theorem maternidad_padreOTutor_sinSupuesto (m : Maternidad) (hp : m.practicaPadreOTutor = true)
+    (hf : m.fallecimientoMadre = false) (hg : m.guardaCustodiaExclusivaPadreOTutor = false) :
+    deduccionMaternidad m = 0 := by
+  have ht : m.titularidadValida = false := by
+    simp [Maternidad.titularidadValida, hp, hf, hg]
   have hc : m.cumpleRequisitos = false := by
-    simp [Maternidad.cumpleRequisitos, h]
+    simp [Maternidad.cumpleRequisitos, ht]
   simp [deduccionMaternidad, hc]
+
+/-- [LIRPF 81.1] Si el alta es coetánea al nacimiento y no media prestación por desempleo, la lectura
+alternativa de «en este último caso» exige los 30 días cotizados y deja sin derecho a la deducción. -/
+theorem maternidad_criterioTreintaDias (m : Maternidad) (h : m.altaPosteriorAlNacimiento = false)
+    (hp : m.prestacionDesempleoAlNacer = false) (hd : m.diasCotizados < diasCotizacionMinimos) :
+    m.cumpleRequisitos { treintaDiasSoloSiAltaPosterior := false } = false := by
+  have hd' : decide (diasCotizacionMinimos ≤ m.diasCotizados) = false := by
+    rw [decide_eq_false_iff_not]
+    exact Nat.not_le.mpr hd
+  simp [Maternidad.cumpleRequisitos, h, hp, hd']
 
 /-! ## Art. 81 bis. Familia numerosa y personas con discapacidad a cargo -/
 
@@ -1439,8 +1552,17 @@ structure AyudasFamilia where
   descendientesConDiscapacidad : Nat := 0
   /-- [LIRPF 81bis.1.b)] Ascendientes con discapacidad con derecho al mínimo por ascendientes. -/
   ascendientesConDiscapacidad : Nat := 0
-  /-- [LIRPF 81bis.1.c)] Forma parte de una familia numerosa conforme a la Ley 40/2003. -/
+  /-- [LIRPF 81bis.1.c)] Forma parte de una familia numerosa conforme a la Ley 40/2003, como
+  ascendiente o como hermano huérfano de padre y madre. -/
   familiaNumerosa : Bool := false
+  /-- [LIRPF 81bis.1.c)] Es un ascendiente separado legalmente, o sin vínculo matrimonial, con dos
+  hijos, supuesto que da derecho a la deducción aunque no forme parte de una familia numerosa. -/
+  ascendienteSeparadoConDosHijos : Bool := false
+  /-- [LIRPF 81bis.1.c)] Esos dos hijos no tienen derecho a percibir anualidades por alimentos. -/
+  hijosSinDerechoAAnualidades : Bool := true
+  /-- [LIRPF 81bis.1.c)] Tiene derecho a la totalidad del mínimo por descendientes del art. 58 respecto
+  de esos dos hijos. -/
+  derechoTotalMinimoDescendientes58 : Bool := true
   /-- [LIRPF 81bis.1.c)] Familia numerosa de categoría especial. -/
   categoriaEspecial : Bool := false
   /-- [LIRPF 81bis.1.c)] Hijos que forman parte de la familia numerosa. -/
@@ -1458,7 +1580,26 @@ structure AyudasFamilia where
   /-- [LIRPF 81bis.2] Cotizaciones y cuotas totales a la Seguridad Social y mutualidades devengadas en
   el período, por sus importes íntegros y sin las bonificaciones. -/
   cotizacionesSeguridadSocial : Centimos := 0
+  /-- [LIRPF 81bis.2] El contribuyente percibe prestaciones contributivas o asistenciales del sistema
+  de protección del desempleo, pensiones públicas o prestaciones análogas de las mutualidades de
+  previsión social: es el contribuyente del segundo párrafo del apartado 1, a quien el apartado 2 no
+  somete al límite de cotizaciones, que solo rige «en el caso de los contribuyentes a que se refiere
+  el primer párrafo del apartado 1». -/
+  exentoLimiteCotizaciones : Bool := false
   deriving Repr, DecidableEq
+
+/-- [LIRPF 81bis.1.c)] Supuestos subjetivos de la deducción de la letra c): formar parte de una familia
+numerosa, o ser ascendiente separado legalmente —o sin vínculo matrimonial— con dos hijos sin derecho
+a anualidades por alimentos y con derecho a la totalidad del mínimo del art. 58. -/
+def AyudasFamilia.supuestoLetraC (a : AyudasFamilia) : Bool :=
+  a.familiaNumerosa ||
+    (a.ascendienteSeparadoConDosHijos && a.hijosSinDerechoAAnualidades &&
+      a.derechoTotalMinimoDescendientes58)
+
+/-- [LIRPF 81bis.2] Límite de cotizaciones aplicable al importe de cada deducción: solo alcanza a los
+contribuyentes del primer párrafo del apartado 1; los del segundo párrafo están exentos de él. -/
+def AyudasFamilia.conLimiteCotizaciones (a : AyudasFamilia) (importe : Centimos) : Centimos :=
+  if a.exentoLimiteCotizaciones then importe else minCentimos importe a.cotizacionesSeguridadSocial
 
 /-- [LIRPF 81bis.2] Meses computables: los de requisitos simultáneos, sin pasar de doce. -/
 def AyudasFamilia.mesesComputables (a : AyudasFamilia) : Nat :=
@@ -1481,22 +1622,21 @@ theorem importeProporcional81bis_le (importe : Centimos) (a : AyudasFamilia) :
 
 /-- [LIRPF 81bis.1.a) y b), con el límite del 81bis.2] Descendientes y ascendientes con discapacidad:
 1.200 € anuales por cada uno, con el límite de cotizaciones aplicado de forma independiente respecto
-de cada uno de ellos. -/
+de cada uno de ellos y sin alcanzar a los contribuyentes del segundo párrafo del apartado 1. -/
 def deduccionDiscapacidadCargo (a : AyudasFamilia) : Centimos :=
   (a.descendientesConDiscapacidad + a.ascendientesConDiscapacidad) *
-    minCentimos (importeProporcional81bis importeAnualDiscapacidadCargo a)
-      a.cotizacionesSeguridadSocial
+    a.conLimiteCotizaciones (importeProporcional81bis importeAnualDiscapacidadCargo a)
 
-/-- [LIRPF 81bis.1.c)] Importe base por familia numerosa, sin los incrementos: 1.200 €. -/
+/-- [LIRPF 81bis.1.c)] Importe base por familia numerosa o por ascendiente separado legalmente con dos
+hijos, sin los incrementos: 1.200 €. -/
 def importeFamiliaNumerosa (a : AyudasFamilia) : Centimos :=
-  if a.familiaNumerosa then importeAnualFamiliaNumerosa else 0
+  if a.supuestoLetraC then importeAnualFamiliaNumerosa else 0
 
 /-- [LIRPF 81bis.1.c) y 81bis.2] Deducción por familia numerosa sujeta al límite de cotizaciones, sin
-computar los incrementos. -/
+computar los incrementos, salvo para los contribuyentes exentos de ese límite. -/
 def deduccionFamiliaNumerosa (a : AyudasFamilia) : Centimos :=
-  if a.familiaNumerosa then
-    minCentimos (importeProporcional81bis importeAnualFamiliaNumerosa a)
-      a.cotizacionesSeguridadSocial
+  if a.supuestoLetraC then
+    a.conLimiteCotizaciones (importeProporcional81bis importeAnualFamiliaNumerosa a)
   else 0
 
 /-- [LIRPF 81bis.1.c)] Incrementos de la familia numerosa: el 100 % en la categoría especial y 600 €
@@ -1514,11 +1654,10 @@ def AyudasFamilia.conyugeComputa (a : AyudasFamilia) : Bool :=
     decide (a.rentasConyuge ≤ limiteRentasConyuge)
 
 /-- [LIRPF 81bis.1.d) y 81bis.2] Deducción por el cónyuge no separado legalmente con discapacidad sujeta
-al límite de cotizaciones: 1.200 € anuales. -/
+al límite de cotizaciones, salvo para los contribuyentes exentos de él: 1.200 € anuales. -/
 def deduccionConyuge (a : AyudasFamilia) : Centimos :=
   if a.conyugeComputa then
-    minCentimos (importeProporcional81bis importeAnualDiscapacidadCargo a)
-      a.cotizacionesSeguridadSocial
+    a.conLimiteCotizaciones (importeProporcional81bis importeAnualDiscapacidadCargo a)
   else 0
 
 /-- [LIRPF 81bis.2, segundo inciso] Los incrementos de la familia numerosa no se tienen en cuenta a
@@ -1553,6 +1692,17 @@ example :
       { descendientesConDiscapacidad := 2, cotizacionesSeguridadSocial := euros 1000 } =
       euros 2000 := by decide
 example : importeFamiliaNumerosa { familiaNumerosa := true } = euros 1200 := by decide
+example :
+    importeFamiliaNumerosa { ascendienteSeparadoConDosHijos := true } = euros 1200 := by decide
+example :
+    importeFamiliaNumerosa
+      { ascendienteSeparadoConDosHijos := true, hijosSinDerechoAAnualidades := false } = 0 :=
+  by decide
+example :
+    importeFamiliaNumerosa
+      { ascendienteSeparadoConDosHijos := true, derechoTotalMinimoDescendientes58 := false } = 0 :=
+  by decide
+example : importeFamiliaNumerosa {} = 0 := by decide
 example : incrementosFamiliaNumerosa { familiaNumerosa := true, categoriaEspecial := true } =
     euros 1200 := by decide
 example :
@@ -1590,6 +1740,32 @@ example :
     deduccion81bis
       { familiaNumerosa := true, hijosFamiliaNumerosa := 4, minimoHijosCategoria := 3,
         cotizacionesSeguridadSocial := euros 5000 } = euros 1800 := by decide
+/-- [LIRPF 81bis.2] Un pensionista del segundo párrafo del apartado 1 con familia numerosa cobra los
+1.200 € íntegros aunque sus cotizaciones sean cero: el límite no le alcanza. -/
+example :
+    deduccion81bis
+      { familiaNumerosa := true, exentoLimiteCotizaciones := true } = euros 1200 := by decide
+example :
+    deduccion81bis
+      { familiaNumerosa := true, exentoLimiteCotizaciones := true,
+        cotizacionesSeguridadSocial := euros 300 } = euros 1200 := by decide
+example :
+    deduccion81bis
+      { descendientesConDiscapacidad := 1, exentoLimiteCotizaciones := true } = euros 1200 :=
+  by decide
+example :
+    deduccion81bis
+      { familiaNumerosa := true, categoriaEspecial := true, exentoLimiteCotizaciones := true } =
+      euros 2400 := by decide
+/-- [LIRPF 81bis.2] Sin la exención, las mismas cotizaciones nulas dejan la deducción en cero: el
+límite de cotizaciones sí alcanza al contribuyente del primer párrafo del apartado 1. -/
+example : deduccion81bis { familiaNumerosa := true } = 0 := by decide
+example :
+    deduccion81bis { ascendienteSeparadoConDosHijos := true } = 0 := by decide
+example :
+    deduccion81bis
+      { ascendienteSeparadoConDosHijos := true, cotizacionesSeguridadSocial := euros 5000 } =
+      euros 1200 := by decide
 example :
     deduccion81bis { descendientesConDiscapacidad := 1, cotizacionesSeguridadSocial := euros 500 } =
       euros 500 := by decide
@@ -1610,11 +1786,9 @@ ascendiente con discapacidad: con dos personas y 1.000 € de cotizaciones, cada
 theorem deduccionDiscapacidadCargo_independiente (a : AyudasFamilia) :
     deduccionDiscapacidadCargo a =
       a.descendientesConDiscapacidad *
-          minCentimos (importeProporcional81bis importeAnualDiscapacidadCargo a)
-            a.cotizacionesSeguridadSocial +
+          a.conLimiteCotizaciones (importeProporcional81bis importeAnualDiscapacidadCargo a) +
         a.ascendientesConDiscapacidad *
-          minCentimos (importeProporcional81bis importeAnualDiscapacidadCargo a)
-            a.cotizacionesSeguridadSocial := by
+          a.conLimiteCotizaciones (importeProporcional81bis importeAnualDiscapacidadCargo a) := by
   unfold deduccionDiscapacidadCargo
   rw [Nat.add_mul]
 
@@ -1623,15 +1797,20 @@ theorem deduccionDiscapacidadCargo_independiente (a : AyudasFamilia) :
 theorem deduccionDiscapacidadCargo_le (a : AyudasFamilia) :
     deduccionDiscapacidadCargo a ≤
       (a.descendientesConDiscapacidad + a.ascendientesConDiscapacidad) *
-        importeAnualDiscapacidadCargo :=
-  Nat.mul_le_mul_left _ (Nat.le_trans (minCentimos_le_izq _ _)
-    (importeProporcional81bis_le _ a))
+        importeAnualDiscapacidadCargo := by
+  refine Nat.mul_le_mul_left _ (Nat.le_trans ?_ (importeProporcional81bis_le _ a))
+  unfold AyudasFamilia.conLimiteCotizaciones
+  split
+  · exact Nat.le_refl _
+  · exact minCentimos_le_izq _ _
 
-/-- [LIRPF 81bis.2] La deducción por familia numerosa computable al límite nunca supera las
-cotizaciones y cuotas totales devengadas. -/
-theorem deduccionFamiliaNumerosa_le_cotizaciones (a : AyudasFamilia) :
+/-- [LIRPF 81bis.2] Para el contribuyente del primer párrafo del apartado 1, la deducción por familia
+numerosa computable al límite nunca supera las cotizaciones y cuotas totales devengadas. -/
+theorem deduccionFamiliaNumerosa_le_cotizaciones (a : AyudasFamilia)
+    (he : a.exentoLimiteCotizaciones = false) :
     deduccionFamiliaNumerosa a ≤ a.cotizacionesSeguridadSocial := by
-  unfold deduccionFamiliaNumerosa
+  unfold deduccionFamiliaNumerosa AyudasFamilia.conLimiteCotizaciones
+  simp only [he, Bool.false_eq_true, ite_false]
   split
   · exact minCentimos_le_der _ _
   · exact Nat.zero_le _
@@ -1640,12 +1819,13 @@ theorem deduccionFamiliaNumerosa_le_cotizaciones (a : AyudasFamilia) :
 no se tienen en cuenta a efectos del límite de cotizaciones: con cotizaciones nulas, la deducción es
 exactamente el incremento. -/
 theorem incrementosFamiliaNumerosa_fueraDelLimite (a : AyudasFamilia)
-    (ha : a.altaOPrestacionProtegida = true) (h : a.cotizacionesSeguridadSocial = 0) :
+    (ha : a.altaOPrestacionProtegida = true) (he : a.exentoLimiteCotizaciones = false)
+    (h : a.cotizacionesSeguridadSocial = 0) :
     deduccion81bis a =
       incrementosFamiliaNumerosa a * a.mesesComputables / mesesPeriodoImpositivo := by
   unfold deduccion81bis deduccionDiscapacidadCargo deduccionFamiliaNumerosa deduccionConyuge
-    incrementosFueraDelLimite
-  rw [if_pos ha, h]
+    incrementosFueraDelLimite AyudasFamilia.conLimiteCotizaciones
+  rw [ite_eq_left ha, he, h]
   simp [minCentimos_cero, importeProporcional81bis]
 
 /-- [LIRPF 81bis.1.c)] La familia numerosa de categoría especial duplica el importe base: 2.400 €. -/
@@ -1653,8 +1833,9 @@ theorem familiaNumerosa_especial_duplica (a : AyudasFamilia) (h : a.familiaNumer
     (he : a.categoriaEspecial = true) (hh : a.hijosFamiliaNumerosa = a.minimoHijosCategoria) :
     importeFamiliaNumerosa a + incrementosFamiliaNumerosa a = euros 2400 := by
   have hsub : a.hijosFamiliaNumerosa - a.minimoHijosCategoria = 0 := by omega
+  have hs : a.supuestoLetraC = true := by simp [AyudasFamilia.supuestoLetraC, h]
   unfold importeFamiliaNumerosa incrementosFamiliaNumerosa
-  rw [if_pos h, if_pos h, if_pos he, hsub]
+  rw [ite_eq_left hs, ite_eq_left h, ite_eq_left he, hsub]
   decide
 
 /-- [LIRPF 81bis.1] Sin alta ni prestación protegida no hay deducción. -/
@@ -1752,7 +1933,7 @@ example : repartoDa48 {} = (0, 0) := by decide
 theorem importeDa48_le (u : UnidadFamiliarMixta) :
     importeDa48 u ≤ cuantiaTotalDa48 u := by
   by_cases h : u.aplicable
-  · simp only [importeDa48, h, if_true]
+  · simp only [importeDa48, h, ite_true]
     exact Nat.sub_le _ _
   · simp [importeDa48, h]
 
@@ -1824,6 +2005,9 @@ structure ObraEficiencia where
   importeSatisfecho : Centimos := 0
   /-- [LIRPF DA50.4] Cuantías subvencionadas a través de un programa de ayudas públicas. -/
   importeSubvencionado : Centimos := 0
+  /-- [LIRPF DA50.4] Costes de instalación o sustitución de equipos que utilizan combustibles de origen
+  fósil, que no forman parte de la base de la deducción. -/
+  importeEquiposFosiles : Centimos := 0
   /-- [LIRPF DA50.1] Reducción de la suma de los indicadores de demanda de calefacción y refrigeración,
   en puntos básicos. -/
   reduccionDemandaPB : PuntosBasicos := 0
@@ -1835,34 +2019,50 @@ structure ObraEficiencia where
   /-- [LIRPF DA50.5] Certificado de eficiencia energética expedido y registrado conforme al Real
   Decreto 390/2021 antes de la fecha límite. -/
   certificadoRegistrado : Bool := true
+  /-- [LIRPF DA50.5] El certificado expedido antes del inicio de las obras no lleva más de dos años
+  transcurridos entre su expedición y ese inicio. -/
+  certificadoPrevioVigente : Bool := true
   /-- [LIRPF DA50.4] Las cantidades se pagaron por medios distintos de la entrega de dinero de curso
   legal. -/
   medioDePagoAdmitido : Bool := true
   /-- [LIRPF DA50.4] La obra se realiza en una parte de la vivienda afecta a una actividad económica. -/
   afectaAActividadEconomica : Bool := false
+  /-- [LIRPF DA50.4] La obra se realiza en plazas de garaje, trasteros, jardines, parques, piscinas,
+  instalaciones deportivas u otros elementos análogos, que no dan derecho a las deducciones de los
+  apartados 1 y 2. Las plazas de garaje y trasteros adquiridos con la vivienda se asimilan a esta a
+  efectos de la deducción del apartado 3. -/
+  enGarajeTrasteroOJardin : Bool := false
   /-- [LIRPF DA50.3] Cantidades satisfechas que corresponden a la parte de la vivienda afecta a una
   actividad económica, que no dan derecho a la deducción del 60 %. -/
   importeParteAfecta : Centimos := 0
   /-- [LIRPF DA50.4] Coeficiente de participación del contribuyente en la comunidad de propietarios. -/
   coeficienteParticipacionPB : PuntosBasicos := coeficienteParticipacionPleno
+  /-- [LIRPF DA50.4] La misma obra realizada en una vivienda da ya derecho a otra de las modalidades:
+  ninguna obra da derecho a la vez a las deducciones de los apartados 1 y 2, y estas no se aplican
+  cuando la mejora y las cuantías corresponden a actuaciones en el conjunto del edificio y procede la
+  deducción del apartado 3. -/
+  obraConOtraModalidad : Bool := false
   /-- Período impositivo en que se practica la deducción. -/
   anio : Nat := 2026
   deriving Repr, DecidableEq
 
 /-- [LIRPF DA50.4] Base de las deducciones de los apartados 1 y 2: cantidades satisfechas menos las
-subvencionadas. -/
+subvencionadas y menos los costes de los equipos que utilizan combustibles de origen fósil. -/
 def ObraEficiencia.base (o : ObraEficiencia) : Centimos :=
-  o.importeSatisfecho - o.importeSubvencionado
+  o.importeSatisfecho - o.importeSubvencionado - o.importeEquiposFosiles
 
 /-- [LIRPF DA50.3 y DA50.4] Base de la deducción del 60 %: cantidades satisfechas menos las
-subvencionadas y sin la parte de la vivienda afecta a una actividad económica. -/
+subvencionadas, sin los equipos de combustible fósil y sin la parte de la vivienda afecta a una
+actividad económica. -/
 def ObraEficiencia.baseEdificio (o : ObraEficiencia) : Centimos :=
   o.base - o.importeParteAfecta
 
-/-- [LIRPF DA50.5 y DA50.4] Requisitos comunes: certificado expedido y registrado conforme al Real
-Decreto 390/2021 y pago por medios distintos del dinero de curso legal. -/
+/-- [LIRPF DA50.4 y DA50.5] Requisitos comunes: certificado expedido y registrado conforme al Real
+Decreto 390/2021 —con la validez de dos años del expedido antes del inicio de las obras—, pago por
+medios distintos del dinero de curso legal y que la misma obra no se acoja a otra modalidad. -/
 def ObraEficiencia.requisitosComunes (o : ObraEficiencia) : Bool :=
-  o.certificadoRegistrado && o.medioDePagoAdmitido
+  o.certificadoRegistrado && o.certificadoPrevioVigente && o.medioDePagoAdmitido &&
+    !o.obraConOtraModalidad
 
 /-- [LIRPF DA50.2 y DA50.3] Mejora del consumo de energía primaria no renovable: reducción de al menos
 el 30 % o salto a clase energética «A» o «B». -/
@@ -1870,39 +2070,55 @@ def ObraEficiencia.mejoraConsumo (o : ObraEficiencia) : Bool :=
   decide (reduccionConsumoMinimaPB ≤ o.reduccionConsumoPB) || o.claseEnergeticaAB
 
 /-- [LIRPF DA50.1] Deducción del 20 % por obras de reducción de la demanda de calefacción y
-refrigeración de al menos el 7 %, con base máxima de 5.000 € anuales y certificado expedido antes de
-1 de enero de 2027. -/
+refrigeración de al menos el 7 %, con base máxima de 5.000 € anuales, certificado expedido antes de
+1 de enero de 2027 y sin que la obra se realice en garajes, trasteros, jardines y elementos análogos. -/
 def deduccionDa50Demanda (o : ObraEficiencia) : Centimos :=
-  if o.requisitosComunes && !o.afectaAActividadEconomica &&
+  if o.requisitosComunes && !o.afectaAActividadEconomica && !o.enGarajeTrasteroOJardin &&
       decide (reduccionDemandaMinimaPB ≤ o.reduccionDemandaPB) && decide (o.anio ≤ 2026) then
     aplicarPB (minCentimos o.base baseMaximaDa50Demanda) porcentajeDa50Demanda
   else 0
 
 /-- [LIRPF DA50.2] Deducción del 40 % por obras de mejora del consumo de energía primaria no renovable
-de al menos el 30 % o salto a clase «A» o «B», con base máxima de 7.500 € anuales. -/
+de al menos el 30 % o salto a clase «A» o «B», con base máxima de 7.500 € anuales y sin que la obra se
+realice en garajes, trasteros, jardines y elementos análogos. -/
 def deduccionDa50Consumo (o : ObraEficiencia) : Centimos :=
-  if o.requisitosComunes && !o.afectaAActividadEconomica && o.mejoraConsumo &&
-      decide (o.anio ≤ 2026) then
+  if o.requisitosComunes && !o.afectaAActividadEconomica && !o.enGarajeTrasteroOJardin &&
+      o.mejoraConsumo && decide (o.anio ≤ 2026) then
     aplicarPB (minCentimos o.base baseMaximaDa50Consumo) porcentajeDa50Consumo
   else 0
 
+/-- [LIRPF DA50.3] Base de la modalidad de edificio aplicable en el ejercicio: la del ejercicio —con el
+límite anual de 5.000 €— más el arrastre de los cuatro ejercicios siguientes, también con el límite
+anual de 5.000 €, y sin que la base acumulada de la deducción, sumada la ya practicada por esa misma
+obra en ejercicios anteriores, exceda de 15.000 €.
+
+Interpretación: el límite de 5.000 € es anual y el de 15.000 € es el tope acumulado de la deducción
+por la obra, de modo que el margen de cada ejercicio es lo que reste hasta 15.000 €; el texto no
+reparte ese tope entre ejercicios.
+Caso: 4.000 € de base del ejercicio y 3.000 € de arrastre solo permiten deducir 5.000 € ese año; si en
+los ejercicios anteriores ya se dedujeron 14.000 €, ese año solo caben 1.000 €.
+Fuente: LIRPF DA 50.ª.3 (BOE-A-2006-20764): «Las cantidades satisfechas no deducidas por exceder de la
+base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios
+siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros». -/
+def baseDa50EdificioAplicable (o : ObraEficiencia) (arrastre : Centimos := 0)
+    (yaDeducido : Centimos := 0) : Centimos :=
+  minCentimos
+    (minCentimos
+        (minCentimos (aplicarPB o.baseEdificio o.coeficienteParticipacionPB) baseMaximaDa50Edificio +
+          arrastre)
+        baseMaximaDa50Edificio)
+    (baseAcumuladaMaximaDa50 - yaDeducido)
+
 /-- [LIRPF DA50.3] Deducción del 60 % por obras de rehabilitación energética del edificio de uso
 predominante residencial, con base máxima de 5.000 € anuales, certificado expedido antes de 1 de enero
-de 2028 y sin computar la parte de la vivienda afecta a una actividad económica. -/
-def deduccionDa50Edificio (o : ObraEficiencia) : Centimos :=
+de 2028 y sin computar la parte de la vivienda afecta a una actividad económica. Con el arrastre de los
+cuatro ejercicios siguientes, la base del ejercicio nunca excede de 5.000 € ni la acumulada de
+15.000 €. -/
+def deduccionDa50Edificio (o : ObraEficiencia) (arrastre : Centimos := 0)
+    (yaDeducido : Centimos := 0) : Centimos :=
   if o.requisitosComunes && o.mejoraConsumo && decide (o.anio ≤ 2027) then
-    aplicarPB
-      (minCentimos (aplicarPB o.baseEdificio o.coeficienteParticipacionPB) baseMaximaDa50Edificio)
-      porcentajeDa50Edificio
+    aplicarPB (baseDa50EdificioAplicable o arrastre yaDeducido) porcentajeDa50Edificio
   else 0
-
-/-- [LIRPF DA50.3] Base de la modalidad de edificio aplicable en el ejercicio: la del ejercicio más el
-arrastre de los cuatro ejercicios siguientes, sin que la base acumulada exceda de 15.000 €. -/
-def baseDa50EdificioAplicable (o : ObraEficiencia) (arrastre : Centimos) (c : Criterios := {}) :
-    Centimos :=
-  let base := minCentimos (aplicarPB o.baseEdificio o.coeficienteParticipacionPB) baseMaximaDa50Edificio
-  if c.topeAcumuladoDa50IncluyeEjercicio then minCentimos (base + arrastre) baseAcumuladaMaximaDa50
-  else base + minCentimos arrastre baseAcumuladaMaximaDa50
 
 example : deduccionDa50Demanda { importeSatisfecho := euros 10000, reduccionDemandaPB := 700 } =
     euros 1000 := by decide
@@ -1938,21 +2154,52 @@ example :
     deduccionDa50Edificio
       { importeSatisfecho := euros 10000, claseEnergeticaAB := true,
         coeficienteParticipacionPB := 2500 } = euros 1500 := by decide
-example : baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } (euros 12000) = euros 15000 :=
+example : baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } = euros 5000 := by decide
+example :
+    baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } (euros 3000) = euros 5000 :=
   by decide
 example :
-    baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } (euros 12000)
-      { topeAcumuladoDa50IncluyeEjercicio := false } = euros 17000 := by decide
+    baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } (euros 3000) (euros 14000) =
+      euros 1000 := by decide
+example :
+    baseDa50EdificioAplicable { importeSatisfecho := euros 10000 } 0 (euros 15000) = 0 := by decide
+example :
+    deduccionDa50Edificio { importeSatisfecho := euros 10000, claseEnergeticaAB := true } 0
+      (euros 14000) = euros 600 := by decide
+/-- [LIRPF DA50.4] Una misma obra no da derecho a la vez a dos modalidades de la disposición. -/
+example :
+    deduccionDa50Demanda
+      { importeSatisfecho := euros 10000, reduccionDemandaPB := 700,
+        obraConOtraModalidad := true } = 0 := by decide
+example :
+    deduccionDa50Consumo
+      { importeSatisfecho := euros 10000, reduccionConsumoPB := 3000,
+        obraConOtraModalidad := true } = 0 := by decide
+/-- [LIRPF DA50.4] Las obras en garajes, trasteros, jardines y elementos análogos no dan derecho a las
+deducciones del 20 % y del 40 %. -/
+example :
+    deduccionDa50Demanda
+      { importeSatisfecho := euros 10000, reduccionDemandaPB := 700,
+        enGarajeTrasteroOJardin := true } = 0 := by decide
+/-- [LIRPF DA50.5] El certificado previo caducado —más de dos años entre su expedición y el inicio de
+las obras— no acredita el requisito. -/
+example :
+    deduccionDa50Demanda
+      { importeSatisfecho := euros 10000, reduccionDemandaPB := 700,
+        certificadoPrevioVigente := false } = 0 := by decide
 
-/-- [LIRPF DA50.3] En la lectura adoptada, la base acumulada de la modalidad de edificio no excede
-nunca de 15.000 €. -/
-theorem baseDa50EdificioAplicable_le (o : ObraEficiencia) (arrastre : Centimos) :
-    baseDa50EdificioAplicable o arrastre { topeAcumuladoDa50IncluyeEjercicio := true } ≤
-      baseAcumuladaMaximaDa50 := by
-  show minCentimos
-      (minCentimos (aplicarPB o.baseEdificio o.coeficienteParticipacionPB) baseMaximaDa50Edificio +
-        arrastre) baseAcumuladaMaximaDa50 ≤ baseAcumuladaMaximaDa50
-  exact minCentimos_le_der _ _
+/-- [LIRPF DA50.3] La base acumulada de la modalidad de edificio no excede nunca de 15.000 €. -/
+theorem baseDa50EdificioAplicable_le (o : ObraEficiencia) (arrastre yaDeducido : Centimos) :
+    baseDa50EdificioAplicable o arrastre yaDeducido ≤ baseAcumuladaMaximaDa50 := by
+  unfold baseDa50EdificioAplicable
+  exact Nat.le_trans (minCentimos_le_der _ _) (Nat.sub_le _ _)
+
+/-- [LIRPF DA50.3] La base de la modalidad de edificio aplicable en el ejercicio no excede nunca de los
+5.000 € anuales, ni siquiera sumando el arrastre de los cuatro ejercicios siguientes. -/
+theorem baseDa50EdificioAplicable_anual (o : ObraEficiencia) (arrastre yaDeducido : Centimos) :
+    baseDa50EdificioAplicable o arrastre yaDeducido ≤ baseMaximaDa50Edificio := by
+  unfold baseDa50EdificioAplicable
+  exact Nat.le_trans (minCentimos_le_izq _ _) (minCentimos_le_der _ _)
 
 /-- [LIRPF DA50.1] Sin reducción de la demanda de al menos el 7 % no hay deducción del 20 %. -/
 theorem deduccionDa50Demanda_sinReduccion (o : ObraEficiencia)
@@ -2021,8 +2268,14 @@ structure AdquisicionVehiculo where
   /-- [LIRPF DA58.2.c)] El vehículo está afecto a una actividad económica. -/
   afectoAActividadEconomica : Bool := false
   /-- [LIRPF DA58.2.d)] Matriculado por primera vez en España a nombre del contribuyente antes de 31 de
-  diciembre de 2026. -/
+  diciembre de 2026. Solo se exige en la modalidad de la letra a) del apartado 1: en la letra b) basta
+  con que la matriculación se produzca antes de que finalice el segundo período impositivo inmediato
+  posterior a aquel en que se pagó la cantidad a cuenta. -/
   matriculadoEnEspanaAntes2027 : Bool := true
+  /-- [LIRPF DA58.2.d) y DA58.1.b)] Matriculado por primera vez en España a nombre del contribuyente
+  antes de que finalice el segundo período impositivo inmediato posterior a aquel en que se abonó la
+  cantidad a cuenta, que es el plazo de la modalidad de la letra b) del apartado 1. -/
+  matriculadoEnPlazoDeLaLetraB : Bool := true
   /-- [LIRPF DA58.2.e)] El precio de venta no supera el máximo del programa de ayudas. -/
   precioPermitido : Bool := true
   /-- [LIRPF DA58.1] Opción elegida para practicar la deducción. -/
@@ -2039,9 +2292,11 @@ def baseVehiculo (a : AdquisicionVehiculo) : Centimos :=
   minCentimos (a.valorAdquisicion - a.importeSubvencionado) baseMaximaVehiculo
 
 /-- [LIRPF DA58.1 y DA58.2] Deducción del 15 % por adquisición de un vehículo eléctrico enchufable o de
-pila de combustible, con los requisitos de categoría, modelo, no afectación a actividad económica,
-matriculación antes de 2027 y precio de venta. En la opción de cantidad a cuenta se exige que esta
-represente al menos el 25 % del valor de adquisición.
+pila de combustible, con los requisitos de categoría, modelo, no afectación a actividad económica y
+precio de venta. En la modalidad de la letra a) se exige además la matriculación antes de 2027 y en la
+de la letra b) que la cantidad a cuenta represente al menos el 25 % del valor de adquisición y que el
+resto se abone y el vehículo se matricule antes de que finalice el segundo período impositivo
+inmediato posterior a aquel en que se pagó la cantidad a cuenta.
 
 Simplificación: la función calcula la deducción de una adquisición; el límite de «una única compra»
 del precepto —con la opción, para esa misma compra, entre las letras a) y b)— se comprueba fuera.
@@ -2050,11 +2305,12 @@ límite de una sola compra debe aplicarse al conjunto.
 Fuente: LIRPF DA 58.ª.1, último inciso del primer párrafo (BOE-A-2006-20764). -/
 def deduccionVehiculo (a : AdquisicionVehiculo) : Centimos :=
   if a.categoria.admitida && a.modeloSubvencionable && !a.afectoAActividadEconomica &&
-      a.matriculadoEnEspanaAntes2027 && a.precioPermitido && decide (a.anio ≤ 2026) then
+      a.precioPermitido && decide (a.anio ≤ 2026) then
     match a.opcion with
-    | .matriculacion => aplicarPB (baseVehiculo a) porcentajeDa58
+    | .matriculacion =>
+      if a.matriculadoEnEspanaAntes2027 then aplicarPB (baseVehiculo a) porcentajeDa58 else 0
     | .cantidadACuenta =>
-      if decide (4 * a.cantidadACuenta ≥ a.valorAdquisicion) then
+      if decide (4 * a.cantidadACuenta ≥ a.valorAdquisicion) && a.matriculadoEnPlazoDeLaLetraB then
         aplicarPB (baseVehiculo a) porcentajeDa58
       else 0
   else 0
@@ -2068,14 +2324,26 @@ structure PuntoRecarga where
   importeSubvencionado : Centimos := 0
   /-- [LIRPF DA58.3] La instalación está afecta a una actividad económica. -/
   afectoAActividadEconomica : Bool := false
+  /-- [LIRPF DA58.3] El inmueble en que se realiza la instalación es de su propiedad. -/
+  inmuebleDeSuPropiedad : Bool := true
+  /-- [LIRPF DA58.3] Las cantidades se satisfacen mediante tarjeta de crédito o débito, transferencia
+  bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, y no mediante entregas de
+  dinero de curso legal. -/
+  pagoNoEfectivo : Bool := true
+  /-- [LIRPF DA58.3] Cuenta con las autorizaciones y permisos establecidos en la legislación vigente
+  para la instalación. -/
+  autorizacionesYCertificado : Bool := true
   /-- [LIRPF DA58.3] Período impositivo en que finaliza la instalación. -/
   anioFinalizacion : Nat := 2026
   deriving Repr, DecidableEq
 
 /-- [LIRPF DA58.3] Deducción del 15 % de las cantidades satisfechas por la instalación de puntos de
-recarga, con base máxima de 4.000 € anuales y sin afectación a una actividad económica. -/
+recarga en un inmueble de su propiedad, pagadas por medios distintos del dinero de curso legal y con
+las autorizaciones y permisos exigidos, con base máxima de 4.000 € anuales y sin afectación a una
+actividad económica. -/
 def deduccionPuntoRecarga (p : PuntoRecarga) : Centimos :=
-  if !p.afectoAActividadEconomica && decide (p.anioFinalizacion ≤ 2026) then
+  if !p.afectoAActividadEconomica && p.inmuebleDeSuPropiedad && p.pagoNoEfectivo &&
+      p.autorizacionesYCertificado && decide (p.anioFinalizacion ≤ 2026) then
     aplicarPB (minCentimos (p.importeSatisfecho - p.importeSubvencionado) baseMaximaPuntoRecarga)
       porcentajeDa58
   else 0
@@ -2096,25 +2364,51 @@ example :
       0 := by decide
 example : deduccionVehiculo { valorAdquisicion := euros 10000, importeSubvencionado := euros 2000 } =
     euros 1200 := by decide
+example :
+    deduccionVehiculo { valorAdquisicion := euros 10000, matriculadoEnEspanaAntes2027 := false } = 0 :=
+  by decide
+/-- [LIRPF DA58.1.b) y DA58.2.d)] En la modalidad de entrega a cuenta el vehículo puede matricularse
+después de 2026: basta con que lo haga antes de que finalice el segundo período impositivo inmediato
+posterior al pago de la cantidad a cuenta. -/
+example :
+    deduccionVehiculo
+      { valorAdquisicion := euros 10000, opcion := .cantidadACuenta, cantidadACuenta := euros 2500,
+        matriculadoEnEspanaAntes2027 := false } = euros 1500 := by decide
+example :
+    deduccionVehiculo
+      { valorAdquisicion := euros 10000, opcion := .cantidadACuenta, cantidadACuenta := euros 2500,
+        matriculadoEnPlazoDeLaLetraB := false } = 0 := by decide
 example : deduccionPuntoRecarga { importeSatisfecho := euros 5000 } = euros 600 := by decide
 example : deduccionPuntoRecarga { importeSatisfecho := euros 2000 } = euros 300 := by decide
 example : deduccionPuntoRecarga { importeSatisfecho := euros 2000, afectoAActividadEconomica := true } =
     0 := by decide
 example : deduccionPuntoRecarga { importeSatisfecho := euros 2000, anioFinalizacion := 2027 } = 0 :=
   by decide
+/-- [LIRPF DA58.3] Las cantidades satisfechas en efectivo no dan derecho a la deducción: 2.000 € en
+metálico dejan la deducción en cero. -/
+example : deduccionPuntoRecarga { importeSatisfecho := euros 2000, pagoNoEfectivo := false } = 0 :=
+  by decide
+example : deduccionPuntoRecarga { importeSatisfecho := euros 2000, inmuebleDeSuPropiedad := false } = 0 :=
+  by decide
+example :
+    deduccionPuntoRecarga { importeSatisfecho := euros 2000, autorizacionesYCertificado := false } = 0 :=
+  by decide
 
 /-- [LIRPF DA58.1] La deducción por vehículo no supera los 3.000 € (15 % de la base máxima de
 20.000 €). -/
 theorem deduccionVehiculo_le (a : AdquisicionVehiculo) :
     deduccionVehiculo a ≤ euros 3000 := by
+  have hb : aplicarPB (baseVehiculo a) porcentajeDa58 ≤ euros 3000 :=
+    Nat.le_trans (aplicarPB_monoBase 1500 (minCentimos_le_der _ _))
+      (by decide : aplicarPB baseMaximaVehiculo 1500 ≤ euros 3000)
   unfold deduccionVehiculo porcentajeDa58
   split
   · split
-    · exact Nat.le_trans (aplicarPB_monoBase 1500 (minCentimos_le_der _ _))
-        (by decide : aplicarPB baseMaximaVehiculo 1500 ≤ euros 3000)
     · split
-      · exact Nat.le_trans (aplicarPB_monoBase 1500 (minCentimos_le_der _ _))
-          (by decide : aplicarPB baseMaximaVehiculo 1500 ≤ euros 3000)
+      · exact hb
+      · exact Nat.zero_le _
+    · split
+      · exact hb
       · exact Nat.zero_le _
   · exact Nat.zero_le _
 
@@ -2273,6 +2567,16 @@ structure InstalacionAutoconsumo where
   enEdificioResidencial : Bool := false
   /-- [LIRPF DA62.4] La instalación está afecta a una actividad económica. -/
   afectaAActividadEconomica : Bool := false
+  /-- [LIRPF DA62.1 y DA62.2] La instalación se realiza en un inmueble de su propiedad. -/
+  inmuebleDeSuPropiedad : Bool := true
+  /-- [LIRPF DA62.3] Las cantidades se satisfacen mediante tarjeta de crédito o débito, transferencia
+  bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, y no mediante entregas de
+  dinero de curso legal. -/
+  pagoNoEfectivo : Bool := true
+  /-- [LIRPF DA62.3] Cuenta con las autorizaciones y permisos establecidos en la legislación vigente y,
+  en particular, con el Certificado de Instalaciones Eléctricas (CIE) del Reglamento Electrotécnico de
+  Baja Tensión. -/
+  autorizacionesYCertificado : Bool := true
   /-- [LIRPF DA62.3] Período impositivo en que finaliza la instalación. -/
   anioFinalizacion : Nat := 2026
   /-- [LIRPF DA62.5] La misma instalación en el mismo inmueble se ha acogido a la deducción de la
@@ -2281,10 +2585,13 @@ structure InstalacionAutoconsumo where
   deriving Repr, DecidableEq
 
 /-- [LIRPF DA62.1 y DA62.2] Deducción del 10 % (20 % si la instalación es en un edificio de uso
-predominante residencial) de las cantidades satisfechas en 2026, con base máxima de 5.000 € anuales,
-sin afectación a una actividad económica e incompatible con la DA 50.ª para la misma instalación. -/
+predominante residencial) de las cantidades satisfechas en 2026, con base máxima de 5.000 € anuales, en
+un inmueble de su propiedad, sin afectación a una actividad económica, pagadas por medios distintos del
+dinero de curso legal, con las autorizaciones, permisos y certificado eléctrico exigidos e incompatible
+con la DA 50.ª para la misma instalación. -/
 def deduccionAutoconsumo (i : InstalacionAutoconsumo) : Centimos :=
-  if !i.afectaAActividadEconomica && !i.mismaInstalacionQueDa50 && (i.anioFinalizacion = 2026) then
+  if !i.afectaAActividadEconomica && i.inmuebleDeSuPropiedad && i.pagoNoEfectivo &&
+      i.autorizacionesYCertificado && !i.mismaInstalacionQueDa50 && (i.anioFinalizacion = 2026) then
     aplicarPB (minCentimos (i.importeSatisfecho - i.importeSubvencionado) baseMaximaDa62)
       (if i.enEdificioResidencial then porcentajeDa62Edificio else porcentajeDa62General)
   else 0
@@ -2300,6 +2607,15 @@ example : deduccionAutoconsumo { importeSatisfecho := euros 2000, anioFinalizaci
   by decide
 example : deduccionAutoconsumo { importeSatisfecho := euros 2000, mismaInstalacionQueDa50 := true } = 0 :=
   by decide
+/-- [LIRPF DA62.3] Las cantidades satisfechas en efectivo no dan derecho a la deducción. -/
+example : deduccionAutoconsumo { importeSatisfecho := euros 2000, pagoNoEfectivo := false } = 0 :=
+  by decide
+example :
+    deduccionAutoconsumo { importeSatisfecho := euros 2000, inmuebleDeSuPropiedad := false } = 0 :=
+  by decide
+example :
+    deduccionAutoconsumo
+      { importeSatisfecho := euros 2000, autorizacionesYCertificado := false } = 0 := by decide
 
 /-- [LIRPF DA62.1 y DA62.2] La deducción por autoconsumo no supera el 20 % de la base máxima de
 5.000 €, es decir 1.000 € anuales. -/
@@ -2452,6 +2768,16 @@ structure InversionViviendaHabitual where
   /-- [LIRPF DT18.1, último párrafo] Practicó la deducción por inversión en vivienda habitual en un
   período devengado antes de 1 de enero de 2013. -/
   practicoDeduccionAntes2013 : Bool := true
+  /-- [LIRPF DT18.1, último párrafo] Le resultó de aplicación el art. 68.1.2.ª en su redacción vigente a
+  31 de diciembre de 2012 —las cantidades depositadas en cuentas vivienda destinadas a la primera
+  adquisición o rehabilitación de la vivienda habitual—, supuesto en que no se exige haber practicado
+  la deducción antes de 2013.
+  Interpretación: el art. 68.1.2.ª en la redacción a 31-12-2012 es la regla de las cuentas vivienda.
+  Caso: quien abrió una cuenta vivienda en 2010, depositó cantidades hasta 2012 y no practicó la
+  deducción antes de 2013 accede al régimen transitorio; sin esa excepción quedaría fuera.
+  Fuente: LIRPF DT 18.ª.1, último párrafo, y DT 18.ª.4 (BOE-A-2006-20764), que regula la regularización
+  de las cantidades depositadas en cuentas vivienda y presupone esa correspondencia. -/
+  aplicoCuentaViviendaAnterior : Bool := false
   /-- [LIRPF DT18.1.b) y c)] Las cantidades se destinaron a obras de rehabilitación, ampliación o
   adecuación por discapacidad. -/
   obrasORehabilitacion : Bool := false
@@ -2462,9 +2788,12 @@ structure InversionViviendaHabitual where
   deriving Repr, DecidableEq
 
 /-- [LIRPF DT18.1] Requisitos del régimen transitorio, incluido que las obras de rehabilitación,
-ampliación o adecuación por discapacidad estén terminadas antes de 1 de enero de 2017. -/
+ampliación o adecuación por discapacidad estén terminadas antes de 1 de enero de 2017 y la excepción del
+último párrafo: no hace falta haber practicado la deducción antes de 2013 cuando resultó de aplicación
+el art. 68.1.2.ª en su redacción a 31 de diciembre de 2012. -/
 def InversionViviendaHabitual.cumple (a : InversionViviendaHabitual) : Bool :=
-  (a.adquisicionAntes2013 || a.cantidadesAntes2013) && a.practicoDeduccionAntes2013 &&
+  (a.adquisicionAntes2013 || a.cantidadesAntes2013) &&
+    (a.practicoDeduccionAntes2013 || a.aplicoCuentaViviendaAnterior) &&
     (!a.obrasORehabilitacion || a.obrasTerminadasAntes2017)
 
 /-- [LIRPF DT18.2] Base de la deducción por inversión en vivienda habitual del régimen transitorio, con
@@ -2502,6 +2831,12 @@ example : deduccionViviendaTotal { importeSatisfecho := euros 20000 } = euros 13
 example : deduccionViviendaTotal { importeSatisfecho := euros 4000 } = euros 600 := by decide
 example : deduccionViviendaTotal { importeSatisfecho := euros 4000, practicoDeduccionAntes2013 := false } =
     0 := by decide
+/-- [LIRPF DT18.1, último párrafo] Quien no practicó la deducción antes de 2013 sí accede al régimen
+transitorio si le resultó de aplicación el art. 68.1.2.ª en su redacción a 31-12-2012 (cuenta vivienda). -/
+example :
+    deduccionViviendaTotal
+      { importeSatisfecho := euros 4000, practicoDeduccionAntes2013 := false,
+        aplicoCuentaViviendaAnterior := true } = euros 600 := by decide
 example :
     deduccionViviendaTotal
       { importeSatisfecho := euros 4000, obrasORehabilitacion := true,
@@ -2542,13 +2877,14 @@ theorem deduccionViviendaTotal_le (a : InversionViviendaHabitual) :
     (Nat.add_le_add (deduccionViviendaEstatal_le a) (deduccionViviendaAutonomica_le a))
     (by decide : euros 678 + euros 678 ≤ euros 1356)
 
-/-- [LIRPF DT18.1] Sin haber practicado la deducción antes de 2013 no se accede al régimen
-transitorio. -/
+/-- [LIRPF DT18.1] Sin haber practicado la deducción antes de 2013 y sin la excepción del art. 68.1.2.ª
+en su redacción a 31-12-2012 no se accede al régimen transitorio. -/
 theorem inversionVivienda_sinDeduccionPrevia (a : InversionViviendaHabitual)
-    (h : a.practicoDeduccionAntes2013 = false) : deduccionViviendaTotal a = 0 := by
-  have hc : a.cumple = false := by
-    simp [InversionViviendaHabitual.cumple, h]
-  simp [deduccionViviendaTotal, deduccionViviendaEstatal, deduccionViviendaAutonomica, hc]
+    (h : a.practicoDeduccionAntes2013 = false) (hc : a.aplicoCuentaViviendaAnterior = false) :
+    deduccionViviendaTotal a = 0 := by
+  have hcumple : a.cumple = false := by
+    simp [InversionViviendaHabitual.cumple, h, hc]
+  simp [deduccionViviendaTotal, deduccionViviendaEstatal, deduccionViviendaAutonomica, hcumple]
 
 /-! ## Propuestas para el núcleo -/
 
@@ -2562,8 +2898,8 @@ theorem inversionVivienda_sinDeduccionPrevia (a : InversionViviendaHabitual)
 * `pierdeDeduccionDa58` no es específico de la DA 58.ª: expresa la pérdida de una deducción
   practicada por afectación posterior a una actividad económica, regla que comparten la DA 58.ª.4 y
   la DA 62.ª.4. Si aparece una tercera, conviene un `DeduccionPerdidaPorAfectacion` común.
-* Los `Criterios` de este módulo (límite conjunto del art. 69.1, tope acumulado de la DA 50.ª y
-  redondeo de la DA 48.ª) son decisiones de cálculo, no bifurcaciones de la CE: no hay nada que
+* Los `Criterios` de este módulo (límite conjunto del art. 69.1, redondeo de la DA 48.ª y los 30 días
+  cotizados del art. 81.1) son decisiones de cálculo, no bifurcaciones de la CE: no hay nada que
   subir a `Nucleo/` mientras no se formalicen más normas tributarias. -/
 def propuestasNucleo : String :=
   "eurosC, aplicarCoeficiente y pierdeDeduccionDa58 son candidatos a Nucleo/"

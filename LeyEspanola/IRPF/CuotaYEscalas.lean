@@ -20,7 +20,9 @@ Se formaliza:
   personal y familiar y suelo no negativo de la cuantía ([LIRPF 64]) y lo mismo en el gravamen
   autonómico ([LIRPF 75]), con los requisitos del art. 7.k) y la falta de derecho de los hijos al
   mínimo por descendientes del art. 58 ([LIRPF 7k], [LIRPF 58]);
-* la escala aplicable a los contribuyentes con residencia habitual en el extranjero ([LIRPF 65]);
+* las dos escalas aplicables a los contribuyentes con residencia habitual en el extranjero: la general
+  estatal del apartado 1 del art. 63 y la del art. 65, que el precepto manda aplicar la una y la otra, de
+  modo que su último tramo soporta el 47 % entre ambas ([LIRPF 63.1], [LIRPF 65]);
 * los tipos de gravamen del ahorro: la escala estatal de los residentes en España ([LIRPF 66.1], con el
   tramo que excede de 300.000 € al 15 % de la Ley 7/2024), la de los residentes en el extranjero
   ([LIRPF 66.2], mismo tramo al 30 %) y la escala autonómica del art. 76, idéntica a la estatal, de modo
@@ -406,11 +408,13 @@ theorem escalaGeneralEstatal_tramo12 (b : Centimos) (h1 : euros 12450 ≤ b) (h2
   intro h
   exact absurd h (Nat.not_lt_zero b)
 
-/-! ## Escala de los residentes en el extranjero (art. 65) -/
+/-! ## Escalas de los residentes en el extranjero (art. 65) -/
 
-/-- [LIRPF 65] Escala aplicable a los contribuyentes con residencia habitual en el extranjero por concurrir
-las circunstancias de los arts. 8.2 y 10.1: la misma tabla que la escala general estatal hasta 60.000 €,
-con el 22,50 % «en adelante».
+/-- [LIRPF 65] Segunda de las dos escalas aplicables a los contribuyentes con residencia habitual en el
+extranjero por concurrir las circunstancias de los arts. 8.2 y 10.1: la misma tabla que la escala general
+estatal hasta 60.000 €, con el 22,50 % «en adelante». El precepto manda aplicar «la establecida en el
+apartado 1 del artículo 63 y la siguiente», de modo que esta escala no sustituye a la general estatal:
+la cuota resulta de las dos (`cuotaGeneralResidentesExtranjero`), que suman el 47 % en el último tramo.
 
 | Base liquidable hasta (€) | Cuota íntegra (€) | Resto base liquidable (€) | Tipo (%) |
 | --- | --- | --- | --- |
@@ -538,10 +542,22 @@ theorem tiposAhorro_estatalMasAutonomico :
     List.zipWith (· + ·) (tiposMarginales escalaAhorroEstatal) (tiposMarginales escalaAhorroAutonomica)
       = tiposMarginales escalaAhorroResidentesExtranjeros := by decide
 
-/-- [LIRPF 66.1.1.º, LIRPF 76] El tramo que excede de 300.000 € soporta el 30 %: 15 % estatal más 15 %
-autonómico, frente al 27 % del tramo anterior (13,5 % más 13,5 %). -/
+/-- [LIRPF 66.1.1.º, LIRPF 76] El tramo que excede de 300.000 € soporta el 30 % sobre el exceso: pasar de
+300.000 € a 300.100 € de base liquidable del ahorro eleva la cuota en 30 € exactos al sumar la escala
+estatal del art. 66.1 y la autonómica del art. 76, frente a los 27 € del tramo anterior (13,5 % más 13,5 %). -/
 theorem tipoTotalAhorro_ultimoTramo :
-    aplicarPB (euros 100) 1500 + aplicarPB (euros 100) 1500 = euros 30 := by decide
+    (aplicarEscala escalaAhorroEstatal (euros 300000 + 10000)
+        + aplicarEscala escalaAhorroAutonomica (euros 300000 + 10000))
+      - (aplicarEscala escalaAhorroEstatal (euros 300000)
+        + aplicarEscala escalaAhorroAutonomica (euros 300000)) = euros 30 := by decide
+
+/-- [LIRPF 66.1.1.º, LIRPF 76] El contraste del tramo anterior: 100 € de exceso sobre 200.000 € elevan la
+cuota en 27 € al sumar las dos escalas, que es el 13,5 % más 13,5 % de ese tramo. -/
+theorem tipoTotalAhorro_tramoAnterior :
+    (aplicarEscala escalaAhorroEstatal (euros 200000 + 10000)
+        + aplicarEscala escalaAhorroAutonomica (euros 200000 + 10000))
+      - (aplicarEscala escalaAhorroEstatal (euros 200000)
+        + aplicarEscala escalaAhorroAutonomica (euros 200000)) = euros 27 := by decide
 
 /-- [LIRPF 66.1.1.º] Cuota íntegra acumulada de la escala estatal del ahorro hasta 6.000 €: el 9,5 % de
 6.000 € son 570 €. -/
@@ -652,6 +668,49 @@ theorem cuotaIntegraGeneralEstatal_cero (minimo : Centimos) :
     cuotaIntegraGeneralEstatal 0 minimo = 0 := by
   unfold cuotaIntegraGeneralEstatal cuotaEscala minimoEnGeneral
   rw [minCentimos_cero_derecha, escalaGeneralEstatal_cero]
+
+/-! ## Cuota íntegra general de los residentes en el extranjero (art. 65) -/
+
+/-- [LIRPF 63.1, LIRPF 65] Cuota íntegra de la base liquidable general de los contribuyentes con residencia
+habitual en el extranjero por concurrir las circunstancias de los arts. 8.2 y 10.1: el art. 65 dispone que
+«las escalas aplicables serán la establecida en el apartado 1 del artículo 63 y la siguiente», de modo que
+la cuota es la suma de las dos cuotas de escala, cada una con la minoración del mínimo personal y familiar
+del art. 63.1.2.º, y el último tramo soporta el 47 % (24,50 % de la escala general estatal más 22,50 % de
+la del propio art. 65). -/
+def cuotaGeneralResidentesExtranjero (blg minimo : Centimos) : Centimos :=
+  cuotaEscala escalaGeneralEstatal blg (minimoEnGeneral minimo blg)
+    + cuotaEscala escalaGeneralResidentesExtranjero blg (minimoEnGeneral minimo blg)
+
+example : cuotaGeneralResidentesExtranjero (euros 30000) (euros 5550) = 305550 + 305550 := by decide
+example : cuotaGeneralResidentesExtranjero (euros 300000) (euros 5550) = 6242350 + 6242350 := by decide
+example : cuotaGeneralResidentesExtranjero (euros 400000) (euros 5550) = 8692350 + 8492350 := by decide
+example : cuotaGeneralResidentesExtranjero 0 (euros 5550) = 0 := by decide
+example : cuotaGeneralResidentesExtranjero (euros 30000) (euros 30000) = 0 := by decide
+example : ¬ (cuotaGeneralResidentesExtranjero (euros 30000) (euros 5550)
+    = cuotaIntegraGeneralEstatal (euros 30000) (euros 5550)) := by decide
+example : ¬ (cuotaGeneralResidentesExtranjero (euros 400000) (euros 5550)
+    = aplicarEscala escalaGeneralEstatal (euros 400000)) := by decide
+
+/-- [LIRPF 63.1, LIRPF 65] La cuota general de los residentes en el extranjero es exactamente la suma de
+las cuotas de las dos escalas: ninguna de las dos se aplica en lugar de la otra. -/
+theorem cuotaGeneralResidentesExtranjero_suma (blg minimo : Centimos) :
+    cuotaGeneralResidentesExtranjero blg minimo
+      = cuotaIntegraGeneralEstatal blg minimo
+        + cuotaEscala escalaGeneralResidentesExtranjero blg (minimoEnGeneral minimo blg) := rfl
+
+/-- [LIRPF 63.1, LIRPF 65] Cuando la escala del art. 65 devenga cuota, la cuota general de los residentes en
+el extranjero supera la de una sola escala: por eso la lectura de una única escala no puede dar el 47 %
+del último tramo ni el resultado del precepto. -/
+theorem cuotaGeneralResidentesExtranjero_superaUnaSolaEscala (blg minimo : Centimos)
+    (h : 0 < cuotaEscala escalaGeneralResidentesExtranjero blg (minimoEnGeneral minimo blg)) :
+    cuotaIntegraGeneralEstatal blg minimo < cuotaGeneralResidentesExtranjero blg minimo :=
+  Nat.lt_add_of_pos_right h
+
+/-- [LIRPF 63.1, LIRPF 65] El último tramo de las dos escalas suma el 47 %: 100 € de exceso sobre 300.000 €
+devengan 24,50 € por la escala general estatal y 22,50 € por la del art. 65, esto es, 47 € en total. -/
+theorem cuotaGeneralResidentesExtranjero_ultimoTramo :
+    cuotaGeneralResidentesExtranjero (euros 300000 + 10000) (euros 5550)
+      - cuotaGeneralResidentesExtranjero (euros 300000) (euros 5550) = euros 47 := by decide
 
 /-! ## Tipo medio de gravamen (arts. 63.2, 74.2 y 80.2) -/
 
@@ -798,11 +857,24 @@ example : cuotaIntegraGeneralEstatalConAnualidades (anualidadesJudiciales (euros
 example : cuotaGeneralConAnualidades escalaGeneralEstatal (anualidadesJudiciales (euros 12000))
     (euros 60000) (euros 5550) = 715540 := by decide
 
-/-- [LIRPF 64, LIRPF 75] La cuantía con anualidades por alimentos nunca es negativa: la minoración se trunca
-en cero, como ordena el propio precepto. -/
-theorem cuotaGeneralConAnualidades_noNegativa (escala : List TramoEscala) (a : AnualidadesAlimentos)
-    (blg minimo : Centimos) :
-    0 ≤ cuotaGeneralConAnualidades escala a blg minimo := Nat.zero_le _
+/-- [LIRPF 64, LIRPF 75] El suelo «sin que pueda resultar negativa como consecuencia de tal minoración»
+opera de verdad: cuando la cuota de la escala sobre el mínimo incrementado en 1.980 € iguala o supera la
+suma de las cuotas de las anualidades y del resto de la base liquidable general, la cuantía es cero, y no
+una cuantía negativa ni un resto de la minoración. -/
+theorem cuotaGeneralConAnualidades_nula (escala : List TramoEscala) (a : AnualidadesAlimentos)
+    (blg minimo : Centimos)
+    (h : aplicarEscala escala a.importe + aplicarEscala escala (blg - a.importe)
+      ≤ aplicarEscala escala (minCentimos (minimo + incrementoMinimoAnualidades) blg)) :
+    cuotaGeneralConAnualidades escala a blg minimo = 0 := by
+  unfold cuotaGeneralConAnualidades
+  exact Nat.sub_eq_zero_of_le h
+
+example : cuotaGeneralConAnualidades [⟨0, 0, 1000⟩] (anualidadesJudiciales 10000) (euros 30000)
+    (euros 30000) = 0 := by decide
+example : cuotaGeneralConAnualidades [⟨0, 0, 1000⟩] (anualidadesJudiciales 10000) (euros 30000)
+    (euros 20000) = 80200 := by decide
+example : ¬ (cuotaGeneralConAnualidades [⟨0, 0, 1000⟩] (anualidadesJudiciales 10000) (euros 30000)
+    (euros 20000) = 0) := by decide
 
 /-- [LIRPF 64] Si el importe de las anualidades no es inferior a la base liquidable general, la especialidad
 no procede y rige la regla general del art. 63.1. -/

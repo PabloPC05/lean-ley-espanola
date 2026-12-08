@@ -23,9 +23,10 @@ Se formaliza:
   y amortización con el límite del 3 por ciento ([LIRPF 23.1.b]);
 * las reducciones por arrendamiento de vivienda: la del texto vigente ([LIRPF 23.2]), las de las
   redacciones a las que remite la DT 38.ª ([LIRPF DT38.1], [LIRPF DT38.2]), la del 80 por ciento de
-  la prórroga tácita ([LIRPF 23.2], [LIRPF DT38.3]), los requisitos de la autoliquidación previa al
-  procedimiento y del art. 17.6 de la LAU, y la regla de la reducción de mayor cuantía
-  ([LIRPF 23.2]);
+  la prórroga tácita ([LIRPF 23.2]) y su aplicación, con independencia de la fecha del contrato, a las
+  prórrogas cuyo plazo mínimo de cinco años del art. 9 de la LAU se produzca después del 1 de diciembre
+  de 2026 ([LIRPF DT38.3]), los requisitos de la autoliquidación previa al procedimiento y del art. 17.6
+  de la LAU, y la regla de la reducción de mayor cuantía ([LIRPF 23.2]);
 * la reducción del 30 por ciento por rendimientos con período de generación superior a dos años o
   notoriamente irregulares, con el tope de 300.000 euros ([LIRPF 23.3]);
 * el rendimiento mínimo en caso de parentesco con el porcentaje medio efectivo ([LIRPF 24]);
@@ -82,15 +83,27 @@ Interpretaciones:
   base es 30.000 € (50 por ciento de 300.000 €, prorrateado a la quinta parte) y la renta imputada 600
   €; sin prorratear el valor sustitutivo sería 3.000 €.
   Fuente: BOE-A-2006-20764, art. 85.1, párrafos segundo y tercero.
-* El art. 24 fija un mínimo del «rendimiento neto total»; el módulo lo aplica al rendimiento neto
-  previo del art. 23.1, antes de las reducciones de los apartados 2 y 3, porque esas reducciones se
-  calculan sobre un rendimiento neto positivo ya determinado y no pueden rebajar el mínimo que el art.
-  24 impone a la contraprestación.
-  Caso: alquiler de un inmueble al hermano por 1.000 € netos cuando el mínimo del art. 24 es 2.000 €:
-  el rendimiento neto se eleva a 2.000 € y la reducción del 50 por ciento del art. 23.2 se aplica
-  sobre esa cifra, no sobre 1.000 €.
-  Fuente: BOE-A-2006-20764, arts. 23.1, 23.2, 23.3 y 24; el art. 24 habla del «rendimiento neto
-  total», que el art. 23.1 define antes de las reducciones del apartado 2.
+* El art. 23.2 reduce «el rendimiento neto positivo calculado con arreglo a lo dispuesto en el apartado
+  anterior», es decir, el neto del art. 23.1, y el art. 24 fija después un suelo al «rendimiento neto
+  total». El módulo sigue esa secuencia: la reducción se calcula sobre el neto del art. 23.1 y el
+  mínimo del art. 24 se aplica al saldo que resulta de la reducción, también cuando es cero o negativo
+  (`rendimientoNetoConParentescoSaldo`). El mínimo no amplía la base de la reducción.
+  Caso: alquiler de un inmueble al hermano por 1.000 € netos, con la reducción del 50 por ciento del
+  art. 23.2 y un mínimo del art. 24 de 2.000 €: la reducción baja el neto a 500 € y el suelo lo eleva a
+  2.000 €; aplicando el mínimo antes de reducir, la base de la reducción serían 2.000 € y el resultado
+  1.000 €.
+  Fuente: BOE-A-2006-20764, art. 23.2, párrafo primero («el rendimiento neto positivo calculado con
+  arreglo a lo dispuesto en el apartado anterior»), y art. 24 («el rendimiento neto total no podrá ser
+  inferior al que resulte de aplicar el porcentaje medio efectivo ... al valor catastral»).
+* La DT 38.ª.3 extiende el 80 por ciento de la prórroga tácita «con independencia de la fecha en que se
+  hubiera celebrado el contrato». El módulo exige también en ese caso los requisitos del párrafo sexto
+  del art. 23.2 —renta inicial que no exceda del límite máximo de precios en el momento de la prórroga y
+  arrendador que no sea gran tenedor—, porque la disposición transitoria se remite a esa reducción y no
+  crea otra.
+  Caso: un contrato de 1 de junio de 2024, prorrogado tácitamente con el plazo mínimo de cinco años
+  vencido después del 1 de diciembre de 2026, se reduce en el 80 por ciento si su renta no excede del
+  límite máximo de precios y se queda en el 50 por ciento de su redacción si la excede.
+  Fuente: BOE-A-2006-20764, DT 38.ª, apartado 3, y art. 23.2, párrafo sexto.
 
 Lo que no se formaliza:
 - [LIRPF 21.2.b] no formalizado en parte: el módulo solo califica la renta como rendimiento del
@@ -691,14 +704,22 @@ structure ArrendamientoDeVivienda where
   /-- El arrendatario es una Administración Pública o una entidad sin fines lucrativos del título II
   de la Ley 49/2002. -/
   arrendatarioAdministracionOEntidadSinFinesLucrativos : Bool := false
-  /-- La vivienda se destina a alquiler social o al alojamiento de personas vulnerables, o está acogida
-  a un programa público con limitación de renta. -/
-  destinoSocialOProgramaPublicoDeVivienda : Bool := false
+  /-- Ese arrendatario destina la vivienda al alquiler social o al alojamiento de personas en situación
+  de vulnerabilidad económica. -/
+  destinoSocialOAlojamientoDeVulnerables : Bool := false
+  /-- La vivienda está acogida a un programa público de vivienda o a una calificación en virtud de la
+  cual la Administración competente establece una limitación de la renta del alquiler. Es la tercera
+  alternativa de la letra c) del art. 23.2 y no exige que el arrendatario sea una Administración o una
+  entidad sin fines lucrativos. -/
+  programaPublicoDeViviendaConLimitacionDeRenta : Bool := false
   /-- Actuación de rehabilitación del art. 41.1 del Reglamento del Impuesto finalizada en los dos años
   anteriores a la celebración del contrato. -/
   rehabilitacionFinalizadaEnLosDosAniosAnteriores : Bool := false
   /-- Prórroga tácita del contrato del art. 10 de la LAU. -/
   prorrogaTacitaDelArt10LAU : Bool := false
+  /-- El plazo mínimo de cinco años del art. 9 de la LAU se produce con posterioridad al 1 de diciembre
+  de 2026. -/
+  plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026 : Bool := false
   /-- El contrato cumple el art. 17.6 de la LAU. -/
   cumpleElArt17punto6LAU : Bool := true
   /-- El rendimiento neto se calculó en una autoliquidación presentada antes de iniciarse el
@@ -773,12 +794,14 @@ def candidataLetraB (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
   else ⟨5000, false⟩
 
 /-- [LIRPF 23.2.c)] Letra c): 70 por ciento cuando el arrendatario es una Administración Pública o una
-entidad sin fines lucrativos que destina la vivienda a alquiler social o al alojamiento de personas en
-situación de vulnerabilidad económica, o cuando la vivienda está acogida a un programa público de
-vivienda con limitación de renta. -/
+entidad sin fines lucrativos del título II de la Ley 49/2002 que destina la vivienda al alquiler social
+o al alojamiento de personas en situación de vulnerabilidad económica, o cuando la vivienda está acogida
+a un programa público de vivienda o calificación en virtud del cual la Administración competente
+establece una limitación de la renta del alquiler, sin exigir que el arrendatario sea público. -/
 def candidataLetraC (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
-  if d.arrendatarioAdministracionOEntidadSinFinesLucrativos &&
-      d.destinoSocialOProgramaPublicoDeVivienda then ⟨7000, false⟩
+  if (d.arrendatarioAdministracionOEntidadSinFinesLucrativos &&
+      d.destinoSocialOAlojamientoDeVulnerables) ||
+      d.programaPublicoDeViviendaConLimitacionDeRenta then ⟨7000, false⟩
   else ⟨0, false⟩
 
 /-- [LIRPF 23.2.d)] Letra d): 60 por ciento cuando la vivienda ha sido objeto de una actuación de
@@ -787,12 +810,36 @@ celebración del contrato. -/
 def candidataLetraD (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
   if d.rehabilitacionFinalizadaEnLosDosAniosAnteriores then ⟨6000, false⟩ else ⟨0, false⟩
 
+/-- [LIRPF 23.2, párrafo sexto] Porcentaje del 80 por ciento aplicable durante el período en que se
+prorroga tácitamente el contrato de arrendamiento de vivienda. -/
+def reduccionPorProrrogaTacita : PuntosBasicos := 8000
+
+/-- [LIRPF 23.2, párrafo sexto] La prórroga tácita del art. 10 de la LAU abre el 80 por ciento si la
+renta inicial no excede del límite máximo de precios en el momento de la prórroga y el arrendador no es
+gran tenedor. -/
+def prorrogaTacitaDelOchentaPorCiento (d : ArrendamientoDeVivienda) : Bool :=
+  d.prorrogaTacitaDelArt10LAU && d.rentaNoExcedeDelLimiteMaximoDePrecios && !d.granTenedor
+
 /-- [LIRPF 23.2, párrafo sexto] Durante la prórroga tácita del art. 10 de la LAU la reducción es del 80
-por ciento si la renta inicial no excede del límite máximo de precios en el momento de la prórroga y el
-arrendador no es gran tenedor. -/
+por ciento. -/
 def candidataProrrogaTacita (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
-  if d.prorrogaTacitaDelArt10LAU && d.rentaNoExcedeDelLimiteMaximoDePrecios && !d.granTenedor then ⟨8000, false⟩
-  else ⟨0, false⟩
+  if prorrogaTacitaDelOchentaPorCiento d then ⟨reduccionPorProrrogaTacita, false⟩ else ⟨0, false⟩
+
+/-- [LIRPF DT38.3] La reducción del 80 por ciento de la prórroga tácita alcanza, con independencia de la
+fecha en que se celebró el contrato, a los rendimientos de la prórroga cuyo plazo mínimo de cinco años
+del art. 9 de la LAU se produce con posterioridad al 1 de diciembre de 2026. -/
+def prorrogaTacitaDeLaDT38punto3 (d : ArrendamientoDeVivienda) : Bool :=
+  prorrogaTacitaDelOchentaPorCiento d && d.plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026
+
+/-- [LIRPF 23.2] [LIRPF DT38.3] Reducción del art. 23.2 en las redacciones a las que remiten los
+apartados 1 y 2 de la DT 38.ª cuando la prórroga tácita abre el 80 por ciento de la DT 38.ª.3: entra en
+la regla de la reducción de mayor cuantía con el criterio sobre la prórroga tácita. -/
+def reduccionDeUnaRedaccionAnterior (d : ArrendamientoDeVivienda) (base : Centimos)
+    (puntosDeLaRedaccion : PuntosBasicos) (c : Criterios := {}) : Centimos :=
+  if !prorrogaTacitaDeLaDT38punto3 d then aplicarPB base puntosDeLaRedaccion
+  else if c.prorrogaTacitaEntraEnElMaximo then
+    max (aplicarPB base puntosDeLaRedaccion) (aplicarPB base reduccionPorProrrogaTacita)
+  else aplicarPB base reduccionPorProrrogaTacita
 
 /-- [LIRPF 23.2] Reducciones del apartado 2 aplicables al contrato, según el criterio sobre la prórroga
 tácita. -/
@@ -875,7 +922,8 @@ def reduccionDel2025 (d : ArrendamientoDeVivienda) : PuntosBasicos :=
   else if (d.nuevoContratoDelMismoArrendador && d.zonaDeMercadoResidencialTensionado &&
       d.arrendatarioEntre18y35) ||
       (d.arrendatarioAdministracionOEntidadSinFinesLucrativos &&
-        d.destinoSocialOProgramaPublicoDeVivienda) then 7000
+        d.destinoSocialOAlojamientoDeVulnerables) ||
+      d.programaPublicoDeViviendaConLimitacionDeRenta then 7000
   else if d.rehabilitacionFinalizadaEnLosDosAniosAnteriores then 6000
   else 5000
 
@@ -883,15 +931,16 @@ def reduccionDel2025 (d : ArrendamientoDeVivienda) : PuntosBasicos :=
 procede con autoliquidación presentada antes del procedimiento de verificación, comprobación limitada o
 inspección y con contratos que cumplen el art. 17.6 de la LAU; la parte del rendimiento derivada de
 ingresos no incluidos o de gastos indebidamente deducidos que se regularice en el procedimiento queda
-fuera de la reducción. -/
+fuera de la reducción. La redacción aplicable depende de la fecha del contrato, salvo el 80 por ciento
+de la prórroga tácita, que la DT 38.ª.3 extiende a los contratos de cualquier fecha. -/
 def reduccionPorArrendamientoDeVivienda (d : ArrendamientoDeVivienda) (netoPositivo : Centimos)
     (parteRegularizadaEnElProcedimiento : Centimos) (c : Criterios := {}) : Centimos :=
   if !d.autoliquidacionPresentadaAntesDelProcedimiento || !d.cumpleElArt17punto6LAU then 0
   else
     let base := netoPositivo - parteRegularizadaEnElProcedimiento
     match redaccionAplicable d.fechaDeCelebracion with
-    | .del2021 => aplicarPB base reduccionDel2021
-    | .del2025 => aplicarPB base (reduccionDel2025 d)
+    | .del2021 => reduccionDeUnaRedaccionAnterior d base reduccionDel2021 c
+    | .del2025 => reduccionDeUnaRedaccionAnterior d base (reduccionDel2025 d) c
     | .del2026 => reduccionDelArticulo23punto2 d base c
 
 /-- [LIRPF 23.2.a).1.º] Una rebaja de 51 € sobre 1.000 € supera el 5 por ciento. -/
@@ -975,7 +1024,16 @@ example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1
 
 /-- [LIRPF 23.2.c)] Administración Pública que destina la vivienda al alquiler social: 70 por
 ciento. -/
-example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, arrendatarioAdministracionOEntidadSinFinesLucrativos := true, destinoSocialOProgramaPublicoDeVivienda := true } (euros 1000) 0 = euros 700 := by decide
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, arrendatarioAdministracionOEntidadSinFinesLucrativos := true, destinoSocialOAlojamientoDeVulnerables := true } (euros 1000) 0 = euros 700 := by decide
+
+/-- [LIRPF 23.2.c)] La tercera alternativa de la letra c) es independiente del arrendatario: una
+vivienda acogida a un programa público de vivienda con limitación de renta y arrendada a un particular
+se reduce en el 70 por ciento. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, programaPublicoDeViviendaConLimitacionDeRenta := true } (euros 1000) 0 = euros 700 := by decide
+
+/-- [LIRPF DT38.2] [LIRPF 23.2.c)] La misma vivienda en la redacción de 2025 también alcanza el 70 por
+ciento con arrendatario privado: el programa público de vivienda no exige un arrendatario público. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 6, 1⟩, rentaInicial := euros 500, programaPublicoDeViviendaConLimitacionDeRenta := true } (euros 1000) 0 = euros 700 := by decide
 
 /-- [LIRPF 23.2.c)] La entidad sin fines lucrativos que no destina la vivienda a esos fines no abre la
 letra c): sin nuevo contrato, primera vez, rehabilitación ni prórroga tácita, no procede reducción
@@ -992,6 +1050,33 @@ example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1
 
 /-- [LIRPF 23.2] Sin otra reducción mayor, la prórroga tácita aplica el 80 por ciento. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 1000, ultimaRentaDelContratoAnteriorActualizada := euros 1000, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
+
+/-- [LIRPF DT38.3] Un contrato de 1 de junio de 2024 prorrogado tácitamente con el plazo mínimo de cinco
+años del art. 9 de la LAU vencido después del 1 de diciembre de 2026 se reduce en el 80 por ciento,
+aunque su redacción de 2025 solo diera el 50 por ciento. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 6, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026 := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
+
+/-- [LIRPF DT38.3] El mismo contrato de 2024 cuya prórroga tácita no alcanza el plazo mínimo posterior al
+1 de diciembre de 2026 queda en el 50 por ciento de su redacción. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 6, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 500 := by decide
+
+/-- [LIRPF DT38.3] La regla no distingue fechas: un contrato de 2020, sujeto al 60 por ciento de la
+DT 38.ª.1, se reduce igualmente en el 80 por ciento durante esa prórroga. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2020, 1, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026 := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
+
+/-- [LIRPF 23.2] [LIRPF DT38.3] Con el criterio contrario, el 80 por ciento de la prórroga tácita
+sustituye al 90 por ciento de la letra c´) en lugar de entrar en el máximo. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 900, ultimaRentaDelContratoAnteriorActualizada := euros 1000, nuevoContratoDelMismoArrendador := true, zonaDeMercadoResidencialTensionado := true, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 { prorrogaTacitaEntraEnElMaximo := false } = euros 800 := by decide
+
+/-- [LIRPF 23.2] [LIRPF DT38.3] Con el criterio adoptado, la reducción de la DT 38.ª.3 nunca rebaja la
+que ya daba la redacción aplicable al contrato. -/
+theorem prorrogaTacitaDeLaDT38punto3NoReduceLaReduccion (d : ArrendamientoDeVivienda) (base : Centimos)
+    (puntos : PuntosBasicos) (c : Criterios) (h : c.prorrogaTacitaEntraEnElMaximo = true) :
+    aplicarPB base puntos ≤ reduccionDeUnaRedaccionAnterior d base puntos c := by
+  unfold reduccionDeUnaRedaccionAnterior
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_max_left _ _
 
 /-- [LIRPF 23.2] Sin autoliquidación previa al procedimiento no hay reducción. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, autoliquidacionPresentadaAntesDelProcedimiento := false } (euros 1000) 0 = 0 := by decide
@@ -1095,12 +1180,21 @@ def rendimientoMinimoPorParentesco (valorCatastral : Option Centimos)
 
 /-- [LIRPF 24] El rendimiento neto total no puede ser inferior al mínimo cuando el adquirente,
 cesionario, arrendatario o subarrendatario es el cónyuge o un pariente, incluidos los afines, hasta el
-tercer grado inclusive. -/
+tercer grado inclusive. Versión para un rendimiento neto no negativo; el saldo del art. 23.1, que puede
+ser negativo, se trata con `rendimientoNetoConParentescoSaldo`. -/
 def rendimientoNetoConParentesco (neto : Centimos) (parentesco : Option Parentesco)
     (minimo : Centimos) : Centimos :=
   match parentesco with
   | none => neto
   | some p => if p.esDelArticulo24 then max neto minimo else neto
+
+/-- [LIRPF 24] El mismo mínimo sobre el saldo del art. 23.1: el suelo eleva al mínimo también un
+rendimiento neto negativo, que no puede quedar por debajo de la renta imputada del art. 85. -/
+def rendimientoNetoConParentescoSaldo (saldo : Saldo) (parentesco : Option Parentesco)
+    (minimo : Centimos) : Saldo :=
+  match parentesco with
+  | none => saldo
+  | some p => if p.esDelArticulo24 then max saldo (minimo : Saldo) else saldo
 
 /-- [LIRPF 24] El tercer grado entra en el precepto. -/
 example : Parentesco.esDelArticulo24 (.pariente 3) = true := by decide
@@ -1140,6 +1234,33 @@ theorem parentescoNoAlcanzaAlCuartoGrado (neto minimo : Centimos) :
 theorem parentescoElevaAlMinimo (neto minimo : Centimos) (h : neto ≤ minimo) :
     rendimientoNetoConParentesco neto (some .conyuge) minimo = minimo := by
   simp [rendimientoNetoConParentesco, Parentesco.esDelArticulo24, Nat.max_eq_right h]
+
+/-- [LIRPF 24] El mínimo eleva también un rendimiento neto negativo: un saldo de -300 € pasa a 2.000
+€. -/
+example : rendimientoNetoConParentescoSaldo (-30000 : Saldo) (some (.pariente 1)) (euros 2000) =
+    ((euros 2000 : Centimos) : Saldo) := by decide
+
+/-- [LIRPF 24] Un saldo por encima del mínimo se conserva. -/
+example : rendimientoNetoConParentescoSaldo (250000 : Saldo) (some .conyuge) (euros 2000) =
+    (250000 : Saldo) := by decide
+
+/-- [LIRPF 24] El mínimo del art. 24 es un suelo también sobre el saldo del art. 23.1: nunca lo
+rebaja. -/
+theorem parentescoSaldoNoReduceElRendimiento (saldo : Saldo) (p : Option Parentesco)
+    (minimo : Centimos) : saldo ≤ rendimientoNetoConParentescoSaldo saldo p minimo := by
+  unfold rendimientoNetoConParentescoSaldo
+  split
+  · exact Int.le_refl _
+  · split
+    · exact Int.le_max_left _ _
+    · exact Int.le_refl _
+
+/-- [LIRPF 24] Cuando el saldo ya reducido queda por debajo del mínimo, el rendimiento neto total es el
+mínimo, sea positivo o negativo. -/
+theorem parentescoSaldoAlcanzaElMinimo (saldo : Saldo) (minimo : Centimos)
+    (h : saldo ≤ (minimo : Saldo)) :
+    rendimientoNetoConParentescoSaldo saldo (some .conyuge) minimo = (minimo : Saldo) := by
+  simp [rendimientoNetoConParentescoSaldo, Parentesco.esDelArticulo24, Int.max_eq_right h]
 
 /-! ## Art. 85. Imputación de rentas inmobiliarias -/
 
@@ -1505,6 +1626,46 @@ theorem reduccionesSoloSobreRendimientoPositivo (integros : Centimos) (gs : List
   by_cases hn : rendimientoNetoDel23punto1 integros gs excesos c ≤ 0
   · rw [ite_eq_left hn]
   · exact absurd h hn
+
+/-- [LIRPF 23.2] [LIRPF 24] Secuencia del capítulo: las reducciones del art. 23 se calculan sobre el
+rendimiento neto del art. 23.1 y el mínimo del art. 24, cuando el arrendatario es el cónyuge o un
+pariente hasta el tercer grado, se aplica después al saldo resultante, sin ampliar la base de la
+reducción. -/
+def rendimientoNetoConReduccionesYParentesco (integros : Centimos) (gs : List Gasto)
+    (excesos : ExcesosPendientes) (arrendamiento : Option ArrendamientoDeVivienda)
+    (periodoDeGeneracionSuperiorADosAnios notoriamenteIrregular imputadoEnUnUnicoPeriodo : Bool)
+    (parentesco : Option Parentesco) (minimo : Centimos) (c : Criterios := {}) : Saldo :=
+  rendimientoNetoConParentescoSaldo
+    (rendimientoNetoConReducciones integros gs excesos arrendamiento
+      periodoDeGeneracionSuperiorADosAnios notoriamenteIrregular imputadoEnUnUnicoPeriodo c)
+    parentesco minimo
+
+/-- [LIRPF 23.2] [LIRPF 24] El caso completo: un rendimiento neto de 1.000 € del art. 23.1 con la
+reducción del 50 por ciento del art. 23.2 deja 500 € y el mínimo del art. 24, de 2.000 €, eleva el
+rendimiento neto total a 2.000 €; la reducción se calcula sobre los 1.000 € del art. 23.1 y no sobre los
+2.000 € del mínimo, que darían 1.000 €. -/
+example :
+    rendimientoNetoConReduccionesYParentesco (euros 1000) [] ⟨0, 0, 0, 0⟩
+        (some { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, primeraVezQueSeAlquila := true })
+        false false true (some (.pariente 2)) (euros 2000) = ((euros 2000 : Centimos) : Saldo) := by decide
+
+/-- [LIRPF 23.2] [LIRPF 24] El mismo caso sin mínimo por parentesco deja el neto en los 500 € de la
+reducción: el suelo del art. 24 es lo único que lo eleva. -/
+example :
+    rendimientoNetoConReduccionesYParentesco (euros 1000) [] ⟨0, 0, 0, 0⟩
+        (some { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, primeraVezQueSeAlquila := true })
+        false false true (some (.pariente 2)) 0 = (50000 : Saldo) := by decide
+
+/-- [LIRPF 24] El mínimo del art. 24 solo puede elevar el rendimiento neto del art. 23: nunca lo
+rebaja. -/
+theorem sueloDelArticulo24NoReduceElNeto (integros : Centimos) (gs : List Gasto)
+    (excesos : ExcesosPendientes) (arrendamiento : Option ArrendamientoDeVivienda) (a b c0 : Bool)
+    (parentesco : Option Parentesco) (minimo : Centimos) (c : Criterios) :
+    rendimientoNetoConReducciones integros gs excesos arrendamiento a b c0 c ≤
+      rendimientoNetoConReduccionesYParentesco integros gs excesos arrendamiento a b c0 parentesco
+        minimo c := by
+  unfold rendimientoNetoConReduccionesYParentesco
+  exact parentescoSaldoNoReduceElRendimiento _ _ _
 
 /-! ## Propuestas para el núcleo
 

@@ -173,6 +173,20 @@ Simplificaciones:
   conjunto de 1,5 veces el IPREM; una subvención a una empresa no es ayuda asistencial y no se computa
   aquí.
   Fuente: art. 7.y.1 LIRPF (enumeración de finalidades).
+* [LIRPF 7.p] El campo `importe` de un rendimiento de trabajo en el extranjero no es el salario anual,
+  sino las retribuciones devengadas durante los días efectivamente trabajados en el extranjero, que es
+  la magnitud sobre la que el precepto aplica el tope de 60.100 euros; el reparto proporcional de la
+  parte no específica que ordena el art. 6.2 del Reglamento del IRPF se supone ya hecho al rellenar ese
+  dato.
+  Caso: un contribuyente con 120.000 euros anuales que trabaja 100 días en el extranjero y 265 en
+  España: tomando el salario anual, la exención llega al tope de 60.100 euros; tomando lo devengado en
+  el extranjero —100/365 de 120.000, unos 32.877 euros—, la exención es de esos 32.877 euros y deja
+  sujeto el resto.
+  Fuente: art. 7.p LIRPF («La exención se aplicará a las retribuciones devengadas durante los días de
+  estancia en el extranjero, con el límite máximo de 60.100 euros anuales») y art. 6.2 del Real Decreto
+  439/2007, de 30 de marzo (`fuentes/es/BOE-A-2007-6820.md`: «deberán tomarse en consideración los días
+  que efectivamente el trabajador ha estado desplazado en el extranjero, así como las retribuciones
+  específicas correspondientes a los servicios prestados en el extranjero»).
 
 Interpretaciones:
 * [LIRPF 7.y] El párrafo primero enumera el Ingreso Mínimo Vital, las rentas mínimas de inserción y
@@ -192,6 +206,16 @@ Interpretaciones:
   acredite la desvinculación efectiva; el que vuelve a los cuatro años sí.
   Fuente: art. 1 del Real Decreto 439/2007, de 30 de marzo (`fuentes/es/BOE-A-2007-6820.md`), que
   desarrolla el art. 7.e de la Ley 35/2006.
+* [LIRPF 7.n] El párrafo segundo dice que «esta exención estará condicionada al mantenimiento de la
+  acción o participación durante el plazo de cinco años» —o de la actividad, para el trabajador
+  autónomo—; la lectura adoptada lo trata como requisito de la exención y la alternativa como condición
+  posterior, de modo que la renta se declara exenta y el incumplimiento se regulariza después. La
+  bifurcación vive en `Criterios.exencionPagoUnicoExigeMantenimiento`.
+  Caso: prestación por desempleo de 20.000 euros en pago único aportada al capital de una sociedad
+  laboral, con la participación transmitida a los tres años: con la lectura adoptada no hay exención en
+  el período del cobro; con la alternativa ese período queda exento y el incumplimiento se corrige en el
+  período en que se produce, que el precepto no determina.
+  Fuente: art. 7.n LIRPF, párrafo segundo, texto consolidado de `fuentes/es/BOE-A-2006-20764.md`.
 * [LIRPF DA65.1.b] El porcentaje se «expres[a] con dos decimales»; la lectura adoptada trunca a dos
   decimales (coherente con la convención de cálculo del módulo) y la alternativa redondea al más
   próximo.
@@ -223,7 +247,8 @@ structure Criterios where
   incumplimiento se regulariza después.
   Caso: prestación por desempleo de 20.000 euros en pago único destinada al capital de una sociedad
   laboral, con la participación transmitida a los tres años: con `true` no hay exención; con `false`
-  la exención se aplica y el incumplimiento se corrige en el período en que se produce.
+  la exención se aplica y el incumplimiento se corrige después, en un período que el precepto no fija
+  (no dice cuál es el período de regularización ni si se imputa al del incumplimiento).
   Fuente: art. 7.n LIRPF, párrafo segundo («esta exención estará condicionada al mantenimiento de la
   acción o participación durante el plazo de cinco años»). -/
   exencionPagoUnicoExigeMantenimiento : Bool := true
@@ -658,12 +683,15 @@ theorem seguroAccidenteConPrimaDeducibleNoExento (r : Renta)
 primer párrafo exime la cuantía obligatoria del Estatuto de los Trabajadores, su normativa de desarrollo o
 la normativa de ejecución de sentencias, sin que valga la establecida en virtud de convenio, pacto o
 contrato; el acto de conciliación del art. 63 de la Ley 36/2011 no se considera convenio. El segundo
-párrafo, para los despidos colectivos y las extinciones del art. 52.c) por causas económicas, técnicas,
-organizativas, de producción o fuerza mayor, exime hasta el límite obligatorio del despido improcedente.
+párrafo, «sin perjuicio de lo dispuesto en el párrafo anterior», manda que en los despidos colectivos y en
+las extinciones del art. 52.c) por causas económicas, técnicas, organizativas, de producción o fuerza mayor
+se exima hasta el límite obligatorio del despido improcedente, y esa regla prevalece sobre la exclusión de
+lo pactado: la indemnización fijada en el acuerdo del período de consultas de un despido colectivo se exime
+hasta el límite del despido improcedente, aunque no haya acto de conciliación del art. 63 de la Ley 36/2011.
 -/
 def limiteDespidoEstatuto (r : Renta) : Centimos :=
-  if r.porConvenioPactoOContrato && !r.conciliacionArt63LRJS then 0
-  else if r.despidoColectivoOCausaObjetiva then r.limiteImprocedenteEstatuto
+  if r.despidoColectivoOCausaObjetiva then r.limiteImprocedenteEstatuto
+  else if r.porConvenioPactoOContrato && !r.conciliacionArt63LRJS then 0
   else r.limiteObligatorioEstatuto
 
 /-- [LIRPF 7.e] Desvinculación efectiva del trabajador con la empresa, con la presunción de su falta
@@ -687,6 +715,14 @@ example : importeExentoDespido
 example : importeExentoDespido
     ({ supuesto := .indemnizacionDespido, importe := euros 150000, limiteObligatorioEstatuto := euros 33000, limiteImprocedenteEstatuto := euros 150000, despidoColectivoOCausaObjetiva := true }) =
     euros 150000 := by decide
+
+example : importeExentoDespido
+    ({ supuesto := .indemnizacionDespido, importe := euros 100000, limiteObligatorioEstatuto := euros 33000, limiteImprocedenteEstatuto := euros 100000, porConvenioPactoOContrato := true, despidoColectivoOCausaObjetiva := true }) =
+    euros 100000 := by decide
+
+example : importeExentoDespido
+    ({ supuesto := .indemnizacionDespido, importe := euros 100000, limiteObligatorioEstatuto := euros 33000, limiteImprocedenteEstatuto := euros 60000, porConvenioPactoOContrato := true, despidoColectivoOCausaObjetiva := true }) =
+    euros 60000 := by decide
 
 example : importeExentoDespido
     ({ supuesto := .indemnizacionDespido, importe := euros 400000, limiteObligatorioEstatuto := euros 400000 }) =
@@ -718,19 +754,23 @@ theorem despidoTopeCientoOchentaMil (r : Renta) :
   · exact Nat.zero_le _
 
 /-- [LIRPF 7.e] Una indemnización pactada en convenio, pacto o contrato, no acordada en el acto de
-conciliación del art. 63 de la Ley 36/2011, no está exenta. -/
+conciliación del art. 63 de la Ley 36/2011, no está exenta. La conclusión exige que no sea un despido
+colectivo ni una extinción del art. 52.c): en esos supuestos el segundo párrafo prevalece y exime hasta el
+límite del despido improcedente. -/
 theorem despidoPorConvenioNoExento (r : Renta)
-    (hc : r.porConvenioPactoOContrato = true) (hj : r.conciliacionArt63LRJS = false) :
+    (hc : r.porConvenioPactoOContrato = true) (hj : r.conciliacionArt63LRJS = false)
+    (hd : r.despidoColectivoOCausaObjetiva = false) :
     importeExentoDespido r = 0 := by
   have hl : limiteDespidoEstatuto r = 0 := by
-    simp [limiteDespidoEstatuto, hc, hj]
+    simp [limiteDespidoEstatuto, hc, hj, hd]
   unfold importeExentoDespido
   rw [hl]
   cases hayDesvinculacionEfectiva r <;>
     simp [min_cero, cero_min]
 
 /-- [LIRPF 7.e] El acto de conciliación ante el servicio administrativo neutraliza la exclusión del
-convenio: la indemnización se rige por el límite obligatorio del Estatuto. -/
+convenio: la indemnización se rige por el límite obligatorio del Estatuto —o por el del despido
+improcedente si es un despido colectivo o una extinción del art. 52.c)—. -/
 theorem conciliacionNeutralizaElConvenio (r : Renta) (hj : r.conciliacionArt63LRJS = true) :
     limiteDespidoEstatuto r =
       (if r.despidoColectivoOCausaObjetiva then r.limiteImprocedenteEstatuto
@@ -746,11 +786,12 @@ theorem despidoSinDesvinculacionNoExento (r : Renta)
 
 /-- [LIRPF 7.e] En los despidos colectivos y en las extinciones del art. 52.c) por causas económicas,
 técnicas, organizativas, de producción o fuerza mayor, el límite es el del despido improcedente y no el
-general del primer párrafo. -/
+general del primer párrafo, aunque la indemnización se haya fijado en convenio, pacto o contrato o en el
+acuerdo del período de consultas. -/
 theorem despidoColectivoUsaElLimiteImprocedente (r : Renta)
-    (hd : r.despidoColectivoOCausaObjetiva = true) (hj : r.conciliacionArt63LRJS = true) :
+    (hd : r.despidoColectivoOCausaObjetiva = true) :
     limiteDespidoEstatuto r = r.limiteImprocedenteEstatuto := by
-  cases hc : r.porConvenioPactoOContrato <;> simp [limiteDespidoEstatuto, hd, hj]
+  simp [limiteDespidoEstatuto, hd]
 
 /-! ## f) y g) incapacidad permanente y clases pasivas -/
 
@@ -1155,7 +1196,14 @@ def cumpleRequisitoPaisExtranjero (r : Renta) : Bool :=
 
 /-- [LIRPF 7.p] Rendimientos del trabajo por trabajos efectivamente realizados en el extranjero: exentos
 hasta 60.100 euros anuales si se cumplen los dos requisitos, y sin exención si el contribuyente opta por el
-régimen de excesos, con el que la exención es incompatible. -/
+régimen de excesos, con el que la exención es incompatible.
+
+El campo `importe` de la renta es, para esta letra, la retribución devengada durante los días de estancia
+o de trabajo efectivo en el extranjero —no el salario anual—, porque el precepto exime «las retribuciones
+devengadas durante los días de estancia en el extranjero» y el art. 6.2 del Reglamento del IRPF (Real
+Decreto 439/2007, de 30 de marzo, `fuentes/es/BOE-A-2007-6820.md`) manda tomar «los días que efectivamente
+el trabajador ha estado desplazado en el extranjero, así como las retribuciones específicas correspondientes
+a los servicios prestados en el extranjero». -/
 def importeExentoTrabajoExtranjero (r : Renta) : Centimos :=
   if cumpleRequisitoDestinatarioExtranjero r && cumpleRequisitoPaisExtranjero r &&
       !r.optaPorRegimenDeExcesos then

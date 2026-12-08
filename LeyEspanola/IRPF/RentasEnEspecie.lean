@@ -77,6 +77,15 @@ Se formaliza:
   rendimientos con anterioridad a 4 de octubre de 2012, con opción por la redacción vigente a 31 de
   diciembre de 2012.
 
+No formalizado:
+
+- [RIRPF 47] no formalizado: los derechos especiales de contenido económico que se reserven los
+  fundadores o promotores de una sociedad como remuneración de servicios personales, cuando consistan
+  en un porcentaje sobre los beneficios, se valoran «como mínimo» en el 35 por ciento del valor
+  equivalente de capital social que permita la misma participación en los beneficios. El valor de ese
+  capital social es un dato que no fijan la ley ni el reglamento, de modo que el módulo no puede
+  comprobar la valoración mínima.
+
 Simplificaciones:
 
 * El módulo no fija la redacción del art. 43.1.1.º a) vigente a 31 de diciembre de 2012, que no está
@@ -113,6 +122,15 @@ Simplificaciones:
   aplica el límite de 50.000; sin la certificación, el mismo hecho queda exento solo hasta 12.000.
   Fuente: LIRPF art. 42.3.f), párrafo segundo, y Ley 28/2022, de 21 de diciembre, de fomento del
   ecosistema de las empresas emergentes (BOE-A-2022-21739).
+* [LIRPF 42.3.a] La letra a) exime las entregas «de productos a precios rebajados» en cantinas o
+  comedores de empresa y economatos de carácter social; `Comida` recibe la fórmula y el importe
+  diario, pero no el precio normal de mercado, de modo que presupone que la entrega es a precio
+  rebajado y no comprueba la rebaja.
+  Caso: un economato de carácter social que vende al precio de mercado, sin rebaja alguna, no realiza
+  una entrega «a precios rebajados» y no hay renta en especie que eximir; el modelo, si recibe esos
+  12 euros diarios como importe de la comida con fórmula directa, los declararía exentos por entero.
+  Fuente: LIRPF art. 42.3.a) (texto consolidado de 25/11/2026, BOE-A-2006-20764), que condiciona la
+  exención a los «productos a precios rebajados».
 
 Interpretaciones:
 
@@ -137,13 +155,6 @@ Interpretaciones:
   Caso: vehículo de 30.000 euros cedido en uso dos años —12.000 euros ya imputados— y entregado
   después: con la lectura adoptada la entrega se valora en 18.000 euros; con la otra, en 30.000.
   Fuente: LIRPF art. 43.1.1.º b), párrafo cuarto (texto consolidado).
-* El art. 43.1.1.º b) añade que la reducción del 20 por ciento de los vehículos híbridos se aplica
-  «adicionalmente», lo que puede leerse como exigencia acumulada de los límites del párrafo primero
-  (Euro 6 y 120 g/km) o como un tramo autónomo con su propio límite de 35.000 euros. Se adopta la
-  lectura acumulada y la autónoma queda en `Criterios.reduccion20ExigeTambienLimitesEuro6Y120`.
-  Caso: híbrido de 30.000 euros con 130 g/km: con la lectura adoptada no hay reducción y se valora al
-  20 por ciento del coste; con la autónoma se reduce un 20 por ciento y se valora al 16.
-  Fuente: RIRPF art. 48 bis, párrafos primero y segundo (texto consolidado).
 
 Fricción:
 
@@ -191,15 +202,6 @@ structure Criterios where
   repercutido: con `false` la renta computable es 12.000 euros; con `true`, 10.000.
   Fuente: LIRPF art. 43.1.1.º a), párrafo cuarto, y art. 43.2 (texto consolidado). -/
   topeRestantesContraprestacionesIncluyeIngresoACuenta : Bool := false
-  /-- Art. 43.1.1.º b) y RIRPF art. 48 bis: ¿la reducción del 20 por ciento de los vehículos híbridos
-  exige además los límites del párrafo primero (Euro 6 y 120 g/km)? `true` = sí, porque la ley dice
-  «adicionalmente» (lectura adoptada); `false` = el tramo es autónomo y basta el límite de 35.000
-  euros.
-  Caso: híbrido de 30.000 euros antes de impuestos con 130 g/km: con `true` la reducción es 0 y se
-  valora al 20 por ciento del coste; con `false` la reducción es del 20 por ciento y se valora al 16.
-  Fuente: RIRPF art. 48 bis, párrafos primero y segundo (texto consolidado,
-  https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820). -/
-  reduccion20ExigeTambienLimitesEuro6Y120 : Bool := true
   /-- Art. 43.1.1.º b), párrafo cuarto: en el uso y posterior entrega, ¿la valoración de la entrega
   descuenta lo ya imputado por el uso? `true` = sí (lectura adoptada); `false` = se valora por el
   coste de adquisición íntegro.
@@ -490,7 +492,9 @@ inductive LugarPrestacion where
   | lugarDeTrabajoADistancia
   deriving Repr, DecidableEq
 
-/-- Datos de una comida de empresa a efectos del art. 42.3.a). -/
+/-- [LIRPF 42.3.a] Datos de una comida de empresa a efectos del art. 42.3.a). La letra a) exime las
+entregas «de productos a precios rebajados»; la estructura recibe la fórmula y el importe diario y
+presupone esa rebaja, sin comparar el precio con el normal de mercado. -/
 structure Comida where
   /-- Establecimiento en que se entrega. -/
   establecimiento : EstablecimientoComida := .cantinaOComedorDeEmpresa
@@ -1236,15 +1240,17 @@ Reglamento. -/
 inductive Propulsion where
   /-- Combustión interna que cumple los límites Euro 6 del anexo I del Reglamento (CE) n.º 715/2007. -/
   | combustionEuro6
-  /-- Híbrido o propulsado por motores que puedan utilizar autogás (GLP) o gas natural. -/
-  | hibridoOCombustibleAlternativo
+  /-- Híbrido o propulsado por motores que puedan utilizar autogás (GLP) o gas natural; el argumento
+  dice si el vehículo cumple los límites Euro 6 del anexo I del Reglamento (CE) n.º 715/2007, que el
+  art. 48 bis, párrafo 2.º, exige también para la reducción del 20 por ciento. -/
+  | hibridoOCombustibleAlternativo (limitesEuro6 : Bool)
   /-- Vehículo eléctrico de batería (BEV). -/
   | electricoDeBateria
   /-- Vehículo eléctrico de autonomía extendida (E-REV). -/
   | electricoDeAutonomiaExtendida
   /-- Vehículo eléctrico híbrido enchufable (PHEV). -/
   | electricoHibridoEnchufable
-  /-- Cualquier otra propulsión. -/
+  /-- Cualquier otra propulsión, incluida la de combustión interna que no cumple los límites Euro 6. -/
   | otra
   deriving Repr, DecidableEq
 
@@ -1269,12 +1275,17 @@ structure Vehiculo where
   autonomiaElectricaKm : Nat := 0
   deriving Repr, DecidableEq
 
-/-- [RIRPF 48 bis] Reducción de la valoración por eficiencia energética: 15 por ciento para los
-vehículos de combustión Euro 6 con emisiones no superiores a 120 g/km y valor no superior a 25.000
-euros; 20 por ciento para los híbridos y de combustibles fósiles alternativos —con la bifurcación de
-`Criterios` sobre la exigencia adicional de los límites Euro 6 y 120 g/km— y 30 por ciento para los
-eléctricos de batería, de autonomía extendida y los híbridos enchufables con autonomía mínima de 15 km
-y valor no superior a 40.000 euros. -/
+set_option linter.unusedVariables false in
+/-- [RIRPF 48 bis, párrafo 1.º] [RIRPF 48 bis, párrafo 2.º] [RIRPF 48 bis.3.º] Reducción de la
+valoración por eficiencia energética: 15 por ciento para los vehículos de combustión Euro 6 con
+emisiones no superiores a 120 g/km y valor no superior a 25.000 euros; 20 por ciento para los híbridos
+y los propulsados por GLP o gas natural que cumplan también los límites Euro 6, no superen los 120 g/km
+y tengan un valor no superior a 35.000 euros; y 30 por ciento para los eléctricos de batería, de
+autonomía extendida y los híbridos enchufables con autonomía mínima de 15 km y valor no superior a
+40.000 euros. El párrafo 2.º exige esa reducción «adicionalmente», de modo que eleva únicamente el
+límite de valor —de 25.000 a 35.000 euros— y mantiene los demás requisitos del párrafo 1.º. `Criterios`
+se recibe para que el llamador no tenga que distinguir el supuesto, pero ninguna de sus bifurcaciones
+alcanza a esta regla. -/
 def reduccionVehiculoEficienteDe (propulsion : Propulsion) (emisionesCO2 autonomiaElectricaKm : Nat)
     (valorAntesDeImpuestos : Centimos) (c : Criterios := {}) : Nat :=
   match propulsion with
@@ -1283,10 +1294,9 @@ def reduccionVehiculoEficienteDe (propulsion : Propulsion) (emisionesCO2 autonom
   | .electricoHibridoEnchufable =>
     if decide (15 ≤ autonomiaElectricaKm) && decide (valorAntesDeImpuestos ≤ euros 40000) then 30
     else 0
-  | .hibridoOCombustibleAlternativo =>
-    if c.reduccion20ExigeTambienLimitesEuro6Y120 then
-      (if decide (emisionesCO2 ≤ 120) && decide (valorAntesDeImpuestos ≤ euros 25000) then 20 else 0)
-    else (if decide (valorAntesDeImpuestos ≤ euros 35000) then 20 else 0)
+  | .hibridoOCombustibleAlternativo limitesEuro6 =>
+    if limitesEuro6 && decide (emisionesCO2 ≤ 120) && decide (valorAntesDeImpuestos ≤ euros 35000)
+    then 20 else 0
   | .combustionEuro6 =>
     if decide (emisionesCO2 ≤ 120) && decide (valorAntesDeImpuestos ≤ euros 25000) then 15 else 0
   | .otra => 0
@@ -1346,30 +1356,50 @@ example : reduccionVehiculoEficienteDe .electricoHibridoEnchufable 0 15 (euros 4
 example : reduccionVehiculoEficienteDe .electricoHibridoEnchufable 0 15 (centimos 40000 1) = 0 :=
   by decide
 
-/-- [RIRPF 48 bis.1.º] Un vehículo de combustión con 120 g/km y 25.000 euros obtiene el 15 por ciento. -/
+/-- [RIRPF 48 bis, párrafo 1.º] Un vehículo de combustión con 120 g/km y 25.000 euros obtiene el 15 por
+ciento. -/
 example : reduccionVehiculoEficienteDe .combustionEuro6 120 0 (euros 25000) = 15 := by decide
 
-/-- [RIRPF 48 bis.1.º] Con 121 g/km ya no lo obtiene. -/
+/-- [RIRPF 48 bis, párrafo 1.º] Con 121 g/km ya no lo obtiene. -/
 example : reduccionVehiculoEficienteDe .combustionEuro6 121 0 (euros 25000) = 0 := by decide
 
-/-- [RIRPF 48 bis.1.º] Con 25.000,01 euros tampoco. -/
+/-- [RIRPF 48 bis, párrafo 1.º] Con 25.000,01 euros tampoco. -/
 example : reduccionVehiculoEficienteDe .combustionEuro6 120 0 (centimos 25000 1) = 0 := by decide
 
-/-- [RIRPF 48 bis.2.º] Un híbrido de 24.000 euros y 100 g/km obtiene el 20 por ciento. -/
-example : reduccionVehiculoEficienteDe .hibridoOCombustibleAlternativo 100 0 (euros 24000) = 20 :=
+/-- [RIRPF 48 bis, párrafo 2.º] Un híbrido que cumple los límites Euro 6, con 100 g/km y 24.000 euros,
+obtiene el 20 por ciento. -/
+example : reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 100 0 (euros 24000) = 20 :=
   by decide
 
-/-- [RIRPF 48 bis.2.º] Un híbrido de 30.000 euros y 130 g/km no la obtiene con la lectura acumulada. -/
-example : reduccionVehiculoEficienteDe .hibridoOCombustibleAlternativo 130 0 (euros 30000) = 0 :=
+/-- [RIRPF 48 bis, párrafo 2.º] Un híbrido Euro 6 con 110 g/km y 30.000 euros también: el párrafo 2.º
+eleva el límite de valor a 35.000 euros. -/
+example : reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 110 0 (euros 30000) = 20 :=
   by decide
 
-/-- [RIRPF 48 bis.2.º] Con la lectura autónoma ese mismo híbrido sí la obtiene. -/
-example : reduccionVehiculoEficienteDe .hibridoOCombustibleAlternativo 130 0 (euros 30000)
-    { reduccion20ExigeTambienLimitesEuro6Y120 := false } = 20 := by decide
+/-- [RIRPF 48 bis, párrafo 2.º] Con 35.000 euros justos todavía la obtiene. -/
+example :
+    reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 110 0 (euros 35000) = 20 :=
+  by decide
 
-/-- [RIRPF 48 bis.2.º] Con la lectura autónoma el límite de valor es el de 35.000 euros. -/
-example : reduccionVehiculoEficienteDe .hibridoOCombustibleAlternativo 130 0 (centimos 35000 1)
-    { reduccion20ExigeTambienLimitesEuro6Y120 := false } = 0 := by decide
+/-- [RIRPF 48 bis, párrafo 2.º] Un híbrido con 130 g/km y 24.000 euros no la obtiene: la reducción exige
+también las emisiones del párrafo 1.º. -/
+example : reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 130 0 (euros 24000) = 0 :=
+  by decide
+
+/-- [RIRPF 48 bis, párrafo 2.º] Un híbrido Euro 6 con 110 g/km y 36.000 euros tampoco: supera el límite de
+valor del párrafo 2.º. -/
+example : reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 110 0 (euros 36000) = 0 :=
+  by decide
+
+/-- [RIRPF 48 bis, párrafo 2.º] Con 35.000,01 euros se pierde la reducción. -/
+example :
+    reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo true) 110 0 (centimos 35000 1) = 0 :=
+  by decide
+
+/-- [RIRPF 48 bis, párrafo 2.º] Un híbrido que no cumple los límites Euro 6 no la obtiene aunque respete
+las emisiones y el valor. -/
+example : reduccionVehiculoEficienteDe (.hibridoOCombustibleAlternativo false) 110 0 (euros 30000) = 0 :=
+  by decide
 
 /-- [LIRPF 43.1.1.º b)] Si el vehículo no es propiedad del pagador, el 20 por ciento se aplica sobre el
 valor de mercado del vehículo nuevo: 40.000 euros dan 8.000. -/
@@ -1397,14 +1427,10 @@ theorem reduccion_vehiculo_acotada (propulsion : Propulsion) (emisionesCO2 auton
     split
     · decide
     · decide
-  case hibridoOCombustibleAlternativo =>
+  case hibridoOCombustibleAlternativo limitesEuro6 =>
     split
-    · split
-      · decide
-      · decide
-    · split
-      · decide
-      · decide
+    · decide
+    · decide
   case combustionEuro6 =>
     split
     · decide
@@ -1869,10 +1895,13 @@ def rentaComputableVivienda (v : Vivienda) (ingresoACuenta : Centimos) (repercut
       v.mayorDeComprobadoYPrecio)
     (topeRestantesContraprestacionesDe v.restantesContraprestaciones) ingresoACuenta repercutido c
 
+set_option linter.unusedVariables false in
 /-- [LIRPF 43.1.1.º d) y 43.2] Renta computable de la vivienda que no es propiedad del pagador: coste para
-el pagador con el suelo de la letra a) y adición del ingreso a cuenta. -/
+el pagador con el suelo de la letra a) y adición del ingreso a cuenta. `Criterios` se recibe para que el
+llamador no tenga que distinguir el supuesto, pero su bifurcación sobre el tope no altera el resultado:
+la letra d) no somete esta valoración al tope del 10 por ciento. -/
 def rentaComputableViviendaNoPropiedad (v : Vivienda) (ingresoACuenta : Centimos)
-    (repercutido : Bool) : Centimos :=
+    (repercutido : Bool) (c : Criterios := {}) : Centimos :=
   rentaEnEspecieComputableDe (valoracionViviendaNoPropiedad v) ingresoACuenta repercutido
 
 /-- [LIRPF 43.1.1.º a) y 43.2] Vivienda valorada en 15.000 euros con un tope de 10.000 y un ingreso a
