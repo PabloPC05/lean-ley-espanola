@@ -19,13 +19,51 @@ Se formaliza:
 Simplificaciones:
 * La Comisión paritaria del art. 167.1 no se modela como paso propio: su texto es otro texto que
   se vota, y `AprobadaOrdinaria` se evalúa sobre la votación final de cada Cámara.
+  Caso: el texto de la Comisión obtiene tres quintos en el Congreso y en el Senado: queda aprobado, y
+  el modelo evalúa esas votaciones finales.
+  Fuente: RCD 146.3 (el texto de la Comisión mixta paritaria «será sometido a votación en la que debe
+  obtener la mayoría» de tres quintos); Sinopsis del art. 167
+  (https://constitucion.congreso.es/detalle-articulo?numero=167): produce «un texto conciliador» que
+  «será sometido a ambas Cámaras».
 * El art. 168.2 no dice qué mayoría hace falta para que las Cámaras elegidas «ratifiquen la
-  decisión»; se deja como dato (`ratificada : Bool`).
+  decisión»; la fija la ley de desarrollo: mayoría simple en el Congreso y absoluta en el Senado, de
+  modo que la ratificación se recibe como dos votaciones y no como un dato booleano.
+  Caso: el Congreso ratifica con 140 votos a favor, 100 en contra y 110 abstenciones: basta; el
+  Senado, de 265 miembros, con 130 a favor no llega a la mayoría absoluta (133) y la decisión no
+  queda ratificada.
+  Fuente: RCD 147.4 (la decisión de las Cortes disueltas «será sometida a ratificación», sin mayoría
+  propia, de modo que rige la del RCD 79.1: «la mayoría simple de los miembros presentes») y RS 159
+  («deberá ratificar, por mayoría absoluta de sus miembros, la reforma propuesta»); Sinopsis del
+  art. 168: en el Congreso «bastará la mayoría simple» y en el Senado se exige la absoluta.
+
+Interpretaciones:
+* El art. 168 no dice si reformar el propio art. 168 va por el 167 (lectura literal, adoptada) o por
+  el 168 (doble reforma); la bifurcación queda en `Criterios.reformaDel168PorEl168`.
+  Caso: se reforma el art. 168 por el 167 —tres quintos y referéndum solo si lo piden una décima
+  parte— para quitar la protección del Título II y luego se reforma este: con la lectura literal el
+  segundo paso también va por el 167.
+  Fuente: Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la
+  lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el
+  espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado.
 -/
 
 namespace LeyEspanola.CE.TituloX
 
 open LeyEspanola
+
+/-! ## Criterios interpretativos -/
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 168: ¿reformar el propio art. 168 va por el procedimiento agravado? `false` = no, porque el
+  Título X no figura entre las partes protegidas del art. 168.1 (lectura literal, adoptada); `true` =
+  sí, porque de otro modo se elude la protección en dos pasos.
+  Caso: se reforma el art. 168 por el 167 para quitar la protección del Título II y luego se reforma
+  este: con `false` el segundo paso también va por el 167; con `true`, por el 168.
+  Fuente: Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la
+  lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el
+  espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado. -/
+  reformaDel168PorEl168 : Bool := false
 
 /-! ## Iniciativa -/
 
@@ -74,9 +112,11 @@ inductive Procedimiento where
   deriving Repr, DecidableEq
 
 /-- [CE 168.1] La revisión total o la que afecte a una parte protegida va por el art. 168; las
-demás, por el art. 167. -/
-def procedimiento (p : Propuesta) : Procedimiento :=
-  if p.total || p.articulos.any Protegido then .agravado else .ordinario
+demás, por el art. 167. El caso del propio art. 168 lo decide el criterio `reformaDel168PorEl168`. -/
+def procedimiento (p : Propuesta) (c : Criterios := {}) : Procedimiento :=
+  if p.total || p.articulos.any Protegido || (c.reformaDel168PorEl168 && p.articulos.any (· == 168))
+  then .agravado
+  else .ordinario
 
 /-- El art. 14 (igualdad) está en el Capítulo 2 del Título I pero antes de la Sección 1.ª:
 reformarlo no exige el procedimiento agravado. -/
@@ -91,9 +131,23 @@ theorem reformas_historicas_ordinarias :
     [13, 135, 49, 69].all (fun a => procedimiento { articulos := [a] } == .ordinario) := by
   decide
 
-/-- Lectura literal: el Título X no está protegido, así que reformar el propio art. 168 va por
-el art. 167. (La doctrina discute si eso permitiría eludir el art. 168 en dos pasos.) -/
+/-- Lectura literal, que es la adoptada por defecto: el Título X no está protegido, así que reformar
+el propio art. 168 va por el art. 167 ([CE 168.1]). -/
 theorem reformar_168_es_ordinario : procedimiento { articulos := [168] } = .ordinario := by decide
+
+/-- Con la lectura que protege el propio art. 168, reformarlo exige el procedimiento agravado
+([CE 168.1]). -/
+theorem reformar_168_es_agravado_si_se_protege :
+    procedimiento { articulos := [168] } { reformaDel168PorEl168 := true } = .agravado := by decide
+
+/-- La doble reforma depende del criterio: el mismo proyecto de reforma del art. 168 va por el 167 o
+por el 168 según la lectura ([CE 168.1]). -/
+theorem la_doble_reforma_depende_del_criterio (c : Criterios) :
+    procedimiento { articulos := [168] } { reformaDel168PorEl168 := true } = .agravado ∧
+      procedimiento { articulos := [168] } c =
+        (if c.reformaDel168PorEl168 then .agravado else .ordinario) := by
+  cases c with
+  | mk doble => cases doble <;> decide
 
 /-! ## Procedimiento ordinario (art. 167) -/
 
@@ -170,21 +224,28 @@ structure TramiteAgravado where
   principio : VotacionCortes
   /-- [CE 168.1] Disolución inmediata de las Cortes. -/
   disolucion : Bool
-  /-- [CE 168.2] Las Cámaras elegidas ratifican la decisión (la Constitución no fija la
-  mayoría). -/
-  ratificada : Bool
+  /-- [CE 168.2] Ratificación de la decisión por el Congreso elegido, por mayoría simple. -/
+  ratificacionCongreso : Votacion
+  /-- [CE 168.2] Ratificación de la decisión por el Senado elegido, por mayoría absoluta. -/
+  ratificacionSenado : Votacion
   /-- [CE 168.2] Votación del nuevo texto por las Cámaras elegidas. -/
   texto : VotacionCortes
   /-- [CE 168.3] Resultado del referéndum de ratificación, siempre obligatorio. -/
   referendum : Bool
   deriving Repr
 
-/-- [CE 168.1] [CE 168.2] Aprobación por las Cortes: dos tercios de cada Cámara para el
-principio, disolución, ratificación y dos tercios de ambas Cámaras para el texto. -/
+/-- [CE 168.1] [CE 168.2] Aprobación por las Cortes: dos tercios de cada Cámara para el principio,
+disolución, ratificación por mayoría simple del Congreso y absoluta del Senado, y dos tercios de ambas
+Cámaras para el texto.
+Caso: se ratifica con 140 a favor, 100 en contra y 110 abstenciones en el Congreso, y el Senado de 265
+miembros vota 130 a favor: la ratificación del Congreso basta y la del Senado no.
+Fuente: RCD 147.4 con 79.1 y RS 159; Sinopsis del art. 168. -/
 def TramiteAgravado.AprobadaPorCortes (t : TramiteAgravado) : Prop :=
   Mayoria.dosTercios.Alcanza t.principio.congreso ∧
   Mayoria.dosTercios.Alcanza t.principio.senado ∧
-  t.disolucion = true ∧ t.ratificada = true ∧
+  t.disolucion = true ∧
+  Mayoria.simple.Alcanza t.ratificacionCongreso ∧
+  Mayoria.absoluta.Alcanza t.ratificacionSenado ∧
   Mayoria.dosTercios.Alcanza t.texto.congreso ∧
   Mayoria.dosTercios.Alcanza t.texto.senado
 
@@ -198,6 +259,35 @@ def TramiteAgravado.Aprobada (t : TramiteAgravado) : Prop :=
 instance (t : TramiteAgravado) : Decidable t.Aprobada :=
   inferInstanceAs (Decidable (_ ∧ _))
 
+/-- Una votación que alcanza los dos tercios en las dos Cámaras. -/
+def dosTerciosDeAmbasCamaras : VotacionCortes :=
+  { congreso := { miembros := 350, aFavor := 234, enContra := 116 }
+    senado := { miembros := 265, aFavor := 177, enContra := 88 } }
+
+/-- Un trámite agravado con el principio y el texto aprobados por dos tercios de ambas Cámaras, y la
+ratificación del Congreso con 140 votos a favor, 100 en contra y 110 abstenciones. Los votos del
+Senado en la ratificación se indican aparte. -/
+def tramiteAgravado (aFavorSenado : Nat) : TramiteAgravado where
+  principio := dosTerciosDeAmbasCamaras
+  disolucion := true
+  ratificacionCongreso := { miembros := 350, aFavor := 140, enContra := 100, abstenciones := 110 }
+  ratificacionSenado := { miembros := 265, aFavor := aFavorSenado, enContra := 265 - aFavorSenado }
+  texto := dosTerciosDeAmbasCamaras
+  referendum := true
+
+/-- [CE 168.2] Con 140 votos a favor y 110 abstenciones el Congreso ratifica: la mayoría es simple y
+las abstenciones no cuentan. El Senado necesita la mayoría absoluta: 133 de 265 basta y 130 no. -/
+example : (tramiteAgravado 133).Aprobada := by decide
+example : ¬ (tramiteAgravado 130).AprobadaPorCortes := by decide
+
+/-- [CE 168.2] La ratificación del Congreso es por mayoría simple y la del Senado por mayoría
+absoluta: el mismo número de votos a favor sirve o no según la Cámara. -/
+theorem la_ratificacion_necesita_mayorias_distintas :
+    Mayoria.simple.Alcanza (tramiteAgravado 133).ratificacionCongreso ∧
+      Mayoria.absoluta.Alcanza (tramiteAgravado 133).ratificacionSenado ∧
+        ¬ Mayoria.absoluta.Alcanza (tramiteAgravado 130).ratificacionSenado := by
+  decide
+
 /-- Sin referéndum favorable no hay reforma agravada, aunque las Cortes la aprueben por
 unanimidad. -/
 theorem agravada_exige_referendum (t : TramiteAgravado) (h : t.referendum = false) :
@@ -208,7 +298,7 @@ theorem agravada_exige_referendum (t : TramiteAgravado) (h : t.referendum = fals
 del procedimiento ordinario en las Cámaras que lo votaron. -/
 theorem agravada_supera_ordinaria (t : TramiteAgravado) (h : t.AprobadaPorCortes) :
     AprobadaOrdinaria t.texto :=
-  Or.inl ⟨Mayoria.dosTercios_tresQuintos h.2.2.2.2.1,
-          Mayoria.dosTercios_tresQuintos h.2.2.2.2.2⟩
+  Or.inl ⟨Mayoria.dosTercios_tresQuintos h.2.2.2.2.2.1,
+          Mayoria.dosTercios_tresQuintos h.2.2.2.2.2.2⟩
 
 end LeyEspanola.CE.TituloX
