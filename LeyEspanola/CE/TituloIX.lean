@@ -573,6 +573,11 @@ structure DeclaracionDeInconstitucionalidad where
   sentenciasRecaidas : Nat := 0
   /-- Sentencias que la declaración anula por haber perdido el valor de cosa juzgada. -/
   sentenciasAnuladas : Nat := 0
+  /-- ¿La anulación es la revisión que el art. 40.1 de la LOTC permite —procesos penales o
+  contencioso-administrativos sancionadores en que, como consecuencia de la nulidad de la norma,
+  resulte una reducción de la pena o de la sanción o una exclusión, exención o limitación de la
+  responsabilidad—? -/
+  revisionDelArt40_1DeLaLOTC : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 161.1] La declaración de inconstitucionalidad de una norma jurídica con rango de ley,
@@ -585,28 +590,59 @@ instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.AfectaALaJurispru
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 161.1] «Si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada»: la
-declaración no anula las sentencias recaídas sobre la norma así interpretada, de modo que es conforme
-solo si no anula ninguna. -/
+declaración no anula las sentencias recaídas sobre la norma así interpretada, salvo la revisión que la
+ley orgánica permite a favor del condenado.
+
+Interpretación: el precepto niega el efecto revisor de la declaración, pero no lo prohíbe en todo caso:
+la LOTC 40.1 exceptúa los procesos penales o contencioso-administrativos referentes a un procedimiento
+sancionador en que, como consecuencia de la nulidad de la norma aplicada, resulte una reducción de la
+pena o de la sanción o una exclusión, exención o limitación de la responsabilidad. El modelo recoge esa
+excepción como dato (`revisionDelArt40_1DeLaLOTC`) y no como umbral, porque exige comparar la pena o la
+sanción impuesta con la que la norma anulada permitía.
+Caso: la sentencia firme que condenó por un tipo penal declarado después inconstitucional puede
+revisarse por la LOTC 40.1 y el art. 161.1 no lo impide; anular una sentencia civil firme por la misma
+declaración, en cambio, infringe el precepto.
+Fuente: CE 161.1; LOTC 40.1 (fuentes/es/BOE-A-1979-23709.md); Sinopsis del art. 164
+(https://constitucion.congreso.es/detalle-articulo?numero=164) y del art. 161
+(https://constitucion.congreso.es/detalle-articulo?numero=161), que remiten a la ley orgánica los
+efectos de la declaración sobre los procesos fenecidos. -/
 def DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
     (d : DeclaracionDeInconstitucionalidad) : Prop :=
-  d.sentenciasAnuladas = 0
+  d.sentenciasAnuladas = 0 ∨ d.revisionDelArt40_1DeLaLOTC = true
 
 instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.RespetaLaCosaJuzgada :=
-  inferInstanceAs (Decidable (_ = _))
+  inferInstanceAs (Decidable (_ ∨ _))
 
 example : DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, true, 3, 0, false⟩ := by decide
 example : ¬ DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, false, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, false, 3, 0, false⟩ := by decide
 example : DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
-    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, true, 3, 0, false⟩ := by decide
+/-- [CE 161.1] LOTC 40.1: anular una sentencia recaída sí es conforme cuando es la revisión que la ley
+orgánica permite a favor del condenado. -/
+example : DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    ⟨.leyOrdinaria, true, 3, 1, true⟩ := by decide
+example : ¬ DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    ⟨.leyOrdinaria, true, 3, 1, false⟩ := by decide
 
 /-- [CE 161.1] La declaración afecta a la jurisprudencia, pero no anula las sentencias recaídas: la
-que las anula infringe el precepto. -/
+que las anula infringe el precepto, salvo que sea la revisión a favor del condenado del art. 40.1 de la
+LOTC. -/
 theorem anular_sentencias_recaidas_infringe_el_precepto (d : DeclaracionDeInconstitucionalidad)
-    (h : d.sentenciasAnuladas > 0) : ¬ d.RespetaLaCosaJuzgada := by
-  simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada]
-  omega
+    (h : d.sentenciasAnuladas > 0) (h40 : d.revisionDelArt40_1DeLaLOTC = false) :
+    ¬ d.RespetaLaCosaJuzgada := by
+  rintro (h0 | hr)
+  · omega
+  · rw [h40] at hr
+    exact Bool.noConfusion hr
+
+/-- [CE 161.1] Y al revés: la revisión que la LOTC 40.1 permite —la que reduce la pena o la sanción o
+excluye, exime o limita la responsabilidad— no es una infracción del precepto, aunque anule sentencias
+recaídas. -/
+theorem la_revision_del_40_1_no_infringe_el_precepto (d : DeclaracionDeInconstitucionalidad)
+    (h40 : d.revisionDelArt40_1DeLaLOTC = true) : d.RespetaLaCosaJuzgada := by
+  simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada, h40]
 
 /-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo: el art.
 161.1.b remite a «los derechos y libertades referidos en el artículo 53, 2», así que es exactamente
@@ -1242,8 +1278,12 @@ theorem el_mismo_dia_no_hay_cosa_juzgada :
 theorem al_dia_siguiente_hay_cosa_juzgada :
     Sentencia.CosaJuzgada ⟨.otra, true, false, false, 1⟩ := by decide
 
-/-- [CE 164.1] Una sentencia con votos particulares que no los publica incumple el precepto, y por eso
-no es cosa juzgada. -/
+/-- [CE 164.1] Una sentencia con votos particulares que no los publica incumple el deber de publicarlos,
+pero la sentencia sigue siendo cosa juzgada: la publicación de los votos es un mandato aparte del de la
+firmeza y su incumplimiento no la retrasa ni la deja sin efecto (LOTC 38.1: las sentencias de los
+procedimientos de inconstitucionalidad «tendrán el valor de cosa juzgada ... desde la fecha de su
+publicación en el Boletín Oficial del Estado»), de modo que lo que aquí se niega es la publicación
+conforme, no la cosa juzgada. -/
 theorem sin_los_votos_particulares_no_hay_publicacion_conforme
     (s : Sentencia) (hv : s.hayVotosParticulares = true)
     (hp : s.publicadosConLaSentencia = false) : ¬ s.PublicacionConforme := by

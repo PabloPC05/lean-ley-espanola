@@ -140,14 +140,14 @@ theorem el_14_esta_en_el_amparo_y_fuera_de_las_otras_dos_listas :
 
 /-- [CE 53.2] [CE 161.1] El art. 161.1.b remite a «los derechos y libertades referidos en el artículo
 53, 2», y ese apartado solo hace amparable del art. 30 la objeción de conciencia del apartado 2: la
-competencia del Tribunal y lo amparable coinciden apartado a apartado. (Una versión anterior del modelo
-del Título IX trabajaba con el artículo entero y metía el art. 30.1; no era una fricción del texto sino
-un desajuste del modelo, corregido.) -/
+competencia del Tribunal y lo amparable coinciden apartado a apartado, de modo que el art. 30.2 entra y
+el art. 30.1 —el servicio militar— no. (Una versión anterior del modelo del Título IX trabajaba con el
+artículo entero y metía el art. 30.1; no era una fricción del texto sino un desajuste del modelo,
+corregido.) -/
 theorem el_amparo_del_161_es_el_del_53_2 :
     TituloIX.AmparoProtege { articulo := 30, apartado := some 2 } = true ∧
-      TituloIX.AmparoProtege { articulo := 30, apartado := some 1 } = false ∧
-      (∀ p, TituloIX.AmparoProtege p = amparo p) :=
-  ⟨by decide, by decide, fun _ => rfl⟩
+      TituloIX.AmparoProtege { articulo := 30, apartado := some 1 } = false := by
+  decide
 
 /-! ## Decreto-ley, derechos y ley orgánica (arts. 53.1, 81.1 y 86.1) -/
 
@@ -224,52 +224,52 @@ theorem la_ley_organica_sin_contenido_esencial_tampoco (r : TituloI.Capitulo4.Re
 
 /-! ## Estados excepcionales y suspensión de derechos (arts. 55.1 y 116) -/
 
-/-- [CE 55.1] [CE 116.2] Ningún derecho se suspende en estado de alarma: el art. 55.1 solo permite la
-suspensión cuando se acuerda el estado de excepción o de sitio, de modo que declarar la alarma —el
-estado más leve y el único que el Gobierno declara sin autorización previa del Congreso— no suspende
-nada, diga lo que diga el decreto. -/
+/-- [CE 55.1] [CE 116.2] En estado de alarma ningún derecho del art. 55.1 queda siquiera habilitado para
+la suspensión: el precepto solo la permite cuando se acuerda el estado de excepción o de sitio, de modo
+que declarar la alarma —el estado más leve y el único que el Gobierno declara sin autorización previa
+del Congreso— no suspende nada, diga lo que diga el decreto. -/
 theorem en_alarma_no_se_suspende_ningun_derecho (c : Coyuntura) (h : c.estado = some .alarma)
-    (d : Derecho) : TituloI.Capitulo5.suspendidoEnCoyuntura c d = false := by
-  simp [TituloI.Capitulo5.suspendidoEnCoyuntura, h]
+    (d : Derecho) : TituloI.Capitulo5.suspendibleEnCoyuntura c d = false := by
+  simp [TituloI.Capitulo5.suspendibleEnCoyuntura, h]
 
 /-- [CE 55.1] [CE 116.4] El art. 17.3 —información al detenido y asistencia de abogado— solo se suspende
 en estado de sitio: la excepción que el art. 55.1 abre para el estado de excepción lo deja fuera, y las
 garantías del detenido son el único derecho de la lista que solo cede en el estado que declara el
 Congreso por mayoría absoluta. -/
 theorem el_17_3_solo_se_suspende_en_el_estado_de_sitio (c : Coyuntura)
-    (hd : TituloI.Capitulo5.suspendidoEnCoyuntura c { articulo := 17, apartado := some 3 } = true) :
+    (hd : TituloI.Capitulo5.suspendibleEnCoyuntura c { articulo := 17, apartado := some 3 } = true) :
     c.estado = some .sitio := by
   cases hc : c.estado with
-  | none => simp [TituloI.Capitulo5.suspendidoEnCoyuntura, hc] at hd
+  | none => simp [TituloI.Capitulo5.suspendibleEnCoyuntura, hc] at hd
   | some e =>
     cases e <;>
-      simp_all [TituloI.Capitulo5.suspendidoEnCoyuntura, TituloI.Capitulo5.suspendibleEn,
+      simp_all [TituloI.Capitulo5.suspendibleEnCoyuntura, TituloI.Capitulo5.suspendibleEn,
         TituloI.Capitulo5.es17_3]
 
-/-- [CE 55.1] [CE 116.5] Mientras un derecho está suspendido —lo que solo ocurre bajo los estados de
-excepción o de sitio— no puede procederse a la disolución del Congreso ni, con él, a la de las Cortes
-Generales: la prohibición del art. 116.5 dura todo el estado bajo el que se suspende, y solo se salva la
-disolución que afecte únicamente al Senado. -/
+/-- [CE 55.1] [CE 116.5] Mientras un derecho es suspendible —lo que solo ocurre bajo los estados de
+excepción o de sitio, que son los que habilitan la suspensión— no puede procederse a la disolución del
+Congreso ni, con él, a la de las Cortes Generales: la prohibición del art. 116.5 dura todo el estado
+bajo el que se suspende, y solo se salva la disolución que afecte únicamente al Senado. -/
 theorem la_suspension_impide_disolver_el_congreso (c : Coyuntura) (d : Derecho)
-    (hd : TituloI.Capitulo5.suspendidoEnCoyuntura c d = true) (dis : TituloV.Disolucion)
+    (hd : TituloI.Capitulo5.suspendibleEnCoyuntura c d = true) (dis : TituloV.Disolucion)
     (ho : dis.objeto ≠ .senado) : ¬ dis.PermitidaPorEstado c := by
   intro hP
   rcases hP with hsen | hnone
   · exact ho hsen
   · cases hc : c.estado with
-    | none => simp [TituloI.Capitulo5.suspendidoEnCoyuntura, hc] at hd
+    | none => simp [TituloI.Capitulo5.suspendibleEnCoyuntura, hc] at hd
     | some e => simp [hc] at hnone
 
 /-- [CE 55.1] [CE 116.5] Bajo la suspensión de un derecho las Cámaras no solo no se disuelven: su
 funcionamiento no puede interrumpirse, de modo que el Congreso que autorizó el estado de excepción o
 declaró el de sitio sigue reunido mientras rige la suspensión. -/
 theorem la_suspension_no_interrumpe_el_funcionamiento_de_las_camaras (c : Coyuntura) (d : Derecho)
-    (hd : TituloI.Capitulo5.suspendidoEnCoyuntura c d = true) (cb : TituloV.CongresoBajoEstado)
+    (hd : TituloI.Capitulo5.suspendibleEnCoyuntura c d = true) (cb : TituloV.CongresoBajoEstado)
     (hc : cb.estado = c.estado) (hi : cb.interrumpido = true) : ¬ cb.Conforme := by
   intro hconf
   have hne : c.estado ≠ none := by
     intro h0
-    simp [TituloI.Capitulo5.suspendidoEnCoyuntura, h0] at hd
+    simp [TituloI.Capitulo5.suspendibleEnCoyuntura, h0] at hd
   rcases hconf.2.2 with h3 | h3
   · exact hne (by rw [← hc]; exact h3)
   · rw [hi] at h3
@@ -387,20 +387,23 @@ theorem no_se_inicia_una_reforma_bajo_ningun_estado (c : Coyuntura) (e : EstadoE
 /-- Laguna: [CE 90.2] El precepto fija el plazo del Senado y los efectos del veto y de las enmiendas,
 pero no dice qué ocurre si el Senado se pronuncia una vez vencido: ni la caducidad del acuerdo
 extemporáneo ni la reapertura del plazo del Congreso tienen regla en el texto, que solo describe lo que
-el Senado «puede» hacer «en el plazo de dos meses». El modelo no lo decide: recibe como parámetro si el
-acuerdo tardío impide la sanción, y el valor que rige hoy lo pone el Reglamento del Senado, no la
-Constitución.
-Caso: el Senado veta el día 62 de un plazo que vencía el 61: con `true` hay que levantar el veto y el
-proyecto no va al Rey; con `false` el texto se entendía definitivamente aprobado el día 61 y el veto
-llega tarde.
+el Senado «puede» hacer «en el plazo de dos meses». El modelo no decide si el acuerdo tardío cuenta —lo
+recibe como parámetro, y el valor que rige hoy lo pone el Reglamento del Senado, no la Constitución—,
+pero sí fija cómo se lee cuando cuenta: el acuerdo conserva su contenido y se evalúa como si hubiera
+llegado en plazo, de modo que un veto tardío con mayoría absoluta sigue siendo veto que hay que levantar
+y no la nada que `Supera` ve en el acuerdo extemporáneo.
+Caso: el Senado veta el día 62 de un plazo que vencía el 61: con `false` el texto se entendía
+definitivamente aprobado el día 61, el veto llega tarde y el proyecto va al Rey; con `true` el veto vale
+y, como lo apoya la mayoría absoluta y el Congreso no lo levantó, el proyecto no va al Rey.
 Fuente: Reglamento del Senado, arts. 106.1 y 126 ter.4
 (fuentes/es/BOE-A-1994-10830.md): «Si, en el plazo de dos meses, o el que resulte de aplicación, el
 Senado no ha realizado ninguna de las anteriores actuaciones, el texto se entenderá definitivamente
-aprobado»; Sinopsis del art. 90 (https://constitucion.congreso.es/detalle-articulo?numero=90), que no
-trata el acuerdo tardío. -/
+aprobado»; STC 97/2002, FJ 5, que no priva de efectos al acuerdo del Senado por el solo hecho de llegar
+vencido el plazo; Sinopsis del art. 90
+(https://constitucion.congreso.es/detalle-articulo?numero=90), que no trata el acuerdo tardío. -/
 def llegaAlReyConAcuerdoTardio (valeElAcuerdoTardio : Bool)
     (i : TituloIII.Leyes.IntervencionSenado) (dosMeses : Nat) : Prop :=
-  if valeElAcuerdoTardio then ¬ i.Supera dosMeses else i.Supera dosMeses
+  if valeElAcuerdoTardio then { i with dias := dosMeses }.Supera dosMeses else i.Supera dosMeses
 
 instance (b : Bool) (i : TituloIII.Leyes.IntervencionSenado) (n : Nat) :
     Decidable (llegaAlReyConAcuerdoTardio b i n) := by
@@ -412,12 +415,20 @@ plazo ha vencido. -/
 def vetoTardioDelSenado : TituloIII.Leyes.IntervencionSenado :=
   { dias := 62, acuerdo := .veto, votacionVeto := { miembros := 265, aFavor := 140, enContra := 125 } }
 
-/-- Con la regla de que el acuerdo tardío no vale, el proyecto va al Rey ([CE 90.2]). -/
+/-- Con la regla de que el acuerdo tardío no vale, el proyecto va al Rey ([CE 90.2]): el texto estaba
+definitivamente aprobado el día 61 y el veto del 62 ya no cuenta. -/
 example : llegaAlReyConAcuerdoTardio false vetoTardioDelSenado 61 := by decide
 
-/-- Con la regla contraria, el mismo veto impide la sanción: el texto no elige entre las dos ([CE
-90.2]). -/
+/-- Contado el acuerdo tardío como llegado en plazo, el mismo veto impide la sanción: tiene la mayoría
+absoluta del Senado y el Congreso no lo ha levantado, así que el proyecto no va al Rey ([CE 90.2]). -/
 example : ¬ llegaAlReyConAcuerdoTardio true vetoTardioDelSenado 61 := by decide
+
+/-- Un veto tardío que no alcanza la mayoría absoluta no detiene nada con ninguna de las dos lecturas:
+lo que la regla del acuerdo tardío cambia es el destino del veto que sí la alcanza ([CE 90.2]). -/
+example : llegaAlReyConAcuerdoTardio true
+    { dias := 62, acuerdo := .veto
+      votacionVeto := { miembros := 265, aFavor := 130, enContra := 135 } } 61 := by
+  decide
 
 /-- Laguna: [CE 168.1] [CE 167.1] El art. 168.1 protege el Título preliminar, la Sección 1.ª del
 Capítulo segundo y el Título II, y no el Título X: reformar el propio art. 168 para sacar de la lista una

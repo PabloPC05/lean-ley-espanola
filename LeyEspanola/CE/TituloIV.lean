@@ -115,6 +115,20 @@ structure Criterios where
   cualquier otro delito contra la seguridad del Estado en el ejercicio de sus funciones» (el inciso
   califica el bloque entero). El Reglamento del Congreso, art. 169, no aborda el inciso. -/
   elIncisoAlcanzaTambienALaTraicion : Bool := true
+  /-- Art. 102.3: «La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del
+  presente artículo». `true` = la exclusión alcanza todo el artículo, también los demás delitos
+  cometidos en el ejercicio de las funciones (lectura adoptada); `false` = solo alcanza a los delitos
+  del apartado 2 (traición y delitos contra la seguridad del Estado).
+  Caso: un ministro condenado por malversación de caudales en el ejercicio de su cargo: con la lectura
+  adoptada no cabe indultarlo; con la otra, sí, porque el apartado 2 no nombra ese delito.
+  Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102): el
+  precepto dice «a ninguno de los supuestos del presente artículo» y el comentario oficial deja
+  planteada la duda entre «cualquier supuesto de responsabilidad criminal» y la condena «por los
+  delitos que se citan en el artículo 102.2»; STC 137/2025, de 26 de junio (BOE-A-2025-15939), FJ
+  10.2, que al enjuiciar la amnistía recuerda que el art. 102.3 CE excluye la gracia respecto del
+  Presidente y de los demás miembros del Gobierno, como garantía frente al poder de influir de los
+  propios responsables. -/
+  laGraciaSeExcluyeEnTodoElArticulo : Bool := true
   /-- Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface
   la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface,
   porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos
@@ -1311,21 +1325,53 @@ theorem votacion_incoherente_no_aprueba_la_acusacion (c : Criterios) (a : Acusac
   intro hProc
   exact hc (hProc he).2.2
 
-/-- [CE 102.3] Sujetos a los que alcanza el artículo: los miembros del Gobierno enjuiciados por los
-delitos de los apartados anteriores. -/
+/-- [CE 102.3] Supuestos del artículo a efectos de la exclusión de la prerrogativa de gracia. -/
 inductive SujetoGracia where
-  /-- Miembro del Gobierno en el supuesto del artículo. -/
-  | miembroDelGobierno
+  /-- Miembro del Gobierno enjuiciado por traición o por cualquier delito contra la seguridad del
+  Estado en el ejercicio de sus funciones: es el supuesto del apartado 2. -/
+  | traicionOSeguridadDelEstado
+  /-- Miembro del Gobierno enjuiciado por cualquier otro delito en el ejercicio de sus funciones. -/
+  | otroDelitoEnElEjercicioDeFunciones
   deriving Repr, DecidableEq
 
-/-- [CE 102.3] La prerrogativa real de gracia no se aplica a ninguno de los supuestos del artículo. El
-precepto no dice nada de los demás supuestos, de modo que el modelo no afirma que la gracia proceda
-fuera de él: solo formaliza la exclusión. -/
-def AdmiteGracia (_ : SujetoGracia) : Prop := False
+/-- [CE 102.3] «La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del
+presente artículo»: la exclusión alcanza siempre al supuesto del apartado 2 y, con la lectura
+adoptada, también a los demás delitos cometidos en el ejercicio de las funciones, de modo que el
+precepto cierra la gracia para todo miembro del Gobierno enjuiciado por su gestión.
+Interpretación: el precepto dice «del presente artículo» y no «del apartado anterior», y el artículo
+cubre toda la responsabilidad criminal de los miembros del Gobierno (apartado 1); la lectura estricta
+—la de los solos delitos del apartado 2— es el criterio `laGraciaSeExcluyeEnTodoElArticulo`.
+Simplificación: el modelo no tiene dimensión temporal y no distingue los hechos anteriores a la toma
+de posesión ni la condena posterior al cese, que la Sinopsis discute.
+Caso: un ministro condenado por un delito de cohecho en el ejercicio de su cargo: con la lectura
+adoptada no puede ser indultado; con la estricta, sí, porque el cohecho no es traición ni delito
+contra la seguridad del Estado.
+Fuente: CE 102.3; Sinopsis del art. 102
+(https://constitucion.congreso.es/detalle-articulo?numero=102), que afirma que el precepto «excluye la
+posibilidad de hacer uso de dicha prerrogativa en los supuestos previstos en el artículo 102» y deja
+abierta la duda entre «cualquier supuesto de responsabilidad criminal» y los delitos del apartado 2;
+STC 137/2025, de 26 de junio (BOE-A-2025-15939), FJ 10.2. -/
+def AdmiteGracia (c : Criterios) : SujetoGracia → Prop
+  | .traicionOSeguridadDelEstado => False
+  | .otroDelitoEnElEjercicioDeFunciones => c.laGraciaSeExcluyeEnTodoElArticulo = false
 
-instance (s : SujetoGracia) : Decidable (AdmiteGracia s) := inferInstanceAs (Decidable False)
+instance (c : Criterios) : DecidablePred (AdmiteGracia c) := fun s => by
+  cases s <;> simp only [AdmiteGracia] <;> infer_instance
 
-example : ¬ AdmiteGracia .miembroDelGobierno := by decide
+/-- El supuesto del apartado 2 no admite la gracia en ninguna de las dos lecturas. -/
+example : ¬ AdmiteGracia {} .traicionOSeguridadDelEstado := by decide
+/-- Con la lectura adoptada, tampoco los demás delitos en el ejercicio de las funciones. -/
+example : ¬ AdmiteGracia {} .otroDelitoEnElEjercicioDeFunciones := by decide
+/-- Con la lectura estricta, la gracia sí alcanza a los demás delitos del artículo. -/
+example :
+    AdmiteGracia { laGraciaSeExcluyeEnTodoElArticulo := false }
+      .otroDelitoEnElEjercicioDeFunciones := by
+  decide
+
+/-- [CE 102.3] Con la lectura adoptada, ningún supuesto del artículo admite la prerrogativa de gracia:
+la exclusión no depende del delito que se haya cometido. -/
+theorem la_gracia_no_alcanza_ningun_supuesto (s : SujetoGracia) : ¬ AdmiteGracia {} s := by
+  cases s <;> decide
 
 /-! ## Art. 103: la Administración Pública -/
 
@@ -1619,6 +1665,57 @@ theorem motivo_excluye_el_acceso (s : SolicitudAcceso) (m : MotivoExclusion)
   rw [h] at hm
   simp at hm
 
+/-- [CE 105.c] Trámite de audiencia del interesado en el procedimiento de producción de los actos
+administrativos. -/
+structure AudienciaInteresado where
+  /-- ¿Concurre el supuesto en que el trámite procede, es decir, el acto afecta a sus derechos e
+  intereses? -/
+  procede : Bool
+  /-- ¿La ley que regula el procedimiento prevé y regula el trámite de audiencia? -/
+  laLeyLaPreve : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 105.c] El procedimiento a través del cual deben producirse los actos administrativos ha de
+garantizar, «cuando proceda», la audiencia del interesado: no en todo caso, pero sí siempre que el
+trámite proceda.
+Interpretación: el «cuando proceda» remite a la ley, que es la que fija los supuestos; el modelo lo
+representa con el campo `procede` y no con un catálogo de casos. Lo que la Constitución garantiza es
+una sola cosa: que, cuando el trámite procede, la ley lo prevea.
+Simplificación: no se modela el contenido del trámite —puesta de manifiesto del expediente y plazo de
+diez días para alegar (Ley 39/2015, art. 82.1)—, solo su previsión legal.
+Caso: un procedimiento en el que el trámite procede y la ley lo regula cumple, aunque el interesado no
+haya alegado nada; uno en el que el trámite procede y la ley no lo prevé no cumple, y no lo salva que
+el interesado pueda alegar por otra vía.
+Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): «el
+artículo 105.c) no garantiza su audiencia en cualquier caso, sino que esta se otorgará "cuando
+proceda"»; Ley 39/2015, art. 82.1 (instruidos los procedimientos, e inmediatamente antes de redactar
+la propuesta de resolución, se pondrán de manifiesto a los interesados, que dispondrán de un plazo de
+diez días para alegar) y art. 82.4 (supuestos en que se puede prescindir del trámite); STC 110/2018,
+FJ 4, y STC 55/2018, FJ 6 c), que anudan la audiencia a la garantía del procedimiento administrativo. -/
+def AudienciaGarantizada (a : AudienciaInteresado) : Prop :=
+  a.procede = true → a.laLeyLaPreve = true
+
+instance (a : AudienciaInteresado) : Decidable (AudienciaGarantizada a) :=
+  inferInstanceAs (Decidable (_ → _))
+
+example : AudienciaGarantizada ⟨true, true⟩ := by decide
+/-- Cuando el trámite no procede, el apartado no exige que la ley lo prevea. -/
+example : AudienciaGarantizada ⟨false, false⟩ := by decide
+example : ¬ AudienciaGarantizada ⟨true, false⟩ := by decide
+
+/-- [CE 105.c] Cuando el trámite procede, basta con que la ley lo prevea para que la garantía se
+cumpla. -/
+theorem con_prevision_legal_hay_garantia (a : AudienciaInteresado) (h : a.laLeyLaPreve = true) :
+    AudienciaGarantizada a := fun _ => h
+
+/-- [CE 105.c] Si el trámite procede y la ley no lo prevé, el procedimiento no cumple el apartado. -/
+theorem sin_prevision_legal_no_hay_garantia (a : AudienciaInteresado) (hp : a.procede = true)
+    (hl : a.laLeyLaPreve = false) : ¬ AudienciaGarantizada a := by
+  intro h
+  have h' : a.laLeyLaPreve = true := h hp
+  rw [hl] at h'
+  exact Bool.noConfusion h'
+
 /-! ## Art. 106: control judicial e indemnización -/
 
 /-- [CE 106.1] Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación
@@ -1725,10 +1822,13 @@ Fuente: Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo
 responsabilidad es objetiva, «sin culpa», y solo se excluye la fuerza mayor. Ley 40/2015, art. 32.1:
 responde la Administración por el funcionamiento «normal o anormal de los servicios públicos salvo en los
 casos de fuerza mayor o de daños que el particular tenga el deber jurídico de soportar de acuerdo con la
-Ley»; art. 34.1 in fine: solo se exceptúan los daños que «no se hubiesen podido prever o evitar según el
-estado de los conocimientos de la ciencia o de la técnica». STC 15/2016, FJ 3: la responsabilidad es
-objetiva «por cualquier funcionamiento normal o anormal del servicio público, según … el art. 32.1» de la
-Ley 40/2015. -/
+Ley»; art. 34.1, segunda frase: «No serán indemnizables los daños que se deriven de hechos o
+circunstancias que no se hubiesen podido prever o evitar según el estado de los conocimientos de la
+ciencia o de la técnica existentes en el momento de producción de aquéllos, todo ello sin perjuicio de
+las prestaciones asistenciales o económicas que las leyes puedan establecer para estos casos» (exclusión
+de los riesgos del desarrollo, que no es fuerza mayor). STC 15/2016, FJ 3: la responsabilidad es objetiva
+«por cualquier funcionamiento normal o anormal del servicio público, según … el art. 32.1» de la Ley
+40/2015. -/
 def Lesion.Indemnizable (l : Lesion) : Prop :=
   l.consecuenciaDeLosServiciosPublicos = true ∧ l.fuerzaMayor = false
 

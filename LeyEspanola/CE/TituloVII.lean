@@ -852,10 +852,12 @@ example : vigencia false = .prorrogadosLosAnteriores := by decide
 theorem sin_presupuestos_nuevos_rigen_los_anteriores :
     vigencia false = .prorrogadosLosAnteriores := by decide
 
-/-- Nunca hay un ejercicio sin presupuestos: o los nuevos o los prorrogados ([CE 134.4]). -/
-theorem nunca_hay_ejercicio_sin_presupuestos (aprobada : Bool) :
-    vigencia aprobada = .nuevos ∨ vigencia aprobada = .prorrogadosLosAnteriores := by
-  cases aprobada <;> decide
+/-- Los Presupuestos anteriores se prorrogan solo si la Ley de Presupuestos no se aprueba antes del
+primer día del ejercicio: si hay presupuestos nuevos, no hay prórroga ([CE 134.4]). -/
+theorem prorrogados_solo_si_no_hay_presupuestos_nuevos (aprobadaAntesDelPrimerDia : Bool) :
+    vigencia aprobadaAntesDelPrimerDia = .prorrogadosLosAnteriores ↔
+      aprobadaAntesDelPrimerDia = false := by
+  cases aprobadaAntesDelPrimerDia <;> decide
 
 /-- Clases de iniciativa parlamentaria sobre el gasto y los ingresos. -/
 inductive ClaseDeIniciativa where
@@ -876,6 +878,9 @@ structure Iniciativa where
   aumentaCreditos : Bool := false
   /-- ¿Supone disminución de los ingresos presupuestarios? -/
   disminuyeIngresos : Bool := false
+  /-- ¿Recae el efecto sobre los créditos y los ingresos del Presupuesto en vigor, y no sobre los de
+  un ejercicio posterior? -/
+  afectaAlPresupuestoEnVigor : Bool := true
   /-- ¿Ha dado su conformidad el Gobierno? -/
   conformidadDelGobierno : Bool := false
   /-- ¿Recae sobre créditos ya presupuestados, y no sobre gasto nuevo que los Presupuestos no
@@ -887,6 +892,7 @@ structure Iniciativa where
 
 /-- [CE 134.6] Toda proposición o enmienda que suponga aumento de los créditos o disminución de los
 ingresos presupuestarios requiere la conformidad del Gobierno para su tramitación.
+
 Interpretación: la exigencia mira a los créditos ya presupuestados —aumentarlos o mermar los ingresos
 que los financian—, no al gasto nuevo que la iniciativa crea al margen de ellos; y la conformidad
 tiene por término una disconformidad motivada del Gobierno, de modo que una negativa sin razones no
@@ -898,28 +904,51 @@ disconformidad del Gobierno no está motivada.
 Fuente: CE 134.6; STC 34/2018 (BOE-A-2018-6826) y SSTC 223/2006 y 242/2006, sobre el alcance de la
 conformidad del Gobierno y de la disconformidad motivada en las iniciativas con efectos
 presupuestarios. El texto no enumera los supuestos ni fija la forma de la motivación, que entra como
-dato. -/
+dato.
+
+Interpretación: los «créditos» y los «ingresos presupuestarios» son los del Presupuesto en vigor: la
+conformidad del Gobierno no se exige cuando la iniciativa no afecta al ejercicio en curso, aunque su
+efecto económico en ejercicios posteriores sea cierto. Es el campo `afectaAlPresupuestoEnVigor`.
+Caso: una enmienda que sube la dotación de un programa con cargo al Presupuesto ya aprobado necesita
+la conformidad del Gobierno; otra que encomienda ese mismo gasto a los Presupuestos del ejercicio
+siguiente, aún sin aprobar, no.
+Fuente: STC 135/2025, FJ 3.c y 4.c (BOE-A-2025-14588): el Pleno levanta un veto que no se refería al
+Presupuesto en vigor sino al eventual impacto sobre los objetivos plurianuales de estabilidad
+presupuestaria; STC 167/2023, FJ 10.c (BOE-A-2023-25988): es indebida la aceptación del veto
+gubernamental a una iniciativa que no afectaba al Presupuesto en vigor; STC 34/2018, FJ 7.b, sobre la
+conexión exigible con los ingresos y gastos públicos. -/
 def Iniciativa.RequiereConformidadDelGobierno (i : Iniciativa) : Prop :=
   i.clase ≠ .proyectoDeLey ∧ i.recaeEnCreditosPresupuestados = true ∧
-    (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
+    i.afectaAlPresupuestoEnVigor = true ∧
+      (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
 
 instance (i : Iniciativa) : Decidable i.RequiereConformidadDelGobierno :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Un proyecto de ley del Gobierno que aumenta el gasto. -/
-def proyectoDeLeyDelGobierno : Iniciativa := ⟨.proyectoDeLey, true, true, false, false, true, true⟩
+def proyectoDeLeyDelGobierno : Iniciativa :=
+  ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩
 
 example :
-    (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    (⟨.enmienda, true, true, false, true, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example :
-    ¬ (⟨.enmienda, true, false, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    ¬ (⟨.enmienda, true, false, false, true, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example : ¬ proyectoDeLeyDelGobierno.RequiereConformidadDelGobierno := by decide
 /-- Una enmienda que crea gasto nuevo sin crédito presupuestado no requiere la conformidad del
 Gobierno ([CE 134.6]). -/
 example :
-    ¬ (⟨.enmienda, true, true, false, false, false, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    ¬ (⟨.enmienda, true, true, false, true, false, false, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
+  decide
+/-- Una enmienda que aumenta el gasto de un ejercicio posterior, no del Presupuesto en vigor, no
+requiere la conformidad del Gobierno ([CE 134.6]). -/
+example :
+    ¬ (⟨.enmienda, true, true, false, false, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 
 /-- [CE 134.6] Una iniciativa es tramitable si, cuando requiere conformidad del Gobierno, la tiene o
@@ -947,44 +976,57 @@ instance (i : Iniciativa) : Decidable i.HabilitadaPorEl1345 := by
 
 example : proyectoDeLeyDelGobierno.HabilitadaPorEl1345 := by decide
 example :
-    ¬ (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.enmienda, true, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 example :
-    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, false, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 /-- Un proyecto del Gobierno que no aumenta el gasto ni disminuye los ingresos no es de los del
 art. 134.5. -/
 example :
-    ¬ (⟨.proyectoDeLey, true, false, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, true, false, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 
-example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, true, true⟩ := by decide
-example : ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
-example : Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
-example : Iniciativa.Tramitable ⟨.enmienda, true, false, false, false, true, true⟩ := by decide
+example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, true, true, true⟩ := by decide
+example :
+    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, true⟩ := by
+  decide
+example :
+    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩ := by
+  decide
+example :
+    Iniciativa.Tramitable ⟨.enmienda, true, false, false, true, false, true, true⟩ := by
+  decide
 /-- Sin conformidad del Gobierno, la disconformidad no motivada no impide tramitar la iniciativa
 ([CE 134.6]). -/
-example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, false⟩ := by decide
+example :
+    Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, false⟩ := by
+  decide
 
 /-- Una enmienda que aumenta el gasto sin la conformidad del Gobierno, y con la disconformidad de
 éste motivada, no se puede tramitar ([CE 134.6]). -/
 theorem enmienda_que_aumenta_el_gasto_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, true⟩ := by decide
 
 /-- Una proposición de ley que disminuye los ingresos tampoco, sin conformidad del Gobierno y con su
 disconformidad motivada ([CE 134.6]). -/
 theorem proposicion_que_disminuye_ingresos_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, false, true, true⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, true, false, true, true⟩ := by
+  decide
 
 /-- El proyecto de ley del Gobierno no necesita conformidad de sí mismo: la exigencia del art.
 134.6 alcanza a proposiciones y enmiendas ([CE 134.6]). -/
 theorem el_proyecto_del_gobierno_no_necesita_conformidad :
-    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
+    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩ := by decide
 
 /-- Sin los Presupuestos aprobados no se da el supuesto del art. 134.5: la facultad de presentar
 proyectos que aumenten el gasto del mismo ejercicio presupone que se hayan aprobado ([CE 134.5]). -/
 theorem sin_presupuestos_aprobados_no_hay_facultad_del_134_5 :
-    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, false, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 
 /-- Una ley de presupuestos y sus efectos sobre los tributos. -/

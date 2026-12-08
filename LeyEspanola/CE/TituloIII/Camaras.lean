@@ -161,8 +161,8 @@ theorem las_cortes_tienen_dos_camaras : camarasDeLasCortes.length = 2 := by deci
 theorem toda_camara_es_de_las_cortes (c : Camara) : esCamaraDeLasCortes c := by
   cases c <;> decide
 
-/-- [CE 66.2] Competencias de las Cortes Generales. `otra` recoge «las demás competencias que les
-atribuya la Constitución», que no se enumeran aquí. -/
+/-- [CE 66.2] Competencias de las Cortes Generales: las tres que enumera el apartado y, en `otra`,
+las demás que la Constitución les atribuya, que no son todas las que el texto reparte. -/
 inductive Competencia where
   /-- [CE 66.2] Potestad legislativa del Estado. -/
   | potestadLegislativa
@@ -170,19 +170,71 @@ inductive Competencia where
   | presupuestos
   /-- [CE 66.2] Control de la acción del Gobierno. -/
   | controlDelGobierno
-  /-- [CE 66.2] Las demás competencias que atribuya la Constitución. -/
+  /-- [CE 66.2] Una de las demás competencias que la Constitución atribuya a las Cortes Generales;
+  solo cuenta como suya si su artículo está en `articulosQueAtribuyenCompetenciaALasCortes`. -/
   | otra (a : Articulo)
   deriving Repr, DecidableEq
 
-/-- [CE 66.2] ¿Ejerce el órgano `o` la competencia `c`? Las cuatro competencias del art. 66.2 son
-de las Cortes Generales: ni el Rey ni el Gobierno las ejercen por sí mismos. -/
-def EjerceCompetencia (o : Organo) (_ : Competencia) : Prop := o = .cortesGenerales
+/-- [CE 66.2] Artículos que atribuyen expresamente una competencia a las Cortes Generales, además
+de las tres del apartado: los cinco del Título II que el art. 74.1 manda ejercer en sesión conjunta
+(57, 59, 60, 61 y 63), los tres que el art. 74.2 llama «decisiones de las Cortes Generales» (94.1,
+145.2 y 158.2) y los del art. 150 que se las atribuyen (150.1 y 150.3).
+Simplificación: la lista es por artículo y no por apartado, porque `Articulo` es el número del
+artículo, de modo que un artículo con apartados de destinatario distinto entra o sale entero.
+Caso: el art. 57 entra por su apartado 3 —la provisión de la sucesión— y con él su apartado 5, que
+manda resolver las abdicaciones por ley orgánica y por tanto es materia legislativa; el art. 97 no
+entra, y por eso la dirección de la política interior y exterior no es competencia de las Cortes.
+Fuente: CE art. 74.1 («competencias no legislativas que el Título II atribuye expresamente a las
+Cortes Generales»), art. 74.2 («las decisiones de las Cortes Generales previstas en los artículos
+94, 1, 145, 2 y 158, 2»), art. 150.1 («Las Cortes Generales ... podrán atribuir») y art. 150.3
+(«corresponde a las Cortes Generales ... la apreciación de esta necesidad»); Sinopsis del art. 74
+(https://constitucion.congreso.es/detalle-articulo?numero=74), que enumera las competencias de la
+Corona que se deciden en sesión conjunta. -/
+def articulosQueAtribuyenCompetenciaALasCortes : List Articulo :=
+  [57, 59, 60, 61, 63, 94, 145, 150, 158]
 
-instance (o : Organo) (c : Competencia) : Decidable (EjerceCompetencia o c) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 66.2] ¿Ejerce el órgano `o` la competencia `c`? Las tres competencias del apartado y las
+«demás» que la Constitución atribuye a las Cortes Generales las ejercen ellas, no el Rey ni el
+Gobierno. La lista de `otra` es cerrada: un artículo que atribuye la función a otro órgano no es
+una competencia de las Cortes.
+Interpretación: el art. 66.2 no hace a las Cortes titulares de cualquier competencia que el texto
+reparte, sino de las que les atribuye expresamente; las demás son de otros órganos.
+Caso: si las Cortes asumieran la dirección de la política exterior, no estarían ejerciendo una
+competencia del art. 66.2, y el modelo lo dice con `¬ EjerceCompetencia .cortesGenerales
+(.otra 97)`, porque el art. 97 atribuye esa dirección al Gobierno.
+Fuente: CE arts. 66.2 y 97 («El Gobierno dirige la política interior y exterior, la Administración
+civil y militar y la defensa del Estado»); STC 76/1983, de 5 de agosto: hay «límites
+constitucionales de las funciones normativas de las Cortes Generales», que no alcanzan a las
+funciones que el texto atribuye a otros órganos. -/
+def EjerceCompetencia (o : Organo) : Competencia → Prop
+  | .potestadLegislativa => o = .cortesGenerales
+  | .presupuestos => o = .cortesGenerales
+  | .controlDelGobierno => o = .cortesGenerales
+  | .otra a => o = .cortesGenerales ∧ a ∈ articulosQueAtribuyenCompetenciaALasCortes
 
-theorem las_cortes_ejercen_sus_competencias (c : Competencia) :
-    EjerceCompetencia .cortesGenerales c := rfl
+instance (o : Organo) (c : Competencia) : Decidable (EjerceCompetencia o c) := by
+  cases c <;> simp only [EjerceCompetencia] <;> infer_instance
+
+/-- [CE 66.2] Las tres competencias que enumera el art. 66.2 las ejercen las Cortes Generales. -/
+theorem las_cortes_ejercen_las_competencias_del_apartado_2 :
+    EjerceCompetencia .cortesGenerales .potestadLegislativa ∧
+      EjerceCompetencia .cortesGenerales .presupuestos ∧
+      EjerceCompetencia .cortesGenerales .controlDelGobierno :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- [CE 66.2] De las «demás competencias» solo son de las Cortes las que la Constitución les
+atribuye en esos artículos: el 94.1, por ejemplo, les encomienda autorizar los tratados. -/
+theorem las_demas_competencias_exigen_atribucion_constitucional (a : Articulo)
+    (h : a ∈ articulosQueAtribuyenCompetenciaALasCortes) :
+    EjerceCompetencia .cortesGenerales (.otra a) := ⟨rfl, h⟩
+
+example : EjerceCompetencia .cortesGenerales (.otra 94) := by decide
+example : ¬ EjerceCompetencia .gobierno (.otra 94) := by decide
+
+/-- [CE 66.2] [CE 97] El art. 97 atribuye al Gobierno la dirección de la política interior y
+exterior: no es una de las demás competencias de las Cortes Generales. -/
+theorem el_97_no_es_competencia_de_las_cortes :
+    ¬ EjerceCompetencia .cortesGenerales (.otra 97) := by decide
 
 /-- La potestad legislativa del Estado no la ejerce el Gobierno: el art. 66.2 se la atribuye a las
 Cortes Generales, y el art. 82.1 solo le permite dictar normas con rango de ley por delegación. -/
@@ -197,19 +249,31 @@ mismo. -/
 theorem el_gobierno_no_se_controla_a_si_mismo :
     ¬ EjerceCompetencia .gobierno .controlDelGobierno := by decide
 
-/-- [CE 66.3] ¿Es el órgano inviolable? El art. 66.3 lo dice de las Cortes Generales, y de nadie
-más. La inviolabilidad de los miembros por sus opiniones es la del art. 71.1. -/
-def Inviolable : Organo → Prop
+/-- [CE 66.3] Inviolabilidad de las Cortes Generales como órgano: el apartado solo la afirma de
+ellas. No es la única inviolabilidad que reconoce la Constitución ni la niega en nadie: la persona
+del Rey es inviolable por el [CE 56.3] y los miembros de las Cámaras lo son por sus opiniones
+([CE 71.1]), con un alcance distinto del de este apartado.
+Caso: se pregunta si el Rey queda cubierto por el art. 66.3; no queda, porque su inviolabilidad es
+la del art. 56.3, que es personal y alcanza también su actuación privada, mientras que el art. 66.3
+protege a las Cámaras como órgano.
+Fuente: CE arts. 66.3 y 56.3; SSTC 98/2019, de 17 de julio, FJ 3.c, y 111/2019, de 3 de octubre,
+FJ 5.b: la inviolabilidad del Rey es absoluta, se extiende a su actuación privada o personal y
+tiene efectos jurídicos permanentes, de modo que no se confunde con la de las Cámaras. -/
+def InviolableArt66 : Organo → Prop
   | .cortesGenerales => True
   | _ => False
 
-instance : DecidablePred Inviolable := fun o => by
-  cases o <;> simp only [Inviolable] <;> infer_instance
+instance : DecidablePred InviolableArt66 := fun o => by
+  cases o <;> simp only [InviolableArt66] <;> infer_instance
 
-theorem las_cortes_son_inviolables : Inviolable .cortesGenerales := by decide
+theorem las_cortes_son_inviolables : InviolableArt66 .cortesGenerales := by decide
 
 /-- La inviolabilidad del art. 66.3 la tienen las Cortes Generales como órgano, no el Gobierno. -/
-theorem el_gobierno_no_es_inviolable : ¬ Inviolable .gobierno := by decide
+theorem el_gobierno_no_es_inviolable : ¬ InviolableArt66 .gobierno := by decide
+
+/-- El predicado del art. 66.3 no alcanza al Rey: la suya es la inviolabilidad del art. 56.3, y
+este teorema no la niega, porque el art. 66.3 solo habla de las Cortes Generales. -/
+theorem el_rey_no_entra_en_el_66_3 : ¬ InviolableArt66 .rey := by decide
 
 /-! ## Los miembros de las Cámaras: incompatibilidades (art. 67) -/
 
@@ -1237,19 +1301,25 @@ theorem fuera_del_mandato_no_hay_inmunidad (i : Inmunidad) (h : i.enPeriodoDeMan
 
 /-- [CE 71.3] En las causas contra Diputados y Senadores es competente la Sala de lo Penal del
 Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`.
-Interpretación: el fuero acompaña a la condición de Diputado o Senador mientras se sigue la causa y
-no alcanza a los hechos posteriores al cese, de modo que un ex parlamentario responde ante el juez
-ordinario; `tribunalCompetente` da el órgano y `Aforado` dice si la causa entra en el fuero.
-Caso: un Senador deja el escaño en julio y en octubre comete un delito; la causa va al juzgado de
-instrucción y no a la Sala de lo Penal, que es lo que el modelo resuelve con `Aforado false`.
+Interpretación: el fuero dura mientras se mantiene la condición de Diputado o Senador, salvo que el
+juicio oral se hubiera abierto antes del cese, porque entonces la competencia ya está fijada y no
+decae. `tribunalCompetente` da la Sala que tiene el fuero en las causas contra los miembros de cada
+Cámara y `Aforado` dice si la causa entra en ese fuero: un ex parlamentario cuya causa no llegó a
+juicio oral responde ante el juez ordinario.
+Caso: un Senador deja el escaño en julio y en octubre se dicta el auto de apertura del juicio oral;
+la causa sigue en la Sala de lo Penal. Si la causa no hubiera llegado a juicio oral antes del cese,
+seguiría en el juzgado de instrucción.
 Fuente: CE 71.3 («En las causas contra Diputados y Senadores»); LOPJ art. 57.1.2.º
 (BOE-A-1985-12666): la Sala de lo Penal del Tribunal Supremo conoce «de la instrucción y
 enjuiciamiento de las causas contra ... Diputados y Senadores»; Sinopsis del art. 71
-(https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: «la literalidad del precepto
-permite afirmar que el fuero sólo entra en juego mientras se mantiene la condición de diputado o
-senador ... si éste está conociendo de una causa contra diputado o senador que pierde el mandato, la
-causa será remitida al órgano jurisdiccional que resulte competente en función de la nueva
-situación». -/
+(https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: «el fuero sólo entra en juego
+mientras se mantiene la condición de diputado o senador ... si éste está conociendo de una causa
+contra diputado o senador que pierde el mandato, la causa será remitida al órgano jurisdiccional que
+resulte competente en función de la nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala
+Segunda del Tribunal Supremo de 2 de diciembre de 2014: «en las causas con aforados la resolución
+judicial que acuerda la apertura del juicio oral constituye el momento en el que queda
+definitivamente fijada la competencia del Tribunal de enjuiciamiento, aunque con posterioridad a
+dicha fecha se haya perdido la condición de aforado»; ATS de 19 de febrero de 2020, que lo aplica. -/
 def tribunalCompetente (_ : Camara) : Organo := .tribunalSupremo
 
 theorem causas_de_los_miembros_van_al_supremo :
@@ -1258,37 +1328,57 @@ theorem causas_de_los_miembros_van_al_supremo :
 
 example : tribunalCompetente .senado ≠ .tribunalConstitucional := by decide
 
-/-- [CE 71.3] Alcance temporal del fuero para el ex parlamentario: `true` = los hechos ocurrieron
-dentro del período del mandato y la causa entra en el fuero de la Sala de lo Penal; `false` = los
-hechos son posteriores al cese y responde el juez ordinario.
-Simplificación: se pregunta por la fecha de los hechos y no por el curso de la causa, y por eso
-`Aforado` no se aplica al que está en el cargo —para él el órgano es siempre `tribunalCompetente`,
-también si la causa venía abierta de antes—; quedan fuera el aforamiento de los parlamentarios
-autonómicos y el de quienes van conectados en la misma causa.
-Caso: un Diputado que renuncia al acta en marzo y delinque en junio no está aforado (`false`); el
-que delinque en junio y sigue de Diputado, sí (`true`).
-Fuente: Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: si
-la causa se sigue contra quien accede a la condición de Diputado o Senador, el órgano que la tiene
-«debe inhibirse a favor del Tribunal Supremo», y si el aforado «pierde el mandato, la causa será
-remitida al órgano jurisdiccional que resulte competente en función de la nueva situación». -/
-def Aforado (hechosEnPeriodoDeMandato : Bool) : Prop := hechosEnPeriodoDeMandato = true
+/-- [CE 71.3] Situación de quien puede estar aforado ante la Sala de lo Penal: si es hoy Diputado o
+Senador y si el juicio oral se abrió antes de perder el escaño. -/
+structure Fuero where
+  /-- ¿Es Diputado o Senador cuando se resuelve la competencia? -/
+  esParlamentario : Bool := true
+  /-- ¿Se dictó el auto de apertura del juicio oral antes del cese? -/
+  juicioOralAbierto : Bool := false
+  deriving Repr, DecidableEq
 
-instance (hechosEnPeriodoDeMandato : Bool) : Decidable (Aforado hechosEnPeriodoDeMandato) :=
-  inferInstanceAs (Decidable (_ = true))
+/-- [CE 71.3] ¿Entra la causa en el fuero de la Sala de lo Penal? Sí mientras se mantiene la
+condición de Diputado o Senador y también, aunque se haya perdido, si el juicio oral ya se había
+abierto al perderla; no cuando ni se es parlamentario ni la causa había llegado a juicio oral.
+Interpretación: la regla de la condición actual es la literal del precepto y la de la Sinopsis; la
+del juicio oral es la que fijó el Tribunal Supremo para que la competencia no se pierda por el cese
+posterior a la apertura del juicio oral.
+Caso: un Diputado al que se abre juicio oral en febrero renuncia al acta en marzo: sigue aforado. Si
+en febrero no hubiera más que diligencias previas, el cese de marzo deja la causa en el juzgado
+ordinario.
+Fuente: Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3:
+si se sigue una causa «contra persona que accede a dicha condición, el Juzgado o Tribunal que está
+conociendo de la misma, debe inhibirse a favor del Tribunal Supremo», y si el aforado «pierde el
+mandato, la causa será remitida al órgano jurisdiccional que resulte competente en función de la
+nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala Segunda del Tribunal Supremo de
+2 de diciembre de 2014; ATS de 19 de febrero de 2020. -/
+def Aforado (f : Fuero) : Prop :=
+  f.esParlamentario = true ∨ f.juicioOralAbierto = true
 
-example : Aforado true := by decide
-example : ¬ Aforado false := by decide
+instance (f : Fuero) : Decidable (Aforado f) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-/-- [CE 71.3] El cese en el mandato deja fuera del fuero los hechos posteriores: no hay aforamiento
-ante la Sala de lo Penal por lo que se hizo después de perder el acta. -/
-theorem fuera_del_mandato_no_hay_fuero (hechosEnPeriodoDeMandato : Bool)
-    (h : hechosEnPeriodoDeMandato = false) : ¬ Aforado hechosEnPeriodoDeMandato := by
-  simp [Aforado, h]
+example : Aforado {} := by decide
+example : Aforado { esParlamentario := false, juicioOralAbierto := true } := by decide
+example : ¬ Aforado { esParlamentario := false } := by decide
 
-/-- [CE 71.1] [CE 71.2] [CE 71.3] El cese en el mandato deja sin fuero y sin inmunidad al ex
-parlamentario, pero no levanta la inviolabilidad por lo que dijo en el cargo. -/
+/-- [CE 71.3] Sin juicio oral abierto, el cese deja fuera del fuero: por lo que se haga después de
+perder el acta responde el juez ordinario, no la Sala de lo Penal. -/
+theorem sin_juicio_oral_el_cese_quita_el_fuero (f : Fuero) (hc : f.esParlamentario = false)
+    (hj : f.juicioOralAbierto = false) : ¬ Aforado f := by
+  simp [Aforado, hc, hj]
+
+/-- [CE 71.3] El auto de apertura del juicio oral fija la competencia: perder el escaño después no
+devuelve la causa al juez ordinario. -/
+theorem el_juicio_oral_fija_el_fuero (f : Fuero) (h : f.juicioOralAbierto = true) : Aforado f :=
+  Or.inr h
+
+/-- [CE 71.1] [CE 71.2] [CE 71.3] El cese en el mandato, si no había juicio oral abierto, deja sin
+fuero y sin inmunidad al ex parlamentario, pero no levanta la inviolabilidad por lo que dijo en el
+cargo. -/
 theorem el_cese_no_levanta_la_inviolabilidad :
-    ¬ Aforado false ∧ Inmunidad.Conforme { enPeriodoDeMandato := false } ∧
+    ¬ Aforado { esParlamentario := false } ∧
+      Inmunidad.Conforme { enPeriodoDeMandato := false } ∧
       ¬ ({ esOpinion := true, enEjercicioDeSusFunciones := true } : Actuacion).Perseguible := by
   decide
 
@@ -1528,15 +1618,70 @@ inductive MateriaDeAcuerdo where
   | fondoDeCompensacion
   deriving Repr, DecidableEq
 
-/-- [CE 74.1] Asuntos que pueden someterse a las Cortes Generales. `corona` recoge las
-competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales
-(arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2): para que el asunto sea de los del apartado, el artículo
-ha de estar en el Título II. -/
+/-- [CE 74.1] Competencias no legislativas del Título II que la Constitución atribuye
+expresamente a las Cortes Generales: son las que se ejercen en sesión conjunta, y solo ellas. La
+lista es cerrada: quedan fuera el art. 57.5 —las abdicaciones, renuncias y dudas de sucesión se
+resuelven por ley orgánica, que es materia legislativa— y el art. 65, que no encomienda nada a las
+Cortes.
+Caso: la abdicación de 2014 se hizo por ley orgánica (LO 3/2014), no en sesión conjunta, mientras
+que la proclamación del Rey y su juramento ante las Cortes sí se celebraron en sesión conjunta.
+Fuente: Sinopsis del art. 74 (https://constitucion.congreso.es/detalle-articulo?numero=74), que
+enumera los supuestos —arts. 57.3, 57.4, 59.2, 59.3, 60.1, 61.1, 61.2 (Príncipe heredero y
+Regente) y 63.3— y añade que, al excluir el art. 74.1 las competencias legislativas, «queda fuera
+de su ámbito la ley orgánica prevista en el art. 57.5 CE»; CE art. 57.5 («se resolverán por una ley
+orgánica»). -/
+inductive CompetenciaDeLaCorona where
+  /-- [CE 57.3] Provisión de la sucesión en la Corona, extinguidas todas las líneas llamadas en
+  Derecho.
+  -- ENLACE: CE art. 57.3 (TituloII) -/
+  | sucesionEnLaCorona
+  /-- [CE 57.4] Prohibición del matrimonio de quien tiene derecho a la sucesión en el trono.
+  -- ENLACE: CE art. 57.4 (TituloII) -/
+  | prohibicionDeMatrimonio
+  /-- [CE 59.2] Reconocimiento de la inhabilitación del Rey para ejercer su autoridad.
+  -- ENLACE: CE art. 59.2 (TituloII) -/
+  | inhabilitacionDelRey
+  /-- [CE 59.3] Nombramiento de la Regencia cuando no hay persona a quien corresponda.
+  -- ENLACE: CE art. 59.3 (TituloII) -/
+  | nombramientoDeLaRegencia
+  /-- [CE 60.1] Nombramiento del tutor del Rey menor.
+  -- ENLACE: CE art. 60.1 (TituloII) -/
+  | nombramientoDeTutor
+  /-- [CE 61.1] Proclamación del Rey y juramento ante las Cortes Generales.
+  -- ENLACE: CE art. 61.1 (TituloII) -/
+  | juramentoDelRey
+  /-- [CE 61.2] Juramento del Príncipe heredero al alcanzar la mayoría de edad.
+  -- ENLACE: CE art. 61.2 (TituloII) -/
+  | juramentoDelPrincipeHeredero
+  /-- [CE 61.2] Juramento del Regente o Regentes al hacerse cargo de sus funciones.
+  -- ENLACE: CE art. 61.2 (TituloII) -/
+  | juramentoDelRegente
+  /-- [CE 63.3] Autorización previa para que el Rey declare la guerra y haga la paz.
+  -- ENLACE: CE art. 63.3 (TituloII) -/
+  | declaracionDeGuerraYPaz
+  deriving Repr, DecidableEq
+
+/-- [CE 74.1] Artículo del Título II en que está cada competencia que se decide en sesión
+conjunta. -/
+def articuloDeLaCompetencia : CompetenciaDeLaCorona → Articulo
+  | .sucesionEnLaCorona => 57
+  | .prohibicionDeMatrimonio => 57
+  | .inhabilitacionDelRey => 59
+  | .nombramientoDeLaRegencia => 59
+  | .nombramientoDeTutor => 60
+  | .juramentoDelRey => 61
+  | .juramentoDelPrincipeHeredero => 61
+  | .juramentoDelRegente => 61
+  | .declaracionDeGuerraYPaz => 63
+
+/-- [CE 74.1] Asuntos que pueden someterse a las Cortes Generales. `corona` recoge las competencias
+no legislativas del Título II atribuidas a las Cortes Generales, que son las de
+`CompetenciaDeLaCorona`. -/
 inductive AsuntoCortes where
-  /-- [CE 74.1] Competencia no legislativa del Título II: provisión de la sucesión, Regencia,
-  tutor del Rey y juramentos ante las Cortes.
-  -- ENLACE: CE arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2 (TituloII) -/
-  | corona (a : Articulo)
+  /-- [CE 74.1] Competencia no legislativa del Título II: sucesión, Regencia, tutor del Rey,
+  juramentos y declaración de guerra o paz.
+  -- ENLACE: CE arts. 57.3, 57.4, 59.2, 59.3, 60.1, 61.1, 61.2 y 63.3 (TituloII) -/
+  | corona (c : CompetenciaDeLaCorona)
   /-- [CE 74.1] Asunto legislativo: no va a sesión conjunta. -/
   | legislativo
   /-- [CE 74.2] Decisión de los arts. 94.1, 145.2 y 158.2: mayoría de cada Cámara, no sesión
@@ -1545,19 +1690,31 @@ inductive AsuntoCortes where
   deriving Repr, DecidableEq
 
 /-- [CE 74.1] Las Cámaras se reúnen en sesión conjunta para las competencias no legislativas que
-el Título II atribuye expresamente a las Cortes Generales. Un artículo de otro título no abre la
-sesión conjunta, aunque sea una competencia de las Cortes. -/
+el Título II atribuye expresamente a las Cortes Generales, que son las de la lista cerrada
+`CompetenciaDeLaCorona`: ni el resto del Título II ni un artículo de otro título abren la sesión
+conjunta. -/
 def requiereSesionConjunta : AsuntoCortes → Bool
-  | .corona a => a.enTitulo .ii
+  | .corona _ => true
   | .legislativo => false
   | .acuerdoEntreCamaras _ => false
 
-example : requiereSesionConjunta (.corona 61) := by decide
+example : requiereSesionConjunta (.corona .juramentoDelPrincipeHeredero) := by decide
+example : requiereSesionConjunta (.corona .declaracionDeGuerraYPaz) := by decide
 example : ¬ requiereSesionConjunta .legislativo := by decide
-/-- El art. 1 no está en el Título II: no hay sesión conjunta para decidir sobre él. -/
-example : ¬ requiereSesionConjunta (.corona 1) := by decide
-/-- El art. 149 tampoco. -/
-example : ¬ requiereSesionConjunta (.corona 149) := by decide
+/-- Las decisiones del apartado 2 van por separado, no en sesión conjunta. -/
+example : ¬ requiereSesionConjunta (.acuerdoEntreCamaras .tratados) := by decide
+
+/-- [CE 74.1] Toda competencia de la lista está en el Título II: la sesión conjunta no alcanza a
+competencias de otros títulos. -/
+theorem la_sesion_conjunta_solo_alcanza_al_titulo_ii (c : CompetenciaDeLaCorona) :
+    (articuloDeLaCompetencia c).enTitulo .ii = true := by
+  cases c <;> decide
+
+/-- [CE 74.1] El art. 65 no está en la lista: nada de la Casa del Rey se decide en sesión
+conjunta. -/
+theorem la_casa_del_rey_no_va_a_sesion_conjunta (c : CompetenciaDeLaCorona) :
+    articuloDeLaCompetencia c ≠ 65 := by
+  cases c <;> decide
 
 /-- Los asuntos legislativos no se deciden en sesión conjunta: cada Cámara los vota por
 separado. -/
@@ -1571,11 +1728,11 @@ theorem las_materias_del_apartado_2_no_van_a_sesion_conjunta (m : MateriaDeAcuer
   cases m <;> decide
 
 /-- En sesión conjunta las Cámaras ejercen solo competencias no legislativas del Título II: lo que
-no es del Título II no puede decidirse así. -/
+no es una competencia de la Corona no puede decidirse así. -/
 theorem sesion_conjunta_es_no_legislativa (a : AsuntoCortes)
-    (h : requiereSesionConjunta a = true) : ∃ art, a = .corona art ∧ art.enTitulo .ii = true := by
+    (h : requiereSesionConjunta a = true) : ∃ c, a = .corona c := by
   cases a with
-  | corona art => exact ⟨art, rfl, h⟩
+  | corona c => exact ⟨c, rfl⟩
   | legislativo => simp [requiereSesionConjunta] at h
   | acuerdoEntreCamaras m => cases m <;> simp [requiereSesionConjunta] at h
 

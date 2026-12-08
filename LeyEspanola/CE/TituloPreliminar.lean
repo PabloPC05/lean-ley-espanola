@@ -474,28 +474,68 @@ structure UsoDeBanderas where
   propiaDeLaComunidad : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 4.2] En los edificios públicos y en los actos oficiales de la Comunidad, la bandera propia se
-utiliza junto a la bandera de España: no puede sustituirla. Fuera de esos lugares el precepto no
-impone nada, de modo que allí no hay regla que incumplir. -/
+/-- [CE 4.2] La bandera propia sustituye a la de España cuando se iza sola: el precepto manda
+utilizarla «junto a la bandera de España». -/
+def SustituyeALaDeEspana (u : UsoDeBanderas) : Prop :=
+  u.propiaDeLaComunidad = true ∧ u.deEspana = false
+
+instance (u : UsoDeBanderas) : Decidable (SustituyeALaDeEspana u) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 4.2] En los edificios públicos y en los actos oficiales de la Comunidad se utiliza la bandera
+de España —sola o junto a la bandera propia— y la propia no se iza nunca sola: se utiliza «junto a la
+bandera de España» y no puede sustituirla. Fuera de esos lugares el precepto no impone nada, de modo
+que allí no hay regla que incumplir.
+
+Interpretación: el art. 4.2 no obliga a izar la bandera propia —los Estatutos podrán reconocerla y su
+uso depende de esa previsión estatutaria—, pero sí exige que la de España ondee en esos edificios y
+actos, de modo que tampoco basta con no izar ninguna de las dos.
+Caso: en el salón de plenos de la Comunidad ondea solo la bandera autonómica: el uso no es conforme, y
+tampoco lo es el salón sin ninguna bandera; con la de España sola sí lo es, y en una vivienda
+particular no hay nada que cumplir.
+Fuente: texto del art. 4.2 del texto consolidado («Estas se utilizarán junto a la bandera de España en
+sus edificios públicos y en sus actos oficiales»); Sinopsis del art. 4
+(https://constitucion.congreso.es/detalle-articulo?numero=4); Ley 39/1981, de 28 de octubre, sobre uso
+de la bandera de España y el de otras banderas y enseñas, art. 4, que impone que la bandera de España
+ondee en los edificios públicos. -/
 def UsoConforme (l : Lugar) (u : UsoDeBanderas) : Prop :=
-  l = .otroLugar ∨ (u.propiaDeLaComunidad = true → u.deEspana = true)
+  l = .otroLugar ∨ (u.deEspana = true ∧ ¬ SustituyeALaDeEspana u)
 
 instance (l : Lugar) (u : UsoDeBanderas) : Decidable (UsoConforme l u) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 example : UsoConforme .edificioPublicoDeLaComunidad ⟨true, true⟩ := by decide
+/-- El art. 4.2 no obliga a izar la bandera propia: con la de España sola el uso es conforme. -/
+example : UsoConforme .edificioPublicoDeLaComunidad ⟨true, false⟩ := by decide
+/-- La bandera propia sola sustituye a la de España y no es conforme. -/
 example : ¬ UsoConforme .edificioPublicoDeLaComunidad ⟨false, true⟩ := by decide
-example : UsoConforme .actoOficialDeLaComunidad ⟨true, false⟩ := by decide
-example : UsoConforme .actoOficialDeLaComunidad ⟨false, false⟩ := by decide
-/-- Fuera de los edificios y actos oficiales el precepto no prohíbe izar la bandera propia sola. -/
+/-- Tampoco basta con no izar ninguna en el edificio público de la Comunidad. -/
+example : ¬ UsoConforme .edificioPublicoDeLaComunidad ⟨false, false⟩ := by decide
+example : UsoConforme .actoOficialDeLaComunidad ⟨true, true⟩ := by decide
+example : ¬ UsoConforme .actoOficialDeLaComunidad ⟨false, true⟩ := by decide
+/-- Fuera de los edificios y actos oficiales el precepto no impone nada: allí no hay regla que
+incumplir, se ice la propia sola o no se ice ninguna. -/
 example : UsoConforme .otroLugar ⟨false, true⟩ := by decide
+example : UsoConforme .otroLugar ⟨false, false⟩ := by decide
 
 /-- En un edificio público o en un acto oficial de la Comunidad la bandera propia no puede sustituir
 a la de España ([CE 4.2]). -/
-theorem la_bandera_propia_no_sustituye (u : UsoDeBanderas)
-    (h : ¬ UsoConforme .edificioPublicoDeLaComunidad u) :
-    u.propiaDeLaComunidad = true ∧ u.deEspana = false := by
-  cases hp : u.propiaDeLaComunidad <;> cases he : u.deEspana <;> simp_all [UsoConforme]
+theorem la_bandera_propia_no_sustituye (l : Lugar) (u : UsoDeBanderas)
+    (hl : l ≠ .otroLugar) (h : SustituyeALaDeEspana u) : ¬ UsoConforme l u := by
+  cases l <;> simp_all [UsoConforme, SustituyeALaDeEspana]
+
+/-- En esos mismos lugares, el uso no conforme es siempre el que omite la bandera de España: o se iza
+la propia en su lugar, o no se iza ninguna ([CE 4.2]). -/
+theorem sin_bandera_de_espana_no_hay_uso_conforme (u : UsoDeBanderas)
+    (h : ¬ UsoConforme .edificioPublicoDeLaComunidad u) : u.deEspana = false := by
+  cases hp : u.propiaDeLaComunidad <;> cases he : u.deEspana <;>
+    simp_all [UsoConforme, SustituyeALaDeEspana]
+
+/-- Con la bandera de España izada el uso es conforme en los dos lugares que el precepto nombra,
+ondule o no la propia: el art. 4.2 no obliga a izar la bandera de la Comunidad ([CE 4.2]). -/
+theorem con_la_de_espana_basta (l : Lugar) (u : UsoDeBanderas)
+    (hl : l ≠ .otroLugar) (h : u.deEspana = true) : UsoConforme l u := by
+  cases l <;> simp_all [UsoConforme, SustituyeALaDeEspana]
 
 /-! ## Artículo 5. La capital -/
 
@@ -576,7 +616,7 @@ un sindicato con la misma estructura sí incumple el art. 7.
 Fuente: Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22): «Sólo
 los artículos 6, 7, 36 y 52 CE imponen» la democracia interna; LO 1/2002 (BOE-A-2002-5852),
 art. 2.5, la impone a las asociaciones comunes por ley; LO 6/2002 (BOE-A-2002-12756), art. 10.2.b;
-LOLS (BOE-A-1985-16660), art. 2.2.c y 4.2.c. -/
+LOLS (BOE-A-1985-16660), art. 4.2.c. -/
 def CumpleLaDemocraciaInterna (a : DatosAsociacion) : Prop :=
   SujetaADemocraciaInterna a.tipo → a.estructuraDemocratica = true
 

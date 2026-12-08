@@ -16,8 +16,8 @@ de origen, en qué elecciones puede votar un extranjero, cuándo cabe extraditar
 conceder asilo.
 
 Se formaliza:
-* la exigencia de ley para regular la nacionalidad y la prohibición de privar de ella al español de
-  origen ([CE 11.1], [CE 11.2]);
+* la exigencia de ley estatal para regular la nacionalidad y la prohibición de privar de ella al
+  español de origen ([CE 11.1], [CE 11.2]);
 * los países con los que cabe concertar tratado de doble nacionalidad y en los que el español se
   naturaliza sin perder la nacionalidad de origen ([CE 11.3]);
 * la mayoría de edad a los dieciocho años ([CE 12]);
@@ -72,12 +72,20 @@ Interpretaciones:
   Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
   califica la reserva de ley ordinaria y no orgánica.
 * El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el
-  precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley).
-  Caso: un español naturalizado que usa durante tres años exclusivamente otra nacionalidad puede
-  perder la española por ley; uno de origen, no.
+  precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley). La garantía alcanza a la
+  privación —la pérdida impuesta por la ley, como la del Código Civil, art. 25—, no a la pérdida
+  voluntaria: el Código Civil la impone también al español de origen emancipado que, residiendo en
+  el extranjero, adquiere voluntariamente otra nacionalidad o usa sólo la extranjera durante tres
+  años (art. 24.1).
+  Caso: un español de origen que, emancipado y residente en Argentina, adquiere la nacionalidad
+  argentina y usa sólo la argentina durante tres años pierde la española por el art. 24.1 del Código
+  Civil; el art. 11.2 no lo impide porque no es privación. Al naturalizado que durante tres años usa
+  sólo la nacionalidad a la que había renunciado, el art. 25 del Código Civil le priva de la
+  española, y el art. 11.2 lo permite.
   Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que lee
   que el precepto permite privar de la nacionalidad a quien no es español de origen, con el régimen
-  sancionador del Código Civil (art. 25).
+  sancionador del Código Civil (art. 25); Código Civil, arts. 24.1 (pérdida voluntaria, que alcanza
+  al español de origen) y 25 (privación, solo para quien no lo es de origen).
 * El art. 11.3 habilita a concertar tratados de doble nacionalidad con los países iberoamericanos o
   con los que hayan tenido o tengan particular vinculación con España, y permite que en ellos los
   españoles se naturalicen sin perder la nacionalidad de origen. El modelo lo lee como la
@@ -163,13 +171,31 @@ inductive MomentoDeLaNacionalidad where
   deriving Repr, DecidableEq
 
 /-- [CE 11.1] La nacionalidad se regula «de acuerdo con lo establecido por la ley»: la materia no
-puede quedar en manos de un reglamento ni de un tratado. Se exige norma con rango de ley
-(`TipoNorma.rangoDeLey`), que es el mismo criterio que usan los Capítulos tercero y cuarto. El
-precepto no exige ley orgánica. -/
-def RegulablePorLey (n : TipoNorma) : Prop := n.satisfaceReservaDeLey = true
+puede quedar en manos de un reglamento ni de un tratado. Se exige norma que satisfaga una reserva de
+ley (`TipoNorma.satisfaceReservaDeLey`), que es el mismo criterio que usan los Capítulos tercero y
+cuarto, y el precepto no exige ley orgánica.
+Interpretación: «la ley» del art. 11.1 es la ley estatal. La nacionalidad, la inmigración, la
+extranjería y el derecho de asilo son competencia exclusiva del Estado (art. 149.1.2.ª), y el
+estatuto de autonomía solo puede contener las competencias que le permiten los arts. 147.2.d y 148,
+de modo que no puede adentrarse en ellas. Por eso quedan fuera la ley autonómica y el estatuto de
+autonomía, aunque los dos tengan rango de ley. El decreto-ley sí cuenta como ley, pero con el límite
+del art. 86.1: no puede afectar a los derechos, deberes y libertades del Título I, que el Tribunal
+Constitucional reduce a la prohibición de tocar su régimen general y sus líneas esenciales, no a la
+de regular cualquier aspecto parcial y concreto.
+Caso: una ley autonómica que fija el plazo de residencia para naturalizarse no cumple el art. 11.1,
+y el estatuto de autonomía que lo fijara tampoco; un decreto-ley que adapta el procedimiento de la
+opción por la nacionalidad de los nacidos en el extranjero, sin tocar el régimen general de la
+nacionalidad, sí lo cumple.
+Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
+remite la materia a la ley; CE 147.2.d, 149.1.2.ª y 86.1; STC 111/1983, de 2 de diciembre, FJ 8
+(https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826), que admite el decreto-ley respecto de los
+derechos del Título I solo cuando regula aspectos parciales y concretos, sin tocar el régimen
+general ni sentar sus líneas esenciales. -/
+def RegulablePorLey (n : TipoNorma) : Prop :=
+  n.satisfaceReservaDeLey = true ∧ n ≠ .leyAutonomica ∧ n ≠ .estatutoAutonomia
 
 instance (n : TipoNorma) : Decidable (RegulablePorLey n) :=
-  inferInstanceAs (Decidable (_ = true))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : RegulablePorLey .leyOrdinaria := by decide
 example : RegulablePorLey .leyOrganica := by decide
@@ -178,6 +204,17 @@ example : ¬ RegulablePorLey .reglamento := by decide
 example : ¬ RegulablePorLey .reglamentoParlamentario := by decide
 /-- Ni un tratado internacional, que el art. 11.1 no menciona. -/
 example : ¬ RegulablePorLey .tratadoInternacional := by decide
+/-- [CE 11.1] [CE 149.1.2.ª] Una ley autonómica no regula la nacionalidad, aunque tenga rango de
+ley: la competencia es exclusiva del Estado. -/
+example : ¬ RegulablePorLey .leyAutonomica := by decide
+/-- [CE 11.1] [CE 147.2.d] Ni el estatuto de autonomía, que no es una ley estatal y no puede
+adentrarse en la materia. -/
+example : ¬ RegulablePorLey .estatutoAutonomia := by decide
+/-- [CE 11.1] [CE 86.1] El decreto-ley sí es ley a estos efectos, con el límite material del art.
+86.1 que recoge el docstring: un aspecto parcial del régimen, no su régimen general. -/
+example : RegulablePorLey .decretoLey := by decide
+/-- Un decreto legislativo también: la delegación del art. 82.1 produce normas con rango de ley. -/
+example : RegulablePorLey .decretoLegislativo := by decide
 
 /-- [CE 11.1] Un cambio de nacionalidad: el momento en que se produce y la norma que lo produce. -/
 structure CambioDeNacionalidad where
@@ -202,16 +239,25 @@ theorem nacionalidad_solo_por_ley (c : CambioDeNacionalidad) (h : c.norma = .reg
   simp [CambioDeNacionalidad.conforme, RegulablePorLey, TipoNorma.satisfaceReservaDeLey,
     TipoNorma.rangoDeLey, h]
 
+/-- La nacionalidad tampoco se regula por ley autonómica ni por estatuto de autonomía: la competencia
+es exclusiva del Estado ([CE 11.1], [CE 149.1.2.ª], [CE 147.2.d]). -/
+theorem nacionalidad_solo_por_ley_estatal (n : TipoNorma)
+    (h : n = .leyAutonomica ∨ n = .estatutoAutonomia) : ¬ RegulablePorLey n := by
+  rcases h with h | h <;> simp [RegulablePorLey, h]
+
 /-- [CE 11.2] Supuesto de privación de la nacionalidad española. Sólo se plantea respecto de quien la
 tiene: el precepto prohíbe la privación del español de origen y calla en los demás casos, que decide
-la ley. -/
+la ley. No alcanza a la pérdida voluntaria del Código Civil, art. 24.1, que el precepto no prohíbe ni
+al español de origen. -/
 structure PrivacionDeNacionalidad where
   condicion : Condicion
   deriving Repr, DecidableEq
 
 /-- [CE 11.2] La privación sólo es admisible cuando afecta a un español que no lo es de origen. Al
 español de origen el precepto se la garantiza, y a quien no es español no se le puede privar de una
-nacionalidad que no tiene. -/
+nacionalidad que no tiene. Se modela la privación —la pérdida impuesta por la ley, como la del
+Código Civil, art. 25—, no la pérdida voluntaria del art. 24.1, que el precepto deja a la ley y
+alcanza también al español de origen. -/
 def PrivacionDeNacionalidad.admisible (p : PrivacionDeNacionalidad) : Prop :=
   p.condicion.esEspanol = true ∧ p.condicion ≠ .espanolDeOrigen
 
@@ -224,7 +270,7 @@ example : ¬ (⟨.extranjero⟩ : PrivacionDeNacionalidad).admisible := by decid
 example : ¬ (⟨.apatrida⟩ : PrivacionDeNacionalidad).admisible := by decide
 
 /-- El art. 11.2 es una garantía del español de origen: no hay privación admisible que le alcance. -/
-theorem espanol_de_origen_no_pierde_nacionalidad (c : Condicion) (h : c = .espanolDeOrigen) :
+theorem espanol_de_origen_no_puede_ser_privado (c : Condicion) (h : c = .espanolDeOrigen) :
     ¬ (⟨c⟩ : PrivacionDeNacionalidad).admisible := by
   simp [PrivacionDeNacionalidad.admisible, h, Condicion.esEspanol]
 

@@ -22,11 +22,16 @@ Se formaliza:
 
 Simplificaciones:
 * El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX y cuyo módulo se importa:
-  aquí solo se registra a qué preceptos alcanza ese enjuiciamiento, no la legitimación ni el
-  procedimiento.
+  aquí solo se registra a qué preceptos alcanza ese enjuiciamiento y con qué objeto, no la
+  legitimación ni el procedimiento. El objeto lo fija la LOTC (art. 27.2) y lo recoge
+  `TituloIX.ObjetoDelRecursoDeInconstitucionalidad`, de modo que `TuteladoPorRecurso` exige además
+  que la norma sea impugnable por esa vía.
   Caso: una ley que lesiona un derecho del Capítulo segundo se enjuicia por recurso de
-  inconstitucionalidad; el modelo solo registra que ese enjuiciamiento existe.
-  Fuente: texto del art. 53.1, que se remite expresamente al art. 161.1.a.
+  inconstitucionalidad; un reglamento que lo restringe, no: se impugna ante la jurisdicción
+  contencioso-administrativa.
+  Fuente: texto del art. 53.1, que se remite expresamente al art. 161.1.a; LOTC, art. 27.2
+  (fuentes/es/BOE-A-1979-23709.md); STC 148/2021, de 14 de julio, FJ 2, que declara inadmisible el
+  recurso contra la Orden SND/298/2020 por ser una disposición de carácter reglamentario.
 * El art. 54 se formaliza con los datos que el precepto nombra —norma reguladora, designación por las
   Cortes, condición de alto comisionado, supervisión de la Administración y deber de dar cuenta—; son
   datos del caso, no órganos del modelo, y `Defensor.Conforme` comprueba su conjunción.
@@ -36,16 +41,25 @@ Simplificaciones:
   describe la institución como encargada de supervisar la actuación administrativa y obligada a dar
   cuenta a las Cortes mediante informe anual.
 * El art. 53.2 deja a la ley el procedimiento preferente y sumario y el recurso de amparo: se
-  formaliza a qué preceptos alcanzan, no cómo se tramitan. El «en su caso» del precepto —que el amparo
-  exige agotar la vía judicial previa— lo concreta la ley que lo regula, y se modela tal como ella lo
-  fija: `RecursoDeAmparo.admisible` exige el agotamiento y el plazo de la LOTC (arts. 43.1 y 44.1.a
-  para el agotamiento; 43.2 y 44.2 para los veinte y treinta días). El plazo llega como parámetro,
-  porque lo pone la ley.
+  formaliza a qué preceptos alcanzan y con qué requisitos de admisión, no cómo se tramitan. El «en su
+  caso» del precepto —que el amparo exige agotar la vía judicial previa— lo concreta la ley que lo
+  regula, y se modela tal como ella lo fija: `RecursoDeAmparo.origen` separa el acto parlamentario,
+  el del ejecutivo y la resolución judicial, porque la LOTC ata el agotamiento de la vía judicial a
+  los dos últimos (arts. 43.1 y 44.1.a) y da tres meses, desde la firmeza y sin vía judicial previa,
+  para el primero (art. 42); los plazos llegan como parámetro, porque los pone la ley (veinte días
+  para el amparo contra actos del ejecutivo, art. 43.2, y treinta para el dirigido contra
+  resoluciones judiciales, art. 44.2). `RecursoDeAmparo.especialTrascendencia` recoge el requisito de
+  que la demanda justifique la especial trascendencia constitucional del recurso (arts. 49.1 y
+  50.1.b).
   Caso: un ciudadano a quien se deniega una manifestación acude directamente al Tribunal
-  Constitucional sin haber recurrido ante los tribunales: el amparo no es admisible.
-  Fuente: LOTC, arts. 43.1, 43.2, 44.1.a y 44.2 (fuentes/es/BOE-A-1979-23709.md), y Sinopsis del
-  art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que describe el amparo como
-  recurso complementario que requiere el agotamiento de la vía judicial previa.
+  Constitucional sin haber recurrido antes ante los tribunales: el amparo no es admisible. Un
+  diputado que impugna el acuerdo de la Mesa del Congreso que le deniega un recurso sí puede acudir
+  sin vía judicial previa, dentro de los tres meses del art. 42.
+  Fuente: LOTC, arts. 42, 43.1, 43.2, 44.1.a, 44.2, 49.1 y 50.1.b
+  (fuentes/es/BOE-A-1979-23709.md); STC 201/2014, FJ 2, sobre el requisito de la especial
+  trascendencia constitucional de la demanda; Sinopsis del art. 53
+  (https://constitucion.congreso.es/detalle-articulo?numero=53), que describe el amparo como recurso
+  complementario que requiere el agotamiento de la vía judicial previa.
 * El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fijan los
   arts. 2.4 y 2.5 de la ley orgánica que lo desarrolla, y el modelo las recibe como parámetros
   (`mayoriaDeDesignacion`, tres quintos de cada Cámara en la primera votación; y
@@ -101,6 +115,9 @@ open LeyEspanola
 
 El art. 53 no enumera artículos: remite a partes del Título I, que se localizan con
 `Estructura.ubicacion`, `Articulo.enCapitulo` y `Articulo.enSeccion`. -/
+
+/-- El precepto está en el Capítulo primero del Título I (arts. 10 a 13). -/
+def enCapituloPrimero (p : Precepto) : Bool := p.articulo.enCapitulo .i 1
 
 /-- El precepto está en el Capítulo segundo del Título I (arts. 14 a 38). -/
 def enCapituloSegundo (p : Precepto) : Bool := p.articulo.enCapitulo .i 2
@@ -232,14 +249,21 @@ theorem sin_rango_de_ley_no_hay_regulacion (r : Regulacion) (h : r.norma.rangoDe
   · exact Bool.noConfusion (h ▸ TipoNorma.rangoDeLey_de_satisfaceReserva hr)
 
 /-- [CE 53.1] Los derechos del Capítulo segundo se tutelan de acuerdo con lo previsto en el art.
-161.1.a: una norma con rango de ley que los regule sin respetar el contenido esencial queda sujeta
-a ese enjuiciamiento. El objeto del recurso lo determina el Título IX
-(`TituloIX.ObjetoDelRecursoDeInconstitucionalidad`). -/
+161.1.a: una norma que los regule sin respetar el contenido esencial queda sujeta a ese
+enjuiciamiento, siempre que sea objeto del recurso. El objeto lo determina el Título IX
+(`TituloIX.ObjetoDelRecursoDeInconstitucionalidad`, LOTC art. 27.2): las leyes y disposiciones con
+fuerza de ley, los tratados internacionales y los reglamentos de las Cámaras y de las Asambleas
+autonómicas. Un reglamento del Gobierno no está en esa lista.
+Caso: un real decreto que restringe el derecho de reunión sin respetar su contenido esencial no abre
+la vía del art. 161.1.a; la Orden ministerial que desarrollaba el decreto de alarma del COVID se
+declaró inadmisible por ser disposición reglamentaria.
+Fuente: LOTC, art. 27.2 (fuentes/es/BOE-A-1979-23709.md); STC 148/2021, de 14 de julio, FJ 2, que
+excluye del enjuiciamiento la Orden SND/298/2020 por ser una disposición de carácter reglamentario. -/
 def TuteladoPorRecurso (p : Precepto) (r : Regulacion) : Prop :=
-  Vincula p ∧ ¬ r.Valida
+  Vincula p ∧ ¬ r.Valida ∧ TituloIX.ObjetoDelRecursoDeInconstitucionalidad r.norma
 
 instance (p : Precepto) (r : Regulacion) : Decidable (TuteladoPorRecurso p r) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- Una ley que no respeta el contenido esencial del art. 15 queda sujeta al recurso de
 inconstitucionalidad del art. 161.1.a. -/
@@ -250,6 +274,17 @@ example : TuteladoPorRecurso { articulo := 15 }
 53.1. -/
 example : ¬ TuteladoPorRecurso { articulo := 45 }
     { norma := .leyOrdinaria, contenidoEsencial := false } := by decide
+
+/-- [CE 53.1] [CE 161.1.a] Un reglamento que restringe el contenido esencial de un derecho del
+Capítulo segundo no queda tutelado por el recurso de inconstitucionalidad: no es objeto del recurso
+(LOTC, art. 27.2; STC 148/2021, FJ 2), se impugna ante la jurisdicción contencioso-administrativa. -/
+example : ¬ TuteladoPorRecurso { articulo := 15 }
+    { norma := .reglamento, contenidoEsencial := false } := by decide
+
+/-- [CE 53.1] Y un decreto-ley que no respeta el contenido esencial sí queda sujeto al recurso, que
+es donde el Tribunal Constitucional examina el límite del art. 86.1. -/
+example : TuteladoPorRecurso { articulo := 24, apartado := some 1 }
+    { norma := .decretoLey, contenidoEsencial := false } := by decide
 
 /-- [CE 53.1] [CE 161.1.a] El enjuiciamiento al que remite el art. 53.1 solo alcanza a las normas con
 rango de ley: un reglamento que regule el ejercicio de un derecho del Capítulo segundo no entra por la
@@ -304,44 +339,119 @@ example : amparo { articulo := 24, apartado := some 1 } = true := by decide
 /-- El derecho a la negociación colectiva del art. 37.2 no la tiene: está en la Sección 2.ª. -/
 example : amparo { articulo := 37, apartado := some 2 } = false := by decide
 
-/-- [CE 53.2] Supuesto de recurso de amparo, con lo que la ley que lo regula exige para admitirlo. -/
-structure RecursoDeAmparo where
-  /-- ¿Se ha agotado la vía judicial previa? Es el «en su caso» del precepto, que desarrolla la LOTC. -/
-  agotadaViaJudicial : Bool
-  /-- Días transcurridos desde la notificación de la resolución judicial. -/
-  diasDesdeLaNotificacion : Nat
-  /-- Plazo máximo en días que fija la ley para interponerlo (LOTC, arts. 43.2 y 44.2: veinte y
-  treinta días). Es un parámetro, porque lo pone la ley. -/
-  plazoMaximoEnDias : Nat
+/-- [CE 53.2] De dónde procede el acto impugnado en amparo: la vía y el plazo dependen de ello
+(LOTC, arts. 42, 43 y 44). -/
+inductive OrigenDelAmparo where
+  /-- Acto o decisión sin valor de ley de las Cortes, de cualquiera de sus órganos, o de las
+  Asambleas legislativas de las Comunidades Autónomas o de sus órganos (LOTC, art. 42). -/
+  | parlamentario
+  /-- Acto del Gobierno o de la Administración y de sus autoridades o funcionarios (LOTC, art. 43). -/
+  | ejecutivo
+  /-- Acto u omisión de un órgano judicial (LOTC, art. 44). -/
+  | judicial
   deriving Repr, DecidableEq
 
-/-- [CE 53.2] El amparo es subsidiario: exige haber agotado la vía judicial procedente y presentarlo
-dentro del plazo que la ley fija. Artículos aplicados: LOTC, arts. 43.1 y 44.1.a (agotamiento) y
-43.2 y 44.2 (veinte y treinta días). -/
+/-- [CE 53.2] Supuesto de recurso de amparo, con lo que la ley que lo regula exige para admitirlo. -/
+structure RecursoDeAmparo where
+  /-- De dónde procede el acto impugnado. Por defecto, la resolución judicial, que es el amparo
+  ordinario y el que exige la vía judicial agotada. -/
+  origen : OrigenDelAmparo := .judicial
+  /-- ¿Se ha agotado la vía judicial previa? Es el «en su caso» del precepto, que desarrolla la LOTC
+  para los actos del ejecutivo (art. 43.1) y para los judiciales (art. 44.1.a), no para los
+  parlamentarios (art. 42). -/
+  agotadaViaJudicial : Bool
+  /-- Días transcurridos desde la notificación de la resolución (arts. 43.2 y 44.2) o desde que el
+  acto parlamentario es firme (art. 42). -/
+  diasDesdeLaNotificacion : Nat
+  /-- Plazo máximo en días que fija la ley para interponerlo: tres meses en el amparo parlamentario
+  (art. 42), veinte días contra actos del ejecutivo (art. 43.2) y treinta contra resoluciones
+  judiciales (art. 44.2). Es un parámetro, porque lo pone la ley. -/
+  plazoMaximoEnDias : Nat
+  /-- ¿La demanda justifica la especial trascendencia constitucional del recurso? Es una carga del
+  recurrente (LOTC, arts. 49.1 y 50.1.b). Por defecto `true`: el supuesto no afirma que falte.
+  -/
+  especialTrascendencia : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 53.2] La subsidiariedad y el plazo que la ley fija, que dependen del origen del acto: el amparo
+parlamentario no exige vía judicial previa (LOTC, art. 42) y los otros dos sí (arts. 43.1 y 44.1.a).
+El plazo llega como parámetro del supuesto. -/
+def cumplePlazoYSubsidiariedad (r : RecursoDeAmparo) : Prop :=
+  (r.origen = .parlamentario ∨ r.agotadaViaJudicial = true) ∧
+    r.diasDesdeLaNotificacion ≤ r.plazoMaximoEnDias
+
+instance (r : RecursoDeAmparo) : Decidable (cumplePlazoYSubsidiariedad r) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 53.2] El amparo es subsidiario —exige haber agotado la vía judicial procedente, salvo frente a
+los actos parlamentarios—, ha de presentarse dentro del plazo que la ley fija y la demanda ha de
+justificar la especial trascendencia constitucional del recurso. Artículos aplicados: LOTC, arts. 42,
+43.1, 43.2, 44.1.a, 44.2, 49.1 y 50.1.b. -/
 def RecursoDeAmparo.admisible (r : RecursoDeAmparo) : Prop :=
-  r.agotadaViaJudicial = true ∧ r.diasDesdeLaNotificacion ≤ r.plazoMaximoEnDias
+  cumplePlazoYSubsidiariedad r ∧ r.especialTrascendencia = true
 
 instance (r : RecursoDeAmparo) : Decidable r.admisible :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Con la vía agotada y dentro de plazo, el amparo es admisible. -/
-example : RecursoDeAmparo.admisible ⟨true, 20, 20⟩ := by decide
+example : RecursoDeAmparo.admisible
+    { agotadaViaJudicial := true, diasDesdeLaNotificacion := 20, plazoMaximoEnDias := 20 } := by
+  decide
 /-- Acudir directamente al Tribunal Constitucional sin recurrir antes a los tribunales no lo es. -/
-example : ¬ RecursoDeAmparo.admisible ⟨false, 5, 20⟩ := by decide
+example : ¬ RecursoDeAmparo.admisible
+    { agotadaViaJudicial := false, diasDesdeLaNotificacion := 5, plazoMaximoEnDias := 20 } := by
+  decide
+/-- [CE 53.2] El amparo contra un acuerdo de la Mesa del Congreso no exige vía judicial previa: la
+LOTC le da tres meses desde la firmeza (art. 42). -/
+example : RecursoDeAmparo.admisible
+    { origen := .parlamentario, agotadaViaJudicial := false, diasDesdeLaNotificacion := 60,
+      plazoMaximoEnDias := 90 } := by decide
+/-- [CE 53.2] Frente a un acto del ejecutivo sí la exige (LOTC, art. 43.1), aunque esté dentro del
+plazo. -/
+example : ¬ RecursoDeAmparo.admisible
+    { origen := .ejecutivo, agotadaViaJudicial := false, diasDesdeLaNotificacion := 5,
+      plazoMaximoEnDias := 20 } := by decide
 /-- Fuera del plazo de la ley, tampoco. -/
-example : ¬ RecursoDeAmparo.admisible ⟨true, 31, 30⟩ := by decide
+example : ¬ RecursoDeAmparo.admisible
+    { agotadaViaJudicial := true, diasDesdeLaNotificacion := 31, plazoMaximoEnDias := 30 } := by
+  decide
+/-- [CE 53.2] Y sin justificar la especial trascendencia constitucional, la demanda no se admite
+(LOTC, arts. 49.1 y 50.1.b). -/
+example : ¬ RecursoDeAmparo.admisible
+    { agotadaViaJudicial := true, diasDesdeLaNotificacion := 20, plazoMaximoEnDias := 20,
+      especialTrascendencia := false } := by decide
 
-/-- Sin agotar la vía judicial previa el amparo no es admisible: es la subsidiariedad que el «en su
-caso» del art. 53.2 desarrolla la LOTC ([CE 53.2]). -/
-theorem sin_agotar_la_via_no_hay_amparo (r : RecursoDeAmparo) (h : r.agotadaViaJudicial = false) :
-    ¬ r.admisible := by
-  simp [RecursoDeAmparo.admisible, h]
+/-- Sin agotar la vía judicial previa el amparo contra el ejecutivo o contra un órgano judicial no es
+admisible: es la subsidiariedad que el «en su caso» del art. 53.2 desarrolla la LOTC ([CE 53.2],
+arts. 43.1 y 44.1.a). -/
+theorem sin_agotar_la_via_no_hay_amparo (r : RecursoDeAmparo) (ho : r.origen ≠ .parlamentario)
+    (h : r.agotadaViaJudicial = false) : ¬ r.admisible := by
+  rintro ⟨⟨hp | hv, -⟩, -⟩
+  · exact ho hp
+  · rw [h] at hv
+    exact Bool.noConfusion hv
+
+/-- [CE 53.2] El amparo parlamentario no exige vía judicial previa: la LOTC solo la pide para los actos
+del ejecutivo y las resoluciones judiciales (arts. 43.1 y 44.1.a), y para el acto de la Cámara fija el
+plazo de tres meses desde la firmeza (art. 42). -/
+theorem el_acto_parlamentario_no_exige_via_judicial (r : RecursoDeAmparo)
+    (ho : r.origen = .parlamentario) (_h : r.agotadaViaJudicial = false)
+    (hp : r.diasDesdeLaNotificacion ≤ r.plazoMaximoEnDias) : cumplePlazoYSubsidiariedad r :=
+  ⟨Or.inl ho, hp⟩
 
 /-- Presentado fuera del plazo que fija la ley, el amparo tampoco es admisible ([CE 53.2]). -/
 theorem fuera_de_plazo_no_hay_amparo (r : RecursoDeAmparo)
     (h : r.plazoMaximoEnDias < r.diasDesdeLaNotificacion) : ¬ r.admisible := by
-  simp [RecursoDeAmparo.admisible]
+  rintro ⟨⟨-, hd⟩, -⟩
   omega
+
+/-- [CE 53.2] Sin justificar la especial trascendencia constitucional del recurso no hay admisión,
+aunque concurran la subsidiariedad y el plazo (LOTC, arts. 49.1 y 50.1.b). -/
+theorem sin_especial_trascendencia_no_hay_amparo (r : RecursoDeAmparo)
+    (h : r.especialTrascendencia = false) : ¬ r.admisible := by
+  rintro ⟨-, he⟩
+  rw [h] at he
+  exact Bool.noConfusion he
 
 /-! ## Alegación de los principios rectores (art. 53.3) -/
 
@@ -351,15 +461,39 @@ def informa (p : Precepto) : Bool := enCapituloTercero p
 
 /-- [CE 53.3] Los principios del Capítulo tercero solo pueden alegarse ante la jurisdicción ordinaria
 de acuerdo con lo que dispongan las leyes que los desarrollen. Los derechos del Capítulo segundo se
-alegan sin ley de desarrollo. `hayLeyQueDesarrolla` registra si concurre esa ley. -/
+alegan sin ley de desarrollo, y también los del Capítulo primero (arts. 11 a 13), que no son
+principios rectores: la limitación del art. 53.3 alcanza solo a los principios de ese Capítulo
+tercero. El art. 10 queda fuera porque la estructura de la Constitución no lo sitúa en ningún
+capítulo del Título I y no reconoce un derecho alegable. `hayLeyQueDesarrolla` registra si concurre
+esa ley.
+Interpretación: la alegación del art. 53.3 no es el recurso de amparo. Que el amparo no alcance a los
+arts. 11 a 13 (LOTC, art. 41.1) no impide invocarlos ante el juez ordinario: la Constitución vincula a
+los ciudadanos y a los poderes públicos (art. 9.1) y los jueces han de interpretar y aplicar las
+leyes y los reglamentos según los preceptos y principios constitucionales (LOPJ, art. 5.1). Lo que el
+art. 53.3 somete a la ley de desarrollo es la alegación de los principios rectores, no la del
+Capítulo primero.
+Caso: un extranjero a quien la Administración deniega la entrada invoca el art. 13.1 ante el juez
+contencioso-administrativo sin que exista ley que «desarrolle» un principio rector: el modelo lo tiene
+por alegable, y en cambio no podría acudir en amparo por ese precepto, porque el art. 41.1 de la LOTC
+no lo incluye.
+Fuente: CE 9.1; LOPJ, art. 5.1 (fuentes/es/BOE-A-1985-12666.md); LOTC, art. 41.1
+(fuentes/es/BOE-A-1979-23709.md), que limita el amparo a los arts. 14 a 29 y al 30.2. -/
 def Alegable (p : Precepto) (hayLeyQueDesarrolla : Bool) : Prop :=
-  enCapituloSegundo p = true ∨ (enCapituloTercero p = true ∧ hayLeyQueDesarrolla = true)
+  enCapituloPrimero p = true ∨ enCapituloSegundo p = true ∨
+    (enCapituloTercero p = true ∧ hayLeyQueDesarrolla = true)
 
 instance (p : Precepto) (d : Bool) : Decidable (Alegable p d) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 /-- Un derecho del Capítulo segundo se alega sin necesidad de ley de desarrollo. -/
 example : Alegable { articulo := 24, apartado := some 1 } false := by decide
+
+/-- [CE 53.3] Y un precepto del Capítulo primero, como la exigencia de ley del art. 11.1, también: no
+es un principio rector. -/
+example : Alegable { articulo := 11, apartado := some 1 } false := by decide
+
+/-- [CE 53.3] El art. 13.1 se alega sin ley que lo desarrolle, aunque el amparo no lo alcance. -/
+example : Alegable { articulo := 13, apartado := some 1 } false := by decide
 
 /-- Un principio rector sin ley que lo desarrolle no puede alegarse ante la jurisdicción ordinaria. -/
 example : ¬ Alegable { articulo := 45, apartado := some 1 } false := by decide
@@ -383,6 +517,14 @@ theorem capitulo3_solo_con_ley :
 /-- Todos los derechos del Capítulo segundo se alegan sin ley de desarrollo. -/
 theorem capitulo2_alegable_sin_ley :
     ((List.range 25).flatMap (fun i => preceptosDe (i + 14))).all
+      (fun p => decide (Alegable p false)) = true := by
+  decide
+
+/-- Los preceptos del Capítulo primero (arts. 11 a 13) se alegan sin ley de desarrollo: el art. 53.3
+solo somete a esa ley los principios rectores del Capítulo tercero. El art. 10 queda fuera porque la
+estructura de la Constitución no lo sitúa en ningún capítulo del Título I. -/
+theorem capitulo1_alegable_sin_ley :
+    ((List.range 3).flatMap (fun i => preceptosDe (i + 11))).all
       (fun p => decide (Alegable p false)) = true := by
   decide
 
@@ -412,11 +554,18 @@ def garantias (p : Precepto) : Garantias :=
     preferenteYSumario := preferenteYSumario p
     amparo := amparo p
     informa := enCapituloTercero p
-    alegableSinLeyDeDesarrollo := enCapituloSegundo p }
+    alegableSinLeyDeDesarrollo := enCapituloPrimero p || enCapituloSegundo p }
 
 /-- El art. 15, de la Sección 1.ª, tiene todas las garantías del art. 53 menos la de informar. -/
 example : garantias { articulo := 15 } =
     { vincula := true, reservaDeLey := true, preferenteYSumario := true, amparo := true,
+      informa := false, alegableSinLeyDeDesarrollo := true } := by decide
+
+/-- [CE 53.3] El art. 13.1, del Capítulo primero, no vincula ni tiene reserva de ley o amparo por el
+art. 53, pero se alega sin ley de desarrollo: la limitación del 53.3 es solo de los principios
+rectores. -/
+example : garantias { articulo := 13, apartado := some 1 } =
+    { vincula := false, reservaDeLey := false, preferenteYSumario := false, amparo := false,
       informa := false, alegableSinLeyDeDesarrollo := true } := by decide
 
 /-- El art. 43.1 (protección de la salud), del Capítulo tercero, no vincula ni tiene amparo: solo

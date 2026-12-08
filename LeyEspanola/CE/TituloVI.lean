@@ -102,13 +102,15 @@ Interpretaciones:
   (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades judiciales
   están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF, y el comentario
   no identifica la ley del art. 127.2 con el art. 122.1 ni menciona leyes autonómicas.
-* En el art. 125 se formalizan tres reglas: el Jurado solo cabe en procesos penales; su forma y los
-  procesos en que cabe los determina una norma con rango de ley («que la ley determine»), de modo que
-  no basta un reglamento; y solo son Tribunales consuetudinarios y tradicionales los que la ley
-  reconoce expresamente, que han de ejercer funciones jurisdiccionales y no arbitrales.
+* En el art. 125 se formalizan tres reglas: el Jurado solo cabe en procesos penales —los de la
+  jurisdicción militar también lo son (art. 117.5)—; su forma y los procesos en que cabe los
+  determina una norma con rango de ley («que la ley determine»), de modo que no basta un reglamento;
+  y solo son Tribunales consuetudinarios y tradicionales los que la ley reconoce expresamente, que
+  han de ejercer funciones jurisdiccionales y no arbitrales.
   Caso: un reglamento que creara un Jurado para juzgar homicidios no vale, y una ley que lo creara
-  para pleitos civiles tampoco; el Consulado de la Lonja de Valencia no es Tribunal consuetudinario
-  aunque se presente como tal.
+  para pleitos civiles tampoco; una ley que lo extendiera a un delito castrense no chocaría con el
+  art. 125, y el Consulado de la Lonja de Valencia no es Tribunal consuetudinario aunque se presente
+  como tal.
   Fuente: CE 125; Sinopsis del art. 125
   (https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado es una institución penal
   («en la forma y con respecto a aquellos procesos penales que la ley determine») y la desarrolla la
@@ -116,11 +118,18 @@ Interpretaciones:
   117 CE, por lo que su interpretación debe ser estricta y vinculada a los supuestos expresamente
   reconocidos por la ley», y el ATC 5/1986 negó ese carácter al Consulado de la Lonja por tener
   «funciones arbitrales y no jurisdiccionales». LOPJ 19.2 a 19.6 (fuentes/es/BOE-A-1985-12666.md).
+  Lo castrense es penal: el preámbulo de la LO 4/1987 (BOE-A-1987-16791) funda «la tradicional
+  composición mixta de los Tribunales castrenses de técnicos en derecho y profesionales de las Armas»
+  en que «tiene también su respaldo constitucional en la Institución del Jurado», y la LO 5/1995 fija
+  la competencia del Jurado en su art. 1.1 y 1.3 —«institución para la participación de los ciudadanos
+  en la Administración de Justicia», con el juicio «solo en el ámbito de la Audiencia Provincial» y en
+  los Tribunales del aforamiento—, de modo que la exclusión del proceso penal militar es decisión del
+  legislador, no del art. 125.
 * En el art. 125 la acción popular la ejercen los ciudadanos: la ley la reserva a los españoles
   (LOPJ 19.1) y la STC 53/1983 extiende «ciudadanos españoles» a las personas jurídicas. Fuera de lo
   penal el ordenamiento no la reconoce en sentido estricto —hay legitimación por intereses legítimos
   colectivos (art. 7.3 LOPJ, art. 19 LJCA)— y su exclusión en el procedimiento penal militar no
-  vulnera el art. 125 (SSTC 64/1999 y 79/2012).
+  vulnera el art. 125 (STC 64/1999).
   Caso: un ciudadano francés no puede ejercer la acción popular por un delito cometido en España, y
   una asociación española sí; el modelo no admite al extranjero.
   Fuente: Sinopsis del art. 125
@@ -128,9 +137,10 @@ Interpretaciones:
   como acción popular todos los ciudadanos españoles ... Queda excluida la acción popular para los
   ciudadanos extranjeros, que solo podrán comparecer en el proceso cuando sean parte ofendida por el
   delito»; la STC 53/1983 entiende la expresión «ciudadanos españoles» referida «tanto a personas
-  físicas como a personas jurídicas»; la STC 79/2012 considera conforme al art. 125 la exclusión «en
-  el ámbito penal militar» si es razonable y proporcionada (STC 64/1999). LOPJ 19.1 y LECrim 101 y
-  270.
+  físicas como a personas jurídicas»; la STC 64/1999, de 26 de abril (BOE-T-1999-12200), desestimó el
+  amparo de una asociación a la que un Tribunal Militar Territorial había denegado intervenir como
+  acusación popular en un procedimiento penal militar: la exclusión legal de la acción popular en ese
+  ámbito no vulnera el art. 125. LOPJ 19.1 y LECrim 101 y 270.
 * En el art. 126 se formaliza la dependencia: en las funciones de averiguación del delito y
   descubrimiento y aseguramiento del delincuente solo pueden dirigir la actuación policial los
   Jueces, los Tribunales y el Ministerio Fiscal, y no el Gobierno; las demás funciones policiales no
@@ -1273,6 +1283,16 @@ inductive ClaseDeProceso where
   | social
   deriving Repr, DecidableEq
 
+/-- [CE 125] Los procesos penales: el del art. 117.1 y el de la jurisdicción militar del art. 117.5,
+que también es penal. -/
+def ClaseDeProceso.esPenal : ClaseDeProceso → Prop
+  | .penal => True
+  | .penalMilitar => True
+  | _ => False
+
+instance : DecidablePred ClaseDeProceso.esPenal := fun c => by
+  cases c <;> simp only [ClaseDeProceso.esPenal] <;> infer_instance
+
 /-- Una forma concreta de participación en un proceso. -/
 structure Participacion where
   instrumento : InstrumentoDeParticipacion
@@ -1284,28 +1304,48 @@ structure Participacion where
 /-- [CE 125] Los ciudadanos podrán ejercer la acción popular y participar en la Administración de
 Justicia mediante la institución del Jurado, en la forma y con respecto a aquellos procesos penales
 que la ley determine, así como en los Tribunales consuetudinarios y tradicionales. El Jurado solo
-cabe en procesos penales (no en la jurisdicción penal militar) y su forma y procesos los determina
-una norma con rango de ley. -/
+cabe en procesos penales y su forma y procesos los determina una norma con rango de ley.
+
+Interpretación: «aquellos procesos penales que la ley determine» no reserva el Jurado a la
+jurisdicción ordinaria: el proceso penal militar también es penal (art. 117.5), de modo que el art.
+125 no lo excluye y la exclusión, si la ley la establece, es una decisión del legislador. Es lo que
+comprueba `esPenal`.
+Caso: una ley que extendiera el Jurado al enjuiciamiento de un delito castrense cumpliría el art.
+125; una que lo estableciera para un pleito civil, no.
+Fuente: Sinopsis del art. 125
+(https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado se define por los
+«procesos penales que la ley determine», sin excluir los castrenses; el preámbulo de la LO 4/1987
+(BOE-A-1987-16791) funda «la tradicional composición mixta de los Tribunales castrenses de técnicos
+en derecho y profesionales de las Armas» en que «tiene también su respaldo constitucional en la
+Institución del Jurado»; la LO 5/1995 (BOE-A-1995-12095) fija la competencia del Jurado en su art. 1.1
+y 1.3. -/
 def Participacion.Admisible (p : Participacion) : Prop :=
-  p.instrumento ≠ .jurado ∨ (p.proceso = .penal ∧ p.norma.satisfaceReservaDeLey = true)
+  p.instrumento ≠ .jurado ∨ (p.proceso.esPenal ∧ p.norma.satisfaceReservaDeLey = true)
 
 instance (p : Participacion) : Decidable p.Admisible := inferInstanceAs (Decidable (_ ∨ (_ ∧ _)))
 
 example : Participacion.Admisible ⟨.jurado, .penal, .leyOrganica⟩ := by decide
+example : Participacion.Admisible ⟨.jurado, .penalMilitar, .leyOrganica⟩ := by decide
 example : ¬ Participacion.Admisible ⟨.jurado, .civil, .leyOrganica⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .contenciosoAdministrativo, .leyOrganica⟩ := by decide
 example : ¬ Participacion.Admisible ⟨.jurado, .penal, .reglamento⟩ := by decide
-example : ¬ Participacion.Admisible ⟨.jurado, .penalMilitar, .leyOrganica⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .penalMilitar, .reglamento⟩ := by decide
 example : Participacion.Admisible ⟨.accionPopular, .penalMilitar, .leyOrganica⟩ := by decide
 example : Participacion.Admisible ⟨.accionPopular, .civil, .leyOrganica⟩ := by decide
 example : Participacion.Admisible ⟨.tribunalConsuetudinarioTradicional, .civil, .leyOrganica⟩ := by
   decide
 
-/-- El Jurado no alcanza a los procesos civiles ([CE 125]). -/
+/-- El Jurado no alcanza a los procesos civiles ni a los de los demás órdenes no penales ([CE 125]). -/
 theorem jurado_solo_en_procesos_penales (p : Participacion) (hi : p.instrumento = .jurado)
-    (hp : p.proceso ≠ .penal) : ¬ p.Admisible := by
+    (hp : ¬ p.proceso.esPenal) : ¬ p.Admisible := by
   rintro (h | ⟨h, _⟩)
   · exact h hi
   · exact hp h
+
+/-- El Jurado cabe en el proceso penal militar, que es penal: la exclusión no viene del art. 125 sino
+de la ley que regula su forma y sus procesos ([CE 125]). -/
+theorem el_jurado_cabe_en_el_proceso_penal_militar :
+    Participacion.Admisible ⟨.jurado, .penalMilitar, .leyOrganica⟩ := by decide
 
 /-- La forma del Jurado y los procesos en que cabe los determina una norma con rango de ley; un
 reglamento no basta ([CE 125]). -/

@@ -369,27 +369,35 @@ def mocion2018 : TituloV.Mocion :=
   { candidato := 1, firmantes := List.range 84, diputados := 350, presentacion := dia 2018 5 25,
     sesion := 2 }
 def votos2018 : Votacion := { miembros := 350, aFavor := 180, enContra := 169, abstenciones := 1 }
-example : TituloV.transicion calendarioReal mocion2018 mocion2018 .presentada (.votar (dia 2018 6 1) votos2018)
+example : TituloV.transicion calendarioReal mocion2018 [] mocion2018 .presentada (.votar (dia 2018 6 1) votos2018)
     = some .aprobada := by decide
 -- El candidato pasa a ser Presidente, nombrado por el Rey (CE 114.2).
-example : TituloV.nombramientoTrasVotar calendarioReal mocion2018 mocion2018 (dia 2018 6 1) votos2018
+example : TituloV.nombramientoTrasVotar calendarioReal mocion2018 [] mocion2018 (dia 2018 6 1) votos2018
     = some ⟨1, .mocionDeCensura, .rey⟩ := by decide
-example : TituloV.efectoTrasVotar calendarioReal mocion2018 mocion2018 (dia 2018 6 1) votos2018
+example : TituloV.efectoTrasVotar calendarioReal mocion2018 [] mocion2018 (dia 2018 6 1) votos2018
     = some ⟨true, 1⟩ := by decide
 -- Votada antes de los cinco días hábiles, no se somete a votación.
-example : TituloV.transicion calendarioReal mocion2018 mocion2018 .presentada (.votar (dia 2018 5 31) votos2018)
+example : TituloV.transicion calendarioReal mocion2018 [] mocion2018 .presentada (.votar (dia 2018 5 31) votos2018)
     = none := by decide
 -- Con un voto menos que la absoluta (175), se habría rechazado.
-example : TituloV.transicion calendarioReal mocion2018 mocion2018 .presentada
+example : TituloV.transicion calendarioReal mocion2018 [] mocion2018 .presentada
     (.votar (dia 2018 6 1) { miembros := 350, aFavor := 175, enContra := 174, abstenciones := 1 })
     = some .rechazada := by decide
+-- Una moción reiterada por los mismos firmantes en el mismo período de sesiones no se vota (CE 113.4):
+-- no inviste a su candidato aunque la votación alcance la absoluta, porque la moción anterior de esos
+-- firmantes fue rechazada.
+example : TituloV.transicion calendarioReal mocion2018 [mocion2018] mocion2018 .presentada
+    (.votar (dia 2018 6 1) votos2018) = none := by decide
+example : TituloV.nombramientoTrasVotar calendarioReal mocion2018 [mocion2018] mocion2018
+    (dia 2018 6 1) votos2018 = none := by decide
 -- Mociones rechazadas. Fuente: fechas de la Sinopsis art. 113; votos [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones]
 -- (1980: 152-166-21; 1987: 67-194-71; 2017: 82-170-97; 2020: 52-298-0; 2023: 53-201-91 sobre 349).
 def mocionRechazada (presentacion : Dia) (miembros : Nat) : TituloV.Mocion :=
   { candidato := 1, firmantes := List.range 35, diputados := miembros, presentacion := presentacion,
     sesion := 1 }
 def rechazo (pres voto : Dia) (miembros a c ab : Nat) : Option TituloV.Fase :=
-  TituloV.transicion calendarioReal (mocionRechazada pres miembros) (mocionRechazada pres miembros)
+  TituloV.transicion calendarioReal (mocionRechazada pres miembros) []
+    (mocionRechazada pres miembros)
     .presentada (.votar voto { miembros := miembros, aFavor := a, enContra := c, abstenciones := ab })
 example : rechazo (dia 1980 5 21) (dia 1980 5 30) 350 152 166 21 = some .rechazada := by decide
 example : rechazo (dia 1987 3 23) (dia 1987 3 30) 350 67 194 71 = some .rechazada := by decide
@@ -397,7 +405,7 @@ example : rechazo (dia 2017 5 19) (dia 2017 6 14) 350 82 170 97 = some .rechazad
 example : rechazo (dia 2020 9 29) (dia 2020 10 22) 350 52 298 0 = some .rechazada := by decide
 example : rechazo (dia 2023 2 27) (dia 2023 3 22) 349 53 201 91 = some .rechazada := by decide
 -- Rechazada, no hay nombramiento ni efecto sobre el Gobierno.
-example : TituloV.nombramientoTrasVotar calendarioReal (mocionRechazada (dia 2023 2 27) 349)
+example : TituloV.nombramientoTrasVotar calendarioReal (mocionRechazada (dia 2023 2 27) 349) []
     (mocionRechazada (dia 2023 2 27) 349) (dia 2023 3 22)
     { miembros := 349, aFavor := 53, enContra := 201, abstenciones := 91 } = none := by decide
 -- La moción de Vox de 2020 (período sept.-dic. 2020) bloqueaba a sus firmantes hasta el siguiente
@@ -724,7 +732,13 @@ example : ¬ TituloIV.ReservaEstatutoMiembros .reglamento := by decide
 example : TituloIV.ReservaEstatutoMiembros .leyOrdinaria := by decide
 example : ¬ TituloIV.Suceso.Cesa .disolucionDeLasCamaras := by decide
 example : TituloIV.Suceso.Cesa .eleccionesGenerales := by decide
-example : ¬ TituloIV.AdmiteGracia .miembroDelGobierno := by decide
+-- Fuente: CE 102.3 y STC 137/2025, FJ 10.2: la gracia no alcanza a ningún supuesto «del presente
+-- artículo». Con la lectura adoptada, tampoco a los demás delitos en el ejercicio de las funciones;
+-- con la estricta, sí.
+example : ¬ TituloIV.AdmiteGracia {} .traicionOSeguridadDelEstado := by decide
+example : ¬ TituloIV.AdmiteGracia {} .otroDelitoEnElEjercicioDeFunciones := by decide
+example : TituloIV.AdmiteGracia { laGraciaSeExcluyeEnTodoElArticulo := false }
+    .otroDelitoEnElEjercicioDeFunciones := by decide
 example : TituloIV.ReservaFuerzasSeguridad .leyOrganica := by decide
 example : ¬ TituloIV.ReservaFuerzasSeguridad .leyOrdinaria := by decide
 example : ¬ TituloIV.RequierePropuestaDelPresidente .presidente .nombramiento := by decide
@@ -766,10 +780,10 @@ theorem transcurridosHabiles_no_antes (cal : Calendario) (a d n : Nat) (hn : 0 <
 -- Un plazo de días hábiles es más largo que el de días naturales: lo que cabe en días naturales cabe
 -- en hábiles, y lo que transcurre en hábiles ha transcurrido en naturales.
 theorem naturales_dentro_implica_habiles (cal : Calendario) (a d n : Nat) (h : DentroDeDias a d n)
-    (hlt : a < d) : cal.DentroDeHabiles a d n := by
+    (hlt : a < d) (hh : cal.habil d = true) : cal.DentroDeHabiles a d n := by
   have h2 : d ≤ a + n := h.2
   have := habilesEntre_le cal a d
-  exact ⟨hlt, by omega⟩
+  exact ⟨hlt, by omega, Or.inl hh⟩
 theorem habiles_transcurridos_implica_naturales (cal : Calendario) (a d n : Nat) (hn : 0 < n)
     (h : cal.TranscurridosHabiles a d n) : AlMenosDias a d n := by
   have h3 := habilesEntre_le cal a d
@@ -785,23 +799,28 @@ theorem no_hay_dos_absolutas (v : Votacion) (hc : v.Coherente)
 -- Una moción rechazada nunca cambia al Presidente: ni nombramiento ni efectos de la censura.
 -- La votación ha de ser coherente para que se cuente: sin eso no hay desenlace que sacar.
 theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m : TituloV.Mocion)
-    (dia : Dia) (votos : Votacion) (h : ¬ Mayoria.absoluta.Alcanza votos) :
-    TituloV.nombramientoTrasVotar cal primera m dia votos = none ∧
-      TituloV.efectoTrasVotar cal primera m dia votos = none := by
+    (rechazadas : List TituloV.Mocion) (dia : Dia) (votos : Votacion)
+    (h : ¬ Mayoria.absoluta.Alcanza votos) :
+    TituloV.nombramientoTrasVotar cal primera rechazadas m dia votos = none ∧
+      TituloV.efectoTrasVotar cal primera rechazadas m dia votos = none := by
   unfold TituloV.nombramientoTrasVotar TituloV.efectoTrasVotar TituloV.transicion
-  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ votos.Coherente
+  by_cases hc : m.BienPropuesta ∧ m.Admisible rechazadas ∧ TituloV.votacionProcede cal primera dia ∧
+      votos.Coherente
   · simp [hc, h, TituloV.nombramientoPorCensura, TituloV.EfectoCensura.De]
   · simp [hc]
--- Y solo hay nombramiento si la moción estaba bien propuesta, había transcurrido el plazo, la
--- votación era coherente y se alcanzó la absoluta.
-theorem nombramiento_exige_todo (cal : Calendario) (primera m : TituloV.Mocion) (dia : Dia)
+-- Y solo hay nombramiento si la moción estaba bien propuesta, era admisible —sus firmantes no
+-- firmaron otra rechazada en el mismo período—, había transcurrido el plazo, la votación era coherente
+-- y se alcanzó la absoluta.
+theorem nombramiento_exige_todo (cal : Calendario) (primera m : TituloV.Mocion)
+    (rechazadas : List TituloV.Mocion) (dia : Dia)
     (votos : Votacion) (n : TituloV.Nombramiento)
-    (h : TituloV.nombramientoTrasVotar cal primera m dia votos = some n) :
+    (h : TituloV.nombramientoTrasVotar cal primera rechazadas m dia votos = some n) :
     m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ Mayoria.absoluta.Alcanza votos := by
   unfold TituloV.nombramientoTrasVotar TituloV.transicion at h
-  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ votos.Coherente
+  by_cases hc : m.BienPropuesta ∧ m.Admisible rechazadas ∧ TituloV.votacionProcede cal primera dia ∧
+      votos.Coherente
   · by_cases ha : Mayoria.absoluta.Alcanza votos
-    · exact ⟨hc.1, hc.2.1, ha⟩
+    · exact ⟨hc.1, hc.2.2.1, ha⟩
     · simp [hc, ha, TituloV.nombramientoPorCensura] at h
   · simp [hc] at h
 -- Con 99.5 y 115.3: una disolución ordinaria no es posible dentro del año.

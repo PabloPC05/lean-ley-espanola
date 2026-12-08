@@ -66,11 +66,11 @@ Simplificaciones:
 * El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se
   hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan
   una competencia estatal plena con bases o con legislación completa (11.ª, 12.ª, 13.ª, 16.ª, 17.ª,
-  18.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único; y las
-  que solo reservan al Estado una función ejecutiva concreta (la determinación de la hora oficial en la
-  12.ª y la autorización de la convocatoria de consultas populares en la 32.ª) tienen un alcance propio,
-  `soloFuncionEjecutivaEstatal`, que deja la legislación a la Comunidad que la asuma. Lo que el
-  Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
+  18.ª, 28.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance
+  único; y las que solo reservan al Estado una función ejecutiva concreta (la determinación de la hora
+  oficial en la 12.ª y la autorización de la convocatoria de consultas populares en la 32.ª) tienen un
+  alcance propio, `soloFuncionEjecutivaEstatal`, que deja la legislación a la Comunidad que la asuma. Lo
+  que el Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
   Caso: la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la
   ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de
   bases, la Comunidad podría normar sobre la convertibilidad de divisas. Y la 32.ª no da al Estado la
@@ -81,6 +81,23 @@ Simplificaciones:
   específica son «divisiones funcionales de carácter parcial» y «en otros el Estado se reserva
   solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas populares (p.
   ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)».
+* Las letras que dan al Estado la legislación completa y dejan a las Comunidades su ejecución o su
+  gestión tienen el alcance `legislacionEstatalEjecucionAutonomica`: la 7.ª («sin perjuicio de su
+  ejecución por los órganos de las Comunidades Autónomas»), la 9.ª y la 12.ª (doctrina del Tribunal
+  sobre propiedad intelectual y metrología) y la segunda parte de la 28.ª («sin perjuicio de su gestión
+  por parte de las Comunidades Autónomas»). El modelo reserva al Estado la legislación y da la
+  ejecución a la Comunidad que la asuma: la competencia exclusiva del encabezamiento del art. 149.1 no
+  borra esa salvedad.
+  Caso: el Registro de la Propiedad Intelectual y la verificación metrológica los lleva la Comunidad
+  que ha asumido la ejecución; la ley sobre propiedad intelectual y la que fija las unidades legales,
+  solo el Estado.
+  Fuente: STC 196/1997, que atribuye al Estado la potestad legislativa sobre propiedad intelectual,
+  «potestad que ha de ser entendida en sentido material», y deja la ejecución a la Comunidad; SSTC
+  100/1991, 236/1991 y 103/1999, FJ 6: en pesas y medidas se atribuyen al Estado «las facultades
+  normativas en su integridad» y a la Comunidad «la ejecución de la legislación estatal»; STC 17/1991:
+  el art. 149.1.28.ª reserva al Estado la defensa del patrimonio cultural «contra la exportación y la
+  expoliación» y los museos, bibliotecas y archivos de titularidad estatal, «sin perjuicio de su
+  gestión» por las Comunidades.
 * Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
   Caso: 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con
   división entera (2·10/3 = 6) se daría por bueno el 6.
@@ -477,10 +494,15 @@ example : ¬ (⟨false⟩ : GobiernoProvincial).Conforme := by decide
 theorem el_gobierno_provincial_es_representativo (g : GobiernoProvincial) (h : g.Conforme) :
     g.esCorporacionRepresentativa = true := h
 
-/-- Una agrupación de municipios a efectos del art. 141.3. -/
+/-- [CE 141.3] Una agrupación de municipios distinta de la provincia. -/
 structure AgrupacionDeMunicipios where
   /-- ¿Coincide con el ámbito de una provincia? -/
   coincideConLaProvincia : Bool
+  /-- ¿Saca municipios de la provincia en que están, para llevarlos a otra o a una provincia nueva? Es
+  el dato que decide si hay alteración de los límites del art. 141.1. -/
+  alteraLaDivisionProvincial : Bool := false
+  /-- Norma con que se crea la agrupación. -/
+  norma : TipoNorma := .leyOrdinaria
   deriving Repr
 
 /-- [CE 141.3] Se pueden crear agrupaciones de municipios diferentes de la provincia: la provincia no
@@ -491,29 +513,67 @@ def AgrupacionDeMunicipios.Admisible (a : AgrupacionDeMunicipios) : Prop :=
 instance (a : AgrupacionDeMunicipios) : Decidable a.Admisible :=
   inferInstanceAs (Decidable (_ = false))
 
-example : (⟨false⟩ : AgrupacionDeMunicipios).Admisible := by decide
-example : ¬ (⟨true⟩ : AgrupacionDeMunicipios).Admisible := by decide
+example : (⟨false, false, .leyOrdinaria⟩ : AgrupacionDeMunicipios).Admisible := by decide
+example : ¬ (⟨true, true, .leyOrganica⟩ : AgrupacionDeMunicipios).Admisible := by decide
 
-/-- [CE 141.1] Alterar los límites provinciales: el supuesto que el art. 141.1 reserva a las Cortes
-Generales mediante ley orgánica. -/
+/-- [CE 141.1] ¿Altera la agrupación los límites de una provincia? Lo que el apartado 1 reserva a la ley
+orgánica es el cambio de la división provincial —llevar municipios de la provincia en que están a otra,
+o crear una provincia nueva—; la agrupación de municipios limítrofes de la propia provincia que admiten
+el art. 141.3 y el art. 152.3 no lo es.
+Fuente: CE 141.1 («Cualquier alteración de los límites provinciales habrá de ser aprobada por las
+Cortes Generales mediante ley orgánica») y 152.3 («mediante la agrupación de municipios limítrofes, los
+Estatutos podrán establecer circunscripciones territoriales propias»). -/
 def AgrupacionDeMunicipios.AlteraLimites (a : AgrupacionDeMunicipios) : Prop :=
-  a.coincideConLaProvincia = true
+  a.alteraLaDivisionProvincial = true
 
-/-- [CE 141.3] La agrupación distinta de la provincia no es una alteración de sus límites: no necesita
-la ley orgánica del art. 141.1.
+instance (a : AgrupacionDeMunicipios) : Decidable a.AlteraLimites :=
+  inferInstanceAs (Decidable (_ = true))
 
-Interpretación: el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación
-distinta de la alteración de límites del apartado 1.
-Caso: una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias,
-sí.
-Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 141
-(https://constitucion.congreso.es/detalle-articulo?numero=141) explica la ley orgánica del apartado 1
-por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen
-Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`. -/
-theorem agrupar_municipios_no_es_alterar_limites (a : AgrupacionDeMunicipios)
-    (h : a.Admisible) : ¬ a.AlteraLimites := by
-  simp [AgrupacionDeMunicipios.Admisible, AgrupacionDeMunicipios.AlteraLimites] at h ⊢
-  simp [h]
+/-- [CE 141.1] [CE 141.3] Una agrupación de municipios es conforme con el art. 141 si puede crearse
+(ap. 3) y, cuando lo que hace es alterar los límites de una provincia, la aprueba una ley orgánica de
+las Cortes Generales (ap. 1).
+
+Interpretación: la habilitación del apartado 3 para crear agrupaciones distintas de la provincia no
+alcanza a la alteración de sus límites: si la agrupación se lleva municipios de una provincia a otra,
+rige la reserva de ley orgánica del apartado 1. La agrupación que el propio texto permite sin más
+—municipios limítrofes dentro de la misma provincia, art. 152.3— no necesita ley orgánica.
+Caso: una mancomunidad de municipios de la misma provincia se crea por ley ordinaria; el traslado de
+seis municipios de una provincia a otra exige ley orgánica y, aprobado por una ley ordinaria, no es
+conforme.
+Fuente: Sinopsis del art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141), que
+explica la ley orgánica del apartado 1 por ser la provincia circunscripción electoral; CE 152.3, que
+solo permite agrupar municipios limítrofes para crear circunscripciones propias. La Sinopsis no comenta
+el régimen de creación del apartado 3: la lectura de que el apartado 3 no cubre la alteración es del
+modelo, por la relación entre los dos apartados. -/
+def AgrupacionDeMunicipios.Conforme (a : AgrupacionDeMunicipios) : Prop :=
+  a.Admisible ∧ (a.AlteraLimites → a.norma = .leyOrganica)
+
+instance (a : AgrupacionDeMunicipios) : Decidable a.Conforme := by
+  unfold AgrupacionDeMunicipios.Conforme
+  infer_instance
+
+example : (⟨false, false, .leyOrdinaria⟩ : AgrupacionDeMunicipios).Conforme := by decide
+example : (⟨false, true, .leyOrganica⟩ : AgrupacionDeMunicipios).Conforme := by decide
+example : ¬ (⟨false, true, .leyOrdinaria⟩ : AgrupacionDeMunicipios).Conforme := by decide
+example : ¬ (⟨true, false, .leyOrganica⟩ : AgrupacionDeMunicipios).Conforme := by decide
+example : ¬ (⟨false, true, .reglamento⟩ : AgrupacionDeMunicipios).Conforme := by decide
+
+/-- [CE 141.1] [CE 141.3] Una agrupación que altera los límites de una provincia no es conforme si no
+la aprueba una ley orgánica: la habilitación del apartado 3 no sustituye la reserva del apartado 1. -/
+theorem alterar_limites_sin_ley_organica_no_es_conforme (a : AgrupacionDeMunicipios)
+    (h : a.AlteraLimites) (hn : a.norma ≠ .leyOrganica) : ¬ a.Conforme := by
+  rintro ⟨-, hc⟩
+  exact hn (hc h)
+
+/-- [CE 152.3] La circunscripción territorial propia que el art. 152.3 permite crear con la agrupación
+de municipios limítrofes no mueve los límites de la provincia: cabe por ley ordinaria y no es una
+alteración del art. 141.1. -/
+theorem la_circunscripcion_del_152_3_no_altera_los_limites (a : AgrupacionDeMunicipios)
+    (ha : a.Admisible) (hl : a.alteraLaDivisionProvincial = false) :
+    a.Conforme ∧ ¬ a.AlteraLimites := by
+  have h : ¬ a.AlteraLimites := by
+    simp [AgrupacionDeMunicipios.AlteraLimites, hl]
+  exact ⟨⟨ha, fun hlim => absurd hlim h⟩, h⟩
 
 /-- Un territorio a efectos de la administración insular del art. 141.4. -/
 structure TerritorioInsular where
@@ -1372,9 +1432,12 @@ inductive Materia149 where
   /-- 27.ª Normas básicas del régimen de prensa, radio y televisión y de los medios de comunicación
   social. -/
   | mediosDeComunicacion
-  /-- 28.ª Defensa del patrimonio cultural contra la exportación y la expoliación; museos, bibliotecas
-  y archivos de titularidad estatal. -/
-  | patrimonioCultural
+  /-- 28.ª, primera parte: defensa del patrimonio cultural, artístico y monumental español contra la
+  exportación y la expoliación. -/
+  | defensaDelPatrimonioCultural
+  /-- 28.ª, segunda parte: museos, bibliotecas y archivos de titularidad estatal, sin perjuicio de su
+  gestión por las Comunidades. -/
+  | museosBibliotecasYArchivosEstatales
   /-- 29.ª Seguridad pública, sin perjuicio de las policías autonómicas. -/
   | seguridadPublica
   /-- 30.ª, primera parte: regulación de las condiciones de obtención, expedición y homologación de
@@ -1400,9 +1463,9 @@ def materias149 : List Materia149 :=
     .basesDelRegimenJuridicoDeLasAdministraciones, .procedimientoAdministrativoComun,
     .expropiacionForzosa, .legislacionBasicaSobreContratosYResponsabilidad, .pescaMaritima,
     .marinaMercante, .ferrocarrilesYTransportes, .recursosHidraulicos, .medioAmbiente, .obrasPublicas,
-    .regimenMineroYEnergia, .armasYExplosivos, .mediosDeComunicacion, .patrimonioCultural,
-    .seguridadPublica, .titulosAcademicos, .normasBasicasParaElDesarrolloDel27, .estadistica,
-    .consultasPopulares]
+    .regimenMineroYEnergia, .armasYExplosivos, .mediosDeComunicacion, .defensaDelPatrimonioCultural,
+    .museosBibliotecasYArchivosEstatales, .seguridadPublica, .titulosAcademicos,
+    .normasBasicasParaElDesarrolloDel27, .estadistica, .consultasPopulares]
 
 /-- Letra del art. 149.1 de la que procede cada sub-materia. -/
 def letra149 : Materia149 → Nat
@@ -1442,7 +1505,8 @@ def letra149 : Materia149 → Nat
   | .regimenMineroYEnergia => 25
   | .armasYExplosivos => 26
   | .mediosDeComunicacion => 27
-  | .patrimonioCultural => 28
+  | .defensaDelPatrimonioCultural => 28
+  | .museosBibliotecasYArchivosEstatales => 28
   | .seguridadPublica => 29
   | .titulosAcademicos => 30
   | .normasBasicasParaElDesarrolloDel27 => 30
@@ -1455,9 +1519,9 @@ theorem el_149_1_tiene_treinta_y_dos_letras :
     (materias149.map letra149).eraseDups.length = 32 := by
   decide
 
-/-- [CE 149.1] Las letras que el texto divide en funciones dan cuarenta y dos sub-materias: diez más
+/-- [CE 149.1] Las letras que el texto divide en funciones dan cuarenta y tres sub-materias: once más
 que las treinta y dos letras. -/
-theorem el_149_1_da_cuarenta_y_dos_submaterias : materias149.length = 42 := rfl
+theorem el_149_1_da_cuarenta_y_tres_submaterias : materias149.length = 43 := rfl
 
 /-- [CE 149.1] El tipo no se deja ninguna materia del precepto. -/
 theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias149 = true := by
@@ -1465,12 +1529,13 @@ theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias1
 
 /-- [CE 149.1] Alcance con que cada letra del art. 149.1 atribuye la materia al Estado. -/
 inductive Alcance149 where
-  /-- Competencia exclusiva entera: la letra no llama a la Comunidad (2.ª a 5.ª, 9.ª, 10.ª,
-  14.ª, 20.ª a 22.ª, 24.ª, 26.ª y 31.ª), con los límites territoriales o de interés general
-  que alguna de ellas lleva dentro (20.ª a 22.ª y 24.ª). -/
+  /-- Competencia exclusiva entera: la letra no llama a la Comunidad (2.ª a 5.ª, 10.ª, 14.ª, 20.ª a
+  22.ª, 24.ª, 26.ª y 31.ª) ni las sub-materias que el texto nombra sin más —la sanidad exterior, la
+  coordinación general de la 13.ª y la defensa del patrimonio de la primera parte de la 28.ª—, con los
+  límites territoriales o de interés general que alguna de ellas lleva dentro (20.ª a 22.ª y 24.ª). -/
   | exclusivaPlena
   /-- Legislación estatal plena, «sin perjuicio de su ejecución» o de su gestión por las Comunidades
-  (7.ª y 28.ª). -/
+  (7.ª, 9.ª, la primera parte de la 12.ª y la segunda de la 28.ª). -/
   | legislacionEstatalEjecucionAutonomica
   /-- Bases o legislación básica del Estado, con desarrollo legislativo y ejecución autonómicos
   posibles (1.ª, 11.ª, 13.ª, 15.ª, 16.ª, 17.ª, 18.ª, 23.ª, 25.ª, 27.ª y 30.ª). -/
@@ -1483,19 +1548,22 @@ inductive Alcance149 where
   | soloFuncionEjecutivaEstatal
   deriving Repr, DecidableEq
 
-/-- [CE 149.1] Alcance de cada una de las cuarenta y dos sub-materias, letra por letra.
+/-- [CE 149.1] Alcance de cada una de las cuarenta y tres sub-materias, letra por letra.
 
 Interpretación: las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es
 sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 12.ª es
-legislación sobre pesas y medidas (competencia entera) y determinación de la hora oficial, que es una
-función ejecutiva concreta del Estado; la 16.ª es sanidad exterior (entera), bases y coordinación
+legislación sobre pesas y medidas, con ejecución autonómica, y determinación de la hora oficial, que es
+una función ejecutiva concreta del Estado; la 16.ª es sanidad exterior (entera), bases y coordinación
 general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución
 autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la
 18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con
-legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la
-regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases
-con la coordinación general, que es función estatal propia. La 32.ª solo reserva al Estado la
-autorización de la convocatoria, que es una función ejecutiva y no una potestad legislativa.
+legislación completa (procedimiento administrativo común y expropiación forzosa); la 28.ª mezcla la
+defensa del patrimonio contra la exportación y la expoliación, que es competencia entera, con los
+museos, bibliotecas y archivos de titularidad estatal, que se llevan «sin perjuicio de su gestión» por
+las Comunidades; la 30.ª mezcla la regulación completa de los títulos académicos con las normas básicas
+del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal propia. La 32.ª
+solo reserva al Estado la autorización de la convocatoria, que es una función ejecutiva y no una
+potestad legislativa.
 Caso: una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título:
 el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre
 productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la
@@ -1512,7 +1580,48 @@ económico de la Seguridad Social la Sinopsis no precisa el alcance: como el tex
 básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas»,
 se lee como legislación estatal con ejecución autonómica. La lectura alternativa de la 32.ª —que el
 Estado pueda además regular el régimen general del referéndum— no se modela aquí, porque el precepto
-solo le reserva la autorización. -/
+solo le reserva la autorización.
+
+Interpretación: la 1.ª no es una letra de «bases» en el sentido de legislación básica: su ámbito es el
+de los derechos y deberes constitucionales en sus aspectos básicos o esenciales, no el de la materia en
+que se insertan, de modo que el Estado no puede atraer hacia sí una materia entera so pretexto de la
+igualdad. El modelo la asigna a `basesEstatalesDesarrolloYEjecucionAutonomicos` porque la tipología no
+tiene una quinta categoría, pero el alcance que describe no es el de una ley de bases.
+Caso: una ley estatal que regulara las facultades y obligaciones de la propiedad del suelo a efectos
+urbanísticos invocando el art. 149.1.1.ª no está amparada por la letra, porque la ordenación del
+urbanismo es de la Comunidad; sí lo está la que fijara las condiciones básicas del ejercicio de los
+derechos de los propietarios.
+Fuente: STC 61/1997, FJ 7 (BOE-T-1997-8872): las condiciones básicas «no son sinónimo de “legislación
+básica”, “bases” o “normas básicas”», y «no es la materia la que exige la igualdad de regulación, sino
+tan sólo los derechos y deberes constitucionales en sus aspectos básicos o esenciales».
+
+Interpretación: la 15.ª no reserva al Estado legislación alguna, ni siquiera básica: le atribuye
+únicamente el fomento y la coordinación general de la investigación científica y técnica, que son
+funciones concurrentes con las de la Comunidad y no absorben la materia. El modelo la asigna a
+`basesEstatalesDesarrolloYEjecucionAutonomicos` por la misma falta de categoría propia; lo que describe
+no es una potestad legislativa estatal.
+Caso: una ley autonómica de fomento de la investigación no espera bases estatales, y una subvención
+estatal de fomento no desplaza la competencia de la Comunidad, que puede cofinanciar e investigar en su
+territorio; en cambio, la coordinación general del Estado sí alcanza a fijar programas y registros
+comunes, sin vaciar la competencia autonómica.
+Fuente: STC 90/1992, FJ 2 (BOE núm. 169, de 15 de julio de 1992): «en el art. 149.1.15.ª C.E. no se ha
+reservado al Estado ninguna competencia legislativa, ni siquiera básica, por cuanto se le ha atribuido
+únicamente el “fomento y coordinación general de la investigación científica y técnica”».
+
+Interpretación: la 9.ª y la primera parte de la 12.ª reservan al Estado la legislación sobre la materia
+—«las facultades normativas en su integridad» en metrología—, pero no excluyen la ejecución autonómica,
+y por eso no son `exclusivaPlena`; la segunda parte de la 28.ª deja expresamente la gestión de los
+museos, bibliotecas y archivos de titularidad estatal a las Comunidades, que es ejecución y no potestad
+legislativa.
+Caso: el Registro de la Propiedad Intelectual y la inspección metrológica los lleva la Comunidad que los
+ha asumido, mientras la ley sobre propiedad intelectual y la que fija las unidades legales son del
+Estado; el museo de titularidad estatal lo gestiona la Comunidad, pero la ley de museos no se comparte.
+Fuente: STC 196/1997, que atribuye al Estado la potestad legislativa sobre propiedad intelectual,
+«potestad que ha de ser entendida en sentido material», y deja la ejecución a la Comunidad; SSTC
+100/1991, 236/1991 y 103/1999, FJ 6: en pesas y medidas se atribuyen al Estado «las facultades
+normativas en su integridad» y a la Comunidad «la ejecución de la legislación estatal»; STC 17/1991:
+los museos, archivos y bibliotecas de titularidad estatal, «sin perjuicio de su gestión» por las
+Comunidades. -/
 def alcance149 : Materia149 → Alcance149
   | .condicionesBasicasIgualdad => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .nacionalidadEInmigracion => .exclusivaPlena
@@ -1522,12 +1631,13 @@ def alcance149 : Materia149 → Alcance149
   | .legislacionMercantilPenal => .exclusivaConSalvedadAutonomica
   | .legislacionLaboral => .legislacionEstatalEjecucionAutonomica
   | .legislacionCivil => .exclusivaConSalvedadAutonomica
-  | .propiedadIntelectualEIndustrial => .exclusivaPlena
+  | .propiedadIntelectualEIndustrial => .legislacionEstatalEjecucionAutonomica
   | .regimenAduanero => .exclusivaPlena
   | .sistemaMonetario => .exclusivaPlena
   | .basesDeCreditoBancaYSeguros => .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .pesasYMedidas => .exclusivaPlena
+  | .pesasYMedidas => .legislacionEstatalEjecucionAutonomica
   | .horaOficial => .soloFuncionEjecutivaEstatal
+
   | .basesDeLaPlanificacionEconomica => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .coordinacionDeLaPlanificacionEconomica => .exclusivaPlena
   | .haciendaGeneralYDeuda => .exclusivaPlena
@@ -1551,7 +1661,8 @@ def alcance149 : Materia149 → Alcance149
   | .regimenMineroYEnergia => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .armasYExplosivos => .exclusivaPlena
   | .mediosDeComunicacion => .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .patrimonioCultural => .legislacionEstatalEjecucionAutonomica
+  | .defensaDelPatrimonioCultural => .exclusivaPlena
+  | .museosBibliotecasYArchivosEstatales => .legislacionEstatalEjecucionAutonomica
   | .seguridadPublica => .exclusivaConSalvedadAutonomica
   | .titulosAcademicos => .legislacionEstatalEjecucionAutonomica
   | .normasBasicasParaElDesarrolloDel27 => .basesEstatalesDesarrolloYEjecucionAutonomicos
@@ -1561,9 +1672,9 @@ def alcance149 : Materia149 → Alcance149
 /-- [CE 149.1] Las sub-materias de competencia exclusiva entera del Estado. -/
 def materias149Exclusivas : List Materia149 :=
   [.nacionalidadEInmigracion, .relacionesInternacionales, .defensa, .administracionDeJusticia,
-    .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario, .pesasYMedidas,
-    .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda, .sanidadExterior, .marinaMercante,
-    .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas, .armasYExplosivos, .estadistica]
+    .regimenAduanero, .sistemaMonetario, .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda,
+    .sanidadExterior, .marinaMercante, .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas,
+    .armasYExplosivos, .defensaDelPatrimonioCultural, .estadistica]
 
 /-- [CE 149.1] Las sub-materias en que el Estado solo fija bases o legislación básica. -/
 def materias149DeBases : List Materia149 :=
@@ -1572,13 +1683,41 @@ def materias149DeBases : List Materia149 :=
     .basesDelRegimenJuridicoDeLasAdministraciones, .legislacionBasicaSobreContratosYResponsabilidad,
     .medioAmbiente, .regimenMineroYEnergia, .mediosDeComunicacion, .normasBasicasParaElDesarrolloDel27]
 
+/-- [CE 149.1] Las sub-materias en que el Estado conserva la legislación entera y la Comunidad ejecuta
+o gestiona: la 7.ª («sin perjuicio de su ejecución por los órganos de las Comunidades Autónomas»), la
+9.ª, la primera parte de la 12.ª y la segunda de la 28.ª («sin perjuicio de su gestión por parte de las
+Comunidades Autónomas»). -/
+def materias149ConLegislacionYEjecucionAutonomica : List Materia149 :=
+  [.legislacionLaboral, .propiedadIntelectualEIndustrial, .regimenEconomicoDeLaSeguridadSocial,
+    .productosFarmaceuticos, .procedimientoAdministrativoComun, .expropiacionForzosa, .pesasYMedidas,
+    .museosBibliotecasYArchivosEstatales]
+
 /-- [CE 149.1] Las sub-materias en que el Estado solo conserva una función ejecutiva concreta y no la
 legislación. -/
 def materias149SoloFuncionEjecutiva : List Materia149 := [.horaOficial, .consultasPopulares]
 
-example : materias149Exclusivas.length = 17 := by decide
+example : materias149Exclusivas.length = 16 := by decide
 example : materias149DeBases.length = 12 := by decide
+example : materias149ConLegislacionYEjecucionAutonomica.length = 8 := by decide
 example : materias149SoloFuncionEjecutiva.length = 2 := by decide
+
+/-- [CE 149.1] Cada lista tiene el alcance que anuncia: las dieciséis exclusivas son todas de
+competencia entera y las ocho de la 7.ª, 9.ª, 12.ª y 28.ª son todas de legislación estatal con
+ejecución autonómica. -/
+example : (materias149Exclusivas.map alcance149).eraseDups = [.exclusivaPlena] := by decide
+example : (materias149ConLegislacionYEjecucionAutonomica.map alcance149).eraseDups =
+    [.legislacionEstatalEjecucionAutonomica] := by decide
+
+/-- [CE 149.1] 9.ª y 12.ª: ni la propiedad intelectual e industrial ni las pesas y medidas son
+competencia entera; en las dos el Estado conserva la legislación y la Comunidad ejecuta (STC 196/1997;
+SSTC 100/1991, 236/1991 y 103/1999, FJ 6). -/
+example : alcance149 .propiedadIntelectualEIndustrial = .legislacionEstatalEjecucionAutonomica ∧
+    alcance149 .pesasYMedidas = .legislacionEstatalEjecucionAutonomica := by decide
+/-- [CE 149.1] 28.ª: la defensa del patrimonio contra la exportación y la expoliación es del Estado
+entero; los museos, bibliotecas y archivos de titularidad estatal, no (STC 17/1991). -/
+example : alcance149 .defensaDelPatrimonioCultural = .exclusivaPlena ∧
+    alcance149 .museosBibliotecasYArchivosEstatales = .legislacionEstatalEjecucionAutonomica := by
+  decide
 
 example : alcance149 .sanidadExterior = .exclusivaPlena := by decide
 example : alcance149 .defensa = .exclusivaPlena := by decide
@@ -1602,7 +1741,7 @@ example : alcance149 .procedimientoAdministrativoComun = .legislacionEstatalEjec
   decide
 
 /-- [CE 149.1] El alcance no es el mismo para todas las sub-materias: la competencia exclusiva entera
-solo alcanza a dieciocho de ellas. -/
+solo alcanza a dieciséis de ellas. -/
 theorem el_149_1_no_atribuye_lo_mismo_a_todas_las_materias :
     alcance149 .defensa = .exclusivaPlena ∧
       alcance149 .medioAmbiente = .basesEstatalesDesarrolloYEjecucionAutonomicos := by
@@ -1639,8 +1778,9 @@ materia asumida es de la exclusiva competencia de la Comunidad.
 Interpretación: las letras del art. 149.1 que vuelven sobre una materia del art. 148.1 lo hacen solo
 cuando concurre el supuesto que ellas mismas añaden —interés general o afección a más de una
 Comunidad, en las obras públicas (24.ª), los ferrocarriles y transportes (21.ª), las aguas (22.ª) y
-los puertos (20.ª); pesca marítima y no fluvial (19.ª); titularidad estatal o defensa contra la
-exportación y la expoliación del patrimonio cultural (28.ª); seguridad pública del 29.ª—. Ese
+los puertos (20.ª); pesca marítima y no fluvial (19.ª); la titularidad estatal de los museos,
+bibliotecas y archivos y la defensa del patrimonio contra la exportación y la expoliación (28.ª);
+seguridad pública del 29.ª—. Ese
 supuesto entra como dato en `Reparto.alcanzaLoEstatal`: sin él, el Estado no tiene título sobre la
 materia y el art. 148.1 se queda entero.
 Caso: una autovía cuyo itinerario va entero por Galicia (art. 148.1.5.ª) no tiene prevalencia
@@ -1899,10 +2039,12 @@ example : titular { materia := .del149 .consultasPopulares, asumida := true } .l
 letra reserva al Estado. -/
 example : titular { materia := .del149 .horaOficial, asumida := true } .legislacion =
     .comunidad := by decide
-/-- [CE 149.1] 12.ª: pero la «legislación sobre pesas y medidas» es del Estado, que es lo que la letra
-dice, y la Comunidad no la asume. -/
+/-- [CE 149.1] 12.ª: la «legislación sobre pesas y medidas» es del Estado —no la asume la Comunidad—,
+pero la ejecución sí, que es lo que la letra deja y sostienen las SSTC 100/1991 y 236/1991. -/
 example : titular { materia := .del149 .pesasYMedidas, asumida := true } .legislacion =
     .estado := by decide
+example : titular { materia := .del149 .pesasYMedidas, asumida := true } .ejecucion =
+    .comunidad := by decide
 /-- [CE 149.1] Sin asumir la materia, la cláusula residual del art. 149.3 deja también la legislación en
 el Estado. -/
 example : titular { materia := .del149 .consultasPopulares, asumida := false } .legislacion =
@@ -2051,33 +2193,59 @@ structure Ampliacion where
   porReformaDelEstatuto : Bool
   /-- ¿Se mantiene dentro del marco del art. 149? -/
   dentroDelMarcoDel149 : Bool
+  /-- ¿Se sigue la vía del art. 151.1, que no obliga a dejar transcurrir los cinco años? -/
+  viaDel151 : Bool := false
   deriving Repr
 
-/-- [CE 148.2] Transcurridos cinco años, y mediante la reforma de sus Estatutos, las Comunidades
-pueden ampliar sucesivamente sus competencias dentro del marco del art. 149. -/
+/-- [CE 148.2] [CE 151.1] Transcurridos cinco años, y mediante la reforma de sus Estatutos, las
+Comunidades pueden ampliar sucesivamente sus competencias dentro del marco del art. 149; la vía del
+art. 151.1 no espera los cinco años.
+
+Interpretación: la dispensa del art. 151.1 alcanza solo al plazo —«no será preciso dejar transcurrir el
+plazo de cinco años, a que se refiere el apartado 2 del artículo 148»—, no a los demás requisitos: la
+ampliación sigue exigiendo la reforma del Estatuto y el marco del art. 149. El supuesto entra como dato
+(`viaDel151`) y no como una regla aparte, para poder comparar los dos accesos con la misma definición.
+Caso: una Comunidad que accede por el art. 151 asume de entrada, con cero años, competencias que una del
+art. 143 solo podría ampliar a los cinco; la que no reforma su Estatuto no amplía por ninguna de las dos
+vías.
+Fuente: CE 151.1 y 148.2; Sinopsis del art. 148
+(https://constitucion.congreso.es/detalle-articulo?numero=148): «cinco años, desde la entrada en vigor
+de sus Estatutos, para ampliar mediante la reforma de aquellos sus competencias dentro del marco
+establecido en el art. 149 CE»; Sinopsis del art. 151
+(https://constitucion.congreso.es/detalle-articulo?numero=151), que describe la iniciativa del 151.1
+como la que «no exige el transcurso del plazo de cinco años» del art. 148.2. -/
 def Ampliacion.Procede (a : Ampliacion) : Prop :=
-  CincoAniosCumplidos a.aniosDesdeElEstatuto ∧ a.porReformaDelEstatuto = true ∧
-    a.dentroDelMarcoDel149 = true
+  (CincoAniosCumplidos a.aniosDesdeElEstatuto ∨ a.viaDel151 = true) ∧
+    a.porReformaDelEstatuto = true ∧ a.dentroDelMarcoDel149 = true
 
 instance (a : Ampliacion) : Decidable a.Procede := by
   unfold Ampliacion.Procede
   infer_instance
 
-example : (⟨5, true, true⟩ : Ampliacion).Procede := by decide
-example : ¬ (⟨4, true, true⟩ : Ampliacion).Procede := by decide
-example : ¬ (⟨6, false, true⟩ : Ampliacion).Procede := by decide
-example : ¬ (⟨6, true, false⟩ : Ampliacion).Procede := by decide
+example : (⟨5, true, true, false⟩ : Ampliacion).Procede := by decide
+example : (⟨0, true, true, true⟩ : Ampliacion).Procede := by decide
+example : ¬ (⟨4, true, true, false⟩ : Ampliacion).Procede := by decide
+example : ¬ (⟨0, true, true, false⟩ : Ampliacion).Procede := by decide
+example : ¬ (⟨6, false, true, false⟩ : Ampliacion).Procede := by decide
+example : ¬ (⟨6, true, false, false⟩ : Ampliacion).Procede := by decide
+example : ¬ (⟨0, true, false, true⟩ : Ampliacion).Procede := by decide
 example : titular { materia := .del148 .medioAmbiente, asumida := true } .desarrollo = .estado := by
   decide
 example : titular { materia := .del148 .medioAmbiente, asumida := true } .ejecucion = .comunidad := by
   decide
 
+/-- [CE 151.1] [CE 148.2] La vía del art. 151 no espera los cinco años: cuando la iniciativa se acoge
+al art. 151.1, la ampliación procede con cero años transcurridos. Lo que la vía excusa es el plazo, no
+la reforma del Estatuto ni el marco del art. 149. -/
+theorem el_151_1_no_espera_los_cinco_anios (a : Ampliacion) (h : a.viaDel151 = true)
+    (hr : a.porReformaDelEstatuto = true) (hm : a.dentroDelMarcoDel149 = true) : a.Procede := by
+  simp [Ampliacion.Procede, h, hr, hm]
+
 /-- La ampliación del art. 148.2 no cabe antes de los cinco años, aunque se reforme el Estatuto y la
-materia esté dentro del marco del art. 149. -/
-theorem la_ampliacion_no_es_inmediata (a : Ampliacion)
-    (h : a.aniosDesdeElEstatuto < aniosDelPlazo) :
-    ¬ a.Procede := by
-  simp [Ampliacion.Procede, CincoAniosCumplidos, aniosDelPlazo] at *
+materia esté dentro del marco del art. 149, salvo por la vía del art. 151.1. -/
+theorem la_ampliacion_no_es_inmediata (a : Ampliacion) (h : a.viaDel151 = false)
+    (h2 : a.aniosDesdeElEstatuto < aniosDelPlazo) : ¬ a.Procede := by
+  simp [Ampliacion.Procede, CincoAniosCumplidos, aniosDelPlazo, h] at *
   omega
 
 /-- La ampliación del art. 148.2 exige reformar el Estatuto: una ley autonómica no basta. El
@@ -2374,14 +2542,6 @@ theorem sin_provincias_no_hay_iniciativa_151 (diasPorSeisMeses : Nat) (i : Inici
   have := hv.1
   simp [Iniciativa151.HayProvincias, h] at this
 
-/-- [CE 151.1] La vía del art. 151 no espera los cinco años del art. 148.2: su único plazo es el de
-seis meses del art. 143.2, mientras que la ampliación del art. 148.2 exige reformar el Estatuto y
-haber dejado transcurrir los cinco años. -/
-theorem el_151_1_no_espera_los_cinco_anios (diasPorSeisMeses : Nat) (i : Iniciativa151)
-    (vi : i.Valida diasPorSeisMeses) :
-    i.Valida diasPorSeisMeses ∧ ¬ (⟨0, false, true⟩ : Ampliacion).Procede :=
-  ⟨vi, by decide⟩
-
 /-- Las tres cuartas partes del art. 151.1 son más exigentes que las dos terceras partes del
 art. 143.2: quien cumple el umbral municipal de la vía reforzada cumple el de la ordinaria. -/
 theorem tresCuartos_implica_dosTercios (a b : Nat) (h : 4 * a ≥ 3 * b) : 3 * a ≥ 2 * b := by
@@ -2439,9 +2599,22 @@ structure Tramite151 where
 duración en días depende del calendario: se recibe como parámetro. -/
 def plazoDosMeses : Plazo := .meses 2
 
-/-- [CE 151.2.4.º] [CE 151.2.5.º] El proyecto debe aprobarse en cada provincia del ámbito territorial
-por mayoría de los votos válidamente emitidos; el ámbito ha de comprender alguna provincia, o no hay
-referéndum que superar. -/
+/-- [CE 151.2.4.º] [CE 151.2.5.º] Referéndum del art. 151.2 superado: el proyecto se aprueba por
+mayoría de los votos válidamente emitidos en cada una de las provincias del ámbito territorial y el
+ámbito comprende alguna provincia, o no hay referéndum que superar.
+
+Interpretación: el predicado es el requisito del apartado 2 para aprobar *el proyecto tal como se
+sometió a referéndum*, y por eso exige todas las provincias; no dice que el rechazo de una provincia
+impida constituir la Comunidad entre las demás, que es la regla aparte del art. 151.3 (`Resultado151_3`
+y `Tramite151.resultado`). Un mismo trámite puede, así, no superar este predicado y sí permitir la
+constitución por el apartado 3.
+Caso: cuatro provincias, una de ellas rechaza el proyecto en referéndum: el trámite no supera el
+art. 151.2 y el Estatuto no se aprueba como tal, pero la Comunidad puede constituirse con las tres
+restantes si son limítrofes y lo acuerda la Asamblea de sus Parlamentarios.
+Fuente: CE 151.2.4.º y 5.º («aprobado en cada provincia por la mayoría de los votos válidamente
+emitidos»), frente a 151.3 («la no aprobación del proyecto de Estatuto por una o varias provincias no
+impedirá la constitución entre las restantes de la Comunidad Autónoma proyectada»); LO 2/1980, art. 9,
+que desarrolla ese apartado. -/
 def Tramite151.ReferendumSuperado (t : Tramite151) : Prop :=
   0 < t.provincias.length ∧ t.provincias.all (fun r => decide r.Aprobado) = true
 
@@ -2526,30 +2699,89 @@ theorem sin_provincias_no_hay_referendum (diasPorDosMeses : Nat) (t : Tramite151
   have := hc.2.2.2.1.1
   simp [h] at this
 
-/-- Resultado del referéndum en el conjunto de las provincias. -/
+/-- [CE 151.3] Resultado del referéndum del art. 151.2 contado por provincias, con lo que el apartado 3
+y su ley orgánica exigen para seguir sin las que rechazaron el proyecto. -/
 structure Resultado151_3 where
   /-- Provincias que aprueban el proyecto. -/
   provinciasAprobadas : Nat
   /-- Provincias que lo rechazan. -/
   provinciasQueRechazan : Nat
+  /-- ¿Son limítrofes entre sí las provincias que aprobaron, entre las que se constituiría la
+  Comunidad? -/
+  lasRestantesSonLimitrofes : Bool := false
+  /-- ¿La mayoría absoluta de la Asamblea de los Parlamentarios de esas provincias acordó continuar el
+  proceso estatutario? -/
+  acuerdoDeLaAsamblea : Bool := false
   deriving Repr
 
 /-- [CE 151.3] La no aprobación del proyecto por una o varias provincias no impide la constitución
-entre las restantes de la Comunidad proyectada. -/
+entre las restantes de la Comunidad proyectada, «en la forma que establezca la ley orgánica prevista en
+el apartado 1»: la LO 2/1980 exige que las restantes sean limítrofes y que lo acuerde la mayoría
+absoluta de la Asamblea de sus Parlamentarios.
+
+Interpretación: la habilitación del apartado 3 no es automática —«no impedirá» no quiere decir «basta
+con que alguna provincia apruebe»—: la forma la fija la ley orgánica del apartado 1 y en ella los dos
+requisitos son copulativos. Se modelan como datos del resultado y no como umbrales numéricos, porque el
+texto no da cifras: la Asamblea que decide se compone de los Diputados y Senadores elegidos en esas
+provincias (art. 151.2.1.º) y la continuidad territorial de las provincias es un juicio, no un número.
+Caso: aprueban dos provincias que no son limítrofes entre sí y la Asamblea no se pronuncia: no hay
+Comunidad, aunque el apartado 3 no la impida por el número de provincias; si son limítrofes y la
+Asamblea de sus Parlamentarios lo acuerda, sí se constituye.
+Fuente: CE 151.3 y 151.1 («en la forma que establezca la ley orgánica prevista en el apartado 1»); LO
+2/1980, de 18 de enero, art. 9: para continuar el proceso exige «a) Que dichas restantes provincias sean
+limítrofes» y «b) Que se decida continuar el proceso estatutario en virtud de acuerdo adoptado por la
+mayoría absoluta de la Asamblea de los Parlamentarios correspondientes a las provincias que hubieran
+votado afirmativamente el proyecto» (BOE-A-1980-1564). -/
 def Resultado151_3.PuedeConstituirse (r : Resultado151_3) : Prop :=
-  0 < r.provinciasAprobadas
+  0 < r.provinciasAprobadas ∧ r.lasRestantesSonLimitrofes = true ∧ r.acuerdoDeLaAsamblea = true
 
 instance (r : Resultado151_3) : Decidable r.PuedeConstituirse :=
-  inferInstanceAs (Decidable (_ > _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-example : (⟨2, 1⟩ : Resultado151_3).PuedeConstituirse := by decide
-example : ¬ (⟨0, 3⟩ : Resultado151_3).PuedeConstituirse := by decide
-example : ¬ (⟨0, 1⟩ : Resultado151_3).PuedeConstituirse := by decide
+example : (⟨2, 1, true, true⟩ : Resultado151_3).PuedeConstituirse := by decide
+example : ¬ (⟨0, 3, true, true⟩ : Resultado151_3).PuedeConstituirse := by decide
+example : ¬ (⟨2, 1, false, true⟩ : Resultado151_3).PuedeConstituirse := by decide
+example : ¬ (⟨2, 1, true, false⟩ : Resultado151_3).PuedeConstituirse := by decide
 
 /-- El rechazo de una provincia no arrastra a las demás: la Comunidad se constituye entre las que
-aprobaron. -/
+aprobaron, si son limítrofes y la Asamblea lo acuerda ([CE 151.3]). -/
 theorem el_rechazo_parcial_no_impide_la_comunidad :
-    (⟨2, 1⟩ : Resultado151_3).PuedeConstituirse := by decide
+    (⟨2, 1, true, true⟩ : Resultado151_3).PuedeConstituirse := by decide
+
+/-- [CE 151.3] Sin provincias que aprueben no hay Comunidad que constituir, aunque las restantes sean
+limítrofes y la Asamblea lo acuerde. -/
+theorem sin_provincias_que_aprueben_no_hay_comunidad (r : Resultado151_3)
+    (h : r.provinciasAprobadas = 0) : ¬ r.PuedeConstituirse := by
+  simp [Resultado151_3.PuedeConstituirse, h]
+
+/-- [CE 151.3] La habilitación del apartado 3 no se presume: unas provincias que aprueban pero no son
+limítrofes no constituyen la Comunidad, por muchas que sean. -/
+theorem las_restantes_han_de_ser_limitrofes (r : Resultado151_3)
+    (h : r.lasRestantesSonLimitrofes = false) (ha : 0 < r.provinciasAprobadas) :
+    ¬ r.PuedeConstituirse := by
+  simp [Resultado151_3.PuedeConstituirse, h, ha]
+
+/-- [CE 151.3] Resultado del referéndum de un trámite del art. 151.2, contado por provincias. Los dos
+requisitos del apartado 3 no se leen del trámite —los decide la Asamblea de los Parlamentarios y la
+continuidad territorial de las provincias— y por eso quedan en `false`. -/
+def Tramite151.resultado (t : Tramite151) : Resultado151_3 :=
+  { provinciasAprobadas := (t.provincias.filter (fun r => decide r.Aprobado)).length
+    provinciasQueRechazan := (t.provincias.filter (fun r => !decide r.Aprobado)).length }
+
+example : (tramiteCompleto true).resultado.provinciasAprobadas = 1 := by decide
+example : (tramiteCompleto true).resultado.provinciasQueRechazan = 0 := by decide
+
+/-- [CE 151.2] [CE 151.3] Los dos modelos del referéndum encajan: si el trámite supera el referéndum,
+ninguna provincia lo rechazó, de modo que no concurre el supuesto del apartado 3 —su regla no sustituye
+la aprobación del apartado 2, solo la completa cuando alguna provincia rechaza. -/
+theorem el_referendum_superado_no_deja_provincias_que_rechacen (t : Tramite151)
+    (hs : t.ReferendumSuperado) : t.resultado.provinciasQueRechazan = 0 := by
+  have h : t.provincias.filter (fun r => !decide r.Aprobado) = [] := by
+    rw [List.filter_eq_nil_iff]
+    intro r hr
+    have h2 : decide r.Aprobado = true := (List.all_eq_true.1 hs.2) r hr
+    simp [h2]
+  simp [Tramite151.resultado, h]
 
 /-! ## La organización institucional (art. 152) -/
 
@@ -2739,7 +2971,11 @@ inductive Controlador where
 /-- [CE 153] El control de las Comunidades se ejerce por el Tribunal Constitucional (disposiciones
 con fuerza de ley), por el Gobierno (funciones delegadas), por la jurisdicción
 contencioso-administrativa (administración autónoma y reglamentos) y por el Tribunal de Cuentas
-(actividad económica y presupuestaria). -/
+(actividad económica y presupuestaria).
+
+El apartado c) reparte el control de la administración autónoma y de sus reglamentos, pero no cierra las
+vías por las que el Tribunal Constitucional puede enjuiciar un reglamento autonómico: sin perjuicio de
+los arts. 161.2 (LOTC 76-77) y 161.1.c (LOTC 62-67). -/
 def controla : ObjetoDeControl → Controlador → Prop
   | .disposicionesConFuerzaDeLey, .tribunalConstitucional => True
   | .funcionesDelegadas, .gobierno => True
@@ -2763,9 +2999,21 @@ theorem el_gobierno_solo_controla_lo_delegado (o : ObjetoDeControl) (h : control
     o = .funcionesDelegadas := by
   cases o <;> simp_all [controla]
 
-/-- [CE 153.c] [CE 153.a] Los reglamentos autonómicos no van al Tribunal Constitucional sino a la
-jurisdicción contencioso-administrativa. -/
-theorem los_reglamentos_no_van_al_constitucional :
+/-- [CE 153.c] [CE 153.a] Por el apartado c) el control de la administración autónoma y de sus normas
+reglamentarias está en la jurisdicción contencioso-administrativa, no en el Tribunal Constitucional. El
+enunciado no niega que el Tribunal pueda enjuiciar un reglamento autonómico: eso va por otro título,
+sin perjuicio de los arts. 161.2 (LOTC 76-77: impugnación por el Gobierno de «las disposiciones
+normativas sin fuerza de Ley y resoluciones emanadas de cualquier órgano de las Comunidades Autónomas»,
+con la suspensión y el procedimiento de los arts. 62 a 67) y 161.1.c (LOTC 62-67: conflictos de
+competencia), que son los que abren esa puerta.
+Caso: un reglamento autonómico anulado por la Sala de lo contencioso-administrativo es control del
+153.c; el mismo reglamento impugnado por el Gobierno ante el Tribunal Constitucional lo es del 161.2 y de
+la LOTC 76, no de este apartado.
+Fuente: CE 153.c y 161; LOTC 76 y 77 (fuentes/es/BOE-A-1979-23709.md), que atribuyen al Gobierno la
+impugnación de las disposiciones y resoluciones autonómicas sin fuerza de ley y remiten el procedimiento
+a los arts. 62 a 67; Sinopsis del art. 153
+(https://constitucion.congreso.es/detalle-articulo?numero=153). -/
+theorem el_control_del_153_c_no_lleva_los_reglamentos_al_constitucional :
     ¬ controla .administracionYReglamentos .tribunalConstitucional := by decide
 
 /-- [CE 153.b] El control del Gobierno sobre las funciones delegadas exige previo dictamen del Consejo

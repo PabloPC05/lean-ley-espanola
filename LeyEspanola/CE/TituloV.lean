@@ -16,11 +16,12 @@ Se formaliza:
 * la reclamación de presencia de los miembros del Gobierno ([CE 110.1]) y su acceso a las sesiones
   ([CE 110.2]);
 * la sujeción a interpelaciones y preguntas y el tiempo mínimo semanal del Reglamento ([CE 111.1]), y
-  la moción de posición que puede seguir a una interpelación ([CE 111.2]);
+  la moción consecuencia de interpelación: quién la presenta, su congruencia con la interpelación y su
+  plazo ([CE 111.2]);
 * la cuestión de confianza: quién la plantea y con qué mayoría se entiende otorgada ([CE 112]);
 * la moción de censura como procedimiento con pasos: requisitos ([CE 113.2]), espera de cinco días
   y mociones alternativas ([CE 113.3]), adopción por mayoría absoluta ([CE 113.1]) y bloqueo de los
-  signatarios de una moción rechazada ([CE 113.4]);
+  signatarios de una moción rechazada ([CE 113.4]), que impide que la reiterada llegue a votarse;
 * los efectos de la negativa de confianza ([CE 114.1]) y de la moción de censura adoptada
   ([CE 114.2]);
 * la disolución de las Cámaras: requisitos y sujeto de la propuesta ([CE 115.1]), límite de la
@@ -211,6 +212,9 @@ instance (r : Reclamacion) : Decidable r.DeUnMiembroDelGobierno :=
 
 example : Reclamacion.DeUnMiembroDelGobierno ⟨.comision .senado, .miembroDelGobierno⟩ := by decide
 example : Reclamacion.DeUnMiembroDelGobierno ⟨.camara .congreso, .miembroDelGobierno⟩ := by decide
+/-- Reclamada la presencia de otra persona, no es una reclamación del art. 110.1: el caso negativo dice
+que este apartado no la prevé, no que la prohíba. -/
+example : ¬ Reclamacion.DeUnMiembroDelGobierno ⟨.camara .congreso, .otro⟩ := by decide
 
 /-- [CE 110.2] Facultades que el apartado atribuye a los miembros del Gobierno. -/
 inductive FacultadAcceso where
@@ -248,6 +252,9 @@ instance (s : Sujeto) (f : FacultadAcceso) : Decidable (TieneLaFacultad s f) := 
 
 example : TieneLaFacultad .miembroDelGobierno .accesoALasSesiones := by decide
 example : TieneLaFacultad .miembroDelGobierno .solicitarInformeDeFuncionarios := by decide
+/-- El apartado no atribuye la facultad a quien no es miembro del Gobierno: el caso negativo no dice
+que se le prohíba el acceso, sino que este apartado no se lo atribuye. -/
+example : ¬ TieneLaFacultad .otro .accesoALasSesiones := by decide
 
 /-- [CE 110.2] Las tres facultades del apartado —acceso a las sesiones, hacerse oír y solicitar el
 informe de los funcionarios del Departamento— alcanzan al miembro del Gobierno. -/
@@ -320,12 +327,13 @@ preguntas, a no ser que el orden del día esté enteramente reservado a otros te
 art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que da el mandato por cumplido
 con las dos fórmulas y no utiliza la unidad «días de la semana».
 Simplificación: el art. 165 del Reglamento del Senado reserva esos sesenta minutos «al desarrollo de
-preguntas» y no a las interpelaciones, que el art. 111.1 nombra también y que los arts. 170 a 174 del
-mismo Reglamento regulan sin tiempo mínimo garantizado. El modelo da un solo quantum a «esta clase de
-debate» y no distingue los dos instrumentos.
+preguntas» y no a las interpelaciones, que el art. 111.1 nombra también y que los arts. 170, 172 y 173
+del mismo Reglamento regulan sin tiempo mínimo garantizado (el art. 171 fue suprimido por la reforma de
+12 de noviembre de 2025). El modelo da un solo quantum a «esta clase de debate» y no distingue los dos
+instrumentos.
 Caso: el Senado no fija tiempo mínimo semanal a las interpelaciones; el modelo lo da por cumplido con
 los sesenta minutos de preguntas.
-Fuente: Reglamento del Senado, arts. 165 y 170 a 174; Sinopsis del art. 111
+Fuente: Reglamento del Senado, arts. 165, 170, 172 y 173; Sinopsis del art. 111
 (https://constitucion.congreso.es/detalle-articulo?numero=111). -/
 def ReglamentoCamara.CumpleTiempoMinimo (c : Criterios) (r : ReglamentoCamara) : Prop :=
   0 < r.minutos ∧ r.minutos ≤ 7 * 24 * 60 ∧
@@ -375,14 +383,69 @@ instance (a : Bool) : DecidablePred (TipoMocion.ProduceCeseOInvestidura a) := fu
 example : ¬ TipoMocion.ProduceCeseOInvestidura true .dePosicion := by decide
 example : TipoMocion.ProduceCeseOInvestidura true .deCensura := by decide
 
-/-- [CE 111.2] La moción de posición que sigue a una interpelación no hace cesar al Gobierno ni inviste a
-nadie, aunque se apruebe. -/
-theorem la_mocion_de_posicion_no_cambia_el_gobierno :
-    ¬ TipoMocion.ProduceCeseOInvestidura true .dePosicion := by
-  decide
+/-- [CE 111.2] Moción consecuencia de interpelación: la que la Cámara puede aprobar para manifestar su
+posición tras una interpelación. -/
+structure MocionConsecuencia where
+  /-- ¿La presentan el interpelante o el grupo parlamentario al que pertenece? -/
+  delInterpelante : Bool
+  /-- ¿Es congruente con la interpelación que la precede? -/
+  congruente : Bool
+  /-- Días transcurridos desde la sustanciación de la interpelación ante el Pleno. -/
+  diasDesdeElDebate : Nat
+  deriving Repr, DecidableEq
 
-/-- [CE 111.2] [CE 113.4] La mera presentación de una moción de censura tampoco: hace falta que el
-Congreso la adopte. -/
+/-- [CE 111.2] La moción con la que la Cámara manifiesta su posición tras una interpelación solo cabe
+si la presenta el interpelante —o su grupo parlamentario—, es congruente con la interpelación y se
+presenta no más tarde del día siguiente al debate.
+Interpretación: la Constitución no regula el trámite y lo dejan a los Reglamentos, que coinciden en
+las tres condiciones; el modelo las toma de ellos como contenido del «podrá dar lugar a una moción».
+«No más tarde del día siguiente» se cuenta en días desde el debate: el mismo día es cero y el día
+siguiente, uno.
+Caso: una interpelación sobre política sanitaria que da lugar a una moción del mismo grupo, congruente
+con ella y presentada al día siguiente: cabe. La misma moción presentada por un grupo que no interpeló,
+o dos días después, o pidiendo algo distinto de lo interpelado, no cabe.
+Fuente: Reglamento del Congreso, art. 184.2 («el grupo parlamentario interpelante o aquel al que
+pertenezca el diputado o diputada firmante de la interpelación, deberá presentar la moción en el día
+siguiente al de la sustanciación de aquélla ante el Pleno […] La Mesa admitirá la moción si es
+congruente con la interpelación»); Reglamento del Senado, art. 173.2 («no más tarde del día siguiente
+al debate, el interpelante o el Grupo parlamentario al que pertenezca podrá presentar una moción
+consecuencia de interpelación que deberá ser congruente con esta»); Sinopsis del art. 111
+(https://constitucion.congreso.es/detalle-articulo?numero=111). -/
+def MocionConsecuencia.Cabe (m : MocionConsecuencia) : Prop :=
+  m.delInterpelante = true ∧ m.congruente = true ∧ m.diasDesdeElDebate ≤ 1
+
+instance (m : MocionConsecuencia) : Decidable m.Cabe :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+example : MocionConsecuencia.Cabe ⟨true, true, 1⟩ := by decide
+/-- El mismo día del debate también cabe: el plazo es «no más tarde del día siguiente». -/
+example : MocionConsecuencia.Cabe ⟨true, true, 0⟩ := by decide
+/-- Presentada por un grupo que no interpeló: no cabe. -/
+example : ¬ MocionConsecuencia.Cabe ⟨false, true, 1⟩ := by decide
+/-- Sin congruencia con la interpelación, la Mesa no la admite: no cabe. -/
+example : ¬ MocionConsecuencia.Cabe ⟨true, false, 0⟩ := by decide
+/-- Presentada dos días después del debate: fuera de plazo. -/
+example : ¬ MocionConsecuencia.Cabe ⟨true, true, 2⟩ := by decide
+
+/-- [CE 111.2] Sin congruencia con la interpelación no hay moción consecuencia de interpelación,
+aunque la presenten los interpelantes en plazo. -/
+theorem sin_congruencia_no_hay_mocion_consecuencia (m : MocionConsecuencia)
+    (h : m.congruente = false) : ¬ m.Cabe := by
+  intro hc
+  have hcong : m.congruente = true := hc.2.1
+  rw [h] at hcong
+  exact Bool.noConfusion hcong
+
+/-- [CE 111.2] Presentada más tarde del día siguiente al debate, la moción no cabe aunque sea
+congruente y la presenten los interpelantes. -/
+theorem fuera_de_plazo_no_hay_mocion_consecuencia (m : MocionConsecuencia)
+    (h : 1 < m.diasDesdeElDebate) : ¬ m.Cabe := by
+  intro hc
+  have hle : m.diasDesdeElDebate ≤ 1 := hc.2.2
+  omega
+
+/-- [CE 111.2] [CE 113.1] [CE 114.2] La mera presentación de una moción de censura no hace cesar al
+Gobierno ni inviste a nadie: hace falta que el Congreso la adopte por mayoría absoluta. -/
 theorem la_censura_presentada_no_hace_cesar :
     ¬ TipoMocion.ProduceCeseOInvestidura false .deCensura := by
   decide
@@ -750,48 +813,59 @@ inductive Paso where
   | votar (dia : Dia) (votos : Votacion)
   deriving Repr, DecidableEq
 
-/-- [CE 113.1] [CE 113.2] [CE 113.3] Transición del procedimiento: la alternativa solo cabe en los dos
-días hábiles siguientes a la presentación de la primera moción; la votación solo si la moción está bien
-propuesta —la décima parte de los diputados y un candidato que ha aceptado—, han transcurrido cinco días
-hábiles desde la presentación de la primera moción y la votación es coherente, es decir, no votan más
-personas de las que forman el Congreso; y el resultado de la votación es la adopción de la moción por
-mayoría absoluta o su rechazo.
+/-- [CE 113.1] [CE 113.2] [CE 113.3] [CE 113.4] Transición del procedimiento: la alternativa solo
+cabe en los dos días hábiles siguientes a la presentación de la primera moción; la votación solo si la
+moción está bien propuesta —la décima parte de los diputados y un candidato que ha aceptado—, es
+admisible —sus firmantes no firmaron otra moción rechazada en el mismo período de sesiones—, han
+transcurrido cinco días hábiles desde la presentación de la primera moción y la votación es coherente,
+es decir, no votan más personas de las que forman el Congreso; y el resultado de la votación es la
+adopción de la moción por mayoría absoluta o su rechazo.
 Interpretación: los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la
 primera moción, que puede no ser la que se vota si hay alternativas. La ventana de las alternativas se
 mide también desde la primera moción —el Reglamento la cuenta «desde la presentación de la moción de
 censura», art. 176.2—, de modo que presentar una alternativa en plazo no reabre el plazo para otra. Una
 votación incoherente no se cuenta: no hay desenlace que sacar de unos votos que no caben en la Cámara.
+La moción rechazada no se puede reintentar con los mismos firmantes: el art. 113.4 lo prohíbe en el
+mismo período de sesiones, de modo que la reiterada no se vota y no llega a investir a nadie.
 Caso: moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la
-transición no procede; con días naturales habría transcurrido el plazo. Y una votación de 200 a favor y
+transición no procede; con días naturales habría transcurrido el plazo. Una votación de 200 a favor y
 200 en contra en un Congreso de 350 diputados no adopta ni rechaza la moción: los 400 votos emitidos no
-caben en la Cámara.
-Fuente: Reglamento del Congreso, arts. 176.2, 177.4 y 90.1; CE 113.1 («mayoría absoluta del Congreso»,
-que se cuenta sobre votos de miembros reales); Sinopsis del art. 113
-(https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría se calcula sobre los
-diputados de pleno derecho; `Nucleo/Votacion.lean` para la coherencia de la votación. -/
-def transicion (cal : Calendario) (primera m : Mocion) : Fase → Paso → Option Fase
+caben en la Cámara. Y una segunda moción de los mismos 35 firmantes, presentada en el mismo período tras
+el rechazo de la primera, tampoco se vota: el art. 113.4 se lo impide.
+Fuente: Reglamento del Congreso, arts. 176.1 (admisión a trámite) y 179 («quienes hayan firmado una
+moción de censura rechazada no podrán firmar otra durante el mismo período de sesiones»), 176.2, 177.4
+y 90.1; CE 113.1 («mayoría absoluta del Congreso», que se cuenta sobre votos de miembros reales);
+Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría se
+calcula sobre los diputados de pleno derecho; `Nucleo/Votacion.lean` para la coherencia de la
+votación. -/
+def transicion (cal : Calendario) (primera : Mocion) (rechazadas : List Mocion) (m : Mocion) :
+    Fase → Paso → Option Fase
   | .presentada, .alternativa dia =>
       if primera.AdmiteAlternativaEn cal dia then some .presentada else none
   | .presentada, .votar dia votos =>
-      if m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente then
+      if m.BienPropuesta ∧ m.Admisible rechazadas ∧ votacionProcede cal primera dia ∧
+          votos.Coherente then
         some (if Mayoria.absoluta.Alcanza votos then .aprobada else .rechazada)
       else none
   | _, _ => none
 
 /-- [CE 113.3] La moción no puede votarse antes de que transcurran los cinco días. -/
-theorem no_se_vota_antes_de_cinco_dias (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (h : ¬ votacionProcede cal primera dia) :
-    transicion cal primera m .presentada (.votar dia votos) = none := by
-  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente) :=
-    fun hc => h hc.2.1
+theorem no_se_vota_antes_de_cinco_dias (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion)
+    (h : ¬ votacionProcede cal primera dia) :
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = none := by
+  have h' : ¬ (m.BienPropuesta ∧ m.Admisible rechazadas ∧ votacionProcede cal primera dia ∧
+        votos.Coherente) :=
+    fun hc => h hc.2.2.1
   simp only [transicion]
   rw [ite_eq_right h']
 
 /-- [CE 113.2] Una moción que no alcanza la décima parte de los diputados no llega a votarse. -/
-theorem sin_decima_parte_no_hay_votacion (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (h : ¬ m.BienPropuesta) :
-    transicion cal primera m .presentada (.votar dia votos) = none := by
-  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente) :=
+theorem sin_decima_parte_no_hay_votacion (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (h : ¬ m.BienPropuesta) :
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = none := by
+  have h' : ¬ (m.BienPropuesta ∧ m.Admisible rechazadas ∧ votacionProcede cal primera dia ∧
+        votos.Coherente) :=
     fun hc => h hc.1
   simp only [transicion]
   rw [ite_eq_right h']
@@ -799,30 +873,45 @@ theorem sin_decima_parte_no_hay_votacion (cal : Calendario) (primera m : Mocion)
 /-- [CE 113.2] Sin la aceptación del candidato la moción no se somete a votación: falta un requisito que
 el Reglamento exige para admitirla a trámite. -/
 theorem sin_aceptacion_del_candidato_no_hay_votacion (cal : Calendario) (primera m : Mocion)
-    (dia : Dia) (votos : Votacion) (h : m.candidatoHaAceptado = false) :
-    transicion cal primera m .presentada (.votar dia votos) = none := by
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion)
+    (h : m.candidatoHaAceptado = false) :
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = none := by
   have hb : ¬ m.BienPropuesta := fun hc => by
     rw [Mocion.BienPropuesta] at hc
     rw [h] at hc
     exact Bool.noConfusion hc.1
-  exact sin_decima_parte_no_hay_votacion cal primera m dia votos hb
+  exact sin_decima_parte_no_hay_votacion cal primera m rechazadas dia votos hb
+
+/-- [CE 113.4] Una moción que no es admisible —sus firmantes firmaron una moción rechazada en el mismo
+período de sesiones— no llega a votarse: no puede investir Presidente a su candidato. -/
+theorem sin_admisibilidad_no_hay_votacion (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion)
+    (h : ¬ m.Admisible rechazadas) :
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = none := by
+  have h' : ¬ (m.BienPropuesta ∧ m.Admisible rechazadas ∧ votacionProcede cal primera dia ∧
+        votos.Coherente) :=
+    fun hc => h hc.2.1
+  simp only [transicion]
+  rw [ite_eq_right h']
 
 /-- [CE 113.1] [CE 113.2] Votada con mayoría absoluta y con una votación coherente, la moción se
 adopta. -/
-theorem aprobada_con_mayoria_absoluta (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem aprobada_con_mayoria_absoluta (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
-    transicion cal primera m .presentada (.votar dia votos) = some .aprobada := by
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = some .aprobada := by
   simp only [transicion]
-  rw [ite_eq_left ⟨hb, hp, hc⟩, ite_eq_left ha]
+  rw [ite_eq_left ⟨hb, hm, hp, hc⟩, ite_eq_left ha]
 
 /-- [CE 113.1] Sin mayoría absoluta, la moción se rechaza. -/
-theorem rechazada_sin_mayoria_absoluta (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem rechazada_sin_mayoria_absoluta (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
-    transicion cal primera m .presentada (.votar dia votos) = some .rechazada := by
+    transicion cal primera rechazadas m .presentada (.votar dia votos) = some .rechazada := by
   simp only [transicion]
-  rw [ite_eq_left ⟨hb, hp, hc⟩, ite_eq_right ha]
+  rw [ite_eq_left ⟨hb, hm, hp, hc⟩, ite_eq_right ha]
 
 /-- [CE 113.1] Una votación incoherente no se cuenta: 200 votos a favor y 200 en contra no caben en un
 Congreso de 350 diputados, así que la moción ni se adopta ni se rechaza, pese a parecer que hay mayoría
@@ -830,6 +919,7 @@ absoluta. -/
 example :
     transicion Calendario.naturales
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      []
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
       .presentada (.votar 10 { miembros := 350, aFavor := 200, enContra := 200 }) = none := by
   decide
@@ -839,16 +929,31 @@ example :
     transicion Calendario.naturales
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
         sesion := 1 }
+      []
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
         sesion := 1 }
       .presentada (.votar 15 { miembros := 350, aFavor := 160, enContra := 100 }) =
         some .rechazada := by
   decide
 
+/-- [CE 113.4] Los mismos firmantes que perdieron una moción no pueden investir con otra a su candidato
+en el mismo período de sesiones: aunque la votación dé mayoría absoluta, no hay votación. -/
+example :
+    transicion Calendario.naturales
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0,
+        sesion := 1 }
+      [{ candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0,
+         sesion := 1 }]
+      { candidato := 2, firmantes := List.range 35, diputados := 350, presentacion := 30,
+        sesion := 1 }
+      .presentada (.votar 40 { miembros := 350, aFavor := 200, enContra := 100 }) = none := by
+  decide
+
 /-- Una moción con un solo firmante no se somete a votación: no cumple el art. 113.2. -/
 example :
     transicion Calendario.naturales
       { candidato := 1, firmantes := [3], diputados := 350, presentacion := 10, sesion := 1 }
+      []
       { candidato := 1, firmantes := [3], diputados := 350, presentacion := 10, sesion := 1 }
       .presentada (.votar 15 { miembros := 350, aFavor := 200, enContra := 100 }) = none := by
   decide
@@ -859,6 +964,7 @@ example :
     transicion Calendario.naturales
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
         sesion := 1 }
+      []
       { candidato := 1, candidatoHaAceptado := false, firmantes := List.range 35, diputados := 350,
         presentacion := 10, sesion := 1 }
       .presentada (.votar 15 { miembros := 350, aFavor := 200, enContra := 100 }) = none := by
@@ -866,17 +972,19 @@ example :
 
 /-- [CE 113.3] Pasados los dos primeros días del plazo ya no cabe moción alternativa. El plazo se mide
 desde la primera moción, no desde la que se pretende presentar. -/
-theorem sin_alternativas_fuera_de_plazo (cal : Calendario) (primera m : Mocion) (dia : Dia)
+theorem sin_alternativas_fuera_de_plazo (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia)
     (h : ¬ primera.AdmiteAlternativaEn cal dia) :
-    transicion cal primera m .presentada (.alternativa dia) = none := by
+    transicion cal primera rechazadas m .presentada (.alternativa dia) = none := by
   simp only [transicion]
   rw [ite_eq_right h]
 
 /-- [CE 113.3] Dentro de los dos primeros días del plazo cabe moción alternativa: la ventana la abre la
 primera moción. -/
-theorem con_alternativa_en_plazo (cal : Calendario) (primera m : Mocion) (dia : Dia)
+theorem con_alternativa_en_plazo (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia)
     (h : primera.AdmiteAlternativaEn cal dia) :
-    transicion cal primera m .presentada (.alternativa dia) = some .presentada := by
+    transicion cal primera rechazadas m .presentada (.alternativa dia) = some .presentada := by
   simp only [transicion]
   rw [ite_eq_left h]
 
@@ -886,6 +994,7 @@ desde la del lunes 7 sí cabría. -/
 example :
     transicion Calendario.conFinesDeSemana
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 4, sesion := 1 }
+      []
       { candidato := 2, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
       .presentada (.alternativa 9) = none := by
   decide
@@ -895,6 +1004,7 @@ dentro de los dos días hábiles. -/
 example :
     transicion Calendario.conFinesDeSemana
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
+      []
       { candidato := 2, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
       .presentada (.alternativa 9) = some .presentada := by
   decide
@@ -910,9 +1020,10 @@ theorem signatarios_de_mocion_rechazada_no_repiten (m r : Mocion)
   exact Bool.noConfusion hfalse
 
 /-- [CE 113] Votada la moción, no hay más pasos: el procedimiento ha terminado. -/
-theorem terminado_tras_la_votacion (cal : Calendario) (primera m : Mocion) (p : Paso) :
-    transicion cal primera m .aprobada p = none ∧
-      transicion cal primera m .rechazada p = none := by
+theorem terminado_tras_la_votacion (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (p : Paso) :
+    transicion cal primera rechazadas m .aprobada p = none ∧
+      transicion cal primera rechazadas m .rechazada p = none := by
   cases p <;> exact ⟨rfl, rfl⟩
 
 /-! ## Art. 114: efectos de la negativa de confianza y de la moción de censura -/
@@ -1035,21 +1146,23 @@ def EfectoCensura.De (m : Mocion) : Fase → Option EfectoCensura
 
 /-- [CE 114.2] Nombramiento que produce la votación de la moción: el que corresponde al desenlace que la
 votación arroje. -/
-def nombramientoTrasVotar (cal : Calendario) (primera m : Mocion) (dia : Dia) (votos : Votacion) :
-    Option Nombramiento :=
-  (transicion cal primera m .presentada (.votar dia votos)).bind (nombramientoPorCensura m)
+def nombramientoTrasVotar (cal : Calendario) (primera : Mocion) (rechazadas : List Mocion)
+    (m : Mocion) (dia : Dia) (votos : Votacion) : Option Nombramiento :=
+  (transicion cal primera rechazadas m .presentada (.votar dia votos)).bind
+    (nombramientoPorCensura m)
 
 /-- [CE 114.2] Efecto que produce la votación de la moción: el que corresponde al desenlace que la
 votación arroje. -/
-def efectoTrasVotar (cal : Calendario) (primera m : Mocion) (dia : Dia) (votos : Votacion) :
-    Option EfectoCensura :=
-  (transicion cal primera m .presentada (.votar dia votos)).bind (EfectoCensura.De m)
+def efectoTrasVotar (cal : Calendario) (primera : Mocion) (rechazadas : List Mocion) (m : Mocion)
+    (dia : Dia) (votos : Votacion) : Option EfectoCensura :=
+  (transicion cal primera rechazadas m .presentada (.votar dia votos)).bind (EfectoCensura.De m)
 
 /-- [CE 113.1] Una votación incoherente no nombra Presidente al candidato de la moción: sin votación
 que contar no hay desenlace, aunque la mayoría absoluta sobre los miembros se cumpla. -/
 example :
     nombramientoTrasVotar Calendario.naturales
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      []
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
       10 { miembros := 350, aFavor := 200, enContra := 200 } = none := by
   decide
@@ -1059,43 +1172,59 @@ Presidencia. -/
 example :
     efectoTrasVotar Calendario.naturales
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      []
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
       10 { miembros := 350, aFavor := 200, enContra := 200 } = none := by
   decide
 
 /-- [CE 113.1] [CE 114.2] Adoptada la moción por mayoría absoluta, el Rey nombra Presidente al candidato
 que incluye. -/
-theorem mocion_aprobada_hace_presidente (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem mocion_aprobada_hace_presidente (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
-    ∃ n, nombramientoTrasVotar cal primera m dia votos = some n ∧ n.candidato = m.candidato ∧
-      n.via = .mocionDeCensura ∧ n.quienNombra = .rey := by
+    ∃ n, nombramientoTrasVotar cal primera rechazadas m dia votos = some n ∧
+      n.candidato = m.candidato ∧ n.via = .mocionDeCensura ∧ n.quienNombra = .rey := by
   refine ⟨nombramientoDeLaCensura m, ?_, rfl, rfl, rfl⟩
   simp only [nombramientoTrasVotar,
-    aprobada_con_mayoria_absoluta cal primera m dia votos hb hp hc ha]
+    aprobada_con_mayoria_absoluta cal primera m rechazadas dia votos hb hm hp hc ha]
+  rfl
+
+/-- [CE 113.4] [CE 114.2] Una moción no admisible —la de los firmantes de una moción rechazada en el
+mismo período de sesiones— no llega a votarse y por eso no inviste Presidente: la reiteración no
+burla el art. 113.4. -/
+theorem mocion_no_admisible_no_hace_presidente (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion)
+    (h : ¬ m.Admisible rechazadas) :
+    nombramientoTrasVotar cal primera rechazadas m dia votos = none := by
+  simp only [nombramientoTrasVotar,
+    sin_admisibilidad_no_hay_votacion cal primera m rechazadas dia votos h]
   rfl
 
 /-- [CE 113.1] [CE 114.2] Una moción rechazada no cambia al Presidente del Gobierno: ni nombra a su
 candidato ni hace dimitir al Gobierno. -/
-theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
-    nombramientoTrasVotar cal primera m dia votos = none ∧
-      efectoTrasVotar cal primera m dia votos = none := by
-  have h := rechazada_sin_mayoria_absoluta cal primera m dia votos hb hp hc ha
+    nombramientoTrasVotar cal primera rechazadas m dia votos = none ∧
+      efectoTrasVotar cal primera rechazadas m dia votos = none := by
+  have h := rechazada_sin_mayoria_absoluta cal primera m rechazadas dia votos hb hm hp hc ha
   constructor <;>
     · simp only [nombramientoTrasVotar, efectoTrasVotar, h]
       rfl
 
 /-- [CE 114.2] La moción adoptada hace dimitir al Gobierno y nombra Presidente al candidato que incluye.
 -/
-theorem la_censura_hace_dimitar_al_gobierno (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem la_censura_hace_dimitar_al_gobierno (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
-    ∃ e, efectoTrasVotar cal primera m dia votos = some e ∧ e.dimisionDelGobierno = true ∧
-      e.candidatoNombrado = m.candidato := by
+    ∃ e, efectoTrasVotar cal primera rechazadas m dia votos = some e ∧
+      e.dimisionDelGobierno = true ∧ e.candidatoNombrado = m.candidato := by
   refine ⟨⟨true, m.candidato⟩, ?_, rfl, rfl⟩
-  simp only [efectoTrasVotar, aprobada_con_mayoria_absoluta cal primera m dia votos hb hp hc ha]
+  simp only [efectoTrasVotar,
+    aprobada_con_mayoria_absoluta cal primera m rechazadas dia votos hb hm hp hc ha]
   rfl
 
 /-- [CE 114.2] El candidato de la moción adoptada se entiende investido: su nombramiento no pasa por
@@ -1109,13 +1238,14 @@ instance : DecidablePred ViaNombramiento.RequiereInvestidura := fun v => by
 
 /-- [CE 114.2] Adoptada la moción, el candidato se entiende investido y su nombramiento no pasa por la
 votación de investidura del art. 99. -/
-theorem la_censura_no_exige_investidura (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
+theorem la_censura_no_exige_investidura (cal : Calendario) (primera m : Mocion)
+    (rechazadas : List Mocion) (dia : Dia) (votos : Votacion) (hb : m.BienPropuesta)
+    (hm : m.Admisible rechazadas) (hp : votacionProcede cal primera dia)
     (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
-    ∃ n, nombramientoTrasVotar cal primera m dia votos = some n ∧
+    ∃ n, nombramientoTrasVotar cal primera rechazadas m dia votos = some n ∧
       ¬ ViaNombramiento.RequiereInvestidura n.via := by
   obtain ⟨n, hn, -, hvia, -⟩ :=
-    mocion_aprobada_hace_presidente cal primera m dia votos hb hp hc ha
+    mocion_aprobada_hace_presidente cal primera m rechazadas dia votos hb hm hp hc ha
   refine ⟨n, hn, ?_⟩
   rw [hvia]
   exact nofun
@@ -1519,41 +1649,47 @@ structure ProrrogaAlarma where
   duracionDeterminadaPorElCongreso : Bool := false
   /-- ¿Estableció el Congreso el alcance y las condiciones vigentes durante la prórroga? -/
   alcanceYCondicionesDelCongreso : Bool := false
-  /-- ¿Quedó al arbitrio del Gobierno dar por terminada la prórroga antes de su plazo? -/
-  terminacionAlArbitrioDelGobierno : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 116.2] La prórroga del estado de alarma exige autorización expresa del Congreso, una duración
-positiva determinada por el propio Congreso, que sea el Congreso quien fije el alcance y las
-condiciones vigentes durante la prórroga y que su terminación no quede al arbitrio del Gobierno.
+positiva determinada por el propio Congreso y que sea el Congreso quien fije el alcance y las
+condiciones vigentes durante la prórroga.
 Interpretación: la Constitución no fija un plazo máximo para la prórroga —solo para la declaración— y
 la ley de desarrollo deja al Congreso «establecer el alcance y las condiciones vigentes durante la
 prórroga»; el modelo no pone tope de días a la prórroga y, en cambio, exige que sea el Congreso quien
-fije su duración y su alcance, porque una prórroga de duración abierta, gobernada por el Gobierno o
-cuyas condiciones quedan a disposición del Gobierno no es la que el apartado autoriza.
+fije su duración y su alcance, porque una prórroga de duración abierta o cuyas condiciones quedan a
+disposición del Gobierno no es la que el apartado autoriza.
 Interpretación: que el art. 6.2 de la LO 4/1981 diga que el Congreso «podrá establecer el alcance y
 las condiciones» no convierte eso en una facultad renunciable. El Congreso autoriza la prórroga y con
 ella su alcance y sus condiciones: no puede desapoderarse de fijarlos, porque entonces el Gobierno
 prorrogaría el estado en los términos que él mismo eligiera. Así lo lee la STC 183/2021, FJ 8, y por
 eso el dato entra en la conformidad y no queda como mera facultad.
-Caso: la prórroga de seis meses del Real Decreto 956/2020, de 3 de noviembre —del 9 de noviembre de
-2020 al 9 de mayo de 2021, 181 días—, autorizada por el acuerdo del Congreso de 29 de octubre de 2020:
-el Congreso sí fijó la duración, pero no el alcance ni las condiciones, que quedaron en manos del
-Gobierno, y por eso la prórroga no es conforme. Es el vicio que aprecia la STC 183/2021. La de 25 de
-marzo de 2020, de quince días, con la duración y las condiciones fijadas por el Congreso, sí lo es.
-Fuente: CE 116.2 («sin cuya autorización no podrá ser prorrogado dicho plazo»); LO 4/1981, art. 6.2
+Interpretación: la prórroga no deja de ser conforme porque el Gobierno pueda darla por terminada antes
+de su plazo. Que el Gobierno ponga fin al estado antes de que venza no lo prorroga —la prórroga es la
+que autoriza el Congreso— y la ley lo admite expresamente (LO 4/1981, art. 15.2, para el estado de
+excepción); el límite material es que las medidas y la duración sean «las estrictamente
+indispensables» y proporcionadas (art. 1.2), no que la terminación quede fuera del alcance del
+Gobierno. La STC 183/2021, FJ 8.C.b y 8.D.b, no hace de la terminación anticipada un requisito de la
+autorización; su reproche a la prórroga del RD 956/2020 fue no haber fijado el alcance y las
+condiciones.
+Caso: un acuerdo del Congreso que autoriza quince días y fija el alcance y las condiciones, con un
+decreto que permite al Gobierno levantar antes las medidas: la prórroga es conforme, y lo sería igual
+aunque el decreto no le dejara terminarla antes.
+Fuente: CE 116.2 («sin cuya autorización no podrá ser prorrogado dicho plazo»); LO 4/1981, arts. 1.2
+(las medidas y la duración han de ser «las estrictamente indispensables» y proporcionadas), 6.2
 (fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los
-Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»;
-Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): la STC 183/2021,
-de 27 de octubre, FJ 8, sobre la autorización de la prórroga por el Congreso y su alcance, y el ATC
-7/2012 y la STC 83/2016 para el valor de ley del acto de autorización. -/
+Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»
+y 15.2 (el Gobierno «podrá poner fin al estado de excepción antes de que finalice el período para el
+que fue declarado, dando cuenta de ello inmediatamente al Congreso»); Sinopsis del art. 116
+(https://constitucion.congreso.es/detalle-articulo?numero=116): la STC 183/2021, de 27 de octubre, FJ
+8.C.b y 8.D.b, sobre la autorización de la prórroga por el Congreso y su alcance, y el ATC 7/2012 y la
+STC 83/2016 para el valor de ley del acto de autorización. -/
 def ProrrogaAlarma.Conforme (p : ProrrogaAlarma) : Prop :=
   p.autorizacionExpresaDelCongreso = true ∧ 0 < p.dias ∧
-    p.duracionDeterminadaPorElCongreso = true ∧ p.alcanceYCondicionesDelCongreso = true ∧
-      p.terminacionAlArbitrioDelGobierno = false
+    p.duracionDeterminadaPorElCongreso = true ∧ p.alcanceYCondicionesDelCongreso = true
 
 instance (p : ProrrogaAlarma) : Decidable p.Conforme :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
 /-- [CE 116.2] El Congreso «podrá establecer el alcance y las condiciones vigentes durante la
 prórroga»: lo que se autoriza es la prórroga con ese alcance y esas condiciones, de modo que fijarlos
@@ -1582,8 +1718,8 @@ instance (a : Alarma) (p : ProrrogaAlarma) : Decidable (a.Prorrogable p) :=
 
 /-- [CE 116.2] La alarma del RD 463/2020, de 14 de marzo —quince días, acordada en Consejo de Ministros,
 con cuenta al Congreso y ámbito territorial determinado— prorrogada por quince días más con autorización
-expresa del Congreso que fija la duración, el alcance y las condiciones y no deja la terminación al
-Gobierno: la prórroga de 25 de marzo de 2020 es conforme. -/
+expresa del Congreso que fija la duración, el alcance y las condiciones: la prórroga de 25 de marzo de
+2020 es conforme. -/
 example :
     ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
        ambitoDeterminado := true } : Alarma).Prorrogable
@@ -1605,7 +1741,7 @@ example :
          ambitoDeterminado := true } : Alarma).Prorrogable
         { autorizacionExpresaDelCongreso := true, dias := 181,
           duracionDeterminadaPorElCongreso := true,
-          alcanceYCondicionesDelCongreso := false, terminacionAlArbitrioDelGobierno := false } := by
+          alcanceYCondicionesDelCongreso := false } := by
   decide
 /-- [CE 116.2] Si el acuerdo del Congreso hubiera fijado también el alcance y las condiciones, la
 prórroga de seis meses habría sido conforme: el dato es el que marca `FijaElAlcance`. -/
@@ -1658,23 +1794,26 @@ no puede desapoderarse de fijarlos (STC 183/2021, FJ 8). -/
 theorem prorroga_sin_alcance_del_congreso_no_procede (a : Alarma) (p : ProrrogaAlarma)
     (h : p.alcanceYCondicionesDelCongreso = false) : ¬ a.Prorrogable p := by
   intro hP
-  have halc : p.alcanceYCondicionesDelCongreso = true := hP.2.2.2.2.1
+  have halc : p.alcanceYCondicionesDelCongreso = true := hP.2.2.2.2
   rw [h] at halc
   exact Bool.noConfusion halc
 
-/-- [CE 116.2] La prórroga que deja al Gobierno darla por terminada antes de plazo tampoco: el Congreso
-no puede renunciar a fijar la duración (STC 183/2021). -/
-theorem prorroga_al_arbitrio_del_gobierno_no_procede (a : Alarma) (p : ProrrogaAlarma)
-    (h : p.terminacionAlArbitrioDelGobierno = true) : ¬ a.Prorrogable p := by
-  intro hP
-  have hlib : p.terminacionAlArbitrioDelGobierno = false := hP.2.2.2.2.2
-  rw [h] at hlib
-  exact Bool.noConfusion hlib
+/-- [CE 116.2] La terminación anticipada no es un requisito de la autorización: una prórroga de 181
+días autorizada por el Congreso, con la duración y el alcance fijados por él, es conforme aunque el
+decreto deje al Gobierno levantarla antes de plazo (STC 183/2021, FJ 8.C.b y 8.D.b; LO 4/1981, arts.
+1.2 y 15.2). -/
+example :
+    ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+       ambitoDeterminado := true } : Alarma).Prorrogable
+      { autorizacionExpresaDelCongreso := true, dias := 181,
+        duracionDeterminadaPorElCongreso := true,
+        alcanceYCondicionesDelCongreso := true } := by
+  decide
 
 /-- [CE 116.2] Fijar el alcance y las condiciones no es una facultad que la prórroga conforme pueda
 dejar de ejercer: quien la autoriza los fija (STC 183/2021, FJ 8). -/
 theorem una_prorroga_conforme_fija_el_alcance (p : ProrrogaAlarma) (h : p.Conforme) :
-    p.FijaElAlcance := h.2.2.2.1
+    p.FijaElAlcance := h.2.2.2
 
 /-- [CE 116.3] Declaración del estado de excepción. -/
 structure Excepcion where
@@ -1938,9 +2077,10 @@ Atendida:
   art. 134.3 del Título VII.
 
 Pendientes:
-* `Mocion`, `Fase`, `Paso` y `transicion`: el procedimiento de la moción de censura lo reutilizan los
-  arts. 114 y 115.2 y es el mismo esquema que la investidura del art. 99 (`TituloIV`). Un
-  `Nucleo/Investidura.lean` exige mover a la vez los tipos del Título IV, que no se han tocado.
+* `Mocion`, `Fase`, `Paso` y `transicion` —con la lista de mociones rechazadas que exige el art.
+  113.4—: el procedimiento de la moción de censura lo reutilizan los arts. 114 y 115.2 y es el mismo
+  esquema que la investidura del art. 99 (`TituloIV`). Un `Nucleo/Investidura.lean` exige mover a la
+  vez los tipos del Título IV, que no se han tocado.
 * `ViaNombramiento` y `Nombramiento` (arts. 99, 114 y 115): encajan en el mismo módulo de investidura
   pendiente.
 * `Disolucion` y `Contexto` podrían compartirse con el Título II (disolución de las Cámaras por el

@@ -266,14 +266,34 @@ structure Consentimiento where
   deriving Repr, DecidableEq
 
 /-- [CE 94.1] [CE 94.2] El consentimiento se presta conforme al art. 94 si los tratados que exigen
-autorización previa la tienen y de los demás se informó a las Cámaras. -/
+autorización previa la tienen. La información a las Cámaras del apartado 2 es un deber de información
+aparte, `InformacionCumplida`, y no una condición del consentimiento: el art. 94.2 la pide de los
+tratados «restantes», no de los que ya exigen autorización. -/
 def Consentimiento.Conforme (x : Consentimiento) (c : Criterios := {}) : Prop :=
-  (x.tratado.RequiereAutorizacionPrevia c → x.autorizadoPorLasCortes = true) ∧
-  (¬ x.tratado.RequiereAutorizacionPrevia c → x.camarasInformadas = true)
+  x.tratado.RequiereAutorizacionPrevia c → x.autorizadoPorLasCortes = true
 
-instance (x : Consentimiento) (c : Criterios) : Decidable (x.Conforme c) := by
-  unfold Consentimiento.Conforme
-  infer_instance
+instance (x : Consentimiento) (c : Criterios) : Decidable (x.Conforme c) :=
+  inferInstanceAs (Decidable (_ → _))
+
+/-- [CE 94.2] De los tratados que no exigen autorización previa, el Congreso y el Senado han de ser
+inmediatamente informados de su conclusión: basta la información, no la autorización.
+
+Interpretación: la información a las Cámaras es un deber propio del Gobierno, que se cumple con la
+remisión del tratado a las Cámaras, y no un requisito del consentimiento. Por eso va en predicado
+aparte de `Conforme`: su incumplimiento se reconduce por el control político y no deja sin efecto el
+consentimiento ya prestado.
+Caso: un tratado de los del art. 94.2 concluido sin informar a las Cámaras tiene el consentimiento
+conforme —no había autorización que pedir— y `InformacionCumplida` falso.
+Fuente: Ley 25/2014, de 27 de noviembre, de tratados y otros acuerdos internacionales, arts. 17.1 y 18,
+que configuran la información a las Cortes Generales como un deber de comunicación del Gobierno con
+remisión de la documentación; RC art. 159 y RS art. 146 (la Comisión de Asuntos Exteriores recibe esa
+información); Sinopsis del art. 94
+(https://constitucion.congreso.es/detalle-articulo?numero=94). -/
+def Consentimiento.InformacionCumplida (x : Consentimiento) (c : Criterios := {}) : Prop :=
+  ¬ x.tratado.RequiereAutorizacionPrevia c → x.camarasInformadas = true
+
+instance (x : Consentimiento) (c : Criterios) : Decidable (x.InformacionCumplida c) :=
+  inferInstanceAs (Decidable (_ → _))
 
 /-- [CE 95.1] El consentimiento no puede prestarse a un tratado con estipulaciones contrarias a la
 Constitución mientras no se haya hecho la revisión constitucional previa. -/
@@ -296,8 +316,8 @@ theorem sin_contradiccion_no_hace_falta_revision_previa (x : Consentimiento)
     (hc : x.tratado.contrarioALaConstitucion = false) : x.Admisible := by
   simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc]
 
-/-- [CE 94.1] Con autorización de las Cortes y sin información a las Cámaras, un tratado político
-presta conforme su consentimiento. -/
+/-- [CE 94.1] Con autorización de las Cortes, un tratado político presta conforme su consentimiento
+aunque no se haya informado a las Cámaras: la información del art. 94.2 es de los tratados restantes. -/
 example : Consentimiento.Conforme
     { tratado := { politico := true }, autorizadoPorLasCortes := true
       camarasInformadas := false } := by decide
@@ -307,11 +327,19 @@ example : ¬ Consentimiento.Conforme
     { tratado := { politico := true }, autorizadoPorLasCortes := false
       camarasInformadas := true } := by decide
 
-/-- [CE 94.2] De un tratado que no exige autorización, sin información a las Cámaras, no hay
-consentimiento válido. -/
-example : ¬ Consentimiento.Conforme
+/-- [CE 94.2] De un tratado que no exige autorización, el consentimiento es conforme sin ella: lo que
+queda pendiente es la información a las Cámaras. -/
+example : Consentimiento.Conforme
     { tratado := { articulos := [149] }, autorizadoPorLasCortes := false
       camarasInformadas := false } := by decide
+
+/-- [CE 94.2] Y esa información, sin ella, no está cumplida. -/
+example : ¬ Consentimiento.InformacionCumplida
+    { tratado := { articulos := [149] }, autorizadoPorLasCortes := false
+      camarasInformadas := false } := by decide
+example : Consentimiento.InformacionCumplida
+    { tratado := { articulos := [149] }, autorizadoPorLasCortes := false
+      camarasInformadas := true } := by decide
 
 /-- [CE 94.1] Sin autorización previa de las Cortes no se presta el consentimiento para obligarse
 por un tratado de los del art. 94.1. -/
@@ -320,16 +348,16 @@ theorem sin_autorizacion_no_hay_consentimiento (x : Consentimiento) (c : Criteri
     ¬ x.Conforme c := by
   simp [Consentimiento.Conforme, hreq, h]
 
-/-- [CE 94.2] Y de los restantes tratados, el consentimiento exige que se haya informado a las
-Cámaras. -/
+/-- [CE 94.2] Y de los restantes tratados, el deber de información a las Cámaras se cumple
+exactamente cuando se ha informado. -/
 theorem de_los_demas_hay_que_informar (x : Consentimiento) (c : Criterios)
     (hnr : ¬ x.tratado.RequiereAutorizacionPrevia c) :
-    x.Conforme c ↔ x.camarasInformadas = true := by
+    x.InformacionCumplida c ↔ x.camarasInformadas = true := by
   constructor
-  · intro hc
-    exact hc.2 hnr
   · intro h
-    exact ⟨fun hr => absurd hr hnr, fun _ => h⟩
+    exact h hnr
+  · intro h _
+    exact h
 
 /-- [CE 94.1.c] La lectura del Título I cambia el resultado con los principios rectores: un tratado
 que solo afecta al art. 47 (vivienda, Capítulo III) no exige autorización previa con el criterio por
@@ -498,10 +526,10 @@ theorem la_denuncia_exige_el_mismo_procedimiento (d : Denuncia) (c : Criterios)
     Tratado.RequiereAutorizacionPrevia, hp, h]
 
 /-- [CE 96.2] De los tratados que no exigen autorización, para denunciarlos basta informar a las
-Cámaras. -/
+Cámaras: el deber de información es el mismo del art. 94.2. -/
 theorem la_denuncia_de_los_demas_solo_exige_informar (d : Denuncia) (c : Criterios)
     (hnr : ¬ d.tratado.RequiereAutorizacionPrevia c) :
-    d.Conforme c ↔ d.camarasInformadas = true :=
+    d.ComoConsentimiento.InformacionCumplida c ↔ d.camarasInformadas = true :=
   de_los_demas_hay_que_informar d.ComoConsentimiento c hnr
 
 /-! ## Propuestas para el núcleo

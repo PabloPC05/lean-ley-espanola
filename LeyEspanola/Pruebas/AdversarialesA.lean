@@ -315,9 +315,10 @@ example : enPeriodoOrdinario .septiembre = true := by decide
 -- CE 73.1: períodos de septiembre a diciembre y de febrero a junio
 example : enPeriodoOrdinario .diciembre = true := by decide
 -- CE art. 74 (texto oficial: scripts/norma.py articulo 74)
-example : requiereSesionConjunta (.corona 57) = true := by decide
+example : requiereSesionConjunta (.corona .sucesionEnLaCorona) = true := by decide
 -- CE art. 74 (texto oficial: scripts/norma.py articulo 74)
-example : requiereSesionConjunta (.corona 94) = false := by decide
+-- La decisión del art. 94.1 no es una competencia de la Corona: va por separado, sin sesión conjunta.
+example : requiereSesionConjunta (.acuerdoEntreCamaras .tratados) = false := by decide
 -- CE art. 74 (texto oficial: scripts/norma.py articulo 74)
 example : requiereSesionConjunta .legislativo = false := by decide
 -- CE art. 74 (texto oficial: scripts/norma.py articulo 74)
@@ -548,8 +549,10 @@ example : ({ dias := 10, acuerdo := .veto, votacionVeto := vc 265 132 100, votac
 example : ({ dias := 10, acuerdo := .enmiendas, votacionEnmiendas := vc 350 100 99, resultadoSobreEnmiendas := .aceptadas } : IntervencionSenado).Supera 61 := by decide
 -- CE 90.2: el Congreso se pronuncia sobre las enmiendas por mayoría simple
 example : ¬ ({ dias := 10, acuerdo := .enmiendas, votacionEnmiendas := vc 350 100 100, resultadoSobreEnmiendas := .aceptadas } : IntervencionSenado).Supera 61 := by decide
--- CE 90.2: el Congreso se pronuncia sobre las enmiendas por mayoría simple
-example : ¬ ({ dias := 10, acuerdo := .enmiendas, votacionEnmiendas := vc 350 100 100, resultadoSobreEnmiendas := .rechazadas } : IntervencionSenado).Supera 61 := by decide
+-- CE 90.2, RC 123 y RC 88.1: el empate deja las enmiendas sin incorporar al texto —no las aprueba—,
+-- pero tampoco bloquea la ley: lo que no obtiene la mayoría simple se entiende desechado y el
+-- proyecto va al Rey.
+example : ({ dias := 10, acuerdo := .enmiendas, votacionEnmiendas := vc 350 100 100, resultadoSobreEnmiendas := .rechazadas } : IntervencionSenado).Supera 61 := by decide
 -- CE 90.3: veinte días naturales (Calendario.naturales)
 example : (is 0 true .nada).EnPlazoEntre Calendario.naturales 100 120 := by decide
 -- CE 90.3: veinte días naturales (Calendario.naturales)
@@ -639,8 +642,14 @@ example : ({ tratado := { contrarioALaConstitucion := true }, autorizadoPorLasCo
 example : ¬ ({ tratado := { politico := true }, autorizadoPorLasCortes := false, camarasInformadas := true } : Consentimiento).Conforme := by decide
 -- CE 93-96 (scripts/norma.py articulo 94)
 example : ({ tratado := { politico := true }, autorizadoPorLasCortes := true, camarasInformadas := false } : Consentimiento).Conforme := by decide
--- CE 93-96 (scripts/norma.py articulo 94)
-example : ¬ ({ tratado := {}, autorizadoPorLasCortes := true, camarasInformadas := false } : Consentimiento).Conforme := by decide
+-- CE 94.2 y Ley 25/2014, arts. 17.1 y 18: de los tratados que no exigen autorización, el
+-- consentimiento es conforme sin ella y sin informar: la información a las Cámaras es un deber aparte
+-- del Gobierno, no una condición del consentimiento.
+example : ({ tratado := {}, autorizadoPorLasCortes := true, camarasInformadas := false } : Consentimiento).Conforme := by decide
+-- CE 94.2: lo que queda pendiente en ese mismo supuesto es la información a las Cámaras.
+example : ¬ ({ tratado := {}, autorizadoPorLasCortes := true, camarasInformadas := false } : Consentimiento).InformacionCumplida := by decide
+-- CE 94.2: con las Cámaras informadas, el deber está cumplido.
+example : ({ tratado := {}, autorizadoPorLasCortes := true, camarasInformadas := true } : Consentimiento).InformacionCumplida := by decide
 -- CE 93-96 (scripts/norma.py articulo 94)
 example : ({ tratado := {}, autorizadoPorLasCortes := false, camarasInformadas := true } : Consentimiento).Conforme := by decide
 -- CE 93-96 (scripts/norma.py articulo 94)
@@ -886,6 +895,9 @@ example : ¬ EsBanderaDeEspana ⟨[]⟩ := by decide
 example : ¬ EsBanderaDeEspana ⟨[⟨.roja, 1⟩, ⟨.amarilla, 2⟩, ⟨.roja, 1⟩, ⟨.roja, 1⟩]⟩ := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
 example : ¬ UsoConforme .edificioPublicoDeLaComunidad { deEspana := false, propiaDeLaComunidad := true } := by decide
+-- CE 4.2: tampoco basta con no izar ninguna de las dos en el edificio público de la Comunidad: el
+-- precepto exige que la bandera de España ondee allí.
+example : ¬ UsoConforme .edificioPublicoDeLaComunidad ⟨false, false⟩ := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
 example : UsoConforme .edificioPublicoDeLaComunidad { deEspana := true, propiaDeLaComunidad := true } := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
@@ -1083,6 +1095,15 @@ example : ¬ ({ agotadaViaJudicial := true, diasDesdeLaNotificacion := 31, plazo
 example : ({ agotadaViaJudicial := true, diasDesdeLaNotificacion := 30, plazoMaximoEnDias := 30 } : RecursoDeAmparo).admisible := by decide
 -- CE 53.1, 53.2 y 54 (arts. 14 y 15-29 amparables; 30.2 por la objeción de conciencia; 30.1 no)
 example : ¬ ({ agotadaViaJudicial := false, diasDesdeLaNotificacion := 1, plazoMaximoEnDias := 30 } : RecursoDeAmparo).admisible := by decide
+-- CE 53.2 y LOTC art. 42: el amparo contra un acuerdo de la Mesa del Congreso no exige vía judicial
+-- previa; le bastan los tres meses desde que el acto parlamentario es firme.
+example : ({ origen := .parlamentario, agotadaViaJudicial := false, diasDesdeLaNotificacion := 60, plazoMaximoEnDias := 90 } : RecursoDeAmparo).admisible := by decide
+-- CE 53.2 y LOTC art. 43.1: frente a un acto del ejecutivo la vía judicial sí es preceptiva, aunque
+-- se esté dentro del plazo de veinte días.
+example : ¬ ({ origen := .ejecutivo, agotadaViaJudicial := false, diasDesdeLaNotificacion := 5, plazoMaximoEnDias := 20 } : RecursoDeAmparo).admisible := by decide
+-- CE 53.2 y LOTC arts. 49.1 y 50.1.b: sin justificar la especial trascendencia constitucional, ni
+-- siquiera el amparo parlamentario se admite.
+example : ¬ ({ origen := .parlamentario, agotadaViaJudicial := false, diasDesdeLaNotificacion := 60, plazoMaximoEnDias := 90, especialTrascendencia := false } : RecursoDeAmparo).admisible := by decide
 -- LO 3/1981 art. 2.4: tres quintos de cada Cámara; CE 54 (derechos del Título I)
 example : ({ congreso := { miembros := 350, aFavor := 210, enContra := 0 }, senado := { miembros := 265, aFavor := 159, enContra := 0 } } : DesignacionDelDefensor).valida := by decide
 -- LO 3/1981 art. 2.4: tres quintos de cada Cámara; CE 54 (derechos del Título I)
@@ -1177,17 +1198,17 @@ example : suspendibleEn .sitio (d 15) = false := by decide
 -- CE 55.1: lista de derechos suspendibles (17, 18.2, 18.3, 19, 20.1.a, 20.1.d, 20.5, 21, 28.2, 37.2); el 17.3 se exceptúa en excepción
 example : suspendibleEn .sitio (d 16 (some 1)) = false := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { estado := some .alarma } (d 19) = false := by decide
+example : suspendibleEnCoyuntura { estado := some .alarma } (d 19) = false := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { estado := none } (d 19) = false := by decide
+example : suspendibleEnCoyuntura { estado := none } (d 19) = false := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { guerra := true, estado := none } (d 19) = false := by decide
+example : suspendibleEnCoyuntura { guerra := true, estado := none } (d 19) = false := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { estado := some .excepcion } (d 19) = true := by decide
+example : suspendibleEnCoyuntura { estado := some .excepcion } (d 19) = true := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { estado := some .excepcion } (d 17 (some 3)) = false := by decide
+example : suspendibleEnCoyuntura { estado := some .excepcion } (d 17 (some 3)) = false := by decide
 -- CE 55.1: solo en estado de excepción o de sitio
-example : suspendidoEnCoyuntura { estado := some .sitio } (d 17 (some 3)) = true := by decide
+example : suspendibleEnCoyuntura { estado := some .sitio } (d 17 (some 3)) = true := by decide
 -- CE 55.2: ley orgánica; arts. 17.2, 18.2 y 18.3; intervención judicial y control parlamentario; bandas armadas o terroristas
 example : suspendibleIndividualmente (Precepto.mk 17 (some 2)) = true := by decide
 -- CE 55.2: ley orgánica; arts. 17.2, 18.2 y 18.3; intervención judicial y control parlamentario; bandas armadas o terroristas
@@ -1391,13 +1412,13 @@ theorem el_17_3_no_se_suspende_en_excepcion :
 
 -- CE 55.1 y STC 148/2021, FJ 3 (Sinopsis del art. 55): la suspensión solo cabe en excepción o sitio; el 17.3 se exceptúa en excepción
 theorem sin_estado_no_se_suspende_nada (g : Bool) (d : Derecho) :
-    suspendidoEnCoyuntura { guerra := g, estado := none } d = false := by
-  simp [suspendidoEnCoyuntura]
+    suspendibleEnCoyuntura { guerra := g, estado := none } d = false := by
+  simp [suspendibleEnCoyuntura]
 
 -- CE 55.1 y STC 148/2021, FJ 3 (Sinopsis del art. 55): la suspensión solo cabe en excepción o sitio; el 17.3 se exceptúa en excepción
 theorem en_alarma_no_se_suspende_nada_en_coyuntura (g : Bool) (d : Derecho) :
-    suspendidoEnCoyuntura { guerra := g, estado := some .alarma } d = false := by
-  simp [suspendidoEnCoyuntura]
+    suspendibleEnCoyuntura { guerra := g, estado := some .alarma } d = false := by
+  simp [suspendibleEnCoyuntura]
 end Cap5
 
 section Cap4
@@ -1577,13 +1598,21 @@ example : ¬ AutoridadDeDisolucion.puedeDisolver .juezSinResolucionMotivada := b
 example : AutoridadDeDisolucion.puedeDisolver .juezConResolucionMotivada := by decide
 -- CE 22.2-22.5 y 34.2: asociaciones ilícitas; resolución judicial motivada; las fundaciones solo por los apartados 2 y 4 del art. 22
 example : ¬ EfectoDeLaInscripcion.conforme .constitutivo := by decide
--- CE 24.2: todas las garantías del proceso sancionador
-example : ProcesoConTodasLasGarantias .sancionador (garantiasExigibles .sancionador) := by decide
--- CE 24.2: sin presunción de inocencia el proceso sancionador no reúne las garantías del apartado
-example : ¬ ProcesoConTodasLasGarantias .sancionador
-    ((garantiasExigibles .sancionador).erase .presuncionDeInocencia) := by decide
+-- CE 24.2: todas las garantías del apartado, que son las que se exigen al proceso penal
+example : ProcesoConTodasLasGarantias .penal (garantiasExigibles .penal) := by decide
+-- CE 24.2: sin presunción de inocencia el proceso penal no reúne las garantías del apartado
+example : ¬ ProcesoConTodasLasGarantias .penal
+    ((garantiasExigibles .penal).erase .presuncionDeInocencia) := by decide
 -- CE 24.2: la lista vacía no reúne ninguna garantía
-example : ¬ ProcesoConTodasLasGarantias .sancionador [] := by decide
+example : ¬ ProcesoConTodasLasGarantias .penal [] := by decide
+-- CE 24.2 y SSTC 22/1990, FJ 4, y 2/2003, FJ 9: el expediente administrativo sancionador cumple el
+-- apartado sin juez ordinario predeterminado por la ley ni proceso público, que son garantías del
+-- proceso penal.
+example : ProcesoConTodasLasGarantias .administrativoSancionador
+    (garantiasComunes ++ garantiasSancionadoras) := by decide
+-- CE 24.2: por eso esas mismas garantías no bastan al proceso penal, al que se le exigen además el
+-- juez ordinario y la publicidad.
+example : ¬ ProcesoConTodasLasGarantias .penal (garantiasComunes ++ garantiasSancionadoras) := by decide
 -- CE 24.2: el proceso no sancionador se basta con las garantías comunes; no se le exige la presunción de inocencia
 example : ProcesoConTodasLasGarantias .noSancionador garantiasComunes := by decide
 -- CE 25.1-25.3: legalidad sancionadora; sin trabajos forzados; la Administración civil no impone privación de libertad
@@ -1633,7 +1662,10 @@ example : ¬ ({ atiendeACapacidadEconomica := true, inspiradoEnIgualdad := true,
 -- CE 14: motivos enumerados; el art. 14 no es de la Sección 1.ª
 example : ¬ ({ motivo := .raza } : TratoDistinto).conforme := by decide
 -- CE 14: motivos enumerados; el art. 14 no es de la Sección 1.ª
-example : ({ motivo := .criterioObjetivo } : TratoDistinto).conforme := by decide
+-- CE 14 y STC 200/2001, FJ 4: tampoco el criterio objetivo está exento de justificar la diferencia.
+example : ({ motivo := .criterioObjetivo, justificacionObjetiva := true } : TratoDistinto).conforme := by decide
+-- CE 14: sin justificación objetiva y razonable, la diferencia por un criterio no sospechoso no es conforme.
+example : ¬ ({ motivo := .criterioObjetivo } : TratoDistinto).conforme := by decide
 -- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto
 example : (registro.filter (·.enSeccionPrimera)).all (fun d => 15 ≤ d.articulo ∧ d.articulo ≤ 29) = true := by decide
 -- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto
