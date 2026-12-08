@@ -76,11 +76,13 @@ inductive SujetoLegitimado where
   | diputados (n : Nat)
   /-- Un número de Senadores. -/
   | senadores (n : Nat)
-  /-- Los órganos colegiados ejecutivos de las Comunidades Autónomas. -/
-  | organoColegiadoEjecutivoDeUnaComunidad
-  /-- Las Asambleas de las Comunidades Autónomas, con el dato de si su Estatuto se lo atribuye: el
-  precepto dice «y, en su caso». -/
-  | asambleaDeUnaComunidad (habilitadaPorSuEstatuto : Bool)
+  /-- Los órganos colegiados ejecutivos de las Comunidades Autónomas, con los datos de si han
+  adoptado acuerdo expreso al efecto y de si la norma impugnada puede afectar a su propio ámbito de
+  autonomía. -/
+  | organoColegiadoEjecutivoDeUnaComunidad (acuerdoPrevio afectaASuAutonomia : Bool)
+  /-- Las Asambleas de las Comunidades Autónomas, con los mismos datos: el precepto dice «y, en su
+  caso». -/
+  | asambleaDeUnaComunidad (acuerdoPrevio afectaASuAutonomia : Bool)
   /-- El Gobierno como órgano colegiado. -/
   | gobierno
   /-- Cualquier otro. -/
@@ -90,12 +92,28 @@ inductive SujetoLegitimado where
 /-- [CE 162.1.a] Están legitimados para interponer el recurso de inconstitucionalidad el Presidente
 del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos
 de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.
-Interpretación: el «en su caso» de las Asambleas se modela como el dato de que su Estatuto les
-atribuya la iniciativa; sin él no hay legitimación, y con él la hay (la LOTC 32.2 se la reconoce). -/
+
+Interpretación: el «en su caso» de las Asambleas y de los órganos ejecutivos autonómicos no se modela
+como una habilitación del Estatuto, sino con las dos condiciones que la ley de desarrollo pone a esa
+legitimación: acuerdo previo adoptado al efecto y que la norma impugnada pueda afectar al propio
+ámbito de autonomía. Ni la Asamblea ni el Gobierno de una Comunidad pueden recurrir una ley que no
+afecte a su autonomía, ni una ley de su propio Parlamento.
+Caso: la Asamblea de Aragón, sin que su Estatuto diga nada, recurre tras acuerdo expreso una ley
+estatal que afecta a sus competencias: está legitimada por la LOTC; con `acuerdoPrevio = false` o con
+`afectaASuAutonomia = false`, no.
+Fuente: LOTC 32.2 (BOE-A-1979-23709): «para el ejercicio del recurso ... contra las Leyes,
+disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía,
+están también legitimados los órganos colegiados ejecutivos y las Asambleas de las Comunidades
+Autónomas, previo acuerdo adoptado al efecto». Sinopsis del art. 162
+(https://constitucion.congreso.es/detalle-articulo?numero=162): STC 176/2019, el Consejo de Gobierno
+no tiene legitimación contra leyes de su propio Parlamento. -/
 def PuedeInterponerRecurso : SujetoLegitimado → Prop
   | .diputados n => n ≥ 50
   | .senadores n => n ≥ 50
-  | .asambleaDeUnaComunidad habilitada => habilitada = true
+  | .asambleaDeUnaComunidad acuerdoPrevio afecta =>
+    acuerdoPrevio = true ∧ afecta = true
+  | .organoColegiadoEjecutivoDeUnaComunidad acuerdoPrevio afecta =>
+    acuerdoPrevio = true ∧ afecta = true
   | .gobierno => False
   | .particular => False
   | _ => True
