@@ -30,3 +30,9 @@ Textos de [legalize-es](https://github.com/legalize-dev/legalize-es) fijados a u
 Reglamentos del Congreso y del Senado…).
 
 Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
+
+## Licencia
+
+El código, la formalización en Lean y los scripts se publican bajo licencia [Apache-2.0](LICENSE).
+Los textos normativos en `fuentes/es/` proceden del BOE a través de legalize-es y se reutilizan
+conforme a las condiciones de reutilización de la Agencia Estatal Boletín Oficial del Estado.
