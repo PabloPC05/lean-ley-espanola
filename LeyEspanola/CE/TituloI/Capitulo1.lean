@@ -35,44 +35,119 @@ No formalizado:
 Simplificaciones:
 * El art. 11.1 remite la adquisición, conservación y pérdida de la nacionalidad a la ley: se modelan
   las situaciones de nacionalidad, no las reglas legales que llevan de una a otra.
+  Caso: el plazo de residencia para naturalizarse es dato de la ley y no de la Constitución; el modelo
+  solo comprueba que quien lo fija es una ley.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
+  remite íntegramente a la ley y sitúa el desarrollo en el Código Civil y en la Ley 20/2011.
 * El art. 13.1 no se modela como catálogo de libertades: eso está en el Capítulo segundo, que
   registra el titular de cada derecho. Aquí se modela sólo lo que el precepto añade, que es que el
   régimen se remite a tratados y ley.
+  Caso: la libertad de asociación la reconoce el Capítulo segundo a «todos»; el art. 13.1 solo añade
+  que los extranjeros la disfrutan en los términos que fijen los tratados y la ley.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 13.4 remite los términos del asilo a la ley: el modelo fija quiénes pueden gozar del
   derecho, no las condiciones que la ley añada.
+  Caso: un nacional de un tercer país pide asilo; la Constitución solo exige que haya una ley y las
+  condiciones las pone esa ley.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que
+  trata el asilo como derecho de configuración legal, y la STC 53/2002, FJ 4, que la misma Sinopsis
+  cita.
 * El art. 12 dice «los españoles»: se formaliza la edad a la que se alcanza la mayoría de edad, y el
   modelo no se pronuncia sobre la de los extranjeros, que el art. 13.1 remite a tratados y ley.
+  Caso: una persona de 19 años cuya ley personal fija la mayoría de edad a los 21 es mayor de edad en
+  el modelo solo si es española.
+  Fuente: Sinopsis del art. 12 (https://constitucion.congreso.es/detalle-articulo?numero=12), que
+  limita la regla a los españoles y deja a los extranjeros su ley personal (Código Civil, art. 9.1).
 
-Interpretación:
+Interpretaciones:
 * «Español de origen» es una categoría que define la ley; el modelo la toma como dato.
+  Caso: un hijo de padres extranjeros nacido en España cuyo padre también nació en España es español
+  de origen; si no concurre ese supuesto, será español por residencia.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que no
+  define la categoría y remite al Código Civil (art. 17.1), y el DTC 1/1992, FJ 5, allí citado.
 * El art. 11.1 dice «la ley» sin nombrar ley orgánica: el modelo exige ley y descarta el reglamento,
   pero no distingue entre ley orgánica y ordinaria.
+  Caso: una reforma de la adquisición de la nacionalidad por residencia hecha por ley ordinaria es
+  conforme al art. 11.1; hecha por reglamento, no.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
+  califica la reserva de ley ordinaria y no orgánica.
 * El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el
   precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley).
+  Caso: un español naturalizado que usa durante tres años exclusivamente otra nacionalidad puede
+  perder la española por ley; uno de origen, no.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que lee
+  que el precepto permite privar de la nacionalidad a quien no es español de origen, con el régimen
+  sancionador del Código Civil (art. 25).
 * El art. 11.3 habilita a concertar tratados de doble nacionalidad con los países iberoamericanos o
   con los que hayan tenido o tengan particular vinculación con España, y permite que en ellos los
   españoles se naturalicen sin perder la nacionalidad de origen. El modelo lo lee como la
   habilitación constitucional que es: no afirma que con los demás países no quepa, sino que no hay
   cobertura en el precepto y la materia queda a la ley.
-* El art. 13.2 dice «atendiendo a criterios de reciprocidad». Si la reciprocidad es requisito o
-  criterio de política legislativa lo decide `Criterios.reciprocidadComoRequisito`, porque la
-  diferencia cambia el resultado. El precepto llama «derechos reconocidos en el artículo 23» a todo
-  el artículo: la excepción municipal solo alcanza al sufragio activo y pasivo, no al acceso a
-  funciones y cargos públicos del art. 23.2.
-* El art. 13.2, tras la reforma de 1992, admite la excepción sólo para el sufragio activo y pasivo
-  en las elecciones municipales; el modelo no la extiende a las elecciones generales ni a las
-  autonómicas.
+  Caso: un español de origen se nacionaliza argentino y conserva la española; si se nacionaliza en un
+  país sin tratado de doble nacionalidad, la Constitución no lo ampara y depende de la ley.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
+  describe los tratados de doble nacionalidad, y el Código Civil, art. 24.1, que enumera los países
+  iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses.
+* El art. 13.2 dice «atendiendo a criterios de reciprocidad». La ley electoral la configura como
+  requisito para los extranjeros que no son ciudadanos de la Unión Europea y exime de ella a los que
+  lo son, así que el modelo no la trata como bifurcación: es una regla fija, con el campo
+  `esCiudadanoUE` de `TitularidadDelSufragio` (`Nucleo/Sufragio.lean`), recibida de la ley que
+  desarrolla el precepto.
+  Caso: un residente marroquí cuyo país no reconoce el voto municipal a los españoles no vota; un
+  residente alemán vota aunque Alemania no haya firmado un tratado de reciprocidad, por ser ciudadano
+  de la Unión.
+  Fuente: LOREG, arts. 176.1 y 177.1.a (fuentes/es/BOE-A-1985-11672.md), que exigen la reciprocidad
+  por tratado a los residentes extranjeros y reconocen el sufragio municipal a los ciudadanos de la
+  Unión Europea por su condición.
+* El art. 13.2 llama «derechos reconocidos en el artículo 23» a todo el artículo, y tras la reforma
+  de 1992 admite la excepción sólo para el sufragio activo y pasivo en las elecciones municipales: el
+  modelo no la extiende a las elecciones generales ni a las autonómicas, ni al acceso a funciones y
+  cargos públicos del art. 23.2.
+  Caso: un residente comunitario puede ser concejal pero no diputado, y no accede por esa vía a un
+  cargo público no electivo.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que
+  ciñe a los españoles la titularidad de los derechos del art. 23 y sitúa la excepción en el ámbito
+  municipal, y LOREG, art. 2.1 (fuentes/es/BOE-A-1985-11672.md).
 * Los apátridas no son españoles, así que se les aplica el mismo régimen que a los extranjeros en el
-  art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado.
+  art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado. Es una
+  inferencia del texto del 13.2 y del mecanismo de la LOREG, no una regla que ninguna fuente
+  admitida formule para los apátridas.
+  Caso: un apátrida residente diez años en un municipio no vota, porque no es español y la LOREG ata
+  el voto del extranjero al país de su nacionalidad.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción
   que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos.
-* El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: se lee como que cualquiera de las
-  dos normas puede fijarlo, no como que hagan falta las dos a la vez.
+  Caso: la extradición pedida por un atentado terrorista se puede conceder aunque el atentado
+  persiguiera un fin político; la pedida por la militancia en un partido prohibido, no.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que
+  señala la indefinición de la expresión, y el art. 4 de la Ley 4/1985, que excluye de los delitos
+  políticos los actos de terrorismo y cita la propia Sinopsis.
+* El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: si basta cualquiera de las dos
+  normas o hacen falta las dos a la vez lo decide `Criterios.tratadoYLeyAcumulativos`, porque la
+  diferencia cambia el resultado.
+  Caso: la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la
+  lectura adoptada (cualquiera de las dos) se aplica; con la acumulativa, no hay términos que
+  aplicar.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que solo
+  dice que el disfrute se remite a los términos fijados por los tratados y la ley y no resuelve si
+  son acumulativos.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo1
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 13.1: qué significa «los tratados y la ley».
+  Interpretación: basta cualquiera de las dos normas (`false`, lectura adoptada por defecto) o han de
+  concurrir las dos (`true`).
+  Caso: la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la
+  lectura adoptada se aplica y con la acumulativa no hay términos que aplicar.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no
+  resuelve si las dos normas son acumulativas. -/
+  tratadoYLeyAcumulativos : Bool := false
+  deriving Repr, DecidableEq
 
 /-! ## Nacionalidad (art. 11) -/
 
@@ -176,7 +251,12 @@ instance : DecidablePred AdmiteTratadoDeDobleNacionalidad := fun p => by
 /-- [CE 11.3] En esos mismos países el español puede naturalizarse sin perder la nacionalidad de
 origen ([CE 11.3]).
 Interpretación: el precepto habilita expresamente esos tratados y esa conservación; no dice que con
-los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley. -/
+los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley.
+Caso: un español de origen se naturaliza en Brasil sin tratado de doble nacionalidad; la Constitución
+no lo ampara y la conservación depende de lo que diga la ley.
+Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
+extiende la figura a los países con particular vinculación con España, y el Código Civil, art. 24.1,
+que enumera los iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses. -/
 def ConservaNacionalidadAlNaturalizarse (p : Pais) : Prop := AdmiteTratadoDeDobleNacionalidad p
 
 instance (p : Pais) : Decidable (ConservaNacionalidadAlNaturalizarse p) :=
@@ -223,7 +303,14 @@ theorem menorDeEdad_es_menor_de_dieciocho {edad : Nat} (h : ¬ MayorDeEdad edad)
 
 /-- [CE 13.1] El goce de las libertades públicas del Título I por los extranjeros se ejerce «en los
 términos que establezcan los tratados y la ley»: el precepto no suprime la titularidad, remite el
-régimen. Un régimen que no se apoye en tratado ni en ley no tiene términos que aplicar. -/
+régimen. Un régimen que no se apoye en tratado ni en ley no tiene términos que aplicar.
+Criterio del módulo: `Criterios.tratadoYLeyAcumulativos` decide si las dos normas han de concurrir.
+Interpretación: el precepto nombra «los tratados y la ley» sin decir si basta una de las dos o hacen
+falta las dos, de modo que la bifurcación se registra en `Criterios` en lugar de fijarse en silencio.
+Caso: la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura
+adoptada (cualquiera de las dos) hay términos que aplicar; con la acumulativa, no.
+Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no
+resuelve si las dos normas son acumulativas. -/
 structure RegimenDeExtranjeria where
   /-- Hay tratado que fija el régimen. -/
   porTratado : Bool
@@ -231,65 +318,65 @@ structure RegimenDeExtranjeria where
   porLey : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 13.1] El régimen tiene que estar establecido por tratado o por ley. -/
-def RegimenDeExtranjeria.determinado (r : RegimenDeExtranjeria) : Prop :=
-  r.porTratado = true ∨ r.porLey = true
+/-- [CE 13.1] El régimen tiene que estar establecido por tratado o por ley y, con la lectura
+acumulativa del criterio, por las dos. -/
+def RegimenDeExtranjeria.determinado (r : RegimenDeExtranjeria) (c : Criterios := {}) : Prop :=
+  (r.porTratado = true ∨ r.porLey = true) ∧
+    (c.tratadoYLeyAcumulativos = false ∨ (r.porTratado = true ∧ r.porLey = true))
 
-instance (r : RegimenDeExtranjeria) : Decidable r.determinado :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (r : RegimenDeExtranjeria) (c : Criterios) : Decidable (r.determinado c) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
 example : RegimenDeExtranjeria.determinado ⟨false, true⟩ := by decide
 example : RegimenDeExtranjeria.determinado ⟨true, false⟩ := by decide
 example : ¬ RegimenDeExtranjeria.determinado ⟨false, false⟩ := by decide
+/-- Con la lectura acumulativa hacen falta las dos normas, no basta una. -/
+example : ¬ RegimenDeExtranjeria.determinado ⟨true, false⟩ { tratadoYLeyAcumulativos := true } := by
+  decide
+example : RegimenDeExtranjeria.determinado ⟨true, true⟩ { tratadoYLeyAcumulativos := true } := by
+  decide
 
-/-- Sin tratado y sin ley no hay «términos» que aplicar al régimen del extranjero. -/
-theorem regimen_sin_tratado_ni_ley (r : RegimenDeExtranjeria) (ht : r.porTratado = false)
-    (hl : r.porLey = false) : ¬ r.determinado := by
+/-- Sin tratado y sin ley no hay «términos» que aplicar al régimen del extranjero, con cualquiera de
+las dos lecturas del criterio ([CE 13.1]). -/
+theorem regimen_sin_tratado_ni_ley (r : RegimenDeExtranjeria) (c : Criterios)
+    (ht : r.porTratado = false) (hl : r.porLey = false) : ¬ r.determinado c := by
   intro h
-  rcases h with h | h
+  rcases h.1 with h | h
   · rw [ht] at h; exact absurd h (by decide)
   · rw [hl] at h; exact absurd h (by decide)
 
 /-! ## Sufragio de los extranjeros (art. 13.2) -/
 
 -- `Comicio`, `DerechoDel23` y `TitularidadDelSufragio` viven en `Nucleo/Sufragio.lean`, con la regla
--- del art. 13.2, que recibe el criterio de reciprocidad como parámetro.
-
-/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
-structure Criterios where
-  /-- Art. 13.2: «atendiendo a criterios de reciprocidad» admite leerse como condición —sin
-  reciprocidad no hay sufragio del extranjero: lectura adoptada por defecto— o como criterio que la
-  ley o el tratado ponderan, sin que la reciprocidad sea requisito de cada caso. -/
-  reciprocidadComoRequisito : Bool := true
-  deriving Repr, DecidableEq
-
--- [CE 13.2] La regla, con la bifurcación del criterio como parámetro, se declara en
--- `Nucleo/Sufragio.lean` (`TitularidadDelSufragio.CumpleExcepcionMunicipal` y `.EsTitular`): aquí se le
--- pasa el valor de `reciprocidadComoRequisito`.
+-- del art. 13.2: la reciprocidad es requisito para los extranjeros no comunitarios y los ciudadanos de
+-- la Unión Europea quedan exentos (LOREG, arts. 176.1 y 177.1.a).
 
 /-- Un español vota en las municipales sin necesidad de tratado ni ley. -/
 example : TitularidadDelSufragio.EsTitular
-    ⟨.espanolDeOrigen, .municipales, .sufragioActivo, false, false, false⟩ := by decide
+    ⟨.espanolDeOrigen, .municipales, .sufragioActivo, false, false, false, false⟩ := by decide
 
 /-- Un extranjero residente vota en las municipales al amparo de tratado y reciprocidad. -/
 example : TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .sufragioActivo, true, false, true⟩ := by decide
+    ⟨.extranjero, .municipales, .sufragioActivo, true, false, true, false⟩ := by decide
 
 /-- El mismo extranjero puede ser candidato en las municipales. -/
 example : TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .sufragioPasivo, false, true, true⟩ := by decide
+    ⟨.extranjero, .municipales, .sufragioPasivo, false, true, true, false⟩ := by decide
 
-/-- Sin reciprocidad no hay excepción, aunque haya tratado: es la lectura por defecto. -/
+/-- Sin reciprocidad el extranjero no comunitario no es titular, aunque haya tratado o ley: es la
+regla que fija la LOREG ([CE 13.2]). -/
 example : ¬ TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ := by decide
+    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false, false⟩ := by decide
 
-/-- Con el otro criterio, la reciprocidad no es requisito y el extranjero sí es titular. -/
+/-- Un ciudadano de la Unión Europea vota en las municipales sin reciprocidad: la ley exime de ella a
+quienes la tienen ([CE 13.2], LOREG art. 176.1). -/
 example : TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ false := by decide
+    ⟨.extranjero, .municipales, .sufragioActivo, true, true, false, true⟩ := by decide
 
 /-- La excepción del art. 13.2 no alcanza al acceso a funciones y cargos públicos del art. 23.2. -/
 example : ¬ TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .accesoAFuncionesYCargosPublicos, true, true, true⟩ := by decide
+    ⟨.extranjero, .municipales, .accesoAFuncionesYCargosPublicos, true, true, true, true⟩ := by
+  decide
 
 /-- Un extranjero no es titular del sufragio en las elecciones generales, con tratado o sin él. -/
 theorem extranjero_sin_sufragio_en_generales (t : TitularidadDelSufragio)
@@ -301,31 +388,32 @@ theorem extranjero_sin_sufragio_en_generales (t : TitularidadDelSufragio)
     rw [hg] at h
     exact absurd h.1 (by decide)
 
-/-- Con el criterio que exige reciprocidad, sin ella el extranjero no es titular de la excepción del
-art. 13.2. -/
-theorem sin_reciprocidad_no_hay_titularidad (t : TitularidadDelSufragio) (c : Criterios)
+/-- Al extranjero que no es ciudadano de la Unión Europea la falta de reciprocidad le deja sin la
+excepción del art. 13.2, aunque un tratado o una ley le atribuyan el voto municipal ([CE 13.2],
+LOREG art. 176.1). -/
+theorem sin_reciprocidad_no_hay_titularidad (t : TitularidadDelSufragio)
     (hc : t.condicion.esEspanol = false) (h : t.reciprocidad = false)
-    (hreq : c.reciprocidadComoRequisito = true) :
-    ¬ t.EsTitular c.reciprocidadComoRequisito := by
+    (hue : t.esCiudadanoUE = false) : ¬ t.EsTitular := by
   intro ht
   rcases ht with h1 | h2
   · rw [hc] at h1; exact absurd h1 (by decide)
-  · simp [TitularidadDelSufragio.CumpleExcepcionMunicipal, h, hreq] at h2
+  · simp [TitularidadDelSufragio.CumpleExcepcionMunicipal, h, hue] at h2
 
-/-- La bifurcación de la reciprocidad cambia el resultado: el mismo extranjero es titular con un
-criterio y no lo es con el otro ([CE 13.2]). -/
-theorem la_reciprocidad_cambia_el_resultado :
+/-- La condición de ciudadano de la Unión Europea es lo que separa al residente comunitario del no
+comunitario en el sufragio municipal: sin reciprocidad, el primero vota y el segundo no ([CE 13.2],
+LOREG arts. 176.1 y 177.1.a). -/
+theorem la_ciudadania_de_la_union_es_la_diferencia :
     ¬ TitularidadDelSufragio.EsTitular
-        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ ∧
+        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false, false⟩ ∧
       TitularidadDelSufragio.EsTitular
-        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false⟩ false := by
+        ⟨.extranjero, .municipales, .sufragioActivo, true, true, false, true⟩ := by
   decide
 
 /-- El acceso a funciones y cargos públicos del art. 23.2 no admite la excepción municipal del
 art. 13.2: el extranjero no es titular de ese derecho ([CE 13.2]). -/
-theorem acceso_a_cargos_sin_excepcion (t : TitularidadDelSufragio) (c : Criterios)
+theorem acceso_a_cargos_sin_excepcion (t : TitularidadDelSufragio)
     (hc : t.condicion.esEspanol = false) (hd : t.derecho = .accesoAFuncionesYCargosPublicos) :
-    ¬ t.EsTitular c.reciprocidadComoRequisito := by
+    ¬ t.EsTitular := by
   intro ht
   rcases ht with h1 | h2
   · rw [hc] at h1; exact absurd h1 (by decide)

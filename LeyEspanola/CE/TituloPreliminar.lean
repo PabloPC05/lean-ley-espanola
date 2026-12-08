@@ -113,11 +113,11 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Arts. 1.2 y 2: ¿se modela como regla que la autonomía no comprende la soberanía? `true` = sí: la
-  soberanía reside solo en el pueblo español, de modo que una Comunidad Autónoma no puede figurar
-  como titular de ella (lectura adoptada por defecto); `false` = la «indisoluble unidad de la Nación»
-  y su consecuencia quedan como proclamación sin predicado, como hacía el modelo antes de
-  contrastarlo.
+  /-- Arts. 1.2 y 2: ¿se modela como regla que la autonomía no comprende la soberanía?
+  Interpretación: `true` = sí: la soberanía reside solo en el pueblo español, de modo que una
+  Comunidad Autónoma no puede figurar como titular de ella (lectura adoptada por defecto); `false` =
+  la «indisoluble unidad de la Nación» y su consecuencia quedan como proclamación sin predicado, como
+  las tenía el modelo antes de contrastarlo.
   Caso: un Parlamento autonómico aprueba una resolución que declara a su pueblo «sujeto político y
   jurídico soberano»: con `true` la resolución no es conforme con la Constitución y con `false` el
   modelo no tiene nada que oponerle.
