@@ -284,11 +284,11 @@ example : RegulaParticipacionSocial .leyAutonomica := by decide
 example : ¬ RegulaParticipacionSocial .reglamento := by decide
 
 /-- [CE 129.1] [CE 149.1.17.ª] La ley autonómica basta para la participación del art. 129.1 porque en
-la Seguridad Social el Estado fija solo las bases y la Comunidad desarrolla y ejecuta: el título
-competencial es el que decide, no una reserva estatal. -/
+la Seguridad Social el Estado fija la legislación básica y la Comunidad la desarrolla y ejecuta: el
+título competencial es el que decide, no una reserva estatal. -/
 theorem la_participacion_social_admite_ley_autonomica :
     RegulaParticipacionSocial .leyAutonomica ∧
-      TituloVIII.alcance149 .seguridadSocial =
+      TituloVIII.alcance149 .legislacionBasicaDeLaSeguridadSocial =
         .basesEstatalesDesarrolloYEjecucionAutonomicos := by
   decide
 
@@ -743,8 +743,16 @@ structure Presentacion where
 /-- [CE 134.3] El Gobierno deberá presentar ante el Congreso de los Diputados los Presupuestos
 Generales del Estado al menos tres meses antes de la expiración de los del año anterior.
 
-El texto no da la duración de tres meses en días (entre 89 y 92 según el calendario), así que la
-conversión entra como parámetro `diasPorTresMeses` en lugar de fijarse en una cifra. -/
+El texto no da la duración de tres meses en días, así que la conversión entra como parámetro
+`diasPorTresMeses`. Como el ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha
+a fecha hasta esa fecha son 92 días, que es la cifra que usan los casos; el rango «de 89 a 92» es
+genérico y no tiene fuente.
+Caso: presentarlos el 1 de octubre para un ejercicio que expira el 31 de diciembre deja 91 días: fuera
+de plazo con 92 y dentro con 90.
+Fuente: Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los
+Presupuestos «entrarán en vigor el 1 de enero del ejercicio siguiente», y no da regla de cómputo; RCD
+90.1 (los plazos por meses, de fecha a fecha) y LOTC 80 (el cómputo de plazos, supletoriamente, por la
+LOPJ y la LEC). -/
 def Presentacion.EnPlazo (diasPorTresMeses : Nat) (p : Presentacion) : Prop :=
   p.ante = .congreso ∧
     AlMenosDias p.diaDePresentacion p.diaDeExpiracion diasPorTresMeses
