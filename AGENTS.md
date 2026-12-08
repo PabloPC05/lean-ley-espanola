@@ -113,6 +113,7 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Sufragio.lean          caracteres del sufragio y titularidad del art. 13.2
   Excepcion.lean         estados del art. 116 y coyuntura
   Tiempo.lean            días, `Plazo`, cómputos y plazos con nombre
+  Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
 ```
