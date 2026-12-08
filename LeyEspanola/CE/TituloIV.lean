@@ -79,14 +79,15 @@ structure Criterios where
   vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez. -/
   laIlegalidadInvalidaPorSiMisma : Bool := true
   /-- Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la
-  anterior». `false` = ha de celebrarse exactamente dos días después (lectura adoptada); `true` = cabe
-  también más tarde, porque las cuarenta y ocho horas son un plazo mínimo.
-  Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art.
-  99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
-  Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99
-  (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que
-  la Presidencia debe fijar lo más cerca posible de él. -/
-  segundaVotacionPuedeSerPosterior : Bool := false
+  anterior». `true` = cabe también más tarde, porque las cuarenta y ocho horas son un plazo mínimo de
+  reflexión (lectura adoptada por defecto); `false` = ha de celebrarse exactamente dos días después,
+  que es la lectura literal estricta y se conserva para poder comprobarla.
+  Caso: primera votación el martes y segunda el viernes: con `true`, adoptada por defecto, es la del
+  art. 99.3, porque las cuarenta y ocho horas ya habían pasado; con `false`, no.
+  Fuente: Reglamento del Congreso, art. 171.5 («transcurridas cuarenta y ocho horas»); Sinopsis del
+  art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de
+  reflexión, que la Presidencia debe fijar lo más cerca posible de él. -/
+  segundaVotacionPuedeSerPosterior : Bool := true
   /-- Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio
   de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la
   traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado.
@@ -99,8 +100,10 @@ structure Criterios where
   la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface,
   porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos
   estructurales de una institución básica.
-  Caso: un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la
-  lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3.
+  Caso: un decreto-ley que regula el sistema de incompatibilidades de los funcionarios: con la
+  lectura adoptada la reserva del art. 103.3 queda satisfecha; con la otra, no, y hace falta ley
+  formal. Las peculiaridades del derecho de sindicación no sirven de ejemplo, porque son contenido del
+  art. 28.1, reservado a ley orgánica (art. 81.1) y vedado al decreto-ley (art. 86.1).
   Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
   reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita
   varias leyes que regulan la materia y no dice si el decreto-ley la satisface. -/
@@ -467,8 +470,8 @@ Interpretación: se cuenta en días, de modo que cuarenta y ocho horas son dos d
 distingue horas dentro del día (el Reglamento del Congreso, art. 171.5, habla de horas, y su art. 90.1
 solo rige para los plazos señalados por días). Si la segunda votación ha de ser exactamente dos días
 después o cabe más tarde es el criterio `segundaVotacionPuedeSerPosterior`.
-Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art.
-99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+Caso: primera votación el martes y segunda el viernes: con la lectura adoptada (plazo mínimo) es la del
+art. 99.3; con la literal estricta, no, porque no es exactamente dos días después.
 Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99
 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la
 Presidencia debe fijar lo más cerca posible de él. -/
@@ -491,21 +494,31 @@ example :
         segunda := [⟨0, .segunda, 2, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
   decide
 
-/-- La segunda votación no puede celebrarse tres días después: son cuarenta y ocho horas. -/
+/-- La segunda votación no puede celebrarse al día siguiente: las cuarenta y ocho horas son un plazo
+mínimo de reflexión. -/
 example :
     ¬ Propuesta.SegundaConforme {}
         { candidato := 0
           primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
-          segunda := [⟨0, .segunda, 3, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
+          segunda := [⟨0, .segunda, 1, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
   decide
 
-/-- Con la otra lectura del plazo, la segunda votación tres días después sí es la del art. 99.3: la
-decisión no es indiferente. -/
+/-- Con la lectura adoptada, las cuarenta y ocho horas son un plazo mínimo: la segunda votación tres
+días después sigue siendo la del art. 99.3. -/
 example :
-    Propuesta.SegundaConforme { segundaVotacionPuedeSerPosterior := true }
+    Propuesta.SegundaConforme {}
       { candidato := 0
         primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
         segunda := [⟨0, .segunda, 3, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
+  decide
+
+/-- Con la lectura literal estricta, la segunda votación ha de celebrarse exactamente dos días después:
+la decisión no es indiferente. -/
+example :
+    ¬ Propuesta.SegundaConforme { segundaVotacionPuedeSerPosterior := false }
+        { candidato := 0
+          primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
+          segunda := [⟨0, .segunda, 3, { miembros := 350, aFavor := 180, enContra := 160 }⟩] } := by
   decide
 
 /-- [CE 99.3] Propuesta coherente: la primera votación es la primera de la propuesta y recae sobre el
@@ -1318,10 +1331,13 @@ Interpretación: el precepto dice «la ley» sin calificarla de orgánica, de mo
 satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el
 reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la
 reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el
-decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`.
-Caso: una materia de sindicación de funcionarios regulada por decreto-ley: con la lectura adoptada la
-reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley
-formal.
+decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`. Las peculiaridades
+del ejercicio del derecho de sindicación están además sujetas a los arts. 28.1, 81.1 y 86.1 —derecho
+fundamental de la Sección 1.ª, reservado a ley orgánica y vedado al decreto-ley—, de modo que esta
+reserva no habilita a este último a regularlas.
+Caso: el sistema de incompatibilidades de los funcionarios regulado por decreto-ley: con la lectura
+adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace
+falta ley formal.
 Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
 reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC
 235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.

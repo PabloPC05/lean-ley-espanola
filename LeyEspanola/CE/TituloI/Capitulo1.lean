@@ -253,8 +253,9 @@ instance : DecidablePred AdmiteTratadoDeDobleNacionalidad := fun p => by
 origen ([CE 11.3]).
 Interpretación: el precepto habilita expresamente esos tratados y esa conservación; no dice que con
 los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley.
-Caso: un español de origen se naturaliza en Brasil sin tratado de doble nacionalidad; la Constitución
-no lo ampara y la conservación depende de lo que diga la ley.
+Caso: un español de origen se naturaliza en Alemania sin tratado de doble nacionalidad; la Constitución
+no lo ampara y la conservación depende de lo que diga la ley. Brasil sí está amparado, porque es país
+iberoamericano.
 Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que
 extiende la figura a los países con particular vinculación con España, y el Código Civil, art. 24.1,
 que enumera los iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses. -/

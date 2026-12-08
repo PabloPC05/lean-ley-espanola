@@ -108,17 +108,19 @@ open LeyEspanola
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades
-  Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice);
-  `false` = la supletoriedad solo opera donde el Estado tiene competencia, como entiende la doctrina
-  del Tribunal Constitucional, que niega a la cláusula el carácter de título competencial.
+  Autónomas». `false` = la supletoriedad solo opera donde el Estado tiene competencia, porque la
+  cláusula no le atribuye ninguna (doctrina asentada del Tribunal Constitucional, adoptada por
+  defecto); `true` = lectura literal, sin excepciones, que se conserva para poder comprobarla.
   Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con
-  `true` se aplica el derecho estatal y con `false` no.
-  Fuente: Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC
-  147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de
-  la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del
-  ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997
-  que citaba antes este fichero no figuran en la Sinopsis consultada. -/
-  supletoriedadSinExcepciones : Bool := true
+  `false`, adoptada por defecto, no se aplica el derecho estatal, porque el Estado carece de título
+  competencial sobre la materia; con `true` sí.
+  Fuente: SSTC 118/1996 y 61/1997, que niegan a la cláusula el carácter de título competencial del
+  Estado y la limitan a donde este tiene competencia; Sinopsis del art. 149
+  (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, la supletoriedad
+  «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de
+  cierre» del «principio de plenitud del ordenamiento». Las dos primeras no figuran en la Sinopsis
+  consultada, pero son doctrina asentada y por eso la lectura se adopta (regla 3). -/
+  supletoriedadSinExcepciones : Bool := false
 
 /-! ## La planta territorial (arts. 137-142) -/
 
@@ -1636,8 +1638,8 @@ def prevaleceLaNormaEstatal (r : Reparto) : Bool :=
   !exclusivaDeLaComunidad r
 
 /-- [CE 149.3] El derecho estatal será supletorio del derecho de las Comunidades. El criterio
-`supletoriedadSinExcepciones` decide si lo es «en todo caso», como dice el texto, o solo donde el
-Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional. -/
+`supletoriedadSinExcepciones` decide si lo es solo donde el Estado tiene competencia (lectura
+adoptada por defecto) o «en todo caso», como dice el texto. -/
 def derechoEstatalSupletorio (c : Criterios) (r : Reparto) : Bool :=
   if c.supletoriedadSinExcepciones then true else !exclusivaDeLaComunidad r
 
@@ -1835,26 +1837,24 @@ theorem en_materia_exclusiva_autonomica_no_prevalece (r : Reparto)
     (h : exclusivaDeLaComunidad r = true) : prevaleceLaNormaEstatal r = false := by
   simp [prevaleceLaNormaEstatal, h]
 
-/-- [CE 149.3] El Derecho estatal es supletorio del autonómico en los dos criterios posibles: en el
-literal porque lo es siempre, y en el de la doctrina constitucional porque las materias de exclusiva
-competencia autonómica son las únicas que quedan fuera. -/
+/-- [CE 149.3] Con la lectura literal, la supletoriedad no admite excepciones: el Derecho estatal lo es
+también en las materias de exclusiva competencia de la Comunidad. -/
 theorem el_derecho_estatal_es_supletorio (r : Reparto) :
-    derechoEstatalSupletorio {} r = true := by
+    derechoEstatalSupletorio { supletoriedadSinExcepciones := true } r = true := by
   simp [derechoEstatalSupletorio]
 
-/-- [CE 149.3] Con la lectura de la doctrina constitucional, la supletoriedad no alcanza a las
-materias de exclusiva competencia de la Comunidad: el criterio cambia el resultado. -/
+/-- [CE 149.3] Con la lectura adoptada por defecto, la supletoriedad no alcanza a las materias de
+exclusiva competencia de la Comunidad: el criterio cambia el resultado. -/
 theorem la_supletoriedad_depende_del_criterio (r : Reparto)
     (h : exclusivaDeLaComunidad r = true) :
-    derechoEstatalSupletorio { supletoriedadSinExcepciones := false } r = false := by
+    derechoEstatalSupletorio {} r = false := by
   simp [derechoEstatalSupletorio, h]
 
-/-- [CE 149.3] La supletoriedad literal no es un título competencial: sirve para integrar, no para
-desplazar la competencia de la Comunidad, que por eso mantiene la suya en las materias sin título
-estatal. -/
+/-- [CE 149.3] La supletoriedad no es un título competencial: sirve para integrar, no para desplazar la
+competencia de la Comunidad, que por eso mantiene la suya en las materias sin título estatal. -/
 theorem la_supletoriedad_no_atribuye_competencia (r : Reparto)
     (he : alcanceDelEstado r = none) (ha : r.asumida = true) :
-    derechoEstatalSupletorio { supletoriedadSinExcepciones := false } r = false ∧
+    derechoEstatalSupletorio {} r = false ∧
       exclusivaDeLaComunidad r = true := by
   exact ⟨by simp [derechoEstatalSupletorio, exclusivaDeLaComunidad, he, ha],
     la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad r ha he⟩

@@ -1510,6 +1510,10 @@ example : ¬ ({ clase := .manifestacion, comunicacionPrevia := true, razonesFund
 example : ¬ ({ clase := .manifestacion, comunicacionPrevia := true, razonesFundadasDeAlteracionDelOrdenPublico := false, peligroParaPersonasOBienes := true } : Manifestacion).prohibicionConforme := by decide
 -- CE 21.1 y 21.2; LO 9/1983 art. 10: comunicación previa; prohibición solo con razones fundadas de alteración del orden público y peligro para personas o bienes
 example : ¬ ({ clase := .otraReunion, comunicacionPrevia := true, razonesFundadasDeAlteracionDelOrdenPublico := true, peligroParaPersonasOBienes := true } : Manifestacion).prohibicionConforme := by decide
+-- CE 21.2 y LO 9/1983 art. 10: la falta de comunicación previa no impide prohibir si concurren las dos razones; con la lectura literal, sí lo impide
+example : ({ clase := .manifestacion, comunicacionPrevia := false, razonesFundadasDeAlteracionDelOrdenPublico := true, peligroParaPersonasOBienes := true } : Manifestacion).prohibicionConforme := by decide
+-- CE 21.2: con la lectura literal, sin comunicación previa no cabe prohibir aunque concurran las dos razones
+example : ¬ ({ clase := .manifestacion, comunicacionPrevia := false, razonesFundadasDeAlteracionDelOrdenPublico := true, peligroParaPersonasOBienes := true } : Manifestacion).prohibicionConforme { comunicacionPreviaEsPresupuestoDeLaProhibicion := true } := by decide
 -- CE 21.1 y 21.2; LO 9/1983 art. 10: comunicación previa; prohibición solo con razones fundadas de alteración del orden público y peligro para personas o bienes
 example : ¬ ({ clase := .manifestacion, comunicacionPrevia := false } : Manifestacion).cumpleComunicacionPrevia := by decide
 -- CE 21.1 y 21.2; LO 9/1983 art. 10: comunicación previa; prohibición solo con razones fundadas de alteración del orden público y peligro para personas o bienes

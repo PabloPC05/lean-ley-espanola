@@ -168,12 +168,13 @@ Interpretaciones:
   manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la
   autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una
   bifurcación que el texto no resuelve y se registra en `Criterios`.
-  Caso: un grupo se reúne en una plaza sin avisar y no hay riesgo para el orden público: con la
-  lectura adoptada la autoridad no puede prohibirla; con la otra, sí.
-  Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que
-  describe la comunicación como mera declaración de conocimiento, no como autorización, y no la
-  enumera entre las causas de prohibición; el plazo de setenta y dos horas para comunicar la
-  prohibición está en el art. 10 de la LO 9/1983.
+  Caso: una manifestación no comunicada con razones fundadas de alteración del orden público y peligro
+  para personas o bienes: con la lectura adoptada (la falta de comunicación no es presupuesto de la
+  prohibición) puede prohibirse; con la literal, no.
+  Fuente: LO 9/1983, artículo décimo (fuentes/es/BOE-A-1983-19946.md): la autoridad «podrá prohibir la
+  reunión o manifestación» cuando concurran esas dos razones, sin exigir la comunicación previa;
+  Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la
+  comunicación como mera declaración de conocimiento, no como autorización.
 * El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no
   establece un deber general de declarar ni una exención automática por parentesco o secreto
   profesional, y el modelo tampoco.
@@ -242,14 +243,19 @@ structure Criterios where
   la composición equilibrada de las listas no es contraria al art. 14; Sinopsis del art. 14
   (https://constitucion.congreso.es/detalle-articulo?numero=14), con las SSTC 63/2011 y 79/2020. -/
   motivoEnumeradoAdmiteJustificacion : Bool := true
-  /-- Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación
-  que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede
-  prohibir con las dos razones aunque falte la comunicación.
-  Caso: un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no
-  puede prohibirse y con `false` sí.
-  Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no
-  menciona la falta de comunicación entre las causas de prohibición ni de disolución. -/
-  comunicacionPreviaEsPresupuestoDeLaProhibicion : Bool := true
+  /-- Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `false` = no lo es: la falta
+  de comunicación no impide prohibir si concurren las dos razones del apartado (lectura adoptada por
+  defecto); `true` = sin la comunicación que el apartado exige la autoridad no puede prohibir aunque
+  concurran las dos razones, que es la lectura literal y se conserva para poder comprobarla.
+  Caso: una manifestación no comunicada con razones fundadas de alteración del orden público y peligro
+  para personas o bienes: con `false`, adoptada por defecto, puede prohibirse; con `true`, no.
+  Fuente: LO 9/1983, artículo décimo (fuentes/es/BOE-A-1983-19946.md): «Si la autoridad gubernativa
+  considerase que existen razones fundadas de que puedan producirse alteraciones del orden público,
+  con peligro para personas o bienes, podrá prohibir la reunión o manifestación», sin contar la falta
+  de comunicación entre los supuestos; Sinopsis del art. 21
+  (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como
+  declaración de conocimiento y no la enumera entre las causas de prohibición ni de disolución. -/
+  comunicacionPreviaEsPresupuestoDeLaProhibicion : Bool := false
   /-- Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago
   de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que
   la sanción acuerda directamente.
@@ -1134,10 +1140,9 @@ def Manifestacion.puedeProhibirse (m : Manifestacion) : Prop :=
 instance (m : Manifestacion) : Decidable m.puedeProhibirse :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 21.2] La prohibición se ajusta al apartado si la convocatoria es de las del apartado 2,
-concurren las dos razones y, según el criterio del módulo
-(`Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`), se ha dado la comunicación previa
-exigida. -/
+/-- [CE 21.2] La prohibición se ajusta al apartado si la convocatoria es de las del apartado 2 y
+concurren las dos razones; que además sea presupuesto la comunicación previa depende del criterio del
+módulo (`Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`), que por defecto no la exige. -/
 def Manifestacion.prohibicionConforme (m : Manifestacion) (c : Criterios := {}) : Prop :=
   m.exigeComunicacionPrevia = true ∧ m.puedeProhibirse ∧
     (c.comunicacionPreviaEsPresupuestoDeLaProhibicion = false ∨ m.comunicacionPrevia = true)
@@ -1146,9 +1151,14 @@ instance (m : Manifestacion) (c : Criterios) : Decidable (Manifestacion.prohibic
   unfold Manifestacion.prohibicionConforme; infer_instance
 
 example : (Manifestacion.mk .manifestacion true true true).prohibicionConforme := by decide
-example : ¬ (Manifestacion.mk .manifestacion false true true).prohibicionConforme := by decide
-example : (Manifestacion.mk .manifestacion false true true).prohibicionConforme
-    { comunicacionPreviaEsPresupuestoDeLaProhibicion := false } := by decide
+/-- Con la lectura adoptada, la falta de comunicación previa no impide prohibir si concurren las dos
+razones del apartado ([CE 21.2]). -/
+example : (Manifestacion.mk .manifestacion false true true).prohibicionConforme := by decide
+/-- Con la lectura literal, sin comunicación previa no cabe prohibir ([CE 21.2]). -/
+example : ¬ (Manifestacion.mk .manifestacion false true true).prohibicionConforme
+    { comunicacionPreviaEsPresupuestoDeLaProhibicion := true } := by decide
+/-- Sin las dos razones no cabe prohibir, se haya comunicado o no ([CE 21.2]). -/
+example : ¬ (Manifestacion.mk .manifestacion false false true).prohibicionConforme := by decide
 example : ¬ (Manifestacion.mk .enLugarDeTransitoPublico true true false).prohibicionConforme :=
   by decide
 example : ¬ (Manifestacion.mk .otraReunion true true true).prohibicionConforme := by decide
@@ -1165,8 +1175,9 @@ theorem una_reunion_ordinaria_no_se_prohibe_por_el_apartado_2 (c : Criterios) (m
     (h : m.clase = .otraReunion) : ¬ m.prohibicionConforme c := by
   simp [Manifestacion.prohibicionConforme, Manifestacion.exigeComunicacionPrevia, h]
 
-/-- Con la lectura adoptada por defecto, una manifestación que debía comunicarse y no se comunicó no
-puede ser prohibida por el apartado 2, aunque concurran las dos razones ([CE 21.2]). -/
+/-- Con la lectura literal del apartado (no la adoptada por defecto), una manifestación que debía
+comunicarse y no se comunicó no puede ser prohibida por el apartado 2, aunque concurran las dos
+razones ([CE 21.2]). -/
 theorem sin_comunicacion_previa_no_hay_prohibicion (c : Criterios) (m : Manifestacion)
     (hc : c.comunicacionPreviaEsPresupuestoDeLaProhibicion = true)
     (hm : m.exigeComunicacionPrevia = true) (h : m.comunicacionPrevia = false) :

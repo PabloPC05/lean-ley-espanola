@@ -123,10 +123,12 @@ def propuestaConSegundaEn (n : Nat) : TituloIV.Propuesta :=
 example : (propuestaConSegundaEn 2).SegundaConforme {} := by decide
 example : ¬ (propuestaConSegundaEn 1).SegundaConforme {} := by decide
 example : ¬ (propuestaConSegundaEn 0).SegundaConforme {} := by decide
--- Fuente: Sinopsis art. 99: las 48 horas son un plazo mínimo; con ese criterio cabe el día 3.
-example : (propuestaConSegundaEn 3).SegundaConforme { segundaVotacionPuedeSerPosterior := true } := by
-  decide
-example : ¬ (propuestaConSegundaEn 1).SegundaConforme { segundaVotacionPuedeSerPosterior := true } := by
+-- Fuente: Sinopsis art. 99: las 48 horas son un plazo mínimo, de modo que cabe el día 3 (lectura
+-- adoptada); con la lectura literal estricta solo vale el día 2.
+example : (propuestaConSegundaEn 3).SegundaConforme {} := by decide
+example : ¬ (propuestaConSegundaEn 3).SegundaConforme
+    { segundaVotacionPuedeSerPosterior := false } := by decide
+example : ¬ (propuestaConSegundaEn 1).SegundaConforme {} := by
   decide
 -- Fuente: CE 99.3: la segunda votación solo se hace si la primera no obtuvo la mayoría absoluta.
 example : ¬ ({ candidato := 1
@@ -647,8 +649,11 @@ example : TituloVIII.exclusivaDeLaComunidad ⟨.del148 .turismo, true, false⟩ 
 -- Una materia no enumerada que el Estatuto no asume es del Estado (CE 149.3, último inciso).
 example : TituloVIII.titular ⟨.noEnumerada, false, false⟩ .legislacion = .estado := by decide
 example : TituloVIII.titular ⟨.noEnumerada, true, false⟩ .legislacion = .comunidad := by decide
--- Supletoriedad (CE 149.3): en todo caso, con la lectura literal.
-example : TituloVIII.derechoEstatalSupletorio {} ⟨.del148 .turismo, true, false⟩ = true := by decide
+-- Supletoriedad (CE 149.3; SSTC 118/1996 y 61/1997): no alcanza a la materia de exclusiva competencia
+-- autonómica, porque el Estado carece de título competencial; con la lectura literal, sí.
+example : TituloVIII.derechoEstatalSupletorio {} ⟨.del148 .turismo, true, false⟩ = false := by decide
+example : TituloVIII.derechoEstatalSupletorio { supletoriedadSinExcepciones := true }
+    ⟨.del148 .turismo, true, false⟩ = true := by decide
 -- Estatutos: reforma por ley orgánica (CE 147.3).
 example : TituloVIII.ReformaEstatuto.Valida ⟨true, true, .leyOrganica⟩ := by decide
 example : ¬ TituloVIII.ReformaEstatuto.Valida ⟨true, true, .leyOrdinaria⟩ := by decide

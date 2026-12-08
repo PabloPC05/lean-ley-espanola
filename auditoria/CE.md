@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 917. Casos (`example`): 2668.
+Estado de `lake build`: compila. Teoremas: 917. Casos (`example`): 2674.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -40,7 +40,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/Integracion.lean` | 24 | 10 |
 | `LeyEspanola/CE/Remisiones.lean` | 6 | 0 |
 | `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
-| `LeyEspanola/CE/TituloI/Capitulo2.lean` | 102 | 216 |
+| `LeyEspanola/CE/TituloI/Capitulo2.lean` | 102 | 217 |
 | `LeyEspanola/CE/TituloI/Capitulo3.lean` | 13 | 24 |
 | `LeyEspanola/CE/TituloI/Capitulo4.lean` | 20 | 31 |
 | `LeyEspanola/CE/TituloI/Capitulo5.lean` | 21 | 24 |
@@ -48,7 +48,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/TituloIII/Camaras.lean` | 99 | 160 |
 | `LeyEspanola/CE/TituloIII/Leyes.lean` | 55 | 96 |
 | `LeyEspanola/CE/TituloIII/Tratados.lean` | 18 | 30 |
-| `LeyEspanola/CE/TituloIV.lean` | 30 | 108 |
+| `LeyEspanola/CE/TituloIV.lean` | 30 | 109 |
 | `LeyEspanola/CE/TituloIX.lean` | 54 | 103 |
 | `LeyEspanola/CE/TituloPreliminar.lean` | 30 | 52 |
 | `LeyEspanola/CE/TituloV.lean` | 41 | 96 |
@@ -69,8 +69,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Nucleo/Tiempo.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/TribunalConstitucional.lean` | 0 | 2 |
 | `LeyEspanola/Nucleo/Votacion.lean` | 5 | 11 |
-| `LeyEspanola/Pruebas/AdversarialesA.lean` | 18 | 660 |
-| `LeyEspanola/Pruebas/AdversarialesB.lean` | 19 | 300 |
+| `LeyEspanola/Pruebas/AdversarialesA.lean` | 18 | 662 |
+| `LeyEspanola/Pruebas/AdversarialesB.lean` | 19 | 302 |
 
 </details>
 
@@ -245,7 +245,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:252`
 - **Decisión:** el precepto habilita expresamente esos tratados y esa conservación; no dice que con los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley.
-- **Caso:** un español de origen se naturaliza en Brasil sin tratado de doble nacionalidad; la Constitución no lo ampara y la conservación depende de lo que diga la ley.
+- **Caso:** un español de origen se naturaliza en Alemania sin tratado de doble nacionalidad; la Constitución no lo ampara y la conservación depende de lo que diga la ley. Brasil sí está amparado, porque es país iberoamericano.
 - **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que extiende la figura a los países con particular vinculación con España, y el Código Civil, art. 24.1, que enumera los iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses.
 
 
@@ -285,7 +285,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 13.1] · `structure RegimenDeExtranjeria`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:305`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:306`
 - **Decisión:** el precepto nombra «los tratados y la ley» sin decir si basta una de las dos o hacen falta las dos, de modo que la bifurcación se registra en `Criterios` en lugar de fijarse en silencio.
 - **Caso:** la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura adoptada (cualquiera de las dos) hay términos que aplicar; con la acumulativa, no.
 - **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no resuelve si las dos normas son acumulativas.
@@ -351,7 +351,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [CE 14] [CE 44] · `Criterios.motivoEnumeradoAdmiteJustificacion`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:232`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:233`
 - **Bifurcación:** Art. 14: ¿admite justificación objetiva y razonable un trato apoyado en un motivo enumerado? `true` = sí, con el test de fin legítimo, congruencia y proporcionalidad (doctrina asentada del Tribunal Constitucional, adoptada por defecto); `false` = la lectura estricta, en la que el trato está prohibido por el solo motivo, que se conserva para poder comprobar esa lectura. No es una bifurcación abierta: el art. 14 no dice si los motivos enumerados admiten justificación, pero la STC 12/2008 ya la admitió, y lo que zanja la doctrina del Tribunal se modela, no se deja a elección (regla 3). Caso: la composición equilibrada por sexos del art. 44 bis LOREG se apoya en el sexo: con `true` es conforme y con `false` sería contraria al art. 14, que es lo que la STC 12/2008 descartó. Fuente: STC 12/2008, de 29 de enero, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2008-3852): la composición equilibrada de las listas no es contraria al art. 14; Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), con las SSTC 63/2011 y 79/2020.
 - **Lectura por defecto:** `true`
 - **Caso:** la composición equilibrada por sexos del art. 44 bis LOREG se apoya en el sexo: con `true` es conforme y con `false` sería contraria al art. 14, que es lo que la STC 12/2008 descartó.
@@ -359,7 +359,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 14] · `def TratoDistinto.conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:364`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:370`
 - **Decisión:** el trato por un motivo enumerado no es contrario al art. 14 por el mero hecho de apoyarse en él; lo es cuando la diferencia no está justificada. Es la doctrina asentada del Tribunal Constitucional, así que se modela y no se deja a elección; la lectura estricta —prohibición por el solo motivo— queda disponible con `Criterios.motivoEnumeradoAdmiteJustificacion := false` para comprobarla.
 - **Caso:** la composición equilibrada por sexos de las listas del art. 44 bis LOREG (40 %) es conforme: está justificada y es proporcionada. Un trato por razón de sexo sin justificación objetiva, no; y con justificación pero desproporcionado, tampoco.
 - **Fuente:** STC 12/2008, de 29 de enero, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2008-3852): la composición equilibrada de las listas no es contraria al art. 14; Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), con el test de justificación objetiva y razonable de las SSTC 63/2011 y 79/2020.
@@ -376,7 +376,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 16.1] · `structure LimitacionDeCreencias`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:494`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:500`
 - **Decisión:** el apartado califica de «protegido por la ley» al orden público y no dice que la limitación haya de estar prevista en una ley, pero el art. 53.1 reserva a la ley la regulación del ejercicio de los derechos de la Sección 1.ª y la restricción propiamente dicha entra en esa reserva; por eso el modelo exige las dos cosas, `ordenPublicoProtegidoPorLaLey` y `previstaEnLey`.
 - **Caso:** una orden ministerial prohíbe cierto culto en la vía pública «por orden público» sin que ninguna ley lo prevea: con el modelo anterior la limitación era admisible y con el corregido no lo es.
 - **Fuente:** texto del art. 53.1 y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que extiende la reserva de ley a la restricción propiamente dicha y cita la STC 136/2024; la Sinopsis del art. 16 (https://constitucion.congreso.es/detalle-articulo?numero=16) no resuelve el punto.
@@ -421,20 +421,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 21
 
-#### Interpretación · [CE 21.2] [CE 21] [CE 10] · `(módulo)`
+#### Interpretación · [CE 21.2] [CE 21] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
 - **Decisión:** El art. 21.2 exige comunicación previa a las reuniones en lugares de tránsito público y a las manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una bifurcación que el texto no resuelve y se registra en `Criterios`.
-- **Caso:** un grupo se reúne en una plaza sin avisar y no hay riesgo para el orden público: con la lectura adoptada la autoridad no puede prohibirla; con la otra, sí.
-- **Fuente:** Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como mera declaración de conocimiento, no como autorización, y no la enumera entre las causas de prohibición; el plazo de setenta y dos horas para comunicar la prohibición está en el art. 10 de la LO 9/1983.
+- **Caso:** una manifestación no comunicada con razones fundadas de alteración del orden público y peligro para personas o bienes: con la lectura adoptada (la falta de comunicación no es presupuesto de la prohibición) puede prohibirse; con la literal, no.
+- **Fuente:** LO 9/1983, artículo décimo (fuentes/es/BOE-A-1983-19946.md): la autoridad «podrá prohibir la reunión o manifestación» cuando concurran esas dos razones, sin exigir la comunicación previa; Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como mera declaración de conocimiento, no como autorización.
 
 #### Criterio · [CE 21.2] [CE 21] · `Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:245`
-- **Bifurcación:** Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede prohibir con las dos razones aunque falte la comunicación. Caso: un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no puede prohibirse y con `false` sí. Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no menciona la falta de comunicación entre las causas de prohibición ni de disolución.
-- **Lectura por defecto:** `true`
-- **Caso:** un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no puede prohibirse y con `false` sí.
-- **Fuente:** Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no menciona la falta de comunicación entre las causas de prohibición ni de disolución.
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:246`
+- **Bifurcación:** Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `false` = no lo es: la falta de comunicación no impide prohibir si concurren las dos razones del apartado (lectura adoptada por defecto); `true` = sin la comunicación que el apartado exige la autoridad no puede prohibir aunque concurran las dos razones, que es la lectura literal y se conserva para poder comprobarla. Caso: una manifestación no comunicada con razones fundadas de alteración del orden público y peligro para personas o bienes: con `false`, adoptada por defecto, puede prohibirse; con `true`, no. Fuente: LO 9/1983, artículo décimo (fuentes/es/BOE-A-1983-19946.md): «Si la autoridad gubernativa considerase que existen razones fundadas de que puedan producirse alteraciones del orden público, con peligro para personas o bienes, podrá prohibir la reunión o manifestación», sin contar la falta de comunicación entre los supuestos; Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como declaración de conocimiento y no la enumera entre las causas de prohibición ni de disolución.
+- **Lectura por defecto:** `false`
+- **Caso:** una manifestación no comunicada con razones fundadas de alteración del orden público y peligro para personas o bienes: con `false`, adoptada por defecto, puede prohibirse; con `true`, no.
+- **Fuente:** LO 9/1983, artículo décimo (fuentes/es/BOE-A-1983-19946.md): «Si la autoridad gubernativa considerase que existen razones fundadas de que puedan producirse alteraciones del orden público, con peligro para personas o bienes, podrá prohibir la reunión o manifestación», sin contar la falta de comunicación entre los supuestos; Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como declaración de conocimiento y no la enumera entre las causas de prohibición ni de disolución.
 
 
 ### Artículo 24
@@ -465,7 +465,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [CE 25.3] [CE 25] · `Criterios.arrestoSustitutorioProhibido`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:253`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:259`
 - **Bifurcación:** Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que la sanción acuerda directamente. Caso: una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción. Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de libertad y guarda silencio sobre el arresto sustitutorio.
 - **Lectura por defecto:** `true`
 - **Caso:** una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción.
@@ -1242,7 +1242,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 97] · `def Actuacion.Valida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:153`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:156`
 - **Decisión:** el «de acuerdo con» se modela como condición de validez de la actuación; si la ilegalidad la invalida por sí misma o solo tras el control judicial es el criterio `laIlegalidadInvalidaPorSiMisma`.
 - **Caso:** un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado: con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras no se anule.
 - **Fuente:** Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la vía contencioso-administrativa; la Sinopsis no precisa los efectos de la ilegalidad sobre la validez.
@@ -1252,14 +1252,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 98.1] · `def Composicion.Valida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:214`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:217`
 - **Decisión:** los Ministros figuran en la enumeración sin condición, de modo que un Gobierno sin ningún Ministro no es el del art. 98.1.
 - **Caso:** un Gobierno de Presidente y Vicepresidentes, sin ningún Ministro, no es válido; con un solo Ministro, sí.
 - **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98), que llama miembros «necesarios» al Presidente y a los Ministros; Ley 50/1997, art. 1.2: el Gobierno «se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros».
 
 #### Interpretación · [CE 98.2] · `def DecisionPresidente.Admite`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:254`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:257`
 - **Decisión:** «sin perjuicio» se modela como límite a la coordinación; el cese y la separación del miembro tienen su cauce en los arts. 100 y 101.1 y no son «sustitución en la gestión».
 - **Caso:** el Presidente firma él mismo una orden ministerial de Hacienda en lugar del Ministro: el modelo lo rechaza, porque la competencia sobre el departamento es del titular; si el Presidente lo separa (art. 100), no lo sustituye y el modelo nada objeta.
 - **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): la dirección se entiende «sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión», y los Ministros son superiores jerárquicos de sus departamentos; la Sinopsis no afirma que la sustitución esté expresamente prohibida.
@@ -1273,7 +1273,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 98.4] · `def ReservaEstatutoMiembros`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:311`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:314`
 - **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva se satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos. `rangoDeLey` admite también el decreto-ley, con el límite del art. 86.1: no puede regular los elementos estructurales de las instituciones básicas del Estado (STC 60/1986, que solo admite aspectos parciales).
 - **Caso:** un real decreto que fije las incompatibilidades de los Ministros no basta; una ley ordinaria sí.
 - **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): el Anteproyecto preveía ley orgánica y el texto definitivo dice solo «la ley»; el estatuto está en los arts. 11 a 14 de la Ley 50/1997 y las incompatibilidades en la Ley 3/2015. STC 60/1986, FJ 2, citada por la Sinopsis del art. 86.
@@ -1298,28 +1298,28 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Criterio · [CE 99.3] [CE 171.5] [CE 99] · `Criterios.segundaVotacionPuedeSerPosterior`
 
 - **Dónde:** `LeyEspanola/CE/TituloIV.lean:81`
-- **Bifurcación:** Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la anterior». `false` = ha de celebrarse exactamente dos días después (lectura adoptada); `true` = cabe también más tarde, porque las cuarenta y ocho horas son un plazo mínimo. Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado. Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
-- **Lectura por defecto:** `false`
-- **Caso:** primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
-- **Fuente:** Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
+- **Bifurcación:** Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la anterior». `true` = cabe también más tarde, porque las cuarenta y ocho horas son un plazo mínimo de reflexión (lectura adoptada por defecto); `false` = ha de celebrarse exactamente dos días después, que es la lectura literal estricta y se conserva para poder comprobarla. Caso: primera votación el martes y segunda el viernes: con `true`, adoptada por defecto, es la del art. 99.3, porque las cuarenta y ocho horas ya habían pasado; con `false`, no. Fuente: Reglamento del Congreso, art. 171.5 («transcurridas cuarenta y ocho horas»); Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
+- **Lectura por defecto:** `true`
+- **Caso:** primera votación el martes y segunda el viernes: con `true`, adoptada por defecto, es la del art. 99.3, porque las cuarenta y ocho horas ya habían pasado; con `false`, no.
+- **Fuente:** Reglamento del Congreso, art. 171.5 («transcurridas cuarenta y ocho horas»); Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
 
 #### Interpretación · [CE 99.3] · `def Propuesta.SegundaConforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:464`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:467`
 - **Decisión:** se cuenta en días, de modo que cuarenta y ocho horas son dos días, porque el modelo no distingue horas dentro del día (el Reglamento del Congreso, art. 171.5, habla de horas, y su art. 90.1 solo rige para los plazos señalados por días). Si la segunda votación ha de ser exactamente dos días después o cabe más tarde es el criterio `segundaVotacionPuedeSerPosterior`.
-- **Caso:** primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+- **Caso:** primera votación el martes y segunda el viernes: con la lectura adoptada (plazo mínimo) es la del art. 99.3; con la literal estricta, no, porque no es exactamente dos días después.
 - **Fuente:** Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
 
 #### Interpretación · [CE 99.3] · `def Propuesta.Coherente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:511`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:524`
 - **Decisión:** la segunda votación versa sobre «la misma propuesta», de modo que ha de recaer sobre el candidato propuesto y no sobre otro.
 - **Caso:** primera votación sobre el candidato A y segunda sobre el B: no es «la misma propuesta», y hay que tramitar una propuesta sucesiva tras las dos votaciones.
 - **Fuente:** CE 99.3 y Reglamento del Congreso, arts. 171.5 y 172.1: agotadas las dos votaciones sin confianza «se tramitarán sucesivas propuestas».
 
 #### Interpretación · [CE 99.3] · `def Propuesta.ObtuvoConfianza`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:560`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:573`
 - **Decisión:** solo cuentan las votaciones del art. 99.3, de modo que una segunda votación celebrada antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza. La base de las mayorías es la de los diputados de pleno derecho en el momento de la votación y no el número legal de escaños: es lo que documenta el campo `miembros` de `Votacion`.
 - **Caso:** un Congreso de 350 escaños con tres diputados suspendidos que no votan: la mayoría absoluta se mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
 - **Fuente:** Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría absoluta «debe calcularse sobre el número efectivo, y no sobre el teórico, de diputados» y «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 172.1.
@@ -1333,14 +1333,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 99.5] · `def Proceso.finDelPlazoDeInvestidura`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:769`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:782`
 - **Decisión:** el plazo se cuenta desde la primera votación de investidura del proceso, no desde la última propuesta tramitada; los dos meses se miden de fecha a fecha y no como un número fijo de días.
 - **Caso:** primera votación el 1 de enero de un año no bisiesto: el plazo acaba el 1 de marzo, cincuenta y nueve días después; si la primera votación es el 1 de julio, acaba el 1 de septiembre, sesenta y dos días después.
 - **Fuente:** Reglamento del Congreso, art. 172.2 (dos meses a partir de la primera votación de investidura) y art. 90.1 (los plazos por meses se cuentan de fecha a fecha).
 
 #### Interpretación · [CE 99.5] · `def Proceso.ProcedeDisolucion`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:781`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:794`
 - **Decisión:** una investidura posterior al vencimiento no impide la disolución, porque al vencer el plazo ningún candidato había obtenido la confianza.
 - **Caso:** primera votación el 1 de julio y confianza de otra candidatura el 1 de septiembre: de fecha a fecha los dos meses acaban ese mismo día y no procede disolver; contados sesenta días, el plazo habría vencido el 30 de agosto y procedería disolver antes de esa investidura.
 - **Fuente:** Reglamento del Congreso, arts. 90.1 y 172.2; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99), que no fija el método de cómputo.
@@ -1357,7 +1357,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 101.1] [CE 115] [CE 101.2] · `def Suceso.ProvocaCese`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:953`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:966`
 - **Decisión:** la enumeración es taxativa, de modo que ni la disolución de las Cámaras ([CE 115]) ni el cese de un miembro distinto del Presidente hacen cesar al Gobierno entero. El estado «en funciones» ([CE 101.2]) empieza con el cese, no con la disolución: disueltas las Cámaras y antes de las elecciones, el Gobierno conserva sus facultades plenas.
 - **Caso:** el Presidente propone la disolución el 1 de mayo y las elecciones se celebran el 30 de junio: el 15 de mayo el Gobierno no está en funciones; lo está desde el 30 de junio hasta que toma posesión el nuevo Gobierno.
 - **Fuente:** Sinopsis del art. 101 (https://constitucion.congreso.es/detalle-articulo?numero=101): el cese afecta al Gobierno «en su conjunto» y la remodelación de sus miembros «puede acordarse en cualquier momento por el Presidente»; el Gobierno cesante sigue en funciones hasta la toma de posesión del nuevo (art. 21.2 de la Ley 50/1997, citado por la Sinopsis).
@@ -1367,14 +1367,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 102.1] · `def TribunalCompetente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1020`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1033`
 - **Decisión:** la función devuelve el mismo tribunal para todos los miembros; es una comprobación de consistencia de que el precepto no distingue entre el Presidente y los demás, no una regla que decida un caso. Solo alcanza al Gobierno central: los miembros de los gobiernos autonómicos no están cubiertos por el apartado, porque su fuero lo fijan los Estatutos. Según la STC 22/1997, el fuero no se mantiene automáticamente cuando el miembro ha dejado el cargo: lo decide la ley procesal, y el modelo no tiene dimensión temporal.
 - **Caso:** un ministro querellado por malversación en el ejercicio de su cargo se juzga en la Sala de lo Penal del Supremo y no en la Audiencia Provincial; un consejero de una Comunidad Autónoma, no.
 - **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102): la prerrogativa «únicamente comprende al Presidente y a los demás miembros del Gobierno central», alcanza a todos los ministros con o sin cartera (Ley 50/1997, art. 4.2) y no es un privilegio sustantivo (STC 22/1997).
 
 #### Criterio · [CE 102.2] [CE 102] [CE 169] · `Criterios.elIncisoAlcanzaTambienALaTraicion`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:90`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:91`
 - **Bifurcación:** Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado. Caso: un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada, la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí. Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: ninguno de los dos analiza el alcance del inciso.
 - **Lectura por defecto:** `true`
 - **Caso:** un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada, la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí.
@@ -1382,7 +1382,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 102.2] · `def Acusacion.Procedente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1090`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1103`
 - **Decisión:** el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento. La mayoría absoluta se cuenta sobre votos reales: si los votos emitidos no caben en el Congreso, no hay votación que contar y la acusación no procede.
 - **Caso:** con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la Cámara vote por unanimidad; por un delito distinto de los del apartado 2 puede acusarse por las vías ordinarias, sin pasar por el Congreso; y una Cámara de 350 diputados que da 300 votos a favor y 300 en contra no ha aprobado nada.
 - **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3); `Nucleo/Votacion.lean` para la coherencia de la votación.
@@ -1392,31 +1392,31 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 103.1] · `def ActoAdministrativo.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1234`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1247`
 - **Decisión:** el servicio objetivo a los intereses generales y el catálogo de principios (`PrincipioAdministracion`) son mandatos de actuación sin supuesto de hecho; la regla comprobable del apartado es el sometimiento pleno, que se modela como condición de validez del acto. La eficacia es el objetivo de la actuación y no un supuesto de hecho: no hay manera de comprobar si un acto es eficaz.
 - **Caso:** un acto administrativo ilegal pero muy eficaz no es conforme; uno legal pero poco eficaz sí lo es, porque la eficacia no tiene supuesto de hecho comprobable.
 - **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la eficacia es «el objetivo a alcanzar» y los demás principios son instrumentos; la Sinopsis no da un criterio de comprobación de la eficacia.
 
 #### Interpretación · [CE 103.2] · `def CreacionOrgano.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1261`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1274`
 - **Decisión:** el precepto no reserva esa creación a una norma con rango de ley ni prohíbe el reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley.
 - **Caso:** un ministerio crea una subdirección general por real decreto que respeta la ley: el modelo lo da por conforme; si la Constitución exigiera ley formal para crear órganos, no lo sería.
 - **Fuente:** no encontrada en las fuentes admitidas.
 
-#### Criterio · [CE 103.3] [CE 86.1] [CE 103] · `Criterios.decretoLeySatisfaceLaReservaDelArt103_3`
+#### Criterio · [CE 103.3] [CE 86.1] [CE 28.1] [CE 81.1] [CE 103] · `Criterios.decretoLeySatisfaceLaReservaDelArt103_3`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:98`
-- **Bifurcación:** Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface, porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos estructurales de una institución básica. Caso: un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3. Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita varias leyes que regulan la materia y no dice si el decreto-ley la satisface.
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:99`
+- **Bifurcación:** Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface, porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos estructurales de una institución básica. Caso: un decreto-ley que regula el sistema de incompatibilidades de los funcionarios: con la lectura adoptada la reserva del art. 103.3 queda satisfecha; con la otra, no, y hace falta ley formal. Las peculiaridades del derecho de sindicación no sirven de ejemplo, porque son contenido del art. 28.1, reservado a ley orgánica (art. 81.1) y vedado al decreto-ley (art. 86.1). Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita varias leyes que regulan la materia y no dice si el decreto-ley la satisface.
 - **Lectura por defecto:** `true`
-- **Caso:** un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3.
+- **Caso:** un decreto-ley que regula el sistema de incompatibilidades de los funcionarios: con la lectura adoptada la reserva del art. 103.3 queda satisfecha; con la otra, no, y hace falta ley formal. Las peculiaridades del derecho de sindicación no sirven de ejemplo, porque son contenido del art. 28.1, reservado a ley orgánica (art. 81.1) y vedado al decreto-ley (art. 86.1).
 - **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita varias leyes que regulan la materia y no dice si el decreto-ley la satisface.
 
 #### Interpretación · [CE 103.3] · `def MateriaEstatutoFuncionarios.ReservadaALaLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1315`
-- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva la satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`.
-- **Caso:** una materia de sindicación de funcionarios regulada por decreto-ley: con la lectura adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley formal.
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1328`
+- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva la satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`. Las peculiaridades del ejercicio del derecho de sindicación están además sujetas a los arts. 28.1, 81.1 y 86.1 —derecho fundamental de la Sección 1.ª, reservado a ley orgánica y vedado al decreto-ley—, de modo que esta reserva no habilita a este último a regularlas.
+- **Caso:** el sistema de incompatibilidades de los funcionarios regulado por decreto-ley: con la lectura adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley formal.
 - **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC 235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.
 
 
@@ -1424,7 +1424,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 104.1] · `def DependenciaFuerzasSeguridad`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1364`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1380`
 - **Decisión:** su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla comprobable; se recoge en este docstring y la regla del apartado es la dependencia. El modelo recoge solo las Fuerzas y Cuerpos estatales: cada policía autonómica depende de su gobierno (STC 154/2017, según la Sinopsis) y las policías locales, de su ayuntamiento.
 - **Caso:** una orden dirigida a la Guardia Civil por el Congreso de los Diputados no es de su cadena de mando: la da el Gobierno. Un cuerpo policial autonómico, en cambio, no depende del Gobierno del Estado.
 - **Fuente:** Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la misión define una policía civil bajo el Gobierno (STC 55/1990) y la LO 2/1986, de Fuerzas y Cuerpos de Seguridad, desarrolla el marco y distingue los cuerpos del Estado, las policías autonómicas y las locales.
@@ -1434,7 +1434,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [CE 105] [CE 103.3] · `Criterios.decretoLeySatisfaceLaReservaDelArt105`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:108`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:111`
 - **Bifurcación:** Art. 105: «la ley regulará» la audiencia de los ciudadanos, el acceso a archivos y registros y el procedimiento de producción de los actos. `true` = el decreto-ley satisface la reserva, porque tiene rango de ley (lectura adoptada); `false` = no la satisface, por la misma razón que en el art. 103.3. Caso: un decreto-ley que fija el trámite de audiencia de un procedimiento administrativo: con la lectura adoptada la reserva queda satisfecha; con la otra, no. Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013, ordinaria, desarrolla el apartado b, y el legislador ha extendido la audiencia a anteproyectos y decretos-leyes; la Sinopsis no dice si el decreto-ley satisface la reserva.
 - **Lectura por defecto:** `true`
 - **Caso:** un decreto-ley que fija el trámite de audiencia de un procedimiento administrativo: con la lectura adoptada la reserva queda satisfecha; con la otra, no.
@@ -1442,7 +1442,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 105] · `def MateriaProcedimiento.ReservadaALaLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1410`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1426`
 - **Decisión:** el precepto no distingue entre ley ordinaria y orgánica, y basta la ley ordinaria (la Ley 19/2013, de transparencia, desarrolla el apartado b). Si el decreto-ley satisface la reserva es el criterio `decretoLeySatisfaceLaReservaDelArt105`: la lectura adoptada lo admite porque tiene rango de ley, y la reserva no impide al reglamento desarrollar la materia.
 - **Caso:** un decreto-ley que fija el trámite de audiencia en un procedimiento: con la lectura adoptada la reserva queda satisfecha; con la otra, no, y hace falta ley formal.
 - **Fuente:** Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013 es ley ordinaria y desarrolla el apartado b, el legislador ha extendido la audiencia a anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por norma inferior; la Sinopsis no dice si el decreto-ley satisface la reserva.
@@ -1452,14 +1452,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 106.1] · `def ActoAdministrativo.Controlable`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1476`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1492`
 - **Decisión:** el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad— ni el alcance de la sentencia, que quedan a la ley.
 - **Caso:** un reglamento contrario a la ley: un juez puede inaplicarlo en el pleito concreto o un tribunal anularlo con efectos generales; la Constitución no escoge, lo hace la ley.
 - **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): el control abarca reglamentos y actos, incluida la desviación de poder, y la consecuencia —anulación con efectos generales (LJCA, art. 46) o solo para el caso (LOPJ, art. 6)— la fija la ley; la nulidad y la anulabilidad están en los arts. 47 y 48 de la Ley 39/2015.
 
 #### Interpretación · [CE 106.2] · `def Lesion.Indemnizable`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1525`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1541`
 - **Decisión:** la ley fija «los términos» del derecho; aquí se formaliza el supuesto de hecho que determina la Constitución y no esos términos. La lesión ha de ser además antijurídica, efectiva, evaluable económicamente e individualizada, pero la Sinopsis sitúa esos requisitos en la ley de desarrollo (Ley 40/2015, art. 34.1) y no en el texto constitucional, de modo que el modelo no los pide.
 - **Caso:** una farola que cae por mantenimiento defectuoso es indemnizable aunque nadie fuera culpable; una riada imprevisible y extraordinaria es fuerza mayor y no lo es.
 - **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): la responsabilidad es objetiva, «sin culpa»; solo se excluye la fuerza mayor, entendida como acontecimiento imprevisible y extraño (STC 15/2016).
@@ -1894,7 +1894,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 141.1] [CE 141.3] [CE 141] · `theorem agrupar_municipios_no_es_alterar_limites`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:387`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:389`
 - **Decisión:** el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación distinta de la alteración de límites del apartado 1.
 - **Caso:** una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias, sí.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141) explica la ley orgánica del apartado 1 por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`.
@@ -1904,7 +1904,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 142] · `def HaciendaLocal.NutridaFundamentalmente`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:454`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:456`
 - **Decisión:** se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
 - **Caso:** un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos no se nutre «fundamentalmente» de ellos con este umbral, y sí con uno que exija alcanzar la mitad.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142) no da ningún umbral porcentual: solo cita «fundamentalmente, mediante tributos propios» en la STC 126/2019, y ni el `>` ni el `≥` tienen respaldo.
@@ -1921,7 +1921,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 143.3] · `def PuedeReiterarse`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:688`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:690`
 - **Decisión:** el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido al cumplirse el quinto. El hecho que inicia el cómputo —el primer acuerdo o el vencimiento del plazo de seis meses— lo elige quien llama: el precepto no lo dice.
 - **Caso:** si la iniciativa fracasa al vencer los seis meses (15 de julio de 2026), reiterarla el 15 de julio de 2031 es posible contando desde el primer acuerdo de enero de 2026 y no lo es contando desde el vencimiento.
 - **Fuente:** no encontrada en las fuentes admitidas: la Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143) solo dice que «no podría reiterarse hasta transcurridos cinco años», sin precisar desde cuándo.
@@ -1931,7 +1931,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 145.2] · `def Convenio.NecesitaAutorizacionDeLasCortes`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:856`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:858`
 - **Decisión:** «en los demás supuestos» se lee como los no previstos en los Estatutos, de modo que también un convenio no previsto necesita autorización.
 - **Caso:** dos Comunidades firman un convenio de gestión de servicios que ningún Estatuto prevé: necesita autorización de las Cortes, aunque sea un convenio y no un acuerdo de cooperación.
 - **Fuente:** Sinopsis del art. 145 (https://constitucion.congreso.es/detalle-articulo?numero=145): los convenios previstos en los Estatutos tienen un régimen «de mera comunicación», y los acuerdos, que el texto define «de manera puramente residual («en los demás supuestos»)», requieren «autorización previa de las Cortes Generales»; si un convenio es en realidad un acuerdo, «puede exigirse la correspondiente autorización parlamentaria estatal».
@@ -1948,7 +1948,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 146] · `def AsambleaDelEstatuto.BienCompuesta`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:937`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:939`
 - **Decisión:** se exige que las dos representaciones tengan algún miembro, porque la asamblea las compone y una de ellas vacía no compondría nada.
 - **Caso:** una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador no elabora el proyecto; con una lectura menos exigente, sí.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 146 (https://constitucion.congreso.es/detalle-articulo?numero=146) reproduce la composición y no dice si han de estar presentes las dos representaciones; el «y» del texto es conjuntivo.
@@ -1958,7 +1958,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 148.1] [CE 149.1] [CE 149.3] · `def alcanceDelEstadoSobre148`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1508`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1510`
 - **Decisión:** las letras del art. 149.1 que vuelven sobre una materia del art. 148.1 lo hacen solo cuando concurre el supuesto que ellas mismas añaden —interés general o afección a más de una Comunidad, en las obras públicas (24.ª), los ferrocarriles y transportes (21.ª), las aguas (22.ª) y los puertos (20.ª); pesca marítima y no fluvial (19.ª); titularidad estatal o defensa contra la exportación y la expoliación del patrimonio cultural (28.ª); seguridad pública del 29.ª—. Ese supuesto entra como dato en `Reparto.alcanzaLoEstatal`: sin él, el Estado no tiene título sobre la materia y el art. 148.1 se queda entero.
 - **Caso:** una autovía cuyo itinerario va entero por Galicia (art. 148.1.5.ª) no tiene prevalencia estatal: sin el dato, el Estado no tiene título sobre ella y es de la exclusiva competencia de la Comunidad; una carretera que pasa por Galicia y Asturias sí lo tiene (art. 149.1.21.ª).
 - **Fuente:** CE 148.1.4.ª («obras públicas de interés de la Comunidad Autónoma en su propio territorio») frente a 149.1.24.ª («de interés general o cuya realización afecte a más de una Comunidad»); 148.1.5.ª frente a 149.1.21.ª («que transcurran por el territorio de más de una Comunidad»); 148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»); 148.1.11.ª frente a 149.1.19.ª («pesca marítima»); 148.1.15.ª y 16.ª frente a 149.1.28.ª. Sinopsis del art. 148 (https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª.
@@ -1975,7 +1975,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 149.1] · `def alcance149`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1360`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1362`
 - **Decisión:** las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 12.ª es legislación sobre pesas y medidas (competencia entera) y determinación de la hora oficial, que es una función ejecutiva concreta del Estado; la 16.ª es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal propia. La 32.ª solo reserva al Estado la autorización de la convocatoria, que es una función ejecutiva y no una potestad legislativa.
 - **Caso:** una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título: el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la sanidad desarrolla y ejecuta si su Estatuto lo asume. Y si su Estatuto asume la materia, la Comunidad puede legislar sobre consultas populares por vía de referéndum y sobre la hora oficial, pero la autorización de la convocatoria y la determinación de la hora siguen siendo del Estado.
 - **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales, las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una función ejecutiva específica dentro de las «divisiones funcionales de carácter parcial», y «en otros el Estado se reserva solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas populares (p. ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)». Para el régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas», se lee como legislación estatal con ejecución autonómica. La lectura alternativa de la 32.ª —que el Estado pueda además regular el régimen general del referéndum— no se modela aquí, porque el precepto solo le reserva la autorización.
@@ -1983,10 +1983,10 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Criterio · [CE 149.3] [CE 149] · `Criterios.supletoriedadSinExcepciones`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:110`
-- **Bifurcación:** Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice); `false` = la supletoriedad solo opera donde el Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional, que niega a la cláusula el carácter de título competencial. Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no. Fuente: Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
-- **Lectura por defecto:** `true`
-- **Caso:** materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no.
-- **Fuente:** Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
+- **Bifurcación:** Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas». `false` = la supletoriedad solo opera donde el Estado tiene competencia, porque la cláusula no le atribuye ninguna (doctrina asentada del Tribunal Constitucional, adoptada por defecto); `true` = lectura literal, sin excepciones, que se conserva para poder comprobarla. Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `false`, adoptada por defecto, no se aplica el derecho estatal, porque el Estado carece de título competencial sobre la materia; con `true` sí. Fuente: SSTC 118/1996 y 61/1997, que niegan a la cláusula el carácter de título competencial del Estado y la limitan a donde este tiene competencia; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento». Las dos primeras no figuran en la Sinopsis consultada, pero son doctrina asentada y por eso la lectura se adopta (regla 3).
+- **Lectura por defecto:** `false`
+- **Caso:** materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `false`, adoptada por defecto, no se aplica el derecho estatal, porque el Estado carece de título competencial sobre la materia; con `true` sí.
+- **Fuente:** SSTC 118/1996 y 61/1997, que niegan a la cláusula el carácter de título competencial del Estado y la limitan a donde este tiene competencia; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento». Las dos primeras no figuran en la Sinopsis consultada, pero son doctrina asentada y por eso la lectura se adopta (regla 3).
 
 
 ### Artículo 155
