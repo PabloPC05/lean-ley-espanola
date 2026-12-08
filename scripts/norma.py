@@ -3,6 +3,8 @@
 
   scripts/norma.py articulo 167            texto del artículo 167 de la CE
   scripts/norma.py articulo 'DT4'          disposición transitoria cuarta (DA, DT, DD, DF)
+  scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md   otra norma (aquí, el
+                                           Reglamento del Congreso; ver fuentes/FUENTES.md)
   scripts/norma.py apartados               lista de apartados citables ([CE 167.1], ...)
   scripts/norma.py estructura              genera LeyEspanola/CE/Estructura.lean
   scripts/norma.py cobertura [--faltan] [--rango 66-80]   qué apartados están citados en los .lean
@@ -30,6 +32,40 @@ CAPITULOS = {
 }
 TIPOS_DISP = {"adicional": "DA", "transitoria": "DT", "derogatoria": "DD", "final": "DF"}
 
+UNIDADES = {"uno": 1, "un": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+            "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14,
+            "quince": 15, "dieciséis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19,
+            "veinte": 20, "veintiuno": 21, "veintidós": 22, "veintitrés": 23, "veinticuatro": 24,
+            "veinticinco": 25, "veintiséis": 26, "veintisiete": 27, "veintiocho": 28,
+            "veintinueve": 29, "treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60,
+            "setenta": 70, "ochenta": 80, "noventa": 90, "cien": 100, "ciento": 100,
+            "primero": 1, "segundo": 2, "tercero": 3, "cuarto": 4, "quinto": 5, "sexto": 6,
+            "séptimo": 7, "octavo": 8, "noveno": 9, "décimo": 10}
+
+
+def numero_de(texto: str) -> str:
+    """«cuarenta y uno» → "41"; «90.» → "90"; «5 bis» → "5bis". Si no se entiende, el texto."""
+    t = texto.strip().rstrip(".").lower()
+    if re.fullmatch(r"\d+(\s*(bis|ter|quater))?", t):
+        return re.sub(r"\s+", "", t)
+    total = 0
+    for palabra in t.replace(" y ", " ").split():
+        if palabra not in UNIDADES:
+            return t
+        total += UNIDADES[palabra]
+    return str(total) if total else t
+
+
+def romano_a_int(r: str) -> int | None:
+    vals = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+    if not r or any(c not in vals for c in r):
+        return None
+    n = 0
+    for a, b in zip(r, r[1:] + " "):
+        v = vals[a]
+        n += -v if b in vals and vals[b] > v else v
+    return n
+
 
 @dataclass
 class Precepto:
@@ -53,23 +89,24 @@ def leer(ruta: Path) -> list[Precepto]:
     titulo = capitulo = seccion = None
     actual: Precepto | None = None
     for linea in ruta.read_text(encoding="utf-8").splitlines():
-        if m := re.match(r"^## TÍTULO (PRELIMINAR|[IVX]+)", linea):
+        if m := re.match(r"^## T[ÍI]TULO (PRELIMINAR|[IVX]+(?: BIS)?)", linea):
             titulo = "preliminar" if m.group(1) == "PRELIMINAR" else m.group(1)
             capitulo = seccion = None
             actual = None
             continue
-        if m := re.match(r"^### CAPÍTULO (\w+)", linea):
-            capitulo, seccion, actual = CAPITULOS[m.group(1)], None, None
+        if m := re.match(r"^### CAP[ÍI]TULO (\w+)", linea):
+            capitulo = CAPITULOS.get(m.group(1)) or romano_a_int(m.group(1))
+            seccion, actual = None, None
             continue
-        if m := re.match(r"^#### Sección (\d)", linea):
+        if m := re.match(r"^#### Sección (\d+)", linea):
             seccion, actual = int(m.group(1)), None
             continue
-        if m := re.match(r"^###### Artículo (\d+)", linea):
-            actual = Precepto(m.group(1), titulo, capitulo, seccion)
+        if m := re.match(r"^###### Artículo (.+)$", linea):
+            actual = Precepto(numero_de(m.group(1)), titulo, capitulo, seccion)
             preceptos.append(actual)
             continue
-        if m := re.match(r"^###### Disposición (adicional|transitoria|derogatoria|final)\s*(\w*)", linea):
-            tipo = TIPOS_DISP[m.group(1)]
+        if m := re.match(r"^###### Disposici[óo]n (adicional|transitoria|derogatoria|final)\s*(\w*)", linea, re.I):
+            tipo = TIPOS_DISP[m.group(1).lower()]
             ordinal = ORDINALES.get(m.group(2).rstrip("."), "") if m.group(2) else ""
             actual = Precepto(f"{tipo}{ordinal}", None, None, None)
             preceptos.append(actual)
