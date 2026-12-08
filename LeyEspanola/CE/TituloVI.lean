@@ -647,8 +647,9 @@ structure Vocal where
   nombra : Organo := .rey
   /-- Duración del mandato en años. -/
   aniosMandato : Nat := 0
-  /-- Votación en la Cámara que lo propone (los doce judiciales no tienen mayoría fijada por la
-  Constitución). -/
+  /-- Votación en la Cámara que lo propone. Los doce judiciales no tienen mayoría fijada por la
+  Constitución; la fijan la ley orgánica (LOPJ, art. 567.2) y los Reglamentos (RC 205.2.d, RS 184.6 y
+  186.2), también en tres quintos. -/
   votacion : Votacion := { miembros := 0, aFavor := 0, enContra := 0 }
   deriving Repr, DecidableEq
 
