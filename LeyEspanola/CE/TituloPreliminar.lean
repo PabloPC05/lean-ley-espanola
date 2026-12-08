@@ -8,12 +8,619 @@ import LeyEspanola.CE.Estructura
 /-!
 # Título preliminar (arts. 1-9)
 
-PENDIENTE de formalizar. Rango para la cobertura: `--rango 1-9`. Reglas en `AGENTS.md`;
-modelo a seguir: `LeyEspanola/CE/TituloX.lean`.
+Se formaliza:
+* quién es titular de la soberanía y qué forma política tiene el Estado ([CE 1.2], [CE 1.3]);
+* a qué entes territoriales se reconoce el derecho a la autonomía y que la unidad es indisoluble
+  ([CE 2]);
+* el régimen del castellano ([CE 3.1]) y la oficialidad de las demás lenguas españolas según los
+  Estatutos ([CE 3.2]);
+* la composición de la bandera de España ([CE 4.1]) y el uso de las banderas propias de las
+  Comunidades junto a ella ([CE 4.2]);
+* la capital del Estado ([CE 5]) y el hecho de que el Título preliminar esté protegido por el
+  procedimiento agravado de reforma;
+* las condiciones de libertad y de democracia interna de partidos, sindicatos y asociaciones
+  empresariales ([CE 6], [CE 7]);
+* la composición y las misiones de las Fuerzas Armadas y la reserva de ley orgánica sobre su
+  organización ([CE 8.1], [CE 8.2]);
+* la sujeción al ordenamiento ([CE 9.1]) y el contenido comprobable de las garantías del
+  [CE 9.3] (irretroactividad cualificada y principio de legalidad).
+
+No formalizado:
+- [CE 1.1] no formalizado: proclama unos valores superiores del ordenamiento y una forma de
+  Estado «social y democrática de Derecho», sin regla, órgano ni procedimiento comprobable.
+- [CE 3.3] no formalizado: declara que la riqueza de las modalidades lingüísticas «será objeto de
+  especial respeto y protección», sin fijar obligación, órgano ni procedimiento.
+- [CE 9.2] no formalizado: encomienda a los poderes públicos promover condiciones y remover
+  obstáculos para que la libertad y la igualdad sean reales y efectivas; es un mandato sin regla
+  comprobable.
+
+Simplificaciones:
+* Las lenguas, las Comunidades Autónomas y las ciudades se identifican por su nombre; la
+  Constitución no las enumera. Lo que cada Estatuto declara oficial queda como dato
+  (`Estatutos.oficiales`), porque el art. 3.2 remite a los Estatutos.
+* Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten
+  estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna)
+  están redactados en los mismos términos.
+* El art. 9.3 se formaliza en su parte comprobable: la irretroactividad cualificada y la exigencia
+  de habilitación normativa. La jerarquía normativa, la publicidad, la seguridad jurídica, la
+  responsabilidad y la interdicción de la arbitrariedad se registran como dato, sin regla propia.
 -/
 
 namespace LeyEspanola.CE.TituloPreliminar
 
 open LeyEspanola
+
+/-! ## Artículo 1. Soberanía y forma política -/
+
+/-- [CE 1.2] Titulares posibles de la soberanía nacional. -/
+inductive Titular where
+  | pueblo
+  | rey
+  | cortesGenerales
+  | gobierno
+  deriving Repr, DecidableEq
+
+/-- [CE 1.2] La soberanía nacional reside en el pueblo español, del que emanan los poderes del
+Estado: el único titular de la soberanía es el pueblo. -/
+def EsTitularDeLaSoberania : Titular → Prop
+  | .pueblo => True
+  | _ => False
+
+instance : DecidablePred EsTitularDeLaSoberania := fun t => by
+  cases t <;> simp only [EsTitularDeLaSoberania] <;> infer_instance
+
+example : EsTitularDeLaSoberania .pueblo := by decide
+example : ¬ EsTitularDeLaSoberania .rey := by decide
+example : ¬ EsTitularDeLaSoberania .cortesGenerales := by decide
+example : ¬ EsTitularDeLaSoberania .gobierno := by decide
+
+/-- El Rey no es titular de la soberanía: la ejerce el pueblo y de él emanan los poderes. -/
+theorem el_rey_no_es_soberano : ¬ EsTitularDeLaSoberania .rey := by decide
+
+/-- Ningún sujeto distinto del pueblo es titular de la soberanía del art. 1.2. -/
+theorem solo_el_pueblo_es_soberano (t : Titular) (h : t ≠ .pueblo) :
+    ¬ EsTitularDeLaSoberania t := by
+  cases t <;> simp_all [EsTitularDeLaSoberania]
+
+/-- [CE 1.3] Formas políticas que el modelo distingue, para poder comparar la española con otras. -/
+inductive FormaPolitica where
+  | monarquiaParlamentaria
+  | monarquiaAbsoluta
+  | republica
+  deriving Repr, DecidableEq
+
+/-- [CE 1.3] La forma política del Estado español es la Monarquía parlamentaria. -/
+def formaPolitica : FormaPolitica := .monarquiaParlamentaria
+
+theorem no_es_republica : formaPolitica ≠ .republica := by decide
+theorem no_es_monarquia_absoluta : formaPolitica ≠ .monarquiaAbsoluta := by decide
+
+/-- La forma política es monárquica y, a la vez, la soberanía es del pueblo: la Corona no es un
+poder soberano ([CE 1.2], [CE 1.3]). -/
+theorem monarquia_parlamentaria_no_soberana :
+    formaPolitica = .monarquiaParlamentaria ∧ ¬ EsTitularDeLaSoberania .rey := by decide
+
+/-! ## Artículo 2. Unidad, autonomía y solidaridad -/
+
+/-- [CE 2] Entes territoriales sobre los que el art. 2 se pronuncia: las nacionalidades y regiones
+que integran la Nación. Los municipios y provincias se citan para comprobar que el art. 2 no es
+su precepto de autonomía. -/
+inductive EnteTerritorial where
+  | nacionalidad
+  | region
+  | municipio
+  | provincia
+  deriving Repr, DecidableEq
+
+/-- [CE 2] El art. 2 reconoce y garantiza el derecho a la autonomía de las nacionalidades y
+regiones que integran la Nación. -/
+def TieneDerechoALaAutonomia : EnteTerritorial → Prop
+  | .nacionalidad => True
+  | .region => True
+  | _ => False
+
+instance : DecidablePred TieneDerechoALaAutonomia := fun e => by
+  cases e <;> simp only [TieneDerechoALaAutonomia] <;> infer_instance
+
+example : TieneDerechoALaAutonomia .nacionalidad := by decide
+example : TieneDerechoALaAutonomia .region := by decide
+example : ¬ TieneDerechoALaAutonomia .municipio := by decide
+example : ¬ TieneDerechoALaAutonomia .provincia := by decide
+
+/-- [CE 2] La Constitución se fundamenta en la indisoluble unidad de la Nación española. -/
+def unidadIndisoluble : Bool := true
+
+/-- [CE 2] La autonomía que reconoce el art. 2 no incluye la independencia de una parte del
+territorio.
+Interpretación: el texto no lo dice con esas palabras; se deduce de la «indisoluble unidad» y de
+que la soberanía nacional, única e indivisible, reside en el pueblo español del art. 1.2. -/
+def IndependenciaDeUnTerritorio : EnteTerritorial → Prop := fun _ => False
+
+instance : DecidablePred IndependenciaDeUnTerritorio := fun _ => inferInstanceAs (Decidable False)
+
+example : ¬ IndependenciaDeUnTerritorio .nacionalidad := by decide
+example : unidadIndisoluble = true := by decide
+
+/-- Reconocer la autonomía a una nacionalidad o región y sostener que esa autonomía no es
+independencia son compatibles: el derecho de los arts. 1.2 y 2 no es un derecho de secesión. -/
+theorem la_autonomia_no_es_independencia :
+    unidadIndisoluble = true ∧ TieneDerechoALaAutonomia .region ∧
+      ¬ IndependenciaDeUnTerritorio .region := by decide
+
+/-! ## Artículo 3. Las lenguas de España -/
+
+/-- [CE 3.1] [CE 3.2] Lenguas a efectos del art. 3: el castellano y las demás lenguas españolas,
+identificadas por su nombre. El art. 3 no las enumera, así que no se enumeran aquí. -/
+inductive Lengua where
+  | castellano
+  | otra (nombre : String)
+  deriving Repr, DecidableEq
+
+/-- [CE 3.1] El castellano es la lengua española oficial del Estado. -/
+def EsOficialDelEstado : Lengua → Prop
+  | .castellano => True
+  | .otra _ => False
+
+/-- [CE 3.1] Todos los españoles tienen el deber de conocer el castellano. -/
+def HayDeberDeConocer : Lengua → Prop
+  | .castellano => True
+  | .otra _ => False
+
+/-- [CE 3.1] Todos los españoles tienen el derecho a usar el castellano. -/
+def HayDerechoAUsar : Lengua → Prop
+  | .castellano => True
+  | .otra _ => False
+
+instance : DecidablePred EsOficialDelEstado := fun l => by
+  cases l <;> simp only [EsOficialDelEstado] <;> infer_instance
+
+instance : DecidablePred HayDeberDeConocer := fun l => by
+  cases l <;> simp only [HayDeberDeConocer] <;> infer_instance
+
+instance : DecidablePred HayDerechoAUsar := fun l => by
+  cases l <;> simp only [HayDerechoAUsar] <;> infer_instance
+
+example : EsOficialDelEstado .castellano := by decide
+example : HayDeberDeConocer .castellano := by decide
+example : ¬ HayDeberDeConocer (.otra "catalan") := by decide
+example : ¬ EsOficialDelEstado (.otra "catalan") := by decide
+
+/-- El deber de conocer y el derecho a usar recaen sobre el castellano: no hay deber constitucional
+de conocer las demás lenguas españolas ([CE 3.1]). -/
+theorem solo_el_castellano_es_deber (l : Lengua) (h : HayDeberDeConocer l) : l = .castellano := by
+  cases l with
+  | castellano => rfl
+  | otra _ => exact absurd h (by simp [HayDeberDeConocer])
+
+/-- Lo que los Estatutos de las Comunidades Autónomas declaran en materia lingüística (art. 3.2
+remite a ellos, así que su contenido se toma como dato). -/
+structure Estatutos where
+  /-- Lenguas que el Estatuto de cada Comunidad declara oficiales en su territorio. -/
+  oficiales : String → List Lengua
+
+/-- [CE 3.2] Las demás lenguas españolas son también oficiales en las respectivas Comunidades
+Autónomas de acuerdo con sus Estatutos. El castellano lo es en todas por el art. 3.1. -/
+def EsOficialEn (e : Estatutos) (comunidad : String) (l : Lengua) : Prop :=
+  l = .castellano ∨ l ∈ e.oficiales comunidad
+
+instance (e : Estatutos) (comunidad : String) (l : Lengua) : Decidable (EsOficialEn e comunidad l) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- Estatutos de ejemplo: una Comunidad declara oficial una lengua, otra no declara ninguna. -/
+def estatutosDeEjemplo : Estatutos :=
+  { oficiales := fun c => if c = "comunidad A" then [.otra "lengua propia A"] else [] }
+
+example : EsOficialEn estatutosDeEjemplo "comunidad A" (.otra "lengua propia A") := by decide
+example : ¬ EsOficialEn estatutosDeEjemplo "comunidad B" (.otra "lengua propia A") := by decide
+example : EsOficialEn estatutosDeEjemplo "comunidad B" .castellano := by decide
+
+/-- El castellano es oficial en todas las Comunidades por el art. 3.1, sin que el Estatuto tenga
+que declararlo: la oficialidad del castellano no depende de los Estatutos. -/
+theorem el_castellano_es_oficial_en_todas (e : Estatutos) (c : String) :
+    EsOficialEn e c .castellano :=
+  Or.inl rfl
+
+/-- Una lengua distinta del castellano solo es oficial donde su Estatuto lo dice ([CE 3.2]). -/
+theorem otra_lengua_exige_estatuto (e : Estatutos) (c : String) (l : Lengua)
+    (h : EsOficialEn e c l) (hc : l ≠ .castellano) : l ∈ e.oficiales c := by
+  rcases h with h | h
+  · exact absurd h hc
+  · exact h
+
+/-! ## Artículo 4. La bandera -/
+
+/-- [CE 4.1] Colores que el art. 4.1 nombra para la bandera de España. -/
+inductive Color where
+  | roja
+  | amarilla
+  deriving Repr, DecidableEq
+
+/-- Una franja horizontal de la bandera: color y anchura relativa. -/
+structure Franja where
+  color : Color
+  anchura : Nat
+  deriving Repr, DecidableEq
+
+/-- Una bandera, como lista de franjas horizontales de arriba abajo. -/
+structure Bandera where
+  franjas : List Franja
+  deriving Repr, DecidableEq
+
+/-- [CE 4.1] La bandera de España está formada por tres franjas horizontales, roja, amarilla y
+roja, siendo la amarilla de doble anchura que cada una de las rojas. -/
+def banderaConforme (b : Bandera) : Bool :=
+  match b.franjas with
+  | [⟨.roja, r1⟩, ⟨.amarilla, a⟩, ⟨.roja, r2⟩] => a == 2 * r1 && a == 2 * r2
+  | _ => false
+
+/-- [CE 4.1] Predicado: la bandera cumple la descripción del precepto. -/
+def EsBanderaDeEspana (b : Bandera) : Prop := banderaConforme b = true
+
+instance (b : Bandera) : Decidable (EsBanderaDeEspana b) :=
+  inferInstanceAs (Decidable (_ = true))
+
+/-- La bandera de España, en la proporción mínima que describe el art. 4.1. -/
+def banderaDeEspana : Bandera := ⟨[⟨.roja, 1⟩, ⟨.amarilla, 2⟩, ⟨.roja, 1⟩]⟩
+
+example : EsBanderaDeEspana banderaDeEspana := by decide
+example : EsBanderaDeEspana ⟨[⟨.roja, 3⟩, ⟨.amarilla, 6⟩, ⟨.roja, 3⟩]⟩ := by decide
+example : ¬ EsBanderaDeEspana ⟨[⟨.roja, 1⟩, ⟨.amarilla, 1⟩, ⟨.roja, 1⟩]⟩ := by decide
+example : ¬ EsBanderaDeEspana ⟨[⟨.amarilla, 2⟩, ⟨.roja, 1⟩, ⟨.roja, 1⟩]⟩ := by decide
+example : ¬ EsBanderaDeEspana ⟨[⟨.roja, 1⟩, ⟨.amarilla, 2⟩, ⟨.roja, 1⟩, ⟨.roja, 1⟩]⟩ := by decide
+
+/-- La franja amarilla mide el doble que cada una de las rojas ([CE 4.1]). -/
+theorem la_amarilla_dobla_a_cada_roja (r1 a r2 : Nat)
+    (h : EsBanderaDeEspana ⟨[⟨.roja, r1⟩, ⟨.amarilla, a⟩, ⟨.roja, r2⟩]⟩) :
+    a = 2 * r1 ∧ a = 2 * r2 := by
+  simpa [EsBanderaDeEspana, banderaConforme] using h
+
+/-- Las dos franjas rojas de la bandera de España miden lo mismo, porque la amarilla es el doble de
+cada una de ellas ([CE 4.1]). -/
+theorem las_dos_rojas_miden_lo_mismo (r1 a r2 : Nat)
+    (h : EsBanderaDeEspana ⟨[⟨.roja, r1⟩, ⟨.amarilla, a⟩, ⟨.roja, r2⟩]⟩) : r1 = r2 := by
+  have h2 := la_amarilla_dobla_a_cada_roja r1 a r2 h
+  omega
+
+/-- [CE 4.2] Lugares en los que el art. 4.2 permite utilizar la bandera propia de una Comunidad
+Autónoma. -/
+inductive Lugar where
+  | edificioPublicoDeLaComunidad
+  | actoOficialDeLaComunidad
+  | otroLugar
+  deriving Repr, DecidableEq
+
+/-- [CE 4.2] La bandera propia se utiliza en los edificios públicos y en los actos oficiales de la
+Comunidad, no en cualquier lugar. -/
+def PuedeUsarseLaBanderaPropia : Lugar → Prop
+  | .edificioPublicoDeLaComunidad => True
+  | .actoOficialDeLaComunidad => True
+  | .otroLugar => False
+
+instance : DecidablePred PuedeUsarseLaBanderaPropia := fun l => by
+  cases l <;> simp only [PuedeUsarseLaBanderaPropia] <;> infer_instance
+
+example : PuedeUsarseLaBanderaPropia .edificioPublicoDeLaComunidad := by decide
+example : PuedeUsarseLaBanderaPropia .actoOficialDeLaComunidad := by decide
+example : ¬ PuedeUsarseLaBanderaPropia .otroLugar := by decide
+
+/-- [CE 4.2] Qué banderas se izan en un edificio público o en un acto oficial. -/
+structure UsoDeBanderas where
+  /-- ¿Se iza la bandera de España? -/
+  deEspana : Bool
+  /-- ¿Se iza la bandera propia de la Comunidad? -/
+  propiaDeLaComunidad : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 4.2] La bandera propia de la Comunidad se utiliza junto a la bandera de España: no puede
+usarse en su lugar. -/
+def UsoConforme (u : UsoDeBanderas) : Prop :=
+  u.propiaDeLaComunidad = true → u.deEspana = true
+
+instance (u : UsoDeBanderas) : Decidable (UsoConforme u) :=
+  inferInstanceAs (Decidable (_ → _))
+
+example : UsoConforme ⟨true, true⟩ := by decide
+example : UsoConforme ⟨true, false⟩ := by decide
+example : ¬ UsoConforme ⟨false, true⟩ := by decide
+example : UsoConforme ⟨false, false⟩ := by decide
+
+/-- La bandera de una Comunidad no puede sustituir a la de España en sus edificios públicos ni en
+sus actos oficiales ([CE 4.2]). -/
+theorem la_bandera_propia_no_sustituye (u : UsoDeBanderas) (h : ¬ UsoConforme u) :
+    u.propiaDeLaComunidad = true ∧ u.deEspana = false := by
+  unfold UsoConforme at h
+  simpa using h
+
+/-! ## Artículo 5. La capital -/
+
+/-- [CE 5] La capital del Estado es la villa de Madrid. -/
+def capitalDelEstado : String := "Madrid"
+
+theorem la_capital_es_madrid : capitalDelEstado = "Madrid" := rfl
+
+/-- [CE 5] ¿Exige el procedimiento agravado de reforma la modificación de este artículo? El Título
+preliminar es una de las partes protegidas (`-- ENLACE: CE art. 168.1 (TituloX)`), así que cambiar
+la capital no cabe por el procedimiento ordinario. -/
+def ExigeProcedimientoAgravado (a : Articulo) : Bool :=
+  a.enTitulo .preliminar
+
+example : ExigeProcedimientoAgravado 5 = true := by decide
+example : ExigeProcedimientoAgravado 57 = false := by decide
+
+/-- Cambiar la capital del Estado exige la reforma agravada: el art. 5 está en el Título
+preliminar, protegido por el art. 168.1. -/
+theorem cambiar_la_capital_no_es_reforma_ordinaria : ExigeProcedimientoAgravado 5 = true := by
+  decide
+
+/-- Todo el Título preliminar, arts. 1 a 9, está protegido por el procedimiento agravado. -/
+theorem titulo_preliminar_protegido :
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].all ExigeProcedimientoAgravado = true := by decide
+
+/-! ## Artículos 6 y 7. Partidos, sindicatos y asociaciones empresariales -/
+
+/-- [CE 6] [CE 7] Tipos de asociación a los que se refieren los arts. 6 (partidos políticos) y 7
+(sindicatos de trabajadores y asociaciones empresariales). -/
+inductive Asociacion where
+  | partidoPolitico
+  | sindicato
+  | asociacionEmpresarial
+  deriving Repr, DecidableEq
+
+/-- Datos de una asociación del art. 6 o del art. 7, en lo que la Constitución le exige. -/
+structure DatosAsociacion where
+  tipo : Asociacion
+  /-- ¿Respeta la Constitución? -/
+  respetaConstitucion : Bool
+  /-- ¿Respeta la ley? -/
+  respetaLey : Bool
+  /-- ¿Su estructura interna y su funcionamiento son democráticos? -/
+  estructuraDemocratica : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 6] [CE 7] Su creación y el ejercicio de su actividad son libres dentro del respeto a la
+Constitución y a la ley: fuera de ese respeto no hay libertad que amparar. -/
+def ActividadAmparada (a : DatosAsociacion) : Prop :=
+  a.respetaConstitucion = true ∧ a.respetaLey = true
+
+/-- [CE 6] [CE 7] Su estructura interna y funcionamiento deberán ser democráticos. -/
+def ExigenciaDeDemocraciaInterna (a : DatosAsociacion) : Prop :=
+  a.estructuraDemocratica = true
+
+instance (a : DatosAsociacion) : Decidable (ActividadAmparada a) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+instance (a : DatosAsociacion) : Decidable (ExigenciaDeDemocraciaInterna a) :=
+  inferInstanceAs (Decidable (_ = true))
+
+/-- Un partido en regla con las dos exigencias del art. 6. -/
+def partidoEnRegla : DatosAsociacion := ⟨.partidoPolitico, true, true, true⟩
+
+example : ActividadAmparada partidoEnRegla := by decide
+example : ExigenciaDeDemocraciaInterna partidoEnRegla := by decide
+example : ¬ ActividadAmparada (⟨.partidoPolitico, true, false, true⟩ : DatosAsociacion) := by decide
+example : ¬ ExigenciaDeDemocraciaInterna (⟨.sindicato, true, true, false⟩ : DatosAsociacion) := by
+  decide
+
+/-- Un partido no democrático por dentro está fuera del art. 6 aunque respete la ley; y uno
+democrático por dentro pero que no respeta la ley incumple el otro mandato: las dos exigencias son
+independientes. -/
+theorem las_dos_exigencias_son_independientes :
+    ¬ ExigenciaDeDemocraciaInterna (⟨.partidoPolitico, true, true, false⟩ : DatosAsociacion) ∧
+      ¬ ActividadAmparada (⟨.partidoPolitico, false, true, true⟩ : DatosAsociacion) := by
+  decide
+
+/-- Los arts. 6 y 7 no distinguen por el tipo de asociación: la exigencia de democracia interna
+depende solo de cómo sea la asociación, no de que sea partido, sindicato o asociación
+empresarial. -/
+theorem el_tipo_no_cambia_la_exigencia (t1 t2 : Asociacion) (democratica : Bool) :
+    ExigenciaDeDemocraciaInterna ⟨t1, true, true, democratica⟩ ↔
+      ExigenciaDeDemocraciaInterna ⟨t2, true, true, democratica⟩ := by
+  cases democratica <;> simp [ExigenciaDeDemocraciaInterna]
+
+/-! ## Artículo 8. Las Fuerzas Armadas -/
+
+/-- [CE 8.1] Cuerpos a los que se refiere la enumeración de las Fuerzas Armadas. La Guardia Civil
+se incluye para poder comprobar que la enumeración de la Constitución es cerrada. -/
+inductive Cuerpo where
+  | ejercitoDeTierra
+  | armada
+  | ejercitoDelAire
+  | guardiaCivil
+  deriving Repr, DecidableEq
+
+/-- [CE 8.1] Las Fuerzas Armadas están constituidas por el Ejército de Tierra, la Armada y el
+Ejército del Aire. -/
+def EsFuerzaArmada : Cuerpo → Prop
+  | .ejercitoDeTierra => True
+  | .armada => True
+  | .ejercitoDelAire => True
+  | .guardiaCivil => False
+
+instance : DecidablePred EsFuerzaArmada := fun c => by
+  cases c <;> simp only [EsFuerzaArmada] <;> infer_instance
+
+example : EsFuerzaArmada .ejercitoDeTierra := by decide
+example : EsFuerzaArmada .armada := by decide
+example : EsFuerzaArmada .ejercitoDelAire := by decide
+example : ¬ EsFuerzaArmada .guardiaCivil := by decide
+
+/-- Las Fuerzas Armadas son exactamente los tres Ejércitos que enumera el art. 8.1. -/
+theorem las_fuerzas_armadas_son_tres (c : Cuerpo) : EsFuerzaArmada c ↔ c ≠ .guardiaCivil := by
+  cases c <;> simp [EsFuerzaArmada]
+
+/-- [CE 8.1] Tareas que el art. 8.1 asigna o no a las Fuerzas Armadas. -/
+inductive Tarea where
+  | garantizarLaSoberania
+  | garantizarLaIndependencia
+  | defenderLaIntegridadTerritorial
+  | defenderElOrdenamientoConstitucional
+  /-- Declarar la guerra no es misión de las Fuerzas Armadas: corresponde al Rey con autorización
+  previa de las Cortes Generales (art. 63.3). -/
+  | declararLaGuerra
+
+/-- [CE 8.1] Misión de las Fuerzas Armadas: garantizar la soberanía e independencia de España,
+defender su integridad territorial y el ordenamiento constitucional. -/
+def EsMisionDeLasFuerzasArmadas : Tarea → Prop
+  | .declararLaGuerra => False
+  | _ => True
+
+instance : DecidablePred EsMisionDeLasFuerzasArmadas := fun t => by
+  cases t <;> simp only [EsMisionDeLasFuerzasArmadas] <;> infer_instance
+
+example : EsMisionDeLasFuerzasArmadas .garantizarLaSoberania := by decide
+example : EsMisionDeLasFuerzasArmadas .defenderElOrdenamientoConstitucional := by decide
+example : ¬ EsMisionDeLasFuerzasArmadas .declararLaGuerra := by decide
+
+/-- Declarar la guerra no entra en la misión del art. 8.1: es acto del Rey con autorización previa
+de las Cortes Generales (art. 63.3). -/
+theorem declarar_la_guerra_no_es_mision : ¬ EsMisionDeLasFuerzasArmadas .declararLaGuerra := by
+  decide
+
+/-- [CE 8.2] Una ley orgánica regulará las bases de la organización militar conforme a los
+principios de la Constitución. -/
+def normaDeLaOrganizacionMilitar : TipoNorma := .leyOrganica
+
+theorem las_bases_militares_son_ley_organica :
+    normaDeLaOrganizacionMilitar = .leyOrganica := rfl
+
+theorem las_bases_militares_no_van_por_reglamento :
+    normaDeLaOrganizacionMilitar ≠ .reglamento := by decide
+
+theorem las_bases_militares_no_van_por_ley_ordinaria :
+    normaDeLaOrganizacionMilitar ≠ .leyOrdinaria := by decide
+
+/-! ## Artículo 9. Sujeción al ordenamiento y garantías -/
+
+/-- [CE 9.1] Sujetos a los que vincula la Constitución y el resto del ordenamiento jurídico. -/
+inductive Sujeto where
+  | ciudadano
+  | poderPublico
+  deriving Repr, DecidableEq
+
+/-- [CE 9.1] Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del
+ordenamiento jurídico: no hay sujeto exento. -/
+def EstaSujeto : Sujeto → Prop := fun _ => True
+
+instance : DecidablePred EstaSujeto := fun _ => inferInstanceAs (Decidable True)
+
+example : EstaSujeto .ciudadano := by decide
+example : EstaSujeto .poderPublico := by decide
+
+/-- Un acto de un poder público, con la norma que lo habilita. -/
+structure ActoPublico where
+  sujeto : Sujeto
+  /-- Norma que habilita el acto; `none` si se pretende actuar sin cobertura normativa. -/
+  habilitacion : Option TipoNorma
+  deriving Repr, DecidableEq
+
+/-- [CE 9.1] [CE 9.3] Principio de legalidad: un acto de un poder público necesita una norma que
+lo habilite; sin ella no está sujeto al ordenamiento, está fuera de él.
+Interpretación: para el ciudadano, la sujeción del art. 9.1 no exige habilitación previa para cada
+acto; el modelo aplica la exigencia de habilitación a los actos de los poderes públicos. -/
+def ActoConforme (a : ActoPublico) : Prop := a.habilitacion.isSome = true
+
+instance (a : ActoPublico) : Decidable (ActoConforme a) :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : ActoConforme (⟨.poderPublico, some .leyOrganica⟩ : ActoPublico) := by decide
+example : ActoConforme (⟨.poderPublico, some .reglamento⟩ : ActoPublico) := by decide
+example : ¬ ActoConforme (⟨.poderPublico, none⟩ : ActoPublico) := by decide
+
+/-- Ningún acto público está conforme con el ordenamiento si no hay norma que lo habilite. -/
+theorem ningun_acto_sin_norma (s : Sujeto) : ¬ ActoConforme (⟨s, none⟩ : ActoPublico) := by
+  unfold ActoConforme
+  simp
+
+/-- [CE 9.3] Garantías que la Constitución asegura. -/
+inductive Garantia where
+  | legalidad
+  | jerarquiaNormativa
+  | publicidadDeLasNormas
+  | irretroactividadDeSancionesNoFavorables
+  | seguridadJuridica
+  | responsabilidad
+  | interdiccionDeLaArbitrariedad
+  deriving Repr, DecidableEq
+
+/-- [CE 9.3] Las garantías del apartado, en el orden en que las enumera el texto. -/
+def garantias : List Garantia :=
+  [.legalidad, .jerarquiaNormativa, .publicidadDeLasNormas,
+   .irretroactividadDeSancionesNoFavorables, .seguridadJuridica, .responsabilidad,
+   .interdiccionDeLaArbitrariedad]
+
+theorem hay_siete_garantias : garantias.length = 7 := by decide
+
+/-- [CE 9.3] ¿Está garantizada esta garantía? -/
+def Garantizada (g : Garantia) : Prop := g ∈ garantias
+
+instance (g : Garantia) : Decidable (Garantizada g) := inferInstanceAs (Decidable (_ ∈ _))
+
+example : Garantizada .seguridadJuridica := by decide
+example : Garantizada .interdiccionDeLaArbitrariedad := by decide
+example : garantias.all (fun g => decide (Garantizada g)) = true := by decide
+
+/-- Una disposición, para el juicio de retroactividad del art. 9.3. -/
+structure Disposicion where
+  /-- ¿Se aplica a hechos anteriores? -/
+  retroactiva : Bool
+  /-- ¿Es sancionadora? -/
+  sancionadora : Bool
+  /-- ¿Es favorable al sancionado? -/
+  favorable : Bool
+  /-- ¿Restringe derechos individuales? -/
+  restrictivaDeDerechos : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 9.3] La Constitución garantiza la irretroactividad de las disposiciones sancionadoras no
+favorables o restrictivas de derechos individuales; la prohibición no alcanza a las demás. -/
+def RetroactividadProhibida (d : Disposicion) : Prop :=
+  d.retroactiva = true ∧
+    ((d.sancionadora = true ∧ d.favorable = false) ∨ d.restrictivaDeDerechos = true)
+
+instance (d : Disposicion) : Decidable (RetroactividadProhibida d) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : RetroactividadProhibida ⟨true, true, false, false⟩ := by decide
+example : RetroactividadProhibida ⟨true, false, false, true⟩ := by decide
+example : ¬ RetroactividadProhibida ⟨false, true, false, false⟩ := by decide
+example : ¬ RetroactividadProhibida ⟨true, true, true, false⟩ := by decide
+example : ¬ RetroactividadProhibida ⟨true, false, false, false⟩ := by decide
+
+/-- Una sanción favorable no cae en la prohibición aunque sea retroactiva: el art. 9.3 solo veta
+las sancionadoras *no favorables*. -/
+theorem una_sancion_favorable_puede_ser_retroactiva :
+    ¬ RetroactividadProhibida ⟨true, true, true, false⟩ := by decide
+
+/-- Una disposición que no es sancionadora ni restringe derechos individuales no cae en la
+prohibición, aunque sea retroactiva. -/
+theorem la_irretroactividad_no_es_general :
+    ¬ RetroactividadProhibida ⟨true, false, false, false⟩ := by decide
+
+/-- Una disposición restrictiva de derechos individuales está prohibida si es retroactiva, aunque
+sea favorable y no sancionadora. -/
+theorem la_restriccion_retroactiva_esta_prohibida :
+    RetroactividadProhibida ⟨true, false, true, true⟩ := by decide
+
+/-- Lo que el art. 9.3 prohíbe es la retroactividad *cualificada*: toda disposición prohibida es
+retroactiva, y no al revés. -/
+theorem prohibida_implica_retroactiva (d : Disposicion) (h : RetroactividadProhibida d) :
+    d.retroactiva = true := h.1
+
+/-! ## Propuestas para el núcleo -/
+
+/-!
+* `Titular`, `EsTitularDeLaSoberania` y `FormaPolitica` (art. 1.2 y 1.3) los usará el Título II
+  (arts. 56 y 61) para decir que el Rey es Jefe del Estado pero no soberano y para situar el
+  juramento.
+* `Lengua`, `EsOficialEn` y `Estatutos` (art. 3) hacen falta en el Título VIII (arts. 148 y 150) y
+  en los Estatutos de Autonomía: el vocabulario de oficialidad lingüística debería vivir en
+  `Nucleo/`.
+* `Asociacion` y `DatosAsociacion` (arts. 6 y 7) son el mismo régimen y los usará el Título I
+  (arts. 22 y 28); conviene unificarlos en `Nucleo/` junto con la exigencia de democracia interna.
+* `Cuerpo` y `EsFuerzaArmada` (art. 8.1) los necesitan los arts. 62.h, 63.3 y 116: la lista de
+  los tres Ejércitos debería estar en `Nucleo/Organos.lean`.
+* `Garantia`, `ActoPublico` y `RetroactividadProhibida` (art. 9) sirven a los arts. 25, 53, 81 y
+  86: el principio de legalidad y la irretroactividad cualificada son vocabulario común.
+-/
 
 end LeyEspanola.CE.TituloPreliminar
