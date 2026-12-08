@@ -8,12 +8,1720 @@ import LeyEspanola.CE.Estructura
 /-!
 # Título III. Capítulo primero. De las Cámaras (arts. 66-80)
 
-PENDIENTE de formalizar. Rango para la cobertura: `--rango 66-80`. Reglas en `AGENTS.md`;
-modelo a seguir: `LeyEspanola/CE/TituloX.lean`.
+Se formaliza:
+* la composición de las Cortes Generales y sus competencias ([CE 66.1], [CE 66.2]) y su
+  inviolabilidad ([CE 66.3]);
+* el estatuto de los Diputados y Senadores: incompatibilidades ([CE 67.1]), ausencia de mandato
+  imperativo ([CE 67.2]), reuniones sin convocatoria ([CE 67.3]), causas de inelegibilidad
+  ([CE 70.1]), control judicial de las actas ([CE 70.2]), inviolabilidad por opiniones
+  ([CE 71.1]), inmunidad ([CE 71.2]), tribunal competente ([CE 71.3]) y asignación ([CE 71.4]);
+* la composición del Congreso ([CE 68.1], [CE 68.2], [CE 68.3]), el cuerpo electoral
+  ([CE 68.5]) y el calendario electoral ([CE 68.6]);
+* la composición del Senado: provincias ([CE 69.2]), islas ([CE 69.3]), Ceuta y Melilla
+  ([CE 69.4]) y senadores autonómicos ([CE 69.5]);
+* el mandato de cuatro años de ambas Cámaras ([CE 68.4], [CE 69.6]);
+* el funcionamiento: Reglamentos y autonomía ([CE 72.1]), Mesas y sesiones conjuntas
+  ([CE 72.2]), poderes de los Presidentes ([CE 72.3]), períodos de sesiones ([CE 73.1]),
+  sesiones extraordinarias ([CE 73.2]), sesiones conjuntas y Comisión Mixta ([CE 74.1],
+  [CE 74.2]), Pleno y Comisiones ([CE 75.1], [CE 75.2], [CE 75.3]), comisiones de investigación
+  ([CE 76.1], [CE 76.2]), peticiones ([CE 77.1], [CE 77.2]), Diputación Permanente ([CE 78.1],
+  [CE 78.2], [CE 78.3], [CE 78.4]), quórum y mayorías ([CE 79.1], [CE 79.2], [CE 79.3]) y
+  publicidad de las sesiones ([CE 80]).
+
+No formalizado: ninguno de los apartados del rango carece de regla. Quedan fuera de las
+declaraciones, y se explica en el docstring correspondiente, las partes que no son regla
+comprobable: la representación del pueblo español ([CE 66.1]), las causas de inelegibilidad que
+la ley electoral pueda añadir a las seis del [CE 70.1], las sanciones del [CE 76.2] y las
+mayorías especiales que establezcan las leyes orgánicas y los Reglamentos ([CE 79.2]).
+
+Simplificaciones:
+* Los años y los meses no se convierten en días: se pasan como dato (`DiasPorAnio`), porque su
+  duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`).
+* Las provincias no se enumeran: la Constitución no las lista. El número de provincias
+  peninsulares es un dato del régimen provincial (art. 137 y Título VIII) y entra como valor de
+  `provinciasPeninsulares`. Las islas sí se enumeran, porque el art. 69.3 las nombra una a una.
+* «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las Salas no
+  existen en `Nucleo/Organos.lean`.
+* Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
+  representan por números (`Nat`), porque la Constitución no los limita materialmente.
 -/
 
 namespace LeyEspanola.CE.TituloIII.Camaras
 
 open LeyEspanola
+
+/-! ## Las Cortes Generales (art. 66) -/
+
+/-- [CE 66.1] Las Cortes Generales están formadas por el Congreso de los Diputados y el Senado.
+Queda fuera la primera frase (representan al pueblo español), que es una caracterización y no
+una regla. -/
+def camarasDeLasCortes : List Camara := [.congreso, .senado]
+
+/-- [CE 66.1] ¿Es `c` una de las dos Cámaras de las Cortes Generales? -/
+def esCamaraDeLasCortes (c : Camara) : Prop := c ∈ camarasDeLasCortes
+
+instance (c : Camara) : Decidable (esCamaraDeLasCortes c) :=
+  inferInstanceAs (Decidable (c ∈ camarasDeLasCortes))
+
+theorem las_cortes_tienen_dos_camaras : camarasDeLasCortes.length = 2 := by decide
+
+/-- No hay ninguna otra Cámara: el Congreso y el Senado agotan las Cortes Generales. -/
+theorem toda_camara_es_de_las_cortes (c : Camara) : esCamaraDeLasCortes c := by
+  cases c <;> decide
+
+/-- [CE 66.2] Competencias de las Cortes Generales. `otra` recoge «las demás competencias que les
+atribuya la Constitución», que no se enumeran aquí. -/
+inductive Competencia where
+  /-- [CE 66.2] Potestad legislativa del Estado. -/
+  | potestadLegislativa
+  /-- [CE 66.2] Aprobación de los Presupuestos. -/
+  | presupuestos
+  /-- [CE 66.2] Control de la acción del Gobierno. -/
+  | controlDelGobierno
+  /-- [CE 66.2] Las demás competencias que atribuya la Constitución. -/
+  | otra (a : Articulo)
+  deriving Repr, DecidableEq
+
+/-- [CE 66.2] El titular de todas esas competencias son las Cortes Generales. -/
+def titularDeLaCompetencia (_ : Competencia) : Organo := .cortesGenerales
+
+/-- Ni el Rey ni el Gobierno ejercen por sí las competencias del art. 66.2. -/
+theorem competencias_son_de_las_cortes (c : Competencia) :
+    titularDeLaCompetencia c = .cortesGenerales := rfl
+
+example : titularDeLaCompetencia .potestadLegislativa ≠ .gobierno := by decide
+example : titularDeLaCompetencia (.otra 93) ≠ .rey := by decide
+
+/-- [CE 66.3] ¿Es el órgano inviolable, es decir, no puede ser demandado ni enjuiciado por sus
+actos como órgano? La inviolabilidad de los miembros por sus opiniones es la del art. 71.1. -/
+def Inviolable : Organo → Prop
+  | .cortesGenerales => True
+  | _ => False
+
+instance : DecidablePred Inviolable := fun o => by
+  cases o <;> simp only [Inviolable] <;> infer_instance
+
+theorem las_cortes_son_inviolables : Inviolable .cortesGenerales := by decide
+
+/-- La inviolabilidad del art. 66.3 la tienen las Cortes Generales como órgano, no el Gobierno. -/
+theorem el_gobierno_no_es_inviolable : ¬ Inviolable .gobierno := by decide
+
+/-! ## Los miembros de las Cámaras: incompatibilidades (art. 67) -/
+
+/-- Cargos representativos que una misma persona puede intentar acumular. -/
+structure Cargos where
+  diputado : Bool := false
+  senador : Bool := false
+  /-- Parlamentario de una Asamblea de Comunidad Autónoma. -/
+  parlamentarioAutonomico : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 67.1] Nadie puede ser miembro de las dos Cámaras a la vez, ni acumular el acta de una
+Asamblea de Comunidad Autónoma con la de Diputado al Congreso. -/
+def Cargos.Compatible (c : Cargos) : Prop :=
+  (c.diputado && c.senador) = false ∧ (c.parlamentarioAutonomico && c.diputado) = false
+
+instance (c : Cargos) : Decidable c.Compatible :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : Cargos.Compatible { diputado := true } := by decide
+example : ¬ Cargos.Compatible { diputado := true, senador := true } := by decide
+example : ¬ Cargos.Compatible { diputado := true, parlamentarioAutonomico := true } := by decide
+
+/-- Lectura literal del art. 67.1: lo prohibido es acumular el acta autonómica con la de
+Diputado al Congreso; con la de Senador no hay prohibición constitucional. -/
+theorem senador_y_autonomico_compatible :
+    Cargos.Compatible { senador := true, parlamentarioAutonomico := true } := by decide
+
+/-- [CE 67.2] Situación de un miembro de las Cámaras ante las instrucciones de quienes lo
+eligieron. -/
+structure Mandato where
+  /-- ¿Se han revocado las instrucciones o el programa con que fue elegido? -/
+  instruccionesRevocadas : Bool := false
+  /-- ¿Ha emitido su voto? -/
+  haVotado : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 67.2] Sin mandato imperativo: el voto vale por sí, no depende de las instrucciones ni de
+su revocación. -/
+def Mandato.VotoValido (m : Mandato) : Prop := m.haVotado = true
+
+instance (m : Mandato) : Decidable m.VotoValido := inferInstanceAs (Decidable (_ = true))
+
+/-- La revocación de instrucciones no invalida el voto ya emitido, cambie lo que cambie. -/
+theorem sin_mandato_imperativo (m : Mandato) (b : Bool) :
+    ({ m with instruccionesRevocadas := b } : Mandato).VotoValido ↔ m.VotoValido := by
+  simp [Mandato.VotoValido]
+
+example : Mandato.VotoValido { instruccionesRevocadas := true } := by decide
+example : ¬ Mandato.VotoValido { haVotado := false } := by decide
+
+/-- [CE 67.3] Reunión de parlamentarios al margen de la convocatoria reglamentaria. -/
+structure Reunion where
+  /-- ¿Ha sido convocada reglamentariamente? -/
+  convocatoriaReglamentaria : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 67.3] Sin convocatoria reglamentaria la reunión no vincula a la Cámara. -/
+def Reunion.VinculaALaCamara (r : Reunion) : Prop := r.convocatoriaReglamentaria = true
+
+/-- [CE 67.3] Sin convocatoria reglamentaria sus asistentes no ejercen funciones. -/
+def Reunion.EjerceFunciones (r : Reunion) : Prop := r.convocatoriaReglamentaria = true
+
+/-- [CE 67.3] Sin convocatoria reglamentaria sus asistentes no ostentan privilegios. -/
+def Reunion.OstentaPrivilegios (r : Reunion) : Prop := r.convocatoriaReglamentaria = true
+
+instance (r : Reunion) : Decidable r.VinculaALaCamara := inferInstanceAs (Decidable (_ = true))
+instance (r : Reunion) : Decidable r.EjerceFunciones := inferInstanceAs (Decidable (_ = true))
+instance (r : Reunion) : Decidable r.OstentaPrivilegios :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : Reunion.VinculaALaCamara { convocatoriaReglamentaria := true } := by decide
+example : ¬ Reunion.VinculaALaCamara {} := by decide
+example : ¬ Reunion.EjerceFunciones {} := by decide
+example : ¬ Reunion.OstentaPrivilegios {} := by decide
+
+/-- Las tres consecuencias del art. 67.3 van siempre juntas: la reunión irregular no vincula, no
+habilita a ejercer funciones y no confiere privilegios. -/
+theorem reunion_irregular_no_produce_nada (r : Reunion) :
+    r.VinculaALaCamara ↔ r.EjerceFunciones ∧ r.OstentaPrivilegios := by
+  simp only [Reunion.VinculaALaCamara, Reunion.EjerceFunciones, Reunion.OstentaPrivilegios]
+  exact ⟨fun h => ⟨h, h⟩, fun h => h.1⟩
+
+/-! ## El Congreso de los Diputados (art. 68) -/
+
+/-- [CE 68.1] El Congreso se compone de un mínimo de 300 Diputados. -/
+def diputadosMinimo : Nat := 300
+
+/-- [CE 68.1] Máximo de 400 Diputados. -/
+def diputadosMaximo : Nat := 400
+
+/-- [CE 68.1] ¿Es válida una composición del Congreso? -/
+def ComposicionCongreso (diputados : Nat) : Prop :=
+  diputadosMinimo ≤ diputados ∧ diputados ≤ diputadosMaximo
+
+instance (diputados : Nat) : Decidable (ComposicionCongreso diputados) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : ComposicionCongreso 350 := by decide
+example : ComposicionCongreso 300 := by decide
+example : ¬ ComposicionCongreso 299 := by decide
+example : ¬ ComposicionCongreso 401 := by decide
+
+/-- [CE 68.1] [CE 69.2] Caracteres del sufragio con que se eligen las Cámaras: universal, libre,
+igual, directo y secreto. -/
+structure Sufragio where
+  universal : Bool := true
+  libre : Bool := true
+  igual : Bool := true
+  directo : Bool := true
+  secreto : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 68.1] El sufragio es válido si reúne los cinco caracteres. -/
+def Sufragio.Valido (s : Sufragio) : Prop :=
+  s.universal = true ∧ s.libre = true ∧ s.igual = true ∧ s.directo = true ∧ s.secreto = true
+
+instance (s : Sufragio) : Decidable s.Valido := by
+  unfold Sufragio.Valido; infer_instance
+
+example : Sufragio.Valido {} := by decide
+example : ¬ Sufragio.Valido { universal := false } := by decide
+example : ¬ Sufragio.Valido { secreto := false } := by decide
+
+/-- [CE 68.2] Circunscripciones del Congreso: la provincia y las poblaciones de Ceuta y Melilla. -/
+inductive Circunscripcion where
+  /-- [CE 68.2] La circunscripción electoral es la provincia. -/
+  | provincia
+  /-- [CE 68.2] Ceuta. -/
+  | ceuta
+  /-- [CE 68.2] Melilla. -/
+  | melilla
+  deriving Repr, DecidableEq
+
+/-- [CE 68.2] Diputados que la Constitución fija directamente: uno para Ceuta y uno para Melilla.
+Para las provincias no fija número (lo hace la ley): `none`. -/
+def diputadosFijadosPorLaConstitucion : Circunscripcion → Option Nat
+  | .ceuta => some 1
+  | .melilla => some 1
+  | .provincia => none
+
+/-- [CE 68.2] Ceuta y Melilla eligen un Diputado cada una por mandato directo de la Constitución;
+el de las provincias lo fija la ley. -/
+theorem ceuta_y_melilla_un_diputado_cada_una :
+    diputadosFijadosPorLaConstitucion .ceuta = some 1 ∧
+      diputadosFijadosPorLaConstitucion .melilla = some 1 ∧
+      diputadosFijadosPorLaConstitucion .provincia = none := by decide
+
+/-- [CE 68.2] [CE 68.3] Reparto de Diputados entre las provincias: representación mínima inicial
+para todas y los demás en proporción a la población. `provincias` es una lista de pares
+(población, Diputados). -/
+structure RepartoCongreso where
+  /-- Representación mínima inicial que la ley electoral asigna a cada circunscripción. -/
+  minimaInicial : Nat
+  /-- (población de la provincia, Diputados que se le asignan). -/
+  provincias : List (Nat × Nat) := []
+  deriving Repr
+
+/-- [CE 68.2] Todas las provincias reciben al menos la representación mínima inicial. -/
+def RepartoCongreso.RespetaMinimo (r : RepartoCongreso) : Bool :=
+  r.provincias.all fun p => r.minimaInicial ≤ p.2
+
+/-- [CE 68.3] La elección se verifica en cada circunscripción atendiendo a criterios de
+representación proporcional: quien tiene más votos no puede quedarse con menos escaños que quien
+tiene menos. Interpretación: se toma la condición mínima de proporcionalidad, la monotonía entre
+votos y escaños; no se impone ninguna fórmula de reparto concreta. -/
+def proporcional (reparto : List (Nat × Nat)) : Bool :=
+  reparto.all fun p => reparto.all fun q => if p.1 < q.1 then decide (p.2 ≤ q.2) else true
+
+/-- [CE 68.3] ¿Es proporcional el reparto de una lista de (población, Diputados)? -/
+def RepartoCongreso.Proporcional (r : RepartoCongreso) : Prop := proporcional r.provincias = true
+
+/-- [CE 68.2] [CE 68.3] ¿Es conforme el reparto? Mínimo inicial para todas las provincias y
+proporción a la población en el resto. -/
+def RepartoCongreso.Valido (r : RepartoCongreso) : Prop :=
+  r.RespetaMinimo = true ∧ r.Proporcional
+
+instance (r : RepartoCongreso) : Decidable r.Proporcional :=
+  inferInstanceAs (Decidable (_ = true))
+
+instance (r : RepartoCongreso) : Decidable r.Valido :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : RepartoCongreso.Valido { minimaInicial := 2, provincias := [(1_400_000, 10)] } := by
+  decide
+example : ¬ RepartoCongreso.Valido { minimaInicial := 2, provincias := [(1_400_000, 1)] } := by
+  decide
+example : ¬ RepartoCongreso.Valido
+    { minimaInicial := 2, provincias := [(200_000, 5), (1_000_000, 3)] } := by decide
+
+/-- Un reparto que da a la provincia más poblada menos Diputados que a una menos poblada no es
+proporcional ([CE 68.3]). -/
+theorem proporcion_da_al_menos_tantos_escanos (reparto : List (Nat × Nat))
+    (h : proporcional reparto = true) {p q : Nat × Nat} (hp : p ∈ reparto) (hq : q ∈ reparto)
+    (hlt : p.1 < q.1) : p.2 ≤ q.2 := by
+  have hall := List.all_eq_true.mp h
+  have hpq := List.all_eq_true.mp (hall p hp) q hq
+  simp only [hlt, ite_true] at hpq
+  exact of_decide_eq_true hpq
+
+/-- [CE 68.4] [CE 69.6] Mandato de las Cámaras: cuatro años desde la elección o hasta el día de
+la disolución. -/
+structure MandatoCamara where
+  /-- Día de la elección. -/
+  eleccion : Dia
+  /-- ¿Se ha disuelto la Cámara antes de agotar el mandato? -/
+  disuelta : Bool := false
+  /-- Día de la disolución, si la hay. -/
+  disolucion : Dia := 0
+  deriving Repr, DecidableEq
+
+/-- [CE 68.4] [CE 69.6] Duración del mandato, en años. -/
+def aniosDeMandato : Nat := 4
+
+/-- Días que el calendario atribuye a un año: se pasa como dato, no se fija en el módulo. -/
+abbrev DiasPorAnio := Nat
+
+/-- [CE 68.4] [CE 69.6] Día en que termina el mandato: cuatro años después de la elección, o el
+día de la disolución de la Cámara. -/
+def MandatoCamara.fin (diasPorAnio : DiasPorAnio) (m : MandatoCamara) : Dia :=
+  if m.disuelta then m.disolucion else m.eleccion + aniosDeMandato * diasPorAnio
+
+example : (MandatoCamara.fin 365 { eleccion := 0 }) = 1460 := by decide
+example : (MandatoCamara.fin 365 { eleccion := 0, disuelta := true, disolucion := 1200 }) = 1200 := by
+  decide
+
+/-- La disolución anticipada acorta el mandato: termina antes de los cuatro años. -/
+theorem disolucion_acorta_el_mandato (diasPorAnio : DiasPorAnio) (m : MandatoCamara)
+    (h : m.disuelta = true) (hd : m.disolucion < m.eleccion + aniosDeMandato * diasPorAnio) :
+    m.fin diasPorAnio < m.eleccion + aniosDeMandato * diasPorAnio := by
+  simpa [MandatoCamara.fin, h] using hd
+
+/-- [CE 68.5] Persona a efectos del derecho de sufragio. -/
+structure Persona where
+  espanol : Bool := false
+  /-- ¿Está en pleno uso de sus derechos políticos? -/
+  plenoUsoDerechosPoliticos : Bool := true
+  /-- ¿Reside fuera del territorio de España? -/
+  resideEnElExtranjero : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 68.5] Son electores y elegibles los españoles que estén en pleno uso de sus derechos
+políticos. -/
+def Persona.PuedeVotar (p : Persona) : Prop :=
+  p.espanol = true ∧ p.plenoUsoDerechosPoliticos = true
+
+/-- [CE 68.5] Elegible quien puede votar: los mismos requisitos. -/
+def Persona.PuedeSerElegida (p : Persona) : Prop := p.PuedeVotar
+
+instance (p : Persona) : Decidable p.PuedeVotar := inferInstanceAs (Decidable (_ ∧ _))
+instance (p : Persona) : Decidable p.PuedeSerElegida := inferInstanceAs (Decidable p.PuedeVotar)
+
+example : Persona.PuedeVotar { espanol := true } := by decide
+example : ¬ Persona.PuedeVotar { espanol := true, plenoUsoDerechosPoliticos := false } := by decide
+example : ¬ Persona.PuedeVotar { espanol := false } := by decide
+
+/-- [CE 68.5] La residencia fuera de España no quita el derecho de sufragio: la ley lo reconoce
+y el Estado facilita su ejercicio. -/
+theorem sufragio_de_los_espanoles_en_el_extranjero (p : Persona) :
+    ({ p with resideEnElExtranjero := true } : Persona).PuedeVotar ↔ p.PuedeVotar := by
+  simp [Persona.PuedeVotar]
+
+/-- ¿Es elegible quien reside en el extranjero? Misma respuesta que sin residir fuera. -/
+theorem elegibilidad_de_los_espanoles_en_el_extranjero (p : Persona) :
+    ({ p with resideEnElExtranjero := true } : Persona).PuedeSerElegida ↔ p.PuedeSerElegida := by
+  simp [Persona.PuedeSerElegida, Persona.PuedeVotar]
+
+/-- [CE 68.6] Plazos electorales: terminación del mandato, celebración de las elecciones y
+convocatoria del Congreso electo. -/
+structure CalendarioElectoral where
+  /-- Día en que termina el mandato de la Cámara saliente. -/
+  finMandato : Dia
+  /-- Día de las elecciones. -/
+  elecciones : Dia
+  /-- Día de convocatoria del Congreso electo. -/
+  convocatoria : Dia
+  deriving Repr, DecidableEq
+
+/-- [CE 68.6] Las elecciones tienen lugar entre los treinta y los sesenta días desde la
+terminación del mandato. -/
+def CalendarioElectoral.EleccionesEnPlazo (c : CalendarioElectoral) : Prop :=
+  c.finMandato + 30 ≤ c.elecciones ∧ c.elecciones ≤ c.finMandato + 60
+
+/-- [CE 68.6] El Congreso electo se convoca dentro de los veinticinco días siguientes a las
+elecciones. -/
+def CalendarioElectoral.ConvocatoriaEnPlazo (c : CalendarioElectoral) : Prop :=
+  c.elecciones ≤ c.convocatoria ∧ c.convocatoria ≤ c.elecciones + 25
+
+instance (c : CalendarioElectoral) : Decidable c.EleccionesEnPlazo :=
+  inferInstanceAs (Decidable (_ ∧ _))
+instance (c : CalendarioElectoral) : Decidable c.ConvocatoriaEnPlazo :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : CalendarioElectoral.EleccionesEnPlazo
+    { finMandato := 100, elecciones := 130, convocatoria := 150 } := by decide
+example : CalendarioElectoral.EleccionesEnPlazo
+    { finMandato := 100, elecciones := 160, convocatoria := 150 } := by decide
+example : ¬ CalendarioElectoral.EleccionesEnPlazo
+    { finMandato := 100, elecciones := 129, convocatoria := 150 } := by decide
+example : ¬ CalendarioElectoral.EleccionesEnPlazo
+    { finMandato := 100, elecciones := 161, convocatoria := 150 } := by decide
+
+example : CalendarioElectoral.ConvocatoriaEnPlazo
+    { finMandato := 100, elecciones := 130, convocatoria := 155 } := by decide
+example : ¬ CalendarioElectoral.ConvocatoriaEnPlazo
+    { finMandato := 100, elecciones := 130, convocatoria := 156 } := by decide
+
+/-! ## El Senado (art. 69) -/
+
+/-- [CE 69.3] Islas mayores: eligen tres Senadores cada una. -/
+inductive IslaMayor where
+  | granCanaria
+  | mallorca
+  | tenerife
+  deriving Repr, DecidableEq
+
+/-- [CE 69.3] Islas que eligen un Senador cada una en la redacción vigente tras la reforma de
+2026 (Ibiza y Formentera figuran como islas distintas, con la eficacia diferida que se explica en
+`senadoresDeLasIslasMenores`). -/
+inductive IslaMenor where
+  | ibiza
+  | formentera
+  | menorca
+  | fuerteventura
+  | laGomera
+  | elHierro
+  | lanzarote
+  | laPalma
+  deriving Repr, DecidableEq
+
+/-- [CE 69.3] Islas mayores que la Constitución nombra. -/
+def IslaMayor.todas : List IslaMayor := [.granCanaria, .mallorca, .tenerife]
+
+/-- [CE 69.3] Islas menores que la Constitución nombra. -/
+def IslaMenor.todas : List IslaMenor :=
+  [.ibiza, .formentera, .menorca, .fuerteventura, .laGomera, .elHierro, .lanzarote, .laPalma]
+
+/-- [CE 69.2] [CE 69.3] [CE 69.4] Circunscripciones del Senado. En las provincias insulares,
+cada isla con Cabildo o Consejo Insular constituye una circunscripción. -/
+inductive CircunscripcionSenado where
+  /-- [CE 69.2] La provincia. -/
+  | provincia
+  /-- [CE 69.3] Una isla mayor: Gran Canaria, Mallorca o Tenerife. -/
+  | islaMayor (i : IslaMayor)
+  /-- [CE 69.3] Una isla menor. -/
+  | islaMenor (i : IslaMenor)
+  /-- [CE 69.4] Ceuta. -/
+  | ceuta
+  /-- [CE 69.4] Melilla. -/
+  | melilla
+  deriving Repr, DecidableEq
+
+/-- [CE 69.2] [CE 69.3] [CE 69.4] Senadores que elige cada circunscripción: cuatro por
+provincia, tres por isla mayor, uno por isla menor y dos por Ceuta y por Melilla. -/
+def senadoresQueElige : CircunscripcionSenado → Nat
+  | .provincia => 4
+  | .islaMayor _ => 3
+  | .islaMenor _ => 1
+  | .ceuta => 2
+  | .melilla => 2
+
+theorem senadores_por_provincia : senadoresQueElige .provincia = 4 := by decide
+
+/-- [CE 69.3] Cada isla mayor elige tres Senadores. -/
+theorem senadores_por_isla_mayor (i : IslaMayor) : senadoresQueElige (.islaMayor i) = 3 := by
+  cases i <;> decide
+
+/-- [CE 69.3] Cada isla menor elige un Senador, en la redacción de la reforma de 2026 y una vez
+eficaz su disposición transitoria única. -/
+theorem senadores_por_isla_menor (i : IslaMenor) : senadoresQueElige (.islaMenor i) = 1 := by
+  cases i <;> decide
+
+theorem senadores_por_ceuta_y_melilla :
+    senadoresQueElige .ceuta = 2 ∧ senadoresQueElige .melilla = 2 := by decide
+
+/-- [CE 69.1] Origen de todo Senador: una circunscripción (provincia, isla, Ceuta o Melilla) o
+una Comunidad Autónoma. Es el contenido normativo de la Cámara de representación territorial:
+ningún Senador representa a otra cosa que a un territorio. Queda fuera la caracterización «Cámara
+de representación territorial» como tal, que no añade una regla distinta. -/
+inductive OrigenSenador where
+  /-- [CE 69.2] [CE 69.3] [CE 69.4] Senador elegido en una circunscripción. -/
+  | circunscripcion (c : CircunscripcionSenado)
+  /-- [CE 69.5] Senador designado por una Comunidad Autónoma. -/
+  | comunidadAutonoma (id : Nat)
+  deriving Repr, DecidableEq
+
+/-- [CE 69.1] Todo Senador representa a un territorio. -/
+def representaAUnTerritorio (_ : OrigenSenador) : Bool := true
+
+theorem todo_senador_representa_un_territorio (o : OrigenSenador) :
+    representaAUnTerritorio o = true := by cases o <;> rfl
+
+/-- [CE 69.3] Islas de las que la Constitución dice que eligen Senadores, contadas una a una. -/
+def islasConSenadores : Nat := IslaMayor.todas.length + IslaMenor.todas.length
+
+theorem son_once_islas : islasConSenadores = 11 := by decide
+
+/-- [CE 69.3] Eficacia de las circunscripciones de Ibiza y de Formentera: la disposición
+transitoria única de la Reforma de 19 de mayo de 2026 pospone su creación hasta las primeras
+elecciones posteriores a su entrada en vigor. Hasta entonces ambas islas forman una sola
+circunscripción con un Senador. -/
+def islasMenoresSeparadas : Bool := false
+
+/-- [CE 69.3] Senadores que eligen las islas menores: ocho si Ibiza y Formentera son
+circunscripciones distintas (redacción de 2026 ya eficaz) y siete mientras subsista la agrupación,
+porque entonces ambas islas eligen un solo Senador entre las dos. -/
+def senadoresDeLasIslasMenores (separadas : Bool) : Nat :=
+  if separadas then IslaMenor.todas.length else IslaMenor.todas.length - 1
+
+/-- [CE 69.3] Senadores de las islas mayores: tres por cada una de las tres islas. -/
+def senadoresDeLasIslasMayores : Nat :=
+  (IslaMayor.todas.map (fun i => senadoresQueElige (.islaMayor i))).sum
+
+theorem senadores_islas_mayores : senadoresDeLasIslasMayores = 9 := by decide
+theorem senadores_islas_menores_agrupadas : senadoresDeLasIslasMenores false = 7 := by decide
+theorem senadores_islas_menores_separadas : senadoresDeLasIslasMenores true = 8 := by decide
+
+/-- Número de provincias peninsulares (las cincuenta provincias menos las tres insulares). Es un
+dato del régimen provincial (art. 137 y Título VIII), no de este capítulo: la Constitución no
+enumera las provincias. -/
+def provinciasPeninsulares : Nat := 47
+
+/-- [CE 69.2] [CE 69.3] [CE 69.4] Senadores elegidos en las circunscripciones: cuatro por cada
+provincia peninsular, los de las islas y los de Ceuta y Melilla. -/
+def senadoresElectos (islasSeparadas : Bool) : Nat :=
+  4 * provinciasPeninsulares + senadoresDeLasIslasMayores +
+    senadoresDeLasIslasMenores islasSeparadas + senadoresQueElige .ceuta +
+    senadoresQueElige .melilla
+
+/-- Con la agrupación Ibiza-Formentera, los senadores electos son 208 (cuatro por cada una de las
+47 provincias peninsulares, 9 de las islas mayores, 7 de las menores y 4 de Ceuta y Melilla): es el
+número que ha regido hasta ahora. -/
+theorem senadores_electos_antes_de_la_reforma : senadoresElectos false = 208 := by decide
+
+/-- Con la agrupación de Ibiza y Formentera que rige hoy, los senadores electos son 208. -/
+theorem senadores_electos_hoy : senadoresElectos islasMenoresSeparadas = 208 := by decide
+
+/-- Una vez eficaz la reforma de 2026, Ibiza y Formentera eligen un Senador cada una y los
+senadores electos pasan a ser 209. -/
+theorem senadores_electos_tras_la_reforma : senadoresElectos true = 209 := by decide
+
+/-- [CE 69.5] Senadores que designa cada Comunidad Autónoma: uno, más otro por cada millón de
+habitantes de su territorio. Interpretación: el «millón» se cuenta por millones completos, que es
+la lectura aplicada siempre (una Comunidad con 6.700.000 habitantes designa siete). -/
+def senadoresAutonomicos (habitantes : Nat) : Nat := 1 + habitantes / 1_000_000
+
+theorem toda_comunidad_designa_al_menos_un_senador (habitantes : Nat) :
+    1 ≤ senadoresAutonomicos habitantes := by
+  unfold senadoresAutonomicos; omega
+
+theorem cada_millon_anade_un_senador (millones : Nat) :
+    senadoresAutonomicos (millones * 1_000_000) = 1 + millones := by
+  unfold senadoresAutonomicos
+  rw [Nat.mul_div_cancel millones (by decide)]
+
+example : senadoresAutonomicos 6_700_000 = 7 := by decide
+example : senadoresAutonomicos 999_999 = 1 := by decide
+example : senadoresAutonomicos 1_000_000 = 2 := by decide
+
+/-- Más habitantes nunca dan menos senadores autonómicos. -/
+theorem senadores_autonomicos_monotono {a b : Nat} (h : a ≤ b) :
+    senadoresAutonomicos a ≤ senadoresAutonomicos b := by
+  unfold senadoresAutonomicos
+  omega
+
+/-- [CE 69.5] Órgano que designa a los senadores autonómicos. -/
+inductive OrganoDesignante where
+  /-- [CE 69.5] La Asamblea legislativa de la Comunidad. -/
+  | asambleaLegislativa
+  /-- [CE 69.5] En su defecto, el órgano colegiado superior de la Comunidad. -/
+  | organoColegiadoSuperior
+  deriving Repr, DecidableEq
+
+/-- [CE 69.5] La designación corresponde a la Asamblea legislativa o, en su defecto, al órgano
+colegiado superior. -/
+def organoQueDesigna (hayAsambleaLegislativa : Bool) : OrganoDesignante :=
+  if hayAsambleaLegislativa then .asambleaLegislativa else .organoColegiadoSuperior
+
+example : organoQueDesigna true = .asambleaLegislativa := by decide
+example : organoQueDesigna false = .organoColegiadoSuperior := by decide
+
+/-- [CE 69.5] Reparto de los senadores autonómicos entre los grupos de la Comunidad: los
+Estatutos deben asegurar la adecuada representación proporcional, es decir, que quien tiene más
+apoyo no obtenga menos puestos que quien tiene menos. -/
+def RepartoProporcionalAutonomico (reparto : List (Nat × Nat)) : Prop :=
+  proporcional reparto = true
+
+instance (reparto : List (Nat × Nat)) : Decidable (RepartoProporcionalAutonomico reparto) :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : RepartoProporcionalAutonomico [(100, 4), (50, 2)] := by decide
+example : ¬ RepartoProporcionalAutonomico [(100, 1), (50, 5)] := by decide
+
+/-! ## Inelegibilidades e incompatibilidades (art. 70) -/
+
+/-- [CE 70.1] Causas de inelegibilidad e incompatibilidad que la ley electoral comprende en todo
+caso. La ley puede añadir otras: no se modelan. -/
+inductive CausaInelegibilidad where
+  /-- [CE 70.1] Los componentes del Tribunal Constitucional. -/
+  | tribunalConstitucional
+  /-- [CE 70.1] Los altos cargos de la Administración del Estado. -/
+  | altoCargoDeLaAdministracion
+  /-- [CE 70.1] El Defensor del Pueblo. -/
+  | defensorDelPueblo
+  /-- [CE 70.1] Los Magistrados, Jueces y Fiscales en activo. -/
+  | juezOFiscalEnActivo
+  /-- [CE 70.1] Los militares profesionales y los miembros de las Fuerzas y Cuerpos de Seguridad
+  y Policía en activo. -/
+  | militarOPoliciaEnActivo
+  /-- [CE 70.1] Los miembros de las Juntas Electorales. -/
+  | miembroDeJuntaElectoral
+  deriving Repr, DecidableEq
+
+/-- [CE 70.1] ¿Es inelegible quien está en la causa `c`? En la causa de los altos cargos de la
+Administración el propio apartado exceptúa a los miembros del Gobierno. -/
+def esInelegible (c : CausaInelegibilidad) (esMiembroDelGobierno : Bool) : Prop :=
+  match c with
+  | .altoCargoDeLaAdministracion => esMiembroDelGobierno = false
+  | _ => True
+
+instance (c : CausaInelegibilidad) (b : Bool) : Decidable (esInelegible c b) := by
+  cases c <;> simp only [esInelegible] <;> infer_instance
+
+example : esInelegible .tribunalConstitucional false := by decide
+example : esInelegible .altoCargoDeLaAdministracion false := by decide
+example : ¬ esInelegible .altoCargoDeLaAdministracion true := by decide
+
+/-- [CE 70.1] Un miembro del Gobierno no es inelegible por ser alto cargo de la Administración:
+es la excepción que el propio apartado establece. -/
+theorem los_miembros_del_gobierno_no_son_inelegibles :
+    ¬ esInelegible .altoCargoDeLaAdministracion true := by decide
+
+/-- Las demás causas del art. 70.1 no admiten excepción alguna: quien es Defensor del Pueblo es
+inelegible aunque sea miembro del Gobierno. -/
+theorem las_demas_causas_no_admiten_excepcion (b : Bool) :
+    esInelegible .defensorDelPueblo b := by simp [esInelegible]
+
+/-- [CE 70.2] Acta de un miembro de las Cámaras: su validez y sus credenciales están sometidas a
+control judicial. -/
+structure Acta where
+  /-- ¿Se ha impugnado la validez del acta o de las credenciales? -/
+  impugnada : Bool := false
+  /-- ¿La impugnación la resuelve un órgano judicial? -/
+  resueltaPorJuez : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 70.2] Si el acta se impugna, su validez solo queda conforme a la Constitución si la
+resuelve un juez: no basta con que la decida la propia Cámara. -/
+def Acta.Conforme (a : Acta) : Prop := a.impugnada = false ∨ a.resueltaPorJuez = true
+
+instance (a : Acta) : Decidable a.Conforme := inferInstanceAs (Decidable (_ ∨ _))
+
+example : Acta.Conforme {} := by decide
+example : Acta.Conforme { impugnada := true, resueltaPorJuez := true } := by decide
+example : ¬ Acta.Conforme { impugnada := true } := by decide
+
+/-- La Cámara no puede resolver por sí sola una impugnación del acta: hace falta el control
+judicial del art. 70.2. -/
+theorem el_acta_impugnada_exige_juez (a : Acta) (h : a.impugnada = true)
+    (hj : a.resueltaPorJuez = false) : ¬ a.Conforme := by
+  simp [Acta.Conforme, h, hj]
+
+/-! ## Inviolabilidad, inmunidad y estatuto de los miembros (art. 71) -/
+
+/-- [CE 71.1] Actuación de un Diputado o Senador: opinión o conducta, en ejercicio de sus
+funciones o no. -/
+structure Actuacion where
+  /-- ¿Se trata de una opinión manifestada? -/
+  esOpinion : Bool := false
+  /-- ¿Se manifiesta en el ejercicio de sus funciones? -/
+  enEjercicioDeSusFunciones : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 71.1] Inviolabilidad: no se puede perseguir a un miembro de las Cámaras por las opiniones
+manifestadas en el ejercicio de sus funciones. -/
+def Actuacion.Perseguible (a : Actuacion) : Prop :=
+  (a.esOpinion && a.enEjercicioDeSusFunciones) = false
+
+instance (a : Actuacion) : Decidable a.Perseguible := by
+  unfold Actuacion.Perseguible; infer_instance
+
+example : ¬ ({ esOpinion := true, enEjercicioDeSusFunciones := true } : Actuacion).Perseguible := by
+  decide
+example : ({ esOpinion := true } : Actuacion).Perseguible := by decide
+example : ({ enEjercicioDeSusFunciones := true } : Actuacion).Perseguible := by decide
+
+/-- La inviolabilidad del art. 71.1 cubre solo opiniones: una conducta ilícita no queda amparada
+aunque se realice en el ejercicio de las funciones. -/
+theorem la_inviolabilidad_solo_cubre_opiniones (a : Actuacion)
+    (h : a.esOpinion = false) : a.Perseguible := by
+  simp [Actuacion.Perseguible, h]
+
+/-- [CE 71.2] Medida que se quiere adoptar contra un Diputado o Senador. -/
+inductive Medida where
+  /-- Detención. -/
+  | detencion
+  /-- Inculpación o procesamiento. -/
+  | procesamiento
+  deriving Repr, DecidableEq
+
+/-- [CE 71.2] Situación en que se pretende detener o procesar a un miembro de las Cámaras. -/
+structure Inmunidad where
+  medida : Medida := .detencion
+  /-- ¿Está en el período de su mandato? -/
+  enPeriodoDeMandato : Bool := true
+  /-- ¿Es un caso de flagrante delito? -/
+  flagranteDelito : Bool := false
+  /-- ¿Ha autorizado la Cámara respectiva? -/
+  autorizadaPorLaCamara : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 71.2] Durante el mandato solo cabe detener por flagrante delito, y no cabe inculpar ni
+procesar sin previa autorización de la Cámara respectiva. -/
+def Inmunidad.Conforme (i : Inmunidad) : Prop :=
+  i.enPeriodoDeMandato = false ∨ i.autorizadaPorLaCamara = true ∨
+    (i.medida = .detencion ∧ i.flagranteDelito = true)
+
+instance (i : Inmunidad) : Decidable i.Conforme :=
+  inferInstanceAs (Decidable (_ ∨ _ ∨ _))
+
+example : Inmunidad.Conforme { medida := .detencion, flagranteDelito := true } := by decide
+example : Inmunidad.Conforme { medida := .procesamiento, autorizadaPorLaCamara := true } := by decide
+example : Inmunidad.Conforme { enPeriodoDeMandato := false } := by decide
+example : ¬ Inmunidad.Conforme { medida := .detencion } := by decide
+example : ¬ Inmunidad.Conforme { medida := .procesamiento } := by decide
+
+/-- Sin autorización de la Cámara no se puede procesar a un Diputado o Senador durante su
+mandato. -/
+theorem procesar_exige_autorizacion (i : Inmunidad) (hm : i.medida = .procesamiento)
+    (hd : i.enPeriodoDeMandato = true) (ha : i.autorizadaPorLaCamara = false) : ¬ i.Conforme := by
+  simp [Inmunidad.Conforme, hm, hd, ha]
+
+/-- Fuera del período del mandato la inmunidad del art. 71.2 no juega: se puede detener y procesar
+como a cualquier ciudadano. -/
+theorem fuera_del_mandato_no_hay_inmunidad (i : Inmunidad) (h : i.enPeriodoDeMandato = false) :
+    i.Conforme := by
+  simp [Inmunidad.Conforme, h]
+
+/-- [CE 71.3] En las causas contra Diputados y Senadores es competente la Sala de lo Penal del
+Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`. -/
+def tribunalCompetente (_ : Camara) : Organo := .tribunalSupremo
+
+theorem causas_de_los_miembros_van_al_supremo :
+    tribunalCompetente .congreso = .tribunalSupremo ∧
+      tribunalCompetente .senado = .tribunalSupremo := by decide
+
+example : tribunalCompetente .senado ≠ .tribunalConstitucional := by decide
+
+/-- [CE 71.4] La asignación de los Diputados y Senadores la fija la Cámara respectiva. -/
+def organoQueFijaLaAsignacion (c : Camara) : Organo := .camara c
+
+theorem cada_camara_fija_su_asignacion :
+    organoQueFijaLaAsignacion .congreso = .camara .congreso := rfl
+
+/-- El Gobierno no fija la asignación de los miembros de las Cámaras. -/
+theorem el_gobierno_no_fija_la_asignacion :
+    organoQueFijaLaAsignacion .senado ≠ .gobierno := by decide
+
+/-! ## Reglamentos, Mesas y Presidentes (art. 72) -/
+
+/-- [CE 72.1] Aprobación del Reglamento de una Cámara: votación final sobre la totalidad del
+texto. -/
+structure AprobacionReglamento where
+  camara : Camara := .congreso
+  /-- Votación final sobre el conjunto del Reglamento. -/
+  votacion : Votacion
+  /-- ¿Se ha votado el texto entero en un solo acto final? -/
+  votacionFinalSobreLaTotalidad : Bool := true
+  deriving Repr
+
+/-- [CE 72.1] El Reglamento y su reforma requieren votación final sobre su totalidad, aprobada por
+mayoría absoluta. -/
+def AprobacionReglamento.Valida (a : AprobacionReglamento) : Prop :=
+  a.votacionFinalSobreLaTotalidad = true ∧ Mayoria.absoluta.Alcanza a.votacion
+
+instance (a : AprobacionReglamento) : Decidable a.Valida :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : AprobacionReglamento.Valida
+    { votacion := { miembros := 350, aFavor := 176, enContra := 100 } } := by decide
+example : ¬ AprobacionReglamento.Valida
+    { votacion := { miembros := 350, aFavor := 175, enContra := 100 } } := by decide
+
+/-- Sin votación final sobre la totalidad no hay Reglamento válido, aunque haya mayoría absoluta
+en votaciones parciales. -/
+theorem el_reglamento_se_vota_entero (a : AprobacionReglamento)
+    (h : a.votacionFinalSobreLaTotalidad = false) : ¬ a.Valida := by
+  simp [AprobacionReglamento.Valida, h]
+
+/-- [CE 72.1] Cada Cámara aprueba autónomamente su presupuesto. -/
+def organoQueApruebaElPresupuesto (c : Camara) : Organo := .camara c
+
+theorem el_gobierno_no_aprueba_los_presupuestos_de_las_camaras :
+    organoQueApruebaElPresupuesto .congreso ≠ .gobierno := by decide
+
+/-- [CE 72.1] El Estatuto del Personal de las Cortes Generales se regula de común acuerdo por las
+dos Cámaras. -/
+def AcuerdoDeLasDosCamaras (camaras : List Camara) : Prop :=
+  camarasDeLasCortes.all (fun c => c ∈ camaras) = true
+
+instance (camaras : List Camara) : Decidable (AcuerdoDeLasDosCamaras camaras) :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : AcuerdoDeLasDosCamaras [.congreso, .senado] := by decide
+example : ¬ AcuerdoDeLasDosCamaras [.congreso] := by decide
+
+/-- El Estatuto del Personal no lo aprueba una Cámara sola ni el Gobierno: hacen falta las dos. -/
+theorem el_estatuto_del_personal_exige_las_dos_camaras (c : Camara) :
+    ¬ AcuerdoDeLasDosCamaras [c] := by
+  cases c <;> decide
+
+/-- [CE 72.2] Votación de un mismo texto en cada una de las Cámaras. -/
+structure VotacionDeAmbasCamaras where
+  congreso : Votacion
+  senado : Votacion
+  deriving Repr
+
+/-- [CE 72.2] El Reglamento de las Cortes Generales, que rige las sesiones conjuntas, se aprueba
+por mayoría absoluta de cada Cámara. -/
+def ReglamentoDeLasCortesAprobado (v : VotacionDeAmbasCamaras) : Prop :=
+  Mayoria.absoluta.Alcanza v.congreso ∧ Mayoria.absoluta.Alcanza v.senado
+
+instance (v : VotacionDeAmbasCamaras) : Decidable (ReglamentoDeLasCortesAprobado v) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : ReglamentoDeLasCortesAprobado
+    { congreso := { miembros := 350, aFavor := 176, enContra := 170 }
+      senado := { miembros := 265, aFavor := 133, enContra := 130 } } := by decide
+example : ¬ ReglamentoDeLasCortesAprobado
+    { congreso := { miembros := 350, aFavor := 350, enContra := 0 }
+      senado := { miembros := 265, aFavor := 132, enContra := 130 } } := by decide
+
+/-- [CE 72.2] Las sesiones conjuntas las preside el Presidente del Congreso. -/
+def presideSesionConjunta : Camara := .congreso
+
+theorem sesion_conjunta_la_preside_el_congreso :
+    presideSesionConjunta = .congreso := rfl
+
+/-- La sesión conjunta no la preside el Senado: el art. 72.2 se la atribuye al Congreso. -/
+theorem el_senado_no_preside_la_sesion_conjunta : presideSesionConjunta ≠ .senado := by decide
+
+/-- [CE 72.2] Cada Cámara elige a su Presidente y a los demás miembros de su Mesa. -/
+def electorDeLaMesa (c : Camara) : Organo := .camara c
+
+theorem cada_camara_elige_su_mesa (c : Camara) : electorDeLaMesa c = .camara c := rfl
+
+/-- El Gobierno no elige la Mesa de ninguna Cámara. -/
+theorem el_gobierno_no_elige_la_mesa : electorDeLaMesa .congreso ≠ .gobierno := by decide
+
+/-- [CE 72.3] Titular de los poderes administrativos y de policía dentro de la sede de una Cámara:
+su Presidente. -/
+def titularDeLaSede (c : Camara) : Organo := .camara c
+
+/-- [CE 72.3] En el interior de la sede manda el Presidente de la Cámara, no el Gobierno. -/
+theorem el_gobierno_no_manda_en_la_sede (c : Camara) : titularDeLaSede c ≠ .gobierno := by
+  cases c <;> decide
+
+/-! ## Períodos de sesiones y sesiones extraordinarias (art. 73) -/
+
+/-- Meses del año. Propuesta para el núcleo: debería vivir en `Nucleo/Tiempo.lean`. -/
+inductive Mes where
+  | enero | febrero | marzo | abril | mayo | junio
+  | julio | agosto | septiembre | octubre | noviembre | diciembre
+  deriving Repr, DecidableEq
+
+/-- Los doce meses, con `Repr` para ilustrar los períodos de sesiones. -/
+def Mes.todos : List Mes :=
+  [.enero, .febrero, .marzo, .abril, .mayo, .junio, .julio, .agosto, .septiembre, .octubre,
+   .noviembre, .diciembre]
+
+/-- [CE 73.1] Períodos ordinarios de sesiones: de septiembre a diciembre y de febrero a junio. -/
+def enPeriodoOrdinario : Mes → Bool
+  | .septiembre | .octubre | .noviembre | .diciembre => true
+  | .febrero | .marzo | .abril | .mayo | .junio => true
+  | .enero | .julio | .agosto => false
+
+/-- [CE 73.1] Los dos períodos ordinarios de sesiones de cada año. -/
+def periodosOrdinarios : List (Mes × Mes) := [(.septiembre, .diciembre), (.febrero, .junio)]
+
+theorem dos_periodos_ordinarios_al_anio : periodosOrdinarios.length = 2 := by decide
+
+example : enPeriodoOrdinario .septiembre := by decide
+example : enPeriodoOrdinario .junio := by decide
+example : ¬ enPeriodoOrdinario .agosto := by decide
+
+/-- Los meses en que las Cámaras no están en período ordinario de sesiones: enero, julio y
+agosto. -/
+theorem meses_sin_periodo_ordinario :
+    Mes.todos.filter (fun m => !enPeriodoOrdinario m) = [.enero, .julio, .agosto] := by decide
+
+/-- [CE 73.2] Quién puede pedir una sesión extraordinaria. -/
+inductive SolicitanteSesion where
+  /-- [CE 73.2] El Gobierno. -/
+  | gobierno
+  /-- [CE 73.2] La Diputación Permanente. -/
+  | diputacionPermanente
+  /-- [CE 73.2] La mayoría absoluta de los miembros de cualquiera de las Cámaras. -/
+  | mayoriaAbsolutaDeUnaCamara (c : Camara)
+  deriving Repr, DecidableEq
+
+/-- [CE 73.2] Petición de sesión extraordinaria. -/
+structure PeticionSesion where
+  solicitante : SolicitanteSesion := .gobierno
+  /-- Miembros de la Cámara que respaldan la petición. -/
+  firmantes : Nat := 0
+  /-- Miembros de derecho de esa Cámara. -/
+  miembrosDeLaCamara : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- [CE 73.2] La petición es válida si la hacen el Gobierno o la Diputación Permanente, o si la
+respalda la mayoría absoluta de los miembros de una Cámara. -/
+def PeticionSesion.Valida (p : PeticionSesion) : Prop :=
+  match p.solicitante with
+  | .gobierno | .diputacionPermanente => True
+  | .mayoriaAbsolutaDeUnaCamara _ => 2 * p.firmantes > p.miembrosDeLaCamara
+
+instance (p : PeticionSesion) : Decidable p.Valida := by
+  cases p with
+  | mk solicitante firmantes miembrosDeLaCamara =>
+    cases solicitante <;> simp only [PeticionSesion.Valida] <;> infer_instance
+
+example : PeticionSesion.Valida { solicitante := .gobierno } := by decide
+example : PeticionSesion.Valida
+    { solicitante := .mayoriaAbsolutaDeUnaCamara .congreso, firmantes := 176,
+      miembrosDeLaCamara := 350 } := by decide
+example : ¬ PeticionSesion.Valida
+    { solicitante := .mayoriaAbsolutaDeUnaCamara .congreso, firmantes := 175,
+      miembrosDeLaCamara := 350 } := by decide
+
+/-- Un Diputado solo, sin la mayoría absoluta de la Cámara, no puede pedir sesión extraordinaria:
+el art. 73.2 exige la mayoría absoluta. -/
+theorem un_diputado_no_basta_para_convocar_las_camaras :
+    ¬ PeticionSesion.Valida
+      { solicitante := .mayoriaAbsolutaDeUnaCamara .congreso, firmantes := 1,
+        miembrosDeLaCamara := 350 } := by decide
+
+/-- [CE 73.2] Sesión extraordinaria: orden del día determinado y clausura al agotarse. -/
+structure SesionExtraordinaria where
+  /-- Asuntos que integran el orden del día. -/
+  ordenDelDia : List Nat := []
+  /-- ¿Se ha agotado el orden del día? -/
+  agotado : Bool := false
+  /-- ¿Está clausurada? -/
+  clausurada : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 73.2] La sesión extraordinaria se convoca sobre un orden del día determinado. -/
+def SesionExtraordinaria.BienConvocada (s : SesionExtraordinaria) : Prop := s.ordenDelDia ≠ []
+
+instance (s : SesionExtraordinaria) : Decidable s.BienConvocada :=
+  inferInstanceAs (Decidable (_ ≠ _))
+
+/-- [CE 73.2] Agotado el orden del día, la sesión extraordinaria se clausura. -/
+def SesionExtraordinaria.DebeClausurarse (s : SesionExtraordinaria) : Prop :=
+  s.agotado = true → s.clausurada = true
+
+instance (s : SesionExtraordinaria) : Decidable s.DebeClausurarse :=
+  inferInstanceAs (Decidable (_ → _))
+
+example : SesionExtraordinaria.BienConvocada { ordenDelDia := [1, 2] } := by decide
+example : ¬ SesionExtraordinaria.BienConvocada {} := by decide
+example : SesionExtraordinaria.DebeClausurarse { agotado := true, clausurada := true } := by decide
+example : ¬ SesionExtraordinaria.DebeClausurarse { agotado := true } := by decide
+
+/-- Una sesión extraordinaria no puede seguir abierta con el orden del día agotado. -/
+theorem no_hay_sesion_extraordinaria_con_el_orden_agotado :
+    ¬ SesionExtraordinaria.DebeClausurarse { agotado := true, clausurada := false } := by decide
+
+/-! ## Sesiones conjuntas y Comisión Mixta (art. 74) -/
+
+/-- [CE 74.2] Materias en que las Cámaras deciden por separado y, si discrepan, actúa una Comisión
+Mixta. Las dos últimas están en el Título VIII y se citan por remisión. -/
+inductive MateriaDeAcuerdo where
+  /-- [CE 94.1] Autorización previa de las Cortes para obligarse por determinados tratados.
+  -- ENLACE: CE art. 94 (TituloIII.Tratados) -/
+  | tratados
+  /-- [CE 145.2] Autorización de los acuerdos de cooperación entre Comunidades Autónomas.
+  -- ENLACE: CE art. 145 (TituloVIII) -/
+  | acuerdosDeCooperacion
+  /-- [CE 158.2] Distribución de los recursos del Fondo de Compensación.
+  -- ENLACE: CE art. 158 (TituloVIII) -/
+  | fondoDeCompensacion
+  deriving Repr, DecidableEq
+
+/-- [CE 74.1] Asuntos que pueden someterse a las Cortes Generales. `corona` recoge las
+competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales
+(arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2). -/
+inductive AsuntoCortes where
+  /-- [CE 74.1] Competencia no legislativa del Título II: provisión de la sucesión, Regencia,
+  tutor del Rey y juramentos ante las Cortes.
+  -- ENLACE: CE arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2 (TituloII) -/
+  | corona (a : Articulo)
+  /-- [CE 74.1] Asunto legislativo: no va a sesión conjunta. -/
+  | legislativo
+  /-- [CE 74.2] Decisión de los arts. 94.1, 145.2 y 158.2: mayoría de cada Cámara, no sesión
+  conjunta. -/
+  | acuerdoEntreCamaras (m : MateriaDeAcuerdo)
+  deriving Repr, DecidableEq
+
+/-- [CE 74.1] Las Cámaras se reúnen en sesión conjunta para las competencias no legislativas que
+el Título II atribuye expresamente a las Cortes Generales. -/
+def requiereSesionConjunta : AsuntoCortes → Bool
+  | .corona _ => true
+  | .legislativo => false
+  | .acuerdoEntreCamaras _ => false
+
+example : requiereSesionConjunta (.corona 61) := by decide
+example : ¬ requiereSesionConjunta .legislativo := by decide
+
+/-- Los asuntos legislativos no se deciden en sesión conjunta: cada Cámara los vota por
+separado. -/
+theorem lo_legislativo_no_va_a_sesion_conjunta :
+    requiereSesionConjunta .legislativo = false := by decide
+
+/-- Las decisiones de los arts. 94.1, 145.2 y 158.2 tampoco van a sesión conjunta: el art. 74.2
+las reserva a la mayoría de cada Cámara, con Comisión Mixta si discrepan. -/
+theorem las_materias_del_apartado_2_no_van_a_sesion_conjunta (m : MateriaDeAcuerdo) :
+    requiereSesionConjunta (.acuerdoEntreCamaras m) = false := by
+  cases m <;> decide
+
+/-- En sesión conjunta las Cámaras ejercen solo competencias no legislativas: lo que no es del
+Título II no puede decidirse así. -/
+theorem sesion_conjunta_es_no_legislativa (a : AsuntoCortes)
+    (h : requiereSesionConjunta a = true) : ∃ art, a = .corona art := by
+  cases a with
+  | corona art => exact ⟨art, rfl⟩
+  | legislativo => simp [requiereSesionConjunta] at h
+  | acuerdoEntreCamaras m => cases m <;> simp [requiereSesionConjunta] at h
+
+/-- [CE 74.2] En el caso del art. 94.1 el procedimiento se inicia en el Congreso; en los de los
+arts. 145.2 y 158.2, en el Senado. -/
+def camaraQueInicia : MateriaDeAcuerdo → Camara
+  | .tratados => .congreso
+  | .acuerdosDeCooperacion => .senado
+  | .fondoDeCompensacion => .senado
+
+theorem inicia_el_congreso_los_tratados : camaraQueInicia .tratados = .congreso := by decide
+
+/-- Los acuerdos entre Comunidades Autónomas se tramitan iniciando por el Senado. -/
+theorem inicia_el_senado_la_cooperacion :
+    camaraQueInicia .acuerdosDeCooperacion = .senado := by decide
+
+/-- [CE 74.2] Tramitación de una decisión de las del apartado 2 del art. 74. -/
+structure TramiteAcuerdo where
+  materia : MateriaDeAcuerdo := .tratados
+  /-- Votación del texto en cada Cámara. -/
+  votacion : VotacionDeAmbasCamaras :=
+    ⟨{ miembros := 350, aFavor := 0, enContra := 0 },
+     { miembros := 265, aFavor := 0, enContra := 0 }⟩
+  /-- ¿Discreparon las Cámaras, de modo que hubo Comisión Mixta? -/
+  huboComisionMixta : Bool := false
+  /-- Diputados en la Comisión Mixta. -/
+  diputadosEnLaComision : Nat := 0
+  /-- Senadores en la Comisión Mixta. -/
+  senadoresEnLaComision : Nat := 0
+  /-- Votación final del Congreso cuando el texto de la Comisión no se aprueba. -/
+  decisionDelCongreso : Votacion := { miembros := 350, aFavor := 0, enContra := 0 }
+  deriving Repr
+
+/-- [CE 74.2] La Comisión Mixta se compone de igual número de Diputados y de Senadores. -/
+def TramiteAcuerdo.ComisionParitaria (t : TramiteAcuerdo) : Prop :=
+  t.diputadosEnLaComision = t.senadoresEnLaComision
+
+instance (t : TramiteAcuerdo) : Decidable t.ComisionParitaria :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- [CE 74.2] Interpretación: la «mayoría de cada una de las Cámaras» se toma como mayoría simple
+de cada Cámara; el texto no exige mayoría absoluta ni cualificada para el acuerdo. -/
+def TramiteAcuerdo.Aprobado (t : TramiteAcuerdo) : Prop :=
+  Mayoria.simple.Alcanza t.votacion.congreso ∧ Mayoria.simple.Alcanza t.votacion.senado
+
+/-- [CE 74.2] Si no se aprueba en la forma establecida, decide el Congreso por mayoría absoluta.
+Antes debe haberse intentado el acuerdo y, por tanto, haber habido Comisión Mixta paritaria. -/
+def TramiteAcuerdo.DecideElCongreso (t : TramiteAcuerdo) : Prop :=
+  ¬ t.Aprobado ∧ t.huboComisionMixta = true ∧ t.ComisionParitaria ∧
+    Mayoria.absoluta.Alcanza t.decisionDelCongreso
+
+instance (t : TramiteAcuerdo) : Decidable t.Aprobado := inferInstanceAs (Decidable (_ ∧ _))
+instance (t : TramiteAcuerdo) : Decidable t.DecideElCongreso := by
+  unfold TramiteAcuerdo.DecideElCongreso; infer_instance
+
+example : TramiteAcuerdo.Aprobado
+    { votacion := ⟨{ miembros := 350, aFavor := 200, enContra := 150 },
+                    { miembros := 265, aFavor := 140, enContra := 120 }⟩ } := by decide
+example : ¬ TramiteAcuerdo.Aprobado
+    { votacion := ⟨{ miembros := 350, aFavor := 150, enContra := 200 },
+                    { miembros := 265, aFavor := 140, enContra := 120 }⟩ } := by decide
+
+example : TramiteAcuerdo.DecideElCongreso
+    { votacion := ⟨{ miembros := 350, aFavor := 150, enContra := 200 },
+                    { miembros := 265, aFavor := 120, enContra := 140 }⟩,
+      huboComisionMixta := true, diputadosEnLaComision := 7, senadoresEnLaComision := 7,
+      decisionDelCongreso := { miembros := 350, aFavor := 176, enContra := 174 } } := by decide
+example : ¬ TramiteAcuerdo.DecideElCongreso
+    { votacion := ⟨{ miembros := 350, aFavor := 200, enContra := 150 },
+                    { miembros := 265, aFavor := 140, enContra := 120 }⟩,
+      huboComisionMixta := true, diputadosEnLaComision := 7, senadoresEnLaComision := 7,
+      decisionDelCongreso := { miembros := 350, aFavor := 350, enContra := 0 } } := by decide
+
+/-- Sin mayoría absoluta del Congreso no hay decisión que resuelva la discrepancia, por amplia que
+sea la mayoría simple. -/
+theorem sin_absoluta_del_congreso_no_hay_decision (t : TramiteAcuerdo)
+    (h : ¬ Mayoria.absoluta.Alcanza t.decisionDelCongreso) : ¬ t.DecideElCongreso :=
+  fun hd => h hd.2.2.2
+
+/-- La Comisión Mixta no decide por sí sola: solo cuando su texto no se aprueba decide el Congreso
+por mayoría absoluta. -/
+theorem la_comision_mixta_solo_propone (t : TramiteAcuerdo) (hd : t.DecideElCongreso) :
+    ¬ t.Aprobado := hd.1
+
+/-! ## Pleno y Comisiones (art. 75) -/
+
+/-- [CE 75.1] Las Cámaras funcionan en Pleno y por Comisiones. -/
+inductive Formacion where
+  | pleno
+  | comision
+  deriving Repr, DecidableEq
+
+/-- [CE 75.1] Las dos formas de funcionar de una Cámara. -/
+def Formacion.todas : List Formacion := [.pleno, .comision]
+
+/-- [CE 75.1] No hay una tercera forma de funcionar: Pleno o Comisión. -/
+theorem solo_pleno_o_comision (f : Formacion) : f ∈ Formacion.todas := by
+  cases f <;> decide
+
+/-- [CE 75.2] [CE 75.3] Texto cuya aprobación se delega en una Comisión Legislativa Permanente.
+Los Presupuestos y las leyes de bases no tienen constructor propio en `TipoNorma`; de ahí este
+tipo local. -/
+inductive TextoDelegable where
+  /-- Proyecto o proposición de ley ordinaria. -/
+  | leyOrdinaria
+  /-- [CE 75.3] Reforma constitucional. -/
+  | reformaConstitucional
+  /-- [CE 75.3] Cuestión internacional. -/
+  | cuestionInternacional
+  /-- [CE 75.3] Ley orgánica. -/
+  | leyOrganica
+  /-- [CE 75.3] Ley de bases. -/
+  | leyDeBases
+  /-- [CE 75.3] Presupuestos Generales del Estado. -/
+  | presupuestosGeneralesDelEstado
+  deriving Repr, DecidableEq
+
+/-- [CE 75.3] Quedan exceptuados de la delegación en comisión la reforma constitucional, las
+cuestiones internacionales, las leyes orgánicas y de bases y los Presupuestos Generales del
+Estado. -/
+def exceptuadoDeDelegacion : TextoDelegable → Bool
+  | .reformaConstitucional | .cuestionInternacional | .leyOrganica | .leyDeBases
+  | .presupuestosGeneralesDelEstado => true
+  | .leyOrdinaria => false
+
+/-- [CE 75.2] Entre los textos que el art. 75.3 menciona, solo la ley ordinaria es delegable. -/
+theorem solo_la_ley_ordinaria_es_delegable :
+    exceptuadoDeDelegacion .leyOrdinaria = false := by decide
+
+/-- [CE 75.2] [CE 75.3] Delegación de la aprobación de un texto en una Comisión Legislativa
+Permanente, con la posibilidad de que el Pleno recabe el debate y la votación. -/
+structure Delegacion where
+  texto : TextoDelegable := .leyOrdinaria
+  /-- ¿La comisión es legislativa y permanente? -/
+  comisionLegislativaPermanente : Bool := true
+  /-- ¿El Pleno ha recabado el debate y la votación? -/
+  recabadoPorElPleno : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 75.2] [CE 75.3] La comisión puede aprobar el texto si es legislativa permanente, si el
+Pleno no ha recabado el asunto y si la materia no está exceptuada. -/
+def Delegacion.AprobablePorComision (d : Delegacion) : Prop :=
+  d.comisionLegislativaPermanente = true ∧ d.recabadoPorElPleno = false ∧
+    exceptuadoDeDelegacion d.texto = false
+
+instance (d : Delegacion) : Decidable d.AprobablePorComision :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+example : Delegacion.AprobablePorComision { texto := .leyOrdinaria } := by decide
+example : ¬ Delegacion.AprobablePorComision { texto := .leyOrganica } := by decide
+example : ¬ Delegacion.AprobablePorComision
+    { texto := .presupuestosGeneralesDelEstado } := by decide
+example : ¬ Delegacion.AprobablePorComision
+    { texto := .leyOrdinaria, recabadoPorElPleno := true } := by decide
+example : ¬ Delegacion.AprobablePorComision
+    { texto := .leyOrdinaria, comisionLegislativaPermanente := false } := by decide
+
+/-- [CE 75.3] Los Presupuestos Generales del Estado no se aprueban en comisión. -/
+theorem los_presupuestos_no_se_delegan :
+    ¬ Delegacion.AprobablePorComision { texto := .presupuestosGeneralesDelEstado } := by decide
+
+/-- [CE 75.3] Tampoco una reforma constitucional. -/
+theorem la_reforma_constitucional_no_se_delega :
+    ¬ Delegacion.AprobablePorComision { texto := .reformaConstitucional } := by decide
+
+/-- [CE 75.2] El Pleno puede recabar en cualquier momento el debate y votación: recabar deja sin
+efecto la delegación, sea cual sea la materia. -/
+theorem el_pleno_puede_recabar (d : Delegacion) (h : d.recabadoPorElPleno = true) :
+    ¬ d.AprobablePorComision := by
+  simp [Delegacion.AprobablePorComision, h]
+
+/-! ## Comisiones de investigación (art. 76) -/
+
+/-- [CE 76.1] Órgano que nombra una comisión de investigación. -/
+inductive Nombramiento where
+  /-- [CE 76.1] El Congreso. -/
+  | porElCongreso
+  /-- [CE 76.1] El Senado. -/
+  | porElSenado
+  /-- [CE 76.1] Ambas Cámaras conjuntamente. -/
+  | porAmbasCamaras
+  deriving Repr, DecidableEq
+
+/-- [CE 76.1] Comisión de investigación sobre un asunto de interés público. -/
+structure ComisionInvestigacion where
+  nombramiento : Nombramiento := .porElCongreso
+  /-- Asunto objeto de la investigación (la Constitución no limita la materia). -/
+  asunto : Nat := 0
+  /-- ¿Es de interés público? -/
+  interesPublico : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 76.1] Cualquiera de las Cámaras, o ambas conjuntamente, puede nombrar una comisión de
+investigación sobre cualquier asunto de interés público. -/
+def ComisionInvestigacion.Nombrable (c : ComisionInvestigacion) : Prop :=
+  c.interesPublico = true
+
+instance (c : ComisionInvestigacion) : Decidable c.Nombrable :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : ComisionInvestigacion.Nombrable {} := by decide
+example : ¬ ComisionInvestigacion.Nombrable { interesPublico := false } := by decide
+
+/-- [CE 76.1] No hay límite material: cualquier asunto puede investigarse si es de interés
+público, y cualquiera de las tres formas de nombramiento sirve. -/
+theorem cualquier_asunto_puede_investigarse (n : Nombramiento) (asunto : Nat) :
+    (⟨n, asunto, true⟩ : ComisionInvestigacion).Nombrable := by
+  simp [ComisionInvestigacion.Nombrable]
+
+/-- [CE 76.1] Efectos que pueden atribuirse a las conclusiones de una comisión de
+investigación. -/
+inductive Efecto where
+  /-- Ser vinculantes para los Tribunales. -/
+  | vincularATribunales
+  /-- Afectar a las resoluciones judiciales. -/
+  | afectarResolucionesJudiciales
+  /-- Comunicar el resultado al Ministerio Fiscal. -/
+  | comunicarAlMinisterioFiscal
+  deriving Repr, DecidableEq
+
+/-- [CE 76.1] Efectos admitidos por la Constitución: solo la comunicación al Ministerio Fiscal.
+Las conclusiones no son vinculantes para los Tribunales ni afectan a las resoluciones judiciales. -/
+def efectosAdmitidos : List Efecto := [.comunicarAlMinisterioFiscal]
+
+theorem conclusiones_no_vinculan_a_los_tribunales :
+    Efecto.vincularATribunales ∉ efectosAdmitidos := by decide
+
+theorem conclusiones_no_afectan_a_las_resoluciones_judiciales :
+    Efecto.afectarResolucionesJudiciales ∉ efectosAdmitidos := by decide
+
+theorem el_resultado_puede_ir_al_fiscal :
+    Efecto.comunicarAlMinisterioFiscal ∈ efectosAdmitidos := by decide
+
+/-- [CE 76.1] ¿Puede la comisión adoptar el efecto `e`? -/
+def ComisionInvestigacion.PuedeAdoptar (_ : ComisionInvestigacion) (e : Efecto) : Prop :=
+  e ∈ efectosAdmitidos
+
+instance (c : ComisionInvestigacion) (e : Efecto) : Decidable (c.PuedeAdoptar e) :=
+  inferInstanceAs (Decidable (e ∈ efectosAdmitidos))
+
+example : ComisionInvestigacion.PuedeAdoptar {} .comunicarAlMinisterioFiscal := by decide
+example : ¬ ComisionInvestigacion.PuedeAdoptar {} .vincularATribunales := by decide
+example : ¬ ComisionInvestigacion.PuedeAdoptar {} .afectarResolucionesJudiciales := by decide
+
+/-- [CE 76.2] Citación a comparecer ante una Cámara. La ley regulará las sanciones por
+incumplimiento: no se modelan, solo se deja constancia de que hay una ley que las prevé. -/
+structure Citacion where
+  /-- ¿La ha requerido una Cámara? -/
+  requeridaPorUnaCamara : Bool := true
+  /-- ¿La ley prevé sanción por no comparecer? (dato de la ley, no de la Constitución) -/
+  sancionPrevistaPorLaLey : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 76.2] Es obligatorio comparecer a requerimiento de las Cámaras. -/
+def Citacion.ObligatorioComparecer (c : Citacion) : Prop := c.requeridaPorUnaCamara = true
+
+instance (c : Citacion) : Decidable c.ObligatorioComparecer :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : Citacion.ObligatorioComparecer {} := by decide
+example : ¬ Citacion.ObligatorioComparecer { requeridaPorUnaCamara := false } := by decide
+
+/-- La obligación de comparecer no depende de que la ley haya tipificado una sanción: nace del
+requerimiento de la Cámara. -/
+theorem comparecer_no_depende_de_la_sancion (c : Citacion) (b : Bool) :
+    ({ c with sancionPrevistaPorLaLey := b } : Citacion).ObligatorioComparecer ↔
+      c.ObligatorioComparecer := by
+  simp [Citacion.ObligatorioComparecer]
+
+/-! ## Peticiones (art. 77) -/
+
+/-- [CE 77.1] Petición dirigida a una Cámara. -/
+structure Peticion where
+  /-- ¿Es individual o colectiva? (ambas caben) -/
+  individual : Bool := true
+  /-- ¿Se presenta por escrito? -/
+  porEscrito : Bool := false
+  /-- ¿Se pretende presentar por manifestación ciudadana? -/
+  porManifestacionCiudadana : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 77.1] Las peticiones se admiten siempre por escrito; queda prohibida la presentación
+directa por manifestaciones ciudadanas. -/
+def Peticion.Admisible (p : Peticion) : Prop :=
+  p.porEscrito = true ∧ p.porManifestacionCiudadana = false
+
+instance (p : Peticion) : Decidable p.Admisible := inferInstanceAs (Decidable (_ ∧ _))
+
+example : Peticion.Admisible { porEscrito := true } := by decide
+example : Peticion.Admisible { individual := false, porEscrito := true } := by decide
+example : ¬ Peticion.Admisible { porEscrito := true, porManifestacionCiudadana := true } := by
+  decide
+example : ¬ Peticion.Admisible { porEscrito := false } := by decide
+
+/-- [CE 77.1] Individuales y colectivas se admiten igual: lo que discrimina no es quién pide, sino
+la forma. -/
+theorem individuales_y_colectivas_igual_admitidas :
+    Peticion.Admisible { individual := true, porEscrito := true } ∧
+      Peticion.Admisible { individual := false, porEscrito := true } := by decide
+
+/-- [CE 77.2] Tramitación de una petición recibida: remisión al Gobierno y explicación. -/
+structure TramitacionPeticion where
+  /-- ¿Se remite al Gobierno? -/
+  remitidaAlGobierno : Bool := false
+  /-- ¿La Cámara exige al Gobierno que se explique? -/
+  seExigeExplicacion : Bool := false
+  /-- ¿Se explica el Gobierno sobre el contenido? -/
+  elGobiernoSeExplica : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 77.2] Si la petición se remite al Gobierno y la Cámara exige que se explique, el Gobierno
+está obligado a explicarse sobre su contenido. -/
+def TramitacionPeticion.Conforme (t : TramitacionPeticion) : Prop :=
+  (t.remitidaAlGobierno = true ∧ t.seExigeExplicacion = true) → t.elGobiernoSeExplica = true
+
+instance (t : TramitacionPeticion) : Decidable t.Conforme :=
+  inferInstanceAs (Decidable (_ → _))
+
+example : TramitacionPeticion.Conforme
+    { remitidaAlGobierno := true, seExigeExplicacion := true, elGobiernoSeExplica := true } := by
+  decide
+example : ¬ TramitacionPeticion.Conforme
+    { remitidaAlGobierno := true, seExigeExplicacion := true } := by decide
+example : TramitacionPeticion.Conforme { remitidaAlGobierno := true } := by decide
+
+/-- El Gobierno está obligado a explicarse (art. 77.2), no a hacer lo que la petición pida: negarse
+a explicarse incumple la Constitución. -/
+theorem el_gobierno_debe_explicarse (t : TramitacionPeticion) (hr : t.remitidaAlGobierno = true)
+    (he : t.seExigeExplicacion = true) (hs : t.elGobiernoSeExplica = false) : ¬ t.Conforme := by
+  simp [TramitacionPeticion.Conforme, hr, he, hs]
+
+/-! ## La Diputación Permanente (art. 78) -/
+
+/-- [CE 78.1] Diputación Permanente de cada Cámara: mínimo de veintiún miembros que representan a
+los grupos parlamentarios en proporción a su importancia numérica. `repartoPorGrupos` es una lista
+de pares (importancia numérica del grupo, puestos que se le asignan). -/
+structure DiputacionPermanente where
+  camara : Camara := .congreso
+  miembros : Nat := 21
+  repartoPorGrupos : List (Nat × Nat) := []
+  deriving Repr
+
+/-- [CE 78.2] La Diputación Permanente está presidida por el Presidente de la Cámara respectiva. -/
+def presideLaDiputacion (c : Camara) : Organo := .camara c
+
+theorem la_diputacion_la_preside_su_camara (c : Camara) : presideLaDiputacion c = .camara c := rfl
+
+/-- La Diputación Permanente no la preside el Gobierno ni el Presidente de la otra Cámara. -/
+theorem el_gobierno_no_preside_la_diputacion :
+    presideLaDiputacion .senado ≠ .gobierno := by decide
+
+/-- [CE 78.1] La Diputación Permanente tiene al menos veintiún miembros y reparte sus puestos
+entre los grupos en proporción a su importancia numérica. -/
+def DiputacionPermanente.ComposicionValida (d : DiputacionPermanente) : Prop :=
+  21 ≤ d.miembros ∧ proporcional d.repartoPorGrupos = true
+
+instance (d : DiputacionPermanente) : Decidable d.ComposicionValida :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : DiputacionPermanente.ComposicionValida { miembros := 21 } := by decide
+example : ¬ DiputacionPermanente.ComposicionValida { miembros := 20 } := by decide
+example : ¬ DiputacionPermanente.ComposicionValida
+    { miembros := 30, repartoPorGrupos := [(100, 2), (50, 28)] } := by decide
+example : DiputacionPermanente.ComposicionValida
+    { miembros := 30, repartoPorGrupos := [(100, 20), (50, 10)] } := by decide
+
+/-- [CE 78.1] El mínimo de veintiún miembros es un suelo: por debajo no hay Diputación Permanente
+válida, sea cual sea la composición de los grupos. -/
+theorem la_diputacion_tiene_al_menos_veintiun_miembros (d : DiputacionPermanente)
+    (h : d.miembros < 21) : ¬ d.ComposicionValida := by
+  rintro ⟨h21, -⟩
+  omega
+
+/-- [CE 78.2] Motivos por los que la Diputación Permanente asume las facultades de la Cámara. -/
+inductive MotivoSuplencia where
+  /-- [CE 78.2] La Cámara ha sido disuelta. -/
+  | camaraDisuelta
+  /-- [CE 78.2] El mandato de la Cámara ha expirado. -/
+  | mandatoExpirado
+  deriving Repr, DecidableEq
+
+/-- [CE 78.2] Funciones de la Diputación Permanente. -/
+inductive FuncionDiputacion where
+  /-- [CE 73.2] Pedir sesión extraordinaria. -/
+  | pedirSesionExtraordinaria
+  /-- [CE 78.2] Asumir las facultades de la Cámara disuelta o con mandato expirado, de acuerdo con
+  los arts. 86 y 116. -- ENLACE: CE art. 86 (TituloIII.Leyes) y art. 116 (TituloV) -/
+  | asumirFacultades (motivo : MotivoSuplencia)
+  /-- [CE 78.2] Velar por los poderes de la Cámara cuando ésta no está reunida. -/
+  | velarPorLosPoderes
+  deriving Repr, DecidableEq
+
+/-- [CE 78.2] Estado de la Cámara a efectos de la suplencia por la Diputación Permanente. -/
+structure EstadoCamara where
+  disuelta : Bool := false
+  mandatoExpirado : Bool := false
+  /-- ¿Está reunida la Cámara? -/
+  reunida : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 78.2] La Diputación Permanente asume las facultades de la Cámara solo si ésta ha sido
+disuelta o su mandato ha expirado. -/
+def EstadoCamara.HabilitaSuplencia (e : EstadoCamara) : Prop :=
+  e.disuelta = true ∨ e.mandatoExpirado = true
+
+instance (e : EstadoCamara) : Decidable e.HabilitaSuplencia :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- [CE 78.2] ¿Puede la Diputación Permanente ejercer la función `f` en el estado `e`? Pedir
+sesión extraordinaria siempre; asumir facultades solo con la Cámara disuelta o expirada; velar por
+los poderes solo cuando la Cámara no está reunida. -/
+def FuncionDiputacion.PuedeEjercerla (f : FuncionDiputacion) (e : EstadoCamara) : Prop :=
+  match f with
+  | .pedirSesionExtraordinaria => True
+  | .asumirFacultades _ => e.HabilitaSuplencia
+  | .velarPorLosPoderes => e.reunida = false
+
+instance (f : FuncionDiputacion) (e : EstadoCamara) : Decidable (f.PuedeEjercerla e) := by
+  cases f <;> simp only [FuncionDiputacion.PuedeEjercerla] <;> infer_instance
+
+example : FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) { disuelta := true } :=
+  by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .mandatoExpirado) {} := by decide
+example : FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes {} := by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes { reunida := true } := by decide
+example : FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria {} := by decide
+
+/-- [CE 78.2] Con la Cámara en pleno funcionamiento (ni disuelta ni expirada), la Diputación
+Permanente no puede asumir sus facultades. -/
+theorem sin_disolver_o_expirar_no_hay_suplencia (e : EstadoCamara) (hd : e.disuelta = false)
+    (hm : e.mandatoExpirado = false) :
+    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) e := by
+  simp [FuncionDiputacion.PuedeEjercerla, EstadoCamara.HabilitaSuplencia, hd, hm]
+
+/-- [CE 78.3] ¿Sigue la Diputación Permanente en funciones? Expirado el mandato o disuelta la
+Cámara, sigue mientras no se hayan constituido las nuevas Cortes Generales. -/
+def sigueEnFunciones (e : EstadoCamara) (nuevasCortesConstituidas : Bool) : Prop :=
+  e.HabilitaSuplencia ∧ nuevasCortesConstituidas = false
+
+instance (e : EstadoCamara) (b : Bool) : Decidable (sigueEnFunciones e b) := by
+  unfold sigueEnFunciones; infer_instance
+
+example : sigueEnFunciones { disuelta := true } false := by decide
+example : sigueEnFunciones { mandatoExpirado := true } false := by decide
+example : ¬ sigueEnFunciones { disuelta := true } true := by decide
+example : ¬ sigueEnFunciones {} false := by decide
+
+/-- [CE 78.3] Expirado el mandato o disuelta la Cámara, la Diputación Permanente sigue hasta la
+constitución de las nuevas Cortes Generales: no hay vacío entre Cortes. -/
+theorem no_hay_vacio_entre_cortes (e : EstadoCamara) (h : e.HabilitaSuplencia) :
+    sigueEnFunciones e false := ⟨h, rfl⟩
+
+/-- La Diputación Permanente cesa en el mismo momento en que se constituyen las nuevas Cortes
+Generales. -/
+theorem la_diputacion_cesa_con_las_nuevas_cortes (e : EstadoCamara) :
+    ¬ sigueEnFunciones e true := by
+  simp [sigueEnFunciones]
+
+/-- Con la Cámara en pleno funcionamiento no hay Diputación Permanente en funciones, aunque las
+nuevas Cortes no estén constituidas. -/
+theorem con_la_camara_en_funciones_no_hay_diputacion_activa :
+    ¬ sigueEnFunciones {} false := by decide
+
+/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente da cuenta de los asuntos tratados y de
+sus decisiones. -/
+structure InformeDiputacion where
+  camaraReunida : Bool := true
+  /-- ¿Ha dado cuenta de los asuntos y decisiones? -/
+  daCuenta : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente ha de dar cuenta. -/
+def InformeDiputacion.Conforme (i : InformeDiputacion) : Prop :=
+  i.camaraReunida = true → i.daCuenta = true
+
+instance (i : InformeDiputacion) : Decidable i.Conforme :=
+  inferInstanceAs (Decidable (_ → _))
+
+example : InformeDiputacion.Conforme { camaraReunida := true, daCuenta := true } := by decide
+example : ¬ InformeDiputacion.Conforme { camaraReunida := true } := by decide
+example : InformeDiputacion.Conforme { camaraReunida := false } := by decide
+
+/-- [CE 78.4] La Cámara reunida sin informe de la Diputación Permanente incumple el art. 78.4. -/
+theorem la_camara_reunida_exige_informe (i : InformeDiputacion) (hr : i.camaraReunida = true)
+    (hd : i.daCuenta = false) : ¬ i.Conforme := by
+  simp [InformeDiputacion.Conforme, hr, hd]
+
+/-! ## Quórum y mayorías (art. 79) -/
+
+/-- Miembros presentes en una votación: los que votan a favor, en contra o se abstienen. Propuesta
+para el núcleo: debería vivir junto a `Votacion`. -/
+def presentes (v : Votacion) : Nat := v.aFavor + v.enContra + v.abstenciones
+
+/-- [CE 79.1] Para adoptar acuerdos la Cámara necesita la asistencia de la mayoría de sus
+miembros. Se exige además que la votación sea coherente: no pueden estar presentes más personas de
+las que forman la Cámara. -/
+def conQuorum (v : Votacion) : Prop := v.Coherente ∧ 2 * presentes v > v.miembros
+
+instance (v : Votacion) : Decidable (conQuorum v) := by
+  unfold conQuorum; infer_instance
+
+/-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. Interpretación: se
+toma la letra del texto, más de la mitad de los presentes (las abstenciones cuentan como presentes
+y no como favorables); sin abstenciones coincide con `Mayoria.simple`. -/
+def mayoriaDeLosPresentes (v : Votacion) : Prop := 2 * v.aFavor > presentes v
+
+instance (v : Votacion) : Decidable (mayoriaDeLosPresentes v) :=
+  inferInstanceAs (Decidable (_ > _))
+
+example : conQuorum { miembros := 350, aFavor := 176, enContra := 0 } := by decide
+example : ¬ conQuorum { miembros := 350, aFavor := 175, enContra := 0 } := by decide
+/-- Una votación en la que «están presentes» más miembros de los que tiene la Cámara no da
+quórum, aunque los votos a favor sean muchos. -/
+example : ¬ conQuorum { miembros := 350, aFavor := 351, enContra := 0 } := by decide
+example : mayoriaDeLosPresentes { miembros := 350, aFavor := 176, enContra := 0 } := by decide
+example : ¬ mayoriaDeLosPresentes
+    { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } := by decide
+
+/-- Más de la mitad de los miembros de la Cámara implica quórum: quien tiene mayoría absoluta en
+una votación coherente siempre puede adoptar acuerdos. -/
+theorem la_mayoria_absoluta_siempre_da_quorum (v : Votacion) (hc : v.Coherente)
+    (h : Mayoria.absoluta.Alcanza v) : conQuorum v := by
+  simp only [Mayoria.Alcanza, conQuorum, presentes, Votacion.Coherente] at *
+  omega
+
+/-- [CE 79.1] Con 350 Diputados, el quórum exige al menos 176 presentes: 175 no bastan. -/
+theorem quorum_de_350_exige_176 (v : Votacion) (hm : v.miembros = 350)
+    (hp : presentes v ≤ 175) : ¬ conQuorum v := by
+  simp only [conQuorum, Votacion.Coherente, presentes] at *
+  omega
+
+/-- Con quórum y sin abstenciones, la mayoría de los presentes es la mayoría simple. -/
+theorem sin_abstenciones_equivale_a_la_simple (v : Votacion) (h : v.abstenciones = 0) :
+    mayoriaDeLosPresentes v ↔ Mayoria.simple.Alcanza v := by
+  simp only [mayoriaDeLosPresentes, presentes, Mayoria.Alcanza, h]
+  omega
+
+/-- [CE 79.1] [CE 79.2] Acuerdo de una Cámara. `mayoriaEspecial` recoge las mayorías especiales
+que establezcan la Constitución o las leyes orgánicas y las que para la elección de personas
+establezcan los Reglamentos. -/
+structure Acuerdo where
+  camara : Camara := .congreso
+  /-- ¿Está la Cámara reunida reglamentariamente? -/
+  reunidaReglamentariamente : Bool := true
+  votacion : Votacion := { miembros := 350, aFavor := 0, enContra := 0 }
+  /-- Mayoría especial aplicable; `none` si rige la regla general del art. 79.2. -/
+  mayoriaEspecial : Option Mayoria := none
+  deriving Repr
+
+/-- [CE 79.2] Mayoría exigible: la especial si existe y, si no, la de los miembros presentes. -/
+def alcanzaMayoria (m : Option Mayoria) (v : Votacion) : Prop :=
+  match m with
+  | none => mayoriaDeLosPresentes v
+  | some mayoria => mayoria.Alcanza v
+
+instance (m : Option Mayoria) (v : Votacion) : Decidable (alcanzaMayoria m v) := by
+  cases m with
+  | none => exact inferInstanceAs (Decidable (mayoriaDeLosPresentes v))
+  | some mayoria => exact inferInstanceAs (Decidable (mayoria.Alcanza v))
+
+/-- [CE 79.1] [CE 79.2] Un acuerdo es válido si la Cámara está reunida reglamentariamente, hay
+quórum y se alcanza la mayoría exigida. -/
+def Acuerdo.Valido (a : Acuerdo) : Prop :=
+  a.reunidaReglamentariamente = true ∧ conQuorum a.votacion ∧
+    alcanzaMayoria a.mayoriaEspecial a.votacion
+
+instance (a : Acuerdo) : Decidable a.Valido := by
+  unfold Acuerdo.Valido; infer_instance
+
+example : Acuerdo.Valido { votacion := { miembros := 350, aFavor := 176, enContra := 0 } } := by
+  decide
+example : ¬ Acuerdo.Valido { votacion := { miembros := 350, aFavor := 175, enContra := 0 } } := by
+  decide
+example : ¬ Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 350, enContra := 0 },
+      reunidaReglamentariamente := false } := by decide
+example : Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 210, enContra := 140 },
+      mayoriaEspecial := some Mayoria.tresQuintos } := by decide
+example : ¬ Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 209, enContra := 141 },
+      mayoriaEspecial := some Mayoria.tresQuintos } := by decide
+
+/-- [CE 79.1] Sin quórum no hay acuerdo posible, ni siquiera con todos los presentes a favor. -/
+theorem sin_quorum_no_hay_acuerdo (a : Acuerdo) (h : ¬ conQuorum a.votacion) : ¬ a.Valido := by
+  rintro ⟨-, hq, -⟩
+  exact h hq
+
+/-- [CE 79.1] Sin convocatoria reglamentaria tampoco: la Cámara ha de estar reunida
+reglamentariamente. -/
+theorem sin_reunion_reglamentaria_no_hay_acuerdo (a : Acuerdo)
+    (h : a.reunidaReglamentariamente = false) : ¬ a.Valido := by
+  rintro ⟨hr, -, -⟩
+  rw [h] at hr
+  exact Bool.noConfusion hr
+
+/-- [CE 79.2] Una mayoría especial exigida por la Constitución o por una ley orgánica nunca se
+sustituye por la mayoría de los presentes: el art. 79.2 se aplica «sin perjuicio» de aquéllas. -/
+theorem la_mayoria_especial_no_se_sustituye (a : Acuerdo) (m : Mayoria)
+    (he : a.mayoriaEspecial = some m) (h : ¬ m.Alcanza a.votacion) : ¬ a.Valido := by
+  rintro ⟨-, -, hmay⟩
+  rw [he] at hmay
+  exact h hmay
+
+/-- [CE 79.2] La regla general no basta para las mayorías cualificadas: con 350 miembros y 176
+presentes, 89 votos a favor y 87 en contra bastan para el acuerdo ordinario, pero no para la
+mayoría absoluta ni para los tres quintos. -/
+theorem mayoria_de_presentes_no_es_mayoria_absoluta :
+    conQuorum { miembros := 350, aFavor := 89, enContra := 87 } ∧
+      mayoriaDeLosPresentes { miembros := 350, aFavor := 89, enContra := 87 } ∧
+      ¬ Mayoria.absoluta.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } ∧
+      ¬ Mayoria.tresQuintos.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } := by
+  decide
+
+/-- [CE 79.3] Voto emitido: quién es el titular del voto y quién lo emite. -/
+structure VotoEmitido where
+  /-- Miembro al que corresponde el voto. -/
+  titular : Nat := 0
+  /-- Miembro que lo emite materialmente. -/
+  emisor : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- [CE 79.3] El voto es personal e indelegable: solo es válido el emitido por su titular. -/
+def VotoEmitido.Valido (v : VotoEmitido) : Prop := v.emisor = v.titular
+
+instance (v : VotoEmitido) : Decidable v.Valido := inferInstanceAs (Decidable (_ = _))
+
+example : VotoEmitido.Valido { titular := 7, emisor := 7 } := by decide
+example : ¬ VotoEmitido.Valido { titular := 7, emisor := 8 } := by decide
+
+/-- [CE 79.3] No existe el voto por delegación: emitido por otra persona, el voto no vale. -/
+theorem voto_delegado_no_vale (v : VotoEmitido) (h : v.emisor ≠ v.titular) : ¬ v.Valido := h
+
+/-! ## Publicidad de las sesiones (art. 80) -/
+
+/-- [CE 80] Sesión plenaria de una Cámara. -/
+structure SesionPlenaria where
+  /-- ¿Es pública? -/
+  publica : Bool := true
+  /-- Votación del acuerdo de que la sesión no sea pública. -/
+  acuerdoDeSesionSecreta : Votacion := { miembros := 350, aFavor := 0, enContra := 0 }
+  /-- ¿El Reglamento prevé que la sesión sea secreta? -/
+  previstoEnElReglamento : Bool := false
+  deriving Repr
+
+/-- [CE 80] Las sesiones plenarias son públicas, salvo acuerdo en contrario de la Cámara adoptado
+por mayoría absoluta o con arreglo al Reglamento. -/
+def SesionPlenaria.Conforme (s : SesionPlenaria) : Prop :=
+  s.publica = true ∨ Mayoria.absoluta.Alcanza s.acuerdoDeSesionSecreta ∨
+    s.previstoEnElReglamento = true
+
+instance (s : SesionPlenaria) : Decidable s.Conforme :=
+  inferInstanceAs (Decidable (_ ∨ _ ∨ _))
+
+example : SesionPlenaria.Conforme {} := by decide
+example : SesionPlenaria.Conforme
+    { publica := false,
+      acuerdoDeSesionSecreta := { miembros := 350, aFavor := 176, enContra := 170 } } := by
+  decide
+example : SesionPlenaria.Conforme { publica := false, previstoEnElReglamento := true } := by decide
+example : ¬ SesionPlenaria.Conforme
+    { publica := false,
+      acuerdoDeSesionSecreta := { miembros := 350, aFavor := 175, enContra := 170 } } := by
+  decide
+
+/-- [CE 80] La sesión secreta exige mayoría absoluta a favor del acuerdo de secreto (o previsión
+del Reglamento): una mayoría simple no basta para cerrar la sesión al público. -/
+theorem sesion_secreta_exige_absoluta (s : SesionPlenaria) (hp : s.publica = false)
+    (hr : s.previstoEnElReglamento = false)
+    (ha : ¬ Mayoria.absoluta.Alcanza s.acuerdoDeSesionSecreta) : ¬ s.Conforme := by
+  simp [SesionPlenaria.Conforme, hp, hr, ha]
+
+/-! ## Propuestas para el núcleo
+
+Lo que este módulo necesita y debería vivir en `LeyEspanola/Nucleo/` porque lo usan varios
+títulos:
+
+* `presentes`, `conQuorum` y `mayoriaDeLosPresentes` (arts. 79.1 y 79.2) son la tercera mayoría
+  constitucional, junto a `Mayoria.simple`, `absoluta` y `cualificada`: el quórum de asistencia y
+  la mayoría de los presentes. Se han definido aquí para no tocar `Nucleo/Votacion.lean`;
+  deberían pasar allí como `Votacion.presentes`, `Votacion.ConQuorum` y `Mayoria.presentes`, con
+  la instancia de decisión de `alcanzaMayoria` (mayoría especial opcional o regla general).
+* `proporcional` (arts. 68.3, 69.5 y 78.1) es la condición mínima de representación proporcional
+  sobre listas de pares (apoyo, puestos). Sirve igual para el Congreso, para los senadores
+  autonómicos y para la Diputación Permanente; en el núcleo evitaría tres versiones distintas.
+* `Mes` y `enPeriodoOrdinario` (art. 73.1) son el calendario de sesiones; si otro título necesita
+  meses (plazos que se cuentan por meses), deberían ir a `Nucleo/Tiempo.lean` junto a `Plazo`.
+* `MandatoCamara` y `aniosDeMandato` (arts. 68.4 y 69.6) son el mismo mandato para las dos Cámaras,
+  que el Título IV vuelve a mencionar al hablar de la disolución.
+* `Sufragio` (arts. 68.1 y 69.2) describe los cinco caracteres del sufragio, que las normas
+  electorales vuelven a usar.
+-/
 
 end LeyEspanola.CE.TituloIII.Camaras
