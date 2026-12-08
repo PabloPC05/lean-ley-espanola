@@ -30,6 +30,13 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
 - `scripts/comprobar.sh LeyEspanola.CE.TituloIII.Camaras --rango 66-80` — compila tu módulo,
   busca atajos prohibidos y dice qué apartados de tu rango faltan por citar.
 - `lake build` compila todo.
+- `scripts/norma.py desfase` — compara el texto actual de `fuentes/` con el manifiesto de huellas
+  (`fuentes/manifiesto/`) y lista los apartados reformados y las declaraciones que los citan.
+  Tras revisarlas: `scripts/norma.py manifiesto --aceptar 69.3`. `comprobar.sh` lo ejecuta.
+
+Las reglas se escriben siempre como `def` + instancia `Decidable` + `theorem`/`example`
+comprobados por el kernel; no se sustituyen por etiquetas de texto ni por normas genéricas sin
+contenido ejecutable.
 
 ## Reglas obligatorias
 
@@ -57,6 +64,10 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
    como fuente la memoria del modelo. Lo que zanje una ley de desarrollo o doctrina asentada del TC
    se modela así y se cita; lo que siga siendo opinable se deja en `Criterios`.
    `scripts/auditoria.py` reúne todo esto en `auditoria/CE.md` para revisarlo sin leer Lean.
+   Si al formalizar encuentras un hueco del propio procedimiento constitucional (algo que el texto
+   no resuelve, como qué pasa si el Senado actúa fuera de plazo en el art. 90), anótalo con
+   `Laguna: …`; si dos preceptos usan términos parecidos que cubren conjuntos distintos de
+   artículos (p. ej. arts. 53, 81 y 86), con `Fricción: …`. El informe los recoge aparte.
 4. **Prohibido**: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`. Los
    conceptos que la Constitución no define se modelan como parámetros, campos de estructuras o
    tipos inductivos, nunca como axiomas.

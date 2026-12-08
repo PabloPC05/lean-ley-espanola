@@ -8,6 +8,9 @@
   scripts/norma.py apartados               lista de apartados citables ([CE 167.1], ...)
   scripts/norma.py estructura              genera LeyEspanola/CE/Estructura.lean
   scripts/norma.py cobertura [--faltan] [--rango 66-80]   qué apartados están citados en los .lean
+  scripts/norma.py manifiesto [--aceptar 69.3 ...]   huella del texto de cada apartado
+  scripts/norma.py desfase                 apartados cuyo texto cambió desde el manifiesto y
+                                           qué declaraciones .lean los citan
 
 La norma por defecto es la Constitución (--norma para otra; --sigla para su sigla en las citas).
 """
@@ -262,12 +265,130 @@ def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int
     return 0
 
 
+def textos_por_apartado(preceptos: list[Precepto]) -> dict[str, str]:
+    """Texto de cada apartado citable. En un artículo sin apartados numerados, el artículo
+    entero; con apartados, el texto desde «N.» hasta el siguiente (lo que va antes del primero
+    se asigna al primero)."""
+    res: dict[str, str] = {}
+    for p in preceptos:
+        claves = p.apartados()
+        if claves == [p.clave]:
+            res[p.clave] = "\n".join(l for l in p.lineas if not l.lstrip().startswith(">")).strip()
+            continue
+        actual = claves[0]
+        trozos: dict[str, list[str]] = {c: [] for c in claves}
+        for l in p.lineas:
+            if l.lstrip().startswith(">"):   # notas editoriales del BOE, no son texto normativo
+                continue
+            if m := re.match(r"^(\d+)\\\.", l):
+                actual = f"{p.clave}.{m.group(1)}"
+            trozos[actual].append(l)
+        for c, ls in trozos.items():
+            res[c] = "\n".join(ls).strip()
+    return res
+
+
+def huella(texto: str) -> str:
+    import hashlib
+    normal = re.sub(r"\s+", " ", texto).strip()
+    return hashlib.sha256(normal.encode("utf-8")).hexdigest()[:16]
+
+
+def ruta_manifiesto(norma: Path) -> Path:
+    return RAIZ / "fuentes/manifiesto" / (norma.stem + ".tsv")
+
+
+def leer_manifiesto(ruta: Path) -> dict[str, str]:
+    if not ruta.exists():
+        return {}
+    res = {}
+    for l in ruta.read_text(encoding="utf-8").splitlines():
+        if l and not l.startswith("#"):
+            clave, h = l.split("\t")[:2]
+            res[clave] = h
+    return res
+
+
+def escribir_manifiesto(norma: Path, preceptos: list[Precepto], solo: list[str] | None) -> int:
+    ruta = ruta_manifiesto(norma)
+    actual = {c: huella(t) for c, t in textos_por_apartado(preceptos).items()}
+    previo = leer_manifiesto(ruta)
+    if solo:
+        nuevo = dict(previo)
+        for c in solo:
+            if c in actual:
+                nuevo[c] = actual[c]
+            else:
+                nuevo.pop(c, None)
+    else:
+        nuevo = actual
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    orden = [c for c in actual if c in nuevo] + sorted(c for c in nuevo if c not in actual)
+    cab = (f"# Huella (sha256 normalizado, 16 hex) del texto de cada apartado de {norma.name}\n"
+           "# tal como estaba cuando se formalizó. Generado por scripts/norma.py manifiesto.\n"
+           "# Tras revisar los .lean de un apartado reformado: scripts/norma.py manifiesto --aceptar 69.3\n")
+    ruta.write_text(cab + "".join(f"{c}\t{nuevo[c]}\n" for c in orden), encoding="utf-8")
+    print(f"Escrito {ruta.relative_to(RAIZ)}: {len(nuevo)} apartados")
+    return 0
+
+
+DECL_LEAN = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+                       r"(?:def|theorem|lemma|structure|inductive|abbrev|instance|example|class)\s+([^\s:(\[{]*)")
+
+
+def citas_por_clave() -> dict[str, list[str]]:
+    """clave → lista de «fichero:línea (declaración)» que la citan."""
+    res: dict[str, list[str]] = {}
+    for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
+        lineas = f.read_text(encoding="utf-8").splitlines()
+        for i, linea in enumerate(lineas):
+            for m in CITA.finditer(linea):
+                clave = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+                decl = "(módulo)"
+                for j in range(i, min(i + 60, len(lineas))):
+                    if "-/" in lineas[j]:
+                        for k in range(j + 1, min(j + 4, len(lineas))):
+                            if d := DECL_LEAN.match(lineas[k]):
+                                decl = d.group(1) or "example"
+                                break
+                        break
+                res.setdefault(clave, []).append(f"{f.relative_to(RAIZ)}:{i + 1} ({decl})")
+    return res
+
+
+def desfase(norma: Path, preceptos: list[Precepto]) -> int:
+    ruta = ruta_manifiesto(norma)
+    previo = leer_manifiesto(ruta)
+    if not previo:
+        print(f"No hay manifiesto ({ruta.relative_to(RAIZ)}): genéralo con scripts/norma.py manifiesto")
+        return 1
+    actual = {c: huella(t) for c, t in textos_por_apartado(preceptos).items()}
+    cambiados = [c for c in actual if c in previo and previo[c] != actual[c]]
+    nuevos = [c for c in actual if c not in previo]
+    quitados = [c for c in previo if c not in actual]
+    if not (cambiados or nuevos or quitados):
+        print(f"Sin desfase: los {len(actual)} apartados coinciden con el manifiesto")
+        return 0
+    citas = citas_por_clave()
+    print("DESFASE entre fuentes/ y el manifiesto (texto reformado desde que se formalizó):")
+    for etiqueta, lista in (("cambiado", cambiados), ("nuevo", nuevos), ("desaparecido", quitados)):
+        for c in lista:
+            art = c.split(".")[0]
+            usos = citas.get(c, []) + [u for u in citas.get(art, []) if art != c]
+            print(f"  [CE {c}] {etiqueta}")
+            for u in usos or ["(ningún .lean lo cita)"]:
+                print(f"      {u}")
+    print("Revisa esas declaraciones y luego: scripts/norma.py manifiesto --aceptar <apartados>")
+    return 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura"])
+    ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura", "manifiesto", "desfase"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--norma", type=Path, default=NORMA_CE)
     ap.add_argument("--faltan", action="store_true")
+    ap.add_argument("--aceptar", nargs="+", metavar="APARTADO")
     ap.add_argument("--rango", help="p. ej. 66-80 o 137-158,D (D = disposiciones)")
     a = ap.parse_args()
     preceptos = leer(a.norma)
@@ -292,6 +413,10 @@ def main() -> int:
         destino = RAIZ / "LeyEspanola/CE/Estructura.lean"
         destino.write_text(lean_estructura(preceptos), encoding="utf-8")
         print(f"Escrito {destino.relative_to(RAIZ)}")
+    elif a.orden == "manifiesto":
+        return escribir_manifiesto(a.norma, preceptos, a.aceptar)
+    elif a.orden == "desfase":
+        return desfase(a.norma, preceptos)
     else:
         return cobertura(preceptos, a.faltan, a.rango)
     return 0

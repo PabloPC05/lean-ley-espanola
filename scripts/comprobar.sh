@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Comprobación completa: compila, busca atajos prohibidos y mide la cobertura.
+# Comprobación completa: compila, busca atajos prohibidos, mide la cobertura y detecta
+# apartados reformados desde que se formalizaron (manifiesto de huellas).
 # Uso: scripts/comprobar.sh [módulo de lake, p. ej. LeyEspanola.CE.TituloIII] [--rango 66-80]
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -15,4 +16,6 @@ else
 fi
 echo "== Cobertura"
 python3 -I scripts/norma.py cobertura --faltan "$@" || fallo=1
+echo "== Desfase entre fuentes/ y el manifiesto de huellas (reformas sin revisar)"
+python3 -I scripts/norma.py desfase || fallo=1
 [ $fallo -eq 0 ] && echo "OK" || { echo "HAY ERRORES"; exit 1; }

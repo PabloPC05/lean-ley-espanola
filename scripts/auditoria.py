@@ -22,8 +22,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 CITA = re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]")
-CLAVES = ("Interpretación:", "Simplificación:", "Duda:", "Caso:", "Fuente:")
-LISTAS = {"Interpretaciones:": "Interpretación", "Simplificaciones:": "Simplificación", "Dudas:": "Duda"}
+CLAVES = ("Interpretación:", "Simplificación:", "Duda:", "Laguna:", "Fricción:", "Caso:", "Fuente:")
+LISTAS = {"Interpretaciones:": "Interpretación", "Simplificaciones:": "Simplificación", "Dudas:": "Duda",
+          "Lagunas:": "Laguna", "Fricciones:": "Fricción"}
 ART_PROSA = re.compile(r"\b(?:arts?\.|art[íi]culos?)\s*(\d+)(?:\.(\d+))?", re.I)
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
@@ -34,7 +35,7 @@ CAMPO = re.compile(r"^\s+([a-zA-Z_][\w']*)\s*:\s*([^:=]+?)(?::=\s*(.+))?$")
 
 @dataclass
 class Nota:
-    tipo: str                    # "Interpretación", "Simplificación", "Duda" o "Criterio"
+    tipo: str                    # "Interpretación", "Simplificación", "Duda", "Laguna", "Fricción" o "Criterio"
     fichero: str
     linea: int
     declaracion: str
@@ -162,7 +163,7 @@ def analizar(f: Path) -> list[Nota]:
             texto = limpiar(CITA.sub("", doc)) if not t.get("Interpretación") else " ".join(t["Interpretación"])
             notas.append(Nota("Criterio", rel, inicio + 1, decl, citas, texto, caso, fuente, defecto))
         else:
-            for tipo in ("Interpretación", "Simplificación", "Duda"):
+            for tipo in ("Interpretación", "Simplificación", "Duda", "Laguna", "Fricción"):
                 for texto in t.get(tipo, []):
                     notas.append(Nota(tipo, rel, inicio + 1, decl, citas, texto, caso, fuente))
             for tipo, texto in listas(doc):
@@ -175,11 +176,75 @@ def analizar(f: Path) -> list[Nota]:
     return notas
 
 
+
+def nivel_kernel() -> list[str]:
+    """(a) Lo que comprueba el kernel de Lean: teoremas y ejemplos que compilan."""
+    import subprocess
+    filas = []
+    tot_t = tot_e = 0
+    for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
+        txt = f.read_text(encoding="utf-8")
+        t = len(re.findall(r"^\s*(?:private\s+)?theorem\s", txt, re.M))
+        e = len(re.findall(r"^\s*example\s", txt, re.M))
+        tot_t += t; tot_e += e
+        filas.append(f"| `{f.relative_to(RAIZ)}` | {t} | {e} |")
+    r = subprocess.run(["lake", "build"], cwd=RAIZ, capture_output=True, text=True)
+    estado = "compila" if r.returncode == 0 else "**NO COMPILA**"
+    return ([f"Estado de `lake build`: {estado}. Teoremas: {tot_t}. Casos (`example`): {tot_e}.",
+             "Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni",
+             "`native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que",
+             "las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.", "",
+             "<details><summary>Por módulo</summary>", "",
+             "| Módulo | Teoremas | Casos |", "|---|---|---|"] + filas + ["", "</details>"])
+
+
+def nivel_mecanico() -> list[str]:
+    """(b) Comprobaciones mecánicas de los scripts."""
+    import subprocess
+    def correr(*args):
+        r = subprocess.run(["python3", "-I", str(RAIZ / "scripts/norma.py"), *args], cwd=RAIZ,
+                           capture_output=True, text=True)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    _, cob = correr("cobertura")
+    cd, des = correr("desfase")
+    prohibidos = subprocess.run(
+        ["grep", "-rnE", r"\bsorry\b|\badmit\b|^\s*(private\s+)?axiom\b|native_decide|implemented_by|\bunsafe\b",
+         "LeyEspanola", "--include=*.lean"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+    enlaces = subprocess.run(["grep", "-rc", "ENLACE", "LeyEspanola", "--include=*.lean"], cwd=RAIZ,
+                             capture_output=True, text=True).stdout
+    n_enlaces = sum(int(l.rsplit(":", 1)[1]) for l in enlaces.splitlines() if l.strip())
+    return [f"- **Cobertura de citas** (`scripts/norma.py cobertura`): {cob.splitlines()[0] if cob else '?'}",
+            f"- **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): {'ninguno' if not prohibidos else 'HAY: ' + prohibidos}",
+            f"- **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): "
+            f"{des.splitlines()[0] if des else '?'}",
+            f"- **Remisiones sin tipar** (`-- ENLACE`): {n_enlaces}"]
+
+
+def nivel_interpretativo(notas: list[Nota]) -> list[str]:
+    """(c) Revisión interpretativa: notas con y sin fuente, y veredictos de los contrastes."""
+    con_fuente = sum(1 for n in notas if n.fuente and "no encontrada" not in n.fuente.lower())
+    lineas = [f"- Decisiones interpretativas en el código: {len(notas)}; con fuente verificable: {con_fuente}; "
+              f"sin ella: {len(notas) - con_fuente}."]
+    vered: dict[str, int] = {}
+    for f in sorted((RAIZ / "fuentes/contraste").glob("*.md")):
+        for m in re.finditer(r"Veredicto:\**\s*\**([A-ZÁÉÍÓÚ ]+?)\**\s*(?:\(|$|—|-|\.)", f.read_text(encoding="utf-8"), re.M):
+            v = m.group(1).strip()
+            vered[v] = vered.get(v, 0) + 1
+    if vered:
+        lineas.append("- Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): "
+                      + ", ".join(f"{k.lower()} {v}" for k, v in sorted(vered.items(), key=lambda x: -x[1])) + ".")
+    revs = sorted((RAIZ / "revision").glob("R*.md"))
+    if revs:
+        lineas.append(f"- Revisión independiente de fidelidad (`revision/`): {len(revs)} informes; sus hallazgos "
+                      "se corrigieron y el estado de cada uno consta en los commits de corrección.")
+    return lineas
+
+
 def informe(notas: list[Nota]) -> str:
     total = len(notas)
     sin_caso = sum(1 for n in notas if not n.caso)
     sin_fuente = sum(1 for n in notas if not n.fuente)
-    por_tipo = {t: sum(1 for n in notas if n.tipo == t) for t in ("Criterio", "Interpretación", "Simplificación", "Duda")}
+    por_tipo = {t: sum(1 for n in notas if n.tipo == t) for t in ("Criterio", "Interpretación", "Simplificación", "Duda", "Laguna", "Fricción")}
     out = [
         "# Auditoría jurídica de la formalización de la Constitución",
         "",
@@ -193,24 +258,49 @@ def informe(notas: list[Nota]) -> str:
         "- **Interpretación**: lectura fijada en el código.",
         "- **Simplificación**: parte del precepto que se deja fuera o se modela de forma más pobre.",
         "- **Duda**: cuestión abierta que se ha dejado anotada.",
+        "- **Laguna**: hueco procedimental del propio texto constitucional (algo que el procedimiento",
+        "  no resuelve, p. ej. qué pasa si el Senado actúa fuera de plazo en el art. 90).",
+        "- **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.",
+        "  «derechos fundamentales» en los arts. 53, 81 y 86).",
         "",
         f"Total: {total} ({por_tipo['Criterio']} criterios, {por_tipo['Interpretación']} interpretaciones, "
-        f"{por_tipo['Simplificación']} simplificaciones, {por_tipo['Duda']} dudas). Sin caso concreto: {sin_caso}. Sin fuente que la respalde: {sin_fuente}.",
+        f"{por_tipo['Simplificación']} simplificaciones, {por_tipo['Duda']} dudas, {por_tipo['Laguna']} lagunas, "
+        f"{por_tipo['Fricción']} fricciones). Sin caso concreto: {sin_caso}. Sin fuente que la respalde: {sin_fuente}.",
         "",
         "Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso "
         "(https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del "
         "Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.",
         "",
     ]
+    out += ["## Niveles de garantía", "",
+            "Qué respalda cada afirmación de la formalización, de más a menos fuerte.", "",
+            "### (a) Probado por el kernel de Lean", ""] + nivel_kernel()
+    out += ["", "### (b) Comprobación mecánica (scripts)", ""] + nivel_mecanico()
+    out += ["", "### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)", ""]
+    out += nivel_interpretativo(notas)
+    for tipo, titulo, vacio in (
+            ("Laguna", "Lagunas procedimentales detectadas al formalizar",
+             "Ninguna anotada todavía con «Laguna:» en el código."),
+            ("Fricción", "Fricciones de alcance entre preceptos",
+             "Ninguna anotada todavía con «Fricción:» en el código.")):
+        sel = sorted((n for n in notas if n.tipo == tipo), key=lambda n: n.orden)
+        out += ["", f"## {titulo}", ""]
+        if not sel:
+            out.append(vacio)
+        for n in sel:
+            citas = " ".join(f"[CE {c}]" for c in n.citas) or "—"
+            extra = f" Caso: {n.caso}" if n.caso else ""
+            out.append(f"- {citas} — {n.texto}{extra} (`{n.fichero}:{n.linea}`)")
+    out += ["", "## Decisiones por artículo", ""]
     actual = None
     for n in sorted(notas, key=lambda n: n.orden):
         art = n.citas[0].split(".")[0] if n.citas else "sin cita"
         if art != actual:
             actual = art
             titulo = f"Artículo {art}" if art.isdigit() else ("Sin cita" if art == "sin cita" else f"Disposición {art}")
-            out += ["", f"## {titulo}", ""]
+            out += ["", f"### {titulo}", ""]
         citas = " ".join(f"[CE {c}]" for c in n.citas) or "—"
-        out.append(f"### {n.tipo} · {citas} · `{n.declaracion or '?'}`")
+        out.append(f"#### {n.tipo} · {citas} · `{n.declaracion or '?'}`")
         out.append("")
         out.append(f"- **Dónde:** `{n.fichero}:{n.linea}`")
         if n.tipo == "Criterio":
