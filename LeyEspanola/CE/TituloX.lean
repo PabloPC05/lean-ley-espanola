@@ -216,6 +216,9 @@ válidamente. -/
 def HayReferendumOrdinario (solicitudes : List SolicitudReferendum) : Prop :=
   ∃ s ∈ solicitudes, s.Valida
 
+instance (solicitudes : List SolicitudReferendum) : Decidable (HayReferendumOrdinario solicitudes) :=
+  inferInstanceAs (Decidable (∃ s ∈ solicitudes, s.Valida))
+
 /-! ## Procedimiento agravado (art. 168) -/
 
 /-- Pasos del procedimiento agravado. -/

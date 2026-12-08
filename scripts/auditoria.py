@@ -349,6 +349,8 @@ def main() -> int:
         notas += analizar(f)
     if a.pendientes:
         notas = [n for n in notas if not n.caso or not n.fuente]
+        if a.salida == str(RAIZ / "auditoria/CE.md"):
+            a.salida = "-"   # listar pendientes nunca sobrescribe el informe completo
     texto = informe(notas)
     if a.salida == "-":
         sys.stdout.write(texto)

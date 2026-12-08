@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 224 (25 criterios, 133 interpretaciones, 58 simplificaciones, 0 dudas, 5 lagunas, 3 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 235 (25 criterios, 135 interpretaciones, 64 simplificaciones, 0 dudas, 7 lagunas, 4 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 836. Casos (`example`): 1584.
+Estado de `lake build`: compila. Teoremas: 854. Casos (`example`): 1627.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -36,6 +36,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 |---|---|---|
 | `LeyEspanola/CE/Disposiciones.lean` | 41 | 80 |
 | `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
+| `LeyEspanola/CE/Flujos.lean` | 18 | 43 |
 | `LeyEspanola/CE/Integracion.lean` | 24 | 10 |
 | `LeyEspanola/CE/Remisiones.lean` | 6 | 0 |
 | `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
@@ -80,12 +81,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 224; con fuente verificable: 205; sin ella: 19.
+- Decisiones interpretativas en el código: 235; con fuente verificable: 216; sin ella: 19.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
 ## Lagunas procedimentales detectadas al formalizar
 
+- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo solo comprueba `Sancion.dias ≤ 15` y no puede decir que la ley deje de serlo, porque el texto no lo dice. Caso: el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70. (`LeyEspanola/CE/Flujos.lean:18`)
+- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior. Caso: el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70. (`LeyEspanola/CE/Flujos.lean:18`)
 - [CE 90.2] — [CE 90.2] El precepto fija el plazo del Senado y los efectos del veto y de las enmiendas, pero no dice qué ocurre si el Senado se pronuncia una vez vencido: ni la caducidad del acuerdo extemporáneo ni la reapertura del plazo del Congreso tienen regla en el texto, que solo describe lo que el Senado «puede» hacer «en el plazo de dos meses». El modelo no lo decide: recibe como parámetro si el acuerdo tardío impide la sanción, y el valor que rige hoy lo pone el Reglamento del Senado, no la Constitución. Caso: el Senado veta el día 62 de un plazo que vencía el 61: con `true` hay que levantar el veto y el proyecto no va al Rey; con `false` el texto se entendía definitivamente aprobado el día 61 y el veto llega tarde. (`LeyEspanola/CE/Integracion.lean:384`)
 - [CE 99.5] — [CE 99.5] El precepto manda disolver cuando «transcurrido el plazo de dos meses ... ningún candidato hubiere obtenido la confianza», pero no dice qué pasa con la investidura que llega después: ni si vale, ni si deja sin efecto la disolución ya acordada. El modelo tiene que recibir la regla, porque el texto no la da. Caso: primera votación el día 0, plazo de dos meses vencido el día 59 y confianza obtenida el día 61: con `true` hay Presidente y no procede disolver; con `false` no lo hay al vencer el plazo y el art. 99.5 manda disolver. (`LeyEspanola/CE/Integracion.lean:489`)
 - [CE 116.2] — [CE 116.2] El precepto fija un plazo máximo de quince días a la declaración del estado de alarma y exige autorización del Congreso para prorrogar «dicho plazo», pero no fija plazo máximo a la prórroga, y la ley orgánica que lo desarrolla tampoco: deja al Congreso «el alcance y las condiciones vigentes durante la prórroga», sin cifra. El modelo no inventa un tope y recibe los días de la prórroga como parámetro. Caso: una alarma declarada por quince días y prorrogada noventa más dura ciento cinco días y no incumple ninguna cifra del art. 116.2, porque el texto no da ninguna para la prórroga. (`LeyEspanola/CE/Integracion.lean:466`)
@@ -97,6 +100,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [CE 53.2] [CE 86.1] — [CE 53.2] [CE 86.1] Lo que el art. 86.1 llama derechos del Título I es más amplio que lo que el art. 53.2 declara amparable: los principios rectores del Capítulo tercero están en el Título I y no tienen amparo. El art. 43.1 (protección de la salud) está dentro del límite del decreto-ley y fuera del recurso de amparo, así que la norma que lo regula puede impugnarse por la vía del art. 161.1.a pero la lesión del derecho no da amparo. Caso: una ley que reduce la protección de la salud del art. 43.1: no hay amparo contra ella, y el decreto-ley que la sustituya está vedado por el art. 86.1 con la lectura por defecto del Título III. (`LeyEspanola/CE/Integracion.lean:114`)
 - [CE 53.2] [CE 81.1] [CE 168.1] — [CE 53.2] [CE 81.1] [CE 168.1] El art. 14 está en el amparo del art. 53.2 —el precepto lo nombra expresamente, fuera de la Sección 1.ª— y no está ni en la reserva de ley orgánica del art. 81.1 ni entre las partes protegidas por el procedimiento agravado del art. 168.1: tres listas que se leen a menudo como la misma y que el texto separa. Caso: reformar el art. 14 va por el procedimiento ordinario del art. 167 y sin referéndum obligatorio, mientras que la lesión del derecho a la igualdad sí tiene amparo ante el Tribunal Constitucional. (`LeyEspanola/CE/Integracion.lean:128`)
 - [CE 81.1] [CE 86.1] — [CE 81.1] [CE 86.1] «Derechos fundamentales y libertades públicas» y «derechos, deberes y libertades de los ciudadanos regulados en el Título I» no cubren los mismos artículos: el primero se queda en la Sección 1.ª (arts. 15 a 29) y el segundo alcanza el Título I entero. El art. 35 (derecho al trabajo) está dentro del límite del decreto-ley y fuera de la reserva de ley orgánica, de modo que una disposición del Gobierno que lo regule está vedada por el art. 86.1 y, a la vez, no invade el art. 81.1. Caso: un real decreto-ley sobre el derecho al trabajo del art. 35: vedado por el 86.1 y no reservado a ley orgánica por el 81.1. (`LeyEspanola/CE/Integracion.lean:99`)
+- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente. Caso: el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70. (`LeyEspanola/CE/Flujos.lean:18`)
 
 ## Remisiones a normas externas
 
@@ -801,6 +805,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** con 365 días por año, un mandato de cuatro años que empieza un 29 de febrero acaba un día antes que contado de fecha a fecha; una disolución en ese día cae dentro o fuera del mandato según el dato.
 - **Fuente:** RC art. 90.1: los plazos señalados por meses se computan «de fecha a fecha», de modo que el Reglamento no convierte el mes en un número fijo de días; para los años las fuentes no dan regla.
 
+#### Interpretación · [CE 68.6] [CE 68.4] · `def elecciones`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:823`
+- **Decisión:** la disolución anticipada hace terminar el mandato el día del decreto, que es lo que dice el art. 68.4; los módulos no traen la función que lleva del decreto al calendario, así que el flujo fija `finMandato` con el día de la disolución.
+- **Caso:** decreto de disolución el día 60 y elecciones el 105: cuarenta y cinco días, dentro del plazo; con el día 125 serían sesenta y cinco y no cabrían.
+- **Fuente:** CE arts. 68.4 y 68.6.
+
 
 ### Artículo 69
 
@@ -1005,6 +1016,41 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 87
 
+#### Interpretación · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** los quince días del [CE 167.3] se cuentan en días naturales, porque `SolicitudReferendum.dias` es un dato y no recibe `Calendario`; el Reglamento del Congreso cuenta en días hábiles los plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no es uno de ellos.
+- **Caso:** el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la celebración. / texto de los arts. 68.4, 68.6 y 99.5. / `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`. / CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81). / texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento». / texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar. / CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo. / Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
+#### Simplificación · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** los dos meses de `calendarioDeLosFlujos` son sesenta días, salvo contados desde el 1 de enero —día 0—, que son cincuenta y nueve, para que el cómputo de fecha a fecha no sea siempre el mismo número de días; los meses reales dependen del calendario y por eso los módulos reciben el plazo como parámetro.
+- **Caso:** el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la celebración. / texto de los arts. 68.4, 68.6 y 99.5. / `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`. / CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81). / texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento». / texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar. / CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo. / Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
+#### Laguna · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo solo comprueba `Sancion.dias ≤ 15` y no puede decir que la ley deje de serlo, porque el texto no lo dice.
+- **Caso:** el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la celebración. / texto de los arts. 68.4, 68.6 y 99.5. / `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`. / CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81). / texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento». / texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar. / CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo. / Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
+#### Laguna · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior.
+- **Caso:** el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la celebración. / texto de los arts. 68.4, 68.6 y 99.5. / `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`. / CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81). / texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento». / texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar. / CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo. / Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
+#### Fricción · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente.
+- **Caso:** el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva `contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de coherencia del flujo lo detiene. / disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado del art. 99.5. / con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige la instancia que el título no trae. / veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. / sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin embargo, el texto no priva de eficacia a la ley sancionada tarde. / decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. / reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría. / dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la celebración. / texto de los arts. 68.4, 68.6 y 99.5. / `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`. / CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81). / texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento». / texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar. / CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo. / Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
 #### Simplificación · [CE 87.3] [CE 92.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
@@ -1014,6 +1060,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 90
+
+#### Simplificación · [CE 90.1] [CE 106.2] · `def calendarioDeLosFlujos`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:148`
+- **Decisión:** los meses no tienen treinta días exactos, pero el calendario los cuenta así para que la distinción de fecha a fecha no desaparezca.
+- **Caso:** dos meses desde el día 0 vencen el día 59; desde el día 10, el 70.
+- **Fuente:** Reglamento del Congreso, art. 90.1; Reglamento del Senado, arts. 106.2, 133 y 134.
 
 #### Laguna · [CE 90.2] · `def llegaAlReyConAcuerdoTardio`
 
@@ -1028,6 +1081,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** [CE 90.2] [CE 90.3] Los plazos en meses dependen del calendario: la conversión de dos meses a días entra como parámetro (`dosMeses`), con un `Calendario` para quien trabaje con fechas (`IntervencionSenado.EnPlazoEntre`), y el plazo urgente se cuenta en veinte días naturales, como dice el texto.
 - **Caso:** un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre.
 - **Fuente:** RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134.
+
+
+### Artículo 91
+
+#### Simplificación · [CE 91] · `def sancionDesde`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:177`
+- **Decisión:** los tres actos del art. 91 —sancionar, promulgar y ordenar la publicación— se dan por hechos, porque lo que el flujo comprueba es el plazo y el encadenamiento; el escenario pone el día de la sanción y la resta da los días transcurridos.
+- **Caso:** texto aprobado por las Cortes el día 60 y sancionado el 70: diez días, dentro de los quince.
+- **Fuente:** texto del art. 91.
 
 
 ### Artículo 93
@@ -1063,6 +1126,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Lectura por defecto:** `false`
 - **Caso:** un tratado que afecta al art. 47 (vivienda, Capítulo III) exige autorización previa con la lectura del Título I entero y solo información a las Cámaras con la restringida.
 - **Fuente:** Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94): no precisa el alcance de «derechos y deberes fundamentales» y recoge que la doctrina del Consejo de Estado se inclina por una interpretación amplia de «afectar».
+
+
+### Artículo 95
+
+#### Simplificación · [CE 95.2] [CE 94.1] [CE 78] · `structure EscenarioTratado`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:1172`
+- **Decisión:** el requerimiento del art. 95.2 es potestativo —«puede requerir»— y solo tiene sentido si hay duda de contradicción; el flujo lo exige porque es el primer paso del encadenamiento y sin él no hay nada que encadenar.
+- **Caso:** un tratado comercial que no roza la Constitución puede celebrarse sin requerir al Tribunal; el escenario lo pide en todo caso y ese tratado no sería conforme al flujo.
+- **Fuente:** texto del art. 95.2; LOTC, art. 78.
 
 
 ### Artículo 96
@@ -1763,6 +1836,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 146
 
+#### Simplificación · [CE 146] · `def asamblea`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:1320`
+- **Decisión:** el número de miembros que aporta cada Diputación es un dato del escenario, porque el art. 146 no lo fija; lo que se comprueba es la composición y no el tamaño.
+- **Caso:** una provincia con veinte miembros de Diputación y doce Diputados y Senadores compone la asamblea; con tres miembros ajenos, no.
+- **Fuente:** texto del art. 146.
+
 #### Interpretación · [CE 146] · `def AsambleaDelEstatuto.BienCompuesta`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:931`
@@ -1941,6 +2021,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** La Comisión paritaria del art. 167.1 no se modela como paso propio: su texto es otro texto que se vota, y `AprobadaOrdinaria` se evalúa sobre la votación final de cada Cámara.
 - **Caso:** el texto de la Comisión obtiene tres quintos en el Congreso y en el Senado: queda aprobado, y el modelo evalúa esas votaciones finales.
 - **Fuente:** RCD 146.3 (el texto de la Comisión mixta paritaria «será sometido a votación en la que debe obtener la mayoría» de tres quintos); Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167): produce «un texto conciliador» que «será sometido a ambas Cámaras».
+
+#### Simplificación · [CE 167.3] · `def solicitudes`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:633`
+- **Decisión:** los días salen de la resta de los dos días del escenario, que trunca en cero, de modo que una solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el escenario pone siempre la solicitud después de la aprobación.
+- **Caso:** solicitud el día 116 con aprobación el 100: dieciséis días, fuera del plazo; con aprobación el 120, la resta daría cero y la solicitud pasaría.
+- **Fuente:** texto del art. 167.3.
 
 
 ### Artículo 168
