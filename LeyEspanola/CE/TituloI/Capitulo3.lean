@@ -12,10 +12,11 @@ Se formaliza:
 * las materias que el Capítulo remite a la ley y el instrumento que admite ([CE 39.2], [CE 43.2],
   [CE 46], [CE 49.1], [CE 49.2], [CE 51.2], [CE 51.3], [CE 52]);
 * el deber de los padres de prestar asistencia a los hijos ([CE 39.3]);
-* el descanso mediante limitación de la jornada y vacaciones retribuidas ([CE 40.2]);
+* el descanso mediante limitación de la jornada, vacaciones retribuidas y centros adecuados
+  ([CE 40.2]);
 * el carácter libre de la asistencia y prestaciones complementarias ([CE 41]);
-* las sanciones y la obligación de reparar el daño por violar el deber de conservar el medio
-  ambiente ([CE 45.3]);
+* las sanciones y la obligación de reparar el daño por violar lo dispuesto en el art. 45.2 —la
+  utilización racional de los recursos naturales— ([CE 45.3]);
 * la estructura y el funcionamiento democráticos de las organizaciones profesionales ([CE 52]).
 
 No formalizado:
@@ -132,9 +133,12 @@ structure NormaDeDesarrollo where
   deriving Repr, DecidableEq
 
 /-- [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] La materia se
-atiende con una norma de rango de ley y, cuando el texto pide ley penal, con ley penal. -/
+atiende con una norma de rango de ley y, cuando el texto pide ley penal, con ley penal.
+Interpretación: la ley penal del art. 46 ha de ser del Estado, porque la legislación penal es
+competencia exclusiva suya (art. 149.1.6): una ley autonómica no puede atender esa remisión. -/
 def MateriaRemitida.CumplidaPor (m : MateriaRemitida) (n : NormaDeDesarrollo) : Prop :=
-  n.tipo.rangoDeLey = true ∧ (m.exigeLeyPenal = false ∨ n.penal = true)
+  n.tipo.rangoDeLey = true ∧
+    (m.exigeLeyPenal = false ∨ (n.penal = true ∧ n.tipo ≠ .leyAutonomica))
 
 instance (m : MateriaRemitida) (n : NormaDeDesarrollo) : Decidable (m.CumplidaPor n) :=
   inferInstanceAs (Decidable (_ ∧ _))
@@ -156,10 +160,26 @@ example : ¬ MateriaRemitida.proteccionDelPatrimonio.CumplidaPor
 example : MateriaRemitida.proteccionDelPatrimonio.CumplidaPor
     { tipo := .leyOrganica, penal := true } := by decide
 
+/-- Una ley autonómica penal no atiende la remisión del art. 46: la legislación penal es del Estado
+(art. 149.1.6). -/
+example : ¬ MateriaRemitida.proteccionDelPatrimonio.CumplidaPor
+    { tipo := .leyAutonomica, penal := true } := by decide
+
+/-- En cambio, una ley autonómica sí puede atender las demás remisiones del Capítulo. -/
+example : MateriaRemitida.comercioInterior.CumplidaPor
+    { tipo := .leyAutonomica, penal := false } := by decide
+
 /-- Sin rango de ley no se atiende ninguna de las remisiones del Capítulo tercero. -/
 theorem sin_rango_de_ley_no_hay_desarrollo (m : MateriaRemitida) (n : NormaDeDesarrollo)
     (h : n.tipo.rangoDeLey = false) : ¬ m.CumplidaPor n := by
   simp [MateriaRemitida.CumplidaPor, h]
+
+/-- La remisión del art. 46 no se atiende con ley autonómica: la legislación penal es del Estado
+(art. 149.1.6). -/
+theorem la_ley_penal_del_46_no_es_autonomica (n : NormaDeDesarrollo)
+    (h : n.tipo = .leyAutonomica) :
+    ¬ MateriaRemitida.proteccionDelPatrimonio.CumplidaPor n := by
+  simp [MateriaRemitida.CumplidaPor, MateriaRemitida.exigeLeyPenal, h]
 
 /-- Las ocho materias remitidas están en el Capítulo tercero del Título I. -/
 theorem remisiones_en_el_capitulo_tercero :
@@ -206,16 +226,18 @@ theorem asistencia_igual_dentro_y_fuera (menor legal : Bool) :
 /-! ## Descanso laboral (art. 40.2) -/
 
 /-- [CE 40.2] Política de descanso: el texto lo garantiza mediante la limitación de la jornada
-laboral y las vacaciones periódicas retribuidas. La «promoción de centros adecuados» que añade el
-apartado no tiene contenido comprobable y no se modela. -/
+laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados. -/
 structure PoliticaDeDescanso where
   jornadaLimitada : Bool
   vacacionesRetribuidas : Bool
+  /-- ¿Se promueven centros adecuados para el descanso? -/
+  centrosAdecuados : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 40.2] El descanso se garantiza con jornada limitada y vacaciones periódicas retribuidas. -/
+/-- [CE 40.2] El descanso se garantiza con esos tres medios: jornada limitada, vacaciones periódicas
+retribuidas y centros adecuados. -/
 def PoliticaDeDescanso.Conforme (p : PoliticaDeDescanso) : Prop :=
-  p.jornadaLimitada = true ∧ p.vacacionesRetribuidas = true
+  p.jornadaLimitada = true ∧ p.vacacionesRetribuidas = true ∧ p.centrosAdecuados = true
 
 instance (p : PoliticaDeDescanso) : Decidable p.Conforme := inferInstanceAs (Decidable (_ ∧ _))
 
@@ -223,6 +245,7 @@ instance (p : PoliticaDeDescanso) : Decidable p.Conforme := inferInstanceAs (Dec
 def descansoConforme : PoliticaDeDescanso where
   jornadaLimitada := true
   vacacionesRetribuidas := true
+  centrosAdecuados := true
 
 /-- Con jornada limitada y vacaciones retribuidas se cumple el art. 40.2. -/
 example : descansoConforme.Conforme := by decide
@@ -233,6 +256,12 @@ example : ¬ ({ descansoConforme with vacacionesRetribuidas := false }).Conforme
 /-- Vacaciones retribuidas sin límite de jornada tampoco. -/
 theorem sin_jornada_limitada_no_hay_descanso (p : PoliticaDeDescanso)
     (h : p.jornadaLimitada = false) : ¬ p.Conforme := by
+  simp [PoliticaDeDescanso.Conforme, h]
+
+/-- Tampoco basta con limitar la jornada y dar vacaciones: el precepto añade la promoción de centros
+adecuados ([CE 40.2]). -/
+theorem sin_centros_adecuados_no_hay_descanso (p : PoliticaDeDescanso)
+    (h : p.centrosAdecuados = false) : ¬ p.Conforme := by
   simp [PoliticaDeDescanso.Conforme, h]
 
 /-! ## Asistencia y prestaciones complementarias (art. 41) -/
@@ -261,15 +290,16 @@ theorem complementaria_obligatoria_no_es_libre (c : Complementaria) (h : c.oblig
 
 /-! ## Sanciones por daño al medio ambiente (art. 45.3) -/
 
-/-- [CE 45.3] Clase de sanción con la que se responde a la violación del deber de conservar el medio
-ambiente. -/
+/-- [CE 45.3] Clase de sanción con la que se responde a quien viola lo dispuesto en el art. 45.2, es
+decir, el deber de velar por la utilización racional de los recursos naturales. -/
 inductive SancionMedioAmbiente where
   | penal
   | administrativa
   deriving Repr, DecidableEq
 
-/-- [CE 45.3] Reacción frente a quien viola el apartado anterior: sanción penal o, en su caso,
-administrativa, en los términos que la ley fije, y obligación de reparar el daño causado. -/
+/-- [CE 45.3] Reacción frente a quien viola «lo dispuesto en el apartado anterior» —el art. 45.2—:
+sanción penal o, en su caso, administrativa, en los términos que la ley fije, y obligación de reparar
+el daño causado. -/
 structure ReaccionPorViolacion where
   sancion : SancionMedioAmbiente
   /-- ¿La establece una ley («en los términos que la ley fije»)? -/
@@ -278,7 +308,9 @@ structure ReaccionPorViolacion where
   reparaElDanio : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 45.3] La reacción es válida si la establece una ley e impone reparar el daño. -/
+/-- [CE 45.3] La reacción es válida si la establece una ley e impone reparar el daño. La clase de
+sanción no condiciona la validez: el precepto admite tanto la penal como, en su caso, la
+administrativa. -/
 def ReaccionPorViolacion.Valida (r : ReaccionPorViolacion) : Prop :=
   r.porLey = true ∧ r.reparaElDanio = true
 
@@ -300,12 +332,6 @@ example : ¬ ({ reaccionConforme with sancion := .administrativa, reparaElDanio 
 
 /-- Una sanción sin ley que la establezca no vale, aunque repare el daño. -/
 example : ¬ ({ reaccionConforme with porLey := false }).Valida := by decide
-
-/-- Las dos clases de sanción del art. 45.3, penal y administrativa, son válidas si cumplen el resto
-de requisitos. -/
-theorem ambas_clases_de_sancion :
-    reaccionConforme.Valida ∧ ({ reaccionConforme with sancion := .administrativa }).Valida := by
-  decide
 
 /-- Sin ley que la fije no hay sanción: el art. 45.3 remite a la ley. -/
 theorem sin_ley_no_hay_sancion (r : ReaccionPorViolacion) (h : r.porLey = false) : ¬ r.Valida := by
