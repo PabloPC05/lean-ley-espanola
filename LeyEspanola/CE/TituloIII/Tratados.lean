@@ -24,17 +24,42 @@ Se formaliza:
   procedimiento del art. 94 ([CE 96.2]).
 
 Simplificaciones:
-* «Válidamente celebrado» ([CE 96.1]) se modela como un dato: la Constitución no regula aquí los
+* [CE 96.1] «Válidamente celebrado» se modela como un dato: la Constitución no regula aquí los
   vicios de la celebración, que dependen del Derecho internacional.
-* Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la
-  autorización se remite a los Reglamentos y no se modela.
+  Caso: un tratado firmado sin poderes y publicado forma parte del ordenamiento con el dato `valido`
+  a `true` y no lo forma con `false`.
+  Fuente: Sinopsis del art. 96 (https://constitucion.congreso.es/detalle-articulo?numero=96): se
+  exigen la publicación y la celebración válida, y la publicación es requisito de aplicabilidad, no de
+  validez; la Sinopsis no desarrolla los vicios de la celebración.
+* [CE 94.1] Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto
+  de la autorización se remite a los Reglamentos y no se modela.
+  Caso: una autorización dada por decreto-ley no vale para el art. 94.1, pero el modelo, que solo
+  comprueba la lista de supuestos, no lo ve.
+  Fuente: RC arts. 155.3-4 y 158 (solicitud en noventa días, ampliables a ciento ochenta, y decisión
+  del Congreso por mayoría absoluta si no hay acuerdo en la Comisión Mixta); RS art. 145; Sinopsis
+  del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94), con la STC 155/2005,
+  FJ 5: el decreto-ley no es forma válida para la autorización.
 
 Interpretación: el art. 93 exige ley orgánica para autorizar la celebración; no basta la
 autorización previa del art. 94.1, porque el art. 93 es una reserva específica de ley orgánica. Los
 dos cauces se modelan por separado.
 
+Caso: un tratado de cesión de competencias que solo cuenta con la autorización previa del art. 94.1,
+sin ley orgánica, no es conforme.
+Fuente: RC art. 154 (la celebración de tratados que atribuyan competencias derivadas de la
+Constitución «requerirá la previa aprobación por las Cortes de una Ley Orgánica de autorización») y
+Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): la autorización
+por ley orgánica es previa al consentimiento.
+
 Interpretación: «competencias derivadas de la Constitución» ([CE 93]) no se enumera; se modela como
 el hecho de que el tratado atribuya su ejercicio, dato que aporta quien aplica la norma.
+
+Caso: un tratado que atribuyera a una organización internacional la potestad de reformar la
+Constitución no cabe por el art. 93; el modelo, que toma el dato «el tratado atribuye su ejercicio»,
+no lo sabe.
+Fuente: Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): se cede
+el ejercicio, no la titularidad; el DTC 1/1992, FJ 4, declara que la potestad de reforma no es
+cedible, y el DTC 1/2004, FJ 3-4, distingue primacía de supremacía.
 
 Criterios interpretativos: `Criterios.tituloIEnteroEnLaAutorizacionPrevia` recoge la bifurcación del
 art. 94.1.c sobre qué parte del Título I cuenta como «derechos y deberes fundamentales». Las
@@ -55,8 +80,13 @@ structure Criterios where
   Capítulos I y II del Título I (arts. 11 a 38), que son los que establecen derechos y deberes, sin
   los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura
   adoptada por defecto); `true` = cualquier artículo del Título I. El texto dice «fundamentales»,
-  lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura.
-  -/
+  lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura, y la
+  doctrina del Consejo de Estado, según la Sinopsis, interpreta «afectar» ampliamente.
+  Caso: un tratado que afecta al art. 47 (vivienda, Capítulo III) exige autorización previa con la
+  lectura del Título I entero y solo información a las Cámaras con la restringida.
+  Fuente: Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94): no
+  precisa el alcance de «derechos y deberes fundamentales» y recoge que la doctrina del Consejo de
+  Estado se inclina por una interpretación amplia de «afectar». -/
   tituloIEnteroEnLaAutorizacionPrevia : Bool := false
 
 /-! ## Art. 93. Tratados que atribuyen competencias a organizaciones internacionales -/
@@ -300,6 +330,11 @@ theorem de_los_demas_hay_que_informar (x : Consentimiento) (c : Criterios)
 /-- [CE 94.1.c] La lectura del Título I cambia el resultado con los principios rectores: un tratado
 que solo afecta al art. 47 (vivienda, Capítulo III) no exige autorización previa con el criterio por
 defecto y sí la exige con la lectura amplia. -/
+example : ¬ Tratado.RequiereAutorizacionPrevia { articulos := [47] } := by decide
+example : Tratado.RequiereAutorizacionPrevia { articulos := [47] }
+    { tituloIEnteroEnLaAutorizacionPrevia := true } := by decide
+
+/-- [CE 94.1.c] Las dos lecturas del Título I, en un solo enunciado. -/
 theorem el_articulo_47_depende_de_la_lectura :
     ¬ Tratado.RequiereAutorizacionPrevia { articulos := [47] } ∧
       Tratado.RequiereAutorizacionPrevia { articulos := [47] }
