@@ -1,0 +1,1491 @@
+import LeyEspanola.IRPF.Tipos
+
+/-!
+# Título V de la LIRPF: adecuación del impuesto a las circunstancias personales y familiares del
+contribuyente (arts. 56 a 61)
+
+Formalización del Título V de la Ley 35/2006, de 28 de noviembre, del Impuesto sobre la Renta de las
+Personas Físicas (LIRPF), sobre el texto consolidado del BOE que está en
+`fuentes/es/BOE-A-2006-20764.md`, líneas 2098-2229 (arts. 56 a 61).
+
+Se formaliza:
+
+* [LIRPF 56.1] que el mínimo personal y familiar es la parte de la base liquidable que, por
+  destinarse a las necesidades básicas personales y familiares, no se somete a tributación, con la
+  parte no sujeta y la sujeta de cada base;
+* [LIRPF 56.2] el reparto del mínimo entre la base liquidable general y la del ahorro, con sus tres
+  supuestos (base general superior al mínimo, inferior y ausencia de base general), y que el tercero
+  no añade nada al segundo;
+* [LIRPF 56.3] el mínimo personal y familiar como suma del mínimo del contribuyente y de los mínimos
+  por descendientes, ascendientes y discapacidad, más el ajuste autonómico que aprueba cada
+  comunidad autónoma;
+* [LIRPF 57.1] el mínimo del contribuyente de 5.550 euros anuales y [LIRPF 57.2] sus incrementos de
+  1.150 euros por edad superior a 65 años y de 1.400 euros más por edad superior a 75;
+* [LIRPF 58.1] el mínimo por descendientes: los requisitos de cada descendiente (menor de 25 años o
+  con discapacidad, convivencia o dependencia asimilada, rentas anuales no superiores a 8.000 euros,
+  asimilación de la tutela y el acogimiento) y las cuantías por orden (2.400, 2.700, 4.000 y 4.500
+  euros), y [LIRPF 58.2] el aumento de 2.800 euros por menor de 3 años y por adopción o acogimiento
+  en el período de inscripción y los dos siguientes;
+* [LIRPF 59.1] el mínimo por ascendientes de 1.150 euros (mayor de 65 años o con discapacidad,
+  convivencia, internamiento en centro especializado, rentas no superiores a 8.000 euros) y
+  [LIRPF 59.2] su aumento de 1.400 euros por edad superior a 75;
+* [LIRPF 60.1] el mínimo por discapacidad del contribuyente (3.000 euros, 9.000 euros con grado
+  igual o superior al 65 por ciento y 3.000 euros más de gastos de asistencia), [LIRPF 60.2] el de
+  los ascendientes y descendientes que generan derecho a los arts. 58 y 59 y [LIRPF 60.3] la noción
+  de persona con discapacidad (grado igual o superior al 33 por ciento, pensionistas de incapacidad
+  permanente y supuestos de incapacidad declarada judicialmente);
+* [LIRPF 61] las cinco normas comunes: el prorrateo por partes iguales y la preferencia del grado de
+  parentesco más cercano (norma 1.ª), la exclusión por declaración con rentas superiores a 1.800
+  euros (norma 2.ª), la fecha de devengo (norma 3.ª), el fallecimiento del descendiente o ascendiente
+  (norma 4.ª) y la convivencia del ascendiente al menos la mitad del período (norma 5.ª).
+
+Estructura del modelo: `Discapacidad` recoge los hechos del art. 60.3; `Descendiente` y `Ascendiente`
+los requisitos de los arts. 58.1 y 59.1 con las marcas que necesitan las normas comunes del art. 61;
+`Circunstancias` reúne al contribuyente y a sus ascendientes y descendientes y da el mínimo del
+art. 56.3; `Reparto` y `prorrateo` cubren los arts. 56.2 y 61.1.ª. Todos los importes van en céntimos
+(`Centimos` de `Tipos`) para que se comprueben con `decide`.
+
+Simplificaciones:
+
+* El ajuste autonómico del art. 56.3 se recibe como parámetro con signo (`Saldo`): positivo si la
+  comunidad autónoma eleva el mínimo y negativo si lo rebaja. El texto no fija cifras.
+  Caso: una comunidad autónoma que incremente el mínimo en 200 euros pasa `20000`; el modelo no fija
+  ninguna cifra por su cuenta.
+  Fuente: LIRPF art. 56.3, que remite a la Ley 22/2009, de 18 de diciembre, por la que se regula el
+  sistema de financiación de las Comunidades Autónomas de régimen común y Ciudades con Estatuto de
+  Autonomía.
+
+* El prorrateo de la norma 1.ª del art. 61 usa división entera truncada en céntimos, de modo que la
+  suma de las partes puede quedar algún céntimo por debajo del mínimo repartido.
+  Caso: 2.401 euros entre tres contribuyentes con el mismo grado de parentesco dan 800,33 euros a cada
+  uno y dejan un céntimo sin repartir.
+  Fuente: LIRPF art. 61 norma 1.ª y, para el redondeo al céntimo, el art. 11 de la Ley 46/1998, de 17
+  de diciembre, sobre introducción del euro, que ya cita `LeyEspanola/IRPF/Tipos.lean`.
+
+* El período impositivo se computa en días y se toma como 365 salvo que se indique otra cosa, sin
+  distinguir años bisiestos.
+  Caso: 183 días de convivencia de 365 bastan para la mitad del período (la mitad es 182,5) y 182 no
+  bastan.
+  Fuente: LIRPF art. 61 norma 5.ª («al menos, la mitad del período impositivo») y art. 12.1 (el
+  período impositivo es el año natural).
+
+Interpretaciones:
+
+* El art. 61 norma 1.ª dice «salvo que éstos no tengan rentas anuales, excluidas las exentas,
+  superiores a 8.000 euros». El modelo lee el plural en sentido literal: para que el mínimo se quede
+  en el grado más cercano, todos los contribuyentes de ese grado han de superar los 8.000 euros, y si
+  alguno no los supera el mínimo pasa al grado siguiente. La otra lectura queda en
+  `Criterios.exigeTodasLasRentasAlGradoMasCercano`.
+  Caso: una hija (grado 1) con 3.000 euros de rentas y dos hermanos (grado 2) con 20.000 euros: con
+  la lectura adoptada el mínimo se aplica en el grado 2; con la otra, la hija lo conserva.
+  Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
+
+* El art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del grado
+  más cercano no superan los 8.000 euros. Si tampoco los del siguiente los superan, el texto no dice
+  a quién corresponde el mínimo; el modelo lo mantiene en el grado más cercano, porque la norma no
+  construye una cadena indefinida.
+  Caso: un padre (grado 1) con 5.000 euros de rentas y un abuelo (grado 2) con 6.000: el modelo
+  atribuye el mínimo al padre.
+  Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
+
+* El art. 61 norma 4.ª da 2.400 euros por el descendiente y 1.150 euros por el ascendiente fallecidos
+  «no obstante lo dispuesto en el apartado anterior». El modelo entiende que esa cuantía sustituye a
+  la del art. 58.1 o 59.1 y también al aumento del art. 58.2, y que los descendientes que sobreviven
+  se ordenan entre sí, porque el texto no dice qué número de orden ocupaba el fallecido.
+  Caso: de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido y
+  2.400 y 2.700 por los otros dos; si el fallecido conservara el segundo puesto del art. 58.1, serían
+  2.400 y 4.000.
+  Fuente: LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
+
+* El art. 60.3 considera acreditado un grado igual o superior al 65 por ciento cuando la incapacidad
+  sea declarada judicialmente «aunque no alcance dicho grado». El modelo lo recoge como una marca
+  (`incapacidadDeclaradaJudicialmente`) que eleva el grado a los efectos del art. 60.1 y 60.2 y que
+  además acredita la condición de persona con discapacidad.
+  Caso: una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente
+  aplica 9.000 euros más 3.000 de gastos de asistencia, no 3.000.
+  Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764).
+
+* El art. 59.1 asimila a la convivencia el internamiento en centro especializado solo respecto de los
+  ascendientes «con discapacidad que, dependiendo del mismo, sean internados». El modelo exige las dos
+  condiciones y computa los días de internamiento dentro de los días de convivencia del art. 61
+  norma 5.ª.
+  Caso: un padre con grado del 40 por ciento, dependiente, interno seis meses en una residencia:
+  cuenta como convivencia; sin discapacidad o sin dependencia, no.
+  Fuente: LIRPF art. 59.1, párrafo 2.º, texto consolidado (BOE-A-2006-20764).
+
+Lagunas:
+
+* El art. 56.2 imputa a la base liquidable del ahorro «el resto» del mínimo cuando la base general es
+  inferior a él, pero no dice qué ocurre si ese resto excede la propia base liquidable del ahorro. El
+  modelo da el reparto literal (`repartoArt56`) y separa la parte que no encuentra base
+  (`parteSinBase`), sin inventar un destino.
+  Caso: base liquidable general 0, base liquidable del ahorro 1.000 euros y mínimo de 5.550: el
+  reparto literal imputa 5.550 euros a la base del ahorro, de la que solo existen 1.000, y 4.550
+  quedan sin base.
+  Fuente: LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º, que solo aplican la escala a la
+  base liquidable efectiva.
+
+No formalizado: ninguno del rango 56 a 61; todos los apartados se citan en las declaraciones que los
+formalizan. El art. 56.3, en lo que se refiere a los importes aprobados por cada comunidad autónoma,
+se deja como parámetro porque los fija la Ley 22/2009 y las leyes autonómicas, no la LIRPF.
+-/
+
+namespace LeyEspanola.IRPF.Minimos
+
+open LeyEspanola.IRPF
+
+/-! ## Criterios interpretativos -/
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 61 norma 1.ª: cuando varios contribuyentes con distinto grado de parentesco concurren sobre
+  el mismo ascendiente o descendiente, ¿basta con que uno de los del grado más cercano supere los
+  8.000 euros de rentas para que el mínimo se quede en ese grado? `true` = no basta, han de superarlos
+  todos (lectura literal del plural, adoptada); `false` = basta con uno.
+  Caso: una hija (grado 1) con 3.000 euros y dos hermanos (grado 2) con 20.000: con `true` el mínimo
+  va al grado 2; con `false` se queda en la hija.
+  Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764). -/
+  exigeTodasLasRentasAlGradoMasCercano : Bool := true
+
+/-! ## La persona con discapacidad (art. 60.3) -/
+
+/-- [LIRPF 60.3] Situación de discapacidad acreditada a efectos del impuesto. El grado se toma de
+`GradoDiscapacidad` (`Tipos`); las marcas restantes recogen los hechos que el art. 60.3 considera
+acreditados y los que el art. 60.1 y 60.2 usan para los gastos de asistencia.
+
+Interpretación: el art. 60.3 considera acreditado el grado igual o superior al 65 por ciento cuando la
+incapacidad sea declarada judicialmente «aunque no alcance dicho grado», de modo que esa marca eleva el
+grado a los efectos de los arts. 60.1 y 60.2.
+Caso: una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente aplica
+9.000 euros más 3.000 de gastos de asistencia, no 3.000.
+Fuente: LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764). -/
+structure Discapacidad where
+  /-- Grado de discapacidad reconocido (art. 60.3: igual o superior al 33 por ciento). -/
+  grado : GradoDiscapacidad := .ninguna
+  /-- Acredita necesitar ayuda de terceras personas (art. 60.1 y 60.2). -/
+  ayudaDeTercerasPersonas : Bool := false
+  /-- Acredita movilidad reducida (art. 60.1 y 60.2). -/
+  movilidadReducida : Bool := false
+  /-- Pensión de incapacidad permanente total, absoluta o gran invalidez de la Seguridad Social
+  (art. 60.3). -/
+  pensionIncapacidadPermanente : Bool := false
+  /-- Pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad de clases
+  pasivas (art. 60.3). -/
+  pensionClasesPasivas : Bool := false
+  /-- Incapacidad declarada judicialmente (art. 60.3). -/
+  incapacidadDeclaradaJudicialmente : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 60.3] ¿Es el sujeto una persona con discapacidad? Lo es con grado igual o superior al 33 por
+ciento, con pensión de incapacidad permanente de la Seguridad Social, con pensión de clases pasivas por
+incapacidad permanente para el servicio y con incapacidad declarada judicialmente. -/
+def Discapacidad.esPersonaConDiscapacidad (d : Discapacidad) : Bool :=
+  d.grado.esDiscapacitado || d.pensionIncapacidadPermanente || d.pensionClasesPasivas ||
+    d.incapacidadDeclaradaJudicialmente
+
+/-- [LIRPF 60.3] ¿Alcanza el sujeto el grado igual o superior al 65 por ciento? Lo alcanza con ese grado
+reconocido y también con la incapacidad declarada judicialmente, que el precepto tiene por acreditada
+«aunque no alcance dicho grado». -/
+def Discapacidad.alcanzaElSesentaYCinco (d : Discapacidad) : Bool :=
+  d.grado == .grado65OMas || d.incapacidadDeclaradaJudicialmente
+
+/-- [LIRPF 60.1] ¿Acredita el sujeto necesitar ayuda de terceras personas o movilidad reducida? La marca
+de grado `grado33MovilidadOAsistencia` de `Tipos` ya describe uno de los dos hechos. -/
+def Discapacidad.necesitaAyudaOMovilidad (d : Discapacidad) : Bool :=
+  d.ayudaDeTercerasPersonas || d.movilidadReducida || d.grado == .grado33MovilidadOAsistencia
+
+/-- [LIRPF 60.1] ¿Proceden los 3.000 euros en concepto de gastos de asistencia? Proceden cuando acredita
+necesitar ayuda de terceras personas, movilidad reducida o un grado igual o superior al 65 por ciento. -/
+def Discapacidad.gastosDeAsistencia (d : Discapacidad) : Bool :=
+  d.necesitaAyudaOMovilidad || d.alcanzaElSesentaYCinco
+
+/-- [LIRPF 60.3] Condición de persona con discapacidad como proposición, con su instancia de decisión. -/
+def Discapacidad.EsPersonaConDiscapacidad (d : Discapacidad) : Prop :=
+  d.esPersonaConDiscapacidad = true
+
+instance (d : Discapacidad) : Decidable d.EsPersonaConDiscapacidad :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : ({} : Discapacidad).esPersonaConDiscapacidad = false := by decide
+example : ({ grado := .grado33 } : Discapacidad).esPersonaConDiscapacidad = true := by decide
+example : ({ pensionIncapacidadPermanente := true } : Discapacidad).esPersonaConDiscapacidad = true := by
+  decide
+example : ({ pensionClasesPasivas := true } : Discapacidad).esPersonaConDiscapacidad = true := by
+  decide
+example : ({ incapacidadDeclaradaJudicialmente := true } : Discapacidad).esPersonaConDiscapacidad = true := by
+  decide
+example : ({ grado := .grado33 } : Discapacidad).alcanzaElSesentaYCinco = false := by decide
+example : ({ grado := .grado65OMas } : Discapacidad).alcanzaElSesentaYCinco = true := by decide
+example : ({ grado := .grado33, incapacidadDeclaradaJudicialmente := true } : Discapacidad).alcanzaElSesentaYCinco =
+    true := by decide
+example : ({ grado := .grado33 } : Discapacidad).gastosDeAsistencia = false := by decide
+example : ({ grado := .grado33MovilidadOAsistencia } : Discapacidad).gastosDeAsistencia = true := by
+  decide
+example : ({ grado := .grado65OMas } : Discapacidad).gastosDeAsistencia = true := by decide
+
+/-- [LIRPF 60.3] La incapacidad declarada judicialmente basta por sí sola para tener la condición de
+persona con discapacidad y para alcanzar el grado del 65 por ciento. -/
+theorem laIncapacidadJudicialAcreditaElGrado :
+    ({ incapacidadDeclaradaJudicialmente := true } : Discapacidad).esPersonaConDiscapacidad = true ∧
+      ({ incapacidadDeclaradaJudicialmente := true } : Discapacidad).alcanzaElSesentaYCinco =
+        true := by
+  decide
+
+/-- [LIRPF 60.1] El grado del 65 por ciento lleva siempre aparejados los gastos de asistencia. -/
+theorem elGradoDel65LlevaGastosDeAsistencia (d : Discapacidad)
+    (h : d.alcanzaElSesentaYCinco = true) : d.gastosDeAsistencia = true := by
+  unfold Discapacidad.gastosDeAsistencia Discapacidad.necesitaAyudaOMovilidad
+  rw [h]
+  simp
+
+/-! ## El mínimo personal y familiar como parte no sujeta de la base (art. 56.1) -/
+
+/-- [LIRPF 56.1] Parte de una base liquidable que queda cubierta por el mínimo personal y familiar y,
+por destinarse a satisfacer las necesidades básicas personales y familiares, no se somete a
+tributación. -/
+def parteNoSujeta (base minimo : Centimos) : Centimos :=
+  minCentimos base minimo
+
+/-- [LIRPF 56.1] Parte de una base liquidable que excede del mínimo personal y familiar y sí se somete a
+tributación. -/
+def parteSujeta (base minimo : Centimos) : Centimos :=
+  restarSinNegativo base minimo
+
+/-- [LIRPF 56.1] El mínimo de dos importes no excede el primero. -/
+theorem minCentimos_le_izquierda (a b : Centimos) : minCentimos a b ≤ a := by
+  unfold minCentimos
+  split <;> simp only [Centimos] at * <;> omega
+
+/-- [LIRPF 56.1] El mínimo de dos importes no excede el segundo. -/
+theorem minCentimos_le_derecha (a b : Centimos) : minCentimos a b ≤ b := by
+  unfold minCentimos
+  split <;> simp only [Centimos] at * <;> omega
+
+/-- El mínimo de dos importes es el primero cuando el primero no lo excede. -/
+theorem minCentimos_de_izquierda (a b : Centimos) (h : a ≤ b) : minCentimos a b = a := by
+  unfold minCentimos
+  split <;> simp only [Centimos] at * <;> omega
+
+/-- El mínimo de dos importes es el segundo cuando el segundo no lo excede. -/
+theorem minCentimos_de_derecha (a b : Centimos) (h : b ≤ a) : minCentimos a b = b := by
+  unfold minCentimos
+  split <;> simp only [Centimos] at * <;> omega
+
+/-- [LIRPF 56.1] Lo no sujeto y lo sujeto de una base liquidable suman la propia base cuando el mínimo
+no la excede: la parte cubierta por el mínimo no se somete y el resto se somete. -/
+theorem noSujeta_mas_sujeta (base minimo : Centimos) (h : minimo ≤ base) :
+    parteNoSujeta base minimo + parteSujeta base minimo = base := by
+  unfold parteNoSujeta parteSujeta restarSinNegativo
+  rw [minCentimos_de_derecha base minimo h]
+  simp only [Centimos] at *
+  omega
+
+/-- [LIRPF 56.1] Si el mínimo cubre toda la base, no queda nada sujeto a tributación. -/
+theorem noSujeta_cubre_la_base (base minimo : Centimos) (h : base ≤ minimo) :
+    parteSujeta base minimo = 0 := by
+  unfold parteSujeta restarSinNegativo
+  simp only [Centimos] at *
+  omega
+
+/-- [LIRPF 56.1] La parte no sujeta nunca excede la base liquidable. -/
+theorem parteNoSujeta_no_excede_la_base (base minimo : Centimos) :
+    parteNoSujeta base minimo ≤ base :=
+  minCentimos_le_izquierda base minimo
+
+/-- [LIRPF 56.1] La parte no sujeta nunca excede el mínimo personal y familiar. -/
+theorem parteNoSujeta_no_excede_el_minimo (base minimo : Centimos) :
+    parteNoSujeta base minimo ≤ minimo :=
+  minCentimos_le_derecha base minimo
+
+example : parteNoSujeta (euros 10000) (euros 5550) = euros 5550 := by decide
+example : parteSujeta (euros 10000) (euros 5550) = euros 4450 := by decide
+example : parteSujeta (euros 4000) (euros 5550) = 0 := by decide
+example : parteNoSujeta (euros 4000) (euros 5550) = euros 4000 := by decide
+example : parteNoSujeta (euros 10000) (euros 5550) + parteSujeta (euros 10000) (euros 5550) =
+    euros 10000 := by decide
+example : parteNoSujeta (euros 4000) (euros 5550) + parteSujeta (euros 4000) (euros 5550) = 0 + euros 4000 := by
+  decide
+
+/-! ## Reparto del mínimo entre las dos bases liquidables (art. 56.2) -/
+
+/-- [LIRPF 56.2] Importe del mínimo personal y familiar que se imputa a cada una de las dos bases
+liquidables. -/
+structure Reparto where
+  /-- Parte del mínimo que forma parte de la base liquidable general. -/
+  general : Centimos
+  /-- Parte del mínimo que forma parte de la base liquidable del ahorro. -/
+  ahorro : Centimos
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 56.2] Reparto del mínimo personal y familiar: si la base liquidable general es superior al
+mínimo, este forma parte de la base general; si es inferior, forma parte de la base general por el
+importe de esta última y de la base liquidable del ahorro por el resto. Cuando las dos cantidades
+coinciden, los dos supuestos dan el mismo resultado. -/
+def repartoArt56 (baseGeneral minimo : Centimos) : Reparto :=
+  if minimo ≤ baseGeneral then { general := minimo, ahorro := 0 }
+  else { general := baseGeneral, ahorro := minimo - baseGeneral }
+
+/-- [LIRPF 56.2] El reparto agota el mínimo: lo que no va a la base general va a la del ahorro. -/
+theorem repartoArt56_suma (baseGeneral minimo : Centimos) :
+    (repartoArt56 baseGeneral minimo).general + (repartoArt56 baseGeneral minimo).ahorro = minimo := by
+  unfold repartoArt56
+  split
+  · simp only [Centimos] at *
+    omega
+  · simp only [Centimos] at *
+    omega
+
+/-- [LIRPF 56.2] La parte del mínimo que se imputa a la base liquidable general nunca excede esa base. -/
+theorem repartoArt56_general_no_excede (baseGeneral minimo : Centimos) :
+    (repartoArt56 baseGeneral minimo).general ≤ baseGeneral := by
+  unfold repartoArt56
+  split <;> simp_all
+
+/-- [LIRPF 56.2] Cuando la base liquidable general supera el mínimo, el mínimo se imputa íntegramente a
+ella y nada a la base del ahorro. -/
+theorem repartoArt56_ahorro_cero (baseGeneral minimo : Centimos) (h : minimo ≤ baseGeneral) :
+    (repartoArt56 baseGeneral minimo).ahorro = 0 := by
+  unfold repartoArt56
+  simp [h]
+
+/-- [LIRPF 56.2] Cuando la base liquidable general es inferior al mínimo, a la base general se imputa
+toda ella y a la del ahorro el resto. -/
+theorem repartoArt56_general_es_la_base (baseGeneral minimo : Centimos) (h : baseGeneral < minimo) :
+    (repartoArt56 baseGeneral minimo).general = baseGeneral := by
+  unfold repartoArt56
+  simp [Nat.not_le_of_lt h]
+
+/-- [LIRPF 56.2] Sin base liquidable general, el mínimo personal y familiar forma parte de la base
+liquidable del ahorro por su importe íntegro: el párrafo 3.º del art. 56.2 no añade nada al párrafo
+2.º, que ya da ese resultado cuando la base general es cero. -/
+theorem sin_base_general_todo_al_ahorro (minimo : Centimos) :
+    (repartoArt56 0 minimo).general = 0 ∧ (repartoArt56 0 minimo).ahorro = minimo := by
+  unfold repartoArt56
+  by_cases h : minimo ≤ 0
+  · have h0 : minimo = 0 := by simp only [Centimos] at *; omega
+    simp [h0]
+  · simp [h]
+
+/-- [LIRPF 56.2] La parte del mínimo que forma parte de la base liquidable general es el menor de los
+dos importes: el mínimo y la propia base general. -/
+theorem repartoArt56_general_es_el_minimo (baseGeneral minimo : Centimos) :
+    (repartoArt56 baseGeneral minimo).general = minCentimos minimo baseGeneral := by
+  unfold repartoArt56 minCentimos
+  split <;> simp_all
+
+/-- El mínimo de dos importes no disminuye al crecer el segundo. -/
+theorem minCentimos_monotono (m b b' : Centimos) (h : b ≤ b') :
+    minCentimos m b ≤ minCentimos m b' := by
+  unfold minCentimos
+  simp only [Centimos] at *
+  split <;> split <;> omega
+
+/-- [LIRPF 56.2] Al crecer la base liquidable general no disminuye la parte del mínimo que se le imputa. -/
+theorem repartoArt56_monotono (b b' minimo : Centimos) (h : b ≤ b') :
+    (repartoArt56 b minimo).general ≤ (repartoArt56 b' minimo).general := by
+  rw [repartoArt56_general_es_el_minimo, repartoArt56_general_es_el_minimo]
+  exact minCentimos_monotono minimo b b' h
+
+/-- [LIRPF 56.2] El reparto literal imputa a la base del ahorro el resto del mínimo aunque esa base no
+llegue a su importe: es la laguna que mide `parteSinBase`. -/
+theorem el_reparto_literal_imputa_el_resto (baseGeneral minimo : Centimos)
+    (h : baseGeneral < minimo) :
+    (repartoArt56 baseGeneral minimo).ahorro = minimo - baseGeneral := by
+  unfold repartoArt56
+  simp [Nat.not_le_of_lt h]
+
+/-- [LIRPF 56.2] Parte del mínimo personal y familiar que no encuentra base liquidable a la que imputarse
+porque entre las dos bases no llegan a su importe.
+
+Laguna: el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto
+excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide.
+Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que
+imputarse.
+Fuente: LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º, que solo aplican la escala a la base
+liquidable efectiva. -/
+def parteSinBase (baseGeneral baseAhorro minimo : Centimos) : Centimos :=
+  restarSinNegativo minimo (baseGeneral + baseAhorro)
+
+/-- [LIRPF 56.2] No queda parte del mínimo sin base cuando las dos bases liquidables alcanzan su
+importe. -/
+theorem parteSinBase_cero (baseGeneral baseAhorro minimo : Centimos)
+    (h : minimo ≤ baseGeneral + baseAhorro) : parteSinBase baseGeneral baseAhorro minimo = 0 := by
+  unfold parteSinBase restarSinNegativo
+  simp only [Centimos] at *
+  omega
+
+example : (repartoArt56 (euros 20000) (euros 5550)).general = euros 5550 := by decide
+example : (repartoArt56 (euros 20000) (euros 5550)).ahorro = 0 := by decide
+example : (repartoArt56 (euros 3000) (euros 5550)).general = euros 3000 := by decide
+example : (repartoArt56 (euros 3000) (euros 5550)).ahorro = euros 2550 := by decide
+example : (repartoArt56 0 (euros 5550)).ahorro = euros 5550 := by decide
+example : parteSinBase 0 (euros 1000) (euros 5550) = euros 4550 := by decide
+
+/-! ## Mínimo del contribuyente (art. 57) -/
+
+/-- [LIRPF 57.1] Mínimo del contribuyente con carácter general: 5.550 euros anuales. -/
+def importeGeneralArt57 : Centimos :=
+  euros 5550
+
+/-- [LIRPF 57.2] Incremento del mínimo por tener una edad superior a 65 años: 1.150 euros anuales. -/
+def incrementoMayorDe65 : Centimos :=
+  euros 1150
+
+/-- [LIRPF 57.2] Incremento adicional del mínimo por tener una edad superior a 75 años: 1.400 euros
+anuales. -/
+def incrementoMayorDe75 : Centimos :=
+  euros 1400
+
+/-- [LIRPF 57.2] Incrementos del mínimo del contribuyente por edad: 1.150 euros si la edad supera los 65
+años y 1.400 euros más si supera los 75. -/
+def incrementoPorEdad (edad : Nat) : Centimos :=
+  (if 65 < edad then incrementoMayorDe65 else 0) +
+    (if 75 < edad then incrementoMayorDe75 else 0)
+
+/-- [LIRPF 57.1] [LIRPF 57.2] Mínimo del contribuyente: 5.550 euros anuales, más los incrementos por
+edad de 1.150 euros (más de 65 años) y de 1.400 euros (más de 75). -/
+def minimoDelContribuyente (edad : Nat) : Centimos :=
+  importeGeneralArt57 + incrementoPorEdad edad
+
+example : minimoDelContribuyente 30 = euros 5550 := by decide
+example : minimoDelContribuyente 65 = euros 5550 := by decide
+example : minimoDelContribuyente 66 = euros 6700 := by decide
+example : minimoDelContribuyente 75 = euros 6700 := by decide
+example : minimoDelContribuyente 76 = euros 8100 := by decide
+example : minimoDelContribuyente 90 = euros 8100 := by decide
+example : minimoDelContribuyente 66 ≠ euros 5550 := by decide
+example : minimoDelContribuyente 76 ≠ euros 6700 := by decide
+
+/-- [LIRPF 57.1] Con 65 años o menos el mínimo es el general: el precepto exige una edad superior a 65. -/
+theorem minimoDelContribuyente_general (edad : Nat) (h : edad ≤ 65) :
+    minimoDelContribuyente edad = euros 5550 := by
+  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57
+  have h65 : ¬ 65 < edad := by omega
+  have h75 : ¬ 75 < edad := by omega
+  simp [h65, h75, euros]
+
+/-- [LIRPF 57.2] Con más de 65 años y hasta 75 el incremento es de 1.150 euros: el de 1.400 no se suma
+hasta superar los 75. -/
+theorem minimoDelContribuyente_mayorDe65 (edad : Nat) (h65 : 65 < edad) (h75 : edad ≤ 75) :
+    minimoDelContribuyente edad = euros 6700 := by
+  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
+    incrementoMayorDe75
+  have h : ¬ 75 < edad := by omega
+  simp [h65, h, euros]
+
+/-- [LIRPF 57.2] Con más de 75 años el incremento es de 1.150 más 1.400 euros sobre el mínimo general. -/
+theorem minimoDelContribuyente_mayorDe75 (edad : Nat) (h : 75 < edad) :
+    minimoDelContribuyente edad = euros 8100 := by
+  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
+    incrementoMayorDe75
+  have h65 : 65 < edad := by omega
+  simp [h65, h, euros]
+
+/-- [LIRPF 57.2] El mínimo del contribuyente no disminuye al crecer la edad: los dos incrementos solo se
+añaden. -/
+theorem minimoDelContribuyente_monotono (e e' : Nat) (h : e ≤ e') :
+    minimoDelContribuyente e ≤ minimoDelContribuyente e' := by
+  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
+    incrementoMayorDe75
+  split <;> split <;> split <;> split <;> simp_all <;> omega
+
+/-- [LIRPF 57.2] Los dos incrementos son acumulativos: superar los 75 años suma también el de 65. -/
+theorem losDosIncrementosSonAcumulativos :
+    minimoDelContribuyente 76 = minimoDelContribuyente 66 + incrementoMayorDe75 := by
+  have h1 : minimoDelContribuyente 66 = euros 6700 :=
+    minimoDelContribuyente_mayorDe65 66 (by omega) (by omega)
+  have h2 : minimoDelContribuyente 76 = euros 8100 := minimoDelContribuyente_mayorDe75 76 (by omega)
+  rw [h1, h2]
+  unfold incrementoMayorDe75
+  decide
+/-! ## El fallecimiento del descendiente o del ascendiente (art. 61 norma 4.ª) -/
+
+/-- [LIRPF 61] Norma 4.ª: cuantía anual del mínimo por descendientes cuando el descendiente que genera el
+derecho ha fallecido: 2.400 euros. -/
+def importeFallecimientoDescendiente : Centimos :=
+  euros 2400
+
+/-- [LIRPF 61] Norma 4.ª: cuantía anual del mínimo por ascendientes cuando el ascendiente que genera el
+derecho ha fallecido: 1.150 euros. -/
+def importeFallecimientoAscendiente : Centimos :=
+  euros 1150
+
+/-- [LIRPF 61] Norma 4.ª: vínculo del ascendiente o descendiente fallecido, que decide la cuantía. -/
+inductive VinculoFallecido where
+  | descendiente
+  | ascendiente
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 61] Norma 4.ª: cuantía del mínimo cuando fallece el ascendiente o descendiente que lo genera:
+2.400 euros por el descendiente y 1.150 euros por el ascendiente. -/
+def importePorFallecimiento : VinculoFallecido → Centimos
+  | .descendiente => importeFallecimientoDescendiente
+  | .ascendiente => importeFallecimientoAscendiente
+
+/-! ## Mínimo por descendientes (art. 58) -/
+
+/-- [LIRPF 58.1] Vínculo que asimila una persona a los descendientes del contribuyente: la tutela y el
+acogimiento, en los términos previstos en la legislación civil aplicable. -/
+inductive VinculoDescendiente where
+  /-- Hijo o descendiente por naturaleza o adopción. -/
+  | hijo
+  /-- Persona vinculada por razón de tutela. -/
+  | tutela
+  /-- Persona vinculada por razón de acogimiento. -/
+  | acogimiento
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] Un descendiente del contribuyente con los hechos que el art. 58
+y las normas comunes del art. 61 toman en consideración. Las circunstancias se refieren a la fecha de
+devengo del impuesto (art. 61 norma 3.ª).
+
+Interpretación: el art. 58.1 asimila a la convivencia la dependencia respecto del contribuyente «salvo
+cuando resulte de aplicación lo dispuesto en los artículos 64 y 75», que son las especialidades de las
+anualidades por alimentos a los hijos; el modelo lo recoge con la marca
+`anualidadesPorAlimentosArt64o75`, que desactiva la asimilación.
+Caso: un hijo que no convive pero depende del contribuyente genera el mínimo; si se le satisfacen
+anualidades por alimentos de las de los arts. 64 y 75, no.
+Fuente: LIRPF art. 58.1, párrafo 2.º, y arts. 64 y 75, texto consolidado (BOE-A-2006-20764). -/
+structure Descendiente where
+  /-- Edad a la fecha de devengo del impuesto (art. 61 norma 3.ª). -/
+  edad : Nat := 0
+  /-- Vínculo con el contribuyente: hijo, tutela o acogimiento (art. 58.1). -/
+  vinculo : VinculoDescendiente := .hijo
+  /-- Discapacidad acreditada (art. 60.3), que hace innecesario el límite de edad del art. 58.1. -/
+  discapacidad : Discapacidad := {}
+  /-- Convive con el contribuyente (art. 58.1). -/
+  convive : Bool := true
+  /-- Depende del contribuyente: el art. 58.1 asimila la dependencia a la convivencia. -/
+  dependeDelContribuyente : Bool := false
+  /-- Le resultan de aplicación las especialidades de los arts. 64 o 75 (anualidades por alimentos):
+  entonces el art. 58.1 no asimila la dependencia a la convivencia. -/
+  anualidadesPorAlimentosArt64o75 : Bool := false
+  /-- Rentas anuales del descendiente, excluidas las exentas (art. 58.1). -/
+  rentasAnuales : Centimos := 0
+  /-- Presenta declaración por este Impuesto (art. 61 norma 2.ª). -/
+  presentaDeclaracion : Bool := false
+  /-- Rentas de esa declaración (art. 61 norma 2.ª). -/
+  rentasDeclaracion : Centimos := 0
+  /-- Años transcurridos desde la inscripción en el Registro Civil de la adopción o el acogimiento o,
+  cuando la inscripción no sea necesaria, desde la resolución judicial o administrativa (art. 58.2). -/
+  aniosDesdeInscripcionOResolucion : Option Nat := none
+  /-- Adopción o acogimiento, preadoptivo o permanente (art. 58.2). -/
+  adopcionOAcogimiento : Bool := false
+  /-- Ha fallecido antes de la finalización del período impositivo (art. 61 norma 4.ª). -/
+  fallecioEnElPeriodo : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 58.1] ¿Se asimila a la convivencia la dependencia respecto del contribuyente? Se asimila salvo
+cuando resulten de aplicación los arts. 64 y 75. -/
+def Descendiente.convivenciaAsimilada (d : Descendiente) : Bool :=
+  d.dependeDelContribuyente && !d.anualidadesPorAlimentosArt64o75
+
+/-- [LIRPF 58.1] ¿Convive el descendiente con el contribuyente, por convivencia efectiva o por
+dependencia asimilada? -/
+def Descendiente.conviveConElContribuyente (d : Descendiente) : Bool :=
+  d.convive || d.convivenciaAsimilada
+
+/-- [LIRPF 58.1] Requisitos del descendiente: menor de veinticinco años o con discapacidad cualquiera que
+sea su edad, convivencia con el contribuyente y rentas anuales, excluidas las exentas, no superiores a
+8.000 euros. -/
+def Descendiente.cumpleRequisitosArt58 (d : Descendiente) : Bool :=
+  (d.edad < 25 || d.discapacidad.esPersonaConDiscapacidad) && d.conviveConElContribuyente &&
+    d.rentasAnuales ≤ euros 8000
+
+/-- [LIRPF 61] Norma 2.ª: no procede el mínimo cuando el descendiente presenta declaración por este
+Impuesto con rentas superiores a 1.800 euros. -/
+def Descendiente.noDeclaraPorEncimaDe1800 (d : Descendiente) : Bool :=
+  !(d.presentaDeclaracion && euros 1800 < d.rentasDeclaracion)
+
+/-- [LIRPF 58.1] [LIRPF 61] ¿Genera el descendiente derecho al mínimo por descendientes? Ha de cumplir los
+requisitos del art. 58.1 y no incurrir en la exclusión de la norma 2.ª del art. 61. -/
+def Descendiente.generaDerecho (d : Descendiente) : Bool :=
+  d.cumpleRequisitosArt58 && d.noDeclaraPorEncimaDe1800
+
+/-- [LIRPF 58.1] [LIRPF 61] El derecho al mínimo por descendientes, como proposición decidible. -/
+def Descendiente.GeneraDerecho (d : Descendiente) : Prop :=
+  d.generaDerecho = true
+
+instance (d : Descendiente) : Decidable d.GeneraDerecho :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : ({ edad := 10 } : Descendiente).generaDerecho = true := by decide
+example : ({ edad := 24 } : Descendiente).generaDerecho = true := by decide
+example : ({ edad := 25 } : Descendiente).generaDerecho = false := by decide
+example : ({ edad := 25, discapacidad := { grado := .grado33 } } : Descendiente).generaDerecho =
+    true := by decide
+example : ({ edad := 40, discapacidad := { grado := .grado65OMas } } : Descendiente).generaDerecho =
+    true := by decide
+example : ({ edad := 10, rentasAnuales := euros 8000 } : Descendiente).generaDerecho = true := by
+  decide
+example : ({ edad := 10, rentasAnuales := euros 8001 } : Descendiente).generaDerecho = false := by
+  decide
+example : ({ edad := 10, convive := false } : Descendiente).generaDerecho = false := by decide
+example : ({ edad := 10, convive := false, dependeDelContribuyente := true } : Descendiente).generaDerecho = true := by decide
+example : ({ edad := 10, convive := false, dependeDelContribuyente := true, anualidadesPorAlimentosArt64o75 := true } : Descendiente).generaDerecho = false := by decide
+example : ({ edad := 10, presentaDeclaracion := true, rentasDeclaracion := euros 1800 } : Descendiente).generaDerecho = true := by decide
+example : ({ edad := 10, presentaDeclaracion := true, rentasDeclaracion := euros 1801 } : Descendiente).generaDerecho = false := by decide
+example : ({ edad := 10 } : Descendiente).GeneraDerecho := by decide
+example : ¬ ({ edad := 30 } : Descendiente).GeneraDerecho := by decide
+
+/-- [LIRPF 58.1] La tutela y el acogimiento se asimilan a los descendientes: el derecho al mínimo no
+cambia según el vínculo. -/
+theorem elVinculoNoCambiaElDerecho (d : Descendiente) :
+    ({ d with vinculo := .hijo } : Descendiente).generaDerecho =
+        ({ d with vinculo := .tutela } : Descendiente).generaDerecho ∧
+      ({ d with vinculo := .tutela } : Descendiente).generaDerecho =
+        ({ d with vinculo := .acogimiento } : Descendiente).generaDerecho := by
+  unfold Descendiente.generaDerecho Descendiente.cumpleRequisitosArt58
+    Descendiente.noDeclaraPorEncimaDe1800 Descendiente.conviveConElContribuyente
+    Descendiente.convivenciaAsimilada
+  simp
+
+/-- [LIRPF 58.1] El límite de rentas del descendiente es de 8.000 euros y se expresa como «no superiores»:
+8.000 euros justos no impiden el mínimo. -/
+theorem elLimiteDeRentasEsInclusivo (d : Descendiente) (h : d.rentasAnuales = euros 8000) :
+    d.cumpleRequisitosArt58 = ((d.edad < 25 || d.discapacidad.esPersonaConDiscapacidad) &&
+      d.conviveConElContribuyente) := by
+  unfold Descendiente.cumpleRequisitosArt58
+  rw [h]
+  simp
+
+/-- [LIRPF 58.1] Importe por orden del descendiente: 2.400 euros por el primero, 2.700 por el segundo,
+4.000 por el tercero y 4.500 por el cuarto y siguientes. -/
+def importePorOrdenDescendiente : Nat → Centimos
+  | 0 => 0
+  | 1 => euros 2400
+  | 2 => euros 2700
+  | 3 => euros 4000
+  | _ => euros 4500
+
+/-- [LIRPF 58.1] Suma de las cuantías por orden de los `n` primeros descendientes. -/
+def sumaPorOrdenDescendientes : Nat → Centimos
+  | 0 => 0
+  | n + 1 => sumaPorOrdenDescendientes n + importePorOrdenDescendiente (n + 1)
+
+/-- [LIRPF 58.2] Aumento del mínimo por descendiente menor de tres años: 2.800 euros anuales. -/
+def incrementoMenorDeTres : Centimos :=
+  euros 2800
+
+example : importePorOrdenDescendiente 0 = 0 := by decide
+example : importePorOrdenDescendiente 1 = euros 2400 := by decide
+example : importePorOrdenDescendiente 2 = euros 2700 := by decide
+example : importePorOrdenDescendiente 3 = euros 4000 := by decide
+example : importePorOrdenDescendiente 4 = euros 4500 := by decide
+example : importePorOrdenDescendiente 9 = euros 4500 := by decide
+example : sumaPorOrdenDescendientes 1 = euros 2400 := by decide
+example : sumaPorOrdenDescendientes 2 = euros 5100 := by decide
+example : sumaPorOrdenDescendientes 3 = euros 9100 := by decide
+example : sumaPorOrdenDescendientes 4 = euros 13600 := by decide
+example : sumaPorOrdenDescendientes 5 = euros 18100 := by decide
+example : sumaPorOrdenDescendientes 0 = 0 := by decide
+
+/-- [LIRPF 58.1] A partir del cuarto descendiente la cuantía ya no crece: 4.500 euros por el cuarto y
+siguientes. -/
+theorem importePorOrden_cuartoYSiguientes (n : Nat) (h : 4 ≤ n) :
+    importePorOrdenDescendiente n = euros 4500 := by
+  match n with
+  | 0 => omega
+  | 1 => omega
+  | 2 => omega
+  | 3 => omega
+  | n + 4 => rfl
+
+/-- [LIRPF 58.1] La cuantía por orden no disminuye al aumentar el número de orden: cada descendiente
+añade al menos lo que añadía el anterior. -/
+theorem importePorOrden_noDecrece (n : Nat) :
+    importePorOrdenDescendiente n ≤ importePorOrdenDescendiente (n + 1) := by
+  match n with
+  | 0 => decide
+  | 1 => decide
+  | 2 => decide
+  | 3 => decide
+  | n + 4 =>
+    rw [importePorOrden_cuartoYSiguientes (n + 4) (by omega),
+      importePorOrden_cuartoYSiguientes (n + 5) (by omega)]
+    decide
+
+/-- [LIRPF 58.1] Cada descendiente que genera derecho añade su cuantía a la suma: la suma crece. -/
+theorem sumaPorOrden_crece (n : Nat) :
+    sumaPorOrdenDescendientes n ≤ sumaPorOrdenDescendientes (n + 1) :=
+  Nat.le_add_right _ _
+
+/-- [LIRPF 58.2] ¿Procede el aumento de 2.800 euros? Procede cuando el descendiente es menor de tres años
+y, en los supuestos de adopción o acogimiento, con independencia de la edad, en el período impositivo en
+que se inscribe en el Registro Civil (o se dicta la resolución judicial o administrativa) y en los dos
+siguientes. -/
+def Descendiente.procedeAumentoArt582 (d : Descendiente) : Bool :=
+  d.edad < 3 ||
+    (d.adopcionOAcogimiento &&
+      match d.aniosDesdeInscripcionOResolucion with
+      | some k => k ≤ 2
+      | none => false)
+
+/-- [LIRPF 58.2] El aumento por menor de 3 años, como proposición decidible. -/
+def Descendiente.ProcedeAumentoArt582 (d : Descendiente) : Prop :=
+  d.procedeAumentoArt582 = true
+
+instance (d : Descendiente) : Decidable d.ProcedeAumentoArt582 :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : ({ edad := 2 } : Descendiente).procedeAumentoArt582 = true := by decide
+example : ({ edad := 3 } : Descendiente).procedeAumentoArt582 = false := by decide
+example : ({ edad := 10, adopcionOAcogimiento := true, aniosDesdeInscripcionOResolucion := some 0 } : Descendiente).procedeAumentoArt582 = true := by decide
+example : ({ edad := 10, adopcionOAcogimiento := true, aniosDesdeInscripcionOResolucion := some 2 } : Descendiente).procedeAumentoArt582 = true := by decide
+example : ({ edad := 10, adopcionOAcogimiento := true, aniosDesdeInscripcionOResolucion := some 3 } : Descendiente).procedeAumentoArt582 = false := by decide
+example : ({ edad := 10, aniosDesdeInscripcionOResolucion := some 0 } : Descendiente).procedeAumentoArt582 = false := by decide
+
+/-- [LIRPF 58.2] El aumento de la adopción o el acogimiento se agota a los dos períodos siguientes al de la
+inscripción y no se aplica sin adopción o acogimiento. -/
+theorem elAumentoPorAdopcionSeAgotaALosDosAnios (k : Nat) :
+    ({ edad := 10, adopcionOAcogimiento := true, aniosDesdeInscripcionOResolucion := some k } :
+        Descendiente).procedeAumentoArt582 = decide (k ≤ 2) := by
+  unfold Descendiente.procedeAumentoArt582
+  simp
+
+/-- [LIRPF 58.1] Descendientes que generan derecho al mínimo. -/
+def descendientesComputables (ds : List Descendiente) : List Descendiente :=
+  ds.filter (·.generaDerecho)
+
+/-- [LIRPF 58.1] Número de descendientes que generan derecho: es el orden del último de ellos. -/
+def numeroDescendientes (ds : List Descendiente) : Nat :=
+  (descendientesComputables ds).length
+
+/-- [LIRPF 61] Norma 4.ª: descendientes que generan derecho y no han fallecido en el período. -/
+def descendientesVivos (ds : List Descendiente) : List Descendiente :=
+  (descendientesComputables ds).filter (fun d => !d.fallecioEnElPeriodo)
+
+/-- [LIRPF 61] Norma 4.ª: descendientes que generan derecho y han fallecido en el período. -/
+def descendientesFallecidos (ds : List Descendiente) : List Descendiente :=
+  (descendientesComputables ds).filter (fun d => d.fallecioEnElPeriodo)
+
+/-- [LIRPF 58.2] Aumentos por menor de tres años y por adopción o acogimiento: 2.800 euros por cada
+descendiente que los devengue. -/
+def incrementosArt582 (ds : List Descendiente) : Centimos :=
+  ((descendientesVivos ds).filter (·.procedeAumentoArt582)).length * incrementoMenorDeTres
+
+/-- [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] Mínimo por descendientes: la suma de las cuantías por orden del
+art. 58.1 de los descendientes que generan derecho y no han fallecido, los 2.400 euros del art. 61 norma
+4.ª por cada uno de los fallecidos y el aumento de 2.800 euros del art. 58.2 por cada uno de los primeros
+que lo devengue.
+
+Interpretación: el art. 61 norma 4.ª da 2.400 euros por el descendiente fallecido «no obstante lo
+dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 58.1 y al aumento del
+art. 58.2; los descendientes que sobreviven se ordenan entre sí porque el texto no dice qué número de
+orden ocupaba el fallecido.
+Caso: de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido más 2.400 y
+2.700 por los otros dos, en total 7.500; si el fallecido conservara el segundo puesto, serían 8.800.
+Fuente: LIRPF art. 61 norma 4.ª y art. 58.1 y 58.2, texto consolidado (BOE-A-2006-20764). -/
+def minimoPorDescendientes (ds : List Descendiente) : Centimos :=
+  sumaPorOrdenDescendientes (descendientesVivos ds).length +
+    importeFallecimientoDescendiente * (descendientesFallecidos ds).length +
+      incrementosArt582 ds
+
+example : minimoPorDescendientes [] = 0 := by decide
+example : minimoPorDescendientes [{ edad := 10 }] = euros 2400 := by decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 8 }] = euros 5100 := by decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 8 }, { edad := 5 }] = euros 9100 := by
+  decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 8 }, { edad := 5 }, { edad := 3 }] =
+    euros 13600 := by decide
+example : minimoPorDescendientes [{ edad := 1 }] = euros 5200 := by decide
+example : minimoPorDescendientes [{ edad := 1 }, { edad := 2 }] = euros 2400 + euros 2800 +
+    euros 2700 + euros 2800 := by decide
+example : minimoPorDescendientes [{ edad := 30 }] = 0 := by decide
+example : minimoPorDescendientes [{ edad := 30, discapacidad := { grado := .grado33 } }] =
+    euros 2400 := by decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 8, fallecioEnElPeriodo := true }] =
+    euros 2400 + euros 2400 := by decide
+example : minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
+    { edad := 8 }] = euros 7500 := by decide
+
+/-- [LIRPF 58.2] Un descendiente de dos años aporta 2.400 euros por ser el primero más los 2.800 del
+aumento. -/
+theorem elMenorDeTresSumaElAumento :
+    minimoPorDescendientes [{ edad := 2 }] = euros 2400 + incrementoMenorDeTres := by
+  decide
+
+/-- [LIRPF 61] Norma 4.ª: el descendiente fallecido aporta 2.400 euros y no el aumento del art. 58.2 ni su
+cuantía por orden. -/
+theorem elFallecidoAportaLaCuantiaFija :
+    minimoPorDescendientes [{ edad := 2, fallecioEnElPeriodo := true }] =
+      importeFallecimientoDescendiente := by
+  decide
+
+/-- [LIRPF 61] Norma 4.ª: de tres hijos fallece el segundo, de dos años: los supervivientes se ordenan
+entre sí y suman 2.400 y 2.700 euros, más los 2.400 del fallecido; en total 7.500 euros. -/
+theorem elFallecidoNoDesplazaElOrdenDeLosDemas :
+    minimoPorDescendientes [{ edad := 10 }, { edad := 2, fallecioEnElPeriodo := true },
+      { edad := 8 }] = euros 7500 := by
+  decide
+
+/-- [LIRPF 58.1] Cuatro descendientes suman 2.400 + 2.700 + 4.000 + 4.500 euros: 13.600. -/
+theorem cuatroDescendientes :
+    minimoPorDescendientes [{ edad := 10 }, { edad := 8 }, { edad := 5 }, { edad := 3 }] =
+      euros 13600 := by
+  decide
+
+/-! ## Mínimo por ascendientes (art. 59) -/
+
+/-- [LIRPF 59.1] [LIRPF 59.2] [LIRPF 61] Un ascendiente del contribuyente con los hechos que el art. 59 y
+las normas comunes del art. 61 toman en consideración: edad o discapacidad, convivencia al menos la mitad
+del período, rentas y, en su caso, fallecimiento e internamiento en centro especializado. -/
+structure Ascendiente where
+  /-- Edad a la fecha de devengo del impuesto (art. 61 norma 3.ª). -/
+  edad : Nat := 0
+  /-- Discapacidad acreditada (art. 60.3), que hace innecesario el límite de edad del art. 59.1. -/
+  discapacidad : Discapacidad := {}
+  /-- Convive con el contribuyente (art. 59.1). -/
+  convive : Bool := true
+  /-- Días del período impositivo en que se da la convivencia del art. 59.1, incluido el internamiento
+  computable. -/
+  diasDeConvivencia : Nat := 365
+  /-- Días del período impositivo que se toman en cuenta: el año entero o, si el ascendiente fallece
+  antes de su finalización, los transcurridos hasta el fallecimiento (art. 61 norma 5.ª). -/
+  diasDelPeriodo : Nat := 365
+  /-- Día del período impositivo en que fallece el ascendiente, si fallece antes de su finalización
+  (art. 61 normas 4.ª y 5.ª). -/
+  diaDeFallecimiento : Option Nat := none
+  /-- Depende del contribuyente (art. 59.1, internamiento en centro especializado). -/
+  dependeDelContribuyente : Bool := false
+  /-- Internado en un centro especializado (art. 59.1). -/
+  internadoEnCentroEspecializado : Bool := false
+  /-- Rentas anuales del ascendiente, excluidas las exentas (art. 59.1). -/
+  rentasAnuales : Centimos := 0
+  /-- Presenta declaración por este Impuesto (art. 61 norma 2.ª). -/
+  presentaDeclaracion : Bool := false
+  /-- Rentas de esa declaración (art. 61 norma 2.ª). -/
+  rentasDeclaracion : Centimos := 0
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 61] Norma 4.ª: ¿ha fallecido el ascendiente antes de la finalización del período impositivo? -/
+def Ascendiente.fallecioEnElPeriodo (a : Ascendiente) : Bool :=
+  a.diaDeFallecimiento.isSome
+
+/-- [LIRPF 59.1] El internamiento en un centro especializado se considera convivencia cuando el
+ascendiente tiene discapacidad y depende del contribuyente. -/
+def Ascendiente.internamientoComputable (a : Ascendiente) : Bool :=
+  a.internadoEnCentroEspecializado && a.dependeDelContribuyente &&
+    a.discapacidad.esPersonaConDiscapacidad
+
+/-- [LIRPF 61] Norma 5.ª: días del período impositivo que se toman en cuenta para la mitad de la
+convivencia: el período entero o, en caso de fallecimiento del ascendiente antes de su finalización, los
+transcurridos entre el inicio del período y la fecha de fallecimiento. -/
+def Ascendiente.diasComputables (a : Ascendiente) : Nat :=
+  a.diaDeFallecimiento.getD a.diasDelPeriodo
+
+/-- [LIRPF 61] Norma 5.ª: la convivencia ha de alcanzar, al menos, la mitad de los días computables. -/
+def Ascendiente.convivenciaSuficiente (a : Ascendiente) : Bool :=
+  2 * a.diasDeConvivencia ≥ a.diasComputables
+
+/-- [LIRPF 59.1] [LIRPF 61] ¿Convive el ascendiente con el contribuyente en los términos exigidos: la
+convivencia o el internamiento computable, durante al menos la mitad del período? -/
+def Ascendiente.conviveConElContribuyente (a : Ascendiente) : Bool :=
+  (a.convive || a.internamientoComputable) && a.convivenciaSuficiente
+
+/-- [LIRPF 59.1] Requisitos del ascendiente: mayor de sesenta y cinco años o con discapacidad cualquiera
+que sea su edad, convivencia con el contribuyente al menos la mitad del período y rentas anuales, excluidas
+las exentas, no superiores a 8.000 euros. -/
+def Ascendiente.cumpleRequisitosArt59 (a : Ascendiente) : Bool :=
+  (65 < a.edad || a.discapacidad.esPersonaConDiscapacidad) && a.conviveConElContribuyente &&
+    a.rentasAnuales ≤ euros 8000
+
+/-- [LIRPF 61] Norma 2.ª: no procede el mínimo cuando el ascendiente presenta declaración por este
+Impuesto con rentas superiores a 1.800 euros. -/
+def Ascendiente.noDeclaraPorEncimaDe1800 (a : Ascendiente) : Bool :=
+  !(a.presentaDeclaracion && euros 1800 < a.rentasDeclaracion)
+
+/-- [LIRPF 59.1] [LIRPF 61] ¿Genera el ascendiente derecho al mínimo por ascendientes? -/
+def Ascendiente.generaDerecho (a : Ascendiente) : Bool :=
+  a.cumpleRequisitosArt59 && a.noDeclaraPorEncimaDe1800
+
+/-- [LIRPF 59.1] [LIRPF 61] El derecho al mínimo por ascendientes, como proposición decidible. -/
+def Ascendiente.GeneraDerecho (a : Ascendiente) : Prop :=
+  a.generaDerecho = true
+
+instance (a : Ascendiente) : Decidable a.GeneraDerecho :=
+  inferInstanceAs (Decidable (_ = true))
+
+/-- [LIRPF 59.1] Mínimo por ascendientes con carácter general: 1.150 euros anuales por cada ascendiente. -/
+def importeGeneralArt59 : Centimos :=
+  euros 1150
+
+/-- [LIRPF 59.2] Aumento del mínimo por ascendiente mayor de 75 años: 1.400 euros anuales. -/
+def incrementoMayorDe75Art592 : Centimos :=
+  euros 1400
+
+/-- [LIRPF 59.1] [LIRPF 59.2] Importe del mínimo por un ascendiente que genera derecho: 1.150 euros, más
+1.400 si es mayor de 75 años. -/
+def importePorAscendiente (a : Ascendiente) : Centimos :=
+  if a.generaDerecho then
+    importeGeneralArt59 + (if 75 < a.edad then incrementoMayorDe75Art592 else 0)
+  else 0
+
+/-- [LIRPF 59.1] [LIRPF 59.2] [LIRPF 61] Mínimo por ascendientes: la suma de los 1.150 euros (más 1.400 si
+es mayor de 75 años) de cada ascendiente que genera derecho y no ha fallecido, más los 1.150 euros del
+art. 61 norma 4.ª por cada uno de los que han fallecido.
+
+Interpretación: el art. 61 norma 4.ª da 1.150 euros por el ascendiente fallecido «no obstante lo dispuesto
+en el apartado anterior», de modo que esa cuantía sustituye a la del art. 59.1 y al aumento del art. 59.2.
+Caso: un padre de 80 años que fallece en el período aporta 1.150 euros y no 1.150 más 1.400.
+Fuente: LIRPF art. 61 norma 4.ª y art. 59.1 y 59.2, texto consolidado (BOE-A-2006-20764). -/
+def minimoPorAscendientes (as : List Ascendiente) : Centimos :=
+  ((as.filter (fun a => a.generaDerecho && !a.fallecioEnElPeriodo)).map importePorAscendiente).sum +
+    importeFallecimientoAscendiente *
+      (as.filter (fun a => a.generaDerecho && a.fallecioEnElPeriodo)).length
+
+example : ({ edad := 66 } : Ascendiente).generaDerecho = true := by decide
+example : ({ edad := 65 } : Ascendiente).generaDerecho = false := by decide
+example : ({ edad := 40 } : Ascendiente).generaDerecho = false := by decide
+example : ({ edad := 40, discapacidad := { grado := .grado33 } } : Ascendiente).generaDerecho = true := by
+  decide
+example : ({ edad := 70, rentasAnuales := euros 8000 } : Ascendiente).generaDerecho = true := by decide
+example : ({ edad := 70, rentasAnuales := euros 8001 } : Ascendiente).generaDerecho = false := by decide
+example : ({ edad := 70, presentaDeclaracion := true, rentasDeclaracion := euros 1801 } : Ascendiente).generaDerecho =
+    false := by decide
+example : ({ edad := 70, convive := false } : Ascendiente).generaDerecho = false := by decide
+example : ({ edad := 70, diasDeConvivencia := 183 } : Ascendiente).generaDerecho = true := by decide
+example : ({ edad := 70, diasDeConvivencia := 182 } : Ascendiente).generaDerecho = false := by decide
+example : ({ edad := 70, convive := false, internadoEnCentroEspecializado := true } : Ascendiente).generaDerecho = false := by
+  decide
+example : ({ edad := 70, convive := false, internadoEnCentroEspecializado := true, dependeDelContribuyente := true } : Ascendiente).generaDerecho =
+    false := by decide
+example : ({ edad := 70, convive := false, discapacidad := { grado := .grado33 }, internadoEnCentroEspecializado := true, dependeDelContribuyente := true } : Ascendiente).generaDerecho =
+    true := by decide
+example : minimoPorAscendientes [] = 0 := by decide
+example : minimoPorAscendientes [{ edad := 66 }] = euros 1150 := by decide
+example : minimoPorAscendientes [{ edad := 75 }] = euros 1150 := by decide
+example : minimoPorAscendientes [{ edad := 76 }] = euros 2550 := by decide
+example : minimoPorAscendientes [{ edad := 66 }, { edad := 80 }] = euros 1150 + euros 2550 := by decide
+example : minimoPorAscendientes [{ edad := 60 }] = 0 := by decide
+
+/-- [LIRPF 61] Norma 5.ª: la mitad del período impositivo se alcanza con 183 de los 365 días; con 182 no
+basta. -/
+theorem laMitadDelPeriodoEsElDiaCientoOchentaYTres :
+    ({ edad := 70, diasDeConvivencia := 183 } : Ascendiente).convivenciaSuficiente = true ∧
+      ({ edad := 70, diasDeConvivencia := 182 } : Ascendiente).convivenciaSuficiente = false := by
+  decide
+
+/-- [LIRPF 61] Norma 5.ª: si el ascendiente fallece antes de acabar el período, la mitad se mide sobre los
+días transcurridos hasta el fallecimiento: 100 de 200 días bastan y 99 no. -/
+theorem laMitadSeMideSobreLosDiasHastaElFallecimiento :
+    ({ edad := 70, diasDeConvivencia := 100, diaDeFallecimiento := some 200 } :
+        Ascendiente).convivenciaSuficiente = true ∧
+      ({ edad := 70, diasDeConvivencia := 99, diaDeFallecimiento := some 200 } :
+        Ascendiente).convivenciaSuficiente = false := by
+  decide
+
+/-- [LIRPF 59.1] El internamiento en centro especializado computa como convivencia solo con discapacidad y
+dependencia: sin la dependencia, el ascendiente interno no genera el mínimo. -/
+theorem elInternamientoExigeDiscapacidadYDependencia :
+    ({ edad := 70, convive := false, discapacidad := { grado := .grado33 }, internadoEnCentroEspecializado := true, dependeDelContribuyente := true } : Ascendiente).generaDerecho = true ∧
+      ({ edad := 70, convive := false, discapacidad := { grado := .grado33 }, internadoEnCentroEspecializado := true } : Ascendiente).generaDerecho = false := by
+  decide
+
+/-- [LIRPF 59.2] El ascendiente mayor de 75 años suma los 1.400 euros al mínimo de 1.150. -/
+theorem elAumentoDelSetentaYCincoSeSuma :
+    importePorAscendiente { edad := 76 } = importeGeneralArt59 + incrementoMayorDe75Art592 := by
+  decide
+
+/-- [LIRPF 59.1] Un ascendiente que no genera derecho no aporta nada al mínimo. -/
+theorem sinDerechoNoHayMinimo (a : Ascendiente) (h : a.generaDerecho = false) :
+    importePorAscendiente a = 0 := by
+  unfold importePorAscendiente
+  rw [h]
+  rfl
+
+/-- [LIRPF 59.1] Un ascendiente de 65 años justos no genera derecho: el precepto exige ser mayor de 65. -/
+theorem losSesentaYCincoAniosJustosNoBastan :
+    ({ edad := 65 } : Ascendiente).cumpleRequisitosArt59 = false := by
+  decide
+
+/-- [LIRPF 59.1] [LIRPF 59.2] El mínimo por ascendientes crece con la edad: el de 80 años aporta más que
+el de 70. -/
+theorem elMayorDeSetentaYCincoAportaMas :
+    importePorAscendiente { edad := 70 } < importePorAscendiente { edad := 80 } := by
+  decide
+
+/-! ## Mínimo por discapacidad (art. 60) -/
+
+/-- [LIRPF 60.1] Importe básico del mínimo por discapacidad: 3.000 euros anuales cuando es persona con
+discapacidad y 9.000 euros anuales cuando acredita un grado igual o superior al 65 por ciento. -/
+def importeBasicoDiscapacidad (d : Discapacidad) : Centimos :=
+  if d.alcanzaElSesentaYCinco then euros 9000 else euros 3000
+
+/-- [LIRPF 60.1] Aumento en concepto de gastos de asistencia: 3.000 euros anuales. -/
+def importeGastosDeAsistencia : Centimos :=
+  euros 3000
+
+/-- [LIRPF 60.1] [LIRPF 60.2] Cuantía del mínimo por discapacidad de una persona: 3.000 euros si acredita
+un grado igual o superior al 33 por ciento, 9.000 si alcanza el 65 y 3.000 más en concepto de gastos de
+asistencia cuando necesita ayuda de terceras personas, tiene movilidad reducida o alcanza el 65 por
+ciento. -/
+def importeDiscapacidad (d : Discapacidad) : Centimos :=
+  if d.esPersonaConDiscapacidad then
+    importeBasicoDiscapacidad d + (if d.gastosDeAsistencia then importeGastosDeAsistencia else 0)
+  else 0
+
+/-- [LIRPF 60.1] Mínimo por discapacidad del contribuyente. -/
+def minimoPorDiscapacidadDelContribuyente (d : Discapacidad) : Centimos :=
+  importeDiscapacidad d
+
+/-- [LIRPF 60.2] Mínimo por discapacidad de un ascendiente o descendiente que genera derecho a los mínimos
+de los arts. 58 y 59. -/
+def minimoPorDiscapacidadDeUnDependiente (d : Discapacidad) : Centimos :=
+  importeDiscapacidad d
+
+/-- [LIRPF 60.2] Mínimo por discapacidad de los descendientes y ascendientes que generan derecho: 3.000
+euros por cada uno de ellos que sea persona con discapacidad, 9.000 si alcanza el 65 por ciento y 3.000 más
+por cada uno que acredite ayuda de terceras personas, movilidad reducida o el grado del 65 por ciento. -/
+def minimoPorDiscapacidadDeDependientes (ds : List Descendiente) (as : List Ascendiente) : Centimos :=
+  ((ds.filter (·.generaDerecho)).map (fun d => minimoPorDiscapacidadDeUnDependiente d.discapacidad)).sum +
+    ((as.filter (·.generaDerecho)).map (fun a => minimoPorDiscapacidadDeUnDependiente a.discapacidad)).sum
+
+/-- [LIRPF 60] El mínimo por discapacidad es la suma del mínimo por discapacidad del contribuyente y del de
+sus ascendientes y descendientes. -/
+def minimoPorDiscapacidad (contribuyente : Discapacidad) (ds : List Descendiente)
+    (as : List Ascendiente) : Centimos :=
+  minimoPorDiscapacidadDelContribuyente contribuyente + minimoPorDiscapacidadDeDependientes ds as
+
+example : importeDiscapacidad {} = 0 := by decide
+example : importeDiscapacidad { grado := .grado33 } = euros 3000 := by decide
+example : importeDiscapacidad { grado := .grado33MovilidadOAsistencia } = euros 6000 := by decide
+example : importeDiscapacidad { grado := .grado65OMas } = euros 12000 := by decide
+example : importeDiscapacidad { grado := .grado33, ayudaDeTercerasPersonas := true } = euros 6000 := by
+  decide
+example : importeDiscapacidad { grado := .grado33, movilidadReducida := true } = euros 6000 := by decide
+example : importeDiscapacidad { grado := .grado33, incapacidadDeclaradaJudicialmente := true } =
+    euros 12000 := by decide
+example : importeDiscapacidad { pensionIncapacidadPermanente := true } = euros 3000 := by decide
+example : importeDiscapacidad { pensionClasesPasivas := true } = euros 3000 := by decide
+example : minimoPorDiscapacidadDeDependientes [] [] = 0 := by decide
+example : minimoPorDiscapacidadDeDependientes [{ edad := 10, discapacidad := { grado := .grado33 } }] [] =
+    euros 3000 := by decide
+example : minimoPorDiscapacidadDeDependientes [{ edad := 10, convive := false, discapacidad := { grado := .grado33 } }] [] =
+    0 := by decide
+example : minimoPorDiscapacidadDeDependientes [] [{ edad := 70, discapacidad := { grado := .grado65OMas } }] =
+    euros 12000 := by decide
+example : minimoPorDiscapacidad { grado := .grado33 } [] [] = euros 3000 := by decide
+
+/-- [LIRPF 60] Los arts. 60.1 y 60.2 dan la misma cuantía al contribuyente y a los ascendientes y
+descendientes con discapacidad: 3.000, 9.000 y 3.000 euros de gastos de asistencia. -/
+theorem elContribuyenteYLosDependientesCobranLoMismo (d : Discapacidad) :
+    minimoPorDiscapacidadDelContribuyente d = minimoPorDiscapacidadDeUnDependiente d :=
+  rfl
+
+/-- [LIRPF 60.1] Con grado del 33 por ciento y sin ayuda ni movilidad reducida el mínimo es de 3.000 euros. -/
+theorem elGradoDelTreintaYTresAportaTresMil :
+    importeDiscapacidad { grado := .grado33 } = euros 3000 := by
+  decide
+
+/-- [LIRPF 60.1] Con grado del 65 por ciento el mínimo es de 9.000 euros más los 3.000 de gastos de
+asistencia que el propio grado lleva consigo. -/
+theorem elGradoDelSesentaYCincoAportaDoceMil :
+    importeDiscapacidad { grado := .grado65OMas } = euros 9000 + importeGastosDeAsistencia := by
+  decide
+
+/-- [LIRPF 60.1] La ayuda de terceras personas suma 3.000 euros sobre el importe básico del grado. -/
+theorem laAyudaDeTercerasPersonasSumaTresMil (d : Discapacidad) (h : d.esPersonaConDiscapacidad = true)
+    (ha : d.ayudaDeTercerasPersonas = true) :
+    importeDiscapacidad d = importeBasicoDiscapacidad d + importeGastosDeAsistencia := by
+  unfold importeDiscapacidad Discapacidad.gastosDeAsistencia Discapacidad.necesitaAyudaOMovilidad
+  rw [h, ha]
+  rfl
+
+/-- [LIRPF 60.1] Sin discapacidad acreditada no hay mínimo por discapacidad, por muchas marcas de ayuda que
+se añadan. -/
+theorem sinDiscapacidadNoHayMinimo (d : Discapacidad) (h : d.esPersonaConDiscapacidad = false) :
+    importeDiscapacidad d = 0 := by
+  unfold importeDiscapacidad
+  rw [h]
+  rfl
+
+/-- [LIRPF 60.2] El mínimo por discapacidad de un descendiente exige que genere derecho a los mínimos de
+los arts. 58 y 59: el que no convive ni depende del contribuyente no aporta nada. -/
+theorem elDescendienteSinDerechoNoAportaDiscapacidad (d : Descendiente) (h : d.generaDerecho = false) :
+    minimoPorDiscapacidadDeDependientes [d] [] = 0 := by
+  unfold minimoPorDiscapacidadDeDependientes
+  simp [h]
+
+/-- [LIRPF 60.3] El grado del 65 por ciento aporta más que el del 33. -/
+theorem elGradoAltoAportaMas :
+    importeDiscapacidad { grado := .grado33 } < importeDiscapacidad { grado := .grado65OMas } := by
+  decide
+
+/-! ## Normas comunes del art. 61 -/
+
+/-- [LIRPF 61] Norma 1.ª: umbral de rentas anuales, excluidas las exentas, que decide el grado de
+parentesco al que corresponde el mínimo. -/
+def umbralDeRentasDelGrado : Centimos :=
+  euros 8000
+
+/-- [LIRPF 61] Norma 1.ª: contribuyente que puede aplicar el mismo mínimo por descendientes, ascendientes o
+discapacidad respecto de un mismo ascendiente o descendiente. -/
+structure Concurrente where
+  /-- Grado de parentesco con el ascendiente o descendiente: 1 es el grado más cercano. -/
+  grado : Nat := 1
+  /-- Rentas anuales del contribuyente, excluidas las exentas. -/
+  rentasAnuales : Centimos := 0
+  deriving Repr, DecidableEq
+
+/-- El grado menor de dos, acumulado sobre una lista. -/
+def menorGrado (g : Nat) (acc : Option Nat) : Option Nat :=
+  match acc with
+  | none => some g
+  | some m => some (min g m)
+
+/-- [LIRPF 61] Norma 1.ª: grados de parentesco que concurren. -/
+def gradosDeLosConcurrentes (cs : List Concurrente) : List Nat :=
+  (cs.map (·.grado)).eraseDups
+
+/-- [LIRPF 61] Norma 1.ª: contribuyentes de un mismo grado de parentesco. -/
+def concurrentesDelGrado (cs : List Concurrente) (g : Nat) : List Concurrente :=
+  cs.filter (·.grado == g)
+
+/-- [LIRPF 61] Norma 1.ª: ¿tienen los contribuyentes de este grado rentas anuales superiores a 8.000
+euros? Con el criterio por defecto han de superarlas todos; con la otra lectura basta uno. -/
+def elGradoSuperaElUmbral (cs : List Concurrente) (g : Nat) (c : Criterios := {}) : Bool :=
+  let grupo := concurrentesDelGrado cs g
+  if c.exigeTodasLasRentasAlGradoMasCercano then
+    grupo.all (fun x => umbralDeRentasDelGrado < x.rentasAnuales)
+  else grupo.any (fun x => umbralDeRentasDelGrado < x.rentasAnuales)
+
+/-- [LIRPF 61] Norma 1.ª: grado de parentesco más cercano que concurre. -/
+def gradoMasCercano (cs : List Concurrente) : Option Nat :=
+  (gradosDeLosConcurrentes cs).foldr menorGrado none
+
+/-- [LIRPF 61] Norma 1.ª: grado de parentesco más cercano cuyos contribuyentes superan el umbral de
+rentas. -/
+def gradoMasCercanoConRentas (cs : List Concurrente) (c : Criterios := {}) : Option Nat :=
+  ((gradosDeLosConcurrentes cs).filter (fun g => elGradoSuperaElUmbral cs g c)).foldr menorGrado none
+
+/-- [LIRPF 61] Norma 1.ª: grado de parentesco al que corresponde el mínimo. Es el más cercano con rentas
+superiores a 8.000 euros y, si ninguno las tiene, el más cercano.
+
+Interpretación: el art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del
+grado más cercano no superan los 8.000 euros; si tampoco los del siguiente los superan, el texto no dice a
+quién corresponde el mínimo y el modelo lo mantiene en el grado más cercano, porque la norma no construye
+una cadena indefinida.
+Caso: un padre (grado 1) con 5.000 euros de rentas y un abuelo (grado 2) con 6.000: el modelo atribuye el
+mínimo al padre.
+Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764). -/
+def gradoQueAplica (cs : List Concurrente) (c : Criterios := {}) : Option Nat :=
+  match gradoMasCercanoConRentas cs c with
+  | some g => some g
+  | none => gradoMasCercano cs
+
+/-- [LIRPF 61] Norma 1.ª: partes iguales en que se divide el mínimo entre los contribuyentes del grado de
+parentesco que aplica. Devuelve tantas partes como concurrentes tiene ese grado, y la lista vacía si no hay
+ninguno: los concurrentes de los demás grados no reciben nada. -/
+def prorrateo (importe : Centimos) (cs : List Concurrente) (c : Criterios := {}) : List Centimos :=
+  match gradoQueAplica cs c with
+  | none => []
+  | some g => List.replicate (concurrentesDelGrado cs g).length
+      (importe / (concurrentesDelGrado cs g).length)
+
+/-- Suma de una lista de importes iguales repetidos. -/
+theorem sumaDeReplicate (n a : Nat) : (List.replicate n a).sum = n * a := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.replicate_succ, List.sum_cons, ih, Nat.succ_mul]
+    omega
+
+/-- [LIRPF 61] Norma 1.ª: el prorrateo nunca reparte más que el importe del mínimo; lo que sobra es el
+céntimo que la división entera no puede partir. -/
+theorem elProrrateoNoReparteDeMas (importe : Centimos) (cs : List Concurrente)
+    (c : Criterios := {}) : (prorrateo importe cs c).sum ≤ importe := by
+  unfold prorrateo
+  split
+  · exact Nat.zero_le _
+  · rw [sumaDeReplicate, Nat.mul_comm]
+    exact Nat.div_mul_le_self importe _
+
+/-- [LIRPF 61] Norma 1.ª: el prorrateo da un importe por cada concurrente del grado que aplica. -/
+theorem elProrrateoTieneUnImportePorConcurrente (importe : Centimos) (cs : List Concurrente)
+    (c : Criterios := {}) :
+    (prorrateo importe cs c).length =
+      (match gradoQueAplica cs c with
+        | none => 0
+        | some g => (concurrentesDelGrado cs g).length) := by
+  unfold prorrateo
+  split <;> simp
+
+/-- [LIRPF 61] Norma 1.ª: una vez fijado el grado que aplica, el reparto es por partes iguales entre sus
+contribuyentes. -/
+theorem elRepartoEsPorPartesIguales (importe : Centimos) (cs : List Concurrente) (c : Criterios)
+    (g : Nat) (h : gradoQueAplica cs c = some g) :
+    prorrateo importe cs c = List.replicate (concurrentesDelGrado cs g).length
+      (importe / (concurrentesDelGrado cs g).length) := by
+  unfold prorrateo
+  rw [h]
+
+/-- [LIRPF 61] Norma 1.ª: sin contribuyentes concurrentes no hay mínimo que prorratear. -/
+theorem sinConcurrentesNoHayProrrateo (importe : Centimos) (c : Criterios := {}) :
+    prorrateo importe [] c = [] := by
+  unfold prorrateo gradoQueAplica gradoMasCercanoConRentas gradoMasCercano
+    gradosDeLosConcurrentes
+  simp
+
+/-- [LIRPF 61] Norma 1.ª: si el grado que aplica tiene un solo contribuyente, el mínimo es suyo por entero. -/
+theorem unSoloConcurrenteSeLoQuedaTodo (importe : Centimos) (cs : List Concurrente) (c : Criterios)
+    (g : Nat) (h : gradoQueAplica cs c = some g) (hn : (concurrentesDelGrado cs g).length = 1) :
+    (prorrateo importe cs c).sum = importe := by
+  rw [elRepartoEsPorPartesIguales importe cs c g h, hn]
+  simp
+
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 20000 }] = [euros 2400] := by
+  decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 20000 },
+    { grado := 1, rentasAnuales := euros 20000 }] = [euros 1200, euros 1200] := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 20000 },
+    { grado := 2, rentasAnuales := euros 20000 }] = [euros 2400] := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 2, rentasAnuales := euros 20000 }] = [euros 2400] := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 2, rentasAnuales := euros 6000 }] = [euros 2400] := by decide
+example : prorrateo (euros 2400) [] = [] := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 20000 },
+    { grado := 1, rentasAnuales := euros 20000 }] = [euros 1200, euros 1200] := by decide
+example : prorrateo (euros 2401) [{ grado := 1, rentasAnuales := euros 20000 },
+    { grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }] =
+    [80033, 80033, 80033] := by decide
+example : (prorrateo (euros 2401) [{ grado := 1, rentasAnuales := euros 20000 },
+    { grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }]).sum =
+    240099 := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 1, rentasAnuales := euros 20000 }, { grado := 2, rentasAnuales := euros 30000 }] =
+    [euros 2400] := by decide
+example : prorrateo (euros 2400) [{ grado := 1, rentasAnuales := euros 5000 },
+    { grado := 1, rentasAnuales := euros 20000 }, { grado := 2, rentasAnuales := euros 30000 }]
+    { exigeTodasLasRentasAlGradoMasCercano := false } = [euros 1200, euros 1200] := by decide
+example : (prorrateo (euros 2400) [{ grado := 2, rentasAnuales := 0 },
+    { grado := 2, rentasAnuales := 0 }]).sum = euros 2400 := by decide
+
+/-- [LIRPF 61] Norma 1.ª: el grado más cercano se queda el mínimo porque supera el umbral de rentas. -/
+theorem elGradoMasCercanoSeQuedaElMinimo :
+    gradoQueAplica [{ grado := 1, rentasAnuales := euros 20000 },
+      { grado := 2, rentasAnuales := euros 20000 }] = some 1 := by
+  decide
+
+/-- [LIRPF 61] Norma 1.ª: si los del grado más cercano no superan los 8.000 euros, el mínimo pasa a los del
+grado siguiente. -/
+theorem sinRentasPasaAlGradoSiguiente :
+    gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+      { grado := 2, rentasAnuales := euros 20000 }] = some 2 := by
+  decide
+
+/-- [LIRPF 61] Norma 1.ª: si ningún grado supera los 8.000 euros, el mínimo se queda en el más cercano. -/
+theorem sinRentasEnNingunGradoSeQuedaElMasCercano :
+    gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+      { grado := 2, rentasAnuales := euros 6000 }] = some 1 := by
+  decide
+
+/-- [LIRPF 61] Norma 1.ª: el criterio sobre las rentas del grado más cercano cambia el grado que aplica y el
+reparto. Con la lectura adoptada —han de superar el umbral todos— el mínimo va al grado 2; con la otra, se
+queda en el grado 1 y se prorratea entre sus dos contribuyentes. -/
+theorem elCriterioDecideElGradoYElReparto :
+    gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+        { grado := 1, rentasAnuales := euros 20000 },
+        { grado := 2, rentasAnuales := euros 30000 }] = some 2 ∧
+      gradoQueAplica [{ grado := 1, rentasAnuales := euros 5000 },
+        { grado := 1, rentasAnuales := euros 20000 },
+        { grado := 2, rentasAnuales := euros 30000 }]
+        { exigeTodasLasRentasAlGradoMasCercano := false } = some 1 := by
+  decide
+
+/-- [LIRPF 61] Norma 2.ª: umbral de rentas de la declaración del ascendiente o descendiente. -/
+def umbralDeDeclaracion : Centimos :=
+  euros 1800
+
+/-- [LIRPF 61] Norma 2.ª: no procede la aplicación del mínimo por descendientes, ascendientes o
+discapacidad cuando el ascendiente o descendiente que lo genera presenta declaración por este Impuesto con
+rentas superiores a 1.800 euros. -/
+def procedePorDeclaracion (presentaDeclaracion : Bool) (rentasDeclaracion : Centimos) : Bool :=
+  !(presentaDeclaracion && umbralDeDeclaracion < rentasDeclaracion)
+
+/-- [LIRPF 61] Norma 2.ª: la regla es la misma para ascendientes y descendientes. -/
+theorem laNormaSegundaEsComun (d : Descendiente) (a : Ascendiente) :
+    d.noDeclaraPorEncimaDe1800 = procedePorDeclaracion d.presentaDeclaracion d.rentasDeclaracion ∧
+      a.noDeclaraPorEncimaDe1800 =
+        procedePorDeclaracion a.presentaDeclaracion a.rentasDeclaracion := by
+  unfold Descendiente.noDeclaraPorEncimaDe1800 Ascendiente.noDeclaraPorEncimaDe1800
+    procedePorDeclaracion umbralDeDeclaracion
+  constructor <;> rfl
+
+example : procedePorDeclaracion true (euros 1800) = true := by decide
+example : procedePorDeclaracion true (euros 1801) = false := by decide
+example : procedePorDeclaracion false (euros 9000) = true := by decide
+
+/-- [LIRPF 61] Norma 2.ª: presentar declaración con rentas de 1.800 euros justos no excluye el mínimo,
+porque el precepto exige rentas superiores. -/
+theorem milOchocientosJustosNoExcluyen :
+    procedePorDeclaracion true (euros 1800) = true ∧
+      procedePorDeclaracion true (euros 1801) = false := by
+  decide
+
+/-- [LIRPF 61] Norma 3.ª: fecha de devengo del impuesto, que es la que fija las circunstancias personales y
+familiares: el 31 de diciembre de cada año (art. 12.2). -/
+def fechaDeDevengo (anio : Nat) : Fecha :=
+  ⟨anio, 12, 31⟩
+
+/-- [LIRPF 61] Norma 3.ª: fecha de devengo del período impositivo, que es el 31 de diciembre salvo que el
+contribuyente fallezca antes, en cuyo caso el impuesto se devenga en la fecha del fallecimiento (art. 13.2). -/
+def fechaDeDevengoDelPeriodo (anio : Nat) (fallecimiento : Option Fecha := none) : Fecha :=
+  fallecimiento.getD (fechaDeDevengo anio)
+
+example : fechaDeDevengo 2026 = ⟨2026, 12, 31⟩ := by decide
+example : fechaDeDevengoDelPeriodo 2026 = ⟨2026, 12, 31⟩ := by decide
+example : fechaDeDevengoDelPeriodo 2026 (some ⟨2026, 6, 30⟩) = ⟨2026, 6, 30⟩ := by decide
+
+/-- [LIRPF 61] Norma 3.ª: sin fallecimiento, las circunstancias se fijan el 31 de diciembre. -/
+theorem lasCircunstanciasSeFijanElTreintaYUnoDeDiciembre :
+    (fechaDeDevengoDelPeriodo 2026).mes = 12 ∧ (fechaDeDevengoDelPeriodo 2026).dia = 31 ∧
+      Fecha.lt (fechaDeDevengoDelPeriodo 2026 (some ⟨2026, 6, 30⟩)) (fechaDeDevengo 2026) = true := by
+  decide
+
+/-- [LIRPF 61] Norma 4.ª: las cuantías del fallecimiento son las de los arts. 58.1 (2.400 euros) y 59.1
+(1.150 euros). -/
+theorem lasCuantiasDelFallecimiento :
+    importePorFallecimiento .descendiente = euros 2400 ∧
+      importePorFallecimiento .ascendiente = euros 1150 := by
+  decide
+
+/-! ## Composición del mínimo personal y familiar (art. 56.3) -/
+
+/-- [LIRPF 56.1] [LIRPF 56.3] Circunstancias personales y familiares del contribuyente a la fecha de
+devengo: su edad y su discapacidad, sus descendientes y ascendientes y el ajuste autonómico del mínimo. -/
+structure Circunstancias where
+  /-- Edad del contribuyente a la fecha de devengo (arts. 57.2 y 61 norma 3.ª). -/
+  edadDelContribuyente : Nat := 30
+  /-- Discapacidad acreditada por el contribuyente (art. 60.1 y 60.3). -/
+  discapacidadDelContribuyente : Discapacidad := {}
+  /-- Descendientes que pueden generar el mínimo del art. 58. -/
+  descendientes : List Descendiente := []
+  /-- Ascendientes que pueden generar el mínimo del art. 59. -/
+  ascendientes : List Ascendiente := []
+  /-- Ajuste del mínimo aprobado por la comunidad autónoma para el cálculo del gravamen autonómico
+  (art. 56.3): positivo si lo incrementa y negativo si lo disminuye. -/
+  ajusteAutonomico : Saldo := 0
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 57.1] [LIRPF 57.2] Mínimo del contribuyente de estas circunstancias. -/
+def Circunstancias.minimoContribuyente (x : Circunstancias) : Centimos :=
+  minimoDelContribuyente x.edadDelContribuyente
+
+/-- [LIRPF 58.1] [LIRPF 58.2] Mínimo por descendientes de estas circunstancias. -/
+def Circunstancias.minimoDescendientes (x : Circunstancias) : Centimos :=
+  minimoPorDescendientes x.descendientes
+
+/-- [LIRPF 59.1] [LIRPF 59.2] Mínimo por ascendientes de estas circunstancias. -/
+def Circunstancias.minimoAscendientes (x : Circunstancias) : Centimos :=
+  minimoPorAscendientes x.ascendientes
+
+/-- [LIRPF 60] Mínimo por discapacidad de estas circunstancias: el del contribuyente y el de sus
+ascendientes y descendientes que generan derecho a los mínimos de los arts. 58 y 59. -/
+def Circunstancias.minimoDiscapacidad (x : Circunstancias) : Centimos :=
+  minimoPorDiscapacidad x.discapacidadDelContribuyente x.descendientes x.ascendientes
+
+/-- [LIRPF 56.1] [LIRPF 56.3] Mínimo personal y familiar: el resultado de sumar el mínimo del contribuyente
+y los mínimos por descendientes, ascendientes y discapacidad a que se refieren los arts. 57, 58, 59 y 60. -/
+def minimoPersonalYFamiliar (x : Circunstancias) : Centimos :=
+  x.minimoContribuyente + x.minimoDescendientes + x.minimoAscendientes + x.minimoDiscapacidad
+
+/-- [LIRPF 56.3] Mínimo personal y familiar a efectos del cálculo del gravamen autonómico: el del art. 56.3
+incrementado o disminuido en los importes que haya aprobado la comunidad autónoma, sin que pueda resultar
+negativo. -/
+def minimoPersonalYFamiliarAutonomico (x : Circunstancias) : Centimos :=
+  ((minimoPersonalYFamiliar x : Saldo) + x.ajusteAutonomico).toNat
+
+example : minimoPersonalYFamiliar {} = euros 5550 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 68 } = euros 6700 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 76 } = euros 8100 := by decide
+example : minimoPersonalYFamiliar { descendientes := [{ edad := 2 }] } = euros 5550 + euros 5200 := by
+  decide
+example : minimoPersonalYFamiliar { ascendientes := [{ edad := 68 }] } = euros 5550 + euros 1150 := by
+  decide
+example : minimoPersonalYFamiliar { discapacidadDelContribuyente := { grado := .grado33 } } =
+    euros 5550 + euros 3000 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 40, descendientes := [{ edad := 2 }], ascendientes := [{ edad := 68 }] } = euros 11900 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 76, discapacidadDelContribuyente := { grado := .grado33, ayudaDeTercerasPersonas := true }, descendientes := [{ edad := 10 }, { edad := 8 }, { edad := 40, discapacidad := { grado := .grado33 } }], ascendientes := [{ edad := 78 }] } = euros 28750 := by decide
+example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := 20000 } = euros 5750 := by decide
+example : minimoPersonalYFamiliarAutonomico {} = minimoPersonalYFamiliar {} := by decide
+example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -20000 } = euros 5350 := by decide
+example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -900000 } = 0 := by decide
+
+/-- [LIRPF 56.3] Sin cargas ni discapacidad y con 65 años o menos, el mínimo personal y familiar es el del
+contribuyente: 5.550 euros. -/
+theorem sinCargasElMinimoEsElDelContribuyente (x : Circunstancias)
+    (hd : x.descendientes = []) (ha : x.ascendientes = [])
+    (hdis : x.discapacidadDelContribuyente = {}) (hedad : x.edadDelContribuyente ≤ 65) :
+    minimoPersonalYFamiliar x = euros 5550 := by
+  unfold minimoPersonalYFamiliar Circunstancias.minimoContribuyente
+    Circunstancias.minimoDescendientes Circunstancias.minimoAscendientes
+    Circunstancias.minimoDiscapacidad minimoPorDiscapacidad
+  rw [hd, ha, hdis, minimoDelContribuyente_general x.edadDelContribuyente hedad]
+  decide
+
+/-- [LIRPF 56.3] El mínimo personal y familiar nunca es menor que el mínimo del contribuyente. -/
+theorem elMinimoIncluyeElDelContribuyente (x : Circunstancias) :
+    x.minimoContribuyente ≤ minimoPersonalYFamiliar x := by
+  unfold minimoPersonalYFamiliar
+  simp only [Centimos] at *
+  omega
+
+/-- [LIRPF 56.3] El ajuste autonómico solo afecta al gravamen autonómico: sin ajuste, el mínimo del art. 56.3
+y el del gravamen autonómico coinciden. -/
+theorem sinAjusteAutonomicoLosDosMinimosCoinciden (x : Circunstancias) (h : x.ajusteAutonomico = 0) :
+    minimoPersonalYFamiliarAutonomico x = minimoPersonalYFamiliar x := by
+  unfold minimoPersonalYFamiliarAutonomico
+  rw [h]
+  simp
+
+/-- [LIRPF 56.3] El ajuste autonómico positivo eleva el mínimo del gravamen autonómico y el negativo lo
+rebaja, sin que pueda quedar por debajo de cero. -/
+theorem elAjusteAutonomicoSeSuma (x : Circunstancias) (a : Saldo) (h : 0 ≤ a) :
+    minimoPersonalYFamiliarAutonomico { x with ajusteAutonomico := a } =
+      minimoPersonalYFamiliar x + a.toNat := by
+  unfold minimoPersonalYFamiliarAutonomico
+  rw [Int.toNat_add (Int.natCast_nonneg _) h, Int.toNat_natCast]
+  rfl
+
+/-- [LIRPF 56.2] [LIRPF 56.3] El reparto entre las dos bases liquidables agota el mínimo personal y familiar
+del art. 56.3. -/
+theorem elRepartoAgotaElMinimo (x : Circunstancias) (baseGeneral : Centimos) :
+    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).general +
+      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).ahorro =
+        minimoPersonalYFamiliar x :=
+  repartoArt56_suma _ _
+
+/-- [LIRPF 56.2] [LIRPF 56.3] Cuando la base liquidable general supera el mínimo personal y familiar, todo el
+mínimo se imputa a la base general y nada a la del ahorro. -/
+theorem conBaseSuficienteElMinimoEsGeneral (x : Circunstancias) (baseGeneral : Centimos)
+    (h : minimoPersonalYFamiliar x ≤ baseGeneral) :
+    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).general = minimoPersonalYFamiliar x ∧
+      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).ahorro = 0 := by
+  have hs := repartoArt56_suma baseGeneral (minimoPersonalYFamiliar x)
+  have hg := repartoArt56_general_no_excede baseGeneral (minimoPersonalYFamiliar x)
+  have ha := repartoArt56_ahorro_cero baseGeneral (minimoPersonalYFamiliar x) h
+  refine ⟨?_, ha⟩
+  simp only [Centimos] at *
+  omega
+
+/-! ## Propuestas para el núcleo
+
+Las tres lemmas de `minCentimos` que este módulo necesita (`minCentimos_le_izquierda`,
+`minCentimos_le_derecha` y `minCentimos_monotono`) y la suma de `List.replicate` (`sumaDeReplicate`) se
+vuelven a demostrar en `CapitalInmobiliario`, `Deducciones` y `Gestion`, que las llaman allí
+`minCentimos_le_izq`, `minCentimos_le_der` y `minCentimos_le_derecha`. Deberían vivir en
+`LeyEspanola/IRPF/Tipos.lean`, junto a `minCentimos`, para no duplicarlas en cada módulo que usa el mínimo
+de dos importes.
+
+Los umbrales del título —8.000 euros de rentas del ascendiente o descendiente y 1.800 euros de rentas de su
+declaración— se repiten en los arts. 58.1, 59.1 y 61 normas 1.ª y 2.ª; aquí se han dejado como constantes
+propias del módulo (`umbralDeRentasDelGrado` y `umbralDeDeclaracion`). Si otro título los necesita, el sitio
+es el mismo `Tipos`.
+
+Queda pendiente sustituir las copias provisionales que `LeyEspanola/IRPF/TributacionConjunta.lean` marca con
+`-- ENLACE`: su `minimoDelContribuyente`, `incrementoPorEdad`, `minimoPorDiscapacidadDelContribuyente` y
+`minimoPorDescendiente` son los arts. 57.1, 57.2, 60.1 y 58.1, que ya tienen módulo propio aquí. Este
+módulo no los toca porque no es suyo, pero el enlace ya puede apuntar a `LeyEspanola.IRPF.Minimos`.
+-/
