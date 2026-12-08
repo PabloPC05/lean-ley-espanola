@@ -3,7 +3,10 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloVIII
+import LeyEspanola.CE.TituloIX
 
 /-!
 # Título VI. Del Poder Judicial (arts. 117-127)
@@ -42,12 +45,12 @@ Interpretaciones:
   justos no bastan.
 * En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria (el estatuto orgánico del
   Ministerio Fiscal es una ley ordinaria): ni el reglamento, ni el decreto-ley —materia del art. 86,
-  Título III—, ni la ley autonómica, porque la organización del Ministerio Fiscal es competencia del
-  Estado (ENLACE: CE art. 149.1.5.ª, `TituloVIII`).
+  Título III—, ni la ley autonómica, porque la Administración de Justicia es competencia exclusiva
+  del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
 * En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el
   estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de
-  los miembros del Consejo. Tampoco vale aquí la ley autonómica (ENLACE: CE art. 149.1.5.ª,
-  `TituloVIII`).
+  los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es
+  competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
 * En el art. 125, la «forma» y los concretos procesos penales en que cabe el Jurado quedan a la ley
   (se registran como datos); se formaliza el límite de que el Jurado solo alcanza a lo penal.
 * En el art. 126, las funciones de averiguación del delito y descubrimiento y aseguramiento del
@@ -700,8 +703,8 @@ inductive Materia where
 
 /-- [CE 123.1] El Tribunal Supremo es el órgano jurisdiccional superior en todos los órdenes, salvo
 lo dispuesto en materia de garantías constitucionales. Interpretación: el apartado no dice a qué órgano
-corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien la reserva
-el art. 161.1.a -- ENLACE: CE art. 161 (TituloIX). -/
+corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art.
+161.1.a reserva el enjuiciamiento de las normas con rango de ley (`TituloIX`, importado). -/
 def organoSuperior : Materia → Organo
   | .garantiasConstitucionales => .tribunalConstitucional
   | .orden _ => .tribunalSupremo
@@ -744,6 +747,15 @@ theorem el_supremo_es_superior_en_todos_los_ordenes (o : Orden) :
 Tribunal Constitucional ([CE 123.1]). -/
 theorem en_garantias_constitucionales_manda_el_constitucional :
     organoSuperior .garantiasConstitucionales ≠ .tribunalSupremo := by decide
+
+/-- [CE 123.1] [CE 161.1.a] La excepción del art. 123.1 coincide con lo que el art. 161.1.a atribuye
+al Tribunal Constitucional: el enjuiciamiento de las normas con rango de ley, no el de los
+reglamentos. -/
+theorem el_constitucional_enjuicia_las_normas_con_rango_de_ley :
+    organoSuperior .garantiasConstitucionales = .tribunalConstitucional ∧
+      TituloIX.ObjetoDelRecursoDeInconstitucionalidad .leyOrganica ∧
+      ¬ TituloIX.ObjetoDelRecursoDeInconstitucionalidad .reglamento := by
+  decide
 
 /-- Nombramiento del Presidente del Tribunal Supremo. -/
 structure NombramientoPresidenteTS where
@@ -813,12 +825,13 @@ theorem sin_imparcialidad_no_hay_actuacion_conforme (a : ActuacionFiscal)
 /-- [CE 124.3] La ley regulará el estatuto orgánico del Ministerio Fiscal. Interpretación: «ley» es
 una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el
 reglamento, ni el decreto-ley —materia del art. 86, Título III—, ni la ley autonómica: la
-organización del Ministerio Fiscal es competencia del Estado (ENLACE: CE art. 149.1.5.ª, `TituloVIII`).
+organización del Ministerio Fiscal es competencia exclusiva del Estado (`TituloVIII.alcance149`,
+[CE 149.1.5.ª]).
 -/
-def RegulaEstatutoFiscal (t : TipoNorma) : Prop := t = .leyOrganica ∨ t = .leyOrdinaria
+def RegulaEstatutoFiscal (t : TipoNorma) : Prop := EsLeyEstatal t
 
 instance (t : TipoNorma) : Decidable (RegulaEstatutoFiscal t) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+  inferInstanceAs (Decidable (EsLeyEstatal t))
 
 example : RegulaEstatutoFiscal .leyOrganica := by decide
 example : RegulaEstatutoFiscal .leyOrdinaria := by decide
@@ -1023,8 +1036,8 @@ structure RegimenDeIncompatibilidades where
 judicial, que deberá asegurar la total independencia de los mismos. Interpretación: «ley» es la ley
 orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los
 Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo. No
-vale la ley autonómica: la organización judicial es competencia del Estado (ENLACE: CE art. 149.1.5.ª,
-`TituloVIII`). -/
+vale la ley autonómica: la organización judicial es competencia exclusiva del Estado
+(`TituloVIII.alcance149`, [CE 149.1.5.ª]). -/
 def RegimenDeIncompatibilidades.Valido (r : RegimenDeIncompatibilidades) : Prop :=
   RegulaPoderJudicial r.norma ∧ r.aseguraLaIndependencia = true
 
@@ -1049,16 +1062,32 @@ ley orgánica. -/
 theorem regimen_que_no_asegura_la_independencia_no_vale :
     ¬ RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, false⟩ := by decide
 
+/-- [CE 124.3] [CE 127.2] [CE 149.1.5.ª] La Administración de Justicia es competencia exclusiva del
+Estado, y por eso ni el estatuto del Ministerio Fiscal ni el régimen de incompatibilidades del poder
+judicial admiten ley autonómica: lo impide el título competencial del art. 149.1.5.ª, no una reserva
+de ley orgánica del precepto. -/
+theorem la_justicia_es_competencia_exclusiva_del_estado :
+    ¬ RegulaEstatutoFiscal .leyAutonomica ∧
+      ¬ RegimenDeIncompatibilidades.Valido ⟨.leyAutonomica, true⟩ ∧
+      TituloVIII.alcance149 .administracionDeJusticia = .exclusivaPlena := by
+  decide
+
 /-! ## Propuestas para el núcleo
 
-* `SujetoJurisdiccional` y `ClaseTribunal`: los usan el art. 117 (quién juzga) y el art. 125
-  (Tribunales consuetudinarios y tradicionales). Si otro título necesita saber quién ejerce
-  jurisdicción, conviene subirlos a `Nucleo/Organos.lean`.
-* `Orden` (órdenes jurisdiccionales) y `organoSuperior`: el Título IX vuelve sobre la relación
-  entre Tribunal Supremo y Tribunal Constitucional; ahora se enlazan con un comentario `ENLACE`.
-* Las garantías de independencia, inamovilidad e incompatibilidades aparecen aquí (arts. 117.2,
-  127.2) y en el Título VII para los miembros del Tribunal de Cuentas (art. 136.3). Se propone un
-  tipo `Garantias` en el núcleo cuando se formalice ese título.
--/
+Atendida:
+* `RegulaEstatutoFiscal` se apoya en `EsLeyEstatal`, de `Nucleo/Fuentes.lean`, y el módulo usa
+  `TituloVIII.alcance149` para el título competencial del art. 149.1.5.ª.
 
+Pendientes:
+* `SujetoJurisdiccional` y `ClaseTribunal`: los usan el art. 117 (quién juzga) y el art. 125
+  (Tribunales consuetudinarios y tradicionales); ningún otro título ejerce jurisdicción todavía, así
+  que no hay duplicación que eliminar.
+* `Orden` (órdenes jurisdiccionales) y `organoSuperior`: se apoyan ya en el objeto del recurso del
+  Título IX, pero el reparto de asuntos entre Tribunal Supremo y Tribunal Constitucional no se modela
+  en ninguno de los dos, así que subirlos al núcleo no los compartiría con nadie.
+* Las garantías de independencia, inamovilidad e incompatibilidades aparecen aquí (arts. 117.2,
+  127.2) y en el Título VII para los miembros del Tribunal de Cuentas (art. 136.3), pero con forma
+  distinta a cada lado: aquí son medidas sobre el juez y allí un registro booleano de garantías, y no
+  son equivalentes.
+-/
 end LeyEspanola.CE.TituloVI

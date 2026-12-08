@@ -3,7 +3,9 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloVIII
 
 /-!
 # Título VII. Economía y Hacienda (arts. 128-136)
@@ -83,36 +85,11 @@ structure Criterios where
 
 /-! ## «Ley» en las reservas de este título -/
 
-/-- «Ley» del Estado en las reservas del Título VII: la que aprueban las Cortes Generales, orgánica
-u ordinaria ([CE 132.3], [CE 133.1], [CE 133.3]). -- ENLACE: CE arts. 81 y 82 (TituloIII.Leyes).
+/-! ## «Ley» en las reservas de este título
 
-Interpretación: las reservas de los arts. 132.3, 133.1 y 133.3 se modelan como reserva de ley
-formal, que es la lectura literal de «mediante ley» y de «en virtud de ley». Ni el decreto-ley ni el
-decreto legislativo entran aquí, aunque el segundo tenga rango de ley (art. 82): su admisibilidad en
-la materia la decide la ley de delegación. El Estatuto de Autonomía, que es ley orgánica estatal
-(art. 81.2), se modela con constructor propio y tampoco se cuenta. -/
-def EsLeyEstatal : TipoNorma → Prop
-  | .leyOrganica => True
-  | .leyOrdinaria => True
-  | _ => False
-
-instance : DecidablePred EsLeyEstatal := fun t => by
-  cases t <;> simp only [EsLeyEstatal] <;> infer_instance
-
-/-- «Ley» de la Comunidad: la que aprueba su Asamblea legislativa. -/
-def EsLeyAutonomica : TipoNorma → Prop
-  | .leyAutonomica => True
-  | _ => False
-
-instance : DecidablePred EsLeyAutonomica := fun t => by
-  cases t <;> simp only [EsLeyAutonomica] <;> infer_instance
-
-/-- Norma con rango de ley (arts. 82 y 86): el decreto legislativo y el decreto-ley lo tienen aunque
-no sean ley formal. -/
-def TieneRangoDeLey (t : TipoNorma) : Prop := t.rangoDeLey = true
-
-instance (t : TipoNorma) : Decidable (TieneRangoDeLey t) :=
-  inferInstanceAs (Decidable (_ = true))
+`EsLeyEstatal`, `EsLeyAutonomica` y `TieneRangoDeLey` viven en `Nucleo/Fuentes.lean`: las reservas
+de ley de los arts. 129.1, 132.3, 133.1 y 133.3 son las mismas que las del Título III (art. 81) y las
+del Título VI (arts. 124.3 y 127.2), y así se declaran una sola vez. -/
 
 example : EsLeyEstatal .leyOrdinaria := by decide
 example : EsLeyEstatal .leyOrganica := by decide
@@ -183,9 +160,8 @@ theorem reserva_al_sector_publico_exige_ley :
 Social y en la actividad de los organismos públicos cuya función afecte directamente a la calidad
 de la vida o al bienestar general. Se formaliza la reserva de ley; las formas concretas son datos.
 El precepto no atribuye esa ley a un legislador concreto: vale la del Estado y la de la Comunidad,
-según el título competencial que resulte aplicable (arts. 148.1 y 149.1).
-
--- ENLACE: CE arts. 148.1 y 149.1 (TituloVIII) -/
+según el título competencial que resulte aplicable (arts. 148.1 y 149.1), que se modela en el
+Título VIII (`TituloVIII.alcance149`). -/
 def RegulaParticipacionSocial (t : TipoNorma) : Prop := EsLeyEstatal t ∨ EsLeyAutonomica t
 
 instance (t : TipoNorma) : Decidable (RegulaParticipacionSocial t) :=
@@ -194,6 +170,15 @@ instance (t : TipoNorma) : Decidable (RegulaParticipacionSocial t) :=
 example : RegulaParticipacionSocial .leyOrdinaria := by decide
 example : RegulaParticipacionSocial .leyAutonomica := by decide
 example : ¬ RegulaParticipacionSocial .reglamento := by decide
+
+/-- [CE 129.1] [CE 149.1.17.ª] La ley autonómica basta para la participación del art. 129.1 porque en
+la Seguridad Social el Estado fija solo las bases y la Comunidad desarrolla y ejecuta: el título
+competencial es el que decide, no una reserva estatal. -/
+theorem la_participacion_social_admite_ley_autonomica :
+    RegulaParticipacionSocial .leyAutonomica ∧
+      TituloVIII.alcance149 .seguridadSocial =
+        .basesEstatalesDesarrolloYEjecucionAutonomicos := by
+  decide
 
 /-! ## Planificación económica (art. 131) -/
 
@@ -549,19 +534,11 @@ structure Presupuestos where
   consignaBeneficiosFiscales : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 134.2] ¿Es anual este plazo? El carácter anual no depende de la unidad con que se escriba:
-un año y doce meses son la misma periodicidad. -/
-def esPlazoAnual (p : Plazo) : Prop :=
-  (p.unidad = .anios ∧ p.cantidad = 1) ∨ (p.unidad = .meses ∧ p.cantidad = 12)
-
-instance (p : Plazo) : Decidable (esPlazoAnual p) :=
-  inferInstanceAs (Decidable (_ ∨ _))
-
 /-- [CE 134.2] Los Presupuestos Generales del Estado tendrán carácter anual, incluirán la totalidad
 de los gastos e ingresos del sector público estatal y en ellos se consignará el importe de los
 beneficios fiscales que afecten a los tributos del Estado. -/
 def Presupuestos.Conforme (p : Presupuestos) : Prop :=
-  esPlazoAnual p.periodicidad ∧ p.incluyeTodosLosGastos = true ∧
+  p.periodicidad.EsAnual ∧ p.incluyeTodosLosGastos = true ∧
     p.incluyeTodosLosIngresos = true ∧ p.consignaBeneficiosFiscales = true
 
 instance (p : Presupuestos) : Decidable p.Conforme :=
@@ -598,7 +575,8 @@ Generales del Estado al menos tres meses antes de la expiración de los del año
 El texto no da la duración de tres meses en días (entre 89 y 92 según el calendario), así que la
 conversión entra como parámetro `diasPorTresMeses` en lugar de fijarse en una cifra. -/
 def Presentacion.EnPlazo (diasPorTresMeses : Nat) (p : Presentacion) : Prop :=
-  p.ante = .congreso ∧ p.diaDePresentacion + diasPorTresMeses ≤ p.diaDeExpiracion
+  p.ante = .congreso ∧
+    AlMenosDias p.diaDePresentacion p.diaDeExpiracion diasPorTresMeses
 
 instance (diasPorTresMeses : Nat) (p : Presentacion) :
     Decidable (p.EnPlazo diasPorTresMeses) :=
@@ -1418,18 +1396,15 @@ theorem el_tribunal_de_cuentas_se_regula_por_ley_organica :
 
 /-! ## Propuestas para el núcleo
 
-* `EsLeyEstatal` y `EsLeyAutonomica`: la noción de «ley» que usan las reservas de los arts. 129.1,
-  132.3, 133.1 y 133.3 (ley de las Cortes o ley autonómica, no decreto-ley, decreto legislativo ni
-  reglamento). La repiten el Título III (art. 81) y el Título VI (arts. 124.3 y 127.2), así que
-  debería vivir en `Nucleo/Normas.lean`, junto con `TieneRangoDeLey`.
-* `AdministracionPublica` (Estado, Comunidad Autónoma, Entidad Local, Seguridad Social): la usan
-  los arts. 133.4, 135 y el Título VIII; candidata a `Nucleo/Organos.lean`.
-* `Plazo` no sabe convertir meses en días. Los arts. 134.3 (tres meses) y 161.2 (cinco meses) hacen
-  falta para comparar fechas, y la duración en días depende del calendario: convendría un
-  `Plazo.diasEquivalentes (diasPorMes : Nat)` en `Nucleo/Tiempo.lean` y pasar la conversión como
-  parámetro, como aquí se hace con el art. 134.3.
-* `Plazo.EsAnual` (un año o doce meses): el art. 134.2 la necesita y la necesitará cualquier otro
-  precepto que hable de periodicidad anual.
--/
+Atendidas:
+* `EsLeyEstatal`, `EsLeyAutonomica` y `TieneRangoDeLey` viven en `Nucleo/Fuentes.lean`.
+* `Plazo.EsAnual` (art. 134.2) está en `Nucleo/Tiempo.lean`, con `AlMenosDias`, que usa el art. 134.3.
 
+Pendientes:
+* `AdministracionPublica` (Estado, Comunidad Autónoma, Entidad Local, Seguridad Social): la usan los
+  arts. 133.4, 135 y el Título VIII; no se ha subido porque el Título VIII no la nombra con un tipo
+  propio con el que unificarla.
+* La conversión de meses en días de los arts. 134.3 y 161.2 sigue como parámetro
+  (`diasPorTresMeses`): una estructura común cambiaría el enunciado de los teoremas que lo reciben.
+-/
 end LeyEspanola.CE.TituloVII

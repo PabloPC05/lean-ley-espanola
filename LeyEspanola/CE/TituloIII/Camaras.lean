@@ -3,6 +3,8 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Quorum
+import LeyEspanola.Nucleo.Sufragio
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -252,23 +254,6 @@ example : ComposicionCongreso 300 := by decide
 example : ¬ ComposicionCongreso 299 := by decide
 example : ¬ ComposicionCongreso 401 := by decide
 
-/-- [CE 68.1] [CE 69.2] Caracteres del sufragio con que se eligen las Cámaras: universal, libre,
-igual, directo y secreto. -/
-structure Sufragio where
-  universal : Bool := true
-  libre : Bool := true
-  igual : Bool := true
-  directo : Bool := true
-  secreto : Bool := true
-  deriving Repr, DecidableEq
-
-/-- [CE 68.1] El sufragio es válido si reúne los cinco caracteres. -/
-def Sufragio.Valido (s : Sufragio) : Prop :=
-  s.universal = true ∧ s.libre = true ∧ s.igual = true ∧ s.directo = true ∧ s.secreto = true
-
-instance (s : Sufragio) : Decidable s.Valido := by
-  unfold Sufragio.Valido; infer_instance
-
 example : Sufragio.Valido {} := by decide
 example : ¬ Sufragio.Valido { universal := false } := by decide
 example : ¬ Sufragio.Valido { secreto := false } := by decide
@@ -394,8 +379,8 @@ structure MandatoCamara where
 /-- [CE 68.4] [CE 69.6] Duración del mandato, en años. -/
 def aniosDeMandato : Nat := 4
 
-/-- Días que el calendario atribuye a un año: se pasa como dato, no se fija en el módulo. -/
-abbrev DiasPorAnio := Nat
+-- `DiasPorAnio` (los días que el calendario atribuye a un año) se declara en `Nucleo/Tiempo.lean`:
+-- lo reciben también los arts. 99.5 y 115.3.
 
 /-- [CE 68.4] [CE 69.6] Día en que termina el mandato: el de la disolución si lo hay y no pasa de
 los cuatro años, y si no, cuatro años después de la elección. -/
@@ -1742,37 +1727,22 @@ theorem la_camara_reunida_exige_informe (i : InformeDiputacion) (hr : i.camaraRe
 
 /-! ## Quórum y mayorías (art. 79) -/
 
-/-- Miembros presentes en una votación: los que votan a favor, en contra o se abstienen. Propuesta
-para el núcleo: debería vivir junto a `Votacion`. -/
-def presentes (v : Votacion) : Nat := v.aFavor + v.enContra + v.abstenciones
-
-/-- [CE 79.1] Para adoptar acuerdos la Cámara necesita la asistencia de la mayoría de sus
-miembros. Se exige además que la votación sea coherente: no pueden estar presentes más personas de
-las que forman la Cámara. -/
-def conQuorum (v : Votacion) : Prop := v.Coherente ∧ 2 * presentes v > v.miembros
-
-instance (v : Votacion) : Decidable (conQuorum v) := by
-  unfold conQuorum; infer_instance
-
 /-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. La bifurcación va
 en el criterio: con `abstencionesCuentanEnContra` (lectura literal, por defecto) hace falta más de
 la mitad de los presentes, de modo que las abstenciones suman al total y no como favorables; con la
 otra lectura (la de la práctica parlamentaria y la de `Mayoria.simple`) basta con más votos a favor
 que en contra, y las abstenciones son indiferentes. Solo difieren cuando hay abstenciones. -/
 def mayoriaDeLosPresentes (v : Votacion) (c : Criterios := {}) : Prop :=
-  match c.abstencionesCuentanEnContra with
-  | true => 2 * v.aFavor > presentes v
-  | false => Mayoria.simple.Alcanza v
+  Mayoria.deLosPresentes v c.abstencionesCuentanEnContra
 
-instance (v : Votacion) (c : Criterios) : Decidable (mayoriaDeLosPresentes v c) := by
-  cases c with
-  | mk b => cases b <;> unfold mayoriaDeLosPresentes <;> infer_instance
+instance (v : Votacion) (c : Criterios) : Decidable (mayoriaDeLosPresentes v c) :=
+  inferInstanceAs (Decidable (Mayoria.deLosPresentes v c.abstencionesCuentanEnContra))
 
-example : conQuorum { miembros := 350, aFavor := 176, enContra := 0 } := by decide
-example : ¬ conQuorum { miembros := 350, aFavor := 175, enContra := 0 } := by decide
+example : Votacion.ConQuorum { miembros := 350, aFavor := 176, enContra := 0 } := by decide
+example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 175, enContra := 0 } := by decide
 /-- Una votación en la que «están presentes» más miembros de los que tiene la Cámara no da
 quórum, aunque los votos a favor sean muchos. -/
-example : ¬ conQuorum { miembros := 350, aFavor := 351, enContra := 0 } := by decide
+example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 351, enContra := 0 } := by decide
 example : mayoriaDeLosPresentes { miembros := 350, aFavor := 176, enContra := 0 } := by decide
 /-- Con la lectura literal, 90 síes y 100 abstenciones sobre 350 miembros no alcanzan la mayoría de
 los presentes: las abstenciones cuentan para el total. -/
@@ -1790,21 +1760,22 @@ theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterio
   cases c with
   | mk b =>
     cases b
-    · simp [mayoriaDeLosPresentes]
-    · simp only [mayoriaDeLosPresentes, presentes, Mayoria.Alcanza, h, Nat.add_zero]
+    · simp [mayoriaDeLosPresentes, Mayoria.deLosPresentes]
+    · simp only [mayoriaDeLosPresentes, Mayoria.deLosPresentes, Votacion.presentes,
+        Mayoria.Alcanza, h, Nat.add_zero]
       omega
 
 /-- Más de la mitad de los miembros de la Cámara implica quórum: quien tiene mayoría absoluta en
 una votación coherente siempre puede adoptar acuerdos. -/
 theorem la_mayoria_absoluta_siempre_da_quorum (v : Votacion) (hc : v.Coherente)
-    (h : Mayoria.absoluta.Alcanza v) : conQuorum v := by
-  simp only [Mayoria.Alcanza, conQuorum, presentes, Votacion.Coherente] at *
+    (h : Mayoria.absoluta.Alcanza v) : v.ConQuorum := by
+  simp only [Mayoria.Alcanza, Votacion.ConQuorum, Votacion.presentes, Votacion.Coherente] at *
   omega
 
 /-- [CE 79.1] Con 350 Diputados, el quórum exige al menos 176 presentes: 175 no bastan. -/
 theorem quorum_de_350_exige_176 (v : Votacion) (hm : v.miembros = 350)
-    (hp : presentes v ≤ 175) : ¬ conQuorum v := by
-  simp only [conQuorum, Votacion.Coherente, presentes] at *
+    (hp : Votacion.presentes v ≤ 175) : ¬ v.ConQuorum := by
+  simp only [Votacion.ConQuorum, Votacion.Coherente, Votacion.presentes] at *
   omega
 
 /-- [CE 79.1] [CE 79.2] Acuerdo de una Cámara. `mayoriaEspecial` recoge las mayorías especiales
@@ -1834,7 +1805,7 @@ instance (m : Option Mayoria) (v : Votacion) (c : Criterios) : Decidable (alcanz
 /-- [CE 79.1] [CE 79.2] Un acuerdo es válido si la Cámara está reunida reglamentariamente, hay
 quórum y se alcanza la mayoría exigida. -/
 def Acuerdo.Valido (a : Acuerdo) (c : Criterios := {}) : Prop :=
-  a.reunidaReglamentariamente = true ∧ conQuorum a.votacion ∧
+  a.reunidaReglamentariamente = true ∧ a.votacion.ConQuorum ∧
     alcanzaMayoria a.mayoriaEspecial a.votacion c
 
 instance (a : Acuerdo) (c : Criterios) : Decidable (a.Valido c) := by
@@ -1864,7 +1835,7 @@ example : Acuerdo.Valido
 
 /-- [CE 79.1] Sin quórum no hay acuerdo posible, ni siquiera con todos los presentes a favor. -/
 theorem sin_quorum_no_hay_acuerdo (a : Acuerdo) (c : Criterios)
-    (h : ¬ conQuorum a.votacion) : ¬ a.Valido c := by
+    (h : ¬ a.votacion.ConQuorum) : ¬ a.Valido c := by
   rintro ⟨-, hq, -⟩
   exact h hq
 
@@ -1888,7 +1859,7 @@ theorem la_mayoria_especial_no_se_sustituye (a : Acuerdo) (c : Criterios) (m : M
 presentes, 89 votos a favor y 87 en contra bastan para el acuerdo ordinario, pero no para la
 mayoría absoluta ni para los tres quintos. -/
 theorem mayoria_de_presentes_no_es_mayoria_absoluta (c : Criterios) :
-    conQuorum { miembros := 350, aFavor := 89, enContra := 87 } ∧
+    Votacion.ConQuorum { miembros := 350, aFavor := 89, enContra := 87 } ∧
       mayoriaDeLosPresentes { miembros := 350, aFavor := 89, enContra := 87 } c ∧
       ¬ Mayoria.absoluta.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } ∧
       ¬ Mayoria.tresQuintos.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } := by
@@ -1955,26 +1926,18 @@ theorem sesion_secreta_exige_absoluta (s : SesionPlenaria) (hp : s.publica = fal
 
 /-! ## Propuestas para el núcleo
 
-Lo que este módulo necesita y debería vivir en `LeyEspanola/Nucleo/` porque lo usan varios
-títulos:
+Atendidas:
+* `Votacion.presentes`, `Votacion.ConQuorum` y `Mayoria.deLosPresentes` (arts. 79.1 y 79.2) viven en
+  `Nucleo/Quorum.lean`, con la bifurcación del art. 79.2 como parámetro.
+* `Sufragio` (arts. 68.1 y 69.2) vive en `Nucleo/Sufragio.lean`.
+* `DiasPorAnio` (arts. 68.4 y 69.6) vive en `Nucleo/Tiempo.lean`.
 
-* `presentes`, `conQuorum` y `mayoriaDeLosPresentes` (arts. 79.1 y 79.2) son la tercera mayoría
-  constitucional, junto a `Mayoria.simple`, `absoluta` y `cualificada`: el quórum de asistencia y
-  la mayoría de los presentes. Se han definido aquí para no tocar `Nucleo/Votacion.lean`;
-  deberían pasar allí como `Votacion.presentes`, `Votacion.ConQuorum` y `Mayoria.presentes`, con
-  la instancia de decisión de `alcanzaMayoria` (mayoría especial opcional o regla general). Si
-  pasan, conviene que la bifurcación del art. 79.2 viaje también al núcleo, porque los demás
-  títulos que exigen «mayoría de los presentes» necesitan el mismo criterio.
+Pendientes:
 * `proporcional` (arts. 68.2, 68.3, 69.5 y 78.1) es la condición mínima de representación
-  proporcional sobre listas de pares (apoyo, puestos). Sirve igual para el reparto de escaños entre
-  provincias, para la proporcionalidad votos-escaños de cada circunscripción, para los senadores
-  autonómicos y para la Diputación Permanente; en el núcleo evitaría cuatro versiones distintas.
-* `Mes` y `enPeriodoOrdinario` (art. 73.1) son el calendario de sesiones; si otro título necesita
-  meses (plazos que se cuentan por meses), deberían ir a `Nucleo/Tiempo.lean` junto a `Plazo`.
-* `MandatoCamara` y `aniosDeMandato` (arts. 68.4 y 69.6) son el mismo mandato para las dos Cámaras,
-  que el Título IV vuelve a mencionar al hablar de la disolución.
-* `Sufragio` (arts. 68.1 y 69.2) describe los cinco caracteres del sufragio, que las normas
-  electorales vuelven a usar.
+  proporcional sobre listas de pares (apoyo, puestos) y tiene cuatro versiones en este módulo; subirlo
+  al núcleo no comparte nada mientras ningún otro título reparta escaños.
+* `Mes` y `enPeriodoOrdinario` (art. 73.1) son el calendario de sesiones y ningún otro título lo usa.
+* `MandatoCamara` y `aniosDeMandato` (arts. 68.4 y 69.6): el Título IV menciona el mandato solo al
+  hablar de la disolución del art. 99.5 y no lo modela con este tipo.
 -/
-
 end LeyEspanola.CE.TituloIII.Camaras

@@ -3,6 +3,8 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.TribunalConstitucional
+import LeyEspanola.Nucleo.Derechos
 import LeyEspanola.CE.Estructura
 
 /-!
@@ -39,7 +41,7 @@ Interpretaciones:
   la Constitución no la fija.
 * El art. 159.4 remite, en su segundo párrafo, a las incompatibilidades propias del poder judicial
   (art. 127.2). La enumeración del primer párrafo se modela como lista cerrada de actividades
-  incompatibles; la remisión se anota con `ENLACE` y no se duplica.
+  incompatibles; la remisión se deja anotada y no se duplica.
 * Las «demás materias» del art. 161.1.d se modelan como las que atribuya la Constitución o una ley
   orgánica, que son las fuentes que el propio precepto menciona.
 * El art. 164.1 ordena publicar las sentencias «con los votos particulares, si los hubiere».
@@ -52,44 +54,10 @@ namespace LeyEspanola.CE.TituloIX
 
 open LeyEspanola
 
-/-! ## Composición (art. 159.1) -/
+/-! ## Composición (art. 159.1)
 
-/-- Órganos que proponen miembros del Tribunal Constitucional. -/
-inductive OrigenDeLaPropuesta where
-  | congreso
-  | senado
-  | gobierno
-  | consejoGeneralPoderJudicial
-  deriving Repr, DecidableEq, BEq
-
-/-- Reparto de los doce miembros del Tribunal Constitucional. -/
-structure Reparto where
-  congreso : Nat
-  senado : Nat
-  gobierno : Nat
-  consejoGeneralPoderJudicial : Nat
-  deriving Repr, DecidableEq
-
-/-- [CE 159.1] El Tribunal Constitucional se compone de 12 miembros: cuatro a propuesta del
-Congreso, cuatro a propuesta del Senado, dos a propuesta del Gobierno y dos a propuesta del Consejo
-General del Poder Judicial. -/
-def Reparto.Correcto (r : Reparto) : Prop :=
-  r.congreso = 4 ∧ r.senado = 4 ∧ r.gobierno = 2 ∧ r.consejoGeneralPoderJudicial = 2
-
-instance (r : Reparto) : Decidable r.Correcto := inferInstanceAs (Decidable (_ ∧ _))
-
-/-- Número de miembros que suman las propuestas. -/
-def Reparto.Total (r : Reparto) : Nat :=
-  r.congreso + r.senado + r.gobierno + r.consejoGeneralPoderJudicial
-
-/-- [CE 159.1] Reparto que resulta de las propuestas efectivamente tramitadas: cuántas hace cada
-órgano. Es el mismo dato que el de `Propuesta.origen`, de modo que el reparto y las propuestas no
-pueden discrepar. -/
-def Reparto.De (propuestas : List OrigenDeLaPropuesta) : Reparto :=
-  { congreso := propuestas.count .congreso
-    senado := propuestas.count .senado
-    gobierno := propuestas.count .gobierno
-    consejoGeneralPoderJudicial := propuestas.count .consejoGeneralPoderJudicial }
+`OrigenDeLaPropuesta` y `Reparto`, con el número de miembros de cada procedencia, viven en
+`Nucleo/TribunalConstitucional.lean`: los usa también la DT9, que reparte por procedencias. -/
 
 example : Reparto.Correcto ⟨4, 4, 2, 2⟩ := by decide
 example : ¬ Reparto.Correcto ⟨4, 4, 2, 1⟩ := by decide
@@ -98,7 +66,7 @@ example : ¬ Reparto.Correcto ⟨6, 4, 2, 0⟩ := by decide
 /-- Con el reparto del texto el Tribunal tiene doce miembros ([CE 159.1]). -/
 theorem el_reparto_da_doce_miembros (r : Reparto) (h : r.Correcto) : r.Total = 12 := by
   rcases h with ⟨h1, h2, h3, h4⟩
-  simp [Reparto.Total, h1, h2, h3, h4]
+  simp [Reparto.Total, OrigenDeLaPropuesta.Miembros, h1, h2, h3, h4]
 
 /-- [CE 159.1] Doce propuestas repartidas cuatro del Congreso, cuatro del Senado, dos del Gobierno y
 dos del Consejo General del Poder Judicial dan el reparto que el precepto ordena. -/
@@ -288,8 +256,8 @@ representativo, con los cargos políticos o administrativos, con el desempeño d
 directivas en un partido político o en un sindicato y con el empleo al servicio de los mismos, con
 el ejercicio de las carreras judicial y fiscal y con cualquier actividad profesional o mercantil.
 El segundo párrafo añade las incompatibilidades propias de los miembros del poder judicial (art.
-127.2); se anota con `ENLACE` y no se duplica, de modo que la enumeración no se toma por
-exhaustiva. -- ENLACE: CE art. 127 (TituloVI). -/
+127.2); se deja anotada y no se duplica, de modo que la enumeración no se toma por exhaustiva.
+-- ENLACE: CE art. 127 (TituloVI). -/
 def Incompatible : Actividad → Prop
   | .ninguna => False
   | _ => True
@@ -441,9 +409,11 @@ theorem anular_sentencias_recaidas_infringe_el_precepto (d : DeclaracionDeIncons
   omega
 
 /-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo según el
-art. 53.2: el art. 14, los de la Sección 1.ª del Capítulo 2.º del Título I y el art. 30. -/
+art. 53.2: el art. 14, los de la Sección 1.ª del Capítulo 2.º del Título I y el art. 30. Los dos
+primeros bloques son los del procedimiento preferente y sumario, que se declaran en
+`Nucleo/Derechos.lean`. -/
 def AmparoProtege (a : Articulo) : Bool :=
-  a == 14 || a == 30 || a.enSeccion .i 2 1
+  preferenteYSumario { articulo := a } || a == 30
 
 example : AmparoProtege 14 := by decide
 example : AmparoProtege 24 := by decide
@@ -451,8 +421,7 @@ example : AmparoProtege 30 := by decide
 /-- Un derecho de la Sección 2.ª del Capítulo 2.º (el art. 35) no está entre los del art. 53.2. -/
 example : ¬ AmparoProtege 35 := by decide
 
-/-- Recurso de amparo por violación de los derechos del art. 53.2. -- ENLACE: CE art. 53.2
-(TituloI). -/
+/-- Recurso de amparo por violación de los derechos del art. 53.2 ([CE 53.2]). -/
 structure RecursoDeAmparo where
   /-- Precepto que reconoce el derecho o libertad cuya violación se invoca. -/
   derechoInvocado : Articulo := 14
@@ -608,42 +577,6 @@ theorem el_tribunal_resuelve_en_cinco_meses (i : ImpugnacionDelGobierno) (d : Na
   omega
 
 /-! ## Legitimación (art. 162.1) -/
-
-/-- Sujetos que pueden acudir al Tribunal Constitucional. -/
-inductive SujetoLegitimado where
-  | presidenteDelGobierno
-  | defensorDelPueblo
-  /-- Un número de Diputados. -/
-  | diputados (n : Nat)
-  /-- Un número de Senadores. -/
-  | senadores (n : Nat)
-  /-- Los órganos colegiados ejecutivos de las Comunidades Autónomas. -/
-  | organoColegiadoEjecutivoDeUnaComunidad
-  /-- Las Asambleas de las Comunidades Autónomas, con el dato de si su Estatuto se lo atribuye: el
-  precepto dice «y, en su caso». -/
-  | asambleaDeUnaComunidad (habilitadaPorSuEstatuto : Bool)
-  /-- El Gobierno como órgano colegiado. -/
-  | gobierno
-  /-- Cualquier otro. -/
-  | particular
-  deriving Repr, DecidableEq
-
-/-- [CE 162.1.a] Están legitimados para interponer el recurso de inconstitucionalidad el Presidente
-del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos
-de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.
-Interpretación: el «en su caso» de las Asambleas se modela como el dato de que su Estatuto les
-atribuya la iniciativa; sin él no hay legitimación, y con él la hay (la LOTC 32.2 se la reconoce).
--/
-def PuedeInterponerRecurso : SujetoLegitimado → Prop
-  | .diputados n => n ≥ 50
-  | .senadores n => n ≥ 50
-  | .asambleaDeUnaComunidad habilitada => habilitada = true
-  | .gobierno => False
-  | .particular => False
-  | _ => True
-
-instance : DecidablePred PuedeInterponerRecurso := fun s => by
-  cases s <;> simp only [PuedeInterponerRecurso] <;> infer_instance
 
 example : PuedeInterponerRecurso (.diputados 50) := by decide
 example : ¬ PuedeInterponerRecurso (.diputados 49) := by decide
@@ -1012,19 +945,21 @@ theorem el_tribunal_constitucional_se_regula_por_ley_organica :
       ¬ RegulaElTribunalConstitucional .reglamento := by
   decide
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-!
-* `SujetoLegitimado`: la legitimación para el recurso de inconstitucionalidad aparece también en el
-  Título X al hablar de la iniciativa de reforma y en el Título III para los procedimientos
-  legislativos; conviene un tipo único en `Nucleo/Organos.lean` con las variantes «n diputados» y
-  «n senadores».
+Atendidas:
+* `SujetoLegitimado` y `PuedeInterponerRecurso` viven en `Nucleo/TribunalConstitucional.lean`, con
+  `OrigenDeLaPropuesta`, `Reparto` y el número de miembros de cada procedencia (art. 159.1), que la
+  DT9 reutiliza.
+* `AmparoProtege` se apoya en `preferenteYSumario` y `amparo`, declarados en `Nucleo/Derechos.lean`
+  junto a la referencia a un derecho del art. 55.
+
+Pendientes:
 * `ClaseDeSentencia` y `Sentencia`: los efectos de las resoluciones judiciales los usan también los
-  arts. 118 y 120 del Título VI; la noción de cosa juzgada debería estar en el núcleo cuando se
-  formalicen conjuntamente.
-* La conversión de meses en días (art. 161.2, cinco meses; art. 134.3, tres meses) obliga a fijar
-  una convención. Aquí es el parámetro `diasDeCincoMeses`; debería ser un campo de una estructura
-  `ComputoDeMeses` en `Nucleo/Tiempo.lean`.
+  arts. 118 y 120 del Título VI, que no modelan la cosa juzgada; subirlos sin ese modelo dejaría un
+  tipo del núcleo usado por un solo título.
+* La conversión de meses en días (art. 161.2, cinco meses; art. 134.3, tres meses) sigue siendo el
+  parámetro `diasDeCincoMeses`: pasar a una estructura común cambiaría el enunciado de los teoremas
+  que lo reciben.
 -/
-
 end LeyEspanola.CE.TituloIX

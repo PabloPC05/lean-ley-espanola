@@ -3,6 +3,13 @@ import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
+import LeyEspanola.Nucleo.Listas
+import LeyEspanola.Nucleo.Personas
+import LeyEspanola.Nucleo.Derechos
+import LeyEspanola.Nucleo.Fuentes
+import LeyEspanola.Nucleo.Quorum
+import LeyEspanola.Nucleo.Sufragio
+import LeyEspanola.Nucleo.TribunalConstitucional
 import LeyEspanola.CE.Estructura
 import LeyEspanola.CE.TituloPreliminar
 import LeyEspanola.CE.TituloI.Capitulo1

@@ -634,9 +634,13 @@ retroactiva, y no al revés. -/
 theorem prohibida_implica_retroactiva (d : Disposicion) (h : RetroactividadProhibida d) :
     d.retroactiva = true := h.1
 
-/-! ## Propuestas para el núcleo -/
+/-! ## Propuestas para el núcleo
 
-/-!
+Ninguna de las propuestas de este título se ha atendido todavía: lo que pide (`Titular`,
+`FormaPolitica`, `Lengua`, `Asociacion`, `Cuerpo`, `Garantia`) no lo usa hoy ningún otro módulo, así
+que subirlo al núcleo no eliminaría ninguna duplicación. Siguen pendientes para cuando el Título VIII
+y la legislación de desarrollo necesiten ese vocabulario.
+
 * `Titular`, `EsTitularDeLaSoberania` y `FormaPolitica` (art. 1.2 y 1.3) los usará el Título II
   (arts. 56 y 61) para decir que el Rey es Jefe del Estado pero no soberano y para situar el
   juramento.
@@ -650,5 +654,4 @@ theorem prohibida_implica_retroactiva (d : Disposicion) (h : RetroactividadProhi
 * `Garantia`, `ActoPublico` y `RetroactividadProhibida` (art. 9) sirven a los arts. 25, 53, 81 y
   86: el principio de legalidad y la irretroactividad cualificada son vocabulario común.
 -/
-
 end LeyEspanola.CE.TituloPreliminar
