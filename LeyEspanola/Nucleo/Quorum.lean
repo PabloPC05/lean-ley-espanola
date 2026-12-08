@@ -34,6 +34,26 @@ def ConQuorum (v : Votacion) : Prop := v.Coherente ∧ 2 * v.presentes > v.miemb
 instance (v : Votacion) : Decidable v.ConQuorum := by
   unfold Votacion.ConQuorum; infer_instance
 
+/-- [CE 79.1] Quórum de asistencia contando como presentes a los miembros ausentes que tienen
+autorización expresa de la Mesa para participar en la votación.
+
+Caso: con 350 miembros y 175 presentes, un autorizado por la Mesa da quórum; sin él, no.
+Fuente: RC art. 79.3 y RS art. 93.3: se computa como presente al miembro que, pese a estar ausente,
+ha recibido autorización expresa de la Mesa. -/
+def ConQuorumConAutorizados (v : Votacion) (autorizadosPorLaMesa : Nat) : Prop :=
+  v.Coherente ∧ 2 * (v.presentes + autorizadosPorLaMesa) > v.miembros
+
+instance (v : Votacion) (autorizadosPorLaMesa : Nat) :
+    Decidable (ConQuorumConAutorizados v autorizadosPorLaMesa) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : ConQuorumConAutorizados { miembros := 350, aFavor := 175, enContra := 0 } 1 := by decide
+example : ¬ ConQuorumConAutorizados { miembros := 350, aFavor := 175, enContra := 0 } 0 := by decide
+/-- [CE 79.1] Sin autorizados, el quórum es el de los presentes que votan. -/
+theorem sin_autorizados_el_quorum_es_el_de_los_presentes (v : Votacion) :
+    ConQuorumConAutorizados v 0 ↔ v.ConQuorum := by
+  simp [ConQuorumConAutorizados, Votacion.ConQuorum, Nat.add_zero]
+
 end Votacion
 
 namespace Mayoria
