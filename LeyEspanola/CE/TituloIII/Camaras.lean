@@ -38,24 +38,52 @@ electoral pueda añadir a las seis del [CE 70.1], las sanciones del [CE 76.2] y 
 especiales que establezcan las leyes orgánicas y los Reglamentos ([CE 79.2]).
 
 Criterios interpretativos: `Criterios.abstencionesCuentanEnContra` recoge la bifurcación del
-art. 79.2 (qué se entiende por «mayoría de los miembros presentes»). Las definiciones afectadas
-reciben los criterios con valor por defecto y los teoremas que no dependen de la lectura se
-enuncian `∀ c : Criterios`.
+art. 79.2 (qué se entiende por «mayoría de los miembros presentes») y
+`Criterios.fraccionDeMillonCuentaComoMillon` la del art. 69.5 (si la fracción de millón cuenta como
+millón). Las definiciones afectadas reciben los criterios con valor por defecto y los teoremas que no
+dependen de la lectura se enuncian `∀ c : Criterios`.
+
+Los plazos del art. 90 y el mandato de cuatro años se cuentan con `Nucleo/Calendario.lean`: los
+plazos por días, en días hábiles, y los de meses, de fecha a fecha (RC art. 90.1).
 
 Simplificaciones:
-* Los años y los meses no se convierten en días: se pasan como dato (`DiasPorAnio`), porque su
-  duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`).
-* Las provincias no se enumeran: la Constitución no las lista. El número de provincias
+* [CE 68.4] [CE 69.6] Los años y los meses no se convierten en días: se pasan como dato
+  (`DiasPorAnio`), porque su duración depende del calendario (igual que `Plazo` en
+  `Nucleo/Tiempo.lean`).
+  Caso: con 365 días por año, un mandato de cuatro años que empieza un 29 de febrero acaba un día
+  antes que contado de fecha a fecha; una disolución en ese día cae dentro o fuera del mandato
+  según el dato.
+  Fuente: RC art. 90.1: los plazos señalados por meses se computan «de fecha a fecha», de modo que
+  el Reglamento no convierte el mes en un número fijo de días; para los años las fuentes no dan
+  regla.
+* [CE 69.2] Las provincias no se enumeran: la Constitución no las lista. El número de provincias
   peninsulares es un dato externo, del régimen provincial (art. 137 y Título VIII), y entra como
   parámetro (`provinciasPeninsulares`), no como constante. Las islas sí se enumeran, porque el
   art. 69.3 las nombra una a una.
-* El reparto de escaños de la ley electoral no se modela: se comprueban sus condiciones
-  constitucionales —representación mínima inicial, proporción a la población y total dentro de los
-  límites del art. 68.1—, no la fórmula concreta.
-* «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las Salas no
-  existen en `Nucleo/Organos.lean`.
-* Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
+  Caso: con 47 provincias peninsulares salen 208 senadores electos y con 46 salen 204; el texto no
+  dice cuántas hay.
+  Fuente: CE art. 69.2: la circunscripción electoral es la provincia y el texto no las enumera.
+* [CE 68.1] [CE 68.2] [CE 68.3] El reparto de escaños de la ley electoral no forma parte de las
+  condiciones que fija la Constitución: se comprueban las del texto —representación mínima inicial,
+  proporción a la población y total dentro de los límites del art. 68.1— y la regla de la ley
+  electoral (LOREG arts. 162.2-3 y 163.1) se modela aparte, en
+  `RepartoCongreso.ConformeALaLeyElectoral` y en `Escrutinio.ConformeALaLeyElectoral`.
+  Caso: un Congreso de 299 o de 401 Diputados no cumple el art. 68.1; uno de 350 sí, aunque el
+  reparto entre provincias sea otro.
+  Fuente: LOREG art. 162.1 («El Congreso está formado por trescientos cincuenta Diputados») y
+  Sinopsis del art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el texto fija
+  la horquilla de 300 a 400 Diputados y el número concreto es de la ley electoral.
+* [CE 71.3] «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las
+  Salas no existen en `Nucleo/Organos.lean`.
+  Caso: una causa contra un Senador seguida ante la Sala de lo Civil del Tribunal Supremo no se
+  distingue de la de la Sala de lo Penal.
+  Fuente: no encontrada en las fuentes admitidas.
+* [CE 76.1] Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
   representan por números (`Nat`), porque la Constitución no los limita materialmente.
+  Caso: una Comisión de investigación sobre cualquier asunto de interés público es conforme; el
+  modelo no distingue asuntos y no puede rechazar uno por su materia.
+  Fuente: CE art. 76.1: las Comisiones de investigación pueden crearse «sobre cualquier asunto de
+  interés público».
 -/
 
 namespace LeyEspanola.CE.TituloIII.Camaras
@@ -64,12 +92,44 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 79.2: «la mayoría de los miembros presentes». `true` = lectura literal, más de la mitad
-  de los presentes, de modo que las abstenciones cuentan para el total y no como favorables
-  (lectura adoptada por defecto); `false` = lectura de la práctica parlamentaria, más votos a favor
-  que en contra, con las abstenciones indiferentes —`Mayoria.simple`—. Solo difieren cuando hay
+  /-- Art. 79.2: «la mayoría de los miembros presentes». `false` = más votos a favor que en contra,
+  con las abstenciones indiferentes (`Mayoria.simple`), que es la mayoría simple de los Reglamentos
+  y la práctica parlamentaria (lectura adoptada por defecto); `true` = lectura literal, más de la
+  mitad de los presentes, de modo que las abstenciones cuentan para el total y no como favorables.
+  Solo difieren cuando hay abstenciones.
+  Caso: en un Congreso de 350 miembros, 90 votos a favor, ninguno en contra y 100 abstenciones: con
+  la lectura de los Reglamentos el acuerdo se aprueba y con la literal se rechaza.
+  Fuente: RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los
+  miembros presentes»; Sinopsis del art. 79
+  (https://constitucion.congreso.es/detalle-articulo?numero=79): desde 1978 la práctica excluye las
   abstenciones. -/
-  abstencionesCuentanEnContra : Bool := true
+  abstencionesCuentanEnContra : Bool := false
+  /-- Art. 69.5: «uno por cada millón de habitantes». `false` = millones completos, de modo que una
+  Comunidad con 6.700.000 habitantes designa siete senadores (lectura adoptada por defecto); `true`
+  = la fracción de millón cuenta como millón, y designa ocho.
+  Caso: una Comunidad con 6.700.000 habitantes designa siete senadores contando millones completos y
+  ocho contando la fracción.
+  Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se
+  establece regla alguna para las fracciones y la cifra concreta de cada Comunidad no la confirma
+  ningún órgano del Estado; LOREG art. 165.4 solo remite al censo. -/
+  fraccionDeMillonCuentaComoMillon : Bool := false
+
+/-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. La bifurcación va
+en el criterio: con `abstencionesCuentanEnContra` por defecto —la lectura de los Reglamentos y la de
+`Mayoria.simple`— basta con más votos a favor que en contra y las abstenciones son indiferentes; con
+la lectura literal hace falta más de la mitad de los presentes, de modo que las abstenciones suman
+al total y no como favorables. Solo difieren cuando hay abstenciones.
+
+Caso: 90 votos a favor, ninguno en contra y 100 abstenciones sobre 350 miembros: hay mayoría con la
+lectura por defecto y no la hay con la literal.
+Fuente: RC art. 79.1 y RS art. 93.1 («la mayoría simple de los miembros presentes»); Sinopsis del
+art. 79 (https://constitucion.congreso.es/detalle-articulo?numero=79): la práctica excluye las
+abstenciones. -/
+def mayoriaDeLosPresentes (v : Votacion) (c : Criterios := {}) : Prop :=
+  Mayoria.deLosPresentes v c.abstencionesCuentanEnContra
+
+instance (v : Votacion) (c : Criterios) : Decidable (mayoriaDeLosPresentes v c) :=
+  inferInstanceAs (Decidable (Mayoria.deLosPresentes v c.abstencionesCuentanEnContra))
 
 /-! ## Las Cortes Generales (art. 66) -/
 
@@ -303,16 +363,150 @@ def proporcional (reparto : List (Nat × Nat)) : Bool :=
   reparto.all fun p => reparto.all fun q => if p.1 < q.1 then decide (p.2 ≤ q.2) else true
 
 /-- [CE 68.2] Interpretación: el reparto de los Diputados entre las circunscripciones ha de ser
-proporcional a la población. El texto no fija la fórmula, así que se exige solo la monotonía entre
-población y Diputados, no un método de reparto concreto. -/
+proporcional a la población. La monotonía entre población y Diputados es el mínimo que impone el
+texto; la proporción con cuota de reparto y mayor fracción decimal la fija la ley electoral y se
+comprueba aparte, en `RepartoCongreso.ConformeALaLeyElectoral`. La monotonía sola no basta: deja
+pasar repartos que no son «en proporción a su población».
+
+Caso: una provincia de 1.000.000 de habitantes y otra de 2.000.000 con 100 y 248 Diputados pasan la
+monotonía y no el reparto de la ley, que da 117 a la primera y 231 a la segunda.
+Fuente: LOREG arts. 162.2-3 (mínimo inicial de dos Diputados y los 248 restantes con cuota de
+reparto y mayor fracción decimal) y Sinopsis del art. 68
+(https://constitucion.congreso.es/detalle-articulo?numero=68): la Sinopsis confirma la cuota Hare y
+recoge la STC 19/2011, que admite la sobre y la infrarrepresentación que produce el mínimo inicial. -/
 def RepartoCongreso.ProporcionalALaPoblacion (r : RepartoCongreso) : Prop :=
   proporcional r.provincias = true
 
+/-- [CE 68.2] Diputados del Congreso que fija la ley electoral, dentro de la horquilla del
+art. 68.1. -/
+def diputadosDeLaLeyElectoral : Nat := 350
+
+/-- [CE 68.2] Representación mínima inicial que la ley electoral asigna a cada provincia. -/
+def minimoInicialDeLaLeyElectoral : Nat := 2
+
+/-- [CE 68.2] Cuota de reparto de los Diputados que no son mínimo inicial: para cada provincia, los
+escaños enteros que resultan de dividir su población por la cuota y el resto que mide su fracción
+decimal (LOREG art. 162.3). -/
+def cuotaDeReparto (poblaciones : List Nat) (escanios : Nat) : List (Nat × Nat) :=
+  poblaciones.map fun p => (escanios * p / poblaciones.sum, escanios * p % poblaciones.sum)
+
+/-- [CE 68.2] Reparto con cuota de reparto y mayor fracción decimal: cada provincia recibe los
+Diputados de su cuota entera o uno más, los que se adjudican de más son los de mayor fracción
+decimal y el reparto agota los escaños (LOREG art. 162.3). -/
+def conCuotaYMayorFraccion (poblaciones : List Nat) (escanios : Nat)
+    (asignados : List Nat) : Bool :=
+  let cuotas := cuotaDeReparto poblaciones escanios
+  asignados.length == poblaciones.length &&
+  asignados.sum == escanios &&
+  (cuotas.zip asignados).all (fun q => q.1.1 == q.2 || q.1.1 + 1 == q.2) &&
+  (cuotas.zip asignados).all (fun q =>
+    (cuotas.zip asignados).all (fun r =>
+      !(q.2 == q.1.1 + 1) || r.2 == r.1.1 + 1 || r.1.2 ≤ q.1.2))
+
+/-- [CE 68.2] Diputados que la ley electoral reparte entre las provincias además del mínimo
+inicial: los del Congreso menos dos por provincia y menos los de Ceuta y Melilla, que son 248 con
+las cincuenta provincias (LOREG art. 162.3). -/
+def RepartoCongreso.DiputadosARepartir (r : RepartoCongreso) : Nat :=
+  diputadosDeLaLeyElectoral - minimoInicialDeLaLeyElectoral * r.provincias.length - 2
+
+/-- [CE 68.2] Reparto conforme a la ley electoral: mínimo inicial de dos Diputados por provincia
+(LOREG art. 162.2) y los demás con cuota de reparto y mayor fracción decimal (LOREG art. 162.3). Es
+la proporción que exige el apartado, más estricta que la monotonía de
+`RepartoCongreso.ProporcionalALaPoblacion`.
+
+Caso: una provincia de 1.000.000 de habitantes con 2 Diputados y otra de 1.000.000 con 346 se
+ajusta a la ley; las mismas provincias con 8 y 9 no.
+Fuente: LOREG arts. 162.2-3. -/
+def RepartoCongreso.ConformeALaLeyElectoral (r : RepartoCongreso) : Prop :=
+  r.minimaInicial = minimoInicialDeLaLeyElectoral ∧
+  r.provincias.all (fun p => decide (minimoInicialDeLaLeyElectoral ≤ p.2)) = true ∧
+  conCuotaYMayorFraccion (r.provincias.map (·.1)) r.DiputadosARepartir
+    (r.provincias.map fun p => p.2 - minimoInicialDeLaLeyElectoral) = true
+
+instance (r : RepartoCongreso) : Decidable r.ConformeALaLeyElectoral := by
+  unfold RepartoCongreso.ConformeALaLeyElectoral
+  infer_instance
+
+/-- [CE 68.2] La ley electoral da el mínimo inicial a la provincia poco poblada y el resto por
+cuota de reparto: con 1 y 1.000.000 de habitantes, dos y 346 Diputados. -/
+example : RepartoCongreso.ConformeALaLeyElectoral
+    { minimaInicial := 2, provincias := [(1, 2), (1_000_000, 346)] } := by decide
+/-- [CE 68.2] Las dos provincias anteriores con la cuota entera sin el escaño de la mayor fracción
+decimal no agotan el reparto. -/
+example : ¬ RepartoCongreso.ConformeALaLeyElectoral
+    { minimaInicial := 2, provincias := [(1, 2), (1_000_000, 345)] } := by decide
+/-- [CE 68.2] Un reparto que da a la provincia más poblada menos de la cuota de reparto pasa la
+monotonía y no la ley electoral: 100 y 248 Diputados para 1 y 2 millones de habitantes, cuando la
+ley da 117 y 231. -/
+example : proporcional [(1_000_000, 100), (2_000_000, 248)] = true := by decide
+example : ¬ RepartoCongreso.ConformeALaLeyElectoral
+    { minimaInicial := 2, provincias := [(1_000_000, 100), (2_000_000, 248)] } := by decide
+example : RepartoCongreso.ConformeALaLeyElectoral
+    { minimaInicial := 2, provincias := [(1_000_000, 117), (2_000_000, 231)] } := by decide
+
 /-- [CE 68.3] Interpretación: la elección en cada circunscripción ha de ser proporcional a los
-votos, y se exige solo la monotonía entre votos y escaños dentro de la circunscripción. La fórmula
-concreta la fija la ley electoral y no se modela. -/
+votos. La monotonía entre votos y escaños es el mínimo que impone el texto, pero no basta: deja
+pasar un reparto todo o nada, que es un sistema puramente mayoritario, excluido por el apartado. El
+escrutinio de la ley electoral se comprueba aparte, en `Escrutinio.ConformeALaLeyElectoral`.
+
+Caso: en una circunscripción de 8 escaños, la lista con el 60 % de los votos se lleva los ocho y la
+del 40 % ninguno: pasa la monotonía y no la ley electoral, que da cinco a la primera y tres a la
+segunda.
+Fuente: LOREG art. 163.1 (umbral del 3 % de los votos válidos y cocientes sucesivos) y Sinopsis del
+art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el apartado excluye un
+sistema puramente mayoritario (STC 75/1985) y deja a la ley electoral el margen de la fórmula. -/
 def ProporcionalEnLaCircunscripcion (votosYEscanos : List (Nat × Nat)) : Prop :=
   proporcional votosYEscanos = true
+
+/-- [CE 68.3] Escrutinio de una circunscripción: votos válidos emitidos, votos de cada candidatura y
+escaños a repartir. -/
+structure Escrutinio where
+  /-- Votos válidos emitidos en la circunscripción. -/
+  votosValidos : Nat
+  /-- Votos de cada candidatura. -/
+  votos : List Nat
+  /-- Escaños de la circunscripción. -/
+  escanos : Nat
+  deriving Repr, DecidableEq
+
+/-- [CE 68.3] Ley electoral: no se tienen en cuenta las candidaturas que no han obtenido al menos
+el 3 % de los votos válidos emitidos en la circunscripción (LOREG art. 163.1.a). -/
+def Escrutinio.SuperaElUmbral (e : Escrutinio) (votos : Nat) : Bool :=
+  decide (3 * e.votosValidos ≤ 100 * votos)
+
+/-- [CE 68.3] Reparto por cocientes sucesivos: cada escaño atribuido tiene un cociente «votos
+dividido por escaños más uno» que no es menor que el de cualquier escaño no atribuido, y las
+candidaturas excluidas por el umbral no reciben ninguno (LOREG arts. 163.1.a y 163.1.c-d).
+`candidaturas` son ternas (votos, escaños asignados, si supera el umbral). -/
+def repartoPorCocientes (candidaturas : List (Nat × Nat × Bool)) (escanos : Nat) : Bool :=
+  (candidaturas.map (·.2.1)).sum == escanos &&
+  candidaturas.all (fun p => p.2.2 || p.2.1 == 0) &&
+  candidaturas.all (fun p => candidaturas.all (fun q =>
+    (List.range p.2.1).all (fun a => (List.range (escanos + 1)).all (fun b =>
+      b < q.2.1 || !q.2.2 || decide (p.1 / (a + 1) ≥ q.1 / (b + 1))))))
+
+/-- [CE 68.3] ¿Es `asignados` el escrutinio de la ley electoral en esta circunscripción? Los escaños
+se reparten por cocientes sucesivos entre las candidaturas que superan el 3 % de los votos válidos,
+en el orden de `votos` (las excluidas, cero). -/
+def Escrutinio.ConformeALaLeyElectoral (e : Escrutinio) (asignados : List Nat) : Prop :=
+  asignados.length = e.votos.length ∧
+    repartoPorCocientes
+      ((e.votos.zip asignados).map fun p => (p.1, p.2, e.SuperaElUmbral p.1)) e.escanos = true
+
+instance (e : Escrutinio) (asignados : List Nat) : Decidable (e.ConformeALaLeyElectoral asignados) :=
+  inferInstanceAs (Decidable (_ ∧ _ = true))
+
+/-- [CE 68.3] Con el 60 % y el 40 % de los votos y ocho escaños, la ley electoral da cinco escaños a
+la primera candidatura y tres a la segunda. -/
+example : Escrutinio.ConformeALaLeyElectoral ⟨1000, [600, 400], 8⟩ [5, 3] := by decide
+/-- [CE 68.3] El reparto todo o nada —ocho y cero— pasa la monotonía del texto y no la ley
+electoral: es el sistema puramente mayoritario que el apartado excluye. -/
+example : proporcional [(600, 8), (400, 0)] = true := by decide
+example : ¬ Escrutinio.ConformeALaLeyElectoral ⟨1000, [600, 400], 8⟩ [8, 0] := by decide
+/-- [CE 68.3] Una candidatura con menos del 3 % de los votos válidos queda fuera del reparto: con
+30 y 20 votos de 1.000, solo la primera entra y se lleva los dos escaños. -/
+example : ¬ Escrutinio.ConformeALaLeyElectoral ⟨1000, [30, 20], 2⟩ [1, 1] := by decide
+example : Escrutinio.ConformeALaLeyElectoral ⟨1000, [30, 20], 2⟩ [2, 0] := by decide
 
 /-- Diputados que el reparto atribuye a las provincias, más los dos de Ceuta y Melilla, que la
 Constitución fija directamente ([CE 68.2]). -/
@@ -623,28 +817,47 @@ theorem cada_provincia_anade_cuatro_senadores (p : Nat) (b : Bool) :
   omega
 
 /-- [CE 69.5] Senadores que designa cada Comunidad Autónoma: uno, más otro por cada millón de
-habitantes de su territorio. Interpretación: el «millón» se cuenta por millones completos, que es
-la lectura aplicada siempre (una Comunidad con 6.700.000 habitantes designa siete). -/
-def senadoresAutonomicos (habitantes : Nat) : Nat := 1 + habitantes / 1_000_000
+habitantes de su territorio. El «millón» lo resuelve el criterio `fraccionDeMillonCuentaComoMillon`:
+por millones completos (lectura adoptada por defecto) o contando la fracción de millón como millón.
 
-theorem toda_comunidad_designa_al_menos_un_senador (habitantes : Nat) :
-    1 ≤ senadoresAutonomicos habitantes := by
-  unfold senadoresAutonomicos; omega
+Caso: una Comunidad con 6.700.000 habitantes designa siete senadores por millones completos y ocho
+contando la fracción.
+Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se
+establece regla alguna para las fracciones y la cifra de cada Comunidad no la confirma ningún
+órgano del Estado; LOREG art. 165.4 solo remite al censo vigente en las últimas elecciones al
+Senado. -/
+def senadoresAutonomicos (habitantes : Nat) (c : Criterios := {}) : Nat :=
+  match c.fraccionDeMillonCuentaComoMillon with
+  | false => 1 + habitantes / 1_000_000
+  | true => 1 + (habitantes + 999_999) / 1_000_000
 
-theorem cada_millon_anade_un_senador (millones : Nat) :
-    senadoresAutonomicos (millones * 1_000_000) = 1 + millones := by
-  unfold senadoresAutonomicos
-  rw [Nat.mul_div_cancel millones (by decide)]
+theorem toda_comunidad_designa_al_menos_un_senador (habitantes : Nat) (c : Criterios) :
+    1 ≤ senadoresAutonomicos habitantes c := by
+  cases c with
+  | mk _ f => cases f <;> simp only [senadoresAutonomicos] <;> omega
+
+theorem cada_millon_anade_un_senador (millones : Nat) (c : Criterios) :
+    senadoresAutonomicos (millones * 1_000_000) c = 1 + millones := by
+  cases c with
+  | mk _ f =>
+    cases f
+    · simp only [senadoresAutonomicos]
+      rw [Nat.mul_div_cancel millones (by decide)]
+    · simp only [senadoresAutonomicos]
+      rw [Nat.div_eq_of_lt_le (k := millones) (n := 1_000_000) (by omega) (by omega)]
 
 example : senadoresAutonomicos 6_700_000 = 7 := by decide
+/-- Contando la fracción de millón como millón, los mismos habitantes dan un senador más. -/
+example : senadoresAutonomicos 6_700_000 { fraccionDeMillonCuentaComoMillon := true } = 8 := by decide
 example : senadoresAutonomicos 999_999 = 1 := by decide
+example : senadoresAutonomicos 999_999 { fraccionDeMillonCuentaComoMillon := true } = 2 := by decide
 example : senadoresAutonomicos 1_000_000 = 2 := by decide
 
-/-- Más habitantes nunca dan menos senadores autonómicos. -/
-theorem senadores_autonomicos_monotono {a b : Nat} (h : a ≤ b) :
-    senadoresAutonomicos a ≤ senadoresAutonomicos b := by
-  unfold senadoresAutonomicos
-  omega
+/-- Más habitantes nunca dan menos senadores autonómicos, con cualquiera de las dos lecturas. -/
+theorem senadores_autonomicos_monotono {a b : Nat} (h : a ≤ b) (c : Criterios) :
+    senadoresAutonomicos a c ≤ senadoresAutonomicos b c := by
+  cases c with
+  | mk _ f => cases f <;> simp only [senadoresAutonomicos] <;> omega
 
 /-- [CE 69.5] Órgano que designa a los senadores autonómicos. -/
 inductive OrganoDesignante where
@@ -665,7 +878,13 @@ example : organoQueDesigna false = .organoColegiadoSuperior := by decide
 /-- [CE 69.5] Reparto de los senadores autonómicos entre los grupos de la Comunidad: los Estatutos
 deben asegurar la adecuada representación proporcional. Interpretación: se toma como condición
 mínima de proporcionalidad la monotonía entre el apoyo de cada grupo y los puestos que recibe, sin
-imponer ninguna fórmula de reparto; la que fije el Estatuto no se modela. -/
+imponer ninguna fórmula de reparto; la que fije el Estatuto no se modela.
+
+Caso: un Estatuto que diera un senador al grupo con 45 diputados autonómicos y dos al de 30 no
+asegura la «adecuada representación proporcional»: no pasa la monotonía.
+Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): según la
+STC 56/2022 la proporcionalidad «no es estrictamente matemática» y ha de mantenerse dentro de una
+flexibilidad razonable, y según la STC 116/2023 la fórmula no es obligatoriamente D'Hondt. -/
 def RepartoProporcionalAutonomico (reparto : List (Nat × Nat)) : Prop :=
   proporcional reparto = true
 
@@ -757,7 +976,14 @@ structure Acta where
 
 /-- [CE 70.2] Interpretación: el apartado remite los «términos» del control a la ley electoral, que
 aquí no se modela; se formaliza solo lo que fija la Constitución, que la validez del acta y de las
-credenciales no puede quedar en manos de la Cámara, sino que ha de poder resolverla un juez. -/
+credenciales no puede quedar en manos de la Cámara, sino que ha de poder resolverla un juez.
+
+Caso: el Pleno de una Cámara anula el acta de un diputado por mayoría, sin que un juez pueda
+revisarlo: no cumple el apartado.
+Fuente: Sinopsis del art. 70 (https://constitucion.congreso.es/detalle-articulo?numero=70): España
+eligió el control judicial en vez de la verificación de poderes por la propia Cámara; LOREG arts. 109
+a 113 (recurso contencioso electoral, competente la Sala de lo Contencioso-Administrativo del
+Tribunal Supremo en las elecciones generales); STC 27/1990. -/
 def Acta.Conforme (a : Acta) : Prop := a.cuestionada = false ∨ a.decideUnJuez = true
 
 instance (a : Acta) : Decidable a.Conforme := inferInstanceAs (Decidable (_ ∨ _))
@@ -1204,27 +1430,35 @@ def TramiteAcuerdo.ComisionParitaria (t : TramiteAcuerdo) : Prop :=
 instance (t : TramiteAcuerdo) : Decidable t.ComisionParitaria :=
   inferInstanceAs (Decidable (_ = _))
 
-/-- [CE 74.2] Interpretación: la «mayoría de cada una de las Cámaras» se toma como mayoría simple
-de cada Cámara; el texto no exige mayoría absoluta ni cualificada para el acuerdo. -/
-def TramiteAcuerdo.Aprobado (t : TramiteAcuerdo) : Prop :=
-  Mayoria.simple.Alcanza t.votacion.congreso ∧ Mayoria.simple.Alcanza t.votacion.senado
+/-- [CE 74.2] Interpretación: la «mayoría de cada una de las Cámaras» es la mayoría simple de los
+Reglamentos —más votos a favor que en contra, con las abstenciones indiferentes—, no la absoluta: los
+Reglamentos solo fijan una mayoría especial para la decisión final del Congreso.
+
+Caso: un tratado con 150 votos a favor, 140 en contra y 60 abstenciones en un Congreso de 350 sale
+por mayoría simple; si se pidiera la mayoría absoluta (176) no pasaría.
+Fuente: RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los miembros
+presentes»; RC art. 158: solo la decisión final del Congreso es por mayoría absoluta; Sinopsis del
+art. 74 (https://constitucion.congreso.es/detalle-articulo?numero=74) no fija otra mayoría. -/
+def TramiteAcuerdo.Aprobado (t : TramiteAcuerdo) (c : Criterios := {}) : Prop :=
+  mayoriaDeLosPresentes t.votacion.congreso c ∧ mayoriaDeLosPresentes t.votacion.senado c
 
 /-- [CE 74.2] «La Comisión presentará un texto que será votado por ambas Cámaras»: ese segundo
 texto tiene su propia votación en cada Cámara. -/
-def TramiteAcuerdo.AprobadoPorLaComision (t : TramiteAcuerdo) : Prop :=
-  Mayoria.simple.Alcanza t.votacionTextoComision.congreso ∧
-    Mayoria.simple.Alcanza t.votacionTextoComision.senado
+def TramiteAcuerdo.AprobadoPorLaComision (t : TramiteAcuerdo) (c : Criterios := {}) : Prop :=
+  mayoriaDeLosPresentes t.votacionTextoComision.congreso c ∧
+    mayoriaDeLosPresentes t.votacionTextoComision.senado c
 
 /-- [CE 74.2] Si el texto no se aprueba «en la forma establecida» —ni el inicial ni el de la
 Comisión Mixta—, decide el Congreso por mayoría absoluta. -/
-def TramiteAcuerdo.DecideElCongreso (t : TramiteAcuerdo) : Prop :=
-  ¬ t.Aprobado ∧ ¬ t.AprobadoPorLaComision ∧ t.huboComisionMixta = true ∧
+def TramiteAcuerdo.DecideElCongreso (t : TramiteAcuerdo) (c : Criterios := {}) : Prop :=
+  ¬ t.Aprobado c ∧ ¬ t.AprobadoPorLaComision c ∧ t.huboComisionMixta = true ∧
     t.ComisionParitaria ∧ Mayoria.absoluta.Alcanza t.decisionDelCongreso
 
-instance (t : TramiteAcuerdo) : Decidable t.Aprobado := inferInstanceAs (Decidable (_ ∧ _))
-instance (t : TramiteAcuerdo) : Decidable t.AprobadoPorLaComision :=
+instance (t : TramiteAcuerdo) (c : Criterios) : Decidable (t.Aprobado c) :=
   inferInstanceAs (Decidable (_ ∧ _))
-instance (t : TramiteAcuerdo) : Decidable t.DecideElCongreso := by
+instance (t : TramiteAcuerdo) (c : Criterios) : Decidable (t.AprobadoPorLaComision c) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+instance (t : TramiteAcuerdo) (c : Criterios) : Decidable (t.DecideElCongreso c) := by
   unfold TramiteAcuerdo.DecideElCongreso; infer_instance
 
 example : TramiteAcuerdo.Aprobado
@@ -1271,21 +1505,32 @@ example : ¬ TramiteAcuerdo.DecideElCongreso
                                 { miembros := 265, aFavor := 140, enContra := 120 }⟩,
       decisionDelCongreso := { miembros := 350, aFavor := 350, enContra := 0 } } := by decide
 
+/-- [CE 74.2] Con 150 votos a favor, 140 en contra y 60 abstenciones en un Congreso de 350, el
+acuerdo sale por mayoría simple: las abstenciones no lo impiden. -/
+example : TramiteAcuerdo.Aprobado
+    { votacion := ⟨{ miembros := 350, aFavor := 150, enContra := 140, abstenciones := 60 },
+                    { miembros := 265, aFavor := 140, enContra := 120 }⟩ } := by decide
+/-- Con la lectura literal del art. 79.2, los mismos votos no alcanzan la mayoría de los presentes. -/
+example : ¬ TramiteAcuerdo.Aprobado
+    { votacion := ⟨{ miembros := 350, aFavor := 150, enContra := 140, abstenciones := 60 },
+                    { miembros := 265, aFavor := 140, enContra := 120 }⟩ }
+    { abstencionesCuentanEnContra := true } := by decide
+
 /-- Sin mayoría absoluta del Congreso no hay decisión que resuelva la discrepancia, por amplia que
 sea la mayoría simple. -/
-theorem sin_absoluta_del_congreso_no_hay_decision (t : TramiteAcuerdo)
-    (h : ¬ Mayoria.absoluta.Alcanza t.decisionDelCongreso) : ¬ t.DecideElCongreso :=
+theorem sin_absoluta_del_congreso_no_hay_decision (t : TramiteAcuerdo) (c : Criterios)
+    (h : ¬ Mayoria.absoluta.Alcanza t.decisionDelCongreso) : ¬ t.DecideElCongreso c :=
   fun hd => h hd.2.2.2.2
 
 /-- La Comisión Mixta no decide por sí sola: solo cuando ni su texto ni el inicial se aprueban
 decide el Congreso por mayoría absoluta. -/
-theorem la_comision_mixta_solo_propone (t : TramiteAcuerdo) (hd : t.DecideElCongreso) :
-    ¬ t.Aprobado := hd.1
+theorem la_comision_mixta_solo_propone (t : TramiteAcuerdo) (c : Criterios)
+    (hd : t.DecideElCongreso c) : ¬ t.Aprobado c := hd.1
 
 /-- [CE 74.2] Si el texto de la Comisión Mixta obtiene la mayoría de cada Cámara, está aprobado «en
 la forma establecida» y el Congreso no decide, por mucho que la primera votación hubiera fallado. -/
-theorem la_comision_aprobada_cierra_el_procedimiento (t : TramiteAcuerdo)
-    (h : t.AprobadoPorLaComision) : ¬ t.DecideElCongreso := fun hd => hd.2.1 h
+theorem la_comision_aprobada_cierra_el_procedimiento (t : TramiteAcuerdo) (c : Criterios)
+    (h : t.AprobadoPorLaComision c) : ¬ t.DecideElCongreso c := fun hd => hd.2.1 h
 
 /-! ## Pleno y Comisiones (art. 75) -/
 
@@ -1533,7 +1778,13 @@ structure TramitacionPeticion where
 /-- [CE 77.2] Interpretación: el texto hace nacer la obligación de explicarse «siempre que las
 Cámaras lo exijan», sin decir sobre qué peticiones; se entiende que la exigencia recae sobre una
 petición que la Cámara haya remitido al Gobierno, porque sin remisión no hay contenido sobre el que
-explicarse. La remisión es además potestativa («pueden remitir»), no obligatoria. -/
+explicarse. La remisión es además potestativa («pueden remitir»), no obligatoria.
+
+Caso: el Congreso remite una petición al Gobierno y le exige que se explique, y el Gobierno calla:
+no es conforme; si la Comisión archiva la petición sin remitirla, no hay obligación de explicarse.
+Fuente: Sinopsis del art. 77 (https://constitucion.congreso.es/detalle-articulo?numero=77): las
+Cámaras pueden remitir las peticiones al Gobierno y la obligación de explicarse surge cuando lo
+exigen; RC art. 49.2.3.º y RS art. 193.1.3.º regulan esa remisión. -/
 def TramitacionPeticion.Conforme (t : TramitacionPeticion) : Prop :=
   (t.remitidaAlGobierno = true ∧ t.seExigeExplicacion = true) → t.elGobiernoSeExplica = true
 
@@ -1577,7 +1828,14 @@ theorem el_gobierno_no_preside_la_diputacion :
 los grupos en proporción a su importancia numérica: los puestos asignados han de ser exactamente los
 de la Diputación, y su reparto ha de respetar la monotonía entre la importancia del grupo y los
 puestos que recibe. Interpretación: la proporcionalidad se toma en ese sentido mínimo, sin imponer
-la fórmula de reparto que fijen los Reglamentos. -/
+la fórmula de reparto que fijen los Reglamentos.
+
+Caso: con dos grupos de 100 y 50 Diputados y 21 puestos, un reparto de 14 y 7 es conforme y uno de 7
+y 14 no.
+Fuente: RC art. 56.1: «un mínimo de veintiún miembros, que representarán a los grupos parlamentarios
+en proporción a su importancia numérica»; RC arts. 56.2 y 40.1: el número y el reparto entre grupos
+los fija la Mesa, oída la Junta de Portavoces; Sinopsis del art. 78
+(https://constitucion.congreso.es/detalle-articulo?numero=78). -/
 def DiputacionPermanente.ComposicionValida (d : DiputacionPermanente) : Prop :=
   21 ≤ d.miembros ∧ (d.repartoPorGrupos.map (·.2)).sum = d.miembros ∧
     proporcional d.repartoPorGrupos = true
@@ -1725,18 +1983,9 @@ theorem la_camara_reunida_exige_informe (i : InformeDiputacion) (hr : i.camaraRe
     (hd : i.daCuenta = false) : ¬ i.Conforme := by
   simp [InformeDiputacion.Conforme, hr, hd]
 
-/-! ## Quórum y mayorías (art. 79) -/
+/-! ## Quórum y mayorías (art. 79)
 
-/-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. La bifurcación va
-en el criterio: con `abstencionesCuentanEnContra` (lectura literal, por defecto) hace falta más de
-la mitad de los presentes, de modo que las abstenciones suman al total y no como favorables; con la
-otra lectura (la de la práctica parlamentaria y la de `Mayoria.simple`) basta con más votos a favor
-que en contra, y las abstenciones son indiferentes. Solo difieren cuando hay abstenciones. -/
-def mayoriaDeLosPresentes (v : Votacion) (c : Criterios := {}) : Prop :=
-  Mayoria.deLosPresentes v c.abstencionesCuentanEnContra
-
-instance (v : Votacion) (c : Criterios) : Decidable (mayoriaDeLosPresentes v c) :=
-  inferInstanceAs (Decidable (Mayoria.deLosPresentes v c.abstencionesCuentanEnContra))
+`mayoriaDeLosPresentes` está declarado arriba, junto a `Criterios`, porque el art. 74.2 lo usa para no tener dos definiciones de la mayoría de los presentes. -/
 
 example : Votacion.ConQuorum { miembros := 350, aFavor := 176, enContra := 0 } := by decide
 example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 175, enContra := 0 } := by decide
@@ -1744,21 +1993,21 @@ example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 175, enContra := 0 
 quórum, aunque los votos a favor sean muchos. -/
 example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 351, enContra := 0 } := by decide
 example : mayoriaDeLosPresentes { miembros := 350, aFavor := 176, enContra := 0 } := by decide
-/-- Con la lectura literal, 90 síes y 100 abstenciones sobre 350 miembros no alcanzan la mayoría de
-los presentes: las abstenciones cuentan para el total. -/
-example : ¬ mayoriaDeLosPresentes
-    { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } := by decide
-/-- Con la otra lectura, los mismos 90 síes y ninguna negativa sí son mayoría: las abstenciones son
-indiferentes. -/
+/-- Con la lectura por defecto, 90 síes y ninguna negativa son mayoría aunque haya 100
+abstenciones: las abstenciones son indiferentes. -/
 example : mayoriaDeLosPresentes
+    { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } := by decide
+/-- Con la lectura literal, los mismos 90 síes no alcanzan la mayoría de los presentes: las
+abstenciones cuentan para el total. -/
+example : ¬ mayoriaDeLosPresentes
     { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 }
-    { abstencionesCuentanEnContra := false } := by decide
+    { abstencionesCuentanEnContra := true } := by decide
 
 /-- [CE 79.2] Las dos lecturas solo discrepan cuando hay abstenciones. -/
 theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterios)
     (h : v.abstenciones = 0) : mayoriaDeLosPresentes v c ↔ Mayoria.simple.Alcanza v := by
   cases c with
-  | mk b =>
+  | mk b _ =>
     cases b
     · simp [mayoriaDeLosPresentes, Mayoria.deLosPresentes]
     · simp only [mayoriaDeLosPresentes, Mayoria.deLosPresentes, Votacion.presentes,
@@ -1825,13 +2074,13 @@ example : ¬ Acuerdo.Valido
     { votacion := { miembros := 350, aFavor := 209, enContra := 141 },
       mayoriaEspecial := some Mayoria.tresQuintos } := by decide
 /-- La lectura elegida cambia el resultado del acuerdo ordinario cuando hay abstenciones: 90 síes,
-0 noes y 100 abstenciones no valen con la letra del texto y sí con la otra lectura. -/
-example : ¬ Acuerdo.Valido
+0 noes y 100 abstenciones valen con la lectura de los Reglamentos y no con la letra del texto. -/
+example : Acuerdo.Valido
     { votacion := { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } } := by
   decide
-example : Acuerdo.Valido
+example : ¬ Acuerdo.Valido
     { votacion := { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } }
-    { abstencionesCuentanEnContra := false } := by decide
+    { abstencionesCuentanEnContra := true } := by decide
 
 /-- [CE 79.1] Sin quórum no hay acuerdo posible, ni siquiera con todos los presentes a favor. -/
 theorem sin_quorum_no_hay_acuerdo (a : Acuerdo) (c : Criterios)
@@ -1864,7 +2113,7 @@ theorem mayoria_de_presentes_no_es_mayoria_absoluta (c : Criterios) :
       ¬ Mayoria.absoluta.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } ∧
       ¬ Mayoria.tresQuintos.Alcanza { miembros := 350, aFavor := 89, enContra := 87 } := by
   cases c with
-  | mk b => cases b <;> decide
+  | mk b f => cases b <;> cases f <;> decide
 
 /-- [CE 79.3] Voto emitido: quién es el titular del voto y quién lo emite. -/
 structure VotoEmitido where
