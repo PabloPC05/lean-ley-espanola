@@ -9,8 +9,8 @@ import LeyEspanola.CE.Estructura
 # Título VIII. De la Organización Territorial del Estado (arts. 137-158)
 
 Se formaliza:
-* la planta territorial (municipio, provincia, Comunidad) y la autonomía de las tres ([CE 137]);
-* la prohibición de privilegios entre Estatutos ([CE 138.2]);
+* la planta territorial (municipio, provincia, Comunidad), la autonomía de las tres ([CE 137]) y la
+  prohibición de privilegios entre Estatutos ([CE 138.2]);
 * la igualdad de derechos y obligaciones en todo el territorio y la prohibición de obstaculizar la
   libre circulación ([CE 139.1], [CE 139.2]);
 * el gobierno municipal y la elección de Concejales y Alcaldes ([CE 140]);
@@ -22,12 +22,14 @@ Se formaliza:
 * los tres supuestos de intervención de las Cortes por ley orgánica ([CE 144]);
 * la prohibición de federaciones y el régimen de convenios y acuerdos de cooperación ([CE 145.1],
   [CE 145.2]);
-* la asamblea que elabora el proyecto de Estatuto ([CE 146]);
+* la asamblea que elabora el proyecto de Estatuto y su elevación a las Cortes ([CE 146]);
 * el Estatuto como norma institucional básica, su contenido mínimo y su reforma ([CE 147.1],
   [CE 147.2], [CE 147.3]);
-* las materias de los arts. 148.1 y 149.1 como tipos enumerados, la ampliación de competencias a
-  los cinco años ([CE 148.1], [CE 148.2]) y la regla de reparto del art. 149.3 con la cláusula
-  residual, la prevalencia y la supletoriedad del Derecho estatal ([CE 149.1], [CE 149.3]);
+* las materias de los arts. 148.1 y 149.1 como tipos enumerados, el alcance con que el art. 149.1
+  atribuye cada una al Estado y el reparto por funciones entre el Estado y la Comunidad, la
+  ampliación de competencias a los cinco años ([CE 148.1], [CE 148.2]) y la regla del art. 149.3
+  con la cláusula residual, la prevalencia y la supletoriedad del Derecho estatal ([CE 149.1],
+  [CE 149.3]);
 * las leyes marco, de transferencia y de armonización ([CE 150.1], [CE 150.2], [CE 150.3]);
 * la vía reforzada de acceso ([CE 151.1], [CE 151.2], [CE 151.3]);
 * la organización institucional de las Comunidades y la reforma de sus Estatutos ([CE 152.1],
@@ -41,24 +43,52 @@ Se formaliza:
 No formalizado:
 - [CE 138.1] no formalizado: manda al Estado velar por un equilibrio económico entre las partes del
   territorio y atender al hecho insular, sin fijar criterio, órgano, mayoría ni plazo comprobable.
+- [CE 140] no formalizado en parte: quedan fuera la garantía de la autonomía municipal, la
+  personalidad jurídica plena del municipio, el carácter «universal, igual, libre, directo y
+  secreto» del sufragio y el régimen de concejo abierto, que el precepto remite a la ley.
+- [CE 141.1] no formalizado en parte: la personalidad jurídica propia de la provincia y su
+  determinación por agrupación de municipios limítrofes, que remite a una ley orgánica.
+- [CE 142] no formalizado en parte: «los medios suficientes» para el desempeño de las funciones que
+  la ley atribuye a las Corporaciones es un mandato sin cifra ni órgano de control que lo haga
+  comprobable; solo se formaliza la composición de los ingresos.
 - [CE 149.2] no formalizado: declara el servicio de la cultura deber y atribución esencial del
   Estado y manda facilitar la comunicación cultural, sin regla de ejercicio.
+- [CE 152.1] no formalizado en parte: quedan fuera la participación de la Comunidad en la
+  organización de las demarcaciones judiciales, la remisión a la ley orgánica del poder judicial,
+  el «sin perjuicio» de la jurisdicción del Tribunal Supremo y el del art. 123.
 
 Simplificaciones:
-* Las materias del art. 149.1 se toman como competencia exclusiva del Estado sin distinguir los
-  casos en que el propio precepto llama a las Comunidades («sin perjuicio de», «bases»,
-  «legislación básica»): esa distinción exige el desarrollo legal de cada materia y no cabe en un
-  tipo enumerado.
+* El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se
+  hace por funciones (legislación, bases, desarrollo, ejecución). Lo que el Estatuto asuma dentro
+  de ese alcance no se decide aquí: los campos `asumida` son datos.
 * Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
-* Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se guardan como
-  `Plazo` y se comprueban con un dato booleano: su duración en días depende del calendario.
-* El art. 146 se modela como «tramitación como ley»; el carácter orgánico del Estatuto viene del
-  art. 81.2, que no se modela aquí.
+* Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se comparan con
+  `DentroDeDias` recibiendo la conversión a días como parámetro: su duración depende del calendario
+  y el texto no la fija.
+* El art. 139.1 se modela sobre el contenido básico de los derechos, no sobre la extensión
+  territorial del derecho: el propio texto admite diferencias territoriales (derechos forales del
+  art. 149.1.8.ª, DA1 y DA2, competencias autonómicas).
 -/
 
 namespace LeyEspanola.CE.TituloVIII
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 139.1: «Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte
+  del territorio del Estado». `true` = igualdad en las posiciones jurídicas básicas, que admite las
+  diferencias territoriales que la propia Constitución prevé (derechos civiles forales del art.
+  149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149) — lectura adoptada
+  y sostenida por la doctrina del Tribunal Constitucional (SSTC 37/1981, 76/1983, 319/1993);
+  `false` = uniformidad absoluta del régimen de los derechos en todo el territorio. -/
+  igualdadSinUniformidadTerritorial : Bool := true
+  /-- Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades
+  Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice);
+  `false` = la supletoriedad solo opera en las materias en que el Estado tiene competencia, como
+  entiende la doctrina del Tribunal Constitucional (SSTC 118/1996, 61/1997), que niega a la cláusula
+  el carácter de título competencial. -/
+  supletoriedadSinExcepciones : Bool := true
 
 /-! ## Utilidades de listas
 
@@ -84,19 +114,35 @@ inductive EntidadTerritorial where
   | comunidadAutonoma
   deriving Repr, DecidableEq
 
-/-- [CE 137] Todas las entidades territoriales gozan de autonomía para la gestión de sus
-respectivos intereses. -/
-def gozaDeAutonomia : EntidadTerritorial → Prop := fun _ => True
+/-- Gestión de los intereses de una entidad territorial. -/
+structure GestionDeIntereses where
+  entidad : EntidadTerritorial := .municipio
+  /-- ¿Gestiona la entidad sus propios intereses? -/
+  gestionaSusPropiosIntereses : Bool := false
+  /-- ¿Los gestiona otra entidad en su lugar? -/
+  gestionadosPorOtraEntidad : Bool := true
+  deriving Repr, DecidableEq
 
-instance : DecidablePred gozaDeAutonomia := fun _ => inferInstanceAs (Decidable True)
+/-- [CE 137] El Estado se organiza territorialmente en municipios, provincias y Comunidades
+Autónomas, y todas ellas gozan de autonomía para la gestión de sus respectivos intereses: la
+autonomía es gestión propia, incompatible con que otro ente gestione los intereses de la entidad. -/
+def gozaDeAutonomia (g : GestionDeIntereses) : Prop :=
+  g.gestionaSusPropiosIntereses = true ∧ g.gestionadosPorOtraEntidad = false
 
-example : gozaDeAutonomia .municipio := by decide
-example : gozaDeAutonomia .comunidadAutonoma := by decide
+instance (g : GestionDeIntereses) : Decidable (gozaDeAutonomia g) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Ninguna de las tres entidades de la planta territorial carece de autonomía: el art. 137 no
-distingue entre ellas. -/
-theorem todas_las_entidades_gozan_de_autonomia (e : EntidadTerritorial) : gozaDeAutonomia e := by
-  cases e <;> exact trivial
+example : gozaDeAutonomia ⟨.municipio, true, false⟩ := by decide
+example : gozaDeAutonomia ⟨.comunidadAutonoma, true, false⟩ := by decide
+example : ¬ gozaDeAutonomia ⟨.provincia, false, false⟩ := by decide
+/-- Una entidad cuyos intereses gestiona otra no tiene autonomía, sea cual sea su nivel. -/
+example : ¬ gozaDeAutonomia ⟨.comunidadAutonoma, true, true⟩ := by decide
+
+/-- [CE 137] Ninguna de las tres entidades de la planta territorial carece de autonomía: el precepto
+no distingue entre ellas. -/
+theorem todas_las_entidades_gozan_de_autonomia (e : EntidadTerritorial) :
+    gozaDeAutonomia ⟨e, true, false⟩ :=
+  ⟨rfl, rfl⟩
 
 /-! ### Diferencias entre Estatutos (art. 138.2) -/
 
@@ -128,27 +174,56 @@ theorem ningun_privilegio_es_admisible (d : DiferenciaEntreEstatutos)
 
 /-! ### Igualdad de derechos y libre circulación (art. 139) -/
 
-/-- Ámbito territorial de un derecho o de una obligación de los españoles. -/
-inductive AmbitoTerritorial where
-  | todoElEstado
-  | parteDelTerritorio
+/-- Un régimen jurídico que trata de modo distinto a los españoles según el territorio. -/
+structure RegimenDeDerecho where
+  /-- ¿La diferencia territorial afecta al contenido básico del derecho constitucional, es decir, a
+  su configuración como derecho de todos los españoles? -/
+  afectaAlContenidoBasicoDelDerecho : Bool := false
+  /-- ¿La diferencia está amparada por la propia Constitución (derecho civil foral del art.
+  149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149)? -/
+  amparadaPorLaConstitucion : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 139.1] Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte del
-territorio del Estado: un derecho limitado a una parte del territorio no es conforme. -/
-def ConformeAl139_1 : AmbitoTerritorial → Prop
-  | .todoElEstado => True
-  | .parteDelTerritorio => False
+territorio del Estado: es conforme una diferencia territorial que no afecte al contenido básico del
+derecho o que la Constitución ampare, y no lo es la que, afectándolo, carezca de cobertura
+constitucional.
 
-instance : DecidablePred ConformeAl139_1 := fun a => by
-  cases a <;> simp only [ConformeAl139_1] <;> infer_instance
+El precepto no impone uniformidad: el propio texto constitucional mantiene regímenes distintos por
+territorio (arts. 149.1.8.ª, DA1 y DA2, competencias autonómicas). La alternativa de lectura
+uniforme queda en el criterio `igualdadSinUniformidadTerritorial`. -/
+def RegimenDeDerecho.Conforme (c : Criterios) (r : RegimenDeDerecho) : Prop :=
+  r.afectaAlContenidoBasicoDelDerecho = false ∨
+    (c.igualdadSinUniformidadTerritorial = true ∧ r.amparadaPorLaConstitucion = true)
 
-example : ConformeAl139_1 .todoElEstado := by decide
-example : ¬ ConformeAl139_1 .parteDelTerritorio := by decide
+instance (c : Criterios) (r : RegimenDeDerecho) : Decidable (r.Conforme c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-/-- Un derecho que solo se reconoce en una Comunidad no cumple el art. 139.1. -/
-theorem un_derecho_territorial_no_es_conforme :
-    ¬ ConformeAl139_1 .parteDelTerritorio := by decide
+example : RegimenDeDerecho.Conforme {} ⟨false, false⟩ := by decide
+/-- El derecho civil foral, distinto por territorio, es conforme: la Constitución lo ampara
+(art. 149.1.8.ª). -/
+example : RegimenDeDerecho.Conforme {} ⟨true, true⟩ := by decide
+/-- Una diferencia que afecte al contenido básico del derecho y no esté amparada no lo es. -/
+example : ¬ RegimenDeDerecho.Conforme {} ⟨true, false⟩ := by decide
+/-- Con la lectura de uniformidad absoluta tampoco lo sería la diferencia amparada. -/
+example : ¬ RegimenDeDerecho.Conforme { igualdadSinUniformidadTerritorial := false } ⟨true, true⟩ := by
+  decide
+
+/-- Un régimen que afecte al contenido básico de un derecho constitucional y no esté amparado por la
+Constitución no cumple el art. 139.1 en ninguna de las dos lecturas: la uniformidad no es la única
+razón por la que es inconstitucional. -/
+theorem un_regimen_no_amparado_no_es_conforme (c : Criterios) (r : RegimenDeDerecho)
+    (h : r.afectaAlContenidoBasicoDelDerecho = true) (h2 : r.amparadaPorLaConstitucion = false) :
+    ¬ r.Conforme c := by
+  cases c with
+  | mk igualdad =>
+    cases igualdad <;> simp [RegimenDeDerecho.Conforme, h, h2]
+
+/-- La diferencia territorial que la Constitución ampara no vulnera el art. 139.1 con la lectura
+adoptada: el precepto no impone uniformidad, y por eso el derecho foral puede seguir vigente solo en
+parte del territorio. -/
+theorem el_139_1_no_impone_uniformidad :
+    RegimenDeDerecho.Conforme {} ⟨true, true⟩ := by decide
 
 /-- Una medida de una autoridad que afecta a la circulación de personas o bienes. -/
 structure MedidaDeCirculacion where
@@ -294,9 +369,9 @@ orgánica del art. 141.1.
 
 Interpretación: el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación
 distinta de la alteración de límites del apartado 1. -/
-theorem agrupar_municipios_no_es_alterar_limites :
-    (⟨false⟩ : AgrupacionDeMunicipios).Admisible ∧
-      ¬ PuedeAlterarLimitesProvinciales .leyOrdinaria .cortesGenerales := by decide
+theorem agrupar_municipios_no_es_alterar_limites (a : AgrupacionDeMunicipios)
+    (h : a.coincideConLaProvincia = false) : a.Admisible := by
+  simp [AgrupacionDeMunicipios.Admisible, h]
 
 /-- Un territorio a efectos de la administración insular del art. 141.4. -/
 structure TerritorioInsular where
@@ -325,36 +400,61 @@ theorem toda_isla_necesita_administracion_propia (t : TerritorioInsular)
 
 /-! ### Haciendas locales (art. 142) -/
 
+/-- Fracción, como cociente de números naturales, con que se mide un umbral que el texto no cifra. -/
+structure Fraccion where
+  /-- Numerador. -/
+  num : Nat
+  /-- Denominador. -/
+  den : Nat
+  deriving Repr, DecidableEq
+
 /-- Ingresos de una Hacienda local por su origen. -/
 structure HaciendaLocal where
   /-- Ingresos por tributos propios. -/
   tributosPropios : Nat
   /-- Ingresos por participación en los tributos del Estado y de las Comunidades Autónomas. -/
   participacion : Nat
-  /-- Ingresos totales. -/
+  /-- Ingresos totales, que comprenden los dos anteriores y los demás. -/
   total : Nat
   deriving Repr
 
+/-- Los dos recursos no pueden sumar más que el total de ingresos. -/
+def HaciendaLocal.Coherente (h : HaciendaLocal) : Prop :=
+  h.tributosPropios + h.participacion ≤ h.total
+
+instance (h : HaciendaLocal) : Decidable h.Coherente :=
+  inferInstanceAs (Decidable (_ ≤ _))
+
 /-- [CE 142] Las Haciendas locales se nutren fundamentalmente de tributos propios y de participación
-en los del Estado y de las Comunidades Autónomas.
+en los del Estado y de las Comunidades Autónomas. «Fundamentalmente» no da cifra: el umbral entra
+como parámetro (`umbral`), expresado como la fracción num/den de los ingresos totales que ha de
+proceder de esos dos recursos.
 
-Interpretación: «fundamentalmente» se lee como al menos la mitad de los ingresos. Queda fuera la
-exigencia de que dispongan de «medios suficientes» (ver «No formalizado» del módulo). -/
-def HaciendaLocal.NutridaFundamentalmente (h : HaciendaLocal) : Prop :=
-  2 * (h.tributosPropios + h.participacion) ≥ h.total
+Interpretación: se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una
+parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
+-/
+def HaciendaLocal.NutridaFundamentalmente (umbral : Fraccion) (h : HaciendaLocal) : Prop :=
+  h.Coherente ∧ umbral.den * (h.tributosPropios + h.participacion) > umbral.num * h.total
 
-instance (h : HaciendaLocal) : Decidable h.NutridaFundamentalmente :=
-  inferInstanceAs (Decidable (_ ≥ _))
+instance (umbral : Fraccion) (h : HaciendaLocal) : Decidable (h.NutridaFundamentalmente umbral) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-example : (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente := by decide
-example : ¬ (⟨300, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente := by decide
+/-- Con el umbral de la mitad: 600 de 1000 basta. -/
+example : (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩ := by decide
+/-- Justo la mitad no llega a ser «fundamentalmente». -/
+example : ¬ (⟨500, 0, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩ := by decide
+/-- Con un umbral de dos tercios, 600 de 1000 no basta. -/
+example : ¬ (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨2, 3⟩ := by decide
+/-- Los datos incoherentes no valen, aunque salgan por encima del umbral. -/
+example : ¬ (⟨900, 900, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩ := by decide
 
-/-- Una Hacienda local que se financie mayoritariamente de otra cosa no cumple el art. 142. -/
-theorem sin_tributos_ni_participacion_no_cumple (h : HaciendaLocal)
-    (h1 : h.tributosPropios = 0) (h2 : h.participacion = 0) (h3 : 0 < h.total) :
-    ¬ h.NutridaFundamentalmente := by
-  simp [HaciendaLocal.NutridaFundamentalmente, h1, h2]
-  omega
+/-- Una Hacienda local que se financie de otra cosa no cumple el art. 142, sea cual sea el umbral que
+se adopte para «fundamentalmente». -/
+theorem sin_tributos_ni_participacion_no_cumple (umbral : Fraccion) (h : HaciendaLocal)
+    (h1 : h.tributosPropios = 0) (h2 : h.participacion = 0) :
+    ¬ h.NutridaFundamentalmente umbral := by
+  rintro ⟨_, hle⟩
+  simp [h1, h2] at hle
 
 /-! ## El acceso a la autonomía (arts. 143-146) -/
 
@@ -395,8 +495,8 @@ structure Provincia143 where
   municipios : Nat
   /-- Municipios cuyos ayuntamientos han acordado la iniciativa. -/
   municipiosQueAcuerdan : Nat
-  /-- Población de esos municipios. -/
-  censoQueAcuerda : Nat
+  /-- Censo electoral de los municipios que han acordado la iniciativa. -/
+  censoElectoralDeLosMunicipiosQueAcuerdan : Nat
   /-- Censo electoral de la provincia o isla. -/
   censoElectoral : Nat
   deriving Repr
@@ -409,11 +509,27 @@ instance (p : Provincia143) : Decidable p.DosTercios := inferInstanceAs (Decidab
 
 /-- [CE 143.2] Esos municipios deben representar, al menos, la mayoría del censo electoral. -/
 def Provincia143.MayoriaDelCenso (p : Provincia143) : Prop :=
-  2 * p.censoQueAcuerda > p.censoElectoral
+  2 * p.censoElectoralDeLosMunicipiosQueAcuerdan > p.censoElectoral
 
 instance (p : Provincia143) : Decidable p.MayoriaDelCenso := inferInstanceAs (Decidable (_ > _))
 
-/-- [CE 143.2] Plazo de seis meses desde el primer acuerdo de una Corporación local. -/
+/-- [CE 143.2] Una provincia o isla cumple la iniciativa si tiene municipios, las dos terceras
+partes de ellos acuerdan y representan la mayoría del censo electoral. La exigencia de que haya
+municipios evita que una provincia vacía cumpla los umbrales por la puerta de atrás. -/
+def Provincia143.Conforme (p : Provincia143) : Prop :=
+  0 < p.municipios ∧ p.DosTercios ∧ p.MayoriaDelCenso
+
+instance (p : Provincia143) : Decidable p.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+example : (⟨100, 67, 501, 1000⟩ : Provincia143).Conforme := by decide
+example : ¬ (⟨100, 66, 900, 1000⟩ : Provincia143).Conforme := by decide
+example : ¬ (⟨100, 90, 500, 1000⟩ : Provincia143).Conforme := by decide
+/-- Una provincia sin municipios no cumple el art. 143.2. -/
+example : ¬ (⟨0, 0, 0, 0⟩ : Provincia143).Conforme := by decide
+
+/-- [CE 143.2] Plazo de seis meses desde el primer acuerdo de una Corporación local. Su duración en
+días depende del calendario: se recibe como parámetro. -/
 def plazoSeisMeses : Plazo := .meses 6
 
 /-- Iniciativa del proceso autonómico por la vía del art. 143.2. -/
@@ -424,31 +540,46 @@ structure Iniciativa143 where
   diputacionesQueAcuerdan : Nat
   /-- Provincias o islas afectadas. -/
   provincias : List Provincia143
-  /-- ¿Se cumplieron los requisitos dentro de los seis meses siguientes al primer acuerdo? -/
-  enPlazoDeSeisMeses : Bool
+  /-- Día del primer acuerdo adoptado al respecto por alguna Corporación local interesada. -/
+  diaPrimerAcuerdo : Dia := 0
+  /-- Día en que queda cumplido el último de los requisitos. -/
+  diaCumplimiento : Dia := 0
   deriving Repr
 
+/-- [CE 143.2] La iniciativa ha de comprender alguna provincia o isla. -/
+def Iniciativa143.HayProvincias (i : Iniciativa143) : Prop := 0 < i.provincias.length
+
+instance (i : Iniciativa143) : Decidable i.HayProvincias :=
+  inferInstanceAs (Decidable (_ > _))
+
 /-- [CE 143.2] La iniciativa corresponde a todas las Diputaciones interesadas (o al órgano
-interinsular correspondiente). -/
+interinsular correspondiente): no hay iniciativa de ninguna Diputación. -/
 def Iniciativa143.TodasLasDiputaciones (i : Iniciativa143) : Prop :=
-  i.diputacionesQueAcuerdan = i.diputacionesInteresadas
+  0 < i.diputacionesInteresadas ∧ i.diputacionesQueAcuerdan = i.diputacionesInteresadas
 
-instance (i : Iniciativa143) : Decidable i.TodasLasDiputaciones := by
-  unfold Iniciativa143.TodasLasDiputaciones
-  infer_instance
+instance (i : Iniciativa143) : Decidable i.TodasLasDiputaciones :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 143.2] En cada provincia o isla hacen falta las dos terceras partes de los municipios y que
-representen la mayoría del censo electoral. -/
+/-- [CE 143.2] En cada provincia o isla han de cumplirse los umbrales de municipios y de censo. -/
 def Iniciativa143.ProvinciasConformes (i : Iniciativa143) : Bool :=
-  i.provincias.all (fun p => decide (p.DosTercios ∧ p.MayoriaDelCenso))
+  i.provincias.all (fun p => decide p.Conforme)
+
+/-- [CE 143.2] Los requisitos han de cumplirse en el plazo de seis meses desde el primer acuerdo
+adoptado por alguna de las Corporaciones locales interesadas. -/
+def Iniciativa143.EnPlazo (diasPorSeisMeses : Nat) (i : Iniciativa143) : Prop :=
+  DentroDeDias i.diaPrimerAcuerdo i.diaCumplimiento diasPorSeisMeses
+
+instance (diasPorSeisMeses : Nat) (i : Iniciativa143) : Decidable (i.EnPlazo diasPorSeisMeses) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 143.2] La iniciativa es válida si la acuerdan todas las Diputaciones interesadas y, en cada
 provincia o isla, las dos terceras partes de los municipios que representen al menos la mayoría del
 censo electoral, todo ello dentro del plazo de seis meses. -/
-def Iniciativa143.Valida (i : Iniciativa143) : Prop :=
-  i.TodasLasDiputaciones ∧ i.enPlazoDeSeisMeses = true ∧ i.ProvinciasConformes = true
+def Iniciativa143.Valida (diasPorSeisMeses : Nat) (i : Iniciativa143) : Prop :=
+  i.HayProvincias ∧ i.TodasLasDiputaciones ∧ i.ProvinciasConformes = true ∧
+    i.EnPlazo diasPorSeisMeses
 
-instance (i : Iniciativa143) : Decidable i.Valida := by
+instance (diasPorSeisMeses : Nat) (i : Iniciativa143) : Decidable (i.Valida diasPorSeisMeses) := by
   unfold Iniciativa143.Valida
   infer_instance
 
@@ -456,63 +587,78 @@ instance (i : Iniciativa143) : Decidable i.Valida := by
 def provinciaDePrueba (municipiosQueAcuerdan censoQueAcuerda : Nat) : Provincia143 :=
   { municipios := 100
     municipiosQueAcuerdan := municipiosQueAcuerdan
-    censoQueAcuerda := censoQueAcuerda
+    censoElectoralDeLosMunicipiosQueAcuerdan := censoQueAcuerda
     censoElectoral := 1000 }
 
-example : Iniciativa143.Valida
+example : Iniciativa143.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provinciaDePrueba 67 501]
-      enPlazoDeSeisMeses := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
 
-example : ¬ Iniciativa143.Valida
+example : ¬ Iniciativa143.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provinciaDePrueba 66 900]
-      enPlazoDeSeisMeses := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
 
-example : ¬ Iniciativa143.Valida
+example : ¬ Iniciativa143.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provinciaDePrueba 90 500]
-      enPlazoDeSeisMeses := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
 
-example : ¬ Iniciativa143.Valida
+example : ¬ Iniciativa143.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provinciaDePrueba 90 900]
-      enPlazoDeSeisMeses := false } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 184 } := by
   decide
 
-example : ¬ Iniciativa143.Valida
+example : ¬ Iniciativa143.Valida 183
     { diputacionesInteresadas := 3
       diputacionesQueAcuerdan := 2
       provincias := [provinciaDePrueba 90 900]
-      enPlazoDeSeisMeses := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 100 } := by
   decide
+
+/-- Sin ninguna provincia no hay iniciativa: los umbrales del art. 143.2 se predican de cada
+provincia o isla y la lista vacía no los cumple. -/
+theorem sin_provincias_no_hay_iniciativa (diasPorSeisMeses : Nat)
+    (i : Iniciativa143) (h : i.provincias = []) : ¬ i.Valida diasPorSeisMeses := by
+  intro hv
+  have := hv.1
+  simp [Iniciativa143.HayProvincias, h] at this
 
 /-- Sin el acuerdo de todas las Diputaciones interesadas no hay iniciativa válida, aunque los
 municipios cumplan sobradamente. -/
-theorem faltando_una_diputacion_no_hay_iniciativa (i : Iniciativa143)
-    (h : i.diputacionesQueAcuerdan < i.diputacionesInteresadas) : ¬ i.Valida := by
-  simp [Iniciativa143.Valida, Iniciativa143.TodasLasDiputaciones]
+theorem faltando_una_diputacion_no_hay_iniciativa (diasPorSeisMeses : Nat) (i : Iniciativa143)
+    (h : i.diputacionesQueAcuerdan < i.diputacionesInteresadas) :
+    ¬ i.Valida diasPorSeisMeses := by
+  intro hv
+  have heq : i.diputacionesQueAcuerdan = i.diputacionesInteresadas := hv.2.1.2
   omega
 
 /-- Fuera del plazo de seis meses la iniciativa no vale aunque se hayan alcanzado los umbrales. -/
-theorem fuera_de_plazo_no_hay_iniciativa (i : Iniciativa143)
-    (h : i.enPlazoDeSeisMeses = false) : ¬ i.Valida := by
-  simp [Iniciativa143.Valida, h]
+theorem fuera_de_plazo_no_hay_iniciativa (diasPorSeisMeses : Nat) (i : Iniciativa143)
+    (h : i.diaPrimerAcuerdo + diasPorSeisMeses < i.diaCumplimiento) :
+    ¬ i.Valida diasPorSeisMeses := by
+  intro hv
+  exact absurd hv.2.2.2.2 (Nat.not_le.mpr h)
 
 /-- [CE 143.3] [CE 148.2] [CE DT4.2] El plazo de cinco años de estos preceptos es el mismo. -/
 def plazoCincoAnios : Plazo := .anios 5
 
 /-- Los cinco años del plazo, para poder compararlos con `decide`. -/
 def aniosDelPlazo : Nat := 5
-
-theorem los_cinco_anios_son_el_plazo : plazoCincoAnios = .anios aniosDelPlazo := rfl
 
 /-- Han transcurrido los cinco años. -/
 def CincoAniosCumplidos (anios : Nat) : Prop := anios ≥ aniosDelPlazo
@@ -561,6 +707,39 @@ def OrganoDel144 : Supuesto144 → Organo := fun _ => .cortesGenerales
 example : NormaDel144 .sustituirLaIniciativaLocal = .leyOrganica := by decide
 example : OrganoDel144 .territorioFueraDeLaOrganizacionProvincial = .cortesGenerales := by decide
 
+/-- [CE 144] Intervención de las Cortes Generales en uno de los supuestos del precepto. -/
+structure LeyDel144 where
+  supuesto : Supuesto144 := .sustituirLaIniciativaLocal
+  /-- ¿La intervención responde a motivos de interés nacional? -/
+  interesNacional : Bool := false
+  /-- Norma con que se interviene. -/
+  norma : TipoNorma := .leyOrganica
+  /-- Órgano que interviene. -/
+  organo : Organo := .cortesGenerales
+  deriving Repr
+
+/-- [CE 144] Las Cortes Generales, mediante ley orgánica, podrán intervenir por motivos de interés
+nacional en los tres supuestos del precepto: el motivo de interés nacional es el presupuesto
+habilitante, no un dato accesorio. -/
+def LeyDel144.Conforme (l : LeyDel144) : Prop :=
+  l.interesNacional = true ∧ l.norma = .leyOrganica ∧ l.organo = .cortesGenerales
+
+instance (l : LeyDel144) : Decidable l.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+example : (⟨.sustituirLaIniciativaLocal, true, .leyOrganica, .cortesGenerales⟩ :
+    LeyDel144).Conforme := by decide
+example : ¬ (⟨.sustituirLaIniciativaLocal, false, .leyOrganica, .cortesGenerales⟩ :
+    LeyDel144).Conforme := by decide
+example : ¬ (⟨.sustituirLaIniciativaLocal, true, .leyOrdinaria, .cortesGenerales⟩ :
+    LeyDel144).Conforme := by decide
+
+/-- Sin motivo de interés nacional no hay intervención del art. 144, aunque la ley sea orgánica y la
+aprueben las Cortes ([CE 144]). -/
+theorem sin_interes_nacional_no_hay_intervencion_del_144 (l : LeyDel144)
+    (h : l.interesNacional = false) : ¬ l.Conforme := by
+  simp [LeyDel144.Conforme, h]
+
 /-- Comunidad cuyo ámbito no supera el de una provincia y que no reúne las condiciones del
 art. 143.1. -/
 structure ComunidadUniprovincial where
@@ -587,16 +766,48 @@ theorem quien_cumple_el_143_1_no_necesita_el_144_a (c : ComunidadUniprovincial)
     (h : c.reuneLasCondicionesDel1431 = true) : ¬ c.EsSupuestoA := by
   simp [ComunidadUniprovincial.EsSupuestoA, h]
 
-/-- [CE 144.c] Con la sustitución de la iniciativa local por ley orgánica no hace falta la
-iniciativa de las Corporaciones locales del art. 143.2. -/
-def SustituyeLaIniciativaLocal (leyOrganicaPorInteresNacional : Bool) : Prop :=
-  leyOrganicaPorInteresNacional = true
+/-- [CE 144.b] Territorio a efectos del supuesto b) del precepto. -/
+structure TerritorioSinOrganizacionProvincial where
+  /-- ¿Está el territorio integrado en la organización provincial? -/
+  integradoEnLaOrganizacionProvincial : Bool
+  /-- ¿Se le autoriza o acuerda un Estatuto de autonomía? -/
+  estatutoDeAutonomia : Bool
+  deriving Repr
 
-instance (b : Bool) : Decidable (SustituyeLaIniciativaLocal b) :=
-  inferInstanceAs (Decidable (b = true))
+/-- [CE 144.b] El supuesto b) es el de un territorio que no está integrado en la organización
+provincial: las Cortes autorizan o acuerdan, en su caso, un Estatuto de autonomía. -/
+def TerritorioSinOrganizacionProvincial.EsSupuestoB (t : TerritorioSinOrganizacionProvincial) : Prop :=
+  t.integradoEnLaOrganizacionProvincial = false ∧ t.estatutoDeAutonomia = true
 
-example : SustituyeLaIniciativaLocal true := by decide
-example : ¬ SustituyeLaIniciativaLocal false := by decide
+instance (t : TerritorioSinOrganizacionProvincial) : Decidable t.EsSupuestoB :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : (⟨false, true⟩ : TerritorioSinOrganizacionProvincial).EsSupuestoB := by decide
+example : ¬ (⟨true, true⟩ : TerritorioSinOrganizacionProvincial).EsSupuestoB := by decide
+example : ¬ (⟨false, false⟩ : TerritorioSinOrganizacionProvincial).EsSupuestoB := by decide
+
+/-- Un territorio ya integrado en la organización provincial no es el supuesto b) del art. 144. -/
+theorem un_territorio_provincializado_no_es_el_144_b (t : TerritorioSinOrganizacionProvincial)
+    (h : t.integradoEnLaOrganizacionProvincial = true) : ¬ t.EsSupuestoB := by
+  simp [TerritorioSinOrganizacionProvincial.EsSupuestoB, h]
+
+/-- [CE 144.c] Con la sustitución de la iniciativa local por ley orgánica de las Cortes no hace falta
+la iniciativa de las Corporaciones locales del art. 143.2: la sustituye la ley. -/
+def SustituyeLaIniciativaLocal : TipoNorma → Prop
+  | .leyOrganica => True
+  | _ => False
+
+instance : DecidablePred SustituyeLaIniciativaLocal := fun t => by
+  cases t <;> simp only [SustituyeLaIniciativaLocal] <;> infer_instance
+
+example : SustituyeLaIniciativaLocal .leyOrganica := by decide
+example : ¬ SustituyeLaIniciativaLocal .leyOrdinaria := by decide
+example : ¬ SustituyeLaIniciativaLocal .leyAutonomica := by decide
+
+/-- Solo la ley orgánica de las Cortes sustituye la iniciativa local del art. 143.2 ([CE 144.c]). -/
+theorem la_iniciativa_local_solo_la_sustituye_una_ley_organica (t : TipoNorma)
+    (h : t ≠ .leyOrganica) : ¬ SustituyeLaIniciativaLocal t := by
+  cases t <;> simp_all [SustituyeLaIniciativaLocal]
 
 /-- Acuerdo entre Comunidades Autónomas. -/
 inductive AcuerdoInterautonomico where
@@ -611,10 +822,14 @@ structure Convenio where
   tipo : AcuerdoInterautonomico
   /-- ¿Los Estatutos han previsto los supuestos, requisitos y términos del convenio? -/
   previstoEnEstatuto : Bool
+  /-- ¿Se ha comunicado a las Cortes Generales, en el carácter y con los efectos que el Estatuto
+  establece? -/
+  comunicadoALasCortes : Bool := false
   deriving Repr
 
-/-- [CE 145.2] Los convenios previstos en los Estatutos no necesitan autorización de las Cortes; en
-los demás supuestos, los acuerdos de cooperación necesitan la autorización de las Cortes Generales.
+/-- [CE 145.2] Los convenios previstos en los Estatutos exigen la comunicación a las Cortes
+Generales en el carácter y con los efectos que el Estatuto determine; en los demás supuestos, los
+acuerdos de cooperación necesitan la autorización de las Cortes Generales.
 
 Interpretación: «en los demás supuestos» se lee como los no previstos en los Estatutos, de modo que
 también un convenio no previsto necesita autorización. -/
@@ -624,15 +839,34 @@ def Convenio.NecesitaAutorizacionDeLasCortes (c : Convenio) : Prop :=
 instance (c : Convenio) : Decidable c.NecesitaAutorizacionDeLasCortes :=
   inferInstanceAs (Decidable (¬ (_ ∧ _)))
 
-example : ¬ (⟨.convenio, true⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by decide
-example : (⟨.convenio, false⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by decide
-example : (⟨.acuerdoDeCooperacion, true⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by decide
+/-- [CE 145.2] El convenio previsto en el Estatuto exige comunicación a las Cortes Generales, aunque
+no necesite autorización. -/
+def Convenio.ComunicadoALasCortes (c : Convenio) : Prop :=
+  c.tipo = .convenio ∧ c.previstoEnEstatuto = true ∧ c.comunicadoALasCortes = true
+
+instance (c : Convenio) : Decidable c.ComunicadoALasCortes :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+example : ¬ (⟨.convenio, true, false⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by decide
+example : (⟨.convenio, false, false⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by decide
+example : (⟨.acuerdoDeCooperacion, true, false⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by
+  decide
+example : (⟨.convenio, true, true⟩ : Convenio).ComunicadoALasCortes := by decide
+/-- Un convenio previsto en el Estatuto pero no comunicado no cumple el art. 145.2. -/
+example : ¬ (⟨.convenio, true, false⟩ : Convenio).ComunicadoALasCortes := by decide
 
 /-- Todo acuerdo de cooperación necesita autorización de las Cortes, aunque los Estatutos lo hayan
 previsto: la previsión estatutaria solo exonera a los convenios. -/
 theorem el_acuerdo_de_cooperacion_siempre_necesita_autorizacion (previsto : Bool) :
-    (⟨.acuerdoDeCooperacion, previsto⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by
+    (⟨.acuerdoDeCooperacion, previsto, true⟩ : Convenio).NecesitaAutorizacionDeLasCortes := by
   simp [Convenio.NecesitaAutorizacionDeLasCortes]
+
+/-- El convenio previsto en el Estatuto se comunica a las Cortes: la comunicación no es potestativa
+([CE 145.2]). -/
+theorem el_convenio_se_comunica_a_las_cortes (c : Convenio)
+    (ht : c.tipo = .convenio) (he : c.previstoEnEstatuto = true)
+    (hc : c.comunicadoALasCortes = false) : ¬ c.ComunicadoALasCortes := by
+  simp [Convenio.ComunicadoALasCortes, ht, he, hc]
 
 /-- Organización territorial que podría admitir o no una federación de Comunidades. -/
 structure OrganizacionTerritorial where
@@ -668,7 +902,10 @@ structure AsambleaDelEstatuto where
   deriving Repr
 
 /-- [CE 146] La asamblea se compone de los miembros de la Diputación u órgano interinsular de las
-provincias afectadas y de los Diputados y Senadores elegidos en ellas; no admite otros miembros. -/
+provincias afectadas y de los Diputados y Senadores elegidos en ellas; no admite otros miembros.
+
+Interpretación: se exige que las dos representaciones tengan algún miembro, porque la asamblea las
+compone y una de ellas vacía no compondría nada. -/
 def AsambleaDelEstatuto.BienCompuesta (a : AsambleaDelEstatuto) : Prop :=
   a.ajenos = 0 ∧ 0 < a.miembrosDeLasDiputaciones ∧ 0 < a.diputadosYSenadores
 
@@ -686,12 +923,33 @@ theorem la_asamblea_no_admite_ajenos (a : AsambleaDelEstatuto) (h : a.ajenos ≠
   simp [AsambleaDelEstatuto.BienCompuesta, h]
 
 /-- [CE 146] El proyecto de Estatuto elaborado por la asamblea se eleva a las Cortes Generales para
-su tramitación como ley.
+su tramitación como ley. El precepto no fija la clase de ley; el Estatuto se aprueba por ley orgánica
+(art. 81.2), que no se modela en este título. -/
+structure ElevacionALasCortes where
+  /-- Órgano que recibe el proyecto. -/
+  organoQueRecibe : Organo := .cortesGenerales
+  /-- ¿Se tramita como ley? -/
+  seTramitaComoLey : Bool := false
+  deriving Repr
 
-Interpretación: el art. 146 habla de «tramitación como ley»; el carácter orgánico del Estatuto viene
-del art. 81.2, que no se modela en este título.
--- ENLACE: CE art. 81 (TituloIII.Leyes) -/
-def TramitacionDelProyecto : TipoNorma := .leyOrdinaria
+/-- [CE 146] El proyecto se eleva a las Cortes Generales para su tramitación como ley: no lo aprueba
+la asamblea ni el Gobierno.
+
+-- ENLACE: CE art. 81.2 (TituloIII.Leyes) -/
+def ElevacionALasCortes.Conforme (e : ElevacionALasCortes) : Prop :=
+  e.organoQueRecibe = .cortesGenerales ∧ e.seTramitaComoLey = true
+
+instance (e : ElevacionALasCortes) : Decidable e.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : (⟨.cortesGenerales, true⟩ : ElevacionALasCortes).Conforme := by decide
+example : ¬ (⟨.gobierno, true⟩ : ElevacionALasCortes).Conforme := by decide
+example : ¬ (⟨.cortesGenerales, false⟩ : ElevacionALasCortes).Conforme := by decide
+
+/-- El proyecto de Estatuto lo tramita como ley el poder legislativo, no el Gobierno ([CE 146]). -/
+theorem el_proyecto_de_estatuto_va_a_las_cortes (e : ElevacionALasCortes)
+    (h : e.organoQueRecibe = .gobierno) : ¬ e.Conforme := by
+  simp [ElevacionALasCortes.Conforme, h]
 
 /-! ## Los Estatutos (art. 147) -/
 
@@ -956,6 +1214,91 @@ theorem el_149_1_enumera_treinta_y_dos_materias : materias149.length = 32 := rfl
 theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias149 = true := by
   cases m <;> decide
 
+/-- [CE 149.1] Alcance con que cada letra del art. 149.1 atribuye la materia al Estado. -/
+inductive Alcance149 where
+  /-- Competencia exclusiva entera: la letra no llama a la Comunidad (2.ª a 5.ª, 9.ª, 10.ª, 12.ª,
+  14.ª, 20.ª a 22.ª, 24.ª, 26.ª, 31.ª y 32.ª), con los límites territoriales o de interés general
+  que alguna de ellas lleva dentro (20.ª a 22.ª y 24.ª). -/
+  | exclusivaPlena
+  /-- Legislación estatal plena, «sin perjuicio de su ejecución» o de su gestión por las Comunidades
+  (7.ª y 28.ª). -/
+  | legislacionEstatalEjecucionAutonomica
+  /-- Bases o legislación básica del Estado, con desarrollo legislativo y ejecución autonómicos
+  posibles (1.ª, 11.ª, 13.ª, 15.ª, 16.ª, 17.ª, 18.ª, 23.ª, 25.ª, 27.ª y 30.ª). -/
+  | basesEstatalesDesarrolloYEjecucionAutonomicos
+  /-- Competencia estatal con salvedad expresa a favor de la Comunidad (6.ª, 8.ª, 19.ª y 29.ª). -/
+  | exclusivaConSalvedadAutonomica
+  deriving Repr, DecidableEq
+
+/-- [CE 149.1] Alcance de cada una de las treinta y dos materias, letra por letra.
+
+Interpretación: tres letras mezclan un núcleo de competencia estatal plena con una parte de bases o de
+legislación básica (11.ª, sistema monetario junto a las bases de crédito, banca y seguros; 16.ª,
+sanidad exterior y productos farmacéuticos junto a las bases y coordinación general de la sanidad;
+17.ª, régimen económico de la Seguridad Social junto a su legislación básica). Se les asigna el
+alcance más favorable a la Comunidad —el de bases—, que es el que el precepto permite comprobar sin
+decidir qué parte de la materia cae en cada mitad. -/
+def alcance149 : Materia149 → Alcance149
+  | .condicionesBasicasIgualdad => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .nacionalidadEInmigracion => .exclusivaPlena
+  | .relacionesInternacionales => .exclusivaPlena
+  | .defensa => .exclusivaPlena
+  | .administracionDeJusticia => .exclusivaPlena
+  | .legislacionMercantilPenal => .exclusivaConSalvedadAutonomica
+  | .legislacionLaboral => .legislacionEstatalEjecucionAutonomica
+  | .legislacionCivil => .exclusivaConSalvedadAutonomica
+  | .propiedadIntelectualEIndustrial => .exclusivaPlena
+  | .regimenAduanero => .exclusivaPlena
+  | .sistemaMonetario => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .pesasYMedidas => .exclusivaPlena
+  | .planificacionEconomica => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .haciendaGeneralYDeuda => .exclusivaPlena
+  | .investigacionCientifica => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .sanidadExterior => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .seguridadSocial => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .regimenJuridicoAdministraciones => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .pescaMaritima => .exclusivaConSalvedadAutonomica
+  | .marinaMercante => .exclusivaPlena
+  | .ferrocarrilesYTransportes => .exclusivaPlena
+  | .recursosHidraulicos => .exclusivaPlena
+  | .medioAmbiente => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .obrasPublicas => .exclusivaPlena
+  | .regimenMineroYEnergia => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .armasYExplosivos => .exclusivaPlena
+  | .mediosDeComunicacion => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .patrimonioCultural => .legislacionEstatalEjecucionAutonomica
+  | .seguridadPublica => .exclusivaConSalvedadAutonomica
+  | .titulosAcademicos => .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .estadistica => .exclusivaPlena
+  | .consultasPopulares => .exclusivaPlena
+
+/-- [CE 149.1] Las quince materias de competencia exclusiva entera del Estado. -/
+def materias149Exclusivas : List Materia149 :=
+  [.nacionalidadEInmigracion, .relacionesInternacionales, .defensa, .administracionDeJusticia,
+    .propiedadIntelectualEIndustrial, .regimenAduanero, .pesasYMedidas, .haciendaGeneralYDeuda,
+    .marinaMercante, .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas,
+    .armasYExplosivos, .estadistica, .consultasPopulares]
+
+/-- [CE 149.1] Las materias en que el Estado solo fija bases o legislación básica. -/
+def materias149DeBases : List Materia149 :=
+  [.condicionesBasicasIgualdad, .sistemaMonetario, .planificacionEconomica, .investigacionCientifica,
+    .sanidadExterior, .seguridadSocial, .regimenJuridicoAdministraciones, .medioAmbiente,
+    .regimenMineroYEnergia, .mediosDeComunicacion, .titulosAcademicos]
+
+example : materias149Exclusivas.length = 15 := by decide
+example : materias149DeBases.length = 11 := by decide
+example : alcance149 .sanidadExterior = .basesEstatalesDesarrolloYEjecucionAutonomicos := by decide
+example : alcance149 .defensa = .exclusivaPlena := by decide
+example : alcance149 .legislacionCivil = .exclusivaConSalvedadAutonomica := by decide
+example : alcance149 .legislacionLaboral = .legislacionEstatalEjecucionAutonomica := by decide
+
+/-- [CE 149.1] El alcance no es el mismo para las treinta y dos materias: la competencia exclusiva
+entera solo alcanza a quince de ellas. -/
+theorem el_149_1_no_atribuye_lo_mismo_a_todas_las_materias :
+    alcance149 .defensa = .exclusivaPlena ∧
+      alcance149 .medioAmbiente = .basesEstatalesDesarrolloYEjecucionAutonomicos := by
+  decide
+
 /-- Materias de los arts. 148.1 (22) y 149.1 (32), y las que no están en ninguna de las dos
 listas. -/
 inductive Materia where
@@ -967,77 +1310,266 @@ inductive Materia where
   | noEnumerada
   deriving Repr, DecidableEq
 
-/-- [CE 149.1] ¿Atribuye la Constitución la materia expresamente al Estado? -/
-def exclusivaDelEstado : Materia → Bool
-  | .del149 _ => true
-  | _ => false
+/-- [CE 148.1] [CE 149.1] Título que el Estado conserva sobre la materia que el art. 148.1 permite
+asumir. Donde el art. 149.1 vuelve sobre la materia, la Comunidad no la tiene en exclusiva: el
+Estado conserva el alcance de esa letra y su norma prevalece ([CE 149.3]). Donde no lo hay, la
+materia asumida es de la exclusiva competencia de la Comunidad.
 
-/-- Titular de una competencia. -/
+Interpretación: se toma el título estatal que la letra del art. 149.1 da sobre el género de la
+materia; los límites territoriales o de interés general que alguna letra lleva dentro (obras de
+interés general, aguas que discurren por más de una Comunidad, puertos de interés general) son datos
+de cada caso y no se deciden aquí. -/
+def alcanceDelEstadoSobre148 : Materia148 → Option Alcance149
+  | .institucionesDeAutogobierno => none
+  | .terminosMunicipales => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .ordenacionDelTerritorio => none
+  | .obrasPublicas => some .exclusivaPlena
+  | .ferrocarrilesYCable => some .exclusivaPlena
+  | .puertosDeportivos => some .exclusivaPlena
+  | .agriculturaYGanaderia => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .montes => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .medioAmbiente => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .aprovechamientosHidraulicos => some .exclusivaPlena
+  | .pescaYCaza => some .exclusivaConSalvedadAutonomica
+  | .feriasInteriores => none
+  | .fomentoDelDesarrollo => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .artesania => none
+  | .museosYBibliotecas => some .legislacionEstatalEjecucionAutonomica
+  | .patrimonioMonumental => some .legislacionEstatalEjecucionAutonomica
+  | .fomentoDeLaCultura => none
+  | .turismo => none
+  | .deporteYOcio => none
+  | .asistenciaSocial => none
+  | .sanidadEHigiene => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .vigilanciaDeEdificios => some .exclusivaConSalvedadAutonomica
+
+/-- [CE 149.1] Título que la Constitución atribuye al Estado sobre la materia, si lo hay. -/
+def alcanceDelEstado : Materia → Option Alcance149
+  | .del149 m => some (alcance149 m)
+  | .del148 m => alcanceDelEstadoSobre148 m
+  | .noEnumerada => none
+
+example : alcanceDelEstado (.del148 .sanidadEHigiene) =
+    some .basesEstatalesDesarrolloYEjecucionAutonomicos := by decide
+example : alcanceDelEstado (.del148 .turismo) = none := by decide
+example : alcanceDelEstado .noEnumerada = none := by decide
+
+/-- Función pública sobre una materia, tal como la reparten los arts. 148 y 149. -/
+inductive Funcion where
+  /-- Legislación plena sobre la materia. -/
+  | legislacion
+  /-- Legislación básica o de bases. -/
+  | bases
+  /-- Desarrollo legislativo de la legislación básica estatal. -/
+  | desarrollo
+  /-- Ejecución y gestión. -/
+  | ejecucion
+  deriving Repr, DecidableEq
+
+/-- Titular de una función. -/
 inductive Titularidad where
   | estado
   | comunidad
+  /-- La función no se atribuye a ninguno de los dos: no hay legislación plena en una materia de
+  bases ni bases en una de competencia exclusiva entera. -/
+  | noAtribuida
   deriving Repr, DecidableEq
 
-/-- Situación de una materia: si el Estatuto de la Comunidad la ha asumido o no. -/
+/-- Situación de una materia en el reparto: qué asume el Estatuto de la Comunidad. -/
 structure Reparto where
   materia : Materia
   /-- ¿La ha asumido el Estatuto de la Comunidad? -/
   asumida : Bool
-  deriving Repr
+  deriving Repr, DecidableEq
 
-/-- [CE 149.3] Las materias no atribuidas expresamente al Estado pueden corresponder a las
-Comunidades en virtud de sus Estatutos; la competencia sobre las que no hayan asumido los Estatutos
-corresponde al Estado. -/
-def titular (r : Reparto) : Titularidad :=
-  if exclusivaDelEstado r.materia then .estado
-  else if r.asumida then .comunidad
-  else .estado
+/-- [CE 149.1] [CE 149.3] Titular de cada función sobre la materia. En las materias del art. 149.1
+el reparto es el de la letra: la legislación (plena o de bases) es del Estado, y la Comunidad solo
+puede tener desarrollo o ejecución en el ámbito que la letra le deje y que su Estatuto haya asumido;
+lo que el Estatuto no asuma lo cubre el Estado por la cláusula residual del art. 149.3. En las
+materias sin título estatal, todas las funciones son de la Comunidad si el Estatuto las asume y del
+Estado si no. -/
+def titular (r : Reparto) (f : Funcion) : Titularidad :=
+  match alcanceDelEstado r.materia, f with
+  | none, _ => if r.asumida then .comunidad else .estado
+  | some .exclusivaPlena, .bases => .noAtribuida
+  | some .exclusivaPlena, _ => .estado
+  | some .legislacionEstatalEjecucionAutonomica, .bases => .noAtribuida
+  | some .legislacionEstatalEjecucionAutonomica, .ejecucion =>
+    if r.asumida then .comunidad else .estado
+  | some .legislacionEstatalEjecucionAutonomica, _ => .estado
+  | some .basesEstatalesDesarrolloYEjecucionAutonomicos, .bases => .estado
+  | some .basesEstatalesDesarrolloYEjecucionAutonomicos, .legislacion => .noAtribuida
+  | some .basesEstatalesDesarrolloYEjecucionAutonomicos, _ =>
+    if r.asumida then .comunidad else .estado
+  | some .exclusivaConSalvedadAutonomica, .bases => .noAtribuida
+  | some .exclusivaConSalvedadAutonomica, .legislacion => .estado
+  | some .exclusivaConSalvedadAutonomica, _ =>
+    if r.asumida then .comunidad else .estado
 
-/-- [CE 149.3] Es de la exclusiva competencia de la Comunidad la materia no atribuida al Estado que
-su Estatuto ha asumido. -/
+/-- [CE 149.3] La competencia es exclusiva de la Comunidad solo cuando no hay título estatal alguno
+sobre la materia y el Estatuto la ha asumido. Las materias del art. 149.1 nunca lo son, ni siquiera
+las de bases: el Estado conserva la suya y su norma prevalece en ese ámbito. -/
 def exclusivaDeLaComunidad (r : Reparto) : Bool :=
-  !exclusivaDelEstado r.materia && r.asumida
+  (alcanceDelEstado r.materia).isNone && r.asumida
 
 /-- [CE 149.3] En caso de conflicto prevalecen las normas del Estado, salvo en lo atribuido a la
 exclusiva competencia de la Comunidad. -/
 def prevaleceLaNormaEstatal (r : Reparto) : Bool :=
   !exclusivaDeLaComunidad r
 
-/-- [CE 149.3] El Derecho estatal es supletorio del Derecho de las Comunidades en todo caso. -/
-def derechoEstatalSupletorio (_ : Reparto) : Bool := true
+/-- [CE 149.3] El derecho estatal será supletorio del derecho de las Comunidades. El criterio
+`supletoriedadSinExcepciones` decide si lo es «en todo caso», como dice el texto, o solo donde el
+Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional. -/
+def derechoEstatalSupletorio (c : Criterios) (r : Reparto) : Bool :=
+  if c.supletoriedadSinExcepciones then true else !exclusivaDeLaComunidad r
 
-example : titular { materia := .noEnumerada, asumida := true } = .comunidad := by decide
-example : titular { materia := .noEnumerada, asumida := false } = .estado := by decide
-example : titular { materia := .del149 .defensa, asumida := true } = .estado := by decide
-example : titular { materia := .del148 .turismo, asumida := true } = .comunidad := by decide
-example : titular { materia := .del148 .turismo, asumida := false } = .estado := by decide
+example : titular { materia := .noEnumerada, asumida := true } .legislacion = .comunidad := by decide
+example : titular { materia := .noEnumerada, asumida := false } .legislacion = .estado := by decide
+example : titular { materia := .del149 .defensa, asumida := true } .legislacion = .estado := by decide
+
+/-- [CE 149.1] 16.ª: el Estado fija las bases y la coordinación general de la sanidad, y la Comunidad
+puede desarrollar y ejecutar si su Estatuto lo asume. -/
+example : titular { materia := .del149 .sanidadExterior, asumida := true } .bases = .estado := by
+  decide
+example : titular { materia := .del149 .sanidadExterior, asumida := true } .desarrollo = .comunidad :=
+  by decide
+example : titular { materia := .del149 .sanidadExterior, asumida := true } .ejecucion = .comunidad :=
+  by decide
+/-- [CE 149.1] 18.ª: las bases del régimen jurídico de las Administraciones públicas son del Estado. -/
+example : titular { materia := .del149 .regimenJuridicoAdministraciones, asumida := true } .bases =
+    .estado := by decide
+/-- [CE 149.1] 23.ª: la legislación básica del medio ambiente es del Estado y la Comunidad desarrolla
+y puede añadir normas adicionales de protección. -/
+example : titular { materia := .del149 .medioAmbiente, asumida := true } .bases = .estado := by decide
+example : titular { materia := .del149 .medioAmbiente, asumida := true } .desarrollo = .comunidad := by
+  decide
+/-- [CE 149.1] 17.ª: la ejecución de los servicios de la Seguridad Social es de la Comunidad. -/
+example : titular { materia := .del149 .seguridadSocial, asumida := true } .ejecucion = .comunidad := by
+  decide
+/-- [CE 149.1] 7.ª: la Comunidad ejecuta la legislación laboral, pero no la dicta. -/
+example : titular { materia := .del149 .legislacionLaboral, asumida := true } .ejecucion = .comunidad :=
+  by decide
+example : titular { materia := .del149 .legislacionLaboral, asumida := true } .legislacion = .estado :=
+  by decide
+
+/-- [CE 148.1] [CE 149.1] Una materia del art. 148.1 sobre la que el art. 149.1 conserva bases
+estatales (sanidad e higiene, medio ambiente, agricultura, montes) no es de la exclusiva competencia
+de la Comunidad, y la norma estatal prevalece en su ámbito. -/
+example : exclusivaDeLaComunidad { materia := .del148 .sanidadEHigiene, asumida := true } = false := by
+  decide
+example : prevaleceLaNormaEstatal { materia := .del148 .sanidadEHigiene, asumida := true } = true := by
+  decide
+example : titular { materia := .del148 .sanidadEHigiene, asumida := true } .bases = .estado := by
+  decide
+example : exclusivaDeLaComunidad { materia := .del148 .medioAmbiente, asumida := true } = false := by
+  decide
+example : exclusivaDeLaComunidad { materia := .del148 .agriculturaYGanaderia, asumida := true } =
+    false := by decide
+/-- Una materia del art. 148.1 sobre la que el art. 149.1 no conserva título alguno (turismo) sí es de
+la exclusiva competencia de la Comunidad, y sin asumirla la ejerce el Estado por la cláusula
+residual. -/
+example : titular { materia := .del148 .turismo, asumida := true } .legislacion = .comunidad := by
+  decide
+example : titular { materia := .del148 .turismo, asumida := false } .legislacion = .estado := by decide
+example : prevaleceLaNormaEstatal { materia := .del148 .agriculturaYGanaderia, asumida := true } =
+    true := by decide
+/-- Una materia que ninguna de las dos listas enumera y que el Estatuto asume sí es de su exclusiva
+competencia, y ahí no prevalece la norma estatal. -/
+example : exclusivaDeLaComunidad { materia := .noEnumerada, asumida := true } = true := by decide
+example : prevaleceLaNormaEstatal { materia := .noEnumerada, asumida := true } = false := by decide
 
 /-- [CE 149.3] La cláusula residual atribuye al Estado una materia que ningún Estatuto ha asumido. -/
-theorem la_clausula_residual_atribuye_al_estado (r : Reparto)
-    (he : exclusivaDelEstado r.materia = false) (ha : r.asumida = false) :
-    titular r = .estado := by
-  simp [titular, he, ha]
+theorem la_clausula_residual_atribuye_al_estado (r : Reparto) (f : Funcion)
+    (he : alcanceDelEstado r.materia = none) (ha : r.asumida = false) :
+    titular r f = .estado := by
+  unfold titular
+  rw [he]
+  simp [ha]
 
-/-- [CE 149.1] Una materia del art. 149.1 es del Estado aunque el Estatuto pretenda asumirla. -/
-theorem las_materias_del_149_1_son_del_estado (m : Materia149) (asumida : Bool) :
-    titular { materia := .del149 m, asumida := asumida } = .estado := by
-  simp [titular, exclusivaDelEstado]
+/-- [CE 149.1] Las materias de competencia exclusiva entera del art. 149.1 son del Estado aunque el
+Estatuto pretenda asumirlas: en ellas la Comunidad no tiene legislación, ni desarrollo, ni ejecución.
+Las demás letras no dicen eso, y por eso el enunciado se limita a las de alcance
+`exclusivaPlena`. -/
+theorem las_materias_del_149_1_exclusivas_son_del_estado (m : Materia149) (asumida : Bool)
+    (hm : alcance149 m = .exclusivaPlena) (f : Funcion) (hf : f ≠ .bases) :
+    titular { materia := .del149 m, asumida := asumida } f = .estado := by
+  cases f <;> simp_all [titular, alcanceDelEstado]
 
-/-- [CE 149.3] Una materia no enumerada que el Estatuto asume corresponde a la Comunidad, y su
-competencia es exclusiva. -/
-theorem la_materia_asumida_es_de_la_comunidad (m : Materia) (he : exclusivaDelEstado m = false) :
+/-- [CE 149.1] En las materias en que el Estado solo fija bases o legislación básica, el desarrollo
+legislativo y la ejecución son de la Comunidad si su Estatuto los asume: la competencia exclusiva del
+encabezamiento del art. 149.1 no borra la llamada que la propia letra hace a la Comunidad. -/
+theorem el_estatuto_puede_asumir_el_desarrollo_y_la_ejecucion (m : Materia149) (f : Funcion)
+    (hm : alcance149 m = .basesEstatalesDesarrolloYEjecucionAutonomicos)
+    (hf : f = .desarrollo ∨ f = .ejecucion) :
+    titular { materia := .del149 m, asumida := true } f = .comunidad := by
+  rcases hf with rfl | rfl <;> simp [titular, alcanceDelEstado, hm]
+
+/-- [CE 149.1] 16.ª, 18.ª y 23.ª: el Estado no puede quedarse con el desarrollo ni con la ejecución
+de las materias de bases si el Estatuto las asume. -/
+theorem en_las_materias_de_bases_el_estado_solo_tiene_las_bases :
+    titular { materia := .del149 .sanidadExterior, asumida := true } .bases = .estado ∧
+      titular { materia := .del149 .sanidadExterior, asumida := true } .desarrollo = .comunidad ∧
+        titular { materia := .del149 .medioAmbiente, asumida := true } .desarrollo = .comunidad ∧
+          titular { materia := .del149 .regimenJuridicoAdministraciones, asumida := true } .bases =
+            .estado := by
+  decide
+
+/-- [CE 149.1] Lo que el Estatuto no asume lo cubre el Estado: en una materia de bases, si la
+Comunidad no ha asumido el desarrollo, lo ejerce el Estado por la cláusula residual del art. 149.3. -/
+theorem lo_no_asumido_lo_cubre_el_estado (m : Materia149)
+    (hm : alcance149 m = .basesEstatalesDesarrolloYEjecucionAutonomicos) (f : Funcion) :
+    titular { materia := .del149 m, asumida := false } f ≠ .comunidad := by
+  cases f <;> simp [titular, alcanceDelEstado, hm]
+
+/-- [CE 149.3] Una materia sin título estatal que el Estatuto asume es de la exclusiva competencia de
+la Comunidad. -/
+theorem la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad (m : Materia)
+    (he : alcanceDelEstado m = none) :
     exclusivaDeLaComunidad { materia := m, asumida := true } = true := by
   simp [exclusivaDeLaComunidad, he]
+
+/-- [CE 149.3] Las materias del art. 149.1 nunca son de la exclusiva competencia de la Comunidad: el
+Estado conserva el título que la letra le da, aunque solo sea de bases, y su norma prevalece. -/
+theorem las_materias_del_149_1_no_son_exclusivas_de_la_comunidad (m : Materia149) (asumida : Bool) :
+    exclusivaDeLaComunidad { materia := .del149 m, asumida := asumida } = false := by
+  simp [exclusivaDeLaComunidad, alcanceDelEstado]
+
+/-- [CE 149.3] En las materias del art. 149.1 prevalece la norma estatal en caso de conflicto, se
+haya asumido o no la materia. -/
+theorem en_las_materias_del_149_1_prevalece_la_norma_estatal (m : Materia149) (asumida : Bool) :
+    prevaleceLaNormaEstatal { materia := .del149 m, asumida := asumida } = true := by
+  simp [prevaleceLaNormaEstatal, exclusivaDeLaComunidad, alcanceDelEstado]
 
 /-- [CE 149.3] En las materias de exclusiva competencia autonómica no prevalece la norma estatal. -/
 theorem en_materia_exclusiva_autonomica_no_prevalece (r : Reparto)
     (h : exclusivaDeLaComunidad r = true) : prevaleceLaNormaEstatal r = false := by
   simp [prevaleceLaNormaEstatal, h]
 
-/-- [CE 149.3] El Derecho estatal es supletorio del autonómico también en las materias de exclusiva
-competencia de la Comunidad: la supletoriedad no admite excepciones. -/
-theorem el_derecho_estatal_es_siempre_supletorio (r : Reparto) :
-    derechoEstatalSupletorio r = true := rfl
+/-- [CE 149.3] El Derecho estatal es supletorio del autonómico en los dos criterios posibles: en el
+literal porque lo es siempre, y en el de la doctrina constitucional porque las materias de exclusiva
+competencia autonómica son las únicas que quedan fuera. -/
+theorem el_derecho_estatal_es_supletorio (r : Reparto) :
+    derechoEstatalSupletorio {} r = true := by
+  simp [derechoEstatalSupletorio]
+
+/-- [CE 149.3] Con la lectura de la doctrina constitucional, la supletoriedad no alcanza a las
+materias de exclusiva competencia de la Comunidad: el criterio cambia el resultado. -/
+theorem la_supletoriedad_depende_del_criterio (r : Reparto)
+    (h : exclusivaDeLaComunidad r = true) :
+    derechoEstatalSupletorio { supletoriedadSinExcepciones := false } r = false := by
+  simp [derechoEstatalSupletorio, h]
+
+/-- [CE 149.3] La supletoriedad literal no es un título competencial: sirve para integrar, no para
+desplazar la competencia de la Comunidad, que por eso mantiene la suya en las materias sin título
+estatal. -/
+theorem la_supletoriedad_no_atribuye_competencia (m : Materia) (asumida : Bool)
+    (he : alcanceDelEstado m = none) (ha : asumida = true) :
+    derechoEstatalSupletorio { supletoriedadSinExcepciones := false }
+        { materia := m, asumida := asumida } = false ∧
+      exclusivaDeLaComunidad { materia := m, asumida := asumida } = true := by
+  subst ha
+  exact ⟨by simp [derechoEstatalSupletorio, exclusivaDeLaComunidad, he],
+    la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad m he⟩
 
 /-- [CE 148.2] Una ampliación de competencias al amparo del art. 148.2. -/
 structure Ampliacion where
@@ -1151,10 +1683,11 @@ structure Armonizacion where
   deriving Repr
 
 /-- [CE 150.3] La apreciación de la necesidad corresponde a las Cortes Generales por mayoría
-absoluta de cada Cámara. -/
+absoluta de cada Cámara. Las votaciones han de ser coherentes: no se aprecia con más votos que
+miembros tiene la Cámara. -/
 def Armonizacion.NecesidadApreciada (a : Armonizacion) : Prop :=
-  a.interesGeneral = true ∧ Mayoria.absoluta.Alcanza a.congreso ∧
-    Mayoria.absoluta.Alcanza a.senado
+  a.interesGeneral = true ∧ Mayoria.absoluta.Alcanza a.congreso ∧ a.congreso.Coherente ∧
+    Mayoria.absoluta.Alcanza a.senado ∧ a.senado.Coherente
 
 instance (a : Armonizacion) : Decidable a.NecesidadApreciada := by
   unfold Armonizacion.NecesidadApreciada
@@ -1187,8 +1720,8 @@ structure Provincia151 where
   municipios : Nat
   /-- Municipios que han acordado la iniciativa. -/
   municipiosQueAcuerdan : Nat
-  /-- Población de esos municipios. -/
-  censoQueAcuerda : Nat
+  /-- Censo electoral de los municipios que han acordado la iniciativa. -/
+  censoElectoralDeLosMunicipiosQueAcuerdan : Nat
   /-- Censo electoral de la provincia. -/
   censoElectoral : Nat
   /-- Votos afirmativos en el referéndum de ratificación. -/
@@ -1203,7 +1736,7 @@ instance (p : Provincia151) : Decidable p.TresCuartos := inferInstanceAs (Decida
 
 /-- [CE 151.1] Esos municipios deben representar al menos la mayoría del censo electoral. -/
 def Provincia151.MayoriaDelCenso (p : Provincia151) : Prop :=
-  2 * p.censoQueAcuerda > p.censoElectoral
+  2 * p.censoElectoralDeLosMunicipiosQueAcuerdan > p.censoElectoral
 
 instance (p : Provincia151) : Decidable p.MayoriaDelCenso := inferInstanceAs (Decidable (_ > _))
 
@@ -1219,6 +1752,17 @@ instance (p : Provincia151) : Decidable p.Ratificada := inferInstanceAs (Decidab
 example : (⟨0, 0, 0, 1000, 501⟩ : Provincia151).Ratificada := by decide
 example : ¬ (⟨0, 0, 0, 1000, 500⟩ : Provincia151).Ratificada := by decide
 
+/-- [CE 151.1] Una provincia cumple la iniciativa si tiene municipios, las tres cuartas partes de
+ellos acuerdan, representan la mayoría del censo y la ratifican en referéndum. -/
+def Provincia151.Conforme (p : Provincia151) : Prop :=
+  0 < p.municipios ∧ p.TresCuartos ∧ p.MayoriaDelCenso ∧ p.Ratificada
+
+instance (p : Provincia151) : Decidable p.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+
+/-- Una provincia sin municipios no cumple el art. 151.1. -/
+example : ¬ (⟨0, 0, 0, 0, 0⟩ : Provincia151).Conforme := by decide
+
 /-- Iniciativa del proceso autonómico por la vía del art. 151.1. -/
 structure Iniciativa151 where
   /-- Diputaciones (u órganos interinsulares) interesadas. -/
@@ -1227,18 +1771,29 @@ structure Iniciativa151 where
   diputacionesQueAcuerdan : Nat
   /-- Provincias afectadas. -/
   provincias : List Provincia151
-  /-- ¿Se acordó dentro del plazo del art. 143.2 (seis meses)? -/
-  enPlazoDel1432 : Bool
+  /-- Día del primer acuerdo de alguna Corporación local interesada (el plazo es el del art. 143.2). -/
+  diaPrimerAcuerdo : Dia := 0
+  /-- Día en que queda cumplida la iniciativa. -/
+  diaCumplimiento : Dia := 0
   deriving Repr
+
+/-- [CE 151.1] La iniciativa ha de comprender alguna provincia. -/
+def Iniciativa151.HayProvincias (i : Iniciativa151) : Prop := 0 < i.provincias.length
+
+instance (i : Iniciativa151) : Decidable i.HayProvincias :=
+  inferInstanceAs (Decidable (_ > _))
 
 /-- [CE 151.1] La iniciativa exige el acuerdo de las Diputaciones, las tres cuartas partes de los
 municipios de cada provincia que representen la mayoría del censo y la ratificación por referéndum
-con mayoría absoluta de los electores de cada provincia. -/
-def Iniciativa151.Valida (i : Iniciativa151) : Prop :=
-  i.diputacionesQueAcuerdan = i.diputacionesInteresadas ∧ i.enPlazoDel1432 = true ∧
-    i.provincias.all (fun p => decide (p.TresCuartos ∧ p.MayoriaDelCenso ∧ p.Ratificada)) = true
+con mayoría absoluta de los electores de cada provincia, dentro del plazo de seis meses del art.
+143.2. -/
+def Iniciativa151.Valida (diasPorSeisMeses : Nat) (i : Iniciativa151) : Prop :=
+  i.HayProvincias ∧ 0 < i.diputacionesInteresadas ∧
+    i.diputacionesQueAcuerdan = i.diputacionesInteresadas ∧
+      i.provincias.all (fun p => decide p.Conforme) = true ∧
+        DentroDeDias i.diaPrimerAcuerdo i.diaCumplimiento diasPorSeisMeses
 
-instance (i : Iniciativa151) : Decidable i.Valida := by
+instance (diasPorSeisMeses : Nat) (i : Iniciativa151) : Decidable (i.Valida diasPorSeisMeses) := by
   unfold Iniciativa151.Valida
   infer_instance
 
@@ -1247,30 +1802,48 @@ def provincia151DePrueba (municipiosQueAcuerdan censoQueAcuerda votosAfirmativos
     Provincia151 :=
   { municipios := 100
     municipiosQueAcuerdan := municipiosQueAcuerdan
-    censoQueAcuerda := censoQueAcuerda
+    censoElectoralDeLosMunicipiosQueAcuerdan := censoQueAcuerda
     censoElectoral := 1000
     votosAfirmativos := votosAfirmativos }
 
-example : Iniciativa151.Valida
+example : Iniciativa151.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provincia151DePrueba 75 501 501]
-      enPlazoDel1432 := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
 
-example : ¬ Iniciativa151.Valida
+example : ¬ Iniciativa151.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provincia151DePrueba 74 501 501]
-      enPlazoDel1432 := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
 
-example : ¬ Iniciativa151.Valida
+example : ¬ Iniciativa151.Valida 183
     { diputacionesInteresadas := 1
       diputacionesQueAcuerdan := 1
       provincias := [provincia151DePrueba 90 501 500]
-      enPlazoDel1432 := true } := by
+      diaPrimerAcuerdo := 0
+      diaCumplimiento := 183 } := by
   decide
+
+/-- Sin ninguna provincia no hay iniciativa del art. 151.1. -/
+theorem sin_provincias_no_hay_iniciativa_151 (diasPorSeisMeses : Nat) (i : Iniciativa151)
+    (h : i.provincias = []) : ¬ i.Valida diasPorSeisMeses := by
+  intro hv
+  have := hv.1
+  simp [Iniciativa151.HayProvincias, h] at this
+
+/-- [CE 151.1] La vía del art. 151 no espera los cinco años del art. 148.2: su único plazo es el de
+seis meses del art. 143.2, mientras que la ampliación del art. 148.2 exige reformar el Estatuto y
+haber dejado transcurrir los cinco años. -/
+theorem el_151_1_no_espera_los_cinco_anios (diasPorSeisMeses : Nat) (i : Iniciativa151)
+    (vi : i.Valida diasPorSeisMeses) :
+    i.Valida diasPorSeisMeses ∧ ¬ (⟨0, false, true⟩ : Ampliacion).Procede :=
+  ⟨vi, by decide⟩
 
 /-- Las tres cuartas partes del art. 151.1 son más exigentes que las dos terceras partes del
 art. 143.2: quien cumple el umbral municipal de la vía reforzada cumple el de la ordinaria. -/
@@ -1279,8 +1852,8 @@ theorem tresCuartos_implica_dosTercios (a b : Nat) (h : 4 * a ≥ 3 * b) : 3 * a
 
 /-- Una provincia que cumple el art. 151.1 cumple también el umbral de municipios del art. 143.2. -/
 theorem provincia151_cumple_el_umbral_del_143_2 (p : Provincia151) (h : p.TresCuartos) :
-    Provincia143.DosTercios ⟨p.municipios, p.municipiosQueAcuerdan, p.censoQueAcuerda,
-      p.censoElectoral⟩ := by
+    Provincia143.DosTercios ⟨p.municipios, p.municipiosQueAcuerdan,
+      p.censoElectoralDeLosMunicipiosQueAcuerdan, p.censoElectoral⟩ := by
   simp only [Provincia151.TresCuartos, Provincia143.DosTercios] at *
   omega
 
@@ -1309,8 +1882,10 @@ theorem umbrales_distintos : (⟨600, 301⟩ : ReferendumProvincial).Aprobado �
 structure Tramite151 where
   /-- Votación de la Asamblea de Parlamentarios (paso 1.º): mayoría absoluta de sus miembros. -/
   asamblea : Votacion
-  /-- ¿Examinó la Comisión Constitucional el proyecto dentro del plazo de dos meses (paso 2.º)? -/
-  examinadoEnDosMeses : Bool
+  /-- Día en que el proyecto se remite a la Comisión Constitucional (paso 2.º). -/
+  diaDeRemision : Dia := 0
+  /-- Día en que la Comisión examina el proyecto (paso 2.º). -/
+  diaDeExamen : Dia := 0
   /-- ¿Hubo acuerdo sobre la formulación definitiva (paso 2.º)? -/
   acuerdo : Bool
   /-- ¿Ratificaron el texto los plenos de ambas Cámaras (paso 4.º)? -/
@@ -1323,13 +1898,15 @@ structure Tramite151 where
   sancionYPromulgacion : Bool
   deriving Repr
 
-/-- [CE 151.2] Plazo de dos meses para que la Comisión Constitucional examine el proyecto. -/
+/-- [CE 151.2.2.º] Plazo de dos meses para que la Comisión Constitucional examine el proyecto. Su
+duración en días depende del calendario: se recibe como parámetro. -/
 def plazoDosMeses : Plazo := .meses 2
 
-/-- [CE 151.2.4.º] [CE 151.2.5.º] El proyecto debe aprobarse en cada provincia por mayoría de los
-votos válidamente emitidos. -/
+/-- [CE 151.2.4.º] [CE 151.2.5.º] El proyecto debe aprobarse en cada provincia del ámbito territorial
+por mayoría de los votos válidamente emitidos; el ámbito ha de comprender alguna provincia, o no hay
+referéndum que superar. -/
 def Tramite151.ReferendumSuperado (t : Tramite151) : Prop :=
-  t.provincias.all (fun r => decide r.Aprobado) = true
+  0 < t.provincias.length ∧ t.provincias.all (fun r => decide r.Aprobado) = true
 
 instance (t : Tramite151) : Decidable t.ReferendumSuperado := by
   unfold Tramite151.ReferendumSuperado
@@ -1345,43 +1922,72 @@ instance (t : Tramite151) : Decidable t.CortesAprobaron := by
   unfold Tramite151.CortesAprobaron
   infer_instance
 
-/-- [CE 151.2] Aprobación del Estatuto por la vía del art. 151: mayoría absoluta de la Asamblea,
-examen en plazo por la Comisión, referéndum superado en cada provincia, aprobación por las Cortes por
-la vía que corresponda y sanción y promulgación.
+/-- [CE 151.2] Aprobación del Estatuto por la vía del art. 151: mayoría absoluta de la Asamblea de
+Parlamentarios en una votación coherente, examen del proyecto por la Comisión Constitucional dentro
+del plazo de dos meses, referéndum superado en cada provincia, aprobación por las Cortes por la vía
+que corresponda y sanción y promulgación.
 
 Se modelan los requisitos, no la sucesión de los pasos: el referéndum del paso 5.º es posterior a la
 aprobación por las Cortes y aquí solo cuenta como condición. Tampoco se modela el concurso y
 asistencia de la delegación de la Asamblea proponente en la Comisión (paso 2.º). -/
-def Tramite151.Aprobado (t : Tramite151) : Prop :=
-  Mayoria.absoluta.Alcanza t.asamblea ∧ t.examinadoEnDosMeses = true ∧ t.ReferendumSuperado ∧
-    t.CortesAprobaron ∧ t.sancionYPromulgacion = true
+def Tramite151.Aprobado (diasPorDosMeses : Nat) (t : Tramite151) : Prop :=
+  Mayoria.absoluta.Alcanza t.asamblea ∧ t.asamblea.Coherente ∧
+    DentroDeDias t.diaDeRemision t.diaDeExamen diasPorDosMeses ∧ t.ReferendumSuperado ∧
+      t.CortesAprobaron ∧ t.sancionYPromulgacion = true
 
-instance (t : Tramite151) : Decidable t.Aprobado := by
+instance (diasPorDosMeses : Nat) (t : Tramite151) : Decidable (t.Aprobado diasPorDosMeses) := by
   unfold Tramite151.Aprobado
   infer_instance
 
 /-- Un trámite del art. 151.2 completo y conforme. -/
 def tramiteCompleto (acuerdo : Bool) : Tramite151 :=
   { asamblea := { miembros := 50, aFavor := 30, enContra := 20 }
-    examinadoEnDosMeses := true
+    diaDeRemision := 0
+    diaDeExamen := 60
     acuerdo := acuerdo
     ratificacionPorLosPlenos := true
     aprobacionLegislativa := true
     provincias := [⟨600, 400⟩]
     sancionYPromulgacion := true }
 
-example : (tramiteCompleto true).Aprobado := by decide
-example : (tramiteCompleto false).Aprobado := by decide
+example : (tramiteCompleto true).Aprobado 61 := by decide
+example : (tramiteCompleto false).Aprobado 61 := by decide
+/-- Con una conversión de dos meses en 61 días, el examen el día 60 está en plazo. -/
+example : (tramiteCompleto true).Aprobado 60 := by decide
 
 /-- Sin la mayoría absoluta de la Asamblea de Parlamentarios no hay Estatuto del art. 151.2. -/
-theorem la_asamblea_necesita_mayoria_absoluta :
-    ¬ ({ tramiteCompleto true with asamblea := { miembros := 50, aFavor := 25, enContra := 25 } } : Tramite151).Aprobado := by decide
+theorem la_asamblea_necesita_mayoria_absoluta (diasPorDosMeses : Nat) :
+    ¬ ({ tramiteCompleto true with asamblea := { miembros := 50, aFavor := 25, enContra := 25 } } :
+        Tramite151).Aprobado diasPorDosMeses := by
+  have h : ¬ Mayoria.absoluta.Alcanza
+      ({ miembros := 50, aFavor := 25, enContra := 25 } : Votacion) := by decide
+  intro hc
+  exact h hc.1
+
+/-- Fuera del plazo de dos meses para el examen por la Comisión Constitucional no hay Estatuto del
+art. 151.2 ([CE 151.2.2.º]). -/
+theorem fuera_del_plazo_de_dos_meses_no_hay_estatuto (diasPorDosMeses : Nat)
+    (h : diasPorDosMeses < 60) :
+    ¬ (tramiteCompleto true).Aprobado diasPorDosMeses := by
+  intro hc
+  have h2 : (60 : Nat) ≤ 0 + diasPorDosMeses := hc.2.2.1.2
+  omega
 
 /-- Si una provincia rechaza el proyecto en referéndum no hay aprobación, aunque las Cámaras lo
 ratifiquen y el Rey lo sancione. -/
-theorem sin_referendum_no_hay_estatuto (t : Tramite151)
-    (h : t.provincias.all (fun r => decide r.Aprobado) = false) : ¬ t.Aprobado := by
-  simp [Tramite151.Aprobado, Tramite151.ReferendumSuperado, h]
+theorem sin_referendum_no_hay_estatuto (diasPorDosMeses : Nat) (t : Tramite151)
+    (h : t.provincias.all (fun r => decide r.Aprobado) = false) : ¬ t.Aprobado diasPorDosMeses := by
+  intro hc
+  have := hc.2.2.2.1.2
+  simp [h] at this
+
+/-- Sin ninguna provincia no hay referéndum que superar y, por tanto, no hay Estatuto del
+art. 151.2: el silencio de la lista no aprueba nada ([CE 151.2.4.º]). -/
+theorem sin_provincias_no_hay_referendum (diasPorDosMeses : Nat) (t : Tramite151)
+    (h : t.provincias = []) : ¬ t.Aprobado diasPorDosMeses := by
+  intro hc
+  have := hc.2.2.2.1.1
+  simp [h] at this
 
 /-- Resultado del referéndum en el conjunto de las provincias. -/
 structure Resultado151_3 where
@@ -1408,44 +2014,6 @@ aprobaron. -/
 theorem el_rechazo_parcial_no_impide_la_comunidad :
     (⟨2, 1⟩ : Resultado151_3).PuedeConstituirse := by decide
 
-/-! ### Las vías de acceso, comparadas -/
-
-/-- Vías de acceso a la autonomía que regula el Título VIII. -/
-inductive ViaAcceso where
-  | articulo143
-  | articulo151
-  | articulo144c
-  | disposicionTransitoriaQuinta
-  deriving Repr, DecidableEq
-
-/-- ¿Exige la vía la iniciativa de las Diputaciones y de los municipios del art. 143.2? -/
-def exigeIniciativaLocal : ViaAcceso → Bool
-  | .articulo143 | .articulo151 => true
-  | .articulo144c | .disposicionTransitoriaQuinta => false
-
-/-- ¿Exige la vía esperar los cinco años del art. 148.2? -/
-def esperaCincoAnios : ViaAcceso → Bool
-  | .articulo143 => true
-  | _ => false
-
-/-- ¿Exige la vía ley orgánica de las Cortes Generales? -/
-def exigeLeyOrganica : ViaAcceso → Bool
-  | .articulo144c | .disposicionTransitoriaQuinta => true
-  | _ => false
-
-/-- [CE 144.c] La vía del art. 144.c prescinde de la iniciativa de las Corporaciones locales: la
-sustituye la ley orgánica de las Cortes. -/
-theorem la_via_del_144_c_prescinde_de_la_iniciativa_local :
-    exigeIniciativaLocal .articulo144c = false := by decide
-
-/-- [CE 151.1] La vía del art. 151 no espera los cinco años del art. 148.2. -/
-theorem la_via_del_151_no_espera_cinco_anios : esperaCincoAnios .articulo151 = false := by decide
-
-/-- Solo la vía ordinaria del art. 143 espera los cinco años. -/
-theorem solo_el_143_espera_cinco_anios (v : ViaAcceso) (h : esperaCincoAnios v = true) :
-    v = .articulo143 := by
-  cases v <;> simp_all [esperaCincoAnios]
-
 /-! ## La organización institucional (art. 152) -/
 
 /-- Organización institucional de una Comunidad de las del art. 151. -/
@@ -1458,6 +2026,11 @@ structure OrganizacionInstitucional where
   presidenteElegidoPorLaAsamblea : Bool
   /-- ¿El Presidente es nombrado por el Rey? -/
   presidenteNombradoPorElRey : Bool
+  /-- ¿Hay un Consejo de Gobierno con funciones ejecutivas y administrativas? -/
+  consejoDeGobiernoConFuncionesEjecutivas : Bool
+  /-- ¿El Presidente dirige el Consejo de Gobierno y ostenta la suprema representación de la
+  Comunidad y la ordinaria del Estado en ella? -/
+  presidenteDirigeYRepresenta : Bool
   /-- ¿El Presidente y el Consejo de Gobierno responden políticamente ante la Asamblea? -/
   responsabilidadAnteLaAsamblea : Bool
   /-- ¿Un Tribunal Superior de Justicia culmina la organización judicial en la Comunidad? -/
@@ -1467,15 +2040,17 @@ structure OrganizacionInstitucional where
   deriving Repr
 
 /-- [CE 152.1] Organización institucional conforme: Asamblea Legislativa elegida por sufragio
-universal con representación proporcional que asegure las diversas zonas; Presidente elegido por la
-Asamblea de entre sus miembros y nombrado por el Rey; responsabilidad política ante la Asamblea;
-Tribunal Superior de Justicia que culmina la organización judicial; instancias agotadas en el
-territorio. -/
+universal con representación proporcional que asegure las diversas zonas; Consejo de Gobierno con
+funciones ejecutivas y administrativas; Presidente elegido por la Asamblea de entre sus miembros y
+nombrado por el Rey, que dirige el Consejo de Gobierno y ostenta la suprema representación de la
+Comunidad y la ordinaria del Estado en ella; responsabilidad política ante la Asamblea; Tribunal
+Superior de Justicia que culmina la organización judicial; instancias agotadas en el territorio. -/
 def OrganizacionInstitucional.Conforme (o : OrganizacionInstitucional) : Prop :=
   o.asambleaPorSufragioUniversal = true ∧ o.representacionProporcionalYZonas = true ∧
-    o.presidenteElegidoPorLaAsamblea = true ∧ o.presidenteNombradoPorElRey = true ∧
-    o.responsabilidadAnteLaAsamblea = true ∧ o.tribunalSuperiorDeJusticia = true ∧
-    o.instanciasAgotadasEnElTerritorio = true
+    o.consejoDeGobiernoConFuncionesEjecutivas = true ∧ o.presidenteElegidoPorLaAsamblea = true ∧
+      o.presidenteNombradoPorElRey = true ∧ o.presidenteDirigeYRepresenta = true ∧
+        o.responsabilidadAnteLaAsamblea = true ∧ o.tribunalSuperiorDeJusticia = true ∧
+          o.instanciasAgotadasEnElTerritorio = true
 
 instance (o : OrganizacionInstitucional) : Decidable o.Conforme := by
   unfold OrganizacionInstitucional.Conforme
@@ -1485,8 +2060,10 @@ instance (o : OrganizacionInstitucional) : Decidable o.Conforme := by
 def organizacionDePrueba : OrganizacionInstitucional :=
   { asambleaPorSufragioUniversal := true
     representacionProporcionalYZonas := true
+    consejoDeGobiernoConFuncionesEjecutivas := true
     presidenteElegidoPorLaAsamblea := true
     presidenteNombradoPorElRey := true
+    presidenteDirigeYRepresenta := true
     responsabilidadAnteLaAsamblea := true
     tribunalSuperiorDeJusticia := true
     instanciasAgotadasEnElTerritorio := true }
@@ -1496,11 +2073,23 @@ example : ¬ ({ organizacionDePrueba with presidenteNombradoPorElRey := false } 
     OrganizacionInstitucional).Conforme := by decide
 example : ¬ ({ organizacionDePrueba with responsabilidadAnteLaAsamblea := false } :
     OrganizacionInstitucional).Conforme := by decide
+/-- Sin Consejo de Gobierno con funciones ejecutivas y administrativas no se cumple el art. 152.1. -/
+example : ¬ ({ organizacionDePrueba with consejoDeGobiernoConFuncionesEjecutivas := false } :
+    OrganizacionInstitucional).Conforme := by decide
+/-- Un Presidente que no dirija el Consejo de Gobierno ni represente a la Comunidad tampoco. -/
+example : ¬ ({ organizacionDePrueba with presidenteDirigeYRepresenta := false } :
+    OrganizacionInstitucional).Conforme := by decide
 
 /-- El Presidente de la Comunidad lo nombra el Rey, pero lo elige la Asamblea: el nombramiento real
 no es elección. -/
 theorem el_presidente_lo_elige_la_asamblea (o : OrganizacionInstitucional) (h : o.Conforme) :
-    o.presidenteElegidoPorLaAsamblea = true := h.2.2.1
+    o.presidenteElegidoPorLaAsamblea = true := h.2.2.2.1
+
+/-- El Consejo de Gobierno del art. 152.1 tiene funciones ejecutivas y administrativas: una
+organización que no lo prevea no es conforme. -/
+theorem sin_consejo_de_gobierno_no_es_conforme (o : OrganizacionInstitucional)
+    (h : o.consejoDeGobiernoConFuncionesEjecutivas = false) : ¬ o.Conforme := by
+  simp [OrganizacionInstitucional.Conforme, h]
 
 /-- Sin Tribunal Superior de Justicia la organización del art. 152.1 no está completa. -/
 theorem sin_tribunal_superior_no_es_conforme (o : OrganizacionInstitucional)
@@ -1513,29 +2102,40 @@ structure ModificacionEstatuto where
   porElProcedimientoDelEstatuto : Bool
   /-- ¿Hay referéndum entre los electores inscritos en los censos correspondientes? -/
   conReferendum : Bool
+  /-- ¿La aprueban las Cortes Generales por ley orgánica (art. 147.3)? -/
+  aprobadaPorLasCortesPorLeyOrganica : Bool := true
   deriving Repr
 
 /-- [CE 152.2] Los Estatutos aprobados por la vía del art. 151 solo pueden modificarse mediante los
 procedimientos en ellos establecidos y con referéndum entre los electores inscritos en los censos
-correspondientes. -/
+correspondientes. La reforma sigue siendo la del art. 147.3: las Cortes la aprueban por ley orgánica,
+además de cumplirse estas dos exigencias. -/
 def ModificacionEstatuto.Valida (m : ModificacionEstatuto) : Prop :=
-  m.porElProcedimientoDelEstatuto = true ∧ m.conReferendum = true
+  m.porElProcedimientoDelEstatuto = true ∧ m.conReferendum = true ∧
+    m.aprobadaPorLasCortesPorLeyOrganica = true
 
 instance (m : ModificacionEstatuto) : Decidable m.Valida := by
   unfold ModificacionEstatuto.Valida
   infer_instance
 
-example : (⟨true, true⟩ : ModificacionEstatuto).Valida := by decide
-example : ¬ (⟨true, false⟩ : ModificacionEstatuto).Valida := by decide
-example : ¬ (⟨false, true⟩ : ModificacionEstatuto).Valida := by decide
+example : (⟨true, true, true⟩ : ModificacionEstatuto).Valida := by decide
+example : ¬ (⟨true, false, true⟩ : ModificacionEstatuto).Valida := by decide
+example : ¬ (⟨false, true, true⟩ : ModificacionEstatuto).Valida := by decide
+example : ¬ (⟨true, true, false⟩ : ModificacionEstatuto).Valida := by decide
 
 /-- El art. 152.2 añade el referéndum al procedimiento del art. 147.3: una reforma que cumple el
 147.3 (procedimiento del Estatuto y ley orgánica de las Cortes) no basta para modificar un Estatuto
 del art. 151. -/
 theorem el_151_exige_un_referendum_que_el_147_3_no_exige :
     (⟨true, true, .leyOrganica⟩ : ReformaEstatuto).Valida ∧
-      ¬ (⟨true, false⟩ : ModificacionEstatuto).Valida := by
+      ¬ (ModificacionEstatuto.mk true false true).Valida := by
   decide
+
+/-- La modificación de un Estatuto del art. 151 exige además la ley orgánica de las Cortes: el
+referéndum no la sustituye ([CE 152.2] con el art. 147.3). -/
+theorem la_modificacion_exige_las_cortes (m : ModificacionEstatuto)
+    (h : m.aprobadaPorLasCortesPorLeyOrganica = false) : ¬ m.Valida := by
+  simp [ModificacionEstatuto.Valida, h]
 
 /-- [CE 152.3] Circunscripción territorial propia creada por agrupación de municipios limítrofes. -/
 structure Circunscripcion where
@@ -1700,11 +2300,12 @@ structure Coaccion where
 
 /-- [CE 155.1] El Gobierno puede adoptar las medidas necesarias si la Comunidad incumple sus
 obligaciones o atenta gravemente al interés general, previo requerimiento al Presidente de la
-Comunidad y, de no ser atendido, con la aprobación por mayoría absoluta del Senado. -/
+Comunidad y, de no ser atendido, con la aprobación por mayoría absoluta del Senado. La votación ha
+de ser coherente: no se aprueba con más votos que senadores. -/
 def Coaccion.Habilitada (c : Coaccion) : Prop :=
   (c.incumplimiento = true ∨ c.atentaAlInteresGeneral = true) ∧
     c.requerimientoAlPresidente = true ∧ c.atendidoElRequerimiento = false ∧
-    Mayoria.absoluta.Alcanza c.senado
+    Mayoria.absoluta.Alcanza c.senado ∧ c.senado.Coherente
 
 instance (c : Coaccion) : Decidable c.Habilitada := by
   unfold Coaccion.Habilitada
@@ -1747,7 +2348,14 @@ theorem sin_absoluta_del_senado_no_hay_coaccion (c : Coaccion)
 /-- La coacción del art. 155.1 no depende del Congreso: la Constitución solo exige la aprobación del
 Senado. -/
 theorem la_coaccion_solo_exige_el_senado (c : Coaccion) (h : c.Habilitada) :
-    Mayoria.absoluta.Alcanza c.senado := h.2.2.2
+    Mayoria.absoluta.Alcanza c.senado := h.2.2.2.1
+
+/-- Una votación del Senado con más votos que senadores no habilita la coacción del art. 155.1,
+aunque la mayoría aritmética salga: no se aprueba con votos que no existen. -/
+theorem una_votacion_incoherente_no_habilita_la_coaccion (c : Coaccion)
+    (h : ¬ c.senado.Coherente) : ¬ c.Habilitada := by
+  intro hc
+  exact h hc.2.2.2.2
 
 /-- Instrucciones del Gobierno a las autoridades de las Comunidades para ejecutar las medidas del
 art. 155.1. -/
@@ -1848,19 +2456,28 @@ def recursosPrevistos : List RecursoAutonomico :=
   [.impuestosCedidosYRecargos, .impuestosTasasYContribucionesPropias,
     .fondoDeCompensacionYAsignaciones, .rendimientosDelPatrimonio, .productoDeOperacionesDeCredito]
 
-/-- [CE 157.1] Todo recurso de una Comunidad pertenece a una de las cinco clases enumeradas: el
-precepto no deja la lista abierta. -/
-def EsRecursoPrevisto (r : RecursoAutonomico) : Prop := estaEn r recursosPrevistos = true
+/-- Un recurso de una Comunidad: la clase del art. 157.1 a que pertenece. `none` es un recurso que la
+enumeración no contempla. -/
+structure Recurso where
+  /-- Clase del art. 157.1 a que pertenece el recurso, si pertenece a alguna. -/
+  clase : Option RecursoAutonomico := none
+  deriving Repr
 
-instance (r : RecursoAutonomico) : Decidable (EsRecursoPrevisto r) :=
-  inferInstanceAs (Decidable (_ = true))
+/-- [CE 157.1] Todo recurso de una Comunidad ha de encajar en una de las cinco clases enumeradas: el
+precepto no deja la lista abierta ni enumera una clase residual. -/
+def Recurso.EsDel157_1 (r : Recurso) : Prop := r.clase.isSome = true
 
-example : EsRecursoPrevisto .productoDeOperacionesDeCredito := by decide
-example : EsRecursoPrevisto .impuestosCedidosYRecargos := by decide
+instance (r : Recurso) : Decidable r.EsDel157_1 := inferInstanceAs (Decidable (_ = true))
 
-/-- [CE 157.1] Las cinco clases de recursos cubren todas las fuentes que el precepto admite. -/
-theorem todos_los_recursos_estan_previstos (r : RecursoAutonomico) : EsRecursoPrevisto r := by
-  cases r <;> decide
+example : (⟨some .productoDeOperacionesDeCredito⟩ : Recurso).EsDel157_1 := by decide
+example : (⟨some .impuestosCedidosYRecargos⟩ : Recurso).EsDel157_1 := by decide
+example : ¬ (⟨none⟩ : Recurso).EsDel157_1 := by decide
+
+/-- [CE 157.1] Un recurso que no encaja en ninguna de las cinco clases no es recurso de la Comunidad
+a efectos del precepto. -/
+theorem un_recurso_fuera_de_la_lista_no_cabe (r : Recurso) (h : r.clase = none) :
+    ¬ r.EsDel157_1 := by
+  simp [Recurso.EsDel157_1, h]
 
 /-- [CE 157.1] La lista del art. 157.1 tiene cinco clases. -/
 theorem la_lista_de_recursos_tiene_cinco_clases : recursosPrevistos.length = 5 := rfl
