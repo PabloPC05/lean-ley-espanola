@@ -33,3 +33,4 @@ import LeyEspanola.CE.Disposiciones
 import LeyEspanola.CE.TituloX
 import LeyEspanola.CE.Integracion
 import LeyEspanola.CE.Flujos
+import LeyEspanola.Pruebas.AdversarialesB
