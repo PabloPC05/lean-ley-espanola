@@ -133,6 +133,16 @@ structure Criterios where
   Fuente: LIRPF arts. 40.1 y 40.2 (texto consolidado,
   https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764). -/
   interesLegalAdmitePrueba : Bool := false
+  /-- DA 33.ª.2 frente a DA 33.ª.7: ¿obliga a presentar autoliquidación un premio de cuantía
+  exactamente igual al importe exento (40.000 €) sin retención? El apartado 2 exime los de importe
+  «igual o inferior», mientras que el apartado 7 libera de autoliquidar los de cuantía «inferior».
+  `true` = sí obliga a autoliquidar por cuota cero (lectura literal del apartado 7, adoptada);
+  `false` = no obliga, asimilando la exención íntegra del apartado 2 a la liberación del 7.
+  Caso: premio de 40.000 € sin retención: con `true` existe obligación de autoliquidar; con `false`,
+  no.
+  Fuente: LIRPF DA 33.ª.2 y DA 33.ª.7 (texto consolidado,
+  https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764). -/
+  exentoIgualObligaAutoliquidar : Bool := true
 
 /-! ## Artículo 40.1: valor normal de mercado y prueba en contrario -/
 
@@ -680,8 +690,9 @@ theorem prorrateo_suma_no_excede (importe total c1 c2 : Centimos) (h : c1 + c2 �
 
 /-- [LIRPF DA33.2] Cuantía exenta que corresponde al contribuyente: la del premio, prorrateada entre los
 cotitulares en función de la cuota que les corresponda cuando la titularidad es compartida.
-Interpretación: el prorrateo alcanza a la cuantía exenta y no al importe del premio, y se aplica después
-de la reducción proporcional del párrafo segundo, que es el orden de los párrafos.
+Interpretación: esta función prorratea la cuantía exenta después de la reducción proporcional del
+párrafo segundo (orden de los párrafos); el importe del premio atribuible a cada cotitular se
+prorratea por separado en `importeDelContribuyente`.
 Caso: premio de 100.000 euros en un décimo de titularidad compartida al 50 %: el cotitular tiene 20.000
 euros de cuantía exenta; sin compartir, tendría 40.000.
 Fuente: LIRPF DA 33.2, párrafo tercero. -/
@@ -928,21 +939,25 @@ theorem devengo_en_la_fecha_del_abono (f : Fecha) : (Abono.mk true f).devengo = 
 /-! ## Disposición adicional trigésima tercera, apartado 7: obligación de autoliquidar -/
 
 /-- [LIRPF DA33.7] Obligación de presentar autoliquidación por el gravamen especial: existe cuando el
-premio está sujeto, no es de cuantía inferior a la exenta y no se practicó retención o ingreso a
-cuenta.
+premio está sujeto, no queda liberado por razón de cuantía frente al importe exento y no se practicó
+retención o ingreso a cuenta.
 Fricción: el apartado libera de autoliquidar los premios de cuantía «inferior» al importe exento,
-mientras que el apartado 2 exime los de importe «igual o inferior»; un premio de exactamente la cuantía
-exenta está exento y, leído al pie de la letra, obliga a autoliquidar por cuota cero.
-Caso: premio de 40.000 euros sin retención: la base es 0 y la obligación existe; premio de 39.999
-euros, no.
+mientras que el apartado 2 exime los de importe «igual o inferior»; el criterio
+`Criterios.exentoIgualObligaAutoliquidar` parametriza ambos extremos (`true` = literal, obliga por
+cuota cero; `false` = no obliga).
+Caso: premio de 40.000 euros sin retención: con `c.exentoIgualObligaAutoliquidar = true` la obligación
+existe; con `false`, no.
 Fuente: LIRPF DA 33.7, párrafo segundo (texto consolidado,
 https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764). -/
-def DebeAutoliquidar (p : Premio) : Prop :=
-  p.sujetoAGravamen ∧ ¬ importeDelContribuyente p < cuantiaExentaDelContribuyente p ∧
+def DebeAutoliquidar (p : Premio) (c : Criterios := {}) : Prop :=
+  p.sujetoAGravamen ∧
+    (if c.exentoIgualObligaAutoliquidar
+     then ¬ importeDelContribuyente p < cuantiaExentaDelContribuyente p
+     else cuantiaExentaDelContribuyente p < importeDelContribuyente p) ∧
     p.retencionPracticada = false
 
-instance (p : Premio) : Decidable (DebeAutoliquidar p) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (p : Premio) (c : Criterios) : Decidable (DebeAutoliquidar p c) := by
+  unfold DebeAutoliquidar; infer_instance
 
 example : DebeAutoliquidar { premioMetalico (euros 50000) with retencionPracticada := false } := by
   decide
@@ -951,6 +966,10 @@ example : ¬ DebeAutoliquidar { premioMetalico (euros 50000) with retencionPract
 example : ¬ DebeAutoliquidar { premioMetalico (euros 30000) with retencionPracticada := false } := by
   decide
 example : DebeAutoliquidar { premioMetalico (euros 40000) with retencionPracticada := false } := by
+  decide
+example :
+    ¬ DebeAutoliquidar { premioMetalico (euros 40000) with retencionPracticada := false }
+        { exentoIgualObligaAutoliquidar := false } := by
   decide
 example :
     ¬ DebeAutoliquidar
@@ -1076,7 +1095,7 @@ example :
 /-! ## Propuestas para el núcleo -/
 
 /-! `prorratear`, `div_add_div_le` y `aplicarPB_veinte` no son específicos de esta disposición adicional:
-el prorrateo entre cotitulares aparece en los arts. 51.7, 81 bis.1 y 95 LIRPF y en la DT 18.ª, y el 20
+el prorrateo entre cotitulares aparece en los arts. 61.1.ª, 81 bis.1, 84.6 y 85.3 LIRPF, y el 20
 por ciento se repite en la DA 33.ª y en el art. 101. Si otro módulo de `LeyEspanola/IRPF/` los necesita,
 deberían subir a `LeyEspanola/IRPF/Tipos.lean`, que es el vocabulario común del impuesto, en lugar de
 duplicarse aquí. -/

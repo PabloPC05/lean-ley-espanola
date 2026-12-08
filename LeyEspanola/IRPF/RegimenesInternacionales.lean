@@ -337,7 +337,16 @@ def umbralDeParticipacion91 : PuntosBasicos := 5000
 
 /-- [LIRPF 91.1.a] Participación del contribuyente y de las personas y entidades cuyas
 participaciones se agregan para alcanzar el 50 %: entidades vinculadas en el sentido del art. 18 de
-la Ley del Impuesto sobre Sociedades y parientes hasta el segundo grado, incluido el cónyuge. -/
+la Ley del Impuesto sobre Sociedades y parientes hasta el segundo grado, incluido el cónyuge.
+
+Simplificación: se modela un único porcentaje por sujeto asumiendo que `propia`, `vinculadas` y
+`parientes` se miden sobre el mismo parámetro (capital, fondos propios, resultados o derechos de
+voto), sin mezclar parámetros distintos.
+Caso: 30 % en capital del contribuyente y 25 % en derechos de voto de un hermano no alcanzan el
+50 % en un mismo parámetro conforme al art. 91.1.a; el llamador debe evaluar cada parámetro por
+separado.
+Fuente: art. 91.1.a LIRPF («en el capital, los fondos propios, los resultados o los derechos de
+voto»). -/
 structure Participacion91 where
   /-- Participación del propio contribuyente en el capital, los fondos propios, los resultados o los
   derechos de voto. -/
@@ -413,7 +422,6 @@ def tributacionInferiorAl75 (satisfecho segunNormasEspanolas : Centimos) : Bool 
 example : tributacionInferiorAl75 (euros 1000) (euros 2000) = true := by decide
 example : tributacionInferiorAl75 (euros 1500) (euros 2000) = false := by decide
 example : tributacionInferiorAl75 (euros 1499) (euros 2000) = true := by decide
-example : tributacionInferiorAl75 (euros 1500) (euros 2000) = false := by decide
 
 /-- [LIRPF 91.1.b] La letra b) compara importes: pagar menos del 75 % de lo que se pagaría en España. -/
 theorem tributacionInferiorAl75_iff (satisfecho segunNormasEspanolas : Nat) :
@@ -1251,13 +1259,14 @@ theorem rendimientosAlcanzanEl85_iff (rendimientos contraprestacion : Nat) :
       (rendimientos + contraprestacion) * 85 ≤ rendimientos * 100 := by
   simp [rendimientosAlcanzanEl85]
 
-/-- La regla del 85 % equivale a que la contraprestación no supere el 15 % de los rendimientos. -/
+/-- La regla del 85 % equivale a que la contraprestación no supere el 15 % de la suma total
+(`rendimientos + contraprestacion`), es decir `85 c ≤ 15 r`. -/
 theorem aritmeticaDel85 (rendimientos contraprestacion : Nat) :
     ((rendimientos + contraprestacion) * 85 ≤ rendimientos * 100) ↔
       contraprestacion * 85 ≤ rendimientos * 15 := by omega
 
 /-- [LIRPF 92.2] La regla del 85 % equivale a exigir que la contraprestación por los derechos de
-imagen no supere el 15 % de los rendimientos del trabajo: 85 c ≤ 15 r. -/
+imagen no supere el 15 % de la suma de rendimientos del trabajo más contraprestación: `85 c ≤ 15 r`. -/
 theorem la_regla_del_85_equivale_a_la_del_15 (rendimientos contraprestacion : Nat) :
     rendimientosAlcanzanEl85 rendimientos contraprestacion = true ↔
       contraprestacion * 85 ≤ rendimientos * 15 := by
@@ -1827,7 +1836,14 @@ def diferenciaPresunta95 (valorDeAdquisicion : Centimos) : Centimos :=
   aplicarPorcentaje valorDeAdquisicion 15
 
 /-- [LIRPF 95.1] [LIRPF 95.3] Diferencia que se imputa en la base imponible: la presunta mientras no se
-destruya la presunción y la efectiva cuando se destruye. -/
+destruya la presunción y la efectiva cuando se destruye.
+
+Duda: el art. 95.3 fija la presunción en el 15 % del «valor de adquisición», sin precisar si en
+ejercicios posteriores debe tomarse el valor original o el valor ya minorado por los beneficios
+distribuidos del art. 95.2; el parámetro `valorDeAdquisicion` permite pasar cualquiera de ambos.
+Caso: con 20.000 € de adquisición original y 5.000 € de beneficios distribuidos, el 15 % da 3.000 €
+sobre el valor original o 2.250 € sobre el valor minorado.
+Fuente: art. 95.2 y 95.3 LIRPF. -/
 def diferenciaImputable95 (valorLiquidativo valorDeAdquisicion : Centimos)
     (pruebaEnContrario : Bool) : Centimos :=
   if pruebaEnContrario then diferenciaPositiva95 valorLiquidativo valorDeAdquisicion

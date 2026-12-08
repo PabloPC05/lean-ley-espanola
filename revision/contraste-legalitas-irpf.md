@@ -46,8 +46,9 @@ BOE (`fuentes/es/BOE-A-2006-20764.md`, última actualización 25/11/2026) y el R
 - **Justificación:** Confirmados los criterios del art. 23.1.a.1.º (exceso 4 años), art. 23.2 (exclusión parcial en regularización, conservación en extemporánea sin requerimiento), orden 23.2/23.3, art. 85 y DA 55.ª (descartando una DT 38.ª falsa que la IA retiró tras réplica). Defectos reales: (1) el suelo del art. 24 opera sobre `Saldo` (pudiendo elevar un neto negativo) y **después** de la reducción del art. 23.2; (2) DT 38.ª.3 (80 % en prórroga tácita) no era alcanzable para contratos anteriores a 1/12/2026; (3) art. 23.2.c usaba `&&` en lugar de `||` para vivienda acogida a programa público con limitación de renta.
 
 ### 07. Arts. 25, 26, DA 3.ª y DA 26.ª — Capital mobiliario, PIAS y PALP (`LeyEspanola/IRPF/CapitalMobiliario.lean`)
-- **Hilo Legálitas:** *(auditoría en curso)*
-- **Veredicto:** *(pendiente)*
+- **Hilos Legálitas:** `ac092c68-c3fb-45cb-932b-2bc753360f0a`, `e033df89-bf4b-41b6-872b-30b64ad395eb`
+- **Veredicto:** `CORREGIR`
+- **Justificación:** Confirmados todas las tablas de porcentajes (40/35/28/24/20/8 % y 12/16/20/25 %), la laguna literal de los 70 años en el art. 25.3.a).2.º resuelta al 8 % (Manual práctico AEAT de PIAS; descartadas citas V0567-08 y V0095-12 que la IA retiró), la matriz de gastos del art. 26.1 y los requisitos numéricos de PIAS y PALP. Defectos reales: (1) DA 26.ª.1.e exigía `garantiaDelCapitalPB = 10000` en lugar de `10000 ≤ garantiaDelCapitalPB` («inferior al 100 %»); (2) cita `[LIRPF DA26.3]` → `[LIRPF DA26.6]`; (3) citar `[LIRPF DA3.h]` (remisión a `porcentajeVitalicia`); (4) corregir fecha en `Caso:` de años enteros (`31/12/2019`); (5) documentar jerarquía en disposición parcial PIAS, asimetría SIALP/SIALPFE, fuente del Manual AEAT y simplificaciones de `cumpleLimite` y `Gasto`.
 
 ### 08. Arts. 27–32 y DT 32.ª — Actividades económicas (`LeyEspanola/IRPF/ActividadesEconomicas.lean`)
 - **Hilo Legálitas:** `89a22707-726d-4014-87e7-1a6ba7fbee34`
@@ -93,3 +94,27 @@ BOE (`fuentes/es/BOE-A-2006-20764.md`, última actualización 25/11/2026) y el R
 - **Hilo Legálitas:** `20d6dc95-b173-4f42-aa12-a0634222cbd1`
 - **Veredicto:** `CORREGIR` (`Gestion.lean`) / `MANTENER` (`RegimenesTransitorios.lean`)
 - **Justificación:** Confirmados el art. 93 (escala marginal 24 %/47 %: 700.000 € → 191.000 €), los umbrales vigentes del art. 96 (22.000 €, 15.876 € y 1.500 € tras la derogación del RDL 9/2024; criterio `imvObligaDeclarar := false`), y las DT 2.ª, DT 9.ª (400.000 €) y DT 12.ª. Defectos reales en `Gestion.lean`: (1) `seMantieneElLimiteDeLosVeintidosMil` sacaba `prestacionesPasivasProcedimientoEspecial` fuera del guarda `1 < numeroPagadores`, neutralizando indebidamente los supuestos 96.3.b/c/d; (2) `valorCapitalizacion` del art. 95 bis.3.b calculaba el 20 % (`aplicarPB 2000`, 100.000 → 20.000 €) en lugar de capitalizar al 20 % (`× 5`, 100.000 → 500.000 €).
+
+---
+
+## Lote 2 — Bloques restantes (cobertura del 100 % de los módulos sustantivos)
+
+### 17. Arts. 12–14 — Período impositivo, devengo e imputación temporal (`LeyEspanola/IRPF/ImputacionTemporal.lean`)
+- **Hilo Legálitas:** `977eb5c4-f47bd9076f81653b`
+- **Veredicto:** `MANTENER`
+- **Justificación:** Confirmadas todas las reglas de los arts. 12–14 frente al BOE: período anual y devengo 31/12, período inferior por fallecimiento, atrasos del art. 14.2.b (exención de sanción/intereses/recargo condicionada al plazo de presentación), operaciones a plazos > 1 año y prevalencia de la exclusión de rentas vitalicias del art. 14.2.d, créditos vencidos y no cobrados del art. 14.2.k, y cambio de residencia/fallecimiento (arts. 14.3 y 14.4). Descartada cita inexistente de la IA a un «art. 64.2 RIRPF».
+
+### 18. Arts. 40–41 y DA 33.ª — Reglas de valoración y gravamen especial de loterías (`LeyEspanola/IRPF/ValoracionYLoterias.lean`)
+- **Hilo Legálitas:** `9fee69c4-1ece-46c1-b2fc-a94f3da50283`
+- **Veredicto:** `CORREGIR` (documentación y `Criterios`)
+- **Justificación:** Confirmados los arts. 40.1, 40.2 (criterio literal sin prueba en contrario en interés legal), art. 41, exención de 40.000 € / 0,50 €, prorrateo de premios compartidos y gross-up 5/4 en especie (DA 33.ª). Se corrigen: (1) remisiones erróneas en «Propuestas para el núcleo» (arts. 61.1.ª, 81 bis.1, 84.6 y 85.3 en lugar de 51.7/95/DT 18.ª); (2) aclaración del docstring de `cuantiaExentaDelContribuyente`; (3) exposición en `Criterios.exentoIgualObligaAutoliquidar` de la fricción DA 33.ª.2 vs. DA 33.ª.7 para premios de exactamente 40.000 €.
+
+### 19. Arts. 91–92, 94–95 ter y DA 66.ª — Regímenes internacionales y financieros (`LeyEspanola/IRPF/RegimenesInternacionales.lean`)
+- **Hilo Legálitas:** `56350a82-c77c-44d9-91c7-3b147373dbda`
+- **Veredicto:** `CORREGIR` (solo documentación e higiene)
+- **Justificación:** Confirmadas todas las reglas, umbrales y teoremas contra el BOE: 50 % y <75 % en TFI (art. 91), 85 % exacto en derechos de imagen (art. 92), >500 socios en IIC (art. 94), presunción *iuris tantum* del 15 % en paraísos fiscales (art. 95), Cuenta Financia Europa (art. 95 ter y DA 66.ª). Corregidos 4 detalles documentales: glosa aritmética del 15 % sobre la suma total en art. 92.2, `Simplificación:` en `Participacion91`, `Duda:` en `diferenciaImputable95` y eliminación de un `example` duplicado.
+
+### 20. Arts. 99–101 — Pagos a cuenta, retenciones e ingresos a cuenta (`LeyEspanola/IRPF/PagosACuenta.lean`)
+- **Hilo Legálitas:** `2b23adae-2e65-4b61-845b-c39a80b899fa`
+- **Veredicto:** `CORREGIR`
+- **Justificación:** Confirmados la escala del art. 101.1, los tipos de 101.2/101.9/101.10/101.11 y los tres `Criterios` (reducción Ceuta y Melilla, elevación al íntegro en sector público y retención en exceso). Defectos reales corregidos: (1) separación en el art. 101.5.a / art. 95.1 RIRPF entre el 7 % incondicional de recaudadores municipales, mediadores de seguros y delegados comerciales de SELAE (letras a–c) frente al umbral de 15.000 €/75 % exclusivo de la letra d); (2) requisito de `comunicadaAlPagador` en inicio de actividad y letra d); (3) condiciones específicas de Ceuta y Melilla en 101.4 y 101.8; (4) errata de docstring 1 % → 2 % en forestales; (5) enunciado real del límite del 20 % en `elPagoACuentaDelTransmitenteSeQuedaEnElVeintePorCiento`.

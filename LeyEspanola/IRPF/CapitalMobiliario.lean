@@ -33,7 +33,8 @@ Se formaliza:
 * la reducción del 30 % de los rendimientos del art. 25.4 con período de generación superior a dos
   años o notoriamente irregulares, con el límite de 300.000 euros ([LIRPF 26.2]);
 * los planes individuales de ahorro sistemático ([LIRPF DA3]), con sus requisitos, límites,
-  antigüedad, disposición anticipada y anticipación de la renta vitalicia;
+  antigüedad, disposición anticipada y anticipación de la renta vitalicia, y la remisión de la renta
+  vitalicia percibida a la tabla del art. 25.3.a).2.º ([LIRPF DA3.h]);
 * los planes de ahorro a largo plazo ([LIRPF DA26]), con clases de instrumento, límites, unicidad,
   garantía, forma de disposición, composición de activos, deberes de información, movilización,
   retención y rendimientos negativos.
@@ -54,8 +55,8 @@ Simplificaciones:
 * Las duraciones y antigüedades se reciben en años enteros, porque el texto habla de «años» sin
   fijar el cómputo.
   Caso: una prima satisfecha el 10 de enero de 2015 y una renta vitalicia constituida el 31 de
-  diciembre de 2020 cuentan cinco años y no superan los cinco que exige el PIAS; constituida el 10
-  de enero de 2021, sí.
+  diciembre de 2019 no llegan a los cinco años que exige el PIAS; constituida el 31 de diciembre de
+  2020, sí los superan (cinco años y once meses).
   Fuente: art. 5.1 del Código Civil (https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763), «los
   plazos señalados por meses o años se computarán de fecha a fecha».
 * La rentabilidad obtenida hasta la constitución de una renta diferida se reparte en cuotas anuales
@@ -72,6 +73,31 @@ Simplificaciones:
   Fuente: art. 25.3.a).1.º LIRPF, párrafo segundo, y definición de capital en riesgo del mismo
   párrafo («la diferencia entre el capital asegurado para fallecimiento o incapacidad y la provisión
   matemática»).
+* El límite de aportaciones del plan de ahorro a largo plazo se comprueba sobre un solo ejercicio
+  ([LIRPF DA26.1.c]): el texto lo exige «en ninguno de los ejercicios de vigencia del plan», pero el
+  modelo recibe la prima de un año y no reconstruye la serie histórica de aportaciones.
+  Caso: un plan que aportó 7.000 euros el primer año y 4.000 el segundo incumplió el límite de 5.000
+  euros y el modelo lo declara exento si solo recibe la prima del segundo año.
+  Fuente: disposición adicional 26.ª, letra c), párrafos primero y segundo, en el texto consolidado
+  citado, que imponen el límite «en ninguno de los ejercicios de vigencia del plan».
+* El gasto deducible del art. 26.1.a) se recibe como clase e importe (`Gasto`) sin comprobar quién lo
+  repercute: el texto solo admite los importes que repercutan las empresas de servicios de inversión,
+  entidades de crédito u otras entidades financieras por el servicio de depósito o de administración
+  de valores ([LIRPF 26.1.a]).
+  Caso: una comisión de custodia de 100 euros cobrada por una sociedad gestora no financiera se deduce
+  como gasto de administración y depósito, aunque el texto no la ampara.
+  Fuente: art. 26.1.a) LIRPF, párrafo primero, en el texto consolidado citado.
+* La movilización íntegra ([LIRPF DA26.6], [LIRPF DA26.1.b]) se modela con dos solos datos: que el
+  importe sea íntegro y que el plan de destino sea del mismo tipo (`Movilizacion`). No se comprueba que
+  el nuevo seguro se contrate «con la misma entidad», ni la asimetría de los dos párrafos del apartado
+  1.b), que permite al seguro individual movilizarse a otro seguro individual o a uno «Financia Europa»
+  y al «Financia Europa» solo a otro «Financia Europa».
+  Caso: un seguro individual movilizado a un «Financia Europa»: el texto no lo considera disposición
+  solo si el nuevo seguro se contrata con la misma entidad, y el modelo no puede comprobarlo, porque
+  `alMismoTipoDePlan` únicamente dice si el destino es del mismo tipo que el de origen y no mira cuál
+  es ese tipo de origen.
+  Fuente: disposición adicional 26.ª, apartado 1.b), párrafos segundo y tercero, y apartado 6, en el
+  texto consolidado citado.
 
 Interpretaciones:
 * La tabla de edades de las rentas vitalicias inmediatas ([LIRPF 25.3.a.2]) no asigna porcentaje a
@@ -83,7 +109,9 @@ Interpretaciones:
   criterio por defecto tributa al 8 %; con la lectura literal no hay porcentaje que aplicar.
   Fuente: art. 25.3.a).2.º LIRPF en el texto consolidado
   (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), que no contiene ninguna fila para la edad
-  de 70 años.
+  de 70 años, y Manual práctico de Renta 2024 de la AEAT, «a) Seguros de rentas inmediatas, vitalicias
+  o temporales», cuya tabla asigna el 8 por 100 a «70 o más años»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c05-rendimientos-capital-mobiliario/rendimientos-integrar-base-imponible-ahorro/rendimientos-operaciones-capitalizacion-seguros-vida-invalidez/seguros-rentas/seguros-rentas-inmediatas-vitalicias-temporales.html).
 * La garantía del 85 % del capital ([LIRPF DA26.1.e]) aparece referida solo al seguro individual de
   ahorro a largo plazo y a la cuenta individual; el seguro «Financia Europa» tiene en su lugar las
   reglas de composición de activos del apartado 3. La lectura literal se adopta en
@@ -91,11 +119,28 @@ Interpretaciones:
   Caso: un seguro «Financia Europa» con garantía del 80 % cumple el apartado 1 con la lectura
   literal y no cumpliría con la otra.
   Fuente: disposición adicional 26.ª, letras c) y e) y apartado 3, en el texto consolidado citado.
+* La disposición de los derechos económicos del plan individual de ahorro sistemático antes de
+  constituirse la renta vitalicia ([LIRPF DA3.d]) se rige por dos reglas que el texto enuncia
+  seguidas: se tributa «en proporción a la disposición realizada», que es lo que cuantifica
+  `rendimientoProporcional`, y «la cantidad recuperada corresponde a las primas satisfechas en primer
+  lugar, incluida su correspondiente rentabilidad», que es lo que separan
+  `parteAtribuidaAPrimas` y `parteQueExcedeDeLasPrimas`. La regla de atribución es la que fija el
+  techo: lo recuperado dentro de las primas no es rendimiento, de modo que el rendimiento integrable
+  es el menor entre la proporción y el exceso sobre las primas, y el modelo deja las dos magnitudes
+  separadas —no las combina en una sola definición— para que cada una sea comprobable por su lado.
+  Caso: con 40.000 euros de primas, 50.000 acumulados y 10.000 de rendimiento, la disposición de
+  30.000 euros da una proporción de 6.000 euros de rendimiento y un exceso sobre las primas de cero:
+  por la regla de atribución no hay rendimiento que integrar, porque lo recuperado no llega a las
+  primas.
+  Fuente: disposición adicional 3.ª, letra d), en el texto consolidado citado.
 
 Laguna:
 * La edad de 70 años exactos queda sin porcentaje en la tabla del art. 25.3.a).2.º: el texto salta de
-  «entre 66 y 69 años» a «más de 70 años». El modelo no la resuelve; la deja en `Criterios`, con
-  `porcentajeVitaliciaLiteral` como lectura estricta.
+  «entre 66 y 69 años» a «más de 70 años». El valor por defecto del criterio
+  (`Criterios.edad70AplicaOcho := true`) la resuelve aplicando el 8 %, que es lo que hace el Manual
+  práctico de Renta de la AEAT; la lectura literal sigue disponible con
+  `Criterios.edad70AplicaOcho := false` y `porcentajeVitaliciaLiteral`, y entonces esa edad se queda
+  sin porcentaje, de modo que la elección entre ambas cambia el resultado del módulo.
 * El art. 25.3.a).4.º manda incrementar el porcentaje «en la rentabilidad obtenida hasta la
   constitución de la renta, en la forma que reglamentariamente se determine», y la ley no fija ni el
   método de cálculo ni el período de reparto: lo hace el art. 18 del Reglamento del Impuesto, que es
@@ -130,7 +175,10 @@ structure Criterios where
   Caso: un rentista que constituye la renta vitalicia al cumplir 70 años: con `true` el 8 % de cada
   anualidad es rendimiento del capital mobiliario; con `false` no hay porcentaje legal que aplicar.
   Fuente: art. 25.3.a).2.º LIRPF en el texto consolidado
-  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), que no contiene fila para los 70 años. -/
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), que no contiene fila para los 70 años, y
+  Manual práctico de Renta 2024 de la AEAT, «a) Seguros de rentas inmediatas, vitalicias o
+  temporales», que asigna el 8 por 100 a «70 o más años»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c05-rendimientos-capital-mobiliario/rendimientos-integrar-base-imponible-ahorro/rendimientos-operaciones-capitalizacion-seguros-vida-invalidez/seguros-rentas/seguros-rentas-inmediatas-vitalicias-temporales.html). -/
   edad70AplicaOcho : Bool := true
   /-- Disposición adicional 26.ª, letra e): la garantía del 85 % se exige «en el caso de un Seguro
   Individual de Ahorro a Largo Plazo o de una Cuenta Individual», y el seguro «Financia Europa» tiene
@@ -1416,7 +1464,10 @@ def gastoDeducible : ClaseGasto → ClaseRendimientoNeto → Bool
       r = .subarrendamiento)
   | .otro, _ => false
 
-/-- Un gasto concreto del contribuyente. -/
+/-- Un gasto concreto del contribuyente. El art. 26.1.a) solo admite como gasto de administración y
+depósito los importes que repercutan las empresas de servicios de inversión, entidades de crédito u
+otras entidades financieras, dato que el modelo no recibe (véase la simplificación del docstring del
+módulo). -/
 structure Gasto where
   /-- Clase de gasto. -/
   clase : ClaseGasto
@@ -1711,12 +1762,16 @@ structure DisposicionPIAS where
 def DisposicionPIAS.parteAtribuidaAPrimas (d : DisposicionPIAS) : Centimos :=
   minCentimos d.importe d.primasAcumuladas
 
-/-- [LIRPF DA3.d] El resto del importe dispuesto excede de las primas satisfechas. -/
+/-- [LIRPF DA3.d] El resto del importe dispuesto excede de las primas satisfechas. Es el máximo
+rendimiento que la disposición puede realizar, porque lo recuperado dentro de las primas no es
+rendimiento (véase la interpretación del docstring del módulo). -/
 def DisposicionPIAS.parteQueExcedeDeLasPrimas (d : DisposicionPIAS) : Centimos :=
   d.importe - d.parteAtribuidaAPrimas
 
 /-- [LIRPF DA3.d] Tributación en proporción a la disposición realizada: la parte del rendimiento
-acumulado que corresponde al importe dispuesto. -/
+acumulado que corresponde al importe dispuesto. El rendimiento que se integra es el menor entre esta
+proporción y el exceso sobre las primas, que es la regla de atribución del mismo precepto (véase la
+interpretación del docstring del módulo). -/
 def DisposicionPIAS.rendimientoProporcional (d : DisposicionPIAS) : Centimos :=
   if d.derechosEconomicosAcumulados = 0 then 0
   else d.importe * d.rendimientoAcumulado / d.derechosEconomicosAcumulados
@@ -1729,6 +1784,26 @@ example : ({ importe := euros 10000, derechosEconomicosAcumulados := euros 50000
 example : ({ importe := euros 30000, derechosEconomicosAcumulados := euros 50000,
              primasAcumuladas := euros 40000, rendimientoAcumulado := euros 10000 }
            : DisposicionPIAS).parteQueExcedeDeLasPrimas = 0 := by decide
+
+/-- [LIRPF DA3.d] La regla de atribución manda sobre la proporción: con 30.000 euros dispuestos sobre
+unas primas de 40.000, la proporción daría 6.000 euros de rendimiento y el exceso sobre las primas es
+cero, de modo que no hay rendimiento que integrar. -/
+example : (({ importe := euros 30000, derechosEconomicosAcumulados := euros 50000,
+              primasAcumuladas := euros 40000, rendimientoAcumulado := euros 10000 }
+            : DisposicionPIAS).rendimientoProporcional = euros 6000) ∧
+          (({ importe := euros 30000, derechosEconomicosAcumulados := euros 50000,
+              primasAcumuladas := euros 40000, rendimientoAcumulado := euros 10000 }
+            : DisposicionPIAS).parteQueExcedeDeLasPrimas = 0) := by decide
+
+/-- [LIRPF DA3.d] Cuando la disposición ya supera las primas, la proporción y el exceso discrepan: con
+45.000 euros dispuestos, sobre las mismas 40.000 de primas, la proporción da 9.000 euros de rendimiento
+y el exceso del que responde la regla de atribución es 5.000, que es el rendimiento que se integra. -/
+example : (({ importe := euros 45000, derechosEconomicosAcumulados := euros 50000,
+              primasAcumuladas := euros 40000, rendimientoAcumulado := euros 10000 }
+            : DisposicionPIAS).rendimientoProporcional = euros 9000) ∧
+          (({ importe := euros 45000, derechosEconomicosAcumulados := euros 50000,
+              primasAcumuladas := euros 40000, rendimientoAcumulado := euros 10000 }
+            : DisposicionPIAS).parteQueExcedeDeLasPrimas = euros 5000) := by decide
 
 /-- [LIRPF DA3.d] La cantidad recuperada se reparte entre primas y exceso sin dejar nada fuera. -/
 theorem parte_primas_mas_exceso (d : DisposicionPIAS) :
@@ -1787,6 +1862,13 @@ theorem con_anticipacion_se_integra_la_renta (a : AnticipacionPIAS)
     (h : a.huboAnticipacion = true) : a.importeAIntegrar = a.rentaExenta := by
   unfold AnticipacionPIAS.importeAIntegrar
   rw [ite_eq_left h]
+
+/-! ### Renta vitalicia percibida ([LIRPF DA3.h]) -/
+
+/-- [LIRPF DA3.h] La renta vitalicia percibida de un plan individual de ahorro sistemático tributa de
+conformidad con el número 2.º del art. 25.3.a), esto es, con el porcentaje de la tabla según la edad del
+rentista en el momento de la constitución: con 68 años, el 20 %. -/
+example : porcentajeVitalicia 68 = some 2000 := by decide
 
 /-! ## Disposición adicional 26.ª. Planes de ahorro a largo plazo -/
 
@@ -1854,7 +1936,9 @@ structure PALP where
   disposicionParcial : Bool := false
   deriving Repr, DecidableEq
 
-/-- [LIRPF DA26.1.c] Las primas o aportaciones no pueden superar el límite anual de su instrumento. -/
+/-- [LIRPF DA26.1.c] Las primas o aportaciones no pueden superar el límite anual de su instrumento. El
+texto lo exige en cada ejercicio de vigencia del plan y el modelo lo comprueba sobre la prima del año
+que recibe (véase la simplificación del docstring del módulo). -/
 def PALP.cumpleLimite (p : PALP) : Prop :=
   p.primaAnual ≤ limiteAnualPALP p.clase
 
@@ -1869,11 +1953,12 @@ instance (p : PALP) : Decidable p.esUnico :=
   inferInstanceAs (Decidable (_ ≤ _))
 
 /-- [LIRPF DA26.1.e] Garantía de al menos el 85 % de las primas satisfechas y, si la garantía es inferior
-al 100 %, vencimiento del producto de al menos un año. -/
+al 100 %, vencimiento del producto de al menos un año. Con garantía igual o superior al 100 % no se
+exige vencimiento alguno. -/
 def PALP.cumpleGarantia (p : PALP) (c : Criterios := {}) : Prop :=
   ¬ exigeGarantiaOchentaYCinco c p.clase ∨
     (8500 ≤ p.garantiaDelCapitalPB ∧
-      (p.garantiaDelCapitalPB = 10000 ∨ 1 ≤ p.vencimientoDelProductoAnios))
+      (10000 ≤ p.garantiaDelCapitalPB ∨ 1 ≤ p.vencimientoDelProductoAnios))
 
 instance (p : PALP) (c : Criterios) : Decidable (p.cumpleGarantia c) := by
   unfold PALP.cumpleGarantia
@@ -1939,6 +2024,11 @@ example : ({ primaAnual := euros 4000, garantiaDelCapitalPB := 9000,
 
 example : ¬ ({ primaAnual := euros 4000, garantiaDelCapitalPB := 9000,
                vencimientoDelProductoAnios := 0 } : PALP).exento := by decide
+
+/-- [LIRPF DA26.1.e] El vencimiento mínimo de un año solo se exige cuando la garantía es inferior al
+100 %: con garantía del 105 % y vencimiento 0 el plan cumple. -/
+example : ({ primaAnual := euros 4000, garantiaDelCapitalPB := 10500,
+             vencimientoDelProductoAnios := 0 } : PALP).exento := by decide
 
 /-- [LIRPF DA26.1.d] Una disposición parcial no es válida. -/
 example : ¬ ({ primaAnual := euros 4000, disposicionParcial := true } : PALP).exento := by decide
@@ -2058,7 +2148,13 @@ theorem negativo_no_supera_total (negativos rendimientosExentos : Centimos) :
     rendimientoNegativoPALP negativos rendimientosExentos ≤ negativos :=
   Nat.sub_le _ _
 
-/-- [LIRPF DA26.1.b] [LIRPF DA26.6] Movilización íntegra de los derechos económicos al vencimiento. -/
+/-- [LIRPF DA26.1.b] [LIRPF DA26.6] Movilización íntegra de los derechos económicos al vencimiento.
+
+El texto trata de forma asimétrica los dos tipos de seguro: el seguro individual puede movilizarse a
+otro seguro individual o a uno «Financia Europa», mientras que el «Financia Europa» solo puede
+movilizarse a otro «Financia Europa», y en ambos casos el nuevo seguro ha de contratarse con la misma
+entidad. El modelo recoge solo la restricción del segundo con `alMismoTipoDePlan`, y cuenta con que el
+llamante afirme que el destino es del mismo tipo (véase la simplificación del docstring del módulo). -/
 structure Movilizacion where
   /-- Se destina el importe íntegro de la prestación al nuevo plan. -/
   importeIntegro : Bool := true
@@ -2079,7 +2175,7 @@ example : ({ importeIntegro := true, alMismoTipoDePlan := true } : Movilizacion)
 example : ¬ ({ importeIntegro := false, alMismoTipoDePlan := true }
              : Movilizacion).noEsDisposicion := by decide
 
-/-- [LIRPF DA26.3] Un seguro «Financia Europa» no puede movilizarse a un plan que no sea otro seguro
+/-- [LIRPF DA26.6] Un seguro «Financia Europa» no puede movilizarse a un plan que no sea otro seguro
 «Financia Europa». -/
 example : ¬ ({ importeIntegro := true, alMismoTipoDePlan := false }
              : Movilizacion).noEsDisposicion := by decide

@@ -47,7 +47,10 @@ Se formaliza:
   inversión colectiva, premios, arrendamientos urbanos, propiedad industrial e intelectual,
   derechos de imagen y pagos fraccionados ([LIRPF 101.2], [LIRPF 101.3], [LIRPF 101.4],
   [LIRPF 101.5], [LIRPF 101.6], [LIRPF 101.7], [LIRPF 101.8], [LIRPF 101.9], [LIRPF 101.10],
-  [LIRPF 101.11]).
+  [LIRPF 101.11]);
+* las condiciones que los apartados 4 y 8 del artículo 101 ponen a la reducción del 60 % de Ceuta y
+  Melilla: procedencia de las sociedades de la letra h) del número 3.º del art. 68.4 en el capital
+  mobiliario ([LIRPF 101.4]) y situación del inmueble arrendado en Ceuta o Melilla ([LIRPF 101.8]).
 
 No formalizado:
 * [LIRPF 99.2] no formalizado en parte: la cuantía de la retención «que se determine
@@ -87,7 +90,16 @@ Simplificaciones:
   precepto salvo un céntimo.
   Fuente: art. 99.5, párrafo 4, LIRPF (BOE-A-2006-20764): «podrá computar como importe íntegro una
   cantidad que, una vez restada de ella la retención procedente, arroje la efectivamente percibida».
--/
+* Las condiciones de la letra h) del número 3.º del art. 68.4 que el art. 101.4 exige para reducir el
+  60 % del capital mobiliario —domicilio y objeto social exclusivo en Ceuta o Melilla, o tres años de
+  operación efectiva y material con rentas bonificadas del art. 33 del texto refundido de la Ley del
+  Impuesto sobre Sociedades— no se comprueban aquí: se reciben en un solo dato booleano, porque este
+  módulo formaliza el tipo de retención y no los requisitos de la deducción.
+  Caso: el dividendo de una sociedad domiciliada en Ceuta con objeto social exclusivo allí se marca
+  como procedente de las sociedades de la letra h) y se retiene al 7,6 %; el de una sociedad que solo
+  tiene un local comercial en Ceuta, al 19 %, sin que este módulo compruebe cuál de los supuestos de la
+  letra h) concurre.
+  Fuente: art. 101.4, párrafo segundo, y art. 68.4.3.º.h) LIRPF (BOE-A-2006-20764). -/
 
 namespace LeyEspanola.IRPF.PagosACuenta
 
@@ -128,7 +140,19 @@ structure Criterios where
   retenedor.
   Fuente: art. 99.5, párrafo 2, LIRPF (BOE-A-2006-20764), que solo regula la retención «no practicada»
   o practicada «por un importe inferior al debido», y art. 99.1, que califica los pagos a cuenta de
-  «deuda tributaria» en todo caso. -/
+  «deuda tributaria» en todo caso.
+  Nota: el precepto no dice por qué cauce se recupera el exceso ni quién responde de él. La devolución
+  se insta por el procedimiento del art. 221 de la Ley 58/2003, de 17 de diciembre, General Tributaria,
+  cuyo apartado 1.b) comprende el supuesto de que «la cantidad pagada haya sido superior al importe a
+  ingresar resultante de un acto administrativo o de una autoliquidación» y cuyo apartado 4 remite, para
+  el ingreso indebido nacido de una autoliquidación, a la rectificación del art. 120.3 LGT. Este módulo
+  no formaliza ese procedimiento: solo fija que el perceptor deduce lo efectivamente retenido, y la
+  devolución del exceso se insta por aquel cauce.
+  Caso: un pagador que retiene el 24 % en vez del 19 % sobre 10.000 euros deja al perceptor 7.600 euros;
+  este deduce los 2.400 retenidos y solicita la devolución de los 500 euros de exceso por el
+  procedimiento del art. 221 LGT.
+  Fuente: art. 221, apartados 1.b) y 4, de la Ley 58/2003, de 17 de diciembre, General Tributaria
+  (BOE-A-2003-23186). -/
   laRetencionEnExcesoSeDeducePorLoEfectivamenteRetenido : Bool := true
 
 /-! ## Utilidades -/
@@ -643,7 +667,22 @@ theorem laBaseIncluyeSiempreLaValoracion (r : RetribucionEnEspecie) :
 /-! ### Pagos fraccionados de las actividades económicas (art. 99.7) -/
 
 /-- [LIRPF 99.7] Umbral de ingresos sujetos a retención que permite exceptuar del pago fraccionado,
-en puntos básicos. La Ley remite al «porcentaje que se fije al efecto»; el Reglamento fija el 70 %. -/
+en puntos básicos. La Ley remite al «porcentaje que se fije al efecto»; el Reglamento fija el 70 %.
+
+Simplificación: el art. 109.2 RIRPF no se limita al porcentaje de ingresos retenidos. Para las
+actividades en estimación directa distintas de las agrícolas, ganaderas, forestales y pesqueras exige,
+además, que el importe neto de la cifra de negocios del último período cuyo plazo de presentación
+hubiera finalizado sea inferior a 85.000 euros anuales —elevado al año si el período fue más corto— y
+que la cuota diferencial del art. 79 LIRPF de ese período fuera negativa e igual o superior en valor
+absoluto a los pagos fraccionados realizados. Solo los apartados 3 y 4, para las agrícolas, ganaderas y
+forestales, se quedan en el porcentaje. Este módulo no comprueba las dos condiciones adicionales del
+art. 109.2: recibe la excepción ya decidida en el booleano `exceptuado`.
+Caso: un arquitecto en estimación directa con 60.000 euros de cifra de negocios en el último período
+cerrado y una cuota diferencial negativa de 2.000 euros, superior a los 1.350 euros de pagos
+fraccionados de ese período, no está obligado a pagar fraccionados aunque el 90 % de sus ingresos no
+hubiera soportado retención: concurren las letras a) y b) del art. 109.2.
+Fuente: arts. 109.1, 109.2, 109.3 y 109.4 RIRPF (BOE-A-2007-6820), el apartado 2 en el texto que el
+Real Decreto-ley 43/2026, de 24 de noviembre, fija con efectos desde el 1 de enero de 2027. -/
 def umbralDeExcepcionDelPagoFraccionado : PuntosBasicos := 7000
 
 /-- [LIRPF 99.7] Exceptuado reglamentariamente del pago fraccionado: al menos el umbral de los
@@ -867,11 +906,27 @@ def pagoACuentaMaximoDelTransmitente (rentaObtenida : Centimos) : Centimos :=
 example : pagoACuentaMaximoDelTransmitente (euros 1000) = euros 200 := by decide
 example : pagoACuentaMaximoDelTransmitente (euros 5000) = euros 1000 := by decide
 
-/-- [LIRPF 100.1] El pago a cuenta del transmitente nunca supera el 20 % de la renta obtenida. -/
+/-- [LIRPF 100.1] El pago a cuenta a cargo del transmitente se queda en el 20 % de la renta obtenida:
+nunca excede ese porcentaje, porque el límite legal es exactamente el 20 %. -/
 theorem elPagoACuentaDelTransmitenteSeQuedaEnElVeintePorCiento (renta : Centimos) :
-    pagoACuentaMaximoDelTransmitente renta ≤ aplicarPB renta 10000 := by
-  unfold pagoACuentaMaximoDelTransmitente limiteDelPagoACuentaDelTransmitente
-  exact Nat.div_le_div_right (Nat.mul_le_mul_left renta (by decide : 2000 ≤ 10000))
+    pagoACuentaMaximoDelTransmitente renta ≤ aplicarPB renta 2000 :=
+  Nat.le_refl _
+
+/-- [LIRPF 100.1] El límite del 20 % es un techo: cualquier porcentaje mayor deja igualmente el pago a
+cuenta del transmitente por debajo de la renta obtenida. -/
+theorem elPagoACuentaDelTransmitenteNoSuperaNingunTipoMayor (renta : Centimos)
+    (tipo : PuntosBasicos) (h : 2000 ≤ tipo) :
+    pagoACuentaMaximoDelTransmitente renta ≤ aplicarPB renta tipo := by
+  unfold pagoACuentaMaximoDelTransmitente limiteDelPagoACuentaDelTransmitente aplicarPB
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left renta h)
+
+/-- [LIRPF 100.1] Con renta positiva el pago a cuenta del transmitente no agota la renta obtenida: el
+20 % deja en sus manos, al menos, el 80 % restante. -/
+theorem elPagoACuentaDelTransmitenteNoAguotaLaRenta (renta : Centimos) (h : 0 < renta) :
+    pagoACuentaMaximoDelTransmitente renta < renta := by
+  unfold pagoACuentaMaximoDelTransmitente limiteDelPagoACuentaDelTransmitente aplicarPB
+  rw [Nat.div_lt_iff_lt_mul (by decide : 0 < 10000)]
+  exact Nat.mul_lt_mul_of_pos_left (by decide : 2000 < 10000) h
 
 /-- [LIRPF 100.1] Quién retiene en las transmisiones de derechos de suscripción: la entidad depositaria
 y, en su defecto, el intermediario financiero o el fedatario público que haya intervenido. -/
@@ -1417,43 +1472,130 @@ def tipoDeLaPropiedadIntelectualDelCapitalMobiliario (esElAutor : Bool) : Puntos
 example : tipoDeLaPropiedadIntelectualDelCapitalMobiliario false = 1500 := by decide
 example : tipoDeLaPropiedadIntelectualDelCapitalMobiliario true = 1900 := by decide
 
+/-- [LIRPF 101.4] [LIRPF 68.4.3.º.h)] Tipo de retención sobre los rendimientos del capital mobiliario con
+la reducción del 60 % de Ceuta y Melilla: el precepto la limita a los rendimientos que tengan derecho a
+la deducción del art. 68.4 «procedentes de las sociedades a que se refiere la letra h) del número 3.º del
+citado artículo», es decir, de sociedades que operen efectiva y materialmente en Ceuta o Melilla y cuyas
+rentas hayan gozado de la bonificación del art. 33 del texto refundido de la Ley del Impuesto sobre
+Sociedades. El origen del rendimiento es, por tanto, un requisito autónomo del derecho a la deducción: se
+recibe en el dato `procedeDeSociedadDelArt6843h`.
+
+Simplificación: las condiciones de la letra h) del art. 68.4.3.º —domicilio y objeto social exclusivo en
+Ceuta o Melilla, o tres años de operación efectiva y material con rentas bonificadas— se reciben como un
+solo dato y no se comprueban dentro de este módulo, que formaliza el tipo de retención y no la deducción.
+Caso: un dividendo con derecho a la deducción del art. 68.4 procedente de una sociedad domiciliada en
+Ceuta se retiene al 7,6 %; el mismo dividendo, con idéntico derecho a la deducción por otras rentas, de
+una sociedad que no opera en Ceuta ni Melilla se retiene al 19 %, porque la letra h) no lo ampara.
+Fuente: art. 101.4, párrafo segundo, LIRPF (BOE-A-2006-20764): «Este porcentaje se reducirá en un 60 por
+ciento cuando se trate de rendimientos que tengan derecho a la deducción en la cuota prevista en el
+artículo 68.4 de esta Ley procedentes de las sociedades a que se refiere la letra h) del número 3.º del
+citado artículo»; art. 68.4.3.º.h) LIRPF para el supuesto de la letra. -/
+def tipoDelCapitalMobiliario (c : Criterios) (procedeDeSociedadDelArt6843h derechoALaDeduccion : Bool)
+    (esElAutor : Bool) : PuntosBasicos :=
+  tipoConReduccionDeCeutaYMelilla c true (procedeDeSociedadDelArt6843h && derechoALaDeduccion)
+    (tipoDeLaPropiedadIntelectualDelCapitalMobiliario esElAutor)
+
+example : tipoDelCapitalMobiliario {} true true true = 760 := by decide
+example : tipoDelCapitalMobiliario {} true true false = 600 := by decide
+example : tipoDelCapitalMobiliario {} false true true = 1900 := by decide
+example : tipoDelCapitalMobiliario {} true false true = 1900 := by decide
+
+/-- [LIRPF 101.4] [LIRPF 68.4.3.º.h)] Un rendimiento del capital mobiliario que no procede de las
+sociedades de la letra h) del art. 68.4.3.º no se reduce, aunque el contribuyente tenga derecho a la
+deducción del art. 68.4 por otras rentas. -/
+theorem elCapitalMobiliarioSinSociedadDelArt6843hNoSeReduce (c : Criterios)
+    (derecho esElAutor : Bool) :
+    tipoDelCapitalMobiliario c false derecho esElAutor =
+      tipoDeLaPropiedadIntelectualDelCapitalMobiliario esElAutor := by
+  simp [tipoDelCapitalMobiliario, tipoConReduccionDeCeutaYMelilla]
+
+/-- [LIRPF 101.4] La reducción del capital mobiliario exige a la vez el derecho a la deducción del
+art. 68.4 y la procedencia de las sociedades de la letra h): sin el primero tampoco hay reducción. -/
+theorem elCapitalMobiliarioSinDerechoALaDeduccionNoSeReduce (c : Criterios)
+    (procede esElAutor : Bool) :
+    tipoDelCapitalMobiliario c procede false esElAutor =
+      tipoDeLaPropiedadIntelectualDelCapitalMobiliario esElAutor := by
+  simp [tipoDelCapitalMobiliario, tipoConReduccionDeCeutaYMelilla]
+
 /-! ### Rendimientos de actividades económicas (art. 101.5) -/
+
+/-- [LIRPF 101.5.a)] [RIRPF 95.1] Supuestos del párrafo cuarto del art. 95.1 RIRPF, letras a), b) y c),
+a los que se aplica el 7 % sin umbral alguno de volumen ni de porcentaje de rendimientos.
+
+El volumen del ejercicio anterior acompaña al supuesto en `SupuestoProfesional.sinUmbral` para dejar
+constancia de que se recibe y no condiciona el tipo: es el dato que la letra d) sí exige comprobar a los
+demás supuestos del 7 %.
+Caso: un recaudador municipal con 40.000 euros de rendimientos íntegros el año anterior va al 7 %, y un
+artista con esos mismos 40.000 euros, al 15 %.
+Fuente: art. 95.1, párrafo cuarto, RIRPF (BOE-A-2007-6820): «El tipo de retención será del 7 por ciento
+en el caso de rendimientos satisfechos a: a) Recaudadores municipales. b) Mediadores de seguros que
+utilicen los servicios de auxiliares externos. c) Delegados comerciales de la Sociedad Estatal Loterías
+y Apuestas del Estado.», sin condición alguna en estas tres letras. -/
+inductive SupuestoDelSieteSinUmbral where
+  /-- [RIRPF 95.1.a)] Recaudadores municipales. -/
+  | recaudadorMunicipal
+  /-- [RIRPF 95.1.b)] Mediadores de seguros que utilicen los servicios de auxiliares externos. -/
+  | mediadorDeSegurosConAuxiliaresExternos
+  /-- [RIRPF 95.1.c)] Delegados comerciales de la Sociedad Estatal Loterías y Apuestas del Estado. -/
+  | delegadoComercialDeLoteriasYApuestasDelEstado
+  deriving Repr, DecidableEq
 
 /-- [LIRPF 101.5.a)] Supuestos del 7 % sobre rendimientos de actividades profesionales a que remite la
 Ley cuando ordena aplicarlo a los «rendimientos de actividades profesionales que se establezcan
 reglamentariamente».
 
-Interpretación: la Ley no enumera los supuestos del 7 %; el Reglamento los fija en el art. 95.1 y son
-el inicio de actividad, el colectivo de artistas y recaudadores o mediadores con el umbral de 15.000
-euros y del 75 %, y los supuestos del art. 95.1, letra d), RIRPF.
+Interpretación: la Ley no enumera los supuestos del 7 %; el Reglamento los fija en el art. 95.1 y son el
+inicio de actividad —párrafo segundo—, los de las letras a), b) y c) del párrafo cuarto, que no llevan
+umbral, y el de la letra d) —determinadas actividades artísticas y técnicas—, que solo lo obtiene con
+menos de 15.000 euros de volumen y más del 75 % de la suma de rendimientos. La comunicación al pagador
+que el Reglamento exige en el párrafo tercero y en la letra d) se recibe en el dato
+`comunicadaAlPagador`, con valor por defecto `true`: sin ella el tipo es el 15 %.
 Caso: un arquitecto que inicia la actividad en 2026 y no la ejerció en 2025 soporta el 7 % en 2026,
 2027 y 2028; su cliente de 2029 ya le retiene el 15 %.
 Fuente: art. 95.1 RIRPF (BOE-A-2007-6820): «en el caso de contribuyentes que inicien el ejercicio de
 actividades profesionales, el tipo de retención será del 7 por ciento en el período impositivo de inicio
-de actividades y en los dos siguientes» y la letra d) con el umbral de 15.000 euros y el 75 %. -/
+de actividades y en los dos siguientes»; «Para la aplicación del tipo de retención previsto en el
+párrafo anterior, los contribuyentes deberán comunicar al pagador de los rendimientos la concurrencia de
+dicha circunstancia»; y, en la letra d), «siempre que, en cualquiera de los supuestos previstos en esta
+letra, el volumen de rendimientos íntegros del conjunto de tales actividades correspondiente al ejercicio
+inmediato anterior sea inferior a 15.000 euros y represente más del 75 por ciento de la suma de los
+rendimientos íntegros de actividades económicas y del trabajo obtenidos por el contribuyente en dicho
+ejercicio». -/
 inductive SupuestoProfesional where
   /-- Supuesto general del art. 101.5.a): 15 %. -/
   | general
   /-- [RIRPF 95.1] Inicio de la actividad profesional: 7 % en el período de inicio y en los dos
-  siguientes, siempre que no se hubiera ejercido actividad profesional alguna el año anterior. -/
+  siguientes, siempre que no se hubiera ejercido actividad profesional alguna el año anterior y el
+  contribuyente comunique la circunstancia al pagador. -/
   | inicioDeActividad (anioDesdeElInicio : Nat) (ejercioLaActividadElAnioAnterior : Bool)
-  /-- [RIRPF 95.1.d)] Recaudadores municipales, mediadores de seguros con auxiliares externos, delegados
-  comerciales de Loterías y Apuestas del Estado y actividades artísticas, con el umbral de 15.000 euros
-  y del 75 % de los rendimientos. -/
-  | artistasYRecaudadores (volumenAnioAnterior sumaRendimientosIntegros : Centimos)
+      (comunicadaAlPagador : Bool := true)
+  /-- [RIRPF 95.1.a)] [RIRPF 95.1.b)] [RIRPF 95.1.c)] Rendimientos satisfechos a recaudadores
+  municipales, mediadores de seguros con auxiliares externos o delegados comerciales de Loterías y
+  Apuestas del Estado: 7 % sin umbral. El volumen del ejercicio anterior se aporta como dato y no
+  condiciona el tipo. -/
+  | sinUmbral (supuesto : SupuestoDelSieteSinUmbral) (volumenAnioAnterior : Centimos)
+  /-- [RIRPF 95.1.d)] Actividades artísticas y técnicas de la letra d): 7 % solo por debajo de 15.000
+  euros de volumen, con más del 75 % de la suma de rendimientos y con la circunstancia comunicada al
+  pagador. -/
+  | artistasYTecnicos (volumenAnioAnterior sumaRendimientosIntegros : Centimos)
+      (comunicadaAlPagador : Bool := true)
   /-- [LIRPF 101.5.a)] Supuesto que el reglamento establezca con el tipo del 7 % sin las condiciones
   anteriores. -/
   | supuestoReglamentarioDelSiete
   deriving Repr, DecidableEq
 
 /-- [LIRPF 101.5.a)] Retención sobre rendimientos de actividades profesionales: 15 % con carácter
-general y 7 % en los supuestos reglamentarios reseñados en `SupuestoProfesional`. -/
+general y 7 % en los supuestos reglamentarios reseñados en `SupuestoProfesional`. El 7 % de las letras
+a), b) y c) del art. 95.1 RIRPF no depende del volumen ni de la suma de rendimientos; el de la letra d)
+y el del inicio de actividad exigen, además, la comunicación al pagador. -/
 def retencionDeActividadesProfesionales : SupuestoProfesional → PuntosBasicos
   | .general => 1500
-  | .inicioDeActividad anio ejercioElAnioAnterior =>
-    if decide (anio ≤ 2) && !ejercioElAnioAnterior then 700 else 1500
-  | .artistasYRecaudadores volumen suma =>
-    if decide (volumen < euros 15000) && superaElSetentaYCincoPorCiento volumen suma then 700 else 1500
+  | .inicioDeActividad anio ejercioElAnioAnterior comunicadaAlPagador =>
+    if comunicadaAlPagador && decide (anio ≤ 2) && !ejercioElAnioAnterior then 700 else 1500
+  | .sinUmbral _ _ => 700
+  | .artistasYTecnicos volumen suma comunicadaAlPagador =>
+    if comunicadaAlPagador && decide (volumen < euros 15000) &&
+        superaElSetentaYCincoPorCiento volumen suma then 700 else 1500
   | .supuestoReglamentarioDelSiete => 700
 
 example : retencionDeActividadesProfesionales .general = 1500 := by decide
@@ -1461,16 +1603,40 @@ example : retencionDeActividadesProfesionales (.inicioDeActividad 0 false) = 700
 example : retencionDeActividadesProfesionales (.inicioDeActividad 2 false) = 700 := by decide
 example : retencionDeActividadesProfesionales (.inicioDeActividad 3 false) = 1500 := by decide
 example : retencionDeActividadesProfesionales (.inicioDeActividad 0 true) = 1500 := by decide
-example : retencionDeActividadesProfesionales (.artistasYRecaudadores (euros 10000) (euros 12000)) =
+example : retencionDeActividadesProfesionales (.artistasYTecnicos (euros 10000) (euros 12000)) =
     700 := by decide
-example : retencionDeActividadesProfesionales (.artistasYRecaudadores (euros 20000) (euros 22000)) =
+example : retencionDeActividadesProfesionales (.artistasYTecnicos (euros 20000) (euros 22000)) =
     1500 := by decide
+example : retencionDeActividadesProfesionales (.sinUmbral .recaudadorMunicipal (euros 40000)) =
+    700 := by decide
+example : retencionDeActividadesProfesionales
+    (.sinUmbral .mediadorDeSegurosConAuxiliaresExternos (euros 90000)) = 700 := by decide
+example : retencionDeActividadesProfesionales (.artistasYTecnicos (euros 40000) (euros 50000)) =
+    1500 := by decide
+example : retencionDeActividadesProfesionales (.inicioDeActividad 0 false false) = 1500 := by decide
+example : retencionDeActividadesProfesionales (.artistasYTecnicos (euros 10000) (euros 12000) false) =
+    1500 := by decide
+
+/-- [RIRPF 95.1.a)] [RIRPF 95.1.b)] [RIRPF 95.1.c)] Los tres supuestos de las letras a), b) y c) del
+párrafo cuarto del art. 95.1 RIRPF van siempre al 7 %, sea cual sea el volumen del ejercicio anterior: el
+umbral de 15.000 euros y del 75 % es solo de la letra d). -/
+theorem losSupuestosDelSieteSinUmbralSiempreVanAlSietePorCiento
+    (s : SupuestoDelSieteSinUmbral) (volumen : Centimos) :
+    retencionDeActividadesProfesionales (.sinUmbral s volumen) = 700 := by
+  cases s <;> rfl
+
+/-- [RIRPF 95.1.a)] Con 40.000 euros de volumen el recaudador municipal se queda en el 7 % y el
+contribuyente de la letra d) cae al 15 %: los dos supuestos del 7 % no comparten umbral. -/
+theorem elRecaudadorMunicipalNoComparteElUmbralDeLaLetraD :
+    retencionDeActividadesProfesionales (.sinUmbral .recaudadorMunicipal (euros 40000)) = 700 ∧
+      retencionDeActividadesProfesionales (.artistasYTecnicos (euros 40000) (euros 50000)) = 1500 := by
+  decide
 
 /-- [LIRPF 101.5.a)] [RIRPF 95.1] El 7 % del inicio de actividad alcanza al período impositivo de
 inicio y a los dos siguientes, y a ninguno más. -/
 theorem elSietePorCientoDelInicioSoloAlcanzaATresAnios (anio : Nat)
-    (h : 2 < anio) (ejercio : Bool) :
-    retencionDeActividadesProfesionales (.inicioDeActividad anio ejercio) = 1500 := by
+    (h : 2 < anio) (ejercio comunicada : Bool) :
+    retencionDeActividadesProfesionales (.inicioDeActividad anio ejercio comunicada) = 1500 := by
   unfold retencionDeActividadesProfesionales
   dsimp only
   have hlt : decide (anio ≤ 2) = false := decide_eq_false_iff_not.mpr (Nat.not_le.mpr h)
@@ -1479,8 +1645,26 @@ theorem elSietePorCientoDelInicioSoloAlcanzaATresAnios (anio : Nat)
 
 /-- [LIRPF 101.5.a)] Quien ejerció la actividad profesional el año anterior no tiene derecho al 7 % del
 inicio, aunque sea su primer año en el ejercicio concreto. -/
-theorem sinNovedadDeLaActividadNoHaySietePorCiento (anio : Nat) :
-    retencionDeActividadesProfesionales (.inicioDeActividad anio true) = 1500 := by
+theorem sinNovedadDeLaActividadNoHaySietePorCiento (anio : Nat) (comunicada : Bool) :
+    retencionDeActividadesProfesionales (.inicioDeActividad anio true comunicada) = 1500 := by
+  unfold retencionDeActividadesProfesionales
+  dsimp only
+  simp
+
+/-- [RIRPF 95.1] Sin comunicar la circunstancia al pagador no hay 7 % del inicio de actividad: el tipo
+es el 15 %. -/
+theorem sinComunicacionAlPagadorElInicioDeActividadVaAlQuincePorCiento (anio : Nat)
+    (ejercio : Bool) :
+    retencionDeActividadesProfesionales (.inicioDeActividad anio ejercio false) = 1500 := by
+  unfold retencionDeActividadesProfesionales
+  dsimp only
+  simp
+
+/-- [RIRPF 95.1.d)] Sin comunicar la circunstancia al pagador tampoco hay 7 % en las actividades
+artísticas y técnicas, aunque el volumen y el porcentaje lo permitan. -/
+theorem sinComunicacionAlPagadorLosArtistasYTecnicosVanAlQuincePorCiento
+    (volumen suma : Centimos) :
+    retencionDeActividadesProfesionales (.artistasYTecnicos volumen suma false) = 1500 := by
   unfold retencionDeActividadesProfesionales
   dsimp only
   simp
@@ -1490,11 +1674,15 @@ theorem elTipoDeLasActividadesProfesionalesNoSuperaElQuincePorCiento (s : Supues
     retencionDeActividadesProfesionales s ≤ 1500 := by
   cases s with
   | general => decide
-  | inicioDeActividad anio ejercio =>
+  | inicioDeActividad anio ejercio comunicada =>
     unfold retencionDeActividadesProfesionales
     dsimp only
     split <;> decide
-  | artistasYRecaudadores volumen suma =>
+  | sinUmbral _ _ =>
+    unfold retencionDeActividadesProfesionales
+    dsimp only
+    decide
+  | artistasYTecnicos volumen suma comunicada =>
     unfold retencionDeActividadesProfesionales
     dsimp only
     split <;> decide
@@ -1599,6 +1787,42 @@ Ley no distingue («cualquiera que sea su calificación»). -/
 theorem elArrendamientoYElSubarrendamientoUrbanoSeRetienenIgual (esSubarrendamiento : Bool) :
     retencionDeArrendamientoDeInmueblesUrbanos = (if esSubarrendamiento then 1900 else 1900) := by
   cases esSubarrendamiento <;> rfl
+
+/-- [LIRPF 101.8] [LIRPF 68.4.3.º.b)] Tipo de retención sobre el arrendamiento de un inmueble urbano con
+la reducción del 60 % de Ceuta y Melilla: el precepto la limita a los rendimientos en que «el inmueble
+esté situado en Ceuta o Melilla en los términos previstos en el artículo 68.4», de modo que el requisito
+es la ubicación del inmueble arrendado y no la residencia del arrendador ni su derecho a la deducción
+por otras rentas. Se recibe en el dato `inmuebleSituadoEnCeutaOMelilla`.
+
+Caso: un arrendador residente en Ceuta que alquila un piso en Madrid no ve reducido el 19 % de ese alquiler,
+aunque tenga derecho a la deducción del art. 68.4 por las rentas de otro inmueble suyo situado en Ceuta;
+el piso de Ceuta sí se retiene al 7,6 %.
+Fuente: art. 101.8, párrafo segundo, LIRPF (BOE-A-2006-20764): «Este porcentaje se reducirá en un 60 por
+ciento cuando el inmueble esté situado en Ceuta o Melilla en los términos previstos en el artículo 68.4
+de esta Ley»; art. 68.4.3.º.b) LIRPF, que considera rentas obtenidas en Ceuta o Melilla las que procedan
+de bienes inmuebles situados en dichas ciudades. -/
+def tipoDelArrendamientoDeInmuebleUrbano (c : Criterios)
+    (inmuebleSituadoEnCeutaOMelilla derechoALaDeduccion : Bool) : PuntosBasicos :=
+  tipoConReduccionDeCeutaYMelilla c true (inmuebleSituadoEnCeutaOMelilla && derechoALaDeduccion)
+    retencionDeArrendamientoDeInmueblesUrbanos
+
+example : tipoDelArrendamientoDeInmuebleUrbano {} true true = 760 := by decide
+example : tipoDelArrendamientoDeInmuebleUrbano {} false true = 1900 := by decide
+example : tipoDelArrendamientoDeInmuebleUrbano {} true false = 1900 := by decide
+
+/-- [LIRPF 101.8] El arrendamiento de un inmueble no situado en Ceuta o Melilla se retiene al 19 % aunque
+el arrendador tenga derecho a la deducción del art. 68.4: la reducción sigue la ubicación del inmueble. -/
+theorem elArrendamientoFueraDeCeutaYMelillaNoSeReduce (c : Criterios) (derecho : Bool) :
+    tipoDelArrendamientoDeInmuebleUrbano c false derecho =
+      retencionDeArrendamientoDeInmueblesUrbanos := by
+  simp [tipoDelArrendamientoDeInmuebleUrbano, tipoConReduccionDeCeutaYMelilla]
+
+/-- [LIRPF 101.8] Sin derecho a la deducción del art. 68.4 tampoco se reduce el arrendamiento de un
+inmueble situado en Ceuta o Melilla: los dos requisitos son necesarios. -/
+theorem elArrendamientoSinDerechoALaDeduccionNoSeReduce (c : Criterios) (situado : Bool) :
+    tipoDelArrendamientoDeInmuebleUrbano c situado false =
+      retencionDeArrendamientoDeInmueblesUrbanos := by
+  simp [tipoDelArrendamientoDeInmuebleUrbano, tipoConReduccionDeCeutaYMelilla]
 
 /-! ### Propiedad industrial e intelectual (art. 101.9) -/
 
@@ -1794,8 +2018,8 @@ def tiposDelArticulo101 : List PuntosBasicos :=
    1500, 2400, 1900, 2000, 1900, 400, 300, 200, 200]
 
 /-- [LIRPF 101] Todos los tipos del artículo están entre el 1 % y el 35 %: el mínimo es el 1 % de las
-actividades forestales y de otras empresariales en estimación objetiva y el máximo el 35 % de los
-administradores. -/
+demás actividades empresariales en estimación objetiva [LIRPF 101.5.d)] y el máximo el 35 % de los
+administradores [LIRPF 101.2]. Las actividades forestales van al 2 % [LIRPF 101.5.c)]. -/
 theorem todosLosTiposDelArticulo101EstanEntreElUnoYElTreintaYCincoPorCiento :
     tiposDelArticulo101.all (fun t => decide (100 ≤ t ∧ t ≤ 3500)) = true := by decide
 
@@ -1803,9 +2027,16 @@ example : tiposDelArticulo101.contains 3500 := by decide
 example : tiposDelArticulo101.contains 100 := by decide
 example : ¬ tiposDelArticulo101.contains 5000 := by decide
 
-/-- [LIRPF 101] El 35 % de los administradores y el 1 % de las actividades forestales y objetivas son los
-extremos del artículo: ningún tipo es menor que el 1 % ni mayor que el 35 %. -/
+/-- [LIRPF 101] El 35 % de los administradores y el 1 % de las demás actividades empresariales en
+estimación objetiva son los extremos del artículo: ningún tipo es menor que el 1 % ni mayor que el
+35 %. -/
 theorem losExtremosDelArticulo101SonElUnoYElTreintaYCinco (t : PuntosBasicos)
     (h : t ∈ tiposDelArticulo101) : 100 ≤ t ∧ t ≤ 3500 := by
   revert t
+  decide
+
+/-- [LIRPF 101.5.c)] El 1 % no es el tipo de las actividades forestales: el art. 101.5.c) las retiene
+al 2 %, el doble del mínimo del artículo. -/
+theorem lasForestalesVanAlDosPorCientoYNoAlUno :
+    retencionDeActividadesForestales = 200 ∧ retencionDeActividadesForestales ≠ 100 := by
   decide
