@@ -34,7 +34,16 @@ Interpretación: las reservas de ley se modelan como reserva de ley formal, que 
 de «mediante ley» y de «en virtud de ley». Ni el decreto-ley ni el decreto legislativo entran aquí,
 aunque el segundo tenga rango de ley ([CE 82]): su admisibilidad en la materia la decide la ley de
 delegación. El Estatuto de Autonomía, que es ley orgánica estatal ([CE 81.1]), se modela con
-constructor propio y tampoco se cuenta. -/
+constructor propio y tampoco se cuenta. Donde el texto deja la reserva abierta a las normas con rango
+de ley —la reserva tributaria de los arts. 133.1 y 133.3, que es relativa— el módulo que la aplica
+define su propia noción (`TituloVII.SatisfaceLaReservaTributaria`).
+
+Caso: el Patrimonio del Estado ([CE 132.3]) no se regula por real decreto-ley, porque su reserva es
+de ley formal; una bonificación sobre un tributo estatal ([CE 133.3]), sí, si el decreto-ley respeta
+el art. 86.1.
+Fuente: CE 81.1 y 82.2; Sinopsis del art. 133
+(https://constitucion.congreso.es/detalle-articulo?numero=133): la reserva tributaria es «de carácter
+relativo» y el decreto-ley no queda excluido sin más. -/
 def EsLeyEstatal : TipoNorma → Prop
   | .leyOrganica => True
   | .leyOrdinaria => True

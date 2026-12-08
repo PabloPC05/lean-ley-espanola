@@ -31,35 +31,81 @@ Se formaliza:
   y reserva de ley orgánica ([CE 136.1] a [CE 136.4]).
 
 Interpretaciones:
-* «Ley» en las reservas de los arts. 132.3, 133.1 y 133.3 es ley del Estado (`EsLeyEstatal`): la que
-  aprueban las Cortes Generales, orgánica u ordinaria, no la ley autonómica, el decreto-ley ni el
-  reglamento. El decreto legislativo, que tiene rango de ley (art. 82), se modela aparte con
-  `TieneRangoDeLey`, porque su admisibilidad en cada materia la decide la ley de delegación. En el
-  art. 129.1 el texto no atribuye la ley a un legislador concreto y vale la del Estado o la de la
-  Comunidad, según el título competencial.
-* El art. 134.3 dice «al menos tres meses antes de la expiración» y no da una cifra en días: la
-  conversión de tres meses en días (entre 89 y 92 según el calendario) se recibe como parámetro
-  `diasPorTresMeses`, no como constante. Lo mismo vale para los cinco meses del art. 161.2, que se
-  formalizan en el Título IX.
+* En el art. 132.3 la ley es la del Estado (`EsLeyEstatal`): el Patrimonio del Estado y el Patrimonio
+  Nacional los regula la ley que aprueban las Cortes Generales, orgánica u ordinaria, no la ley
+  autonómica ni el reglamento. En los arts. 133.1 y 133.3 la reserva es relativa, como la tributaria
+  en general: la satisface la ley del Estado y también una norma con rango de ley —el decreto-ley y el
+  decreto legislativo— que respete los límites de los arts. 86.1 y 82.4
+  (`SatisfaceLaReservaTributaria`). En el art. 129.1 el texto no atribuye la ley a un legislador
+  concreto y vale la del Estado o la de la Comunidad, según el título competencial.
+  Caso: un real decreto-ley que prorroga una bonificación existente sin crear el tributo ni tocar sus
+  elementos esenciales satisface la reserva del art. 133.3; uno que crea un tributo nuevo, no, y una
+  ley autonómica tampoco.
+  Fuente: Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133): la
+  reserva de ley tributaria es «de carácter relativo», de modo que el decreto-ley no queda excluido
+  sin más; su uso lo limita el art. 86.1 (el deber general de contribuir del art. 31.1), con las SSTC
+  189/2005 y 104/2015; para el decreto legislativo, el art. 82.4. Para el art. 132.3, Sinopsis del
+  art. 132; para el art. 129.1, Sinopsis del art. 129 y STC 39/1986.
+* El art. 134.3 dice «al menos tres meses antes de la expiración» y no da una cifra en días: como el
+  ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha a fecha desde el 1 de
+  enero dan 92 días, que es la conversión de los casos. La cifra entra como parámetro
+  `diasPorTresMeses`, no como constante, porque el texto no fija la equivalencia; lo mismo vale para
+  los cinco meses del art. 161.2, que se formalizan en el Título IX.
+  Caso: unos Presupuestos presentados el 1 de octubre, con un ejercicio que expira el 31 de diciembre,
+  quedan a 91 días: fuera de plazo con la conversión de 92 y dentro con una de 90.
+  Fuente: Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los
+  Presupuestos «entrarán en vigor el 1 de enero del ejercicio siguiente», y no da regla de cómputo;
+  RCD 90.1 (los plazos por meses, de fecha a fecha) y LOTC 80 (el cómputo de plazos, supletoriamente,
+  por la LOPJ y la LEC). El rango «de 89 a 92 días» es genérico y no tiene fuente.
 * El art. 135.2 mide el déficit estructural en relación con el producto interior bruto; se modela
   como un número natural en décimas de punto del PIB, con el margen de la Unión Europea como
   `Option Nat` (el texto dice «en su caso») y el de la ley orgánica como dato. El apartado 2 solo
   rige desde 2020 según la disposición adicional única.3 de la reforma de 2011.
+  Caso: con la ley orgánica en 4 décimas y la Unión Europea en 3, un déficit de 3 décimas cabe y uno
+  de 5 no cabe con ninguno de los dos márgenes: aprieta el menor.
+  Fuente: CE 135.2 y la nota del texto consolidado sobre la entrada en vigor en 2020; Sinopsis del
+  art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que recoge el 0,4 % del PIB
+  de la LO 2/2012 y el límite de la Unión Europea si es inferior.
 * El art. 135.2 exige a las Entidades Locales «equilibrio presupuestario», concepto que la
   Constitución no define: se modela como un dato booleano que fija la ley de desarrollo, y no se
   identifica con el déficit estructural cero.
+  Caso: un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio si la ley
+  de desarrollo lo lee como «equilibrio o superávit», y no lo cumple si lo lee como igualdad exacta.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 135.1 sujeta a todas las Administraciones Públicas, pero el 135.2 solo pone límites
   numéricos al Estado, a las Comunidades Autónomas y a las Entidades Locales; la Seguridad Social
   queda sujeta al principio de estabilidad sin límite cifrado en el texto.
+  Caso: una entidad de la Seguridad Social con un déficit estructural del 1 % del PIB no infringe el
+  límite cifrado del 135.2, que no la alcanza, pero su actuación ha de adecuarse a la estabilidad del
+  135.1.
+  Fuente: CE 135.1 y 135.2; Sinopsis del art. 135
+  (https://constitucion.congreso.es/detalle-articulo?numero=135): la Constitución «comienza por
+  establecer un principio de actuación de todas las Administraciones Públicas» y no menciona a la
+  Seguridad Social.
 * El art. 135.3 prohíbe enmendar los créditos de la deuda «mientras se ajusten a las condiciones de
   la ley de emisión»; fuera de ese supuesto el precepto no prohíbe la modificación.
+  Caso: una enmienda que reduce el crédito de intereses de una deuda cuyas condiciones fija la ley de
+  emisión está prohibida; la que adapta un crédito que ya no se ajusta a esas condiciones no lo está.
+  Fuente: CE 135.3; Sinopsis del art. 135, que no trata la modificación de esos créditos.
 * El art. 132.1 no declara que los bienes de dominio público «tengan» los principios de
   inalienabilidad, imprescriptibilidad e inembargabilidad: manda a la ley reguladora que se inspire
   en ellos y que regule la desafectación. Se modela ese mandato, no una cualidad absoluta de los
   bienes, y el precepto no se pronuncia sobre los bienes patrimoniales.
+  Caso: un solar municipal no afectado a ningún servicio (patrimonial) embargado por un acreedor no
+  queda protegido por el art. 132.1.
+  Fuente: Sinopsis del art. 132 (https://constitucion.congreso.es/detalle-articulo?numero=132): la
+  inembargabilidad «solo es constitucional respecto de los bienes demaniales», según las SSTC 166/1998
+  y 201/1998, de modo que los patrimoniales pueden embargarse si no están afectados a un servicio
+  público.
 * El art. 132.2 remite a la ley la determinación de los bienes de dominio público estatal y enumera
   algunos «en todo caso»; se modela como que los enumerados lo son siempre y los demás solo si una
   ley los declara.
+  Caso: una playa es de dominio público estatal sin declaración legal; una cantera propiedad del
+  Estado que ninguna ley declara demanial no lo es.
+  Fuente: Sinopsis del art. 132: desde la Constitución, según la STC 149/1991, «todos los espacios
+  enumerados en el artículo 132.2 se integran en el dominio público del Estado»; los demás lo son por
+  ley formal, y la STC 227/1988 advierte de que declararlos demaniales no puede hacerse
+  desproporcionadamente.
 
 No formalizado:
 - [CE 128.1] no formalizado: proclama que toda la riqueza del país está subordinada al interés general, sin regla comprobable.
@@ -80,16 +126,32 @@ structure Criterios where
   financiera ... del Estado». `true` = las dos condiciones («escapen al control del Estado» y
   «perjudiquen considerablemente») se exigen para las tres causas (lectura adoptada, que es la que
   sostiene el sentido de la excepción); `false` = se exigen solo para la emergencia extraordinaria,
-  por la proximidad del relativo. -/
+  por la proximidad del relativo.
+  Caso: una recesión que el Gobierno pudo evitar (no «escapa al control del Estado») no permite
+  superar los límites con `true` y sí con `false`, si el Congreso lo aprecia por mayoría absoluta.
+  Fuente: Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135):
+  parafrasea la condición como referida a las «situaciones de emergencia extraordinaria» y no dice si
+  alcanza a las catástrofes y a la recesión; no recoge tampoco «perjudiquen considerablemente». La LO
+  2/2012, que podría zanjarlo, no está en `fuentes/es/`. -/
   condicionesDel1354ParaTodasLasCausas : Bool := true
-
-/-! ## «Ley» en las reservas de este título -/
+  /-- Art. 131.2: «El Gobierno elaborará los proyectos de planificación, de acuerdo con las
+  previsiones que le sean suministradas por las Comunidades Autónomas». `false` = basta con que las
+  previsiones se hayan recabado al elaborar el proyecto (lectura adoptada, que es la que el texto
+  permite comprobar sin decidir el contenido de la planificación); `true` = las previsiones vinculan,
+  de modo que el proyecto ha de recogerlas.
+  Caso: el Gobierno recaba las previsiones de Cataluña y las descarta: el proyecto es conforme con
+  `false` y no lo es con `true`.
+  Fuente: Sinopsis del art. 131 (https://constitucion.congreso.es/detalle-articulo?numero=131), que
+  respalda el Consejo del apartado 2 pero no analiza qué significa «de acuerdo con las previsiones».
+  -/
+  previsionesAutonomicasVinculan : Bool := false
 
 /-! ## «Ley» en las reservas de este título
 
 `EsLeyEstatal`, `EsLeyAutonomica` y `TieneRangoDeLey` viven en `Nucleo/Fuentes.lean`: las reservas
 de ley de los arts. 129.1, 132.3, 133.1 y 133.3 son las mismas que las del Título III (art. 81) y las
-del Título VI (arts. 124.3 y 127.2), y así se declaran una sola vez. -/
+del Título VI (arts. 124.3 y 127.2), y así se declaran una sola vez. La reserva de los arts. 133.1 y
+133.3, que es relativa, se modela aquí. -/
 
 example : EsLeyEstatal .leyOrdinaria := by decide
 example : EsLeyEstatal .leyOrganica := by decide
@@ -98,17 +160,48 @@ example : EsLeyAutonomica .leyAutonomica := by decide
 example : TieneRangoDeLey .decretoLegislativo := by decide
 example : ¬ TieneRangoDeLey .reglamento := by decide
 
-/-- Ni el decreto-ley ni el reglamento son «ley» a efectos de las reservas de este título: la ley que
-éstas exigen es la que aprueban las Cortes. -/
-theorem el_decreto_ley_no_es_ley_de_reserva :
-    ¬ EsLeyEstatal .decretoLey ∧ ¬ EsLeyEstatal .reglamento := by
+/-- [CE 133.1] [CE 133.3] Una norma satisface la reserva de ley tributaria si es ley del Estado
+formal o si, teniendo rango de ley, respeta los límites que el texto pone al decreto legislativo y al
+decreto-ley. La reserva es relativa: ni el decreto-ley ni el decreto legislativo quedan excluidos sin
+más. `respetaLosLimites` es el dato: no afectar al deber general de contribuir (art. 86.1) y no
+salirse de la delegación (art. 82.4).
+
+Caso: un real decreto-ley que prorroga una bonificación existente sin crear el tributo ni tocar sus
+elementos esenciales satisface la reserva (`true`); uno que crea un tributo nuevo o cambia el hecho
+imponible, no (`false`); un reglamento, nunca.
+Fuente: Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133): la
+reserva es «de carácter relativo», de modo que el decreto-ley no queda excluido sin más, y su uso lo
+limita el art. 86.1 (el deber general de contribuir del art. 31.1), con las SSTC 189/2005 y 104/2015;
+para el decreto legislativo, el art. 82.4. -/
+def SatisfaceLaReservaTributaria (t : TipoNorma) (respetaLosLimites : Bool) : Prop :=
+  EsLeyEstatal t ∨ ((t = .decretoLegislativo ∨ t = .decretoLey) ∧ respetaLosLimites = true)
+
+instance (t : TipoNorma) (b : Bool) : Decidable (SatisfaceLaReservaTributaria t b) :=
+  inferInstanceAs
+    (Decidable (EsLeyEstatal t ∨ ((t = .decretoLegislativo ∨ t = .decretoLey) ∧ b = true)))
+
+example : SatisfaceLaReservaTributaria .leyOrdinaria true := by decide
+/-- Un decreto-ley que no toca los elementos esenciales del tributo satisface la reserva. -/
+example : SatisfaceLaReservaTributaria .decretoLey true := by decide
+/-- Un decreto legislativo con ley de bases precisa, también. -/
+example : SatisfaceLaReservaTributaria .decretoLegislativo true := by decide
+/-- Un decreto-ley que afecta al deber general de contribuir no la satisface. -/
+example : ¬ SatisfaceLaReservaTributaria .decretoLey false := by decide
+example : ¬ SatisfaceLaReservaTributaria .reglamento true := by decide
+
+/-- El decreto-ley no queda excluido sin más de la reserva de ley tributaria: cabe mientras respete
+el límite del art. 86.1, y no cabe cuando lo traspasa ([CE 133.1], [CE 133.3]). -/
+theorem el_decreto_ley_cabe_en_la_reserva_tributaria :
+    SatisfaceLaReservaTributaria .decretoLey true ∧
+      ¬ SatisfaceLaReservaTributaria .decretoLey false := by
   decide
 
 /-- La ley de la Comunidad no satisface las reservas que el texto atribuye a la ley del Estado: el
 Patrimonio del Estado y el Patrimonio Nacional ([CE 132.3]) y la potestad originaria de establecer
 tributos ([CE 133.1]) no se regulan por ley autonómica. -/
 theorem la_ley_autonomica_no_satisface_la_reserva_estatal :
-    ¬ EsLeyEstatal .leyAutonomica := by decide
+    ¬ EsLeyEstatal .leyAutonomica ∧ ¬ SatisfaceLaReservaTributaria .leyAutonomica true := by
+  decide
 
 /-! ## Iniciativa pública e intervención (art. 128.2) -/
 
@@ -127,32 +220,51 @@ structure DecisionEconomica where
   porLey : Bool := false
   /-- ¿Lo exige el interés general? (para la intervención de empresas). -/
   interesGeneral : Bool := false
+  /-- ¿Recae la reserva sobre un recurso o servicio esencial? -/
+  esencial : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 128.2] Se reconoce la iniciativa pública en la actividad económica; mediante ley se podrá
 reservar al sector público recursos o servicios esenciales, especialmente en caso de monopolio, y
-acordar la intervención de empresas cuando así lo exigiere el interés general. Interpretación: el
-«especialmente en caso de monopolio» es una orientación, no una condición; el interés general solo
-se exige para la intervención. -/
+acordar la intervención de empresas cuando así lo exigiere el interés general.
+
+Interpretación: «esenciales» es condición de la reserva, mientras que «especialmente en caso de
+monopolio» es una orientación y no se exige; el interés general solo se exige para la intervención.
+Caso: una ley que reserva al sector público el suministro de agua potable (servicio esencial) sin
+monopolio ni declaración de interés general es admisible; una que interviene una empresa sin que lo
+exija el interés general no lo es, y una que reserva al sector público las peluquerías tampoco.
+Fuente: Sinopsis del art. 128 (https://constitucion.congreso.es/detalle-articulo?numero=128),
+apartados IV a VI: la reserva «no conlleva necesaria e inexorablemente el efecto del monopolio», ha de
+estar justificada, ser proporcionada y recaer solo en recursos o servicios esenciales. -/
 def DecisionEconomica.Admisible (d : DecisionEconomica) : Prop :=
-  d.porLey = true ∧ (d.medida = .reservaAlSectorPublico ∨ d.interesGeneral = true)
+  d.porLey = true ∧
+    (d.medida = .reservaAlSectorPublico → d.esencial = true) ∧
+    (d.medida = .intervencionDeEmpresas → d.interesGeneral = true)
 
-instance (d : DecisionEconomica) : Decidable d.Admisible :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (d : DecisionEconomica) : Decidable d.Admisible := by
+  unfold DecisionEconomica.Admisible
+  infer_instance
 
-example : DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, true, false⟩ := by decide
-example : DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, true⟩ := by decide
-example : ¬ DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, false⟩ := by decide
-example : ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, false, true⟩ := by decide
+example : DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, true, false, true⟩ := by decide
+example : DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, true, false⟩ := by decide
+/-- La reserva de un servicio no esencial no cabe, ni siquiera con ley. -/
+example : ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, true, false, false⟩ := by decide
+example : ¬ DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, false, true⟩ := by decide
+example : ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, false, true, true⟩ := by decide
 
 /-- La intervención de empresas exige ley e interés general: sin interés general no cabe aunque
 haya ley ([CE 128.2]). -/
 theorem intervencion_sin_interes_general_no_cabe :
-    ¬ DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, false⟩ := by decide
+    ¬ DecisionEconomica.Admisible ⟨.intervencionDeEmpresas, true, false, false⟩ := by decide
 
 /-- Y sin ley no cabe ni la reserva de recursos o servicios esenciales ([CE 128.2]). -/
 theorem reserva_al_sector_publico_exige_ley :
-    ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, false, true⟩ := by decide
+    ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, false, true, true⟩ := by decide
+
+/-- La reserva ha de recaer sobre un recurso o servicio esencial: la ley que reserva al sector
+público una actividad no esencial no cumple el art. 128.2 ([CE 128.2]). -/
+theorem la_reserva_ha_de_ser_de_lo_esencial :
+    ¬ DecisionEconomica.Admisible ⟨.reservaAlSectorPublico, true, false, false⟩ := by decide
 
 /-! ## Participación en la Seguridad Social (art. 129.1) -/
 
@@ -172,11 +284,11 @@ example : RegulaParticipacionSocial .leyAutonomica := by decide
 example : ¬ RegulaParticipacionSocial .reglamento := by decide
 
 /-- [CE 129.1] [CE 149.1.17.ª] La ley autonómica basta para la participación del art. 129.1 porque en
-la Seguridad Social el Estado fija solo las bases y la Comunidad desarrolla y ejecuta: el título
-competencial es el que decide, no una reserva estatal. -/
+la Seguridad Social el Estado fija la legislación básica y la Comunidad la desarrolla y ejecuta: el
+título competencial es el que decide, no una reserva estatal. -/
 theorem la_participacion_social_admite_ley_autonomica :
     RegulaParticipacionSocial .leyAutonomica ∧
-      TituloVIII.alcance149 .seguridadSocial =
+      TituloVIII.alcance149 .legislacionBasicaDeLaSeguridadSocial =
         .basesEstatalesDesarrolloYEjecucionAutonomicos := by
   decide
 
@@ -206,6 +318,9 @@ structure ProyectoDePlanificacion where
   elabora : Organo := .gobierno
   /-- ¿Se han recibido las previsiones de las Comunidades Autónomas? -/
   conPrevisionesDeLasComunidades : Bool := false
+  /-- ¿Recoge el proyecto esas previsiones? (solo cuenta con el criterio
+  `previsionesAutonomicasVinculan`). -/
+  recogeLasPrevisiones : Bool := false
   /-- ¿Se ha recabado el asesoramiento y colaboración de los sindicatos y organizaciones
   profesionales, empresariales y económicas? -/
   conAsesoramientoDeLosSindicatos : Bool := false
@@ -221,7 +336,12 @@ structure ConsejoDePlanificacion where
   deriving Repr, DecidableEq
 
 /-- [CE 131.2] A tal fin se constituirá un Consejo, cuya composición y funciones se desarrollarán
-por ley. Es una obligación propia, distinta de la elaboración del proyecto. -/
+por ley. Es una obligación propia, distinta de la elaboración del proyecto.
+Caso: un Gobierno que planifica sin constituir el Consejo ni enviar a las Cortes el proyecto de ley
+que fija su composición incumple el apartado 2, aunque haya recabado las previsiones autonómicas.
+Fuente: Sinopsis del art. 131 (https://constitucion.congreso.es/detalle-articulo?numero=131): el
+Consejo sirve a la planificación «pero nada más que a eso», con la duda de la STC 76/1983 sobre
+funciones más allá del asesoramiento, y no hay mandato imperativo de implantar la planificación. -/
 def ConsejoDePlanificacion.Conforme (c : ConsejoDePlanificacion) : Prop :=
   c.constituido = true ∧ c.desarrolladoPorLey = true
 
@@ -232,37 +352,59 @@ instance (c : ConsejoDePlanificacion) : Decidable c.Conforme :=
 que le sean suministradas por las Comunidades Autónomas y el asesoramiento y colaboración de los
 sindicatos y otras organizaciones profesionales, empresariales y económicas.
 
-Interpretación: «de acuerdo con» se lee como exigencia de que las previsiones autonómicas y el
-asesoramiento sindical hayan estado presentes al elaborar el proyecto; el Consejo del precepto se
-modela aparte, en `ConsejoDePlanificacion`, porque el texto lo quiere «a tal fin» y no como
-requisito de validez del proyecto. -/
-def ProyectoDePlanificacion.Conforme (p : ProyectoDePlanificacion) : Prop :=
+El Consejo del precepto se modela aparte, en `ConsejoDePlanificacion`, porque el texto lo quiere «a
+tal fin» y no como requisito de validez del proyecto. Qué se exige de las previsiones autonómicas es
+el criterio `previsionesAutonomicasVinculan`.
+Caso: el Gobierno recaba las previsiones de Cataluña y las descarta: el proyecto es conforme con la
+lectura por defecto y no lo es con la que las hace vinculantes.
+Fuente: Sinopsis del art. 131, que no analiza qué significa «de acuerdo con las previsiones». -/
+def ProyectoDePlanificacion.Conforme (c : Criterios) (p : ProyectoDePlanificacion) : Prop :=
   p.elabora = .gobierno ∧ p.conPrevisionesDeLasComunidades = true ∧
-    p.conAsesoramientoDeLosSindicatos = true
+    (c.previsionesAutonomicasVinculan = true → p.recogeLasPrevisiones = true) ∧
+      p.conAsesoramientoDeLosSindicatos = true
 
-instance (p : ProyectoDePlanificacion) : Decidable p.Conforme := by
+instance (c : Criterios) (p : ProyectoDePlanificacion) : Decidable (p.Conforme c) := by
   unfold ProyectoDePlanificacion.Conforme
   infer_instance
 
-example : ProyectoDePlanificacion.Conforme ⟨.gobierno, true, true⟩ := by decide
-example : ¬ ProyectoDePlanificacion.Conforme ⟨.cortesGenerales, true, true⟩ := by decide
-example : ¬ ProyectoDePlanificacion.Conforme ⟨.gobierno, false, true⟩ := by decide
-example : ¬ ProyectoDePlanificacion.Conforme ⟨.gobierno, true, false⟩ := by decide
+example : ProyectoDePlanificacion.Conforme {} ⟨.gobierno, true, false, true⟩ := by decide
+example : ¬ ProyectoDePlanificacion.Conforme {} ⟨.cortesGenerales, true, true, true⟩ := by decide
+example : ¬ ProyectoDePlanificacion.Conforme {} ⟨.gobierno, false, true, true⟩ := by decide
+example : ¬ ProyectoDePlanificacion.Conforme {} ⟨.gobierno, true, true, false⟩ := by decide
+/-- Con la lectura que hace vinculantes las previsiones, el proyecto que las descarta no es
+conforme. -/
+example : ¬ ProyectoDePlanificacion.Conforme { previsionesAutonomicasVinculan := true }
+    ⟨.gobierno, true, false, true⟩ := by decide
+example : ProyectoDePlanificacion.Conforme { previsionesAutonomicasVinculan := true }
+    ⟨.gobierno, true, true, true⟩ := by decide
 
 /-- El proyecto de planificación lo elabora el Gobierno, no las Cámaras ([CE 131.2]). -/
-theorem la_planificacion_la_elabora_el_gobierno :
-    ¬ ProyectoDePlanificacion.Conforme ⟨.cortesGenerales, true, true⟩ := by decide
+theorem la_planificacion_la_elabora_el_gobierno (c : Criterios) :
+    ¬ ProyectoDePlanificacion.Conforme c ⟨.cortesGenerales, true, true, true⟩ := by
+  intro h
+  exact absurd h.1 (by decide)
 
 /-- Sin las previsiones de las Comunidades Autónomas no hay proyecto conforme: el art. 131.2 obliga
 a elaborarlo de acuerdo con ellas ([CE 131.2]). -/
-theorem sin_las_previsiones_autonomicas_no_hay_proyecto_conforme (p : ProyectoDePlanificacion)
-    (h : p.conPrevisionesDeLasComunidades = false) : ¬ p.Conforme := by
-  simp [ProyectoDePlanificacion.Conforme, h]
+theorem sin_las_previsiones_autonomicas_no_hay_proyecto_conforme (c : Criterios)
+    (p : ProyectoDePlanificacion) (h : p.conPrevisionesDeLasComunidades = false) : ¬ p.Conforme c := by
+  intro hc
+  exact absurd hc.2.1 (by simp [h])
 
 /-- Sin el asesoramiento y la colaboración de los sindicatos tampoco ([CE 131.2]). -/
-theorem sin_el_asesoramiento_sindical_no_hay_proyecto_conforme (p : ProyectoDePlanificacion)
-    (h : p.conAsesoramientoDeLosSindicatos = false) : ¬ p.Conforme := by
-  simp [ProyectoDePlanificacion.Conforme, h]
+theorem sin_el_asesoramiento_sindical_no_hay_proyecto_conforme (c : Criterios)
+    (p : ProyectoDePlanificacion) (h : p.conAsesoramientoDeLosSindicatos = false) :
+    ¬ p.Conforme c := by
+  intro hc
+  exact absurd hc.2.2.2 (by simp [h])
+
+/-- El criterio cambia el resultado: el proyecto que recaba las previsiones y las descarta es
+conforme con la lectura por defecto y no lo es con la que las hace vinculantes ([CE 131.2]). -/
+theorem la_lectura_del_131_2_importa :
+    ProyectoDePlanificacion.Conforme {} ⟨.gobierno, true, false, true⟩ ∧
+      ¬ ProyectoDePlanificacion.Conforme { previsionesAutonomicasVinculan := true }
+        ⟨.gobierno, true, false, true⟩ := by
+  decide
 
 /-- El Consejo del art. 131.2 se desarrolla por ley: sin ley que fije su composición y funciones no
 está conforme ([CE 131.2]). -/
@@ -401,31 +543,41 @@ inductive SujetoTributario where
   deriving Repr, DecidableEq
 
 /-- [CE 133.1] La potestad originaria para establecer los tributos corresponde exclusivamente al
-Estado, mediante ley. La ley es la del Estado. -/
-def PotestadOriginaria (s : SujetoTributario) (t : TipoNorma) : Prop :=
-  s = .estado ∧ EsLeyEstatal t
+Estado, mediante ley. «Mediante ley» es la reserva relativa de `SatisfaceLaReservaTributaria`: la ley
+del Estado y, con rango de ley, el decreto-ley y el decreto legislativo que respeten los arts. 86.1 y
+82.4.
+Caso: el Estado crea un tributo por ley ordinaria (sí) y lo prorroga por un real decreto-ley que no
+toca sus elementos esenciales (sí); no puede hacerlo por reglamento ni por ley de una Comunidad (no).
+Fuente: Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133), la
+misma de `SatisfaceLaReservaTributaria`; CE 86.1 y 82.4. -/
+def PotestadOriginaria (s : SujetoTributario) (t : TipoNorma) (respetaLosLimites : Bool) : Prop :=
+  s = .estado ∧ SatisfaceLaReservaTributaria t respetaLosLimites
 
-instance (s : SujetoTributario) (t : TipoNorma) : Decidable (PotestadOriginaria s t) :=
-  inferInstanceAs (Decidable (s = .estado ∧ EsLeyEstatal t))
+instance (s : SujetoTributario) (t : TipoNorma) (b : Bool) : Decidable (PotestadOriginaria s t b) :=
+  inferInstanceAs (Decidable (s = .estado ∧ SatisfaceLaReservaTributaria t b))
 
-example : PotestadOriginaria .estado .leyOrdinaria := by decide
-example : ¬ PotestadOriginaria .estado .reglamento := by decide
-example : ¬ PotestadOriginaria .comunidadAutonoma .leyAutonomica := by decide
+example : PotestadOriginaria .estado .leyOrdinaria true := by decide
+/-- El Estado puede hacerlo por decreto-ley si no afecta al deber general de contribuir. -/
+example : PotestadOriginaria .estado .decretoLey true := by decide
+example : ¬ PotestadOriginaria .estado .decretoLey false := by decide
+example : ¬ PotestadOriginaria .estado .reglamento true := by decide
+example : ¬ PotestadOriginaria .comunidadAutonoma .leyAutonomica true := by decide
 
 /-- La potestad originaria es del Estado y solo se ejerce mediante ley: ni las Comunidades
 Autónomas ni las Corporaciones locales la tienen ([CE 133.1]). -/
 theorem solo_el_estado_tiene_potestad_tributaria_originaria (s : SujetoTributario)
-    (h : s ≠ .estado) (t : TipoNorma) : ¬ PotestadOriginaria s t := by
+    (h : s ≠ .estado) (t : TipoNorma) (b : Bool) : ¬ PotestadOriginaria s t b := by
   rintro ⟨hs, _⟩
   exact h hs
 
 /-- Un reglamento no puede establecer tributos ([CE 133.1]). -/
-theorem un_reglamento_no_establece_tributos : ¬ PotestadOriginaria .estado .reglamento := by decide
+theorem un_reglamento_no_establece_tributos : ¬ PotestadOriginaria .estado .reglamento true := by
+  decide
 
 /-- La potestad originaria de establecer tributos no se ejerce por ley de la Comunidad ([CE 133.1]).
 -/
 theorem el_estado_no_establece_tributos_por_ley_autonomica :
-    ¬ PotestadOriginaria .estado .leyAutonomica := by decide
+    ¬ PotestadOriginaria .estado .leyAutonomica true := by decide
 
 /-- [CE 133.2] Las Comunidades Autónomas y las Corporaciones locales podrán establecer y exigir
 tributos, de acuerdo con la Constitución y las leyes. -/
@@ -450,25 +602,44 @@ structure BeneficioFiscal where
   afectaATributosDelEstado : Bool := false
   /-- Norma que lo establece. -/
   establecidoPor : TipoNorma := .leyOrdinaria
+  /-- ¿La norma respeta los límites de los arts. 82.4 y 86.1? -/
+  respetaLosLimites : Bool := true
   deriving Repr, DecidableEq
 
 /-- [CE 133.3] Todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en
-virtud de ley del Estado. -/
+virtud de ley: la del Estado o, por la reserva relativa de los arts. 133.1 y 133.3, una norma con
+rango de ley que respete los arts. 82.4 y 86.1.
+Caso: un real decreto-ley que prorroga una bonificación sobre un tributo estatal sin tocar los
+elementos esenciales del impuesto la establece válidamente; un reglamento o una ley autonómica, no.
+Fuente: Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133), la
+misma de `SatisfaceLaReservaTributaria`. -/
 def BeneficioFiscal.Valido (b : BeneficioFiscal) : Prop :=
-  b.afectaATributosDelEstado = false ∨ EsLeyEstatal b.establecidoPor
+  b.afectaATributosDelEstado = false ∨
+    SatisfaceLaReservaTributaria b.establecidoPor b.respetaLosLimites
 
-instance (b : BeneficioFiscal) : Decidable b.Valido :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (b : BeneficioFiscal) : Decidable b.Valido := by
+  unfold BeneficioFiscal.Valido
+  infer_instance
 
-example : BeneficioFiscal.Valido ⟨true, .leyOrganica⟩ := by decide
-example : ¬ BeneficioFiscal.Valido ⟨true, .reglamento⟩ := by decide
-example : ¬ BeneficioFiscal.Valido ⟨true, .leyAutonomica⟩ := by decide
-example : BeneficioFiscal.Valido ⟨false, .reglamento⟩ := by decide
+example : BeneficioFiscal.Valido ⟨true, .leyOrganica, true⟩ := by decide
+/-- El real decreto-ley que no toca los elementos esenciales establece válidamente el beneficio. -/
+example : BeneficioFiscal.Valido ⟨true, .decretoLey, true⟩ := by decide
+example : ¬ BeneficioFiscal.Valido ⟨true, .decretoLey, false⟩ := by decide
+example : ¬ BeneficioFiscal.Valido ⟨true, .reglamento, true⟩ := by decide
+example : ¬ BeneficioFiscal.Valido ⟨true, .leyAutonomica, true⟩ := by decide
+example : BeneficioFiscal.Valido ⟨false, .reglamento, false⟩ := by decide
 
 /-- Un reglamento no puede establecer un beneficio fiscal que afecte a los tributos del Estado
 ([CE 133.3]). -/
 theorem un_beneficio_fiscal_sobre_tributos_del_estado_necesita_ley :
-    ¬ BeneficioFiscal.Valido ⟨true, .reglamento⟩ := by decide
+    ¬ BeneficioFiscal.Valido ⟨true, .reglamento, true⟩ := by decide
+
+/-- El decreto-ley tampoco queda excluido en bloque del art. 133.3: cabe si respeta el límite del
+art. 86.1 ([CE 133.3]). -/
+theorem el_decreto_ley_puede_establecer_beneficios_fiscales :
+    BeneficioFiscal.Valido ⟨true, .decretoLey, true⟩ ∧
+      ¬ BeneficioFiscal.Valido ⟨true, .decretoLey, false⟩ := by
+  decide
 
 /-- Actuación financiera de una administración pública. -/
 structure ActuacionFinanciera where
@@ -572,8 +743,16 @@ structure Presentacion where
 /-- [CE 134.3] El Gobierno deberá presentar ante el Congreso de los Diputados los Presupuestos
 Generales del Estado al menos tres meses antes de la expiración de los del año anterior.
 
-El texto no da la duración de tres meses en días (entre 89 y 92 según el calendario), así que la
-conversión entra como parámetro `diasPorTresMeses` en lugar de fijarse en una cifra. -/
+El texto no da la duración de tres meses en días, así que la conversión entra como parámetro
+`diasPorTresMeses`. Como el ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha
+a fecha hasta esa fecha son 92 días, que es la cifra que usan los casos; el rango «de 89 a 92» es
+genérico y no tiene fuente.
+Caso: presentarlos el 1 de octubre para un ejercicio que expira el 31 de diciembre deja 91 días: fuera
+de plazo con 92 y dentro con 90.
+Fuente: Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los
+Presupuestos «entrarán en vigor el 1 de enero del ejercicio siguiente», y no da regla de cómputo; RCD
+90.1 (los plazos por meses, de fecha a fecha) y LOTC 80 (el cómputo de plazos, supletoriamente, por la
+LOPJ y la LEC). -/
 def Presentacion.EnPlazo (diasPorTresMeses : Nat) (p : Presentacion) : Prop :=
   p.ante = .congreso ∧
     AlMenosDias p.diaDePresentacion p.diaDeExpiracion diasPorTresMeses
@@ -808,12 +987,36 @@ structure SituacionPresupuestaria where
   equilibrioPresupuestario : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 135.2] Margen de déficit aplicable: el de la ley orgánica y, si la Unión Europea ha
-establecido uno, el menor de los dos. -/
+/-- [CE 135.2] Margen de déficit aplicable cuando la ley orgánica ha fijado el máximo: ese máximo y,
+si la Unión Europea ha establecido uno, el menor de los dos. -/
 def SituacionPresupuestaria.margenAplicable (s : SituacionPresupuestaria) : Nat :=
   match s.margenDeLaUnionEuropea with
   | none => s.margenDeLaLeyOrganica
   | some m => min m s.margenDeLaLeyOrganica
+
+/-- [CE 135.2] ¿Cabe el déficit estructural en el margen que la Unión Europea ha establecido, en su
+caso, para sus Estados miembros? Ese margen se aplica por sí solo: no depende de que exista la ley
+orgánica que fija el máximo.
+Caso: sin ley orgánica que fije el máximo, un déficit de 2 décimas con un margen europeo de 3 cabe, y
+con un margen europeo de 1 no cabe.
+Fuente: CE 135.2 («los márgenes establecidos, en su caso, por la Unión Europea para sus Estados
+miembros»); Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135). -/
+def SituacionPresupuestaria.cabeEnElMargenEuropeo (s : SituacionPresupuestaria) : Bool :=
+  match s.margenDeLaUnionEuropea with
+  | none => true
+  | some m => decide (s.deficitEstructural ≤ m)
+
+/-- [CE 135.2] ¿Cabe el déficit en el máximo que la ley orgánica ha fijado? Si la norma que lo fija
+no es orgánica, no hay máximo de la ley orgánica y este límite no opera, de modo que solo queda el
+margen europeo.
+Caso: con el máximo fijado por ley orgánica en 3 décimas, un déficit de 4 no es conforme por este
+límite; si el máximo lo fijó una ley ordinaria, ese límite no cuenta.
+Fuente: CE 135.2 («una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las
+Comunidades Autónomas, en relación con su producto interior bruto»). -/
+def SituacionPresupuestaria.cabeEnElMaximoDeLaLeyOrganica (s : SituacionPresupuestaria) : Bool :=
+  if s.normaQueFijaElDeficit = .leyOrganica then
+    decide (s.deficitEstructural ≤ s.margenDeLaLeyOrganica)
+  else true
 
 /-- [CE 135.2] Una ley orgánica fija el déficit estructural máximo permitido al Estado y a las
 Comunidades Autónomas. -/
@@ -830,15 +1033,18 @@ que supere los márgenes establecidos, en su caso, por la Unión Europea para su
 una ley orgánica fija el déficit estructural máximo permitido en relación con el producto interior
 bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.
 
-Interpretación: el «equilibrio presupuestario» de las Entidades Locales no se identifica con el
-déficit estructural nulo —la Constitución no lo define— y se registra como dato que fija la ley de
-desarrollo. El margen solo es exigible si lo ha fijado una ley orgánica, como el propio apartado
-dispone. El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de 2011.
--/
+El margen de la Unión Europea se aplica por sí solo; el máximo de la ley orgánica, cuando lo hay, se
+suma a él. El «equilibrio presupuestario» de las Entidades Locales no se identifica con el déficit
+estructural nulo —la Constitución no lo define— y se registra como dato que fija la ley de
+desarrollo. El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de
+2011.
+Caso: sin ley orgánica que fije el máximo, un déficit de 2 décimas con un margen europeo de 3 es
+conforme; uno de 4 con ese mismo margen no lo es.
+Fuente: CE 135.2 y la nota del texto consolidado sobre 2020; Sinopsis del art. 135
+(https://constitucion.congreso.es/detalle-articulo?numero=135). -/
 def SituacionPresupuestaria.Conforme (s : SituacionPresupuestaria) : Prop :=
   ((s.administracion = .estado ∨ s.administracion = .comunidadAutonoma) →
-      FijaElDeficitMaximo s.normaQueFijaElDeficit ∧
-        s.deficitEstructural ≤ s.margenAplicable) ∧
+      s.cabeEnElMargenEuropeo = true ∧ s.cabeEnElMaximoDeLaLeyOrganica = true) ∧
     (s.administracion = .entidadLocal → s.equilibrioPresupuestario = true)
 
 instance (s : SituacionPresupuestaria) : Decidable s.Conforme := by
@@ -859,9 +1065,20 @@ example : SituacionPresupuestaria.Conforme
     { administracion := .estado, deficitEstructural := 5, margenDeLaLeyOrganica := 30,
       margenDeLaUnionEuropea := some 5 } := by
   decide
+/-- Sin ley orgánica que fije el máximo, el margen europeo rige igualmente: 4 décimas con un margen
+de 3 no son conformes. -/
 example : ¬ SituacionPresupuestaria.Conforme
-    { administracion := .estado, deficitEstructural := 10, margenDeLaLeyOrganica := 30,
-      normaQueFijaElDeficit := .leyOrdinaria } := by
+    { administracion := .estado, deficitEstructural := 4, margenDeLaLeyOrganica := 0,
+      margenDeLaUnionEuropea := some 3, normaQueFijaElDeficit := .leyOrdinaria } := by
+  decide
+/-- Y 2 décimas con ese mismo margen sí lo son, aunque no haya ley orgánica. -/
+example : SituacionPresupuestaria.Conforme
+    { administracion := .estado, deficitEstructural := 2, margenDeLaLeyOrganica := 0,
+      margenDeLaUnionEuropea := some 3, normaQueFijaElDeficit := .leyOrdinaria } := by
+  decide
+/-- Si la ley orgánica ha fijado el máximo, pasarse de él no es conforme. -/
+example : ¬ SituacionPresupuestaria.Conforme
+    { administracion := .estado, deficitEstructural := 4, margenDeLaLeyOrganica := 3 } := by
   decide
 example : ¬ ({ administracion := .entidadLocal, deficitEstructural := 0 } :
     SituacionPresupuestaria).Conforme := by decide
@@ -888,17 +1105,27 @@ theorem el_margen_europeo_es_un_limite (s : SituacionPresupuestaria) (m : Nat)
     (ha : s.administracion = .estado) (heu : s.margenDeLaUnionEuropea = some m)
     (h : m < s.deficitEstructural) : ¬ s.Conforme := by
   intro hc
-  have hle : s.deficitEstructural ≤ s.margenAplicable := (hc.1 (Or.inl ha)).2
-  simp [SituacionPresupuestaria.margenAplicable, heu] at hle
+  have hle : s.cabeEnElMargenEuropeo = true := (hc.1 (Or.inl ha)).1
+  simp [SituacionPresupuestaria.cabeEnElMargenEuropeo, heu] at hle
   omega
 
-/-- El déficit máximo lo fija una ley orgánica: si lo fija una ley ordinaria, el margen no es
-exigible y la situación no es conforme ([CE 135.2]). -/
-theorem el_margen_de_deficit_exige_ley_organica (s : SituacionPresupuestaria)
-    (ha : s.administracion = .estado) (hn : s.normaQueFijaElDeficit ≠ .leyOrganica) :
-    ¬ s.Conforme := by
-  intro hc
-  exact hn (hc.1 (Or.inl ha)).1
+/-- Con la ley orgánica y el margen europeo a la vez, el margen aplicable es el menor de los dos
+([CE 135.2]). -/
+theorem el_margen_aplicable_es_el_menor (s : SituacionPresupuestaria) (m : Nat)
+    (heu : s.margenDeLaUnionEuropea = some m) :
+    s.margenAplicable = min m s.margenDeLaLeyOrganica := by
+  simp [SituacionPresupuestaria.margenAplicable, heu]
+
+/-- El máximo de déficit de la ley orgánica solo vincula cuando lo ha fijado una ley orgánica: fijado
+por una ley ordinaria, no hay máximo de la ley orgánica y el déficit queda sujeto solo al margen
+europeo ([CE 135.2]). -/
+theorem el_maximo_solo_vincula_si_lo_fija_una_ley_organica :
+    SituacionPresupuestaria.Conforme
+        { administracion := .estado, deficitEstructural := 10, margenDeLaLeyOrganica := 0,
+          normaQueFijaElDeficit := .leyOrdinaria } ∧
+      ¬ SituacionPresupuestaria.Conforme
+        { administracion := .estado, deficitEstructural := 10, margenDeLaLeyOrganica := 0 } := by
+  decide
 
 /-- Emisión de deuda o concertación de crédito por una administración. -/
 structure EmisionDeDeuda where
@@ -963,7 +1190,12 @@ theorem sin_el_credito_de_la_deuda_no_hay_estado_de_gastos_conforme :
 
 /-- [CE 135.3] Los créditos para satisfacer los intereses y el capital de la deuda pública no podrán
 ser objeto de enmienda o modificación mientras se ajusten a las condiciones de la ley de emisión.
-Interpretación: fuera de ese supuesto el precepto no prohíbe la modificación. -/
+Interpretación: fuera de ese supuesto el precepto no prohíbe la modificación.
+Caso: una enmienda al crédito de intereses de una deuda cuyas condiciones fija la ley de emisión está
+prohibida mientras el crédito se ajuste a ellas; la que adapta un crédito que ya no se ajusta no lo
+está.
+Fuente: CE 135.3; Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135),
+que no analiza la modificación de esos créditos. -/
 def Credito.AdmiteEnmienda (c : Credito) : Prop :=
   c.clase = .otrosGastos ∨ c.ajustadoALaLeyDeEmision = false
 
@@ -1105,8 +1337,8 @@ example : ¬ (apreciacionIncoherente.Autorizada {}) := by decide
 theorem sin_mayoria_absoluta_no_se_superan_los_limites (c : Criterios) :
     ¬ (catastrofeApreciada 175).Autorizada c := by
   cases c with
-  | mk cond =>
-    cases cond <;> decide
+  | mk cond previsiones =>
+    cases cond <;> cases previsiones <;> decide
 
 /-- Tampoco basta la mayoría absoluta sin una causa de las del precepto ([CE 135.4]). -/
 theorem sin_causa_excepcional_no_se_superan_los_limites (c : Criterios) :

@@ -33,21 +33,62 @@ Se formaliza:
 
 Interpretaciones:
 * «Más de quince años de ejercicio profesional» (art. 159.2) se modela como `anios > 15`: quince
-  años justos no bastan.
-* El art. 159.1 solo fija mayoría de tres quintos para las propuestas del Congreso y del Senado;
-  para las del Gobierno y del Consejo General del Poder Judicial no fija ninguna, y así se modela.
+  años justos no bastan. `aniosDeEjercicio` son años cumplidos, de modo que quince años y medio
+  cuentan como quince.
+  Caso: un abogado con quince años justos de ejercicio no puede ser nombrado; con dieciséis, sí.
+  Fuente: CE 159.2 y LOTC 18 («más de quince años de ejercicio profesional o en activo en la
+  respectiva función»); Sinopsis del art. 159
+  (https://constitucion.congreso.es/detalle-articulo?numero=159), que recuerda que la «reconocida
+  competencia» es un elemento «no ausente de control» (STS de 30 de noviembre de 2023).
+* El art. 159.1 fija la mayoría de tres quintos para las propuestas del Congreso y del Senado y no
+  fija ninguna para la del Gobierno. La de las dos plazas del Consejo General del Poder Judicial la
+  fija su ley: su Pleno las aprueba por mayoría de tres quintos.
+  Caso: el Pleno del Consejo General del Poder Judicial (21 miembros, art. 122.3) propone a un
+  magistrado con 11 votos: no vale; con 13, sí. La propuesta del Gobierno no necesita mayoría
+  cualificada.
+  Fuente: LOPJ 599.1.1.ª (BOE-A-1985-12666): «la propuesta de nombramiento, por mayoría de tres
+  quintos, de los dos Magistrados del Tribunal Constitucional cuya designación corresponde al Consejo
+  General del Poder Judicial»; Sinopsis del art. 159, que lo atribuye al Pleno del Consejo; LOTC 16.1
+  remite a la LOPJ.
 * El art. 161.2 da al Tribunal «un plazo no superior a cinco meses» para ratificar o levantar la
   suspensión; la equivalencia de esos cinco meses en días es el parámetro `diasDeCincoMeses`, porque
-  la Constitución no la fija.
+  la Constitución no la fija y la LOTC 80 remite el cómputo de plazos a la LOPJ y a la LEC.
+  Caso: una impugnación el 31 de agosto: cinco meses de fecha a fecha vencen el 31 de enero (153
+  días); contados como 150 días vencen el 28 de enero.
+  Fuente: CE 161.2; LOTC 65.2, 77 y 80 (BOE-A-1979-23709). La Sinopsis del art. 161 no da regla de
+  cómputo ni cita el art. 30 de la LOTC.
 * El art. 159.4 remite, en su segundo párrafo, a las incompatibilidades propias del poder judicial
-  (art. 127.2). La enumeración del primer párrafo se modela como lista cerrada de actividades
-  incompatibles; la remisión se deja anotada y no se duplica.
+  (art. 127.2). La enumeración del primer párrafo es la de las incompatibilidades mínimas de la
+  Constitución, no una lista cerrada: la ley de desarrollo añade el cargo de Defensor del Pueblo, los
+  empleos en los Tribunales y Juzgados y las funciones directivas en asociaciones, fundaciones y
+  colegios profesionales, y las incompatibilidades judiciales entran como dato.
+  Caso: un magistrado del Tribunal que preside una fundación es incompatible, aunque el primer
+  párrafo de la Constitución no nombre esa función.
+  Fuente: LOTC 19.1 (BOE-A-1979-23709), que añade esas tres incompatibilidades y remite «en lo
+  demás» a las de los miembros del Poder Judicial; Sinopsis del art. 159: la militancia «mera» en un
+  partido es compatible.
 * Las «demás materias» del art. 161.1.d se modelan como las que atribuya la Constitución o una ley
   orgánica, que son las fuentes que el propio precepto menciona.
+  Caso: una ley ordinaria que pretenda dar al Tribunal una competencia nueva no la crea; una ley
+  orgánica, sí.
+  Fuente: Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): el
+  apartado d) es «una cláusula genérica residual que remite a las demás materias que le atribuyan la
+  Constitución o las leyes orgánicas»; LOTC 2.1.h) lo repite.
 * El art. 164.1 ordena publicar las sentencias «con los votos particulares, si los hubiere».
+  Caso: una sentencia con un voto particular se publica sin él: incumple el 164.1; si el magistrado
+  no defendió su discrepancia en la deliberación, no hay voto particular.
+  Fuente: CE 164.1; LOTC 90.2 (los votos particulares se publican con la resolución, siempre que la
+  opinión discrepante «haya sido defendida en la deliberación») y LOTC 86.2 (publicación dentro de
+  los treinta días siguientes al fallo).
 * El art. 164.1 afirma los efectos frente a todos de las sentencias que no se limiten a la
   estimación subjetiva de un derecho y no dice nada de las que sí se limitan. Se adopta la lectura de
-  que estas últimas no tienen efectos frente a todos (LOTC 55.2) y así se declara en el predicado.
+  que estas últimas no tienen efectos frente a todos, que es la de la ley de desarrollo.
+  Caso: una sentencia de amparo que reconoce el derecho de A a un trámite no obliga a terceros; la
+  que declara nulo un artículo de una ley vincula a todos desde su publicación.
+  Fuente: Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164), que
+  lo dice expresamente de las que «se limiten a la estimación subjetiva de un derecho»; LOTC 38.1 da
+  efectos generales a las sentencias de los procedimientos de inconstitucionalidad. La LOTC 55.2 no
+  dice eso: regula la elevación al Pleno cuando la ley aplicada lesiona derechos.
 -/
 
 namespace LeyEspanola.CE.TituloIX
@@ -84,14 +125,15 @@ example : ¬ (Reparto.De [.congreso, .congreso, .congreso, .congreso]).Correcto 
 /-- Una propuesta de miembro del Tribunal Constitucional. -/
 structure Propuesta where
   origen : OrigenDeLaPropuesta := .congreso
-  /-- Votación de la Cámara que propone (para el Gobierno y el Consejo no se evalúa). -/
+  /-- Votación del órgano que propone: la Cámara, o el Pleno del Consejo General del Poder Judicial.
+  Para el Gobierno no se evalúa. -/
   votacion : Votacion := { miembros := 0, aFavor := 0, enContra := 0 }
   /-- Órgano que nombra. -/
   nombra : Organo := .rey
   deriving Repr, DecidableEq
 
 /-- [CE 159.1] Las propuestas del Congreso y del Senado exigen mayoría de tres quintos de sus
-miembros; las del Gobierno y del Consejo General del Poder Judicial no tienen mayoría fijada. -/
+miembros: es la única mayoría que fija el precepto. -/
 def Propuesta.ExigeTresQuintos (p : Propuesta) : Prop :=
   p.origen = .congreso ∨ p.origen = .senado
 
@@ -102,14 +144,43 @@ example : ({ origen := .senado } : Propuesta).ExigeTresQuintos := by decide
 example : ¬ ({ origen := .gobierno } : Propuesta).ExigeTresQuintos := by decide
 example : ¬ ({ origen := .consejoGeneralPoderJudicial } : Propuesta).ExigeTresQuintos := by decide
 
+/-- [CE 159.1] La mayoría de tres quintos que ha de alcanzar cada propuesta: la que el precepto exige
+a las Cámaras y, para las dos plazas del Consejo General del Poder Judicial, la que su ley exige a su
+Pleno.
+
+Caso: con 21 miembros en el Pleno del Consejo, 11 votos no llegan a los tres quintos (63 > 55) y 13
+sí (65 ≥ 63).
+Fuente: LOTC 16.1 remite a la LOPJ; LOPJ 599.1.1.ª (BOE-A-1985-12666): «la propuesta de nombramiento,
+por mayoría de tres quintos, de los dos Magistrados del Tribunal Constitucional cuya designación
+corresponde al Consejo General del Poder Judicial»; Sinopsis del art. 159
+(https://constitucion.congreso.es/detalle-articulo?numero=159): es el Pleno del Consejo el que hace la
+propuesta por mayoría de tres quintos. -/
+def Propuesta.ExigeTresQuintosPorLey (p : Propuesta) : Prop :=
+  p.ExigeTresQuintos ∨ p.origen = .consejoGeneralPoderJudicial
+
+instance (p : Propuesta) : Decidable p.ExigeTresQuintosPorLey :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- La Constitución no exige tres quintos al Consejo General del Poder Judicial; su ley, sí
+([CE 159.1]). -/
+theorem el_consejo_no_los_exige_por_la_constitucion_pero_si_por_su_ley :
+    ¬ ({ origen := .consejoGeneralPoderJudicial } : Propuesta).ExigeTresQuintos ∧
+      ({ origen := .consejoGeneralPoderJudicial } : Propuesta).ExigeTresQuintosPorLey := by
+  decide
+
 /-- [CE 159.1] Los doce miembros del Tribunal Constitucional son nombrados por el Rey; la propuesta es
-válida si, además, cuando la hace una Cámara, hay votación real —miembros y votos coherentes— y
+válida si, además, cuando hay mayoría exigida, hay votación real —miembros y votos coherentes— y
 alcanza los tres quintos de sus miembros.
+
 Interpretación: sin votación no hay mayoría que valga; por eso la propuesta de una Cámara con cero
-miembros no es válida, aunque los tres quintos de cero se alcancen trivialmente. -/
+miembros no es válida, aunque los tres quintos de cero se alcancen trivialmente. La mayoría que se
+pide es la de `ExigeTresQuintosPorLey`: la de la Constitución para las Cámaras y la de la LOPJ para el
+Pleno del Consejo.
+Caso: el Pleno del Consejo (21 miembros) propone con 13 votos: válida; con 11, no.
+Fuente: LOPJ 599.1.1.ª y LOTC 16.1; Sinopsis del art. 159. -/
 def Propuesta.Valida (p : Propuesta) : Prop :=
   p.nombra = .rey ∧
-    (p.ExigeTresQuintos →
+    (p.ExigeTresQuintosPorLey →
       0 < p.votacion.miembros ∧ p.votacion.Coherente ∧ Mayoria.tresQuintos.Alcanza p.votacion)
 
 instance (p : Propuesta) : Decidable p.Valida := inferInstanceAs (Decidable (_ ∧ _))
@@ -129,12 +200,20 @@ def propuestaDelSenadoSinTresQuintos : Propuesta :=
 /-- Propuesta del Gobierno, para la que la Constitución no fija mayoría. -/
 def propuestaDelGobierno : Propuesta := { origen := .gobierno }
 
+/-- Propuesta del Pleno del Consejo General del Poder Judicial con los votos que se indiquen de sus
+21 miembros. -/
+def propuestaDelConsejo (aFavor : Nat) : Propuesta :=
+  { origen := .consejoGeneralPoderJudicial
+    votacion := { miembros := 21, aFavor := aFavor, enContra := 21 - aFavor } }
+
 /-- Propuesta del Gobierno nombrada por el Gobierno y no por el Rey. -/
 def propuestaDelGobiernoSinElRey : Propuesta := { propuestaDelGobierno with nombra := .gobierno }
 
 example : propuestaDelCongreso.Valida := by decide
 example : ¬ propuestaDelCongresoSinTresQuintos.Valida := by decide
 example : propuestaDelGobierno.Valida := by decide
+example : (propuestaDelConsejo 13).Valida := by decide
+example : ¬ (propuestaDelConsejo 11).Valida := by decide
 
 /-- [CE 159.1] Una propuesta del Congreso sin ninguna votación no es válida: los tres quintos no se
 alcanzan sobre cero miembros. -/
@@ -157,6 +236,12 @@ theorem sin_tres_quintos_del_senado_no_hay_propuesta :
 /-- El Gobierno propone dos miembros sin mayoría cualificada: la Constitución no se la exige
 ([CE 159.1]). -/
 theorem el_gobierno_no_necesita_tres_quintos : propuestaDelGobierno.Valida := by decide
+
+/-- El Pleno del Consejo General del Poder Judicial propone por mayoría de tres quintos, como exige su
+ley: con 11 votos de 21 no hay propuesta válida ([CE 159.1]). -/
+theorem el_consejo_propone_por_tres_quintos :
+    (propuestaDelConsejo 13).Valida ∧ ¬ (propuestaDelConsejo 11).Valida := by
+  decide
 
 example : ¬ propuestaDelGobiernoSinElRey.Valida := by decide
 
@@ -243,30 +328,79 @@ theorem el_mandato_cubre_tres_renovaciones :
 inductive Actividad where
   | mandatoRepresentativo
   | cargoPoliticoOAdministrativo
+  | defensorDelPueblo
   | funcionDirectivaEnPartidoOSindicato
   | empleoAlServicioDeUnPartidoOSindicato
+  | funcionDirectivaEnAsociacionFundacionOColegio
   | carreraJudicialOFiscal
+  | empleoEnTribunales
   | actividadProfesionalOMercantil
+  /-- Una actividad que el primer párrafo del art. 159.4 no enumera y cuya incompatibilidad solo puede
+  venir de la remisión al régimen del Poder Judicial. -/
+  | otraActividad
   /-- No desempeñar ninguna de las anteriores. -/
   | ninguna
   deriving Repr, DecidableEq
 
 /-- [CE 159.4] La condición de miembro del Tribunal Constitucional es incompatible con todo mandato
-representativo, con los cargos políticos o administrativos, con el desempeño de funciones
-directivas en un partido político o en un sindicato y con el empleo al servicio de los mismos, con
-el ejercicio de las carreras judicial y fiscal y con cualquier actividad profesional o mercantil.
-El segundo párrafo añade las incompatibilidades propias de los miembros del poder judicial (art.
-127.2); se deja anotada y no se duplica, de modo que la enumeración no se toma por exhaustiva.
--- ENLACE: CE art. 127 (TituloVI). -/
+representativo, con los cargos políticos o administrativos, con el desempeño de funciones directivas
+en un partido político o en un sindicato y con el empleo al servicio de los mismos, con el ejercicio
+de las carreras judicial y fiscal y con cualquier actividad profesional o mercantil.
+
+Interpretación: la enumeración del primer párrafo son las incompatibilidades mínimas de la
+Constitución, no una lista cerrada: la ley de desarrollo añade el cargo de Defensor del Pueblo, los
+empleos en los Tribunales y Juzgados y las funciones directivas en asociaciones, fundaciones y
+colegios profesionales, y el segundo párrafo remite a las incompatibilidades propias de los miembros
+del poder judicial.
+Caso: un magistrado del Tribunal que preside una fundación es incompatible, aunque el primer párrafo
+del precepto no nombre esa función.
+Fuente: LOTC 19.1 (BOE-A-1979-23709), que declara el cargo incompatible «con el de Defensor del
+Pueblo», con «empleos de todas clases en los Tribunales y Juzgados» y con «funciones directivas en los
+partidos políticos, sindicatos, asociaciones, fundaciones y colegios profesionales», y remite «en lo
+demás» a las incompatibilidades de los miembros del Poder Judicial; Sinopsis del art. 159
+(https://constitucion.congreso.es/detalle-articulo?numero=159): la militancia «mera» en un partido es
+compatible. -/
 def Incompatible : Actividad → Prop
   | .ninguna => False
+  | .otraActividad => False
   | _ => True
 
 instance : DecidablePred Incompatible := fun a => by
   cases a <;> simp only [Incompatible] <;> infer_instance
 
+/-- [CE 159.4] [CE 127.2] Incompatibilidades propias de los miembros del Poder Judicial, que el
+segundo párrafo del art. 159.4 extiende a los del Tribunal. Se reciben como dato: su contenido lo fija
+el Título VI.
+Caso: una actividad que el primer párrafo no enumera es compatible si el régimen judicial no la
+declara incompatible, e incompatible si sí.
+Fuente: CE 159.4, segundo párrafo, y 127.2; LOTC 19.1: «en lo demás, los miembros del Tribunal
+Constitucional tendrán las incompatibilidades propias de los miembros del Poder Judicial».
+-- ENLACE: CE art. 127.2 (TituloVI)
+-/
+structure IncompatibilidadesJudiciales where
+  /-- Actividades que el régimen del Poder Judicial declara incompatibles. -/
+  actividades : List Actividad := []
+  deriving Repr
+
+/-- [CE 159.4] ¿Es incompatible con el cargo la actividad? Lo es si la enumera el primer párrafo del
+precepto o si la declara incompatible el régimen del Poder Judicial al que remite el segundo. -/
+def IncompatibleConElCargo (j : IncompatibilidadesJudiciales) (a : Actividad) : Prop :=
+  Incompatible a ∨ j.actividades.elem a = true
+
+instance (j : IncompatibilidadesJudiciales) (a : Actividad) : Decidable (IncompatibleConElCargo j a) :=
+  inferInstanceAs (Decidable (Incompatible a ∨ j.actividades.elem a = true))
+
 example : Incompatible .carreraJudicialOFiscal := by decide
 example : ¬ Incompatible .ninguna := by decide
+example : ¬ Incompatible .otraActividad := by decide
+/-- Las incompatibilidades que añade la ley de desarrollo. -/
+example : Incompatible .defensorDelPueblo ∧ Incompatible .empleoEnTribunales ∧
+    Incompatible .funcionDirectivaEnAsociacionFundacionOColegio := by
+  decide
+/-- Una actividad que el primer párrafo no enumera lo es si el régimen judicial la declara
+incompatible, y no lo es si no. -/
+example : IncompatibleConElCargo { actividades := [.otraActividad] } .otraActividad := by decide
+example : ¬ IncompatibleConElCargo {} .otraActividad := by decide
 
 /-- Ninguna de las actividades enumeradas en el art. 159.4 es compatible con el cargo ([CE 159.4]).
 -/
@@ -276,6 +410,19 @@ theorem las_actividades_del_159_4_son_todas_incompatibles :
       Incompatible .empleoAlServicioDeUnPartidoOSindicato ∧
       Incompatible .carreraJudicialOFiscal ∧ Incompatible .actividadProfesionalOMercantil := by
   decide
+
+/-- La lista de incompatibilidades del art. 159.4 no es cerrada: la ley de desarrollo y la remisión al
+régimen judicial añaden cargos ([CE 159.4], [CE 127.2]). -/
+theorem la_lista_del_159_4_no_es_cerrada :
+    Incompatible .defensorDelPueblo ∧ Incompatible .empleoEnTribunales ∧
+      Incompatible .funcionDirectivaEnAsociacionFundacionOColegio ∧
+        IncompatibleConElCargo { actividades := [.otraActividad] } .otraActividad := by
+  decide
+
+/-- Un magistrado del Tribunal que presida una fundación es incompatible: la remisión de la ley de
+desarrollo lo alcanza aunque el primer párrafo no lo nombre ([CE 159.4]). -/
+theorem presidir_una_fundacion_es_incompatible :
+    IncompatibleConElCargo {} .funcionDirectivaEnAsociacionFundacionOColegio := by decide
 
 /-- Un miembro del Tribunal Constitucional no puede ser, a la vez, juez en activo ([CE 159.4]). -/
 theorem un_miembro_del_constitucional_no_puede_ser_juez :
@@ -349,8 +496,13 @@ theorem el_presidente_sale_de_sus_miembros :
 fuerza de ley.
 Interpretación: el apartado a) fija el límite constitucional del recurso; el apartado d) permite que
 la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que
-esa atribución amplíe el objeto del recurso (la LOTC 27.2 incluye los tratados internacionales y los
-reglamentos parlamentarios, que no tienen rango de ley). -/
+esa atribución amplíe el objeto del recurso.
+Caso: un recurso contra el Reglamento del Congreso se admite aunque no sea ley (LOTC 27.2.d), y uno
+contra un reglamento del Gobierno no, porque no tiene rango de ley.
+Fuente: LOTC 27.2.c) («Los Tratados Internacionales») y d) («Los Reglamentos de las Cámaras y de las
+Cortes Generales»); Sinopsis del art. 161
+(https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal Constitucional ha añadido
+los reglamentos parlamentarios (entre otras, STC 226/2004)». -/
 def ObjetoDelRecursoDeInconstitucionalidad (t : TipoNorma) : Prop := t.rangoDeLey = true
 
 instance (t : TipoNorma) : Decidable (ObjetoDelRecursoDeInconstitucionalidad t) :=
@@ -515,7 +667,12 @@ theorem solo_la_constitucion_o_la_ley_organica_amplian_las_competencias :
 structure ImpugnacionDelGobierno where
   /-- ¿Se impugna una disposición o resolución de un órgano de una Comunidad Autónoma? -/
   deOrganoDeUnaComunidad : Bool := false
-  /-- Días transcurridos hasta que el Tribunal ratifica o levanta la suspensión. -/
+  /-- ¿El Gobierno se ampara expresamente en el art. 161.2 e impugna por medio de su Presidente? -/
+  invocaEl161_2 : Bool := false
+  /-- ¿Ha formalizado el Tribunal la impugnación, con la comunicación que la hace efectiva? -/
+  formalizadaPorElTribunal : Bool := false
+  /-- Días transcurridos hasta que el Tribunal ratifica o levanta la suspensión, o hasta la
+  sentencia, lo que ocurra antes. -/
   diasHastaLaDecisionDelTribunal : Nat := 0
   /-- ¿El Tribunal ratificó la suspensión? -/
   ratificadaPorElTribunal : Bool := false
@@ -523,12 +680,22 @@ structure ImpugnacionDelGobierno where
 
 /-- [CE 161.2] El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y
 resoluciones adoptadas por los órganos de las Comunidades Autónomas; la impugnación produce la
-suspensión de la disposición o resolución recurrida. -/
+suspensión de la disposición o resolución recurrida.
+
+Interpretación: la suspensión del art. 161.2 no es el efecto de cualquier impugnación: exige que el
+Gobierno se ampare expresamente en ese precepto, que lo haga por medio de su Presidente y que el
+Tribunal formalice la impugnación con su comunicación.
+Caso: una impugnación de una disposición autonómica sin invocar el art. 161.2 no suspende, y una
+impugnación de una ley estatal tampoco.
+Fuente: LOTC 30 (BOE-A-1979-23709): la admisión no suspende «excepto en el caso en que el Gobierno se
+ampare en lo dispuesto por el artículo ciento sesenta y uno, dos, de la Constitución para impugnar, por
+medio de su Presidente, Leyes, disposiciones normativas o actos con fuerza de Ley de las Comunidades
+Autónomas»; LOTC 64.2 y 77: la formalización «comunicada por el Tribunal» suspende. -/
 def ImpugnacionDelGobierno.Suspende (i : ImpugnacionDelGobierno) : Prop :=
-  i.deOrganoDeUnaComunidad = true
+  i.deOrganoDeUnaComunidad = true ∧ i.invocaEl161_2 = true ∧ i.formalizadaPorElTribunal = true
 
 instance (i : ImpugnacionDelGobierno) : Decidable i.Suspende :=
-  inferInstanceAs (Decidable (_ = _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- [CE 161.2] La suspensión se mantiene mientras el Tribunal no la levante: «en su caso, deberá
 ratificarla o levantarla». -/
@@ -540,7 +707,17 @@ instance (i : ImpugnacionDelGobierno) : Decidable i.SuspensionVigente :=
 
 /-- [CE 161.2] El Tribunal deberá ratificar o levantar la suspensión en un plazo no superior a cinco
 meses. `diasDeCincoMeses` es un parámetro: la Constitución no fija la equivalencia en días.
-Interpretación: el plazo se mide en días desde la impugnación y no puede superar `diasDeCincoMeses`. -/
+
+Interpretación: `diasHastaLaDecisionDelTribunal` cuenta hasta el auto que ratifica o levanta la
+suspensión o hasta la sentencia, lo que ocurra antes, y el plazo corre desde la iniciación del
+conflicto o desde la formulación comunicada por el Tribunal.
+Caso: el Tribunal dicta sentencia en el cuarto mes sin auto previo sobre la suspensión: el plazo se
+cumple; si pasan cinco meses y un día sin sentencia ni auto, no.
+Fuente: LOTC 65.2 (si la sentencia no se produce «dentro de los cinco meses desde la iniciación del
+conflicto», el Tribunal resuelve por auto motivado sobre la suspensión) y LOTC 77 (la suspensión dura
+«hasta que el Tribunal resuelva ratificarla o levantarla en plazo no superior a cinco meses, salvo que,
+con anterioridad, hubiera dictado sentencia»); LOTC 64.2, sobre la formalización comunicada. Todo de
+BOE-A-1979-23709. -/
 def ImpugnacionDelGobierno.ResueltaEnPlazo (i : ImpugnacionDelGobierno) (diasDeCincoMeses : Nat) :
     Prop :=
   i.diasHastaLaDecisionDelTribunal ≤ diasDeCincoMeses
@@ -548,18 +725,25 @@ def ImpugnacionDelGobierno.ResueltaEnPlazo (i : ImpugnacionDelGobierno) (diasDeC
 instance (i : ImpugnacionDelGobierno) (d : Nat) : Decidable (i.ResueltaEnPlazo d) :=
   inferInstanceAs (Decidable (_ ≤ _))
 
-example : ImpugnacionDelGobierno.Suspende ⟨true, 0, false⟩ := by decide
-example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, 0, false⟩ := by decide
+example : ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, false⟩ := by decide
+/-- Una impugnación de una disposición autonómica que no invoca el art. 161.2 no suspende. -/
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, false, true, 0, false⟩ := by decide
+/-- Y una que no ha formalizado el Tribunal, tampoco. -/
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, true, false, 0, false⟩ := by decide
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, true, true, 0, false⟩ := by decide
 /-- Con cinco meses contados como 150 días, el Tribunal resuelve dentro de plazo el día 150 y fuera el
 151. -/
-example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 150, true⟩ 150 := by decide
-example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151, true⟩ 150 := by decide
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 150, true⟩ 150 := by decide
+example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true⟩ 150 := by decide
 /-- Si el plazo se cuenta de otra manera (153 días), el día 151 sí está en plazo. -/
-example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151, true⟩ 153 := by decide
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true⟩ 153 := by decide
 
-/-- [CE 161.2] La impugnación de una disposición o resolución autonómica suspende su vigencia. -/
+/-- [CE 161.2] La impugnación de una disposición o resolución autonómica suspende su vigencia en los
+términos de la ley de desarrollo: con invocación del precepto, por medio del Presidente del Gobierno y
+formalizada por el Tribunal. -/
 theorem la_impugnacion_del_gobierno_suspende (i : ImpugnacionDelGobierno)
-    (h : i.deOrganoDeUnaComunidad = true) : i.Suspende := h
+    (h : i.deOrganoDeUnaComunidad = true) (h2 : i.invocaEl161_2 = true)
+    (h3 : i.formalizadaPorElTribunal = true) : i.Suspende := ⟨h, h2, h3⟩
 
 /-- [CE 161.2] La suspensión no se mantiene si el Tribunal no la ratifica: puede levantarla. -/
 theorem sin_ratificacion_no_se_mantiene_la_suspension (i : ImpugnacionDelGobierno)
@@ -584,10 +768,14 @@ example : PuedeInterponerRecurso (.senadores 50) := by decide
 example : ¬ PuedeInterponerRecurso (.senadores 49) := by decide
 example : PuedeInterponerRecurso .presidenteDelGobierno := by decide
 example : ¬ PuedeInterponerRecurso .particular := by decide
-/-- La Asamblea de una Comunidad está legitimada «en su caso»: con la habilitación de su Estatuto
-([CE 162.1.a]). -/
-example : PuedeInterponerRecurso (.asambleaDeUnaComunidad true) := by decide
-example : ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false) := by decide
+/-- La Asamblea de una Comunidad está legitimada «en su caso», con acuerdo previo y contra una norma
+que pueda afectar a su autonomía ([CE 162.1.a]). -/
+example : PuedeInterponerRecurso (.asambleaDeUnaComunidad true true) := by decide
+example : ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false true) := by decide
+example : ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad true false) := by decide
+/-- El órgano colegiado ejecutivo de una Comunidad está sometido a las mismas dos condiciones. -/
+example : PuedeInterponerRecurso (.organoColegiadoEjecutivoDeUnaComunidad true true) := by decide
+example : ¬ PuedeInterponerRecurso (.organoColegiadoEjecutivoDeUnaComunidad true false) := by decide
 
 /-- 49 diputados no pueden interponer el recurso de inconstitucionalidad: hacen falta 50
 ([CE 162.1]). -/
@@ -612,9 +800,19 @@ theorem el_gobierno_como_tal_no_esta_legitimado :
 ([CE 162.1]). -/
 theorem el_defensor_del_pueblo_puede : PuedeInterponerRecurso .defensorDelPueblo := by decide
 
-/-- [CE 162.1.a] La Asamblea de una Comunidad sin habilitación de su Estatuto no está legitimada. -/
-theorem sin_habilitacion_estatutaria_no_hay_legitimacion :
-    ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false) := by decide
+/-- [CE 162.1.a] La Asamblea de una Comunidad sin acuerdo previo no está legitimada, aunque su
+Estatuto no diga nada: la legitimación se la da la ley de desarrollo, no el Estatuto. -/
+theorem sin_acuerdo_previo_no_hay_legitimacion :
+    ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false true) ∧
+      ¬ PuedeInterponerRecurso (.organoColegiadoEjecutivoDeUnaComunidad false true) := by
+  decide
+
+/-- [CE 162.1.a] Tampoco está legitimada la Comunidad frente a una norma que no puede afectar a su
+ámbito de autonomía. -/
+theorem sin_afectacion_a_la_autonomia_no_hay_legitimacion :
+    ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad true false) ∧
+      ¬ PuedeInterponerRecurso (.organoColegiadoEjecutivoDeUnaComunidad true false) := by
+  decide
 
 /-- Clases de sujetos a efectos del recurso de amparo. -/
 inductive ClaseDeSujeto where
@@ -766,7 +964,8 @@ theorem un_reglamento_no_plantea_cuestion (c : CuestionDeInconstitucionalidad)
 /-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende, y el efecto suspensivo que la ley diera a
 la cuestión no sería admisible: son dos regímenes distintos. -/
 theorem la_impugnacion_suspende_y_la_cuestion_no :
-    ImpugnacionDelGobierno.Suspende ⟨true, 0, true⟩ ∧ ¬ EfectosCuestion.Admisibles .suspensivos := by
+    ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, true⟩ ∧
+      ¬ EfectosCuestion.Admisibles .suspensivos := by
   decide
 
 /-! ## Efectos de las sentencias (art. 164) -/
@@ -786,10 +985,23 @@ fuerza de ley y todas las que no se limiten a la estimación subjetiva de un der
 efectos frente a todos.
 Interpretación: el precepto afirma los efectos de esas sentencias y no dice nada de las que se
 limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los
-tienen (LOTC 55.2) y así se declara aquí.
+tienen, que es la de la Sinopsis del precepto y la de la ley de desarrollo.
+Caso: la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el
+sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación
+subjetiva de un derecho, no.
+Fuente: Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las
+sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las
+partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de
+inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado
+en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley
+aplicada lesiona derechos, eleva la cuestión al Pleno.
 Interpretación: las clases son excluyentes en el modelo, aunque en la práctica una sentencia de
 amparo pueda declarar además la inconstitucionalidad de una ley; el modelo toma una clase por
-sentencia. -/
+sentencia.
+Caso: un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del
+Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
+Fuente: LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia»,
+de modo que son dos pronunciamientos y no uno mixto. -/
 def TieneEfectosFrenteATodos : ClaseDeSentencia → Prop
   | .estimacionSubjetivaDeUnDerecho => False
   | _ => True
