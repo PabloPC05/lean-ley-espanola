@@ -21,32 +21,38 @@ Se formaliza:
 * la abolición de la pena de muerte con su única excepción y la prohibición absoluta de la tortura
   ([CE 15]);
 * los límites de la libertad ideológica, religiosa y de culto, la prohibición de obligar a declarar
-  sobre creencias y la prohibición de confesiones estatales ([CE 16.1], [CE 16.2], [CE 16.3]);
-* la privación de libertad, la detención de setenta y dos horas como máximo, la información al
-  detenido y el plazo de la prisión provisional ([CE 17.1], [CE 17.2], [CE 17.3], [CE 17.4]);
+  sobre creencias, la prohibición de confesiones estatales y el mandato de cooperación con las
+  confesiones ([CE 16.1], [CE 16.2], [CE 16.3]);
+* la privación de libertad, los dos límites de la detención preventiva —el tiempo estrictamente
+  necesario para las averiguaciones y, en todo caso, setenta y dos horas—, la información y las
+  garantías del detenido y el plazo de la prisión provisional ([CE 17.1], [CE 17.2], [CE 17.3],
+  [CE 17.4]);
 * los tres títulos que permiten entrar y registrar un domicilio, el único que permite intervenir
   comunicaciones y la reserva del honor y la intimidad ([CE 18.1], [CE 18.2], [CE 18.3]);
 * la libertad de residencia y circulación y la prohibición de limitar la salida por motivos políticos
   o ideológicos ([CE 19]);
 * las libertades del art. 20: prohibición de censura previa, límites tasados y secuestro sólo
   judicial ([CE 20.1], [CE 20.2], [CE 20.4], [CE 20.5]);
-* reunión pacífica y sin armas, sin autorización previa, y los requisitos para prohibir
-  manifestaciones ([CE 21.1], [CE 21.2]);
-* ilegalidad y prohibición de asociaciones, inscripción a los solos efectos de publicidad y
-  disolución sólo judicial ([CE 22.1], [CE 22.2], [CE 22.3], [CE 22.4], [CE 22.5]);
+* reunión pacífica y sin armas y sin autorización previa; la comunicación previa que el apartado 2
+  exige a las reuniones en lugares de tránsito público y a las manifestaciones, y los requisitos
+  para prohibirlas ([CE 21.1], [CE 21.2]);
+* ilegalidad y prohibición de asociaciones, la inscripción obligatoria a los solos efectos de
+  publicidad y disolución sólo judicial motivada ([CE 22.1], [CE 22.2], [CE 22.3], [CE 22.4],
+  [CE 22.5]);
 * elecciones libres, periódicas y por sufragio universal y acceso en igualdad a cargos públicos
   ([CE 23.1], [CE 23.2]);
 * tutela judicial efectiva, las garantías del proceso y la exención de declarar ([CE 24.1],
   [CE 24.2]);
-* legalidad sancionadora, orientación de las penas, límites a los derechos del condenado y
-  prohibición de sanciones administrativas con privación de libertad ([CE 25.1], [CE 25.2],
-  [CE 25.3]);
+* legalidad sancionadora con su dimensión temporal, orientación de penas y medidas de seguridad,
+  los derechos que el condenado conserva en todo caso y prohibición de sanciones administrativas
+  civiles con privación de libertad ([CE 25.1], [CE 25.2], [CE 25.3]);
 * prohibición de Tribunales de Honor en la Administración civil y en las organizaciones profesionales
   ([CE 26]);
 * enseñanza básica obligatoria y gratuita, fines de la educación y libertad de creación de centros
   ([CE 27.1], [CE 27.2], [CE 27.3], [CE 27.4], [CE 27.6], [CE 27.10]);
-* libertad sindical, límites para los cuerpos armados, prohibición de afiliación obligatoria y
-  garantías de los servicios esenciales en la huelga ([CE 28.1], [CE 28.2]);
+* libertad sindical —su contenido, el límite para los cuerpos armados, la regulación de las
+  peculiaridades de los funcionarios y la prohibición de afiliación obligatoria— y garantías de los
+  servicios esenciales en la huelga ([CE 28.1], [CE 28.2]);
 * petición por escrito, individual o colectiva, y la restricción de las Fuerzas Armadas ([CE 29.1],
   [CE 29.2]);
 * defensa de España, servicio militar y deberes en la emergencia ([CE 30.1], [CE 30.2], [CE 30.4]);
@@ -61,6 +67,7 @@ Se formaliza:
 * libertad de empresa ([CE 38]).
 
 No formalizado:
+- [CE 17.4] no formalizado: el «habeas corpus» se remite por completo a la ley, que ha de regular el procedimiento; solo se modela el otro inciso del apartado, el plazo máximo de la prisión provisional, que también fija la ley y se recibe como parámetro.
 - [CE 18.4] no formalizado: manda a la ley limitar el uso de la informática para garantizar el honor y la intimidad; no fija contenido ni límite comprobable.
 - [CE 20.3] no formalizado: manda al legislador organizar y controlar parlamentariamente los medios públicos y dar acceso a los grupos significativos; no fija regla comprobable.
 - [CE 27.5] no formalizado: manda a los poderes públicos garantizar la educación mediante programación general, participación de los sectores afectados y creación de centros; es un mandato organizativo sin dato.
@@ -79,23 +86,37 @@ Simplificaciones:
   dependen de leyes de desarrollo: se dejan como parámetros o campos, y el modelo comprueba sólo lo
   que la Constitución fija.
 * «Tutela efectiva» e «indefensión» se reducen a dos condiciones booleanas de un supuesto; el
-  capítulo no las define.
-* Los derechos de los arts. 18.1, 23.1, 30.1, 33.1 y 38 se formalizan en el catálogo, y no con reglas
-  propias, porque el texto enuncia el derecho sin fijar condiciones sobre datos.
+  capítulo no las define. Lo mismo pasa con «plena igualdad jurídica» en el matrimonio (art. 32.1),
+  que se registra como dato booleano.
+* Los derechos de los arts. 18.1, 30.1, 33.1 y 38 se formalizan en el catálogo, y no con reglas
+  propias, porque el texto enuncia el derecho sin fijar condiciones sobre datos. El art. 23.1 sí
+  tiene regla propia (`EleccionDeRepresentantes`), además de su entrada en el catálogo.
 
 Interpretación:
 * «Todos» y «toda persona» se leen como titularidad de españoles y extranjeros; el régimen de
   ejercicio de los extranjeros es el del art. 13.1 (`TituloI.Capitulo1`), que este módulo no duplica.
 * El art. 14 dice «los españoles son iguales ante la ley»: el catálogo lo registra así, literalmente,
   aunque el principio opere también frente a extranjeros en el ejercicio de los derechos del Título.
-* El art. 14 prohíbe la «discriminación»: el modelo la identifica con el trato distinto apoyado en un
-  motivo del precepto y no modela la distinción objetivamente justificada, que no es discriminación.
+* El art. 14 prohíbe la «discriminación» por los motivos que enumera y cierra con «cualquier otra
+  condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten
+  trato distinto, al criterio que no atiende a ninguna condición personal o social
+  (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. Que un trato apoyado en un motivo
+  del precepto esté además objetivamente justificado no se modela.
+* Del art. 16.1 se lee que el orden público que acota la libertad es el «protegido por la ley», no
+  que la propia limitación haya de estar prevista en una ley: el modelo lo registra como un dato de
+  la limitación (`ordenPublicoProtegidoPorLaLey`) y no como reserva de ley.
 * El art. 20.4 se modela como lista cerrada de motivos de límite; la remisión a «las leyes que lo
   desarrollen» se recoge como uno de esos motivos.
-* El art. 21.2 se modela como potestad de prohibición: se prohíbe sólo con razones fundadas de
-  alteración del orden público y peligro para personas o bienes, haya habido o no comunicación previa.
-  El texto exige la comunicación para las reuniones en lugares de tránsito público, y aquí se recoge
-  como requisito del supuesto, no como autorización.
+* El art. 21.2 exige comunicación previa a las reuniones en lugares de tránsito público y a las
+  manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la
+  autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una
+  bifurcación que el texto no resuelve y se registra en `Criterios`.
+* El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no
+  establece un deber general de declarar ni una exención automática por parentesco o secreto
+  profesional, y el modelo tampoco.
+* El art. 25.3 prohíbe a la Administración civil las sanciones que impliquen privación de libertad
+  «directa o subsidiariamente». Si el arresto sustitutorio por impago de multa cae en el
+  «subsidiariamente» es una bifurcación que el texto no resuelve y se registra en `Criterios`.
 * La enumeración del art. 24.2 se toma como mínimo: el proceso debe reunir todas las garantías que el
   apartado nombra.
 * El art. 26 prohíbe los Tribunales de Honor sólo en la Administración civil y en las organizaciones
@@ -109,6 +130,18 @@ Interpretación:
 namespace LeyEspanola.CE.TituloI.Capitulo2
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación
+  que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede
+  prohibir con las dos razones aunque falte la comunicación. -/
+  comunicacionPreviaEsPresupuestoDeLaProhibicion : Bool := true
+  /-- Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago
+  de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que
+  la sanción acuerda directamente. -/
+  arrestoSustitutorioProhibido : Bool := true
+  deriving Repr, DecidableEq
 
 /-! ## Catálogo de derechos y deberes -/
 
@@ -138,6 +171,8 @@ inductive Titular where
   | personasFisicasYJuridicas
   /-- «Las Universidades» (art. 27.10). -/
   | universidades
+  /-- «El hombre y la mujer» (art. 32.1). -/
+  | hombreYMujer
   deriving Repr, DecidableEq
 
 /-- Una entrada del catálogo: qué derecho o deber, dónde está y de quién es. -/
@@ -269,20 +304,22 @@ def vidaEIntegridad : Derecho :=
 /-! ## Art. 16. Libertad ideológica, religiosa y de culto -/
 
 /-- [CE 16.1] Limitación de las manifestaciones de la libertad ideológica, religiosa y de culto: sólo
-la que sea necesaria para el mantenimiento del orden público protegido por la ley. -/
+la que sea necesaria para el mantenimiento del orden público protegido por la ley. Interpretación: el
+precepto califica de «protegido por la ley» al orden público, no exige que la limitación esté prevista
+en una ley; el modelo recoge la primera lectura y no la reserva de ley. -/
 structure LimitacionDeCreencias where
-  /-- La prevé una ley. -/
-  previstaEnLey : Bool
+  /-- El orden público que se protege es el definido por la ley. -/
+  ordenPublicoProtegidoPorLaLey : Bool
   /-- Su fin es el mantenimiento del orden público. -/
   finOrdenPublico : Bool
   /-- Es la necesaria para ese mantenimiento. -/
   necesaria : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 16.1] La limitación ha de estar prevista por la ley, perseguir el orden público y ser la
+/-- [CE 16.1] La limitación ha de perseguir el orden público tal como lo protege la ley y ser la
 necesaria para mantenerlo. -/
 def LimitacionDeCreencias.admisible (l : LimitacionDeCreencias) : Prop :=
-  l.previstaEnLey = true ∧ l.finOrdenPublico = true ∧ l.necesaria = true
+  l.ordenPublicoProtegidoPorLaLey = true ∧ l.finOrdenPublico = true ∧ l.necesaria = true
 
 instance (l : LimitacionDeCreencias) : Decidable l.admisible := by
   unfold LimitacionDeCreencias.admisible; infer_instance
@@ -298,10 +335,16 @@ theorem sin_orden_publico_no_hay_limite (l : LimitacionDeCreencias)
     (h : l.finOrdenPublico = false) : ¬ l.admisible := by
   simp [LimitacionDeCreencias.admisible, h]
 
-/-- Una limitación legal y dirigida al orden público que no sea la necesaria tampoco está amparada:
-el precepto no admite «más limitación» que la necesaria. -/
+/-- Una limitación dirigida al orden público que no sea la necesaria tampoco está amparada: el
+precepto no admite «más limitación» que la necesaria. -/
 theorem limite_no_necesario (l : LimitacionDeCreencias) (h : l.necesaria = false) :
     ¬ l.admisible := by
+  simp [LimitacionDeCreencias.admisible, h]
+
+/-- Una limitación que no se mida por el orden público protegido por la ley queda fuera del único
+límite que el art. 16.1 admite. -/
+theorem limite_ajeno_al_orden_publico_legal (l : LimitacionDeCreencias)
+    (h : l.ordenPublicoProtegidoPorLaLey = false) : ¬ l.admisible := by
   simp [LimitacionDeCreencias.admisible, h]
 
 /-- [CE 16.2] Materias sobre las que nadie puede ser obligado a declarar. -/
@@ -332,17 +375,43 @@ theorem nadie_obligado_a_declarar_creencias (t : TemaDeDeclaracion)
     (h : t ≠ .otrosHechos) : ¬ t.puedeObligarse := by
   cases t <;> simp_all [TemaDeDeclaracion.puedeObligarse]
 
-/-- [CE 16.3] Carácter estatal de una confesión: el precepto lo prohíbe. -/
-def CaracterEstatalAdmisible (estatal : Bool) : Prop := estatal = false
+/-- [CE 16.3] Relación de los poderes públicos con las confesiones religiosas: ninguna tiene carácter
+estatal, y los poderes públicos han de tener en cuenta las creencias de la sociedad y mantener
+relaciones de cooperación con la Iglesia Católica y las demás confesiones. -/
+structure RelacionConLasConfesiones where
+  /-- ¿Se atribuye carácter estatal a alguna confesión? (la primera frase lo prohíbe). -/
+  caracterEstatal : Bool := false
+  /-- ¿Se tienen en cuenta las creencias religiosas de la sociedad española? (segunda frase). -/
+  tieneEnCuentaLasCreencias : Bool := false
+  /-- ¿Se mantienen relaciones de cooperación con la Iglesia Católica y las demás confesiones?
+  (segunda frase). -/
+  cooperaConLasConfesiones : Bool := false
+  deriving Repr, DecidableEq
 
-instance (e : Bool) : Decidable (CaracterEstatalAdmisible e) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 16.3] La relación es conforme si ninguna confesión tiene carácter estatal y los poderes
+públicos atienden a las creencias y cooperan con las confesiones. -/
+def RelacionConLasConfesiones.conforme (r : RelacionConLasConfesiones) : Prop :=
+  r.caracterEstatal = false ∧ r.tieneEnCuentaLasCreencias = true ∧
+    r.cooperaConLasConfesiones = true
 
-example : CaracterEstatalAdmisible false := by decide
-example : ¬ CaracterEstatalAdmisible true := by decide
+instance (r : RelacionConLasConfesiones) : Decidable r.conforme := by
+  unfold RelacionConLasConfesiones.conforme; infer_instance
 
-/-- Ninguna confesión puede tener carácter estatal. -/
-theorem ninguna_confesion_estatal (e : Bool) (h : CaracterEstatalAdmisible e) : e = false := h
+example : RelacionConLasConfesiones.conforme ⟨false, true, true⟩ := by decide
+example : ¬ RelacionConLasConfesiones.conforme ⟨true, true, true⟩ := by decide
+example : ¬ RelacionConLasConfesiones.conforme ⟨false, true, false⟩ := by decide
+example : ¬ RelacionConLasConfesiones.conforme ⟨false, false, true⟩ := by decide
+
+/-- Ninguna confesión puede tener carácter estatal, por mucho que se coopere con ella ([CE 16.3]). -/
+theorem ninguna_confesion_estatal (r : RelacionConLasConfesiones)
+    (h : r.caracterEstatal = true) : ¬ r.conforme := by
+  simp [RelacionConLasConfesiones.conforme, h]
+
+/-- El mandato de cooperación es parte del precepto: sin relaciones de cooperación con las
+confesiones, la actuación de los poderes públicos no se ajusta a él ([CE 16.3]). -/
+theorem sin_cooperacion_no_conforme (r : RelacionConLasConfesiones)
+    (h : r.cooperaConLasConfesiones = false) : ¬ r.conforme := by
+  simp [RelacionConLasConfesiones.conforme, h]
 
 /-- [CE 16.1] Libertad ideológica, religiosa y de culto. -/
 def libertadIdeologica : Derecho :=
@@ -356,77 +425,106 @@ def noDeclararSobreCreencias : Derecho :=
 
 /-! ## Art. 17. Libertad y seguridad -/
 
-/-- [CE 17.1] Privación de libertad: sólo en los casos y en la forma previstos en la ley y con
-observancia de lo establecido en el artículo. -/
+/-- [CE 17.1] Privación de libertad: sólo cabe «en los casos y en la forma previstos en la ley». El
+otro requisito del apartado —«con la observancia de lo establecido en este artículo»— no se registra
+como un dato propio y circular: lo comprueban las declaraciones del art. 17.2 (duración de la
+detención), del 17.3 (información y garantías del detenido) y del 17.4 (plazo de la prisión
+provisional). -/
 structure PrivacionDeLibertad where
   /-- La ley prevé el caso y la forma. -/
   previstaEnLey : Bool
-  /-- Se observa lo establecido en el art. 17. -/
-  conformeAlArticulo : Bool
   deriving Repr, DecidableEq
 
 /-- [CE 17.1] -/
 def PrivacionDeLibertad.admisible (p : PrivacionDeLibertad) : Prop :=
-  p.previstaEnLey = true ∧ p.conformeAlArticulo = true
+  p.previstaEnLey = true
 
 instance (p : PrivacionDeLibertad) : Decidable p.admisible :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ = _))
 
-example : PrivacionDeLibertad.admisible ⟨true, true⟩ := by decide
-example : ¬ PrivacionDeLibertad.admisible ⟨false, true⟩ := by decide
-example : ¬ PrivacionDeLibertad.admisible ⟨true, false⟩ := by decide
+example : PrivacionDeLibertad.admisible ⟨true⟩ := by decide
+example : ¬ PrivacionDeLibertad.admisible ⟨false⟩ := by decide
 
-/-- Sin previsión legal no hay privación de libertad constitucional, ni siquiera si se observan los
-demás requisitos. -/
+/-- Sin previsión legal no hay privación de libertad constitucional. -/
 theorem privacion_sin_ley (p : PrivacionDeLibertad) (h : p.previstaEnLey = false) :
     ¬ p.admisible := by
   simp [PrivacionDeLibertad.admisible, h]
 
-/-- [CE 17.2] Situación en que queda el detenido al vencer el plazo. -/
-inductive SituacionDelDetenido where
+/-- [CE 17.2] Destino del detenido cuando la detención termina. -/
+inductive DestinoDeLaDetencion where
   | enLibertad
   | aDisposicionDeLaAutoridadJudicial
-  /-- Sigue retenido sin libertad ni decisión judicial. -/
-  | retenido
+  /-- La detención cesa sin poner al detenido en libertad ni a disposición de la autoridad judicial
+  (p. ej. se le entrega a otra autoridad sin decisión judicial alguna). -/
+  | sinLibertadNiJuez
   deriving Repr, DecidableEq
 
-/-- [CE 17.2] Detención preventiva: duración y situación al final. -/
+/-- [CE 17.2] Detención preventiva: lo que dura, lo que resulta estrictamente necesario para las
+averiguaciones y cómo termina, si ha terminado. -/
 structure Detencion where
+  /-- Horas transcurridas desde la detención. -/
   horas : Nat
-  situacion : SituacionDelDetenido
+  /-- Horas estrictamente necesarias para las averiguaciones tendentes al esclarecimiento de los
+  hechos. Es un dato del caso: la Constitución no lo cifra. -/
+  horasNecesarias : Nat
+  /-- ¿Ha terminado ya la detención? -/
+  terminada : Bool := false
+  /-- Situación en que queda el detenido cuando la detención termina. -/
+  destino : DestinoDeLaDetencion := .enLibertad
   deriving Repr, DecidableEq
 
-/-- [CE 17.2] La detención preventiva no puede durar más de setenta y dos horas, y al final el
-detenido debe quedar en libertad o a disposición de la autoridad judicial. -/
+/-- [CE 17.2] La detención es conforme si no pasa del tiempo estrictamente necesario para las
+averiguaciones ni, en todo caso, de setenta y dos horas, y si al terminar deja al detenido en libertad
+o a disposición de la autoridad judicial. Una detención en curso dentro de plazo es conforme aunque
+todavía no haya terminado. -/
 def Detencion.conforme (d : Detencion) : Prop :=
-  d.horas ≤ 72 ∧ d.situacion ≠ .retenido
+  d.horas ≤ d.horasNecesarias ∧ d.horas ≤ 72 ∧
+    (d.terminada = true → d.destino ≠ .sinLibertadNiJuez)
 
-instance (d : Detencion) : Decidable d.conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (d : Detencion) : Decidable d.conforme := by
+  unfold Detencion.conforme; infer_instance
 
-example : Detencion.conforme ⟨72, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
-example : Detencion.conforme ⟨72, .enLibertad⟩ := by decide
-example : Detencion.conforme ⟨5, .enLibertad⟩ := by decide
-example : ¬ Detencion.conforme ⟨73, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
-example : ¬ Detencion.conforme ⟨5, .retenido⟩ := by decide
+example : Detencion.conforme ⟨72, 80, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
+example : Detencion.conforme ⟨72, 72, true, .enLibertad⟩ := by decide
+example : Detencion.conforme { horas := 5, horasNecesarias := 20 } := by decide
+example : Detencion.conforme { horas := 5, horasNecesarias := 20, terminada := true } := by decide
+example : ¬ Detencion.conforme ⟨73, 100, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
+example : ¬ Detencion.conforme ⟨10, 5, true, .aDisposicionDeLaAutoridadJudicial⟩ := by decide
+example : ¬ Detencion.conforme ⟨10, 20, true, .sinLibertadNiJuez⟩ := by decide
 
 /-- Una detención que pasa de setenta y dos horas es contraria al art. 17.2, aunque el detenido acabe
 a disposición del juez. -/
 theorem detencion_mas_de_setenta_y_dos_horas (d : Detencion) (h : 72 < d.horas) :
     ¬ d.conforme := by
   intro hd
-  simp only [Detencion.conforme] at hd
+  have := hd.2.1
   omega
 
-/-- Una detención que termina sin libertad ni juez es contraria al art. 17.2, aunque dure minutos. -/
-theorem detencion_sin_salida (d : Detencion) (h : d.situacion = .retenido) : ¬ d.conforme := by
+/-- Tampoco vale la detención que pasa del tiempo estrictamente necesario para las averiguaciones,
+aunque no llegue a las setenta y dos horas: el art. 17.2 fija dos límites ([CE 17.2]). -/
+theorem detencion_que_pasa_de_lo_necesario (d : Detencion) (h : d.horasNecesarias < d.horas) :
+    ¬ d.conforme := by
   intro hd
-  exact hd.2 h
+  have := hd.1
+  omega
+
+/-- Una detención que termina sin libertad ni juez es contraria al art. 17.2 ([CE 17.2]). -/
+theorem detencion_sin_salida (d : Detencion) (ht : d.terminada = true)
+    (h : d.destino = .sinLibertadNiJuez) : ¬ d.conforme := by
+  intro hd
+  exact hd.2.2 ht h
+
+/-- La detención en curso dentro de los dos límites del art. 17.2 es conforme, aunque todavía no haya
+terminado y no conste destino alguno ([CE 17.2]). -/
+theorem detencion_en_curso_conforme (d : Detencion) (hc : d.terminada = false)
+    (hn : d.horas ≤ d.horasNecesarias) (h72 : d.horas ≤ 72) : d.conforme := by
+  refine ⟨hn, h72, ?_⟩
+  rw [hc]
+  intro h
+  exact Bool.noConfusion h
 
 /-- [CE 17.3] Información que debe recibir el detenido: inmediata y comprensible, sobre sus derechos
-y sobre las razones de la detención. Queda fuera el resto del apartado —la asistencia de abogado en las
-diligencias policiales y judiciales y la prohibición de obligar al detenido a declarar—, que el
-precepto garantiza sin fijar condiciones sobre datos. -/
+y sobre las razones de la detención. -/
 structure InformacionAlDetenido where
   inmediata : Bool
   comprensible : Bool
@@ -455,10 +553,43 @@ theorem informar_sin_razones (i : InformacionAlDetenido)
   rw [h] at hi
   exact absurd hi.2.2.2 (by decide)
 
+/-- [CE 17.3] Las demás garantías del detenido: no puede ser obligado a declarar y se le garantiza
+asistencia de abogado en las diligencias policiales y judiciales, en los términos que la ley
+establezca. -/
+structure GarantiasDelDetenido where
+  /-- ¿Se obliga al detenido a declarar? El precepto lo prohíbe. -/
+  obligadoADeclarar : Bool := false
+  /-- ¿Se le ha prestado asistencia de abogado en las diligencias? La ley fija los términos. -/
+  asistenciaDeAbogado : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 17.3] Las garantías se cumplen si no se obliga al detenido a declarar y se le asiste de
+abogado. -/
+def GarantiasDelDetenido.conformes (g : GarantiasDelDetenido) : Prop :=
+  g.obligadoADeclarar = false ∧ g.asistenciaDeAbogado = true
+
+instance (g : GarantiasDelDetenido) : Decidable g.conformes :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : GarantiasDelDetenido.conformes ⟨false, true⟩ := by decide
+example : ¬ GarantiasDelDetenido.conformes ⟨true, true⟩ := by decide
+example : ¬ GarantiasDelDetenido.conformes ⟨false, false⟩ := by decide
+
+/-- Obligar al detenido a declarar contradice el art. 17.3, aunque se le asista de abogado. -/
+theorem no_se_puede_obligar_a_declarar (g : GarantiasDelDetenido)
+    (h : g.obligadoADeclarar = true) : ¬ g.conformes := by
+  simp [GarantiasDelDetenido.conformes, h]
+
+/-- La asistencia de abogado en las diligencias es una garantía del apartado: sin ella no se
+cumple ([CE 17.3]). -/
+theorem sin_abogado_no_hay_garantias (g : GarantiasDelDetenido)
+    (h : g.asistenciaDeAbogado = false) : ¬ g.conformes := by
+  simp [GarantiasDelDetenido.conformes, h]
+
 /-- [CE 17.4] La Constitución no fija el plazo máximo de la prisión provisional: manda que lo
 determine la ley. El modelo lo recibe como parámetro y comprueba que una prisión provisional que lo
-exceda es contraria al precepto. Queda fuera el procedimiento de «habeas corpus», que el apartado manda
-regular por ley: el modelo no lo convierte en dato. -/
+exceda es contraria al precepto. El otro inciso de este apartado, el procedimiento de «habeas corpus»,
+figura en la lista «No formalizado» del módulo. -/
 def prisionProvisionalConforme (plazoMaximoEnDias : Nat) (diasEnPrision : Nat) : Prop :=
   diasEnPrision ≤ plazoMaximoEnDias
 
@@ -617,19 +748,31 @@ def libertadDeInformacion : Derecho :=
   { nombre := "Comunicar y recibir libremente información veraz", articulo := 20, apartado := some 1,
     clase := .derecho, titular := .todos }
 
-/-- [CE 20.2] El ejercicio de las libertades del art. 20 no puede restringirse mediante censura
-previa. -/
-def AdmiteCensuraPrevia (censuraPrevia : Bool) : Prop := censuraPrevia = false
+/-- [CE 20.2] Momento en que se impone una restricción al ejercicio de las libertades del art. 20. -/
+inductive MomentoDeLaRestriccion where
+  /-- Antes de la difusión: es censura previa, que el apartado 2 prohíbe. -/
+  | antesDeLaDifusion
+  /-- Después de la difusión: se mide por los límites tasados del apartado 4. -/
+  | despuesDeLaDifusion
+  deriving Repr, DecidableEq
 
-instance (c : Bool) : Decidable (AdmiteCensuraPrevia c) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 20.2] El ejercicio de estos derechos «no puede restringirse mediante ningún tipo de censura
+previa»: una restricción que opere antes de la difusión no está amparada por esta vía. -/
+def MomentoDeLaRestriccion.admiteRestriccion : MomentoDeLaRestriccion → Prop
+  | .antesDeLaDifusion => False
+  | .despuesDeLaDifusion => True
 
-example : AdmiteCensuraPrevia false := by decide
-example : ¬ AdmiteCensuraPrevia true := by decide
+instance : DecidablePred MomentoDeLaRestriccion.admiteRestriccion := fun m => by
+  cases m <;> simp only [MomentoDeLaRestriccion.admiteRestriccion] <;> infer_instance
 
-/-- No hay censura previa constitucional: cualquier régimen de censura previa contradice el art.
-20.2. -/
-theorem censura_previa_prohibida (c : Bool) (h : AdmiteCensuraPrevia c) : c = false := h
+example : MomentoDeLaRestriccion.admiteRestriccion .despuesDeLaDifusion := by decide
+example : ¬ MomentoDeLaRestriccion.admiteRestriccion .antesDeLaDifusion := by decide
+
+/-- Ningún tipo de censura previa es constitucional: una restricción anterior a la difusión
+contradice el art. 20.2, diga lo que diga el motivo que se invoque ([CE 20.2]). -/
+theorem censura_previa_prohibida (m : MomentoDeLaRestriccion) (h : m = .antesDeLaDifusion) :
+    ¬ m.admiteRestriccion := by
+  rw [h]; decide
 
 /-- [CE 20.4] Motivos que pueden limitar las libertades del art. 20. -/
 inductive MotivoDeLimite where
@@ -695,6 +838,8 @@ theorem secuestro_requiere_juez (t : TituloDeSecuestro) (h : t ≠ .resolucionJu
 structure Reunion where
   pacifica : Bool
   conArmas : Bool
+  /-- ¿Se somete el ejercicio del derecho a autorización previa? El apartado dice que no se necesita. -/
+  autorizacionPrevia : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 21.1] El derecho de reunión protege la reunión pacífica y sin armas. -/
@@ -703,58 +848,111 @@ def Reunion.protegida (r : Reunion) : Prop := r.pacifica = true ∧ r.conArmas =
 instance (r : Reunion) : Decidable r.protegida :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 21.1] El ejercicio de este derecho no necesita autorización previa. -/
-def requiereAutorizacionPrevia : Bool := false
+/-- [CE 21.1] «El ejercicio de este derecho no necesitará autorización previa»: un régimen que la
+exija no se ajusta al apartado. -/
+def Reunion.regimenConforme (r : Reunion) : Prop := r.autorizacionPrevia = false
 
-theorem reunion_sin_autorizacion_previa : requiereAutorizacionPrevia = false := rfl
+instance (r : Reunion) : Decidable r.regimenConforme :=
+  inferInstanceAs (Decidable (_ = _))
 
-example : Reunion.protegida ⟨true, false⟩ := by decide
-example : ¬ Reunion.protegida ⟨true, true⟩ := by decide
-example : ¬ Reunion.protegida ⟨false, false⟩ := by decide
+example : Reunion.protegida ⟨true, false, false⟩ := by decide
+example : ¬ Reunion.protegida ⟨true, true, false⟩ := by decide
+example : ¬ Reunion.protegida ⟨false, false, false⟩ := by decide
+example : Reunion.regimenConforme ⟨true, false, false⟩ := by decide
+example : ¬ Reunion.regimenConforme ⟨true, false, true⟩ := by decide
 
 /-- Una reunión con armas no está protegida por el art. 21.1, sea pacífica o no. -/
 theorem reunion_con_armas (r : Reunion) (h : r.conArmas = true) : ¬ r.protegida := by
   simp [Reunion.protegida, h]
 
-/-- [CE 21.2] Reunión en lugar de tránsito público o manifestación: comunicación previa y razones que
-permiten prohibirla. -/
-structure Manifestacion where
-  enLugarDeTransitoPublico : Bool
-  comunicacionPrevia : Bool
-  razonesFundadasDeAlteracionDelOrdenPublico : Bool
-  peligroParaPersonasOBienes : Bool
+/-- Someter el ejercicio del derecho de reunión a autorización previa contradice el art. 21.1 aunque
+la reunión sea pacífica y sin armas ([CE 21.1]). -/
+theorem exigir_autorizacion_previa_contradice_el_apartado_1 (r : Reunion)
+    (h : r.autorizacionPrevia = true) : ¬ r.regimenConforme := by
+  simp [Reunion.regimenConforme, h]
+
+/-- [CE 21.2] Clases de reunión a efectos de la comunicación previa del apartado 2. -/
+inductive ClaseDeReunion where
+  /-- Reunión en lugar de tránsito público. -/
+  | enLugarDeTransitoPublico
+  /-- Manifestación. -/
+  | manifestacion
+  /-- Cualquier otra reunión, que se rige por el art. 21.1. -/
+  | otraReunion
   deriving Repr, DecidableEq
 
-/-- [CE 21.2] La autoridad sólo puede prohibirla cuando existan razones fundadas de alteración del
-orden público, con peligro para personas o bienes. -/
+/-- [CE 21.2] Convocatoria de reunión o manifestación con los datos que el apartado maneja. -/
+structure Manifestacion where
+  clase : ClaseDeReunion := .otraReunion
+  comunicacionPrevia : Bool := false
+  razonesFundadasDeAlteracionDelOrdenPublico : Bool := false
+  peligroParaPersonasOBienes : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 21.2] «En los casos de reuniones en lugares de tránsito público y manifestaciones se dará
+comunicación previa a la autoridad»: son esas dos clases y no otras las que la exigen. -/
+def Manifestacion.exigeComunicacionPrevia (m : Manifestacion) : Bool :=
+  m.clase != .otraReunion
+
+/-- [CE 21.2] Cuando el apartado exige comunicación previa, ha de haberse dado. -/
+def Manifestacion.cumpleComunicacionPrevia (m : Manifestacion) : Prop :=
+  m.exigeComunicacionPrevia = false ∨ m.comunicacionPrevia = true
+
+instance (m : Manifestacion) : Decidable m.cumpleComunicacionPrevia :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- [CE 21.2] La autoridad «sólo podrá prohibirlas cuando existan razones fundadas de alteración del
+orden público, con peligro para personas o bienes». -/
 def Manifestacion.puedeProhibirse (m : Manifestacion) : Prop :=
   m.razonesFundadasDeAlteracionDelOrdenPublico = true ∧ m.peligroParaPersonasOBienes = true
 
 instance (m : Manifestacion) : Decidable m.puedeProhibirse :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 21.2] Las reuniones en lugares de tránsito público y las manifestaciones exigen comunicación
-previa a la autoridad. -/
-def Manifestacion.exigeComunicacionPrevia (m : Manifestacion) : Prop :=
-  m.enLugarDeTransitoPublico = true
+/-- [CE 21.2] La prohibición se ajusta al apartado si la convocatoria es de las del apartado 2,
+concurren las dos razones y, según el criterio del módulo
+(`Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`), se ha dado la comunicación previa
+exigida. -/
+def Manifestacion.prohibicionConforme (m : Manifestacion) (c : Criterios := {}) : Prop :=
+  m.exigeComunicacionPrevia = true ∧ m.puedeProhibirse ∧
+    (c.comunicacionPreviaEsPresupuestoDeLaProhibicion = false ∨ m.comunicacionPrevia = true)
 
-instance (m : Manifestacion) : Decidable m.exigeComunicacionPrevia :=
-  inferInstanceAs (Decidable (_ = _))
+instance (m : Manifestacion) (c : Criterios) : Decidable (Manifestacion.prohibicionConforme m c) := by
+  unfold Manifestacion.prohibicionConforme; infer_instance
 
-example : Manifestacion.puedeProhibirse ⟨true, true, true, true⟩ := by decide
-example : ¬ Manifestacion.puedeProhibirse ⟨true, true, true, false⟩ := by decide
-example : ¬ Manifestacion.puedeProhibirse ⟨true, false, false, false⟩ := by decide
+example : (Manifestacion.mk .manifestacion true true true).prohibicionConforme := by decide
+example : ¬ (Manifestacion.mk .manifestacion false true true).prohibicionConforme := by decide
+example : (Manifestacion.mk .manifestacion false true true).prohibicionConforme
+    { comunicacionPreviaEsPresupuestoDeLaProhibicion := false } := by decide
+example : ¬ (Manifestacion.mk .enLugarDeTransitoPublico true true false).prohibicionConforme :=
+  by decide
+example : ¬ (Manifestacion.mk .otraReunion true true true).prohibicionConforme := by decide
 
 /-- Con alteración del orden público pero sin peligro para personas o bienes no cabe prohibir la
-manifestación (art. 21.2). -/
-theorem sin_peligro_no_hay_prohibicion (m : Manifestacion)
-    (h : m.peligroParaPersonasOBienes = false) : ¬ m.puedeProhibirse := by
-  simp [Manifestacion.puedeProhibirse, h]
+manifestación, se haya dado o no la comunicación previa (art. 21.2, [CE 21.2]). -/
+theorem sin_peligro_no_hay_prohibicion (c : Criterios) (m : Manifestacion)
+    (h : m.peligroParaPersonasOBienes = false) : ¬ m.prohibicionConforme c := by
+  simp [Manifestacion.prohibicionConforme, Manifestacion.puedeProhibirse, h]
 
-/-- La comunicación previa no es una autorización: prohibir exige las dos razones del art. 21.2, tanto
-si hubo comunicación como si no. -/
-example : ¬ (Manifestacion.mk true false true false).puedeProhibirse := by decide
-example : ¬ (Manifestacion.mk true true false true).puedeProhibirse := by decide
+/-- El apartado 2 sólo habilita a prohibir las reuniones en lugares de tránsito público y las
+manifestaciones: las demás reuniones del art. 21.1 no se prohíben por esta vía ([CE 21.2]). -/
+theorem una_reunion_ordinaria_no_se_prohibe_por_el_apartado_2 (c : Criterios) (m : Manifestacion)
+    (h : m.clase = .otraReunion) : ¬ m.prohibicionConforme c := by
+  simp [Manifestacion.prohibicionConforme, Manifestacion.exigeComunicacionPrevia, h]
+
+/-- Con la lectura adoptada por defecto, una manifestación que debía comunicarse y no se comunicó no
+puede ser prohibida por el apartado 2, aunque concurran las dos razones ([CE 21.2]). -/
+theorem sin_comunicacion_previa_no_hay_prohibicion (c : Criterios) (m : Manifestacion)
+    (hc : c.comunicacionPreviaEsPresupuestoDeLaProhibicion = true)
+    (hm : m.exigeComunicacionPrevia = true) (h : m.comunicacionPrevia = false) :
+    ¬ m.prohibicionConforme c := by
+  simp [Manifestacion.prohibicionConforme, hm, h, hc]
+
+/-- La comunicación previa no es una autorización: con comunicación, sin las dos razones del apartado
+la prohibición sigue siendo contraria a él ([CE 21.2]). -/
+theorem la_comunicacion_no_es_autorizacion (c : Criterios) (m : Manifestacion)
+    (h : m.razonesFundadasDeAlteracionDelOrdenPublico = false) : ¬ m.prohibicionConforme c := by
+  simp [Manifestacion.prohibicionConforme, Manifestacion.puedeProhibirse, h]
 
 /-- [CE 21.1] Derecho de reunión pacífica y sin armas. -/
 def derechoDeReunion : Derecho :=
@@ -841,10 +1039,37 @@ theorem inscripcion_solo_publicidad (e : EfectoDeLaInscripcion) (h : e ≠ .publ
     ¬ e.conforme := by
   cases e <;> simp_all [EfectoDeLaInscripcion.conforme]
 
+/-- [CE 22.3] Inscripción de la asociación en el registro: el apartado la manda («deberán
+inscribirse») y la limita a los solos efectos de publicidad. -/
+structure Inscripcion where
+  /-- ¿Se ha inscrito la asociación? -/
+  realizada : Bool := false
+  /-- Efecto que se atribuye a la inscripción. -/
+  efecto : EfectoDeLaInscripcion := .publicidad
+  deriving Repr, DecidableEq
+
+/-- [CE 22.3] La inscripción se ajusta al apartado si se ha practicado y su único efecto es la
+publicidad. -/
+def Inscripcion.conforme (i : Inscripcion) : Prop := i.realizada = true ∧ i.efecto.conforme
+
+instance (i : Inscripcion) : Decidable i.conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : Inscripcion.conforme { realizada := true } := by decide
+example : ¬ Inscripcion.conforme { realizada := false } := by decide
+example : ¬ Inscripcion.conforme { realizada := true, efecto := .constitutivo } := by decide
+
+/-- El art. 22.3 no sólo limita los efectos de la inscripción: manda inscribirse. Una asociación sin
+inscribir no cumple el apartado ([CE 22.3]). -/
+theorem inscripcion_obligatoria (i : Inscripcion) (h : i.realizada = false) : ¬ i.conforme := by
+  simp [Inscripcion.conforme, h]
+
 /-- [CE 22.4] Autoridad que disuelve o suspende una asociación. -/
 inductive AutoridadDeDisolucion where
   /-- Juez, con resolución motivada. -/
   | juezConResolucionMotivada
+  /-- Juez sin motivar la resolución: el apartado la exige «motivada». -/
+  | juezSinResolucionMotivada
   /-- La Administración. -/
   | administracion
   /-- La autoridad gubernativa. -/
@@ -852,15 +1077,16 @@ inductive AutoridadDeDisolucion where
   deriving Repr, DecidableEq
 
 /-- [CE 22.4] Las asociaciones sólo pueden ser disueltas o suspendidas en virtud de resolución
-judicial motivada. -/
+judicial motivada: ni la Administración ni el juez sin motivar. -/
 def AutoridadDeDisolucion.puedeDisolver : AutoridadDeDisolucion → Prop
   | .juezConResolucionMotivada => True
-  | .administracion | .autoridadGubernativa => False
+  | .juezSinResolucionMotivada | .administracion | .autoridadGubernativa => False
 
 instance : DecidablePred AutoridadDeDisolucion.puedeDisolver := fun a => by
   cases a <;> simp only [AutoridadDeDisolucion.puedeDisolver] <;> infer_instance
 
 example : AutoridadDeDisolucion.puedeDisolver .juezConResolucionMotivada := by decide
+example : ¬ AutoridadDeDisolucion.puedeDisolver .juezSinResolucionMotivada := by decide
 example : ¬ AutoridadDeDisolucion.puedeDisolver .administracion := by decide
 example : ¬ AutoridadDeDisolucion.puedeDisolver .autoridadGubernativa := by decide
 
@@ -868,6 +1094,11 @@ example : ¬ AutoridadDeDisolucion.puedeDisolver .autoridadGubernativa := by dec
 theorem disolucion_solo_por_juez (a : AutoridadDeDisolucion) (h : a ≠ .juezConResolucionMotivada) :
     ¬ a.puedeDisolver := by
   cases a <;> simp_all [AutoridadDeDisolucion.puedeDisolver]
+
+/-- Una resolución judicial no motivada tampoco sirve para disolver o suspender: el art. 22.4 la
+exige «motivada» ([CE 22.4]). -/
+theorem resolucion_judicial_sin_motivacion_no_basta :
+    ¬ AutoridadDeDisolucion.puedeDisolver .juezSinResolucionMotivada := by decide
 
 /-- [CE 22.1] Derecho de asociación. -/
 def derechoDeAsociacion : Derecho :=
@@ -1004,28 +1235,44 @@ art. 24.2. -/
 theorem sin_presuncion_de_inocencia :
     ¬ ProcesoConTodasLasGarantias (garantiasDelProceso.erase .presuncionDeInocencia) := by decide
 
-/-- [CE 24.2] Deber de declarar sobre hechos presuntamente delictivos. La exención exige que la ley
-haya regulado el caso —el precepto lo remite a la ley— y que concurra el parentesco o el secreto
-profesional. -/
-def ObligadoADeclarar (porParentesco porSecretoProfesional reguladoPorLey : Bool) : Prop :=
-  reguladoPorLey = false ∨ (porParentesco = false ∧ porSecretoProfesional = false)
+/-- [CE 24.2] Párrafo segundo: la ley regulará los casos en que, por razón de parentesco o de secreto
+profesional, no se estará obligado a declarar sobre hechos presuntamente delictivos. El precepto es
+una remisión: no establece un deber general de declarar ni una exención automática. -/
+structure ExencionDeDeclarar where
+  /-- ¿Concurre parentesco de los que la ley contempla? -/
+  porParentesco : Bool := false
+  /-- ¿Concurre secreto profesional de los que la ley contempla? -/
+  porSecretoProfesional : Bool := false
+  /-- ¿Ha regulado la ley ese caso? El apartado la remite a ella. -/
+  reguladoPorLey : Bool := false
+  deriving Repr, DecidableEq
 
-instance (p s r : Bool) : Decidable (ObligadoADeclarar p s r) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+/-- [CE 24.2] Lo único que la Constitución fija es la remisión: hay exención constitucionalmente
+prevista cuando la ley ha regulado el caso y concurre el parentesco o el secreto profesional que ella
+contempla. La Constitución no dice que sin ley no se esté obligado a declarar ni que la exención
+alcance a cualquier parentesco o secreto: eso es lo que la ley ha de regular. -/
+def ExencionDeDeclarar.prevista (e : ExencionDeDeclarar) : Prop :=
+  e.reguladoPorLey = true ∧ (e.porParentesco = true ∨ e.porSecretoProfesional = true)
 
-example : ¬ ObligadoADeclarar true false true := by decide
-example : ¬ ObligadoADeclarar false true true := by decide
-example : ObligadoADeclarar false false true := by decide
-example : ObligadoADeclarar true false false := by decide
+instance (e : ExencionDeDeclarar) : Decidable e.prevista :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Sin ley que regule el caso no hay exención: el art. 24.2 remite a la ley los casos en que no se
-está obligado a declarar. -/
-theorem sin_ley_no_hay_exencion (p s : Bool) : ObligadoADeclarar p s false := Or.inl rfl
+example : ExencionDeDeclarar.prevista ⟨true, false, true⟩ := by decide
+example : ExencionDeDeclarar.prevista ⟨false, true, true⟩ := by decide
+example : ¬ ExencionDeDeclarar.prevista ⟨true, false, false⟩ := by decide
+example : ¬ ExencionDeDeclarar.prevista ⟨false, false, true⟩ := by decide
 
-/-- Con el caso regulado por la ley, fuera del parentesco y del secreto profesional se está obligado a
-declarar. -/
-theorem sin_titulo_de_exencion (p s : Bool) (hp : p = false) (hs : s = false) :
-    ObligadoADeclarar p s true := Or.inr ⟨hp, hs⟩
+/-- Sin ley que regule el caso, el art. 24.2 no contiene una exención: la remite a la ley. No se
+sigue de ahí ningún deber de declarar, que la Constitución no impone ([CE 24.2]). -/
+theorem sin_ley_no_hay_exencion_prevista (e : ExencionDeDeclarar)
+    (h : e.reguladoPorLey = false) : ¬ e.prevista := by
+  simp [ExencionDeDeclarar.prevista, h]
+
+/-- Fuera del parentesco y del secreto profesional que la ley contemple no hay exención que el
+apartado ampare, aunque la ley haya regulado el caso ([CE 24.2]). -/
+theorem sin_titulo_de_exencion (e : ExencionDeDeclarar) (hp : e.porParentesco = false)
+    (hs : e.porSecretoProfesional = false) : ¬ e.prevista := by
+  simp [ExencionDeDeclarar.prevista, hp, hs]
 
 /-- [CE 24.1] Tutela judicial efectiva. -/
 def tutelaJudicialEfectiva : Derecho :=
@@ -1048,28 +1295,41 @@ inductive ClaseDeIlicito where
   | hechoNoTipificado
   deriving Repr, DecidableEq
 
-/-- [CE 25.1] Nadie puede ser condenado o sancionado por hechos que no fueran delito, falta o
-infracción administrativa en el momento de producirse: la tipificación previa es condición. -/
-def PuedeSancionarse : ClaseDeIlicito → Prop
-  | .hechoNoTipificado => False
-  | _ => True
+/-- [CE 25.1] Un hecho y sus dos calificaciones: la de la legislación vigente cuando se produjo y la
+de la norma con la que se pretende sancionarlo. -/
+structure HechoSancionable where
+  /-- Calificación «según la legislación vigente en aquel momento». -/
+  alCometerse : ClaseDeIlicito := .hechoNoTipificado
+  /-- Calificación según la norma posterior. -/
+  posterior : ClaseDeIlicito := .hechoNoTipificado
+  deriving Repr, DecidableEq
 
-instance : DecidablePred PuedeSancionarse := fun c => by
-  cases c <;> simp only [PuedeSancionarse] <;> infer_instance
+/-- [CE 25.1] Sólo puede sancionarse lo que ya era delito, falta o infracción administrativa cuando se
+produjo; la calificación de la ley posterior no interviene. -/
+def HechoSancionable.sancionable (h : HechoSancionable) : Prop :=
+  h.alCometerse ≠ .hechoNoTipificado
 
-example : PuedeSancionarse .delito := by decide
-example : PuedeSancionarse .infraccionAdministrativa := by decide
-example : ¬ PuedeSancionarse .hechoNoTipificado := by decide
+instance (h : HechoSancionable) : Decidable h.sancionable :=
+  inferInstanceAs (Decidable (_ ≠ _))
 
-/-- Lo que no era infracción al cometerse no puede sancionarse después: el art. 25.1 prohíbe la
-retroactividad de lo desfavorable. -/
-theorem hecho_no_tipificado_no_sancionable : ¬ PuedeSancionarse .hechoNoTipificado := by decide
+example : HechoSancionable.sancionable { alCometerse := .delito } := by decide
+example : HechoSancionable.sancionable { alCometerse := .infraccionAdministrativa } := by decide
+example : ¬ HechoSancionable.sancionable {} := by decide
 
-/-- [CE 25.2] Pena privativa de libertad: orientada a la reeducación y a la reinserción social, y
-nunca consistente en trabajos forzados. -/
+/-- Lo que no era delito, falta ni infracción administrativa al producirse no puede sancionarse
+después, aunque la ley posterior lo tipifique: el art. 25.1 prohíbe la retroactividad de lo
+desfavorable y la calificación posterior no cuenta ([CE 25.1]). -/
+theorem hecho_no_tipificado_no_sancionable (h : HechoSancionable)
+    (ha : h.alCometerse = .hechoNoTipificado) : ¬ h.sancionable := by
+  simp [HechoSancionable.sancionable, ha]
+
+/-- [CE 25.2] Pena privativa de libertad o medida de seguridad: el apartado sujeta las dos a la
+orientación hacia la reeducación y la reinserción social y les prohíbe consistir en trabajos forzados. -/
 structure PenaPrivativaDeLibertad where
   orientadaAReeducacionYReinsercionSocial : Bool
   trabajosForzados : Bool
+  /-- ¿Es una medida de seguridad y no una pena? El apartado alcanza a las dos. -/
+  esMedidaDeSeguridad : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 25.2] -/
@@ -1079,14 +1339,50 @@ def PenaPrivativaDeLibertad.conforme (p : PenaPrivativaDeLibertad) : Prop :=
 instance (p : PenaPrivativaDeLibertad) : Decidable p.conforme :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-example : PenaPrivativaDeLibertad.conforme ⟨true, false⟩ := by decide
-example : ¬ PenaPrivativaDeLibertad.conforme ⟨true, true⟩ := by decide
-example : ¬ PenaPrivativaDeLibertad.conforme ⟨false, false⟩ := by decide
+example : PenaPrivativaDeLibertad.conforme ⟨true, false, false⟩ := by decide
+example : ¬ PenaPrivativaDeLibertad.conforme ⟨true, true, false⟩ := by decide
+example : ¬ PenaPrivativaDeLibertad.conforme ⟨false, false, false⟩ := by decide
+example : ¬ PenaPrivativaDeLibertad.conforme ⟨false, false, true⟩ := by decide
+example : ¬ PenaPrivativaDeLibertad.conforme ⟨true, true, true⟩ := by decide
 
 /-- El art. 25.2 prohíbe que una pena privativa de libertad consista en trabajos forzados. -/
 theorem trabajos_forzados_prohibidos (p : PenaPrivativaDeLibertad) (h : p.trabajosForzados = true) :
     ¬ p.conforme := by
   simp [PenaPrivativaDeLibertad.conforme, h]
+
+/-- [CE 25.2] Derechos del condenado a prisión: los fundamentales del Capítulo, que se tienen salvo los
+límites expresos, y los cuatro que el último inciso reconoce «en todo caso». -/
+inductive DerechoDelCondenado where
+  /-- Los derechos fundamentales de este Capítulo, con la excepción de los límites del apartado. -/
+  | derechosFundamentalesDelCapitulo
+  | trabajoRemunerado
+  | beneficiosDeLaSeguridadSocial
+  | accesoALaCultura
+  | desarrolloIntegralDeSuPersonalidad
+  deriving Repr, DecidableEq
+
+/-- [CE 25.2] ¿Cabe limitar ese derecho por el contenido del fallo condenatorio, el sentido de la pena
+o la ley penitenciaria? Sólo los derechos fundamentales del Capítulo, que son los únicos a los que el
+apartado pone esa excepción; los cuatro del último inciso se tienen «en todo caso». -/
+def DerechoDelCondenado.limitable : DerechoDelCondenado → Prop
+  | .derechosFundamentalesDelCapitulo => True
+  | _ => False
+
+instance : DecidablePred DerechoDelCondenado.limitable := fun d => by
+  cases d <;> simp only [DerechoDelCondenado.limitable] <;> infer_instance
+
+example : DerechoDelCondenado.limitable .derechosFundamentalesDelCapitulo := by decide
+example : ¬ DerechoDelCondenado.limitable .trabajoRemunerado := by decide
+example : ¬ DerechoDelCondenado.limitable .beneficiosDeLaSeguridadSocial := by decide
+example : ¬ DerechoDelCondenado.limitable .accesoALaCultura := by decide
+example : ¬ DerechoDelCondenado.limitable .desarrolloIntegralDeSuPersonalidad := by decide
+
+/-- El trabajo remunerado, los beneficios de la Seguridad Social, el acceso a la cultura y el desarrollo
+integral de la personalidad se tienen «en todo caso»: no los alcanza ninguno de los límites del
+apartado ([CE 25.2]). -/
+theorem los_derechos_en_todo_caso_no_son_limitables (d : DerechoDelCondenado)
+    (h : d ≠ .derechosFundamentalesDelCapitulo) : ¬ d.limitable := by
+  cases d <;> simp_all [DerechoDelCondenado.limitable]
 
 /-- [CE 25.2] Límites que el precepto admite a los derechos fundamentales del condenado que cumple
 prisión. -/
@@ -1116,33 +1412,53 @@ theorem limite_no_previsto (l : LimiteALosDerechosDelCondenado) (h : l = .otroLi
     ¬ l.admite := by
   rw [h]; decide
 
-/-- [CE 25.3] Sanción impuesta por la Administración civil. -/
+/-- [CE 25.3] Sanción impuesta por la Administración. -/
 structure SancionAdministrativa where
   /-- La sanción implica privación de libertad directa. -/
   privacionDeLibertad : Bool
   /-- La privación de libertad se impone subsidiariamente, por impago (arresto sustitutorio). -/
   privacionSubsidiaria : Bool
+  /-- ¿La impone la Administración civil? El apartado 3 no alcanza a la Administración militar. -/
+  administracionCivil : Bool := true
   deriving Repr, DecidableEq
 
 /-- [CE 25.3] La Administración civil no puede imponer sanciones que, directa o subsidiariamente,
-impliquen privación de libertad. Lo que el precepto prohíbe es la privación de libertad, no la
-imposición subsidiaria en sí: una multa con apremio no cae bajo el apartado. -/
-def SancionAdministrativa.admisible (s : SancionAdministrativa) : Prop :=
-  s.privacionDeLibertad = false ∧ s.privacionSubsidiaria = false
+impliquen privación de libertad; la Administración militar queda fuera del apartado. Criterio del
+módulo: `Criterios.arrestoSustitutorioProhibido` decide si el arresto sustitutorio por impago de multa
+cae en el «subsidiariamente». -/
+def SancionAdministrativa.admisible (s : SancionAdministrativa) (c : Criterios := {}) : Prop :=
+  s.administracionCivil = false ∨
+    (s.privacionDeLibertad = false ∧
+      (c.arrestoSustitutorioProhibido = false ∨ s.privacionSubsidiaria = false))
 
-instance (s : SancionAdministrativa) : Decidable s.admisible :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (s : SancionAdministrativa) (c : Criterios) : Decidable (s.admisible c) := by
+  unfold SancionAdministrativa.admisible; infer_instance
 
-example : SancionAdministrativa.admisible ⟨false, false⟩ := by decide
-example : ¬ SancionAdministrativa.admisible ⟨true, false⟩ := by decide
-example : ¬ SancionAdministrativa.admisible ⟨false, true⟩ := by decide
+example : SancionAdministrativa.admisible ⟨false, false, true⟩ := by decide
+example : ¬ SancionAdministrativa.admisible ⟨true, false, true⟩ := by decide
+example : ¬ SancionAdministrativa.admisible ⟨false, true, true⟩ := by decide
+example : SancionAdministrativa.admisible ⟨true, true, false⟩ := by decide
+example : SancionAdministrativa.admisible ⟨false, true, true⟩
+    { arrestoSustitutorioProhibido := false } := by decide
 
 /-- La llamada «multa con arresto sustitutorio» es una sanción administrativa con privación de
-libertad subsidiaria: el art. 25.3 la prohíbe. -/
+libertad subsidiaria: con la lectura adoptada por defecto, el art. 25.3 la prohíbe ([CE 25.3]). -/
 theorem arresto_sustitutorio_prohibido (s : SancionAdministrativa)
-    (h : s.privacionSubsidiaria = true) :
-    ¬ s.admisible := by
-  simp [SancionAdministrativa.admisible, h]
+    (hc : s.administracionCivil = true) (h : s.privacionSubsidiaria = true) :
+    ¬ s.admisible { arrestoSustitutorioProhibido := true } := by
+  simp [SancionAdministrativa.admisible, hc, h]
+
+/-- Con la otra lectura del «subsidiariamente», la misma multa con arresto sustitutorio sería
+admisible: la diferencia la marca el criterio, no el texto ([CE 25.3]). -/
+example : SancionAdministrativa.admisible ⟨false, true, true⟩
+    { arrestoSustitutorioProhibido := false } := by decide
+
+/-- El apartado 3 se dirige a la Administración civil: la militar queda fuera y sus sanciones con
+privación de libertad no las prohíbe este precepto, con cualquiera de las lecturas del
+«subsidiariamente» ([CE 25.3]). -/
+theorem la_administracion_militar_queda_fuera (c : Criterios) (s : SancionAdministrativa)
+    (hc : s.administracionCivil = false) : s.admisible c := by
+  simp [SancionAdministrativa.admisible, hc]
 
 /-- [CE 25.1] Legalidad sancionadora: nadie es condenado por lo que no era ilícito al cometerse. -/
 def legalidadSancionadora : Derecho :=
@@ -1339,18 +1655,47 @@ peculiaridades, no limitar ni exceptuar el derecho. -/
 theorem funcionarios_conservan_libertad_sindical :
     ¬ Cuerpo.admiteLimitacionOSuspension .funcionariosPublicos := by decide
 
-/-- Nadie podrá ser obligado a afiliarse a un sindicato (art. 28.1). -/
-def AdmiteAfiliacionObligatoria (obligatoria : Bool) : Prop := obligatoria = false
+/-- [CE 28.1] Facultades que el apartado comprende en la libertad sindical, más la afiliación forzosa,
+que el mismo apartado excluye («nadie podrá ser obligado a afiliarse a un sindicato»). -/
+inductive FacultadSindical where
+  | fundarSindicatos
+  | afiliarseAlSindicatoDeSuEleccion
+  | formarConfederaciones
+  | fundarOrganizacionesSindicalesInternacionales
+  | afiliarseAOrganizacionesSindicalesInternacionales
+  /-- La afiliación forzosa. -/
+  | afiliacionForzosa
+  deriving Repr, DecidableEq
 
-instance (o : Bool) : Decidable (AdmiteAfiliacionObligatoria o) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 28.1] Las cinco facultades que el apartado enumera se reconocen; la afiliación forzosa no. -/
+def FacultadSindical.reconocida : FacultadSindical → Prop
+  | .afiliacionForzosa => False
+  | _ => True
 
-example : AdmiteAfiliacionObligatoria false := by decide
-example : ¬ AdmiteAfiliacionObligatoria true := by decide
+instance : DecidablePred FacultadSindical.reconocida := fun f => by
+  cases f <;> simp only [FacultadSindical.reconocida] <;> infer_instance
 
-/-- La afiliación obligatoria a un sindicato está prohibida sin excepciones (art. 28.1). -/
-theorem afiliacion_obligatoria_prohibida (o : Bool) (h : AdmiteAfiliacionObligatoria o) :
-    o = false := h
+example : FacultadSindical.reconocida .fundarSindicatos := by decide
+example : FacultadSindical.reconocida .afiliarseAlSindicatoDeSuEleccion := by decide
+example : FacultadSindical.reconocida .formarConfederaciones := by decide
+example : ¬ FacultadSindical.reconocida .afiliacionForzosa := by decide
+
+/-- La afiliación obligatoria a un sindicato no forma parte de la libertad sindical: el art. 28.1 la
+excluye expresamente ([CE 28.1]). -/
+theorem afiliacion_obligatoria_prohibida (f : FacultadSindical)
+    (h : f = .afiliacionForzosa) : ¬ f.reconocida := by
+  rw [h]; decide
+
+/-- Las cinco facultades que el art. 28.1 enumera —fundar sindicatos, afiliarse al de su elección y
+formar confederaciones y organizaciones sindicales internacionales o afiliarse a ellas— se reconocen
+todas ([CE 28.1]). -/
+theorem el_contenido_de_la_libertad_sindical :
+    FacultadSindical.reconocida .fundarSindicatos ∧
+      FacultadSindical.reconocida .afiliarseAlSindicatoDeSuEleccion ∧
+      FacultadSindical.reconocida .formarConfederaciones ∧
+      FacultadSindical.reconocida .fundarOrganizacionesSindicalesInternacionales ∧
+      FacultadSindical.reconocida .afiliarseAOrganizacionesSindicalesInternacionales := by
+  decide
 
 /-- [CE 28.2] La ley que regule la huelga debe establecer garantías para el mantenimiento de los
 servicios esenciales de la comunidad. -/
@@ -1417,7 +1762,8 @@ inductive ViaDePeticion where
   deriving Repr, DecidableEq
 
 /-- [CE 29.2] Los miembros de las Fuerzas o Institutos armados y de los cuerpos sometidos a disciplina
-militar sólo pueden ejercer la petición individualmente. -/
+militar sólo pueden ejercer la petición individualmente. Queda fuera la remisión a «su legislación
+específica», que el apartado no concreta. -/
 def ViaDePeticion.admitePeticionColectiva : ViaDePeticion → Prop
   | .ordinaria => True
   | .fuerzasOInstitutosArmados | .cuerposSometidosADisciplinaMilitar => False
@@ -1447,7 +1793,8 @@ def defensaDeEspana : Derecho :=
     titular := .espanoles }
 
 /-- [CE 30.2] Obligaciones militares: las fija la ley y la ley regula la objeción de conciencia con
-las debidas garantías. -/
+las debidas garantías. Quedan fuera las «demás causas de exención del servicio militar obligatorio» y
+la eventual prestación social sustitutoria, que el apartado deja íntegramente a la ley. -/
 structure ServicioMilitar where
   obligacionesFijadasPorLey : Bool
   regulaObjecionDeConcienciaConGarantias : Bool
@@ -1550,8 +1897,11 @@ theorem tributo_confiscatorio (s : SistemaTributario) (h : s.alcanceConfiscatori
     ¬ s.conforme := by
   simp [SistemaTributario.conforme, h]
 
-/-- Un sistema tributario regresivo incumple el art. 31.1. -/
-theorem tributo_regresivo (s : SistemaTributario) (h : s.progresivo = false) : ¬ s.conforme := by
+/-- Un sistema que no sea progresivo incumple el art. 31.1. No es lo mismo que ser regresivo: el
+modelo sólo distingue progresivo de no progresivo, de modo que el sistema proporcional también queda
+fuera, porque el precepto exige que el sistema esté «inspirado en los principios de igualdad y
+progresividad» ([CE 31.1]). -/
+theorem sistema_no_progresivo (s : SistemaTributario) (h : s.progresivo = false) : ¬ s.conforme := by
   simp [SistemaTributario.conforme, h]
 
 /-- [CE 31.2] Gasto público: asignación equitativa de los recursos y sujeción a los criterios de
@@ -1629,10 +1979,11 @@ theorem matrimonio_sin_igualdad (m : Matrimonio) (h : m.igualdadJuridicaPlena = 
     ¬ m.conforme := by
   simp [Matrimonio.conforme, h]
 
-/-- [CE 32.1] Derecho a contraer matrimonio con plena igualdad jurídica. -/
+/-- [CE 32.1] Derecho a contraer matrimonio con plena igualdad jurídica. El titular es «el hombre y
+la mujer», como dice el precepto. -/
 def matrimonio : Derecho :=
   { nombre := "Matrimonio con plena igualdad jurídica", articulo := 32, apartado := some 1,
-    clase := .derecho, titular := .todos }
+    clase := .derecho, titular := .hombreYMujer }
 
 /-! ## Art. 33. Propiedad y herencia -/
 
@@ -1673,27 +2024,34 @@ inductive CausaDePrivacion where
   | otraCausa
   deriving Repr, DecidableEq
 
-/-- [CE 33.3] Privación de bienes y derechos. -/
+/-- [CE 33.3] Privación de bienes y derechos: causa, indemnización, conformidad con las leyes y
+justificación de la causa. -/
 structure PrivacionDeBienes where
   causa : CausaDePrivacion
   /-- Se abona la correspondiente indemnización. -/
   indemnizacion : Bool
+  /-- Se hace «de conformidad con lo dispuesto por las leyes». -/
   conformeALasLeyes : Bool
+  /-- La causa está justificada, como el apartado exige. -/
+  causaJustificada : Bool := true
   deriving Repr, DecidableEq
 
 /-- [CE 33.3] Nadie podrá ser privado de sus bienes y derechos sino por causa justificada de utilidad
-pública o interés social, mediante indemnización y conforme a las leyes. -/
+pública o interés social, mediante la correspondiente indemnización y de conformidad con lo dispuesto
+por las leyes. -/
 def PrivacionDeBienes.admisible (p : PrivacionDeBienes) : Prop :=
-  p.causa ≠ .otraCausa ∧ p.indemnizacion = true ∧ p.conformeALasLeyes = true
+  p.causa ≠ .otraCausa ∧ p.causaJustificada = true ∧ p.indemnizacion = true ∧
+    p.conformeALasLeyes = true
 
 instance (p : PrivacionDeBienes) : Decidable p.admisible :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-example : PrivacionDeBienes.admisible ⟨.utilidadPublica, true, true⟩ := by decide
-example : PrivacionDeBienes.admisible ⟨.interesSocial, true, true⟩ := by decide
-example : ¬ PrivacionDeBienes.admisible ⟨.utilidadPublica, false, true⟩ := by decide
-example : ¬ PrivacionDeBienes.admisible ⟨.otraCausa, true, true⟩ := by decide
-example : ¬ PrivacionDeBienes.admisible ⟨.interesSocial, true, false⟩ := by decide
+example : PrivacionDeBienes.admisible ⟨.utilidadPublica, true, true, true⟩ := by decide
+example : PrivacionDeBienes.admisible ⟨.interesSocial, true, true, true⟩ := by decide
+example : ¬ PrivacionDeBienes.admisible ⟨.utilidadPublica, false, true, true⟩ := by decide
+example : ¬ PrivacionDeBienes.admisible ⟨.utilidadPublica, true, true, false⟩ := by decide
+example : ¬ PrivacionDeBienes.admisible ⟨.otraCausa, true, true, true⟩ := by decide
+example : ¬ PrivacionDeBienes.admisible ⟨.interesSocial, true, false, true⟩ := by decide
 
 /-- Sin indemnización no hay expropiación conforme al art. 33.3. -/
 theorem expropiacion_sin_indemnizacion (p : PrivacionDeBienes) (h : p.indemnizacion = false) :
@@ -1706,40 +2064,67 @@ theorem privacion_por_causa_ajena (p : PrivacionDeBienes) (h : p.causa = .otraCa
     ¬ p.admisible := by
   simp [PrivacionDeBienes.admisible, h]
 
+/-- La causa ha de estar justificada: la utilidad pública o el interés social no la justifican por sí
+solos ([CE 33.3]). -/
+theorem causa_no_justificada (p : PrivacionDeBienes) (h : p.causaJustificada = false) :
+    ¬ p.admisible := by
+  simp [PrivacionDeBienes.admisible, h]
+
 /-! ## Art. 34. Fundaciones -/
 
 /-- [CE 34.1] La fundación ha de perseguir fines de interés general y se constituye con arreglo a la
 ley. -/
-def AdmiteFinFundacional (finDeInteresGeneral : Bool) : Prop := finDeInteresGeneral = true
+structure Fundacion where
+  /-- Persigue fines de interés general. -/
+  finesDeInteresGeneral : Bool := false
+  /-- Se constituye con arreglo a la ley. -/
+  conArregloALaLey : Bool := false
+  deriving Repr, DecidableEq
 
-instance (f : Bool) : Decidable (AdmiteFinFundacional f) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 34.1] El derecho de fundación ampara a la fundación que persigue fines de interés general y se
+constituye con arreglo a la ley. -/
+def Fundacion.conforme (f : Fundacion) : Prop :=
+  f.finesDeInteresGeneral = true ∧ f.conArregloALaLey = true
 
-example : AdmiteFinFundacional true := by decide
-example : ¬ AdmiteFinFundacional false := by decide
+instance (f : Fundacion) : Decidable f.conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 34.2] Apartados del art. 22 que rigen para las fundaciones: el 2 (ilegalidad por fines o
-medios tipificados como delito) y el 4 (disolución o suspensión sólo por resolución judicial
-motivada). Los demás no se remiten. -/
-def apartado22AplicableAFundaciones (apartado : Nat) : Bool :=
-  apartado == 2 || apartado == 4
+example : Fundacion.conforme ⟨true, true⟩ := by decide
+example : ¬ Fundacion.conforme ⟨true, false⟩ := by decide
+example : ¬ Fundacion.conforme ⟨false, true⟩ := by decide
 
-example : apartado22AplicableAFundaciones 2 := by decide
-example : apartado22AplicableAFundaciones 4 := by decide
-example : apartado22AplicableAFundaciones 3 = false := by decide
-example : apartado22AplicableAFundaciones 5 = false := by decide
+/-- Una fundación constituida al margen de la ley no es la del art. 34.1, aunque persiga fines de
+interés general ([CE 34.1]). -/
+theorem fundacion_sin_ley (f : Fundacion) (h : f.conArregloALaLey = false) : ¬ f.conforme := by
+  simp [Fundacion.conforme, h]
 
-/-- Las fundaciones quedan sujetas a la ilegalidad por fines o medios delictivos del art. 22.2. -/
-theorem fundaciones_sujetas_a_22_2 : apartado22AplicableAFundaciones 2 := by decide
+/-- [CE 34.2] Ilicitud de una fundación por la remisión del artículo a los apartados 2 y 4 del art.
+22: sólo cuentan los fines o medios tipificados como delito, no las demás causas de ilicitud de la
+asociación. -/
+def fundacionIlicita (a : Asociacion) : Prop := a.ilicitaPorFinesOMedios
 
-/-- Y a la disolución o suspensión sólo por resolución judicial motivada del art. 22.4. -/
-theorem fundaciones_sujetas_a_22_4 : apartado22AplicableAFundaciones 4 := by decide
+instance (a : Asociacion) : Decidable (fundacionIlicita a) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-/-- En cambio no se les aplican la inscripción del art. 22.3 ni la prohibición de asociaciones
-secretas o paramilitares del 22.5, porque el art. 34.2 no las remite. -/
-theorem fundaciones_no_sujetas_a_22_3_ni_22_5 :
-    apartado22AplicableAFundaciones 3 = false ∧ apartado22AplicableAFundaciones 5 = false := by
-  decide
+example : fundacionIlicita ⟨true, false, false, false⟩ := by decide
+example : fundacionIlicita ⟨false, true, false, false⟩ := by decide
+example : ¬ fundacionIlicita ⟨false, false, true, true⟩ := by decide
+
+/-- Las fundaciones quedan sujetas a la ilegalidad por fines o medios tipificados como delito del
+art. 22.2, que el art. 34.2 remite expresamente ([CE 34.2]). -/
+theorem fundaciones_sujetas_a_22_2 (a : Asociacion) (h : a.finesDelictivos = true) :
+    fundacionIlicita a := Or.inl h
+
+/-- Y a la disolución o suspensión sólo por resolución judicial motivada del art. 22.4, que también se
+remite ([CE 34.2]). -/
+theorem fundaciones_sujetas_a_22_4 :
+    AutoridadDeDisolucion.puedeDisolver .juezConResolucionMotivada ∧
+      ¬ AutoridadDeDisolucion.puedeDisolver .administracion := by decide
+
+/-- El art. 34.2 no remite el apartado 5 del art. 22: que una fundación sea secreta o paramilitar no
+la hace ilícita por esta vía, aunque el precepto no ampare constituirla así ([CE 34.2]). -/
+theorem fundaciones_no_sujetas_al_apartado_5 :
+    ¬ fundacionIlicita ⟨false, false, true, true⟩ := by decide
 
 
 /-- [CE 34.1] Derecho de fundación para fines de interés general, con arreglo a la ley. -/
@@ -1786,7 +2171,8 @@ def trabajo : Derecho :=
 /-! ## Art. 36. Colegios Profesionales -/
 
 /-- [CE 36] Colegio Profesional: la Constitución exige que su estructura interna y su funcionamiento
-sean democráticos. -/
+sean democráticos. Queda fuera la primera frase, que remite a la ley las peculiaridades del régimen
+jurídico de los Colegios y el ejercicio de las profesiones tituladas. -/
 structure ColegioProfesional where
   estructuraInternaDemocratica : Bool
   funcionamientoDemocratico : Bool
@@ -1834,7 +2220,8 @@ theorem convenio_sin_fuerza_vinculante (n : NegociacionColectiva)
   simp [NegociacionColectiva.conforme, h]
 
 /-- [CE 37.2] La ley que regule el conflicto colectivo incluirá garantías para el funcionamiento de
-los servicios esenciales de la comunidad. -/
+los servicios esenciales de la comunidad. Queda fuera la cláusula «sin perjuicio de las limitaciones
+que puedan establecer», que remite a la ley sin fijar contenido. -/
 structure RegulacionDelConflictoColectivo where
   garantizaServiciosEsencialesDeLaComunidad : Bool
   deriving Repr, DecidableEq
