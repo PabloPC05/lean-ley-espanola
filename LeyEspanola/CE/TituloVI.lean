@@ -129,8 +129,9 @@ Simplificaciones:
 * El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los
   doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con
   los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o
-  Magistrado», sin reparto por categorías. La Sinopsis no impone ese reparto, y el sistema vigente
-  admite candidaturas de cualquier juez o magistrado en servicio activo. La mayoría de tres quintos
+  Magistrado», sin reparto por categorías. La Sinopsis no impone ese reparto, y la LOPJ deja la
+  candidatura abierta a cualquier Juez o Magistrado en servicio activo que aporte el aval de
+  veinticinco compañeros o el de una asociación judicial (art. 574.1). La mayoría de tres quintos
   que el modelo pide a los ocho vocales de las Cámaras la extiende la ley a los seis judiciales: la
   Constitución solo la fija para los ocho, pero la LOPJ la exige para los diez vocales que elige cada
   Cámara, cuatro juristas y seis judiciales (art. 567.2), y los Reglamentos la aplican a esas
@@ -197,7 +198,8 @@ inductive SujetoJurisdiccional where
 del poder judicial». Quedan fuera de la declaración la proclamación de que emana del pueblo y los
 atributos que el precepto anuncia (independencia, inamovilidad, responsabilidad y sujeción
 únicamente al imperio de la ley): la inamovilidad se desarrolla en el art. 117.2 y la
-independencia, en los arts. 117.5 y 127.2. -/
+independencia personal, también en el art. 117.2 y en el art. 127; el art. 117.5 se refiere a la
+unidad jurisdiccional, no a la independencia. -/
 def AdministraJusticia : SujetoJurisdiccional → Prop
   | .juezOMagistrado => True
   | _ => False

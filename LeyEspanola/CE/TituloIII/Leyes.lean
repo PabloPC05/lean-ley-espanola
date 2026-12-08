@@ -81,21 +81,20 @@ Simplificaciones:
   constitucional da igual.
   Fuente: no encontrada en las fuentes admitidas.
 
-Interpretación: «régimen de las Comunidades Autónomas» ([CE 86.1]) comprende los artículos del
-Título VIII y otros preceptos autonómicos, y «la extraordinaria y urgente necesidad» es un
-presupuesto que la Constitución no define. Por eso el ámbito se modela con los artículos afectados
-más datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma. La lectura
-del «régimen de las Comunidades Autónomas» es además un criterio explícito
-(`Criterios.regimenAutonomicoEsElTituloVIII`), no un silencio.
+Interpretación: el «régimen de las Comunidades Autónomas» ([CE 86.1]) es la alteración directa y
+positiva del régimen competencial autonómico —el objeto de las leyes delimitadoras de competencias y
+de armonización—, no la sola mención de un precepto del Título VIII, y «la extraordinaria y urgente
+necesidad» es un presupuesto que la Constitución no define. Por eso el ámbito se modela con los
+artículos afectados más los datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien
+aplica la norma.
 
 Caso: un decreto-ley que fija directamente el reparto de competencias entre el Estado y las
-Comunidades sobre una materia afecta al régimen autonómico; uno sobre una materia estatal que solo
-incide de rebote en competencias autonómicas, no.
-Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC
-29/1986 liga el límite a las leyes delimitadoras y de armonización, y la STC 145/2023 exige una
-delimitación directa y positiva de las competencias; el juicio de urgencia es político y el control
-del Tribunal Constitucional es externo (STC 29/1982), con justificación explícita y razonada
-(STC 110/2021).
+Comunidades sobre una materia afecta al régimen autonómico; uno que se limita a mencionar el art. 140
+o el art. 142, o que solo incide de rebote en competencias autonómicas, no.
+Fuente: SSTC 18/2016, de 4 de febrero, FJ 6 b), y 81/2015, de 30 de abril, FJ 6 b): el límite «no
+podría nunca llegar a comprender cualquier medida que de algún modo pudiese afectar a las Comunidades
+Autónomas»; el juicio de urgencia es político y el control del Tribunal Constitucional es externo
+(STC 29/1982), con justificación explícita y razonada (STC 110/2021).
 
 Interpretación: la «ley de bases» del art. 82.2 no recibe nombre propio de ley orgánica; se exige
 solo que la delegación se otorgue por ley de las Cortes, y para refundir, expresamente por ley
@@ -107,10 +106,9 @@ Fuente: Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?
 base alguna en el art. 82» para exigir que la ley de bases sea orgánica.
 
 Criterios interpretativos: en `Criterios` van las bifurcaciones que el texto no resuelve y que
-cambian resultados —el alcance del «régimen de las Comunidades Autónomas» ([CE 86.1]) y el de los
-«derechos, deberes y libertades» del Título I ([CE 86.1])—. Las definiciones afectadas reciben los
-criterios con valor por defecto y los teoremas que no dependen de la lectura se enuncian
-`∀ c : Criterios`.
+cambian resultados —el alcance de los «derechos, deberes y libertades» del Título I ([CE 86.1])—.
+Las definiciones afectadas reciben los criterios con valor por defecto y los teoremas que no dependen
+de la lectura se enuncian `∀ c : Criterios`.
 
 No queda ningún artículo de este capítulo sin regla: los arts. 81 a 92 se formalizan todos, y lo
 que la Constitución deja abierto se modela como dato, parámetro o criterio y se explica en la
@@ -123,16 +121,6 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 86.1: «régimen de las Comunidades Autónomas». `true` = los preceptos del Título VIII más
-  lo que quien aplica la norma declare autonómico (lectura adoptada por defecto); `false` = lo
-  autonómico se agota en los artículos del Título VIII que la disposición afecte.
-  Caso: un decreto-ley que fija directamente las competencias de las Comunidades sobre una materia
-  afecta al régimen autonómico con la lectura por defecto, aunque no toque ningún artículo del
-  Título VIII; con la otra lectura no lo afectaría.
-  Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC
-  29/1986 vincula el límite a las leyes delimitadoras y de armonización y la STC 145/2023 define
-  «afectar» como una delimitación directa y positiva de las competencias. -/
-  regimenAutonomicoEsElTituloVIII : Bool := true
   /-- Art. 86.1: «los derechos, deberes y libertades de los ciudadanos regulados en el Título I».
   `true` = cualquier artículo del Título I, con la intensidad que el art. 53 da a cada uno (lectura
   adoptada por defecto); `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los
@@ -575,9 +563,10 @@ structure Ambito where
   articulos : List Articulo := []
   /-- [CE 86.1] ¿Afecta al ordenamiento de las instituciones básicas del Estado? -/
   institucionesBasicas : Bool := false
-  /-- [CE 86.1] ¿Regula el objeto de las leyes delimitadoras de competencias o de armonización, de
-  modo directo y positivo (más allá de los artículos del Título VIII que se comprueban por número)?
-  No basta que la disposición incida de rebote en competencias autonómicas. -/
+  /-- [CE 86.1] ¿Altera de modo directo y positivo el régimen competencial de las Comunidades
+  Autónomas: regula el objeto de las leyes delimitadoras de competencias o de armonización? No basta
+  que la disposición mencione un precepto del Título VIII ni que incida de rebote en competencias
+  autonómicas. -/
   regimenAutonomico : Bool := false
   /-- [CE 86.1] ¿Afecta al Derecho electoral general? -/
   derechoElectoralGeneral : Bool := false
@@ -605,27 +594,33 @@ def Ambito.AfectaDerechosDelTituloI (a : Ambito) (c : Criterios := {}) : Prop :=
 
 instance (a : Ambito) (c : Criterios) : Decidable (a.AfectaDerechosDelTituloI c) := by
   cases c with
-  | mk cca tituloI =>
+  | mk tituloI =>
     cases tituloI <;> unfold Ambito.AfectaDerechosDelTituloI <;> infer_instance
 
-/-- [CE 86.1] ¿Afecta al régimen de las Comunidades Autónomas? Con el criterio por defecto, a los
-artículos del Título VIII más lo que quien aplica la norma declare autonómico; con la otra lectura,
-solo a los artículos del Título VIII que la disposición afecte. -/
-def Ambito.AfectaAlRegimenAutonomico (a : Ambito) (c : Criterios := {}) : Prop :=
-  match c.regimenAutonomicoEsElTituloVIII with
-  | true => a.regimenAutonomico = true ∨ AfectaTitulo a.articulos .viii = true
-  | false => AfectaTitulo a.articulos .viii = true
+/-- [CE 86.1] ¿Afecta al régimen de las Comunidades Autónomas? Solo si la disposición altera de modo
+directo y positivo el régimen competencial autonómico, que es lo que declara `regimenAutonomico`;
+mencionar un precepto del Título VIII no lo afecta por sí solo.
 
-instance (a : Ambito) (c : Criterios) : Decidable (a.AfectaAlRegimenAutonomico c) := by
-  cases c with
-  | mk cca tituloI =>
-    cases cca <;> unfold Ambito.AfectaAlRegimenAutonomico <;> infer_instance
+Interpretación: el límite no es la sola mención de un artículo del Título VIII ni cualquier
+incidencia en competencias autonómicas, sino la alteración directa y positiva de ese régimen. Por eso
+no es un criterio del módulo, sino un dato: como bifurcación interpretativa vetaba un decreto-ley
+que se limitaba a citar un precepto autonómico.
+Caso: un decreto-ley que fija las competencias de las Comunidades sobre una materia afecta al régimen
+autonómico; uno que solo menciona el art. 140 (autonomía local, Título VIII) sin alterar competencia
+alguna, no.
+Fuente: SSTC 18/2016, de 4 de febrero, FJ 6 b), y 81/2015, de 30 de abril, FJ 6 b): el límite «no
+podría nunca llegar a comprender cualquier medida que de algún modo pudiese afectar a las Comunidades
+Autónomas». -/
+def Ambito.AfectaAlRegimenAutonomico (a : Ambito) : Prop := a.regimenAutonomico = true
+
+instance (a : Ambito) : Decidable a.AfectaAlRegimenAutonomico :=
+  inferInstanceAs (Decidable (_ = true))
 
 /-- [CE 86.1] Materias que un decreto-ley no puede afectar: el ordenamiento de las instituciones
 básicas del Estado, los derechos, deberes y libertades del Título I, el régimen de las Comunidades
 Autónomas y el Derecho electoral general. Los dos supuestos que el texto enuncia sin número de
-artículo —los derechos del Título I y el régimen autonómico— se comprueban con `Estructura.lean` y
-con los criterios del módulo.
+artículo se comprueban con datos: el de los derechos del Título I, con `Estructura.lean` y el
+criterio del módulo, y el del régimen autonómico, con `regimenAutonomico`.
 
 Interpretación: «afectar» a los derechos del Título I no es tocar cualquier artículo suyo. El
 Tribunal Constitucional excluyó que baste la incidencia —el RDL 2/1983, que expropió el grupo Rumasa
@@ -646,11 +641,18 @@ regulación general ni sentar las líneas esenciales», pero sí tratar aspectos
 def Ambito.Vedado (a : Ambito) (c : Criterios := {}) : Prop :=
   a.institucionesBasicas = true ∨
     (a.AfectaDerechosDelTituloI c ∧ a.regimenGeneralDeUnDerechoDelTituloI = true) ∨
-    a.AfectaAlRegimenAutonomico c ∨ a.derechoElectoralGeneral = true
+    a.AfectaAlRegimenAutonomico ∨ a.derechoElectoralGeneral = true
 
 instance (a : Ambito) (c : Criterios) : Decidable (a.Vedado c) := by
   unfold Ambito.Vedado
   infer_instance
+
+/-- [CE 86.1] Mencionar el art. 140 (autonomía local, Título VIII) no veda por sí solo el
+decreto-ley: lo que el límite prohíbe es la alteración directa y positiva del régimen competencial,
+que aquí no concurre y que el dato `regimenAutonomico` declara. -/
+example : ¬ ({ articulos := [140] } : Ambito).AfectaAlRegimenAutonomico := by decide
+example : ¬ ({ articulos := [140] } : Ambito).Vedado := by decide
+example : ({ regimenAutonomico := true } : Ambito).Vedado := by decide
 
 /-- [CE 86.2] Lo que el Congreso acuerda sobre el decreto-ley: convalidarlo o derogarlo. -/
 inductive Pronunciamiento where
@@ -861,7 +863,7 @@ theorem decreto_ley_no_regula_el_titulo_i (d : DecretoLey) (c : Criterios)
 
 /-- [CE 86.1] Un decreto-ley no puede afectar al régimen de las Comunidades Autónomas. -/
 theorem decreto_ley_no_afecta_a_las_comunidades_autonomas (d : DecretoLey) (c : Criterios)
-    (h : d.ambito.AfectaAlRegimenAutonomico c) : ¬ d.Permitido c := by
+    (h : d.ambito.AfectaAlRegimenAutonomico) : ¬ d.Permitido c := by
   intro hd
   exact hd.2 (Or.inr (Or.inr (Or.inl h)))
 
@@ -913,7 +915,8 @@ example : ¬ DecretoLey.Permitido
 /-- [CE 86.1] Con el art. 24 (tutela judicial, Capítulo II) no hay duda: lo veta cualquiera de las
 dos lecturas del Título I. -/
 theorem el_articulo_24_esta_vedado_en_las_dos_lecturas (b : Bool) :
-    ({ articulos := [24] } : Ambito).AfectaDerechosDelTituloI ⟨b, false⟩ := by
+    ({ articulos := [24] } : Ambito).AfectaDerechosDelTituloI
+      { tituloIEnteroEnElDecretoLey := b } := by
   cases b <;> decide
 
 /-- [CE 86.2] Un decreto-ley no convalidado deja de estar vigente en cuanto vence el plazo: la

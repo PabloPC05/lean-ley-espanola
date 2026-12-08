@@ -93,14 +93,14 @@ inductive SujetoLegitimado where
 del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos
 de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.
 
-Interpretación: el «en su caso» de las Asambleas y de los órganos ejecutivos autonómicos no se modela
-como una habilitación del Estatuto, sino con las dos condiciones que la ley de desarrollo pone a esa
-legitimación: acuerdo previo adoptado al efecto y que la norma impugnada pueda afectar al propio
-ámbito de autonomía. Ni la Asamblea ni el Gobierno de una Comunidad pueden recurrir una ley que no
-afecte a su autonomía, ni una ley de su propio Parlamento.
-Caso: la Asamblea de Aragón, sin que su Estatuto diga nada, recurre tras acuerdo expreso una ley
-estatal que afecta a sus competencias: está legitimada por la LOTC; con `acuerdoPrevio = false` o con
-`afectaASuAutonomia = false`, no.
+Interpretación: el «en su caso» del art. 162.1.a se refiere solo a las Asambleas; no se modela como
+una habilitación del Estatuto, sino con las dos condiciones que la ley de desarrollo pone a la
+legitimación de Asambleas y órganos ejecutivos: acuerdo previo adoptado al efecto y que la norma
+impugnada pueda afectar al propio ámbito de autonomía. Que la norma haya de ser del Estado (LOTC 32.2)
+es una condición distinta que el art. 162.1.a no contiene y que el predicado no codifica.
+Caso: la Asamblea de Aragón, cuyo Estatuto ya atribuye la legitimación (LO 5/2007, art. 57), recurre
+tras acuerdo expreso una ley estatal que afecta a sus competencias: está legitimada; con
+`acuerdoPrevio = false` o con `afectaASuAutonomia = false`, no.
 Fuente: LOTC 32.2 (BOE-A-1979-23709): «para el ejercicio del recurso ... contra las Leyes,
 disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía,
 están también legitimados los órganos colegiados ejecutivos y las Asambleas de las Comunidades

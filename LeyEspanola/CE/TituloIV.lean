@@ -69,14 +69,29 @@ open LeyEspanola
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 97: «ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución
-  y las leyes». `true` = la actuación contraria a Derecho no es ejercicio válido de esas funciones
-  (lectura adoptada); `false` = lo es mientras no se anule, porque la ilegalidad solo se aprecia por
-  los tribunales (art. 106.1).
+  y las leyes». `true` = la disposición contraria a Derecho no es ejercicio válido de la potestad
+  reglamentaria (lectura adoptada); `false` = lo es mientras no se anule, porque la ilegalidad solo se
+  aprecia por los tribunales (art. 106.1 CE y art. 71.1.a LJCA).
   Caso: un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado todavía:
   con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras esté vigente.
   Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de
   acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la
-  vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez. -/
+  vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez. Ley 39/2015,
+  arts. 39.1 (los actos se presumen válidos y producen efectos desde que se dictan), 47.1 (los actos son
+  nulos de pleno derecho en los casos tasados que enumera), 47.2 (también son nulas de pleno derecho las
+  disposiciones administrativas que vulneren la Constitución, las leyes u otras disposiciones de rango
+  superior) y 48.1 (los actos que incurran en cualquier infracción del ordenamiento jurídico, incluso la
+  desviación de poder, son anulables); arts. 37.1 y 37.2 (inderogabilidad singular: la resolución
+  particular no puede vulnerar la disposición general y es nula si lo hace); LJCA, art. 71.1.a (la
+  sentencia estimatoria declara no ser conforme a Derecho y anula la disposición o el acto).
+  Simplificación: el modelo separa la disposición del acto singular, pero no la causa de la ilegalidad:
+  los actos singulares con causa tasada de nulidad de pleno derecho del art. 47.1 de la Ley 39/2015, y
+  los que vulneran un reglamento (art. 37.2), no se distinguen de los simplemente anulables y quedan
+  como actuación válida hasta la anulación.
+  Caso: un acto singular del Gobierno que lesiona un derecho fundamental (art. 47.1.a) o que contradice
+  un reglamento (art. 37.2): la ley lo hace nulo de pleno derecho, pero el modelo lo trata como anulable
+  y lo tiene por válido; un reglamento que vulnera una ley, en cambio, sí resulta inválido.
+  Fuente: Ley 39/2015, arts. 37.1, 37.2, 47.1 y 48.1. -/
   laIlegalidadInvalidaPorSiMisma : Bool := true
   /-- Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la
   anterior». `true` = cabe también más tarde, porque las cuarenta y ocho horas son un plazo mínimo de
@@ -157,38 +172,63 @@ example : FuncionGobierno.potestadReglamentaria.Titular ≠ .cortesGenerales := 
 
 /-- Actuación del Gobierno en ejercicio de la función ejecutiva o de la potestad reglamentaria. -/
 structure Actuacion where
+  /-- ¿Es una disposición reglamentaria, y no un acto singular de la función ejecutiva? -/
+  esDisposicion : Bool
   /-- ¿Se ajusta a la Constitución y a las leyes? -/
   conformeADerecho : Bool
   deriving Repr, DecidableEq
 
 /-- [CE 97] «Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y
-las leyes»: la actuación que no se ajusta a Derecho no es ejercicio válido de esas funciones.
-Interpretación: el «de acuerdo con» se modela como condición de validez de la actuación; si la
+las leyes»: la disposición que no se ajusta a Derecho no es ejercicio válido de la potestad
+reglamentaria, mientras que el acto singular ilegal se presume válido (Ley 39/2015, arts. 39.1 y 48.1)
+y solo lo aparta del ordenamiento la anulación del tribunal (art. 71.1.a LJCA).
+Interpretación: el «de acuerdo con» se modela como condición de validez de la disposición; si la
 ilegalidad la invalida por sí misma o solo tras el control judicial es el criterio
-`laIlegalidadInvalidaPorSiMisma`.
+`laIlegalidadInvalidaPorSiMisma`. Ese criterio no decide nada en los actos singulares: no son
+disposiciones.
 Caso: un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado: con la
-lectura adoptada no es actuación válida; con la otra, sí lo es mientras no se anule.
+lectura adoptada no es actuación válida; con la otra, sí lo es mientras no se anule. Una orden
+ministerial que infringe un reglamento no deja de ser actuación válida para el modelo hasta que se
+anula.
 Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de
 acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la
 vía contencioso-administrativa; la Sinopsis no precisa los efectos de la ilegalidad sobre la validez.
+Ley 39/2015, arts. 39.1 (los actos se presumen válidos), 47.2 (las disposiciones administrativas que
+vulneren la Constitución o las leyes son nulas de pleno derecho) y 48.1 (los actos que incurran en
+cualquier infracción del ordenamiento jurídico, incluso la desviación de poder, son anulables); LJCA,
+art. 71.1.a (la sentencia estimatoria declara no ser conforme a Derecho y anula la disposición o el
+acto).
 -/
 def Actuacion.Valida (c : Criterios) (a : Actuacion) : Prop :=
-  c.laIlegalidadInvalidaPorSiMisma = false ∨ a.conformeADerecho = true
+  a.esDisposicion = false ∨ c.laIlegalidadInvalidaPorSiMisma = false ∨ a.conformeADerecho = true
 
 instance (c : Criterios) (a : Actuacion) : Decidable (a.Valida c) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-example : Actuacion.Valida {} ⟨true⟩ := by decide
-example : ¬ Actuacion.Valida {} ⟨false⟩ := by decide
-/-- Con la otra lectura, el reglamento ilegal que aún no ha sido anulado sí es actuación válida. -/
-example : Actuacion.Valida { laIlegalidadInvalidaPorSiMisma := false } ⟨false⟩ := by decide
+/-- Una disposición conforme a la Constitución y a las leyes es actuación válida. -/
+example : Actuacion.Valida {} ⟨true, true⟩ := by decide
+/-- Una disposición que no se ajusta a Derecho no lo es, aunque no la haya anulado ningún tribunal. -/
+example : ¬ Actuacion.Valida {} ⟨true, false⟩ := by decide
+/-- Un acto singular ilegal no se tiene por inválido: la ley lo presume válido y lo hace anulable, no
+nulo de pleno derecho (arts. 39.1 y 48.1 de la Ley 39/2015). -/
+example : Actuacion.Valida {} ⟨false, false⟩ := by decide
+/-- Con la otra lectura, la disposición ilegal que aún no ha sido anulada sí es actuación válida. -/
+example : Actuacion.Valida { laIlegalidadInvalidaPorSiMisma := false } ⟨true, false⟩ := by decide
 
-/-- [CE 97] Una actuación que no se ajusta a Derecho no es ejercicio válido de la función ejecutiva ni
-de la potestad reglamentaria, si se acepta que la ilegalidad invalida por sí misma. -/
-theorem actuacion_ilegal_no_valida (c : Criterios) (a : Actuacion)
-    (hc : c.laIlegalidadInvalidaPorSiMisma = true) (h : a.conformeADerecho = false) :
-    ¬ a.Valida c := by
-  simp [Actuacion.Valida, hc, h]
+/-- [CE 97] Una disposición reglamentaria que se aparta de la Constitución y de las leyes no es
+ejercicio válido de la potestad reglamentaria: es nula de pleno derecho (Ley 39/2015, art. 47.2) aunque
+ningún tribunal la haya anulado todavía. La hipótesis `hc` fija la lectura en la que la ilegalidad
+invalida por sí misma; con la otra, el modelo admite la disposición ilegal mientras no se anule. -/
+theorem disposicion_ilegal_no_valida (c : Criterios) (a : Actuacion)
+    (he : a.esDisposicion = true) (hc : c.laIlegalidadInvalidaPorSiMisma = true)
+    (h : a.conformeADerecho = false) : ¬ a.Valida c := by
+  simp [Actuacion.Valida, he, hc, h]
+
+/-- [CE 97] El acto singular no es disposición: aunque sea ilegal, la ley lo presume válido y lo deja
+anulable (arts. 39.1 y 48.1 de la Ley 39/2015), de modo que su ilegalidad no lo invalida por sí sola. -/
+theorem acto_singular_no_se_invalida_por_su_ilegalidad (c : Criterios) (a : Actuacion)
+    (he : a.esDisposicion = false) : a.Valida c :=
+  Or.inl he
 
 /-! ## Art. 98: composición y estatuto del Gobierno -/
 
@@ -323,22 +363,28 @@ theorem mercantil_incompatible :
 materia está reservada a la ley, de modo que un reglamento no basta.
 Interpretación: el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva se
 satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos.
-`rangoDeLey` admite también el decreto-ley, con el límite del art. 86.1: no puede regular los
-elementos estructurales de las instituciones básicas del Estado (STC 60/1986, que solo admite aspectos
-parciales).
-Caso: un real decreto que fije las incompatibilidades de los Ministros no basta; una ley ordinaria sí.
+La ley ha de ser estatal: ni una ley autonómica ni un Estatuto de Autonomía regulan el estatuto de
+los miembros del Gobierno de la Nación (arts. 97, 98 y 149.1.1). `satisfaceReservaDeLey` admite
+también el decreto-ley, con el límite del art. 86.1: no puede regular los elementos estructurales de
+las instituciones básicas del Estado (STC 60/1986, que solo admite aspectos parciales); ese límite se
+comprueba en `Ambito.Vedado` (`TituloIII/Leyes.lean`), no aquí.
+Caso: un real decreto o una ley autonómica que fijen las incompatibilidades de los Ministros no
+bastan; una ley ordinaria estatal sí.
 Fuente: Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): el
 Anteproyecto preveía ley orgánica y el texto definitivo dice solo «la ley»; el estatuto está en los
 arts. 11 a 14 de la Ley 50/1997 y las incompatibilidades en la Ley 3/2015. STC 60/1986, FJ 2, citada
-por la Sinopsis del art. 86. -/
-def ReservaEstatutoMiembros (t : TipoNorma) : Prop := t.satisfaceReservaDeLey = true
+por la Sinopsis del art. 86; carácter estatal de la ley, arts. 97, 98 y 149.1.1 CE. -/
+def ReservaEstatutoMiembros (t : TipoNorma) : Prop :=
+  t.satisfaceReservaDeLey = true ∧ t ≠ .leyAutonomica ∧ t ≠ .estatutoAutonomia
 
 instance (t : TipoNorma) : Decidable (ReservaEstatutoMiembros t) :=
-  inferInstanceAs (Decidable (_ = true))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : ReservaEstatutoMiembros .leyOrdinaria := by decide
 example : ReservaEstatutoMiembros .leyOrganica := by decide
 example : ¬ ReservaEstatutoMiembros .reglamento := by decide
+example : ¬ ReservaEstatutoMiembros .leyAutonomica := by decide
+example : ¬ ReservaEstatutoMiembros .estatutoAutonomia := by decide
 
 /-! ## Art. 99: investidura del Presidente del Gobierno -/
 
@@ -1446,9 +1492,12 @@ ley, y la reserva no impide al reglamento desarrollar la materia.
 Caso: un decreto-ley que fija el trámite de audiencia en un procedimiento: con la lectura adoptada la
 reserva queda satisfecha; con la otra, no, y hace falta ley formal.
 Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley
-19/2013 es ley ordinaria y desarrolla el apartado b, el legislador ha extendido la audiencia a
-anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por norma inferior; la Sinopsis
-no dice si el decreto-ley satisface la reserva. -/
+19/2013 es ley ordinaria y desarrolla el apartado b, y el legislador ha extendido la audiencia a
+anteproyectos y decretos-leyes; la STC 110/2018, FJ 4 (con la STC 55/2018, FJ 6 c)), ampara la reserva
+del apartado c en una garantía constitucional y precisa que no impide «con carácter absoluto o general»
+la potestad reglamentaria (órganos, plazos, formas de iniciación y terminación, publicación e informes).
+El límite de intimidad del apartado b (art. 18) opera en los límites materiales del decreto-ley
+(`TituloIII/Leyes.lean`, art. 86.1). La Sinopsis no dice si el decreto-ley satisface la reserva. -/
 def MateriaProcedimiento.ReservadaALaLey (c : Criterios) (_ : MateriaProcedimiento) (t : TipoNorma) :
     Prop :=
   t.satisfaceReservaDeLey = true ∧ (t ≠ .decretoLey ∨ c.decretoLeySatisfaceLaReservaDelArt105 = true)

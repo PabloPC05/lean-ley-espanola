@@ -361,9 +361,10 @@ example : TitularidadDelSufragio.EsTitular
 example : TitularidadDelSufragio.EsTitular
     ⟨.extranjero, .municipales, .sufragioActivo, true, false, true, false⟩ := by decide
 
-/-- El mismo extranjero puede ser candidato en las municipales. -/
+/-- El mismo extranjero puede ser candidato en las municipales al amparo de tratado y reciprocidad
+(la LOREG art. 177.1.a ata su sufragio pasivo a un tratado, no a una ley sola; [CE 13.2]). -/
 example : TitularidadDelSufragio.EsTitular
-    ⟨.extranjero, .municipales, .sufragioPasivo, false, true, true, false⟩ := by decide
+    ⟨.extranjero, .municipales, .sufragioPasivo, true, false, true, false⟩ := by decide
 
 /-- Sin reciprocidad el extranjero no comunitario no es titular, aunque haya tratado o ley: es la
 regla que fija la LOREG ([CE 13.2]). -/

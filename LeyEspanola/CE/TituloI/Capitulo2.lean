@@ -32,8 +32,10 @@ Se formaliza:
   comunicaciones y la reserva del honor y la intimidad ([CE 18.1], [CE 18.2], [CE 18.3]);
 * la libertad de residencia y circulación y la prohibición de limitar la salida por motivos políticos
   o ideológicos ([CE 19]);
-* las libertades del art. 20: prohibición de censura previa, límites tasados y secuestro sólo
-  judicial ([CE 20.1], [CE 20.2], [CE 20.4], [CE 20.5]);
+* las libertades del art. 20: prohibición de censura previa, límites abiertos a cualquier bien
+  constitucionalmente protegido —no a la mera conveniencia política— y secuestro por resolución
+  judicial salvo que el Congreso haya autorizado la suspensión del apartado en estado de excepción
+  o de sitio ([CE 20.1], [CE 20.2], [CE 20.4], [CE 20.5], [CE 55.1]);
 * reunión pacífica y sin armas y sin autorización previa; la comunicación previa que el apartado 2
   exige a las reuniones en lugares de tránsito público y a las manifestaciones, y los requisitos
   para prohibirlas ([CE 21.1], [CE 21.2]);
@@ -121,8 +123,9 @@ Interpretaciones:
   Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
   cita la STC 107/1984 y distingue los derechos que alcanzan a los extranjeros del sufragio del
   art. 23.
-* El art. 14 dice «los españoles son iguales ante la ley»: el catálogo lo registra así, literalmente,
-  aunque el principio opere también frente a extranjeros en el ejercicio de los derechos del Título.
+* El art. 14 dice «los españoles son iguales ante la ley», pero la igualdad no se reserva a los
+  españoles: la STC 107/1984, FJ 2, leída con el art. 13.1, la extiende a los extranjeros, y el
+  catálogo la recoge con `igualdad` y su `titular := .todos`.
   Caso: una norma que trata peor a un residente extranjero en un derecho que la ley le reconoce
   vulnera el art. 14 aunque no sea español.
   Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
@@ -177,28 +180,50 @@ Interpretaciones:
   comunicación como mera declaración de conocimiento, no como autorización.
 * El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no
   establece un deber general de declarar ni una exención automática por parentesco o secreto
-  profesional, y el modelo tampoco.
+  profesional, y el modelo tampoco. El deber de colaborar con los jueces y tribunales tampoco está en
+  el apartado: lo impone el art. 118 ([CE 118]). La exención la fija la ley procesal penal: LECrim,
+  art. 416, que dispensa de declarar a los parientes que enumera y al abogado del procesado respecto
+  de los hechos que este le hubiera confiado en su calidad de defensor, y que no alcanza a cualquier
+  parentesco ni a cualquier secreto.
   Caso: un abogado citado como testigo sobre los secretos de su cliente: la Constitución solo manda
-  que haya una ley que regule la excepción y el contenido lo da esa ley.
+  que haya una ley que regule la excepción y el contenido lo da esa ley (LECrim, art. 416.2, que
+  limita la dispensa al abogado del procesado y a lo que le confió como defensor).
   Fuente: Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que lo
   describe como simple habilitación al legislador y exclusión específica del deber de colaborar con
-  la justicia.
+  la justicia; art. 118 CE (fuentes/es/BOE-A-1978-31229.md), que impone esa colaboración; Ley de
+  Enjuiciamiento Criminal, art. 416 (https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036).
 * El art. 25.3 prohíbe a la Administración civil las sanciones que impliquen privación de libertad
-  «directa o subsidiariamente». Si el arresto sustitutorio por impago de multa cae en el
-  «subsidiariamente» es una bifurcación que el texto no resuelve y se registra en `Criterios`.
+  «directa o subsidiariamente». El «subsidiariamente» alcanza al arresto sustitutorio por impago de
+  multa, que es lo que se modela; el campo de `Criterios` se conserva para comprobar la lectura
+  contraria. La Administración militar queda fuera por el propio texto («Administración civil»); sus
+  sanciones con privación de libertad no las prohíbe el apartado.
   Caso: una multa administrativa de tráfico impagada que la Administración convierte en cinco días de
   arresto: prohibida con la lectura adoptada; con la otra solo se prohíbe el arresto impuesto
   directamente.
   Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que
   recoge la prohibición de sanciones que directa o subsidiariamente impliquen privación de libertad y
-  no menciona el arresto sustitutorio; la excepción de las sanciones disciplinarias militares
-  (SSTC 21/1981 y 31/1985) no se modela.
-* La enumeración del art. 24.2 se toma como mínimo: el proceso debe reunir todas las garantías que el
-  apartado nombra.
-  Caso: un proceso con todas las garantías nombradas pero con juez parcial sigue siendo irregular,
-  porque el Tribunal Constitucional ha integrado la imparcialidad por la cláusula residual.
-  Fuente: Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que
-  describe esa cláusula residual.
+  no menciona el arresto sustitutorio; STC 21/1981, de 15 de junio, FJ 8, que deriva «a sensu
+  contrario» del 25.3 la posibilidad de que la Administración militar imponga sanciones con privación
+  de libertad, y STC 31/1985, de 5 de marzo (BOE-T-1985-4956), sobre el arresto disciplinario.
+* La enumeración del art. 24.2 se toma como mínimo, pero no se exige por igual a todo proceso: todo
+  proceso ha de reunir las garantías comunes —juez ordinario predeterminado por la ley, defensa y
+  asistencia de letrado, proceso público y sin dilaciones indebidas, con todas las garantías y con
+  medios de prueba pertinentes—, y solo el proceso sancionador, penal o administrativo, ha de reunir
+  además las suyas: información de la acusación, no declarar contra sí mismo, no confesarse culpable
+  y presunción de inocencia. Se modela con `TipoProceso`, `garantiasComunes`,
+  `garantiasSancionadoras` y `garantiasExigibles`.
+  Caso: un expediente administrativo sancionador que no observe la presunción de inocencia no reúne
+  las garantías del apartado; un pleito civil que no la observe no las incumple por eso, porque no es
+  garantía de ese proceso. Con la lectura anterior, ambas cosas salían iguales.
+  Fuente: STC 13/1981, de 22 de abril (ECLI:ES:TC:1981:13), que exige el derecho de defensa del
+  art. 24 en cada fase de un expediente civil de jurisdicción voluntaria; STC 225/1988, de 28 de
+  noviembre (BOE-T-1988-29173), que aplica al juicio de faltas las garantías del art. 24.2,
+  «especialmente la de ser informado de la acusación»; STC 110/1984, de 26 de noviembre
+  (BOE-T-1984-27951), que aplica la presunción de inocencia al procedimiento sancionador tributario y
+  pone la carga de la prueba en la Inspección; STC 197/1995, de 21 de diciembre (BOE-T-1996-1494),
+  que aplica el derecho a no declarar contra sí mismo al derecho administrativo sancionador; Sinopsis
+  del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que describe la cláusula
+  residual de «todas las garantías», por la que el Tribunal ha integrado la imparcialidad.
 * El art. 26 prohíbe los Tribunales de Honor sólo en la Administración civil y en las organizaciones
   profesionales; el texto calla sobre el ámbito militar, sobre el que decide la ley que lo desarrolla:
   la LO 5/2005, de la Defensa Nacional, art. 21.2, prohíbe expresamente los Tribunales de Honor en el
@@ -263,11 +288,18 @@ structure Criterios where
   /-- Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago
   de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que
   la sanción acuerda directamente.
+  No es una bifurcación abierta: el arresto por impago se sigue del propio «subsidiariamente» del
+  apartado, así que se modela y el campo se conserva para poder comprobar la lectura contraria. Otra
+  cosa es el arresto sustitutorio penal del art. 91 del Código Penal, que no impone la Administración
+  civil: la STC 19/1988 (BOE-T-1988-5133) desestimó la cuestión que lo impugnaba y el 25.3 no estaba
+  en causa.
   Caso: una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con
   `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción.
   Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que
   recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de
-  libertad y guarda silencio sobre el arresto sustitutorio. -/
+  libertad; STC 19/1988, de 16 de febrero
+  (https://www.boe.es/buscar/doc.php?id=BOE-T-1988-5133), sobre el arresto sustitutorio penal por
+  impago de multa, que no es una sanción de la Administración civil. -/
   arrestoSustitutorioProhibido : Bool := true
   deriving Repr, DecidableEq
 
@@ -429,9 +461,12 @@ theorem la_lectura_estricta_cambia_el_resultado :
         { motivoEnumeradoAdmiteJustificacion := false } := by
   decide
 
-/-- [CE 14] Igualdad ante la ley. -/
+/-- [CE 14] Igualdad ante la ley. El texto dice «los españoles son iguales ante la ley», pero el
+titular no se reserva a los españoles: la STC 107/1984, FJ 2, leída con el art. 13.1 CE, extiende el
+derecho a la igualdad a los extranjeros, de modo que también frente a ellos opera la prohibición de
+discriminar en los derechos que la ley les reconoce. -/
 def igualdad : Derecho :=
-  { nombre := "Igualdad ante la ley", articulo := 14, clase := .derecho, titular := .espanoles }
+  { nombre := "Igualdad ante la ley", articulo := 14, clase := .derecho, titular := .todos }
 
 /-- El art. 14 está en el Capítulo segundo pero fuera de su Sección 1.ª: reformarlo no exige el
 procedimiento agravado del art. 168.1. -/
@@ -967,31 +1002,49 @@ def libertadDeInformacion : Derecho :=
   { nombre := "Comunicar y recibir libremente información veraz", articulo := 20, apartado := some 1,
     clase := .derecho, titular := .todos }
 
-/-- [CE 20.2] Momento en que se impone una restricción al ejercicio de las libertades del art. 20. -/
-inductive MomentoDeLaRestriccion where
-  /-- Antes de la difusión: es censura previa, que el apartado 2 prohíbe. -/
-  | antesDeLaDifusion
-  /-- Después de la difusión: se mide por los límites tasados del apartado 4. -/
-  | despuesDeLaDifusion
+/-- [CE 20.2] Medida que incide sobre la difusión de lo expresado o informado. El precepto no
+prohíbe toda restricción anterior a la difusión, sino restringir «mediante ningún tipo de censura
+previa»: lo que queda fuera es el examen previo del contenido, no la suspensión o la incautación
+del medio, que puede acordarse sin leerlo antes. -/
+inductive MedidaSobreLaDifusion where
+  /-- Se somete el contenido a examen antes de difundirse: es censura previa, que el apartado 2
+  prohíbe. -/
+  | examenPrevioDelContenido
+  /-- Se suspende la publicación o la emisión, o se incautan los ejemplares, sin examinar antes el
+  contenido. -/
+  | suspensionOIncautacion
+  /-- Cualquier otra medida posterior a la difusión: se mide por los límites del apartado 4. -/
+  | posteriorALaDifusion
   deriving Repr, DecidableEq
 
 /-- [CE 20.2] El ejercicio de estos derechos «no puede restringirse mediante ningún tipo de censura
-previa»: una restricción que opere antes de la difusión no está amparada por esta vía. -/
-def MomentoDeLaRestriccion.admiteRestriccion : MomentoDeLaRestriccion → Prop
-  | .antesDeLaDifusion => False
-  | .despuesDeLaDifusion => True
+previa»: sólo el examen previo del contenido queda fuera. La suspensión o la incautación sin examen
+previo es admisible: el art. 55.1 permite suspender el art. 20.5 y la autoridad gubernativa puede
+entonces secuestrar publicaciones, con la salvedad de que «no podrá llevar aparejado ningún tipo de
+censura previa» (LO 4/1981, art. 21.1 y 21.2, en `fuentes/es/BOE-A-1981-12774.md`). -/
+def MedidaSobreLaDifusion.admiteRestriccion : MedidaSobreLaDifusion → Prop
+  | .examenPrevioDelContenido => False
+  | .suspensionOIncautacion | .posteriorALaDifusion => True
 
-instance : DecidablePred MomentoDeLaRestriccion.admiteRestriccion := fun m => by
-  cases m <;> simp only [MomentoDeLaRestriccion.admiteRestriccion] <;> infer_instance
+instance : DecidablePred MedidaSobreLaDifusion.admiteRestriccion := fun m => by
+  cases m <;> simp only [MedidaSobreLaDifusion.admiteRestriccion] <;> infer_instance
 
-example : MomentoDeLaRestriccion.admiteRestriccion .despuesDeLaDifusion := by decide
-example : ¬ MomentoDeLaRestriccion.admiteRestriccion .antesDeLaDifusion := by decide
+example : MedidaSobreLaDifusion.admiteRestriccion .posteriorALaDifusion := by decide
+example : MedidaSobreLaDifusion.admiteRestriccion .suspensionOIncautacion := by decide
+example : ¬ MedidaSobreLaDifusion.admiteRestriccion .examenPrevioDelContenido := by decide
 
-/-- Ningún tipo de censura previa es constitucional: una restricción anterior a la difusión
+/-- Ningún tipo de censura previa es constitucional: examinar el contenido antes de difundirlo
 contradice el art. 20.2, diga lo que diga el motivo que se invoque ([CE 20.2]). -/
-theorem censura_previa_prohibida (m : MomentoDeLaRestriccion) (h : m = .antesDeLaDifusion) :
-    ¬ m.admiteRestriccion := by
+theorem censura_previa_prohibida (m : MedidaSobreLaDifusion)
+    (h : m = .examenPrevioDelContenido) : ¬ m.admiteRestriccion := by
   rw [h]; decide
+
+/-- Suspender o incautar el medio sin examinar antes el contenido no es censura previa: el art. 55.1
+permite suspender el art. 20.5 en estado de excepción o de sitio y la LO 4/1981, art. 21.1,
+habilita entonces el secuestro por la autoridad gubernativa ([CE 20.2], [CE 55.1]). -/
+theorem suspension_sin_examen_previo_no_es_censura :
+    MedidaSobreLaDifusion.admiteRestriccion .suspensionOIncautacion := by
+  decide
 
 /-- [CE 20.4] Motivos que pueden limitar las libertades del art. 20. La lista del precepto no es
 cerrada: junto a los motivos que nombra se recoge `otroBienConstitucional`, que es como operan el
@@ -1050,22 +1103,40 @@ inductive TituloDeSecuestro where
   | ordenAdministrativa
   deriving Repr, DecidableEq
 
-/-- [CE 20.5] Sólo la resolución judicial permite el secuestro. -/
-def TituloDeSecuestro.admiteSecuestro : TituloDeSecuestro → Prop
+/-- [CE 20.5] Secuestro acordado: con qué título se acuerda y, si lo acuerda la autoridad
+gubernativa, si la autorización del Congreso comprende la suspensión del apartado (art. 55.1). -/
+structure Secuestro where
+  titulo : TituloDeSecuestro
+  /-- ¿Comprende la autorización del Congreso la suspensión del art. 20.5, que el art. 55.1 exige
+  para suspenderlo? Sólo entonces puede la autoridad gubernativa ordenar el secuestro (LO 4/1981,
+  art. 21.1, en `fuentes/es/BOE-A-1981-12774.md`). -/
+  suspensionDel205Acordada : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 20.5] Sólo la resolución judicial permite el secuestro; la autoridad gubernativa puede
+acordarlo si se ha suspendido el apartado conforme al art. 55.1, y una orden administrativa no lo
+permite nunca. -/
+def Secuestro.admiteSecuestro (s : Secuestro) : Prop :=
+  match s.titulo with
   | .resolucionJudicial => True
-  | .autoridadGubernativa | .ordenAdministrativa => False
+  | .autoridadGubernativa => s.suspensionDel205Acordada = true
+  | .ordenAdministrativa => False
 
-instance : DecidablePred TituloDeSecuestro.admiteSecuestro := fun t => by
-  cases t <;> simp only [TituloDeSecuestro.admiteSecuestro] <;> infer_instance
+instance : DecidablePred Secuestro.admiteSecuestro := fun s => by
+  obtain ⟨t, susp⟩ := s
+  cases t <;> simp only [Secuestro.admiteSecuestro] <;> infer_instance
 
-example : TituloDeSecuestro.admiteSecuestro .resolucionJudicial := by decide
-example : ¬ TituloDeSecuestro.admiteSecuestro .autoridadGubernativa := by decide
-example : ¬ TituloDeSecuestro.admiteSecuestro .ordenAdministrativa := by decide
+example : Secuestro.admiteSecuestro ({ titulo := .resolucionJudicial } : Secuestro) := by decide
+example : ¬ Secuestro.admiteSecuestro ({ titulo := .autoridadGubernativa } : Secuestro) := by decide
+example : Secuestro.admiteSecuestro ⟨.autoridadGubernativa, true⟩ := by decide
+example : ¬ Secuestro.admiteSecuestro ⟨.ordenAdministrativa, true⟩ := by decide
 
-/-- El gobierno no puede secuestrar publicaciones: el art. 20.5 exige juez. -/
-theorem secuestro_requiere_juez (t : TituloDeSecuestro) (h : t ≠ .resolucionJudicial) :
-    ¬ t.admiteSecuestro := by
-  cases t <;> simp_all [TituloDeSecuestro.admiteSecuestro]
+/-- El gobierno no puede secuestrar publicaciones si no se ha suspendido el apartado: el art. 20.5
+exige juez y, sin suspensión, la autoridad gubernativa no tiene título ([CE 20.5], [CE 55.1]). -/
+theorem secuestro_requiere_juez (s : Secuestro) (h : s.suspensionDel205Acordada = false)
+    (ht : s.titulo ≠ .resolucionJudicial) : ¬ s.admiteSecuestro := by
+  obtain ⟨t, susp⟩ := s
+  cases t <;> simp_all [Secuestro.admiteSecuestro]
 
 /-! ## Art. 21. Reunión y manifestación -/
 
@@ -1449,32 +1520,77 @@ inductive GarantiaProcesal where
   | presuncionDeInocencia
   deriving Repr, DecidableEq
 
-/-- [CE 24.2] Todas las garantías que el precepto enumera. -/
+/-- [CE 24.2] Clase de proceso a que se refiere el apartado. Las garantías del primer párrafo no se
+exigen por igual a todas: el proceso sancionador —el penal y el administrativo sancionador— ha de
+reunir, además de las comunes, las que el Tribunal liga a la imputación y a la prueba de cargo. -/
+inductive TipoProceso where
+  | sancionador
+  | noSancionador
+  deriving Repr, DecidableEq
+
+/-- [CE 24.2] Garantías que el apartado exige a todo proceso, sancionador o no. El Tribunal exige el
+derecho de defensa y el resto de las garantías procesales también fuera del proceso penal: STC
+13/1981, de 22 de abril (ECLI:ES:TC:1981:13), en cada fase de un expediente civil de jurisdicción
+voluntaria. -/
+def garantiasComunes : List GarantiaProcesal :=
+  [ .juezOrdinarioPredeterminadoPorLaLey, .defensaYAsistenciaDeLetrado, .procesoPublico,
+    .procesoSinDilacionesIndebidas, .todasLasGarantias, .mediosDePruebaPertinentes ]
+
+/-- [CE 24.2] Garantías propias del proceso sancionador, que el Tribunal ha extendido del proceso
+penal al administrativo sancionador: ser informado de la acusación (STC 225/1988, de 28 de
+noviembre, BOE-T-1988-29173, en el juicio de faltas), no declarar contra sí mismo (STC 197/1995, de
+21 de diciembre, BOE-T-1996-1494, en el ejercicio de la potestad sancionadora de la Administración),
+no confesarse culpable y presunción de inocencia (STC 110/1984, de 26 de noviembre,
+BOE-T-1984-27951, que pone en la Inspección la carga de probar los hechos imputados). -/
+def garantiasSancionadoras : List GarantiaProcesal :=
+  [ .informacionDeLaAcusacion, .noDeclararContraSiMismo, .noConfesarseCulpable,
+    .presuncionDeInocencia ]
+
+/-- [CE 24.2] Garantías que el apartado exige según la clase de proceso. -/
+def garantiasExigibles : TipoProceso → List GarantiaProcesal
+  | .sancionador => garantiasComunes ++ garantiasSancionadoras
+  | .noSancionador => garantiasComunes
+
+/-- [CE 24.2] Todas las garantías que el precepto enumera, que son las que se exigen al proceso
+sancionador. -/
 def garantiasDelProceso : List GarantiaProcesal :=
-  [ .juezOrdinarioPredeterminadoPorLaLey, .defensaYAsistenciaDeLetrado, .informacionDeLaAcusacion,
-    .procesoPublico, .procesoSinDilacionesIndebidas, .todasLasGarantias, .mediosDePruebaPertinentes,
-    .noDeclararContraSiMismo, .noConfesarseCulpable, .presuncionDeInocencia ]
+  garantiasExigibles .sancionador
 
-/-- [CE 24.2] El proceso se ajusta al precepto si reúne todas las garantías enumeradas. -/
-def ProcesoConTodasLasGarantias (reunidas : List GarantiaProcesal) : Prop :=
-  garantiasDelProceso.all (fun g => reunidas.contains g) = true
+/-- [CE 24.2] El proceso se ajusta al precepto si reúne las garantías que su clase exige. -/
+def ProcesoConTodasLasGarantias (tipo : TipoProceso) (reunidas : List GarantiaProcesal) : Prop :=
+  (garantiasExigibles tipo).all (fun g => reunidas.contains g) = true
 
-instance (reunidas : List GarantiaProcesal) : Decidable (ProcesoConTodasLasGarantias reunidas) :=
+instance (tipo : TipoProceso) (reunidas : List GarantiaProcesal) :
+    Decidable (ProcesoConTodasLasGarantias tipo reunidas) :=
   inferInstanceAs (Decidable (_ = _))
 
-example : ProcesoConTodasLasGarantias garantiasDelProceso := by decide
-example : ¬ ProcesoConTodasLasGarantias
+example : ProcesoConTodasLasGarantias .sancionador garantiasDelProceso := by decide
+example : ¬ ProcesoConTodasLasGarantias .sancionador
     (garantiasDelProceso.erase .presuncionDeInocencia) := by decide
-example : ¬ ProcesoConTodasLasGarantias
+example : ¬ ProcesoConTodasLasGarantias .sancionador
     (garantiasDelProceso.erase .juezOrdinarioPredeterminadoPorLaLey) := by decide
-example : ¬ ProcesoConTodasLasGarantias
+example : ¬ ProcesoConTodasLasGarantias .sancionador
     (garantiasDelProceso.erase .noDeclararContraSiMismo) := by decide
-example : ¬ ProcesoConTodasLasGarantias [] := by decide
+example : ¬ ProcesoConTodasLasGarantias .sancionador [] := by decide
+example : ProcesoConTodasLasGarantias .noSancionador garantiasComunes := by decide
+example : ¬ ProcesoConTodasLasGarantias .noSancionador
+    (garantiasComunes.erase .juezOrdinarioPredeterminadoPorLaLey) := by decide
+example : ¬ ProcesoConTodasLasGarantias .sancionador garantiasComunes := by decide
 
-/-- Suprimir la presunción de inocencia basta para que el proceso no reúna las garantías del
-art. 24.2. -/
+/-- Suprimir la presunción de inocencia basta para que el proceso sancionador no reúna las garantías
+del art. 24.2. -/
 theorem sin_presuncion_de_inocencia :
-    ¬ ProcesoConTodasLasGarantias (garantiasDelProceso.erase .presuncionDeInocencia) := by decide
+    ¬ ProcesoConTodasLasGarantias .sancionador
+      (garantiasDelProceso.erase .presuncionDeInocencia) := by decide
+
+/-- [CE 24.2] La exigencia depende de la clase de proceso: reunir solo las garantías comunes cumple
+el apartado si el proceso no es sancionador y no lo cumple si lo es. -/
+theorem garantias_segun_la_clase_de_proceso (reunidas : List GarantiaProcesal)
+    (h : reunidas = garantiasComunes) :
+    ProcesoConTodasLasGarantias .noSancionador reunidas ∧
+      ¬ ProcesoConTodasLasGarantias .sancionador reunidas := by
+  subst h
+  decide
 
 /-- [CE 24.2] Párrafo segundo: la ley regulará los casos en que, por razón de parentesco o de secreto
 profesional, no se estará obligado a declarar sobre hechos presuntamente delictivos. El precepto es
@@ -1543,18 +1659,37 @@ structure HechoSancionable where
   alCometerse : ClaseDeIlicito := .hechoNoTipificado
   /-- Calificación según la norma posterior. -/
   posterior : ClaseDeIlicito := .hechoNoTipificado
+  /-- ¿La describía una ley cuando se cometió? El apartado remite a la «legislación vigente», que es
+  ley, y un reglamento por sí solo no tipifica. Por defecto `true`: el supuesto no afirma que falte la
+  ley. -/
+  tipificadaPorLey : Bool := true
   deriving Repr, DecidableEq
 
 /-- [CE 25.1] Sólo puede sancionarse lo que ya era delito, falta o infracción administrativa cuando se
-produjo; la calificación de la ley posterior no interviene. -/
+produjo y lo tipificaba una ley; la calificación de la ley posterior no interviene.
+
+Interpretación: la «legislación vigente» del apartado es una reserva de ley en materia sancionadora:
+la tipificación y la sanción son de la ley, y el reglamento sólo colabora en los detalles, sin
+regulación independiente ni claramente subordinada a la ley.
+Caso: una orden ministerial tipifica el impago de una tasa y fija su sanción sin que ninguna ley lo
+prevea: con el modelo el hecho no es sancionable (`tipificadaPorLey := false`); si la ley creara la
+infracción y la orden sólo concretara el importe, sí lo sería.
+Fuente: STC 133/1987, de 21 de julio, FJ 4 (https://www.boe.es/diario_boe/txt.php?id=BOE-T-1987-18633):
+el principio de legalidad del art. 25.1 exige la existencia de una ley (*lex scripta*); STC 101/1988,
+de 8 de junio, FJ 3 (https://www.boe.es/diario_boe/txt.php?id=BOE-T-1988-16004): «legislación vigente»
+expresa una reserva de ley sancionadora y prohíbe la remisión al reglamento «que haga posible una
+regulación independiente y no claramente subordinada a la Ley», pero no impide «la colaboración
+reglamentaria en la normativa sancionadora» (STC 3/1988, de 21 de enero). -/
 def HechoSancionable.sancionable (h : HechoSancionable) : Prop :=
-  h.alCometerse ≠ .hechoNoTipificado
+  h.alCometerse ≠ .hechoNoTipificado ∧ h.tipificadaPorLey = true
 
 instance (h : HechoSancionable) : Decidable h.sancionable :=
-  inferInstanceAs (Decidable (_ ≠ _))
+  inferInstanceAs (Decidable (_ ∧ _))
 
 example : HechoSancionable.sancionable { alCometerse := .delito } := by decide
 example : HechoSancionable.sancionable { alCometerse := .infraccionAdministrativa } := by decide
+example : ¬ HechoSancionable.sancionable { alCometerse := .delito, tipificadaPorLey := false } := by
+  decide
 example : ¬ HechoSancionable.sancionable {} := by decide
 
 /-- Lo que no era delito, falta ni infracción administrativa al producirse no puede sancionarse
@@ -1563,6 +1698,12 @@ desfavorable y la calificación posterior no cuenta ([CE 25.1]). -/
 theorem hecho_no_tipificado_no_sancionable (h : HechoSancionable)
     (ha : h.alCometerse = .hechoNoTipificado) : ¬ h.sancionable := by
   simp [HechoSancionable.sancionable, ha]
+
+/-- Lo que sólo describe un reglamento no puede sancionarse: el apartado remite a la «legislación
+vigente», que es ley, y el reglamento no tipifica por sí solo ([CE 25.1]). -/
+theorem reglamento_no_tipifica (h : HechoSancionable) (hl : h.tipificadaPorLey = false) :
+    ¬ h.sancionable := by
+  simp [HechoSancionable.sancionable, hl]
 
 /-- [CE 25.2] Pena privativa de libertad o medida de seguridad: el apartado sujeta las dos a la
 orientación hacia la reeducación y la reinserción social y les prohíbe consistir en trabajos forzados. -/
@@ -2566,12 +2707,14 @@ theorem derechos_y_deberes :
     (registro.filter (fun d => d.clase == .derechoYDeber)).map (fun d => d.articulo) =
       [30, 35] := by decide
 
-/-- Los derechos que el capítulo reserva literalmente a los españoles, en el orden del catálogo: el 14
-(igualdad), el 19 (residencia), los dos del 23 (participación y acceso a cargos), el 29 (petición), el
-30 (defensa) y el 35 (trabajo). El art. 13.2 explica la reserva del 23. -/
+/-- Los derechos que el capítulo reserva a los españoles, en el orden del catálogo: el 19 (residencia),
+los dos del 23 (participación y acceso a cargos), el 29 (petición), el 30 (defensa) y el 35 (trabajo).
+El art. 13.2 explica la reserva del 23. El art. 14 no figura en la lista aunque su texto diga «los
+españoles son iguales ante la ley»: la STC 107/1984, FJ 2, leída con el art. 13.1, extiende la
+igualdad a los extranjeros, y el catálogo lo recoge con `igualdad` y su `titular := .todos`. -/
 theorem derechos_reservados_a_espanoles :
     (registro.filter (fun d => d.alcanzaExtranjeros == some false)).map (fun d => d.articulo) =
-      [14, 19, 23, 23, 29, 30, 35] := by decide
+      [19, 23, 23, 29, 30, 35] := by decide
 
 /-- Las Universidades son titulares de su autonomía (art. 27.10), pero no son personas: la pregunta por
 el alcance frente a extranjeros no se plantea y el catálogo la deja abierta. -/

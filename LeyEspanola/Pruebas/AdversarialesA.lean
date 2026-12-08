@@ -439,8 +439,8 @@ def dl (arts : List Nat) : DecretoLey :=
 example : (dl [135]).Permitido := by decide   -- Titulo VII
 -- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
 example : ¬ (dl [23]).Permitido := by decide
--- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
-example : ¬ (dl [148]).Permitido := by decide
+-- CE 86.1: mencionar un precepto del Título VIII (art. 148) no veda el decreto-ley; el límite pide alterar de modo directo y positivo el régimen competencial (SSTC 18/2016, FJ 6 b, y 81/2015, FJ 6 b)
+example : (dl [148]).Permitido := by decide
 -- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
 example : (dl [86]).Permitido := by decide
 -- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
@@ -733,10 +733,24 @@ example : NumeroDeRegentesValido 5 := by decide
 example : ¬ NumeroDeRegentesValido 0 := by decide
 -- CE 59.3: la Regencia de las Cortes se compone de una, tres o cinco personas
 example : ¬ NumeroDeRegentesValido 7 := by decide
+def regentesAptos : List Persona :=
+  [{ nombre := "regente primero", sexo := .varon, edad := 60 },
+   { nombre := "regente segunda", sexo := .mujer, edad := 55 },
+   { nombre := "regente tercero", sexo := .varon, edad := 50 }]
 -- CE 59.3: la Regencia de las Cortes se compone de una, tres o cinco personas
-example : ¬ ({ hayPersonaALaQueCorresponde := true, numeroDeRegentes := 3, nombradaPorLasCortes := true } : RegenciaPorLasCortes).Conforme := by decide
+example : ¬ ({ hayPersonaALaQueCorresponde := true, nombradaPorLasCortes := true, regentes := regentesAptos } : RegenciaPorLasCortes).Conforme := by decide
 -- CE 59.3: la Regencia de las Cortes se compone de una, tres o cinco personas
-example : ({ hayPersonaALaQueCorresponde := false, numeroDeRegentes := 3, nombradaPorLasCortes := true } : RegenciaPorLasCortes).Conforme := by decide
+example : ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true, regentes := regentesAptos } : RegenciaPorLasCortes).Conforme := by decide
+-- CE 59.3: la Regencia de las Cortes se compone de una, tres o cinco personas (dos Regentes no valen)
+example : ¬ ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true, regentes := [{ nombre := "uno", sexo := .varon, edad := 60 }, { nombre := "dos", sexo := .mujer, edad := 55 }] } : RegenciaPorLasCortes).Conforme := by decide
+-- CE 59.3: la Regencia de las Cortes se compone de una, tres o cinco personas (sin nombrar a nadie no hay Regencia)
+example : ¬ ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true } : RegenciaPorLasCortes).Conforme := by decide
+-- CE 59.4: para ejercer la Regencia hay que ser español y mayor de edad (18 años, CE 12), también si la nombran las Cortes
+example : ¬ ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true, regentes := [{ nombre := "extranjero", sexo := .varon, edad := 60, espanol := false }, { nombre := "segunda", sexo := .mujer, edad := 55 }, { nombre := "tercero", sexo := .varon, edad := 50 }] } : RegenciaPorLasCortes).Conforme := by decide
+-- CE 59.4: para ejercer la Regencia hay que ser español y mayor de edad (18 años, CE 12), también si la nombran las Cortes
+example : ¬ ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true, regentes := [{ nombre := "menor", sexo := .mujer, edad := 17 }, { nombre := "segunda", sexo := .mujer, edad := 55 }, { nombre := "tercero", sexo := .varon, edad := 50 }] } : RegenciaPorLasCortes).Conforme := by decide
+-- CE 59.4: para ejercer la Regencia hay que ser español y mayor de edad (18 años, CE 12), también si la nombran las Cortes
+example : ({ hayPersonaALaQueCorresponde := false, nombradaPorLasCortes := true, regentes := [{ nombre := "regente", sexo := .mujer, edad := 18 }] } : RegenciaPorLasCortes).Conforme := by decide
 -- CE 59.1 y 59.4: el padre o la madre, si reúnen los requisitos; en su defecto el pariente mayor de edad más próximo en el orden de sucesión
 example : (regentePorMinoria (some { nombre := "p", sexo := .varon, edad := 17 }) (some laMadre) []).map (·.nombre) = some "la madre" := by decide
 -- CE 59.1 y 59.4: el padre o la madre, si reúnen los requisitos; en su defecto el pariente mayor de edad más próximo en el orden de sucesión
@@ -1502,10 +1516,22 @@ example : TituloDeEntrada.admiteEntrada .flagranteDelito := by decide
 example : ¬ TituloDeIntervencion.admiteIntervencion .flagranteDelito := by decide
 -- CE 18.2 y 18.3: entrada en domicilio con consentimiento, resolución judicial o flagrante delito; comunicaciones solo con resolución judicial
 example : TituloDeIntervencion.admiteIntervencion .resolucionJudicial := by decide
--- CE 20.2 y 20.5: sin censura previa; secuestro solo por resolución judicial
-example : ¬ MomentoDeLaRestriccion.admiteRestriccion .antesDeLaDifusion := by decide
--- CE 20.2 y 20.5: sin censura previa; secuestro solo por resolución judicial
-example : ¬ TituloDeSecuestro.admiteSecuestro .autoridadGubernativa := by decide
+-- CE 20.2: la censura previa —examinar el contenido antes de difundirlo— no está amparada
+example : ¬ MedidaSobreLaDifusion.admiteRestriccion .examenPrevioDelContenido := by decide
+-- CE 20.2 y LO 4/1981 art. 21.2: suspender o incautar sin examinar antes el contenido no es censura previa
+example : MedidaSobreLaDifusion.admiteRestriccion .suspensionOIncautacion := by decide
+-- CE 20.2 y 20.4: una medida posterior a la difusión se mide por los límites del apartado 4
+example : MedidaSobreLaDifusion.admiteRestriccion .posteriorALaDifusion := by decide
+-- CE 20.5: sin suspensión del apartado acordada, la autoridad gubernativa no puede secuestrar
+example : ¬ Secuestro.admiteSecuestro ({ titulo := .autoridadGubernativa } : Secuestro) := by decide
+-- CE 20.5: el juez puede secuestrar siempre
+example : Secuestro.admiteSecuestro ({ titulo := .resolucionJudicial } : Secuestro) := by decide
+-- CE 20.5 y 55.1, LO 4/1981 art. 21.1: en estado de excepción, con el art. 20.5 suspendido, la autoridad gubernativa secuestra publicaciones
+example : Secuestro.admiteSecuestro ({ titulo := .autoridadGubernativa, suspensionDel205Acordada := true } : Secuestro) := by decide
+-- CE 20.5: ni con el apartado suspendido basta una orden administrativa
+example : ¬ Secuestro.admiteSecuestro ({ titulo := .ordenAdministrativa, suspensionDel205Acordada := true } : Secuestro) := by decide
+-- CE 55.1: el art. 20.5 está en la lista de derechos suspendibles, que es lo que habilita el secuestro gubernativo
+example : LeyEspanola.CE.TituloI.Capitulo5.suspendible { articulo := 20, apartado := some 5 } = true := by decide
 -- CE 21.1 y 21.2; LO 9/1983 art. 10: comunicación previa; prohibición solo con razones fundadas de alteración del orden público y peligro para personas o bienes
 example : ({ clase := .manifestacion, comunicacionPrevia := true, razonesFundadasDeAlteracionDelOrdenPublico := true, peligroParaPersonasOBienes := true } : Manifestacion).prohibicionConforme := by decide
 -- CE 21.1 y 21.2; LO 9/1983 art. 10: comunicación previa; prohibición solo con razones fundadas de alteración del orden público y peligro para personas o bienes
@@ -1548,12 +1574,15 @@ example : ¬ AutoridadDeDisolucion.puedeDisolver .juezSinResolucionMotivada := b
 example : AutoridadDeDisolucion.puedeDisolver .juezConResolucionMotivada := by decide
 -- CE 22.2-22.5 y 34.2: asociaciones ilícitas; resolución judicial motivada; las fundaciones solo por los apartados 2 y 4 del art. 22
 example : ¬ EfectoDeLaInscripcion.conforme .constitutivo := by decide
--- CE 24.2: todas las garantías del proceso
-example : ProcesoConTodasLasGarantias garantiasDelProceso := by decide
--- CE 24.2: todas las garantías del proceso
-example : ¬ ProcesoConTodasLasGarantias (garantiasDelProceso.erase .presuncionDeInocencia) := by decide
--- CE 24.2: todas las garantías del proceso
-example : ¬ ProcesoConTodasLasGarantias [] := by decide
+-- CE 24.2: todas las garantías del proceso sancionador
+example : ProcesoConTodasLasGarantias .sancionador (garantiasExigibles .sancionador) := by decide
+-- CE 24.2: sin presunción de inocencia el proceso sancionador no reúne las garantías del apartado
+example : ¬ ProcesoConTodasLasGarantias .sancionador
+    ((garantiasExigibles .sancionador).erase .presuncionDeInocencia) := by decide
+-- CE 24.2: la lista vacía no reúne ninguna garantía
+example : ¬ ProcesoConTodasLasGarantias .sancionador [] := by decide
+-- CE 24.2: el proceso no sancionador se basta con las garantías comunes; no se le exige la presunción de inocencia
+example : ProcesoConTodasLasGarantias .noSancionador garantiasComunes := by decide
 -- CE 25.1-25.3: legalidad sancionadora; sin trabajos forzados; la Administración civil no impone privación de libertad
 example : ¬ ({ alCometerse := .hechoNoTipificado, posterior := .delito } : HechoSancionable).sancionable := by decide
 -- CE 25.1-25.3: legalidad sancionadora; sin trabajos forzados; la Administración civil no impone privación de libertad
@@ -1610,8 +1639,8 @@ example : igualdad.enSeccionPrimera = false := by decide
 example : defensaDeEspana.enSeccionPrimera = false := by decide
 -- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto
 example : derechoDePeticion.enSeccionPrimera = true := by decide
--- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto
-example : igualdad.alcanzaExtranjeros = some false := by decide
+-- CE 14: la igualdad alcanza a los extranjeros (STC 107/1984, FJ 2, con el art. 13.1) aunque el texto diga «los españoles»
+example : igualdad.alcanzaExtranjeros = some true := by decide
 -- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto
 example : vidaEIntegridad.alcanzaExtranjeros = some true := by decide
 -- CE 15-29 (Sección 1.ª) y 30-38; titulares tal como los nombra cada precepto

@@ -85,12 +85,16 @@ open LeyEspanola
 structure Criterios where
   /-- Art. 59.1: «el padre o la madre del Rey» no fija orden entre ambos, y la misma elección vale
   para el llamamiento de la tutela del art. 60.1.
-  Interpretación: `false` = se prefiere al padre, que es el orden en que los nombra el precepto
-  (lectura adoptada por defecto); `true` = se prefiere a la madre.
+  Interpretación: `false` = se prefiere al padre (convención del modelo, no lectura del texto) y
+  `true` = se prefiere a la madre. El orden en que el precepto menciona «el padre o la madre» es el
+  de la enumeración y no fija preferencia: ni la Sinopsis ni la jurisprudencia constitucional
+  resuelven cuál de los dos entra, así que el `false` por defecto es una elección del modelo, no
+  una consecuencia del texto.
   Caso: el padre y la madre del Rey menor viven y son mayores de edad: quién ejerce la Regencia
   depende del criterio.
   Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59), que
-  nombra «el padre o la madre» sin fijar orden y no dice cuál prefiere. -/
+  nombra «el padre o la madre» sin fijar orden ni preferencia; no encontrada en las fuentes
+  admitidas ninguna que decida entre los dos. -/
   madreAntesQueElPadre : Bool := false
   /-- Art. 60.1: ¿un tutor testamentario que no reúne los requisitos cuenta como no nombrado?
   Interpretación: `true` = sí, y el llamamiento pasa al padre o a la madre (lectura adoptada por
@@ -889,33 +893,67 @@ theorem la_regencia_colegiada_es_impar (n : Nat) (h : NumeroDeRegentesValido n) 
     n % 2 = 1 := by
   rcases h with rfl | rfl | rfl <;> decide
 
-/-- [CE 59.3] Regencia nombrada por las Cortes Generales, con lo que el precepto exige. -/
+/-- [CE 59.3] [CE 59.4] Regencia nombrada por las Cortes Generales, con lo que el precepto exige. -/
 structure RegenciaPorLasCortes where
   /-- ¿Hay persona a quien corresponda la Regencia por el art. 59.1 o el 59.2? -/
   hayPersonaALaQueCorresponde : Bool
-  /-- Número de personas que la componen. -/
-  numeroDeRegentes : Nat
   /-- ¿La nombran las Cortes Generales? -/
   nombradaPorLasCortes : Bool
+  /-- Las personas a las que las Cortes nombran Regentes ([CE 59.3]). De cada una exige el art. 59.4
+  que sea española y mayor de edad, y su número ha de ser uno, tres o cinco ([CE 59.3]). -/
+  regentes : List Persona := []
   deriving Repr, DecidableEq
 
-/-- [CE 59.3] La Regencia de las Cortes solo procede «si no hubiere ninguna persona a quien
-corresponda», la nombran ellas y se compone de una, tres o cinco personas. -/
+/-- [CE 59.3] Número de personas que componen la Regencia: las que las Cortes han nombrado. No es un
+dato aparte, para que no pueda decirse «tres Regentes» sin nombrar a ninguno. -/
+def RegenciaPorLasCortes.numeroDeRegentes (r : RegenciaPorLasCortes) : Nat := r.regentes.length
+
+/-- [CE 59.3] [CE 59.4] La Regencia de las Cortes solo procede «si no hubiere ninguna persona a
+quien corresponda», la nombran ellas, se compone de una, tres o cinco personas y todas ellas son
+españolas y mayores de edad. -/
 def RegenciaPorLasCortes.Conforme (r : RegenciaPorLasCortes) : Prop :=
   r.hayPersonaALaQueCorresponde = false ∧ r.nombradaPorLasCortes = true ∧
-    NumeroDeRegentesValido r.numeroDeRegentes
+    NumeroDeRegentesValido r.numeroDeRegentes ∧ ∀ p ∈ r.regentes, PuedeEjercerLaRegencia p
 
-instance (r : RegenciaPorLasCortes) : Decidable r.Conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (r : RegenciaPorLasCortes) : Decidable r.Conforme := by
+  unfold RegenciaPorLasCortes.Conforme
+  infer_instance
+
+def regentePrimero : Persona := { nombre := "regente primero", sexo := .varon, edad := 60 }
+def regenteSegunda : Persona := { nombre := "regente segunda", sexo := .mujer, edad := 55 }
+def regenteTercero : Persona := { nombre := "regente tercero", sexo := .varon, edad := 50 }
+
+/-- Los tres Regentes que nombran las Cortes del art. 59.3: españoles y mayores de edad ([CE 59.4]). -/
+def tresRegentes : List Persona := [regentePrimero, regenteSegunda, regenteTercero]
 
 /-- Las Cortes nombran tres Regentes cuando no hay persona a quien corresponda la Regencia. -/
-example : RegenciaPorLasCortes.Conforme ⟨false, 3, true⟩ := by decide
+example : RegenciaPorLasCortes.Conforme ⟨false, true, tresRegentes⟩ := by decide
 
 /-- Con una persona a quien corresponde la Regencia no deciden las Cortes, aunque nombren tres. -/
-example : ¬ RegenciaPorLasCortes.Conforme ⟨true, 3, true⟩ := by decide
+example : ¬ RegenciaPorLasCortes.Conforme ⟨true, true, tresRegentes⟩ := by decide
 
 /-- Dos Regentes no valen: la composición ha de ser una, tres o cinco personas ([CE 59.3]). -/
-example : ¬ RegenciaPorLasCortes.Conforme ⟨false, 2, true⟩ := by decide
+example : ¬ RegenciaPorLasCortes.Conforme ⟨false, true, [regentePrimero, regenteSegunda]⟩ := by
+  decide
+
+/-- Sin Regentes nombrados no hay Regencia de las Cortes: ni una, ni tres, ni cinco ([CE 59.3]). -/
+example : ¬ RegenciaPorLasCortes.Conforme ⟨false, true, ([] : List Persona)⟩ := by decide
+
+/-- Un Regente extranjero no vale, aunque sean tres y los nombren las Cortes ([CE 59.4]). -/
+example :
+    ¬ RegenciaPorLasCortes.Conforme
+        ⟨false, true,
+          [{ nombre := "regente extranjero", sexo := .varon, edad := 60, espanol := false },
+            regenteSegunda, regenteTercero]⟩ := by
+  decide
+
+/-- Un Regente menor de edad no vale, aunque sean tres y los nombren las Cortes ([CE 59.4]). -/
+example :
+    ¬ RegenciaPorLasCortes.Conforme
+        ⟨false, true,
+          [{ nombre := "regente menor", sexo := .mujer, edad := 17 }, regenteSegunda,
+            regenteTercero]⟩ := by
+  decide
 
 /-- Mientras haya persona a quien corresponda la Regencia, las Cortes Generales no la nombran
 ([CE 59.3]). -/
@@ -924,6 +962,18 @@ theorem con_persona_llamada_no_deciden_las_cortes (r : RegenciaPorLasCortes)
   rintro ⟨h1, _⟩
   rw [h] at h1
   cases h1
+
+/-- Todo Regente nombrado por las Cortes es español y mayor de edad ([CE 59.4]). -/
+theorem los_regentes_de_las_cortes_cumplen_los_requisitos (r : RegenciaPorLasCortes)
+    (h : r.Conforme) (p : Persona) (hp : p ∈ r.regentes) : PuedeEjercerLaRegencia p :=
+  h.2.2.2 p hp
+
+/-- Un Regente extranjero o menor de edad hace disconforme la Regencia de las Cortes, aunque la
+nombren ellas y se componga de una, tres o cinco personas ([CE 59.3], [CE 59.4]). -/
+theorem un_regente_sin_los_requisitos_hace_disconforme_la_regencia (r : RegenciaPorLasCortes)
+    (p : Persona) (hp : p ∈ r.regentes) (h : ¬ PuedeEjercerLaRegencia p) : ¬ r.Conforme := by
+  rintro ⟨_, _, _, hTodos⟩
+  exact h (hTodos p hp)
 
 /-- [CE 59.5] Acto de la Regencia. -/
 structure ActoDeLaRegencia where

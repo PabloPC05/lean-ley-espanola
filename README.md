@@ -20,8 +20,9 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 2. **Scripts:** `scripts/comprobar.sh` compila, rechaza atajos, mide la cobertura por apartado,
    valida el registro de remisiones contra el texto y compara las huellas del texto con el manifiesto
    (`fuentes/manifiesto/`) para detectar reformas sin revisar.
-3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`) y contraste de cada
-   interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`).
+3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`), contraste de cada
+   interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`), y
+   contraste jurídico artículo a artículo con la IA de Legálitas ([`revision/contraste-legalitas.md`](revision/contraste-legalitas.md)).
 
 ## Fuentes
 

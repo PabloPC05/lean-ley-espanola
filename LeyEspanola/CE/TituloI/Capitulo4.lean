@@ -58,23 +58,28 @@ Simplificaciones:
   quintos de cada Cámara.
 
 Interpretaciones:
-* «Sólo por ley» (art. 53.1) se satisface con la ley formal del Estado —la orgánica o la ordinaria,
-  que es lo que `Nucleo/Fuentes.lean` llama `EsLeyEstatal`— y, para el decreto-ley y la ley autonómica,
-  solo cuando regulan un aspecto parcial y concreto del derecho y no su régimen general. Las exclusiones
-  restantes —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la materia la exige
-  (art. 81)— son reglas de esos artículos y el modelo no las duplica.
-  Interpretación: el texto dice «sólo por ley» sin decir qué normas cuentan. El decreto-ley no es ley
-  formal, y la doctrina del Tribunal Constitucional solo lo admite respecto de derechos del Título I
-  cuando trata aspectos parciales y concretos, sin regular su régimen general ni sentar sus líneas
-  esenciales (STC 111/1983); por eso la regulación por decreto-ley exige `aspectoParcial`. La ley
-  autonómica no puede regular el régimen general del derecho, que el art. 149.1.1 reserva a las
-  condiciones básicas estatales.
-  Caso: un decreto-ley que cambia el procedimiento de un recurso para un supuesto concreto regula
+* «Sólo por ley» (art. 53.1) lo satisface cualquier norma con rango de ley: la orgánica y la ordinaria
+  del Estado —lo que `Nucleo/Fuentes.lean` llama `EsLeyEstatal`—, el decreto legislativo, la ley
+  autonómica en su ámbito competencial y el decreto-ley, y este último solo en aspectos parciales. La
+  ley orgánica que la Sección 1.ª exige además la pone el art. 81.1, y la comprueba `CE/Integracion.lean`.
+  Interpretación: el texto dice «sólo por ley» sin decir qué normas cuentan, y no excluye de la reserva
+  ni al decreto legislativo ni a la ley autonómica: el art. 82.1 llama «normas con rango de ley» a lo
+  que produce la delegación, y el art. 161.1.a enjuicia por la vía de la ley las «disposiciones
+  normativas con fuerza de ley», de las Comunidades Autónomas incluidas ([CE 153.a]). El art. 149.1.1
+  no recorta esta reserva: reserva al Estado las condiciones básicas que garanticen la igualdad en el
+  ejercicio de los derechos, que no es el régimen general de cada derecho, y lo que de esa competencia
+  se siga lo decide el Título VIII, no el art. 53.1. El único límite que el texto pone es el del
+  decreto-ley: el art. 86.1 le veda los derechos del Título I, y el Tribunal Constitucional solo lo
+  admite respecto de ellos cuando regula aspectos parciales y concretos, sin tocar el régimen general
+  ni sentar sus líneas esenciales (STC 111/1983); por eso `aspectoParcial` solo se exige al decreto-ley.
+  Caso: el texto refundido de la Ley del Suelo (RDLeg 7/2015), decreto legislativo, regula válidamente la
+  propiedad del art. 33, y una ley autonómica que ordena el ejercicio de un derecho en su territorio,
+  también; un decreto-ley que cambia el procedimiento de un recurso para un supuesto concreto regula
   válidamente —aspecto parcial—, y otro que reordena con carácter general el derecho a la tutela
-  judicial efectiva no; una ley autonómica que fija el régimen general del derecho de reunión tampoco.
+  judicial efectiva no.
   Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que
   remite al art. 86.1 para el decreto-ley y exige ley orgánica para el desarrollo de los derechos
-  fundamentales; CE 86.1 y 149.1.1; STC 111/1983, de 2 de diciembre, FJ 8
+  fundamentales; CE 53.1, 81.1, 82.1, 86.1, 153.a y 161.1.a; STC 111/1983, de 2 de diciembre, FJ 8
   (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826).
 * El art. 53.2 atribuye el procedimiento preferente y sumario al art. 14 y a la Sección 1.ª del
   Capítulo segundo. «Este último recurso» se lee como el recurso de amparo solo: la objeción de
@@ -134,29 +139,39 @@ structure Regulacion where
   norma : TipoNorma
   /-- ¿Respeta el contenido esencial del derecho? -/
   contenidoEsencial : Bool
-  /-- ¿Regula el régimen general del derecho, o solo un aspecto parcial y concreto de su ejercicio? -/
+  /-- ¿Regula el régimen general del derecho, o solo un aspecto parcial y concreto de su ejercicio?
+  Solo se mira para el decreto-ley ([CE 86.1]). -/
   aspectoParcial : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 53.1] El ejercicio de los derechos y libertades del Capítulo segundo solo puede regularse
 por ley, que en todo caso deberá respetar su contenido esencial.
 
-Interpretación: la reserva la cumple la ley formal del Estado —orgánica u ordinaria— sin más
-condición que el contenido esencial; el decreto-ley y la ley autonómica solo la cumplen si regulan un
-aspecto parcial del derecho y no su régimen general. El decreto-ley no es ley formal y el Tribunal
-Constitucional solo lo admite en derechos del Título I para aspectos parciales y concretos (STC
-111/1983); la ley autonómica tampoco alcanza al régimen general, que el art. 149.1.1 reserva a las
-condiciones básicas estatales. Un reglamento no la cumple nunca: la reserva es de materia.
-Caso: un decreto-ley que fija el importe de una indemnización concreta es una regulación válida; otro
-que reordena el conjunto del derecho a la tutela judicial efectiva, no; una ley autonómica que regula
-el procedimiento de un trámite concreto, sí, y la que fija el régimen general del derecho de reunión,
-no.
-Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53); CE 86.1 y
-149.1.1; STC 111/1983, de 2 de diciembre, FJ 8
+Interpretación: la reserva la cumple cualquier norma con rango de ley —la orgánica y la ordinaria del
+Estado, el decreto legislativo y la ley autonómica en su ámbito competencial— sin más condición que
+el contenido esencial; solo el decreto-ley queda limitado a un aspecto parcial. El art. 53.1 no dice
+«ley estatal» ni distingue la ley de las Cortes de la ley de la Asamblea: la Constitución dota a las
+disposiciones normativas autonómicas de fuerza de ley ([CE 153.a], [CE 161.1.a]) y llama «normas con
+rango de ley» a las que produce la delegación del art. 82.1. El art. 149.1.1 no es un límite de esta
+reserva: reserva al Estado las condiciones básicas que garanticen la igualdad en el ejercicio de los
+derechos, que no se confunden con el régimen general del derecho, y lo que de esa competencia se
+siga lo resuelve el Título VIII, que este modelo no formaliza. Queda el decreto-ley, al que el art.
+86.1 veda los derechos del Título I y que el Tribunal Constitucional solo admite para aspectos
+parciales y concretos, sin regular el régimen general ni las líneas esenciales del derecho (STC
+111/1983); por eso `aspectoParcial` no se exige más que ahí. La ley orgánica que la Sección 1.ª
+requiere además la pone el art. 81.1, y la comprueba `CE/Integracion.lean`. Un reglamento no la
+cumple nunca: la reserva es de materia.
+Caso: el texto refundido de la Ley del Suelo (RDLeg 7/2015), que regula la propiedad del art. 33, es
+una regulación válida; una ley autonómica que ordena el ejercicio del derecho de reunión en su
+territorio, también; un decreto-ley que fija el importe de una indemnización concreta, también, y otro
+que reordena el conjunto del derecho a la tutela judicial efectiva, no.
+Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53); CE 53.1,
+81.1, 82.1, 86.1, 149.1.1, 153.a y 161.1.a; STC 111/1983, de 2 de diciembre, FJ 8
 (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826); `Nucleo/Fuentes.lean` (`EsLeyEstatal`). -/
 def Regulacion.Valida (r : Regulacion) : Prop :=
   r.contenidoEsencial = true ∧
-    (EsLeyEstatal r.norma ∨ (r.norma.satisfaceReservaDeLey = true ∧ r.aspectoParcial = true))
+    (EsLeyEstatal r.norma ∨
+      (r.norma.satisfaceReservaDeLey = true ∧ (r.norma ≠ .decretoLey ∨ r.aspectoParcial = true)))
 
 instance (r : Regulacion) : Decidable r.Valida := by
   unfold Regulacion.Valida
@@ -177,20 +192,26 @@ example : ¬ ({ norma := .reglamento, contenidoEsencial := true } : Regulacion).
 /-- Una ley que vacía el contenido esencial del derecho tampoco vale. -/
 example : ¬ ({ norma := .leyOrdinaria, contenidoEsencial := false } : Regulacion).Valida := by decide
 
-/-- [CE 53.1] [CE 86.1] Un decreto-ley no cumple por sí solo la reserva: no es ley formal, y solo se
-admite en aspectos parciales del derecho. Es el caso del informe adversarial. -/
-example : ¬ ({ norma := .decretoLey, contenidoEsencial := true } : Regulacion).Valida := by decide
-/-- [CE 53.1] [CE 149.1.1] Ni una ley autonómica que regule el régimen general del derecho. -/
-example : ¬ ({ norma := .leyAutonomica, contenidoEsencial := true } : Regulacion).Valida := by decide
+/-- [CE 53.1] Una ley autonómica que respeta el contenido esencial regula válidamente el ejercicio: la
+reserva del art. 53.1 es de norma con rango de ley, no de ley estatal. -/
+example : ({ norma := .leyAutonomica, contenidoEsencial := true } : Regulacion).Valida := by decide
+
+/-- [CE 53.1] [CE 82.1] Y un decreto legislativo también: la delegación del art. 82 produce normas con
+rango de ley. Caso: el texto refundido de la Ley del Suelo (RDLeg 7/2015), que regula la propiedad del
+art. 33. -/
+example : ({ norma := .decretoLegislativo, contenidoEsencial := true } : Regulacion).Valida := by decide
+
+/-- Una ley autonómica que vacía el contenido esencial del derecho no vale, aunque tenga rango de
+ley. -/
+example : ¬ ({ norma := .leyAutonomica, contenidoEsencial := false } : Regulacion).Valida := by decide
+
+/-- [CE 53.1] [CE 86.1] Un decreto-ley que regula el régimen general del derecho —`aspectoParcial` a
+`false`— no se salva por respetar el contenido esencial. Es el caso del informe adversarial. -/
+example : ¬ ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial := false } :
+    Regulacion).Valida := by decide
 /-- [CE 53.1] [CE 86.1] Con un aspecto parcial y concreto, el decreto-ley sí regula el ejercicio: es
 lo que la STC 111/1983 admite para los derechos del Título I. -/
 example : ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial := true } :
-    Regulacion).Valida := by decide
-/-- [CE 53.1] [CE 149.1.1] Y la ley autonómica también, si no toca el régimen general del derecho. -/
-example : ({ norma := .leyAutonomica, contenidoEsencial := true, aspectoParcial := true } :
-    Regulacion).Valida := by decide
-/-- Un decreto-ley que regula el régimen general no se salva por respetar el contenido esencial. -/
-example : ¬ ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial := false } :
     Regulacion).Valida := by decide
 
 /-- Toda ley estatal tiene rango de ley: son la orgánica y la ordinaria ([CE 81.1]). -/

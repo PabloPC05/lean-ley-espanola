@@ -98,8 +98,10 @@ structure Criterios where
   Caso: los sesenta minutos por sesión plenaria del Senado: con la lectura adoptada cumplen el
   apartado; con la otra, no, porque no hay un tiempo mínimo semanal.
   Fuente: Reglamento del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta
-  minutos»); Reglamento del Congreso, art. 191; Sinopsis del art. 111
-  (https://constitucion.congreso.es/detalle-articulo?numero=111), que recoge las dos fórmulas. -/
+  minutos al desarrollo de preguntas, a no ser que el orden del día esté enteramente reservado a otros
+  temas»); Reglamento del Congreso, art. 191; Sinopsis del art. 111
+  (https://constitucion.congreso.es/detalle-articulo?numero=111), que da el mandato por cumplido con
+  las dos fórmulas («se cumple al preverse» en los arts. 191 RC y 165 RS). -/
   tiempoPorSesionSatisfaceElMinimoSemanal : Bool := true
 
 /-! ## Art. 108: responsabilidad política del Gobierno -/
@@ -313,9 +315,18 @@ el del Senado sesenta minutos por sesión plenaria: con la lectura adoptada tamb
 no, porque no se fija por semana.
 Fuente: Reglamento del Congreso, art. 191 («las semanas en que exista sesión ordinaria del Pleno se
 dedicarán, por regla general, dos horas como tiempo mínimo, a preguntas e interpelaciones»); Reglamento
-del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos»); Sinopsis del
-art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que recoge las dos fórmulas y
-no utiliza la unidad «días de la semana». -/
+del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos al desarrollo de
+preguntas, a no ser que el orden del día esté enteramente reservado a otros temas»); Sinopsis del
+art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que da el mandato por cumplido
+con las dos fórmulas y no utiliza la unidad «días de la semana».
+Simplificación: el art. 165 del Reglamento del Senado reserva esos sesenta minutos «al desarrollo de
+preguntas» y no a las interpelaciones, que el art. 111.1 nombra también y que los arts. 170 a 174 del
+mismo Reglamento regulan sin tiempo mínimo garantizado. El modelo da un solo quantum a «esta clase de
+debate» y no distingue los dos instrumentos.
+Caso: el Senado no fija tiempo mínimo semanal a las interpelaciones; el modelo lo da por cumplido con
+los sesenta minutos de preguntas.
+Fuente: Reglamento del Senado, arts. 165 y 170 a 174; Sinopsis del art. 111
+(https://constitucion.congreso.es/detalle-articulo?numero=111). -/
 def ReglamentoCamara.CumpleTiempoMinimo (c : Criterios) (r : ReglamentoCamara) : Prop :=
   0 < r.minutos ∧ r.minutos ≤ 7 * 24 * 60 ∧
     (r.porSesion = false ∨ c.tiempoPorSesionSatisfaceElMinimoSemanal = true)

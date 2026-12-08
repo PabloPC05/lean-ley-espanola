@@ -125,9 +125,11 @@ structure Criterios where
   Caso: una ley que suprime el sistema público de Seguridad Social y deja solo seguros privados: con
   `true` es contraria al art. 41 y con `false` el modelo no la contrasta.
   Fuente: Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que con
-  la STC 91/2019 describe una obligación de establecer o mantener un sistema protector con un núcleo
-  indisponible, y advierte de que la suficiencia queda a la discrecionalidad del legislador
-  (STC 65/1987). -/
+  la STC 91/2019, FJ 5, describe una obligación de establecer o mantener un sistema protector con un
+  «núcleo o reducto indisponible» para el legislador (STC 32/1981, FJ 3) y que ha de conservarse «en
+  términos recognoscibles» (SSTC 26/1987, FJ 4, y 76/1988, FJ 4). Esa es la bifurcación: que el
+  régimen subsista. La suficiencia de las prestaciones es otra línea, la que el modelo deja al
+  legislador (SSTC 65/1987, 77/1995, 197/2003, 51/2006, 156/2014, 91/2019 FJ 6, 74/2020 y 172/2021). -/
   el41TieneNucleoIndisponible : Bool := true
   /-- Art. 39.2: ¿los principios rectores imponen al legislador obligaciones que el modelo puede
   comprobar? El art. 41 tiene su propio criterio (`el41TieneNucleoIndisponible`) y los arts. 49 y 51
@@ -379,7 +381,16 @@ structure RegimenDeSeguridadSocial where
 /-- [CE 41] «Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los
 ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de
 necesidad». El núcleo que el legislador no puede suprimir es el régimen público; la suficiencia de las
-prestaciones la pondera él. Criterio del módulo: `Criterios.el41TieneNucleoIndisponible`. -/
+prestaciones la pondera él. Criterio del módulo: `Criterios.el41TieneNucleoIndisponible`.
+Simplificación: solo se comprueba que subsista un régimen público, no que se conserve «en términos
+recognoscibles»: el modelo mira si hay régimen público y no contrasta su alcance, su extensión
+subjetiva ni su contenido protector.
+Caso: una ley que mantiene el régimen público pero deja fuera de él a los funcionarios o suprime la
+cobertura de desempleo sigue cumpliendo el art. 41 en el modelo, mientras que una que deja el sistema
+solo en manos de aseguradoras privadas no lo cumple.
+Fuente: SSTC 26/1987, FJ 4, 76/1988, FJ 4, y 91/2019, FJ 5, que exigen que la garantía
+institucional se conserve «en términos recognoscibles» (Sinopsis del art. 41,
+https://constitucion.congreso.es/detalle-articulo?numero=41). -/
 def RegimenDeSeguridadSocial.conforme (r : RegimenDeSeguridadSocial) (c : Criterios := {}) : Prop :=
   c.el41TieneNucleoIndisponible = false ∨ r.regimenPublico = true
 
@@ -396,9 +407,14 @@ example : RegimenDeSeguridadSocial.conforme ⟨false, true⟩
     { el41TieneNucleoIndisponible := false } := by decide
 
 /-- Una ley que suprime el régimen público de Seguridad Social es contraria al art. 41 aunque aumente
-las prestaciones privadas: el núcleo indisponible es el régimen público ([CE 41]). -/
-theorem el_regimen_publico_es_indisponible :
-    ¬ RegimenDeSeguridadSocial.conforme ⟨false, true⟩ := by decide
+las prestaciones privadas: el núcleo indisponible es el régimen público ([CE 41]). El enunciado no
+vale para cualquier criterio —con `el41TieneNucleoIndisponible = false` el precepto queda sin
+predicado y el modelo no contrasta la supresión—, y por eso la lectura exigida va en la hipótesis y
+la prueba se sirve de ella. -/
+theorem el_regimen_publico_es_indisponible (c : Criterios)
+    (h : c.el41TieneNucleoIndisponible = true) :
+    ¬ RegimenDeSeguridadSocial.conforme ⟨false, true⟩ c := by
+  simp [RegimenDeSeguridadSocial.conforme, h]
 
 /-- La suficiencia de las prestaciones no es lo que el modelo comprueba: el mismo régimen público
 cumple con las dos valoraciones de suficiencia ([CE 41]). -/

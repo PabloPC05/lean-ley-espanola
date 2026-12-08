@@ -77,11 +77,15 @@ open LeyEspanola
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 94.1.c: «derechos y deberes fundamentales establecidos en el Título I». `false` = los
-  Capítulos I y II del Título I (arts. 11 a 38), que son los que establecen derechos y deberes, sin
-  los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura
-  adoptada por defecto); `true` = cualquier artículo del Título I. El texto dice «fundamentales»,
-  lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura, y la
-  doctrina del Consejo de Estado, según la Sinopsis, interpreta «afectar» ampliamente.
+  Capítulos I y II del Título I (arts. 11 a 38), sin los principios rectores del Capítulo III ni las
+  garantías de los Capítulos IV y V (lectura adoptada por defecto); `true` = cualquier artículo del
+  Título I. El apartado reproduce la rúbrica del Título I («De los derechos y deberes fundamentales»):
+  el Capítulo II (arts. 14 a 38) los enuncia y el Capítulo I (arts. 11 a 13) fija la titularidad y el
+  régimen de los extranjeros, que el art. 13.1 remite a «los términos que establezcan los tratados y
+  la ley». No se modela la lectura que reduce la expresión a la Sección 1.ª del Capítulo II (arts. 15
+  a 29): dejaría sin contenido el término «deberes» y donde la Constitución quiere ceñirse a una
+  sección la nombra (arts. 53.2 y 168.1). La doctrina del Consejo de Estado, según la Sinopsis, se
+  inclina por interpretar «afectar» ampliamente.
   Caso: un tratado que afecta al art. 47 (vivienda, Capítulo III) exige autorización previa con la
   lectura del Título I entero y solo información a las Cámaras con la restringida.
   Fuente: Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94): no

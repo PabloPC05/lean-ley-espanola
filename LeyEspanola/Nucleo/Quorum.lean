@@ -37,22 +37,33 @@ instance (v : Votacion) : Decidable v.ConQuorum := by
 /-- [CE 79.1] Quórum de asistencia contando como presentes a los miembros ausentes que tienen
 autorización expresa de la Mesa para participar en la votación.
 
+La autorización no crea escaños: el cómputo de presentes y autorizados no puede pasar de los
+miembros de derecho del órgano, de modo que 350 presentes y un autorizado sobre 350 escaños no dan
+quórum.
+
 Caso: con 350 miembros y 175 presentes, un autorizado por la Mesa da quórum; sin él, no.
 Fuente: RC art. 79.3 y RS art. 93.3: se computa como presente al miembro que, pese a estar ausente,
-ha recibido autorización expresa de la Mesa. -/
+ha recibido autorización expresa de la Mesa; el art. 79.1 CE exige «la asistencia de la mayoría de
+sus miembros», y la Cámara no tiene más miembros que los que la componen. -/
 def ConQuorumConAutorizados (v : Votacion) (autorizadosPorLaMesa : Nat) : Prop :=
-  v.Coherente ∧ 2 * (v.presentes + autorizadosPorLaMesa) > v.miembros
+  v.Coherente ∧ v.presentes + autorizadosPorLaMesa ≤ v.miembros ∧
+    2 * (v.presentes + autorizadosPorLaMesa) > v.miembros
 
 instance (v : Votacion) (autorizadosPorLaMesa : Nat) :
     Decidable (ConQuorumConAutorizados v autorizadosPorLaMesa) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : ConQuorumConAutorizados { miembros := 350, aFavor := 175, enContra := 0 } 1 := by decide
 example : ¬ ConQuorumConAutorizados { miembros := 350, aFavor := 175, enContra := 0 } 0 := by decide
+/-- La autorización de la Mesa no añade escaños: 350 presentes y un autorizado son 351 sobre 350 y
+no dan quórum. -/
+example : ¬ ConQuorumConAutorizados { miembros := 350, aFavor := 350, enContra := 0 } 1 := by decide
 /-- [CE 79.1] Sin autorizados, el quórum es el de los presentes que votan. -/
 theorem sin_autorizados_el_quorum_es_el_de_los_presentes (v : Votacion) :
     ConQuorumConAutorizados v 0 ↔ v.ConQuorum := by
-  simp [ConQuorumConAutorizados, Votacion.ConQuorum, Nat.add_zero]
+  simp only [ConQuorumConAutorizados, Votacion.ConQuorum, Votacion.Coherente,
+    Votacion.presentes, Nat.add_zero]
+  exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, h.1, h.2⟩⟩
 
 end Votacion
 

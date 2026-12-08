@@ -699,14 +699,42 @@ structure CalendarioElectoral where
   deriving Repr, DecidableEq
 
 /-- [CE 68.6] Las elecciones tienen lugar entre los treinta y los sesenta días desde la
-terminación del mandato. -/
+terminación del mandato.
+
+Interpretación: «entre los treinta días y sesenta días desde la terminación del mandato» se cuenta
+con el día de la terminación como día 0, de modo que el trigésimo entra y el sexagésimo primero no.
+El texto fija un marco, no un día: el día concreto lo pone la ley electoral —el quincuagésimo
+cuarto posterior a la convocatoria— y se comprueba aparte, en
+`CalendarioElectoral.ConformeALaLeyElectoral`.
+Caso: con el mandato terminado el día 100, unas elecciones el 130 —el trigésimo— entran en el plazo
+y las del 129 quedan fuera por un día; las del 160 —el sexagésimo— entran y las del 161 no.
+Fuente: CE art. 68.6 («Las elecciones tendrán lugar entre los treinta días y sesenta días desde la
+terminación del mandato»); LOREG arts. 42.1 y 42.2: los decretos de convocatoria «señalan la fecha
+de las elecciones que habrán de celebrarse el día quincuagésimo cuarto posterior a la convocatoria»,
+dentro del marco del 68.6; Sinopsis del art. 68
+(https://constitucion.congreso.es/detalle-articulo?numero=68). -/
 def CalendarioElectoral.EleccionesEnPlazo (c : CalendarioElectoral) : Prop :=
   c.finMandato + 30 ≤ c.elecciones ∧ c.elecciones ≤ c.finMandato + 60
 
 /-- [CE 68.6] El Congreso electo se convoca dentro de los veinticinco días siguientes a las
-elecciones. -/
+elecciones.
+
+Interpretación: «dentro de los veinticinco días siguientes a la celebración de las elecciones»
+excluye el día de las elecciones, que es el día desde el que se cuenta: el plazo se abre el día
+siguiente y su último día es el vigésimo quinto, `elecciones + 25`. Convocar el mismo día de las
+elecciones queda fuera, porque no es «siguiente» al de la celebración, y solo cabría si la Cámara
+se constituyera el mismo día en que se vota.
+Caso: con las elecciones el día 130, la convocatoria el 130 queda fuera —el mismo día de los
+comicios no es un día siguiente—, el 155 —veinticinco días después— es el último que entra y el 156
+ya no.
+Fuente: CE art. 68.6 («El Congreso electo deberá ser convocado dentro de los veinticinco días
+siguientes a la celebración de las elecciones»); RC art. 1: «Celebradas elecciones generales al
+Congreso, éste se reunirá, de acuerdo con lo preceptuado en el artículo 68.6 de la Constitución, en
+sesión constitutiva el día y hora señalados en el Real Decreto de convocatoria», de modo que el
+Reglamento remite al plazo del 68.6 y no lo amplía; Sinopsis del art. 68
+(https://constitucion.congreso.es/detalle-articulo?numero=68). -/
 def CalendarioElectoral.ConvocatoriaEnPlazo (c : CalendarioElectoral) : Prop :=
-  c.elecciones ≤ c.convocatoria ∧ c.convocatoria ≤ c.elecciones + 25
+  c.elecciones < c.convocatoria ∧ c.convocatoria ≤ c.elecciones + 25
 
 instance (c : CalendarioElectoral) : Decidable c.EleccionesEnPlazo :=
   inferInstanceAs (Decidable (_ ∧ _))
@@ -725,7 +753,39 @@ example : ¬ CalendarioElectoral.EleccionesEnPlazo
 example : CalendarioElectoral.ConvocatoriaEnPlazo
     { finMandato := 100, elecciones := 130, convocatoria := 155 } := by decide
 example : ¬ CalendarioElectoral.ConvocatoriaEnPlazo
+    { finMandato := 100, elecciones := 130, convocatoria := 130 } := by decide
+example : ¬ CalendarioElectoral.ConvocatoriaEnPlazo
     { finMandato := 100, elecciones := 130, convocatoria := 156 } := by decide
+
+/-- [CE 68.6] El calendario cumple la ley electoral cuando las elecciones caen el día quincuagésimo
+cuarto posterior al de la convocatoria.
+
+Simplificación: la Constitución da una horquilla —de treinta a sesenta días desde la terminación del
+mandato— y no un día; el día concreto, el 54.º posterior a la convocatoria, es de la ley electoral.
+El modelo constitucional comprueba el marco, en `CalendarioElectoral.EleccionesEnPlazo`, y el día de
+la ley se comprueba aquí, igual que el reparto de escaños se comprueba aparte en
+`RepartoCongreso.ConformeALaLeyElectoral`. `convocatoria` es el día del Real Decreto de convocatoria
+—el de la disolución—, no el campo `c.convocatoria`, que es el día de la sesión constitutiva del
+Congreso electo: son dos sentidos distintos de «convocatoria» y el modelo los separa.
+Caso: un decreto de convocatoria del día 20 y unas elecciones el 74 cumplen las dos cosas —los 54
+días de la ley y el marco del 68.6, contado desde la disolución, que es ese mismo día 20—; las
+celebradas el 70 cumplen el marco constitucional y no la ley electoral.
+Fuente: LOREG arts. 42.1 y 42.2: los decretos de convocatoria «señalan la fecha de las elecciones
+que habrán de celebrarse el día quincuagésimo cuarto posterior a la convocatoria»; Sinopsis del
+art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el texto deja el día exacto a
+la ley y solo fija la horquilla. -/
+def CalendarioElectoral.ConformeALaLeyElectoral (convocatoria : Dia)
+    (c : CalendarioElectoral) : Prop :=
+  c.elecciones = convocatoria + 54
+
+instance (convocatoria : Dia) (c : CalendarioElectoral) :
+    Decidable (CalendarioElectoral.ConformeALaLeyElectoral convocatoria c) :=
+  inferInstanceAs (Decidable (_ = _))
+
+example : CalendarioElectoral.ConformeALaLeyElectoral 20
+    { finMandato := 20, elecciones := 74, convocatoria := 94 } := by decide
+example : ¬ CalendarioElectoral.ConformeALaLeyElectoral 20
+    { finMandato := 20, elecciones := 70, convocatoria := 94 } := by decide
 
 /-! ## El Senado (art. 69) -/
 
@@ -2083,6 +2143,9 @@ structure Acuerdo where
   /-- ¿Está la Cámara reunida reglamentariamente? -/
   reunidaReglamentariamente : Bool := true
   votacion : Votacion := { miembros := 350, aFavor := 0, enContra := 0 }
+  /-- Ausentes con autorización expresa de la Mesa para participar en la votación: se computan como
+  presentes para el quórum (RC art. 79.3 y RS art. 93.3). -/
+  autorizadosPorLaMesa : Nat := 0
   /-- Mayoría especial aplicable; `none` si rige la regla general del art. 79.2. -/
   mayoriaEspecial : Option Mayoria := none
   deriving Repr
@@ -2100,10 +2163,21 @@ instance (m : Option Mayoria) (v : Votacion) (c : Criterios) : Decidable (alcanz
   | some mayoria => exact inferInstanceAs (Decidable (mayoria.Alcanza v))
 
 /-- [CE 79.1] [CE 79.2] Un acuerdo es válido si la Cámara está reunida reglamentariamente, hay
-quórum y se alcanza la mayoría exigida. -/
+quórum y se alcanza la mayoría exigida.
+
+El quórum cuenta a los presentes y, además, a los ausentes autorizados por la Mesa
+(`autorizadosPorLaMesa`), pero nunca por más miembros de los que tiene la Cámara: una autorización
+no crea escaños.
+Caso: con 350 Diputados y 175 presentes, un autorizado por la Mesa da quórum y el acuerdo es válido,
+y sin él no lo es; con 350 presentes y un autorizado no hay acuerdo, porque sumarían 351 sobre 350
+escaños.
+Fuente: RC art. 79.3 y RS art. 93.3: se computa como presente al miembro que, pese a estar ausente,
+ha recibido autorización expresa de la Mesa; CE 79.1 exige «la asistencia de la mayoría de sus
+miembros», que no puede superar a los miembros que la Cámara tiene. -/
 def Acuerdo.Valido (a : Acuerdo) (c : Criterios := {}) : Prop :=
-  a.reunidaReglamentariamente = true ∧ a.votacion.ConQuorum ∧
-    alcanzaMayoria a.mayoriaEspecial a.votacion c
+  a.reunidaReglamentariamente = true ∧
+    Votacion.ConQuorumConAutorizados a.votacion a.autorizadosPorLaMesa ∧
+      alcanzaMayoria a.mayoriaEspecial a.votacion c
 
 instance (a : Acuerdo) (c : Criterios) : Decidable (a.Valido c) := by
   unfold Acuerdo.Valido; infer_instance
@@ -2111,6 +2185,20 @@ instance (a : Acuerdo) (c : Criterios) : Decidable (a.Valido c) := by
 example : Acuerdo.Valido { votacion := { miembros := 350, aFavor := 176, enContra := 0 } } := by
   decide
 example : ¬ Acuerdo.Valido { votacion := { miembros := 350, aFavor := 175, enContra := 0 } } := by
+  decide
+/-- [CE 79.3] Con 350 Diputados y 175 presentes, un ausente autorizado por la Mesa da el quórum que
+los presentes solos no daban. -/
+example : Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 175, enContra := 0 }, autorizadosPorLaMesa := 1 } := by
+  decide
+/-- Sin el autorizado, los mismos 175 presentes no bastan para el acuerdo. -/
+example : ¬ Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 175, enContra := 0 }, autorizadosPorLaMesa := 0 } := by
+  decide
+/-- [CE 79.3] La autorización no crea escaños: 350 presentes y un autorizado serían 351 sobre 350 y
+el acuerdo no vale. -/
+example : ¬ Acuerdo.Valido
+    { votacion := { miembros := 350, aFavor := 350, enContra := 0 }, autorizadosPorLaMesa := 1 } := by
   decide
 example : ¬ Acuerdo.Valido
     { votacion := { miembros := 350, aFavor := 350, enContra := 0 },
@@ -2130,9 +2218,10 @@ example : ¬ Acuerdo.Valido
     { votacion := { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 } }
     { abstencionesCuentanEnContra := true } := by decide
 
-/-- [CE 79.1] Sin quórum no hay acuerdo posible, ni siquiera con todos los presentes a favor. -/
+/-- [CE 79.1] Sin quórum no hay acuerdo posible, ni siquiera con todos los presentes a favor, y la
+autorización de la Mesa no lo suple si tampoco basta con ella. -/
 theorem sin_quorum_no_hay_acuerdo (a : Acuerdo) (c : Criterios)
-    (h : ¬ a.votacion.ConQuorum) : ¬ a.Valido c := by
+    (h : ¬ Votacion.ConQuorumConAutorizados a.votacion a.autorizadosPorLaMesa) : ¬ a.Valido c := by
   rintro ⟨-, hq, -⟩
   exact h hq
 
@@ -2163,7 +2252,24 @@ theorem mayoria_de_presentes_no_es_mayoria_absoluta (c : Criterios) :
   cases c with
   | mk b f => cases b <;> cases f <;> decide
 
-/-- [CE 79.3] Voto emitido: quién es el titular del voto y quién lo emite. -/
+/-- [CE 79.3] Voto emitido: quién es el titular del voto y quién lo emite.
+
+Interpretación: el precepto declara personal e indelegable el voto y no regula el modo de emitirlo,
+de modo que el modelo separa al titular —el miembro a quien corresponde— del emisor —quien lo
+expresa materialmente— y solo tiene por válido el voto que emite su titular. La presencialidad es
+regla y el voto telemático, excepción de uso restrictivo que ha de configurarse lo más cerca posible
+del voto presencial; junto a ella, la doctrina constitucional contempla supuestos excepcionales en
+que el voto se emite sin presencia física, incluso expresando otro diputado el voto que el titular
+había manifestado previamente de forma fehaciente. Esos cauces no se modelan aquí porque su
+habilitación y sus requisitos los fija la Mesa caso por caso: el modelo recoge la regla general de
+la que son excepción.
+Caso: el diputado 7 emite su propio voto y el diputado 8 emite el del 7; el primero vale y el
+segundo no, aunque los dos se cuenten en la misma sesión.
+Fuente: CE 79.3 («El voto de los Diputados y Senadores es personal e indelegable»); SSTC 19/2019,
+de 12 de febrero, FJ 4 (la presencialidad es un elemento esencial de los debates y votaciones y el
+voto telemático es una excepción que ha de usarse de forma restrictiva, ajustándose lo más posible
+al voto presencial), 65/2022, de 31 de mayo, y 86/2024, de 3 de junio, que enjuician la habilitación
+del voto telemático en supuestos excepcionales. -/
 structure VotoEmitido where
   /-- Miembro al que corresponde el voto. -/
   titular : Nat := 0
@@ -2179,7 +2285,8 @@ instance (v : VotoEmitido) : Decidable v.Valido := inferInstanceAs (Decidable (_
 example : VotoEmitido.Valido { titular := 7, emisor := 7 } := by decide
 example : ¬ VotoEmitido.Valido { titular := 7, emisor := 8 } := by decide
 
-/-- [CE 79.3] No existe el voto por delegación: emitido por otra persona, el voto no vale. -/
+/-- [CE 79.3] No existe el voto por delegación: fuera de los cauces excepcionales que habilite la
+Mesa, emitido por otra persona, el voto no vale. -/
 theorem voto_delegado_no_vale (v : VotoEmitido) (h : v.emisor ≠ v.titular) : ¬ v.Valido := h
 
 /-! ## Publicidad de las sesiones (art. 80) -/

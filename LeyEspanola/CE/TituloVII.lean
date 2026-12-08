@@ -33,11 +33,15 @@ Se formaliza:
 Interpretaciones:
 * En el art. 132.3 la ley es la del Estado (`EsLeyEstatal`): el Patrimonio del Estado y el Patrimonio
   Nacional los regula la ley que aprueban las Cortes Generales, orgánica u ordinaria, no la ley
-  autonómica ni el reglamento. En los arts. 133.1 y 133.3 la reserva es relativa, como la tributaria
-  en general: la satisface la ley del Estado y también una norma con rango de ley —el decreto-ley y el
-  decreto legislativo— que respete los límites de los arts. 86.1 y 82.4
-  (`SatisfaceLaReservaTributaria`). En el art. 129.1 el texto no atribuye la ley a un legislador
-  concreto y vale la del Estado o la de la Comunidad, según el título competencial.
+  autonómica ni el reglamento. Que `RegulaPatrimonios` excluya además el decreto-ley y el decreto
+  legislativo es la convención de ley formal del módulo, la misma que aplica `Nucleo/Fuentes.lean`, y
+  no una prohibición que el art. 132.3 diga: el precepto se limita a «por ley» y no resuelve qué
+  normas del Gobierno caben en la materia, que es lo que deciden el art. 82 y el art. 86.1.
+  En los arts. 133.1 y 133.3 la reserva es relativa, como la tributaria en general: la satisface la
+  ley del Estado y también una norma con rango de ley —el decreto-ley y el decreto legislativo— que
+  respete los límites de los arts. 86.1 y 82.4 (`SatisfaceLaReservaTributaria`). En el art. 129.1 el
+  texto no atribuye la ley a un legislador concreto y vale la del Estado o la de la Comunidad, según
+  el título competencial.
   Caso: un real decreto-ley que prorroga una bonificación existente sin crear el tributo ni tocar sus
   elementos esenciales satisface la reserva del art. 133.3; uno que crea un tributo nuevo, no, y una
   ley autonómica tampoco.
@@ -97,15 +101,19 @@ Interpretaciones:
   inembargabilidad «solo es constitucional respecto de los bienes demaniales», según las SSTC 166/1998
   y 201/1998, de modo que los patrimoniales pueden embargarse si no están afectados a un servicio
   público.
-* El art. 132.2 remite a la ley la determinación de los bienes de dominio público estatal y enumera
-  algunos «en todo caso»; se modela como que los enumerados lo son siempre y los demás solo si una
-  ley los declara.
+* El art. 132.2 remite a la ley la determinación de los bienes de dominio público **estatal** y
+  enumera algunos «en todo caso»; se modela como que los enumerados lo son siempre y los demás solo
+  si una ley del Estado los declara (`determinadoPorLeyEstatal`). El predicado es de demanio estatal,
+  no de demanialidad a secas: un bien que declare demanial una ley autonómica es demanio de la
+  Comunidad y no entra en el precepto.
   Caso: una playa es de dominio público estatal sin declaración legal; una cantera propiedad del
-  Estado que ninguna ley declara demanial no lo es.
-  Fuente: Sinopsis del art. 132: desde la Constitución, según la STC 149/1991, «todos los espacios
-  enumerados en el artículo 132.2 se integran en el dominio público del Estado»; los demás lo son por
-  ley formal, y la STC 227/1988 advierte de que declararlos demaniales no puede hacerse
-  desproporcionadamente.
+  Estado que ninguna ley declara demanial no lo es; si la declara demanial una ley autonómica tampoco
+  es dominio público estatal, aunque sí sea demanio autonómico.
+  Fuente: Sinopsis del art. 132 (https://constitucion.congreso.es/detalle-articulo?numero=132): desde
+  la Constitución, según la STC 149/1991, «todos los espacios enumerados en el artículo 132.2 se
+  integran en el dominio público del Estado»; los demás lo son por ley formal. El resumen de la
+  Sinopsis añade que la declaración legal de demanialidad no puede hacerse desproporcionadamente, en
+  la línea de la STC 227/1988; la frase es del resumen y no se cita como literal de esa sentencia.
 
 No formalizado:
 - [CE 128.1] no formalizado: proclama que toda la riqueza del país está subordinada al interés general, sin regla comprobable.
@@ -507,15 +515,17 @@ inductive BienDemarcacion where
 /-- Clasificación de un bien a efectos del art. 132.2. -/
 structure ClasificacionDeBien where
   bien : BienDemarcacion := .otro
-  /-- ¿Lo ha declarado la ley bien de dominio público estatal? (solo para los no enumerados). -/
-  determinadoPorLey : Bool := false
+  /-- ¿Lo ha declarado una ley del Estado bien de dominio público estatal? (solo para los no
+  enumerados). Una declaración de ley autonómica no cuenta: hace demanio autonómico, no estatal. -/
+  determinadoPorLeyEstatal : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 132.2] Son bienes de dominio público estatal los que determine la ley y, en todo caso, la
 zona marítimo-terrestre, las playas, el mar territorial y los recursos naturales de la zona
-económica y la plataforma continental. -/
+económica y la plataforma continental. «La ley» es la del Estado: un bien no enumerado que una ley
+autonómica declara demanial no satisface este predicado, aunque sea demanio de la Comunidad. -/
 def ClasificacionDeBien.DominioPublicoEstatal (c : ClasificacionDeBien) : Prop :=
-  c.bien ≠ .otro ∨ c.determinadoPorLey = true
+  c.bien ≠ .otro ∨ c.determinadoPorLeyEstatal = true
 
 instance (c : ClasificacionDeBien) : Decidable c.DominioPublicoEstatal :=
   inferInstanceAs (Decidable (_ ∨ _))
@@ -528,13 +538,24 @@ example : ClasificacionDeBien.DominioPublicoEstatal ⟨.otro, true⟩ := by deci
 theorem las_playas_son_de_dominio_publico_estatal :
     ClasificacionDeBien.DominioPublicoEstatal ⟨.playas, false⟩ := by decide
 
-/-- Un bien no enumerado no es de dominio público estatal si la ley no lo declara ([CE 132.2]). -/
+/-- Un bien no enumerado no es de dominio público estatal si una ley del Estado no lo declara
+([CE 132.2]). -/
 theorem un_bien_no_enumerado_necesita_ley :
     ¬ ClasificacionDeBien.DominioPublicoEstatal ⟨.otro, false⟩ := by decide
 
 /-- [CE 132.3] Por ley se regularán el Patrimonio del Estado y el Patrimonio Nacional, su
 administración, defensa y conservación. La ley es la del Estado: el precepto no llama a la ley de
-la Comunidad. -/
+la Comunidad.
+
+Interpretación: el art. 132.3 se limita a decir «por ley» y no prohíbe el decreto-ley ni el decreto
+legislativo. Que `RegulaPatrimonios` los excluya es la convención de ley formal del módulo
+(`EsLeyEstatal`, `Nucleo/Fuentes.lean`), que rige las reservas de ley del texto, y no una
+prohibición que el precepto lea.
+Caso: el Patrimonio del Estado se regula por ley orgánica o por ley ordinaria (sí) y no por real
+decreto-ley ni por decreto legislativo (no), por esa convención; por ley autonómica tampoco,
+porque la reserva es estatal.
+Fuente: CE 132.3 y 81.1; `EsLeyEstatal` (`Nucleo/Fuentes.lean`), cuyo docstring documenta la
+convención y cita este apartado como caso. -/
 def RegulaPatrimonios (t : TipoNorma) : Prop := EsLeyEstatal t
 
 instance (t : TipoNorma) : Decidable (RegulaPatrimonios t) :=
