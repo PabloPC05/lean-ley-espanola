@@ -4,7 +4,7 @@ formalización, en Markdown y sin Lean, para que los revise un jurista.
 
   scripts/auditoria.py                    escribe auditoria/CE.md
   scripts/auditoria.py --salida -         lo imprime
-  scripts/auditoria.py --pendientes       solo las notas sin «Caso:» o sin «Fuente:»
+  scripts/auditoria.py --pendientes       solo las notas sin «Caso:» o sin una «Fuente:» que las respalde
 
 Extrae de los docstrings los fragmentos que empiezan por «Interpretación:» o «Duda:», y todos
 los campos de las estructuras `Criterios` (bifurcaciones interpretativas parametrizadas). Para
@@ -62,41 +62,73 @@ def limpiar(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def trozos(doc: str) -> dict[str, list[str]]:
-    """Parte el docstring por las palabras clave. Cada trozo llega hasta la siguiente clave o
-    hasta un párrafo en blanco."""
-    res: dict[str, list[str]] = {}
-    patron = re.compile("(" + "|".join(re.escape(k) for k in CLAVES) + ")")
-    for parrafo in re.split(r"\n\s*\n", doc):
-        partes = patron.split(parrafo)
-        for i in range(1, len(partes), 2):
-            clave = partes[i][:-1]
-            res.setdefault(clave, []).append(limpiar(partes[i + 1]))
-    return res
+def respaldada(n: Nota) -> bool:
+    """¿La respalda una fuente? La marca «no encontrada en las fuentes admitidas» cuenta como no
+    tenerla, y así la cabecera del informe y el nivel (c) dan la misma cifra."""
+    return bool(n.fuente) and "no encontrada" not in n.fuente.lower()
 
 
-def listas(doc: str) -> list[tuple[str, str]]:
-    """Viñetas bajo «Interpretaciones:», «Simplificaciones:» o «Dudas:»."""
-    res = []
+def partir_listas(doc: str) -> tuple[str, list[tuple[str, str]]]:
+    """Separa las viñetas de «Interpretaciones:», «Simplificaciones:», «Dudas:», «Lagunas:» y
+    «Fricciones:» del resto del docstring. Cada viñeta es una nota entera —lleva dentro su «Caso:»
+    y su «Fuente:»—, así que el resto se analiza sin ellas."""
+    resto: list[str] = []
+    vinietas: list[tuple[str, str]] = []
     tipo = None
     actual: list[str] = []
     def cerrar():
         if tipo and actual:
-            res.append((tipo, limpiar(" ".join(actual))))
+            vinietas.append((tipo, limpiar(" ".join(actual))))
     for l in doc.splitlines():
         e = l.strip()
         if e in LISTAS:
             cerrar(); actual = []; tipo = LISTAS[e]; continue
         if tipo is None:
-            continue
+            resto.append(l); continue
         if e.startswith(("* ", "- ")):
             cerrar(); actual = [e[2:]]
         elif e and actual and l.startswith((" ", "\t")):
             actual.append(e)
         else:
             cerrar(); actual = []; tipo = None
+            resto.append(l)
     cerrar()
-    return res
+    return "\n".join(resto), vinietas
+
+
+def emparejar(doc: str, tipo_base: str = "") -> tuple[list[tuple[str, str, str, str]], tuple[list[str], list[str]]]:
+    """Cada «Interpretación:», «Simplificación:», «Duda:», «Laguna:» o «Fricción:» con el «Caso:» y
+    la «Fuente:» que le siguen, hasta la clave siguiente: ninguna nota hereda los de otra. Un
+    «Caso:» o una «Fuente:» cierran las notas abiertas desde la última «Fuente:», aunque un párrafo
+    en blanco las separe; los que no cuelgan de ninguna —los docstrings de los campos de `Criterios`,
+    que no llevan clave— se devuelven aparte, en `sueltos`. Con `tipo_base`, el texto que precede a
+    la primera clave cuenta como una nota más de ese tipo: es la viñeta de una lista."""
+    patron = re.compile("(" + "|".join(re.escape(k) for k in CLAVES) + ")")
+    entradas: list[list] = []
+    abiertas: list[list] = []
+    sueltos: tuple[list[str], list[str]] = ([], [])
+    for k, parrafo in enumerate(re.split(r"\n\s*\n", doc)):
+        partes = patron.split(parrafo)
+        if k == 0 and tipo_base and limpiar(partes[0]):
+            abiertas.append([tipo_base, limpiar(partes[0]), [], []])
+            entradas.append(abiertas[-1])
+        for i in range(1, len(partes), 2):
+            clave = partes[i][:-1]
+            texto = limpiar(partes[i + 1])
+            if clave not in ("Caso", "Fuente"):
+                abiertas.append([clave, texto, [], []])
+                entradas.append(abiertas[-1])
+                continue
+            campo = 2 if clave == "Caso" else 3
+            pendientes = [e for e in abiertas if not e[campo]]
+            if pendientes:
+                for e in pendientes:
+                    e[campo].append(texto)
+            else:
+                sueltos[0 if clave == "Caso" else 1].append(texto)
+            if clave == "Fuente":
+                abiertas = [e for e in abiertas if not e[3]]
+    return ([(e[0], e[1], " / ".join(e[2]), " / ".join(e[3])) for e in entradas], sueltos)
 
 
 def citas_de(doc: str) -> list[str]:
@@ -160,23 +192,23 @@ def analizar(f: Path) -> list[Nota]:
             es_campo_criterio = True
         elif ini_mod >= 0:
             decl = "(módulo)"
-        t = trozos(doc)
         citas = citas_de(doc)
-        caso = " / ".join(t.get("Caso", []))
-        fuente = " / ".join(t.get("Fuente", []))
+        sin_listas, vinietas = partir_listas(doc)
+        entradas, sueltos = emparejar(sin_listas)
         if es_campo_criterio:
-            texto = limpiar(CITA.sub("", doc)) if not t.get("Interpretación") else " ".join(t["Interpretación"])
+            interp = [e for e in entradas if e[0] == "Interpretación"]
+            propias = interp or entradas
+            texto = " ".join(e[1] for e in interp) if interp else limpiar(CITA.sub("", doc))
+            caso = " / ".join(sueltos[0]) or (propias[0][2] if propias else "")
+            fuente = " / ".join(sueltos[1]) or (propias[0][3] if propias else "")
             notas.append(Nota("Criterio", rel, inicio + 1, decl, citas, texto, caso, fuente, defecto))
         else:
-            for tipo in ("Interpretación", "Simplificación", "Duda", "Laguna", "Fricción"):
-                for texto in t.get(tipo, []):
-                    notas.append(Nota(tipo, rel, inicio + 1, decl, citas, texto, caso, fuente))
-            for tipo, texto in listas(doc):
+            for tipo, texto, caso, fuente in entradas:
+                notas.append(Nota(tipo, rel, inicio + 1, decl, citas, texto, caso, fuente))
+            for tipo, texto in vinietas:
                 c2 = citas_de(texto) or citas
-                t2 = trozos(texto)
-                base = texto.split("Caso:")[0].split("Fuente:")[0].strip()
-                notas.append(Nota(tipo, rel, inicio + 1, decl, c2, base,
-                                  " / ".join(t2.get("Caso", [])), " / ".join(t2.get("Fuente", []))))
+                for tipo_v, texto_v, caso_v, fuente_v in emparejar(texto, tipo)[0]:
+                    notas.append(Nota(tipo_v, rel, inicio + 1, decl, c2, texto_v, caso_v, fuente_v))
         i += 1
     return notas
 
@@ -231,7 +263,7 @@ def nivel_mecanico() -> list[str]:
 
 def nivel_interpretativo(notas: list[Nota]) -> list[str]:
     """(c) Revisión interpretativa: notas con y sin fuente, y veredictos de los contrastes."""
-    con_fuente = sum(1 for n in notas if n.fuente and "no encontrada" not in n.fuente.lower())
+    con_fuente = sum(1 for n in notas if respaldada(n))
     lineas = [f"- Decisiones interpretativas en el código: {len(notas)}; con fuente verificable: {con_fuente}; "
               f"sin ella: {len(notas) - con_fuente}."]
     vered: dict[str, int] = {}
@@ -276,7 +308,7 @@ def seccion_remisiones() -> list[str]:
 def informe(notas: list[Nota]) -> str:
     total = len(notas)
     sin_caso = sum(1 for n in notas if not n.caso)
-    sin_fuente = sum(1 for n in notas if not n.fuente)
+    sin_fuente = sum(1 for n in notas if not respaldada(n))
     por_tipo = {t: sum(1 for n in notas if n.tipo == t) for t in ("Criterio", "Interpretación", "Simplificación", "Duda", "Laguna", "Fricción")}
     out = [
         "# Auditoría jurídica de la formalización de la Constitución",
@@ -357,7 +389,7 @@ def main() -> int:
     for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
         notas += analizar(f)
     if a.pendientes:
-        notas = [n for n in notas if not n.caso or not n.fuente]
+        notas = [n for n in notas if not n.caso or not respaldada(n)]
         if Path(a.salida).resolve() == (RAIZ / "auditoria/CE.md").resolve():
             a.salida = "-"   # listar pendientes nunca sobrescribe el informe completo
     try:
