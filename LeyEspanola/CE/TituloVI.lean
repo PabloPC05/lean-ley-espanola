@@ -668,8 +668,9 @@ example : ¬ ({ clase := .entreJueces, aniosMandato := 4 } : Vocal).NombradoPorC
 miembros. -/
 def Vocal.TresQuintos (v : Vocal) : Prop := Mayoria.tresQuintos.Alcanza v.votacion
 
-instance (v : Vocal) : Decidable v.TresQuintos :=
-  inferInstanceAs (Decidable (_ ≥ _))
+instance (v : Vocal) : Decidable v.TresQuintos := by
+  unfold Vocal.TresQuintos
+  infer_instance
 
 /-- Un vocal propuesto por el Senado conforme al apartado, con tres quintos exactos. -/
 def vocalDelSenado : Vocal :=

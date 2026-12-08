@@ -177,14 +177,20 @@ example : ¬ AprobadaOrdinaria
     { congreso := { miembros := 350, aFavor := 350, enContra := 0 }
       senado := { miembros := 265, aFavor := 130, enContra := 135 } } := by decide
 
+/-- [CE 167.1] Una votación imposible no aprueba la reforma: cuatro mil votos a favor sobre 350
+diputados no son tres quintos de la Cámara, porque votan más personas de las que la forman. Es el caso
+del informe adversarial, y coincide con lo que el quórum del art. 79.1 ya rechazaba. -/
+example : ¬ AprobadaOrdinaria
+    { congreso := { miembros := 350, aFavor := 4000, enContra := 0 }
+      senado := { miembros := 265, aFavor := 4000, enContra := 0 } } := by decide
+
 /-- Si el Senado no llega a la mayoría absoluta, la reforma ordinaria no se aprueba, con
 independencia del Congreso. -/
 theorem sin_absoluta_senado_no_aprobada (v : VotacionCortes)
-    (h : ¬ Mayoria.absoluta.Alcanza v.senado) (hm : 0 < v.senado.miembros) :
-    ¬ AprobadaOrdinaria v := by
+    (h : ¬ Mayoria.absoluta.Alcanza v.senado) : ¬ AprobadaOrdinaria v := by
   intro hv
   rcases hv with ⟨_, hs⟩ | ⟨hs, _⟩
-  · exact h (Mayoria.tresQuintos_absoluta hm hs)
+  · exact h (Mayoria.tresQuintos_absoluta hs)
   · exact h hs
 
 /-- Solicitud de referéndum tras una reforma ordinaria. -/
@@ -199,9 +205,16 @@ structure SolicitudReferendum where
   deriving Repr
 
 /-- [CE 167.3] Hay referéndum si lo pide una décima parte de los miembros de cualquiera de las
-Cámaras dentro de los quince días siguientes a la aprobación. -/
+Cámaras dentro de los quince días siguientes a la aprobación.
+
+Interpretación: la Cámara ha de tener miembros. «Una décima parte de los miembros» supone un cuerpo
+electoral con miembros, y una Cámara sin ninguno no puede pedir nada; sin esa condición, cero
+solicitantes sobre cero miembros pedirían el referéndum.
+Caso: 35 firmas de 350 diputados piden el referéndum; 0 firmas de una Cámara de 0 miembros, no.
+Fuente: CE 167.3 («una décima parte de los miembros de cualquiera de las Cámaras»); la misma
+condición de existencia del órgano que `Mayoria.Alcanza` ([CE 167.1]) exige en `Nucleo/Votacion`. -/
 def SolicitudReferendum.Valida (s : SolicitudReferendum) : Prop :=
-  10 * s.solicitantes ≥ s.miembros ∧ s.dias ≤ 15
+  0 < s.miembros ∧ 10 * s.solicitantes ≥ s.miembros ∧ s.dias ≤ 15
 
 instance (s : SolicitudReferendum) : Decidable s.Valida :=
   inferInstanceAs (Decidable (_ ∧ _))
@@ -210,6 +223,9 @@ instance (s : SolicitudReferendum) : Decidable s.Valida :=
 example : SolicitudReferendum.Valida ⟨.congreso, 35, 350, 15⟩ := by decide
 example : ¬ SolicitudReferendum.Valida ⟨.congreso, 34, 350, 1⟩ := by decide
 example : ¬ SolicitudReferendum.Valida ⟨.senado, 100, 265, 16⟩ := by decide
+/-- Una Cámara sin miembros no pide el referéndum, aunque no falte ninguna firma. Es el caso del
+informe adversarial. -/
+example : ¬ SolicitudReferendum.Valida ⟨.congreso, 0, 0, 3⟩ := by decide
 
 /-- [CE 167.3] En el procedimiento ordinario el referéndum solo se celebra si alguien lo pide
 válidamente. -/
@@ -218,6 +234,12 @@ def HayReferendumOrdinario (solicitudes : List SolicitudReferendum) : Prop :=
 
 instance (solicitudes : List SolicitudReferendum) : Decidable (HayReferendumOrdinario solicitudes) :=
   inferInstanceAs (Decidable (∃ s ∈ solicitudes, s.Valida))
+
+/-- [CE 167.3] El predicado se comprueba con `decide` sobre la lista de solicitudes, que es lo que la
+instancia permite. -/
+example : ¬ HayReferendumOrdinario [] := by decide
+example : HayReferendumOrdinario [⟨.congreso, 35, 350, 1⟩] := by decide
+example : ¬ HayReferendumOrdinario [⟨.congreso, 34, 350, 1⟩, ⟨.senado, 10, 265, 20⟩] := by decide
 
 /-! ## Procedimiento agravado (art. 168) -/
 

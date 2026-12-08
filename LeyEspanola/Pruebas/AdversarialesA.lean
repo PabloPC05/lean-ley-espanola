@@ -432,7 +432,9 @@ example : ¬ { delegacionTipica with agotada := true }.PuedeDictar := by decide
 example : TituloQueCorresponde true = some .decretoLegislativo := by decide
 -- CE art. 85 (texto oficial: scripts/norma.py articulo 85)
 example : TituloQueCorresponde false = none := by decide
-def dl (arts : List Nat) : DecretoLey := { urgenteNecesidad := true, ambito := { articulos := arts }, dias := 0 }
+def dl (arts : List Nat) : DecretoLey :=
+  { urgenteNecesidad := true, dias := 0,
+    ambito := { articulos := arts, regimenGeneralDeUnDerechoDelTituloI := true } }
 -- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
 example : (dl [135]).Permitido := by decide   -- Titulo VII
 -- CE 86.1: extraordinaria y urgente necesidad; materias vedadas (instituciones básicas, Título I, régimen autonómico, Derecho electoral general)
@@ -452,13 +454,13 @@ example : ¬ ({ dl [] with ambito := { regimenAutonomico := true } } : DecretoLe
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ({ dl [] with dias := 30 } : DecretoLey).DentroDelPlazo := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
-example : ¬ ({ dl [] with dias := 31 } : DecretoLey).DentroDelPlazo := by decide
+example : ¬ ({ dl [] with dias := 43 } : DecretoLey).DentroDelPlazo := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
-example : ({ dl [] with dias := 0 } : DecretoLey).DentroDelPlazo := by decide
+example : ¬ ({ dl [] with dias := 0 } : DecretoLey).DentroDelPlazo := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ({ dl [] with dias := 30, congresoReunido := true, pronunciamiento := some .convalidacion } : DecretoLey).Convalidado := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
-example : ¬ ({ dl [] with dias := 31, congresoReunido := true, pronunciamiento := some .convalidacion } : DecretoLey).Convalidado := by decide
+example : ¬ ({ dl [] with dias := 43, congresoReunido := true, pronunciamiento := some .convalidacion } : DecretoLey).Convalidado := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ¬ ({ dl [] with dias := 30, pronunciamiento := some .convalidacion } : DecretoLey).Convalidado := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
@@ -468,11 +470,11 @@ example : ¬ ({ dl [] with dias := 30, congresoReunido := true, pronunciamiento 
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ({ dl [] with dias := 30, congresoReunido := true, pronunciamiento := none } : DecretoLey).Vigente := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
-example : ¬ ({ dl [] with dias := 31, congresoReunido := true, pronunciamiento := none } : DecretoLey).Vigente := by decide
+example : ¬ ({ dl [] with dias := 43, congresoReunido := true, pronunciamiento := none } : DecretoLey).Vigente := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : CabeTramitacionComoProyecto 30 := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
-example : ¬ CabeTramitacionComoProyecto 31 := by decide
+example : ¬ CabeTramitacionComoProyecto 43 := by decide
 -- CE art. 87 (texto oficial: scripts/norma.py articulo 87): 500.000 firmas; máximo tres delegados; materias excluidas de la iniciativa popular
 example : IniciativaSinRequisitos .gobierno := by decide
 -- CE art. 87 (texto oficial: scripts/norma.py articulo 87): 500.000 firmas; máximo tres delegados; materias excluidas de la iniciativa popular
@@ -1273,29 +1275,41 @@ open LeyEspanola.CE
 section Teoremas
 open LeyEspanola.CE.TituloX
 
--- CE 79.2 y 167: más votos a favor nunca convierten una aprobación en rechazo
+-- CE 79.2 y 167: más votos a favor nunca convierten una aprobación en rechazo. Hace falta que la
+-- votación resultante siga siendo posible: con más votos de los miembros, `Mayoria.Alcanza` no la
+-- admite.
 theorem mas_votos_a_favor_no_deshacen_la_mayoria (m : Mayoria) (v : Votacion) (k : Nat)
-    (h : m.Alcanza v) : m.Alcanza { v with aFavor := v.aFavor + k } := by
+    (h : m.Alcanza v) (hk : ({ v with aFavor := v.aFavor + k } : Votacion).Coherente) :
+    m.Alcanza { v with aFavor := v.aFavor + k } := by
   cases m with
-  | simple => simp only [Mayoria.Alcanza] at *; omega
-  | absoluta => simp only [Mayoria.Alcanza] at *; omega
+  | simple =>
+    simp only [Mayoria.Alcanza] at h
+    exact ⟨hk, by show v.aFavor + k > v.enContra; omega⟩
+  | absoluta =>
+    simp only [Mayoria.Alcanza] at h
+    exact ⟨hk, by show 2 * (v.aFavor + k) > v.miembros; omega⟩
   | cualificada n d =>
-    simp only [Mayoria.Alcanza] at *
-    have : d * v.aFavor ≤ d * (v.aFavor + k) := Nat.mul_le_mul_left d (Nat.le_add_right _ _)
-    omega
+    simp only [Mayoria.Alcanza] at h
+    have hle : d * v.aFavor ≤ d * (v.aFavor + k) := Nat.mul_le_mul_left d (Nat.le_add_right _ _)
+    exact ⟨hk, h.2.1, by show d * (v.aFavor + k) ≥ n * v.miembros; omega⟩
 
 -- CE 167 y 168: ninguna mayoría cualificada se alcanza con cero votos a favor
 theorem cualificada_no_se_alcanza_con_cero_votos (n d : Nat) (v : Votacion)
     (hn : 0 < n) (hm : 0 < v.miembros) (h0 : v.aFavor = 0) :
     ¬ (Mayoria.cualificada n d).Alcanza v := by
   simp only [Mayoria.Alcanza]
-  have := Nat.mul_pos hn hm
-  rw [h0]; omega
+  rintro ⟨-, -, hge⟩
+  rw [h0, Nat.mul_zero] at hge
+  have hmul := Nat.mul_pos hn hm
+  omega
 
 -- CE 79.2: la mayoría absoluta no se alcanza con cero votos a favor
 theorem absoluta_no_se_alcanza_con_cero_votos (v : Votacion) (h0 : v.aFavor = 0) :
     ¬ Mayoria.absoluta.Alcanza v := by
-  simp only [Mayoria.Alcanza]; rw [h0]; omega
+  simp only [Mayoria.Alcanza]
+  rintro ⟨-, hgt⟩
+  rw [h0, Nat.mul_zero] at hgt
+  omega
 
 set_option maxRecDepth 100000 in
 -- CE 168.1: protegidos los arts. 1-9, 15-29 y 56-65 (scripts/norma.py articulo 168)
@@ -1313,11 +1327,11 @@ theorem el_art30_no_exige_reforma_agravada :
 
 -- CE 167.1 y 167.2: tres quintos y dos tercios implican la mayoría absoluta
 theorem reforma_ordinaria_exige_mayoria_absoluta_en_ambas_camaras (v : VotacionCortes)
-    (hc : 0 < v.congreso.miembros) (hs : 0 < v.senado.miembros) (h : AprobadaOrdinaria v) :
+    (h : AprobadaOrdinaria v) :
     Mayoria.absoluta.Alcanza v.congreso ∧ Mayoria.absoluta.Alcanza v.senado := by
   rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · exact ⟨Mayoria.tresQuintos_absoluta hc h1, Mayoria.tresQuintos_absoluta hs h2⟩
-  · exact ⟨Mayoria.tresQuintos_absoluta hc (Mayoria.dosTercios_tresQuintos h2), h1⟩
+  · exact ⟨Mayoria.tresQuintos_absoluta h1, Mayoria.tresQuintos_absoluta h2⟩
+  · exact ⟨Mayoria.tresQuintos_absoluta (Mayoria.dosTercios_tresQuintos h2), h1⟩
 
 -- CE 167.3
 theorem sin_solicitud_valida_no_hay_referendum (l : List SolicitudReferendum)

@@ -1,6 +1,7 @@
 import LeyEspanola.Nucleo.Votacion
 import LeyEspanola.Nucleo.Organos
 import LeyEspanola.Nucleo.Normas
+import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Derechos
@@ -57,15 +58,24 @@ Simplificaciones:
   quintos de cada Cámara.
 
 Interpretaciones:
-* «Sólo por ley» (art. 53.1) se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las
-  exclusiones adicionales —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la
-  materia la exige (art. 81)— son reglas de esos artículos y el modelo no las duplica: aquí un
-  decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
-  Caso: la regulación de un derecho de la Sección 1.ª por reglamento no cumple el art. 53.1, y por
-  decreto-ley depende del límite del art. 86.1.
+* «Sólo por ley» (art. 53.1) se satisface con la ley formal del Estado —la orgánica o la ordinaria,
+  que es lo que `Nucleo/Fuentes.lean` llama `EsLeyEstatal`— y, para el decreto-ley y la ley autonómica,
+  solo cuando regulan un aspecto parcial y concreto del derecho y no su régimen general. Las exclusiones
+  restantes —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la materia la exige
+  (art. 81)— son reglas de esos artículos y el modelo no las duplica.
+  Interpretación: el texto dice «sólo por ley» sin decir qué normas cuentan. El decreto-ley no es ley
+  formal, y la doctrina del Tribunal Constitucional solo lo admite respecto de derechos del Título I
+  cuando trata aspectos parciales y concretos, sin regular su régimen general ni sentar sus líneas
+  esenciales (STC 111/1983); por eso la regulación por decreto-ley exige `aspectoParcial`. La ley
+  autonómica no puede regular el régimen general del derecho, que el art. 149.1.1 reserva a las
+  condiciones básicas estatales.
+  Caso: un decreto-ley que cambia el procedimiento de un recurso para un supuesto concreto regula
+  válidamente —aspecto parcial—, y otro que reordena con carácter general el derecho a la tutela
+  judicial efectiva no; una ley autonómica que fija el régimen general del derecho de reunión tampoco.
   Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que
   remite al art. 86.1 para el decreto-ley y exige ley orgánica para el desarrollo de los derechos
-  fundamentales y libertades públicas.
+  fundamentales; CE 86.1 y 149.1.1; STC 111/1983, de 2 de diciembre, FJ 8
+  (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826).
 * El art. 53.2 atribuye el procedimiento preferente y sumario al art. 14 y a la Sección 1.ª del
   Capítulo segundo. «Este último recurso» se lee como el recurso de amparo solo: la objeción de
   conciencia del art. 30.2 tiene amparo pero no el procedimiento preferente y sumario.
@@ -124,17 +134,40 @@ structure Regulacion where
   norma : TipoNorma
   /-- ¿Respeta el contenido esencial del derecho? -/
   contenidoEsencial : Bool
+  /-- ¿Regula el régimen general del derecho, o solo un aspecto parcial y concreto de su ejercicio? -/
+  aspectoParcial : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 53.1] El ejercicio de los derechos y libertades del Capítulo segundo solo puede regularse
-por ley, que en todo caso deberá respetar su contenido esencial. -/
-def Regulacion.Valida (r : Regulacion) : Prop :=
-  r.norma.rangoDeLey = true ∧ r.contenidoEsencial = true
+por ley, que en todo caso deberá respetar su contenido esencial.
 
-instance (r : Regulacion) : Decidable r.Valida := inferInstanceAs (Decidable (_ ∧ _))
+Interpretación: la reserva la cumple la ley formal del Estado —orgánica u ordinaria— sin más
+condición que el contenido esencial; el decreto-ley y la ley autonómica solo la cumplen si regulan un
+aspecto parcial del derecho y no su régimen general. El decreto-ley no es ley formal y el Tribunal
+Constitucional solo lo admite en derechos del Título I para aspectos parciales y concretos (STC
+111/1983); la ley autonómica tampoco alcanza al régimen general, que el art. 149.1.1 reserva a las
+condiciones básicas estatales. Un reglamento no la cumple nunca: la reserva es de materia.
+Caso: un decreto-ley que fija el importe de una indemnización concreta es una regulación válida; otro
+que reordena el conjunto del derecho a la tutela judicial efectiva, no; una ley autonómica que regula
+el procedimiento de un trámite concreto, sí, y la que fija el régimen general del derecho de reunión,
+no.
+Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53); CE 86.1 y
+149.1.1; STC 111/1983, de 2 de diciembre, FJ 8
+(https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826); `Nucleo/Fuentes.lean` (`EsLeyEstatal`). -/
+def Regulacion.Valida (r : Regulacion) : Prop :=
+  r.contenidoEsencial = true ∧
+    (EsLeyEstatal r.norma ∨ (r.norma.rangoDeLey = true ∧ r.aspectoParcial = true))
+
+instance (r : Regulacion) : Decidable r.Valida := by
+  unfold Regulacion.Valida
+  infer_instance
 
 /-- Una ley orgánica que respeta el contenido esencial regula válidamente el ejercicio. -/
 example : ({ norma := .leyOrganica, contenidoEsencial := true } : Regulacion).Valida := by decide
+
+/-- Y una ley ordinaria del Estado también: el art. 53.1 no pide más que la ley y el contenido
+esencial. -/
+example : ({ norma := .leyOrdinaria, contenidoEsencial := true } : Regulacion).Valida := by decide
 
 /-- Un reglamento no puede regular el ejercicio de esos derechos, aunque no restrinja nada: la
 reserva de ley del art. 53.1 es de materia y no admite desarrollo reglamentario «en defecto» de
@@ -144,10 +177,32 @@ example : ¬ ({ norma := .reglamento, contenidoEsencial := true } : Regulacion).
 /-- Una ley que vacía el contenido esencial del derecho tampoco vale. -/
 example : ¬ ({ norma := .leyOrdinaria, contenidoEsencial := false } : Regulacion).Valida := by decide
 
+/-- [CE 53.1] [CE 86.1] Un decreto-ley no cumple por sí solo la reserva: no es ley formal, y solo se
+admite en aspectos parciales del derecho. Es el caso del informe adversarial. -/
+example : ¬ ({ norma := .decretoLey, contenidoEsencial := true } : Regulacion).Valida := by decide
+/-- [CE 53.1] [CE 149.1.1] Ni una ley autonómica que regule el régimen general del derecho. -/
+example : ¬ ({ norma := .leyAutonomica, contenidoEsencial := true } : Regulacion).Valida := by decide
+/-- [CE 53.1] [CE 86.1] Con un aspecto parcial y concreto, el decreto-ley sí regula el ejercicio: es
+lo que la STC 111/1983 admite para los derechos del Título I. -/
+example : ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial := true } :
+    Regulacion).Valida := by decide
+/-- [CE 53.1] [CE 149.1.1] Y la ley autonómica también, si no toca el régimen general del derecho. -/
+example : ({ norma := .leyAutonomica, contenidoEsencial := true, aspectoParcial := true } :
+    Regulacion).Valida := by decide
+/-- Un decreto-ley que regula el régimen general no se salva por respetar el contenido esencial. -/
+example : ¬ ({ norma := .decretoLey, contenidoEsencial := true, aspectoParcial := false } :
+    Regulacion).Valida := by decide
+
+/-- Toda ley estatal tiene rango de ley: son la orgánica y la ordinaria ([CE 81.1]). -/
+theorem esLeyEstatal_imp_rango {t : TipoNorma} (h : EsLeyEstatal t) : t.rangoDeLey = true := by
+  cases t <;> simp_all [EsLeyEstatal, TipoNorma.rangoDeLey]
+
 /-- Sin rango de ley no hay regulación válida del ejercicio, sea cual sea el contenido. -/
 theorem sin_rango_de_ley_no_hay_regulacion (r : Regulacion) (h : r.norma.rangoDeLey = false) :
     ¬ r.Valida := by
-  simp [Regulacion.Valida, h]
+  rintro ⟨-, hs | ⟨hr, -⟩⟩
+  · exact Bool.noConfusion (h ▸ esLeyEstatal_imp_rango hs)
+  · exact Bool.noConfusion (h ▸ hr)
 
 /-- [CE 53.1] Los derechos del Capítulo segundo se tutelan de acuerdo con lo previsto en el art.
 161.1.a: una norma con rango de ley que los regule sin respetar el contenido esencial queda sujeta
@@ -480,5 +535,8 @@ Atendida:
 Pendiente:
 * `Garantias` (vinculación, reserva de ley, procedimiento preferente y amparo) sigue aquí: describe
   la posición de cada precepto del Título I y ningún otro título la compone.
+* `esLeyEstatal_imp_rango` («toda ley estatal tiene rango de ley») debería vivir en
+  `Nucleo/Fuentes.lean`, junto a `EsLeyEstatal`, porque es una propiedad de ese predicado y no del
+  art. 53.1. Aquí se declara para cerrar `sin_rango_de_ley_no_hay_regulacion`.
 -/
 end LeyEspanola.CE.TituloI.Capitulo4

@@ -564,12 +564,12 @@ def decretoLeyConvalidado : EscenarioDecretoLey where
 
 example : decretoLeyConvalidado.Conforme := by decide
 
-/-- [CE 86.2] Variante con un solo fallo: el Congreso debate el decreto-ley el día 40 —pasado el plazo de
-los treinta días— y no se pronuncia. Falta la convalidación y con ella la vigencia de la disposición y
-la posibilidad de tramitarla como proyecto del art. 86.3. -/
+/-- [CE 86.2] Variante con un solo fallo: el Congreso debate el decreto-ley el día 43 —pasado el plazo
+de los treinta días hábiles— y no se pronuncia. Falta la convalidación y con ella la vigencia de la
+disposición y la posibilidad de tramitarla como proyecto del art. 86.3. -/
 def decretoLeySinConvalidar : EscenarioDecretoLey :=
   { decretoLeyConvalidado with
-    decreto := { decretoLeyConvalidado.decreto with dias := 40, pronunciamiento := none }
+    decreto := { decretoLeyConvalidado.decreto with dias := 43, pronunciamiento := none }
     diaTramitacion := 45 }
 
 /-- [CE 86.2] [CE 86.3] El flujo se corta en la convalidación: sin pronunciamiento dentro de los treinta
@@ -581,11 +581,11 @@ example :
           ¬ decretoLeySinConvalidar.Conforme := by
   decide
 
-/-- [CE 86.3] La tramitación como proyecto solo cabe dentro de los treinta días del art. 86.2: al día
-siguiente del vencimiento ya no. -/
-theorem el_decreto_ley_no_se_tramita_pasado_el_plazo (d : Dia) (h : 30 < d) :
-    ¬ TituloIII.Leyes.CabeTramitacionComoProyecto d :=
-  TituloIII.Leyes.fuera_de_plazo_no_hay_tramitacion_como_proyecto d h
+/-- [CE 86.3] La tramitación como proyecto solo cabe dentro de los treinta días del art. 86.2: agotados
+los treinta días hábiles, ya no. -/
+theorem el_decreto_ley_no_se_tramita_pasado_el_plazo (cal : Calendario) (d : Dia)
+    (h : 30 < cal.habilesEntre 0 d) : ¬ TituloIII.Leyes.CabeTramitacionComoProyecto d cal :=
+  TituloIII.Leyes.fuera_de_plazo_no_hay_tramitacion_como_proyecto d cal h
 
 /-- [CE 86.1] Un decreto-ley que afecta a una materia vedada del apartado 1 no se convalida, por mucho
 que el Congreso lo vote. -/

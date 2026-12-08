@@ -207,22 +207,62 @@ def esPrefijoPropio : List Nat → List Nat → Bool
   | _ :: _, [] => false
   | a :: as, b :: bs => a == b && esPrefijoPropio as bs
 
+/-- ¿Son hermanos? Comparten la ruta hasta el último paso, que es la posición entre ellos. -/
+def sonHermanos (a b : Descendiente) : Bool := a.ruta.dropLast == b.ruta.dropLast
+
+/-- Posición entre hermanos: el último paso de la ruta. -/
+def posicionEntreHermanos : List Nat → Nat
+  | [] => 0
+  | [a] => a
+  | _ :: as => posicionEntreHermanos as
+
 /-- Comparación lexicográfica de rutas: el prefijo propio —la línea anterior— va antes que sus
-extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es
-la que fija el orden varón/mujer y edad del art. 57.1. -/
+extensiones, y en el primer punto en que dos ramas divergen manda la posición que la ruta da a cada
+hermano. Solo se usa para lo que la ruta representa —líneas y grados—, porque el orden entre hermanos
+lo fija el art. 57.1 por el sexo y la edad y no por el número del dato. -/
 def rutaMenor : List Nat → List Nat → Bool
   | [], [] => false
   | [], _ :: _ => true
   | _ :: _, [] => false
   | a :: as, b :: bs => if a < b then true else if b < a then false else rutaMenor as bs
 
+/-- La relación de prefijo propio es irreflexiva: una ruta no es prefijo propio de sí misma. -/
+theorem esPrefijoPropio_irreflexivo : ∀ r : List Nat, esPrefijoPropio r r = false
+  | [] => rfl
+  | a :: as => by
+    simp only [esPrefijoPropio]
+    rw [esPrefijoPropio_irreflexivo as]
+    simp
+
+/-- El precepto no da preferencia a nadie sobre sí mismo: nadie es varón frente a sí ni es mayor que
+sí. -/
+theorem prefiereEntreHermanos_irrefl (p : Persona) : prefiereEntreHermanos p p = false := by
+  cases h : p.sexo <;> simp [prefiereEntreHermanos, PrefiereEntreHermanos, h]
+
 /-- [CE 57.1] Orden regular de primogenitura y representación: se prefiere la línea anterior a las
 posteriores y, dentro de cada línea, el grado más próximo al más remoto, con representación en todos
-los niveles. -/
-def Precede (a b : Descendiente) : Prop := rutaMenor a.ruta b.ruta = true
+los niveles.
+
+Interpretación: entre hermanos el orden lo fija el precepto —el varón a la mujer y, en el mismo sexo,
+la persona de más edad a la de menos— y no el número que la ruta traiga en su último paso. La ruta
+decide líneas y grados, que es lo que representa; su último paso solo diría la posición entre hermanos,
+que el texto da por el sexo y la edad. Así, una hija mayor anotada con la ruta `[0]` y un hijo varón con
+la `[1]` no invierten el llamamiento: hereda el varón, como dice el precepto, y `RutasConformes` sigue
+delatando que los datos de entrada se contradicen.
+Caso: Elena, mujer de 15 años, con ruta `[0]`, y Felipe, varón de 10, con ruta `[1]`: hereda Felipe,
+aunque su ruta sea posterior; `RutasConformes` lo declara no conforme.
+Fuente: CE 57.1 («en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a
+la de menos»), `python3 -I scripts/norma.py articulo 57`. -/
+def precedeEntre (a b : Descendiente) : Bool :=
+  if esPrefijoPropio a.ruta b.ruta then true
+  else if sonHermanos a b then prefiereEntreHermanos a.persona b.persona
+  else rutaMenor a.ruta b.ruta
+
+/-- [CE 57.1] `a` precede a `b` en el orden regular de primogenitura y representación. -/
+def Precede (a b : Descendiente) : Prop := precedeEntre a b = true
 
 instance (a b : Descendiente) : Decidable (Precede a b) :=
-  inferInstanceAs (Decidable (rutaMenor a.ruta b.ruta = true))
+  inferInstanceAs (Decidable (precedeEntre a b = true))
 
 /-- Inserta un descendiente en su lugar según el orden del art. 57.1. -/
 def inserta (a : Descendiente) : List Descendiente → List Descendiente
@@ -242,21 +282,19 @@ def ExcluidoEnLaRama (l : List Descendiente) (d : Descendiente) : Bool :=
 
 /-- [CE 57.1] [CE 57.4] Orden de sucesión: los vivos que no están excluidos, en el orden regular. La
 lista ha de contener todos los sucesores vivos de la dinastía, porque la exclusión del art. 57.4 se
-propaga por sus rutas. -/
+propaga por sus rutas.
+
+El orden entre hermanos sale del sexo y la edad de cada uno —como manda el precepto—, no del número que
+la ruta traiga; la ruta solo fija líneas y grados. Si los datos se contradicen, `heredero` sigue dando
+al que el texto llama y `RutasConformes` lo delata.
+Caso: Elena, mujer de 15 años, con ruta `[0]`, y Felipe, varón de 10, con ruta `[1]`: el llamado es
+Felipe.
+Fuente: CE 57.1, `python3 -I scripts/norma.py articulo 57`. -/
 def sucesion (l : List Descendiente) : List Descendiente :=
   ordenSucesion (l.filter fun d => d.vivo && !(ExcluidoEnLaRama l d))
 
 /-- El llamado a la Corona: el primero del orden de sucesión. -/
 def heredero (l : List Descendiente) : Option Persona := (sucesion l).head?.map (·.persona)
-
-/-- ¿Son hermanos? Comparten la ruta hasta el último paso, que es la posición entre ellos. -/
-def sonHermanos (a b : Descendiente) : Bool := a.ruta.dropLast == b.ruta.dropLast
-
-/-- Posición entre hermanos: el último paso de la ruta. -/
-def posicionEntreHermanos : List Nat → Nat
-  | [] => 0
-  | [a] => a
-  | _ :: as => posicionEntreHermanos as
 
 /-- [CE 57.1] Las rutas de la familia respetan el orden del precepto: entre hermanos, la posición en
 la ruta coincide con el orden varón/mujer y edad. Es lo que ata los datos de entrada al orden regular
@@ -352,6 +390,29 @@ example :
     ¬ RutasConformes [descendiente "hija" .mujer 30 [0], descendiente "hijo" .varon 20 [1]] := by
   decide
 
+/-- [CE 57.1] Aunque las rutas se contradigan, el llamamiento lo decide el precepto: el varón va antes
+que la mujer en el mismo grado, así que hereda Felipe y no su hermana mayor. Es el caso del informe
+adversarial. -/
+def descendenciaConRutasTrocadas : List Descendiente :=
+  [descendiente "Elena" .mujer 15 [0], descendiente "Felipe" .varon 10 [1]]
+
+example : (heredero descendenciaConRutasTrocadas).map (·.nombre) = some "Felipe" := by decide
+
+/-- Y `RutasConformes` sigue delatando que los datos de entrada se contradicen: el modelo no oculta la
+incoherencia, solo deja de heredar por ella ([CE 57.1]). -/
+example : ¬ RutasConformes descendenciaConRutasTrocadas := by decide
+
+/-- [CE 57.1] En el mismo sexo manda la edad y no la ruta: de dos hermanas, hereda la mayor aunque su
+ruta sea la posterior. -/
+def hermanasConRutasTrocadas : List Descendiente :=
+  [descendiente "Ana" .mujer 20 [1], descendiente "Beatriz" .mujer 25 [0]]
+
+example : (heredero hermanasConRutasTrocadas).map (·.nombre) = some "Beatriz" := by decide
+
+/-- [CE 57.1] El sexo y la edad solo ordenan entre hermanos: la línea anterior sigue prefiriéndose, y el
+nieto de la primera línea hereda antes que la hermana del hijo mayor. -/
+example : (heredero descendencia).map (·.nombre) = some "hijo mayor" := by decide
+
 /-- Un descendiente único y vivo es el llamado ([CE 57.1]). -/
 theorem el_hijo_unico_hereda (d : Descendiente) (hv : d.vivo = true) (he : d.excluido = false) :
     heredero [d] = some d.persona := by
@@ -378,8 +439,8 @@ theorem prefijo_es_menor : ∀ (r s : List Nat), esPrefijoPropio r s = true → 
 /-- El ascendiente precede a su descendiente: es la representación del art. 57.1, que hace que la
 rama de quien habría precedido herede en su lugar. -/
 theorem el_ancestro_precede_a_su_descendiente (a d : Descendiente)
-    (h : esPrefijoPropio a.ruta d.ruta = true) : Precede a d :=
-  prefijo_es_menor a.ruta d.ruta h
+    (h : esPrefijoPropio a.ruta d.ruta = true) : Precede a d := by
+  simp [Precede, precedeEntre, h]
 
 /-- Ninguna ruta es menor que sí misma. -/
 theorem rutaMenor_irrefl : ∀ r : List Nat, rutaMenor r r = false
@@ -389,12 +450,12 @@ theorem rutaMenor_irrefl : ∀ r : List Nat, rutaMenor r r = false
     rw [hecuacion]
     exact rutaMenor_irrefl as
 
-/-- Nadie se precede a sí mismo: el orden del art. 57.1 es irreflexivo. -/
+/-- Nadie se precede a sí mismo: el orden del art. 57.1 es irreflexivo. Quien es hermano de sí mismo lo
+es con sus mismos datos, y el precepto no le da preferencia sobre sí: ni es varón frente a mujer ni es
+mayor que sí. -/
 theorem nadie_se_precede_a_si_mismo (d : Descendiente) : ¬ Precede d d := by
-  unfold Precede
-  rw [rutaMenor_irrefl d.ruta]
-  intro h
-  exact Bool.noConfusion h
+  simp [Precede, precedeEntre, esPrefijoPropio_irreflexivo d.ruta, sonHermanos,
+    prefiereEntreHermanos_irrefl d.persona]
 
 /-- [CE 57.2] El Príncipe heredero, desde su nacimiento o desde el llamamiento, tiene la dignidad de
 Príncipe de Asturias: la tiene el primero del orden de sucesión. -/
@@ -1206,34 +1267,85 @@ theorem el_rey_jura_ante_las_cortes : ¬ MomentoDelJuramento .rey 40 false := by
 
 /-! ## Artículo 62. Las funciones del Rey -/
 
-/-- [CE 62] Condición previa que el texto exige para ejercer algunas funciones del Rey. -/
+/-- Condición previa que el texto exige para ejercer algunas funciones del Rey: la de su art. 62 y la
+que cada precepto que le atribuye una función añade a la hora de ejercerla.
+
+Interpretación: cada constructor nombra la condición completa, aunque el precepto la componga de varios
+requisitos —la disolución del art. 115.1 pide propuesta del Presidente y previa deliberación del Consejo
+de Ministros; la convocatoria del referéndum, propuesta y autorización del Congreso—. Lo que se acredita
+en `Ejercicio.requisitoCumplido` es el conjunto, no cada pieza por separado.
+Caso: convocar un referéndum con la propuesta del Presidente pero sin la autorización del Congreso no
+acredita `propuestaDelPresidenteAutorizadaPorElCongreso`, y el ejercicio no es conforme.
+Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1 y 160 (ver `RequisitoDe`). -/
 inductive Requisito where
-  /-- Ninguna condición previa distinta del refrendo. -/
+  /-- Ninguna condición previa distinta del refrendo. Es la respuesta para las funciones del art. 62 que
+  no añaden nada y para las de los arts. 63.1 y 63.2. -/
   | ninguno
-  /-- A propuesta del Presidente del Gobierno (letra e). -/
+  /-- A propuesta del Presidente del Gobierno (art. 62.e). -/
   | propuestaDelPresidente
-  /-- A petición del Presidente del Gobierno (letra g). -/
+  /-- A petición del Presidente del Gobierno (art. 62.g). -/
   | peticionDelPresidente
-  /-- Que los decretos estén acordados en el Consejo de Ministros (letra f). -/
+  /-- Que los decretos estén acordados en el Consejo de Ministros (art. 62.f). -/
   | acordadoEnConsejoDeMinistros
-  /-- Con arreglo a las leyes (letras f e i). -/
+  /-- Con arreglo a las leyes (art. 62.f e i). -/
   | conArregloALaLey
   /-- Con autorización previa de las Cortes Generales (art. 63.3). -/
   | previaAutorizacionDeLasCortes
+  /-- [CE 115.1] A propuesta del Presidente del Gobierno, previa deliberación del Consejo de Ministros y
+  bajo su exclusiva responsabilidad. -/
+  | propuestaDelPresidentePreviaDeliberacion
+  /-- [CE 92.2] Mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de
+  los Diputados. -/
+  | propuestaDelPresidenteAutorizadaPorElCongreso
+  /-- [CE 99.5] Agotado el procedimiento de investidura: transcurridos dos meses desde la primera
+  votación sin que el Congreso haya investido a ningún candidato. -/
+  | procedimientoDeInvestiduraAgotado
+  /-- [CE 122.3] A propuesta del Congreso y del Senado, cuatro vocales cada uno, elegidos por mayoría de
+  tres quintos de sus miembros; los otros doce, entre Jueces y Magistrados en los términos de la ley
+  orgánica. -/
+  | propuestaDeLasCamarasPorTresQuintos
+  /-- [CE 123.2] A propuesta del Consejo General del Poder Judicial. -/
+  | propuestaDelConsejoGeneralDelPoderJudicial
+  /-- [CE 124.4] A propuesta del Gobierno, oído el Consejo General del Poder Judicial. -/
+  | propuestaDelGobiernoOidoElConsejoGeneralDelPoderJudicial
+  /-- [CE 159.1] A propuesta del Congreso, del Senado, del Gobierno o del Consejo General del Poder
+  Judicial, según el miembro de que se trate, con la mayoría de tres quintos en las dos Cámaras. -/
+  | propuestaDelOrganoQueCorrespondeAl159
+  /-- [CE 160] A propuesta del Tribunal Constitucional en pleno y entre sus miembros. -/
+  | propuestaDelTribunalConstitucionalEnPleno
   deriving Repr, DecidableEq
 
-/-- [CE 62] Lo que el precepto añade a cada función: nombrar y separar a los miembros del Gobierno,
-a propuesta de su Presidente (letra e); presidir el Consejo de Ministros, a petición del Presidente
-del Gobierno (letra g); expedir los decretos acordados en el Consejo de Ministros (letra f); y
-conferir empleos, conceder honores y ejercer el derecho de gracia con arreglo a las leyes (letras f e
+/-- Lo que el precepto añade a cada función. Del art. 62: nombrar y separar a los miembros del
+Gobierno, a propuesta de su Presidente (letra e); presidir el Consejo de Ministros, a petición del
+Presidente del Gobierno (letra g); expedir los decretos acordados en el Consejo de Ministros (letra f);
+y conferir empleos, conceder honores y ejercer el derecho de gracia con arreglo a las leyes (letras f e
 i). «Con arreglo a las leyes» no alcanza a los decretos de la letra f, cuyo requisito es el acuerdo
-del Consejo de Ministros. -/
+del Consejo de Ministros.
+
+Y del precepto que atribuye la función fuera del art. 62, que también exige algo para ejercerla: la
+disolución anticipada del art. 115.1, la disolución del art. 99.5, el referéndum del art. 92.2 y los
+nombramientos de los arts. 122.3, 123.2, 124.4, 159.1 y 160. Ninguno de esos preceptos deja el acto en
+manos del Rey: todos dicen «a propuesta de» quién o con qué presupuesto se ejerce.
+
+Caso: decretar la disolución anticipada de las Cámaras sin la propuesta del Presidente del Gobierno no
+es conforme, y nombrar al Fiscal General del Estado sin propuesta del Gobierno oído el Consejo General
+del Poder Judicial, tampoco.
+Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1 y 160
+(`python3 -I scripts/norma.py articulo 92 99 115 122 123 124 159 160`). -/
 def RequisitoDe : FuncionDelRey → Requisito
   | .nombrarMinistros | .separarMinistros => .propuestaDelPresidente
   | .presidirConsejoDeMinistros => .peticionDelPresidente
   | .expedirDecretos => .acordadoEnConsejoDeMinistros
   | .conferirEmpleos | .concederHonores | .derechoDeGracia => .conArregloALaLey
   | .declararLaGuerra | .hacerLaPaz => .previaAutorizacionDeLasCortes
+  | .disolverCortesAnticipadamente => .propuestaDelPresidentePreviaDeliberacion
+  | .convocarReferendum => .propuestaDelPresidenteAutorizadaPorElCongreso
+  | .disolverCortesArticulo99 => .procedimientoDeInvestiduraAgotado
+  | .nombrarVocalesDelConsejoGeneralDelPoderJudicial => .propuestaDeLasCamarasPorTresQuintos
+  | .nombrarPresidenteDelTribunalSupremo => .propuestaDelConsejoGeneralDelPoderJudicial
+  | .nombrarFiscalGeneralDelEstado => .propuestaDelGobiernoOidoElConsejoGeneralDelPoderJudicial
+  | .nombrarMagistradosDelTribunalConstitucional => .propuestaDelOrganoQueCorrespondeAl159
+  | .nombrarPresidenteDelTribunalConstitucional => .propuestaDelTribunalConstitucionalEnPleno
   | _ => .ninguno
 
 /-- [CE 62] Ejercicio de una función del Rey, con lo que se ha cumplido y si el acto es general. -/
@@ -1247,7 +1359,14 @@ structure Ejercicio where
 
 /-- [CE 62] El ejercicio es conforme si se cumple la condición que el precepto pide para esa función
 —cuando pide alguna— y si no se indulta con carácter general: el derecho de gracia no puede
-autorizar indultos generales. -/
+autorizar indultos generales.
+
+Caso: decretar la disolución anticipada de las Cámaras sin la propuesta del Presidente del Gobierno no
+es conforme, porque el art. 115.1 la exige; nombrar al Fiscal General del Estado sin propuesta del
+Gobierno oído el Consejo General del Poder Judicial tampoco (art. 124.4); convocar un referéndum sin
+propuesta ni autorización del Congreso, tampoco (art. 92.2); y nombrar al Presidente del Tribunal Supremo
+sin propuesta del Consejo General del Poder Judicial, tampoco (art. 123.2).
+Fuente: arts. 92.2, 115.1, 123.2 y 124.4 (`python3 -I scripts/norma.py articulo 92 115 123 124`). -/
 def EjercicioConforme (e : Ejercicio) : Prop :=
   (RequisitoDe e.funcion = .ninguno ∨ e.requisitoCumplido = true) ∧
     ¬ (e.funcion = .derechoDeGracia ∧ e.indultoGeneral = true)
@@ -1261,15 +1380,66 @@ example : EjercicioConforme ⟨.sancionarLeyes, false, false⟩ := by decide
 example : EjercicioConforme ⟨.derechoDeGracia, true, false⟩ := by decide
 example : ¬ EjercicioConforme ⟨.derechoDeGracia, true, true⟩ := by decide
 
+/-- [CE 115.1] Decretar la disolución anticipada de las Cámaras exige la propuesta del Presidente del
+Gobierno: sin ella el ejercicio no es conforme. Es el caso del informe adversarial. -/
+example : ¬ EjercicioConforme { funcion := .disolverCortesAnticipadamente, requisitoCumplido := false } := by decide
+/-- [CE 92.2] Convocar un referéndum consultivo exige propuesta del Presidente del Gobierno y
+autorización previa del Congreso: sin ellas no es conforme. -/
+example : ¬ EjercicioConforme { funcion := .convocarReferendum, requisitoCumplido := false } := by decide
+/-- [CE 124.4] Nombrar al Fiscal General del Estado exige propuesta del Gobierno, oído el Consejo
+General del Poder Judicial. -/
+example : ¬ EjercicioConforme { funcion := .nombrarFiscalGeneralDelEstado, requisitoCumplido := false } := by decide
+/-- [CE 123.2] Nombrar al Presidente del Tribunal Supremo exige propuesta del Consejo General del Poder
+Judicial. -/
+example : ¬ EjercicioConforme { funcion := .nombrarPresidenteDelTribunalSupremo, requisitoCumplido := false } := by decide
+/-- Y con la propuesta cumplida sí es conforme: no es que el modelo niegue toda conformidad, es que
+exige lo que el precepto pide. -/
+example : EjercicioConforme { funcion := .disolverCortesAnticipadamente, requisitoCumplido := true } := by decide
+example : EjercicioConforme { funcion := .convocarReferendum, requisitoCumplido := true } := by decide
+
 /-- El Rey no puede autorizar indultos generales: el derecho de gracia se ejerce con arreglo a la
 ley ([CE 62]). -/
 theorem no_hay_indultos_generales : ¬ EjercicioConforme ⟨.derechoDeGracia, true, true⟩ := by decide
 
 /-- Las funciones para las que el art. 62 no pide ninguna condición previa se ejercen sin acreditar
-requisito alguno: la conformidad no puede exigir lo que el precepto no pide. -/
+requisito alguno: la conformidad no puede exigir lo que el precepto no pide. La hipótesis ya no es
+vacía: las funciones que el texto atribuye fuera del art. 62 tienen todas su requisito. -/
 theorem sin_requisito_no_hay_nada_que_acreditar (f : FuncionDelRey) (h : RequisitoDe f = .ninguno) :
     EjercicioConforme ⟨f, false, false⟩ := by
   cases f <;> simp_all [RequisitoDe, EjercicioConforme]
+
+/-- Toda función que el texto atribuye al Rey fuera de los arts. 62, 63 y 65 tiene una condición previa
+que acreditar: ninguno de esos preceptos deja el acto en manos del Rey ([CE 92.2], [CE 99.5],
+[CE 115.1], [CE 122.3], [CE 123.2], [CE 124.4], [CE 159.1], [CE 160]). -/
+theorem fuera_del_62_toda_funcion_tiene_requisito (f : FuncionDelRey)
+    (h : (preceptoQueLaAtribuye f).articulo ∉ [62, 63, 65]) : RequisitoDe f ≠ .ninguno := by
+  cases f <;> simp_all [RequisitoDe, preceptoQueLaAtribuye]
+
+/-- La disolución anticipada exige la propuesta del Presidente del Gobierno, no una genérica
+([CE 115.1]). -/
+theorem la_disolucion_anticipada_exige_propuesta_del_presidente :
+    RequisitoDe .disolverCortesAnticipadamente = .propuestaDelPresidentePreviaDeliberacion := rfl
+
+/-- El referéndum consultivo exige propuesta del Presidente y autorización del Congreso ([CE 92.2]). -/
+theorem el_referendum_exige_propuesta_y_autorizacion :
+    RequisitoDe .convocarReferendum = .propuestaDelPresidenteAutorizadaPorElCongreso := rfl
+
+/-- El Fiscal General del Estado exige propuesta del Gobierno oído el Consejo General del Poder
+Judicial ([CE 124.4]). -/
+theorem el_fiscal_general_exige_propuesta_del_gobierno :
+    RequisitoDe .nombrarFiscalGeneralDelEstado =
+      .propuestaDelGobiernoOidoElConsejoGeneralDelPoderJudicial := rfl
+
+/-- El Presidente del Tribunal Supremo exige propuesta del Consejo General del Poder Judicial
+([CE 123.2]). -/
+theorem el_presidente_del_supremo_exige_propuesta_del_consejo :
+    RequisitoDe .nombrarPresidenteDelTribunalSupremo =
+      .propuestaDelConsejoGeneralDelPoderJudicial := rfl
+
+/-- El Presidente del Tribunal Constitucional exige propuesta del Pleno ([CE 160]). -/
+theorem el_presidente_del_constitucional_exige_propuesta_del_pleno :
+    RequisitoDe .nombrarPresidenteDelTribunalConstitucional =
+      .propuestaDelTribunalConstitucionalEnPleno := rfl
 
 /-- Nombrar a los miembros del Gobierno exige propuesta de su Presidente ([CE 62]). -/
 theorem los_ministros_los_nombra_el_rey_a_propuesta_del_presidente :
