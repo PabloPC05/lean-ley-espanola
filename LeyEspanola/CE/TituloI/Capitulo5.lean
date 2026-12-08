@@ -8,12 +8,350 @@ import LeyEspanola.CE.Estructura
 /-!
 # Título I. Capítulo quinto. Suspensión de los derechos y libertades (art. 55)
 
-PENDIENTE de formalizar. Rango para la cobertura: `--rango 55`. Reglas en `AGENTS.md`;
-modelo a seguir: `LeyEspanola/CE/TituloX.lean`.
+Se formaliza:
+* la lista cerrada de derechos que pueden suspenderse al declararse el estado de excepción o de
+  sitio ([CE 55.1]);
+* la excepción del art. 17.3 en el estado de excepción ([CE 55.1]);
+* que en estado de alarma no se suspende ningún derecho ([CE 55.1]);
+* que la suspensión exige declaración del estado ([CE 55.1]);
+* los derechos que una ley orgánica puede permitir suspender de forma individual y con qué
+  requisitos ([CE 55.2]);
+* la responsabilidad penal por el uso injustificado o abusivo de esas facultades ([CE 55.2]).
+
+Simplificaciones:
+* El art. 55.1 remite a los estados del art. 116 y a sus «términos previstos en la Constitución».
+  Se toma la declaración del estado como dato de `Coyuntura` y no se formaliza aquí quién la acuerda
+  ni con qué mayoría: eso está en el art. 116 (Título V), al que se enlaza en
+  `suspendidoEnCoyuntura`.
+* El art. 55.2 no fija ni la forma, ni los casos, ni el contenido del control parlamentario o de la
+  intervención judicial: se modelan como requisitos que la ley orgánica debe cumplir.
+* No se formaliza el alcance de la suspensión (qué parte de cada derecho cede): el art. 55 dice qué
+  derechos pueden suspenderse, no en qué medida.
+
+Interpretación:
+* El art. 55.1 enumera artículos enteros (17, 19, 21) y apartados sueltos (18.2, 18.3, 20.1.a,
+  20.1.d, 20.5, 28.2, 37.2). Un derecho referido sin apartado (`apartado := none`) es el artículo
+  entero: por eso «el artículo 17» comprende el 17.3 y no puede suspenderse así en estado de
+  excepción, mientras que sus apartados 1, 2 y 4 sí pueden suspenderse por separado.
+* De las letras del art. 20.1 solo se suspenden la a) y la d): la b) (creación literaria y
+  artística) y la c) (libertad de cátedra) quedan fuera de la lista.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo5
 
 open LeyEspanola
+
+/-! ## Los derechos y su referencia
+
+El art. 55 habla de artículos enteros, de apartados y, en el art. 20.1, de letras. Por eso el
+término del modelo es `Derecho` y no `Precepto`: `dePrecepto` traduce un precepto a esa
+referencia. -/
+
+/-- Un derecho del Título I con la precisión que usa el art. 55. `apartado := none` es el artículo
+entero; `letra` solo se usa donde el texto distingue letras (art. 20.1). -/
+structure Derecho where
+  articulo : Articulo
+  apartado : Option Nat := none
+  letra : Option Char := none
+  deriving Repr, DecidableEq
+
+/-- El derecho que corresponde a un precepto: mismo artículo y apartado, sin letra. -/
+def dePrecepto (p : Precepto) : Derecho := ⟨p.articulo, p.apartado, none⟩
+
+/-- ¿La referencia alcanza al apartado 3 del art. 17, que el art. 55.1 exceptúa en estado de
+excepción? -/
+def Derecho.incluye17_3 (d : Derecho) : Bool :=
+  d.articulo == 17 && (d.apartado == none || d.apartado == some 3)
+
+/-- Los preceptos citables de un artículo: sus apartados o, si no tiene, el artículo entero. -/
+def preceptosDe (a : Articulo) : List Precepto :=
+  match numApartados a with
+  | 0 => [{ articulo := a }]
+  | n => (List.range n).map (fun i => { articulo := a, apartado := some (i + 1) })
+
+/-- La referencia `r` del texto comprende al derecho `d`: mismo artículo y, cuando la referencia
+precisa apartado o letra, los mismos. -/
+def Comprende (r d : Derecho) : Bool :=
+  r.articulo == d.articulo &&
+  (r.apartado == none || r.apartado == d.apartado) &&
+  (r.letra == none || r.letra == d.letra)
+
+/-! ## Estado de excepción y de sitio (art. 55.1) -/
+
+/-- [CE 55.1] La lista cerrada: artículos 17, 18.2, 18.3, 19, 20.1.a), 20.1.d), 20.5, 21, 28.2 y
+37.2. -/
+def listaSuspendibles : List Derecho :=
+  [{ articulo := 17 },
+   { articulo := 18, apartado := some 2 },
+   { articulo := 18, apartado := some 3 },
+   { articulo := 19 },
+   { articulo := 20, apartado := some 1, letra := some 'a' },
+   { articulo := 20, apartado := some 1, letra := some 'd' },
+   { articulo := 20, apartado := some 5 },
+   { articulo := 21 },
+   { articulo := 28, apartado := some 2 },
+   { articulo := 37, apartado := some 2 }]
+
+/-- [CE 55.1] Un derecho puede suspenderse al declararse el estado de excepción o de sitio si está
+en la lista cerrada del art. 55.1. -/
+def suspendible (d : Derecho) : Bool := listaSuspendibles.any (fun r => Comprende r d)
+
+/-- [CE 55.1] La suspensión solo cabe en estado de excepción o de sitio, nunca en estado de alarma,
+y en estado de excepción se exceptúa el apartado 3 del art. 17. -/
+def suspendibleEn (e : EstadoExcepcional) (d : Derecho) : Bool :=
+  match e with
+  | .alarma => false
+  | .excepcion => suspendible d && !(d.incluye17_3)
+  | .sitio => suspendible d
+
+/-- La lista del art. 55.1 solo contiene derechos del Título I. -/
+theorem lista_en_el_titulo_i : listaSuspendibles.all (fun d => d.articulo.enTitulo .i) = true := by
+  decide
+
+/-- Cada referencia de la lista es suspendible en estado de sitio. -/
+theorem lista_suspendible : listaSuspendibles.all (fun d => suspendibleEn .sitio d) = true := by
+  decide
+
+/-- Ningún derecho se suspende en estado de alarma: el art. 55.1 solo lo permite en los estados de
+excepción y de sitio. -/
+theorem nada_se_suspende_en_alarma (d : Derecho) : suspendibleEn .alarma d = false := by
+  simp [suspendibleEn]
+
+/-- En el Título I los únicos artículos con algún apartado suspendible son los siete que enumera el
+art. 55.1: 17, 18, 19, 20, 21, 28 y 37. (Se recorren hasta diez apartados, los que tiene el art. 27,
+el más largo del Título.) -/
+theorem articulos_de_la_lista :
+    ((List.range 46).map (· + 10)).all (fun a =>
+      ((List.range 11).any (fun k =>
+          suspendible { articulo := a, apartado := if k == 0 then none else some k })) ==
+      ([17, 18, 19, 20, 21, 28, 37].any (fun b => b == a))) = true := by
+  decide
+
+/-- Ningún derecho fuera de la lista del art. 55.1 se suspende, ni siquiera en estado de sitio. -/
+theorem fuera_de_la_lista (d : Derecho) (h : suspendible d = false) (e : EstadoExcepcional) :
+    suspendibleEn e d = false := by
+  cases e <;> simp [suspendibleEn, h]
+
+/-- El art. 17.3 no se suspende en estado de excepción: la información al detenido y la asistencia de
+abogado se mantienen. -/
+theorem art17_3_no_se_suspende_en_excepcion :
+    suspendibleEn .excepcion { articulo := 17, apartado := some 3 } = false := by
+  decide
+
+/-- Tampoco puede suspenderse «el artículo 17» en bloque en estado de excepción, porque comprende el
+apartado 3; hay que suspender los apartados 1, 2 y 4 por separado. -/
+theorem art17_entero_no_se_suspende_en_excepcion :
+    suspendibleEn .excepcion { articulo := 17 } = false := by
+  decide
+
+/-- En estado de excepción sí se suspende el 17.2: el plazo máximo de setenta y dos horas de la
+detención preventiva puede quedar sin efecto. -/
+theorem art17_2_se_suspende_en_excepcion :
+    suspendibleEn .excepcion { articulo := 17, apartado := some 2 } = true := by
+  decide
+
+/-- En estado de sitio el art. 17.3 sí puede suspenderse: la excepción del art. 55.1 vale solo para
+el estado de excepción. -/
+theorem art17_3_se_suspende_en_sitio :
+    suspendibleEn .sitio { articulo := 17, apartado := some 3 } = true := by
+  decide
+
+/-- El domicilio (18.2) y el secreto de las comunicaciones (18.3) se suspenden; el honor y la
+intimidad (18.1) y la limitación del uso de la informática (18.4) no. -/
+theorem art18_1_no_art18_2_si :
+    suspendible { articulo := 18, apartado := some 1 } = false ∧
+    suspendible { articulo := 18, apartado := some 4 } = false ∧
+    suspendible { articulo := 18, apartado := some 2 } = true ∧
+    suspendible { articulo := 18, apartado := some 3 } = true := by
+  decide
+
+/-- De las libertades del art. 20 solo ceden el 20.1.a) y el 20.1.d) y el 20.5. -/
+example : suspendible { articulo := 20, apartado := some 1, letra := some 'a' } = true := by decide
+example : suspendible { articulo := 20, apartado := some 5 } = true := by decide
+
+/-- La libertad de creación literaria y artística (20.1.b) y la libertad de cátedra (20.1.c) no están
+en la lista. -/
+theorem art20_1_b_c_no_se_suspenden :
+    suspendible { articulo := 20, apartado := some 1, letra := some 'b' } = false ∧
+    suspendible { articulo := 20, apartado := some 1, letra := some 'c' } = false := by
+  decide
+
+/-- El apartado 1 del art. 20 sin letra tampoco es suspendible: el texto solo permite las letras a) y
+d). -/
+example : suspendible { articulo := 20, apartado := some 1 } = false := by decide
+
+/-- La libertad sindical (28.1) no se suspende; el derecho de huelga (28.2) sí. -/
+example : suspendible { articulo := 28, apartado := some 1 } = false := by decide
+example : suspendible { articulo := 28, apartado := some 2 } = true := by decide
+
+/-- La negociación colectiva (37.1) no se suspende; las medidas de conflicto colectivo (37.2) sí. -/
+example : suspendible { articulo := 37, apartado := some 1 } = false := by decide
+example : suspendible { articulo := 37, apartado := some 2 } = true := by decide
+
+/-- El derecho a la vida y a la integridad física (15), la tutela judicial efectiva (24.1) y la
+libertad ideológica (16.1) no son suspendibles ni en estado de sitio. -/
+theorem no_suspendibles_ni_en_sitio :
+    suspendibleEn .sitio { articulo := 15 } = false ∧
+    suspendibleEn .sitio { articulo := 24, apartado := some 1 } = false ∧
+    suspendibleEn .sitio { articulo := 16, apartado := some 1 } = false := by
+  decide
+
+/-- [CE 55.1] La suspensión exige que se haya acordado la declaración del estado de excepción o de
+sitio «en los términos previstos en la Constitución»: sin estado declarado no cede ningún derecho.
+-- ENLACE: CE art. 116 (TituloV) -/
+def suspendidoEnCoyuntura (c : Coyuntura) (d : Derecho) : Bool :=
+  match c.estado with
+  | some .excepcion => suspendibleEn .excepcion d
+  | some .sitio => suspendibleEn .sitio d
+  | _ => false
+
+/-- Sin estado declarado no hay suspensión de derechos. -/
+theorem sin_estado_no_hay_suspension (c : Coyuntura) (h : c.estado = none) (d : Derecho) :
+    suspendidoEnCoyuntura c d = false := by
+  simp [suspendidoEnCoyuntura, h]
+
+/-- En una coyuntura normal el domicilio sigue siendo inviolable. -/
+example : suspendidoEnCoyuntura Coyuntura.normal { articulo := 18, apartado := some 2 } = false :=
+  by decide
+
+/-- Declarado el estado de sitio, el art. 17.3 queda suspendido. -/
+example : suspendidoEnCoyuntura { estado := some .sitio } { articulo := 17, apartado := some 3 } =
+    true := by decide
+
+/-- Declarado el estado de excepción, el art. 17.3 no. -/
+example : suspendidoEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
+    false := by decide
+
+/-! ## Suspensión individual (art. 55.2) -/
+
+/-- [CE 55.2] Una ley orgánica puede permitir suspender de forma individual los derechos de los arts.
+17.2, 18.2 y 18.3, para personas determinadas y en relación con investigaciones por bandas armadas o
+elementos terroristas. -/
+def suspendibleIndividualmente (p : Precepto) : Bool :=
+  (p == { articulo := 17, apartado := some 2 }) ||
+  (p == { articulo := 18, apartado := some 2 }) ||
+  (p == { articulo := 18, apartado := some 3 })
+
+/-- Suspensión individual acordada al amparo del art. 55.2. -/
+structure SuspensionIndividual where
+  /-- Derecho suspendido. -/
+  precepto : Precepto
+  /-- Norma que la habilita: «una ley orgánica». -/
+  norma : TipoNorma
+  /-- La ley determina la forma y los casos. -/
+  formaYcasos : Bool
+  /-- «Con la necesaria intervención judicial». -/
+  intervencionJudicial : Bool
+  /-- «Y el adecuado control parlamentario». -/
+  controlParlamentario : Bool
+  /-- Para personas determinadas, no de forma general. -/
+  personaDeterminada : Bool
+  /-- En relación con investigaciones por bandas armadas o elementos terroristas. -/
+  investigacionTerrorismo : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 55.2] La suspensión individual es válida si el derecho está en la lista del precepto, la
+habilita una ley orgánica y concurren todos los requisitos. -/
+def SuspensionIndividual.Valida (s : SuspensionIndividual) : Prop :=
+  suspendibleIndividualmente s.precepto = true ∧ s.norma = .leyOrganica ∧ s.formaYcasos = true ∧
+  s.intervencionJudicial = true ∧ s.controlParlamentario = true ∧ s.personaDeterminada = true ∧
+  s.investigacionTerrorismo = true
+
+instance (s : SuspensionIndividual) : Decidable s.Valida := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Suspensión individual del art. 17.2 conforme con el art. 55.2. -/
+def suspensionConforme : SuspensionIndividual where
+  precepto := { articulo := 17, apartado := some 2 }
+  norma := .leyOrganica
+  formaYcasos := true
+  intervencionJudicial := true
+  controlParlamentario := true
+  personaDeterminada := true
+  investigacionTerrorismo := true
+
+example : suspensionConforme.Valida := by decide
+
+/-- Sin intervención judicial no hay suspensión individual válida. -/
+example : ¬ ({ suspensionConforme with intervencionJudicial := false }).Valida := by decide
+
+/-- Sin control parlamentario tampoco. -/
+example : ¬ ({ suspensionConforme with controlParlamentario := false }).Valida := by decide
+
+/-- Una ley ordinaria no basta: el art. 55.2 exige ley orgánica. -/
+example : ¬ ({ suspensionConforme with norma := .leyOrdinaria }).Valida := by decide
+
+/-- El art. 17.3 no puede suspenderse individualmente, aunque la ley orgánica lo pretenda y concurran
+todos los requisitos. -/
+example : ¬ ({ suspensionConforme with precepto := { articulo := 17, apartado := some 3 } }).Valida :=
+  by decide
+
+/-- La suspensión individual se dirige a personas determinadas: una suspensión general no encaja en
+el art. 55.2. -/
+example : ¬ ({ suspensionConforme with personaDeterminada := false }).Valida := by decide
+
+/-- Sin la necesaria intervención judicial no hay suspensión individual válida. -/
+theorem sin_intervencion_judicial_no_hay_suspension (s : SuspensionIndividual)
+    (h : s.intervencionJudicial = false) : ¬ s.Valida := by
+  simp [SuspensionIndividual.Valida, h]
+
+/-- Los únicos derechos suspendibles individualmente en todo el Título I son el 17.2, el 18.2 y el
+18.3. -/
+theorem lista_individual :
+    ((List.range 46).flatMap (fun i => preceptosDe (i + 10))).all (fun p =>
+      (suspendibleIndividualmente p ==
+        ((p == { articulo := 17, apartado := some 2 }) ||
+         (p == { articulo := 18, apartado := some 2 }) ||
+         (p == { articulo := 18, apartado := some 3 })))) = true := by
+  decide
+
+/-- Lo que el art. 55.2 permite suspender de forma individual también está en la lista del art. 55.1,
+que es la que opera en estado de excepción y de sitio. -/
+theorem individual_tambien_en_la_lista :
+    ((List.range 46).flatMap (fun i => preceptosDe (i + 10))).all (fun p =>
+      !(suspendibleIndividualmente p) || suspendible (dePrecepto p)) = true := by
+  decide
+
+/-- Uso de las facultades que la ley orgánica del art. 55.2 reconoce. -/
+inductive UsoFacultades where
+  | justificado
+  | injustificado
+  | abusivo
+  deriving Repr, DecidableEq
+
+/-- [CE 55.2] La utilización injustificada o abusiva de las facultades produce responsabilidad
+penal, como violación de los derechos y libertades reconocidos por las leyes. -/
+def UsoFacultades.ResponsabilidadPenal : UsoFacultades → Prop
+  | .justificado => False
+  | .injustificado => True
+  | .abusivo => True
+
+instance (u : UsoFacultades) : Decidable (UsoFacultades.ResponsabilidadPenal u) := by
+  cases u
+  · exact inferInstanceAs (Decidable False)
+  · exact inferInstanceAs (Decidable True)
+  · exact inferInstanceAs (Decidable True)
+
+/-- El uso justificado no genera responsabilidad penal. -/
+example : ¬ UsoFacultades.ResponsabilidadPenal .justificado := by decide
+
+/-- El uso abusivo sí. -/
+example : UsoFacultades.ResponsabilidadPenal .abusivo := by decide
+
+/-- El uso injustificado también. -/
+example : UsoFacultades.ResponsabilidadPenal .injustificado := by decide
+
+/-- Toda utilización de las facultades del art. 55.2 que no sea justificada produce responsabilidad
+penal. -/
+theorem uso_no_justificado_penal (u : UsoFacultades) (h : u ≠ .justificado) :
+    UsoFacultades.ResponsabilidadPenal u := by
+  cases u <;> simp_all [UsoFacultades.ResponsabilidadPenal]
+
+/-! ## Propuestas para el núcleo
+
+`Derecho` (artículo, apartado y letra) hace falta en todo lo que suspende o limita derechos, no solo
+en el art. 55: el Título V declara los estados del art. 116 y las limitaciones que los acompañan, y el
+Título IX enjuicia las normas que afectan a esos derechos. Convendría subirlo a `Nucleo` junto con
+`Comprende`, `dePrecepto` y `preceptosDe` (los preceptos citables de un artículo, a partir de
+`Estructura.numApartados`), que también sirven a los arts. 53 y 161. -/
 
 end LeyEspanola.CE.TituloI.Capitulo5
