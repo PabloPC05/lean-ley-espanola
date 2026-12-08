@@ -533,13 +533,11 @@ Decretos Legislativos.
 
 Interpretación: solo se modela la dirección que dice el texto —con legislación delegada, el título es
 Decreto Legislativo—; la conversa, que una disposición del Gobierno sin legislación delegada no sea
-Decreto Legislativo, no está en la fuente y se añade para que el título sea único.
+Decreto Legislativo, no está en la fuente, que dice que el precepto «carece de contenido jurídico
+propio», y se añade para que el título sea único.
 Caso: una disposición del Gobierno con rango de ley no delegada (un decreto-ley) no es Decreto
 Legislativo: el modelo devuelve `none`.
-Fuente: no encontrada en las fuentes admitidas: la Sinopsis del art. 85
-(https://constitucion.congreso.es/detalle-articulo?numero=85) dice que el precepto «carece de
-contenido jurídico propio» y no trata qué título reciben las disposiciones del Gobierno sin
-legislación delegada. -/
+Fuente: no encontrada en las fuentes admitidas. -/
 def TituloQueCorresponde (contieneLegislacionDelegada : Bool) : Option TipoNorma :=
   if contieneLegislacionDelegada then some .decretoLegislativo else none
 
