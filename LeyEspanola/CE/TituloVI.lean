@@ -8,12 +8,890 @@ import LeyEspanola.CE.Estructura
 /-!
 # Título VI. Del Poder Judicial (arts. 117-127)
 
-PENDIENTE de formalizar. Rango para la cobertura: `--rango 117-127`. Reglas en `AGENTS.md`;
-modelo a seguir: `LeyEspanola/CE/TituloX.lean`.
+Se formaliza:
+* quién administra justicia y quién ejerce la potestad jurisdiccional, y qué funciones pueden
+  ejercer los Juzgados y Tribunales ([CE 117.1], [CE 117.3], [CE 117.4]);
+* las medidas que pueden adoptarse sobre un Juez o Magistrado ([CE 117.2]);
+* el ámbito de la jurisdicción militar y la prohibición de los Tribunales de excepción ([CE 117.5],
+  [CE 117.6]);
+* el deber de cumplir las resoluciones firmes y de colaborar ([CE 118]);
+* la justicia gratuita ([CE 119]);
+* la publicidad de las actuaciones y la motivación de las sentencias ([CE 120.1], [CE 120.3]);
+* la indemnización por error judicial o funcionamiento anormal ([CE 121]);
+* la reserva de ley orgánica sobre el poder judicial y la composición del Consejo General del Poder
+  Judicial ([CE 122.1], [CE 122.2], [CE 122.3]);
+* la superioridad del Tribunal Supremo y el nombramiento de su Presidente ([CE 123.1], [CE 123.2]);
+* los principios de actuación del Ministerio Fiscal, la ley de su estatuto y el nombramiento del
+  Fiscal General del Estado ([CE 124.2], [CE 124.3], [CE 124.4]);
+* la participación de los ciudadanos en la Administración de Justicia ([CE 125]);
+* la dependencia de la policía judicial ([CE 126]);
+* las incompatibilidades de Jueces, Magistrados y Fiscales ([CE 127.1], [CE 127.2]).
+
+Interpretaciones:
+* El art. 117.1 proclama que la justicia emana del pueblo y enumera los atributos de Jueces y
+  Magistrados (independientes, inamovibles, responsables y sometidos únicamente al imperio de la
+  ley). Se formaliza el reparto de la función («se administra ... por Jueces y Magistrados
+  integrantes del poder judicial»); la proclamación queda fuera. La inamovilidad se desarrolla en
+  el art. 117.2 y la independencia, en los arts. 117.5 y 127.2.
+* «Más de quince años de ejercicio» (arts. 122.3 y 159.2) se modela como `anios > 15`: quince años
+  justos no bastan.
+* En el art. 124.3 y en el 127.2, «la ley» se modela como norma con rango de ley
+  (`TipoNorma.rangoDeLey`); la exclusión del decreto-ley en determinadas materias es materia del
+  art. 86 (Título III) y no se duplica aquí.
+* En el art. 125, la «forma» y los concretos procesos penales en que cabe el Jurado quedan a la ley
+  (se registran como datos); se formaliza el límite de que el Jurado solo alcanza a lo penal.
+* En el art. 126, las funciones de averiguación del delito y descubrimiento y aseguramiento del
+  delincuente se oponen a «otras funciones» policiales; solo las primeras quedan bajo la
+  dependencia de Jueces, Tribunales y Ministerio Fiscal.
+
+No formalizado:
+- [CE 120.2] no formalizado: manda que el procedimiento sea «predominantemente oral», sin fijar una regla comprobable; su concreción corresponde a las leyes de procedimiento.
+- [CE 124.1] no formalizado: enumera los fines del Ministerio Fiscal sin fijar una regla comprobable; el modo de actuación (de oficio o a petición de los interesados) se registra con el art. 124.2.
 -/
 
 namespace LeyEspanola.CE.TituloVI
 
 open LeyEspanola
+
+/-! ## Quién administra justicia y quién ejerce la jurisdicción (art. 117) -/
+
+/-- Sujetos que el Título VI pone en relación con la función jurisdiccional. -/
+inductive SujetoJurisdiccional where
+  | juzgado
+  | tribunal
+  | juezOMagistrado
+  | fiscal
+  | gobierno
+  | particular
+  deriving Repr, DecidableEq
+
+/-- [CE 117.1] La justicia se administra «en nombre del Rey por Jueces y Magistrados integrantes
+del poder judicial». Quedan fuera de la declaración la proclamación de que emana del pueblo y los
+atributos que el precepto anuncia (independencia, inamovilidad, responsabilidad y sujeción
+únicamente al imperio de la ley): la inamovilidad se desarrolla en el art. 117.2 y la
+independencia, en los arts. 117.5 y 127.2. -/
+def AdministraJusticia : SujetoJurisdiccional → Prop
+  | .juezOMagistrado => True
+  | _ => False
+
+instance : DecidablePred AdministraJusticia := fun s => by
+  cases s <;> simp only [AdministraJusticia] <;> infer_instance
+
+example : AdministraJusticia .juezOMagistrado := by decide
+example : ¬ AdministraJusticia .gobierno := by decide
+
+/-- El Ministerio Fiscal promueve la acción de la justicia, pero no la administra: no es órgano
+jurisdiccional ([CE 117.1]). -/
+theorem el_fiscal_no_administra_justicia : ¬ AdministraJusticia .fiscal := by decide
+
+/-- [CE 117.3] La potestad jurisdiccional, juzgando y haciendo ejecutar lo juzgado, corresponde
+exclusivamente a los Juzgados y Tribunales determinados por las leyes. -/
+def EjercePotestadJurisdiccional : SujetoJurisdiccional → Prop
+  | .juzgado => True
+  | .tribunal => True
+  | _ => False
+
+instance : DecidablePred EjercePotestadJurisdiccional := fun s => by
+  cases s <;> simp only [EjercePotestadJurisdiccional] <;> infer_instance
+
+example : EjercePotestadJurisdiccional .tribunal := by decide
+example : ¬ EjercePotestadJurisdiccional .particular := by decide
+
+/-- El Gobierno no ejerce la potestad jurisdiccional ([CE 117.3]). -/
+theorem el_gobierno_no_juzga : ¬ EjercePotestadJurisdiccional .gobierno := by decide
+
+/-- Funciones que pueden ejercer los Juzgados y Tribunales. -/
+inductive FuncionJudicial where
+  /-- Art. 117.3. -/
+  | juzgar
+  /-- Art. 117.3. -/
+  | hacerEjecutarLoJuzgado
+  /-- Art. 117.4: atribuida expresamente por ley en garantía de cualquier derecho. -/
+  | atribuidaPorLeyEnGarantiaDeUnDerecho
+  /-- Cualquier otra. -/
+  | otraFuncion
+  deriving Repr, DecidableEq
+
+/-- [CE 117.4] Los Juzgados y Tribunales no ejercen más funciones que las del art. 117.3 y las que
+expresamente les atribuya una ley en garantía de cualquier derecho. -/
+def FuncionAdmisible : FuncionJudicial → Prop
+  | .otraFuncion => False
+  | _ => True
+
+instance : DecidablePred FuncionAdmisible := fun f => by
+  cases f <;> simp only [FuncionAdmisible] <;> infer_instance
+
+example : FuncionAdmisible .atribuidaPorLeyEnGarantiaDeUnDerecho := by decide
+example : ¬ FuncionAdmisible .otraFuncion := by decide
+
+/-! ## Separación, suspensión, traslado y jubilación (art. 117.2) -/
+
+/-- Medidas que pueden adoptarse sobre un Juez o Magistrado. -/
+inductive MedidaSobreJuez where
+  | separacion
+  | suspension
+  | traslado
+  | jubilacion
+  deriving Repr, DecidableEq
+
+/-- Una medida concreta sobre un Juez o Magistrado y sus presupuestos legales. -/
+structure MedidaJudicial where
+  clase : MedidaSobreJuez
+  /-- ¿Concurre alguna de las causas previstas en la ley? -/
+  causaPrevistaEnLey : Bool := false
+  /-- ¿Se han observado las garantías previstas en la ley? -/
+  garantiasPrevistasEnLey : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 117.2] Los Jueces y Magistrados no pueden ser separados, suspendidos, trasladados ni
+jubilados sino por alguna de las causas y con las garantías previstas en la ley. -/
+def MedidaJudicial.Admisible (m : MedidaJudicial) : Prop :=
+  m.causaPrevistaEnLey = true ∧ m.garantiasPrevistasEnLey = true
+
+instance (m : MedidaJudicial) : Decidable m.Admisible :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : MedidaJudicial.Admisible ⟨.jubilacion, true, true⟩ := by decide
+example : ¬ MedidaJudicial.Admisible ⟨.separacion, false, true⟩ := by decide
+
+/-- Sin causa legal no cabe ninguna de las cuatro medidas: la inamovilidad no depende de la clase
+de medida ([CE 117.2]). -/
+theorem ninguna_medida_sin_causa_legal (m : MedidaJudicial) (h : m.causaPrevistaEnLey = false) :
+    ¬ m.Admisible := by
+  simp [MedidaJudicial.Admisible, h]
+
+/-- Sin las garantías legales tampoco, aunque concurra la causa ([CE 117.2]). -/
+theorem ninguna_medida_sin_garantias (m : MedidaJudicial)
+    (h : m.garantiasPrevistasEnLey = false) : ¬ m.Admisible := by
+  simp [MedidaJudicial.Admisible, h]
+
+/-! ## Jurisdicción militar y Tribunales de excepción (arts. 117.5 y 117.6) -/
+
+/-- Asunto y coyuntura a efectos de la jurisdicción militar. -/
+structure AsuntoMilitar where
+  /-- ¿Es un asunto del ámbito estrictamente castrense? -/
+  castrense : Bool := false
+  /-- Coyuntura del momento (estados del art. 116). -/
+  coyuntura : Coyuntura := {}
+  deriving Repr, DecidableEq
+
+/-- [CE 117.5] El principio de unidad jurisdiccional es la base de la organización de los
+Tribunales; la jurisdicción militar se ejerce en el ámbito estrictamente castrense y en los
+supuestos de estado de sitio. Interpretación: de los estados del art. 116 solo el de sitio habilita
+la jurisdicción militar, como dice el texto, y se modela con el campo `coyuntura.estado`. -/
+def JurisdiccionMilitarCompetente (a : AsuntoMilitar) : Prop :=
+  a.castrense = true ∨ a.coyuntura.estado = some .sitio
+
+instance (a : AsuntoMilitar) : Decidable (JurisdiccionMilitarCompetente a) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : JurisdiccionMilitarCompetente { castrense := true } := by decide
+example : ¬ JurisdiccionMilitarCompetente { castrense := false } := by decide
+example : JurisdiccionMilitarCompetente { coyuntura := { estado := some .sitio } } := by decide
+
+/-- Un asunto que no es castrense y no está bajo estado de sitio no puede enjuiciarlo la
+jurisdicción militar ([CE 117.5]). -/
+theorem asunto_ajeno_a_lo_castrense_no_es_de_la_jurisdiccion_militar (a : AsuntoMilitar)
+    (hc : a.castrense = false) (he : a.coyuntura.estado ≠ some .sitio) :
+    ¬ JurisdiccionMilitarCompetente a := by
+  rintro (h | h)
+  · rw [hc] at h
+    exact Bool.noConfusion h
+  · exact he h
+
+/-- Clases de Tribunal que la Constitución menciona. -/
+inductive ClaseTribunal where
+  /-- Art. 117.3. -/
+  | ordinario
+  /-- Art. 117.5. -/
+  | militar
+  /-- Art. 125. -/
+  | consuetudinarioTradicional
+  /-- Art. 117.6. -/
+  | excepcion
+  deriving Repr, DecidableEq
+
+/-- [CE 117.6] Se prohíben los Tribunales de excepción. Las demás clases que la Constitución
+menciona (los ordinarios del art. 117.3, la jurisdicción militar del art. 117.5 y los Tribunales
+consuetudinarios y tradicionales del art. 125) no están prohibidas. -/
+def TribunalProhibido : ClaseTribunal → Prop
+  | .excepcion => True
+  | _ => False
+
+instance : DecidablePred TribunalProhibido := fun t => by
+  cases t <;> simp only [TribunalProhibido] <;> infer_instance
+
+example : TribunalProhibido .excepcion := by decide
+example : ¬ TribunalProhibido .militar := by decide
+
+/-! ## Cumplimiento de resoluciones y colaboración (art. 118) -/
+
+/-- Resolución judicial a efectos del deber de cumplimiento. -/
+structure ResolucionJudicial where
+  /-- ¿Es firme? -/
+  firme : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 118] Es obligado cumplir las sentencias y demás resoluciones firmes de los Jueces y
+Tribunales. Interpretación: el deber se predica de las firmes; las no firmes quedan sujetas a los
+recursos que las leyes prevén. -/
+def DebeCumplirse (r : ResolucionJudicial) : Prop := r.firme = true
+
+instance (r : ResolucionJudicial) : Decidable (DebeCumplirse r) :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- Momentos en que es exigible la colaboración con los Jueces y Tribunales. -/
+inductive Colaboracion where
+  /-- Art. 118. -/
+  | enCursoDelProceso
+  /-- Art. 118. -/
+  | enLaEjecucionDeLoResuelto
+  /-- Fuera de los dos momentos anteriores. -/
+  | fueraDelProceso
+  deriving Repr, DecidableEq
+
+/-- [CE 118] La colaboración es exigible «en el curso del proceso y en la ejecución de lo
+resuelto»; fuera de esos dos momentos el precepto no la impone. -/
+def ColaboracionExigible : Colaboracion → Prop
+  | .fueraDelProceso => False
+  | _ => True
+
+instance : DecidablePred ColaboracionExigible := fun c => by
+  cases c <;> simp only [ColaboracionExigible] <;> infer_instance
+
+example : DebeCumplirse ⟨true⟩ := by decide
+example : ¬ DebeCumplirse ⟨false⟩ := by decide
+example : ColaboracionExigible .enLaEjecucionDeLoResuelto := by decide
+example : ¬ ColaboracionExigible .fueraDelProceso := by decide
+
+/-- Una resolución firme obliga, sin que su contenido pueda discutirse por la vía de no cumplirla
+([CE 118]). -/
+theorem resolucion_firme_obliga : DebeCumplirse ⟨true⟩ := by decide
+
+/-! ## Justicia gratuita (art. 119) -/
+
+/-- [CE 119] La justicia es gratuita cuando lo disponga la ley y, en todo caso, respecto de quienes
+acrediten insuficiencia de recursos para litigar. -/
+def JusticiaGratuita (loDisponeLaLey insuficienciaAcreditada : Bool) : Prop :=
+  loDisponeLaLey = true ∨ insuficienciaAcreditada = true
+
+instance (a b : Bool) : Decidable (JusticiaGratuita a b) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : JusticiaGratuita false true := by decide
+example : ¬ JusticiaGratuita false false := by decide
+example : JusticiaGratuita true false := by decide
+
+/-- La insuficiencia de recursos acreditada basta por sí sola: el precepto dice «en todo caso»
+([CE 119]). -/
+theorem insuficiencia_de_recursos_siempre_da_gratuidad (loDisponeLaLey : Bool) :
+    JusticiaGratuita loDisponeLaLey true := by
+  cases loDisponeLaLey <;> decide
+
+/-! ## Publicidad y motivación (art. 120) -/
+
+/-- Una actuación judicial y la eventual excepción legal de publicidad. -/
+structure ActuacionJudicial where
+  /-- ¿Prevé la ley de procedimiento una excepción a la publicidad? -/
+  excepcionLegalDePublicidad : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 120.1] Las actuaciones judiciales serán públicas, con las excepciones que prevean las leyes
+de procedimiento. -/
+def ActuacionJudicial.Publica (a : ActuacionJudicial) : Prop :=
+  a.excepcionLegalDePublicidad = false
+
+instance (a : ActuacionJudicial) : Decidable a.Publica :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- Una sentencia y sus requisitos de forma. -/
+structure Sentencia where
+  /-- ¿Está motivada? -/
+  motivada : Bool := false
+  /-- ¿Se ha pronunciado en audiencia pública? -/
+  enAudienciaPublica : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 120.3] Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública. -/
+def Sentencia.Valida (s : Sentencia) : Prop :=
+  s.motivada = true ∧ s.enAudienciaPublica = true
+
+instance (s : Sentencia) : Decidable s.Valida := inferInstanceAs (Decidable (_ ∧ _))
+
+example : (⟨false⟩ : ActuacionJudicial).Publica := by decide
+example : ¬ (⟨true⟩ : ActuacionJudicial).Publica := by decide
+example : Sentencia.Valida ⟨true, true⟩ := by decide
+example : ¬ Sentencia.Valida ⟨true, false⟩ := by decide
+
+/-- Una sentencia sin motivar no es la que ordena el art. 120.3, aunque se lea en audiencia
+pública. -/
+theorem sentencia_sin_motivar_no_vale (s : Sentencia) (h : s.motivada = false) : ¬ s.Valida := by
+  simp [Sentencia.Valida, h]
+
+/-! ## Indemnización por error judicial (art. 121) -/
+
+/-- Causas que dan derecho a indemnización a cargo del Estado. -/
+inductive CausaDeIndemnizacion where
+  | errorJudicial
+  | funcionamientoAnormal
+  deriving Repr, DecidableEq
+
+/-- [CE 121] Los daños causados por error judicial, así como los que sean consecuencia del
+funcionamiento anormal de la Administración de Justicia, dan derecho a una indemnización a cargo
+del Estado, conforme a la ley. La cuantía y el procedimiento quedan a la ley. -/
+def DerechoAIndemnizacion (c : Option CausaDeIndemnizacion) : Prop := c.isSome
+
+instance (c : Option CausaDeIndemnizacion) : Decidable (DerechoAIndemnizacion c) := by
+  unfold DerechoAIndemnizacion
+  infer_instance
+
+example : DerechoAIndemnizacion (some .errorJudicial) := by decide
+example : ¬ DerechoAIndemnizacion none := by decide
+
+/-- El error judicial da derecho a indemnización sin necesidad de acreditar un funcionamiento
+anormal ([CE 121]). -/
+theorem error_judicial_indemnizable :
+    DerechoAIndemnizacion (some .errorJudicial) ∧
+      DerechoAIndemnizacion (some .funcionamientoAnormal) := by
+  decide
+
+/-! ## Reserva de ley orgánica y Consejo General del Poder Judicial (art. 122) -/
+
+/-- [CE 122.1] La ley orgánica del poder judicial determina la constitución, funcionamiento y
+gobierno de los Juzgados y Tribunales, el estatuto de los Jueces y Magistrados de carrera (que
+forman un Cuerpo único) y el del personal al servicio de la Administración de Justicia. -/
+def RegulaPoderJudicial (t : TipoNorma) : Prop := t = .leyOrganica
+
+instance (t : TipoNorma) : Decidable (RegulaPoderJudicial t) :=
+  inferInstanceAs (Decidable (_ = _))
+
+example : RegulaPoderJudicial .leyOrganica := by decide
+example : ¬ RegulaPoderJudicial .leyOrdinaria := by decide
+
+/-- El estatuto del poder judicial está reservado a la ley orgánica: no lo puede regular una ley
+ordinaria ni un reglamento ([CE 122.1]). -/
+theorem ley_ordinaria_no_regula_el_poder_judicial :
+    ¬ RegulaPoderJudicial .leyOrdinaria ∧ ¬ RegulaPoderJudicial .reglamento := by
+  decide
+
+/-- [CE 122.2] El Consejo General del Poder Judicial es el órgano de gobierno del poder judicial.
+Interpretación: se formaliza que el gobierno de los Juzgados y Tribunales corresponde al Consejo y
+no al Gobierno; el estatuto, el régimen de incompatibilidades de sus miembros y sus funciones
+(nombramientos, ascensos, inspección y régimen disciplinario) se remiten a la ley orgánica. -/
+def EsOrganoDeGobiernoDelPoderJudicial : Organo → Prop
+  | .consejoGeneralPoderJudicial => True
+  | _ => False
+
+instance : DecidablePred EsOrganoDeGobiernoDelPoderJudicial := fun o => by
+  cases o <;> simp only [EsOrganoDeGobiernoDelPoderJudicial] <;> infer_instance
+
+example : EsOrganoDeGobiernoDelPoderJudicial .consejoGeneralPoderJudicial := by decide
+example : ¬ EsOrganoDeGobiernoDelPoderJudicial .gobierno := by decide
+
+/-- El Gobierno no es el órgano de gobierno del poder judicial ([CE 122.2]). -/
+theorem el_poder_judicial_no_lo_gobierna_el_gobierno :
+    ¬ EsOrganoDeGobiernoDelPoderJudicial .gobierno := by decide
+
+/-- [CE 122.2] La ley orgánica establecerá el estatuto del Consejo, el régimen de
+incompatibilidades de sus miembros y sus funciones. -/
+def RegulaConsejo (t : TipoNorma) : Prop := t = .leyOrganica
+
+instance (t : TipoNorma) : Decidable (RegulaConsejo t) := inferInstanceAs (Decidable (_ = _))
+
+example : RegulaConsejo .leyOrganica := by decide
+example : ¬ RegulaConsejo .leyOrdinaria := by decide
+
+/-! ### Composición del Consejo (art. 122.3) -/
+
+/-- Clases de vocal del Consejo General del Poder Judicial. -/
+inductive ClaseVocal where
+  /-- Los doce de la carrera judicial. -/
+  | entreJueces
+  /-- Los cuatro a propuesta del Congreso. -/
+  | propuestoCongreso
+  /-- Los cuatro a propuesta del Senado. -/
+  | propuestoSenado
+  deriving Repr, DecidableEq
+
+/-- Reparto de los veinte vocales del Consejo. -/
+structure Reparto where
+  entreJueces : Nat
+  propuestoCongreso : Nat
+  propuestoSenado : Nat
+  deriving Repr, DecidableEq
+
+/-- [CE 122.3] Doce vocales entre Jueces y Magistrados de todas las categorías judiciales, cuatro a
+propuesta del Congreso y cuatro a propuesta del Senado. -/
+def Reparto.Correcto (r : Reparto) : Prop :=
+  r.entreJueces = 12 ∧ r.propuestoCongreso = 4 ∧ r.propuestoSenado = 4
+
+instance (r : Reparto) : Decidable r.Correcto := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Número de vocales del reparto. -/
+def Reparto.Total (r : Reparto) : Nat :=
+  r.entreJueces + r.propuestoCongreso + r.propuestoSenado
+
+example : Reparto.Correcto ⟨12, 4, 4⟩ := by decide
+example : ¬ Reparto.Correcto ⟨12, 4, 3⟩ := by decide
+example : ¬ Reparto.Correcto ⟨10, 5, 5⟩ := by decide
+
+/-- Con el reparto del texto hay veinte vocales ([CE 122.3]). -/
+theorem reparto_correcto_da_veinte_vocales (r : Reparto) (h : r.Correcto) : r.Total = 20 := by
+  rcases h with ⟨h1, h2, h3⟩
+  simp [Reparto.Total, h1, h2, h3]
+
+/-- Cargos que pueden presidir un órgano constitucional. -/
+inductive Cargo where
+  | presidenteDelTribunalSupremo
+  | presidenteDelTribunalConstitucional
+  | fiscalGeneralDelEstado
+  deriving Repr, DecidableEq
+
+/-- [CE 122.3] El Consejo General del Poder Judicial está integrado por el Presidente del Tribunal
+Supremo, que lo preside, y por veinte miembros. -/
+def PresideElConsejo : Cargo → Prop
+  | .presidenteDelTribunalSupremo => True
+  | _ => False
+
+instance : DecidablePred PresideElConsejo := fun c => by
+  cases c <;> simp only [PresideElConsejo] <;> infer_instance
+
+example : PresideElConsejo .presidenteDelTribunalSupremo := by decide
+example : ¬ PresideElConsejo .fiscalGeneralDelEstado := by decide
+
+/-- El Consejo lo preside el Presidente del Tribunal Supremo, no el del Tribunal Constitucional ni
+el Fiscal General ([CE 122.3]). -/
+theorem el_consejo_lo_preside_el_presidente_del_supremo :
+    PresideElConsejo .presidenteDelTribunalSupremo ∧
+      ¬ PresideElConsejo .presidenteDelTribunalConstitucional := by
+  decide
+
+/-- Con su Presidente, el Consejo tiene veintiún integrantes ([CE 122.3]). -/
+theorem el_consejo_tiene_veintiun_integrantes (r : Reparto) (h : r.Correcto) :
+    r.Total + 1 = 21 := by
+  rw [reparto_correcto_da_veinte_vocales r h]
+
+/-- Vocal del Consejo General del Poder Judicial, con los datos del art. 122.3. -/
+structure Vocal where
+  clase : ClaseVocal
+  /-- ¿Es Juez o Magistrado? (para los doce de la carrera judicial). -/
+  esJuez : Bool := false
+  /-- ¿Es abogado u otro jurista? (para los ocho propuestos por las Cámaras). -/
+  esJurista : Bool := false
+  /-- Años de ejercicio en su profesión. -/
+  aniosEjercicio : Nat := 0
+  /-- Órgano que lo nombra. -/
+  nombra : Organo := .rey
+  /-- Duración del mandato en años. -/
+  aniosMandato : Nat := 0
+  /-- Votación en la Cámara que lo propone (los doce judiciales no tienen mayoría fijada por la
+  Constitución). -/
+  votacion : Votacion := { miembros := 0, aFavor := 0, enContra := 0 }
+  deriving Repr, DecidableEq
+
+/-- [CE 122.3] El vocal es nombrado por el Rey por un período de cinco años. -/
+def Vocal.NombradoPorCincoAnios (v : Vocal) : Prop :=
+  v.nombra = .rey ∧ v.aniosMandato = 5
+
+instance (v : Vocal) : Decidable v.NombradoPorCincoAnios :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : ({ clase := .entreJueces, aniosMandato := 5 } : Vocal).NombradoPorCincoAnios := by decide
+example : ¬ ({ clase := .entreJueces, aniosMandato := 4 } : Vocal).NombradoPorCincoAnios := by
+  decide
+
+/-- [CE 122.3] Los cuatro vocales de cada Cámara se eligen por mayoría de tres quintos de sus
+miembros. -/
+def Vocal.TresQuintos (v : Vocal) : Prop := Mayoria.tresQuintos.Alcanza v.votacion
+
+instance (v : Vocal) : Decidable v.TresQuintos :=
+  inferInstanceAs (Decidable (_ ≥ _))
+
+/-- Un vocal propuesto por el Senado con tres quintos exactos. -/
+def vocalDelSenado : Vocal :=
+  { clase := .propuestoSenado, votacion := { miembros := 265, aFavor := 159, enContra := 106 } }
+
+/-- El mismo vocal con un voto menos. -/
+def vocalDelSenadoSinTresQuintos : Vocal :=
+  { vocalDelSenado with votacion := { miembros := 265, aFavor := 158, enContra := 107 } }
+
+example : vocalDelSenado.TresQuintos := by decide
+example : ¬ vocalDelSenadoSinTresQuintos.TresQuintos := by decide
+
+/-- [CE 122.3] Requisitos del vocal: nombrado por el Rey por cinco años; los doce, Jueces o
+Magistrados de cualquier categoría (la ley orgánica fija el procedimiento de elección); los ocho de
+las Cámaras, abogados u otros juristas con más de quince años de ejercicio y elegidos por tres
+quintos. Interpretación: los datos de la votación corresponden a la Cámara que propone. -/
+def Vocal.Valido (v : Vocal) : Prop :=
+  v.NombradoPorCincoAnios ∧
+  (v.clase = .entreJueces → v.esJuez = true) ∧
+  (v.clase ≠ .entreJueces →
+    v.esJurista = true ∧ v.aniosEjercicio > 15 ∧ v.TresQuintos)
+
+instance (v : Vocal) : Decidable v.Valido := by
+  unfold Vocal.Valido
+  infer_instance
+
+example : Vocal.Valido { clase := .entreJueces, esJuez := true, aniosMandato := 5 } := by
+  decide
+
+example : Vocal.Valido
+    { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 20, aniosMandato := 5,
+      votacion := { miembros := 350, aFavor := 210, enContra := 140 } } := by
+  decide
+
+example : ¬ Vocal.Valido
+    { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 20, aniosMandato := 5,
+      votacion := { miembros := 350, aFavor := 209, enContra := 141 } } := by
+  decide
+
+/-- Quince años justos de ejercicio no bastan para el Consejo: el texto exige «más de quince»
+([CE 122.3]). -/
+theorem quince_anios_no_bastan_para_el_consejo :
+    ¬ Vocal.Valido
+      { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 15, aniosMandato := 5,
+        votacion := { miembros := 350, aFavor := 350, enContra := 0 } } := by
+  decide
+
+/-- Sin tres quintos de la Cámara no hay vocal a propuesta del Senado, aunque se cumplan los demás
+requisitos ([CE 122.3]). -/
+theorem sin_tres_quintos_no_hay_vocal_del_senado :
+    ¬ Vocal.Valido
+      { clase := .propuestoSenado, esJurista := true, aniosEjercicio := 20, aniosMandato := 5,
+        votacion := { miembros := 265, aFavor := 158, enContra := 0 } } := by
+  decide
+
+/-- Un vocal de los doce que no sea Juez ni Magistrado no vale, aunque sea un jurista de prestigio
+([CE 122.3]). -/
+theorem los_doce_salen_de_la_carrera_judicial :
+    ¬ Vocal.Valido
+      { clase := .entreJueces, esJurista := true, aniosEjercicio := 30, aniosMandato := 5 } := by
+  decide
+
+/-- El vocal lo nombra el Rey: si lo nombra el Gobierno, la designación no es válida ([CE 122.3]).
+-/
+theorem el_consejo_lo_nombra_el_rey :
+    ¬ Vocal.Valido
+      { clase := .entreJueces, esJuez := true, nombra := .gobierno, aniosMandato := 5 } := by
+  decide
+
+/-! ## Tribunal Supremo (art. 123) -/
+
+/-- Órdenes jurisdiccionales. -/
+inductive Orden where
+  | civil
+  | penal
+  | contenciosoAdministrativo
+  | social
+  | militar
+  deriving Repr, DecidableEq
+
+/-- Materias a efectos de quién es el órgano superior. -/
+inductive Materia where
+  /-- Cualquiera de los órdenes jurisdiccionales. -/
+  | orden (o : Orden)
+  /-- Garantías constitucionales. -/
+  | garantiasConstitucionales
+  deriving Repr, DecidableEq
+
+/-- [CE 123.1] El Tribunal Supremo, con jurisdicción en toda España, es el órgano jurisdiccional
+superior en todos los órdenes, salvo lo dispuesto en materia de garantías constitucionales (que
+corresponde al Tribunal Constitucional). -- ENLACE: CE art. 161 (TituloIX). -/
+def organoSuperior : Materia → Organo
+  | .garantiasConstitucionales => .tribunalConstitucional
+  | .orden _ => .tribunalSupremo
+
+example : organoSuperior (.orden .civil) = .tribunalSupremo := by decide
+example : organoSuperior .garantiasConstitucionales = .tribunalConstitucional := by decide
+
+/-- El Tribunal Supremo es superior en todos los órdenes jurisdiccionales ([CE 123.1]). -/
+theorem el_supremo_es_superior_en_todos_los_ordenes (o : Orden) :
+    organoSuperior (.orden o) = .tribunalSupremo := by
+  cases o <;> rfl
+
+/-- En materia de garantías constitucionales el superior no es el Tribunal Supremo, sino el
+Tribunal Constitucional ([CE 123.1]). -/
+theorem en_garantias_constitucionales_manda_el_constitucional :
+    organoSuperior .garantiasConstitucionales ≠ .tribunalSupremo := by decide
+
+/-- Nombramiento del Presidente del Tribunal Supremo. -/
+structure NombramientoPresidenteTS where
+  /-- Órgano que propone. -/
+  propone : Organo
+  /-- Órgano que nombra. -/
+  nombra : Organo
+  deriving Repr, DecidableEq
+
+/-- [CE 123.2] El Presidente del Tribunal Supremo será nombrado por el Rey, a propuesta del Consejo
+General del Poder Judicial, en la forma que determine la ley. -/
+def NombramientoPresidenteTS.Valido (n : NombramientoPresidenteTS) : Prop :=
+  n.propone = .consejoGeneralPoderJudicial ∧ n.nombra = .rey
+
+instance (n : NombramientoPresidenteTS) : Decidable n.Valido :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : NombramientoPresidenteTS.Valido ⟨.consejoGeneralPoderJudicial, .rey⟩ := by decide
+example : ¬ NombramientoPresidenteTS.Valido ⟨.gobierno, .rey⟩ := by decide
+example : ¬ NombramientoPresidenteTS.Valido ⟨.consejoGeneralPoderJudicial, .gobierno⟩ := by decide
+
+/-- El Gobierno no propone al Presidente del Tribunal Supremo: la propuesta es del Consejo General
+del Poder Judicial ([CE 123.2]). -/
+theorem el_gobierno_no_propone_al_presidente_del_supremo :
+    ¬ NombramientoPresidenteTS.Valido ⟨.gobierno, .rey⟩ := by decide
+
+/-! ## Ministerio Fiscal (art. 124) -/
+
+/-- Una actuación del Ministerio Fiscal y su sujeción a los principios del art. 124.2. -/
+structure ActuacionFiscal where
+  /-- Principio de unidad de actuación. -/
+  unidadDeActuacion : Bool := false
+  /-- Principio de dependencia jerárquica. -/
+  dependenciaJerarquica : Bool := false
+  /-- Sujeción a la legalidad. -/
+  legalidad : Bool := false
+  /-- Sujeción a la imparcialidad. -/
+  imparcialidad : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 124.2] El Ministerio Fiscal ejerce sus funciones por medio de órganos propios conforme a
+los principios de unidad de actuación y dependencia jerárquica y con sujeción, en todo caso, a los
+de legalidad e imparcialidad. -/
+def ActuacionFiscal.Conforme (a : ActuacionFiscal) : Prop :=
+  a.unidadDeActuacion = true ∧ a.dependenciaJerarquica = true ∧ a.legalidad = true ∧
+    a.imparcialidad = true
+
+instance (a : ActuacionFiscal) : Decidable a.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : ActuacionFiscal.Conforme ⟨true, true, true, true⟩ := by decide
+example : ¬ ActuacionFiscal.Conforme ⟨true, true, false, true⟩ := by decide
+
+/-- Aunque se respeten la unidad y la jerarquía, sin legalidad la actuación no es conforme: el
+precepto sujeta al Fiscal a la legalidad «en todo caso» ([CE 124.2]). -/
+theorem instruccion_ilegal_no_hace_conforme_la_actuacion (a : ActuacionFiscal)
+    (hu : a.unidadDeActuacion = true) (hj : a.dependenciaJerarquica = true)
+    (hl : a.legalidad = false) : ¬ a.Conforme := by
+  simp [ActuacionFiscal.Conforme, hu, hj, hl]
+
+/-- Sin imparcialidad tampoco, por mucha unidad y jerarquía que haya ([CE 124.2]). -/
+theorem sin_imparcialidad_no_hay_actuacion_conforme (a : ActuacionFiscal)
+    (hu : a.unidadDeActuacion = true) (hj : a.dependenciaJerarquica = true)
+    (hi : a.imparcialidad = false) : ¬ a.Conforme := by
+  simp [ActuacionFiscal.Conforme, hu, hj, hi]
+
+/-- [CE 124.3] La ley regulará el estatuto orgánico del Ministerio Fiscal. Interpretación: «ley» es
+norma con rango de ley. -/
+def RegulaEstatutoFiscal (t : TipoNorma) : Prop := t.rangoDeLey = true
+
+instance (t : TipoNorma) : Decidable (RegulaEstatutoFiscal t) :=
+  inferInstanceAs (Decidable (_ = _))
+
+example : RegulaEstatutoFiscal .leyOrganica := by decide
+example : ¬ RegulaEstatutoFiscal .reglamento := by decide
+
+/-- Nombramiento del Fiscal General del Estado. -/
+structure NombramientoFiscalGeneral where
+  /-- Órgano que propone. -/
+  propone : Organo
+  /-- ¿Se ha oído al Consejo General del Poder Judicial? -/
+  oidoElConsejo : Bool := false
+  /-- Órgano que nombra. -/
+  nombra : Organo
+  deriving Repr, DecidableEq
+
+/-- [CE 124.4] El Fiscal General del Estado será nombrado por el Rey, a propuesta del Gobierno,
+oído el Consejo General del Poder Judicial. -/
+def NombramientoFiscalGeneral.Valido (n : NombramientoFiscalGeneral) : Prop :=
+  n.propone = .gobierno ∧ n.oidoElConsejo = true ∧ n.nombra = .rey
+
+instance (n : NombramientoFiscalGeneral) : Decidable n.Valido :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : NombramientoFiscalGeneral.Valido ⟨.gobierno, true, .rey⟩ := by decide
+example : ¬ NombramientoFiscalGeneral.Valido ⟨.gobierno, false, .rey⟩ := by decide
+example : ¬ NombramientoFiscalGeneral.Valido ⟨.consejoGeneralPoderJudicial, true, .rey⟩ := by
+  decide
+
+/-- «Oído el Consejo» no es «a propuesta del Consejo»: si la propuesta es del Consejo, el
+nombramiento del Fiscal General no es válido ([CE 124.4]). -/
+theorem oido_el_consejo_no_es_propuesta_del_consejo :
+    ¬ NombramientoFiscalGeneral.Valido ⟨.consejoGeneralPoderJudicial, true, .rey⟩ := by decide
+
+/-- Y la propuesta tiene que ser del Gobierno con el Consejo oído, no del solo Gobierno: sin oír al
+Consejo no hay nombramiento válido ([CE 124.4]). -/
+theorem el_fiscal_general_se_nombra_oido_el_consejo :
+    ¬ NombramientoFiscalGeneral.Valido ⟨.gobierno, false, .rey⟩ := by decide
+
+/-! ## Participación de los ciudadanos (art. 125) -/
+
+/-- Instrumentos de participación de los ciudadanos en la Administración de Justicia. -/
+inductive InstrumentoDeParticipacion where
+  | jurado
+  | accionPopular
+  | tribunalConsuetudinarioTradicional
+  deriving Repr, DecidableEq
+
+/-- Clases de proceso. -/
+inductive ClaseDeProceso where
+  | penal
+  | civil
+  | contenciosoAdministrativo
+  | social
+  deriving Repr, DecidableEq
+
+/-- Una forma concreta de participación en un proceso. -/
+structure Participacion where
+  instrumento : InstrumentoDeParticipacion
+  proceso : ClaseDeProceso := .penal
+  deriving Repr, DecidableEq
+
+/-- [CE 125] Los ciudadanos podrán ejercer la acción popular y participar en la Administración de
+Justicia mediante la institución del Jurado, en la forma y con respecto a aquellos procesos penales
+que la ley determine, así como en los Tribunales consuetudinarios y tradicionales. Se formaliza
+solo el límite: el Jurado cabe en procesos penales; la forma y los procesos concretos quedan a la
+ley (datos). -/
+def Participacion.Admisible (p : Participacion) : Prop :=
+  p.instrumento ≠ .jurado ∨ p.proceso = .penal
+
+instance (p : Participacion) : Decidable p.Admisible := inferInstanceAs (Decidable (_ ∨ _))
+
+example : Participacion.Admisible ⟨.jurado, .penal⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .civil⟩ := by decide
+example : Participacion.Admisible ⟨.accionPopular, .civil⟩ := by decide
+
+/-- El Jurado no alcanza a los procesos civiles ([CE 125]). -/
+theorem jurado_solo_en_procesos_penales (p : Participacion) (hi : p.instrumento = .jurado)
+    (hp : p.proceso ≠ .penal) : ¬ p.Admisible := by
+  rintro (h | h)
+  · exact h hi
+  · exact hp h
+
+/-! ## Policía judicial (art. 126) -/
+
+/-- Funciones policiales a efectos del art. 126. -/
+inductive FuncionPolicial where
+  | averiguacionDelDelito
+  | descubrimientoDelDelincuente
+  | aseguramientoDelDelincuente
+  /-- Cualquier otra función policial. -/
+  | otrasFunciones
+  deriving Repr, DecidableEq
+
+/-- [CE 126] La policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal
+en sus funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente; las
+demás funciones quedan «en los términos que la ley establezca». -/
+def PoliciaJudicial : FuncionPolicial → Prop
+  | .otrasFunciones => False
+  | _ => True
+
+instance : DecidablePred PoliciaJudicial := fun f => by
+  cases f <;> simp only [PoliciaJudicial] <;> infer_instance
+
+example : PoliciaJudicial .averiguacionDelDelito := by decide
+example : ¬ PoliciaJudicial .otrasFunciones := by decide
+
+/-- La dependencia judicial de la policía alcanza a la averiguación, el descubrimiento y el
+aseguramiento del delincuente, no a cualquier otra función policial ([CE 126]). -/
+theorem la_policia_judicial_depende_en_sus_funciones :
+    PoliciaJudicial .descubrimientoDelDelincuente ∧ PoliciaJudicial .aseguramientoDelDelincuente ∧
+      ¬ PoliciaJudicial .otrasFunciones := by
+  decide
+
+/-! ## Incompatibilidades (art. 127) -/
+
+/-- Sujetos a los que se aplican las incompatibilidades del art. 127.1. -/
+inductive SujetoJudicial where
+  | juezOMagistrado
+  | fiscal
+  /-- Cualquier otro funcionario. -/
+  | otroFuncionario
+  deriving Repr, DecidableEq
+
+/-- Vínculos y cargos a efectos de las incompatibilidades. -/
+inductive Vinculacion where
+  | ninguna
+  | otroCargoPublico
+  | partidoPolitico
+  | sindicato
+  | asociacionProfesional
+  deriving Repr, DecidableEq
+
+/-- Situación de un Juez, Magistrado o Fiscal. -/
+structure Situacion where
+  sujeto : SujetoJudicial := .juezOMagistrado
+  /-- ¿Está en activo? -/
+  enActivo : Bool := true
+  vinculacion : Vinculacion := .ninguna
+  deriving Repr, DecidableEq
+
+/-- [CE 127.1] Los Jueces y Magistrados, así como los Fiscales, mientras se hallen en activo, no
+podrán desempeñar otros cargos públicos ni pertenecer a partidos políticos o sindicatos. La
+asociación profesional no está prohibida: la ley establecerá su sistema y modalidades. -/
+def Situacion.Prohibida (s : Situacion) : Prop :=
+  s.sujeto ≠ .otroFuncionario ∧ s.enActivo = true ∧
+    (s.vinculacion = .otroCargoPublico ∨ s.vinculacion = .partidoPolitico ∨
+      s.vinculacion = .sindicato)
+
+instance (s : Situacion) : Decidable s.Prohibida :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : Situacion.Prohibida ⟨.juezOMagistrado, true, .sindicato⟩ := by decide
+example : ¬ Situacion.Prohibida ⟨.juezOMagistrado, true, .asociacionProfesional⟩ := by decide
+example : ¬ Situacion.Prohibida ⟨.juezOMagistrado, false, .partidoPolitico⟩ := by decide
+
+/-- Un Juez en activo no puede afiliarse a un sindicato ([CE 127.1]). -/
+theorem juez_en_activo_no_puede_afiliarse_a_un_sindicato :
+    Situacion.Prohibida ⟨.juezOMagistrado, true, .sindicato⟩ := by decide
+
+/-- Pero sí puede asociarse profesionalmente, porque la ley ha de regular esa asociación
+([CE 127.1]). -/
+theorem juez_en_activo_puede_asociarse_profesionalmente :
+    ¬ Situacion.Prohibida ⟨.juezOMagistrado, true, .asociacionProfesional⟩ := by decide
+
+/-- La prohibición rige «mientras se hallen en activo»: quien no lo está puede pertenecer a un
+partido político ([CE 127.1]). -/
+theorem fuera_del_servicio_activo_no_hay_prohibicion :
+    ¬ Situacion.Prohibida ⟨.juezOMagistrado, false, .partidoPolitico⟩ := by decide
+
+/-- Lo mismo vale para los Fiscales ([CE 127.1]). -/
+theorem fiscal_en_activo_no_puede_pertenecer_a_un_partido :
+    Situacion.Prohibida ⟨.fiscal, true, .partidoPolitico⟩ := by decide
+
+/-- Un régimen de incompatibilidades del poder judicial. -/
+structure RegimenDeIncompatibilidades where
+  /-- Norma que lo establece. -/
+  norma : TipoNorma := .leyOrdinaria
+  /-- ¿Asegura la total independencia de los miembros del poder judicial? -/
+  aseguraLaIndependencia : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 127.2] La ley establecerá el régimen de incompatibilidades de los miembros del poder
+judicial, que deberá asegurar la total independencia de los mismos. Interpretación: «ley» es norma
+con rango de ley. -/
+def RegimenDeIncompatibilidades.Valido (r : RegimenDeIncompatibilidades) : Prop :=
+  r.norma.rangoDeLey = true ∧ r.aseguraLaIndependencia = true
+
+instance (r : RegimenDeIncompatibilidades) : Decidable r.Valido :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, true⟩ := by decide
+example : ¬ RegimenDeIncompatibilidades.Valido ⟨.reglamento, true⟩ := by decide
+
+/-- Un régimen que no asegure la independencia no cumple el art. 127.2, aunque lo establezca una
+ley orgánica. -/
+theorem regimen_que_no_asegura_la_independencia_no_vale :
+    ¬ RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, false⟩ := by decide
+
+/-! ## Propuestas para el núcleo
+
+* `SujetoJurisdiccional` y `ClaseTribunal`: los usan el art. 117 (quién juzga) y el art. 125
+  (Tribunales consuetudinarios y tradicionales). Si otro título necesita saber quién ejerce
+  jurisdicción, conviene subirlos a `Nucleo/Organos.lean`.
+* `Orden` (órdenes jurisdiccionales) y `organoSuperior`: el Título IX vuelve sobre la relación
+  entre Tribunal Supremo y Tribunal Constitucional; ahora se enlazan con un comentario `ENLACE`.
+* Las garantías de independencia, inamovilidad e incompatibilidades aparecen aquí (arts. 117.2,
+  127.2) y en el Título VII para los miembros del Tribunal de Cuentas (art. 136.3). Se propone un
+  tipo `Garantias` en el núcleo cuando se formalice ese título.
+-/
 
 end LeyEspanola.CE.TituloVI
