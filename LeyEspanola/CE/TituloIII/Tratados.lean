@@ -12,11 +12,12 @@ Se formaliza:
 * la autorización por ley orgánica de los tratados que atribuyen a una organización internacional el
   ejercicio de competencias derivadas de la Constitución, y quién garantiza su cumplimiento
   ([CE 93]);
-* qué tratados exigen la previa autorización de las Cortes Generales ([CE 94.1]), comprobada por
-  número de artículo para los derechos y deberes del Título I, y qué tratados solo exigen informar a
-  las Cámaras ([CE 94.2]);
+* qué tratados exigen la previa autorización de las Cortes Generales ([CE 94.1]), con los derechos y
+  deberes del Título I comprobados por capítulo, y qué tratados solo exigen informar a las Cámaras
+  ([CE 94.2]);
 * la revisión constitucional previa cuando el tratado tiene estipulaciones contrarias a la
-  Constitución ([CE 95.1]) y quién puede requerir al Tribunal Constitucional ([CE 95.2]);
+  Constitución ([CE 95.1]) —que además es requisito del consentimiento— y quién puede requerir al
+  Tribunal Constitucional ([CE 95.2]);
 * la incorporación al ordenamiento interno de los tratados válidamente celebrados y publicados, los
   modos admisibles de derogarlos, modificarlos o suspenderlos ([CE 96.1]) y la denuncia por el
   procedimiento del art. 94 ([CE 96.2]).
@@ -24,7 +25,6 @@ Se formaliza:
 Simplificaciones:
 * «Válidamente celebrado» ([CE 96.1]) se modela como un dato: la Constitución no regula aquí los
   vicios de la celebración, que dependen del Derecho internacional.
-* El «acuerdo del Estado» ([CE 96.1]) y las reservas no aparecen en el texto y no se modelan.
 * Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la
   autorización se remite a los Reglamentos y no se modela.
 
@@ -35,6 +35,11 @@ dos cauces se modelan por separado.
 Interpretación: «competencias derivadas de la Constitución» ([CE 93]) no se enumera; se modela como
 el hecho de que el tratado atribuya su ejercicio, dato que aporta quien aplica la norma.
 
+Criterios interpretativos: `Criterios.tituloIEnteroEnLaAutorizacionPrevia` recoge la bifurcación del
+art. 94.1.c sobre qué parte del Título I cuenta como «derechos y deberes fundamentales». Las
+definiciones afectadas reciben los criterios con valor por defecto y los teoremas que no dependen de
+la lectura se enuncian `∀ c : Criterios`.
+
 No queda ningún artículo de este capítulo sin regla: los arts. 93 a 96 se formalizan todos, y lo que
 la Constitución deja al Derecho internacional o a los Reglamentos se explica en cada declaración.
 -/
@@ -42,6 +47,16 @@ la Constitución deja al Derecho internacional o a los Reglamentos se explica en
 namespace LeyEspanola.CE.TituloIII.Tratados
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 94.1.c: «derechos y deberes fundamentales establecidos en el Título I». `false` = los
+  Capítulos I y II del Título I (arts. 11 a 38), que son los que establecen derechos y deberes, sin
+  los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura
+  adoptada por defecto); `true` = cualquier artículo del Título I. El texto dice «fundamentales»,
+  lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura.
+  -/
+  tituloIEnteroEnLaAutorizacionPrevia : Bool := false
 
 /-! ## Art. 93. Tratados que atribuyen competencias a organizaciones internacionales -/
 
@@ -115,43 +130,52 @@ structure Tratado where
   militar : Bool := false
   /-- [CE 94.1.c] Afecta a la integridad territorial del Estado. -/
   integridadTerritorial : Bool := false
-  /-- [CE 94.1.c] Preceptos constitucionales que afecta: los del Título I son los derechos y deberes
-  fundamentales a los que se refiere el precepto. -/
+  /-- [CE 94.1.c] Preceptos constitucionales que afecta. -/
   articulos : List Articulo := []
   /-- [CE 94.1.d] Implica obligaciones financieras para la Hacienda Pública. -/
   obligacionesFinancieras : Bool := false
   /-- [CE 94.1.e] Supone modificación o derogación de alguna ley o exige medidas legislativas para
   su ejecución. -/
   modificaOExigeLey : Bool := false
+  /-- [CE 95.1] ¿Contiene estipulaciones contrarias a la Constitución? La Constitución no las
+  enumera: es un dato que aporta quien aplica la norma. -/
+  contrarioALaConstitucion : Bool := false
   /-- [CE 96.1] Válidamente celebrado. -/
   valido : Bool := false
   /-- [CE 96.1] Publicado oficialmente en España. -/
   publicado : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 94.1.c] ¿Afecta a derechos y deberes fundamentales establecidos en el Título I? -/
-def Tratado.AfectaTituloI (t : Tratado) : Prop := AfectaTitulo t.articulos .i = true
+/-- [CE 94.1.c] ¿Afecta a derechos y deberes fundamentales establecidos en el Título I? La
+bifurcación va en el criterio: con `tituloIEnteroEnLaAutorizacionPrevia` cuenta cualquier artículo
+del Título I; sin él, solo los de sus Capítulos I y II. -/
+def Tratado.AfectaTituloI (t : Tratado) (c : Criterios := {}) : Prop :=
+  match c.tituloIEnteroEnLaAutorizacionPrevia with
+  | true => AfectaTitulo t.articulos .i = true
+  | false => t.articulos.any (fun art => art.enCapitulo .i 1 || art.enCapitulo .i 2) = true
 
-instance (t : Tratado) : Decidable t.AfectaTituloI :=
-  inferInstanceAs (Decidable (AfectaTitulo t.articulos .i = true))
+instance (t : Tratado) (c : Criterios) : Decidable (t.AfectaTituloI c) := by
+  cases c with
+  | mk tituloI => cases tituloI <;> unfold Tratado.AfectaTituloI <;> infer_instance
 
 /-- [CE 94.1] Tratados o convenios cuya celebración requiere la previa autorización de las Cortes
 Generales: los políticos, los militares, los que afectan a la integridad territorial o a los
 derechos y deberes fundamentales del Título I, los que implican obligaciones financieras para la
 Hacienda Pública y los que modifican o derogan alguna ley o exigen medidas legislativas. -/
-def Tratado.RequiereAutorizacionPrevia (t : Tratado) : Prop :=
-  t.politico = true ∨ t.militar = true ∨ t.integridadTerritorial = true ∨ t.AfectaTituloI ∨
+def Tratado.RequiereAutorizacionPrevia (t : Tratado) (c : Criterios := {}) : Prop :=
+  t.politico = true ∨ t.militar = true ∨ t.integridadTerritorial = true ∨ t.AfectaTituloI c ∨
   t.obligacionesFinancieras = true ∨ t.modificaOExigeLey = true
 
-instance (t : Tratado) : Decidable t.RequiereAutorizacionPrevia := by
+instance (t : Tratado) (c : Criterios) : Decidable (t.RequiereAutorizacionPrevia c) := by
   unfold Tratado.RequiereAutorizacionPrevia
   infer_instance
 
 /-- [CE 94.2] De los restantes tratados o convenios, el Congreso y el Senado serán inmediatamente
 informados: basta la información, no la autorización. -/
-def Tratado.SoloRequiereInformacion (t : Tratado) : Prop := ¬ t.RequiereAutorizacionPrevia
+def Tratado.SoloRequiereInformacion (t : Tratado) (c : Criterios := {}) : Prop :=
+  ¬ t.RequiereAutorizacionPrevia c
 
-instance (t : Tratado) : Decidable t.SoloRequiereInformacion :=
+instance (t : Tratado) (c : Criterios) : Decidable (t.SoloRequiereInformacion c) :=
   inferInstanceAs (Decidable (¬ _))
 
 /-- [CE 94.1] Cada uno de los supuestos de los apartados a, b y d exige autorización previa. -/
@@ -174,21 +198,31 @@ example : ¬ Tratado.RequiereAutorizacionPrevia { articulos := [149] } := by dec
 example : Tratado.SoloRequiereInformacion { articulos := [149] } := by decide
 
 /-- [CE 94.1] Un tratado de carácter político exige siempre autorización previa de las Cortes. -/
-theorem un_tratado_politico_exige_autorizacion (t : Tratado) (h : t.politico = true) :
-    t.RequiereAutorizacionPrevia :=
+theorem un_tratado_politico_exige_autorizacion (t : Tratado) (c : Criterios)
+    (h : t.politico = true) : t.RequiereAutorizacionPrevia c :=
   Or.inl h
 
 /-- [CE 94.1.c] Un tratado que afecta a derechos del Título I exige autorización previa. -/
-theorem un_tratado_sobre_el_titulo_i_exige_autorizacion (t : Tratado) (h : t.AfectaTituloI) :
-    t.RequiereAutorizacionPrevia :=
+theorem un_tratado_sobre_el_titulo_i_exige_autorizacion (t : Tratado) (c : Criterios)
+    (h : t.AfectaTituloI c) : t.RequiereAutorizacionPrevia c :=
   Or.inr (Or.inr (Or.inr (Or.inl h)))
 
 /-- [CE 94.2] De los demás tratados solo hay que informar a las Cámaras. -/
-theorem de_los_demas_tratados_basta_informar (t : Tratado)
-    (h : ¬ t.RequiereAutorizacionPrevia) : t.SoloRequiereInformacion := h
+theorem de_los_demas_tratados_basta_informar (t : Tratado) (c : Criterios)
+    (h : ¬ t.RequiereAutorizacionPrevia c) : t.SoloRequiereInformacion c := h
 
-/-- [CE 94.1] [CE 94.2] Prestación del consentimiento del Estado para obligarse por medio de un
-tratado o convenio. -/
+/-- [CE 95.1] La celebración de un tratado que contenga estipulaciones contrarias a la Constitución
+exige la previa revisión constitucional. Solo en ese caso. -/
+def Tratado.ExigeRevisionPrevia (t : Tratado) : Prop := t.contrarioALaConstitucion = true
+
+instance (t : Tratado) : Decidable t.ExigeRevisionPrevia :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : Tratado.ExigeRevisionPrevia { contrarioALaConstitucion := true } := by decide
+example : ¬ Tratado.ExigeRevisionPrevia {} := by decide
+
+/-- [CE 95.1] [CE 94.1] [CE 94.2] Prestación del consentimiento del Estado para obligarse por medio
+de un tratado o convenio. -/
 structure Consentimiento where
   /-- Tratado de que se trata. -/
   tratado : Tratado
@@ -196,17 +230,41 @@ structure Consentimiento where
   autorizadoPorLasCortes : Bool
   /-- [CE 94.2] Congreso y Senado informados de la conclusión del tratado. -/
   camarasInformadas : Bool
+  /-- [CE 95.1] ¿Se ha hecho la revisión constitucional previa, cuando el tratado tiene
+  estipulaciones contrarias a la Constitución? -/
+  revisionPreviaHecha : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 94.1] [CE 94.2] El consentimiento se presta conforme al art. 94 si los tratados que exigen
 autorización previa la tienen y de los demás se informó a las Cámaras. -/
-def Consentimiento.Conforme (c : Consentimiento) : Prop :=
-  (c.tratado.RequiereAutorizacionPrevia → c.autorizadoPorLasCortes = true) ∧
-  (¬ c.tratado.RequiereAutorizacionPrevia → c.camarasInformadas = true)
+def Consentimiento.Conforme (x : Consentimiento) (c : Criterios := {}) : Prop :=
+  (x.tratado.RequiereAutorizacionPrevia c → x.autorizadoPorLasCortes = true) ∧
+  (¬ x.tratado.RequiereAutorizacionPrevia c → x.camarasInformadas = true)
 
-instance (c : Consentimiento) : Decidable c.Conforme := by
+instance (x : Consentimiento) (c : Criterios) : Decidable (x.Conforme c) := by
   unfold Consentimiento.Conforme
   infer_instance
+
+/-- [CE 95.1] El consentimiento no puede prestarse a un tratado con estipulaciones contrarias a la
+Constitución mientras no se haya hecho la revisión constitucional previa. -/
+def Consentimiento.Admisible (x : Consentimiento) : Prop :=
+  x.tratado.ExigeRevisionPrevia → x.revisionPreviaHecha = true
+
+instance (x : Consentimiento) : Decidable x.Admisible :=
+  inferInstanceAs (Decidable (_ → _))
+
+/-- [CE 95.1] Con estipulaciones contrarias a la Constitución y sin revisión previa no hay
+consentimiento admisible, lo autorice quien lo autorice. -/
+theorem sin_revision_previa_no_hay_consentimiento (x : Consentimiento)
+    (hc : x.tratado.contrarioALaConstitucion = true) (hr : x.revisionPreviaHecha = false) :
+    ¬ x.Admisible := by
+  simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc, hr]
+
+/-- [CE 95.1] Un tratado sin estipulaciones contrarias a la Constitución no necesita revisión
+previa. -/
+theorem sin_contradiccion_no_hace_falta_revision_previa (x : Consentimiento)
+    (hc : x.tratado.contrarioALaConstitucion = false) : x.Admisible := by
+  simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc]
 
 /-- [CE 94.1] Con autorización de las Cortes y sin información a las Cámaras, un tratado político
 presta conforme su consentimiento. -/
@@ -227,41 +285,41 @@ example : ¬ Consentimiento.Conforme
 
 /-- [CE 94.1] Sin autorización previa de las Cortes no se presta el consentimiento para obligarse
 por un tratado de los del art. 94.1. -/
-theorem sin_autorizacion_no_hay_consentimiento (c : Consentimiento)
-    (hreq : c.tratado.RequiereAutorizacionPrevia) (h : c.autorizadoPorLasCortes = false) :
-    ¬ c.Conforme := by
+theorem sin_autorizacion_no_hay_consentimiento (x : Consentimiento) (c : Criterios)
+    (hreq : x.tratado.RequiereAutorizacionPrevia c) (h : x.autorizadoPorLasCortes = false) :
+    ¬ x.Conforme c := by
   simp [Consentimiento.Conforme, hreq, h]
 
 /-- [CE 94.2] Y de los restantes tratados, el consentimiento exige que se haya informado a las
 Cámaras. -/
-theorem de_los_demas_hay_que_informar (c : Consentimiento)
-    (hnr : ¬ c.tratado.RequiereAutorizacionPrevia) :
-    c.Conforme ↔ c.camarasInformadas = true := by
+theorem de_los_demas_hay_que_informar (x : Consentimiento) (c : Criterios)
+    (hnr : ¬ x.tratado.RequiereAutorizacionPrevia c) :
+    x.Conforme c ↔ x.camarasInformadas = true := by
   constructor
   · intro hc
     exact hc.2 hnr
   · intro h
     exact ⟨fun hr => absurd hr hnr, fun _ => h⟩
 
-/-! ## Art. 95. Control previo de constitucionalidad -/
+/-- [CE 94.1.c] La lectura del Título I cambia el resultado con los principios rectores: un tratado
+que solo afecta al art. 47 (vivienda, Capítulo III) no exige autorización previa con el criterio por
+defecto y sí la exige con la lectura amplia. -/
+theorem el_articulo_47_depende_de_la_lectura :
+    ¬ Tratado.RequiereAutorizacionPrevia { articulos := [47] } ∧
+      Tratado.RequiereAutorizacionPrevia { articulos := [47] }
+        { tituloIEnteroEnLaAutorizacionPrevia := true } := by
+  constructor <;> decide
 
-/-- [CE 95.1] La celebración de un tratado internacional que contenga estipulaciones contrarias a la
-Constitución exigirá la previa revisión constitucional. -/
-def ExigeRevisionPrevia (contrariasALaConstitucion : Bool) : Prop :=
-  contrariasALaConstitucion = true
+/-! ## Art. 95. Control previo de constitucionalidad
 
-instance (c : Bool) : Decidable (ExigeRevisionPrevia c) :=
-  inferInstanceAs (Decidable (_ = true))
+`Tratado.ExigeRevisionPrevia` está declarado en el bloque del art. 94, porque la revisión previa es
+un requisito del consentimiento y se comprueba junto a él. -/
 
-/-- [CE 95.1] Con estipulaciones contrarias hay que revisar la Constitución; sin ellas, no. -/
-example : ExigeRevisionPrevia true := by decide
-example : ¬ ExigeRevisionPrevia false := by decide
-
-/-- [CE 95.1] Sin estipulaciones contrarias a la Constitución no hace falta revisar la Constitución
-antes de celebrar el tratado. -/
-theorem sin_contradiccion_no_hace_falta_revision (c : Bool) (h : c = false) :
-    ¬ ExigeRevisionPrevia c := by
-  simp [ExigeRevisionPrevia, h]
+/-- [CE 95.1] Con estipulaciones contrarias a la Constitución hay que revisarla antes de celebrar el
+tratado; sin ellas, no. -/
+theorem sin_contradiccion_no_hace_falta_revision (t : Tratado)
+    (h : t.contrarioALaConstitucion = false) : ¬ t.ExigeRevisionPrevia := by
+  simp [Tratado.ExigeRevisionPrevia, h]
 
 /-- [CE 95.2] Pueden requerir al Tribunal Constitucional para que declare si existe o no
 contradicción el Gobierno o cualquiera de las Cámaras. -/
@@ -385,10 +443,11 @@ def Denuncia.ComoConsentimiento (d : Denuncia) : Consentimiento :=
     camarasInformadas := d.camarasInformadas }
 
 /-- [CE 96.2] La denuncia es conforme si lo es el consentimiento por el mismo procedimiento. -/
-def Denuncia.Conforme (d : Denuncia) : Prop := d.ComoConsentimiento.Conforme
+def Denuncia.Conforme (d : Denuncia) (c : Criterios := {}) : Prop :=
+  d.ComoConsentimiento.Conforme c
 
-instance (d : Denuncia) : Decidable d.Conforme :=
-  inferInstanceAs (Decidable d.ComoConsentimiento.Conforme)
+instance (d : Denuncia) (c : Criterios) : Decidable (d.Conforme c) :=
+  inferInstanceAs (Decidable (d.ComoConsentimiento.Conforme c))
 
 /-- [CE 96.2] Denuncia conforme de un tratado político, con la misma autorización que para
 celebrarlo. -/
@@ -398,17 +457,17 @@ example : Denuncia.Conforme
 
 /-- [CE 96.2] Denunciar un tratado político exige la autorización previa de las Cortes, igual que
 celebrarlo. -/
-theorem la_denuncia_exige_el_mismo_procedimiento (d : Denuncia)
-    (hp : d.tratado.politico = true) (h : d.autorizadoPorLasCortes = false) : ¬ d.Conforme := by
+theorem la_denuncia_exige_el_mismo_procedimiento (d : Denuncia) (c : Criterios)
+    (hp : d.tratado.politico = true) (h : d.autorizadoPorLasCortes = false) : ¬ d.Conforme c := by
   simp [Denuncia.Conforme, Denuncia.ComoConsentimiento, Consentimiento.Conforme,
     Tratado.RequiereAutorizacionPrevia, hp, h]
 
 /-- [CE 96.2] De los tratados que no exigen autorización, para denunciarlos basta informar a las
 Cámaras. -/
-theorem la_denuncia_de_los_demas_solo_exige_informar (d : Denuncia)
-    (hnr : ¬ d.tratado.RequiereAutorizacionPrevia) :
-    d.Conforme ↔ d.camarasInformadas = true :=
-  de_los_demas_hay_que_informar d.ComoConsentimiento hnr
+theorem la_denuncia_de_los_demas_solo_exige_informar (d : Denuncia) (c : Criterios)
+    (hnr : ¬ d.tratado.RequiereAutorizacionPrevia c) :
+    d.Conforme c ↔ d.camarasInformadas = true :=
+  de_los_demas_hay_que_informar d.ComoConsentimiento c hnr
 
 /-! ## Propuestas para el núcleo
 

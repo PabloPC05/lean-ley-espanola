@@ -17,9 +17,10 @@ Se formaliza:
 * los límites de las leyes de bases ([CE 83]) y la oposición del Gobierno a las iniciativas
   contrarias a una delegación en vigor ([CE 84]);
 * el nombre de la legislación delegada ([CE 85]);
-* el decreto-ley: presupuesto habilitante y materias vedadas, comprobadas por número de artículo
-  ([CE 86.1]); los treinta días y la convalidación o derogación ([CE 86.2]); la tramitación como
-  proyecto de ley ([CE 86.3]);
+* el decreto-ley: presupuesto habilitante y materias vedadas ([CE 86.1]); los treinta días, la
+  convalidación o derogación y el modo de sometimiento al Congreso ([CE 86.2]) —también su vigencia
+  provisional, que no depende de la convalidación—; la tramitación como proyecto de ley
+  ([CE 86.3]);
 * la iniciativa legislativa ([CE 87.1], [CE 87.2], [CE 87.3]), con las 500.000 firmas y las
   materias excluidas de la iniciativa popular;
 * los proyectos de ley del Gobierno ([CE 88]) y la tramitación de las proposiciones ([CE 89.1],
@@ -36,6 +37,8 @@ Simplificaciones:
 * Los plazos en meses dependen del calendario (`Núcleo/Tiempo`): aquí la conversión de dos meses a
   días entra como parámetro (`dosMeses`) y el plazo urgente se cuenta en días naturales, como dice
   el texto ([CE 90.3]).
+* El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación
+  se modela con el tipo local `VehiculoDeLaDelegacion` (ver «Propuestas para el núcleo»).
 * Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo
   ([CE 87.3], [CE 92.3]) se modela como parámetro o comprobando solo lo que fija la Constitución.
 * El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la
@@ -44,20 +47,46 @@ Simplificaciones:
 Interpretación: «régimen de las Comunidades Autónomas» ([CE 86.1]) comprende los artículos del
 Título VIII y otros preceptos autonómicos, y «la extraordinaria y urgente necesidad» es un
 presupuesto que la Constitución no define. Por eso el ámbito se modela con los artículos afectados
-más dos datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma.
+más datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma. La lectura
+del «régimen de las Comunidades Autónomas» es además un criterio explícito
+(`Criterios.regimenAutonomicoEsElTituloVIII`), no un silencio.
 
 Interpretación: la «ley de bases» del art. 82.2 no recibe nombre propio de ley orgánica; se exige
 solo que la delegación se otorgue por ley de las Cortes, y para refundir, expresamente por ley
 ordinaria, como dice el texto.
 
+Criterios interpretativos: en `Criterios` van las bifurcaciones que el texto no resuelve y que
+cambian resultados —el acuerdo extemporáneo del Senado ([CE 90.2]), el alcance del «régimen de las
+Comunidades Autónomas» ([CE 86.1]) y el de los «derechos, deberes y libertades» del Título I
+([CE 86.1])—. Las definiciones afectadas reciben los criterios con valor por defecto y los teoremas
+que no dependen de la lectura se enuncian `∀ c : Criterios`.
+
 No queda ningún artículo de este capítulo sin regla: los arts. 81 a 92 se formalizan todos, y lo
-que la Constitución deja abierto se modela como dato o parámetro y se explica en la declaración
-correspondiente.
+que la Constitución deja abierto se modela como dato, parámetro o criterio y se explica en la
+declaración correspondiente.
 -/
 
 namespace LeyEspanola.CE.TituloIII.Leyes
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 90.2: el Senado actúa fuera del plazo de dos meses (veinte días si el proyecto es
+  urgente). `true` = su acuerdo extemporáneo no impide la sanción, que es para lo que existen el
+  plazo y su reducción (lectura adoptada por defecto); `false` = el acuerdo del Senado, aunque sea
+  tardío, sigue el cauce del art. 90.2 y el proyecto no va al Rey sin la ratificación o el
+  pronunciamiento que ese apartado exige. -/
+  elAcuerdoExtemporaneoNoImpideLaSancion : Bool := true
+  /-- Art. 86.1: «régimen de las Comunidades Autónomas». `true` = los preceptos del Título VIII más
+  lo que quien aplica la norma declare autonómico (lectura adoptada por defecto); `false` = lo
+  autonómico se agota en los artículos del Título VIII que la disposición afecte. -/
+  regimenAutonomicoEsElTituloVIII : Bool := true
+  /-- Art. 86.1: «los derechos, deberes y libertades de los ciudadanos regulados en el Título I».
+  `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los que regulan derechos,
+  deberes y libertades, sin los principios rectores del Capítulo III ni las garantías de los
+  Capítulos IV y V (lectura adoptada por defecto); `true` = cualquier artículo del Título I. -/
+  tituloIEnteroEnElDecretoLey : Bool := false
 
 /-! ## Art. 81. Las leyes orgánicas -/
 
@@ -153,6 +182,33 @@ inductive ClaseDelegacion where
   | refundido
   deriving Repr, DecidableEq
 
+/-- [CE 82.2] Vehículo de la delegación legislativa: el texto solo admite dos, la ley de bases para
+los textos articulados y la ley ordinaria para el refundido. `Nucleo/Normas.lean` no tiene
+constructor de ley de bases, así que se declara aquí (ver «Propuestas para el núcleo»). -/
+inductive VehiculoDeLaDelegacion where
+  /-- [CE 82.2] [CE 82.4] [CE 83] Ley de bases. -/
+  | leyDeBases
+  /-- [CE 82.2] [CE 82.5] Ley ordinaria. -/
+  | leyOrdinaria
+  deriving Repr, DecidableEq
+
+/-- [CE 82.2] [CE 83] Ley de bases: la ley de delegación cuyo objeto es la formación de textos
+articulados. El art. 83 le prohíbe dos cosas, que recoge `Conforme`. -/
+structure LeyDeBases where
+  /-- [CE 83.a] ¿Autoriza la modificación de la propia ley de bases? -/
+  autorizaModificarLaPropiaLeyDeBases : Bool := false
+  /-- [CE 83.b] ¿Faculta para dictar normas con carácter retroactivo? -/
+  facultaNormasRetroactivas : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 83] Las leyes de bases no pueden autorizar la modificación de sí mismas ni facultar para
+dictar normas con carácter retroactivo. -/
+def LeyDeBases.Conforme (l : LeyDeBases) : Prop :=
+  l.autorizaModificarLaPropiaLeyDeBases = false ∧ l.facultaNormasRetroactivas = false
+
+instance (l : LeyDeBases) : Decidable l.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
 /-- [CE 82.5] Alcance de la autorización para refundir: mera formulación de un texto único, o
 también regularizar, aclarar y armonizar los textos legales refundidos. -/
 inductive AlcanceRefundido where
@@ -165,9 +221,11 @@ inductive AlcanceRefundido where
 /-- Delegación legislativa de las Cortes Generales al Gobierno (art. 82). -/
 structure Delegacion where
   /-- [CE 82.2] Ley que la otorga: ley de bases o ley ordinaria. -/
-  ley : TipoNorma
+  ley : VehiculoDeLaDelegacion
   /-- [CE 82.2] Textos articulados o refundido. -/
   clase : ClaseDelegacion
+  /-- [CE 83] Si es una ley de bases, con sus dos prohibiciones comprobables. -/
+  leyDeBases : LeyDeBases := {}
   /-- [CE 82.1] Materia delegada, que no puede ser de las del art. 81. -/
   materia : Materia
   /-- [CE 82.3] Destinatario: solo el Gobierno. -/
@@ -192,20 +250,37 @@ structure Delegacion where
   controlesAdicionales : List String
   deriving Repr
 
-/-- [CE 82.1] [CE 82.3] [CE 82.4] [CE 82.5] Delegación válida: la otorga una ley de las Cortes
-para una materia concreta no reservada a ley orgánica, al Gobierno, de forma expresa, con plazo y
-sin subdelegación. Si su objeto es formar textos articulados, la ley de bases ha de delimitar el
-objeto y el alcance y fijar los principios y criterios ([CE 82.4]); si es refundir, ha de ser ley
-ordinaria, determinar el ámbito normativo y fijar el alcance ([CE 82.5]). -/
+/-- [CE 82.3] ¿Fija la delegación un plazo para su ejercicio? Un plazo de cero no es plazo: el
+texto exige «fijación del plazo» y no cabe entender cumplido el requisito con una duración nula. -/
+def Delegacion.PlazoFijado (d : Delegacion) : Prop :=
+  match d.plazo with
+  | none => False
+  | some p => 0 < p.cantidad
+
+instance (d : Delegacion) : Decidable d.PlazoFijado := by
+  cases d with
+  | mk ley clase leyDeBases materia destinatario expresa plazo subdelega agotada
+       delimitaObjetoYAlcance fijaPrincipiosYCriterios determinaAmbitoNormativo alcance
+       controlesAdicionales =>
+    cases plazo with
+    | none => exact isFalse (by simp [Delegacion.PlazoFijado])
+    | some p => exact inferInstanceAs (Decidable (0 < p.cantidad))
+
+/-- [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 83] Delegación válida: la otorga una
+ley de las Cortes para una materia concreta no reservada a ley orgánica, al Gobierno, de forma
+expresa, con plazo y sin subdelegación. Si su objeto es formar textos articulados, ha de ser ley de
+bases, que ha de delimitar el objeto y el alcance y fijar los principios y criterios ([CE 82.4]) y
+no incurrir en las prohibiciones del art. 83; si es refundir, ha de ser ley ordinaria, determinar el
+ámbito normativo y fijar el alcance ([CE 82.5]). -/
 def Delegacion.Valida (d : Delegacion) : Prop :=
-  (d.ley = .leyOrganica ∨ d.ley = .leyOrdinaria) ∧
   ¬ d.materia.ReservadaALeyOrganica ∧
   d.destinatario = .gobierno ∧
   d.expresa = true ∧
-  d.plazo ≠ none ∧
+  d.PlazoFijado ∧
   d.subdelega = false ∧
   (d.clase = .textosArticulados →
-    d.delimitaObjetoYAlcance = true ∧ d.fijaPrincipiosYCriterios = true) ∧
+    d.ley = .leyDeBases ∧ d.delimitaObjetoYAlcance = true ∧
+      d.fijaPrincipiosYCriterios = true ∧ d.leyDeBases.Conforme) ∧
   (d.clase = .refundido →
     d.ley = .leyOrdinaria ∧ d.determinaAmbitoNormativo = true ∧ d.alcance ≠ none)
 
@@ -213,9 +288,10 @@ instance (d : Delegacion) : Decidable d.Valida := by
   unfold Delegacion.Valida
   infer_instance
 
-/-- Delegación típica: ley ordinaria de bases, al Gobierno, expresa, con plazo y delimitada. -/
+/-- Delegación típica: ley de bases para un texto articulado, al Gobierno, expresa, con plazo,
+delimitada y sin las prohibiciones del art. 83. -/
 def delegacionTipica : Delegacion :=
-  { ley := .leyOrdinaria
+  { ley := .leyDeBases
     clase := .textosArticulados
     materia := .ordinaria
     destinatario := .gobierno
@@ -249,17 +325,45 @@ example : ¬ ({ delegacionTipica with subdelega := true } : Delegacion).Valida :
 example : ¬ ({ delegacionTipica with fijaPrincipiosYCriterios := false } : Delegacion).Valida := by
   decide
 
+/-- [CE 82.3] Un plazo de cero días no es plazo: la delegación lo exige fijado. -/
+example : ¬ ({ delegacionTipica with plazo := some (Plazo.dias 0) } : Delegacion).Valida := by
+  decide
+example : ({ delegacionTipica with plazo := some (Plazo.dias 1) } : Delegacion).Valida := by decide
+
+/-- [CE 82.2] Formar textos articulados por ley ordinaria no es la vía que el texto prevé: hace
+falta ley de bases. -/
+example : ¬ ({ delegacionTipica with ley := .leyOrdinaria } : Delegacion).Valida := by decide
+
+/-- [CE 83.a] Una ley de bases que autoriza modificarse a sí misma no sirve de vehículo: el
+art. 83 lo prohíbe. -/
+example : ¬ ({ delegacionTipica with
+      leyDeBases := ⟨true, false⟩ } : Delegacion).Valida := by decide
+
+/-- [CE 83.b] Ni una que faculte para dictar normas retroactivas. -/
+example : ¬ ({ delegacionTipica with
+      leyDeBases := ⟨false, true⟩ } : Delegacion).Valida := by decide
+
 /-- [CE 82.5] Una delegación para refundir requiere ley ordinaria, ámbito normativo y alcance
 fijado. -/
 example : ¬ ({ delegacionTipica with
-      clase := .refundido, alcance := none } : Delegacion).Valida := by decide
+      ley := .leyOrdinaria
+      clase := .refundido
+      alcance := none } : Delegacion).Valida := by decide
+example : ({ delegacionTipica with
+      ley := .leyOrdinaria
+      clase := .refundido
+      alcance := some .soloTextoUnico } : Delegacion).Valida := by decide
 
 /-- [CE 82.1] No se delega la potestad de dictar normas con rango de ley sobre las materias del
 art. 81: la ley orgánica no es objeto de delegación. -/
 theorem no_se_delega_materia_de_ley_organica (d : Delegacion)
     (h : d.materia.ReservadaALeyOrganica) : ¬ d.Valida := by
   intro hv
-  exact hv.2.1 h
+  exact hv.1 h
+
+/-- [CE 83] Una delegación a la que se le añade una prohibición del art. 83 deja de ser válida. -/
+theorem el_art_83_condiciona_la_delegacion (d : Delegacion) (h : d.Valida)
+    (hc : d.clase = .textosArticulados) : d.leyDeBases.Conforme := (h.2.2.2.2.2.1 hc).2.2.2
 
 /-- [CE 82.1] Corolario: la aprobación de los Estatutos de Autonomía no puede delegarse. -/
 theorem los_estatutos_no_se_delegan : ¬ ({ delegacionTipica with
@@ -285,7 +389,13 @@ theorem sin_delegacion_valida_no_hay_norma_delegada (d : Delegacion) (h : ¬ d.V
 /-- [CE 82.2] Si el objeto es refundir, la delegación se otorga por ley ordinaria. -/
 theorem el_refundido_va_por_ley_ordinaria (d : Delegacion) (h : d.Valida)
     (hc : d.clase = .refundido) : d.ley = .leyOrdinaria :=
-  (h.2.2.2.2.2.2.2 hc).1
+  (h.2.2.2.2.2.2 hc).1
+
+/-- [CE 82.2] Y si el objeto es formar textos articulados, la delegación se otorga por ley de
+bases. -/
+theorem los_textos_articulados_van_por_ley_de_bases (d : Delegacion) (h : d.Valida)
+    (hc : d.clase = .textosArticulados) : d.ley = .leyDeBases :=
+  (h.2.2.2.2.2.1 hc).1
 
 /-- [CE 82.6] Las fórmulas adicionales de control que la ley de delegación puede establecer no
 condicionan su validez. Queda fuera el «sin perjuicio de la competencia propia de los Tribunales»,
@@ -293,23 +403,10 @@ que pertenece al Título VI y aquí no se modela. -/
 theorem los_controles_adicionales_no_invalidan (d : Delegacion) (c : List String)
     (h : d.Valida) : ({ d with controlesAdicionales := c } : Delegacion).Valida := h
 
-/-! ## Art. 83. Límites de las leyes de bases -/
+/-! ## Art. 83. Límites de las leyes de bases
 
-/-- [CE 82.2] Ley de bases: la ley de delegación cuyo objeto es la formación de textos articulados. -/
-structure LeyDeBases where
-  /-- [CE 83.a] ¿Autoriza la modificación de la propia ley de bases? -/
-  autorizaModificarLaPropiaLeyDeBases : Bool
-  /-- [CE 83.b] ¿Faculta para dictar normas con carácter retroactivo? -/
-  facultaNormasRetroactivas : Bool
-  deriving Repr, DecidableEq
-
-/-- [CE 83] Las leyes de bases no pueden autorizar la modificación de sí mismas ni facultar para
-dictar normas con carácter retroactivo. -/
-def LeyDeBases.Conforme (l : LeyDeBases) : Prop :=
-  l.autorizaModificarLaPropiaLeyDeBases = false ∧ l.facultaNormasRetroactivas = false
-
-instance (l : LeyDeBases) : Decidable l.Conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
+`LeyDeBases` y su `Conforme` están declarados en el bloque del art. 82.2, porque la ley de bases es
+el vehículo de la delegación y su conformidad forma parte de la validez de ésta. -/
 
 /-- [CE 83] Una ley de bases conforme y los dos defectos que el art. 83 prohíbe. -/
 example : LeyDeBases.Conforme ⟨false, false⟩ := by decide
@@ -434,16 +531,43 @@ structure Ambito where
   derechoElectoralGeneral : Bool := false
   deriving Repr, DecidableEq
 
+/-- [CE 86.1] ¿Afecta la disposición a los derechos, deberes y libertades regulados en el Título I?
+La bifurcación va en el criterio: con `tituloIEnteroEnElDecretoLey` cuenta cualquier artículo del
+Título I; sin él, solo los de sus Capítulos I y II —los que regulan derechos, deberes y
+libertades—, de modo que los principios rectores del Capítulo III no entran por este supuesto. -/
+def Ambito.AfectaDerechosDelTituloI (a : Ambito) (c : Criterios := {}) : Prop :=
+  match c.tituloIEnteroEnElDecretoLey with
+  | true => AfectaTitulo a.articulos .i = true
+  | false => a.articulos.any (fun art => art.enCapitulo .i 1 || art.enCapitulo .i 2) = true
+
+instance (a : Ambito) (c : Criterios) : Decidable (a.AfectaDerechosDelTituloI c) := by
+  cases c with
+  | mk ext cca tituloI =>
+    cases tituloI <;> unfold Ambito.AfectaDerechosDelTituloI <;> infer_instance
+
+/-- [CE 86.1] ¿Afecta al régimen de las Comunidades Autónomas? Con el criterio por defecto, a los
+artículos del Título VIII más lo que quien aplica la norma declare autonómico; con la otra lectura,
+solo a los artículos del Título VIII que la disposición afecte. -/
+def Ambito.AfectaAlRegimenAutonomico (a : Ambito) (c : Criterios := {}) : Prop :=
+  match c.regimenAutonomicoEsElTituloVIII with
+  | true => a.regimenAutonomico = true ∨ AfectaTitulo a.articulos .viii = true
+  | false => AfectaTitulo a.articulos .viii = true
+
+instance (a : Ambito) (c : Criterios) : Decidable (a.AfectaAlRegimenAutonomico c) := by
+  cases c with
+  | mk ext cca tituloI =>
+    cases cca <;> unfold Ambito.AfectaAlRegimenAutonomico <;> infer_instance
+
 /-- [CE 86.1] Materias que un decreto-ley no puede afectar: el ordenamiento de las instituciones
 básicas del Estado, los derechos, deberes y libertades del Título I, el régimen de las Comunidades
-Autónomas y el Derecho electoral general. Los derechos del Título I y el régimen autonómico se
-comprueban por número de artículo (`Estructura.lean`). -/
-def Ambito.Vedado (a : Ambito) : Prop :=
-  a.institucionesBasicas = true ∨ AfectaTitulo a.articulos .i = true ∨
-  a.regimenAutonomico = true ∨ AfectaTitulo a.articulos .viii = true ∨
-  a.derechoElectoralGeneral = true
+Autónomas y el Derecho electoral general. Los dos supuestos que el texto enuncia sin número de
+artículo —los derechos del Título I y el régimen autonómico— se comprueban con `Estructura.lean` y
+con los criterios del módulo. -/
+def Ambito.Vedado (a : Ambito) (c : Criterios := {}) : Prop :=
+  a.institucionesBasicas = true ∨ a.AfectaDerechosDelTituloI c ∨
+    a.AfectaAlRegimenAutonomico c ∨ a.derechoElectoralGeneral = true
 
-instance (a : Ambito) : Decidable a.Vedado := by
+instance (a : Ambito) (c : Criterios) : Decidable (a.Vedado c) := by
   unfold Ambito.Vedado
   infer_instance
 
@@ -464,18 +588,20 @@ structure DecretoLey where
   ambito : Ambito := {}
   /-- [CE 86.2] Días desde la promulgación hasta el debate y votación de totalidad. -/
   dias : Nat
-  /-- [CE 86.2] El Congreso se convocó al efecto. -/
-  congresoConvocado : Bool := true
+  /-- [CE 86.2] ¿Está reunido el Congreso de los Diputados? -/
+  congresoReunido : Bool := false
+  /-- [CE 86.2] ¿Se le ha convocado al efecto, por no estar reunido? -/
+  congresoConvocadoAlEfecto : Bool := false
   /-- [CE 86.2] Pronunciamiento expreso del Congreso; `none` si no lo hubo. -/
   pronunciamiento : Option Pronunciamiento := none
   deriving Repr
 
 /-- [CE 86.1] Un decreto-ley solo cabe con extraordinaria y urgente necesidad y fuera de las
 materias vedadas. -/
-def DecretoLey.Permitido (d : DecretoLey) : Prop :=
-  d.urgenteNecesidad = true ∧ ¬ d.ambito.Vedado
+def DecretoLey.Permitido (d : DecretoLey) (c : Criterios := {}) : Prop :=
+  d.urgenteNecesidad = true ∧ ¬ d.ambito.Vedado c
 
-instance (d : DecretoLey) : Decidable d.Permitido :=
+instance (d : DecretoLey) (c : Criterios) : Decidable (d.Permitido c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 86.2] El Congreso ha de debatirlo y votarlo en los treinta días siguientes a la
@@ -492,76 +618,138 @@ def DecretoLey.SePronuncia (d : DecretoLey) : Prop :=
 instance (d : DecretoLey) : Decidable d.SePronuncia :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-/-- [CE 86.2] Sometimiento inmediato: dentro de los treinta días, con el Congreso convocado y con
-pronunciamiento expreso sobre convalidación o derogación. -/
+/-- [CE 86.2] El decreto-ley se somete al Congreso «convocado al efecto si no estuviere reunido»: la
+convocatoria especial solo hace falta cuando la Cámara no está reunida, y con el Congreso reunido no
+hay convocatoria ninguna. -/
+def DecretoLey.SometidoAlCongreso (d : DecretoLey) : Prop :=
+  d.congresoReunido = true ∨ d.congresoConvocadoAlEfecto = true
+
+instance (d : DecretoLey) : Decidable d.SometidoAlCongreso :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- [CE 86.2] Sometimiento inmediato: dentro de los treinta días, al Congreso en alguna de las dos
+formas del apartado y con pronunciamiento expreso sobre convalidación o derogación. -/
 def DecretoLey.Tramitado (d : DecretoLey) : Prop :=
-  d.DentroDelPlazo ∧ d.congresoConvocado = true ∧ d.SePronuncia
+  d.DentroDelPlazo ∧ d.SometidoAlCongreso ∧ d.SePronuncia
 
 instance (d : DecretoLey) : Decidable d.Tramitado :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 86.1] [CE 86.2] Un decreto-ley está vigente si se dictó con extraordinaria y urgente
-necesidad, sin invadir las materias vedadas, y el Congreso lo convalida en plazo. -/
-def DecretoLey.Vigente (d : DecretoLey) : Prop :=
-  d.Permitido ∧ d.Tramitado ∧ d.pronunciamiento = some .convalidacion
+/-- [CE 86.1] [CE 86.2] Decreto-ley convalidado: el presupuesto habilitante y las materias permitidas
+del apartado 1 y, dentro de los treinta días, el pronunciamiento del Congreso por la convalidación.
+Es el trámite cumplido, no la vigencia. -/
+def DecretoLey.Convalidado (d : DecretoLey) (c : Criterios := {}) : Prop :=
+  d.Permitido c ∧ d.Tramitado ∧ d.pronunciamiento = some .convalidacion
 
-instance (d : DecretoLey) : Decidable d.Vigente :=
+instance (d : DecretoLey) (c : Criterios) : Decidable (d.Convalidado c) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 86.1] [CE 86.2] Un decreto-ley es una disposición legislativa provisional: está vigente desde
+que se dicta —también mientras el Congreso no se ha pronunciado— hasta que lo deroga o hasta que
+transcurren los treinta días sin convalidación. Lo que la convalidación asegura es la permanencia,
+no la entrada en vigor. -/
+def DecretoLey.Vigente (d : DecretoLey) (c : Criterios := {}) : Prop :=
+  d.Permitido c ∧ d.pronunciamiento ≠ some .derogacion ∧
+    (d.pronunciamiento = some .convalidacion ∨ (d.pronunciamiento = none ∧ d.dias ≤ 30))
+
+instance (d : DecretoLey) (c : Criterios) : Decidable (d.Vigente c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Decreto-ley de urgencia ordinaria, convalidado en plazo. -/
-example : DecretoLey.Vigente ⟨true, { articulos := [97, 103] }, 20, true, some .convalidacion⟩ := by
-  decide
+example : DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [97, 103] }, dias := 20
+      congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
 
-/-- [CE 86.1] [CE 86.2] Un decreto-ley que toca un derecho del Título I no es válido aunque se
-convalide. -/
-example : ¬ DecretoLey.Vigente ⟨true, { articulos := [24] }, 20, true, some .convalidacion⟩ := by
-  decide
+/-- [CE 86.2] Un decreto-ley recién dictado, el día 10, sin pronunciamiento todavía, está vigente:
+es una disposición provisional en vigor. -/
+example : DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 10
+      congresoReunido := true } := by decide
 
-/-- [CE 86.2] Fuera de los treinta días no hay convalidación posible. -/
-example : ¬ DecretoLey.Vigente ⟨true, { articulos := [97] }, 31, true, some .convalidacion⟩ := by
-  decide
+/-- [CE 86.2] Con el Congreso reunido no hace falta convocatoria especial: el decreto-ley está
+tramitado y, si se convalida, vigente. -/
+example : DecretoLey.Convalidado
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 10
+      congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
 
-/-- [CE 86.2] Un decreto-ley derogado no está vigente. -/
-example : ¬ DecretoLey.Vigente ⟨true, { articulos := [97] }, 10, true, some .derogacion⟩ := by
-  decide
+/-- [CE 86.2] Vencidos los treinta días sin pronunciamiento, el decreto-ley deja de estar vigente. -/
+example : ¬ DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 31
+      congresoReunido := true } := by decide
+
+/-- [CE 86.1] Un decreto-ley que toca un derecho de los Capítulos I o II del Título I no cabe aunque
+se convalide. -/
+example : ¬ DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [24] }, dias := 20
+      congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
+
+/-- [CE 86.2] Un decreto-ley derogado por el Congreso no está vigente, aunque esté dentro del plazo.
+-/
+example : ¬ DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 10
+      congresoReunido := true, pronunciamiento := some .derogacion } := by decide
 
 /-- [CE 86.1] Un decreto-ley no puede regular el régimen electoral general. -/
-theorem decreto_ley_no_regula_el_regimen_electoral (d : DecretoLey)
-    (h : d.ambito.derechoElectoralGeneral = true) : ¬ d.Permitido := by
+theorem decreto_ley_no_regula_el_regimen_electoral (d : DecretoLey) (c : Criterios)
+    (h : d.ambito.derechoElectoralGeneral = true) : ¬ d.Permitido c := by
   intro hd
-  exact hd.2 (Or.inr (Or.inr (Or.inr (Or.inr h))))
+  exact hd.2 (Or.inr (Or.inr (Or.inr h)))
 
 /-- [CE 86.1] Un decreto-ley no puede afectar a los derechos, deberes y libertades del Título I. -/
-theorem decreto_ley_no_afecta_al_titulo_i (d : DecretoLey)
-    (h : AfectaTitulo d.ambito.articulos .i = true) : ¬ d.Permitido := by
+theorem decreto_ley_no_afecta_al_titulo_i (d : DecretoLey) (c : Criterios)
+    (h : d.ambito.AfectaDerechosDelTituloI c) : ¬ d.Permitido c := by
   intro hd
   exact hd.2 (Or.inr (Or.inl h))
 
-/-- [CE 86.1] Un decreto-ley no puede afectar al régimen de las Comunidades Autónomas: ni a los
-artículos del Título VIII ni a lo que la disposición declare autonómico. -/
-theorem decreto_ley_no_afecta_a_las_comunidades_autonomas (d : DecretoLey)
-    (h : AfectaTitulo d.ambito.articulos .viii = true) : ¬ d.Permitido := by
+/-- [CE 86.1] Un decreto-ley no puede afectar al régimen de las Comunidades Autónomas. -/
+theorem decreto_ley_no_afecta_a_las_comunidades_autonomas (d : DecretoLey) (c : Criterios)
+    (h : d.ambito.AfectaAlRegimenAutonomico c) : ¬ d.Permitido c := by
   intro hd
-  exact hd.2 (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  exact hd.2 (Or.inr (Or.inr (Or.inl h)))
 
 /-- [CE 86.1] Un decreto-ley no puede tocar el ordenamiento de las instituciones básicas del
 Estado. -/
-theorem decreto_ley_no_afecta_a_las_instituciones_basicas (d : DecretoLey)
-    (h : d.ambito.institucionesBasicas = true) : ¬ d.Permitido := by
+theorem decreto_ley_no_afecta_a_las_instituciones_basicas (d : DecretoLey) (c : Criterios)
+    (h : d.ambito.institucionesBasicas = true) : ¬ d.Permitido c := by
   intro hd
   exact hd.2 (Or.inl h)
 
 /-- [CE 86.1] Sin extraordinaria y urgente necesidad no hay decreto-ley. -/
-theorem sin_urgente_necesidad_no_hay_decreto_ley (d : DecretoLey)
-    (h : d.urgenteNecesidad = false) : ¬ d.Permitido := by
+theorem sin_urgente_necesidad_no_hay_decreto_ley (d : DecretoLey) (c : Criterios)
+    (h : d.urgenteNecesidad = false) : ¬ d.Permitido c := by
   simp [DecretoLey.Permitido, h]
 
-/-- [CE 86.2] Un decreto-ley no convalidado no está vigente: la convalidación es condición de
-permanencia en el ordenamiento. -/
-theorem sin_convalidacion_no_hay_vigencia (d : DecretoLey)
-    (h : d.pronunciamiento ≠ some .convalidacion) : ¬ d.Vigente := by
-  simp [DecretoLey.Vigente, h]
+/-- [CE 86.1] La lectura del Título I cambia el resultado con los principios rectores: el art. 47
+(vivienda) no es de los que el decreto-ley no puede afectar con la lectura de los Capítulos I y II, y
+sí lo es con la lectura amplia. -/
+theorem el_articulo_47_depende_de_la_lectura :
+    ¬ ({ articulos := [47] } : Ambito).AfectaDerechosDelTituloI ∧
+      ({ articulos := [47] } : Ambito).AfectaDerechosDelTituloI
+        { tituloIEnteroEnElDecretoLey := true } := by
+  constructor <;> decide
 
+/-- [CE 86.1] Con el art. 24 (tutela judicial, Capítulo II) no hay duda: lo veta cualquiera de las
+dos lecturas del Título I. -/
+theorem el_articulo_24_esta_vedado_en_las_dos_lecturas (b : Bool) :
+    ({ articulos := [24] } : Ambito).AfectaDerechosDelTituloI
+      ⟨false, false, b⟩ := by
+  cases b <;> decide
+
+/-- [CE 86.2] Un decreto-ley no convalidado deja de estar vigente en cuanto vence el plazo: la
+convalidación es condición de permanencia, no de entrada en vigor. -/
+theorem sin_convalidacion_deja_de_estar_vigente (d : DecretoLey) (c : Criterios)
+    (hn : d.pronunciamiento = none) (h : 30 < d.dias) : ¬ d.Vigente c := by
+  rintro ⟨-, hder, hcon | ⟨-, hplazo⟩⟩
+  · rw [hn] at hcon
+    cases hcon
+  · omega
+
+/-- [CE 86.2] Un decreto-ley derogado por el Congreso no está vigente, ni siquiera el día de su
+promulgación. -/
+theorem la_derogacion_acaba_con_la_vigencia (d : DecretoLey) (c : Criterios)
+    (h : d.pronunciamiento = some .derogacion) : ¬ d.Vigente c := by
+  rintro ⟨-, hder, -⟩
+  exact hder h
 /-- [CE 86.3] Durante los treinta días del art. 86.2 las Cortes pueden tramitar el decreto-ley como
 proyecto de ley por el procedimiento de urgencia. -/
 def CabeTramitacionComoProyecto (dia : Dia) : Prop := DentroDeDias 0 dia 30
@@ -667,37 +855,43 @@ structure IniciativaPopular where
   materia : Materia
   deriving Repr, DecidableEq
 
-/-- [CE 87.3] No procede con menos de 500.000 firmas acreditadas ni sobre las materias excluidas. -/
-def IniciativaPopular.Procede (i : IniciativaPopular) : Prop :=
+/-- [CE 87.3] Mínimos constitucionales de la iniciativa popular: no menos de 500.000 firmas
+acreditadas y ninguna de las materias excluidas. No son la condición bastante para que proceda —la
+ley orgánica regula las demás formas y requisitos—, sino los que la Constitución exige en todo
+caso. -/
+def IniciativaPopular.CumpleMinimosConstitucionales (i : IniciativaPopular) : Prop :=
   i.firmas ≥ 500000 ∧ AdmiteIniciativaPopular i.materia
 
-instance (i : IniciativaPopular) : Decidable i.Procede :=
+instance (i : IniciativaPopular) : Decidable i.CumpleMinimosConstitucionales :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 87.3] 500.000 firmas justas proceden; 499.999 no. -/
-example : IniciativaPopular.Procede ⟨500000, .ordinaria⟩ := by decide
-example : ¬ IniciativaPopular.Procede ⟨499999, .ordinaria⟩ := by decide
-example : ¬ IniciativaPopular.Procede ⟨600000, .tributaria⟩ := by decide
-example : ¬ IniciativaPopular.Procede ⟨600000, .organica .regimenElectoralGeneral⟩ := by decide
-example : ¬ IniciativaPopular.Procede ⟨600000, .prerrogativaDeGracia⟩ := by decide
+/-- [CE 87.3] 500.000 firmas justas cumplen; 499.999 no. -/
+example : IniciativaPopular.CumpleMinimosConstitucionales ⟨500000, .ordinaria⟩ := by decide
+example : ¬ IniciativaPopular.CumpleMinimosConstitucionales ⟨499999, .ordinaria⟩ := by decide
+example : ¬ IniciativaPopular.CumpleMinimosConstitucionales ⟨600000, .tributaria⟩ := by decide
+example : ¬ IniciativaPopular.CumpleMinimosConstitucionales
+    ⟨600000, .organica .regimenElectoralGeneral⟩ := by decide
+example : ¬ IniciativaPopular.CumpleMinimosConstitucionales
+    ⟨600000, .prerrogativaDeGracia⟩ := by decide
 
 /-- [CE 87.3] Por debajo de 500.000 firmas acreditadas no hay iniciativa popular. -/
 theorem la_iniciativa_popular_exige_500000_firmas (i : IniciativaPopular)
-    (h : i.firmas < 500000) : ¬ i.Procede := by
+    (h : i.firmas < 500000) : ¬ i.CumpleMinimosConstitucionales := by
   intro hp
-  simp only [IniciativaPopular.Procede] at hp
+  simp only [IniciativaPopular.CumpleMinimosConstitucionales] at hp
   omega
 
 /-- [CE 87.3] La iniciativa popular no procede en materias propias de ley orgánica. -/
 theorem la_iniciativa_popular_no_procede_en_materia_organica (firmas : Nat) (m : MateriaOrganica) :
-    ¬ (IniciativaPopular.Procede ⟨firmas, .organica m⟩) := by
+    ¬ (IniciativaPopular.CumpleMinimosConstitucionales ⟨firmas, .organica m⟩) := by
   intro hp
   exact hp.2
 
 /-- [CE 87.3] Corolario del art. 81.1 y del art. 87.3: el régimen electoral general, reservado a ley
 orgánica, no admite iniciativa popular. -/
 theorem el_regimen_electoral_no_admite_iniciativa_popular :
-    ¬ (IniciativaPopular.Procede ⟨1000000, .organica .regimenElectoralGeneral⟩) := by decide
+    ¬ (IniciativaPopular.CumpleMinimosConstitucionales ⟨1000000, .organica .regimenElectoralGeneral⟩) :=
+  by decide
 
 /-! ## Art. 88. Proyectos de ley del Gobierno -/
 
@@ -755,35 +949,27 @@ theorem sin_consejo_de_ministros_no_hay_proyecto (p : ProyectoDeLey)
 /-- [CE 89.1] Reglamento de una Cámara: la Constitución le remite la tramitación de las
 proposiciones de ley. -/
 structure Reglamento where
-  /-- Admite proposiciones de ley. -/
-  admiteProposiciones : Bool
-  /-- Da prioridad a los proyectos de ley sobre las proposiciones. -/
-  prioridadAProyectos : Bool
+  /-- ¿Impide la prioridad debida a los proyectos de ley el ejercicio de la iniciativa legislativa
+  del art. 87? -/
+  laPrioridadImpideLaIniciativa : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 89.1] Una proposición de ley es admisible si el Reglamento de la Cámara la admite; la
-prioridad de los proyectos de ley no interviene en esa comprobación. Queda fuera el contenido del
-Reglamento, al que la Constitución remite. -/
-def Reglamento.AdmiteProposiciones (r : Reglamento) : Prop := r.admiteProposiciones = true
+/-- [CE 89.1] El Reglamento es conforme si la prioridad debida a los proyectos de ley no impide el
+ejercicio de la iniciativa legislativa. Queda fuera el resto del contenido del Reglamento, al que la
+Constitución remite. -/
+def Reglamento.Conforme (r : Reglamento) : Prop := r.laPrioridadImpideLaIniciativa = false
 
-instance (r : Reglamento) : Decidable r.AdmiteProposiciones :=
-  inferInstanceAs (Decidable (_ = true))
+instance (r : Reglamento) : Decidable r.Conforme :=
+  inferInstanceAs (Decidable (_ = false))
 
-/-- [CE 89.1] La prioridad debida a los proyectos de ley no impide el ejercicio de la iniciativa
-legislativa del art. 87. -/
-theorem la_prioridad_no_impide_la_iniciativa (r : Reglamento)
-    (h : r.AdmiteProposiciones) :
-    ({ r with prioridadAProyectos := true } : Reglamento).AdmiteProposiciones := h
+example : Reglamento.Conforme {} := by decide
+example : ¬ Reglamento.Conforme { laPrioridadImpideLaIniciativa := true } := by decide
 
-/-- [CE 89.1] La prioridad no cambia nada: con prioridad o sin ella, lo que decide es el
-Reglamento. -/
-theorem la_prioridad_es_irrelevante_para_la_admision (r : Reglamento) :
-    ({ r with prioridadAProyectos := true } : Reglamento).AdmiteProposiciones =
-      ({ r with prioridadAProyectos := false } : Reglamento).AdmiteProposiciones := rfl
-
-/-- [CE 89.1] Con prioridad a los proyectos, el Reglamento sigue admitiendo proposiciones. -/
-example : Reglamento.AdmiteProposiciones ⟨true, true⟩ := by decide
-example : ¬ Reglamento.AdmiteProposiciones ⟨false, true⟩ := by decide
+/-- [CE 89.1] Un Reglamento que, con la excusa de la prioridad de los proyectos de ley, cerrara la
+vía de las proposiciones no sería conforme: el apartado lo prohíbe expresamente. -/
+theorem la_prioridad_no_puede_cerrar_la_iniciativa (r : Reglamento)
+    (h : r.laPrioridadImpideLaIniciativa = true) : ¬ r.Conforme := by
+  simp [Reglamento.Conforme, h]
 
 /-- [CE 89.2] Proposición de ley tramitada en las Cámaras. -/
 structure ProposicionDeLey where
@@ -828,12 +1014,22 @@ inductive Paso where
   | sancionRegia
   deriving Repr, DecidableEq
 
-/-- Orden de los pasos del art. 90.1. -/
+/-- [CE 90.1] El orden que describe el apartado: aprobación por el Congreso, cuenta al Presidente del
+Senado, deliberación del Senado; después, la sanción del art. 91. -/
+def pasosDelProcedimiento : List Paso :=
+  [.aprobacionPorElCongreso, .remisionAlSenado, .deliberacionDelSenado, .sancionRegia]
+
+/-- Posición de cada paso en `pasosDelProcedimiento`: el número no significa nada por sí solo, solo
+ordena la lista que describe el texto. -/
 def Paso.orden : Paso → Nat
   | .aprobacionPorElCongreso => 1
   | .remisionAlSenado => 2
   | .deliberacionDelSenado => 3
   | .sancionRegia => 4
+
+/-- [CE 90.1] Los números de `Paso.orden` son exactamente el orden de la lista del procedimiento. -/
+theorem el_orden_es_el_del_procedimiento :
+    pasosDelProcedimiento.map Paso.orden = [1, 2, 3, 4] := by decide
 
 /-- `a` va antes que `b` en la elaboración de la ley. -/
 def Precede (a b : Paso) : Prop := a.orden < b.orden
@@ -852,12 +1048,21 @@ theorem la_sancion_no_precede_al_senado : ¬ Precede .sancionRegia .deliberacion
 
 /-- [CE 90.2] Lo que el Senado acuerda sobre el texto recibido. -/
 inductive AcuerdoDelSenado where
-  /-- No adopta acuerdo: deja pasar el plazo. -/
+  /-- No adopta acuerdo. -/
   | nada
   /-- Opone su veto, mediante mensaje motivado. -/
   | veto
   /-- Introduce enmiendas al texto. -/
   | enmiendas
+  deriving Repr, DecidableEq
+
+/-- [CE 90.2] Sentido del pronunciamiento del Congreso sobre las enmiendas del Senado: las acepta o
+las rechaza. Los dos desenlaces llevan el proyecto al Rey. -/
+inductive ResultadoSobreEnmiendas where
+  /-- El Congreso acepta las enmiendas. -/
+  | aceptadas
+  /-- El Congreso las rechaza. -/
+  | rechazadas
   deriving Repr, DecidableEq
 
 /-- Intervención del Senado sobre un proyecto ya aprobado por el Congreso ([CE 90.2]). -/
@@ -876,6 +1081,8 @@ structure IntervencionSenado where
   diasDesdeElVeto : Nat := 0
   /-- [CE 90.2] Votación del Congreso sobre las enmiendas. -/
   votacionEnmiendas : Votacion := { miembros := 0, aFavor := 0, enContra := 0 }
+  /-- [CE 90.2] Sentido del pronunciamiento: las aceptó o las rechazó. -/
+  resultadoSobreEnmiendas : ResultadoSobreEnmiendas := .rechazadas
   deriving Repr, DecidableEq
 
 /-- Plazo del Senado en días: `dosMeses` es la conversión a días de los dos meses del art. 90.2,
@@ -916,27 +1123,40 @@ def IntervencionSenado.VetoLevantado (i : IntervencionSenado) (dosMeses : Nat) :
 instance (i : IntervencionSenado) (dosMeses : Nat) : Decidable (i.VetoLevantado dosMeses) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-/-- [CE 90.2] Con enmiendas, el Congreso se pronuncia aceptándolas o no por mayoría simple. -/
+/-- [CE 90.2] Con enmiendas, el Congreso se pronuncia «aceptándolas o no por mayoría simple»: la
+decisión —aceptar o rechazar— necesita más votos que la contraria. Con empate no hay
+pronunciamiento, porque no hay mayoría. -/
 def IntervencionSenado.SePronunciaSobreEnmiendas (i : IntervencionSenado) : Prop :=
-  Mayoria.simple.Alcanza i.votacionEnmiendas
+  match i.resultadoSobreEnmiendas with
+  | .aceptadas => i.votacionEnmiendas.aFavor > i.votacionEnmiendas.enContra
+  | .rechazadas => i.votacionEnmiendas.enContra > i.votacionEnmiendas.aFavor
 
-instance (i : IntervencionSenado) : Decidable i.SePronunciaSobreEnmiendas :=
-  inferInstanceAs (Decidable (_ > _))
+instance (i : IntervencionSenado) : Decidable i.SePronunciaSobreEnmiendas := by
+  cases i with
+  | mk dias urgente acuerdo votacionVeto votacionCongreso diasDesdeElVeto votacionEnmiendas
+       resultado =>
+    cases resultado <;> unfold IntervencionSenado.SePronunciaSobreEnmiendas <;> infer_instance
 
-/-- [CE 90.2] El proyecto supera el paso por el Senado, y puede ir al Rey para sanción, si el Senado
-no vetó, si el veto no alcanzó la mayoría absoluta o el Congreso lo levantó, o si el Congreso se
-pronunció sobre las enmiendas.
+/-- [CE 90.2] El proyecto supera el paso por el Senado, y puede someterse al Rey para sanción, si:
+no habiendo acuerdo del Senado, ha vencido su plazo; habiendo veto, este no alcanzó la mayoría
+absoluta o el Congreso lo levantó; habiendo enmiendas, el Congreso se pronunció sobre ellas
+aceptándolas o rechazándolas. Mientras el Senado está en plazo y no hay pronunciamiento del
+Congreso, el proyecto no puede ir al Rey.
 
-Interpretación: el texto no dice qué pasa si el Senado actúa fuera de plazo; se entiende que su
-acuerdo extemporáneo no impide la sanción, que es para lo que el plazo del art. 90.2 y su reducción
-del art. 90.3 existen. -/
-def IntervencionSenado.Supera (i : IntervencionSenado) (dosMeses : Nat) : Prop :=
-  ¬ i.EnPlazo dosMeses ∨
-  i.acuerdo = .nada ∨
-  (i.acuerdo = .veto ∧ (¬ i.HayVeto ∨ i.VetoLevantado dosMeses)) ∨
+Criterio: si el Senado actúa fuera del plazo de dos meses, su acuerdo extemporáneo no impide la
+sanción —lectura por defecto, porque el plazo del art. 90.2 y su reducción del art. 90.3 solo tienen
+efecto así— o sí la impide, y entonces el proyecto sigue el cauce ordinario del apartado. -/
+def IntervencionSenado.Supera (i : IntervencionSenado) (dosMeses : Nat)
+    (c : Criterios := {}) : Prop :=
+  (i.acuerdo = .nada ∧ ¬ i.EnPlazo dosMeses) ∨
+  (i.acuerdo = .veto ∧ ¬ i.EnPlazo dosMeses ∧ c.elAcuerdoExtemporaneoNoImpideLaSancion = true) ∨
+  (i.acuerdo = .enmiendas ∧ ¬ i.EnPlazo dosMeses ∧
+    c.elAcuerdoExtemporaneoNoImpideLaSancion = true) ∨
+  (i.acuerdo = .veto ∧ i.EnPlazo dosMeses ∧ (¬ i.HayVeto ∨ i.VetoLevantado dosMeses)) ∨
   (i.acuerdo = .enmiendas ∧ i.EnPlazo dosMeses ∧ i.SePronunciaSobreEnmiendas)
 
-instance (i : IntervencionSenado) (dosMeses : Nat) : Decidable (i.Supera dosMeses) := by
+instance (i : IntervencionSenado) (dosMeses : Nat) (c : Criterios) :
+    Decidable (i.Supera dosMeses c) := by
   unfold IntervencionSenado.Supera
   infer_instance
 
@@ -961,12 +1181,71 @@ example : IntervencionSenado.Supera
       votacionCongreso := { miembros := 350, aFavor := 176, enContra := 174 }
       diasDesdeElVeto := 61 } 61 := by decide
 
+/-- [CE 90.2] Un proyecto recién recibido por el Senado, sin acuerdo todavía, no ha superado el paso:
+el plazo del Senado sigue abierto. -/
+example : ¬ IntervencionSenado.Supera { dias := 0 } 61 := by decide
+
+/-- [CE 90.2] Vencidos los dos meses sin acuerdo del Senado, el proyecto sigue su curso. -/
+example : IntervencionSenado.Supera { dias := 62 } 61 := by decide
+
+/-- [CE 90.2] El Congreso rechaza las enmiendas del Senado por mayoría simple (200 frente a 100) y el
+proyecto va al Rey: rechazarlas es pronunciarse sobre ellas. -/
+example : IntervencionSenado.Supera
+    { dias := 30, acuerdo := .enmiendas, resultadoSobreEnmiendas := .rechazadas
+      votacionEnmiendas := { miembros := 350, aFavor := 100, enContra := 200 } } 61 := by decide
+
+/-- [CE 90.2] Y si las acepta por mayoría simple, también. -/
+example : IntervencionSenado.Supera
+    { dias := 30, acuerdo := .enmiendas, resultadoSobreEnmiendas := .aceptadas
+      votacionEnmiendas := { miembros := 350, aFavor := 200, enContra := 100 } } 61 := by decide
+
+/-- [CE 90.2] Sin mayoría simple en ningún sentido (empate) no hay pronunciamiento sobre las
+enmiendas y el proyecto no puede ir al Rey. -/
+example : ¬ IntervencionSenado.Supera
+    { dias := 30, acuerdo := .enmiendas, resultadoSobreEnmiendas := .rechazadas
+      votacionEnmiendas := { miembros := 350, aFavor := 100, enContra := 100 } } 61 := by decide
+
 /-- [CE 90.2] Un veto que no alcanza la mayoría absoluta del Senado no impide que el texto vaya al
 Rey: no hay veto. -/
 theorem veto_sin_mayoria_absoluta_no_impide_la_sancion (i : IntervencionSenado) (dosMeses : Nat)
-    (hac : i.acuerdo = .veto) (h : ¬ Mayoria.absoluta.Alcanza i.votacionVeto) :
-    i.Supera dosMeses :=
-  Or.inr (Or.inr (Or.inl ⟨hac, Or.inl (by simp [IntervencionSenado.HayVeto, hac, h])⟩))
+    (c : Criterios) (hac : i.acuerdo = .veto) (hen : i.EnPlazo dosMeses)
+    (h : ¬ Mayoria.absoluta.Alcanza i.votacionVeto) : i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, IntervencionSenado.HayVeto, hac, hen, h]
+
+/-- [CE 90.2] Si el Senado no adopta ningún acuerdo y su plazo sigue abierto, el proyecto no puede
+ir al Rey: la Cámara todavía puede vetar o enmendar. -/
+theorem con_el_plazo_abierto_no_hay_sancion (i : IntervencionSenado) (dosMeses : Nat)
+    (c : Criterios) (hn : i.acuerdo = .nada) (hen : i.EnPlazo dosMeses) :
+    ¬ i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, hn, hen]
+
+/-- [CE 90.2] Vencido el plazo sin acuerdo del Senado, el proyecto sigue su curso y puede ir al Rey. -/
+theorem sin_acuerdo_y_vencido_el_plazo_sigue_su_curso (i : IntervencionSenado) (dosMeses : Nat)
+    (c : Criterios) (hn : i.acuerdo = .nada) (h : ¬ i.EnPlazo dosMeses) : i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, hn, h]
+
+/-- [CE 90.2] El pronunciamiento del Congreso sobre las enmiendas lleva el proyecto al Rey tanto si
+las acepta como si las rechaza, siempre que el Senado haya enmendado en plazo. -/
+theorem aceptar_o_rechazar_las_enmiendas_lleva_al_rey (i : IntervencionSenado) (dosMeses : Nat)
+    (c : Criterios) (ha : i.acuerdo = .enmiendas) (hen : i.EnPlazo dosMeses)
+    (hp : i.SePronunciaSobreEnmiendas) : i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, ha, hen, hp]
+
+/-- [CE 90.2] Sin pronunciamiento del Congreso sobre las enmiendas el proyecto no va al Rey: aceptarlas
+o rechazarlas es lo que el apartado exige, y el silencio no equivale a ninguna de las dos cosas. -/
+theorem sin_pronunciamiento_sobre_las_enmiendas_no_hay_sancion (i : IntervencionSenado)
+    (dosMeses : Nat) (c : Criterios) (ha : i.acuerdo = .enmiendas) (hen : i.EnPlazo dosMeses)
+    (hp : ¬ i.SePronunciaSobreEnmiendas) : ¬ i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, ha, hen, hp]
+
+/-- [CE 90.2] Criterio del acuerdo extemporáneo: con el Senado fuera de plazo, el proyecto supera el
+paso con la lectura por defecto (el acuerdo tardío no impide la sanción) y no lo supera con la otra
+lectura. -/
+theorem el_acuerdo_extemporaneo_segun_el_criterio (i : IntervencionSenado) (dosMeses : Nat)
+    (ha : i.acuerdo = .enmiendas) (hext : ¬ i.EnPlazo dosMeses) :
+    i.Supera dosMeses { elAcuerdoExtemporaneoNoImpideLaSancion := true } ∧
+      ¬ i.Supera dosMeses { elAcuerdoExtemporaneoNoImpideLaSancion := false } := by
+  simp [IntervencionSenado.Supera, ha, hext]
 
 /-- [CE 90.2] Antes de que pasen dos meses desde la interposición del veto, el Congreso no puede
 levantarlo por mayoría simple. -/
@@ -980,22 +1259,12 @@ theorem antes_de_dos_meses_no_basta_la_mayoria_simple (i : IntervencionSenado) (
     omega
 
 /-- [CE 90.2] Un veto con mayoría absoluta del Senado que el Congreso no levanta impide la sanción
-del texto. -/
+del texto, sea cual sea la lectura del acuerdo extemporáneo, porque aquí el Senado está en plazo. -/
 theorem veto_absoluto_sin_levantamiento_impide_la_sancion (i : IntervencionSenado)
-    (dosMeses : Nat) (hen : i.EnPlazo dosMeses) (hac : i.acuerdo = .veto)
+    (dosMeses : Nat) (c : Criterios) (hen : i.EnPlazo dosMeses) (hac : i.acuerdo = .veto)
     (hv : Mayoria.absoluta.Alcanza i.votacionVeto)
-    (hnl : ¬ i.VetoLevantado dosMeses) :
-    ¬ i.Supera dosMeses := by
-  intro h
-  rcases h with hext | hnada | ⟨-, hlev⟩ | ⟨henmi, -, -⟩
-  · exact hext hen
-  · rw [hnada] at hac
-    cases hac
-  · rcases hlev with hno | hlev
-    · exact hno ⟨hac, hv⟩
-    · exact hnl hlev
-  · rw [henmi] at hac
-    cases hac
+    (hnl : ¬ i.VetoLevantado dosMeses) : ¬ i.Supera dosMeses c := by
+  simp [IntervencionSenado.Supera, IntervencionSenado.HayVeto, hac, hen, hv, hnl]
 
 /-- [CE 91] Sanción real de las leyes aprobadas por las Cortes Generales. -/
 structure Sancion where
@@ -1035,21 +1304,30 @@ theorem la_sancion_es_en_quince_dias (s : Sancion) (h : 15 < s.dias) : ¬ s.Vali
 
 /-- [CE 90.2] [CE 91] Una ley queda publicada si superó el paso por el Senado y se sanciona y
 promulga en plazo. -/
-def LeyPublicada (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat) : Prop :=
-  i.Supera dosMeses ∧ s.Valida
+def LeyPublicada (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat)
+    (c : Criterios := {}) : Prop :=
+  i.Supera dosMeses c ∧ s.Valida
 
-instance (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat) :
-    Decidable (LeyPublicada i s dosMeses) :=
+instance (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat) (c : Criterios) :
+    Decidable (LeyPublicada i s dosMeses c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 90.2] [CE 91] Sin sanción no hay ley publicada. -/
 theorem sin_sancion_no_hay_ley (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat)
-    (h : ¬ s.Valida) : ¬ LeyPublicada i s dosMeses := fun hl => h hl.2
+    (c : Criterios) (h : ¬ s.Valida) : ¬ LeyPublicada i s dosMeses c := fun hl => h hl.2
 
 /-- [CE 90.2] [CE 91] Y sin superar el Senado, tampoco: el proyecto no se somete al Rey para
 sanción. -/
 theorem sin_superar_el_senado_no_hay_sancion (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat)
-    (h : ¬ i.Supera dosMeses) : ¬ LeyPublicada i s dosMeses := fun hl => h hl.1
+    (c : Criterios) (h : ¬ i.Supera dosMeses c) : ¬ LeyPublicada i s dosMeses c := fun hl => h hl.1
+
+/-- [CE 90.2] [CE 91] Un proyecto que el Senado todavía puede vetar o enmendar no llega al Rey: la
+sanción no suple el paso por el Senado. -/
+theorem la_sancion_no_suple_el_senado (i : IntervencionSenado) (s : Sancion) (dosMeses : Nat)
+    (c : Criterios) (hn : i.acuerdo = .nada) (hen : i.EnPlazo dosMeses) :
+    ¬ LeyPublicada i s dosMeses c :=
+  sin_superar_el_senado_no_hay_sancion i s dosMeses c
+    (con_el_plazo_abierto_no_hay_sancion i dosMeses c hn hen)
 
 /-! ## Art. 92. El referéndum consultivo -/
 
@@ -1069,7 +1347,11 @@ structure ConvocatoriaReferendum where
   deriving Repr, DecidableEq
 
 /-- [CE 92.2] La convocatoria exige propuesta del Presidente del Gobierno, autorización previa del
-Congreso y convocatoria por el Rey. -/
+Congreso y convocatoria por el Rey.
+
+Interpretación: el texto ordena la autorización «previamente» a la convocatoria, pero aquí los tres
+requisitos se comprueban como condiciones simultáneas, sin modelo temporal; el orden de los actos lo
+fija la ley orgánica del art. 92.3 y no se modela. -/
 def ConvocatoriaReferendum.Conforme (c : ConvocatoriaReferendum) : Prop :=
   c.propuestaDelPresidente = true ∧ c.autorizacionDelCongreso = true ∧ c.convocadoPorElRey = true
 
@@ -1120,6 +1402,9 @@ theorem el_referendum_se_regula_por_ley_organica (t : TipoNorma)
   materias tributarias, internacionales y la prerrogativa de gracia.
 * `AfectaTitulo` (arts. 86.1 y 94.1.c): comprobar por número de artículo si una norma afecta a un
   título entero. Hoy se repite en `TituloIII/Tratados.lean`.
+* `VehiculoDeLaDelegacion` (art. 82.2): `TipoNorma` debería tener un constructor de ley de bases,
+  porque el art. 82.2 distingue la ley de bases de la ley ordinaria y el art. 83 les pone límites
+  propios. Hoy se declara aquí para no tocar el núcleo.
 * `VotacionLeyOrganica` y la mayoría absoluta del art. 81.2 podrían vivir con `Núcleo/Votacion`,
   junto a la matriz de dos cámaras que ya usa el Título X.
 * Los plazos de treinta días, dos meses y quince días (arts. 86.2, 90.2, 90.3 y 91) podrían
