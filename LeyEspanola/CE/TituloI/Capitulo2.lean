@@ -128,19 +128,19 @@ Interpretaciones:
   Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
   cita la STC 107/1984.
 * El art. 14 prohíbe la «discriminación» por los motivos que enumera y cierra con «cualquier otra
-  condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten por
-  sí solos trato distinto, al criterio que no atiende a ninguna condición personal o social
-  (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. La lista no es cerrada: la cláusula
-  final recoge las demás condiciones. Si un trato apoyado en un motivo enumerado admite además
-  justificación objetiva y razonable lo decide `Criterios.motivoEnumeradoAdmiteJustificacion`, y el
-  supuesto lleva el dato en `TratoDistinto.justificacionObjetiva`.
-  Caso: una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con la lectura
-  adoptada está prohibida sin más; con la doctrina de la justificación objetiva, es conforme si es
-  proporcionada a un fin legítimo.
-  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
-  dice que la lista no es cerrada, que los motivos son categorías sospechosas de discriminación y que
-  la prohibición opera cuando falta justificación objetiva y razonable (SSTC 63/2011 y 79/2020), sin
-  decir si los motivos enumerados la admiten.
+  condición o circunstancia personal o social»: el modelo contrapone esos motivos, que son categorías
+  sospechosas y exigen un escrutinio reforzado, al criterio que no atiende a ninguna condición
+  personal o social (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. La lista no es
+  cerrada: la cláusula final recoge las demás condiciones. Un trato apoyado en un motivo enumerado no
+  es contrario al art. 14 por el solo motivo: lo es cuando falta justificación objetiva y razonable,
+  que el supuesto lleva en `TratoDistinto.justificacionObjetiva` y `TratoDistinto.medidaProporcionada`.
+  Caso: la composición equilibrada por sexos de las listas electorales (40 %) se apoya en el sexo y no
+  es contraria al art. 14: es una medida justificada y proporcionada a un fin legítimo.
+  Fuente: STC 12/2008, de 29 de enero, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2008-3852),
+  que avala el art. 44 bis LOREG frente al art. 14; Sinopsis del art. 14
+  (https://constitucion.congreso.es/detalle-articulo?numero=14), que califica los motivos de
+  categorías sospechosas y recoge el test de justificación objetiva y razonable (SSTC 63/2011 y
+  79/2020).
 * Del art. 16.1 no basta leer que el orden público que acota la libertad es el «protegido por la ley»:
   la limitación misma ha de estar prevista en una ley. El apartado 1 no lo dice, pero el art. 53.1
   reserva a la ley la regulación del ejercicio de los derechos de la Sección 1.ª, y la restricción
@@ -230,16 +230,18 @@ open LeyEspanola
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
   /-- Art. 14: ¿admite justificación objetiva y razonable un trato apoyado en un motivo enumerado?
-  Interpretación: `false` = no, el trato está prohibido por el solo motivo (lectura adoptada por
-  defecto); `true` = la prohibición opera solo cuando falta justificación objetiva, con el test de
-  fin legítimo, congruencia y proporcionalidad.
-  Caso: una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con `false` está
-  prohibida sin más y con `true` es conforme si es proporcionada a un fin legítimo.
-  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
-  califica los motivos de categorías sospechosas de discriminación y no dice si admiten
-  justificación; el test de justificación objetiva lo recoge la misma Sinopsis con las SSTC 63/2011 y
-  79/2020. -/
-  motivoEnumeradoAdmiteJustificacion : Bool := false
+  `true` = sí, con el test de fin legítimo, congruencia y proporcionalidad (doctrina asentada del
+  Tribunal Constitucional, adoptada por defecto); `false` = la lectura estricta, en la que el trato
+  está prohibido por el solo motivo, que se conserva para poder comprobar esa lectura.
+  No es una bifurcación abierta: el art. 14 no dice si los motivos enumerados admiten justificación,
+  pero la STC 12/2008 ya la admitió, y lo que zanja la doctrina del Tribunal se modela, no se deja a
+  elección (regla 3).
+  Caso: la composición equilibrada por sexos del art. 44 bis LOREG se apoya en el sexo: con `true` es
+  conforme y con `false` sería contraria al art. 14, que es lo que la STC 12/2008 descartó.
+  Fuente: STC 12/2008, de 29 de enero, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2008-3852):
+  la composición equilibrada de las listas no es contraria al art. 14; Sinopsis del art. 14
+  (https://constitucion.congreso.es/detalle-articulo?numero=14), con las SSTC 63/2011 y 79/2020. -/
+  motivoEnumeradoAdmiteJustificacion : Bool := true
   /-- Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación
   que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede
   prohibir con las dos razones aunque falte la comunicación.
@@ -351,39 +353,70 @@ theorem motivos_prohibidos (m : Motivo) (h : m ≠ .criterioObjetivo) :
 objetiva y razonable (fin legítimo, congruencia y proporcionalidad). -/
 structure TratoDistinto where
   motivo : Motivo
-  /-- ¿Concurre justificación objetiva y razonable del trato? -/
+  /-- ¿Concurre una justificación objetiva y razonable: fin legítimo y congruencia del trato con él? -/
   justificacionObjetiva : Bool := false
+  /-- ¿Es además una medida proporcionada —necesaria y equilibrada— al fin que persigue? El trato por
+  una categoría sospechosa exige el escrutinio reforzado completo, y la proporcionalidad es su último
+  paso. Por defecto `true`: el supuesto no afirma una desproporción que nadie ha alegado. -/
+  medidaProporcionada : Bool := true
   deriving Repr, DecidableEq
 
-/-- [CE 14] Un trato jurídico distinto es conforme con el art. 14 si no se apoya en ningún motivo
-prohibido o si, con la lectura que admite justificación (`Criterios.motivoEnumeradoAdmiteJustificacion`),
-esta concurre. -/
+/-- [CE 14] Un trato jurídico distinto es conforme con el art. 14 si no se apoya en ninguna condición
+personal o social, o si se apoya en un motivo enumerado y concurre justificación objetiva y razonable
+con medida proporcionada. No hay discriminación por el solo motivo.
+
+Interpretación: el trato por un motivo enumerado no es contrario al art. 14 por el mero hecho de
+apoyarse en él; lo es cuando la diferencia no está justificada. Es la doctrina asentada del Tribunal
+Constitucional, así que se modela y no se deja a elección; la lectura estricta —prohibición por el solo
+motivo— queda disponible con `Criterios.motivoEnumeradoAdmiteJustificacion := false` para comprobarla.
+Caso: la composición equilibrada por sexos de las listas del art. 44 bis LOREG (40 %) es conforme: está
+justificada y es proporcionada. Un trato por razón de sexo sin justificación objetiva, no; y con
+justificación pero desproporcionado, tampoco.
+Fuente: STC 12/2008, de 29 de enero, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2008-3852):
+la composición equilibrada de las listas no es contraria al art. 14; Sinopsis del art. 14
+(https://constitucion.congreso.es/detalle-articulo?numero=14), con el test de justificación objetiva y
+razonable de las SSTC 63/2011 y 79/2020. -/
 def TratoDistinto.conforme (t : TratoDistinto) (c : Criterios := {}) : Prop :=
   t.motivo = .criterioObjetivo ∨
-    (c.motivoEnumeradoAdmiteJustificacion = true ∧ t.justificacionObjetiva = true)
+    (c.motivoEnumeradoAdmiteJustificacion = true ∧ t.justificacionObjetiva = true ∧
+      t.medidaProporcionada = true)
 
 instance (t : TratoDistinto) (c : Criterios) : Decidable (t.conforme c) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 /-- Un trato que no atiende a ninguna condición personal o social es conforme. -/
-example : TratoDistinto.conforme ⟨.criterioObjetivo, false⟩ := by decide
-/-- Un trato apoyado en el sexo no lo es, aunque se justifique: es la lectura adoptada por defecto. -/
-example : ¬ TratoDistinto.conforme ⟨.sexo, true⟩ := by decide
-/-- Con la lectura que admite justificación objetiva, el trato justificado es conforme. -/
-example : TratoDistinto.conforme ⟨.sexo, true⟩
-    { motivoEnumeradoAdmiteJustificacion := true } := by decide
-/-- Y sin justificación sigue sin serlo con las dos lecturas. -/
-example : ¬ TratoDistinto.conforme ⟨.sexo, false⟩
-    { motivoEnumeradoAdmiteJustificacion := true } := by decide
+example : TratoDistinto.conforme { motivo := .criterioObjetivo } := by decide
+/-- Un trato por razón de sexo con justificación objetiva y proporcionado es conforme: es el caso del
+informe adversarial y el de la STC 12/2008. -/
+example : TratoDistinto.conforme { motivo := .sexo, justificacionObjetiva := true } := by decide
+/-- Sin justificación objetiva, el trato por razón de sexo no es conforme. -/
+example : ¬ TratoDistinto.conforme { motivo := .sexo } := by decide
+/-- Ni con justificación objetiva si la medida no es proporcionada: el escrutinio reforzado de las
+categorías sospechosas no se agota en el fin legítimo. -/
+example : ¬ TratoDistinto.conforme
+    { motivo := .sexo, justificacionObjetiva := true, medidaProporcionada := false } := by decide
+/-- Con la lectura estricta que se conserva en el criterio, el trato por razón de sexo está prohibido
+por el solo motivo, aunque se justifique. -/
+example : ¬ TratoDistinto.conforme { motivo := .sexo, justificacionObjetiva := true }
+    { motivoEnumeradoAdmiteJustificacion := false } := by decide
 /-- El motivo recogido en la cláusula abierta («cualquier otra condición o circunstancia personal o
-social») tampoco es un criterio objetivo: la lista no es cerrada. -/
-example : ¬ TratoDistinto.conforme ⟨.otraCondicion, false⟩ := by decide
+social») no es un criterio objetivo: la lista no es cerrada y ese motivo exige justificación como
+cualquier otro de los enumerados. -/
+example : ¬ TratoDistinto.conforme { motivo := .otraCondicion } := by decide
 
-/-- La justificación objetiva cambia el resultado del art. 14 solo con la lectura que la admite: el
-mismo trato fundado en el sexo no es conforme con una lectura y sí con la otra ([CE 14]). -/
+/-- La justificación objetiva cambia el resultado del art. 14: el mismo trato fundado en el sexo no es
+conforme sin ella y sí con ella ([CE 14]). -/
 theorem la_justificacion_objetiva_cambia_el_resultado :
-    ¬ TratoDistinto.conforme ⟨.sexo, true⟩ ∧
-      TratoDistinto.conforme ⟨.sexo, true⟩ { motivoEnumeradoAdmiteJustificacion := true } := by
+    ¬ TratoDistinto.conforme { motivo := .sexo } ∧
+      TratoDistinto.conforme { motivo := .sexo, justificacionObjetiva := true } := by
+  decide
+
+/-- Y con la lectura estricta el criterio cambia el resultado: el mismo trato justificado es conforme
+por defecto y no lo es con la prohibición por el solo motivo ([CE 14]). -/
+theorem la_lectura_estricta_cambia_el_resultado :
+    TratoDistinto.conforme { motivo := .sexo, justificacionObjetiva := true } ∧
+      ¬ TratoDistinto.conforme { motivo := .sexo, justificacionObjetiva := true }
+        { motivoEnumeradoAdmiteJustificacion := false } := by
   decide
 
 /-- [CE 14] Igualdad ante la ley. -/

@@ -356,11 +356,24 @@ structure RepartoCongreso where
 def RepartoCongreso.RespetaMinimo (r : RepartoCongreso) : Bool :=
   r.provincias.all fun p => r.minimaInicial ≤ p.2
 
-/-- Monotonía entre el apoyo y los puestos: quien tiene más apoyo no puede quedarse con menos
-puestos que quien tiene menos. Es la condición mínima de proporcionalidad y no impone ninguna
-fórmula de reparto concreta. -/
+/-- Proporcionalidad entre el apoyo y los puestos, en sus dos condiciones mínimas: quien tiene más
+apoyo no puede quedarse con menos puestos que quien tiene menos —monotonía— y dos grupos con el mismo
+apoyo no pueden diferir en más de un puesto.
+
+Interpretación: la monotonía sola no discrimina entre grupos de igual importancia, de modo que dejaba
+pasar un reparto de veinte puestos a un grupo y uno a otro igual. El método de cocientes que la ley
+electoral aplica (LOREG art. 163.1.c-d) nunca separa tanto dos candidaturas con los mismos votos, y la
+condición simétrica es la lectura más débil que sí lo impide. Sigue siendo solo un mínimo: la fórmula
+concreta la fija la ley electoral.
+Caso: dos grupos de importancia 100 reciben 20 y 1 puestos: pasa la monotonía y no la condición
+simétrica, porque 20 es más de 1 + 1.
+Fuente: CE 78.1 («en proporción a su importancia numérica») y LOREG art. 163.1.c y d (los escaños van
+a los cocientes mayores y, si coinciden dos, a la candidatura con más votos): con los mismos votos dos
+candidaturas difieren como máximo en un escaño. -/
 def proporcional (reparto : List (Nat × Nat)) : Bool :=
-  reparto.all fun p => reparto.all fun q => if p.1 < q.1 then decide (p.2 ≤ q.2) else true
+  reparto.all fun p => reparto.all fun q =>
+    (if p.1 < q.1 then decide (p.2 ≤ q.2) else true) &&
+      (if p.1 = q.1 then decide (p.2 ≤ q.2 + 1) else true)
 
 /-- [CE 68.2] Interpretación: el reparto de los Diputados entre las circunscripciones ha de ser
 proporcional a la población. La monotonía entre población y Diputados es el mínimo que impone el
@@ -457,6 +470,14 @@ art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el aparta
 sistema puramente mayoritario (STC 75/1985) y deja a la ley electoral el margen de la fórmula. -/
 def ProporcionalEnLaCircunscripcion (votosYEscanos : List (Nat × Nat)) : Prop :=
   proporcional votosYEscanos = true
+
+instance (votosYEscanos : List (Nat × Nat)) :
+    Decidable (ProporcionalEnLaCircunscripcion votosYEscanos) :=
+  inferInstanceAs (Decidable (proporcional votosYEscanos = true))
+
+/-- [CE 68.3] El predicado se comprueba con `decide`, como el resto de los de datos finitos. -/
+example : ProporcionalEnLaCircunscripcion [(100, 5), (50, 3)] := by decide
+example : ¬ ProporcionalEnLaCircunscripcion [(60, 0), (40, 8)] := by decide
 
 /-- [CE 68.3] Escrutinio de una circunscripción: votos válidos emitidos, votos de cada candidatura y
 escaños a repartir. -/
@@ -556,8 +577,24 @@ theorem proporcion_da_al_menos_tantos_escanos (reparto : List (Nat × Nat))
     (hlt : p.1 < q.1) : p.2 ≤ q.2 := by
   have hall := List.all_eq_true.mp h
   have hpq := List.all_eq_true.mp (hall p hp) q hq
-  simp only [hlt, ite_true] at hpq
-  exact of_decide_eq_true hpq
+  rw [Bool.and_eq_true] at hpq
+  exact of_decide_eq_true (by simpa [hlt, Nat.ne_of_lt hlt] using hpq.1)
+
+/-- [CE 78.1] Dos grupos de la misma importancia numérica no se separan en más de un puesto: es la
+segunda condición mínima de la proporcionalidad, la que la monotonía no imponía. -/
+theorem igual_importancia_difiere_como_mucho_en_un_puesto (reparto : List (Nat × Nat))
+    (h : proporcional reparto = true) {p q : Nat × Nat} (hp : p ∈ reparto) (hq : q ∈ reparto)
+    (heq : p.1 = q.1) : p.2 ≤ q.2 + 1 := by
+  have hall := List.all_eq_true.mp h
+  have hpq := List.all_eq_true.mp (hall p hp) q hq
+  rw [Bool.and_eq_true] at hpq
+  exact of_decide_eq_true (by simpa [heq] using hpq.2)
+
+/-- [CE 68.2] [CE 68.3] [CE 78.1] El reparto que da veinte puestos a un grupo y uno a otro de la
+misma importancia no es proporcional, aunque pase la monotonía. Es el caso del informe adversarial. -/
+example : proporcional [(100, 20), (100, 1)] = false := by decide
+example : proporcional [(100, 5), (100, 0)] = false := by decide
+example : proporcional [(100, 20), (100, 19)] = true := by decide
 
 /-- [CE 68.4] [CE 69.6] Mandato de las Cámaras: cuatro años desde la elección o hasta el día de
 la disolución. -/
@@ -1856,6 +1893,11 @@ example : ¬ DiputacionPermanente.ComposicionValida
     { miembros := 21, repartoPorGrupos := [(100, 1), (50, 1)] } := by decide
 example : ¬ DiputacionPermanente.ComposicionValida
     { miembros := 21, repartoPorGrupos := [(100, 5), (50, 5)] } := by decide
+/-- [CE 78.1] Dos grupos de la misma importancia no se separan en más de un puesto: veinte a uno y uno
+a otro, con veintiún miembros, no es «en proporción a su importancia numérica». Es el caso del informe
+adversarial, y pasa la monotonía que antes bastaba. -/
+example : ¬ DiputacionPermanente.ComposicionValida
+    { miembros := 21, repartoPorGrupos := [(100, 20), (100, 1)] } := by decide
 
 /-- [CE 78.1] El mínimo de veintiún miembros es un suelo: por debajo no hay Diputación Permanente
 válida, sea cual sea la composición de los grupos. -/
@@ -2003,16 +2045,21 @@ example : ¬ mayoriaDeLosPresentes
     { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 }
     { abstencionesCuentanEnContra := true } := by decide
 
-/-- [CE 79.2] Las dos lecturas solo discrepan cuando hay abstenciones. -/
+/-- [CE 79.2] En una votación sin abstenciones y coherente las dos lecturas coinciden: más de la
+mitad de los presentes es exactamente más votos a favor que en contra. La coherencia es la condición
+de posibilidad que `Mayoria.Alcanza` exige; sin ella no hay mayoría que comparar. -/
 theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterios)
-    (h : v.abstenciones = 0) : mayoriaDeLosPresentes v c ↔ Mayoria.simple.Alcanza v := by
+    (hc : v.Coherente) (h : v.abstenciones = 0) :
+    mayoriaDeLosPresentes v c ↔ Mayoria.simple.Alcanza v := by
   cases c with
   | mk b _ =>
     cases b
     · simp [mayoriaDeLosPresentes, Mayoria.deLosPresentes]
     · simp only [mayoriaDeLosPresentes, Mayoria.deLosPresentes, Votacion.presentes,
         Mayoria.Alcanza, h, Nat.add_zero]
-      omega
+      constructor
+      · intro h2; exact ⟨hc, by omega⟩
+      · intro h2; omega
 
 /-- Más de la mitad de los miembros de la Cámara implica quórum: quien tiene mayoría absoluta en
 una votación coherente siempre puede adoptar acuerdos. -/

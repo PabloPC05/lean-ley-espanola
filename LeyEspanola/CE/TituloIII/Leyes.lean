@@ -50,6 +50,13 @@ Simplificaciones:
   Caso: un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días
   corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre.
   Fuente: RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134.
+* [CE 86.2] [CE 86.3] Los treinta días del decreto-ley y los del art. 86.3 son el mismo plazo y se
+  computan los dos con el `Calendario` de la Cámara, porque los plazos por días del Reglamento son
+  hábiles. `plazoDelDecretoLey` es el calendario por defecto —sin sábados ni domingos— y los festivos y
+  los períodos sin sesiones llegan como parámetro.
+  Caso: un decreto-ley promulgado un lunes y convalidado el día 42 está en plazo —son treinta días
+  hábiles— y el día 43 ya no; contados en naturales, el día 42 estaría fuera.
+  Fuente: Sinopsis del art. 86 y RC arts. 90.1, 90.2 y 151.1.
 * [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la
   delegación se modela con el tipo local `VehiculoDeLaDelegacion`.
   Caso: una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que
@@ -570,6 +577,10 @@ structure Ambito where
   regimenAutonomico : Bool := false
   /-- [CE 86.1] ¿Afecta al Derecho electoral general? -/
   derechoElectoralGeneral : Bool := false
+  /-- [CE 86.1] De los derechos del Título I que la disposición toca, ¿regula el régimen general o el
+  contenido esencial de alguno, o solo incide en ellos con un aspecto parcial y concreto? Solo lo
+  primero está vedado al decreto-ley. -/
+  regimenGeneralDeUnDerechoDelTituloI : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 86.1] ¿Afecta la disposición a los derechos, deberes y libertades regulados en el Título I?
@@ -610,9 +621,27 @@ instance (a : Ambito) (c : Criterios) : Decidable (a.AfectaAlRegimenAutonomico c
 básicas del Estado, los derechos, deberes y libertades del Título I, el régimen de las Comunidades
 Autónomas y el Derecho electoral general. Los dos supuestos que el texto enuncia sin número de
 artículo —los derechos del Título I y el régimen autonómico— se comprueban con `Estructura.lean` y
-con los criterios del módulo. -/
+con los criterios del módulo.
+
+Interpretación: «afectar» a los derechos del Título I no es tocar cualquier artículo suyo. El
+Tribunal Constitucional excluyó que baste la incidencia —el RDL 2/1983, que expropió el grupo Rumasa
+incidiendo en el art. 33, no fue declarado inconstitucional por el art. 86.1— y exige que la
+disposición regule su régimen general o su contenido esencial. Por eso el veto pide las dos cosas: que
+la disposición toque un derecho del Título I (`AfectaDerechosDelTituloI`) y que, además, declare que
+regula el régimen general o el contenido esencial de alguno
+(`regimenGeneralDeUnDerechoDelTituloI`). Un decreto-ley que solo incide en un derecho —o en un tributo
+del art. 31— no está vedado por este supuesto.
+Caso: un decreto-ley que expropia un grupo industrial y toca el art. 33 sin regular el régimen general
+de la propiedad no está vedado por el art. 86.1; uno que regula con carácter general el régimen del
+derecho a la tutela judicial efectiva del art. 24, sí.
+Fuente: STC 111/1983, de 2 de diciembre, FJ 8 (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826):
+«afectar» «no excluye toda incidencia»; Sinopsis del art. 86
+(https://constitucion.congreso.es/detalle-articulo?numero=86): el decreto-ley no puede «realizar una
+regulación general ni sentar las líneas esenciales», pero sí tratar aspectos parciales y concretos
+(SSTC 182/1997 y 137/2003). -/
 def Ambito.Vedado (a : Ambito) (c : Criterios := {}) : Prop :=
-  a.institucionesBasicas = true ∨ a.AfectaDerechosDelTituloI c ∨
+  a.institucionesBasicas = true ∨
+    (a.AfectaDerechosDelTituloI c ∧ a.regimenGeneralDeUnDerechoDelTituloI = true) ∨
     a.AfectaAlRegimenAutonomico c ∨ a.derechoElectoralGeneral = true
 
 instance (a : Ambito) (c : Criterios) : Decidable (a.Vedado c) := by
@@ -652,12 +681,40 @@ def DecretoLey.Permitido (d : DecretoLey) (c : Criterios := {}) : Prop :=
 instance (d : DecretoLey) (c : Criterios) : Decidable (d.Permitido c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 86.2] El Congreso ha de debatirlo y votarlo en los treinta días siguientes a la
-promulgación. -/
-def DecretoLey.DentroDelPlazo (d : DecretoLey) : Prop := d.dias ≤ 30
+/-- Calendario con el que se computan los treinta días del art. 86.2 cuando no se dispone del de la
+Cámara: excluye sábados y domingos, que es lo único que el Reglamento da por no hábil en todo caso. Los
+festivos, las vacaciones y los períodos sin sesiones los fija cada Mesa (RC art. 90.2) y llegan como
+parámetro.
 
-instance (d : DecretoLey) : Decidable d.DentroDelPlazo :=
-  inferInstanceAs (Decidable (_ ≤ _))
+Interpretación: no se inventa el calendario de un año concreto; se fija el cómputo mínimo que el
+Reglamento garantiza.
+Caso: un decreto-ley promulgado un lunes y convalidado el día 42 —seis semanas— ha consumido treinta
+días hábiles y está en plazo; el día 43, no.
+Fuente: RC art. 90.1 (`python3 -I scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md`):
+«los plazos señalados por días en este Reglamento se computarán en días hábiles». -/
+def plazoDelDecretoLey : Calendario := Calendario.conFinesDeSemana
+
+/-- [CE 86.2] El Congreso ha de debatirlo y votarlo de totalidad en los treinta días siguientes a la
+promulgación. `dias` es el día del pronunciamiento contado desde la promulgación (día 0) y el cómputo se
+hace con el `Calendario` de la Cámara.
+
+Interpretación: los treinta días del art. 86.2 son hábiles, no naturales. El precepto solo dice «en el
+plazo de los treinta días siguientes a su promulgación»; quien fija cómo se cuentan esos días es el
+Reglamento del Congreso, que computa en días hábiles todos los plazos por días, y el art. 151.1 lo
+aplica al decreto-ley. Contarlos en naturales daba por vencido un plazo que la Cámara todavía tiene
+abierto.
+Caso: un decreto-ley promulgado un lunes (día 0) y convalidado el día 42 —seis semanas, treinta días
+hábiles— está dentro de plazo; el día 43, no. Con días naturales el día 42 ya estaría fuera.
+Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86) y RC art.
+90.1, que computa en días hábiles los plazos por días, con el art. 90.2 para los períodos sin sesiones;
+RC art. 151.1: el debate y votación de la convalidación se realiza «antes de transcurrir los treinta
+días siguientes a su promulgación, de conformidad con lo establecido en el artículo 86.2». -/
+def DecretoLey.DentroDelPlazo (d : DecretoLey)
+    (cal : Calendario := plazoDelDecretoLey) : Prop :=
+  cal.DentroDeHabiles 0 d.dias 30
+
+instance (d : DecretoLey) (cal : Calendario) : Decidable (d.DentroDelPlazo cal) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 86.2] El Congreso ha de pronunciarse expresamente sobre la convalidación o la derogación. -/
 def DecretoLey.SePronuncia (d : DecretoLey) : Prop :=
@@ -677,30 +734,32 @@ instance (d : DecretoLey) : Decidable d.SometidoAlCongreso :=
 
 /-- [CE 86.2] Sometimiento inmediato: dentro de los treinta días, al Congreso en alguna de las dos
 formas del apartado y con pronunciamiento expreso sobre convalidación o derogación. -/
-def DecretoLey.Tramitado (d : DecretoLey) : Prop :=
-  d.DentroDelPlazo ∧ d.SometidoAlCongreso ∧ d.SePronuncia
+def DecretoLey.Tramitado (d : DecretoLey) (cal : Calendario := plazoDelDecretoLey) : Prop :=
+  d.DentroDelPlazo cal ∧ d.SometidoAlCongreso ∧ d.SePronuncia
 
-instance (d : DecretoLey) : Decidable d.Tramitado :=
+instance (d : DecretoLey) (cal : Calendario) : Decidable (d.Tramitado cal) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 86.1] [CE 86.2] Decreto-ley convalidado: el presupuesto habilitante y las materias permitidas
 del apartado 1 y, dentro de los treinta días, el pronunciamiento del Congreso por la convalidación.
 Es el trámite cumplido, no la vigencia. -/
-def DecretoLey.Convalidado (d : DecretoLey) (c : Criterios := {}) : Prop :=
-  d.Permitido c ∧ d.Tramitado ∧ d.pronunciamiento = some .convalidacion
+def DecretoLey.Convalidado (d : DecretoLey) (c : Criterios := {})
+    (cal : Calendario := plazoDelDecretoLey) : Prop :=
+  d.Permitido c ∧ d.Tramitado cal ∧ d.pronunciamiento = some .convalidacion
 
-instance (d : DecretoLey) (c : Criterios) : Decidable (d.Convalidado c) :=
+instance (d : DecretoLey) (c : Criterios) (cal : Calendario) : Decidable (d.Convalidado c cal) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 86.1] [CE 86.2] Un decreto-ley es una disposición legislativa provisional: está vigente desde
 que se dicta —también mientras el Congreso no se ha pronunciado— hasta que lo deroga o hasta que
 transcurren los treinta días sin convalidación. Lo que la convalidación asegura es la permanencia,
 no la entrada en vigor. -/
-def DecretoLey.Vigente (d : DecretoLey) (c : Criterios := {}) : Prop :=
+def DecretoLey.Vigente (d : DecretoLey) (c : Criterios := {})
+    (cal : Calendario := plazoDelDecretoLey) : Prop :=
   d.Permitido c ∧ d.pronunciamiento ≠ some .derogacion ∧
-    (d.pronunciamiento = some .convalidacion ∨ (d.pronunciamiento = none ∧ d.dias ≤ 30))
+    (d.pronunciamiento = some .convalidacion ∨ (d.pronunciamiento = none ∧ d.DentroDelPlazo cal))
 
-instance (d : DecretoLey) (c : Criterios) : Decidable (d.Vigente c) :=
+instance (d : DecretoLey) (c : Criterios) (cal : Calendario) : Decidable (d.Vigente c cal) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Decreto-ley de urgencia ordinaria, convalidado en plazo. -/
@@ -720,16 +779,37 @@ example : DecretoLey.Convalidado
     { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 10
       congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
 
-/-- [CE 86.2] Vencidos los treinta días sin pronunciamiento, el decreto-ley deja de estar vigente. -/
-example : ¬ DecretoLey.Vigente
+/-- [CE 86.2] Vencidos los treinta días hábiles sin pronunciamiento, el decreto-ley deja de estar
+vigente: el día 31 natural todavía está en plazo —son veintitrés días hábiles— y el 43 ya no. -/
+example : DecretoLey.Vigente
     { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 31
       congresoReunido := true } := by decide
-
-/-- [CE 86.1] Un decreto-ley que toca un derecho de los Capítulos I o II del Título I no cabe aunque
-se convalide. -/
 example : ¬ DecretoLey.Vigente
-    { urgenteNecesidad := true, ambito := { articulos := [24] }, dias := 20
-      congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 43
+      congresoReunido := true } := by decide
+
+/-- [CE 86.2] El caso del informe adversarial: un decreto-ley promulgado un lunes y convalidado el día
+42 —seis semanas, treinta días hábiles— está en plazo y convalidado. -/
+def decretoLeyConvalidadoElDiaCuarentaYDos : DecretoLey :=
+  { urgenteNecesidad := true, dias := 42, congresoReunido := true,
+    pronunciamiento := some .convalidacion }
+
+example : decretoLeyConvalidadoElDiaCuarentaYDos.DentroDelPlazo := by decide
+example : decretoLeyConvalidadoElDiaCuarentaYDos.Convalidado := by decide
+example : Calendario.conFinesDeSemana.DentroDeHabiles 0 42 30 := by decide
+
+/-- [CE 86.2] El cómputo en días naturales también está disponible como parámetro: el mismo día 43 está
+fuera de plazo con los dos calendarios, y el 31 solo lo está con el de días naturales. -/
+example : ¬ ({ urgenteNecesidad := true, dias := 31 } : DecretoLey).DentroDelPlazo .naturales := by
+  decide
+example : ({ urgenteNecesidad := true, dias := 31 } : DecretoLey).DentroDelPlazo := by decide
+
+/-- [CE 86.1] Un decreto-ley que regula el régimen general de un derecho de los Capítulos I o II del
+Título I no cabe aunque se convalide. -/
+example : ¬ DecretoLey.Vigente
+    { urgenteNecesidad := true, dias := 20, congresoReunido := true,
+      ambito := { articulos := [24], regimenGeneralDeUnDerechoDelTituloI := true },
+      pronunciamiento := some .convalidacion } := by decide
 
 /-- [CE 86.2] Un decreto-ley derogado por el Congreso no está vigente, aunque esté dentro del plazo.
 -/
@@ -743,11 +823,14 @@ theorem decreto_ley_no_regula_el_regimen_electoral (d : DecretoLey) (c : Criteri
   intro hd
   exact hd.2 (Or.inr (Or.inr (Or.inr h)))
 
-/-- [CE 86.1] Un decreto-ley no puede afectar a los derechos, deberes y libertades del Título I. -/
-theorem decreto_ley_no_afecta_al_titulo_i (d : DecretoLey) (c : Criterios)
-    (h : d.ambito.AfectaDerechosDelTituloI c) : ¬ d.Permitido c := by
+/-- [CE 86.1] Un decreto-ley no puede regular el régimen general de un derecho, deber o libertad del
+Título I. Tocar un artículo del Título I no basta: lo que el precepto veda es la regulación general o
+de las líneas esenciales, no toda incidencia. -/
+theorem decreto_ley_no_regula_el_titulo_i (d : DecretoLey) (c : Criterios)
+    (h : d.ambito.AfectaDerechosDelTituloI c) (hg : d.ambito.regimenGeneralDeUnDerechoDelTituloI = true) :
+    ¬ d.Permitido c := by
   intro hd
-  exact hd.2 (Or.inr (Or.inl h))
+  exact hd.2 (Or.inr (Or.inl ⟨h, hg⟩))
 
 /-- [CE 86.1] Un decreto-ley no puede afectar al régimen de las Comunidades Autónomas. -/
 theorem decreto_ley_no_afecta_a_las_comunidades_autonomas (d : DecretoLey) (c : Criterios)
@@ -774,8 +857,8 @@ example : ¬ ({ articulos := [43] } : Ambito).AfectaDerechosDelTituloI
     { tituloIEnteroEnElDecretoLey := false } := by decide
 /-- [CE 86.1] Y el decreto-ley que lo regula no está permitido con la lectura por defecto. -/
 example : ¬ DecretoLey.Permitido
-    { urgenteNecesidad := true, ambito := { articulos := [43] }, dias := 10
-      congresoReunido := true } := by decide
+    { urgenteNecesidad := true, dias := 10, congresoReunido := true,
+      ambito := { articulos := [43], regimenGeneralDeUnDerechoDelTituloI := true } } := by decide
 
 /-- [CE 86.1] La lectura del Título I cambia el resultado con los principios rectores: el art. 47
 (vivienda) entra en el Título I con la lectura amplia y no con la de los Capítulos I y II. -/
@@ -785,6 +868,21 @@ theorem el_articulo_47_depende_de_la_lectura :
         { tituloIEnteroEnElDecretoLey := false } := by
   constructor <;> decide
 
+/-- [CE 86.1] El caso Rumasa: un decreto-ley que expropia un grupo industrial toca el art. 33 —la
+propiedad— pero no regula su régimen general, y la STC 111/1983 no lo declaró inconstitucional por el
+art. 86.1. Está permitido. -/
+example : DecretoLey.Permitido
+    { urgenteNecesidad := true, ambito := { articulos := [33] }, dias := 0 } := by decide
+/-- [CE 86.1] Y el decreto-ley que incide en un tributo del art. 31 sin regular el régimen general del
+deber de contribuir tampoco está vedado por este supuesto (SSTC 182/1997 y 137/2003). -/
+example : DecretoLey.Permitido
+    { urgenteNecesidad := true, ambito := { articulos := [31] }, dias := 0 } := by decide
+/-- [CE 86.1] Lo que sí está vedado es regular el régimen general del derecho: el mismo art. 33 entra en
+el veto si el decreto-ley reordena con carácter general el derecho de propiedad. -/
+example : ¬ DecretoLey.Permitido
+    { urgenteNecesidad := true, dias := 0,
+      ambito := { articulos := [33], regimenGeneralDeUnDerechoDelTituloI := true } } := by decide
+
 /-- [CE 86.1] Con el art. 24 (tutela judicial, Capítulo II) no hay duda: lo veta cualquiera de las
 dos lecturas del Título I. -/
 theorem el_articulo_24_esta_vedado_en_las_dos_lecturas (b : Bool) :
@@ -793,12 +891,12 @@ theorem el_articulo_24_esta_vedado_en_las_dos_lecturas (b : Bool) :
 
 /-- [CE 86.2] Un decreto-ley no convalidado deja de estar vigente en cuanto vence el plazo: la
 convalidación es condición de permanencia, no de entrada en vigor. -/
-theorem sin_convalidacion_deja_de_estar_vigente (d : DecretoLey) (c : Criterios)
-    (hn : d.pronunciamiento = none) (h : 30 < d.dias) : ¬ d.Vigente c := by
+theorem sin_convalidacion_deja_de_estar_vigente (d : DecretoLey) (c : Criterios) (cal : Calendario)
+    (hn : d.pronunciamiento = none) (h : ¬ d.DentroDelPlazo cal) : ¬ d.Vigente c cal := by
   rintro ⟨-, hder, hcon | ⟨-, hplazo⟩⟩
   · rw [hn] at hcon
     cases hcon
-  · omega
+  · exact h hplazo
 
 /-- [CE 86.2] Un decreto-ley derogado por el Congreso no está vigente, ni siquiera el día de su
 promulgación. -/
@@ -807,23 +905,27 @@ theorem la_derogacion_acaba_con_la_vigencia (d : DecretoLey) (c : Criterios)
   rintro ⟨-, hder, -⟩
   exact hder h
 /-- [CE 86.3] Durante los treinta días del art. 86.2 las Cortes pueden tramitar el decreto-ley como
-proyecto de ley por el procedimiento de urgencia. -/
-def CabeTramitacionComoProyecto (dia : Dia) : Prop := DentroDeDias 0 dia 30
+proyecto de ley por el procedimiento de urgencia. Es el mismo plazo, así que se computa con el mismo
+`Calendario` y no con dos convenciones distintas. -/
+def CabeTramitacionComoProyecto (dia : Dia) (cal : Calendario := plazoDelDecretoLey) : Prop :=
+  cal.DentroDeHabiles 0 dia 30
 
-instance (dia : Dia) : Decidable (CabeTramitacionComoProyecto dia) :=
-  inferInstanceAs (Decidable (DentroDeDias 0 dia 30))
+instance (dia : Dia) (cal : Calendario) : Decidable (CabeTramitacionComoProyecto dia cal) :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- El día 30, último del plazo, aún cabe; el 31 ya no. -/
-example : CabeTramitacionComoProyecto 30 := by decide
-example : ¬ CabeTramitacionComoProyecto 31 := by decide
+/-- El día 42 —treinta días hábiles— es el último del plazo y aún cabe; el 43 ya no. Con días
+naturales, el último es el 30 y el 31 ya no. -/
+example : CabeTramitacionComoProyecto 42 := by decide
+example : ¬ CabeTramitacionComoProyecto 43 := by decide
+example : CabeTramitacionComoProyecto 30 .naturales := by decide
+example : ¬ CabeTramitacionComoProyecto 31 .naturales := by decide
 
 /-- [CE 86.3] Pasado el plazo del art. 86.2 ya no cabe la tramitación como proyecto de ley por esta
-vía. -/
-theorem fuera_de_plazo_no_hay_tramitacion_como_proyecto (dia : Nat) (h : 30 < dia) :
-    ¬ CabeTramitacionComoProyecto dia := by
+vía: dentro de los treinta días hábiles, con cualquiera de los dos calendarios. -/
+theorem fuera_de_plazo_no_hay_tramitacion_como_proyecto (dia : Dia) (cal : Calendario)
+    (h : 30 < cal.habilesEntre 0 dia) : ¬ CabeTramitacionComoProyecto dia cal := by
   intro hd
-  have hd' : dia ≤ 30 := hd.2
-  exact Nat.not_le.mpr h hd'
+  exact Nat.not_le.mpr h hd.2
 
 /-! ## Art. 87. La iniciativa legislativa -/
 

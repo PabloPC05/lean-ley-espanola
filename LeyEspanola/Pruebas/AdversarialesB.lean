@@ -108,9 +108,9 @@ example : Votacion.Coherente { miembros := 350, aFavor := 180, enContra := 169, 
   decide
 -- Fuente: Reglamento del Congreso, art. 79 / Nucleo.Quorum: el quórum exige votación coherente.
 example : ¬ Votacion.ConQuorum { miembros := 350, aFavor := 400, enContra := 0 } := by decide
--- Una votación incoherente puede dar mayoría absoluta sin dar la simple: por eso `absoluta_simple`
--- pide coherencia.
-example : Mayoria.absoluta.Alcanza { miembros := 350, aFavor := 176, enContra := 200 } ∧
+-- Una votación incoherente no alcanza ninguna mayoría: `Mayoria.Alcanza` exige coherencia en sus tres
+-- ramas, así que la absoluta y la simple caen juntas (antes solo lo veía el quórum).
+example : ¬ Mayoria.absoluta.Alcanza { miembros := 350, aFavor := 176, enContra := 200 } ∧
     ¬ Mayoria.simple.Alcanza { miembros := 350, aFavor := 176, enContra := 200 } := by decide
 
 /-! ## B. Plazos exactos -/
@@ -546,7 +546,9 @@ def confianzaCon (a c : Nat) : TituloV.CuestionDeConfianza :=
   { quienPlantea := .presidenteGobierno, deliberacionConsejo := true, camara := .congreso,
     votacion := { miembros := 350, aFavor := a, enContra := c } }
 example : ¬ (confianzaCon 175 175).Otorgada := by decide
-example : (confianzaCon 176 175).Otorgada := by decide
+-- 176 a favor y 174 en contra: los 350 diputados. Con 176 y 175 la votación tendría 351 votos sobre
+-- 350 miembros, sería incoherente y no alcanzaría ninguna mayoría.
+example : (confianzaCon 176 174).Otorgada := by decide
 example : (confianzaCon 160 100).Otorgada := by decide
 
 /-! ## E. Hacienda, reparto de competencias y otros supuestos -/

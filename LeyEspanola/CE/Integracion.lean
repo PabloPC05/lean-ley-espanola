@@ -179,18 +179,21 @@ independientes: el art. 86.1 veda al decreto-ley afectar a los derechos del Tít
 es ley orgánica, de modo que no satisface la reserva del art. 81.1 aunque se convalidara. -/
 theorem materia_organica_no_por_decreto_ley (d : TituloIII.Leyes.DecretoLey)
     (ca : TituloIII.Leyes.Criterios)
-    (h : d.ambito.articulos.any (fun a => a.enSeccion .i 2 1) = true) :
+    (h : d.ambito.articulos.any (fun a => a.enSeccion .i 2 1) = true)
+    (hg : d.ambito.regimenGeneralDeUnDerechoDelTituloI = true) :
     ¬ d.Permitido ca ∧ ¬ ReservaOrganica .decretoLey :=
-  ⟨TituloIII.Leyes.decreto_ley_no_afecta_al_titulo_i d ca (seccion1_afecta_al_titulo_i ca d.ambito h),
+  ⟨TituloIII.Leyes.decreto_ley_no_regula_el_titulo_i d ca
+      (seccion1_afecta_al_titulo_i ca d.ambito h) hg,
    by decide⟩
 
 /-- [CE 53.1] [CE 86.1] Lo que el art. 53.1 admite el art. 86.1 lo prohíbe: el decreto-ley tiene rango
 de ley —que es lo que el art. 53.1 pide— y puede respetar el contenido esencial, y aun así no puede
 regular el ejercicio de un derecho del Título I. -/
 theorem lo_que_el_53_1_admite_el_86_1_lo_prohibe (d : TituloIII.Leyes.DecretoLey)
-    (ca : TituloIII.Leyes.Criterios) (h : d.ambito.AfectaDerechosDelTituloI ca) :
+    (ca : TituloIII.Leyes.Criterios) (h : d.ambito.AfectaDerechosDelTituloI ca)
+    (hg : d.ambito.regimenGeneralDeUnDerechoDelTituloI = true) :
     TieneRangoDeLey .decretoLey ∧ ¬ d.Permitido ca :=
-  ⟨by decide, TituloIII.Leyes.decreto_ley_no_afecta_al_titulo_i d ca h⟩
+  ⟨by decide, TituloIII.Leyes.decreto_ley_no_regula_el_titulo_i d ca h hg⟩
 
 /-- Las dos reservas que pesan sobre la regulación del ejercicio de un derecho del Título I: la ley del
 art. 53.1, que en todo caso ha de respetar el contenido esencial, y —si el derecho es de la Sección
@@ -215,7 +218,7 @@ dos reservas se cumplen a la vez o no se cumple ninguna. -/
 theorem la_ley_organica_sin_contenido_esencial_tampoco (r : TituloI.Capitulo4.Regulacion)
     (a : Articulo) (hv : r.contenidoEsencial = false) : ¬ RegulacionConforme a r := by
   rintro ⟨h, -⟩
-  have hc : r.contenidoEsencial = true := h.2
+  have hc : r.contenidoEsencial = true := h.1
   rw [hv] at hc
   exact Bool.noConfusion hc
 
