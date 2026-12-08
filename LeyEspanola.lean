@@ -30,3 +30,4 @@ import LeyEspanola.CE.TituloVIII
 import LeyEspanola.CE.TituloIX
 import LeyEspanola.CE.Disposiciones
 import LeyEspanola.CE.TituloX
+import LeyEspanola.Pruebas.AdversarialesB
