@@ -4,6 +4,29 @@
 
 Formalización de la legislación española en Lean 4, empezando por la Constitución.
 
-- Textos: [legalize-es](https://github.com/legalize-dev/legalize-es), fijados a un commit (`fuentes/FUENTES.md`).
-- Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
-- Comprobar todo: `scripts/comprobar.sh` (compila, busca `sorry`/`axiom` y mide la cobertura por apartados).
+## Estado de la Constitución
+
+- Los 425 apartados citados: 382 formalizados y 43 marcados «no formalizado» con su motivo.
+- Unos 900 teoremas y 2.600 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
+- 25 criterios interpretativos parametrizados (las lecturas que el texto no zanja) y 254 decisiones
+  interpretativas, todas con caso y fuente, reunidas en [`auditoria/CE.md`](auditoria/CE.md).
+- Módulos de integración entre títulos (`CE/Integracion.lean`), procedimientos de extremo a extremo
+  (`CE/Flujos.lean`), registro tipado de remisiones a normas externas (`CE/Remisiones.lean`) y
+  tests adversariales independientes (`Pruebas/`).
+
+## Cómo se garantiza
+
+1. **Kernel de Lean:** cada regla es `def` + `Decidable` + `theorem`/`example`.
+2. **Scripts:** `scripts/comprobar.sh` compila, rechaza atajos, mide la cobertura por apartado,
+   valida el registro de remisiones contra el texto y compara las huellas del texto con el manifiesto
+   (`fuentes/manifiesto/`) para detectar reformas sin revisar.
+3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`) y contraste de cada
+   interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`).
+
+## Fuentes
+
+Textos de [legalize-es](https://github.com/legalize-dev/legalize-es) fijados a un commit
+(`fuentes/FUENTES.md`): la Constitución y sus leyes de desarrollo (LOTC, LOREG, LOPJ, LO 4/1981,
+Reglamentos del Congreso y del Senado…).
+
+Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
