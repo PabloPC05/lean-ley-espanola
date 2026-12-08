@@ -2298,11 +2298,11 @@ example : ¬ mayoriaDeLosPresentes
     { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 }
     { abstencionesCuentanEnContra := true } := by decide
 
-/-- [CE 79.2] En una votación sin abstenciones y coherente las dos lecturas coinciden: más de la
-mitad de los presentes es exactamente más votos a favor que en contra. La coherencia es la condición
-de posibilidad que `Mayoria.Alcanza` exige; sin ella no hay mayoría que comparar. -/
+/-- [CE 79.2] En una votación sin abstenciones las dos lecturas coinciden: más de la mitad de los
+presentes es exactamente más votos a favor que en contra. La coherencia no hace falta suponerla, porque
+las dos lecturas la exigen. -/
 theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterios)
-    (hc : v.Coherente) (h : v.abstenciones = 0) :
+    (h : v.abstenciones = 0) :
     mayoriaDeLosPresentes v c ↔ Mayoria.simple.Alcanza v := by
   cases c with
   | mk b _ =>
@@ -2311,8 +2311,8 @@ theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterio
     · simp only [mayoriaDeLosPresentes, Mayoria.deLosPresentes, Votacion.presentes,
         Mayoria.Alcanza, h, Nat.add_zero]
       constructor
-      · intro h2; exact ⟨hc, by omega⟩
-      · intro h2; omega
+      · intro h2; exact ⟨h2.1, by omega⟩
+      · intro h2; exact ⟨h2.1, by omega⟩
 
 /-- Más de la mitad de los miembros de la Cámara implica quórum: quien tiene mayoría absoluta en
 una votación coherente siempre puede adoptar acuerdos. -/

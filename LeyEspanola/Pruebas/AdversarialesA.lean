@@ -1311,14 +1311,15 @@ theorem mas_votos_a_favor_no_deshacen_la_mayoria (m : Mayoria) (v : Votacion) (k
   | cualificada n d =>
     simp only [Mayoria.Alcanza] at h
     have hle : d * v.aFavor ≤ d * (v.aFavor + k) := Nat.mul_le_mul_left d (Nat.le_add_right _ _)
-    exact ⟨hk, h.2.1, by show d * (v.aFavor + k) ≥ n * v.miembros; omega⟩
+    exact ⟨hk, h.2.1, h.2.2.1, h.2.2.2.1,
+      by show d * (v.aFavor + k) ≥ n * v.miembros; omega⟩
 
 -- CE 167 y 168: ninguna mayoría cualificada se alcanza con cero votos a favor
 theorem cualificada_no_se_alcanza_con_cero_votos (n d : Nat) (v : Votacion)
     (hn : 0 < n) (hm : 0 < v.miembros) (h0 : v.aFavor = 0) :
     ¬ (Mayoria.cualificada n d).Alcanza v := by
   simp only [Mayoria.Alcanza]
-  rintro ⟨-, -, hge⟩
+  rintro ⟨-, -, -, -, hge⟩
   rw [h0, Nat.mul_zero] at hge
   have hmul := Nat.mul_pos hn hm
   omega
