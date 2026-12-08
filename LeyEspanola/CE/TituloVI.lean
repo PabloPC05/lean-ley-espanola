@@ -37,35 +37,109 @@ Interpretaciones:
   Magistrados (independientes, inamovibles, responsables y sometidos únicamente al imperio de la
   ley). Se formaliza el reparto de la función («se administra ... por Jueces y Magistrados
   integrantes del poder judicial»); la proclamación queda fuera. La inamovilidad se desarrolla en
-  el art. 117.2 y la independencia, en los arts. 117.5 y 127.2.
+  el art. 117.2 y la independencia personal, también en el art. 117.2 y en el art. 127; el art. 117.5
+  se refiere a la unidad jurisdiccional, no a la independencia.
+  Caso: un Juez trasladado sin causa legal: el art. 117.2 lo impide; que «la justicia emane del
+  pueblo» no cambia ningún caso, porque no tiene regla comprobable.
+  Fuente: Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la
+  legitimación democrática no implica elección popular, la inamovilidad «garantiza la independencia
+  personal» y exige causas y procedimiento legales; la independencia y la responsabilidad se
+  desarrollan en la LOPJ. Sinopsis del art. 127
+  (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades son «una
+  derivación directa del principio de independencia judicial».
 * El art. 117.3 atribuye la potestad jurisdiccional a los Juzgados y Tribunales. El Juez o Magistrado
   la ejerce como integrante del órgano, de modo que el modelo se la atribuye también a él; la
   exclusividad se comprueba frente al Gobierno, al Fiscal y a los particulares.
+  Caso: el juez titular de un Juzgado de Instrucción dicta un auto: ejerce la potestad
+  jurisdiccional; un Fiscal que archiva una denuncia, no, porque «promueve la acción de la justicia»
+  (art. 124.1).
+  Fuente: Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la
+  exclusividad significa «que los Jueces y Magistrados sean los únicos que juzguen y hagan ejecutar lo
+  juzgado, sin injerencias de los otros poderes del Estado» (STC 265/1988).
 * «Más de quince años de ejercicio» (arts. 122.3 y 159.2) se modela como `anios > 15`: quince años
   justos no bastan.
+  Caso: una abogada con quince años justos de ejercicio propuesta por el Senado no puede ser vocal del
+  Consejo; con dieciséis, sí.
+  Fuente: Sinopsis del art. 122
+  (https://constitucion.congreso.es/detalle-articulo?numero=122): se exigen «más de» (no «al menos»)
+  quince años de ejercicio.
 * En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria (el estatuto orgánico del
-  Ministerio Fiscal es una ley ordinaria): ni el reglamento, ni el decreto-ley —materia del art. 86,
-  Título III—, ni la ley autonómica, porque la Administración de Justicia es competencia exclusiva
-  del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
+  Ministerio Fiscal es una ley ordinaria): ni el reglamento ni la ley autonómica. Lo primero lo
+  respalda la Sinopsis, que dice que la reserva «elimina la clásica capacidad gubernamental de
+  regulación de su organización y funcionamiento»; lo segundo, que la intervención del Fiscal en los
+  procesos es «legislación procesal» del Estado (STC 341/2005, según la Sinopsis, art. 149.1.6.ª; el
+  modelo usa además `TituloVIII.alcance149 .administracionDeJusticia`, art. 149.1.5.ª). Si el
+  decreto-ley puede regular aspectos singulares del estatuto es el criterio
+  `decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
+  Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada
+  —la que rige— no vale; si se admitieran los «aspectos accidentales o singulares» de la STC 60/1986,
+  podría valer.
+  Fuente: Sinopsis del art. 124
+  (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la
+  clásica capacidad gubernamental de regulación de su organización y funcionamiento», no dice si la
+  ley ha de ser orgánica u ordinaria, cita la Ley 50/1981 y no trata el decreto-ley; cita la STC
+  341/2005 sobre el art. 149.1.6.ª. Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede tocar
+  los «elementos estructurales esenciales» de las instituciones básicas, pero sí sus aspectos
+  accidentales.
 * En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el
   estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de
   los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es
-  competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
+  competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª). La identificación con la
+  LOPJ se apoya en esos dos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una afirmación
+  expresa de la Sinopsis. El modelo solo la aplica a los miembros del poder judicial: los Fiscales
+  tienen su régimen de incompatibilidades en el EOMF (art. 57), al que remite el art. 127.1.
+  Caso: una ley autonómica que permitiera a los Jueces destinados en su territorio ser asesores de la
+  Comunidad no vale; tampoco un decreto-ley ni una ley ordinaria estatal.
+  Fuente: CE 122.1 y 122.2; Sinopsis del art. 127
+  (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades judiciales
+  están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF, y el comentario
+  no identifica la ley del art. 127.2 con el art. 122.1 ni menciona leyes autonómicas.
 * En el art. 125, la «forma» y los concretos procesos penales en que cabe el Jurado quedan a la ley
   (se registran como datos); se formaliza el límite de que el Jurado solo alcanza a lo penal.
+  Caso: una ley que creara un Jurado para pleitos civiles sería contraria al art. 125; una que lo
+  creara para homicidios, válida. La acción popular en un proceso civil no la impide el texto, que no
+  la limita al orden penal, aunque la Sinopsis la sitúe en lo penal.
+  Fuente: Sinopsis del art. 125
+  (https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado es una institución penal,
+  la desarrolla la LO 5/1995 y la acción popular se configura por ley (SSTC 67/2011 y 34/2018).
 * En el art. 126, las funciones de averiguación del delito y descubrimiento y aseguramiento del
   delincuente se oponen a «otras funciones» policiales; solo las primeras quedan bajo la
   dependencia de Jueces, Tribunales y Ministerio Fiscal.
+  Caso: una patrulla que corta el tráfico por seguridad ciudadana actúa bajo el Gobierno; la misma
+  patrulla que detiene al sospechoso por orden del juez de instrucción actúa bajo el juez.
+  Fuente: Sinopsis del art. 126
+  (https://constitucion.congreso.es/detalle-articulo?numero=126): la policía judicial depende
+  «orgánicamente» del Ministerio del Interior y funcionalmente de jueces y fiscales, y no forma parte
+  del Poder Judicial (LOFCS, arts. 29-36).
 
 Simplificaciones:
 * «Asegurar la total independencia» (art. 127.2) se reduce a un dato booleano: la Constitución no
   dice cómo se comprueba.
+  Caso: una ley orgánica que permitiera a los Jueces dar clase remunerada sin límite: con el booleano
+  `aseguraLaIndependencia := true` el modelo la da por válida, y no hay manera de contrastarlo con los
+  datos.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los
   doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con
   los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o
-  Magistrado», sin reparto por categorías.
+  Magistrado», sin reparto por categorías. La Sinopsis no impone ese reparto, y el sistema vigente
+  admite candidaturas de cualquier juez o magistrado en servicio activo. La mayoría de tres quintos
+  que el modelo pide a los ocho vocales de las Cámaras vale también para los seis judiciales de cada
+  Cámara: la Constitución solo la fija para los ocho, pero los Reglamentos la aplican a los catorce
+  (Reglamento del Congreso, arts. 204.4-6 y 205.2; Reglamento del Senado, art. 184.6).
+  Caso: los doce vocales judiciales son todos Magistrados del Supremo: el modelo lo da por válido,
+  porque no hay reparto por categorías; si ese reparto fuera una regla comprobable del precepto, no.
+  Fuente: Sinopsis del art. 122
+  (https://constitucion.congreso.es/detalle-articulo?numero=122): los doce son «designados en los
+  términos que establezca la LOPJ» y el comentario no impone reparto por categorías; Reglamento del
+  Congreso, arts. 204.4, 204.5, 204.6 y 205.2, y Reglamento del Senado, art. 184.6.
 * El art. 117.1 menciona la responsabilidad de Jueces y Magistrados sin fijar su régimen; queda
   fuera.
+  Caso: un Juez que dicta una resolución arbitraria responde disciplinaria o penalmente según la LOPJ,
+  no según el art. 117.1: el modelo no formaliza esa responsabilidad.
+  Fuente: Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): el
+  comentario menciona los atributos del apartado y los desarrolla después, en la LOPJ; no fija un
+  régimen de responsabilidad en la Constitución.
 
 No formalizado:
 - [CE 117.5] no formalizado: el principio de unidad jurisdiccional, base de la organización y funcionamiento de los Tribunales, no fija por sí solo una regla sobre datos; se formaliza la segunda frase, el ámbito de la jurisdicción militar.
@@ -76,6 +150,22 @@ No formalizado:
 namespace LeyEspanola.CE.TituloVI
 
 open LeyEspanola
+
+/-! ## Criterios interpretativos -/
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 124.3: «la ley regulará el estatuto orgánico del Ministerio Fiscal». `false` = el
+  decreto-ley no puede regularlo, porque la reserva se entiende de ley formal y el decreto-ley no puede
+  tocar los elementos estructurales de las instituciones básicas (lectura adoptada); `true` = sí puede
+  regular «aspectos accidentales o singulares» de ese estatuto (STC 60/1986).
+  Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada
+  no vale; con la otra, podría valer por ser un aspecto singular.
+  Fuente: Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la
+  reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y
+  funcionamiento» y no trata el decreto-ley; Sinopsis del art. 86 (STC 60/1986): el decreto-ley no
+  puede regular los «elementos estructurales esenciales», pero sí los aspectos accidentales. -/
+  decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal : Bool := false
 
 /-! ## Quién administra justicia y quién ejerce la jurisdicción (art. 117) -/
 
@@ -111,7 +201,13 @@ theorem el_fiscal_no_administra_justicia : ¬ AdministraJusticia .fiscal := by d
 /-- [CE 117.3] La potestad jurisdiccional, juzgando y haciendo ejecutar lo juzgado, corresponde
 exclusivamente a los Juzgados y Tribunales determinados por las leyes. Interpretación: el Juez o
 Magistrado la ejerce como integrante del órgano (art. 117.1), de modo que el modelo se la atribuye
-también a él; la exclusividad se comprueba frente al Gobierno, al Fiscal y a los particulares. -/
+también a él; la exclusividad se comprueba frente al Gobierno, al Fiscal y a los particulares.
+Caso: el juez titular de un Juzgado de Instrucción dicta un auto: ejerce la potestad jurisdiccional; un
+Fiscal que archiva una denuncia, no.
+Fuente: Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la
+exclusividad significa «que los Jueces y Magistrados sean los únicos que juzguen y hagan ejecutar lo
+juzgado, sin injerencias de los otros poderes del Estado» (STC 265/1988); el Fiscal «promueve la acción
+de la justicia» (CE 124.1). -/
 def EjercePotestadJurisdiccional : SujetoJurisdiccional → Prop
   | .juzgado => True
   | .tribunal => True
@@ -208,32 +304,64 @@ structure AsuntoMilitar where
   castrense : Bool := false
   /-- Coyuntura del momento (estados del art. 116). -/
   coyuntura : Coyuntura := {}
+  /-- ¿La declaración del estado de sitio sometió este delito a la jurisdicción militar? Es lo que
+  decide el Congreso al declararlo. -/
+  delitoSometidoPorLaDeclaracion : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 117.5] La jurisdicción militar se ejerce en el ámbito estrictamente castrense y en los
-supuestos de estado de sitio. Interpretación: de los estados del art. 116 solo el de sitio habilita
-la jurisdicción militar, como dice el texto, y se modela con el campo `coyuntura.estado`. El
-principio de unidad jurisdiccional de la primera frase figura en la lista «No formalizado» del
-módulo. -/
+supuestos de estado de sitio. Interpretación: de los estados del art. 116 solo el de sitio habilita la
+jurisdicción militar, y no la habilita para cualquier asunto: en el estado de sitio quedan sometidos a
+ella solo los delitos que el Congreso determine en la declaración, de modo que el modelo lo exige con
+el campo `delitoSometidoPorLaDeclaracion`. El principio de unidad jurisdiccional de la primera frase
+figura en la lista «No formalizado» del módulo.
+Caso: durante un estado de sitio, un civil comete un robo sin relación con el conflicto: si la
+declaración del Congreso no incluyó ese delito, lo juzga la jurisdicción ordinaria y no la militar.
+Fuente: LO 4/1981, art. 35: «en la declaración del estado de sitio el Congreso de los Diputados podrá
+determinar los delitos que durante su vigencia quedan sometidos a la Jurisdicción Militar»; Sinopsis
+del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117), que limita lo castrense a
+los delitos «exclusiva y estrictamente militares» y no menciona los estados de alarma ni de excepción.
+-/
 def JurisdiccionMilitarCompetente (a : AsuntoMilitar) : Prop :=
-  a.castrense = true ∨ a.coyuntura.estado = some .sitio
+  a.castrense = true ∨
+    (a.coyuntura.estado = some .sitio ∧ a.delitoSometidoPorLaDeclaracion = true)
 
 instance (a : AsuntoMilitar) : Decidable (JurisdiccionMilitarCompetente a) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 example : JurisdiccionMilitarCompetente { castrense := true } := by decide
 example : ¬ JurisdiccionMilitarCompetente { castrense := false } := by decide
-example : JurisdiccionMilitarCompetente { coyuntura := { estado := some .sitio } } := by decide
+/-- En estado de sitio, el delito que la declaración del Congreso somete a la jurisdicción militar sí
+cae en ella, aunque no sea castrense. -/
+example :
+    JurisdiccionMilitarCompetente
+      { coyuntura := { estado := some .sitio }, delitoSometidoPorLaDeclaracion := true } := by
+  decide
+/-- El mismo estado de sitio, sin que la declaración incluya el delito: la jurisdicción militar no
+alcanza a un civil que comete un robo sin relación con el conflicto (LO 4/1981, art. 35). -/
+example :
+    ¬ JurisdiccionMilitarCompetente { castrense := false, coyuntura := { estado := some .sitio } } :=
+  by decide
+/-- Ni el estado de alarma ni el de excepción habilitan la jurisdicción militar, aunque el delito esté
+sometido por la declaración. -/
+example :
+    ¬ JurisdiccionMilitarCompetente
+        { coyuntura := { estado := some .alarma }, delitoSometidoPorLaDeclaracion := true } := by
+  decide
 
-/-- Un asunto que no es castrense y no está bajo estado de sitio no puede enjuiciarlo la
-jurisdicción militar ([CE 117.5]). -/
+/-- Un asunto que no es castrense y no está sometido por la declaración del estado de sitio no puede
+enjuiciarlo la jurisdicción militar ([CE 117.5]). -/
 theorem asunto_ajeno_a_lo_castrense_no_es_de_la_jurisdiccion_militar (a : AsuntoMilitar)
-    (hc : a.castrense = false) (he : a.coyuntura.estado ≠ some .sitio) :
+    (hc : a.castrense = false)
+    (h : a.coyuntura.estado ≠ some .sitio ∨ a.delitoSometidoPorLaDeclaracion = false) :
     ¬ JurisdiccionMilitarCompetente a := by
-  rintro (h | h)
-  · rw [hc] at h
-    exact Bool.noConfusion h
-  · exact he h
+  rintro (h1 | ⟨h1, h2⟩)
+  · rw [hc] at h1
+    exact Bool.noConfusion h1
+  · rcases h with he | hd
+    · exact he h1
+    · rw [hd] at h2
+      exact Bool.noConfusion h2
 
 /-- Clases de Tribunal que la Constitución menciona. -/
 inductive ClaseTribunal where
@@ -436,7 +564,13 @@ theorem ley_ordinaria_no_regula_el_poder_judicial :
 /-- [CE 122.2] El Consejo General del Poder Judicial es el órgano de gobierno del poder judicial.
 Interpretación: se formaliza que el gobierno de los Juzgados y Tribunales corresponde al Consejo y
 no al Gobierno; el estatuto, el régimen de incompatibilidades de sus miembros y sus funciones
-(nombramientos, ascensos, inspección y régimen disciplinario) se remiten a la ley orgánica. -/
+(nombramientos, ascensos, inspección y régimen disciplinario) se remiten a la ley orgánica y están
+enumeradas, con carácter ilustrativo, en el art. 560 de la LOPJ.
+Caso: el Ministerio de Justicia no puede ascender ni sancionar a un Juez: lo hace el Consejo.
+Fuente: Sinopsis del art. 122
+(https://constitucion.congreso.es/detalle-articulo?numero=122): el Consejo es un órgano constitucional
+y no de autogobierno (STC 108/1986), y «ningún órgano, salvo el Consejo General del Poder Judicial,
+puede ejercer la función de gobierno» (STC 31/2010). -/
 def EsOrganoDeGobiernoDelPoderJudicial : Organo → Prop
   | .consejoGeneralPoderJudicial => True
   | _ => False
@@ -549,7 +683,14 @@ example : ¬ vocalDelSenadoSinTresQuintos.TresQuintos := by decide
 /-- [CE 122.3] Requisitos del vocal: nombrado por el Rey por cinco años; los doce, Jueces o
 Magistrados de cualquier categoría (la ley orgánica fija el procedimiento de elección); los ocho de
 las Cámaras, abogados u otros juristas con más de quince años de ejercicio y elegidos por tres
-quintos. Interpretación: los datos de la votación corresponden a la Cámara que propone. -/
+quintos. Interpretación: los datos de la votación corresponden a la Cámara que propone.
+Caso: el Senado, de 265 miembros, vota 158 a favor de un candidato: no llega a los tres quintos (159);
+un voto más y sí. Y una abogada con quince años justos de ejercicio no vale: el texto exige «más de
+quince».
+Fuente: Sinopsis del art. 122
+(https://constitucion.congreso.es/detalle-articulo?numero=122): mayoría de 3/5 y «más de» quince años
+de ejercicio; Reglamento del Congreso, art. 204.4 (elegidas las personas con «tres quintos de los votos
+de los miembros del Congreso»). -/
 def Vocal.Valido (v : Vocal) : Prop :=
   v.NombradoPorCincoAnios ∧
   (v.clase = .entreJueces → v.esJuez = true) ∧
@@ -704,7 +845,14 @@ inductive Materia where
 /-- [CE 123.1] El Tribunal Supremo es el órgano jurisdiccional superior en todos los órdenes, salvo
 lo dispuesto en materia de garantías constitucionales. Interpretación: el apartado no dice a qué órgano
 corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art.
-161.1.a reserva el enjuiciamiento de las normas con rango de ley (`TituloIX`, importado). -/
+161.1 reserva el enjuiciamiento de las normas con rango de ley (161.1.a) y el recurso de amparo
+(161.1.b), y que la LOTC define como «intérprete supremo de la Constitución» (art. 1.1).
+Caso: un recurso de amparo por violación del art. 24 contra una sentencia del Tribunal Supremo lo
+resuelve el Tribunal Constitucional; un recurso de casación civil, el Supremo.
+Fuente: LOTC, art. 1.1 y CE 161.1; Sinopsis del art. 123
+(https://constitucion.congreso.es/detalle-articulo?numero=123): atribuye la materia excluida al
+Tribunal Constitucional, «órgano supremo» en derechos fundamentales (SSTC 16/1981 y 144/1988; STC
+7/1994 para el conflicto con el Supremo). -/
 def organoSuperior : Materia → Organo
   | .garantiasConstitucionales => .tribunalConstitucional
   | .orden _ => .tribunalSupremo
@@ -824,29 +972,54 @@ theorem sin_imparcialidad_no_hay_actuacion_conforme (a : ActuacionFiscal)
 
 /-- [CE 124.3] La ley regulará el estatuto orgánico del Ministerio Fiscal. Interpretación: «ley» es
 una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el
-reglamento, ni el decreto-ley —materia del art. 86, Título III—, ni la ley autonómica: la
-organización del Ministerio Fiscal es competencia exclusiva del Estado (`TituloVIII.alcance149`,
-[CE 149.1.5.ª]).
--/
-def RegulaEstatutoFiscal (t : TipoNorma) : Prop := EsLeyEstatal t
+reglamento ni la ley autonómica: la intervención del Fiscal en los procesos es «legislación procesal»
+del Estado (`TituloVIII.alcance149 .administracionDeJusticia`, [CE 149.1.5.ª], y [CE 149.1.6.ª] según
+la Sinopsis). Si el decreto-ley puede regular aspectos singulares de ese estatuto es el criterio
+`decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
+Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no
+regula el estatuto; con la otra, sí, por ser un aspecto singular.
+Fuente: Sinopsis del art. 124
+(https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica
+capacidad gubernamental de regulación de su organización y funcionamiento», cita la Ley 50/1981 sin
+calificarla y no trata el decreto-ley; cita la STC 341/2005 sobre el art. 149.1.6.ª. Sinopsis del
+art. 86 (STC 60/1986): el decreto-ley no puede tocar los elementos estructurales de las instituciones
+básicas, pero sí sus aspectos accidentales o singulares. -/
+def RegulaEstatutoFiscal (c : Criterios) (t : TipoNorma) : Prop :=
+  EsLeyEstatal t ∨
+    (t = .decretoLey ∧ c.decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal = true)
 
-instance (t : TipoNorma) : Decidable (RegulaEstatutoFiscal t) :=
-  inferInstanceAs (Decidable (EsLeyEstatal t))
+instance (c : Criterios) (t : TipoNorma) : Decidable (RegulaEstatutoFiscal c t) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-example : RegulaEstatutoFiscal .leyOrganica := by decide
-example : RegulaEstatutoFiscal .leyOrdinaria := by decide
-example : ¬ RegulaEstatutoFiscal .reglamento := by decide
-example : ¬ RegulaEstatutoFiscal .leyAutonomica := by decide
-example : ¬ RegulaEstatutoFiscal .decretoLey := by decide
+example : RegulaEstatutoFiscal {} .leyOrganica := by decide
+example : RegulaEstatutoFiscal {} .leyOrdinaria := by decide
+example : ¬ RegulaEstatutoFiscal {} .reglamento := by decide
+example : ¬ RegulaEstatutoFiscal {} .leyAutonomica := by decide
+example : ¬ RegulaEstatutoFiscal {} .decretoLey := by decide
+/-- Con la otra lectura, el decreto-ley sí puede regular aspectos singulares del estatuto fiscal. -/
+example :
+    RegulaEstatutoFiscal
+      { decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal := true } .decretoLey := by
+  decide
 
 /-- El estatuto orgánico del Ministerio Fiscal no lo puede regular una ley autonómica: la organización
 judicial es competencia del Estado ([CE 124.3]). -/
-theorem una_ley_autonomica_no_regula_el_estatuto_fiscal :
-    ¬ RegulaEstatutoFiscal .leyAutonomica := by decide
+theorem una_ley_autonomica_no_regula_el_estatuto_fiscal (c : Criterios) :
+    ¬ RegulaEstatutoFiscal c .leyAutonomica := by
+  intro h
+  rcases h with h | ⟨h, -⟩
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
 
-/-- Ni un decreto-ley, que es materia del art. 86 (Título III) ([CE 124.3]). -/
-theorem un_decreto_ley_no_regula_el_estatuto_fiscal :
-    ¬ RegulaEstatutoFiscal .decretoLey := by decide
+/-- Ni un decreto-ley, mientras no se le reconozca la regulación de aspectos singulares del estatuto
+([CE 124.3]). -/
+theorem un_decreto_ley_no_regula_el_estatuto_fiscal (c : Criterios)
+    (hc : c.decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal = false) :
+    ¬ RegulaEstatutoFiscal c .decretoLey := by
+  rintro (h | ⟨-, h⟩)
+  · exact absurd h (by decide)
+  · rw [hc] at h
+    exact Bool.noConfusion h
 
 /-- Nombramiento del Fiscal General del Estado. -/
 structure NombramientoFiscalGeneral where
@@ -1035,9 +1208,17 @@ structure RegimenDeIncompatibilidades where
 /-- [CE 127.2] La ley establecerá el régimen de incompatibilidades de los miembros del poder
 judicial, que deberá asegurar la total independencia de los mismos. Interpretación: «ley» es la ley
 orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los
-Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo. No
-vale la ley autonómica: la organización judicial es competencia exclusiva del Estado
-(`TituloVIII.alcance149`, [CE 149.1.5.ª]). -/
+Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo; la
+identificación se apoya en esos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una
+afirmación expresa de la Sinopsis. No vale la ley autonómica: la organización judicial es competencia
+exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]). El modelo solo alcanza a los miembros
+del poder judicial: los Fiscales, a los que se refiere el art. 127.1, tienen su régimen en el EOMF
+(art. 57).
+Caso: una ley orgánica que permitiera a los Jueces destinados en una Comunidad ser asesores de su
+gobierno no vale, y tampoco una ley autonómica o un decreto-ley que lo permitieran.
+Fuente: CE 122.1 y 122.2; Sinopsis del art. 127
+(https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades de los Jueces y
+Magistrados están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF. -/
 def RegimenDeIncompatibilidades.Valido (r : RegimenDeIncompatibilidades) : Prop :=
   RegulaPoderJudicial r.norma ∧ r.aseguraLaIndependencia = true
 
@@ -1066,11 +1247,13 @@ theorem regimen_que_no_asegura_la_independencia_no_vale :
 Estado, y por eso ni el estatuto del Ministerio Fiscal ni el régimen de incompatibilidades del poder
 judicial admiten ley autonómica: lo impide el título competencial del art. 149.1.5.ª, no una reserva
 de ley orgánica del precepto. -/
-theorem la_justicia_es_competencia_exclusiva_del_estado :
-    ¬ RegulaEstatutoFiscal .leyAutonomica ∧
+theorem la_justicia_es_competencia_exclusiva_del_estado (c : Criterios) :
+    ¬ RegulaEstatutoFiscal c .leyAutonomica ∧
       ¬ RegimenDeIncompatibilidades.Valido ⟨.leyAutonomica, true⟩ ∧
       TituloVIII.alcance149 .administracionDeJusticia = .exclusivaPlena := by
-  decide
+  refine ⟨una_ley_autonomica_no_regula_el_estatuto_fiscal c, ?_, ?_⟩
+  · decide
+  · decide
 
 /-! ## Propuestas para el núcleo
 
