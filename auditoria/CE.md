@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 212 (25 criterios, 131 interpretaciones, 56 simplificaciones, 0 dudas, 0 lagunas, 0 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 224 (25 criterios, 133 interpretaciones, 58 simplificaciones, 0 dudas, 5 lagunas, 3 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 812. Casos (`example`): 1572.
+Estado de `lake build`: compila. Teoremas: 836. Casos (`example`): 1584.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -36,6 +36,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 |---|---|---|
 | `LeyEspanola/CE/Disposiciones.lean` | 41 | 80 |
 | `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
+| `LeyEspanola/CE/Integracion.lean` | 24 | 10 |
 | `LeyEspanola/CE/Remisiones.lean` | 6 | 0 |
 | `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
 | `LeyEspanola/CE/TituloI/Capitulo2.lean` | 101 | 215 |
@@ -47,7 +48,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/TituloIII/Leyes.lean` | 55 | 85 |
 | `LeyEspanola/CE/TituloIII/Tratados.lean` | 18 | 30 |
 | `LeyEspanola/CE/TituloIV.lean` | 29 | 106 |
-| `LeyEspanola/CE/TituloIX.lean` | 52 | 94 |
+| `LeyEspanola/CE/TituloIX.lean` | 52 | 96 |
 | `LeyEspanola/CE/TituloPreliminar.lean` | 30 | 52 |
 | `LeyEspanola/CE/TituloV.lean` | 37 | 85 |
 | `LeyEspanola/CE/TituloVI.lean` | 45 | 81 |
@@ -79,17 +80,23 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 212; con fuente verificable: 193; sin ella: 19.
+- Decisiones interpretativas en el código: 224; con fuente verificable: 205; sin ella: 19.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
 ## Lagunas procedimentales detectadas al formalizar
 
-Ninguna anotada todavía con «Laguna:» en el código.
+- [CE 90.2] — [CE 90.2] El precepto fija el plazo del Senado y los efectos del veto y de las enmiendas, pero no dice qué ocurre si el Senado se pronuncia una vez vencido: ni la caducidad del acuerdo extemporáneo ni la reapertura del plazo del Congreso tienen regla en el texto, que solo describe lo que el Senado «puede» hacer «en el plazo de dos meses». El modelo no lo decide: recibe como parámetro si el acuerdo tardío impide la sanción, y el valor que rige hoy lo pone el Reglamento del Senado, no la Constitución. Caso: el Senado veta el día 62 de un plazo que vencía el 61: con `true` hay que levantar el veto y el proyecto no va al Rey; con `false` el texto se entendía definitivamente aprobado el día 61 y el veto llega tarde. (`LeyEspanola/CE/Integracion.lean:384`)
+- [CE 99.5] — [CE 99.5] El precepto manda disolver cuando «transcurrido el plazo de dos meses ... ningún candidato hubiere obtenido la confianza», pero no dice qué pasa con la investidura que llega después: ni si vale, ni si deja sin efecto la disolución ya acordada. El modelo tiene que recibir la regla, porque el texto no la da. Caso: primera votación el día 0, plazo de dos meses vencido el día 59 y confianza obtenida el día 61: con `true` hay Presidente y no procede disolver; con `false` no lo hay al vencer el plazo y el art. 99.5 manda disolver. (`LeyEspanola/CE/Integracion.lean:489`)
+- [CE 116.2] — [CE 116.2] El precepto fija un plazo máximo de quince días a la declaración del estado de alarma y exige autorización del Congreso para prorrogar «dicho plazo», pero no fija plazo máximo a la prórroga, y la ley orgánica que lo desarrolla tampoco: deja al Congreso «el alcance y las condiciones vigentes durante la prórroga», sin cifra. El modelo no inventa un tope y recibe los días de la prórroga como parámetro. Caso: una alarma declarada por quince días y prorrogada noventa más dura ciento cinco días y no incumple ninguna cifra del art. 116.2, porque el texto no da ninguna para la prórroga. (`LeyEspanola/CE/Integracion.lean:466`)
+- [CE 155.1] — [CE 155.1] El precepto exige «previo requerimiento al Presidente de la Comunidad Autónoma y, en el caso de no ser atendido», la aprobación del Senado por mayoría absoluta, pero no fija plazo al requerimiento ni exige esperar un tiempo a la respuesta: nada impide, según el texto, adoptar las medidas el mismo día del requerimiento. El modelo recibe el plazo como parámetro, porque la Constitución no lo da. Caso: con plazo cero, el Gobierno requiere el día 100 y adopta las medidas ese mismo día: la coacción es habilitada; con un plazo de tres días, las medidas del día 104 quedan fuera. (`LeyEspanola/CE/Integracion.lean:445`)
+- [CE 168.1] [CE 167.1] — [CE 168.1] [CE 167.1] El art. 168.1 protege el Título preliminar, la Sección 1.ª del Capítulo segundo y el Título II, y no el Título X: reformar el propio art. 168 para sacar de la lista una de esas partes va, según el texto, por el art. 167, y el art. 168 no dice nada de sí mismo. La Constitución no cierra esa «doble reforma»: el modelo no tiene texto reformado, porque `TituloX.procedimiento` se evalúa siempre sobre la Constitución vigente, de modo que el hueco se muestra pasando como parámetro la protección que quedaría tras la primera reforma. Caso: reformado el art. 168 para desproteger el Título II, la reforma de la Corona (art. 57) se aprueba por tres quintos y sin referéndum obligatorio, y en dos pasos se elude la protección que el art. 168.1 quería para el Título II. (`LeyEspanola/CE/Integracion.lean:419`)
 
 ## Fricciones de alcance entre preceptos
 
-Ninguna anotada todavía con «Fricción:» en el código.
+- [CE 53.2] [CE 86.1] — [CE 53.2] [CE 86.1] Lo que el art. 86.1 llama derechos del Título I es más amplio que lo que el art. 53.2 declara amparable: los principios rectores del Capítulo tercero están en el Título I y no tienen amparo. El art. 43.1 (protección de la salud) está dentro del límite del decreto-ley y fuera del recurso de amparo, así que la norma que lo regula puede impugnarse por la vía del art. 161.1.a pero la lesión del derecho no da amparo. Caso: una ley que reduce la protección de la salud del art. 43.1: no hay amparo contra ella, y el decreto-ley que la sustituya está vedado por el art. 86.1 con la lectura por defecto del Título III. (`LeyEspanola/CE/Integracion.lean:114`)
+- [CE 53.2] [CE 81.1] [CE 168.1] — [CE 53.2] [CE 81.1] [CE 168.1] El art. 14 está en el amparo del art. 53.2 —el precepto lo nombra expresamente, fuera de la Sección 1.ª— y no está ni en la reserva de ley orgánica del art. 81.1 ni entre las partes protegidas por el procedimiento agravado del art. 168.1: tres listas que se leen a menudo como la misma y que el texto separa. Caso: reformar el art. 14 va por el procedimiento ordinario del art. 167 y sin referéndum obligatorio, mientras que la lesión del derecho a la igualdad sí tiene amparo ante el Tribunal Constitucional. (`LeyEspanola/CE/Integracion.lean:128`)
+- [CE 81.1] [CE 86.1] — [CE 81.1] [CE 86.1] «Derechos fundamentales y libertades públicas» y «derechos, deberes y libertades de los ciudadanos regulados en el Título I» no cubren los mismos artículos: el primero se queda en la Sección 1.ª (arts. 15 a 29) y el segundo alcanza el Título I entero. El art. 35 (derecho al trabajo) está dentro del límite del decreto-ley y fuera de la reserva de ley orgánica, de modo que una disposición del Gobierno que lo regule está vedada por el art. 86.1 y, a la vez, no invade el art. 81.1. Caso: un real decreto-ley sobre el derecho al trabajo del art. 35: vedado por el 86.1 y no reservado a ley orgánica por el 81.1. (`LeyEspanola/CE/Integracion.lean:99`)
 
 ## Remisiones a normas externas
 
@@ -579,6 +586,27 @@ Ninguna anotada todavía con «Fricción:» en el código.
 - **Caso:** la regulación de un derecho de la Sección 1.ª por reglamento no cumple el art. 53.1, y por decreto-ley depende del límite del art. 86.1.
 - **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que remite al art. 86.1 para el decreto-ley y exige ley orgánica para el desarrollo de los derechos fundamentales y libertades públicas.
 
+#### Simplificación · [CE 53.2] [CE 168.1] [CE 35] [CE 86.1] [CE 81.1] [CE 14] [CE 86] [CE 81] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:21`
+- **Decisión:** Los conjuntos de artículos que el texto nombra con palabras —«derechos fundamentales y libertades públicas», «derechos, deberes y libertades ... del Título I», los amparables del art. 53.2 y la parte protegida del art. 168.1— se declaran aquí una vez (`fundamentales`, `delTituloI`) o se toman del módulo que ya los formaliza (`Nucleo.Derechos.amparo`, `TituloX.Protegido`), y los teoremas los comparan entre sí. No se duplica la definición de ninguno.
+- **Caso:** el art. 35 (derecho al trabajo) está dentro del límite del art. 86.1 y fuera de la reserva del art. 81.1; el art. 14 tiene amparo y no está en ninguna de las dos.
+- **Fuente:** texto de los arts. 53.2, 81.1, 86.1 y 168.1; Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que declara el límite del decreto-ley «un ámbito más amplio que el vedado en el artículo 81» (STC 111/1983).
+
+#### Fricción · [CE 53.2] [CE 86.1] · `theorem el_43_esta_en_el_86_y_no_en_el_53`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:114`
+- **Decisión:** [CE 53.2] [CE 86.1] Lo que el art. 86.1 llama derechos del Título I es más amplio que lo que el art. 53.2 declara amparable: los principios rectores del Capítulo tercero están en el Título I y no tienen amparo. El art. 43.1 (protección de la salud) está dentro del límite del decreto-ley y fuera del recurso de amparo, así que la norma que lo regula puede impugnarse por la vía del art. 161.1.a pero la lesión del derecho no da amparo.
+- **Caso:** una ley que reduce la protección de la salud del art. 43.1: no hay amparo contra ella, y el decreto-ley que la sustituya está vedado por el art. 86.1 con la lectura por defecto del Título III.
+- **Fuente:** LOTC, art. 41.1 (fuentes/es/BOE-A-1979-23709.md), que limita el amparo a los arts. 14 a 29 y a la objeción de conciencia del art. 30, y Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86).
+
+#### Fricción · [CE 53.2] [CE 81.1] [CE 168.1] · `theorem el_14_esta_en_el_amparo_y_fuera_de_las_otras_dos_listas`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:128`
+- **Decisión:** [CE 53.2] [CE 81.1] [CE 168.1] El art. 14 está en el amparo del art. 53.2 —el precepto lo nombra expresamente, fuera de la Sección 1.ª— y no está ni en la reserva de ley orgánica del art. 81.1 ni entre las partes protegidas por el procedimiento agravado del art. 168.1: tres listas que se leen a menudo como la misma y que el texto separa.
+- **Caso:** reformar el art. 14 va por el procedimiento ordinario del art. 167 y sin referéndum obligatorio, mientras que la lesión del derecho a la igualdad sí tiene amparo ante el Tribunal Constitucional.
+- **Fuente:** texto de los arts. 14, 53.2, 81.1 y 168.1; Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168) y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53).
+
 #### Simplificación · [CE 53.2] [CE 43.1] [CE 53] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
@@ -872,6 +900,20 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 ### Artículo 81
 
+#### Interpretación · [CE 81.1] · `def fundamentales`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:73`
+- **Decisión:** el art. 81.1 no numera artículos; la Sinopsis del art. 53 dice que la ley ha de ser orgánica para el desarrollo de los derechos fundamentales y libertades públicas y lo limita a la Sección 1.ª, que es la lectura que sigue el Título I al aplicar el art. 53.2.
+- **Caso:** el art. 20.1 (libertad de expresión) está en la Sección 1.ª y su desarrollo exige ley orgánica; el art. 33 (propiedad), en la Sección 2.ª, no.
+- **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53) y texto de los arts. 81.1 y 53.2.
+
+#### Fricción · [CE 81.1] [CE 86.1] · `theorem el_35_separa_el_limite_del_81_del_del_86`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:99`
+- **Decisión:** [CE 81.1] [CE 86.1] «Derechos fundamentales y libertades públicas» y «derechos, deberes y libertades de los ciudadanos regulados en el Título I» no cubren los mismos artículos: el primero se queda en la Sección 1.ª (arts. 15 a 29) y el segundo alcanza el Título I entero. El art. 35 (derecho al trabajo) está dentro del límite del decreto-ley y fuera de la reserva de ley orgánica, de modo que una disposición del Gobierno que lo regule está vedada por el art. 86.1 y, a la vez, no invade el art. 81.1.
+- **Caso:** un real decreto-ley sobre el derecho al trabajo del art. 35: vedado por el 86.1 y no reservado a ley orgánica por el 81.1.
+- **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que declara el límite del decreto-ley «un ámbito más amplio que el vedado en el artículo 81» (STC 111/1983), y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que limita la reserva orgánica a la Sección 1.ª.
+
 #### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
@@ -930,6 +972,13 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 ### Artículo 86
 
+#### Interpretación · [CE 86.1] · `def delTituloI`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:84`
+- **Decisión:** se declara el conjunto de artículos del Título I, sin decidir la lectura del art. 86.1, que es el criterio `TituloIII.Leyes.Criterios.tituloIEnteroEnElDecretoLey` del módulo que lo aplica; por eso el teorema que compara este conjunto con la reserva de ley orgánica no depende de ese criterio y el que compara con el decreto-ley sí lo recorre.
+- **Caso:** el art. 43.1 (protección de la salud) cuenta en este conjunto y el art. 56 (el Rey) no.
+- **Fuente:** texto del art. 86.1 y Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): el límite alcanza «un ámbito más amplio que el vedado en el artículo 81» (STC 111/1983).
+
 #### Interpretación · [CE 86.1] [CE 81] [CE 86] [CE 41] [CE 53] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
@@ -965,6 +1014,13 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 
 ### Artículo 90
+
+#### Laguna · [CE 90.2] · `def llegaAlReyConAcuerdoTardio`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:384`
+- **Decisión:** [CE 90.2] El precepto fija el plazo del Senado y los efectos del veto y de las enmiendas, pero no dice qué ocurre si el Senado se pronuncia una vez vencido: ni la caducidad del acuerdo extemporáneo ni la reapertura del plazo del Congreso tienen regla en el texto, que solo describe lo que el Senado «puede» hacer «en el plazo de dos meses». El modelo no lo decide: recibe como parámetro si el acuerdo tardío impide la sanción, y el valor que rige hoy lo pone el Reglamento del Senado, no la Constitución.
+- **Caso:** el Senado veta el día 62 de un plazo que vencía el 61: con `true` hay que levantar el veto y el proyecto no va al Rey; con `false` el texto se entendía definitivamente aprobado el día 61 y el veto llega tarde.
+- **Fuente:** Reglamento del Senado, arts. 106.1 y 126 ter.4 (fuentes/es/BOE-A-1994-10830.md): «Si, en el plazo de dos meses, o el que resulte de aplicación, el Senado no ha realizado ninguna de las anteriores actuaciones, el texto se entenderá definitivamente aprobado»; Sinopsis del art. 90 (https://constitucion.congreso.es/detalle-articulo?numero=90), que no trata el acuerdo tardío.
 
 #### Simplificación · [CE 90.2] [CE 90.3] · `(módulo)`
 
@@ -1119,6 +1175,13 @@ Ninguna anotada todavía con «Fricción:» en el código.
 - **Decisión:** solo cuentan las votaciones del art. 99.3, de modo que una segunda votación celebrada antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza. La base de las mayorías es la de los diputados de pleno derecho en el momento de la votación y no el número legal de escaños: es lo que documenta el campo `miembros` de `Votacion`.
 - **Caso:** un Congreso de 350 escaños con tres diputados suspendidos que no votan: la mayoría absoluta se mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
 - **Fuente:** Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría absoluta «debe calcularse sobre el número efectivo, y no sobre el teórico, de diputados» y «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 172.1.
+
+#### Laguna · [CE 99.5] · `def hayPresidenteAlVencerElPlazo`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:489`
+- **Decisión:** [CE 99.5] El precepto manda disolver cuando «transcurrido el plazo de dos meses ... ningún candidato hubiere obtenido la confianza», pero no dice qué pasa con la investidura que llega después: ni si vale, ni si deja sin efecto la disolución ya acordada. El modelo tiene que recibir la regla, porque el texto no la da.
+- **Caso:** primera votación el día 0, plazo de dos meses vencido el día 59 y confianza obtenida el día 61: con `true` hay Presidente y no procede disolver; con `false` no lo hay al vencer el plazo y el art. 99.5 manda disolver.
+- **Fuente:** texto del art. 99.5 y Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99), que no resuelve el caso de la investidura posterior al vencimiento; Reglamento del Congreso, art. 172.2 (fuentes/es/BOE-A-1982-5196.md), que fija los dos meses desde la primera votación de investidura.
 
 #### Interpretación · [CE 99.5] · `def Proceso.finDelPlazoDeInvestidura`
 
@@ -1359,6 +1422,20 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 
 ### Artículo 116
+
+#### Simplificación · [CE 116] [CE 55.1] [CE 116.2] [CE 13] [CE 55] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:21`
+- **Decisión:** El estado del art. 116 en vigor se toma del `Coyuntura` del núcleo, no de las estructuras de declaración del Título V: los dos módulos describen el mismo hecho desde lados distintos y aquí se enlazan solo donde el texto lo exige (qué estados suspenden derechos y cuáles no).
+- **Caso:** declarado el estado de alarma, ningún derecho del art. 55.1 queda suspendido aunque la declaración sea conforme con el art. 116.2.
+- **Fuente:** texto de los arts. 55.1 y 116.2; LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
+
+#### Laguna · [CE 116.2] · `def duracionDeLaAlarmaConProrroga`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:466`
+- **Decisión:** [CE 116.2] El precepto fija un plazo máximo de quince días a la declaración del estado de alarma y exige autorización del Congreso para prorrogar «dicho plazo», pero no fija plazo máximo a la prórroga, y la ley orgánica que lo desarrolla tampoco: deja al Congreso «el alcance y las condiciones vigentes durante la prórroga», sin cifra. El modelo no inventa un tope y recibe los días de la prórroga como parámetro.
+- **Caso:** una alarma declarada por quince días y prorrogada noventa más dura ciento cinco días y no incumple ninguna cifra del art. 116.2, porque el texto no da ninguna para la prórroga.
+- **Fuente:** texto del art. 116.2 y LO 4/1981, art. 6.2 (fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116).
 
 #### Interpretación · [CE 116.3] · `def Excepcion.Prorrogable`
 
@@ -1729,6 +1806,16 @@ Ninguna anotada todavía con «Fricción:» en el código.
 - **Fuente:** Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
 
 
+### Artículo 155
+
+#### Laguna · [CE 155.1] · `def CoaccionEnPlazo`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:445`
+- **Decisión:** [CE 155.1] El precepto exige «previo requerimiento al Presidente de la Comunidad Autónoma y, en el caso de no ser atendido», la aprobación del Senado por mayoría absoluta, pero no fija plazo al requerimiento ni exige esperar un tiempo a la respuesta: nada impide, según el texto, adoptar las medidas el mismo día del requerimiento. El modelo recibe el plazo como parámetro, porque la Constitución no lo da.
+- **Caso:** con plazo cero, el Gobierno requiere el día 100 y adopta las medidas ese mismo día: la coacción es habilitada; con un plazo de tres días, las medidas del día 104 quedan fuera.
+- **Fuente:** texto del art. 155.1 y Sinopsis del art. 155 (https://constitucion.congreso.es/detalle-articulo?numero=155), que no fija plazo al requerimiento.
+
+
 ### Artículo 159
 
 #### Interpretación · [CE 159.1] [CE 122.3] [CE 159] · `(módulo)`
@@ -1792,14 +1879,14 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 #### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.Suspende`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:681`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:686`
 - **Decisión:** la suspensión del art. 161.2 no es el efecto de cualquier impugnación: exige que el Gobierno se ampare expresamente en ese precepto, que lo haga por medio de su Presidente y que el Tribunal formalice la impugnación con su comunicación.
 - **Caso:** una impugnación de una disposición autonómica sin invocar el art. 161.2 no suspende, y una impugnación de una ley estatal tampoco.
 - **Fuente:** LOTC 30 (BOE-A-1979-23709): la admisión no suspende «excepto en el caso en que el Gobierno se ampare en lo dispuesto por el artículo ciento sesenta y uno, dos, de la Constitución para impugnar, por medio de su Presidente, Leyes, disposiciones normativas o actos con fuerza de Ley de las Comunidades Autónomas»; LOTC 64.2 y 77: la formalización «comunicada por el Tribunal» suspende.
 
 #### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.ResueltaEnPlazo`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:708`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:713`
 - **Decisión:** `diasHastaLaDecisionDelTribunal` cuenta hasta el auto que ratifica o levanta la suspensión o hasta la sentencia, lo que ocurra antes, y el plazo corre desde la iniciación del conflicto o desde la formulación comunicada por el Tribunal.
 - **Caso:** el Tribunal dicta sentencia en el cuarto mes sin auto previo sobre la suspensión: el plazo se cumple; si pasan cinco meses y un día sin sentencia ni auto, no.
 - **Fuente:** LOTC 65.2 (si la sentencia no se produce «dentro de los cinco meses desde la iniciación del conflicto», el Tribunal resuelve por auto motivado sobre la suspensión) y LOTC 77 (la suspensión dura «hasta que el Tribunal resuelva ratificarla o levantarla en plazo no superior a cinco meses, salvo que, con anterioridad, hubiera dictado sentencia»); LOTC 64.2, sobre la formalización comunicada. Todo de BOE-A-1979-23709.
@@ -1833,14 +1920,14 @@ Ninguna anotada todavía con «Fricción:» en el código.
 
 #### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:983`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:988`
 - **Decisión:** el precepto afirma los efectos de esas sentencias y no dice nada de las que se limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los tienen, que es la de la Sinopsis del precepto y la de la ley de desarrollo.
 - **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
 - **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
 
 #### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:983`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:988`
 - **Decisión:** las clases son excluyentes en el modelo, aunque en la práctica una sentencia de amparo pueda declarar además la inconstitucionalidad de una ley; el modelo toma una clase por sentencia.
 - **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
 - **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
@@ -1872,6 +1959,13 @@ Ninguna anotada todavía con «Fricción:» en el código.
 - **Lectura por defecto:** `false`
 - **Caso:** se reforma el art. 168 por el 167 para quitar la protección del Título II y luego se reforma este: con `false` el segundo paso también va por el 167; con `true`, por el 168.
 - **Fuente:** Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado.
+
+#### Laguna · [CE 168.1] [CE 167.1] · `def procedimientoTrasReformarEl168`
+
+- **Dónde:** `LeyEspanola/CE/Integracion.lean:419`
+- **Decisión:** [CE 168.1] [CE 167.1] El art. 168.1 protege el Título preliminar, la Sección 1.ª del Capítulo segundo y el Título II, y no el Título X: reformar el propio art. 168 para sacar de la lista una de esas partes va, según el texto, por el art. 167, y el art. 168 no dice nada de sí mismo. La Constitución no cierra esa «doble reforma»: el modelo no tiene texto reformado, porque `TituloX.procedimiento` se evalúa siempre sobre la Constitución vigente, de modo que el hueco se muestra pasando como parámetro la protección que quedaría tras la primera reforma.
+- **Caso:** reformado el art. 168 para desproteger el Título II, la reforma de la Corona (art. 57) se aprueba por tres quintos y sin referéndum obligatorio, y en dos pasos se elude la protección que el art. 168.1 quería para el Título II.
+- **Fuente:** Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la lectura literal lleva al art. 167 y parte de la doctrina lo ha tildado de «fraude legal por ir contra el espíritu de la Constitución», sin que la Sinopsis cite ninguna STC ni dictamen del Consejo de Estado.
 
 #### Simplificación · [CE 168.2] [CE 168] · `(módulo)`
 

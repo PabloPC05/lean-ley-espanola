@@ -560,23 +560,27 @@ theorem anular_sentencias_recaidas_infringe_el_precepto (d : DeclaracionDeIncons
   simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada]
   omega
 
-/-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo según el
-art. 53.2: el art. 14, los de la Sección 1.ª del Capítulo 2.º del Título I y el art. 30. Los dos
-primeros bloques son los del procedimiento preferente y sumario, que se declaran en
-`Nucleo/Derechos.lean`. -/
-def AmparoProtege (a : Articulo) : Bool :=
-  preferenteYSumario { articulo := a } || a == 30
+/-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo: el art.
+161.1.b remite a «los derechos y libertades referidos en el artículo 53, 2», así que es exactamente
+`amparo` del núcleo (art. 14, Sección 1.ª del Capítulo 2.º del Título I y la objeción de conciencia
+del art. 30.2), con la misma granularidad de apartado.
+Caso: un recurso por el servicio militar del art. 30.1 no es de la competencia del Tribunal por esta
+vía; uno por la objeción de conciencia del art. 30.2 sí.
+Fuente: texto de los arts. 53.2 y 161.1.b; LOTC, art. 41.1 (fuentes/es/BOE-A-1979-23709.md), que
+nombra «la objeción de conciencia reconocida en el artículo treinta». -/
+def AmparoProtege (p : Precepto) : Bool := amparo p
 
-example : AmparoProtege 14 := by decide
-example : AmparoProtege 24 := by decide
-example : AmparoProtege 30 := by decide
+example : AmparoProtege { articulo := 14 } := by decide
+example : AmparoProtege { articulo := 24, apartado := some 2 } := by decide
+example : AmparoProtege { articulo := 30, apartado := some 2 } := by decide
+example : ¬ AmparoProtege { articulo := 30, apartado := some 1 } := by decide
 /-- Un derecho de la Sección 2.ª del Capítulo 2.º (el art. 35) no está entre los del art. 53.2. -/
-example : ¬ AmparoProtege 35 := by decide
+example : ¬ AmparoProtege { articulo := 35, apartado := some 1 } := by decide
 
 /-- Recurso de amparo por violación de los derechos del art. 53.2 ([CE 53.2]). -/
 structure RecursoDeAmparo where
   /-- Precepto que reconoce el derecho o libertad cuya violación se invoca. -/
-  derechoInvocado : Articulo := 14
+  derechoInvocado : Precepto := { articulo := 14 }
   /-- ¿Se cumplen los casos y formas que la ley establece para la admisión? -/
   cumpleLosCasosYFormasDeLaLey : Bool := false
   deriving Repr, DecidableEq
@@ -597,10 +601,11 @@ def RecursoDeAmparo.Admisible (r : RecursoDeAmparo) : Prop :=
 instance (r : RecursoDeAmparo) : Decidable r.Admisible :=
   inferInstanceAs (Decidable (_ = true))
 
-example : RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨24, false⟩ := by decide
-example : ¬ RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨35, true⟩ := by decide
-example : RecursoDeAmparo.Admisible ⟨24, true⟩ := by decide
-example : ¬ RecursoDeAmparo.Admisible ⟨24, false⟩ := by decide
+example : RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨{ articulo := 24 }, false⟩ := by decide
+example : ¬ RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨{ articulo := 35 }, true⟩ := by decide
+example : ¬ RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨{ articulo := 30, apartado := some 1 }, true⟩ := by decide
+example : RecursoDeAmparo.Admisible ⟨{ articulo := 24 }, true⟩ := by decide
+example : ¬ RecursoDeAmparo.Admisible ⟨{ articulo := 24 }, false⟩ := by decide
 
 /-- [CE 161.1.b] La admisión no cambia la competencia: el Tribunal conoce del recurso por el derecho
 invocado, cumpla o no los casos y formas que la ley establece para admitirlo. -/

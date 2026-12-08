@@ -138,20 +138,16 @@ theorem el_14_esta_en_el_amparo_y_fuera_de_las_otras_dos_listas :
     amparo { articulo := 14 } = true ∧ fundamentales 14 = false ∧ TituloX.Protegido 14 = false := by
   decide
 
-/-- Fricción: [CE 53.2] [CE 161.1] El art. 161.1.b remite a «los derechos y libertades referidos en el
-artículo 53, 2», y el art. 53.2 solo hace amparable del art. 30 la objeción de conciencia del apartado
-2: el precepto nombra el artículo entero y el apartado, y las dos granularidades no coinciden. El modelo
-del art. 161.1.b trabaja con el artículo (`TituloIX.AmparoProtege`) y el del art. 53.2 con el precepto
-(`amparo`), de modo que el art. 30.1 cae dentro del primero y fuera del segundo.
-Caso: la invocación de la objeción de conciencia del art. 30.2 entra en la competencia del Tribunal; la
-del servicio militar del art. 30.1 no.
-Fuente: texto de los arts. 53.2 y 161.1.b; LOTC, art. 41.1
-(fuentes/es/BOE-A-1979-23709.md), que nombra la objeción de conciencia del art. 30 y no el artículo
-entero. -/
-theorem el_30_separa_el_articulo_del_apartado :
-    TituloIX.AmparoProtege 30 = true ∧ amparo { articulo := 30, apartado := some 2 } = true ∧
-      amparo { articulo := 30, apartado := some 1 } = false := by
-  decide
+/-- [CE 53.2] [CE 161.1] El art. 161.1.b remite a «los derechos y libertades referidos en el artículo
+53, 2», y ese apartado solo hace amparable del art. 30 la objeción de conciencia del apartado 2: la
+competencia del Tribunal y lo amparable coinciden apartado a apartado. (Una versión anterior del modelo
+del Título IX trabajaba con el artículo entero y metía el art. 30.1; no era una fricción del texto sino
+un desajuste del modelo, corregido.) -/
+theorem el_amparo_del_161_es_el_del_53_2 :
+    TituloIX.AmparoProtege { articulo := 30, apartado := some 2 } = true ∧
+      TituloIX.AmparoProtege { articulo := 30, apartado := some 1 } = false ∧
+      (∀ p, TituloIX.AmparoProtege p = amparo p) :=
+  ⟨by decide, by decide, fun _ => rfl⟩
 
 /-! ## Decreto-ley, derechos y ley orgánica (arts. 53.1, 81.1 y 86.1) -/
 
@@ -283,13 +279,7 @@ theorem la_suspension_no_interrumpe_el_funcionamiento_de_las_camaras (c : Coyunt
 objeción de conciencia del art. 30.2. La competencia se mide por el derecho invocado y no por los casos
 y formas con que la ley regula la admisión. -/
 theorem lo_amparable_es_lo_que_conoce_el_tribunal (p : Precepto) (h : amparo p = true) :
-    TituloIX.AmparoProtege p.articulo = true := by
-  simp only [amparo, preferenteYSumario, TituloIX.AmparoProtege, Bool.or_eq_true, beq_iff_eq] at h ⊢
-  rcases h with (h | h) | h
-  · exact Or.inl (Or.inl h)
-  · exact Or.inl (Or.inr h)
-  · subst h
-    exact Or.inr rfl
+    TituloIX.AmparoProtege p = true := h
 
 /-- Solicitud de amparo con lo que exigen los tres preceptos que la regulan: el derecho invocado (art.
 53.2), la legitimación (art. 162.1.b) y los casos y formas que la ley establece para la admisión (art.
@@ -310,7 +300,7 @@ sujeto está legitimado, concurren los casos y formas de la ley y se ha agotado 
 cuatro condiciones son de preceptos distintos y ninguna suple a las otras. -/
 def SolicitudDeAmparo.Procede (s : SolicitudDeAmparo) : Prop :=
   amparo s.precepto = true ∧ s.sujeto.PuedeInterponer ∧
-    TituloIX.RecursoDeAmparo.Admisible ⟨s.precepto.articulo, s.cumpleLosCasosYFormas⟩ ∧
+    TituloIX.RecursoDeAmparo.Admisible ⟨s.precepto, s.cumpleLosCasosYFormas⟩ ∧
       s.agotadaViaJudicial = true
 
 instance (s : SolicitudDeAmparo) : Decidable s.Procede :=
@@ -321,7 +311,7 @@ competencia del art. 161.1.b cubre todo lo que el art. 53.2 declara amparable, d
 legitimación del art. 162.1.b y los casos y formas de la ley no amplían ni reducen el objeto. -/
 theorem lo_que_procede_es_de_la_competencia_del_tribunal (s : SolicitudDeAmparo) (h : s.Procede) :
     TituloIX.RecursoDeAmparo.EsDeLaCompetenciaDelTribunal
-      ⟨s.precepto.articulo, s.cumpleLosCasosYFormas⟩ :=
+      ⟨s.precepto, s.cumpleLosCasosYFormas⟩ :=
   lo_amparable_es_lo_que_conoce_el_tribunal s.precepto h.1
 
 /-- [CE 53.2] [CE 162.1.b] Sin agotar la vía judicial no hay amparo, aunque el derecho sea amparable y el
