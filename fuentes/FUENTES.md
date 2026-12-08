@@ -11,6 +11,13 @@ Los textos vienen de [legalize-dev/legalize-es](https://github.com/legalize-dev/
 | Reglamento del Congreso de los Diputados (1982) | `es/BOE-A-1982-5196.md` | `b8d18522…` | — |
 | Texto refundido del Reglamento del Senado (1994) | `es/BOE-A-1994-10830.md` | `b8d18522…` | 2025-11-15 |
 | LO 5/1985, del Régimen Electoral General (LOREG) | `es/BOE-A-1985-11672.md` | `b8d18522…` | 2026-07-03 |
+| LO 3/1981, del Defensor del Pueblo | `es/BOE-A-1981-10325.md` | `b8d18522…` | 2009-11-05 |
+| LO 5/2005, de la Defensa Nacional | `es/BOE-A-2005-18933.md` | `b8d18522…` | 2005-12-08 |
+| LO 9/1983, del derecho de reunión | `es/BOE-A-1983-19946.md` | `b8d18522…` | 2015-03-05 |
+| LO 6/1985, del Poder Judicial (LOPJ) | `es/BOE-A-1985-12666.md` | `b8d18522…` | — |
+| Ley 50/1997, del Gobierno | `es/BOE-A-1997-25336.md` | `b8d18522…` | 2025-04-03 |
+| Ley 50/1981, Estatuto Orgánico del Ministerio Fiscal | `es/BOE-A-1982-837.md` | `b8d18522…` | 2025-04-03 |
+| LO 8/1980, de Financiación de las CCAA (LOFCA) | `es/BOE-A-1980-21166.md` | `b8d18522…` | 2022-08-29 |
 
 Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), reutilizados
 conforme a sus condiciones de reutilización.
