@@ -34,16 +34,16 @@ TIPOS = ["leyOrganica", "ley", "leyDeBases", "leyMarco", "leyArmonizacion", "ley
          "reglamentoCamaras", "estatutoAutonomia", "tratado", "reglamentoEjecutivo", "normaConcreta"]
 
 PATRONES = [
-    ("leyOrganica", r"\bleyes? org[áa]nicas?\b"),
-    ("leyDeBases", r"\bleyes? de bases\b"),
-    ("leyMarco", r"\bleyes? marco\b"),
-    ("leyArmonizacion", r"\bleyes? que establezcan los principios necesarios para armonizar\b"),
+    ("leyOrganica", r"\bley(?:es)? org[áa]nicas?\b"),
+    ("leyDeBases", r"\bley(?:es)? de bases\b"),
+    ("leyMarco", r"\bley(?:es)? marco\b"),
+    ("leyArmonizacion", r"\bley(?:es)? que establezcan los principios necesarios para armonizar\b"),
     ("leyPresupuestos", r"\b(?:Ley de )?Presupuestos(?: Generales del Estado)?\b"),
     ("reglamentoCamaras", r"\bReglamentos?\b"),
     ("estatutoAutonomia", r"\bEstatutos?\b"),
     ("tratado", r"\b(?:tratados?|convenios?|acuerdos?) internacionales?\b|\btratados?\b"),
     ("normaConcreta", r"\bLey \d+/\d{4}\b|\bLey (?:de|Org[áa]nica del) [A-Z]"),
-    ("ley", r"\bleyes?\b"),
+    ("ley", r"\bley(?:es)?\b"),
 ]
 
 
