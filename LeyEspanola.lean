@@ -35,3 +35,4 @@ import LeyEspanola.CE.Integracion
 import LeyEspanola.CE.Flujos
 import LeyEspanola.Pruebas.AdversarialesB
 import LeyEspanola.Pruebas.AdversarialesA
+import LeyEspanola.IRPF

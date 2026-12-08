@@ -18,6 +18,8 @@ Los textos vienen de [legalize-dev/legalize-es](https://github.com/legalize-dev/
 | Ley 50/1997, del Gobierno | `es/BOE-A-1997-25336.md` | `b8d18522…` | 2025-04-03 |
 | Ley 50/1981, Estatuto Orgánico del Ministerio Fiscal | `es/BOE-A-1982-837.md` | `b8d18522…` | 2025-04-03 |
 | LO 8/1980, de Financiación de las CCAA (LOFCA) | `es/BOE-A-1980-21166.md` | `b8d18522…` | 2022-08-29 |
+| Ley 35/2006, del Impuesto sobre la Renta de las Personas Físicas (LIRPF) | `es/BOE-A-2006-20764.md` | `b8d18522…` | 2026-11-25 (vigente 2027-01-01) |
+| RD 439/2007, Reglamento del IRPF (RIRPF) | `es/BOE-A-2007-6820.md` | `b8d18522…` | 2026 |
 
 Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), reutilizados
 conforme a sus condiciones de reutilización.
