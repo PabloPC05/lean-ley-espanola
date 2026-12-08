@@ -715,8 +715,11 @@ structure ImpugnacionDelGobierno where
   /-- Días transcurridos hasta que el Tribunal ratifica o levanta la suspensión, o hasta la
   sentencia, lo que ocurra antes. -/
   diasHastaLaDecisionDelTribunal : Nat := 0
-  /-- ¿El Tribunal ratificó la suspensión? -/
+  /-- ¿El Tribunal ratificó la suspensión? La ratificación no es lo que la mantiene: la mantiene el
+  que no la haya levantado (`SuspensionVigente`). -/
   ratificadaPorElTribunal : Bool := false
+  /-- ¿El Tribunal ha dictado el auto que levanta la suspensión? Es el auto que la extingue. -/
+  levantadaPorElTribunal : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 161.2] El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y
@@ -738,10 +741,32 @@ def ImpugnacionDelGobierno.Suspende (i : ImpugnacionDelGobierno) : Prop :=
 instance (i : ImpugnacionDelGobierno) : Decidable i.Suspende :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-/-- [CE 161.2] La suspensión se mantiene mientras el Tribunal no la levante: «en su caso, deberá
-ratificarla o levantarla». -/
+/-- [CE 161.2] La suspensión se mantiene, desde la formalización que la produce, mientras el Tribunal
+no dicte el auto que la levanta.
+
+Interpretación: el «en su caso, deberá ratificarla o levantarla» del precepto no hace de la
+ratificación la condición de la vigencia. La suspensión nace con la formalización comunicada y dura
+hasta que el Tribunal resuelva levantarla; ratificar y levantar son las dos resoluciones posibles
+sobre una suspensión que ya está en vigor, no un paso previo del que dependa que la haya. Por eso la
+definición mira a `levantadaPorElTribunal` y no a `ratificadaPorElTribunal`: la ratificación no
+alarga ni sostiene nada, y el auto que la levanta la extingue. El transcurso de los cinco meses sin
+auto se modela aparte, con `ResueltaEnPlazo`: la ley no dice que el plazo, por sí solo, alce la
+suspensión.
+Caso: el Tribunal formaliza la impugnación el 1 de marzo y dicta auto levantando la suspensión el 20
+de abril. Del 1 de marzo al 20 de abril la disposición autonómica está suspendida, aunque el Tribunal
+no haya ratificado nada todavía; desde el auto deja de estarlo. Y si en mayo dicta auto ratificando
+en vez de levantando, la suspensión sigue igual de vigente: lo que cuenta es que no la haya
+levantado.
+Fuente: CE 161.2, «la impugnación producirá la suspensión de la disposición o resolución recurrida,
+pero el Tribunal, en su caso, deberá ratificarla o levantarla en un plazo no superior a cinco
+meses»; LOTC 64.2 (fuentes/es/BOE-A-1979-23709.md): «su formalización comunicada por el Tribunal
+suspenderá inmediatamente la vigencia de la disposición, resolución o acto que hubiesen dado origen
+al conflicto»; LOTC 77: «La formulación de la impugnación comunicada por el Tribunal producirá la
+suspensión de la disposición o resolución recurrida hasta que el Tribunal resuelva ratificarla o
+levantarla en plazo no superior a cinco meses, salvo que, con anterioridad, hubiera dictado
+sentencia». -/
 def ImpugnacionDelGobierno.SuspensionVigente (i : ImpugnacionDelGobierno) : Prop :=
-  i.Suspende ∧ i.ratificadaPorElTribunal = true
+  i.Suspende ∧ i.levantadaPorElTribunal = false
 
 instance (i : ImpugnacionDelGobierno) : Decidable i.SuspensionVigente :=
   inferInstanceAs (Decidable (_ ∧ _))
@@ -766,18 +791,30 @@ def ImpugnacionDelGobierno.ResueltaEnPlazo (i : ImpugnacionDelGobierno) (diasDeC
 instance (i : ImpugnacionDelGobierno) (d : Nat) : Decidable (i.ResueltaEnPlazo d) :=
   inferInstanceAs (Decidable (_ ≤ _))
 
-example : ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, false⟩ := by decide
+example : ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, false, false⟩ := by decide
 /-- Una impugnación de una disposición autonómica que no invoca el art. 161.2 no suspende. -/
-example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, false, true, 0, false⟩ := by decide
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, false, true, 0, false, false⟩ := by decide
 /-- Y una que no ha formalizado el Tribunal, tampoco. -/
-example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, true, false, 0, false⟩ := by decide
-example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, true, true, 0, false⟩ := by decide
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨true, true, false, 0, false, false⟩ := by decide
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, true, true, 0, false, false⟩ := by decide
+/-- [CE 161.2] Formalizada la impugnación y sin auto que la levante, la suspensión está vigente aunque
+el Tribunal no haya ratificado todavía: la produce la formalización y no la ratificación. -/
+example : ImpugnacionDelGobierno.SuspensionVigente ⟨true, true, true, 0, false, false⟩ := by decide
+/-- Y ratificada sigue vigente: la ratificación no la extingue ni la añade ([CE 161.2]). -/
+example : ImpugnacionDelGobierno.SuspensionVigente ⟨true, true, true, 120, true, false⟩ := by decide
+/-- El auto que la levanta la extingue ([CE 161.2]). -/
+example : ¬ ImpugnacionDelGobierno.SuspensionVigente ⟨true, true, true, 40, true, true⟩ := by decide
+/-- Sin la formalización que la produce no hay suspensión que mantener ([CE 161.2]). -/
+example : ¬ ImpugnacionDelGobierno.SuspensionVigente ⟨true, true, false, 0, false, false⟩ := by decide
 /-- Con cinco meses contados como 150 días, el Tribunal resuelve dentro de plazo el día 150 y fuera el
 151. -/
-example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 150, true⟩ 150 := by decide
-example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true⟩ 150 := by decide
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 150, true, false⟩ 150 := by
+  decide
+example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true, false⟩ 150 := by
+  decide
 /-- Si el plazo se cuenta de otra manera (153 días), el día 151 sí está en plazo. -/
-example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true⟩ 153 := by decide
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, true, true, 151, true, false⟩ 153 := by
+  decide
 
 /-- [CE 161.2] La impugnación de una disposición o resolución autonómica suspende su vigencia en los
 términos de la ley de desarrollo: con invocación del precepto, por medio del Presidente del Gobierno y
@@ -786,13 +823,24 @@ theorem la_impugnacion_del_gobierno_suspende (i : ImpugnacionDelGobierno)
     (h : i.deOrganoDeUnaComunidad = true) (h2 : i.invocaEl161_2 = true)
     (h3 : i.formalizadaPorElTribunal = true) : i.Suspende := ⟨h, h2, h3⟩
 
-/-- [CE 161.2] La suspensión no se mantiene si el Tribunal no la ratifica: puede levantarla. -/
-theorem sin_ratificacion_no_se_mantiene_la_suspension (i : ImpugnacionDelGobierno)
-    (h : i.ratificadaPorElTribunal = false) : ¬ i.SuspensionVigente := by
+/-- [CE 161.2] El auto del Tribunal que levanta la suspensión la extingue: la formalización la produce
+y el Tribunal «en su caso, deberá ratificarla o levantarla», de modo que el auto que la levanta la
+deja sin efecto. -/
+theorem el_auto_que_la_levanta_extingue_la_suspension (i : ImpugnacionDelGobierno)
+    (h : i.levantadaPorElTribunal = true) : ¬ i.SuspensionVigente := by
   intro hV
-  have htrue : i.ratificadaPorElTribunal = true := hV.2
-  rw [h] at htrue
-  exact Bool.noConfusion htrue
+  have hfalsa : i.levantadaPorElTribunal = false := hV.2
+  rw [h] at hfalsa
+  exact Bool.noConfusion hfalsa
+
+/-- [CE 161.2] La ratificación no decide la vigencia: formalizada la impugnación y sin el auto que la
+levante, la suspensión está vigente tanto si el Tribunal la ha ratificado como si todavía no lo ha
+hecho. -/
+theorem la_ratificacion_no_decide_la_vigencia (i : ImpugnacionDelGobierno) (h : i.Suspende)
+    (hl : i.levantadaPorElTribunal = false) :
+    ({ i with ratificadaPorElTribunal := true }).SuspensionVigente ∧
+      ({ i with ratificadaPorElTribunal := false }).SuspensionVigente := by
+  refine ⟨?_, ?_⟩ <;> exact ⟨h, hl⟩
 
 /-- [CE 161.2] Pasado el plazo de cinco meses, el Tribunal ha incumplido el mandato de ratificar o
 levantar la suspensión. -/
@@ -1005,7 +1053,7 @@ theorem un_reglamento_no_plantea_cuestion (c : CuestionDeInconstitucionalidad)
 /-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende, y el efecto suspensivo que la ley diera a
 la cuestión no sería admisible: son dos regímenes distintos. -/
 theorem la_impugnacion_suspende_y_la_cuestion_no :
-    ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, true⟩ ∧
+    ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, true, false⟩ ∧
       ¬ EfectosCuestion.Admisibles .suspensivos := by
   decide
 

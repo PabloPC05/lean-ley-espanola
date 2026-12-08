@@ -94,8 +94,11 @@ structure Criterios where
   traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado.
   Caso: un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada,
   la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí.
-  Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y
-  Reglamento del Congreso, art. 169: ninguno de los dos analiza el alcance del inciso. -/
+  Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102): «se
+  exige que la eventual comisión del hecho delictivo por el miembro del Gobierno lo haya sido en el
+  ejercicio de sus funciones como tal», enunciando la restricción para «un delito de traición o
+  cualquier otro delito contra la seguridad del Estado en el ejercicio de sus funciones» (el inciso
+  califica el bloque entero). El Reglamento del Congreso, art. 169, no aborda el inciso. -/
   elIncisoAlcanzaTambienALaTraicion : Bool := true
   /-- Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface
   la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface,
@@ -103,11 +106,15 @@ structure Criterios where
   estructurales de una institución básica.
   Caso: un decreto-ley que regula el sistema de incompatibilidades de los funcionarios: con la
   lectura adoptada la reserva del art. 103.3 queda satisfecha; con la otra, no, y hace falta ley
-  formal. Las peculiaridades del derecho de sindicación no sirven de ejemplo, porque son contenido del
-  art. 28.1, reservado a ley orgánica (art. 81.1) y vedado al decreto-ley (art. 86.1).
+  formal. Las peculiaridades del ejercicio del derecho de sindicación no sirven de ejemplo: inciden en
+  el art. 28.1 y el decreto-ley no puede regular su régimen general (art. 86.1), límite que el modelo
+  comprueba en `Ambito.regimenGeneralDeUnDerechoDelTituloI` (`TituloIII/Leyes.lean`), no en esta
+  reserva.
   Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
   reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita
-  varias leyes que regulan la materia y no dice si el decreto-ley la satisface. -/
+  varias leyes que regulan la materia y no dice si el decreto-ley la satisface; Sinopsis del art. 86
+  (https://constitucion.congreso.es/detalle-articulo?numero=86) y STC 60/1986, FJ 2: el decreto-ley no
+  puede «realizar una regulación general ni sentar las líneas esenciales» de un derecho del Título I. -/
   decretoLeySatisfaceLaReservaDelArt103_3 : Bool := true
   /-- Art. 105: «la ley regulará» la audiencia de los ciudadanos, el acceso a archivos y registros y
   el procedimiento de producción de los actos. `true` = el decreto-ley satisface la reserva, porque
@@ -1332,16 +1339,22 @@ Interpretación: el precepto dice «la ley» sin calificarla de orgánica, de mo
 satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el
 reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la
 reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el
-decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`. Las peculiaridades
-del ejercicio del derecho de sindicación están además sujetas a los arts. 28.1, 81.1 y 86.1 —derecho
-fundamental de la Sección 1.ª, reservado a ley orgánica y vedado al decreto-ley—, de modo que esta
-reserva no habilita a este último a regularlas.
+decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`. El art. 103.3 no
+exige ley orgánica por sí solo y esta función no distingue entre las cinco materias del apartado, de
+modo que el argumento de materia no se usa. Las peculiaridades del ejercicio del derecho de sindicación
+inciden en el art. 28.1, cuyo régimen general no puede regular el decreto-ley (art. 86.1): ese límite
+se comprueba en `Ambito.regimenGeneralDeUnDerechoDelTituloI` (`TituloIII/Leyes.lean`), no en esta
+reserva. La práctica ha regulado las peculiaridades de sindicación funcionarial por ley ordinaria y por
+decreto legislativo (Ley 9/1987 y EBEP, RDLeg 5/2015), no por ley orgánica.
 Caso: el sistema de incompatibilidades de los funcionarios regulado por decreto-ley: con la lectura
 adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace
 falta ley formal.
 Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la
 reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC
 235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.
+Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86) y STC 60/1986, FJ 2:
+el decreto-ley no puede regular el régimen general de un derecho del Título I. La Ley 9/1987 y el RDLeg
+5/2015, que aprueba el EBEP, son ley ordinaria y decreto legislativo y regulan esas peculiaridades.
 -/
 def MateriaEstatutoFuncionarios.ReservadaALaLey (c : Criterios) (_ : MateriaEstatutoFuncionarios)
     (t : TipoNorma) : Prop :=

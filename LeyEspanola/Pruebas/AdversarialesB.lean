@@ -657,11 +657,16 @@ example : TituloVIII.exclusivaDeLaComunidad ⟨.del148 .turismo, true, false⟩ 
 -- Una materia no enumerada que el Estatuto no asume es del Estado (CE 149.3, último inciso).
 example : TituloVIII.titular ⟨.noEnumerada, false, false⟩ .legislacion = .estado := by decide
 example : TituloVIII.titular ⟨.noEnumerada, true, false⟩ .legislacion = .comunidad := by decide
--- Supletoriedad (CE 149.3; SSTC 118/1996 y 61/1997): no alcanza a la materia de exclusiva competencia
--- autonómica, porque el Estado carece de título competencial; con la lectura literal, sí.
-example : TituloVIII.derechoEstatalSupletorio {} ⟨.del148 .turismo, true, false⟩ = false := by decide
-example : TituloVIII.derechoEstatalSupletorio { supletoriedadSinExcepciones := true }
+-- Supletoriedad (CE 149.3), rama competencial —*dictar* derecho supletorio—: el Estado no puede dictar
+-- normas supletorias en la materia de exclusiva competencia autonómica, porque la cláusula no le da
+-- título (SSTC 118/1996 y 61/1997); con la lectura literal, sí.
+example : TituloVIII.estadoPuedeDictarDerechoSupletorio {} ⟨.del148 .turismo, true, false⟩ = false :=
+  by decide
+example : TituloVIII.estadoPuedeDictarDerechoSupletorio { supletoriedadSinExcepciones := true }
     ⟨.del148 .turismo, true, false⟩ = true := by decide
+-- Rama aplicativa: el derecho estatal preexistente y válido (CC, LEC, LRJSP) se aplica como cláusula
+-- de cierre incluso en la materia de exclusiva competencia autonómica (STC 147/1991, FJ 7).
+example : TituloVIII.derechoEstatalSupletorio ⟨.del148 .turismo, true, false⟩ = true := by decide
 -- Estatutos: reforma por ley orgánica (CE 147.3).
 example : TituloVIII.ReformaEstatuto.Valida ⟨true, true, .leyOrganica⟩ := by decide
 example : ¬ TituloVIII.ReformaEstatuto.Valida ⟨true, true, .leyOrdinaria⟩ := by decide

@@ -129,10 +129,13 @@ structure Criterios where
   indisponible, y advierte de que la suficiencia queda a la discrecionalidad del legislador
   (STC 65/1987). -/
   el41TieneNucleoIndisponible : Bool := true
-  /-- Arts. 39.2, 41, 49 y 51: ¿los principios rectores imponen al legislador obligaciones que el
-  modelo puede comprobar?
+  /-- Art. 39.2: ¿los principios rectores imponen al legislador obligaciones que el modelo puede
+  comprobar? El art. 41 tiene su propio criterio (`el41TieneNucleoIndisponible`) y los arts. 49 y 51
+  se contrastan por su remisión a la ley (`MateriaRemitida.CumplidaPor`): este criterio solo alcanza
+  al art. 39.2.
   Interpretación: `true` = sí, no son normas sin contenido y su incumplimiento se contrasta (lectura
-  adoptada por defecto); `false` = se registran como mandatos sin regla y nada se les opone.
+  adoptada por defecto); `false` = se registran como mandatos sin regla y nada se les opone. Solo
+  afecta al art. 39.2; los arts. 41, 49 y 51 no cambian.
   Caso: una ley que prohíbe expresamente la investigación de la paternidad: con `true` no cumple el
   art. 39.2 y con `false` queda sin contraste.
   Fuente: Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que

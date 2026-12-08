@@ -37,15 +37,17 @@ No formalizado:
 Simplificaciones:
 * Del [CE 2] queda fuera la «indisoluble unidad de la Nación española» como proclamación: no fija
   conducta, órgano ni procedimiento. Su consecuencia comprobable —que la autonomía no comprende la
-  soberanía— sí se modela, porque de ella el Tribunal Constitucional extrae una regla de nulidad, y
-  se parametriza en `Criterios.laAutonomiaNoComprendeLaSoberania`, con el predicado
-  `AutonomiaConforme`.
+  soberanía— sí se modela, y como doctrina asentada del Tribunal Constitucional se modela tal cual,
+  sin dejarla a elección: la comprueba el predicado `AutonomiaConforme`.
   Caso: un Parlamento autonómico aprueba una resolución que declara a su pueblo sujeto político y
-  jurídico soberano; con la lectura adoptada la resolución no es conforme con los arts. 1.2 y 2, y
-  sin la regla el modelo no puede decir nada de ella.
+  jurídico soberano; la resolución no es conforme con los arts. 1.2 y 2.
   Fuente: Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2), que cita
-  la STC 4/1981 (la autonomía no es soberanía) y la STC 114/2017; Sinopsis del art. 1
-  (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3.
+  la STC 4/1981, FJ 3 («autonomía no es soberanía -y aún este poder tiene sus límites-» y «en ningún
+  caso el principio de autonomía puede oponerse al de unidad») y la STC 114/2017 (nulidad de la ley
+  del «referéndum de autodeterminación»); Sinopsis del art. 1
+  (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3
+  (nulidad de la atribución del carácter de sujeto político y jurídico soberano al «pueblo de» una
+  Comunidad Autónoma).
 * Del [CE 9.1] se registra la sujeción de ciudadanos y poderes públicos, pero sin un predicado que la
   enumere —sería trivial—: lo que tiene consecuencia jurídica es el principio de legalidad del
   [CE 9.3], que se modela en `ActoConforme`.
@@ -111,22 +113,6 @@ namespace LeyEspanola.CE.TituloPreliminar
 
 open LeyEspanola
 
-/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
-structure Criterios where
-  /-- Arts. 1.2 y 2: ¿se modela como regla que la autonomía no comprende la soberanía?
-  Interpretación: `true` = sí: la soberanía reside solo en el pueblo español, de modo que una
-  Comunidad Autónoma no puede figurar como titular de ella (lectura adoptada por defecto); `false` =
-  la «indisoluble unidad de la Nación» y su consecuencia quedan como proclamación sin predicado, como
-  las tenía el modelo antes de contrastarlo.
-  Caso: un Parlamento autonómico aprueba una resolución que declara a su pueblo «sujeto político y
-  jurídico soberano»: con `true` la resolución no es conforme con la Constitución y con `false` el
-  modelo no tiene nada que oponerle.
-  Fuente: Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2), que cita
-  la STC 4/1981 y la STC 114/2017, y Sinopsis del art. 1
-  (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3. -/
-  laAutonomiaNoComprendeLaSoberania : Bool := true
-  deriving Repr, DecidableEq
-
 /-! ## Artículo 1. Soberanía y forma política -/
 
 /-- [CE 1.2] Titulares posibles de la soberanía nacional. -/
@@ -137,6 +123,13 @@ inductive Titular where
   | gobierno
   /-- Una Comunidad Autónoma, que el art. 2 somete a la unidad de la Nación. -/
   | comunidadAutonoma
+  /-- El «pueblo de» una Comunidad Autónoma, es decir, una fracción del pueblo español, identificada
+  por el nombre de la Comunidad. No es sujeto soberano: la STC 42/2014, FJ 3 declaró inconstitucional
+  y nula la atribución del carácter de sujeto político y jurídico soberano al pueblo de una Comunidad
+  Autónoma, porque la soberanía pertenece «exclusiva e indivisiblemente» al pueblo español (art. 1.2).
+  Fuente: Sinopsis del art. 1
+  (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3. -/
+  | puebloDeComunidad (nombre : String)
   deriving Repr, DecidableEq
 
 /-- [CE 1.2] La soberanía nacional reside en el pueblo español, del que emanan los poderes del
@@ -152,6 +145,9 @@ example : EsTitularDeLaSoberania .pueblo := by decide
 example : ¬ EsTitularDeLaSoberania .rey := by decide
 example : ¬ EsTitularDeLaSoberania .cortesGenerales := by decide
 example : ¬ EsTitularDeLaSoberania .gobierno := by decide
+/-- El «pueblo de» una Comunidad Autónoma es una fracción del pueblo español, no un soberano
+(STC 42/2014, FJ 3). -/
+example : ¬ EsTitularDeLaSoberania (.puebloDeComunidad "Cataluña") := by decide
 
 /-- El Rey no es titular de la soberanía: la ejerce el pueblo y de él emanan los poderes. -/
 theorem el_rey_no_es_soberano : ¬ EsTitularDeLaSoberania .rey := by decide
@@ -207,39 +203,41 @@ example : ¬ TieneDerechoALaAutonomia .municipio := by decide
 example : ¬ TieneDerechoALaAutonomia .provincia := by decide
 
 /-- [CE 1.2] [CE 2] Una declaración que atribuya la soberanía a un titular distinto del pueblo
-español. El art. 2 reconoce la autonomía dentro de la indisoluble unidad de la Nación, y el art. 1.2
-reserva la soberanía al pueblo: el modelo comprueba que solo el pueblo puede figurar como soberano.
-Criterio del módulo: `Criterios.laAutonomiaNoComprendeLaSoberania` decide si esa consecuencia se
-modela o se deja como proclamación. -/
-def AutonomiaConforme (t : Titular) (c : Criterios := {}) : Prop :=
-  c.laAutonomiaNoComprendeLaSoberania = false ∨ EsTitularDeLaSoberania t
+español. El art. 2 reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones
+dentro de la indisoluble unidad de la Nación, y el art. 1.2 reserva la soberanía al pueblo español:
+el modelo comprueba que solo el pueblo puede figurar como soberano. Que la autonomía no comprende la
+soberanía es doctrina asentada del Tribunal Constitucional, no una lectura opinable, y por eso se
+modela tal cual y no como criterio del módulo.
+Fuente: STC 4/1981, FJ 3 («autonomía no es soberanía -y aún este poder tiene sus límites-» y «en
+ningún caso el principio de autonomía puede oponerse al de unidad»); STC 42/2014, FJ 3 (nulidad de la
+atribución del carácter de sujeto político y jurídico soberano al pueblo de una Comunidad Autónoma,
+porque la soberanía pertenece «exclusiva e indivisiblemente» al pueblo español); STC 114/2017
+(nulidad de la ley del «referéndum de autodeterminación»). Todas según la Sinopsis del art. 2
+(https://constitucion.congreso.es/detalle-articulo?numero=2) y la del art. 1
+(https://constitucion.congreso.es/detalle-articulo?numero=1). -/
+def AutonomiaConforme (t : Titular) : Prop :=
+  EsTitularDeLaSoberania t
 
-instance (t : Titular) (c : Criterios) : Decidable (AutonomiaConforme t c) :=
-  inferInstanceAs (Decidable (_ ∨ _))
+instance (t : Titular) : Decidable (AutonomiaConforme t) :=
+  inferInstanceAs (Decidable (EsTitularDeLaSoberania t))
 
 /-- Atribuir la soberanía al pueblo español es conforme con los arts. 1.2 y 2. -/
 example : AutonomiaConforme .pueblo := by decide
 /-- Una resolución de un Parlamento autonómico que se declara soberano no lo es. -/
 example : ¬ AutonomiaConforme .comunidadAutonoma := by decide
-/-- Sin la regla (lectura `false` del criterio), el modelo no puede tacharla. -/
-example : AutonomiaConforme .comunidadAutonoma { laAutonomiaNoComprendeLaSoberania := false } := by
-  decide
+/-- Tampoco atribuir la soberanía al «pueblo de» una Comunidad Autónoma, que es una fracción del
+pueblo español (STC 42/2014, FJ 3). -/
+example : ¬ AutonomiaConforme (.puebloDeComunidad "Cataluña") := by decide
 
 /-- La autonomía no comprende la soberanía: ningún titular que no sea el pueblo español es conforme
 con los arts. 1.2 y 2 ([CE 2]). -/
 theorem la_autonomia_no_es_soberania (t : Titular) (h : t ≠ .pueblo) :
-    ¬ AutonomiaConforme t := by
-  cases t <;> simp_all [AutonomiaConforme, EsTitularDeLaSoberania]
-
-/-- Sin la regla de la soberanía indivisible, cualquier titular pasa el juicio de conformidad: la
-diferencia la marca el criterio, no el texto ([CE 2]). -/
-theorem sin_la_regla_todo_cabe (t : Titular) :
-    AutonomiaConforme t { laAutonomiaNoComprendeLaSoberania := false } := Or.inl rfl
+    ¬ AutonomiaConforme t := solo_el_pueblo_es_soberano t h
 
 /-! [CE 2] Queda fuera del modelo la «indisoluble unidad de la Nación española» como proclamación: no
 fija conducta, órgano ni procedimiento. Su consecuencia —que la autonomía no comprende la
-independencia— sí se comprueba, en `AutonomiaConforme`, porque de ella el Tribunal Constitucional
-extrae una regla de nulidad. -/
+soberanía— sí se comprueba, en `AutonomiaConforme`, porque es doctrina asentada del Tribunal
+Constitucional y de ella extrae una regla de nulidad. -/
 
 /-! ## Artículo 3. Las lenguas de España -/
 
