@@ -36,7 +36,8 @@ inductive Mayoria where
   | simple
   /-- Más de la mitad de los miembros de derecho. -/
   | absoluta
-  /-- Al menos `num / den` de los miembros de derecho (p. ej. tres quintos, dos tercios). -/
+  /-- Al menos `num / den` de los miembros de derecho (p. ej. tres quintos, dos tercios). Solo es una
+  mayoría si el cociente es una fracción positiva: `Alcanza` exige `0 < num` y `0 < den`. -/
   | cualificada (num den : Nat)
   deriving Repr, DecidableEq
 
@@ -47,26 +48,32 @@ def dosTercios : Mayoria := .cualificada 2 3
 
 /-- La votación `v` alcanza la mayoría `m`.
 
-Interpretación: una mayoría solo la alcanza una votación posible, y por eso `Alcanza` incluye las dos
+Interpretación: una mayoría solo la alcanza una votación posible, y por eso `Alcanza` incluye las tres
 condiciones que la hacen posible. La primera es `Votacion.Coherente`: no pueden votar más personas de
 las que forman el órgano, de modo que cuatro mil votos a favor sobre trescientos cincuenta diputados
-no alcanzan nada. La segunda vale para las mayorías cualificadas: el órgano ha de tener algún
-miembro, porque «tres quintos de cada una de las Cámaras» supone una Cámara con miembros y una Cámara
-vacía no aprueba una reforma constitucional. La mayoría absoluta y la simple ya niegan el caso del
-órgano vacío por su propia aritmética.
+no alcanzan nada. Las otras dos valen para las mayorías cualificadas. La segunda es que el órgano ha de
+tener algún miembro, porque «tres quintos de cada una de las Cámaras» supone una Cámara con miembros y
+una Cámara vacía no aprueba una reforma constitucional. La tercera es que la fracción exigida ha de ser
+una fracción: un umbral con numerador cero no pide nada y lo cumple cualquier votación, y uno con
+denominador cero no es un cociente, de modo que ni `cualificada 0 0` ni `cualificada 1 0` son mayorías
+que la Constitución pueda imponer. La mayoría absoluta y la simple ya niegan el caso del órgano vacío
+por su propia aritmética.
 Caso: 400 votos a favor y ninguno en contra sobre 350 miembros no alcanzan la absoluta ni los tres
 quintos, porque la votación es incoherente; una Cámara de 0 miembros y 0 votos no alcanza los tres
-quintos ni los dos tercios, y sí los niega la mayoría absoluta. La misma Cámara de 350 miembros con
+quintos ni los dos tercios, y sí los niega la mayoría absoluta; una mayoría `cualificada 0 0` no la
+alcanza ni un Congreso de 350 miembros con los 350 votos a favor. La misma Cámara de 350 miembros con
 210 votos a favor y 140 en contra sí alcanza los tres quintos.
 Fuente: CE 79.1 y 79.2 (los acuerdos se adoptan con «asistencia de la mayoría de sus miembros» y por
 la mayoría de «los miembros presentes», que son quienes votan) y CE 167.1 («tres quintos de cada una
 de las Cámaras»); el art. 79.1 es la misma regla que `Nucleo/Quorum.lean` exige en `ConQuorum`, que
 ya rechazaba la votación incoherente. Los preceptos no dicen nada más: la coherencia no es una
-lectura discutible, es la condición de posibilidad de contar votos. -/
+lectura discutible, es la condición de posibilidad de contar votos, y un umbral de cero a cero no es
+la mayoría que el texto pide. -/
 def Alcanza : Mayoria → Votacion → Prop
   | .simple, v => v.Coherente ∧ v.aFavor > v.enContra
   | .absoluta, v => v.Coherente ∧ 2 * v.aFavor > v.miembros
-  | .cualificada n d, v => v.Coherente ∧ 0 < v.miembros ∧ d * v.aFavor ≥ n * v.miembros
+  | .cualificada n d, v =>
+    v.Coherente ∧ 0 < v.miembros ∧ 0 < n ∧ 0 < d ∧ d * v.aFavor ≥ n * v.miembros
 
 instance : (m : Mayoria) → (v : Votacion) → Decidable (m.Alcanza v)
   | .simple, _ => inferInstanceAs (Decidable (_ ∧ _))
@@ -74,17 +81,16 @@ instance : (m : Mayoria) → (v : Votacion) → Decidable (m.Alcanza v)
   | .cualificada _ _, _ => inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Quien tiene mayoría absoluta tiene también mayoría simple: la coherencia de la votación ya va
-incluida en `Alcanza`. -/
-theorem absoluta_simple {v : Votacion} (hc : v.Coherente) (h : absoluta.Alcanza v) :
-    simple.Alcanza v := by
+incluida en `Alcanza`, de modo que no hace falta suponerla aparte. -/
+theorem absoluta_simple {v : Votacion} (h : absoluta.Alcanza v) : simple.Alcanza v := by
   simp only [Alcanza, Votacion.Coherente] at *
-  exact ⟨hc, by omega⟩
+  exact ⟨h.1, by omega⟩
 
 /-- Dos tercios implican tres quintos. -/
 theorem dosTercios_tresQuintos {v : Votacion} (h : dosTercios.Alcanza v) :
     tresQuintos.Alcanza v := by
   simp only [dosTercios, tresQuintos, Alcanza] at *
-  exact ⟨h.1, h.2.1, by omega⟩
+  exact ⟨h.1, h.2.1, by decide, by decide, by omega⟩
 
 /-- Tres quintos implican mayoría absoluta. -/
 theorem tresQuintos_absoluta {v : Votacion} (h : tresQuintos.Alcanza v) :
@@ -106,6 +112,11 @@ en esa rama. -/
 theorem cualificada_exige_algun_miembro {n d : Nat} {v : Votacion}
     (h : (Mayoria.cualificada n d).Alcanza v) : 0 < v.miembros := h.2.1
 
+/-- Un umbral degenerado no es una mayoría cualificada: `Alcanza` solo la admite con numerador y
+denominador positivos, de modo que `cualificada 0 0` no la alcanza nada y `cualificada 1 0` tampoco. -/
+theorem cualificada_exige_umbral_positivo {n d : Nat} {v : Votacion}
+    (h : (Mayoria.cualificada n d).Alcanza v) : 0 < n ∧ 0 < d := ⟨h.2.2.1, h.2.2.2.1⟩
+
 -- Casos concretos: un Congreso de 350 diputados.
 example : tresQuintos.Alcanza { miembros := 350, aFavor := 210, enContra := 140 } := by decide
 example : ¬ tresQuintos.Alcanza { miembros := 350, aFavor := 209, enContra := 141 } := by decide
@@ -126,6 +137,17 @@ example : ¬ tresQuintos.Alcanza { miembros := 0, aFavor := 0, enContra := 0 } :
 example : ¬ dosTercios.Alcanza { miembros := 0, aFavor := 0, enContra := 0 } := by decide
 /-- Ni la absoluta, como ya hacía. -/
 example : ¬ absoluta.Alcanza { miembros := 0, aFavor := 0, enContra := 0 } := by decide
+
+-- Umbrales degenerados: ni `0/0` ni `1/0` son una mayoría.
+/-- `cualificada 0 0` no la alcanza ni un Congreso de 350 miembros con los 350 votos a favor: un umbral
+que no pide nada no es una mayoría, y `Alcanza` lo rechaza. -/
+example :
+    ¬ (Mayoria.cualificada 0 0).Alcanza { miembros := 350, aFavor := 350, enContra := 0 } := by
+  decide
+/-- Ni `cualificada 1 0`: una parte sobre cero no es un cociente. -/
+example :
+    ¬ (Mayoria.cualificada 1 0).Alcanza { miembros := 350, aFavor := 350, enContra := 0 } := by
+  decide
 
 end Mayoria
 

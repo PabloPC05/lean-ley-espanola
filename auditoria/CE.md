@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 960. Casos (`example`): 2836.
+Estado de `lake build`: compila. Teoremas: 962. Casos (`example`): 2839.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -64,11 +64,11 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Nucleo/Normas.lean` | 1 | 4 |
 | `LeyEspanola/Nucleo/Organos.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Personas.lean` | 0 | 0 |
-| `LeyEspanola/Nucleo/Quorum.lean` | 1 | 3 |
+| `LeyEspanola/Nucleo/Quorum.lean` | 2 | 4 |
 | `LeyEspanola/Nucleo/Sufragio.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/Tiempo.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/TribunalConstitucional.lean` | 0 | 2 |
-| `LeyEspanola/Nucleo/Votacion.lean` | 5 | 11 |
+| `LeyEspanola/Nucleo/Votacion.lean` | 6 | 13 |
 | `LeyEspanola/Pruebas/AdversarialesA.lean` | 18 | 677 |
 | `LeyEspanola/Pruebas/AdversarialesB.lean` | 19 | 307 |
 
@@ -1358,10 +1358,10 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 79.1] · `def Alcanza`
 
-- **Dónde:** `LeyEspanola/Nucleo/Votacion.lean:48`
-- **Decisión:** una mayoría solo la alcanza una votación posible, y por eso `Alcanza` incluye las dos condiciones que la hacen posible. La primera es `Votacion.Coherente`: no pueden votar más personas de las que forman el órgano, de modo que cuatro mil votos a favor sobre trescientos cincuenta diputados no alcanzan nada. La segunda vale para las mayorías cualificadas: el órgano ha de tener algún miembro, porque «tres quintos de cada una de las Cámaras» supone una Cámara con miembros y una Cámara vacía no aprueba una reforma constitucional. La mayoría absoluta y la simple ya niegan el caso del órgano vacío por su propia aritmética.
-- **Caso:** 400 votos a favor y ninguno en contra sobre 350 miembros no alcanzan la absoluta ni los tres quintos, porque la votación es incoherente; una Cámara de 0 miembros y 0 votos no alcanza los tres quintos ni los dos tercios, y sí los niega la mayoría absoluta. La misma Cámara de 350 miembros con 210 votos a favor y 140 en contra sí alcanza los tres quintos.
-- **Fuente:** CE 79.1 y 79.2 (los acuerdos se adoptan con «asistencia de la mayoría de sus miembros» y por la mayoría de «los miembros presentes», que son quienes votan) y CE 167.1 («tres quintos de cada una de las Cámaras»); el art. 79.1 es la misma regla que `Nucleo/Quorum.lean` exige en `ConQuorum`, que ya rechazaba la votación incoherente. Los preceptos no dicen nada más: la coherencia no es una lectura discutible, es la condición de posibilidad de contar votos.
+- **Dónde:** `LeyEspanola/Nucleo/Votacion.lean:49`
+- **Decisión:** una mayoría solo la alcanza una votación posible, y por eso `Alcanza` incluye las tres condiciones que la hacen posible. La primera es `Votacion.Coherente`: no pueden votar más personas de las que forman el órgano, de modo que cuatro mil votos a favor sobre trescientos cincuenta diputados no alcanzan nada. Las otras dos valen para las mayorías cualificadas. La segunda es que el órgano ha de tener algún miembro, porque «tres quintos de cada una de las Cámaras» supone una Cámara con miembros y una Cámara vacía no aprueba una reforma constitucional. La tercera es que la fracción exigida ha de ser una fracción: un umbral con numerador cero no pide nada y lo cumple cualquier votación, y uno con denominador cero no es un cociente, de modo que ni `cualificada 0 0` ni `cualificada 1 0` son mayorías que la Constitución pueda imponer. La mayoría absoluta y la simple ya niegan el caso del órgano vacío por su propia aritmética.
+- **Caso:** 400 votos a favor y ninguno en contra sobre 350 miembros no alcanzan la absoluta ni los tres quintos, porque la votación es incoherente; una Cámara de 0 miembros y 0 votos no alcanza los tres quintos ni los dos tercios, y sí los niega la mayoría absoluta; una mayoría `cualificada 0 0` no la alcanza ni un Congreso de 350 miembros con los 350 votos a favor. La misma Cámara de 350 miembros con 210 votos a favor y 140 en contra sí alcanza los tres quintos.
+- **Fuente:** CE 79.1 y 79.2 (los acuerdos se adoptan con «asistencia de la mayoría de sus miembros» y por la mayoría de «los miembros presentes», que son quienes votan) y CE 167.1 («tres quintos de cada una de las Cámaras»); el art. 79.1 es la misma regla que `Nucleo/Quorum.lean` exige en `ConQuorum`, que ya rechazaba la votación incoherente. Los preceptos no dicen nada más: la coherencia no es una lectura discutible, es la condición de posibilidad de contar votos, y un umbral de cero a cero no es la mayoría que el texto pide.
 
 #### Criterio · [CE 79.2] · `Criterios.abstencionesCuentanEnContra`
 
@@ -1442,28 +1442,28 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [CE 82.2] · `inductive VehiculoDeLaDelegacion`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:238`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:242`
 - **Decisión:** el tipo es local porque `Nucleo/Normas.lean` no conoce la ley de bases; se prefiere esto a añadir un `TipoNorma.leyDeBases` al núcleo, que obligaría a revisar todas las coincidencias exhaustivas sobre `TipoNorma` de los demás títulos.
 - **Caso:** una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que pide ley ordinaria; el tipo local permite distinguirlas sin tocar el vocabulario común.
 - **Fuente:** CE art. 82.2 y Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): las dos modalidades son la ley de bases, para textos articulados, y la ley ordinaria, para refundir.
 
 #### Interpretación · [CE 82.3] · `def Delegacion.PlazoFijado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:325`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:329`
 - **Decisión:** un plazo de cero no cumple el «con fijación del plazo para su ejercicio», porque una duración nula equivale a la delegación por tiempo indeterminado que el mismo apartado prohíbe.
 - **Caso:** una delegación con `plazo := some (Plazo.dias 0)` no es válida; con `some (Plazo.dias 1)`, sí.
 - **Fuente:** CE art. 82.3 («con fijación del plazo para su ejercicio»; «No podrá entenderse concedida de modo implícito o por tiempo indeterminado»); Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): el plazo excluye «tanto la delegación sin plazo como la fijación de plazos tan dilatados que conviertan en inoperante este requisito».
 
 #### Interpretación · [CE 82.3] · `def Delegacion.PuedeDictar`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:451`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:455`
 - **Decisión:** el agotamiento no invalida la delegación —sigue siendo un título válido para la norma ya publicada— sino que le quita la habilitación para dictar otra; por eso `PuedeDictar` es `Valida ∧ agotada = false` y no una condición de validez.
 - **Caso:** una ley de bases usada para publicar el texto articulado sigue siendo una delegación válida, pero el Gobierno no puede dictar con ella un segundo texto articulado.
 - **Fuente:** CE art. 82.3 («La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente»); Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82), requisitos objetivos del apartado 3.
 
 #### Simplificación · [CE 82.6] · `theorem los_controles_adicionales_no_invalidan`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:486`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:490`
 - **Decisión:** queda fuera la cláusula «sin perjuicio de la competencia propia de los Tribunales», que ancla el control judicial del exceso de delegación (*ultra vires*). El modelo no tiene jurisdicción ni formaliza el Título VI, así que `controlesAdicionales` solo recoge las fórmulas de control que la ley añade, y dar por buena la delegación no dice nada del acierto del decreto legislativo que la ejercita.
 - **Caso:** una ley de bases que se excediera del mandato recibido sigue siendo aquí una delegación válida; que el decreto legislativo se haya salido del mandato se corrige ante los Tribunales, no cambiando el resultado de `Valida`.
 - **Fuente:** CE art. 82.6 y Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): del precepto se derivan dos controles *ex post*, el jurisdiccional y el parlamentario (RC arts. 152 y 153).
@@ -1473,7 +1473,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 83] · `def LeyDeBases.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:265`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:269`
 - **Decisión:** las dos prohibiciones se comprueban solo cuando el objeto es formar textos articulados, porque su sujeto son las leyes de bases: una ley ordinaria de refundición no es ley de bases y no puede incurrir en ellas, de modo que a la modalidad del art. 82.5 no se le exige `Conforme`.
 - **Caso:** una delegación para refundir con `alcance := some .soloTextoUnico` sigue siendo válida aunque su campo `leyDeBases` se rellenara con `autorizaModificarLaPropiaLeyDeBases := true`: el art. 83 no habla de esa ley, sino de la ley de bases.
 - **Fuente:** CE art. 83 («Las leyes de bases no podrán en ningún caso…»); Sinopsis del art. 83 (https://constitucion.congreso.es/detalle-articulo?numero=83) y del art. 85 (https://constitucion.congreso.es/detalle-articulo?numero=85), que dice que las dos normas del art. 83 «atañen específicamente a la delegación mediante Ley de bases».
@@ -1483,7 +1483,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 85] · `def TituloQueCorresponde`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:588`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:592`
 - **Decisión:** solo se modela la dirección que dice el texto —con legislación delegada, el título es Decreto Legislativo—; la conversa, que una disposición del Gobierno sin legislación delegada no sea Decreto Legislativo, no está en la fuente, que dice que el precepto «carece de contenido jurídico propio», y se añade para que el título sea único.
 - **Caso:** una disposición del Gobierno con rango de ley no delegada (un decreto-ley) no es Decreto Legislativo: el modelo devuelve `none`.
 - **Fuente:** Sinopsis del art. 85 (https://constitucion.congreso.es/detalle-articulo?numero=85): los artículos 83, 84 y «especialmente» el 85 «carecen de contenido jurídico propio y sólo se entienden en relación con el artículo 82», de donde se sigue que el título se pega a la legislación delegada y no al revés; CE art. 85.
@@ -1515,14 +1515,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 86.1] · `def Ambito.AfectaAlRegimenAutonomico`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:661`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:665`
 - **Decisión:** el límite no es la sola mención de un artículo del Título VIII ni cualquier incidencia en competencias autonómicas, sino la alteración directa y positiva de ese régimen. Por eso no es un criterio del módulo, sino un dato: como bifurcación interpretativa vetaba un decreto-ley que se limitaba a citar un precepto autonómico.
 - **Caso:** un decreto-ley que fija las competencias de las Comunidades sobre una materia afecta al régimen autonómico; uno que solo menciona el art. 140 (autonomía local, Título VIII) sin alterar competencia alguna, no.
 - **Fuente:** SSTC 18/2016, de 4 de febrero, FJ 6 b), y 81/2015, de 30 de abril, FJ 6 b): el límite «no podría nunca llegar a comprender cualquier medida que de algún modo pudiese afectar a las Comunidades Autónomas».
 
 #### Interpretación · [CE 86.1] · `def Ambito.Vedado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:680`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:684`
 - **Decisión:** «afectar» a los derechos del Título I no es tocar cualquier artículo suyo. El Tribunal Constitucional excluyó que baste la incidencia —el RDL 2/1983, que expropió el grupo Rumasa incidiendo en el art. 33, no fue declarado inconstitucional por el art. 86.1— y exige que la disposición regule su régimen general o su contenido esencial. Por eso el veto pide las dos cosas: que la disposición toque un derecho del Título I (`AfectaDerechosDelTituloI`) y que, además, declare que regula el régimen general o el contenido esencial de alguno (`regimenGeneralDeUnDerechoDelTituloI`). Un decreto-ley que solo incide en un derecho —o en un tributo del art. 31— no está vedado por este supuesto.
 - **Caso:** un decreto-ley que expropia un grupo industrial y toca el art. 33 sin regular el régimen general de la propiedad no está vedado por el art. 86.1; uno que regula con carácter general el régimen del derecho a la tutela judicial efectiva del art. 24, sí.
 - **Fuente:** STC 111/1983, de 2 de diciembre, FJ 8 (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826): «afectar» «no excluye toda incidencia»; Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): el decreto-ley no puede «realizar una regulación general ni sentar las líneas esenciales», pero sí tratar aspectos parciales y concretos (SSTC 182/1997 y 137/2003).
@@ -1536,21 +1536,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 86.2] · `def plazoDelDecretoLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:751`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:755`
 - **Decisión:** el plazo de los treinta días del art. 86.2 se cuenta en días naturales. Es un plazo que fija la Constitución y no el Reglamento, y la regla del art. 90.1 RC —«los plazos señalados por días en este Reglamento»— solo desplaza el cómputo de los plazos reglamentarios; el art. 151.1 RC no lo convierte en hábil, solo ordena que la convalidación se vea antes de que transcurra. Contar en hábiles un plazo constitucional lo alarga más allá de lo que el texto concede. El cómputo en hábiles se conserva como parámetro porque es el que aplica el Congreso, pero se usa a propósito, no por defecto.
 - **Caso:** un decreto-ley promulgado un lunes y convalidado el día 31 está fuera de plazo contado en naturales, que es el cómputo por defecto, y dentro con `Calendario.conFinesDeSemana`, que da veintitrés días hábiles.
 - **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2; RC arts. 90.1 y 151.1.
 
 #### Interpretación · [CE 86.2] · `def DecretoLey.DentroDelPlazo`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:770`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:774`
 - **Decisión:** los treinta días del art. 86.2 son naturales. El plazo lo fija la Constitución, no el Reglamento, así que el art. 90.1 RC —que computa en hábiles «los plazos señalados por días en este Reglamento»— no lo rige; el art. 151.1 RC se limita a ordenar que la convalidación se debata «antes de transcurrir los treinta días siguientes a su promulgación, de conformidad con lo establecido en el artículo 86.2», sin cambiar cómo se cuentan. Contarlos en hábiles daba por abierto un plazo que el texto ya había cerrado. El cómputo en días hábiles parlamentarios (`Calendario.conFinesDeSemana`, RC arts. 90.1 y 151.1) se conserva como parámetro explícito para contrastar la práctica del Congreso.
 - **Caso:** un decreto-ley promulgado un lunes (día 0) y convalidado el día 31 está fuera de plazo con el cómputo natural, que es el de por defecto, y dentro con el de días hábiles —veintitrés—; el día 42 solo cabe con el de hábiles, y el 43 no cabe con ninguno. / un decreto-ley promulgado el día 1 y publicado en el BOE el día 3 deja al Congreso veintiocho días desde que lo conoce; el modelo le cuenta los treinta desde la promulgación.
 - **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2; RC arts. 90.1 y 151.1.
 
 #### Simplificación · [CE 86.2] · `def DecretoLey.DentroDelPlazo`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:770`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:774`
 - **Decisión:** `dias` se cuenta desde la promulgación, como dice el texto, y el modelo no distingue ese momento del de la publicación en el BOE: los supone el mismo. Cuando la publicación llega después, el plazo se abre antes de que el decreto-ley sea conocido y el Congreso dispone de menos días de los treinta.
 - **Caso:** un decreto-ley promulgado un lunes (día 0) y convalidado el día 31 está fuera de plazo con el cómputo natural, que es el de por defecto, y dentro con el de días hábiles —veintitrés—; el día 42 solo cabe con el de hábiles, y el 43 no cabe con ninguno. / un decreto-ley promulgado el día 1 y publicado en el BOE el día 3 deja al Congreso veintiocho días desde que lo conoce; el modelo le cuenta los treinta desde la promulgación.
 - **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2; RC arts. 90.1 y 151.1.
@@ -1595,7 +1595,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 87.2] · `def IniciativaAutonomica.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1074`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1078`
 - **Decisión:** el «delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa» del art. 87.2 cae sobre el segundo término de la disyuntiva —la remisión de una proposición de ley a la Mesa del Congreso—, no sobre los dos: la delegación sirve para defender ante el Congreso lo que se le remite, y lo que se solicita al Gobierno no se defiende ante la Cámara.
 - **Caso:** una Asamblea solicita del Gobierno la adopción de un proyecto de ley y designa cinco miembros para su defensa ante el Congreso: la iniciativa es conforme, porque la solicitud no lleva delegación; cinco delegados de una proposición de ley, en cambio, no caben.
 - **Fuente:** CE 87.2; RC art. 127 (fuentes/es/BOE-A-1982-5196.md), que da la defensa de la proposición en el trámite de toma en consideración a «la Delegación de aquélla» y solo para las proposiciones de ley de las Comunidades Autónomas; Sinopsis del art. 87 (https://constitucion.congreso.es/detalle-articulo?numero=87).
@@ -1612,14 +1612,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 88] · `def ProyectoDeLey.Aprobado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1186`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1190`
 - **Decisión:** «en Consejo de Ministros» es el órgano colegiado, no el Presidente ni un Ministro solo: el art. 88 usa «Consejo de Ministros» donde el art. 87.1 dice «Gobierno». El modelo toma como dato quién aprobó y comprueba solo el hecho.
 - **Caso:** un proyecto aprobado por el Presidente del Gobierno y presentado con sus documentos no es conforme. / un proyecto aprobado en Consejo con exposición de motivos y sin antecedentes da `Conforme` falso, pero la ley que salga de él no es inconstitucional por eso mientras no menoscabe el ius in officium.
 - **Fuente:** Sinopsis del art. 88 (https://constitucion.congreso.es/detalle-articulo?numero=88): «la atribución de la iniciativa al Gobierno como órgano colegiado»; Ley 50/1997, art. 5.1.a. / CE 88; Reglamento del Congreso, art. 109 (fuentes/es/BOE-A-1982-5196.md), que no prevé sanción de inadmisibilidad; Sinopsis del art. 88 y SSTC 35/1984 y 108/1986: el defecto «sólo tendría relevancia si hubiese menoscabado los derechos de Diputados o grupos parlamentarios».
 
 #### Simplificación · [CE 88] · `def ProyectoDeLey.Aprobado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1186`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1190`
 - **Decisión:** la falta de exposición de motivos o de antecedentes se comprueba como defecto de forma del art. 88, no como causa de invalidez de la ley resultante.
 - **Caso:** un proyecto aprobado por el Presidente del Gobierno y presentado con sus documentos no es conforme. / un proyecto aprobado en Consejo con exposición de motivos y sin antecedentes da `Conforme` falso, pero la ley que salga de él no es inconstitucional por eso mientras no menoscabe el ius in officium.
 - **Fuente:** Sinopsis del art. 88 (https://constitucion.congreso.es/detalle-articulo?numero=88): «la atribución de la iniciativa al Gobierno como órgano colegiado»; Ley 50/1997, art. 5.1.a. / CE 88; Reglamento del Congreso, art. 109 (fuentes/es/BOE-A-1982-5196.md), que no prevé sanción de inadmisibilidad; Sinopsis del art. 88 y SSTC 35/1984 y 108/1986: el defecto «sólo tendría relevancia si hubiese menoscabado los derechos de Diputados o grupos parlamentarios».
@@ -1629,21 +1629,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 89.1] · `def Reglamento.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1250`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1254`
 - **Decisión:** la prioridad es un mandato de ordenación de los trabajos dirigido a los Reglamentos cuyo contenido exigible es negativo: no puede cerrar el paso a las proposiciones. El modelo comprueba solo ese límite y no el lado positivo, que hoy no regula ningún Reglamento.
 - **Caso:** un Reglamento que ordena los proyectos del Gobierno antes que las proposiciones es conforme; uno que no admite proposiciones mientras queden proyectos pendientes, no. / un Reglamento que admite proposiciones de diputados y senadores pero no la iniciativa popular da `Conforme` verdadero, y no debería.
 - **Fuente:** Sinopsis del art. 89 (https://constitucion.congreso.es/detalle-articulo?numero=89): «ambos Reglamentos obvian la cuestión de la prioridad», el art. 105 RS fue suprimido en la reforma de 12 de noviembre de 2025 y «esta prioridad no podría imponerse de tal modo que se evite finalmente el debate de las proposiciones de ley»; Reglamento del Senado, arts. 108.6 y 188 (conflicto de atribuciones por demora injustificada del Congreso). / CE 87.1, 87.2 y 87.3.
 
 #### Simplificación · [CE 89.1] · `def Reglamento.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1250`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1254`
 - **Decisión:** los cinco sujetos del art. 87 se reducen a un solo `Bool`, así que el modelo no distingue un Reglamento que cierra solo la iniciativa popular.
 - **Caso:** un Reglamento que ordena los proyectos del Gobierno antes que las proposiciones es conforme; uno que no admite proposiciones mientras queden proyectos pendientes, no. / un Reglamento que admite proposiciones de diputados y senadores pero no la iniciativa popular da `Conforme` verdadero, y no debería.
 - **Fuente:** Sinopsis del art. 89 (https://constitucion.congreso.es/detalle-articulo?numero=89): «ambos Reglamentos obvian la cuestión de la prioridad», el art. 105 RS fue suprimido en la reforma de 12 de noviembre de 2025 y «esta prioridad no podría imponerse de tal modo que se evite finalmente el debate de las proposiciones de ley»; Reglamento del Senado, arts. 108.6 y 188 (conflicto de atribuciones por demora injustificada del Congreso). / CE 87.1, 87.2 y 87.3.
 
 #### Interpretación · [CE 89.2] · `def ProposicionDeLey.SeRemiteAlCongreso`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1295`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1299`
 - **Decisión:** `tramitadaEn` es el primer trámite de la proposición, el que se abre tras la toma en consideración, no el paso posterior por el Senado del art. 90; por eso la condición no se escribe como implicación desde `consideradaPor`, que absolvería a cualquier proposición que no venga del Senado aunque se tramitara en el Senado.
 - **Caso:** una proposición tomada en consideración por el Congreso y tramitada en el Senado no es conforme; con la implicación lo era por ser falso el antecedente.
 - **Fuente:** CE 89.2; Reglamento del Congreso, art. 125 (fuentes/es/BOE-A-1982-5196.md): «serán tramitadas por el Congreso como tales proposiciones de ley, excluido el trámite de toma en consideración»; Reglamento del Senado, art. 108.5 (fuentes/es/BOE-A-1994-10830.md).
@@ -1694,7 +1694,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 92.2] · `def ConvocatoriaReferendum.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1718`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1722`
 - **Decisión:** la mayoría absoluta no la pone el art. 92.2, que solo pide la «previa autorización» del Congreso; la añade la LO 2/1980, art. 6, que la quiere «por mayoría absoluta, a solicitud del Presidente del Gobierno», y por eso se cuenta sobre los miembros de derecho (`Mayoria.absoluta`) y no sobre los presentes.
 - **Caso:** si el Presidente propone el decreto el día 1 y el Congreso autoriza el día 5, la convocatoria no es conforme: la autorización había de ser previa. Y con 150 votos a favor, 140 en contra y 60 abstenciones sobre 350 no hay autorización, aunque los síes superen a los noes: hacen falta 176.
 - **Fuente:** CE art. 92.2 («previamente autorizada por el Congreso de los Diputados»); RC art. 161.1 (requiere la previa autorización del Congreso la propuesta de Decreto que eleve el Presidente al Rey); LO 2/1980, art. 6 («requerirá la previa autorización del Congreso de los Diputados por mayoría absoluta, a solicitud del Presidente del Gobierno»); Sinopsis del art. 92 (https://constitucion.congreso.es/detalle-articulo?numero=92).

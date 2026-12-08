@@ -191,11 +191,15 @@ theorem sin_mayoria_absoluta_no_hay_ley_organica (v : VotacionLeyOrganica)
   exact h hv.2
 
 /-- [CE 81.2] La mayoría absoluta del art. 81.2 implica mayoría simple, de modo que una ley orgánica
-aprobada también habría superado el umbral ordinario de una votación. -/
+aprobada también habría superado el umbral ordinario de una votación.
+
+La coherencia de la votación no se pide: va incluida en `Mayoria.absoluta.Alcanza`, que ya la exige en
+sus tres ramas. El parámetro se conserva, sin usar, porque `CE/Flujos.lean` pasa la coherencia que ya
+ha comprobado al escenario de la ley orgánica. -/
 theorem ley_organica_supera_la_mayoria_simple (v : VotacionLeyOrganica)
-    (hc : v.votacion.Coherente) (h : AprobadaLeyOrganica v) :
+    (_hc : v.votacion.Coherente) (h : AprobadaLeyOrganica v) :
     Mayoria.simple.Alcanza v.votacion :=
-  Mayoria.absoluta_simple hc h.2
+  Mayoria.absoluta_simple h.2
 
 /-- [CE 81.2] Levantamiento del veto del Senado a un proyecto o proposición de ley orgánica: la
 ratificación del texto inicial exige en todo caso la mayoría absoluta del Congreso, sin la vía de la
