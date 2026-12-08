@@ -334,7 +334,14 @@ por mayoría de los miembros que lo componen; para su validez hace falta además
 ratificada por referéndum expresamente convocado y aprobado por mayoría de los votos válidos emitidos.
 
 Interpretación: «por mayoría de los miembros que lo componen» se lee como mayoría de los miembros de
-derecho del Órgano Foral, no de los presentes. -/
+derecho del Órgano Foral, no de los presentes.
+Caso: Órgano Foral de 50 miembros, 30 presentes, 16 a favor y 14 en contra: mayoría de los presentes
+sí, de los miembros (26) no, de modo que la iniciativa no es válida.
+Fuente: CE DT4.1 («por mayoría de los miembros que lo componen») y, para el sentido de la fórmula, CE
+DT1 («mayoría absoluta de sus miembros») y la Sinopsis del art. 143
+(https://constitucion.congreso.es/detalle-articulo?numero=143), que reproduce esa fórmula para los
+órganos preautonómicos. La Sinopsis de la DT4 no se pudo consultar: la página da un error de
+plantilla. -/
 def IniciativaNavarra.Valida (i : IniciativaNavarra) : Prop :=
   Mayoria.absoluta.Alcanza i.organoForal ∧ i.organoForal.Coherente ∧
     i.referendumConvocado = true ∧ 2 * i.votosAfirmativos > i.votosValidos
