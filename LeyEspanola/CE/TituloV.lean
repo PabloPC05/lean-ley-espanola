@@ -58,7 +58,8 @@ Simplificaciones:
   mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
   Fuente: Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la
   mayoría absoluta se calcula «sobre el número efectivo, y no sobre el teórico, de diputados» y
-  «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 177.4 y 177.5. (El
+  «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 169.3, 177.5 y 204.4;
+  LOPJ, art. 567.2. (El
   art. 174.5, en su redacción de 2025, escribe «mayoría simple de los miembros de la Cámara» para la
   investidura; la Sinopsis del art. 112 lee la mayoría simple como «más votos a favor que en contra»,
   que es la que usa `Mayoria.simple`.)
@@ -307,9 +308,9 @@ una semana.
 Interpretación: el tiempo se mide en minutos, que es como lo cuentan los Reglamentos, y no en días de la
 semana; si el tiempo reservado por sesión plenaria satisface el mínimo semanal es el criterio
 `tiempoPorSesionSatisfaceElMinimoSemanal`.
-Caso: el Reglamento del Congreso reserva dos horas semanales (120 minutos, que cumplen) y el del Senado
-sesenta minutos por sesión plenaria: con la lectura adoptada también cumple; con la otra, no, porque no
-se fija por semana.
+Caso: el Reglamento del Congreso reserva dos horas semanales (120 minutos, que cumplen el apartado) y
+el del Senado sesenta minutos por sesión plenaria: con la lectura adoptada también cumple; con la otra,
+no, porque no se fija por semana.
 Fuente: Reglamento del Congreso, art. 191 («las semanas en que exista sesión ordinaria del Pleno se
 dedicarán, por regla general, dos horas como tiempo mínimo, a preguntas e interpelaciones»); Reglamento
 del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos»); Sinopsis del
@@ -518,7 +519,9 @@ instance (cal : Calendario) (primera : Mocion) (dia : Dia) :
 /-- [CE 113.3] En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.
 Interpretación: los dos días son hábiles y se cuentan desde el día siguiente a la presentación, que no se
 cuenta («dentro de los dos días siguientes a la presentación», Reglamento del Congreso), como en el resto
-de plazos por días.
+de plazos por días. El plazo lo fija la Mesa al calificar la primera moción, de modo que el modelo lo
+calcula con el `Calendario` que se pasa; los períodos sin sesiones del art. 90.2 del Reglamento se
+recogen en el campo `habil` de ese calendario.
 Caso: moción presentada un viernes: con días hábiles caben alternativas el lunes y el martes; con días
 naturales, el sábado y el domingo, y el lunes ya no.
 Fuente: Reglamento del Congreso, arts. 176.2 («dentro de los dos días siguientes a la presentación de la
@@ -1032,7 +1035,8 @@ instance (d : Disolucion) (censura : Bool) : Decidable (d.PermitidaPorCensura ce
 
 /-- [CE 115.3] No procede nueva disolución antes de que transcurra un año desde la anterior, salvo lo
 dispuesto en el art. 99.5. `diasPorAnio` es un parámetro: la Constitución no fija la equivalencia del año
-en días. -/
+en días. El año se cuenta desde el decreto de disolución anterior y no desde la constitución de la nueva
+Cámara (Sinopsis del art. 115), y 365 o 366 días cambian el resultado en los años bisiestos. -/
 def Disolucion.PermitidaPorPlazo (d : Disolucion) (diasPorAnio : Nat) : Prop :=
   d.causa = .porAgotamientoDelPlazo ∨ d.huboAnterior = false ∨
     diasPorAnio ≤ d.diasDesdeLaAnterior

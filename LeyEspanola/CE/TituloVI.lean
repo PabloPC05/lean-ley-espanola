@@ -124,9 +124,11 @@ Simplificaciones:
   los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o
   Magistrado», sin reparto por categorías. La Sinopsis no impone ese reparto, y el sistema vigente
   admite candidaturas de cualquier juez o magistrado en servicio activo. La mayoría de tres quintos
-  que el modelo pide a los ocho vocales de las Cámaras vale también para los seis judiciales de cada
-  Cámara: la Constitución solo la fija para los ocho, pero los Reglamentos la aplican a los catorce
-  (Reglamento del Congreso, arts. 204.4-6 y 205.2; Reglamento del Senado, art. 184.6).
+  que el modelo pide a los ocho vocales de las Cámaras la extiende la ley a los seis judiciales: la
+  Constitución solo la fija para los ocho, pero la LOPJ la exige para los diez vocales que elige cada
+  Cámara, cuatro juristas y seis judiciales (art. 567.2), y los Reglamentos la aplican a esas
+  propuestas (Reglamento del Congreso, arts. 204.4-6 y 205.2.d; Reglamento del Senado, arts. 184.6 y
+  186.2).
   Caso: los doce vocales judiciales son todos Magistrados del Supremo: el modelo lo da por válido,
   porque no hay reparto por categorías; si ese reparto fuera una regla comprobable del precepto, no.
   Fuente: Sinopsis del art. 122

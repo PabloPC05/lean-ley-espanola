@@ -567,7 +567,7 @@ Caso: un Congreso de 350 escaños con tres diputados suspendidos que no votan: l
 mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
 Fuente: Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la
 mayoría absoluta «debe calcularse sobre el número efectivo, y no sobre el teórico, de diputados» y
-«siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 177.5. -/
+«siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 172.1. -/
 def Propuesta.ObtuvoConfianza (c : Criterios) (p : Propuesta) : Prop :=
   p.Coherente c ∧ (p.primera.OtorgaConfianza ∨ ∃ s ∈ p.segunda, s.OtorgaConfianza)
 
