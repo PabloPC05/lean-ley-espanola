@@ -574,11 +574,16 @@ example : ¬ TituloVII.EmisionDeDeuda.Autorizada ⟨.estado, false⟩ := by deci
 example : ¬ TituloVII.EmisionDeDeuda.Autorizada ⟨.comunidadAutonoma, false⟩ := by decide
 example : TituloVII.EmisionDeDeuda.Autorizada ⟨.estado, true⟩ := by decide
 example : TituloVII.EmisionDeDeuda.Autorizada ⟨.entidadLocal, false⟩ := by decide
--- Fuente: CE 135.4: absoluta del Congreso (176 de 350), catástrofe fuera de control y con perjuicio.
+-- Fuente: CE 135.4: absoluta del Congreso (176 de 350) y causa de las del precepto. Con la lectura
+-- adoptada, las condiciones se exigen solo a la emergencia extraordinaria: la catástrofe natural
+-- autoriza aunque no escape al control del Estado, y la emergencia no si no escapa.
 example : (TituloVII.catastrofeApreciada 176).Autorizada {} := by decide
 example : ¬ (TituloVII.catastrofeApreciada 175).Autorizada {} := by decide
 example : ¬ TituloVII.superacionSinCausa.Autorizada {} := by decide
-example : ¬ TituloVII.superacionBajoControl.Autorizada {} := by decide
+example : TituloVII.superacionBajoControl.Autorizada {} := by decide
+example : ¬ TituloVII.superacionBajoControl.Autorizada
+    { condicionesDel1354ParaTodasLasCausas := true } := by decide
+example : ¬ TituloVII.emergenciaBajoControl.Autorizada {} := by decide
 example : ¬ TituloVII.apreciacionIncoherente.Autorizada {} := by decide
 -- Fuente: CE 135.2 y Sinopsis art. 135 (LO 2/2012: 0,4 % del PIB = 4 décimas, sin margen europeo).
 def deficit (d : Nat) : TituloVII.SituacionPresupuestaria :=

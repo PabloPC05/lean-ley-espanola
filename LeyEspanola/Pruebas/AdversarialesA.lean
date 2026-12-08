@@ -457,6 +457,10 @@ example : ({ dl [] with dias := 30 } : DecretoLey).DentroDelPlazo := by decide
 example : ¬ ({ dl [] with dias := 43 } : DecretoLey).DentroDelPlazo := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ¬ ({ dl [] with dias := 0 } : DecretoLey).DentroDelPlazo := by decide
+-- CE 86.2 y 86.3: el plazo por defecto es de días naturales, así que el día 31 ya está fuera
+example : ¬ ({ dl [] with dias := 31 } : DecretoLey).DentroDelPlazo := by decide
+-- CE 86.2 y 86.3: el mismo día 31 entra con el cómputo en días hábiles del Congreso (RC art. 90.1)
+example : ({ dl [] with dias := 31 } : DecretoLey).DentroDelPlazo Calendario.conFinesDeSemana := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación
 example : ({ dl [] with dias := 30, congresoReunido := true, pronunciamiento := some .convalidacion } : DecretoLey).Convalidado := by decide
 -- CE 86.2 y 86.3: treinta días siguientes a la promulgación

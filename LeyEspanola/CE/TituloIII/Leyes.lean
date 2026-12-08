@@ -51,12 +51,17 @@ Simplificaciones:
   corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre.
   Fuente: RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134.
 * [CE 86.2] [CE 86.3] Los treinta días del decreto-ley y los del art. 86.3 son el mismo plazo y se
-  computan los dos con el `Calendario` de la Cámara, porque los plazos por días del Reglamento son
-  hábiles. `plazoDelDecretoLey` es el calendario por defecto —sin sábados ni domingos— y los festivos y
-  los períodos sin sesiones llegan como parámetro.
-  Caso: un decreto-ley promulgado un lunes y convalidado el día 42 está en plazo —son treinta días
-  hábiles— y el día 43 ya no; contados en naturales, el día 42 estaría fuera.
-  Fuente: Sinopsis del art. 86 y RC arts. 90.1, 90.2 y 151.1.
+  computan los dos con el mismo `Calendario`. `plazoDelDecretoLey`, el que rige cuando no se indica
+  otro, cuenta en días naturales: el plazo del art. 86.2 lo fija la Constitución, y la regla de los
+  días hábiles del art. 90.1 RC alcanza a los plazos del Reglamento, no a los constitucionales. El
+  cómputo parlamentario en días hábiles (`Calendario.conFinesDeSemana`, RC arts. 90.1 y 151.1) sigue
+  disponible como parámetro explícito, y los festivos y los períodos sin sesiones llegan como dato.
+  Caso: un decreto-ley promulgado un lunes y convalidado el día 31 está fuera de plazo contado en
+  naturales, que es el cómputo por defecto, y dentro con `Calendario.conFinesDeSemana`, que da
+  veintitrés días hábiles; el día 42 solo cabe con el cómputo parlamentario.
+  Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
+  RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
+  `c4517537-095d-4fd3-ad27-4389c557ded5`).
 * [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la
   delegación se modela con el tipo local `VehiculoDeLaDelegacion`.
   Caso: una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que
@@ -681,34 +686,43 @@ def DecretoLey.Permitido (d : DecretoLey) (c : Criterios := {}) : Prop :=
 instance (d : DecretoLey) (c : Criterios) : Decidable (d.Permitido c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Calendario con el que se computan los treinta días del art. 86.2 cuando no se dispone del de la
-Cámara: excluye sábados y domingos, que es lo único que el Reglamento da por no hábil en todo caso. Los
-festivos, las vacaciones y los períodos sin sesiones los fija cada Mesa (RC art. 90.2) y llegan como
-parámetro.
+/-- Calendario con el que se computan los treinta días del art. 86.2 cuando no se indica otro: días
+naturales, en los que todos los días cuentan. Quien quiera contrastar la práctica del Congreso pasa
+`Calendario.conFinesDeSemana` —sin sábados ni domingos, con los festivos y los períodos sin sesiones
+como dato—, que es el cómputo en días hábiles de los arts. 90.1 y 151.1 RC.
 
-Interpretación: no se inventa el calendario de un año concreto; se fija el cómputo mínimo que el
-Reglamento garantiza.
-Caso: un decreto-ley promulgado un lunes y convalidado el día 42 —seis semanas— ha consumido treinta
-días hábiles y está en plazo; el día 43, no.
-Fuente: RC art. 90.1 (`python3 -I scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md`):
-«los plazos señalados por días en este Reglamento se computarán en días hábiles». -/
-def plazoDelDecretoLey : Calendario := Calendario.conFinesDeSemana
+Interpretación: el plazo de los treinta días del art. 86.2 se cuenta en días naturales. Es un plazo
+que fija la Constitución y no el Reglamento, y la regla del art. 90.1 RC —«los plazos señalados por
+días en este Reglamento»— solo desplaza el cómputo de los plazos reglamentarios; el art. 151.1 RC no
+lo convierte en hábil, solo ordena que la convalidación se vea antes de que transcurra. Contar en
+hábiles un plazo constitucional lo alarga más allá de lo que el texto concede. El cómputo en hábiles
+se conserva como parámetro porque es el que aplica el Congreso, pero se usa a propósito, no por
+defecto.
+Caso: un decreto-ley promulgado un lunes y convalidado el día 31 está fuera de plazo contado en
+naturales, que es el cómputo por defecto, y dentro con `Calendario.conFinesDeSemana`, que da
+veintitrés días hábiles.
+Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
+RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
+`c4517537-095d-4fd3-ad27-4389c557ded5`). -/
+def plazoDelDecretoLey : Calendario := Calendario.naturales
 
 /-- [CE 86.2] El Congreso ha de debatirlo y votarlo de totalidad en los treinta días siguientes a la
 promulgación. `dias` es el día del pronunciamiento contado desde la promulgación (día 0) y el cómputo se
-hace con el `Calendario` de la Cámara.
+hace con el `Calendario` recibido, que por defecto cuenta días naturales.
 
-Interpretación: los treinta días del art. 86.2 son hábiles, no naturales. El precepto solo dice «en el
-plazo de los treinta días siguientes a su promulgación»; quien fija cómo se cuentan esos días es el
-Reglamento del Congreso, que computa en días hábiles todos los plazos por días, y el art. 151.1 lo
-aplica al decreto-ley. Contarlos en naturales daba por vencido un plazo que la Cámara todavía tiene
-abierto.
-Caso: un decreto-ley promulgado un lunes (día 0) y convalidado el día 42 —seis semanas, treinta días
-hábiles— está dentro de plazo; el día 43, no. Con días naturales el día 42 ya estaría fuera.
-Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86) y RC art.
-90.1, que computa en días hábiles los plazos por días, con el art. 90.2 para los períodos sin sesiones;
-RC art. 151.1: el debate y votación de la convalidación se realiza «antes de transcurrir los treinta
-días siguientes a su promulgación, de conformidad con lo establecido en el artículo 86.2». -/
+Interpretación: los treinta días del art. 86.2 son naturales. El plazo lo fija la Constitución, no el
+Reglamento, así que el art. 90.1 RC —que computa en hábiles «los plazos señalados por días en este
+Reglamento»— no lo rige; el art. 151.1 RC se limita a ordenar que la convalidación se debata «antes de
+transcurrir los treinta días siguientes a su promulgación, de conformidad con lo establecido en el
+artículo 86.2», sin cambiar cómo se cuentan. Contarlos en hábiles daba por abierto un plazo que el
+texto ya había cerrado. El cómputo en días hábiles parlamentarios (`Calendario.conFinesDeSemana`, RC
+arts. 90.1 y 151.1) se conserva como parámetro explícito para contrastar la práctica del Congreso.
+Caso: un decreto-ley promulgado un lunes (día 0) y convalidado el día 31 está fuera de plazo con el
+cómputo natural, que es el de por defecto, y dentro con el de días hábiles —veintitrés—; el día 42 solo
+cabe con el de hábiles, y el 43 no cabe con ninguno.
+Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
+RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
+`c4517537-095d-4fd3-ad27-4389c557ded5`). -/
 def DecretoLey.DentroDelPlazo (d : DecretoLey)
     (cal : Calendario := plazoDelDecretoLey) : Prop :=
   cal.DentroDeHabiles 0 d.dias 30
@@ -779,9 +793,13 @@ example : DecretoLey.Convalidado
     { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 10
       congresoReunido := true, pronunciamiento := some .convalidacion } := by decide
 
-/-- [CE 86.2] Vencidos los treinta días hábiles sin pronunciamiento, el decreto-ley deja de estar
-vigente: el día 31 natural todavía está en plazo —son veintitrés días hábiles— y el 43 ya no. -/
+/-- [CE 86.2] Vencidos los treinta días sin pronunciamiento, el decreto-ley deja de estar vigente: el
+día 30 es el último del plazo y el 31 —natural, que es el cómputo por defecto— ya no; el 43 tampoco
+con ningún calendario. -/
 example : DecretoLey.Vigente
+    { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 30
+      congresoReunido := true } := by decide
+example : ¬ DecretoLey.Vigente
     { urgenteNecesidad := true, ambito := { articulos := [97] }, dias := 31
       congresoReunido := true } := by decide
 example : ¬ DecretoLey.Vigente
@@ -789,20 +807,25 @@ example : ¬ DecretoLey.Vigente
       congresoReunido := true } := by decide
 
 /-- [CE 86.2] El caso del informe adversarial: un decreto-ley promulgado un lunes y convalidado el día
-42 —seis semanas, treinta días hábiles— está en plazo y convalidado. -/
+42 —seis semanas, treinta días hábiles— solo está en plazo con el cómputo parlamentario; contado en
+días naturales, que es el cómputo por defecto, el día 42 ya está fuera. -/
 def decretoLeyConvalidadoElDiaCuarentaYDos : DecretoLey :=
   { urgenteNecesidad := true, dias := 42, congresoReunido := true,
     pronunciamiento := some .convalidacion }
 
-example : decretoLeyConvalidadoElDiaCuarentaYDos.DentroDelPlazo := by decide
-example : decretoLeyConvalidadoElDiaCuarentaYDos.Convalidado := by decide
+example : decretoLeyConvalidadoElDiaCuarentaYDos.DentroDelPlazo .conFinesDeSemana := by decide
+example : ¬ decretoLeyConvalidadoElDiaCuarentaYDos.DentroDelPlazo := by decide
+example : decretoLeyConvalidadoElDiaCuarentaYDos.Convalidado {} .conFinesDeSemana := by decide
+example : ¬ decretoLeyConvalidadoElDiaCuarentaYDos.Convalidado := by decide
 example : Calendario.conFinesDeSemana.DentroDeHabiles 0 42 30 := by decide
 
-/-- [CE 86.2] El cómputo en días naturales también está disponible como parámetro: el mismo día 43 está
-fuera de plazo con los dos calendarios, y el 31 solo lo está con el de días naturales. -/
-example : ¬ ({ urgenteNecesidad := true, dias := 31 } : DecretoLey).DentroDelPlazo .naturales := by
+/-- [CE 86.2] Los dos cómputos, al lado: el día 43 está fuera de plazo con los dos calendarios y el 31
+solo está dentro con el de días hábiles. -/
+example : ¬ ({ urgenteNecesidad := true, dias := 43 } : DecretoLey).DentroDelPlazo := by decide
+example : ¬ ({ urgenteNecesidad := true, dias := 43 } : DecretoLey).DentroDelPlazo .conFinesDeSemana := by
   decide
-example : ({ urgenteNecesidad := true, dias := 31 } : DecretoLey).DentroDelPlazo := by decide
+example : ({ urgenteNecesidad := true, dias := 31 } : DecretoLey).DentroDelPlazo .conFinesDeSemana := by
+  decide
 
 /-- [CE 86.1] Un decreto-ley que regula el régimen general de un derecho de los Capítulos I o II del
 Título I no cabe aunque se convalide. -/
@@ -906,22 +929,24 @@ theorem la_derogacion_acaba_con_la_vigencia (d : DecretoLey) (c : Criterios)
   exact hder h
 /-- [CE 86.3] Durante los treinta días del art. 86.2 las Cortes pueden tramitar el decreto-ley como
 proyecto de ley por el procedimiento de urgencia. Es el mismo plazo, así que se computa con el mismo
-`Calendario` y no con dos convenciones distintas. -/
+`Calendario` y no con dos convenciones distintas: natural por defecto, en días hábiles si se pasa
+`Calendario.conFinesDeSemana`. -/
 def CabeTramitacionComoProyecto (dia : Dia) (cal : Calendario := plazoDelDecretoLey) : Prop :=
   cal.DentroDeHabiles 0 dia 30
 
 instance (dia : Dia) (cal : Calendario) : Decidable (CabeTramitacionComoProyecto dia cal) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- El día 42 —treinta días hábiles— es el último del plazo y aún cabe; el 43 ya no. Con días
-naturales, el último es el 30 y el 31 ya no. -/
-example : CabeTramitacionComoProyecto 42 := by decide
-example : ¬ CabeTramitacionComoProyecto 43 := by decide
-example : CabeTramitacionComoProyecto 30 .naturales := by decide
-example : ¬ CabeTramitacionComoProyecto 31 .naturales := by decide
+/-- Con el cómputo por defecto —días naturales— el último día del plazo es el 30 y el 31 ya no; con el
+cómputo parlamentario en días hábiles el último es el 42 y el 43 ya no. -/
+example : CabeTramitacionComoProyecto 30 := by decide
+example : ¬ CabeTramitacionComoProyecto 31 := by decide
+example : CabeTramitacionComoProyecto 42 .conFinesDeSemana := by decide
+example : ¬ CabeTramitacionComoProyecto 43 .conFinesDeSemana := by decide
 
 /-- [CE 86.3] Pasado el plazo del art. 86.2 ya no cabe la tramitación como proyecto de ley por esta
-vía: dentro de los treinta días hábiles, con cualquiera de los dos calendarios. -/
+vía, se cuente en naturales o en días hábiles: lo que no cabe es pasarse de los treinta días de su
+calendario. -/
 theorem fuera_de_plazo_no_hay_tramitacion_como_proyecto (dia : Dia) (cal : Calendario)
     (h : 30 < cal.habilesEntre 0 dia) : ¬ CabeTramitacionComoProyecto dia cal := by
   intro hd

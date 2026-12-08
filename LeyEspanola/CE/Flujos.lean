@@ -565,8 +565,8 @@ def decretoLeyConvalidado : EscenarioDecretoLey where
 example : decretoLeyConvalidado.Conforme := by decide
 
 /-- [CE 86.2] Variante con un solo fallo: el Congreso debate el decreto-ley el día 43 —pasado el plazo
-de los treinta días hábiles— y no se pronuncia. Falta la convalidación y con ella la vigencia de la
-disposición y la posibilidad de tramitarla como proyecto del art. 86.3. -/
+de los treinta días, se cuente en naturales o en días hábiles— y no se pronuncia. Falta la convalidación
+y con ella la vigencia de la disposición y la posibilidad de tramitarla como proyecto del art. 86.3. -/
 def decretoLeySinConvalidar : EscenarioDecretoLey :=
   { decretoLeyConvalidado with
     decreto := { decretoLeyConvalidado.decreto with dias := 43, pronunciamiento := none }
@@ -582,7 +582,7 @@ example :
   decide
 
 /-- [CE 86.3] La tramitación como proyecto solo cabe dentro de los treinta días del art. 86.2: agotados
-los treinta días hábiles, ya no. -/
+los treinta días de su calendario —naturales por defecto—, ya no. -/
 theorem el_decreto_ley_no_se_tramita_pasado_el_plazo (cal : Calendario) (d : Dia)
     (h : 30 < cal.habilesEntre 0 d) : ¬ TituloIII.Leyes.CabeTramitacionComoProyecto d cal :=
   TituloIII.Leyes.fuera_de_plazo_no_hay_tramitacion_como_proyecto d cal h

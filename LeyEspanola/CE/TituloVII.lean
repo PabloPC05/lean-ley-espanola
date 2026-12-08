@@ -121,19 +121,24 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 135.4: «catástrofes naturales, recesión económica o situaciones de emergencia
-  extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación
-  financiera ... del Estado». `true` = las dos condiciones («escapen al control del Estado» y
-  «perjudiquen considerablemente») se exigen para las tres causas (lectura adoptada, que es la que
-  sostiene el sentido de la excepción); `false` = se exigen solo para la emergencia extraordinaria,
-  por la proximidad del relativo.
-  Caso: una recesión que el Gobierno pudo evitar (no «escapa al control del Estado») no permite
-  superar los límites con `true` y sí con `false`, si el Congreso lo aprecia por mayoría absoluta.
-  Fuente: Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135):
-  parafrasea la condición como referida a las «situaciones de emergencia extraordinaria» y no dice si
-  alcanza a las catástrofes y a la recesión; no recoge tampoco «perjudiquen considerablemente». La LO
-  2/2012, que podría zanjarlo, no está en `fuentes/es/`. -/
-  condicionesDel1354ParaTodasLasCausas : Bool := true
+  /-- Art. 135.4, tras la reforma de 2011: «catástrofes naturales, recesión económica o situaciones
+  de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la
+  situación financiera o la sostenibilidad económica o social del Estado», apreciadas por la mayoría
+  absoluta del Congreso. `false` = las dos condiciones («escapen al control del Estado» y
+  «perjudiquen considerablemente») se exigen solo a las «situaciones de emergencia extraordinaria», que
+  es el sustantivo al que el relativo «que» se refiere por proximidad: las catástrofes naturales y la
+  recesión económica bastan por sí solas si el Congreso las aprecia por mayoría absoluta. Es la lectura
+  adoptada por defecto, porque es la que sigue la redacción literal del precepto, que no extiende las
+  condiciones a las tres causas. `true` = las dos condiciones se exigen a las tres causas.
+  Caso: una recesión económica que el Gobierno pudo evitar (no «escapa al control del Estado») permite
+  superar los límites con `false` —si el Congreso lo aprecia por mayoría absoluta— y no con `true`; una
+  emergencia extraordinaria igual de controlada no los permite con ninguna de las dos lecturas.
+  Fuente: Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que ya
+  parafraseaba la condición como referida a las «situaciones de emergencia extraordinaria» y no dice
+  que alcance a las catástrofes ni a la recesión; la LO 2/2012, que podría zanjarlo, no está en
+  `fuentes/es/`. Revisión jurídica externa (contraste con la IA de Legálitas, hilo
+  `03abfd0a-f7a5-4f1e-9eb4-c0d8ec5648d7`). -/
+  condicionesDel1354ParaTodasLasCausas : Bool := false
   /-- Art. 131.2: «El Gobierno elaborará los proyectos de planificación, de acuerdo con las
   previsiones que le sean suministradas por las Comunidades Autónomas». `false` = basta con que las
   previsiones se hayan recabado al elaborar el proyecto (lectura adoptada, que es la que el texto
@@ -1323,7 +1328,26 @@ def superacionBajoControl : SuperacionDeLimites :=
   { catastrofeApreciada 176 with escapaAlControlDelEstado := false }
 
 example : ¬ (superacionSinCausa.Autorizada {}) := by decide
-example : ¬ (superacionBajoControl.Autorizada {}) := by decide
+/-- [CE 135.4] Con la lectura adoptada, las condiciones del precepto solo se exigen a la emergencia
+extraordinaria: la catástrofe natural autoriza la superación aunque no escape al control del Estado. -/
+example : superacionBajoControl.Autorizada {} := by decide
+/-- [CE 135.4] Y con la otra lectura la misma catástrofe no autoriza nada. -/
+example : ¬ superacionBajoControl.Autorizada { condicionesDel1354ParaTodasLasCausas := true } := by
+  decide
+
+/-- Superación por emergencia extraordinaria que no escapa al control del Estado: es la causa a la que
+el art. 135.4 sí le exige las dos condiciones. -/
+def emergenciaBajoControl : SuperacionDeLimites :=
+  { causa := some .emergenciaExtraordinaria, escapaAlControlDelEstado := false,
+    perjuicioConsiderable := true,
+    apreciacionDelCongreso := { miembros := 350, aFavor := 176, enContra := 174 } }
+
+/-- [CE 135.4] La emergencia extraordinaria que no escapa al control del Estado no se aprecia ni con la
+lectura por defecto. -/
+example : ¬ emergenciaBajoControl.Autorizada {} := by decide
+/-- [CE 135.4] La misma emergencia sí se aprecia en cuanto escapa al control del Estado y el Congreso lo
+acuerda por mayoría absoluta. -/
+example : ({ emergenciaBajoControl with escapaAlControlDelEstado := true }).Autorizada {} := by decide
 
 /-- Votación del Congreso con más votos que diputados: no es una apreciación válida. -/
 def apreciacionIncoherente : SuperacionDeLimites :=
@@ -1354,9 +1378,10 @@ theorem una_apreciacion_incoherente_no_sirve (c : Criterios) :
   simp [SuperacionDeLimites.Autorizada, apreciacionIncoherente, catastrofeApreciada,
     Votacion.Coherente] at h
 
-/-- Con el criterio literal, la catástrofe natural no basta si el hecho no escapa al control del
-Estado; con la lectura alternativa, las condiciones solo se exigen a la emergencia extraordinaria
-([CE 135.4]). -/
+/-- El criterio cambia el resultado con las catástrofes y la recesión: con
+`condicionesDel1354ParaTodasLasCausas := true` la catástrofe natural no basta si el hecho no escapa al
+control del Estado; con la lectura adoptada por defecto (`false`), las condiciones solo se exigen a la
+emergencia extraordinaria ([CE 135.4]). -/
 theorem la_lectura_del_135_4_importa :
     ¬ (superacionBajoControl.Autorizada { condicionesDel1354ParaTodasLasCausas := true }) ∧
       (superacionBajoControl.Autorizada { condicionesDel1354ParaTodasLasCausas := false }) := by
