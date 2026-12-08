@@ -14,7 +14,7 @@ Se formaliza:
 * el requerimiento de información y ayuda por las Cámaras y sus Comisiones ([CE 109]);
 * la reclamación de presencia de los miembros del Gobierno ([CE 110.1]) y su acceso a las sesiones
   ([CE 110.2]);
-* la sujeción a interpelaciones y preguntas, el tiempo mínimo semanal del Reglamento ([CE 111.1]) y
+* la sujeción a interpelaciones y preguntas y el tiempo mínimo semanal del Reglamento ([CE 111.1]), y
   la moción de posición que puede seguir a una interpelación ([CE 111.2]);
 * la cuestión de confianza: quién la plantea y con qué mayoría se entiende otorgada ([CE 112]);
 * la moción de censura como procedimiento con pasos: requisitos ([CE 113.2]), espera de cinco días
@@ -22,20 +22,23 @@ Se formaliza:
   signatarios de una moción rechazada ([CE 113.4]);
 * los efectos de la negativa de confianza ([CE 114.1]) y de la moción de censura adoptada
   ([CE 114.2]);
-* la disolución de las Cámaras y sus límites ([CE 115.1], [CE 115.2], [CE 115.3]);
+* la disolución de las Cámaras: requisitos y sujeto de la propuesta ([CE 115.1]), límite de la
+  moción de censura en trámite ([CE 115.2]) y plazo del año ([CE 115.3]);
 * los estados de alarma, excepción y sitio: quién los declara, plazos y prórrogas ([CE 116.2],
-  [CE 116.3], [CE 116.4]), la prohibición de disolver el Congreso ([CE 116.5]) y la subsistencia de
-  la responsabilidad ([CE 116.6]), con la reserva de ley orgánica del [CE 116.1].
+  [CE 116.3], [CE 116.4]), la prohibición de disolver el Congreso y la asunción de competencias por
+  la Diputación Permanente ([CE 116.5]) y la subsistencia de la responsabilidad ([CE 116.6]), con la
+  reserva de ley orgánica del [CE 116.1].
 
 No formalizado:
 * ninguno de los apartados del título. Los enunciados que no llevan mayoría ni plazo se formalizan
-  como reglas de atribución (quién puede reclamar, quién tiene acceso, quién declara cada estado).
+  como reglas de atribución (quién puede requerir, quién tiene acceso, quién declara cada estado).
 
 Simplificaciones:
-* El tiempo se cuenta en días (`Dia`); los plazos en meses o años se dejan como dato o se convierten
-  con una interpretación explícita (un año = 365 días).
+* El tiempo se cuenta en días (`Dia`). Los plazos en meses o años no se convierten en constantes: su
+  cómputo en días es un parámetro (`diasPorAnio` en el art. 115.3, `diasDeDosMeses` en el art. 99.5).
 * `Candidato` es el mismo tipo que el de la investidura del art. 99 (`TituloIV.Candidato`), porque
-  los arts. 114.1 y 114.2 remiten a ese procedimiento.
+  los arts. 114.1 y 114.2 remiten a ese procedimiento, y `Proceso` y `Propuesta` se toman de
+  `TituloIV` para no duplicar el procedimiento de investidura.
 * La votación se reduce a sus votos a favor, en contra y abstenciones: las mayorías se cuentan sobre
   los miembros de derecho (`Nucleo/Votacion.lean`).
 * El «periodo de sesiones» del art. 113.4 se identifica con un número.
@@ -51,15 +54,26 @@ abbrev Candidato := LeyEspanola.CE.TituloIV.Candidato
 /-- Diputado del Congreso. Se identifica con un número. -/
 abbrev Diputado := Nat
 
+/-! ## Criterios interpretativos -/
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 113.3: «no podrá ser votada hasta que transcurran cinco días desde su presentación». El
+  plazo se computa por días y se excluye el de la presentación, pero cabe discutir si transcurridos
+  los cinco días ya puede votarse ese mismo día o si hace falta que acabe. `true` = la votación cabe
+  desde el quinto día (`presentacion + 5 ≤ dia`, lectura adoptada); `false` = solo desde el sexto. -/
+  votacionDesdeElQuintoDia : Bool := true
+
 /-! ## Art. 108: responsabilidad política del Gobierno -/
 
 /-- [CE 108] Responsabilidad política del Gobierno. -/
 structure ResponsabilidadGobierno where
   /-- Cámara ante la que se responde. -/
   camara : Camara
-  /-- ¿La responsabilidad es solidaria de todo el Gobierno? -/
+  /-- ¿Responde todo el Gobierno, y no cada miembro por separado? Es el dato que el precepto afirma
+  con el adverbio «solidariamente». -/
   solidaria : Bool
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 108] El Gobierno responde solidariamente en su gestión política ante el Congreso de los
 Diputados, no ante el Senado. -/
@@ -73,9 +87,14 @@ example : ResponsabilidadGobierno.Conforme ⟨.congreso, true⟩ := by decide
 example : ¬ ResponsabilidadGobierno.Conforme ⟨.senado, true⟩ := by decide
 example : ¬ ResponsabilidadGobierno.Conforme ⟨.congreso, false⟩ := by decide
 
-/-- [CE 108] La responsabilidad política del Gobierno no se exige ante el Senado. -/
+/-- [CE 108] La responsabilidad política del Gobierno se exige ante el Congreso y es solidaria: no se
+responde ante el Senado. -/
 theorem no_se_responde_ante_el_senado (r : ResponsabilidadGobierno) (h : r.Conforme) :
     r.camara = .congreso := h.1
+
+/-- [CE 108] La responsabilidad es solidaria: no es una responsabilidad individual de cada miembro. -/
+theorem la_responsabilidad_es_solidaria (r : ResponsabilidadGobierno) (h : r.Conforme) :
+    r.solidaria = true := h.2
 
 /-! ## Art. 109: información y ayuda de las Cámaras -/
 
@@ -99,7 +118,7 @@ structure Requerimiento where
   destinatario : Destinatario
   /-- ¿Se cursó a través del Presidente de la Cámara? -/
   aTravesDelPresidente : Bool
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 109] Las Cámaras y sus Comisiones recaban la información y ayuda «a través de los Presidentes
 de aquéllas». -/
@@ -118,9 +137,10 @@ theorem la_comision_tambien_puede :
 
 /-! ## Art. 110: presencia y acceso de los miembros del Gobierno -/
 
-/-- [CE 110.2] Sujetos a efectos del acceso a las sesiones. -/
+/-- [CE 110] Sujetos a efectos de la presencia reclamada y del acceso a las sesiones. -/
 inductive Sujeto where
   | miembroDelGobierno
+  /-- Cualquier otro sujeto, sobre el que el artículo no se pronuncia. -/
   | otro
   deriving Repr, DecidableEq
 
@@ -129,30 +149,55 @@ structure Reclamacion where
   solicitante : Solicitante
   /-- Persona cuya presencia se reclama. -/
   requerido : Sujeto
-  deriving Repr
+  deriving Repr, DecidableEq
 
-/-- [CE 110.1] Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del
-Gobierno. -/
-def Reclamacion.Conforme (r : Reclamacion) : Prop := r.requerido = .miembroDelGobierno
+/-- [CE 110.1] Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno.
+Interpretación: el predicado describe el supuesto que el apartado afirma —la reclamación de un miembro
+del Gobierno— y no niega que las Cámaras puedan reclamar la presencia de otras personas (el art. 76
+permite recabar la de los ciudadanos); el apartado no se pronuncia sobre ellas. -/
+def Reclamacion.DeUnMiembroDelGobierno (r : Reclamacion) : Prop :=
+  r.requerido = .miembroDelGobierno
 
-instance (r : Reclamacion) : Decidable r.Conforme :=
+instance (r : Reclamacion) : Decidable r.DeUnMiembroDelGobierno :=
   inferInstanceAs (Decidable (_ = _))
 
-example : Reclamacion.Conforme ⟨.comision .senado, .miembroDelGobierno⟩ := by decide
-example : ¬ Reclamacion.Conforme ⟨.camara .congreso, .otro⟩ := by decide
+example : Reclamacion.DeUnMiembroDelGobierno ⟨.comision .senado, .miembroDelGobierno⟩ := by decide
+example : Reclamacion.DeUnMiembroDelGobierno ⟨.camara .congreso, .miembroDelGobierno⟩ := by decide
 
-/-- [CE 110.2] Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y de sus
-Comisiones y la facultad de hacerse oír en ellas; pueden además solicitar que informen ante las
-mismas funcionarios de sus Departamentos. -/
-def TieneAcceso : Sujeto → Prop
-  | .miembroDelGobierno => True
-  | .otro => False
+/-- [CE 110.2] Facultades que el apartado atribuye a los miembros del Gobierno. -/
+inductive FacultadAcceso where
+  /-- Acceso a las sesiones de las Cámaras y de sus Comisiones. -/
+  | accesoALasSesiones
+  /-- Facultad de hacerse oír en ellas. -/
+  | hacerseOir
+  /-- Solicitar que informen ante la Cámara funcionarios de su Departamento. -/
+  | solicitarInformeDeFuncionarios
+  deriving Repr, DecidableEq
 
-instance : DecidablePred TieneAcceso := fun s => by
-  cases s <;> simp only [TieneAcceso] <;> infer_instance
+/-- [CE 110.2] `TieneLaFacultad s f`: el apartado atribuye a los miembros del Gobierno el acceso a las
+sesiones de las Cámaras y de sus Comisiones, la facultad de hacerse oír en ellas y la de solicitar que
+informen ante las mismas funcionarios de sus Departamentos.
+Interpretación: el apartado atribuye esas facultades a los miembros del Gobierno y no dice nada de los
+demás sujetos, de modo que el modelo no les niega el acceso —el art. 77 y los Reglamentos regulan la
+presencia de otros—: `TieneLaFacultad .otro _` dice que el precepto no se lo atribuye a él, no que se lo
+prohíba. -/
+def TieneLaFacultad : Sujeto → FacultadAcceso → Prop
+  | .miembroDelGobierno, _ => True
+  | .otro, _ => False
 
-example : TieneAcceso .miembroDelGobierno := by decide
-example : ¬ TieneAcceso .otro := by decide
+instance (s : Sujeto) (f : FacultadAcceso) : Decidable (TieneLaFacultad s f) := by
+  cases s <;> cases f <;> simp only [TieneLaFacultad] <;> infer_instance
+
+example : TieneLaFacultad .miembroDelGobierno .accesoALasSesiones := by decide
+example : TieneLaFacultad .miembroDelGobierno .solicitarInformeDeFuncionarios := by decide
+
+/-- [CE 110.2] Las tres facultades del apartado —acceso a las sesiones, hacerse oír y solicitar el
+informe de los funcionarios del Departamento— alcanzan al miembro del Gobierno. -/
+theorem el_miembro_del_gobierno_tiene_las_tres_facultades :
+    TieneLaFacultad .miembroDelGobierno .accesoALasSesiones ∧
+      TieneLaFacultad .miembroDelGobierno .hacerseOir ∧
+        TieneLaFacultad .miembroDelGobierno .solicitarInformeDeFuncionarios := by
+  decide
 
 /-! ## Art. 111: interpelaciones y preguntas -/
 
@@ -162,11 +207,15 @@ inductive Interpelado where
   | gobierno
   /-- Cada uno de sus miembros. -/
   | miembroDelGobierno
+  /-- Cualquier otro sujeto, sobre el que el apartado no se pronuncia. -/
   | otro
   deriving Repr, DecidableEq
 
-/-- [CE 111.1] El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y
-preguntas que se formulen en las Cámaras. -/
+/-- [CE 111.1] El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas
+que se formulen en las Cámaras.
+Interpretación: el predicado describe el deber que el apartado impone al Gobierno y a sus miembros y no
+niega que otros sujetos puedan estar sometidos a preguntas por otras vías (los Reglamentos de las
+Cámaras lo regulan); el apartado no se pronuncia sobre ellos. -/
 def SometidoAInterpelaciones : Interpelado → Prop
   | .gobierno | .miembroDelGobierno => True
   | .otro => False
@@ -176,24 +225,40 @@ instance : DecidablePred SometidoAInterpelaciones := fun i => by
 
 example : SometidoAInterpelaciones .gobierno := by decide
 example : SometidoAInterpelaciones .miembroDelGobierno := by decide
-example : ¬ SometidoAInterpelaciones .otro := by decide
+
+/-- [CE 111.1] El deber alcanza tanto al Gobierno como a cada uno de sus miembros, no solo al primero. -/
+theorem el_deber_alcanza_a_cada_miembro :
+    SometidoAInterpelaciones .gobierno ∧ SometidoAInterpelaciones .miembroDelGobierno := by
+  decide
 
 /-- [CE 111.1] Reglamento de una Cámara en lo relativo a interpelaciones y preguntas. -/
 structure ReglamentoCamara where
   /-- Tiempo mínimo que se reserva cada semana a esta clase de debate. -/
   tiempoMinimoSemanal : Plazo
-  deriving Repr
+  deriving Repr, DecidableEq
 
-/-- [CE 111.1] Los Reglamentos deben establecer un tiempo mínimo semanal para las interpelaciones y
-preguntas: un Reglamento que no reserve tiempo alguno no cumple. -/
+/-- [CE 111.1] «Para esta clase de debate los Reglamentos establecerán un tiempo mínimo semanal»: un
+Reglamento que no reserve tiempo alguno no cumple.
+Interpretación: el tiempo mínimo es semanal, de modo que se mide en días de la semana; cualquier otra
+unidad —años, meses— no expresa un tiempo mínimo semanal y no satisface el precepto. -/
 def ReglamentoCamara.CumpleTiempoMinimo (r : ReglamentoCamara) : Prop :=
-  0 < r.tiempoMinimoSemanal.cantidad
+  r.tiempoMinimoSemanal.unidad = .dias ∧ 0 < r.tiempoMinimoSemanal.cantidad ∧
+    r.tiempoMinimoSemanal.cantidad ≤ 7
 
 instance (r : ReglamentoCamara) : Decidable r.CumpleTiempoMinimo :=
-  inferInstanceAs (Decidable (_ < _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : ReglamentoCamara.CumpleTiempoMinimo ⟨Plazo.dias 2⟩ := by decide
 example : ¬ ReglamentoCamara.CumpleTiempoMinimo ⟨Plazo.dias 0⟩ := by decide
+
+/-- [CE 111.1] Un año de tiempo mínimo no es un tiempo mínimo semanal. -/
+example : ¬ ReglamentoCamara.CumpleTiempoMinimo ⟨Plazo.anios 1⟩ := by decide
+
+/-- [CE 111.1] Un Reglamento que no reserva tiempo semanal a las interpelaciones y preguntas incumple el
+apartado. -/
+theorem sin_tiempo_semanal_no_hay_reglamento_conforme :
+    ¬ ReglamentoCamara.CumpleTiempoMinimo ⟨Plazo.dias 0⟩ := by
+  decide
 
 /-- [CE 111.2] Tipo de moción que puede seguir a una interpelación. -/
 inductive TipoMocion where
@@ -204,18 +269,30 @@ inductive TipoMocion where
   deriving Repr, DecidableEq
 
 /-- [CE 111.2] Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su
-posición. Esa moción no es la de censura y no produce los efectos del art. 114.2.
-Interpretación: el art. 111.2 no atribuye a la moción de posición ningún efecto sobre la continuidad
-del Gobierno; solo la moción de censura (art. 113) los tiene. -/
-def TipoMocion.ProduceCeseOInvestidura : TipoMocion → Prop
-  | .deCensura => True
+posición: la de posición no produce ningún efecto sobre la continuidad del Gobierno. La de censura
+tampoco por su sola presentación: solo la adoptada hace cesar al Gobierno e inviste a su candidato
+([CE 114.2]). -/
+def TipoMocion.ProduceCeseOInvestidura (adoptada : Bool) : TipoMocion → Prop
   | .dePosicion => False
+  | .deCensura => adoptada = true
 
-instance : DecidablePred TipoMocion.ProduceCeseOInvestidura := fun m => by
+instance (a : Bool) : DecidablePred (TipoMocion.ProduceCeseOInvestidura a) := fun m => by
   cases m <;> simp only [TipoMocion.ProduceCeseOInvestidura] <;> infer_instance
 
-example : TipoMocion.ProduceCeseOInvestidura .deCensura := by decide
-example : ¬ TipoMocion.ProduceCeseOInvestidura .dePosicion := by decide
+example : ¬ TipoMocion.ProduceCeseOInvestidura true .dePosicion := by decide
+example : TipoMocion.ProduceCeseOInvestidura true .deCensura := by decide
+
+/-- [CE 111.2] La moción de posición que sigue a una interpelación no hace cesar al Gobierno ni inviste a
+nadie, aunque se apruebe. -/
+theorem la_mocion_de_posicion_no_cambia_el_gobierno :
+    ¬ TipoMocion.ProduceCeseOInvestidura true .dePosicion := by
+  decide
+
+/-- [CE 111.2] [CE 113.4] La mera presentación de una moción de censura tampoco: hace falta que el
+Congreso la adopte. -/
+theorem la_censura_presentada_no_hace_cesar :
+    ¬ TipoMocion.ProduceCeseOInvestidura false .deCensura := by
+  decide
 
 /-! ## Art. 112: cuestión de confianza -/
 
@@ -249,8 +326,8 @@ def CuestionDeConfianza.BienPlanteada (c : CuestionDeConfianza) : Prop :=
 instance (c : CuestionDeConfianza) : Decidable c.BienPlanteada :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-/-- [CE 112] La confianza se entiende otorgada cuando vota a favor la mayoría simple de los
-Diputados. -/
+/-- [CE 112] La confianza se entiende otorgada cuando vota a favor la mayoría simple de los Diputados.
+-/
 def CuestionDeConfianza.Otorgada (c : CuestionDeConfianza) : Prop :=
   Mayoria.simple.Alcanza c.votacion
 
@@ -314,31 +391,40 @@ structure Mocion where
   sesion : Nat
   deriving Repr
 
-/-- [CE 113.2] La moción de censura debe ser propuesta al menos por la décima parte de los Diputados
-y ha de incluir un candidato a la Presidencia del Gobierno.
+/-- [CE 113.2] La moción de censura debe ser propuesta al menos por la décima parte de los Diputados y
+ha de incluir un candidato a la Presidencia del Gobierno.
 Interpretación: el candidato es un campo obligatorio de la estructura, de modo que una moción sin
-candidato no es la del art. 113.2; el número de firmantes se cuenta sobre la lista y la décima parte
-se compara con los miembros de derecho. -/
-def Mocion.BienPropuesta (m : Mocion) : Prop := 10 * m.firmantes.length ≥ m.diputados
+candidato no es la del art. 113.2. Los firmantes se cuentan sin repetir —un diputado firma una vez, así
+que las repeticiones de un mismo nombre no suman— y la décima parte se compara con los miembros de
+derecho del Congreso. -/
+def Mocion.BienPropuesta (m : Mocion) : Prop :=
+  10 * m.firmantes.eraseDups.length ≥ m.diputados
 
 instance (m : Mocion) : Decidable m.BienPropuesta :=
   inferInstanceAs (Decidable (_ ≥ _))
 
-/-- [CE 113.3] La moción no puede ser votada hasta que transcurran cinco días desde su presentación.
--/
-def Mocion.VotacionProcede (m : Mocion) (dia : Dia) : Prop := m.presentacion + 5 ≤ dia
+/-- [CE 113.3] Día a partir del cual puede votarse la moción: el quinto o el sexto desde la presentación,
+según el criterio `votacionDesdeElQuintoDia`. -/
+def Mocion.diaMinimoDeVotacion (c : Criterios) (m : Mocion) : Dia :=
+  if c.votacionDesdeElQuintoDia then m.presentacion + 5 else m.presentacion + 6
 
-instance (m : Mocion) (dia : Dia) : Decidable (m.VotacionProcede dia) :=
+/-- [CE 113.3] La moción de censura no podrá ser votada hasta que transcurran cinco días desde su
+presentación. -/
+def Mocion.VotacionProcede (c : Criterios) (m : Mocion) (dia : Dia) : Prop :=
+  m.diaMinimoDeVotacion c ≤ dia
+
+instance (c : Criterios) (m : Mocion) (dia : Dia) : Decidable (m.VotacionProcede c dia) :=
   inferInstanceAs (Decidable (_ ≤ _))
 
-/-- [CE 113.3] En los dos primeros días de dicho plazo pueden presentarse mociones alternativas.
-Interpretación: el plazo de cinco días corre desde el día de la presentación, de modo que sus dos
-primeros días son el de la presentación y el siguiente. -/
+/-- [CE 113.3] En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.
+Interpretación: el plazo de cinco días corre desde el día de la presentación, que no se cuenta, de modo
+que los dos primeros días del plazo son los dos siguientes a la presentación («dentro de los dos días
+siguientes a la presentación», Reglamento del Congreso). -/
 def Mocion.AdmiteAlternativaEn (m : Mocion) (dia : Dia) : Prop :=
-  DentroDeDias m.presentacion dia 1
+  m.presentacion < dia ∧ dia ≤ m.presentacion + 2
 
 instance (m : Mocion) (dia : Dia) : Decidable (m.AdmiteAlternativaEn dia) :=
-  inferInstanceAs (Decidable (DentroDeDias _ _ _))
+  inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 113.4] ¿Comparten signatarios dos mociones? -/
 def Mocion.ComparteSignatarios (a b : Mocion) : Bool :=
@@ -353,11 +439,22 @@ instance (m : Mocion) (rechazadas : List Mocion) : Decidable (m.Admisible rechaz
   unfold Mocion.Admisible
   infer_instance
 
-/-- Con 350 diputados, 35 firmantes: la décima parte exacta. -/
+/-- [CE 113.3] La votación no cabe antes de que transcurran los cinco días, sea cual sea la lectura del
+cómputo: el criterio solo decide si es el quinto día o el sexto. -/
+theorem no_antes_de_cinco_dias (c : Criterios) (m : Mocion) (dia : Dia)
+    (h : m.VotacionProcede c dia) : m.presentacion + 5 ≤ dia := by
+  have h' : m.diaMinimoDeVotacion c ≤ dia := h
+  cases hc : c.votacionDesdeElQuintoDia
+  · simp [Mocion.diaMinimoDeVotacion, hc] at h'
+    exact Nat.le_trans (Nat.le_add_right (m.presentacion + 5) 1) h'
+  · simp [Mocion.diaMinimoDeVotacion, hc] at h'
+    exact h'
+
+/-- Con 350 diputados, 35 firmantes distintos: la décima parte exacta. -/
 example :
     Mocion.BienPropuesta
-      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 } := by
-  decide
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 } :=
+  by decide
 
 /-- Con 350 diputados, 34 firmantes no se alcanza la décima parte. -/
 example :
@@ -366,39 +463,62 @@ example :
           sesion := 1 } := by
   decide
 
+/-- El mismo diputado repetido treinta y cinco veces no son treinta y cinco diputados: la décima parte se
+cuenta sobre firmantes distintos. -/
+example :
+    ¬ Mocion.BienPropuesta
+        { candidato := 1, firmantes := List.replicate 35 7, diputados := 350, presentacion := 0,
+          sesion := 1 } := by
+  decide
+
 /-- Presentada el día 10, la moción puede votarse el día 15. -/
 example :
-    Mocion.VotacionProcede
+    Mocion.VotacionProcede {}
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
         sesion := 1 } 15 := by
   decide
 
 /-- Presentada el día 10, no puede votarse el día 14: faltan cinco días. -/
 example :
-    ¬ Mocion.VotacionProcede
+    ¬ Mocion.VotacionProcede {}
         { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
           sesion := 1 } 14 := by
   decide
 
-/-- Moción alternativa el mismo día de la presentación: cabe. -/
+/-- Con la otra lectura del cómputo, tampoco el día 15: haría falta el 16. -/
 example :
-    Mocion.AdmiteAlternativaEn
-      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
-        sesion := 1 } 10 := by
+    ¬ Mocion.VotacionProcede { votacionDesdeElQuintoDia := false }
+        { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
+          sesion := 1 } 15 := by
   decide
 
-/-- Moción alternativa al día siguiente de la presentación: todavía cabe. -/
+/-- Moción alternativa al día siguiente de la presentación: cabe. -/
 example :
     Mocion.AdmiteAlternativaEn
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
         sesion := 1 } 11 := by
   decide
 
-/-- Moción alternativa el tercer día del plazo: ya no cabe. -/
+/-- También el segundo día del plazo: cabe. -/
+example :
+    Mocion.AdmiteAlternativaEn
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
+        sesion := 1 } 12 := by
+  decide
+
+/-- El mismo día de la presentación no es «de los dos primeros días del plazo»: el plazo corre desde el
+día siguiente. -/
 example :
     ¬ Mocion.AdmiteAlternativaEn
         { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
-          sesion := 1 } 12 := by
+          sesion := 1 } 10 := by
+  decide
+
+/-- El tercer día del plazo: ya no cabe. -/
+example :
+    ¬ Mocion.AdmiteAlternativaEn
+        { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
+          sesion := 1 } 13 := by
   decide
 
 /-- Los mismos firmantes no pueden presentar otra moción en el mismo periodo de sesiones. -/
@@ -437,53 +557,76 @@ inductive Paso where
   | votar (dia : Dia) (votos : Votacion)
   deriving Repr, DecidableEq
 
-/-- [CE 113.1] [CE 113.3] Transición del procedimiento: la alternativa solo cabe en los dos primeros
-días, la votación solo una vez transcurridos cinco, y el resultado de la votación es la adopción de la
-moción por mayoría absoluta o su rechazo. -/
-def transicion (m : Mocion) : Fase → Paso → Option Fase
+/-- [CE 113.1] [CE 113.2] [CE 113.3] Transición del procedimiento: la alternativa solo cabe en los dos
+días siguientes a la presentación; la votación solo si la moción está bien propuesta —la décima parte de
+los diputados y candidato— y ha transcurrido el plazo de cinco días; y el resultado de la votación es la
+adopción de la moción por mayoría absoluta o su rechazo. -/
+def transicion (m : Mocion) (c : Criterios := {}) : Fase → Paso → Option Fase
   | .presentada, .alternativa dia =>
       if m.AdmiteAlternativaEn dia then some .presentada else none
   | .presentada, .votar dia votos =>
-      if m.VotacionProcede dia then
+      if m.BienPropuesta ∧ m.VotacionProcede c dia then
         some (if Mayoria.absoluta.Alcanza votos then .aprobada else .rechazada)
       else none
   | _, _ => none
 
 /-- [CE 113.3] La moción no puede votarse antes de que transcurran los cinco días. -/
-theorem no_se_vota_antes_de_cinco_dias (m : Mocion) (dia : Dia) (votos : Votacion)
-    (h : ¬ m.VotacionProcede dia) : transicion m .presentada (.votar dia votos) = none := by
-  simp [transicion, h]
+theorem no_se_vota_antes_de_cinco_dias (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (h : ¬ m.VotacionProcede c dia) : transicion m c .presentada (.votar dia votos) = none := by
+  have h' : ¬ (m.BienPropuesta ∧ m.VotacionProcede c dia) := fun hc => h hc.2
+  simp only [transicion]
+  rw [ite_eq_right h']
 
-/-- [CE 113.1] Votada con mayoría absoluta, la moción se adopta. -/
-theorem aprobada_con_mayoria_absoluta (m : Mocion) (dia : Dia) (votos : Votacion)
-    (hp : m.VotacionProcede dia) (ha : Mayoria.absoluta.Alcanza votos) :
-    transicion m .presentada (.votar dia votos) = some .aprobada := by
-  simp [transicion, hp, ha]
+/-- [CE 113.2] Una moción que no alcanza la décima parte de los diputados no llega a votarse. -/
+theorem sin_decima_parte_no_hay_votacion (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (h : ¬ m.BienPropuesta) : transicion m c .presentada (.votar dia votos) = none := by
+  have h' : ¬ (m.BienPropuesta ∧ m.VotacionProcede c dia) := fun hc => h hc.1
+  simp only [transicion]
+  rw [ite_eq_right h']
 
-/-- [CE 113.4] Sin mayoría absoluta, la moción se rechaza. -/
-theorem rechazada_sin_mayoria_absoluta (m : Mocion) (dia : Dia) (votos : Votacion)
-    (hp : m.VotacionProcede dia) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
-    transicion m .presentada (.votar dia votos) = some .rechazada := by
-  simp [transicion, hp, ha]
+/-- [CE 113.1] [CE 113.2] Votada con mayoría absoluta, la moción se adopta. -/
+theorem aprobada_con_mayoria_absoluta (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia) (ha : Mayoria.absoluta.Alcanza votos) :
+    transicion m c .presentada (.votar dia votos) = some .aprobada := by
+  simp only [transicion]
+  rw [ite_eq_left ⟨hb, hp⟩, ite_eq_left ha]
+
+/-- [CE 113.1] Sin mayoría absoluta, la moción se rechaza. -/
+theorem rechazada_sin_mayoria_absoluta (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
+    transicion m c .presentada (.votar dia votos) = some .rechazada := by
+  simp only [transicion]
+  rw [ite_eq_left ⟨hb, hp⟩, ite_eq_right ha]
 
 /-- Con mayoría simple, pero no absoluta, la moción de censura no se adopta: se rechaza. -/
 example :
     transicion
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 10,
-        sesion := 1 }
+        sesion := 1 } {}
       .presentada (.votar 15 { miembros := 350, aFavor := 160, enContra := 100 }) =
         some .rechazada := by
   decide
 
-/-- [CE 113.3] Pasados los dos primeros días ya no cabe moción alternativa. -/
-theorem sin_alternativas_fuera_de_plazo (m : Mocion) (dia : Dia)
-    (h : ¬ m.AdmiteAlternativaEn dia) : transicion m .presentada (.alternativa dia) = none := by
-  simp [transicion, h]
+/-- Una moción con un solo firmante no se somete a votación: no cumple el art. 113.2. -/
+example :
+    transicion
+      { candidato := 1, firmantes := [3], diputados := 350, presentacion := 10, sesion := 1 } {}
+      .presentada (.votar 15 { miembros := 350, aFavor := 200, enContra := 100 }) = none := by
+  decide
 
-/-- [CE 113.3] Dentro de los dos primeros días cabe moción alternativa. -/
-theorem con_alternativa_en_plazo (m : Mocion) (dia : Dia) (h : m.AdmiteAlternativaEn dia) :
-    transicion m .presentada (.alternativa dia) = some .presentada := by
-  simp [transicion, h]
+/-- [CE 113.3] Pasados los dos primeros días del plazo ya no cabe moción alternativa. -/
+theorem sin_alternativas_fuera_de_plazo (m : Mocion) (c : Criterios) (dia : Dia)
+    (h : ¬ m.AdmiteAlternativaEn dia) :
+    transicion m c .presentada (.alternativa dia) = none := by
+  simp only [transicion]
+  rw [ite_eq_right h]
+
+/-- [CE 113.3] Dentro de los dos primeros días del plazo cabe moción alternativa. -/
+theorem con_alternativa_en_plazo (m : Mocion) (c : Criterios) (dia : Dia)
+    (h : m.AdmiteAlternativaEn dia) :
+    transicion m c .presentada (.alternativa dia) = some .presentada := by
+  simp only [transicion]
+  rw [ite_eq_left h]
 
 /-- [CE 113.4] Una moción que comparte signatarios con otra rechazada en el mismo periodo de sesiones
 no es admisible. -/
@@ -496,8 +639,8 @@ theorem signatarios_de_mocion_rechazada_no_repiten (m r : Mocion)
   exact Bool.noConfusion hfalse
 
 /-- [CE 113] Votada la moción, no hay más pasos: el procedimiento ha terminado. -/
-theorem terminado_tras_la_votacion (m : Mocion) (p : Paso) :
-    transicion m .aprobada p = none ∧ transicion m .rechazada p = none := by
+theorem terminado_tras_la_votacion (m : Mocion) (c : Criterios) (p : Paso) :
+    transicion m c .aprobada p = none ∧ transicion m c .rechazada p = none := by
   cases p <;> exact ⟨rfl, rfl⟩
 
 /-! ## Art. 114: efectos de la negativa de confianza y de la moción de censura -/
@@ -508,19 +651,45 @@ structure EfectoConfianzaNegada where
   dimisionDelGobierno : Bool
   /-- ¿Se procede a la designación de Presidente del Gobierno según el art. 99? -/
   designacionSegunArt99 : Bool
-  deriving Repr
+  deriving Repr, DecidableEq
 
-/-- [CE 114.1] Si el Congreso niega su confianza al Gobierno, este presenta su dimisión al Rey y se
-procede a la designación de Presidente del Gobierno según lo dispuesto en el art. 99: vuelve a
-aplicarse el procedimiento de investidura de `TituloIV`. -/
-def efectoDeLaNegativa (_ : CuestionDeConfianza) : EfectoConfianzaNegada := ⟨true, true⟩
+/-- [CE 114.1] «Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey,
+procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el
+artículo 99». El efecto solo se produce si la confianza se niega: si se otorga ([CE 112]), el Gobierno
+no dimite y no hay nueva designación. -/
+def efectoDeLaNegativa (c : CuestionDeConfianza) : Option EfectoConfianzaNegada :=
+  if c.Otorgada then none else some ⟨true, true⟩
 
-/-- [CE 114.1] La negativa de confianza produce la dimisión y la vuelta al art. 99 cualquiera que sea
-lo sobre lo que se planteó: el programa del Gobierno o una declaración de política general. -/
-theorem confianza_negada_dimite_y_vuelve_al_art99 (c : CuestionDeConfianza) :
-    (efectoDeLaNegativa c).dimisionDelGobierno = true ∧
-      (efectoDeLaNegativa c).designacionSegunArt99 = true :=
-  ⟨rfl, rfl⟩
+/-- [CE 114.1] Negada la confianza, el Gobierno presenta su dimisión y se procede a la designación del
+art. 99. -/
+theorem confianza_negada_dimite_y_vuelve_al_art99 (c : CuestionDeConfianza) (h : ¬ c.Otorgada) :
+    ∃ e, efectoDeLaNegativa c = some e ∧ e.dimisionDelGobierno = true ∧
+      e.designacionSegunArt99 = true := by
+  refine ⟨⟨true, true⟩, ?_, rfl, rfl⟩
+  simp only [efectoDeLaNegativa]
+  rw [ite_eq_right h]
+
+/-- [CE 112] [CE 114.1] Otorgada la confianza, no hay dimisión ni nueva designación: el art. 114.1 solo
+regula la negativa. -/
+theorem confianza_otorgada_no_hay_dimision (c : CuestionDeConfianza) (h : c.Otorgada) :
+    efectoDeLaNegativa c = none := by
+  simp only [efectoDeLaNegativa]
+  rw [ite_eq_left h]
+
+/-- [CE 114.1] Una cuestión de confianza otorgada por mayoría simple no hace dimitir al Gobierno. -/
+example :
+    efectoDeLaNegativa
+      { quienPlantea := .presidenteGobierno, deliberacionConsejo := true, camara := .congreso
+        votacion := { miembros := 350, aFavor := 200, enContra := 100 } } = none := by
+  decide
+
+/-- Una cuestión de confianza negada sí produce la dimisión y la vuelta al art. 99. -/
+example :
+    efectoDeLaNegativa
+      { quienPlantea := .presidenteGobierno, deliberacionConsejo := true, camara := .congreso
+        votacion := { miembros := 350, aFavor := 170, enContra := 175 } } =
+        some ⟨true, true⟩ := by
+  decide
 
 /-- [CE 114.1] [CE 114.2] Vía por la que se nombra Presidente del Gobierno. -/
 inductive ViaNombramiento where
@@ -538,26 +707,75 @@ structure Nombramiento where
   quienNombra : Organo := .rey
   deriving Repr, DecidableEq
 
-/-- [CE 114.2] Una moción de censura adoptada hace Presidente al candidato que incluye: se entiende
-investido de la confianza de la Cámara a los efectos del art. 99 y el Rey le nombra Presidente del
-Gobierno. -/
-def nombramientoPorCensura (m : Mocion) : Nombramiento := ⟨m.candidato, .mocionDeCensura, .rey⟩
+/-- [CE 114.2] El candidato incluido en una moción de censura adoptada se entiende investido de la
+confianza de la Cámara a los efectos del art. 99 y el Rey le nombra Presidente del Gobierno. -/
+def nombramientoDeLaCensura (m : Mocion) : Nombramiento := ⟨m.candidato, .mocionDeCensura, .rey⟩
 
-/-- [CE 114.2] Una moción de censura aprobada hace Presidente al candidato propuesto en ella, y le
-nombra el Rey. -/
-theorem mocion_aprobada_hace_presidente (m : Mocion) :
-    (nombramientoPorCensura m).candidato = m.candidato ∧
-      (nombramientoPorCensura m).via = .mocionDeCensura ∧
-        (nombramientoPorCensura m).quienNombra = .rey :=
-  ⟨rfl, rfl, rfl⟩
+/-- [CE 114.2] Nombramiento que produce cada desenlace de la moción: solo la adoptada nombra Presidente;
+presentada o rechazada, no hay nombramiento. -/
+def nombramientoPorCensura (m : Mocion) : Fase → Option Nombramiento
+  | .aprobada => some (nombramientoDeLaCensura m)
+  | .presentada => none
+  | .rechazada => none
 
-/-- [CE 113.1] [CE 114.2] La moción adoptada por mayoría absoluta del Congreso nombra Presidente al
-candidato que incluye. -/
-theorem censura_aprobada_inviste_al_candidato (m : Mocion) (dia : Dia) (votos : Votacion)
-    (hp : m.VotacionProcede dia) (ha : Mayoria.absoluta.Alcanza votos) :
-    transicion m .presentada (.votar dia votos) = some .aprobada ∧
-      (nombramientoPorCensura m).candidato = m.candidato :=
-  ⟨aprobada_con_mayoria_absoluta m dia votos hp ha, rfl⟩
+/-- [CE 114.2] Efectos de la moción de censura adoptada. -/
+structure EfectoCensura where
+  /-- ¿Presenta su dimisión al Rey el Gobierno? -/
+  dimisionDelGobierno : Bool
+  /-- Candidato que se entiende investido y es nombrado Presidente. -/
+  candidatoNombrado : Candidato
+  deriving Repr, DecidableEq
+
+/-- [CE 114.2] Adoptada la moción, el Gobierno presenta su dimisión al Rey y el candidato incluido en
+ella se entiende investido: solo la adoptada produce esos efectos. -/
+def EfectoCensura.De (m : Mocion) : Fase → Option EfectoCensura
+  | .aprobada => some ⟨true, m.candidato⟩
+  | .presentada => none
+  | .rechazada => none
+
+/-- [CE 114.2] Nombramiento que produce la votación de la moción: el que corresponde al desenlace que la
+votación arroje. -/
+def nombramientoTrasVotar (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion) :
+    Option Nombramiento :=
+  (transicion m c .presentada (.votar dia votos)).bind (nombramientoPorCensura m)
+
+/-- [CE 114.2] Efecto que produce la votación de la moción: el que corresponde al desenlace que la
+votación arroje. -/
+def efectoTrasVotar (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion) :
+    Option EfectoCensura :=
+  (transicion m c .presentada (.votar dia votos)).bind (EfectoCensura.De m)
+
+/-- [CE 113.1] [CE 114.2] Adoptada la moción por mayoría absoluta, el Rey nombra Presidente al candidato
+que incluye. -/
+theorem mocion_aprobada_hace_presidente (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia) (ha : Mayoria.absoluta.Alcanza votos) :
+    ∃ n, nombramientoTrasVotar m c dia votos = some n ∧ n.candidato = m.candidato ∧
+      n.via = .mocionDeCensura ∧ n.quienNombra = .rey := by
+  refine ⟨nombramientoDeLaCensura m, ?_, rfl, rfl, rfl⟩
+  simp only [nombramientoTrasVotar, aprobada_con_mayoria_absoluta m c dia votos hb hp ha]
+  rfl
+
+/-- [CE 113.1] [CE 114.2] Una moción rechazada no cambia al Presidente del Gobierno: ni nombra a su
+candidato ni hace dimitir al Gobierno. -/
+theorem mocion_rechazada_no_cambia_el_presidente (m : Mocion) (c : Criterios) (dia : Dia)
+    (votos : Votacion) (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia)
+    (ha : ¬ Mayoria.absoluta.Alcanza votos) :
+    nombramientoTrasVotar m c dia votos = none ∧ efectoTrasVotar m c dia votos = none := by
+  have h := rechazada_sin_mayoria_absoluta m c dia votos hb hp ha
+  constructor <;>
+    · simp only [nombramientoTrasVotar, efectoTrasVotar, h]
+      rfl
+
+/-- [CE 114.2] La moción adoptada hace dimitir al Gobierno y nombra Presidente al candidato que incluye.
+-/
+theorem la_censura_hace_dimitar_al_gobierno (m : Mocion) (c : Criterios) (dia : Dia)
+    (votos : Votacion) (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia)
+    (ha : Mayoria.absoluta.Alcanza votos) :
+    ∃ e, efectoTrasVotar m c dia votos = some e ∧ e.dimisionDelGobierno = true ∧
+      e.candidatoNombrado = m.candidato := by
+  refine ⟨⟨true, m.candidato⟩, ?_, rfl, rfl⟩
+  simp only [efectoTrasVotar, aprobada_con_mayoria_absoluta m c dia votos hb hp ha]
+  rfl
 
 /-- [CE 114.2] El candidato de la moción adoptada se entiende investido: su nombramiento no pasa por
 la votación de investidura del art. 99. -/
@@ -568,27 +786,16 @@ def ViaNombramiento.RequiereInvestidura : ViaNombramiento → Prop
 instance : DecidablePred ViaNombramiento.RequiereInvestidura := fun v => by
   cases v <;> simp only [ViaNombramiento.RequiereInvestidura] <;> infer_instance
 
-/-- [CE 114.2] La investidura del art. 99 no es necesaria cuando la moción de censura ha sido
-adoptada. -/
-theorem la_censura_no_exige_investidura (m : Mocion) :
-    ¬ ViaNombramiento.RequiereInvestidura (nombramientoPorCensura m).via := by
-  simp [nombramientoPorCensura, ViaNombramiento.RequiereInvestidura]
-
-/-- [CE 114.2] Efectos de la moción de censura adoptada. -/
-structure EfectoCensura where
-  /-- ¿Presenta su dimisión al Rey el Gobierno? -/
-  dimisionDelGobierno : Bool
-  /-- Candidato que se entiende investido y es nombrado Presidente. -/
-  candidatoNombrado : Candidato
-  deriving Repr
-
-/-- [CE 114.2] Adoptada la moción, el Gobierno presenta su dimisión al Rey y el candidato incluido en
-ella se entiende investido. -/
-def EfectoCensura.De (m : Mocion) : EfectoCensura := ⟨true, m.candidato⟩
-
-/-- [CE 114.2] La moción adoptada hace dimitir al Gobierno. -/
-theorem la_censura_hace_dimitar_al_gobierno (m : Mocion) :
-    (EfectoCensura.De m).dimisionDelGobierno = true := rfl
+/-- [CE 114.2] Adoptada la moción, el candidato se entiende investido y su nombramiento no pasa por la
+votación de investidura del art. 99. -/
+theorem la_censura_no_exige_investidura (m : Mocion) (c : Criterios) (dia : Dia) (votos : Votacion)
+    (hb : m.BienPropuesta) (hp : m.VotacionProcede c dia) (ha : Mayoria.absoluta.Alcanza votos) :
+    ∃ n, nombramientoTrasVotar m c dia votos = some n ∧
+      ¬ ViaNombramiento.RequiereInvestidura n.via := by
+  obtain ⟨n, hn, -, hvia, -⟩ := mocion_aprobada_hace_presidente m c dia votos hb hp ha
+  refine ⟨n, hn, ?_⟩
+  rw [hvia]
+  exact nofun
 
 /-! ## Art. 115: disolución de las Cámaras -/
 
@@ -599,32 +806,53 @@ inductive ObjetoDisolucion where
   | cortesGenerales
   deriving Repr, DecidableEq
 
-/-- [CE 115] Propuesta de disolución. -/
+/-- [CE 115.1] [CE 99.5] Causa de la disolución. -/
+inductive CausaDisolucion where
+  /-- La propone el Presidente del Gobierno, previa deliberación del Consejo de Ministros y bajo su
+  exclusiva responsabilidad. -/
+  | propuestaDelPresidente
+  /-- Se produce por agotarse el plazo de investidura sin candidato investido. -/
+  | porAgotamientoDelPlazo
+  deriving Repr, DecidableEq
+
+/-- [CE 115] Disolución de las Cámaras. -/
 structure Disolucion where
   objeto : ObjetoDisolucion
-  /-- [CE 115.1] Quién la propone. -/
+  /-- [CE 115.1] [CE 99.5] Por qué se disuelve. -/
+  causa : CausaDisolucion := .propuestaDelPresidente
+  /-- [CE 115.1] [CE 99.5] Quién la propone o la acuerda. -/
   quienPropone : Organo
   /-- [CE 115.1] ¿Previa deliberación del Consejo de Ministros? -/
   deliberacionConsejo : Bool
+  /-- [CE 115.1] ¿Asume el Presidente del Gobierno su exclusiva responsabilidad? -/
+  bajoExclusivaResponsabilidad : Bool := true
+  /-- [CE 115.1] ¿La decreta el Rey? -/
+  decretadaPorElRey : Bool := true
   /-- [CE 115.1] ¿Fija el decreto de disolución la fecha de las elecciones? -/
   fechaEleccionesFijada : Bool
-  /-- [CE 115.3] ¿Se propone al amparo del art. 99.5? -/
-  porArt99_5 : Bool := false
+  /-- [CE 99.5] ¿Refrenda la convocatoria el Presidente del Congreso? Solo se exige en la disolución del
+  art. 99.5. -/
+  refrendoPresidenteCongreso : Bool := false
   /-- [CE 115.3] ¿Hubo disolución anterior? -/
   huboAnterior : Bool := false
   /-- [CE 115.3] Días transcurridos desde la disolución anterior. -/
   diasDesdeLaAnterior : Nat := 0
   deriving Repr
 
-/-- [CE 115.1] La disolución la propone el Presidente del Gobierno, previa deliberación del Consejo
-de Ministros y bajo su exclusiva responsabilidad; la decreta el Rey y el decreto fija la fecha de las
-elecciones. -/
-def Disolucion.BienPropuesta (d : Disolucion) : Prop :=
-  d.quienPropone = .presidenteGobierno ∧ d.deliberacionConsejo = true ∧
-    d.fechaEleccionesFijada = true
+/-- [CE 115.1] La disolución por la vía del apartado 1 la propone el Presidente del Gobierno, previa
+deliberación del Consejo de Ministros y bajo su exclusiva responsabilidad; la decreta el Rey y el decreto
+fija la fecha de las elecciones. La del art. 99.5 no la propone el Presidente del Gobierno: la acuerda el
+Rey al agotarse la investidura y la convocatoria va refrendada por el Presidente del Congreso. -/
+def Disolucion.Requisitos (d : Disolucion) : Prop :=
+  d.fechaEleccionesFijada = true ∧ d.decretadaPorElRey = true ∧
+    (d.causa = .propuestaDelPresidente →
+        d.quienPropone = .presidenteGobierno ∧ d.deliberacionConsejo = true ∧
+          d.bajoExclusivaResponsabilidad = true) ∧
+      (d.causa = .porAgotamientoDelPlazo →
+        d.quienPropone = .rey ∧ d.refrendoPresidenteCongreso = true)
 
-instance (d : Disolucion) : Decidable d.BienPropuesta :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+instance (d : Disolucion) : Decidable d.Requisitos :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
 /-- [CE 115.2] La propuesta de disolución no puede presentarse cuando está en trámite una moción de
 censura. -/
@@ -635,16 +863,20 @@ instance (d : Disolucion) (censura : Bool) : Decidable (d.PermitidaPorCensura ce
   inferInstanceAs (Decidable (_ = _))
 
 /-- [CE 115.3] No procede nueva disolución antes de que transcurra un año desde la anterior, salvo lo
-dispuesto en el art. 99.5.
-Interpretación: el año se cuenta como 365 días, porque la Constitución no fija la conversión. -/
-def Disolucion.PermitidaPorPlazo (d : Disolucion) : Prop :=
-  d.porArt99_5 = true ∨ d.huboAnterior = false ∨ 365 ≤ d.diasDesdeLaAnterior
+dispuesto en el art. 99.5. `diasPorAnio` es un parámetro: la Constitución no fija la equivalencia del año
+en días. -/
+def Disolucion.PermitidaPorPlazo (d : Disolucion) (diasPorAnio : Nat) : Prop :=
+  d.causa = .porAgotamientoDelPlazo ∨ d.huboAnterior = false ∨
+    diasPorAnio ≤ d.diasDesdeLaAnterior
 
-instance (d : Disolucion) : Decidable d.PermitidaPorPlazo :=
+instance (d : Disolucion) (dpa : Nat) : Decidable (d.PermitidaPorPlazo dpa) :=
   inferInstanceAs (Decidable (_ ∨ _ ∨ _))
 
-/-- [CE 115] [CE 116.5] Mientras esté declarado un estado del art. 116 no puede disolverse el
-Congreso; la disolución que solo afecta al Senado no está alcanzada por esa prohibición. -/
+/-- [CE 115.1] [CE 116.5] Mientras esté declarado un estado del art. 116 no puede procederse a la
+disolución del Congreso. El apartado 5 dice «del Congreso», de modo que la prohibición no alcanza a la
+disolución que solo afecte al Senado.
+Interpretación: se toma la literalidad del precepto; el modelo no decide si la disolución conjunta de las
+Cortes Generales queda prohibida cuando el que no puede disolverse es solo el Congreso. -/
 def Disolucion.PermitidaPorEstado (d : Disolucion) (c : Coyuntura) : Prop :=
   d.objeto = .senado ∨ c.estado = none
 
@@ -653,93 +885,161 @@ instance (d : Disolucion) (c : Coyuntura) : Decidable (d.PermitidaPorEstado c) :
 
 /-- Contexto en que se propone la disolución. -/
 structure Contexto where
-  /-- ¿Está en trámite una moción de censura? -/
+  /-- [CE 115.2] ¿Está en trámite una moción de censura? -/
   censuraEnTramite : Bool := false
-  /-- Estados excepcionales y guerra en vigor. -/
+  /-- [CE 116.5] Estados excepcionales y guerra en vigor. -/
   coyuntura : Coyuntura := Coyuntura.normal
+  /-- [CE 99.5] ¿Ha agotado el proceso de investidura el plazo de dos meses sin investidura? -/
+  agotamientoArt99_5 : Bool := false
   deriving Repr
 
-/-- [CE 115] [CE 116.5] La disolución es posible si se cumplen todos los límites del título. -/
-def Disolucion.Posible (d : Disolucion) (cx : Contexto) : Prop :=
-  d.BienPropuesta ∧ d.PermitidaPorCensura cx.censuraEnTramite ∧ d.PermitidaPorPlazo ∧
-    d.PermitidaPorEstado cx.coyuntura
+/-- [CE 99.5] [CE 115.3] Coyuntura en la que el proceso de investidura del Título IV ha agotado el
+plazo: el art. 99.5 manda disolver y el art. 115.3 levanta el plazo del año. -/
+def Contexto.porAgotamiento (pr : LeyEspanola.CE.TituloIV.Proceso) (diasDeDosMeses hoy : Dia) :
+    Contexto :=
+  { censuraEnTramite := false
+    coyuntura := Coyuntura.normal
+    agotamientoArt99_5 := decide (pr.ProcedeDisolucion diasDeDosMeses hoy) }
 
-instance (d : Disolucion) (cx : Contexto) : Decidable (d.Posible cx) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+/-- [CE 115] [CE 116.5] La disolución es posible si se cumplen todos los límites del título: los
+requisitos de su causa ([CE 115.1], [CE 99.5]), la ausencia de moción de censura en trámite ([CE 115.2]),
+el plazo del año ([CE 115.3]) y la prohibición de disolver el Congreso bajo estado excepcional
+([CE 116.5]). El agotamiento del plazo de investidura del que depende la causa del art. 99.5 se toma del
+proceso de investidura y no de un indicador suelto. -/
+def Disolucion.Posible (d : Disolucion) (cx : Contexto) (diasPorAnio : Nat) : Prop :=
+  d.Requisitos ∧ d.PermitidaPorCensura cx.censuraEnTramite ∧
+    d.PermitidaPorPlazo diasPorAnio ∧ d.PermitidaPorEstado cx.coyuntura ∧
+      (d.causa = .porAgotamientoDelPlazo → cx.agotamientoArt99_5 = true)
 
-/-- Disolución del Congreso en circunstancias ordinarias. -/
+instance (d : Disolucion) (cx : Contexto) (dpa : Nat) : Decidable (d.Posible cx dpa) :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
+
+/-- Disolución del Congreso propuesta por el Presidente en circunstancias ordinarias, con un año contado
+como 365 días y 400 desde la anterior. -/
 example :
     Disolucion.Posible
-      ⟨.congreso, .presidenteGobierno, true, true, false, true, 400⟩
-      ⟨false, Coyuntura.normal⟩ := by
+      { objeto := .congreso, quienPropone := .presidenteGobierno, deliberacionConsejo := true
+        fechaEleccionesFijada := true, huboAnterior := true, diasDesdeLaAnterior := 400 }
+      { censuraEnTramite := false, coyuntura := Coyuntura.normal } 365 := by
   decide
 
 /-- Con una moción de censura en trámite no cabe proponer la disolución. -/
 example :
     ¬ Disolucion.Posible
-        ⟨.congreso, .presidenteGobierno, true, true, false, true, 400⟩
-        ⟨true, Coyuntura.normal⟩ := by
+        { objeto := .congreso, quienPropone := .presidenteGobierno, deliberacionConsejo := true
+          fechaEleccionesFijada := true, huboAnterior := true, diasDesdeLaAnterior := 400 }
+        { censuraEnTramite := true, coyuntura := Coyuntura.normal } 365 := by
   decide
 
 /-- Antes de un año desde la disolución anterior no procede otra. -/
 example :
     ¬ Disolucion.Posible
-        ⟨.cortesGenerales, .presidenteGobierno, true, true, false, true, 200⟩
-        ⟨false, Coyuntura.normal⟩ := by
+        { objeto := .cortesGenerales, quienPropone := .presidenteGobierno,
+          deliberacionConsejo := true, fechaEleccionesFijada := true, huboAnterior := true
+          diasDesdeLaAnterior := 200 }
+        { censuraEnTramite := false, coyuntura := Coyuntura.normal } 365 := by
   decide
 
 /-- Salvo el art. 99.5: agotado el plazo de investidura, cabe disolver antes del año. -/
 example :
     Disolucion.Posible
-      ⟨.cortesGenerales, .presidenteGobierno, true, true, true, true, 200⟩
-      ⟨false, Coyuntura.normal⟩ := by
+      { objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+        deliberacionConsejo := false, fechaEleccionesFijada := true
+        refrendoPresidenteCongreso := true, huboAnterior := true, diasDesdeLaAnterior := 200 }
+      { agotamientoArt99_5 := true } 365 := by
+  decide
+
+/-- La disolución del art. 99.5 no la propone el Presidente del Gobierno: la acuerda el Rey. -/
+example :
+    ¬ Disolucion.Posible
+        { objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo
+          quienPropone := .presidenteGobierno, deliberacionConsejo := true
+          fechaEleccionesFijada := true, refrendoPresidenteCongreso := true }
+        { agotamientoArt99_5 := true } 365 := by
+  decide
+
+/-- Y sin el agotamiento del plazo de investidura no cabe acudir a esa causa. -/
+example :
+    ¬ Disolucion.Posible
+        { objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+          deliberacionConsejo := false, fechaEleccionesFijada := true
+          refrendoPresidenteCongreso := true }
+        { agotamientoArt99_5 := false } 365 := by
   decide
 
 /-- Con el estado de alarma declarado no puede disolverse el Congreso. -/
 example :
     ¬ Disolucion.Posible
-        ⟨.congreso, .presidenteGobierno, true, true, false, true, 400⟩
-        ⟨false, { estado := some .alarma }⟩ := by
+        { objeto := .congreso, quienPropone := .presidenteGobierno, deliberacionConsejo := true
+          fechaEleccionesFijada := true, huboAnterior := true, diasDesdeLaAnterior := 400 }
+        { censuraEnTramite := false, coyuntura := { estado := some .alarma } } 365 := by
   decide
 
-/-- Con el estado de alarma declarado sí puede disolverse solo el Senado. -/
+/-- Con el estado de alarma declarado sí puede disolverse solo el Senado: el art. 116.5 dice «del
+Congreso». -/
 example :
     Disolucion.Posible
-      ⟨.senado, .presidenteGobierno, true, true, false, true, 400⟩
-      ⟨false, { estado := some .alarma }⟩ := by
+      { objeto := .senado, quienPropone := .presidenteGobierno, deliberacionConsejo := true
+        fechaEleccionesFijada := true, huboAnterior := true, diasDesdeLaAnterior := 400 }
+      { censuraEnTramite := false, coyuntura := { estado := some .alarma } } 365 := by
+  decide
+
+/-- El agotamiento del plazo que aprecia el Título IV es el que habilita esta disolución: proceso con dos
+meses contados como 60 días, sin investidura, apreciado el día 62. -/
+example :
+    ({ objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+       deliberacionConsejo := false, fechaEleccionesFijada := true
+       refrendoPresidenteCongreso := true } : Disolucion).Posible
+      (Contexto.porAgotamiento
+        { primera :=
+            { candidato := 0
+              primera := ⟨0, .primera, 0, { miembros := 350, aFavor := 130, enContra := 220 }⟩
+              segunda :=
+                [⟨0, .segunda, 2, { miembros := 350, aFavor := 160, enContra := 190 }⟩] } }
+        60 62)
+      365 := by
   decide
 
 /-- [CE 115.2] Con una moción de censura en trámite no puede presentarse la propuesta de disolución. -/
-theorem con_censura_en_tramite_no_hay_disolucion (d : Disolucion) (cx : Contexto)
-    (h : cx.censuraEnTramite = true) : ¬ d.Posible cx := by
+theorem con_censura_en_tramite_no_hay_disolucion (d : Disolucion) (cx : Contexto) (dpa : Nat)
+    (h : cx.censuraEnTramite = true) : ¬ d.Posible cx dpa := by
   intro hP
   have hFalse : cx.censuraEnTramite = false := hP.2.1
   rw [h] at hFalse
   exact Bool.noConfusion hFalse
 
-/-- [CE 115.3] Dentro del año siguiente a la disolución anterior no procede otra, salvo el art. 99.5.
--/
-theorem en_el_anio_siguiente_no_hay_disolucion (d : Disolucion) (cx : Contexto)
-    (h99 : d.porArt99_5 = false) (hanterior : d.huboAnterior = true)
-    (hdias : d.diasDesdeLaAnterior < 365) : ¬ d.Posible cx := by
+/-- [CE 115.3] Dentro del año siguiente a la disolución anterior no procede otra, salvo el art. 99.5. -/
+theorem en_el_anio_siguiente_no_hay_disolucion (d : Disolucion) (cx : Contexto) (dpa : Nat)
+    (h99 : d.causa ≠ .porAgotamientoDelPlazo) (hanterior : d.huboAnterior = true)
+    (hdias : d.diasDesdeLaAnterior < dpa) : ¬ d.Posible cx dpa := by
   intro hP
   rcases hP.2.2.1 with h995 | hSin | hDias
-  · exact absurd h995 (by simp [h99])
-  · exact absurd hanterior (by simp [hSin])
+  · exact h99 h995
+  · rw [hSin] at hanterior
+    exact Bool.noConfusion hanterior
   · exact absurd hDias (Nat.not_le.mpr hdias)
 
 /-- [CE 116.5] Con un estado del art. 116 declarado no puede disolverse el Congreso ni las Cortes
 Generales; solo cabe la disolución que afecte únicamente al Senado. -/
 theorem con_estado_excepcional_no_se_disuelve_el_congreso (d : Disolucion) (cx : Contexto)
-    (he : cx.coyuntura.estado ≠ none) (ho : d.objeto ≠ .senado) : ¬ d.Posible cx := by
+    (dpa : Nat) (he : cx.coyuntura.estado ≠ none) (ho : d.objeto ≠ .senado) :
+    ¬ d.Posible cx dpa := by
   intro hP
-  rcases hP.2.2.2 with hSenado | hSinEstado
+  rcases hP.2.2.2.1 with hSenado | hSinEstado
   · exact ho hSenado
   · exact he hSinEstado
 
 /-- [CE 115.3] El art. 99.5 permite la disolución aunque no haya transcurrido el año. -/
-theorem el_art99_5_levanta_el_plazo (d : Disolucion) (h : d.porArt99_5 = true) :
-    d.PermitidaPorPlazo := Or.inl h
+theorem el_art99_5_levanta_el_plazo (d : Disolucion) (dpa : Nat)
+    (h : d.causa = .porAgotamientoDelPlazo) : d.PermitidaPorPlazo dpa := Or.inl h
+
+/-- [CE 115.1] La disolución que no la decreta el Rey no cumple el apartado, sea cual sea su causa. -/
+theorem sin_decreto_del_rey_no_hay_disolucion (d : Disolucion) (cx : Contexto) (dpa : Nat)
+    (h : d.decretadaPorElRey = false) : ¬ d.Posible cx dpa := by
+  intro hP
+  have hRey : d.decretadaPorElRey = true := hP.1.2.1
+  rw [h] at hRey
+  exact Bool.noConfusion hRey
 
 /-! ## Art. 116: estados de alarma, excepción y sitio -/
 
@@ -788,7 +1088,7 @@ structure Alarma where
   ambitoDeterminado : Bool
   /-- ¿Autorizó el Congreso la prórroga del plazo? -/
   autorizoProrroga : Bool := false
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 116.2] El estado de alarma lo declara el Gobierno mediante decreto acordado en Consejo de
 Ministros, por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido
@@ -838,7 +1138,7 @@ structure Excepcion where
   ambitoDeterminado : Bool
   /-- Duración, en días. -/
   duracion : Nat
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 116.3] El estado de excepción lo declara el Gobierno mediante decreto acordado en Consejo de
 Ministros, previa autorización del Congreso de los Diputados; la autorización y proclamación
@@ -854,16 +1154,72 @@ example : Excepcion.Conforme ⟨true, true, true, true, 30⟩ := by decide
 example : ¬ Excepcion.Conforme ⟨true, true, true, true, 31⟩ := by decide
 example : ¬ Excepcion.Conforme ⟨true, false, true, true, 10⟩ := by decide
 
-/-- [CE 116.3] El plazo del estado de excepción es prorrogable por otro plazo igual —treinta días— y
-con los mismos requisitos que la declaración. -/
-def Excepcion.Prorrogable (e : Excepcion) (diasDeProrroga : Nat) : Prop :=
-  e.Conforme ∧ diasDeProrroga ≤ 30
+/-- [CE 116.3] Prórroga del estado de excepción: la Constitución exige «los mismos requisitos» que la
+declaración, de modo que la prórroga tiene sus propios datos y no reutiliza los de la declaración. -/
+structure ProrrogaExcepcion where
+  /-- ¿Se acordó en Consejo de Ministros? -/
+  acuerdoConsejo : Bool := false
+  /-- ¿Hubo autorización previa del Congreso de los Diputados? -/
+  autorizacionPreviaCongreso : Bool := false
+  /-- ¿Se determinaron expresamente los efectos del estado? -/
+  efectosDeterminados : Bool := false
+  /-- ¿Se determinó el ámbito territorial? -/
+  ambitoDeterminado : Bool := false
+  /-- Duración de la prórroga, en días. -/
+  dias : Nat := 0
+  deriving Repr, DecidableEq
 
-instance (e : Excepcion) (d : Nat) : Decidable (e.Prorrogable d) :=
+/-- [CE 116.3] La prórroga del estado de excepción exige los mismos requisitos que la declaración y no
+puede exceder de otro plazo igual: treinta días. -/
+def ProrrogaExcepcion.Conforme (p : ProrrogaExcepcion) : Prop :=
+  p.acuerdoConsejo = true ∧ p.autorizacionPreviaCongreso = true ∧ p.efectosDeterminados = true ∧
+    p.ambitoDeterminado = true ∧ 0 < p.dias ∧ p.dias ≤ 30
+
+instance (p : ProrrogaExcepcion) : Decidable p.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
+
+example :
+    ProrrogaExcepcion.Conforme
+      { acuerdoConsejo := true, autorizacionPreviaCongreso := true, efectosDeterminados := true,
+        ambitoDeterminado := true, dias := 30 } := by
+  decide
+example :
+    ¬ ProrrogaExcepcion.Conforme
+        { acuerdoConsejo := true, autorizacionPreviaCongreso := false, efectosDeterminados := true,
+          ambitoDeterminado := true, dias := 30 } := by
+  decide
+
+/-- [CE 116.3] El plazo del estado de excepción es prorrogable por otro plazo igual —treinta días— y con
+los mismos requisitos que la declaración.
+Interpretación: «prorrogables por otro plazo igual» admite una sola prórroga; el modelo la representa con
+una única estructura `ProrrogaExcepcion`, de modo que no cabe una segunda. -/
+def Excepcion.Prorrogable (e : Excepcion) (p : ProrrogaExcepcion) : Prop :=
+  e.Conforme ∧ p.Conforme
+
+instance (e : Excepcion) (p : ProrrogaExcepcion) : Decidable (e.Prorrogable p) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-example : Excepcion.Prorrogable ⟨true, true, true, true, 30⟩ 30 := by decide
-example : ¬ Excepcion.Prorrogable ⟨true, true, true, true, 30⟩ 31 := by decide
+/-- Duración del estado de excepción con su prórroga. -/
+def Excepcion.duracionConProrroga (e : Excepcion) (p : ProrrogaExcepcion) : Nat :=
+  e.duracion + p.dias
+
+/-- [CE 116.3] La prórroga exige autorización previa del Congreso, aunque la declaración la tuviera: los
+requisitos son «los mismos» para la prórroga. -/
+theorem prorroga_sin_autorizacion_no_procede (e : Excepcion) (p : ProrrogaExcepcion)
+    (h : p.autorizacionPreviaCongreso = false) : ¬ e.Prorrogable p := by
+  intro hP
+  have hauth : p.autorizacionPreviaCongreso = true := hP.2.2.1
+  rw [h] at hauth
+  exact Bool.noConfusion hauth
+
+/-- [CE 116.3] Con la prórroga, el estado de excepción no pasa de sesenta días: treinta más otros treinta.
+-/
+theorem la_excepcion_con_prorroga_no_pasa_de_sesenta_dias (e : Excepcion) (p : ProrrogaExcepcion)
+    (h : e.Prorrogable p) : e.duracionConProrroga p ≤ 60 := by
+  have h1 : e.duracion ≤ 30 := h.1.2.2.2.2
+  have h2 : p.dias ≤ 30 := h.2.2.2.2.2.2
+  simp only [Excepcion.duracionConProrroga]
+  omega
 
 /-- [CE 116.4] Declaración del estado de sitio. -/
 structure Sitio where
@@ -873,7 +1229,7 @@ structure Sitio where
   votacion : Votacion
   /-- ¿El Congreso determinó el ámbito territorial, la duración y las condiciones? -/
   determinadosPorElCongreso : Bool
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 116.4] El estado de sitio lo declara la mayoría absoluta del Congreso de los Diputados, a
 propuesta exclusiva del Gobierno, y el Congreso determina su ámbito territorial, duración y
@@ -913,7 +1269,7 @@ structure CongresoBajoEstado where
   convocadas : Bool := true
   /-- ¿Se interrumpió el funcionamiento del Congreso? -/
   interrumpido : Bool := false
-  deriving Repr
+  deriving Repr, DecidableEq
 
 /-- [CE 116.5] Mientras esté declarado alguno de los estados del artículo no puede procederse a la
 disolución del Congreso, las Cámaras quedan automáticamente convocadas si no estaban en periodo de
@@ -945,32 +1301,61 @@ inductive TitularCompetencias where
   | diputacionPermanente
   deriving Repr, DecidableEq
 
-/-- [CE 116.5] Disuelto el Congreso o expirado su mandato, las competencias del Congreso las asume su
-Diputación Permanente. -/
-def titularCompetencias (disuelto mandatoExpirado : Bool) : TitularCompetencias :=
-  if disuelto || mandatoExpirado then .diputacionPermanente else .elCongreso
+/-- [CE 116.5] «Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones
+que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su
+Diputación Permanente.» La asunción exige que el Congreso esté disuelto o con el mandato expirado y que
+concurra una de esas situaciones: con el Congreso disuelto y sin estado no hay asunción, porque la
+Diputación Permanente tiene entonces las competencias del art. 78 y no las del Congreso. -/
+def titularCompetencias (disuelto mandatoExpirado situacionExcepcional : Bool) : TitularCompetencias :=
+  if (disuelto || mandatoExpirado) && situacionExcepcional then .diputacionPermanente else .elCongreso
 
-example : titularCompetencias true false = .diputacionPermanente := by decide
-example : titularCompetencias false true = .diputacionPermanente := by decide
-example : titularCompetencias false false = .elCongreso := by decide
+example : titularCompetencias true false true = .diputacionPermanente := by decide
+example : titularCompetencias false true true = .diputacionPermanente := by decide
+example : titularCompetencias false false true = .elCongreso := by decide
+/-- Congreso disuelto sin que se produzca ninguna de las situaciones de los estados: no hay asunción. -/
+example : titularCompetencias true true false = .elCongreso := by decide
 
-/-- [CE 116.5] Con el Congreso disuelto, sus competencias pasan a la Diputación Permanente. -/
-theorem congreso_disuelto_diputacion_permanente :
-    titularCompetencias true true = .diputacionPermanente := by decide
+/-- [CE 116.5] La Diputación Permanente solo asume las competencias del Congreso si concurre alguna de
+las situaciones que dan lugar a los estados del artículo. -/
+theorem la_diputacion_solo_asume_con_situacion (d m s : Bool)
+    (h : titularCompetencias d m s = .diputacionPermanente) : s = true := by
+  cases s
+  · simp [titularCompetencias] at h
+  · rfl
 
-/-- [CE 116.6] Efecto de la declaración de un estado sobre el principio de responsabilidad. -/
-inductive EfectoResponsabilidad where
-  | seMantiene
-  | seSuspende
+/-- [CE 116.5] Expirado el mandato, con la situación concurrente, las competencias pasan a la Diputación
+Permanente, esté o no disuelto el Congreso. -/
+theorem mandato_expirado_diputacion_permanente (d : Bool) :
+    titularCompetencias d true true = .diputacionPermanente := by
+  cases d <;> rfl
+
+/-- [CE 116.6] Contenido de una declaración de estado en lo relativo al principio de responsabilidad del
+Gobierno y de sus agentes. -/
+inductive ContenidoResponsabilidad where
+  /-- La declaración mantiene el principio de responsabilidad. -/
+  | mantiene
+  /-- La declaración suspende o modifica el principio de responsabilidad. -/
+  | suspende
   deriving Repr, DecidableEq
 
-/-- [CE 116.6] La declaración de los estados de alarma, excepción y sitio no modifica el principio de
-responsabilidad del Gobierno y de sus agentes. -/
-def EfectoResponsabilidad.De (_ : EstadoExcepcional) : EfectoResponsabilidad := .seMantiene
+/-- [CE 116.6] «La declaración de los estados de alarma, de excepción y de sitio no modificarán el
+principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las
+leyes»: la declaración que lo suspende no es admisible, sea cual sea el estado. -/
+def ContenidoResponsabilidad.Admisible : ContenidoResponsabilidad → Prop
+  | .mantiene => True
+  | .suspende => False
 
-theorem ningun_estado_suspende_la_responsabilidad (e : EstadoExcepcional) :
-    EfectoResponsabilidad.De e ≠ .seSuspende := by
-  cases e <;> decide
+instance : DecidablePred ContenidoResponsabilidad.Admisible := fun c => by
+  cases c <;> simp only [ContenidoResponsabilidad.Admisible] <;> infer_instance
+
+example : ContenidoResponsabilidad.Admisible .mantiene := by decide
+example : ¬ ContenidoResponsabilidad.Admisible .suspende := by decide
+
+/-- [CE 116.6] Ningún estado permite declarar suspendido el principio de responsabilidad del Gobierno y
+de sus agentes. -/
+theorem ningun_estado_suspende_la_responsabilidad :
+    ¬ ContenidoResponsabilidad.Admisible .suspende := by
+  decide
 
 /-! ## Propuestas para el núcleo -/
 
@@ -985,6 +1370,9 @@ theorem ningun_estado_suspende_la_responsabilidad (e : EstadoExcepcional) :
   convendría añadir `AlMenosDias inicio fin n := inicio + n ≤ fin`, que aquí se escribe a mano.
 * `Disolucion` y `Contexto` podrían compartirse con el Título II (disolución de las Cámaras por el
   Rey) y el Título IV (art. 99.5), que hoy no tienen un tipo común de disolución.
+* El cómputo en días de los plazos en meses o años aparece aquí (art. 115.3) y en los arts. 99.5,
+  161.2 y 134.3: `Nucleo/Tiempo.lean` debería tener una estructura `ComputoDeMeses` con la
+  equivalencia que se adopte, en vez de repetir parámetros sueltos.
 -/
 
 end LeyEspanola.CE.TituloV
