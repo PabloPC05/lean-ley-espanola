@@ -9,9 +9,10 @@ y quién es titular de esos derechos cuando está en juego el sufragio de los ex
 
 Lo usan el Título I, Capítulo primero (art. 13.2) y el Título III, Capítulo primero (arts. 68 y 69).
 
-La bifurcación interpretativa del art. 13.2 —si la reciprocidad es requisito de cada caso o criterio
-que la ley pondera— viaja con la definición como parámetro booleano: el módulo que la necesita la
-expone en sus propios `Criterios`.
+La reciprocidad del art. 13.2 no se deja como bifurcación: la Ley Orgánica del Régimen Electoral
+General la configura como requisito para los extranjeros no comunitarios y exime de él a los
+ciudadanos de la Unión Europea (arts. 176.1 y 177.1.a), así que la regla se modela tal cual, con un
+campo `esCiudadanoUE`.
 -/
 
 namespace LeyEspanola
@@ -65,27 +66,31 @@ structure TitularidadDelSufragio where
   ley : Bool
   /-- Se atiende a criterios de reciprocidad. -/
   reciprocidad : Bool
+  /-- ¿Es ciudadano de la Unión Europea? La ley electoral le reconoce el sufragio municipal sin
+  exigir reciprocidad (LOREG, arts. 176.1 y 177.1.a). -/
+  esCiudadanoUE : Bool
   deriving Repr, DecidableEq
 
 /-- [CE 13.2] La excepción del precepto: sufragio activo o pasivo en las elecciones municipales,
-establecido por tratado o por ley y, cuando `reciprocidadEsRequisito`, con reciprocidad. -/
-def TitularidadDelSufragio.CumpleExcepcionMunicipal (t : TitularidadDelSufragio)
-    (reciprocidadEsRequisito : Bool := true) : Prop :=
+establecido por tratado o por ley y, si no se es ciudadano de la Unión Europea, con reciprocidad.
+Artículos aplicados: LOREG, arts. 176.1 (sufragio activo: los residentes extranjeros cuyos países
+permitan el voto a los españoles en las municipales, en los términos de un tratado, y los ciudadanos
+de la Unión Europea por su condición) y 177.1.a (sufragio pasivo en los mismos términos). -/
+def TitularidadDelSufragio.CumpleExcepcionMunicipal (t : TitularidadDelSufragio) : Prop :=
   t.comicio = .municipales ∧ t.derecho ≠ .accesoAFuncionesYCargosPublicos ∧
     (t.tratado = true ∨ t.ley = true) ∧
-      (reciprocidadEsRequisito = false ∨ t.reciprocidad = true)
+      (t.esCiudadanoUE = true ∨ t.reciprocidad = true)
 
-instance (t : TitularidadDelSufragio) (b : Bool) : Decidable (t.CumpleExcepcionMunicipal b) :=
+instance (t : TitularidadDelSufragio) : Decidable t.CumpleExcepcionMunicipal :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 13.2] Sólo los españoles son titulares de los derechos del art. 23, salvo lo que, atendiendo
 a criterios de reciprocidad, establezca un tratado o una ley para el sufragio activo y pasivo en las
 elecciones municipales. -/
-def TitularidadDelSufragio.EsTitular (t : TitularidadDelSufragio)
-    (reciprocidadEsRequisito : Bool := true) : Prop :=
-  t.condicion.esEspanol = true ∨ t.CumpleExcepcionMunicipal reciprocidadEsRequisito
+def TitularidadDelSufragio.EsTitular (t : TitularidadDelSufragio) : Prop :=
+  t.condicion.esEspanol = true ∨ t.CumpleExcepcionMunicipal
 
-instance (t : TitularidadDelSufragio) (b : Bool) : Decidable (t.EsTitular b) :=
+instance (t : TitularidadDelSufragio) : Decidable t.EsTitular :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 end LeyEspanola

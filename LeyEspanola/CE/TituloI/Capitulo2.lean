@@ -83,49 +83,144 @@ Simplificaciones:
 * El contenido prestacional de los derechos (cuantía de las pensiones, número de centros, salario
   mínimo) no se modela: el catálogo registra el derecho, su titular y su ubicación, y las reglas
   modeladas son las que el texto fija como condición.
+  Caso: la cuantía de una pensión mínima no es una regla constitucional comprobable; la fija cada ley,
+  y el modelo solo comprueba que la fije una ley.
+  Fuente: Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que
+  califica las prestaciones de estricta configuración legal y cita la STC 65/1987.
 * El derecho de asilo, los términos de la ley de huelga y el plazo máximo de la prisión provisional
   dependen de leyes de desarrollo: se dejan como parámetros o campos, y el modelo comprueba sólo lo
   que la Constitución fija.
+  Caso: un plazo de prisión provisional de dos años o de cuatro: la Constitución solo exige que lo
+  fije una ley (art. 17.4), y lo mismo la regulación de los servicios esenciales en la huelga
+  (art. 28.2) y los términos del asilo (art. 13.4).
+  Fuente: texto de la Constitución, arts. 13.4, 17.4 y 28.2; Sinopsis del art. 13
+  (https://constitucion.congreso.es/detalle-articulo?numero=13), que trata el asilo como derecho de
+  configuración legal (STC 53/2002).
 * «Tutela efectiva» e «indefensión» se reducen a dos condiciones booleanas de un supuesto; el
   capítulo no las define. Lo mismo pasa con «plena igualdad jurídica» en el matrimonio (art. 32.1),
   que se registra como dato booleano.
+  Caso: un procedimiento en el que no se notifica a una parte frente a otro en el que se notifica
+  bien: el primero cae en indefensión y el segundo no.
+  Fuente: Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que
+  describe la indefensión como cláusula de cierre con carácter sustantivo y exige causación judicial
+  (STC 40/2002), y Sinopsis del art. 32
+  (https://constitucion.congreso.es/detalle-articulo?numero=32), que habla de igualdad jurídica entre
+  los cónyuges (Código Civil, art. 66).
 * Los derechos de los arts. 18.1, 30.1, 33.1 y 38 se formalizan en el catálogo, y no con reglas
   propias, porque el texto enuncia el derecho sin fijar condiciones sobre datos. El art. 23.1 sí
   tiene regla propia (`EleccionDeRepresentantes`), además de su entrada en el catálogo.
+  Caso: el art. 18.1 reconoce el derecho al honor, pero sin una regla sobre qué es una intromisión no
+  hay dato finito que lo decida.
+  Fuente: no encontrada en las fuentes admitidas.
 
-Interpretación:
+Interpretaciones:
 * «Todos» y «toda persona» se leen como titularidad de españoles y extranjeros; el régimen de
   ejercicio de los extranjeros es el del art. 13.1 (`TituloI.Capitulo1`), que este módulo no duplica.
+  Caso: un extranjero en situación irregular puede convocar una manifestación, pero no votar en unas
+  generales.
+  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
+  cita la STC 107/1984 y distingue los derechos que alcanzan a los extranjeros del sufragio del
+  art. 23.
 * El art. 14 dice «los españoles son iguales ante la ley»: el catálogo lo registra así, literalmente,
   aunque el principio opere también frente a extranjeros en el ejercicio de los derechos del Título.
+  Caso: una norma que trata peor a un residente extranjero en un derecho que la ley le reconoce
+  vulnera el art. 14 aunque no sea español.
+  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
+  cita la STC 107/1984.
 * El art. 14 prohíbe la «discriminación» por los motivos que enumera y cierra con «cualquier otra
-  condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten
-  trato distinto, al criterio que no atiende a ninguna condición personal o social
-  (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. Que un trato apoyado en un motivo
-  del precepto esté además objetivamente justificado no se modela.
-* Del art. 16.1 se lee que el orden público que acota la libertad es el «protegido por la ley», no
-  que la propia limitación haya de estar prevista en una ley: el modelo lo registra como un dato de
-  la limitación (`ordenPublicoProtegidoPorLaLey`) y no como reserva de ley.
-* El art. 20.4 se modela como lista cerrada de motivos de límite; la remisión a «las leyes que lo
-  desarrollen» se recoge como uno de esos motivos.
+  condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten por
+  sí solos trato distinto, al criterio que no atiende a ninguna condición personal o social
+  (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. La lista no es cerrada: la cláusula
+  final recoge las demás condiciones. Si un trato apoyado en un motivo enumerado admite además
+  justificación objetiva y razonable lo decide `Criterios.motivoEnumeradoAdmiteJustificacion`, y el
+  supuesto lleva el dato en `TratoDistinto.justificacionObjetiva`.
+  Caso: una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con la lectura
+  adoptada está prohibida sin más; con la doctrina de la justificación objetiva, es conforme si es
+  proporcionada a un fin legítimo.
+  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
+  dice que la lista no es cerrada, que los motivos son categorías sospechosas de discriminación y que
+  la prohibición opera cuando falta justificación objetiva y razonable (SSTC 63/2011 y 79/2020), sin
+  decir si los motivos enumerados la admiten.
+* Del art. 16.1 no basta leer que el orden público que acota la libertad es el «protegido por la ley»:
+  la limitación misma ha de estar prevista en una ley. El apartado 1 no lo dice, pero el art. 53.1
+  reserva a la ley la regulación del ejercicio de los derechos de la Sección 1.ª, y la restricción
+  propiamente dicha —el supuesto de hecho y su consecuencia limitativa— entra en esa reserva. El
+  modelo exige las dos cosas: `ordenPublicoProtegidoPorLaLey` y `previstaEnLey`.
+  Caso: una orden ministerial prohíbe cierto culto en la vía pública por orden público sin que
+  ninguna ley lo prevea: el modelo no la admite, porque la limitación no está en una ley.
+  Fuente: texto del art. 53.1 y Sinopsis del art. 53
+  (https://constitucion.congreso.es/detalle-articulo?numero=53), que extiende la reserva a la
+  restricción propiamente dicha y cita la STC 136/2024; la Sinopsis del art. 16
+  (https://constitucion.congreso.es/detalle-articulo?numero=16) no resuelve el punto y exige
+  interpretar restrictivamente las limitaciones (STC 20/1990).
+* El art. 20.4 no enumera los límites en lista cerrada: la Sinopsis los describe como enumeración
+  abierta, por su indeterminación y por el desarrollo del legislador, y el Tribunal Constitucional
+  examina las colisiones con otros bienes constitucionalmente protegidos. El modelo recoge la lista
+  del precepto y añade `MotivoDeLimite.otroBienConstitucional`, que admite límite, frente a la mera
+  conveniencia, que no lo admite.
+  Caso: una publicación que incita al odio contra un colectivo no lesiona el honor de un individuo ni
+  la intimidad ni la protección de la infancia, pero está limitada por el interés general; con la
+  lista cerrada anterior quedaba amparada.
+  Fuente: Sinopsis del art. 20 (https://constitucion.congreso.es/detalle-articulo?numero=20), que
+  habla de enumeración abierta y cita la STC 35/2020 (discurso de odio) y la STC 159/1986 (derechos
+  de otros).
 * El art. 21.2 exige comunicación previa a las reuniones en lugares de tránsito público y a las
   manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la
   autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una
   bifurcación que el texto no resuelve y se registra en `Criterios`.
+  Caso: un grupo se reúne en una plaza sin avisar y no hay riesgo para el orden público: con la
+  lectura adoptada la autoridad no puede prohibirla; con la otra, sí.
+  Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que
+  describe la comunicación como mera declaración de conocimiento, no como autorización, y no la
+  enumera entre las causas de prohibición; el plazo de setenta y dos horas para comunicar la
+  prohibición está en el art. 10 de la LO 9/1983.
 * El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no
   establece un deber general de declarar ni una exención automática por parentesco o secreto
   profesional, y el modelo tampoco.
+  Caso: un abogado citado como testigo sobre los secretos de su cliente: la Constitución solo manda
+  que haya una ley que regule la excepción y el contenido lo da esa ley.
+  Fuente: Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que lo
+  describe como simple habilitación al legislador y exclusión específica del deber de colaborar con
+  la justicia.
 * El art. 25.3 prohíbe a la Administración civil las sanciones que impliquen privación de libertad
   «directa o subsidiariamente». Si el arresto sustitutorio por impago de multa cae en el
   «subsidiariamente» es una bifurcación que el texto no resuelve y se registra en `Criterios`.
+  Caso: una multa administrativa de tráfico impagada que la Administración convierte en cinco días de
+  arresto: prohibida con la lectura adoptada; con la otra solo se prohíbe el arresto impuesto
+  directamente.
+  Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que
+  recoge la prohibición de sanciones que directa o subsidiariamente impliquen privación de libertad y
+  no menciona el arresto sustitutorio; la excepción de las sanciones disciplinarias militares
+  (SSTC 21/1981 y 31/1985) no se modela.
 * La enumeración del art. 24.2 se toma como mínimo: el proceso debe reunir todas las garantías que el
   apartado nombra.
+  Caso: un proceso con todas las garantías nombradas pero con juez parcial sigue siendo irregular,
+  porque el Tribunal Constitucional ha integrado la imparcialidad por la cláusula residual.
+  Fuente: Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que
+  describe esa cláusula residual.
 * El art. 26 prohíbe los Tribunales de Honor sólo en la Administración civil y en las organizaciones
-  profesionales; el modelo no extiende la prohibición al ámbito militar, sobre el que el texto calla.
+  profesionales; el texto calla sobre el ámbito militar, sobre el que decide la ley que lo desarrolla:
+  la LO 5/2005, de la Defensa Nacional, art. 21.2, prohíbe expresamente los Tribunales de Honor en el
+  ámbito militar. El modelo recoge las dos capas por separado, sin atribuir al art. 26 lo que dice la
+  ley.
+  Caso: un tribunal de honor militar que separa a un oficial: el texto constitucional literal no lo
+  prohíbe, pero la LO 5/2005 sí.
+  Fuente: Sinopsis del art. 26 (https://constitucion.congreso.es/detalle-articulo?numero=26), que
+  describe cómo el debate constituyente dejó abierta la persistencia de los tribunales de honor
+  militares, y LO 5/2005, art. 21.2 (fuentes/es/BOE-A-2005-18933.md).
 * El art. 32.1 atribuye el derecho al hombre y a la mujer y no exige que el matrimonio se celebre
   entre personas de distinto sexo; el modelo no lo restringe y sólo modela la igualdad jurídica plena.
+  Caso: dos hombres se casan: el modelo no lo rechaza por el art. 32.
+  Fuente: Sinopsis del art. 32 (https://constitucion.congreso.es/detalle-articulo?numero=32), que
+  explica que la mención del hombre y la mujer es una garantía contra la discriminación de la esposa y
+  que la STC 198/2012 avaló la constitucionalidad del matrimonio entre personas del mismo sexo.
 * El art. 33.2 «de acuerdo con las leyes» se modela como exigencia de ley para delimitar el contenido
-  por la función social.
+  por la función social. La reserva se relativiza en la propiedad, de modo que un reglamento puede
+  colaborar con la ley, pero no sustituirla.
+  Caso: un reglamento que, sin ley, limita el uso de una finca por «función social» no vale; si la ley
+  fija el marco y el reglamento lo completa, sí.
+  Fuente: Sinopsis del art. 33 (https://constitucion.congreso.es/detalle-articulo?numero=33), que
+  cita la STC 37/1987 contra toda operación de deslegalización de la materia.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo2
@@ -134,13 +229,33 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
+  /-- Art. 14: ¿admite justificación objetiva y razonable un trato apoyado en un motivo enumerado?
+  Interpretación: `false` = no, el trato está prohibido por el solo motivo (lectura adoptada por
+  defecto); `true` = la prohibición opera solo cuando falta justificación objetiva, con el test de
+  fin legítimo, congruencia y proporcionalidad.
+  Caso: una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con `false` está
+  prohibida sin más y con `true` es conforme si es proporcionada a un fin legítimo.
+  Fuente: Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que
+  califica los motivos de categorías sospechosas de discriminación y no dice si admiten
+  justificación; el test de justificación objetiva lo recoge la misma Sinopsis con las SSTC 63/2011 y
+  79/2020. -/
+  motivoEnumeradoAdmiteJustificacion : Bool := false
   /-- Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación
   que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede
-  prohibir con las dos razones aunque falte la comunicación. -/
+  prohibir con las dos razones aunque falte la comunicación.
+  Caso: un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no
+  puede prohibirse y con `false` sí.
+  Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no
+  menciona la falta de comunicación entre las causas de prohibición ni de disolución. -/
   comunicacionPreviaEsPresupuestoDeLaProhibicion : Bool := true
   /-- Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago
   de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que
-  la sanción acuerda directamente. -/
+  la sanción acuerda directamente.
+  Caso: una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con
+  `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción.
+  Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que
+  recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de
+  libertad y guarda silencio sobre el arresto sustitutorio. -/
   arrestoSustitutorioProhibido : Bool := true
   deriving Repr, DecidableEq
 
@@ -232,6 +347,45 @@ theorem motivos_prohibidos (m : Motivo) (h : m ≠ .criterioObjetivo) :
     ¬ m.admiteTratoDistinto := by
   cases m <;> simp_all [Motivo.admiteTratoDistinto]
 
+/-- [CE 14] Un trato jurídico distinto, con el motivo en que se apoya y si concurre justificación
+objetiva y razonable (fin legítimo, congruencia y proporcionalidad). -/
+structure TratoDistinto where
+  motivo : Motivo
+  /-- ¿Concurre justificación objetiva y razonable del trato? -/
+  justificacionObjetiva : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 14] Un trato jurídico distinto es conforme con el art. 14 si no se apoya en ningún motivo
+prohibido o si, con la lectura que admite justificación (`Criterios.motivoEnumeradoAdmiteJustificacion`),
+esta concurre. -/
+def TratoDistinto.conforme (t : TratoDistinto) (c : Criterios := {}) : Prop :=
+  t.motivo = .criterioObjetivo ∨
+    (c.motivoEnumeradoAdmiteJustificacion = true ∧ t.justificacionObjetiva = true)
+
+instance (t : TratoDistinto) (c : Criterios) : Decidable (t.conforme c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- Un trato que no atiende a ninguna condición personal o social es conforme. -/
+example : TratoDistinto.conforme ⟨.criterioObjetivo, false⟩ := by decide
+/-- Un trato apoyado en el sexo no lo es, aunque se justifique: es la lectura adoptada por defecto. -/
+example : ¬ TratoDistinto.conforme ⟨.sexo, true⟩ := by decide
+/-- Con la lectura que admite justificación objetiva, el trato justificado es conforme. -/
+example : TratoDistinto.conforme ⟨.sexo, true⟩
+    { motivoEnumeradoAdmiteJustificacion := true } := by decide
+/-- Y sin justificación sigue sin serlo con las dos lecturas. -/
+example : ¬ TratoDistinto.conforme ⟨.sexo, false⟩
+    { motivoEnumeradoAdmiteJustificacion := true } := by decide
+/-- El motivo recogido en la cláusula abierta («cualquier otra condición o circunstancia personal o
+social») tampoco es un criterio objetivo: la lista no es cerrada. -/
+example : ¬ TratoDistinto.conforme ⟨.otraCondicion, false⟩ := by decide
+
+/-- La justificación objetiva cambia el resultado del art. 14 solo con la lectura que la admite: el
+mismo trato fundado en el sexo no es conforme con una lectura y sí con la otra ([CE 14]). -/
+theorem la_justificacion_objetiva_cambia_el_resultado :
+    ¬ TratoDistinto.conforme ⟨.sexo, true⟩ ∧
+      TratoDistinto.conforme ⟨.sexo, true⟩ { motivoEnumeradoAdmiteJustificacion := true } := by
+  decide
+
 /-- [CE 14] Igualdad ante la ley. -/
 def igualdad : Derecho :=
   { nombre := "Igualdad ante la ley", articulo := 14, clase := .derecho, titular := .espanoles }
@@ -305,9 +459,18 @@ def vidaEIntegridad : Derecho :=
 /-! ## Art. 16. Libertad ideológica, religiosa y de culto -/
 
 /-- [CE 16.1] Limitación de las manifestaciones de la libertad ideológica, religiosa y de culto: sólo
-la que sea necesaria para el mantenimiento del orden público protegido por la ley. Interpretación: el
-precepto califica de «protegido por la ley» al orden público, no exige que la limitación esté prevista
-en una ley; el modelo recoge la primera lectura y no la reserva de ley. -/
+la que esté prevista en una ley y sea necesaria para el mantenimiento del orden público protegido por
+la ley.
+Interpretación: el apartado califica de «protegido por la ley» al orden público y no dice que la
+limitación haya de estar prevista en una ley, pero el art. 53.1 reserva a la ley la regulación del
+ejercicio de los derechos de la Sección 1.ª y la restricción propiamente dicha entra en esa reserva;
+por eso el modelo exige las dos cosas, `ordenPublicoProtegidoPorLaLey` y `previstaEnLey`.
+Caso: una orden ministerial prohíbe cierto culto en la vía pública «por orden público» sin que ninguna
+ley lo prevea: con el modelo anterior la limitación era admisible y con el corregido no lo es.
+Fuente: texto del art. 53.1 y Sinopsis del art. 53
+(https://constitucion.congreso.es/detalle-articulo?numero=53), que extiende la reserva de ley a la
+restricción propiamente dicha y cita la STC 136/2024; la Sinopsis del art. 16
+(https://constitucion.congreso.es/detalle-articulo?numero=16) no resuelve el punto. -/
 structure LimitacionDeCreencias where
   /-- El orden público que se protege es el definido por la ley. -/
   ordenPublicoProtegidoPorLaLey : Bool
@@ -315,20 +478,26 @@ structure LimitacionDeCreencias where
   finOrdenPublico : Bool
   /-- Es la necesaria para ese mantenimiento. -/
   necesaria : Bool
+  /-- ¿La prevé una ley? La restricción propiamente dicha está en la reserva de ley del art. 53.1. -/
+  previstaEnLey : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 16.1] La limitación ha de perseguir el orden público tal como lo protege la ley y ser la
-necesaria para mantenerlo. -/
+/-- [CE 16.1] [CE 53.1] La limitación ha de estar prevista en una ley, perseguir el orden público tal
+como lo protege la ley y ser la necesaria para mantenerlo. -/
 def LimitacionDeCreencias.admisible (l : LimitacionDeCreencias) : Prop :=
-  l.ordenPublicoProtegidoPorLaLey = true ∧ l.finOrdenPublico = true ∧ l.necesaria = true
+  l.ordenPublicoProtegidoPorLaLey = true ∧ l.finOrdenPublico = true ∧ l.necesaria = true ∧
+    l.previstaEnLey = true
 
 instance (l : LimitacionDeCreencias) : Decidable l.admisible := by
   unfold LimitacionDeCreencias.admisible; infer_instance
 
-example : LimitacionDeCreencias.admisible ⟨true, true, true⟩ := by decide
-example : ¬ LimitacionDeCreencias.admisible ⟨true, true, false⟩ := by decide
-example : ¬ LimitacionDeCreencias.admisible ⟨true, false, true⟩ := by decide
-example : ¬ LimitacionDeCreencias.admisible ⟨false, true, true⟩ := by decide
+example : LimitacionDeCreencias.admisible ⟨true, true, true, true⟩ := by decide
+example : ¬ LimitacionDeCreencias.admisible ⟨true, true, false, true⟩ := by decide
+example : ¬ LimitacionDeCreencias.admisible ⟨true, false, true, true⟩ := by decide
+example : ¬ LimitacionDeCreencias.admisible ⟨false, true, true, true⟩ := by decide
+/-- Una limitación que ninguna ley prevé no es admisible aunque persiga el orden público y sea la
+necesaria: es la corrección del art. 53.1 ([CE 16.1]). -/
+example : ¬ LimitacionDeCreencias.admisible ⟨true, true, true, false⟩ := by decide
 
 /-- Ninguna limitación de las creencias que no persiga el orden público está amparada por el
 art. 16.1. -/
@@ -346,6 +515,12 @@ theorem limite_no_necesario (l : LimitacionDeCreencias) (h : l.necesaria = false
 límite que el art. 16.1 admite. -/
 theorem limite_ajeno_al_orden_publico_legal (l : LimitacionDeCreencias)
     (h : l.ordenPublicoProtegidoPorLaLey = false) : ¬ l.admisible := by
+  simp [LimitacionDeCreencias.admisible, h]
+
+/-- [CE 16.1] Una limitación que ninguna ley prevé no está amparada por el art. 16.1, leído con la
+reserva de ley del art. 53.1 ([CE 16.1], [CE 53.1]). -/
+theorem limite_sin_ley_no_amparado (l : LimitacionDeCreencias) (h : l.previstaEnLey = false) :
+    ¬ l.admisible := by
   simp [LimitacionDeCreencias.admisible, h]
 
 /-- [CE 16.2] Materias sobre las que nadie puede ser obligado a declarar. -/
@@ -775,7 +950,9 @@ theorem censura_previa_prohibida (m : MomentoDeLaRestriccion) (h : m = .antesDeL
     ¬ m.admiteRestriccion := by
   rw [h]; decide
 
-/-- [CE 20.4] Motivos que pueden limitar las libertades del art. 20. -/
+/-- [CE 20.4] Motivos que pueden limitar las libertades del art. 20. La lista del precepto no es
+cerrada: junto a los motivos que nombra se recoge `otroBienConstitucional`, que es como operan el
+interés general y los derechos de otros, y se distingue de la mera conveniencia. -/
 inductive MotivoDeLimite where
   /-- El respeto a los derechos reconocidos en el Título I. -/
   | derechosDelTituloI
@@ -785,13 +962,16 @@ inductive MotivoDeLimite where
   | intimidad
   | propiaImagen
   | proteccionDeLaJuventudYDeLaInfancia
-  /-- Cualquier otro motivo, como la conveniencia política. -/
-  | otroMotivo
+  /-- Otro bien constitucionalmente protegido, como el interés general o los derechos de otros. -/
+  | otroBienConstitucional
+  /-- Un motivo de mera conveniencia política, que no es ningún bien constitucional. -/
+  | convenienciaPolitica
   deriving Repr, DecidableEq
 
-/-- [CE 20.4] Los límites del precepto son tasados: se enumeran los que la Constitución admite. -/
+/-- [CE 20.4] Los límites del precepto son los bienes constitucionalmente protegidos: cualquier
+motivo lo es menos la mera conveniencia. -/
 def MotivoDeLimite.admiteLimite : MotivoDeLimite → Prop
-  | .otroMotivo => False
+  | .convenienciaPolitica => False
   | _ => True
 
 instance : DecidablePred MotivoDeLimite.admiteLimite := fun m => by
@@ -799,11 +979,22 @@ instance : DecidablePred MotivoDeLimite.admiteLimite := fun m => by
 
 example : MotivoDeLimite.admiteLimite .honor := by decide
 example : MotivoDeLimite.admiteLimite .leyesDeDesarrollo := by decide
-example : ¬ MotivoDeLimite.admiteLimite .otroMotivo := by decide
+example : ¬ MotivoDeLimite.admiteLimite .convenienciaPolitica := by decide
+/-- El interés general, que el texto no enumera, sí limita: la lista no es cerrada ([CE 20.4]). -/
+example : MotivoDeLimite.admiteLimite .otroBienConstitucional := by decide
 
-/-- Un límite a la libertad de expresión que no sea alguno de los del art. 20.4 no está amparado por
-la Constitución. -/
-theorem limite_tasado (m : MotivoDeLimite) (h : m ≠ .otroMotivo) : m.admiteLimite := by
+/-- El art. 20.4 no cierra la lista: un límite fundado en otro bien constitucional —el interés
+general, los derechos de otros— está amparado, y uno que solo invoque la conveniencia política no lo
+está ([CE 20.4]). -/
+theorem la_lista_del_204_es_abierta :
+    MotivoDeLimite.admiteLimite .otroBienConstitucional ∧
+      ¬ MotivoDeLimite.admiteLimite .convenienciaPolitica := by
+  decide
+
+/-- Todo motivo del art. 20.4 es un bien constitucionalmente protegido y, por tanto, admite límite;
+solo la conveniencia política queda fuera ([CE 20.4]). -/
+theorem todo_motivo_es_un_bien_constitucional (m : MotivoDeLimite)
+    (h : m ≠ .convenienciaPolitica) : m.admiteLimite := by
   cases m <;> simp_all [MotivoDeLimite.admiteLimite]
 
 /-- [CE 20.5] Título con el que se acuerda el secuestro de publicaciones, grabaciones y otros medios
@@ -1516,6 +1707,34 @@ theorem tribunales_de_honor_profesionales_prohibidos :
 descarta, y lo registra como no pronunciado. -/
 theorem el_texto_calla_sobre_lo_militar :
     prohibeTribunalDeHonor .administracionMilitar = none := by decide
+
+/-- [CE 26] La prohibición del Tribunal de Honor en el ámbito militar no viene del art. 26, que calla,
+sino de la ley que lo desarrolla: la LO 5/2005, de la Defensa Nacional, art. 21.2, lo prohíbe
+expresamente en ese ámbito. -/
+def prohibidoPorLeyDeDesarrollo : AmbitoDelTribunalDeHonor → Prop
+  | .administracionMilitar => True
+  | _ => False
+
+instance : DecidablePred prohibidoPorLeyDeDesarrollo := fun a => by
+  cases a <;> simp only [prohibidoPorLeyDeDesarrollo] <;> infer_instance
+
+example : prohibidoPorLeyDeDesarrollo .administracionMilitar := by decide
+example : ¬ prohibidoPorLeyDeDesarrollo .administracionCivil := by decide
+
+/-- Dos capas: el art. 26 prohíbe el Tribunal de Honor en la Administración civil y en las
+organizaciones profesionales, y la LO 5/2005, art. 21.2, lo prohíbe en la Administración militar. Entre
+las dos, ningún ámbito queda sin prohibición, aunque el art. 26 por sí solo no alcance al militar
+([CE 26]). -/
+theorem en_ningun_ambito_cabe_el_tribunal_de_honor (a : AmbitoDelTribunalDeHonor) :
+    a.prohibido ∨ prohibidoPorLeyDeDesarrollo a := by
+  cases a <;> decide
+
+/-- El tribunal de honor militar que separa a un oficial no lo prohíbe el texto del art. 26, pero sí la
+ley que lo desarrolla: la diferencia entre las dos capas cambia el resultado ([CE 26]). -/
+theorem lo_militar_lo_prohibe_la_ley :
+    ¬ AmbitoDelTribunalDeHonor.prohibido .administracionMilitar ∧
+      prohibidoPorLeyDeDesarrollo .administracionMilitar := by
+  decide
 
 /-! ## Art. 27. Educación -/
 

@@ -24,18 +24,48 @@ Simplificaciones:
   Se toma la declaración del estado como dato de `Coyuntura` y no se formaliza aquí quién la acuerda
   ni con qué mayoría: eso está en el art. 116 (Título V), al que se enlaza en
   `suspendidoEnCoyuntura`.
+  Caso: declarado el estado de alarma, los derechos del art. 55.1 no pueden suspenderse; en excepción
+  o en sitio, sí.
+  Fuente: LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55
+  (https://constitucion.congreso.es/detalle-articulo?numero=55), que recoge que el estado de alarma no
+  consiente la suspensión de ninguno de esos derechos (STC 148/2021).
 * El art. 55.2 no fija ni la forma, ni los casos, ni el contenido del control parlamentario o de la
   intervención judicial: se modelan como requisitos que la ley orgánica debe cumplir.
-* No se formaliza el alcance de la suspensión (qué parte de cada derecho cede): el art. 55 dice qué
-  derechos pueden suspenderse, no en qué medida.
+  Caso: una ley orgánica que prevé la suspensión del art. 18.3 para un sospechoso de terrorismo sin
+  intervención de un juez no cumple el art. 55.2.
+  Fuente: Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que
+  exige la necesaria intervención judicial y el adecuado control parlamentario.
+* El alcance de la suspensión no lo fija el art. 55, que dice qué derechos pueden suspenderse y no en
+  qué medida: lo fija la ley de desarrollo. La LO 4/1981 concreta las potestades que habilita la
+  suspensión de cada derecho (arts. 16 a 23: detención de hasta diez días, registros domiciliarios,
+  intervención de comunicaciones, limitaciones a la circulación, suspensión de publicaciones sin
+  censura previa, prohibición de reuniones y de huelgas) y su art. 32.3 añade, para el estado de sitio,
+  la suspensión de las garantías del detenido del art. 17.3. El modelo lo registra en
+  `potestadesPorDerecho`, que no añade potestades al texto constitucional sino que recoge las que la
+  ley habilita.
+  Caso: declarado el estado de excepción con suspensión del art. 17, la Autoridad gubernativa puede
+  detener hasta diez días (art. 16.1 de la LO 4/1981) con asistencia de abogado; en el estado de sitio
+  podría suspenderse también esa asistencia.
+  Fuente: LO 4/1981, arts. 16 a 23 y 32.3 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55
+  (https://constitucion.congreso.es/detalle-articulo?numero=55), que exige que la suspensión dure el
+  tiempo mínimo indispensable.
 
-Interpretación:
+Interpretaciones:
 * El art. 55.1 enumera artículos enteros (17, 19, 21) y apartados sueltos (18.2, 18.3, 20.1.a,
   20.1.d, 20.5, 28.2, 37.2). Un derecho referido sin apartado (`apartado := none`) es el artículo
   entero: por eso «el artículo 17» comprende el 17.3 y no puede suspenderse así en estado de
   excepción, mientras que sus apartados 1, 2 y 4 sí pueden suspenderse por separado.
-* De las letras del art. 20.1 solo se suspenden la a) y la d): la b) (creación literaria y
-  artística) y la c) (libertad de cátedra) quedan fuera de la lista.
+  Caso: un detenido en estado de excepción conserva la asistencia de abogado del art. 17.3; en estado
+  de sitio podría perderla.
+  Fuente: texto del art. 55.1, LO 4/1981, arts. 16.1 y 32.3
+  (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55
+  (https://constitucion.congreso.es/detalle-articulo?numero=55).
+* De las letras del art. 20.1 solo se suspenden la a) y la d): la b) (creación literaria y artística)
+  y la c) (libertad de cátedra) quedan fuera de la lista.
+  Caso: en estado de excepción se pueden suspender las emisiones de radio (art. 20.1.a), pero no la
+  libertad de cátedra (art. 20.1.c).
+  Fuente: texto del art. 55.1, LO 4/1981, art. 21.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del
+  art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que nombra las letras a) y d).
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo5
@@ -199,6 +229,100 @@ example : suspendidoEnCoyuntura { estado := some .sitio } { articulo := 17, apar
 /-- Declarado el estado de excepción, el art. 17.3 no. -/
 example : suspendidoEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
     false := by decide
+
+/-! ## Alcance de la suspensión: lo que habilita la ley de desarrollo (art. 55.1)
+
+El art. 55 no dice en qué medida cede cada derecho. Lo concreta la LO 4/1981, de los estados de
+alarma, excepción y sitio: sus arts. 16 a 23 describen las potestades que la Autoridad gubernativa
+puede ejercer cuando la autorización del Congreso comprende la suspensión de un derecho, y su
+art. 32.3 añade, para el estado de sitio, la suspensión de las garantías del detenido del art. 17.3.
+`potestadesPorDerecho` es esa tabla: no atribuye potestades al texto constitucional, sino que registra
+las que la ley habilita. -/
+
+/-- [CE 55.1] Potestades que la ley de desarrollo habilita al suspenderse un derecho. -/
+inductive Potestad where
+  /-- Detención por la Autoridad gubernativa de hasta diez días (LO 4/1981, art. 16.1). -/
+  | detencionHastaDiezDias
+  /-- Inspecciones y registros domiciliarios (LO 4/1981, art. 17.1). -/
+  | registrosDomiciliarios
+  /-- Intervención de toda clase de comunicaciones (LO 4/1981, art. 18.1). -/
+  | intervencionDeComunicaciones
+  /-- Prohibir la circulación, exigir identificación y delimitar zonas de seguridad (LO 4/1981,
+  art. 20). -/
+  | limitacionesALaCirculacion
+  /-- Suspender publicaciones, emisiones y representaciones, y secuestrarlas, sin censura previa
+  (LO 4/1981, art. 21). -/
+  | suspensionDePublicaciones
+  /-- Someter a autorización previa, prohibir o disolver reuniones y manifestaciones (LO 4/1981,
+  art. 22). -/
+  | prohibicionDeReuniones
+  /-- Prohibir las huelgas y las medidas de conflicto colectivo (LO 4/1981, art. 23). -/
+  | prohibicionDeHuelga
+  /-- En estado de sitio, suspender las garantías jurídicas del detenido del art. 17.3 (LO 4/1981,
+  art. 32.3). -/
+  | suspensionDeGarantiasDelDetenido
+  deriving Repr, DecidableEq
+
+/-- [CE 55.1] Potestades que la LO 4/1981 habilita al suspenderse cada derecho; vacío cuando la ley no
+habilita ninguna. -/
+def potestadesPorDerecho (d : Derecho) : List Potestad :=
+  match d.articulo, d.apartado with
+  | 17, some 3 => [.suspensionDeGarantiasDelDetenido]
+  | 17, _ => [.detencionHastaDiezDias]
+  | 18, some 2 => [.registrosDomiciliarios]
+  | 18, some 3 => [.intervencionDeComunicaciones]
+  | 19, _ => [.limitacionesALaCirculacion]
+  | 21, _ => [.prohibicionDeReuniones]
+  | 28, some 2 => [.prohibicionDeHuelga]
+  | 37, some 2 => [.prohibicionDeHuelga]
+  | 20, _ =>
+    if (d.apartado == some 1 ∧ (d.letra == some 'a' ∨ d.letra == some 'd')) ∨ d.apartado == some 5
+    then [.suspensionDePublicaciones] else []
+  | _, _ => []
+
+/-- Suspendido el artículo 17, la ley habilita la detención de hasta diez días ([CE 55.1]). -/
+example : potestadesPorDerecho { articulo := 17 } = [.detencionHastaDiezDias] := by decide
+/-- Suspendido el 18.3, la intervención de comunicaciones. -/
+example : potestadesPorDerecho { articulo := 18, apartado := some 3 } =
+    [.intervencionDeComunicaciones] := by decide
+/-- Suspendido el 20.1.a, la suspensión de publicaciones y emisiones. -/
+example : potestadesPorDerecho { articulo := 20, apartado := some 1, letra := some 'a' } =
+    [.suspensionDePublicaciones] := by decide
+/-- Suspendido el 17.3 (solo cabe en el estado de sitio), las garantías del detenido. -/
+example : potestadesPorDerecho { articulo := 17, apartado := some 3 } =
+    [.suspensionDeGarantiasDelDetenido] := by decide
+/-- El 18.1 no está en la lista del art. 55.1 y la ley no habilita nada por su suspensión. -/
+example : potestadesPorDerecho { articulo := 18, apartado := some 1 } = [] := by decide
+
+/-- Cada derecho de la lista del art. 55.1 tiene al menos una potestad en la ley de desarrollo
+([CE 55.1], LO 4/1981, arts. 16 a 23 y 32.3). -/
+theorem la_lista_tiene_potestades :
+    listaSuspendibles.all (fun d => !(potestadesPorDerecho d).isEmpty) = true := by
+  decide
+
+/-- Ningún derecho fuera de la lista del art. 55.1 tiene potestad asociada: la tabla de la ley solo
+alcanza a los derechos que la Constitución permite suspender ([CE 55.1]). -/
+theorem solo_la_lista_tiene_potestad :
+    ((List.range 46).flatMap (fun i => preceptosDe (i + 10))).all (fun p =>
+      (potestadesPorDerecho (dePrecepto p)).isEmpty == !(suspendible (dePrecepto p))) = true := by
+  decide
+
+/-- Las garantías del detenido del art. 17.3 solo las habilita el estado de sitio: en el de excepción
+el derecho no es suspendible y la tabla no da potestad alguna sobre él ([CE 55.1], LO 4/1981,
+art. 32.3). -/
+theorem las_garantias_del_detenido_solo_en_sitio :
+    suspendibleEn .excepcion { articulo := 17, apartado := some 3 } = false ∧
+      suspendibleEn .sitio { articulo := 17, apartado := some 3 } = true ∧
+      potestadesPorDerecho { articulo := 17, apartado := some 3 } =
+        [.suspensionDeGarantiasDelDetenido] := by
+  decide
+
+/-- La suspensión del derecho de huelga habilita prohibirla; la de la libertad sindical no está en la
+lista y no habilita nada ([CE 55.1], LO 4/1981 art. 23). -/
+theorem la_huelga_si_la_sindical_no :
+    potestadesPorDerecho { articulo := 28, apartado := some 2 } = [.prohibicionDeHuelga] ∧
+      potestadesPorDerecho { articulo := 28, apartado := some 1 } = [] := by
+  decide
 
 /-! ## Suspensión individual (art. 55.2) -/
 

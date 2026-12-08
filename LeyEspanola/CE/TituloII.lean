@@ -40,19 +40,41 @@ Simplificaciones:
 * El refrendo se modela con los refrendantes que el precepto admite para cada acto
   (`refrendantesValidos`); cuál de los Ministros es el «competente» del [CE 64.1] depende de la
   materia y queda fuera, así que se admite a cualquiera de ellos.
+  Caso: un real decreto de nombramiento de un embajador refrendado por el Ministro de Agricultura: el
+  modelo lo da por válido porque cualquier Ministro vale, mientras que el art. 64.1 pide el
+  competente.
+  Fuente: Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), que
+  recoge la fórmula «el Presidente del Gobierno y, en su caso, los Ministros competentes» y no da
+  regla alguna para decidir qué Ministro es el competente.
 * El tutor del art. 60 y el consorte del art. 58 no son órganos: son personas con los datos que el
   texto les exige, para poder comprobarlos. `FuncionConstitucional` es el catálogo de funciones que
   el modelo distingue para aplicar el art. 58, no una lista cerrada del texto.
+  Caso: una tutora con cargo político (una ministra) queda excluida por [CE 60.2]; el modelo lo
+  comprueba con los datos de la persona, sin hacer falta un órgano «Tutor».
+  Fuente: Sinopsis del art. 60 (https://constitucion.congreso.es/detalle-articulo?numero=60), que
+  describe la tutela como figura ad hoc, distinta de la regencia y de las tutelas del Código Civil.
 * Los datos `Bool` de las estructuras de entrada (arts. 59.5, 62, 63.2, 64 y 65) son datos del caso:
   el modelo comprueba la conjunción de lo que el precepto exige, sin conectarlos con los módulos que
   regulan esas materias.
+  Caso: el modelo da por buena una actuación de la Regente si el dato «actúa en nombre del Rey» viene
+  a `true`, sin saber de dónde sale ese dato; si alguien lo rellena mal, el resultado cambia.
+  Fuente: no encontrada en las fuentes admitidas.
 
 Interpretación: la representación del art. 57.1 opera en todos los niveles. Cada descendiente se
 sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico
 sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en
 que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija
 el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos.
-`RutasConformes` comprueba que las posiciones de la ruta respetan ese orden.
+`RutasConformes` comprueba que las posiciones de la ruta respetan ese orden. La regla del prefijo se
+apoya en el texto del art. 57.1 y en la Sinopsis, que la lee como que ningún integrante de una línea
+posterior es llamado mientras haya descendientes de una línea anterior; la representación en
+generaciones de más de dos niveles no la trata la Sinopsis y es una extensión por analogía del propio
+precepto.
+Caso: el Rey tiene dos hijas; la mayor ha premuerto y deja un hijo varón: el nieto precede a la hija
+menor, aunque la hija menor esté viva.
+Fuente: texto del art. 57.1 y Sinopsis del art. 57
+(https://constitucion.congreso.es/detalle-articulo?numero=57), que describe la prioridad de los nietos
+sobre padres, tíos y hermanos del Rey fallecido o que abdica.
 -/
 
 namespace LeyEspanola.CE.TituloII
@@ -61,10 +83,25 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 59.1: «el padre o la madre del Rey» no fija orden entre ambos. `false` = se prefiere al
-  padre, que es el orden en que los nombra el precepto (lectura adoptada por defecto); `true` = se
-  prefiere a la madre. -/
+  /-- Art. 59.1: «el padre o la madre del Rey» no fija orden entre ambos, y la misma elección vale
+  para el llamamiento de la tutela del art. 60.1.
+  Interpretación: `false` = se prefiere al padre, que es el orden en que los nombra el precepto
+  (lectura adoptada por defecto); `true` = se prefiere a la madre.
+  Caso: el padre y la madre del Rey menor viven y son mayores de edad: quién ejerce la Regencia
+  depende del criterio.
+  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59), que
+  nombra «el padre o la madre» sin fijar orden y no dice cuál prefiere. -/
   madreAntesQueElPadre : Bool := false
+  /-- Art. 60.1: ¿un tutor testamentario que no reúne los requisitos cuenta como no nombrado?
+  Interpretación: `true` = sí, y el llamamiento pasa al padre o a la madre (lectura adoptada por
+  defecto); `false` = el testamento sí lo nombró, de modo que no se llama al progenitor y, en su
+  defecto, nombran las Cortes Generales.
+  Caso: el Rey difunto nombró tutor en su testamento a un tío de 17 años: con `true` pasa al padre o a
+  la madre viudos y con `false` nombran las Cortes Generales.
+  Fuente: texto del art. 60.1, «si no lo hubiese nombrado», y Sinopsis del art. 60
+  (https://constitucion.congreso.es/detalle-articulo?numero=60), que describe los requisitos del tutor
+  testamentario pero no qué ocurre si el nombrado no los cumple. -/
+  testamentarioInvalidoCuentaComoNoNombrado : Bool := true
   deriving Repr, DecidableEq
 
 /-! ## Datos comunes: edad, sexo y persona
@@ -392,7 +429,12 @@ sucesión «en la forma que más convenga a los intereses de España»: el model
 se pasa a las Cortes, porque el contenido de esa decisión no es una regla comprobable.
 Interpretación: el art. 57.1 llama a todos los sucesores de Juan Carlos I, no solo a los
 descendientes del Rey reinante, así que `l` ha de contener todos los sucesores vivos de la dinastía;
-extinguida esa lista, deciden las Cortes. -/
+extinguida esa lista, deciden las Cortes.
+Caso: el Rey reinante no tiene descendientes pero sí un hermano vivo: no deciden las Cortes, hereda el
+hermano; solo si no queda ningún sucesor de Juan Carlos I pasan a decidir las Cortes.
+Fuente: Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que
+señala que los llamamientos del art. 57.1 no vienen limitados y que por eso el apartado 3 es de muy
+improbable activación, y texto del art. 57.1. -/
 def via (l : List Descendiente) : Via :=
   if sucesion l = [] then .cortesGenerales else .ordenRegular
 
@@ -423,7 +465,10 @@ structure Matrimonio where
 /-- [CE 57.4] Quien teniendo derecho a la sucesión contrae matrimonio contra la expresa prohibición
 del Rey y de las Cortes Generales queda excluido por sí y por sus descendientes.
 Interpretación: el texto exige la prohibición de ambos («del Rey y de las Cortes Generales»). La
-exclusión de los descendientes la aplica `ExcluidoEnLaRama`, no este predicado. -/
+exclusión de los descendientes la aplica `ExcluidoEnLaRama`, no este predicado.
+Caso: el Rey prohíbe un matrimonio y las Cortes no: el heredero que se casa no queda excluido.
+Fuente: Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que exige
+el concurso de ambas voluntades. -/
 def ExcluidoPorMatrimonio (m : Matrimonio) : Prop :=
   m.prohibicionDelRey = true ∧ m.prohibicionDeLasCortes = true ∧ m.contraido = true
 
@@ -480,7 +525,9 @@ example : ¬ EsJefeDelEstado .cortesGenerales := by decide
 theorem solo_el_rey_es_jefe_del_estado (o : Organo) (h : EsJefeDelEstado o) : o = .rey := by
   cases o <;> simp_all [EsJefeDelEstado]
 
-/-- [CE 56.1] [CE 62] [CE 63] [CE 65] Funciones que el Rey ejerce. -/
+/-- [CE 56.1] [CE 62] [CE 63] [CE 65] Funciones que el Rey ejerce. Además de las que enumeran los
+arts. 62, 63 y 65, el texto atribuye al Rey nombramientos y disoluciones en los arts. 92.2, 99.5, 115,
+122.3, 123.2, 124.4, 159.1 y 160, y también se registran. -/
 inductive FuncionDelRey where
   | sancionarLeyes
   | promulgarLeyes
@@ -507,26 +554,58 @@ inductive FuncionDelRey where
   | hacerLaPaz
   | nombrarYRelevarLaCasa
   | distribuirLaAsignacion
+  /-- [CE 115.1] Decretar la disolución anticipada de las Cámaras, a propuesta del Presidente del
+  Gobierno. -/
+  | disolverCortesAnticipadamente
+  /-- [CE 122.3] Nombrar a los veinte vocales del Consejo General del Poder Judicial. -/
+  | nombrarVocalesDelConsejoGeneralDelPoderJudicial
+  /-- [CE 123.2] Nombrar al Presidente del Tribunal Supremo. -/
+  | nombrarPresidenteDelTribunalSupremo
+  /-- [CE 124.4] Nombrar al Fiscal General del Estado. -/
+  | nombrarFiscalGeneralDelEstado
+  /-- [CE 159.1] Nombrar a los doce miembros del Tribunal Constitucional. -/
+  | nombrarMagistradosDelTribunalConstitucional
+  /-- [CE 160] Nombrar al Presidente del Tribunal Constitucional. -/
+  | nombrarPresidenteDelTribunalConstitucional
   deriving Repr, DecidableEq
 
 /-- [CE 56.1] Precepto que atribuye expresamente cada función del Rey: el art. 62 para las que
-enumera su lista, el art. 63 para las relaciones internacionales y la guerra, y el art. 65 para la
-Casa y la asignación. El art. 56.1 dice que el Rey ejerce «las funciones que le atribuyen
-expresamente la Constitución y las leyes»: esta es la tabla que lo comprueba.
-Simplificación: el modelo se limita a los arts. 62, 63 y 65; el texto atribuye además funciones al
-Rey en otros preceptos (arts. 92.2, 99, 100, 115, 117.2, 122.3, 123.2, 124.4, 159.1 y 160) y remite
-a «las leyes», que no se pueden enumerar aquí. -/
+enumera su lista, el art. 63 para las relaciones internacionales y la guerra, el art. 65 para la Casa
+y la asignación y, además, los preceptos que atribuyen al Rey un nombramiento o una disolución fuera de
+esos artículos: el 92.2 (convocatoria del referéndum), el 99 (propuesta y nombramiento del Presidente
+del Gobierno y disolución del apartado 5), el 115 (disolución anticipada), el 122.3 (vocales del
+Consejo General del Poder Judicial), el 123.2 (Presidente del Tribunal Supremo), el 124.4 (Fiscal
+General del Estado), el 159.1 (miembros del Tribunal Constitucional) y el 160 (Presidente del Tribunal
+Constitucional). El art. 56.1 dice que el Rey ejerce «las funciones que le atribuyen expresamente la
+Constitución y las leyes»: esta es la tabla que lo comprueba. El art. 117.2 no atribuye ninguna
+función al Rey —trata de la inamovilidad de los jueces— y por eso no aparece.
+Simplificación: quedan fuera las funciones que el texto remite a «las leyes», que no se pueden
+enumerar aquí, y el nombramiento de los demás miembros del Gobierno del art. 100, que el art. 62.e ya
+recoge.
+Caso: el Rey nombra al Presidente del Tribunal Supremo (123.2) y declara la guerra (63.3): el modelo
+registra las dos funciones y cita el precepto que atribuye cada una.
+Fuente: texto de la Constitución, arts. 62, 63, 65, 92.2, 99, 115, 122.3, 123.2, 124.4, 159.1 y 160;
+Sinopsis del art. 56 (https://constitucion.congreso.es/detalle-articulo?numero=56), que cita como
+atribuciones expresas los arts. 62 y 63, y además el 65, el 57, el 61.1 y el 64. -/
 def preceptoQueLaAtribuye : FuncionDelRey → Precepto
+  | .convocarReferendum => { articulo := 92, apartado := some 2 }
+  | .disolverCortesArticulo99 => { articulo := 99, apartado := some 5 }
+  | .disolverCortesAnticipadamente => { articulo := 115, apartado := some 1 }
+  | .nombrarVocalesDelConsejoGeneralDelPoderJudicial => { articulo := 122, apartado := some 3 }
+  | .nombrarPresidenteDelTribunalSupremo => { articulo := 123, apartado := some 2 }
+  | .nombrarFiscalGeneralDelEstado => { articulo := 124, apartado := some 4 }
+  | .nombrarMagistradosDelTribunalConstitucional => { articulo := 159, apartado := some 1 }
+  | .nombrarPresidenteDelTribunalConstitucional => { articulo := 160 }
   | .acreditarEmbajadores | .manifestarConsentimientoEnTratados
   | .declararLaGuerra | .hacerLaPaz => { articulo := 63 }
   | .nombrarYRelevarLaCasa | .distribuirLaAsignacion => { articulo := 65 }
   | _ => { articulo := 62 }
 
-/-- Toda función que el modelo registra está atribuida expresamente por uno de los preceptos que la
-Constitución dedica a las funciones del Rey ([CE 56.1]). -/
+/-- Toda función que el modelo registra está atribuida expresamente por un precepto de la Constitución,
+sea uno de los que enumeran las funciones del Rey o el que atribuye el nombramiento o la disolución de
+que se trate ([CE 56.1]). -/
 theorem toda_funcion_esta_atribuida (f : FuncionDelRey) :
-    (preceptoQueLaAtribuye f).articulo = 62 ∨ (preceptoQueLaAtribuye f).articulo = 63 ∨
-      (preceptoQueLaAtribuye f).articulo = 65 := by
+    (preceptoQueLaAtribuye f).articulo ∈ [62, 63, 65, 92, 99, 115, 122, 123, 124, 159, 160] := by
   cases f <;> decide
 
 /-- La sanción y la promulgación de las leyes son funciones del Rey por el art. 62, no por el 56.1:
@@ -538,6 +617,23 @@ theorem sancionar_esta_atribuida_por_el_62 :
 [CE 63.3]). -/
 theorem declarar_la_guerra_esta_atribuida_por_el_63 :
     preceptoQueLaAtribuye .declararLaGuerra = { articulo := 63 } := rfl
+
+/-- El nombramiento del Presidente del Tribunal Supremo lo atribuye el art. 123.2, que es el precepto
+que hay que citar; el art. 117.2 no atribuye ninguna función al Rey ([CE 56.1]). -/
+example : preceptoQueLaAtribuye .nombrarPresidenteDelTribunalSupremo =
+    { articulo := 123, apartado := some 2 } := by decide
+
+/-- La convocatoria del referéndum la atribuye el art. 92.2, no el art. 62 ([CE 56.1], [CE 92.2]). -/
+example : preceptoQueLaAtribuye .convocarReferendum = { articulo := 92, apartado := some 2 } := by
+  decide
+
+/-- Las funciones de nombramiento que el texto atribuye fuera de los arts. 62, 63 y 65 se registran con
+su precepto: el Fiscal General del Estado por el 124.4 y los miembros del Tribunal Constitucional por
+el 159.1 ([CE 56.1]). -/
+theorem los_nombramientos_fuera_del_62 (f : FuncionDelRey)
+    (h : f = .nombrarFiscalGeneralDelEstado ∨ f = .nombrarMagistradosDelTribunalConstitucional) :
+    (preceptoQueLaAtribuye f).articulo ≠ 62 := by
+  rcases h with h | h <;> rw [h] <;> decide
 
 /-- [CE 56.2] El título del Rey es el de Rey de España; podrá utilizar los demás que correspondan
 a la Corona. -/
@@ -887,28 +983,52 @@ structure Tutela where
   porLasCortes : Option CandidatoATutor := none
   deriving Repr, DecidableEq
 
+/-- [CE 60.1] ¿El testamento ocupa el llamamiento a la tutela, de modo que no se llame al padre ni a la
+madre? Con la lectura adoptada solo lo ocupa el tutor testamentario que reúne los requisitos; con la
+literal, cualquier nombramiento, aunque el nombrado no valga. -/
+def Tutela.testamentoOcupaElLlamamiento (t : Tutela) (c : Criterios := {}) : Bool :=
+  match t.testamentario with
+  | none => false
+  | some l =>
+    decide (TutorTestamentarioValido l.persona ∧ l.Valido) ||
+      !c.testamentarioInvalidoCuentaComoNoNombrado
+
 /-- [CE 60.1] Candidatos a la tutela, en el orden del precepto: el nombrado en el testamento del
 Rey difunto si es mayor de edad y español de nacimiento; si no lo hay, el padre o la madre mientras
 permanezcan viudos; y, en su defecto, el nombrado por las Cortes Generales. En todos los casos se
 exige lo que piden los arts. 60.1 y 60.2 (`CandidatoATutor.Valido`).
 Interpretación: el texto dice «si no lo hubiese nombrado»; el modelo lee que un tutor testamentario
-que no reúne los requisitos del precepto no es tutor y el llamamiento pasa al siguiente. -/
-def Tutela.candidatos (t : Tutela) : List Persona :=
-  (match t.testamentario with
+que no reúne los requisitos del precepto no es tutor y el llamamiento pasa al siguiente. La otra
+lectura —que el testamento sí lo nombró y el llamamiento va directo a las Cortes— se obtiene con
+`Criterios.testamentarioInvalidoCuentaComoNoNombrado`. El orden entre el padre y la madre lo decide
+`Criterios.madreAntesQueElPadre`, el mismo criterio del art. 59.1.
+Caso: el Rey difunto nombró tutor en su testamento a un tío de 17 años: con la lectura adoptada entra
+el padre viudo; con la literal, no se llama al progenitor y nombran las Cortes Generales.
+Fuente: texto del art. 60.1 y Sinopsis del art. 60
+(https://constitucion.congreso.es/detalle-articulo?numero=60), que enumera los requisitos del tutor
+testamentario y su preferencia, pero no resuelve el caso del nombrado que no los cumple. -/
+def Tutela.candidatos (t : Tutela) (c : Criterios := {}) : List Persona :=
+  let testamento :=
+    match t.testamentario with
     | some l => if TutorTestamentarioValido l.persona ∧ l.Valido then [l.persona] else []
-    | none => []) ++
-  (match t.padre with
+    | none => []
+  let padre :=
+    match t.padre with
     | some l => if t.padreViudo = true ∧ l.Valido then [l.persona] else []
-    | none => []) ++
-  (match t.madre with
+    | none => []
+  let madre :=
+    match t.madre with
     | some l => if t.madreViuda = true ∧ l.Valido then [l.persona] else []
-    | none => []) ++
-  (match t.porLasCortes with
+    | none => []
+  let progenitores := if c.madreAntesQueElPadre then madre ++ padre else padre ++ madre
+  let cortes :=
+    match t.porLasCortes with
     | some l => if l.Valido then [l.persona] else []
-    | none => [])
+    | none => []
+  testamento ++ (if t.testamentoOcupaElLlamamiento c then [] else progenitores) ++ cortes
 
 /-- [CE 60.1] Tutor del Rey menor: el primero de los llamados en el orden del precepto. -/
-def tutor (t : Tutela) : Option Persona := (Tutela.candidatos t).head?
+def tutor (t : Tutela) (c : Criterios := {}) : Option Persona := (t.candidatos c).head?
 
 def elAbuelo : CandidatoATutor := { persona := { nombre := "el abuelo", sexo := .varon, edad := 70 } }
 def elPadreTutor : CandidatoATutor := { persona := elPadre, parentesco := .padre }
@@ -951,6 +1071,23 @@ de nacimiento, el llamamiento pasa al siguiente ([CE 60.1]). -/
 theorem el_testamento_no_basta :
     tutor { testamentario := some elTutorMenor, porLasCortes := some elAbuelo } =
       some elAbuelo.persona := by
+  decide
+
+/-- Con la lectura literal del «si no lo hubiese nombrado», el testamento ocupa el llamamiento aunque
+el nombrado no valga: no se llama al padre o a la madre y nombran las Cortes ([CE 60.1]). -/
+theorem el_testamento_invalido_cambia_el_tutor :
+    tutor { testamentario := some elTutorMenor, padre := some elPadreTutor, padreViudo := true,
+            porLasCortes := some elAbuelo } = some elPadre ∧
+      tutor { testamentario := some elTutorMenor, padre := some elPadreTutor, padreViudo := true,
+              porLasCortes := some elAbuelo }
+          { testamentarioInvalidoCuentaComoNoNombrado := false } =
+        some elAbuelo.persona := by
+  decide
+
+/-- El criterio del art. 59.1 se aplica también al llamamiento de la tutela: con él, la madre viuda va
+antes que el padre viudo ([CE 60.1]). -/
+example : tutor { padre := some elPadreTutor, padreViudo := true, madre := some laMadreTutora,
+                  madreViuda := true } { madreAntesQueElPadre := true } = some laMadre := by
   decide
 
 /-- [CE 60.1] Lo que las Cortes Generales pueden acordar al nombrar tutor: nombrar a quien no es
@@ -1242,7 +1379,12 @@ inductive Refrendante where
 Gobierno y, en su caso, los Ministros competentes; la propuesta y el nombramiento del Presidente del
 Gobierno y la disolución prevista en el art. 99, por el Presidente del Congreso. El nombramiento y
 relevo de los miembros de la Casa no se refrenda (art. 56.3, en relación con el art. 65.2).
-Simplificación: cuál sea el Ministro competente depende de la materia y queda fuera del modelo. -/
+Simplificación: cuál sea el Ministro competente depende de la materia y queda fuera del modelo.
+Caso: el Rey nombra a un miembro de su Casa: no necesita refrendo; si disuelve las Cortes por el
+art. 99.5, lo refrenda el Presidente del Congreso y no el del Gobierno.
+Fuente: Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), cuya
+asignación de refrendantes coincide con la del modelo y añade las excepciones del art. 65.2 y los
+actos de carácter estrictamente privado. -/
 def refrendantesValidos : FuncionDelRey → List Refrendante
   | .proponerCandidatoAPresidente | .nombrarPresidente | .disolverCortesArticulo99 =>
     [.presidenteDelCongreso]
