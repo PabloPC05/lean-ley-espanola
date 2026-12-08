@@ -10,1495 +10,1864 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Interpretación**: lectura fijada en el código.
 - **Simplificación**: parte del precepto que se deja fuera o se modela de forma más pobre.
 - **Duda**: cuestión abierta que se ha dejado anotada.
+- **Laguna**: hueco procedimental del propio texto constitucional (algo que el procedimiento
+  no resuelve, p. ej. qué pasa si el Senado actúa fuera de plazo en el art. 90).
+- **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
+  «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 174 (14 criterios, 104 interpretaciones, 56 simplificaciones, 0 dudas). Sin caso concreto: 174. Sin fuente que la respalde: 174.
+Total: 212 (25 criterios, 131 interpretaciones, 56 simplificaciones, 0 dudas, 0 lagunas, 0 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
+## Niveles de garantía
 
-## Artículo 1
+Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
-### Interpretación · [CE 1.2] [CE 1.3] [CE 2] [CE 3.1] [CE 3.2] [CE 4.1] [CE 4.2] [CE 5] [CE 6] [CE 7] [CE 8.1] [CE 8.2] [CE 9.1] [CE 9.3] [CE 1.1] [CE 3.3] [CE 9.2] · `(módulo)`
+### (a) Probado por el kernel de Lean
+
+Estado de `lake build`: compila. Teoremas: 806. Casos (`example`): 1572.
+Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
+`native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
+las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
+
+<details><summary>Por módulo</summary>
+
+| Módulo | Teoremas | Casos |
+|---|---|---|
+| `LeyEspanola/CE/Disposiciones.lean` | 41 | 80 |
+| `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
+| `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
+| `LeyEspanola/CE/TituloI/Capitulo2.lean` | 101 | 215 |
+| `LeyEspanola/CE/TituloI/Capitulo3.lean` | 13 | 24 |
+| `LeyEspanola/CE/TituloI/Capitulo4.lean` | 19 | 24 |
+| `LeyEspanola/CE/TituloI/Capitulo5.lean` | 21 | 24 |
+| `LeyEspanola/CE/TituloII.lean` | 62 | 123 |
+| `LeyEspanola/CE/TituloIII/Camaras.lean` | 98 | 154 |
+| `LeyEspanola/CE/TituloIII/Leyes.lean` | 55 | 85 |
+| `LeyEspanola/CE/TituloIII/Tratados.lean` | 18 | 30 |
+| `LeyEspanola/CE/TituloIV.lean` | 29 | 106 |
+| `LeyEspanola/CE/TituloIX.lean` | 52 | 94 |
+| `LeyEspanola/CE/TituloPreliminar.lean` | 30 | 52 |
+| `LeyEspanola/CE/TituloV.lean` | 37 | 85 |
+| `LeyEspanola/CE/TituloVI.lean` | 45 | 81 |
+| `LeyEspanola/CE/TituloVII.lean` | 61 | 133 |
+| `LeyEspanola/CE/TituloVIII.lean` | 90 | 197 |
+| `LeyEspanola/CE/TituloX.lean` | 12 | 9 |
+| `LeyEspanola/Nucleo/Calendario.lean` | 2 | 5 |
+| `LeyEspanola/Nucleo/Derechos.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Excepcion.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Fuentes.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Listas.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Normas.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Organos.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Personas.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Quorum.lean` | 1 | 2 |
+| `LeyEspanola/Nucleo/Sufragio.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/Tiempo.lean` | 0 | 0 |
+| `LeyEspanola/Nucleo/TribunalConstitucional.lean` | 0 | 2 |
+| `LeyEspanola/Nucleo/Votacion.lean` | 3 | 6 |
+
+</details>
+
+### (b) Comprobación mecánica (scripts)
+
+- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 425/425 (100 %), de ellos marcados «no formalizado»: 43
+- **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
+- **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 425 apartados coinciden con el manifiesto
+- **Remisiones sin tipar** (`-- ENLACE`): 12
+
+### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
+
+- Decisiones interpretativas en el código: 212; con fuente verificable: 193; sin ella: 19.
+- Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
+- Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
+
+## Lagunas procedimentales detectadas al formalizar
+
+Ninguna anotada todavía con «Laguna:» en el código.
+
+## Fricciones de alcance entre preceptos
+
+Ninguna anotada todavía con «Fricción:» en el código.
+
+## Decisiones por artículo
+
+
+### Artículo 1
+
+#### Interpretación · [CE 1.2] [CE 1.3] [CE 2] [CE 3.1] [CE 3.2] [CE 4.1] [CE 4.2] [CE 5] [CE 6] [CE 7] [CE 8.1] [CE 8.2] [CE 9.1] [CE 9.3] [CE 1.1] [CE 3.3] [CE 9.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
-- **Decisión:** * Art. 9.3: «las disposiciones sancionadoras no favorables o restrictivas de derechos individuales» admite leerse como una sola clase (sancionadoras [no favorables o restrictivas]) o como dos (sancionadoras no favorables, de un lado, y restrictivas de derechos individuales, de otro). El modelo toma la segunda lectura, que es la del Tribunal Constitucional (STC 27/1981): una disposición restrictiva de derechos está prohibida aunque no sea sancionadora.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** art. 9.3. «Las disposiciones sancionadoras no favorables o restrictivas de derechos individuales» admite leerse como una sola clase (sancionadoras [no favorables o restrictivas]) o como dos (sancionadoras no favorables, de un lado, y restrictivas de derechos individuales, de otro). El modelo toma la segunda lectura: una disposición restrictiva está prohibida aunque no sea sancionadora. «Derechos individuales» se acota a los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I, y no a cualquier derecho del Título.
+- **Caso:** un Parlamento autonómico aprueba una resolución que declara a su pueblo sujeto político y jurídico soberano; con la lectura adoptada la resolución no es conforme con los arts. 1.2 y 2, y sin la regla el modelo no puede decir nada de ella. / un alcalde dicta una orden sin ninguna norma que lo habilite y un vecino hace algo que ninguna norma le autoriza expresamente pero tampoco prohíbe: el acto del alcalde no es conforme y el del vecino sí. / una orden ministerial que contradice una ley y se publica sin plazo: la jerarquía normativa y la publicidad dicen cuál prevalece y desde cuándo obliga, pero no hay dato finito que comprobar mientras no se defina qué es contradecir una ley. / un Estatuto declara cooficial una lengua propia y otro no declara ninguna: la misma lengua es oficial en una Comunidad y no en la otra. / una asociación de vecinos con presidente vitalicio y sin asamblea no incumple el art. 6 por ese motivo, mientras que un sindicato con la misma estructura incumple el art. 7. / una norma sancionadora retroactiva más gravosa queda prohibida, mientras que de la publicidad de las normas no hay dato que decida si una publicación fue suficiente. / una ley de 2026 que, aplicándose a manifestaciones ya celebradas en 2025, las declara retroactivamente sujetas a una nueva restricción del derecho de reunión (art. 21, Sección 1.ª) no es sancionadora y está prohibida; una ley de 2026 que sube un tributo (art. 31) con efectos de 2025 no es sancionadora ni restringe derechos de esa Sección, y el legislador puede darle retroactividad.
+- **Fuente:** Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2), que cita la STC 4/1981 (la autonomía no es soberanía) y la STC 114/2017; Sinopsis del art. 1 (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3. * Del [CE 9.1] se registra la sujeción de ciudadanos y poderes públicos, pero sin un predicado que la enumere —sería trivial—: lo que tiene consecuencia jurídica es el principio de legalidad del [CE 9.3], que se modela en `ActoConforme`. / Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 101/1983 (deber general negativo del ciudadano y positivo del poder público) y la STC 16/1982. * Las garantías del [CE 9.3] que no tienen regla propia (jerarquía normativa, publicidad, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad) se registran en `garantias` como la enumeración del precepto, sin predicado que las compruebe. / Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 27/1981 para la seguridad jurídica y la STC 108/1986 para la legalidad, y trata las demás como principios de contenido abierto. * Las lenguas, las Comunidades Autónomas y las ciudades se identifican por su nombre; la Constitución no las enumera. Lo que cada Estatuto declara oficial queda como dato (`Estatutos.oficiales`), porque el art. 3.2 remite a los Estatutos. / Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3), que remite la cooficialidad a la previsión estatutaria y cita la STC 31/2010, FJ 25. * Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna) están redactados en los mismos términos. El tipo de asociación interviene para dejar fuera del deber de democracia interna a la asociación común del art. 22, que no es ninguno de los tres. Esa exclusión no alcanza a los colegios profesionales (art. 36) ni a las organizaciones profesionales (art. 52), que tienen su exigencia de democracia interna en su propio precepto. / Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22), que atribuye la democracia interna solo a los arts. 6, 7, 36 y 52, y Sinopsis del art. 7 (https://constitucion.congreso.es/detalle-articulo?numero=7), que describe el art. 7 como paralelo al 6. * El art. 9.3 se formaliza en su parte comprobable: la irretroactividad cualificada y la exigencia de habilitación normativa. / Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que destaca la irretroactividad de lo no favorable y la legalidad como las reglas con contenido propio. / Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), «Contenido del precepto», apartado 3, que acota las disposiciones restrictivas al ámbito de los derechos fundamentales y libertades públicas de la Sección 1.ª; la Sinopsis cita la STC 8/1981 para la retroactividad de la ley penal favorable y solo menciona la STC 27/1981 para la seguridad jurídica.
+
+#### Criterio · [CE 1.2] [CE 2] [CE 1] · `Criterios.laAutonomiaNoComprendeLaSoberania`
+
+- **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:116`
+- **Bifurcación:** `true` = sí: la soberanía reside solo en el pueblo español, de modo que una Comunidad Autónoma no puede figurar como titular de ella (lectura adoptada por defecto); `false` = la «indisoluble unidad de la Nación» y su consecuencia quedan como proclamación sin predicado, como las tenía el modelo antes de contrastarlo.
+- **Lectura por defecto:** `true`
+- **Caso:** un Parlamento autonómico aprueba una resolución que declara a su pueblo «sujeto político y jurídico soberano»: con `true` la resolución no es conforme con la Constitución y con `false` el modelo no tiene nada que oponerle.
+- **Fuente:** Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2), que cita la STC 4/1981 y la STC 114/2017, y Sinopsis del art. 1 (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3.
 
 
-## Artículo 2
+### Artículo 2
 
-### Simplificación · [CE 2] · `(módulo)`
+#### Simplificación · [CE 2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
-- **Decisión:** Del [CE 2] queda fuera la «indisoluble unidad de la Nación española» y su consecuencia —que la autonomía no comprende la independencia—: son afirmaciones sin regla comprobable, y el modelo no las traduce a una definición falsa que se limite a repetir el resultado.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** Del [CE 2] queda fuera la «indisoluble unidad de la Nación española» como proclamación: no fija conducta, órgano ni procedimiento. Su consecuencia comprobable —que la autonomía no comprende la soberanía— sí se modela, porque de ella el Tribunal Constitucional extrae una regla de nulidad, y se parametriza en `Criterios.laAutonomiaNoComprendeLaSoberania`, con el predicado `AutonomiaConforme`.
+- **Caso:** un Parlamento autonómico aprueba una resolución que declara a su pueblo sujeto político y jurídico soberano; con la lectura adoptada la resolución no es conforme con los arts. 1.2 y 2, y sin la regla el modelo no puede decir nada de ella.
+- **Fuente:** Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2), que cita la STC 4/1981 (la autonomía no es soberanía) y la STC 114/2017; Sinopsis del art. 1 (https://constitucion.congreso.es/detalle-articulo?numero=1), que cita la STC 42/2014, FJ 3.
 
 
-## Artículo 3
+### Artículo 3
 
-### Simplificación · [CE 3.2] · `(módulo)`
+#### Simplificación · [CE 3.2] [CE 3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
 - **Decisión:** Las lenguas, las Comunidades Autónomas y las ciudades se identifican por su nombre; la Constitución no las enumera. Lo que cada Estatuto declara oficial queda como dato (`Estatutos.oficiales`), porque el art. 3.2 remite a los Estatutos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Estatuto declara cooficial una lengua propia y otro no declara ninguna: la misma lengua es oficial en una Comunidad y no en la otra.
+- **Fuente:** Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3), que remite la cooficialidad a la previsión estatutaria y cita la STC 31/2010, FJ 25.
 
 
-## Artículo 6
+### Artículo 6
 
-### Simplificación · [CE 6] [CE 7] [CE 22] · `(módulo)`
+#### Simplificación · [CE 6] [CE 7] [CE 22] [CE 36] [CE 52] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
-- **Decisión:** Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna) están redactados en los mismos términos. El tipo de asociación interviene para dejar fuera del deber de democracia interna a la asociación común del art. 22, que no es ninguno de los tres.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna) están redactados en los mismos términos. El tipo de asociación interviene para dejar fuera del deber de democracia interna a la asociación común del art. 22, que no es ninguno de los tres. Esa exclusión no alcanza a los colegios profesionales (art. 36) ni a las organizaciones profesionales (art. 52), que tienen su exigencia de democracia interna en su propio precepto.
+- **Caso:** una asociación de vecinos con presidente vitalicio y sin asamblea no incumple el art. 6 por ese motivo, mientras que un sindicato con la misma estructura incumple el art. 7.
+- **Fuente:** Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22), que atribuye la democracia interna solo a los arts. 6, 7, 36 y 52, y Sinopsis del art. 7 (https://constitucion.congreso.es/detalle-articulo?numero=7), que describe el art. 7 como paralelo al 6.
 
 
-## Artículo 9
+### Artículo 9
 
-### Simplificación · [CE 9.1] [CE 9.3] · `(módulo)`
+#### Simplificación · [CE 9.1] [CE 9.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
 - **Decisión:** Del [CE 9.1] se registra la sujeción de ciudadanos y poderes públicos, pero sin un predicado que la enumere —sería trivial—: lo que tiene consecuencia jurídica es el principio de legalidad del [CE 9.3], que se modela en `ActoConforme`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un alcalde dicta una orden sin ninguna norma que lo habilite y un vecino hace algo que ninguna norma le autoriza expresamente pero tampoco prohíbe: el acto del alcalde no es conforme y el del vecino sí.
+- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 101/1983 (deber general negativo del ciudadano y positivo del poder público) y la STC 16/1982.
 
-### Interpretación · [CE 9.1] [CE 9.3] · `def ActoConforme`
+#### Interpretación · [CE 9.1] [CE 9.3] · `def ActoConforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:540`
+- **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:633`
 - **Decisión:** la sujeción del art. 9.1 alcanza también al ciudadano, pero no se traduce en una habilitación previa para cada acto suyo —le vale lo no prohibido—, así que el modelo exige la habilitación a los actos de los poderes públicos y no a los del ciudadano.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Ayuntamiento cierra un local sin ninguna norma que le dé competencia (no conforme) y el dueño del local abre un domingo sin que ninguna norma se lo autorice expresamente (conforme).
+- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 101/1983: el ciudadano tiene un deber general negativo de abstenerse de lo que la Constitución prohíbe y los titulares de los poderes públicos, además, un deber general positivo de realizar sus funciones.
 
-### Simplificación · [CE 9.3] · `(módulo)`
+#### Simplificación · [CE 9.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
 - **Decisión:** Las garantías del [CE 9.3] que no tienen regla propia (jerarquía normativa, publicidad, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad) se registran en `garantias` como la enumeración del precepto, sin predicado que las compruebe.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una orden ministerial que contradice una ley y se publica sin plazo: la jerarquía normativa y la publicidad dicen cuál prevalece y desde cuándo obliga, pero no hay dato finito que comprobar mientras no se defina qué es contradecir una ley.
+- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 27/1981 para la seguridad jurídica y la STC 108/1986 para la legalidad, y trata las demás como principios de contenido abierto.
 
-### Simplificación · [CE 9.3] · `(módulo)`
+#### Simplificación · [CE 9.3] [CE 9] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
 - **Decisión:** El art. 9.3 se formaliza en su parte comprobable: la irretroactividad cualificada y la exigencia de habilitación normativa.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una norma sancionadora retroactiva más gravosa queda prohibida, mientras que de la publicidad de las normas no hay dato que decida si una publicación fue suficiente.
+- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que destaca la irretroactividad de lo no favorable y la legalidad como las reglas con contenido propio.
 
 
-## Artículo 11
+### Artículo 11
 
-### Interpretación · [CE 11.1] [CE 11.2] [CE 11.3] [CE 12] [CE 13.1] [CE 13.2] [CE 13.3] [CE 13.4] [CE 10.1] [CE 10.2] · `(módulo)`
+#### Interpretación · [CE 11] [CE 17.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
-- **Decisión:** * «Español de origen» es una categoría que define la ley; el modelo la toma como dato. * El art. 11.1 dice «la ley» sin nombrar ley orgánica: el modelo exige ley y descarta el reglamento, pero no distingue entre ley orgánica y ordinaria. * El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley). * El art. 11.3 habilita a concertar tratados de doble nacionalidad con los países iberoamericanos o con los que hayan tenido o tengan particular vinculación con España, y permite que en ellos los españoles se naturalicen sin perder la nacionalidad de origen. El modelo lo lee como la habilitación constitucional que es: no afirma que con los demás países no quepa, sino que no hay cobertura en el precepto y la materia queda a la ley. * El art. 13.2 dice «atendiendo a criterios de reciprocidad». Si la reciprocidad es requisito o criterio de política legislativa lo decide `Criterios.reciprocidadComoRequisito`, porque la diferencia cambia el resultado. El precepto llama «derechos reconocidos en el artículo 23» a todo el artículo: la excepción municipal solo alcanza al sufragio activo y pasivo, no al acceso a funciones y cargos públicos del art. 23.2. * El art. 13.2, tras la reforma de 1992, admite la excepción sólo para el sufragio activo y pasivo en las elecciones municipales; el modelo no la extiende a las elecciones generales ni a las autonómicas. * Los apátridas no son españoles, así que se les aplica el mismo régimen que a los extranjeros en el art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado. * El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos. * El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: se lee como que cualquiera de las dos normas puede fijarlo, no como que hagan falta las dos a la vez.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** «Español de origen» es una categoría que define la ley; el modelo la toma como dato.
+- **Caso:** un hijo de padres extranjeros nacido en España cuyo padre también nació en España es español de origen; si no concurre ese supuesto, será español por residencia.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que no define la categoría y remite al Código Civil (art. 17.1), y el DTC 1/1992, FJ 5, allí citado.
 
-### Simplificación · [CE 11.1] · `(módulo)`
+#### Simplificación · [CE 11.1] [CE 11] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
 - **Decisión:** El art. 11.1 remite la adquisición, conservación y pérdida de la nacionalidad a la ley: se modelan las situaciones de nacionalidad, no las reglas legales que llevan de una a otra.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el plazo de residencia para naturalizarse es dato de la ley y no de la Constitución; el modelo solo comprueba que quien lo fija es una ley.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que remite íntegramente a la ley y sitúa el desarrollo en el Código Civil y en la Ley 20/2011.
 
-### Interpretación · [CE 11.3] · `def ConservaNacionalidadAlNaturalizarse`
+#### Interpretación · [CE 11.1] [CE 11] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:176`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 11.1 dice «la ley» sin nombrar ley orgánica: el modelo exige ley y descarta el reglamento, pero no distingue entre ley orgánica y ordinaria.
+- **Caso:** una reforma de la adquisición de la nacionalidad por residencia hecha por ley ordinaria es conforme al art. 11.1; hecha por reglamento, no.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que califica la reserva de ley ordinaria y no orgánica.
+
+#### Interpretación · [CE 11.2] [CE 11] [CE 25] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley).
+- **Caso:** un español naturalizado que usa durante tres años exclusivamente otra nacionalidad puede perder la española por ley; uno de origen, no.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que lee que el precepto permite privar de la nacionalidad a quien no es español de origen, con el régimen sancionador del Código Civil (art. 25).
+
+#### Interpretación · [CE 11.3] [CE 11] [CE 24.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 11.3 habilita a concertar tratados de doble nacionalidad con los países iberoamericanos o con los que hayan tenido o tengan particular vinculación con España, y permite que en ellos los españoles se naturalicen sin perder la nacionalidad de origen. El modelo lo lee como la habilitación constitucional que es: no afirma que con los demás países no quepa, sino que no hay cobertura en el precepto y la materia queda a la ley.
+- **Caso:** un español de origen se nacionaliza argentino y conserva la española; si se nacionaliza en un país sin tratado de doble nacionalidad, la Constitución no lo ampara y depende de la ley.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que describe los tratados de doble nacionalidad, y el Código Civil, art. 24.1, que enumera los países iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses.
+
+#### Interpretación · [CE 11.3] · `def ConservaNacionalidadAlNaturalizarse`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:251`
 - **Decisión:** el precepto habilita expresamente esos tratados y esa conservación; no dice que con los demás países no quepa, sino que no hay habilitación constitucional y la materia queda a la ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un español de origen se naturaliza en Brasil sin tratado de doble nacionalidad; la Constitución no lo ampara y la conservación depende de lo que diga la ley.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que extiende la figura a los países con particular vinculación con España, y el Código Civil, art. 24.1, que enumera los iberoamericanos, andorranos, filipinos, ecuatoguineanos y portugueses.
 
 
-## Artículo 12
+### Artículo 12
 
-### Simplificación · [CE 12] [CE 13.1] · `(módulo)`
+#### Simplificación · [CE 12] [CE 13.1] [CE 9.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
 - **Decisión:** El art. 12 dice «los españoles»: se formaliza la edad a la que se alcanza la mayoría de edad, y el modelo no se pronuncia sobre la de los extranjeros, que el art. 13.1 remite a tratados y ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una persona de 19 años cuya ley personal fija la mayoría de edad a los 21 es mayor de edad en el modelo solo si es española.
+- **Fuente:** Sinopsis del art. 12 (https://constitucion.congreso.es/detalle-articulo?numero=12), que limita la regla a los españoles y deja a los extranjeros su ley personal (Código Civil, art. 9.1).
 
 
-## Artículo 13
+### Artículo 13
 
-### Simplificación · [CE 13.1] · `(módulo)`
+#### Simplificación · [CE 13.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
 - **Decisión:** El art. 13.1 no se modela como catálogo de libertades: eso está en el Capítulo segundo, que registra el titular de cada derecho. Aquí se modela sólo lo que el precepto añade, que es que el régimen se remite a tratados y ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** la libertad de asociación la reconoce el Capítulo segundo a «todos»; el art. 13.1 solo añade que los extranjeros la disfrutan en los términos que fijen los tratados y la ley.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Criterio · [CE 13.2] · `Criterios.reciprocidadComoRequisito`
+#### Interpretación · [CE 13.1] [CE 13] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:260`
-- **Bifurcación:** Art. 13.2: «atendiendo a criterios de reciprocidad» admite leerse como condición —sin reciprocidad no hay sufragio del extranjero: lectura adoptada por defecto— o como criterio que la ley o el tratado ponderan, sin que la reciprocidad sea requisito de cada caso.
-- **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: si basta cualquiera de las dos normas o hacen falta las dos a la vez lo decide `Criterios.tratadoYLeyAcumulativos`, porque la diferencia cambia el resultado.
+- **Caso:** la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura adoptada (cualquiera de las dos) se aplica; con la acumulativa, no hay términos que aplicar.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que solo dice que el disfrute se remite a los términos fijados por los tratados y la ley y no resuelve si son acumulativos.
 
-### Simplificación · [CE 13.4] · `(módulo)`
+#### Criterio · [CE 13.1] [CE 13] · `Criterios.tratadoYLeyAcumulativos`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:142`
+- **Bifurcación:** basta cualquiera de las dos normas (`false`, lectura adoptada por defecto) o han de concurrir las dos (`true`).
+- **Lectura por defecto:** `false`
+- **Caso:** la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura adoptada se aplica y con la acumulativa no hay términos que aplicar.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no resuelve si las dos normas son acumulativas.
+
+#### Interpretación · [CE 13.1] · `structure RegimenDeExtranjeria`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:304`
+- **Decisión:** el precepto nombra «los tratados y la ley» sin decir si basta una de las dos o hacen falta las dos, de modo que la bifurcación se registra en `Criterios` en lugar de fijarse en silencio.
+- **Caso:** la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la lectura adoptada (cualquiera de las dos) hay términos que aplicar; con la acumulativa, no.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que no resuelve si las dos normas son acumulativas.
+
+#### Interpretación · [CE 13.1] [CE 14] [CE 23] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** «Todos» y «toda persona» se leen como titularidad de españoles y extranjeros; el régimen de ejercicio de los extranjeros es el del art. 13.1 (`TituloI.Capitulo1`), que este módulo no duplica.
+- **Caso:** un extranjero en situación irregular puede convocar una manifestación, pero no votar en unas generales.
+- **Fuente:** Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que cita la STC 107/1984 y distingue los derechos que alcanzan a los extranjeros del sufragio del art. 23.
+
+#### Interpretación · [CE 13.2] [CE 176.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 13.2 dice «atendiendo a criterios de reciprocidad». La ley electoral la configura como requisito para los extranjeros que no son ciudadanos de la Unión Europea y exime de ella a los que lo son, así que el modelo no la trata como bifurcación: es una regla fija, con el campo `esCiudadanoUE` de `TitularidadDelSufragio` (`Nucleo/Sufragio.lean`), recibida de la ley que desarrolla el precepto.
+- **Caso:** un residente marroquí cuyo país no reconoce el voto municipal a los españoles no vota; un residente alemán vota aunque Alemania no haya firmado un tratado de reciprocidad, por ser ciudadano de la Unión.
+- **Fuente:** LOREG, arts. 176.1 y 177.1.a (fuentes/es/BOE-A-1985-11672.md), que exigen la reciprocidad por tratado a los residentes extranjeros y reconocen el sufragio municipal a los ciudadanos de la Unión Europea por su condición.
+
+#### Interpretación · [CE 13.2] [CE 23] [CE 23.2] [CE 13] [CE 2.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 13.2 llama «derechos reconocidos en el artículo 23» a todo el artículo, y tras la reforma de 1992 admite la excepción sólo para el sufragio activo y pasivo en las elecciones municipales: el modelo no la extiende a las elecciones generales ni a las autonómicas, ni al acceso a funciones y cargos públicos del art. 23.2.
+- **Caso:** un residente comunitario puede ser concejal pero no diputado, y no accede por esa vía a un cargo público no electivo.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que ciñe a los españoles la titularidad de los derechos del art. 23 y sitúa la excepción en el ámbito municipal, y LOREG, art. 2.1 (fuentes/es/BOE-A-1985-11672.md).
+
+#### Interpretación · [CE 13.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** Los apátridas no son españoles, así que se les aplica el mismo régimen que a los extranjeros en el art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado. Es una inferencia del texto del 13.2 y del mecanismo de la LOREG, no una regla que ninguna fuente admitida formule para los apátridas.
+- **Caso:** un apátrida residente diez años en un municipio no vota, porque no es español y la LOREG ata el voto del extranjero al país de su nacionalidad.
+- **Fuente:** no encontrada en las fuentes admitidas.
+
+#### Interpretación · [CE 13.3] [CE 13] [CE 4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
+- **Decisión:** El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos.
+- **Caso:** la extradición pedida por un atentado terrorista se puede conceder aunque el atentado persiguiera un fin político; la pedida por la militancia en un partido prohibido, no.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que señala la indefinición de la expresión, y el art. 4 de la Ley 4/1985, que excluye de los delitos políticos los actos de terrorismo y cita la propia Sinopsis.
+
+#### Simplificación · [CE 13.4] [CE 13] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
 - **Decisión:** El art. 13.4 remite los términos del asilo a la ley: el modelo fija quiénes pueden gozar del derecho, no las condiciones que la ley añada.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un nacional de un tercer país pide asilo; la Constitución solo exige que haya una ley y las condiciones las pone esa ley.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que trata el asilo como derecho de configuración legal, y la STC 53/2002, FJ 4, que la misma Sinopsis cita.
 
 
-## Artículo 14
+### Artículo 14
 
-### Interpretación · [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 18.4] [CE 20.3] [CE 27.5] [CE 27.7] [CE 27.8] [CE 27.9] [CE 30.3] [CE 32.2] [CE 35.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
-- **Decisión:** * «Todos» y «toda persona» se leen como titularidad de españoles y extranjeros; el régimen de ejercicio de los extranjeros es el del art. 13.1 (`TituloI.Capitulo1`), que este módulo no duplica. * El art. 14 dice «los españoles son iguales ante la ley»: el catálogo lo registra así, literalmente, aunque el principio opere también frente a extranjeros en el ejercicio de los derechos del Título. * El art. 14 prohíbe la «discriminación» por los motivos que enumera y cierra con «cualquier otra condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten trato distinto, al criterio que no atiende a ninguna condición personal o social (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. Que un trato apoyado en un motivo del precepto esté además objetivamente justificado no se modela. * Del art. 16.1 se lee que el orden público que acota la libertad es el «protegido por la ley», no que la propia limitación haya de estar prevista en una ley: el modelo lo registra como un dato de la limitación (`ordenPublicoProtegidoPorLaLey`) y no como reserva de ley. * El art. 20.4 se modela como lista cerrada de motivos de límite; la remisión a «las leyes que lo desarrollen» se recoge como uno de esos motivos. * El art. 21.2 exige comunicación previa a las reuniones en lugares de tránsito público y a las manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una bifurcación que el texto no resuelve y se registra en `Criterios`. * El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no establece un deber general de declarar ni una exención automática por parentesco o secreto profesional, y el modelo tampoco. * El art. 25.3 prohíbe a la Administración civil las sanciones que impliquen privación de libertad «directa o subsidiariamente». Si el arresto sustitutorio por impago de multa cae en el «subsidiariamente» es una bifurcación que el texto no resuelve y se registra en `Criterios`. * La enumeración del art. 24.2 se toma como mínimo: el proceso debe reunir todas las garantías que el apartado nombra. * El art. 26 prohíbe los Tribunales de Honor sólo en la Administración civil y en las organizaciones profesionales; el modelo no extiende la prohibición al ámbito militar, sobre el que el texto calla. * El art. 32.1 atribuye el derecho al hombre y a la mujer y no exige que el matrimonio se celebre entre personas de distinto sexo; el modelo no lo restringe y sólo modela la igualdad jurídica plena. * El art. 33.2 «de acuerdo con las leyes» se modela como exigencia de ley para delimitar el contenido por la función social.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 18.4] [CE 20.3] [CE 27.5] [CE 27.7] [CE 27.8] [CE 27.9] [CE 30.3] [CE 32.2] [CE 35.2] · `(módulo)`
+#### Interpretación · [CE 14] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
-- **Decisión:** El contenido prestacional de los derechos (cuantía de las pensiones, número de centros, salario mínimo) no se modela: el catálogo registra el derecho, su titular y su ubicación, y las reglas modeladas son las que el texto fija como condición.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 14 dice «los españoles son iguales ante la ley»: el catálogo lo registra así, literalmente, aunque el principio opere también frente a extranjeros en el ejercicio de los derechos del Título.
+- **Caso:** una norma que trata peor a un residente extranjero en un derecho que la ley le reconoce vulnera el art. 14 aunque no sea español.
+- **Fuente:** Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que cita la STC 107/1984.
 
-### Simplificación · [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 18.4] [CE 20.3] [CE 27.5] [CE 27.7] [CE 27.8] [CE 27.9] [CE 30.3] [CE 32.2] [CE 35.2] · `(módulo)`
+#### Interpretación · [CE 14] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 14 prohíbe la «discriminación» por los motivos que enumera y cierra con «cualquier otra condición o circunstancia personal o social»: el modelo contrapone esos motivos, que no admiten por sí solos trato distinto, al criterio que no atiende a ninguna condición personal o social (`Motivo.criterioObjetivo`), que queda fuera de la prohibición. La lista no es cerrada: la cláusula final recoge las demás condiciones. Si un trato apoyado en un motivo enumerado admite además justificación objetiva y razonable lo decide `Criterios.motivoEnumeradoAdmiteJustificacion`, y el supuesto lleva el dato en `TratoDistinto.justificacionObjetiva`.
+- **Caso:** una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con la lectura adoptada está prohibida sin más; con la doctrina de la justificación objetiva, es conforme si es proporcionada a un fin legítimo.
+- **Fuente:** Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que dice que la lista no es cerrada, que los motivos son categorías sospechosas de discriminación y que la prohibición opera cuando falta justificación objetiva y razonable (SSTC 63/2011 y 79/2020), sin decir si los motivos enumerados la admiten.
+
+#### Criterio · [CE 14] · `Criterios.motivoEnumeradoAdmiteJustificacion`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:232`
+- **Bifurcación:** `false` = no, el trato está prohibido por el solo motivo (lectura adoptada por defecto); `true` = la prohibición opera solo cuando falta justificación objetiva, con el test de fin legítimo, congruencia y proporcionalidad.
+- **Lectura por defecto:** `false`
+- **Caso:** una ayuda a mujeres víctimas de violencia de género se apoya en el sexo: con `false` está prohibida sin más y con `true` es conforme si es proporcionada a un fin legítimo.
+- **Fuente:** Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que califica los motivos de categorías sospechosas de discriminación y no dice si admiten justificación; el test de justificación objetiva lo recoge la misma Sinopsis con las SSTC 63/2011 y 79/2020.
+
+
+### Artículo 16
+
+#### Interpretación · [CE 16.1] [CE 53.1] [CE 53] [CE 16] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** Del art. 16.1 no basta leer que el orden público que acota la libertad es el «protegido por la ley»: la limitación misma ha de estar prevista en una ley. El apartado 1 no lo dice, pero el art. 53.1 reserva a la ley la regulación del ejercicio de los derechos de la Sección 1.ª, y la restricción propiamente dicha —el supuesto de hecho y su consecuencia limitativa— entra en esa reserva. El modelo exige las dos cosas: `ordenPublicoProtegidoPorLaLey` y `previstaEnLey`.
+- **Caso:** una orden ministerial prohíbe cierto culto en la vía pública por orden público sin que ninguna ley lo prevea: el modelo no la admite, porque la limitación no está en una ley.
+- **Fuente:** texto del art. 53.1 y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que extiende la reserva a la restricción propiamente dicha y cita la STC 136/2024; la Sinopsis del art. 16 (https://constitucion.congreso.es/detalle-articulo?numero=16) no resuelve el punto y exige interpretar restrictivamente las limitaciones (STC 20/1990).
+
+#### Interpretación · [CE 16.1] · `structure LimitacionDeCreencias`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:461`
+- **Decisión:** el apartado califica de «protegido por la ley» al orden público y no dice que la limitación haya de estar prevista en una ley, pero el art. 53.1 reserva a la ley la regulación del ejercicio de los derechos de la Sección 1.ª y la restricción propiamente dicha entra en esa reserva; por eso el modelo exige las dos cosas, `ordenPublicoProtegidoPorLaLey` y `previstaEnLey`.
+- **Caso:** una orden ministerial prohíbe cierto culto en la vía pública «por orden público» sin que ninguna ley lo prevea: con el modelo anterior la limitación era admisible y con el corregido no lo es.
+- **Fuente:** texto del art. 53.1 y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que extiende la reserva de ley a la restricción propiamente dicha y cita la STC 136/2024; la Sinopsis del art. 16 (https://constitucion.congreso.es/detalle-articulo?numero=16) no resuelve el punto.
+
+
+### Artículo 17
+
+#### Simplificación · [CE 17.4] [CE 28.2] [CE 13.4] [CE 13] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
 - **Decisión:** El derecho de asilo, los términos de la ley de huelga y el plazo máximo de la prisión provisional dependen de leyes de desarrollo: se dejan como parámetros o campos, y el modelo comprueba sólo lo que la Constitución fija.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un plazo de prisión provisional de dos años o de cuatro: la Constitución solo exige que lo fije una ley (art. 17.4), y lo mismo la regulación de los servicios esenciales en la huelga (art. 28.2) y los términos del asilo (art. 13.4).
+- **Fuente:** texto de la Constitución, arts. 13.4, 17.4 y 28.2; Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que trata el asilo como derecho de configuración legal (STC 53/2002).
 
 
-## Artículo 16
+### Artículo 18
 
-### Interpretación · [CE 16.1] · `structure LimitacionDeCreencias`
-
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:307`
-- **Decisión:** el precepto califica de «protegido por la ley» al orden público, no exige que la limitación esté prevista en una ley; el modelo recoge la primera lectura y no la reserva de ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 18
-
-### Simplificación · [CE 18.1] [CE 23.1] · `(módulo)`
+#### Simplificación · [CE 18.1] [CE 23.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
 - **Decisión:** Los derechos de los arts. 18.1, 30.1, 33.1 y 38 se formalizan en el catálogo, y no con reglas propias, porque el texto enuncia el derecho sin fijar condiciones sobre datos. El art. 23.1 sí tiene regla propia (`EleccionDeRepresentantes`), además de su entrada en el catálogo.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el art. 18.1 reconoce el derecho al honor, pero sin una regla sobre qué es una intromisión no hay dato finito que lo decida.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
 
-## Artículo 21
+### Artículo 20
 
-### Criterio · [CE 21.2] · `Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`
+#### Interpretación · [CE 20.1] [CE 55.1] [CE 21.1] [CE 55] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:137`
-- **Bifurcación:** Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede prohibir con las dos razones aunque falte la comunicación.
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
+- **Decisión:** De las letras del art. 20.1 solo se suspenden la a) y la d): la b) (creación literaria y artística) y la c) (libertad de cátedra) quedan fuera de la lista.
+- **Caso:** en estado de excepción se pueden suspender las emisiones de radio (art. 20.1.a), pero no la libertad de cátedra (art. 20.1.c).
+- **Fuente:** texto del art. 55.1, LO 4/1981, art. 21.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que nombra las letras a) y d).
+
+#### Interpretación · [CE 20.4] [CE 20] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 20.4 no enumera los límites en lista cerrada: la Sinopsis los describe como enumeración abierta, por su indeterminación y por el desarrollo del legislador, y el Tribunal Constitucional examina las colisiones con otros bienes constitucionalmente protegidos. El modelo recoge la lista del precepto y añade `MotivoDeLimite.otroBienConstitucional`, que admite límite, frente a la mera conveniencia, que no lo admite.
+- **Caso:** una publicación que incita al odio contra un colectivo no lesiona el honor de un individuo ni la intimidad ni la protección de la infancia, pero está limitada por el interés general; con la lista cerrada anterior quedaba amparada.
+- **Fuente:** Sinopsis del art. 20 (https://constitucion.congreso.es/detalle-articulo?numero=20), que habla de enumeración abierta y cita la STC 35/2020 (discurso de odio) y la STC 159/1986 (derechos de otros).
+
+
+### Artículo 21
+
+#### Interpretación · [CE 21.2] [CE 21] [CE 10] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 21.2 exige comunicación previa a las reuniones en lugares de tránsito público y a las manifestaciones, y la comunicación no es una autorización: sin las dos razones del apartado la autoridad no puede prohibir. Si la falta de comunicación impide además la prohibición es una bifurcación que el texto no resuelve y se registra en `Criterios`.
+- **Caso:** un grupo se reúne en una plaza sin avisar y no hay riesgo para el orden público: con la lectura adoptada la autoridad no puede prohibirla; con la otra, sí.
+- **Fuente:** Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que describe la comunicación como mera declaración de conocimiento, no como autorización, y no la enumera entre las causas de prohibición; el plazo de setenta y dos horas para comunicar la prohibición está en el art. 10 de la LO 9/1983.
+
+#### Criterio · [CE 21.2] [CE 21] · `Criterios.comunicacionPreviaEsPresupuestoDeLaProhibicion`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:243`
+- **Bifurcación:** Art. 21.2: ¿la comunicación previa es presupuesto de la prohibición? `true` = sin la comunicación que el apartado exige la autoridad no puede prohibir (lectura adoptada por defecto); `false` = puede prohibir con las dos razones aunque falte la comunicación. Caso: un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no puede prohibirse y con `false` sí. Fuente: Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no menciona la falta de comunicación entre las causas de prohibición ni de disolución.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un grupo se reúne en una plaza sin avisar y sin riesgo para el orden público: con `true` no puede prohibirse y con `false` sí.
+- **Fuente:** Sinopsis del art. 21 (https://constitucion.congreso.es/detalle-articulo?numero=21), que no menciona la falta de comunicación entre las causas de prohibición ni de disolución.
 
 
-## Artículo 25
+### Artículo 24
 
-### Criterio · [CE 25.3] · `Criterios.arrestoSustitutorioProhibido`
+#### Interpretación · [CE 24.2] [CE 24] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:141`
-- **Bifurcación:** Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que la sanción acuerda directamente.
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 24.2, párrafo segundo, se modela como lo que es: una remisión a la ley. La Constitución no establece un deber general de declarar ni una exención automática por parentesco o secreto profesional, y el modelo tampoco.
+- **Caso:** un abogado citado como testigo sobre los secretos de su cliente: la Constitución solo manda que haya una ley que regule la excepción y el contenido lo da esa ley.
+- **Fuente:** Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que lo describe como simple habilitación al legislador y exclusión específica del deber de colaborar con la justicia.
+
+#### Interpretación · [CE 24.2] [CE 24] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** La enumeración del art. 24.2 se toma como mínimo: el proceso debe reunir todas las garantías que el apartado nombra.
+- **Caso:** un proceso con todas las garantías nombradas pero con juez parcial sigue siendo irregular, porque el Tribunal Constitucional ha integrado la imparcialidad por la cláusula residual.
+- **Fuente:** Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que describe esa cláusula residual.
+
+
+### Artículo 25
+
+#### Interpretación · [CE 25.3] [CE 25] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 25.3 prohíbe a la Administración civil las sanciones que impliquen privación de libertad «directa o subsidiariamente». Si el arresto sustitutorio por impago de multa cae en el «subsidiariamente» es una bifurcación que el texto no resuelve y se registra en `Criterios`.
+- **Caso:** una multa administrativa de tráfico impagada que la Administración convierte en cinco días de arresto: prohibida con la lectura adoptada; con la otra solo se prohíbe el arresto impuesto directamente.
+- **Fuente:** Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que recoge la prohibición de sanciones que directa o subsidiariamente impliquen privación de libertad y no menciona el arresto sustitutorio; la excepción de las sanciones disciplinarias militares (SSTC 21/1981 y 31/1985) no se modela.
+
+#### Criterio · [CE 25.3] [CE 25] · `Criterios.arrestoSustitutorioProhibido`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:251`
+- **Bifurcación:** Art. 25.3: ¿la privación de libertad «subsidiaria» comprende el arresto sustitutorio por impago de multa? `true` = sí, también está prohibida (lectura adoptada por defecto); `false` = sólo la que la sanción acuerda directamente. Caso: una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción. Fuente: Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de libertad y guarda silencio sobre el arresto sustitutorio.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una multa de tráfico impagada que la Administración convierte en cinco días de arresto: con `true` está prohibida y con `false` solo se prohíbe el arresto acordado directamente en la sanción.
+- **Fuente:** Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de libertad y guarda silencio sobre el arresto sustitutorio.
 
 
-## Artículo 32
+### Artículo 26
 
-### Simplificación · [CE 32.1] · `(módulo)`
+#### Interpretación · [CE 26] [CE 21.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 26 prohíbe los Tribunales de Honor sólo en la Administración civil y en las organizaciones profesionales; el texto calla sobre el ámbito militar, sobre el que decide la ley que lo desarrolla: la LO 5/2005, de la Defensa Nacional, art. 21.2, prohíbe expresamente los Tribunales de Honor en el ámbito militar. El modelo recoge las dos capas por separado, sin atribuir al art. 26 lo que dice la ley.
+- **Caso:** un tribunal de honor militar que separa a un oficial: el texto constitucional literal no lo prohíbe, pero la LO 5/2005 sí.
+- **Fuente:** Sinopsis del art. 26 (https://constitucion.congreso.es/detalle-articulo?numero=26), que describe cómo el debate constituyente dejó abierta la persistencia de los tribunales de honor militares, y LO 5/2005, art. 21.2 (fuentes/es/BOE-A-2005-18933.md).
+
+
+### Artículo 32
+
+#### Simplificación · [CE 32.1] [CE 24] [CE 32] [CE 66] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
 - **Decisión:** «Tutela efectiva» e «indefensión» se reducen a dos condiciones booleanas de un supuesto; el capítulo no las define. Lo mismo pasa con «plena igualdad jurídica» en el matrimonio (art. 32.1), que se registra como dato booleano.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un procedimiento en el que no se notifica a una parte frente a otro en el que se notifica bien: el primero cae en indefensión y el segundo no.
+- **Fuente:** Sinopsis del art. 24 (https://constitucion.congreso.es/detalle-articulo?numero=24), que describe la indefensión como cláusula de cierre con carácter sustantivo y exige causación judicial (STC 40/2002), y Sinopsis del art. 32 (https://constitucion.congreso.es/detalle-articulo?numero=32), que habla de igualdad jurídica entre los cónyuges (Código Civil, art. 66).
+
+#### Interpretación · [CE 32.1] [CE 32] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 32.1 atribuye el derecho al hombre y a la mujer y no exige que el matrimonio se celebre entre personas de distinto sexo; el modelo no lo restringe y sólo modela la igualdad jurídica plena.
+- **Caso:** dos hombres se casan: el modelo no lo rechaza por el art. 32.
+- **Fuente:** Sinopsis del art. 32 (https://constitucion.congreso.es/detalle-articulo?numero=32), que explica que la mención del hombre y la mujer es una garantía contra la discriminación de la esposa y que la STC 198/2012 avaló la constitucionalidad del matrimonio entre personas del mismo sexo.
 
 
-## Artículo 39
+### Artículo 33
 
-### Interpretación · [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] [CE 39.3] [CE 40.2] [CE 41] [CE 45.3] [CE 39.1] [CE 39.4] [CE 40.1] [CE 42] [CE 43.1] [CE 43.3] [CE 44.1] [CE 44.2] [CE 45.1] [CE 45.2] [CE 47] [CE 48] [CE 50] [CE 51.1] · `(módulo)`
+#### Interpretación · [CE 33.2] [CE 33] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:8`
-- **Decisión:** * «La ley» en este Capítulo se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las exclusiones adicionales (decreto-ley en materias del Título I, art. 86.1; ley orgánica cuando la materia la exige, art. 81) son reglas de esos artículos y el modelo no las duplica: aquí un decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86. * Las fórmulas «la ley posibilitará», «se regulará por ley», «la ley establecerá», «en los términos que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley. * Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la protección integral de hijos y madres y la igualdad con independencia de la filiación son proclamación sin criterio comprobable. El art. 49.1, solo en su remisión a la ley: el ejercicio de los derechos del Título por las personas con discapacidad «en condiciones de libertad e igualdad reales y efectivas» no fija criterio. El art. 49.2, solo en su remisión a la ley: el fomento de la participación de las organizaciones y la atención a mujeres y menores con discapacidad quedan como mandato. El art. 41, solo en el carácter libre de las prestaciones complementarias: el mantenimiento del régimen público de Seguridad Social y la suficiencia de sus prestaciones son mandato. * Nada de este Capítulo vincula con arreglo al art. 53.1 ni tiene el amparo del art. 53.2: son principios que informan la legislación y solo se alegan según las leyes que los desarrollen (art. 53.3).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El art. 33.2 «de acuerdo con las leyes» se modela como exigencia de ley para delimitar el contenido por la función social. La reserva se relativiza en la propiedad, de modo que un reglamento puede colaborar con la ley, pero no sustituirla.
+- **Caso:** un reglamento que, sin ley, limita el uso de una finca por «función social» no vale; si la ley fija el marco y el reglamento lo completa, sí.
+- **Fuente:** Sinopsis del art. 33 (https://constitucion.congreso.es/detalle-articulo?numero=33), que cita la STC 37/1987 contra toda operación de deslegalización de la materia.
 
-### Simplificación · [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] [CE 39.3] [CE 40.2] [CE 41] [CE 45.3] [CE 39.1] [CE 39.4] [CE 40.1] [CE 42] [CE 43.1] [CE 43.3] [CE 44.1] [CE 44.2] [CE 45.1] [CE 45.2] [CE 47] [CE 48] [CE 50] [CE 51.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:8`
-- **Decisión:** El Capítulo no fija plazos, órganos ni cuantías: los mandatos que no tienen regla comprobable (los catorce apartados de la lista anterior) se registran como no formalizados en lugar de traducirse palabra por palabra.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+### Artículo 39
 
-### Interpretación · [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] · `def MateriaRemitida.CumplidaPor`
+#### Simplificación · [CE 39.2] [CE 41] [CE 49] [CE 39] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:135`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
+- **Decisión:** El Capítulo no fija plazos, órganos ni cuantías: los mandatos que no tienen regla comprobable (los catorce apartados de la lista anterior) se registran como no formalizados en lugar de traducirse palabra por palabra. Eso no significa que no tengan eficacia jurídica: la tienen, y la imponen al legislador, pero el modelo solo comprueba lo que tiene un dato. El art. 39.2, el art. 41 y el art. 49 se modelan además con un predicado mínimo, que depende de `Criterios`.
+- **Caso:** una ley que prohíbe expresamente la investigación de la paternidad; el modelo la contrasta con el art. 39.2, y una ley que deroga el sistema público de Seguridad Social, con el art. 41.
+- **Fuente:** Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que dice que los principios no carecen de eficacia jurídica y que imponen obligaciones al legislador, y Sinopsis del art. 49 (https://constitucion.congreso.es/detalle-articulo?numero=49), que los describe como mandato a los poderes públicos.
+
+#### Interpretación · [CE 39.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
+- **Decisión:** Las fórmulas «la ley posibilitará», «se regulará por ley», «la ley establecerá», «en los términos que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley.
+- **Caso:** «la ley posibilitará» la investigación de la paternidad (art. 39.2): si fuera una remisión más débil que «la ley regulará», bastaría con no impedirla, y el modelo la trata igual que las demás.
+- **Fuente:** no encontrada en las fuentes admitidas.
+
+#### Interpretación · [CE 39.2] [CE 14] [CE 49.1] [CE 49.2] [CE 41] [CE 39] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
+- **Decisión:** Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la protección integral de hijos y madres y la igualdad con independencia de la filiación son proclamación, salvo el trato peyorativo por el origen de la filiación, que se contrasta con el motivo «nacimiento» del art. 14. El art. 49.1, solo en su remisión a la ley: el ejercicio de los derechos del Título por las personas con discapacidad «en condiciones de libertad e igualdad reales y efectivas» no fija criterio. El art. 49.2, solo en su remisión a la ley: el fomento de la participación de las organizaciones y la atención a mujeres y menores con discapacidad quedan como mandato. El art. 41, con un predicado mínimo sobre el mantenimiento del régimen público de Seguridad Social, que es su núcleo indisponible.
+- **Caso:** una ley que deroga el sistema público de Seguridad Social: el modelo no la tachaba y ahora la declara contraria al art. 41, porque el precepto impone mantener el sistema aunque la suficiencia de las prestaciones quede a la discrecionalidad del legislador.
+- **Fuente:** Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que con la STC 91/2019 describe una obligación de establecer o mantener un sistema protector con un núcleo indisponible, y Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que considera incompatible con el orden constitucional cualquier trato peyorativo fundado en el origen de la filiación.
+
+#### Criterio · [CE 39.2] [CE 39] · `Criterios.losPrincipiosImponenObligaciones`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:132`
+- **Bifurcación:** `true` = sí, no son normas sin contenido y su incumplimiento se contrasta (lectura adoptada por defecto); `false` = se registran como mandatos sin regla y nada se les opone.
+- **Lectura por defecto:** `true`
+- **Caso:** una ley que prohíbe expresamente la investigación de la paternidad: con `true` no cumple el art. 39.2 y con `false` queda sin contraste.
+- **Fuente:** Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que afirma que los principios no carecen de eficacia jurídica y que imponen obligaciones al legislador.
+
+#### Interpretación · [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] · `def MateriaRemitida.CumplidaPor`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:201`
 - **Decisión:** la ley penal del art. 46 ha de ser del Estado, porque la legislación penal es competencia exclusiva suya (art. 149.1.6): una ley autonómica no puede atender esa remisión.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una Comunidad Autónoma aprueba una ley que sanciona penalmente la destrucción de bienes culturales: no cumple la remisión del art. 46, y el Código Penal, que es ley orgánica del Estado, sí.
+- **Fuente:** texto del art. 149.1.6 de la Constitución, que atribuye al Estado la legislación penal; la Sinopsis del art. 46 (https://constitucion.congreso.es/detalle-articulo?numero=46) concreta la garantía penal en los arts. 321 a 324 del Código Penal y no excluye la ley autonómica.
 
 
-## Artículo 51
+### Artículo 41
 
-### Simplificación · [CE 51.2] · `(módulo)`
+#### Simplificación · [CE 41] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:8`
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:9`
+- **Decisión:** El contenido prestacional de los derechos (cuantía de las pensiones, número de centros, salario mínimo) no se modela: el catálogo registra el derecho, su titular y su ubicación, y las reglas modeladas son las que el texto fija como condición.
+- **Caso:** la cuantía de una pensión mínima no es una regla constitucional comprobable; la fija cada ley, y el modelo solo comprueba que la fije una ley.
+- **Fuente:** Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que califica las prestaciones de estricta configuración legal y cita la STC 65/1987.
+
+#### Criterio · [CE 41] · `Criterios.el41TieneNucleoIndisponible`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:120`
+- **Bifurcación:** `true` = sí, la garantía institucional del precepto lo hace indisponible (lectura adoptada por defecto); `false` = el precepto es un mandato sin predicado y el modelo no tacha la ley que lo deroga.
+- **Lectura por defecto:** `true`
+- **Caso:** una ley que suprime el sistema público de Seguridad Social y deja solo seguros privados: con `true` es contraria al art. 41 y con `false` el modelo no la contrasta.
+- **Fuente:** Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que con la STC 91/2019 describe una obligación de establecer o mantener un sistema protector con un núcleo indisponible, y advierte de que la suficiencia queda a la discrecionalidad del legislador (STC 65/1987).
+
+
+### Artículo 51
+
+#### Simplificación · [CE 51.2] [CE 51] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
 - **Decisión:** El art. 51.2 se formaliza solo en su remisión a la ley; la audiencia de las organizaciones de consumidores en las cuestiones que les afecten no fija por sí misma ningún procedimiento.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** dos leyes distintas con una audiencia a las asociaciones de consumidores de 10 y de 30 días: ambas cumplen el art. 51.2, porque la Constitución no fija el plazo.
+- **Fuente:** Sinopsis del art. 51 (https://constitucion.congreso.es/detalle-articulo?numero=51), que lee la fórmula «en los términos que la ley establezca» como remisión al legislador ordinario.
 
 
-## Artículo 53
+### Artículo 53
 
-### Interpretación · [CE 53.1] [CE 53.2] [CE 53.3] [CE 54] · `(módulo)`
+#### Interpretación · [CE 53.1] [CE 53.2] [CE 53.3] [CE 47] [CE 53] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
-- **Decisión:** * «Sólo por ley» (art. 53.1) se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las exclusiones adicionales —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la materia la exige (art. 81)— son reglas de esos artículos y el modelo no las duplica: aquí un decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86. * El art. 53.2 atribuye el procedimiento preferente y sumario al art. 14 y a la Sección 1.ª del Capítulo segundo. «Este último recurso» se lee como el recurso de amparo solo: la objeción de conciencia del art. 30.2 tiene amparo pero no el procedimiento preferente y sumario.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
+- **Decisión:** Nada de este Capítulo vincula con arreglo al art. 53.1 ni tiene el amparo del art. 53.2: son principios que informan la legislación y solo se alegan según las leyes que los desarrollen (art. 53.3).
+- **Caso:** una persona pide amparo ante el Tribunal Constitucional por no tener vivienda digna (art. 47): no tiene amparo, porque el principio rector no está en el art. 53.2.
+- **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que limita la alegación a la jurisdicción ordinaria y según las leyes de desarrollo, y cita la STC 19/1982 para decir que no son normas sin contenido.
 
-### Simplificación · [CE 53.1] [CE 161.1] · `(módulo)`
+#### Simplificación · [CE 53.1] [CE 161.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
 - **Decisión:** El art. 53.1 remite al art. 161.1.a, que se formaliza con el Título IX y cuyo módulo se importa: aquí solo se registra a qué preceptos alcanza ese enjuiciamiento, no la legitimación ni el procedimiento.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una ley que lesiona un derecho del Capítulo segundo se enjuicia por recurso de inconstitucionalidad; el modelo solo registra que ese enjuiciamiento existe.
+- **Fuente:** texto del art. 53.1, que se remite expresamente al art. 161.1.a.
 
-### Simplificación · [CE 53.2] · `(módulo)`
+#### Interpretación · [CE 53.1] [CE 86.1] [CE 81] [CE 86] [CE 53] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
-- **Decisión:** El art. 53.2 deja a la ley el procedimiento preferente y sumario y el recurso de amparo: se formaliza a qué preceptos alcanzan, no cómo se tramitan. Queda fuera la exigencia de agotar la vía ordinaria que expresa el «en su caso» del precepto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** «Sólo por ley» (art. 53.1) se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las exclusiones adicionales —decreto-ley en materias del Título I (art. 86.1), ley orgánica cuando la materia la exige (art. 81)— son reglas de esos artículos y el modelo no las duplica: aquí un decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
+- **Caso:** la regulación de un derecho de la Sección 1.ª por reglamento no cumple el art. 53.1, y por decreto-ley depende del límite del art. 86.1.
+- **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que remite al art. 86.1 para el decreto-ley y exige ley orgánica para el desarrollo de los derechos fundamentales y libertades públicas.
+
+#### Simplificación · [CE 53.2] [CE 43.1] [CE 53] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
+- **Decisión:** El art. 53.2 deja a la ley el procedimiento preferente y sumario y el recurso de amparo: se formaliza a qué preceptos alcanzan, no cómo se tramitan. El «en su caso» del precepto —que el amparo exige agotar la vía judicial previa— lo concreta la ley que lo regula, y se modela tal como ella lo fija: `RecursoDeAmparo.admisible` exige el agotamiento y el plazo de la LOTC (arts. 43.1 y 44.1.a para el agotamiento; 43.2 y 44.2 para los veinte y treinta días). El plazo llega como parámetro, porque lo pone la ley.
+- **Caso:** un ciudadano a quien se deniega una manifestación acude directamente al Tribunal Constitucional sin haber recurrido ante los tribunales: el amparo no es admisible.
+- **Fuente:** LOTC, arts. 43.1, 43.2, 44.1.a y 44.2 (fuentes/es/BOE-A-1979-23709.md), y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que describe el amparo como recurso complementario que requiere el agotamiento de la vía judicial previa.
+
+#### Interpretación · [CE 53.2] [CE 14] [CE 30.2] [CE 41.1] [CE 30] [CE 53] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
+- **Decisión:** El art. 53.2 atribuye el procedimiento preferente y sumario al art. 14 y a la Sección 1.ª del Capítulo segundo. «Este último recurso» se lee como el recurso de amparo solo: la objeción de conciencia del art. 30.2 tiene amparo pero no el procedimiento preferente y sumario.
+- **Caso:** un objetor de conciencia puede acudir al amparo, pero no tiene el procedimiento preferente y sumario del art. 53.2.
+- **Fuente:** LOTC, art. 41.1 (fuentes/es/BOE-A-1979-23709.md), que extiende el amparo a los arts. 14 a 29 y a la objeción de conciencia del art. 30, y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53).
 
 
-## Artículo 54
+### Artículo 54
 
-### Simplificación · [CE 54] · `(módulo)`
+#### Simplificación · [CE 54] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
 - **Decisión:** El art. 54 se formaliza con los datos que el precepto nombra —norma reguladora, designación por las Cortes, condición de alto comisionado, supervisión de la Administración y deber de dar cuenta—; son datos del caso, no órganos del modelo, y `Defensor.Conforme` comprueba su conjunción.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Defensor designado por el Gobierno, aunque lo regule una ley orgánica, no es conforme con el art. 54.
+- **Fuente:** Sinopsis del art. 54 (https://constitucion.congreso.es/detalle-articulo?numero=54), que describe la institución como encargada de supervisar la actuación administrativa y obligada a dar cuenta a las Cortes mediante informe anual.
 
-### Simplificación · [CE 54] · `(módulo)`
+#### Simplificación · [CE 54] [CE 2.4] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:10`
-- **Decisión:** El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fija la ley orgánica que lo desarrolla. Se modela la designación por las Cortes, sin mayoría.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fija la ley orgánica que lo desarrolla, y el modelo la recibe como parámetro (`mayoriaDeDesignacion`, tres quintos de cada Cámara). Se modela la designación con esa mayoría y no sin ninguna.
+- **Caso:** un candidato con 190 diputados a favor —mayoría absoluta, pero por debajo de los 210 que son tres quintos de 350— y 130 senadores no queda designado.
+- **Fuente:** LO 3/1981, del Defensor del Pueblo, art. 2.4 (fuentes/es/BOE-A-1981-10325.md), que exige una votación favorable de las tres quintas partes de los miembros del Congreso y su ratificación por la misma mayoría del Senado; la Sinopsis del art. 54 (https://constitucion.congreso.es/detalle-articulo?numero=54) lo resume en sendas mayorías de tres quintos de cada Cámara.
 
-### Interpretación · [CE 54] · `def AlcanceDelDefensor`
+#### Interpretación · [CE 54] · `def AlcanceDelDefensor`
 
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:326`
-- **Decisión:** el art. 54 no dice «derechos fundamentales» ni se limita a los amparables; el modelo lee «este Título» como el Título I completo, que es la lectura de la ley orgánica que lo desarrolla (LO 3/1981) y la única que respeta el texto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo4.lean:443`
+- **Decisión:** el art. 54 no dice «derechos fundamentales» ni se limita a los amparables; el modelo lee «este Título» como el Título I completo, que es la única lectura que respeta el texto, y la ley orgánica que lo desarrolla lo confirma al hablar de los derechos comprendidos en el Título I.
+- **Caso:** una queja por la falta de una política de vivienda (art. 47, principio rector): el Defensor puede actuar según el modelo.
+- **Fuente:** texto del art. 54 y LO 3/1981, art. 1 (fuentes/es/BOE-A-1981-10325.md), que lo define como alto comisionado de las Cortes para la defensa de los derechos comprendidos en el Título I de la Constitución.
 
 
-## Artículo 55
+### Artículo 55
 
-### Simplificación · [CE 55] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
-- **Decisión:** No se formaliza el alcance de la suspensión (qué parte de cada derecho cede): el art. 55 dice qué derechos pueden suspenderse, no en qué medida.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 55.1] [CE 55.2] · `(módulo)`
+#### Simplificación · [CE 55] [CE 16] [CE 32.3] [CE 17.3] [CE 17] [CE 16.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
-- **Decisión:** * El art. 55.1 enumera artículos enteros (17, 19, 21) y apartados sueltos (18.2, 18.3, 20.1.a, 20.1.d, 20.5, 28.2, 37.2). Un derecho referido sin apartado (`apartado := none`) es el artículo entero: por eso «el artículo 17» comprende el 17.3 y no puede suspenderse así en estado de excepción, mientras que sus apartados 1, 2 y 4 sí pueden suspenderse por separado. * De las letras del art. 20.1 solo se suspenden la a) y la d): la b) (creación literaria y artística) y la c) (libertad de cátedra) quedan fuera de la lista.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El alcance de la suspensión no lo fija el art. 55, que dice qué derechos pueden suspenderse y no en qué medida: lo fija la ley de desarrollo. La LO 4/1981 concreta las potestades que habilita la suspensión de cada derecho (arts. 16 a 23: detención de hasta diez días, registros domiciliarios, intervención de comunicaciones, limitaciones a la circulación, suspensión de publicaciones sin censura previa, prohibición de reuniones y de huelgas) y su art. 32.3 añade, para el estado de sitio, la suspensión de las garantías del detenido del art. 17.3. El modelo lo registra en `potestadesPorDerecho`, que no añade potestades al texto constitucional sino que recoge las que la ley habilita.
+- **Caso:** declarado el estado de excepción con suspensión del art. 17, la Autoridad gubernativa puede detener hasta diez días (art. 16.1 de la LO 4/1981) con asistencia de abogado; en el estado de sitio podría suspenderse también esa asistencia.
+- **Fuente:** LO 4/1981, arts. 16 a 23 y 32.3 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que exige que la suspensión dure el tiempo mínimo indispensable.
 
-### Simplificación · [CE 55.1] [CE 116] · `(módulo)`
+#### Simplificación · [CE 55.1] [CE 116] [CE 13] [CE 55] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
 - **Decisión:** El art. 55.1 remite a los estados del art. 116 y a sus «términos previstos en la Constitución». Se toma la declaración del estado como dato de `Coyuntura` y no se formaliza aquí quién la acuerda ni con qué mayoría: eso está en el art. 116 (Título V), al que se enlaza en `suspendidoEnCoyuntura`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** declarado el estado de alarma, los derechos del art. 55.1 no pueden suspenderse; en excepción o en sitio, sí.
+- **Fuente:** LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que recoge que el estado de alarma no consiente la suspensión de ninguno de esos derechos (STC 148/2021).
 
-### Simplificación · [CE 55.2] · `(módulo)`
+#### Interpretación · [CE 55.1] [CE 17] [CE 17.3] [CE 16.1] [CE 55] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
+- **Decisión:** El art. 55.1 enumera artículos enteros (17, 19, 21) y apartados sueltos (18.2, 18.3, 20.1.a, 20.1.d, 20.5, 28.2, 37.2). Un derecho referido sin apartado (`apartado := none`) es el artículo entero: por eso «el artículo 17» comprende el 17.3 y no puede suspenderse así en estado de excepción, mientras que sus apartados 1, 2 y 4 sí pueden suspenderse por separado.
+- **Caso:** un detenido en estado de excepción conserva la asistencia de abogado del art. 17.3; en estado de sitio podría perderla.
+- **Fuente:** texto del art. 55.1, LO 4/1981, arts. 16.1 y 32.3 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
+
+#### Simplificación · [CE 55.2] [CE 18.3] [CE 55] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo5.lean:9`
 - **Decisión:** El art. 55.2 no fija ni la forma, ni los casos, ni el contenido del control parlamentario o de la intervención judicial: se modelan como requisitos que la ley orgánica debe cumplir.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una ley orgánica que prevé la suspensión del art. 18.3 para un sospechoso de terrorismo sin intervención de un juez no cumple el art. 55.2.
+- **Fuente:** Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55), que exige la necesaria intervención judicial y el adecuado control parlamentario.
 
 
-## Artículo 56
+### Artículo 56
 
-### Interpretación · [CE 56.1] [CE 56.2] [CE 56.3] [CE 57.1] [CE 57.2] [CE 57.3] [CE 57.4] [CE 57.5] [CE 58] [CE 59.1] [CE 59.2] [CE 59.3] [CE 59.4] [CE 59.5] [CE 60.1] [CE 60.2] [CE 61.1] [CE 61.2] [CE 62] [CE 63.1] [CE 63.2] [CE 63.3] [CE 64.1] [CE 64.2] [CE 65.1] [CE 65.2] · `(módulo)`
+#### Interpretación · [CE 56.1] [CE 56.2] [CE 56.3] [CE 57.1] [CE 57.2] [CE 57.3] [CE 57.4] [CE 57.5] [CE 58] [CE 59.1] [CE 59.2] [CE 59.3] [CE 59.4] [CE 59.5] [CE 60.1] [CE 60.2] [CE 61.1] [CE 61.2] [CE 62] [CE 63.1] [CE 63.2] [CE 63.3] [CE 64.1] [CE 64.2] [CE 65.1] [CE 65.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloII.lean:10`
-- **Decisión:** la representación del art. 57.1 opera en todos los niveles. Cada descendiente se sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos. `RutasConformes` comprueba que las posiciones de la ruta respetan ese orden.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** la representación del art. 57.1 opera en todos los niveles. Cada descendiente se sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos. `RutasConformes` comprueba que las posiciones de la ruta respetan ese orden. La regla del prefijo se apoya en el texto del art. 57.1 y en la Sinopsis, que la lee como que ningún integrante de una línea posterior es llamado mientras haya descendientes de una línea anterior; la representación en generaciones de más de dos niveles no la trata la Sinopsis y es una extensión por analogía del propio precepto.
+- **Caso:** un real decreto de nombramiento de un embajador refrendado por el Ministro de Agricultura: el modelo lo da por válido porque cualquier Ministro vale, mientras que el art. 64.1 pide el competente. / una tutora con cargo político (una ministra) queda excluida por [CE 60.2]; el modelo lo comprueba con los datos de la persona, sin hacer falta un órgano «Tutor». / el modelo da por buena una actuación de la Regente si el dato «actúa en nombre del Rey» viene a `true`, sin saber de dónde sale ese dato; si alguien lo rellena mal, el resultado cambia. / el Rey tiene dos hijas; la mayor ha premuerto y deja un hijo varón: el nieto precede a la hija menor, aunque la hija menor esté viva.
+- **Fuente:** Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), que recoge la fórmula «el Presidente del Gobierno y, en su caso, los Ministros competentes» y no da regla alguna para decidir qué Ministro es el competente. * El tutor del art. 60 y el consorte del art. 58 no son órganos: son personas con los datos que el texto les exige, para poder comprobarlos. `FuncionConstitucional` es el catálogo de funciones que el modelo distingue para aplicar el art. 58, no una lista cerrada del texto. / Sinopsis del art. 60 (https://constitucion.congreso.es/detalle-articulo?numero=60), que describe la tutela como figura ad hoc, distinta de la regencia y de las tutelas del Código Civil. * Los datos `Bool` de las estructuras de entrada (arts. 59.5, 62, 63.2, 64 y 65) son datos del caso: el modelo comprueba la conjunción de lo que el precepto exige, sin conectarlos con los módulos que regulan esas materias. / no encontrada en las fuentes admitidas. / texto del art. 57.1 y Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que describe la prioridad de los nietos sobre padres, tíos y hermanos del Rey fallecido o que abdica.
 
-### Simplificación · [CE 56.1] · `def preceptoQueLaAtribuye`
+#### Simplificación · [CE 56.1] · `def preceptoQueLaAtribuye`
 
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:512`
-- **Decisión:** el modelo se limita a los arts. 62, 63 y 65; el texto atribuye además funciones al Rey en otros preceptos (arts. 92.2, 99, 100, 115, 117.2, 122.3, 123.2, 124.4, 159.1 y 160) y remite a «las leyes», que no se pueden enumerar aquí.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:572`
+- **Decisión:** quedan fuera las funciones que el texto remite a «las leyes», que no se pueden enumerar aquí, y el nombramiento de los demás miembros del Gobierno del art. 100, que el art. 62.e ya recoge.
+- **Caso:** el Rey nombra al Presidente del Tribunal Supremo (123.2) y declara la guerra (63.3): el modelo registra las dos funciones y cita el precepto que atribuye cada una.
+- **Fuente:** texto de la Constitución, arts. 62, 63, 65, 92.2, 99, 115, 122.3, 123.2, 124.4, 159.1 y 160; Sinopsis del art. 56 (https://constitucion.congreso.es/detalle-articulo?numero=56), que cita como atribuciones expresas los arts. 62 y 63, y además el 65, el 57, el 61.1 y el 64.
 
 
-## Artículo 57
+### Artículo 57
 
-### Interpretación · [CE 57.3] · `def via`
+#### Interpretación · [CE 57.3] · `def via`
 
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:390`
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:427`
 - **Decisión:** el art. 57.1 llama a todos los sucesores de Juan Carlos I, no solo a los descendientes del Rey reinante, así que `l` ha de contener todos los sucesores vivos de la dinastía; extinguida esa lista, deciden las Cortes.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Rey reinante no tiene descendientes pero sí un hermano vivo: no deciden las Cortes, hereda el hermano; solo si no queda ningún sucesor de Juan Carlos I pasan a decidir las Cortes.
+- **Fuente:** Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que señala que los llamamientos del art. 57.1 no vienen limitados y que por eso el apartado 3 es de muy improbable activación, y texto del art. 57.1.
 
-### Interpretación · [CE 57.4] · `def ExcluidoPorMatrimonio`
+#### Interpretación · [CE 57.4] · `def ExcluidoPorMatrimonio`
 
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:423`
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:465`
 - **Decisión:** el texto exige la prohibición de ambos («del Rey y de las Cortes Generales»). La exclusión de los descendientes la aplica `ExcluidoEnLaRama`, no este predicado.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Rey prohíbe un matrimonio y las Cortes no: el heredero que se casa no queda excluido.
+- **Fuente:** Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que exige el concurso de ambas voluntades.
 
 
-## Artículo 59
+### Artículo 59
 
-### Criterio · [CE 59.1] · `Criterios.madreAntesQueElPadre`
+#### Criterio · [CE 59.1] [CE 60.1] [CE 59] · `Criterios.madreAntesQueElPadre`
 
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:64`
-- **Bifurcación:** Art. 59.1: «el padre o la madre del Rey» no fija orden entre ambos. `false` = se prefiere al padre, que es el orden en que los nombra el precepto (lectura adoptada por defecto); `true` = se prefiere a la madre.
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:86`
+- **Bifurcación:** `false` = se prefiere al padre, que es el orden en que los nombra el precepto (lectura adoptada por defecto); `true` = se prefiere a la madre.
 - **Lectura por defecto:** `false`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el padre y la madre del Rey menor viven y son mayores de edad: quién ejerce la Regencia depende del criterio.
+- **Fuente:** Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59), que nombra «el padre o la madre» sin fijar orden y no dice cuál prefiere.
 
-### Simplificación · [CE 59.5] · `(módulo)`
+#### Simplificación · [CE 59.5] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloII.lean:10`
 - **Decisión:** Los datos `Bool` de las estructuras de entrada (arts. 59.5, 62, 63.2, 64 y 65) son datos del caso: el modelo comprueba la conjunción de lo que el precepto exige, sin conectarlos con los módulos que regulan esas materias.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el modelo da por buena una actuación de la Regente si el dato «actúa en nombre del Rey» viene a `true`, sin saber de dónde sale ese dato; si alguien lo rellena mal, el resultado cambia.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
 
-## Artículo 60
+### Artículo 60
 
-### Simplificación · [CE 60] [CE 58] · `(módulo)`
+#### Criterio · [CE 60.1] [CE 60] · `Criterios.testamentarioInvalidoCuentaComoNoNombrado`
+
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:95`
+- **Bifurcación:** `true` = sí, y el llamamiento pasa al padre o a la madre (lectura adoptada por defecto); `false` = el testamento sí lo nombró, de modo que no se llama al progenitor y, en su defecto, nombran las Cortes Generales.
+- **Lectura por defecto:** `true`
+- **Caso:** el Rey difunto nombró tutor en su testamento a un tío de 17 años: con `true` pasa al padre o a la madre viudos y con `false` nombran las Cortes Generales.
+- **Fuente:** texto del art. 60.1, «si no lo hubiese nombrado», y Sinopsis del art. 60 (https://constitucion.congreso.es/detalle-articulo?numero=60), que describe los requisitos del tutor testamentario pero no qué ocurre si el nombrado no los cumple.
+
+#### Interpretación · [CE 60.1] · `def Tutela.candidatos`
+
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:996`
+- **Decisión:** el texto dice «si no lo hubiese nombrado»; el modelo lee que un tutor testamentario que no reúne los requisitos del precepto no es tutor y el llamamiento pasa al siguiente. La otra lectura —que el testamento sí lo nombró y el llamamiento va directo a las Cortes— se obtiene con `Criterios.testamentarioInvalidoCuentaComoNoNombrado`. El orden entre el padre y la madre lo decide `Criterios.madreAntesQueElPadre`, el mismo criterio del art. 59.1.
+- **Caso:** el Rey difunto nombró tutor en su testamento a un tío de 17 años: con la lectura adoptada entra el padre viudo; con la literal, no se llama al progenitor y nombran las Cortes Generales.
+- **Fuente:** texto del art. 60.1 y Sinopsis del art. 60 (https://constitucion.congreso.es/detalle-articulo?numero=60), que enumera los requisitos del tutor testamentario y su preferencia, pero no resuelve el caso del nombrado que no los cumple.
+
+#### Simplificación · [CE 60.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloII.lean:10`
 - **Decisión:** El tutor del art. 60 y el consorte del art. 58 no son órganos: son personas con los datos que el texto les exige, para poder comprobarlos. `FuncionConstitucional` es el catálogo de funciones que el modelo distingue para aplicar el art. 58, no una lista cerrada del texto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 60.1] · `def Tutela.candidatos`
-
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:890`
-- **Decisión:** el texto dice «si no lo hubiese nombrado»; el modelo lee que un tutor testamentario que no reúne los requisitos del precepto no es tutor y el llamamiento pasa al siguiente.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una tutora con cargo político (una ministra) queda excluida por [CE 60.2]; el modelo lo comprueba con los datos de la persona, sin hacer falta un órgano «Tutor».
+- **Fuente:** Sinopsis del art. 60 (https://constitucion.congreso.es/detalle-articulo?numero=60), que describe la tutela como figura ad hoc, distinta de la regencia y de las tutelas del Código Civil.
 
 
-## Artículo 64
+### Artículo 64
 
-### Simplificación · [CE 64.1] · `(módulo)`
+#### Simplificación · [CE 64.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloII.lean:10`
 - **Decisión:** El refrendo se modela con los refrendantes que el precepto admite para cada acto (`refrendantesValidos`); cuál de los Ministros es el «competente» del [CE 64.1] depende de la materia y queda fuera, así que se admite a cualquiera de ellos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un real decreto de nombramiento de un embajador refrendado por el Ministro de Agricultura: el modelo lo da por válido porque cualquier Ministro vale, mientras que el art. 64.1 pide el competente.
+- **Fuente:** Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), que recoge la fórmula «el Presidente del Gobierno y, en su caso, los Ministros competentes» y no da regla alguna para decidir qué Ministro es el competente.
 
-### Simplificación · [CE 64.1] · `def refrendantesValidos`
+#### Simplificación · [CE 64.1] · `def refrendantesValidos`
 
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:1241`
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:1378`
 - **Decisión:** cuál sea el Ministro competente depende de la materia y queda fuera del modelo.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Rey nombra a un miembro de su Casa: no necesita refrendo; si disuelve las Cortes por el art. 99.5, lo refrenda el Presidente del Congreso y no el del Gobierno.
+- **Fuente:** Sinopsis del art. 64 (https://constitucion.congreso.es/detalle-articulo?numero=64), cuya asignación de refrendantes coincide con la del modelo y añade las excepciones del art. 65.2 y los actos de carácter estrictamente privado.
 
 
-## Artículo 66
+### Artículo 68
 
-### Simplificación · [CE 66.1] [CE 66.2] [CE 66.3] [CE 67.1] [CE 67.2] [CE 67.3] [CE 70.1] [CE 70.2] [CE 71.1] [CE 71.2] [CE 71.3] [CE 71.4] [CE 68.1] [CE 68.2] [CE 68.3] [CE 68.5] [CE 68.6] [CE 69.2] [CE 69.3] [CE 69.4] [CE 69.5] [CE 68.4] [CE 69.6] [CE 72.1] [CE 72.2] [CE 72.3] [CE 73.1] [CE 73.2] [CE 74.1] [CE 74.2] [CE 75.1] [CE 75.2] [CE 75.3] [CE 76.1] [CE 76.2] [CE 77.1] [CE 77.2] [CE 78.1] [CE 78.2] [CE 78.3] [CE 78.4] [CE 79.1] [CE 79.2] [CE 79.3] [CE 80] [CE 69.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
-- **Decisión:** Los años y los meses no se convierten en días: se pasan como dato (`DiasPorAnio`), porque su duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 66.1] [CE 66.2] [CE 66.3] [CE 67.1] [CE 67.2] [CE 67.3] [CE 70.1] [CE 70.2] [CE 71.1] [CE 71.2] [CE 71.3] [CE 71.4] [CE 68.1] [CE 68.2] [CE 68.3] [CE 68.5] [CE 68.6] [CE 69.2] [CE 69.3] [CE 69.4] [CE 69.5] [CE 68.4] [CE 69.6] [CE 72.1] [CE 72.2] [CE 72.3] [CE 73.1] [CE 73.2] [CE 74.1] [CE 74.2] [CE 75.1] [CE 75.2] [CE 75.3] [CE 76.1] [CE 76.2] [CE 77.1] [CE 77.2] [CE 78.1] [CE 78.2] [CE 78.3] [CE 78.4] [CE 79.1] [CE 79.2] [CE 79.3] [CE 80] [CE 69.1] · `(módulo)`
+#### Simplificación · [CE 68.1] [CE 68.2] [CE 68.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
-- **Decisión:** «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las Salas no existen en `Nucleo/Organos.lean`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** [CE 68.1] [CE 68.2] [CE 68.3] El reparto de escaños de la ley electoral no forma parte de las condiciones que fija la Constitución: se comprueban las del texto —representación mínima inicial, proporción a la población y total dentro de los límites del art. 68.1— y la regla de la ley electoral (LOREG arts. 162.2-3 y 163.1) se modela aparte, en `RepartoCongreso.ConformeALaLeyElectoral` y en `Escrutinio.ConformeALaLeyElectoral`.
+- **Caso:** un Congreso de 299 o de 401 Diputados no cumple el art. 68.1; uno de 350 sí, aunque el reparto entre provincias sea otro.
+- **Fuente:** LOREG art. 162.1 («El Congreso está formado por trescientos cincuenta Diputados») y Sinopsis del art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el texto fija la horquilla de 300 a 400 Diputados y el número concreto es de la ley electoral.
 
-### Simplificación · [CE 66.1] [CE 66.2] [CE 66.3] [CE 67.1] [CE 67.2] [CE 67.3] [CE 70.1] [CE 70.2] [CE 71.1] [CE 71.2] [CE 71.3] [CE 71.4] [CE 68.1] [CE 68.2] [CE 68.3] [CE 68.5] [CE 68.6] [CE 69.2] [CE 69.3] [CE 69.4] [CE 69.5] [CE 68.4] [CE 69.6] [CE 72.1] [CE 72.2] [CE 72.3] [CE 73.1] [CE 73.2] [CE 74.1] [CE 74.2] [CE 75.1] [CE 75.2] [CE 75.3] [CE 76.1] [CE 76.2] [CE 77.1] [CE 77.2] [CE 78.1] [CE 78.2] [CE 78.3] [CE 78.4] [CE 79.1] [CE 79.2] [CE 79.3] [CE 80] [CE 69.1] · `(módulo)`
+#### Interpretación · [CE 68.2] · `def RepartoCongreso.ProporcionalALaPoblacion`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:365`
+- **Decisión:** el reparto de los Diputados entre las circunscripciones ha de ser proporcional a la población. La monotonía entre población y Diputados es el mínimo que impone el texto; la proporción con cuota de reparto y mayor fracción decimal la fija la ley electoral y se comprueba aparte, en `RepartoCongreso.ConformeALaLeyElectoral`. La monotonía sola no basta: deja pasar repartos que no son «en proporción a su población».
+- **Caso:** una provincia de 1.000.000 de habitantes y otra de 2.000.000 con 100 y 248 Diputados pasan la monotonía y no el reparto de la ley, que da 117 a la primera y 231 a la segunda.
+- **Fuente:** LOREG arts. 162.2-3 (mínimo inicial de dos Diputados y los 248 restantes con cuota de reparto y mayor fracción decimal) y Sinopsis del art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): la Sinopsis confirma la cuota Hare y recoge la STC 19/2011, que admite la sobre y la infrarrepresentación que produce el mínimo inicial.
+
+#### Interpretación · [CE 68.3] · `def ProporcionalEnLaCircunscripcion`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:447`
+- **Decisión:** la elección en cada circunscripción ha de ser proporcional a los votos. La monotonía entre votos y escaños es el mínimo que impone el texto, pero no basta: deja pasar un reparto todo o nada, que es un sistema puramente mayoritario, excluido por el apartado. El escrutinio de la ley electoral se comprueba aparte, en `Escrutinio.ConformeALaLeyElectoral`.
+- **Caso:** en una circunscripción de 8 escaños, la lista con el 60 % de los votos se lleva los ocho y la del 40 % ninguno: pasa la monotonía y no la ley electoral, que da cinco a la primera y tres a la segunda.
+- **Fuente:** LOREG art. 163.1 (umbral del 3 % de los votos válidos y cocientes sucesivos) y Sinopsis del art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68): el apartado excluye un sistema puramente mayoritario (STC 75/1985) y deja a la ley electoral el margen de la fórmula.
+
+#### Simplificación · [CE 68.4] [CE 69.6] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
-- **Decisión:** Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se representan por números (`Nat`), porque la Constitución no los limita materialmente.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** [CE 68.4] [CE 69.6] Los años y los meses no se convierten en días: se pasan como dato (`DiasPorAnio`), porque su duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`).
+- **Caso:** con 365 días por año, un mandato de cuatro años que empieza un 29 de febrero acaba un día antes que contado de fecha a fecha; una disolución en ese día cae dentro o fuera del mandato según el dato.
+- **Fuente:** RC art. 90.1: los plazos señalados por meses se computan «de fecha a fecha», de modo que el Reglamento no convierte el mes en un número fijo de días; para los años las fuentes no dan regla.
 
 
-## Artículo 68
+### Artículo 69
 
-### Simplificación · [CE 68.1] · `(módulo)`
+#### Simplificación · [CE 69.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
-- **Decisión:** El reparto de escaños de la ley electoral no se modela: se comprueban sus condiciones constitucionales —representación mínima inicial, proporción a la población y total dentro de los límites del art. 68.1—, no la fórmula concreta.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** [CE 69.2] Las provincias no se enumeran: la Constitución no las lista. El número de provincias peninsulares es un dato externo, del régimen provincial (art. 137 y Título VIII), y entra como parámetro (`provinciasPeninsulares`), no como constante. Las islas sí se enumeran, porque el art. 69.3 las nombra una a una.
+- **Caso:** con 47 provincias peninsulares salen 208 senadores electos y con 46 salen 204; el texto no dice cuántas hay.
+- **Fuente:** CE art. 69.2: la circunscripción electoral es la provincia y el texto no las enumera.
 
-### Interpretación · [CE 68.2] · `def RepartoCongreso.ProporcionalALaPoblacion`
+#### Criterio · [CE 69.5] [CE 69] [CE 165.4] · `Criterios.fraccionDeMillonCuentaComoMillon`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:305`
-- **Decisión:** el reparto de los Diputados entre las circunscripciones ha de ser proporcional a la población. El texto no fija la fórmula, así que se exige solo la monotonía entre población y Diputados, no un método de reparto concreto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:107`
+- **Bifurcación:** Art. 69.5: «uno por cada millón de habitantes». `false` = millones completos, de modo que una Comunidad con 6.700.000 habitantes designa siete senadores (lectura adoptada por defecto); `true` = la fracción de millón cuenta como millón, y designa ocho. Caso: una Comunidad con 6.700.000 habitantes designa siete senadores contando millones completos y ocho contando la fracción. Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se establece regla alguna para las fracciones y la cifra concreta de cada Comunidad no la confirma ningún órgano del Estado; LOREG art. 165.4 solo remite al censo.
+- **Lectura por defecto:** `false`
+- **Caso:** una Comunidad con 6.700.000 habitantes designa siete senadores contando millones completos y ocho contando la fracción.
+- **Fuente:** Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se establece regla alguna para las fracciones y la cifra concreta de cada Comunidad no la confirma ningún órgano del Estado; LOREG art. 165.4 solo remite al censo.
 
-### Interpretación · [CE 68.3] · `def ProporcionalEnLaCircunscripcion`
+#### Interpretación · [CE 69.5] · `def RepartoProporcionalAutonomico`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:311`
-- **Decisión:** la elección en cada circunscripción ha de ser proporcional a los votos, y se exige solo la monotonía entre votos y escaños dentro de la circunscripción. La fórmula concreta la fija la ley electoral y no se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 69
-
-### Interpretación · [CE 69.5] · `def senadoresAutonomicos`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:625`
-- **Decisión:** el «millón» se cuenta por millones completos, que es la lectura aplicada siempre (una Comunidad con 6.700.000 habitantes designa siete).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 69.5] · `def RepartoProporcionalAutonomico`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:665`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:878`
 - **Decisión:** se toma como condición mínima de proporcionalidad la monotonía entre el apoyo de cada grupo y los puestos que recibe, sin imponer ninguna fórmula de reparto; la que fije el Estatuto no se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Estatuto que diera un senador al grupo con 45 diputados autonómicos y dos al de 30 no asegura la «adecuada representación proporcional»: no pasa la monotonía.
+- **Fuente:** Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): según la STC 56/2022 la proporcionalidad «no es estrictamente matemática» y ha de mantenerse dentro de una flexibilidad razonable, y según la STC 116/2023 la fórmula no es obligatoriamente D'Hondt.
 
 
-## Artículo 70
+### Artículo 70
 
-### Interpretación · [CE 70.2] · `def Acta.Conforme`
+#### Interpretación · [CE 70.2] · `def Acta.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:758`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:977`
 - **Decisión:** el apartado remite los «términos» del control a la ley electoral, que aquí no se modela; se formaliza solo lo que fija la Constitución, que la validez del acta y de las credenciales no puede quedar en manos de la Cámara, sino que ha de poder resolverla un juez.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Pleno de una Cámara anula el acta de un diputado por mayoría, sin que un juez pueda revisarlo: no cumple el apartado.
+- **Fuente:** Sinopsis del art. 70 (https://constitucion.congreso.es/detalle-articulo?numero=70): España eligió el control judicial en vez de la verificación de poderes por la propia Cámara; LOREG arts. 109 a 113 (recurso contencioso electoral, competente la Sala de lo Contencioso-Administrativo del Tribunal Supremo en las elecciones generales); STC 27/1990.
 
 
-## Artículo 74
+### Artículo 71
 
-### Interpretación · [CE 74.2] · `def TramiteAcuerdo.Aprobado`
+#### Simplificación · [CE 71.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1207`
-- **Decisión:** la «mayoría de cada una de las Cámaras» se toma como mayoría simple de cada Cámara; el texto no exige mayoría absoluta ni cualificada para el acuerdo.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
+- **Decisión:** [CE 71.3] «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las Salas no existen en `Nucleo/Organos.lean`.
+- **Caso:** una causa contra un Senador seguida ante la Sala de lo Civil del Tribunal Supremo no se distingue de la de la Sala de lo Penal.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
 
-## Artículo 77
+### Artículo 74
 
-### Interpretación · [CE 77.2] · `def TramitacionPeticion.Conforme`
+#### Interpretación · [CE 74.2] · `def TramiteAcuerdo.Aprobado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1533`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1433`
+- **Decisión:** la «mayoría de cada una de las Cámaras» es la mayoría simple de los Reglamentos —más votos a favor que en contra, con las abstenciones indiferentes—, no la absoluta: los Reglamentos solo fijan una mayoría especial para la decisión final del Congreso.
+- **Caso:** un tratado con 150 votos a favor, 140 en contra y 60 abstenciones en un Congreso de 350 sale por mayoría simple; si se pidiera la mayoría absoluta (176) no pasaría.
+- **Fuente:** RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los miembros presentes»; RC art. 158: solo la decisión final del Congreso es por mayoría absoluta; Sinopsis del art. 74 (https://constitucion.congreso.es/detalle-articulo?numero=74) no fija otra mayoría.
+
+
+### Artículo 76
+
+#### Simplificación · [CE 76.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
+- **Decisión:** [CE 76.1] Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se representan por números (`Nat`), porque la Constitución no los limita materialmente.
+- **Caso:** una Comisión de investigación sobre cualquier asunto de interés público es conforme; el modelo no distingue asuntos y no puede rechazar uno por su materia.
+- **Fuente:** CE art. 76.1: las Comisiones de investigación pueden crearse «sobre cualquier asunto de interés público».
+
+
+### Artículo 77
+
+#### Interpretación · [CE 77.2] · `def TramitacionPeticion.Conforme`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1778`
 - **Decisión:** el texto hace nacer la obligación de explicarse «siempre que las Cámaras lo exijan», sin decir sobre qué peticiones; se entiende que la exigencia recae sobre una petición que la Cámara haya remitido al Gobierno, porque sin remisión no hay contenido sobre el que explicarse. La remisión es además potestativa («pueden remitir»), no obligatoria.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Congreso remite una petición al Gobierno y le exige que se explique, y el Gobierno calla: no es conforme; si la Comisión archiva la petición sin remitirla, no hay obligación de explicarse.
+- **Fuente:** Sinopsis del art. 77 (https://constitucion.congreso.es/detalle-articulo?numero=77): las Cámaras pueden remitir las peticiones al Gobierno y la obligación de explicarse surge cuando lo exigen; RC art. 49.2.3.º y RS art. 193.1.3.º regulan esa remisión.
 
 
-## Artículo 78
+### Artículo 78
 
-### Interpretación · [CE 78.1] · `def DiputacionPermanente.ComposicionValida`
+#### Interpretación · [CE 78.1] · `def DiputacionPermanente.ComposicionValida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1576`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1827`
 - **Decisión:** la proporcionalidad se toma en ese sentido mínimo, sin imponer la fórmula de reparto que fijen los Reglamentos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** con dos grupos de 100 y 50 Diputados y 21 puestos, un reparto de 14 y 7 es conforme y uno de 7 y 14 no.
+- **Fuente:** RC art. 56.1: «un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica»; RC arts. 56.2 y 40.1: el número y el reparto entre grupos los fija la Mesa, oída la Junta de Portavoces; Sinopsis del art. 78 (https://constitucion.congreso.es/detalle-articulo?numero=78).
 
 
-## Artículo 79
+### Artículo 79
 
-### Criterio · [CE 79.2] · `Criterios.abstencionesCuentanEnContra`
+#### Criterio · [CE 79.2] [CE 79.1] [CE 93.1] [CE 79] · `Criterios.abstencionesCuentanEnContra`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:67`
-- **Bifurcación:** Art. 79.2: «la mayoría de los miembros presentes». `true` = lectura literal, más de la mitad de los presentes, de modo que las abstenciones cuentan para el total y no como favorables (lectura adoptada por defecto); `false` = lectura de la práctica parlamentaria, más votos a favor que en contra, con las abstenciones indiferentes —`Mayoria.simple`—. Solo difieren cuando hay abstenciones.
-- **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:95`
+- **Bifurcación:** Art. 79.2: «la mayoría de los miembros presentes». `false` = más votos a favor que en contra, con las abstenciones indiferentes (`Mayoria.simple`), que es la mayoría simple de los Reglamentos y la práctica parlamentaria (lectura adoptada por defecto); `true` = lectura literal, más de la mitad de los presentes, de modo que las abstenciones cuentan para el total y no como favorables. Solo difieren cuando hay abstenciones. Caso: en un Congreso de 350 miembros, 90 votos a favor, ninguno en contra y 100 abstenciones: con la lectura de los Reglamentos el acuerdo se aprueba y con la literal se rechaza. Fuente: RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los miembros presentes»; Sinopsis del art. 79 (https://constitucion.congreso.es/detalle-articulo?numero=79): desde 1978 la práctica excluye las abstenciones.
+- **Lectura por defecto:** `false`
+- **Caso:** en un Congreso de 350 miembros, 90 votos a favor, ninguno en contra y 100 abstenciones: con la lectura de los Reglamentos el acuerdo se aprueba y con la literal se rechaza.
+- **Fuente:** RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los miembros presentes»; Sinopsis del art. 79 (https://constitucion.congreso.es/detalle-articulo?numero=79): desde 1978 la práctica excluye las abstenciones.
 
 
-## Artículo 81
+### Artículo 81
 
-### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
+#### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
 - **Decisión:** «régimen de las Comunidades Autónomas» ([CE 86.1]) comprende los artículos del Título VIII y otros preceptos autonómicos, y «la extraordinaria y urgente necesidad» es un presupuesto que la Constitución no define. Por eso el ámbito se modela con los artículos afectados más datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma. La lectura del «régimen de las Comunidades Autónomas» es además un criterio explícito (`Criterios.regimenAutonomicoEsElTituloVIII`), no un silencio.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un proyecto de ley orgánica vetado por el Senado y ratificado con 170 votos a favor y 150 en contra de 350 no levanta el veto, aunque el art. 90.2 lo daría por levantado pasados dos meses. / un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre. / una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que pide ley ordinaria; el tipo local permite distinguirlas. / una iniciativa popular sobre los Presupuestos no está excluida por el art. 87.3, que no la nombra, pero sí por la LO 3/1984, que el modelo no aplica. / un proyecto sin ponencia constituida no se distingue de otro con ella; para la validez constitucional da igual. / un decreto-ley que fija directamente el reparto de competencias entre el Estado y las Comunidades sobre una materia afecta al régimen autonómico; uno sobre una materia estatal que solo incide de rebote en competencias autonómicas, no. / una ley de bases aprobada como ley ordinaria es una delegación válida; el modelo no pide que sea orgánica.
+- **Fuente:** RC art. 132.1.ª y Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81): la mayoría absoluta bloquea la vía de la mayoría simple del art. 90.2. * [CE 90.2] [CE 90.3] Los plazos en meses dependen del calendario: la conversión de dos meses a días entra como parámetro (`dosMeses`), con un `Calendario` para quien trabaje con fechas (`IntervencionSenado.EnPlazoEntre`), y el plazo urgente se cuenta en veinte días naturales, como dice el texto. / RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134. * [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación se modela con el tipo local `VehiculoDeLaDelegacion`. / Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): las dos modalidades son la ley de bases para textos articulados y la ley ordinaria para refundir, con la STC 1/1982 («las leyes de bases no tienen aplicación directa; son un mandato al Gobierno»). * [CE 87.3] [CE 92.3] Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo se modela como parámetro o comprobando solo lo que fija la Constitución. / Sinopsis del art. 87 (https://constitucion.congreso.es/detalle-articulo?numero=87): la LO 3/1984 excluye más materias que la Constitución y añade requisitos (exposición de motivos, plazo de nueve meses ampliable a tres). * [CE 81.1] [CE 82.3] El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la Constitución y no se modela. / no encontrada en las fuentes admitidas. / Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC 29/1986 liga el límite a las leyes delimitadoras y de armonización, y la STC 145/2023 exige una delimitación directa y positiva de las competencias; el juicio de urgencia es político y el control del Tribunal Constitucional es externo (STC 29/1982), con justificación explícita y razonada (STC 110/2021). / Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): «no hay base alguna en el art. 82» para exigir que la ley de bases sea orgánica.
 
-### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
+#### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
 - **Decisión:** la «ley de bases» del art. 82.2 no recibe nombre propio de ley orgánica; se exige solo que la delegación se otorgue por ley de las Cortes, y para refundir, expresamente por ley ordinaria, como dice el texto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un proyecto de ley orgánica vetado por el Senado y ratificado con 170 votos a favor y 150 en contra de 350 no levanta el veto, aunque el art. 90.2 lo daría por levantado pasados dos meses. / un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre. / una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que pide ley ordinaria; el tipo local permite distinguirlas. / una iniciativa popular sobre los Presupuestos no está excluida por el art. 87.3, que no la nombra, pero sí por la LO 3/1984, que el modelo no aplica. / un proyecto sin ponencia constituida no se distingue de otro con ella; para la validez constitucional da igual. / un decreto-ley que fija directamente el reparto de competencias entre el Estado y las Comunidades sobre una materia afecta al régimen autonómico; uno sobre una materia estatal que solo incide de rebote en competencias autonómicas, no. / una ley de bases aprobada como ley ordinaria es una delegación válida; el modelo no pide que sea orgánica.
+- **Fuente:** RC art. 132.1.ª y Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81): la mayoría absoluta bloquea la vía de la mayoría simple del art. 90.2. * [CE 90.2] [CE 90.3] Los plazos en meses dependen del calendario: la conversión de dos meses a días entra como parámetro (`dosMeses`), con un `Calendario` para quien trabaje con fechas (`IntervencionSenado.EnPlazoEntre`), y el plazo urgente se cuenta en veinte días naturales, como dice el texto. / RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134. * [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación se modela con el tipo local `VehiculoDeLaDelegacion`. / Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): las dos modalidades son la ley de bases para textos articulados y la ley ordinaria para refundir, con la STC 1/1982 («las leyes de bases no tienen aplicación directa; son un mandato al Gobierno»). * [CE 87.3] [CE 92.3] Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo se modela como parámetro o comprobando solo lo que fija la Constitución. / Sinopsis del art. 87 (https://constitucion.congreso.es/detalle-articulo?numero=87): la LO 3/1984 excluye más materias que la Constitución y añade requisitos (exposición de motivos, plazo de nueve meses ampliable a tres). * [CE 81.1] [CE 82.3] El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la Constitución y no se modela. / no encontrada en las fuentes admitidas. / Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC 29/1986 liga el límite a las leyes delimitadoras y de armonización, y la STC 145/2023 exige una delimitación directa y positiva de las competencias; el juicio de urgencia es político y el control del Tribunal Constitucional es externo (STC 29/1982), con justificación explícita y razonada (STC 110/2021). / Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): «no hay base alguna en el art. 82» para exigir que la ley de bases sea orgánica.
 
-### Simplificación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
+#### Simplificación · [CE 81.1] [CE 82.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
-- **Decisión:** El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la Constitución y no se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** [CE 81.1] [CE 82.3] El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no está en la Constitución y no se modela.
+- **Caso:** un proyecto sin ponencia constituida no se distingue de otro con ella; para la validez constitucional da igual.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Interpretación · [CE 81.1] [CE 82] · `def EsLeyEstatal`
+#### Interpretación · [CE 81.1] [CE 82] [CE 132.3] [CE 133.3] · `def EsLeyEstatal`
 
 - **Dónde:** `LeyEspanola/Nucleo/Fuentes.lean:30`
-- **Decisión:** las reservas de ley se modelan como reserva de ley formal, que es la lectura literal de «mediante ley» y de «en virtud de ley». Ni el decreto-ley ni el decreto legislativo entran aquí, aunque el segundo tenga rango de ley ([CE 82]): su admisibilidad en la materia la decide la ley de delegación. El Estatuto de Autonomía, que es ley orgánica estatal ([CE 81.1]), se modela con constructor propio y tampoco se cuenta.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** las reservas de ley se modelan como reserva de ley formal, que es la lectura literal de «mediante ley» y de «en virtud de ley». Ni el decreto-ley ni el decreto legislativo entran aquí, aunque el segundo tenga rango de ley ([CE 82]): su admisibilidad en la materia la decide la ley de delegación. El Estatuto de Autonomía, que es ley orgánica estatal ([CE 81.1]), se modela con constructor propio y tampoco se cuenta. Donde el texto deja la reserva abierta a las normas con rango de ley —la reserva tributaria de los arts. 133.1 y 133.3, que es relativa— el módulo que la aplica define su propia noción (`TituloVII.SatisfaceLaReservaTributaria`).
+- **Caso:** el Patrimonio del Estado ([CE 132.3]) no se regula por real decreto-ley, porque su reserva es de ley formal; una bonificación sobre un tributo estatal ([CE 133.3]), sí, si el decreto-ley respeta el art. 86.1.
+- **Fuente:** CE 81.1 y 82.2; Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133): la reserva tributaria es «de carácter relativo» y el decreto-ley no queda excluido sin más.
 
-### Simplificación · [CE 81.2] · `(módulo)`
+#### Simplificación · [CE 81.2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
-- **Decisión:** Las mayorías se cuentan sobre miembros de derecho (`Núcleo/Votacion`). De la ley orgánica se modela la votación final del Congreso sobre el conjunto ([CE 81.2]); la intervención del Senado en las leyes orgánicas no añade una mayoría constitucional propia y queda fuera.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 82
-
-### Simplificación · [CE 82.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
-- **Decisión:** El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación se modela con el tipo local `VehiculoDeLaDelegacion`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** [CE 81.2] Las mayorías se cuentan sobre miembros de derecho (`Núcleo/Votacion`). De la ley orgánica se modela la votación final del Congreso sobre el conjunto; el levantamiento del veto del Senado exige mayoría absoluta por el Reglamento del Congreso, y se modela aparte, en `VetoLevantadoEnLeyOrganica`.
+- **Caso:** un proyecto de ley orgánica vetado por el Senado y ratificado con 170 votos a favor y 150 en contra de 350 no levanta el veto, aunque el art. 90.2 lo daría por levantado pasados dos meses.
+- **Fuente:** RC art. 132.1.ª y Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81): la mayoría absoluta bloquea la vía de la mayoría simple del art. 90.2.
 
 
-## Artículo 85
+### Artículo 82
 
-### Interpretación · [CE 85] · `def TituloQueCorresponde`
+#### Simplificación · [CE 82.2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:453`
-- **Decisión:** el texto solo dice qué nombre recibe la legislación delegada; se modela que la disposición del Gobierno que no contiene legislación delegada no es un Decreto Legislativo.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la delegación se modela con el tipo local `VehiculoDeLaDelegacion`.
+- **Caso:** una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que pide ley ordinaria; el tipo local permite distinguirlas.
+- **Fuente:** Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): las dos modalidades son la ley de bases para textos articulados y la ley ordinaria para refundir, con la STC 1/1982 («las leyes de bases no tienen aplicación directa; son un mandato al Gobierno»).
 
 
-## Artículo 86
+### Artículo 85
 
-### Criterio · [CE 86.1] · `Criterios.regimenAutonomicoEsElTituloVIII`
+#### Interpretación · [CE 85] · `def TituloQueCorresponde`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:83`
-- **Bifurcación:** Art. 86.1: «régimen de las Comunidades Autónomas». `true` = los preceptos del Título VIII más lo que quien aplica la norma declare autonómico (lectura adoptada por defecto); `false` = lo autonómico se agota en los artículos del Título VIII que la disposición afecte.
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:531`
+- **Decisión:** solo se modela la dirección que dice el texto —con legislación delegada, el título es Decreto Legislativo—; la conversa, que una disposición del Gobierno sin legislación delegada no sea Decreto Legislativo, no está en la fuente, que dice que el precepto «carece de contenido jurídico propio», y se añade para que el título sea único.
+- **Caso:** una disposición del Gobierno con rango de ley no delegada (un decreto-ley) no es Decreto Legislativo: el modelo devuelve `none`.
+- **Fuente:** no encontrada en las fuentes admitidas.
+
+
+### Artículo 86
+
+#### Interpretación · [CE 86.1] [CE 81] [CE 86] [CE 41] [CE 53] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo3.lean:9`
+- **Decisión:** «La ley» en este Capítulo se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las exclusiones adicionales (decreto-ley en materias del Título I, art. 86.1; ley orgánica cuando la materia la exige, art. 81) son reglas de esos artículos y el modelo no las duplica: aquí un decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
+- **Caso:** el art. 41 manda mantener prestaciones: la reforma por ley ordinaria vale, y por decreto-ley vale mientras no afecte al régimen general de un derecho del Título I.
+- **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que cita la STC 111/1983 para el límite del Título I, y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que reserva la ley orgánica al desarrollo de los derechos de la Sección 1.ª.
+
+#### Criterio · [CE 86.1] [CE 86] · `Criterios.regimenAutonomicoEsElTituloVIII`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:115`
+- **Bifurcación:** Art. 86.1: «régimen de las Comunidades Autónomas». `true` = los preceptos del Título VIII más lo que quien aplica la norma declare autonómico (lectura adoptada por defecto); `false` = lo autonómico se agota en los artículos del Título VIII que la disposición afecte. Caso: un decreto-ley que fija directamente las competencias de las Comunidades sobre una materia afecta al régimen autonómico con la lectura por defecto, aunque no toque ningún artículo del Título VIII; con la otra lectura no lo afectaría. Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC 29/1986 vincula el límite a las leyes delimitadoras y de armonización y la STC 145/2023 define «afectar» como una delimitación directa y positiva de las competencias.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un decreto-ley que fija directamente las competencias de las Comunidades sobre una materia afecta al régimen autonómico con la lectura por defecto, aunque no toque ningún artículo del Título VIII; con la otra lectura no lo afectaría.
+- **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): la STC 29/1986 vincula el límite a las leyes delimitadoras y de armonización y la STC 145/2023 define «afectar» como una delimitación directa y positiva de las competencias.
 
-### Criterio · [CE 86.1] [CE 11] · `Criterios.tituloIEnteroEnElDecretoLey`
+#### Criterio · [CE 86.1] [CE 53] [CE 11] [CE 43] [CE 86] [CE 81] · `Criterios.tituloIEnteroEnElDecretoLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:87`
-- **Bifurcación:** Art. 86.1: «los derechos, deberes y libertades de los ciudadanos regulados en el Título I». `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los que regulan derechos, deberes y libertades, sin los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura adoptada por defecto); `true` = cualquier artículo del Título I.
-- **Lectura por defecto:** `false`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 87
-
-### Simplificación · [CE 87.3] [CE 92.3] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
-- **Decisión:** Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo ([CE 87.3], [CE 92.3]) se modela como parámetro o comprobando solo lo que fija la Constitución.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 90
-
-### Criterio · [CE 90.2] · `Criterios.elAcuerdoExtemporaneoNoImpideLaSancion`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:77`
-- **Bifurcación:** Art. 90.2: el Senado actúa fuera del plazo de dos meses (veinte días si el proyecto es urgente). `true` = su acuerdo extemporáneo no impide la sanción, que es para lo que existen el plazo y su reducción (lectura adoptada por defecto); `false` = el acuerdo del Senado, aunque sea tardío, sigue el cauce del art. 90.2 y el proyecto no va al Rey sin la ratificación o el pronunciamiento que ese apartado exige.
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:125`
+- **Bifurcación:** Art. 86.1: «los derechos, deberes y libertades de los ciudadanos regulados en el Título I». `true` = cualquier artículo del Título I, con la intensidad que el art. 53 da a cada uno (lectura adoptada por defecto); `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los que regulan derechos, deberes y libertades, sin los principios rectores del Capítulo III. Caso: un decreto-ley que regula con carácter general el régimen del derecho a la protección de la salud (art. 43, Capítulo III) está vedado con la lectura por defecto y no lo está con la restringida. Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): el límite alcanza «un ámbito más amplio» que el art. 81 (STC 111/1983) y la afectación se mide por la configuración constitucional del derecho (SSTC 182/1997 y 137/2003), no por capítulos; Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), con la STC 7/2024, FJ 5: los derechos tienen «mayor o menor rigor protector a tenor del art. 53 CE».
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 90.3] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:10`
-- **Decisión:** Los plazos en meses dependen del calendario (`Núcleo/Tiempo`): aquí la conversión de dos meses a días entra como parámetro (`dosMeses`) y el plazo urgente se cuenta en días naturales, como dice el texto ([CE 90.3]).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un decreto-ley que regula con carácter general el régimen del derecho a la protección de la salud (art. 43, Capítulo III) está vedado con la lectura por defecto y no lo está con la restringida.
+- **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86): el límite alcanza «un ámbito más amplio» que el art. 81 (STC 111/1983) y la afectación se mide por la configuración constitucional del derecho (SSTC 182/1997 y 137/2003), no por capítulos; Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), con la STC 7/2024, FJ 5: los derechos tienen «mayor o menor rigor protector a tenor del art. 53 CE».
 
 
-## Artículo 92
+### Artículo 87
 
-### Interpretación · [CE 92.2] · `?`
+#### Simplificación · [CE 87.3] [CE 92.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1304`
-- **Decisión:** la Constitución no fija la mayoría con que el Congreso autoriza, así que se deja como dato.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 92.2] · `def ConvocatoriaReferendum.Conforme`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1313`
-- **Decisión:** el texto ordena la autorización «previamente» a la convocatoria, pero aquí los tres requisitos se comprueban como condiciones simultáneas, sin modelo temporal; el orden de los actos lo fija la ley orgánica del art. 92.3 y no se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** [CE 87.3] [CE 92.3] Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley orgánica de desarrollo se modela como parámetro o comprobando solo lo que fija la Constitución.
+- **Caso:** una iniciativa popular sobre los Presupuestos no está excluida por el art. 87.3, que no la nombra, pero sí por la LO 3/1984, que el modelo no aplica.
+- **Fuente:** Sinopsis del art. 87 (https://constitucion.congreso.es/detalle-articulo?numero=87): la LO 3/1984 excluye más materias que la Constitución y añade requisitos (exposición de motivos, plazo de nueve meses ampliable a tres).
 
 
-## Artículo 93
+### Artículo 90
 
-### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
+#### Simplificación · [CE 90.2] [CE 90.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** [CE 90.2] [CE 90.3] Los plazos en meses dependen del calendario: la conversión de dos meses a días entra como parámetro (`dosMeses`), con un `Calendario` para quien trabaje con fechas (`IntervencionSenado.EnPlazoEntre`), y el plazo urgente se cuenta en veinte días naturales, como dice el texto.
+- **Caso:** un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre.
+- **Fuente:** RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134.
+
+
+### Artículo 93
+
+#### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
 - **Decisión:** el art. 93 exige ley orgánica para autorizar la celebración; no basta la autorización previa del art. 94.1, porque el art. 93 es una reserva específica de ley orgánica. Los dos cauces se modelan por separado.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un tratado firmado sin poderes y publicado forma parte del ordenamiento con el dato `valido` a `true` y no lo forma con `false`. / una autorización dada por decreto-ley no vale para el art. 94.1, pero el modelo, que solo comprueba la lista de supuestos, no lo ve. / un tratado de cesión de competencias que solo cuenta con la autorización previa del art. 94.1, sin ley orgánica, no es conforme. / un tratado que atribuyera a una organización internacional la potestad de reformar la Constitución no cabe por el art. 93; el modelo, que toma el dato «el tratado atribuye su ejercicio», no lo sabe.
+- **Fuente:** Sinopsis del art. 96 (https://constitucion.congreso.es/detalle-articulo?numero=96): se exigen la publicación y la celebración válida, y la publicación es requisito de aplicabilidad, no de validez; la Sinopsis no desarrolla los vicios de la celebración. * [CE 94.1] Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la autorización se remite a los Reglamentos y no se modela. / RC arts. 155.3-4 y 158 (solicitud en noventa días, ampliables a ciento ochenta, y decisión del Congreso por mayoría absoluta si no hay acuerdo en la Comisión Mixta); RS art. 145; Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94), con la STC 155/2005, FJ 5: el decreto-ley no es forma válida para la autorización. / RC art. 154 (la celebración de tratados que atribuyan competencias derivadas de la Constitución «requerirá la previa aprobación por las Cortes de una Ley Orgánica de autorización») y Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): la autorización por ley orgánica es previa al consentimiento. / Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): se cede el ejercicio, no la titularidad; el DTC 1/1992, FJ 4, declara que la potestad de reforma no es cedible, y el DTC 1/2004, FJ 3-4, distingue primacía de supremacía.
 
-### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
+#### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
 - **Decisión:** «competencias derivadas de la Constitución» ([CE 93]) no se enumera; se modela como el hecho de que el tratado atribuya su ejercicio, dato que aporta quien aplica la norma.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un tratado firmado sin poderes y publicado forma parte del ordenamiento con el dato `valido` a `true` y no lo forma con `false`. / una autorización dada por decreto-ley no vale para el art. 94.1, pero el modelo, que solo comprueba la lista de supuestos, no lo ve. / un tratado de cesión de competencias que solo cuenta con la autorización previa del art. 94.1, sin ley orgánica, no es conforme. / un tratado que atribuyera a una organización internacional la potestad de reformar la Constitución no cabe por el art. 93; el modelo, que toma el dato «el tratado atribuye su ejercicio», no lo sabe.
+- **Fuente:** Sinopsis del art. 96 (https://constitucion.congreso.es/detalle-articulo?numero=96): se exigen la publicación y la celebración válida, y la publicación es requisito de aplicabilidad, no de validez; la Sinopsis no desarrolla los vicios de la celebración. * [CE 94.1] Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la autorización se remite a los Reglamentos y no se modela. / RC arts. 155.3-4 y 158 (solicitud en noventa días, ampliables a ciento ochenta, y decisión del Congreso por mayoría absoluta si no hay acuerdo en la Comisión Mixta); RS art. 145; Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94), con la STC 155/2005, FJ 5: el decreto-ley no es forma válida para la autorización. / RC art. 154 (la celebración de tratados que atribuyan competencias derivadas de la Constitución «requerirá la previa aprobación por las Cortes de una Ley Orgánica de autorización») y Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): la autorización por ley orgánica es previa al consentimiento. / Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): se cede el ejercicio, no la titularidad; el DTC 1/1992, FJ 4, declara que la potestad de reforma no es cedible, y el DTC 1/2004, FJ 3-4, distingue primacía de supremacía.
 
 
-## Artículo 94
+### Artículo 94
 
-### Simplificación · [CE 94.1] · `(módulo)`
+#### Simplificación · [CE 94.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
-- **Decisión:** Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la autorización se remite a los Reglamentos y no se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** [CE 94.1] Del art. 94.1 se formaliza la lista de supuestos; el procedimiento parlamentario concreto de la autorización se remite a los Reglamentos y no se modela.
+- **Caso:** una autorización dada por decreto-ley no vale para el art. 94.1, pero el modelo, que solo comprueba la lista de supuestos, no lo ve.
+- **Fuente:** RC arts. 155.3-4 y 158 (solicitud en noventa días, ampliables a ciento ochenta, y decisión del Congreso por mayoría absoluta si no hay acuerdo en la Comisión Mixta); RS art. 145; Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94), con la STC 155/2005, FJ 5: el decreto-ley no es forma válida para la autorización.
 
-### Criterio · [CE 94.1] [CE 11] · `Criterios.tituloIEnteroEnLaAutorizacionPrevia`
+#### Criterio · [CE 94.1] [CE 11] [CE 47] [CE 94] · `Criterios.tituloIEnteroEnLaAutorizacionPrevia`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:54`
-- **Bifurcación:** Art. 94.1.c: «derechos y deberes fundamentales establecidos en el Título I». `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los que establecen derechos y deberes, sin los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura adoptada por defecto); `true` = cualquier artículo del Título I. El texto dice «fundamentales», lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura.
+- **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:79`
+- **Bifurcación:** Art. 94.1.c: «derechos y deberes fundamentales establecidos en el Título I». `false` = los Capítulos I y II del Título I (arts. 11 a 38), que son los que establecen derechos y deberes, sin los principios rectores del Capítulo III ni las garantías de los Capítulos IV y V (lectura adoptada por defecto); `true` = cualquier artículo del Título I. El texto dice «fundamentales», lo que apunta incluso a la Sección 1.ª del Capítulo II; no se modela una tercera lectura, y la doctrina del Consejo de Estado, según la Sinopsis, interpreta «afectar» ampliamente. Caso: un tratado que afecta al art. 47 (vivienda, Capítulo III) exige autorización previa con la lectura del Título I entero y solo información a las Cámaras con la restringida. Fuente: Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94): no precisa el alcance de «derechos y deberes fundamentales» y recoge que la doctrina del Consejo de Estado se inclina por una interpretación amplia de «afectar».
 - **Lectura por defecto:** `false`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un tratado que afecta al art. 47 (vivienda, Capítulo III) exige autorización previa con la lectura del Título I entero y solo información a las Cámaras con la restringida.
+- **Fuente:** Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94): no precisa el alcance de «derechos y deberes fundamentales» y recoge que la doctrina del Consejo de Estado se inclina por una interpretación amplia de «afectar».
 
 
-## Artículo 96
+### Artículo 96
 
-### Simplificación · [CE 96.1] · `(módulo)`
+#### Simplificación · [CE 96.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
-- **Decisión:** «Válidamente celebrado» ([CE 96.1]) se modela como un dato: la Constitución no regula aquí los vicios de la celebración, que dependen del Derecho internacional.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** [CE 96.1] «Válidamente celebrado» se modela como un dato: la Constitución no regula aquí los vicios de la celebración, que dependen del Derecho internacional.
+- **Caso:** un tratado firmado sin poderes y publicado forma parte del ordenamiento con el dato `valido` a `true` y no lo forma con `false`.
+- **Fuente:** Sinopsis del art. 96 (https://constitucion.congreso.es/detalle-articulo?numero=96): se exigen la publicación y la celebración válida, y la publicación es requisito de aplicabilidad, no de validez; la Sinopsis no desarrolla los vicios de la celebración.
 
 
-## Artículo 97
+### Artículo 97
 
-### Simplificación · [CE 97] [CE 98.1] [CE 98.2] [CE 98.3] [CE 98.4] [CE 99.1] [CE 99.2] [CE 99.3] [CE 99.4] [CE 99.5] [CE 100] [CE 101.1] [CE 101.2] [CE 102.1] [CE 102.2] [CE 102.3] [CE 103.1] [CE 103.2] [CE 103.3] [CE 104.1] [CE 104.2] [CE 105] [CE 106.1] [CE 106.2] [CE 107] · `(módulo)`
+#### Simplificación · [CE 97] [CE 98.1] [CE 98.2] [CE 98.3] [CE 98.4] [CE 99.1] [CE 99.2] [CE 99.3] [CE 99.4] [CE 99.5] [CE 100] [CE 101.1] [CE 101.2] [CE 102.1] [CE 102.2] [CE 102.3] [CE 103.1] [CE 103.2] [CE 103.3] [CE 104.1] [CE 104.2] [CE 105] [CE 106.1] [CE 106.2] [CE 107] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:9`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:10`
 - **Decisión:** Candidatos y diputados se identifican con números.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** dos candidatos distintos con el mismo número serían el mismo para el modelo; no tiene consecuencia jurídica, porque ningún precepto del título compara candidatos por su identidad.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Simplificación · [CE 97] [CE 98.1] [CE 98.2] [CE 98.3] [CE 98.4] [CE 99.1] [CE 99.2] [CE 99.3] [CE 99.4] [CE 99.5] [CE 100] [CE 101.1] [CE 101.2] [CE 102.1] [CE 102.2] [CE 102.3] [CE 103.1] [CE 103.2] [CE 103.3] [CE 104.1] [CE 104.2] [CE 105] [CE 106.1] [CE 106.2] [CE 107] · `(módulo)`
+#### Criterio · [CE 97] [CE 106.1] [CE 9.3] · `Criterios.laIlegalidadInvalidaPorSiMisma`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:9`
-- **Decisión:** Las remisiones a leyes de desarrollo se dejan como parámetro (campos `Bool` o `TipoNorma`): la Constitución fija la reserva, no el contenido.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:71`
+- **Bifurcación:** Art. 97: «ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes». `true` = la actuación contraria a Derecho no es ejercicio válido de esas funciones (lectura adoptada); `false` = lo es mientras no se anule, porque la ilegalidad solo se aprecia por los tribunales (art. 106.1). Caso: un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado todavía: con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras esté vigente. Fuente: Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez.
+- **Lectura por defecto:** `true`
+- **Caso:** un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado todavía: con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras esté vigente.
+- **Fuente:** Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la vía contencioso-administrativa; no precisa los efectos de la ilegalidad sobre la validez.
 
-### Interpretación · [CE 97] · `def Actuacion.Valida`
+#### Interpretación · [CE 97] · `def Actuacion.Valida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:94`
-- **Decisión:** el «de acuerdo con» se modela como condición de validez de la actuación.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:153`
+- **Decisión:** el «de acuerdo con» se modela como condición de validez de la actuación; si la ilegalidad la invalida por sí misma o solo tras el control judicial es el criterio `laIlegalidadInvalidaPorSiMisma`.
+- **Caso:** un reglamento del Gobierno que contradice una ley y que ningún tribunal ha anulado: con la lectura adoptada no es actuación válida; con la otra, sí lo es mientras no se anule.
+- **Fuente:** Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el «de acuerdo con» significa subordinación a la ley (art. 9.3), con control judicial del art. 106.1 por la vía contencioso-administrativa; la Sinopsis no precisa los efectos de la ilegalidad sobre la validez.
 
 
-## Artículo 98
+### Artículo 98
 
-### Interpretación · [CE 98.1] · `def Composicion.Valida`
+#### Interpretación · [CE 98.1] · `def Composicion.Valida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:142`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:214`
 - **Decisión:** los Ministros figuran en la enumeración sin condición, de modo que un Gobierno sin ningún Ministro no es el del art. 98.1.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Gobierno de Presidente y Vicepresidentes, sin ningún Ministro, no es válido; con un solo Ministro, sí.
+- **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98), que llama miembros «necesarios» al Presidente y a los Ministros; Ley 50/1997, art. 1.2: el Gobierno «se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros».
 
-### Interpretación · [CE 98.2] · `def DecisionPresidente.Admite`
+#### Interpretación · [CE 98.2] · `def DecisionPresidente.Admite`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:177`
-- **Decisión:** «sin perjuicio» se modela como límite a la coordinación.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:254`
+- **Decisión:** «sin perjuicio» se modela como límite a la coordinación; el cese y la separación del miembro tienen su cauce en los arts. 100 y 101.1 y no son «sustitución en la gestión».
+- **Caso:** el Presidente firma él mismo una orden ministerial de Hacienda en lugar del Ministro: el modelo lo rechaza, porque la competencia sobre el departamento es del titular; si el Presidente lo separa (art. 100), no lo sustituye y el modelo nada objeta.
+- **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): la dirección se entiende «sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión», y los Ministros son superiores jerárquicos de sus departamentos; la Sinopsis no afirma que la sustitución esté expresamente prohibida.
 
-### Interpretación · [CE 98.4] · `def ReservaEstatutoMiembros`
+#### Simplificación · [CE 98.4] [CE 97] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:226`
-- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva se satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:10`
+- **Decisión:** Las remisiones a leyes de desarrollo se dejan como parámetro (campos `Bool` o `TipoNorma`): la Constitución fija la reserva, no el contenido.
+- **Caso:** la reserva de ley del art. 98.4 se comprueba por el rango de la norma que regula el estatuto de los miembros del Gobierno, no por lo que esa norma diga: el contenido está en la Ley 50/1997 y en la Ley 3/2015.
+- **Fuente:** Sinopsis del art. 97 (https://constitucion.congreso.es/detalle-articulo?numero=97): el contenido se desarrolla en la Ley 50/1997, del Gobierno, y en la Ley 3/2015, de altos cargos.
+
+#### Interpretación · [CE 98.4] · `def ReservaEstatutoMiembros`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:311`
+- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva se satisface tanto con ley ordinaria como con ley orgánica, y el modelo no excluye ninguna de las dos. `rangoDeLey` admite también el decreto-ley, con el límite del art. 86.1: no puede regular los elementos estructurales de las instituciones básicas del Estado (STC 60/1986, que solo admite aspectos parciales).
+- **Caso:** un real decreto que fije las incompatibilidades de los Ministros no basta; una ley ordinaria sí.
+- **Fuente:** Sinopsis del art. 98 (https://constitucion.congreso.es/detalle-articulo?numero=98): el Anteproyecto preveía ley orgánica y el texto definitivo dice solo «la ley»; el estatuto está en los arts. 11 a 14 de la Ley 50/1997 y las incompatibilidades en la Ley 3/2015. STC 60/1986, FJ 2, citada por la Sinopsis del art. 86.
 
 
-## Artículo 99
+### Artículo 99
 
-### Simplificación · [CE 99] [CE 114.1] · `(módulo)`
+#### Simplificación · [CE 99] [CE 114.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:9`
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:10`
 - **Decisión:** `Candidato` es el mismo tipo que el de la investidura del art. 99 (`TituloIV.Candidato`), porque los arts. 114.1 y 114.2 remiten a ese procedimiento, y `Proceso` y `Propuesta` se toman de `TituloIV` para no duplicar el procedimiento de investidura.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el candidato de una moción de censura adoptada es el mismo sujeto que el de la investidura del art. 99: su nombramiento no vuelve a pasar por la votación de investidura, pero las mayorías y el procedimiento son los mismos tipos.
+- **Fuente:** CE 99, 113 y 114; `TituloIV` (arts. 99 y 114.2), que es de donde se toman los tipos.
 
-### Interpretación · [CE 99.3] · `def Propuesta.SegundaConforme`
+#### Simplificación · [CE 99.3] [CE 99.5] [CE 90.1] [CE 171.5] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:371`
-- **Decisión:** se cuenta en días, de modo que cuarenta y ocho horas son dos días.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:10`
+- **Decisión:** El tiempo se cuenta en días (`Dia`): el modelo no distingue horas dentro del día, de modo que «cuarenta y ocho horas» (art. 99.3) son dos días. Los dos meses del art. 99.5 no se convierten en una constante: se cuentan de fecha a fecha con el `Calendario` que recibe el proceso (Reglamento del Congreso, art. 90.1).
+- **Caso:** una segunda votación de investidura a las veinticuatro horas de la primera cuenta como un día después; y una investidura que llega el día sesenta y uno desde la primera votación está dentro de plazo si los dos meses se cuentan de fecha a fecha (sesenta y dos días), y fuera si se cuentan como sesenta.
+- **Fuente:** Reglamento del Congreso, arts. 171.5 (cuarenta y ocho horas), 172.2 (dos meses a partir de la primera votación) y 90.1 (plazos por días, hábiles; por meses, de fecha a fecha).
 
-### Interpretación · [CE 99.3] · `def Propuesta.Coherente`
+#### Criterio · [CE 99.3] [CE 171.5] [CE 99] · `Criterios.segundaVotacionPuedeSerPosterior`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:399`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:81`
+- **Bifurcación:** Art. 99.3: la segunda votación de investidura se celebra «cuarenta y ocho horas después de la anterior». `false` = ha de celebrarse exactamente dos días después (lectura adoptada); `true` = cabe también más tarde, porque las cuarenta y ocho horas son un plazo mínimo. Caso: primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado. Fuente: Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
+- **Lectura por defecto:** `false`
+- **Caso:** primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+- **Fuente:** Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
+
+#### Interpretación · [CE 99.3] · `def Propuesta.SegundaConforme`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:464`
+- **Decisión:** se cuenta en días, de modo que cuarenta y ocho horas son dos días, porque el modelo no distingue horas dentro del día (el Reglamento del Congreso, art. 171.5, habla de horas, y su art. 90.1 solo rige para los plazos señalados por días). Si la segunda votación ha de ser exactamente dos días después o cabe más tarde es el criterio `segundaVotacionPuedeSerPosterior`.
+- **Caso:** primera votación el martes y segunda el viernes: con la lectura adoptada no es la del art. 99.3; con la otra, sí, porque las cuarenta y ocho horas ya habían pasado.
+- **Fuente:** Reglamento del Congreso, art. 171.5; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que la Presidencia debe fijar lo más cerca posible de él.
+
+#### Interpretación · [CE 99.3] · `def Propuesta.Coherente`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:511`
 - **Decisión:** la segunda votación versa sobre «la misma propuesta», de modo que ha de recaer sobre el candidato propuesto y no sobre otro.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** primera votación sobre el candidato A y segunda sobre el B: no es «la misma propuesta», y hay que tramitar una propuesta sucesiva tras las dos votaciones.
+- **Fuente:** CE 99.3 y Reglamento del Congreso, arts. 171.5 y 172.1: agotadas las dos votaciones sin confianza «se tramitarán sucesivas propuestas».
 
-### Interpretación · [CE 99.3] · `def Propuesta.ObtuvoConfianza`
+#### Interpretación · [CE 99.3] · `def Propuesta.ObtuvoConfianza`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:444`
-- **Decisión:** solo cuentan las votaciones del art. 99.3, de modo que una segunda votación celebrada antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:560`
+- **Decisión:** solo cuentan las votaciones del art. 99.3, de modo que una segunda votación celebrada antes de las cuarenta y ocho horas o sobre otro candidato no otorga la confianza. La base de las mayorías es la de los diputados de pleno derecho en el momento de la votación y no el número legal de escaños: es lo que documenta el campo `miembros` de `Votacion`.
+- **Caso:** un Congreso de 350 escaños con tres diputados suspendidos que no votan: la mayoría absoluta se mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
+- **Fuente:** Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría absoluta «debe calcularse sobre el número efectivo, y no sobre el teórico, de diputados» y «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 171.5 y 172.1.
 
-### Simplificación · [CE 99.5] · `(módulo)`
+#### Interpretación · [CE 99.5] · `def Proceso.finDelPlazoDeInvestidura`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:9`
-- **Decisión:** El tiempo se cuenta en días (`Dia`); «cuarenta y ocho horas» son dos días. Los dos meses del art. 99.5 no se convierten en una constante: su cómputo en días es el parámetro `diasDeDosMeses`, porque la Constitución no fija la equivalencia.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:769`
+- **Decisión:** el plazo se cuenta desde la primera votación de investidura del proceso, no desde la última propuesta tramitada; los dos meses se miden de fecha a fecha y no como un número fijo de días.
+- **Caso:** primera votación el 1 de enero de un año no bisiesto: el plazo acaba el 1 de marzo, cincuenta y nueve días después; si la primera votación es el 1 de julio, acaba el 1 de septiembre, sesenta y dos días después.
+- **Fuente:** Reglamento del Congreso, art. 172.2 (dos meses a partir de la primera votación de investidura) y art. 90.1 (los plazos por meses se cuentan de fecha a fecha).
 
-### Interpretación · [CE 99.5] · `def Proceso.ProcedeDisolucion`
+#### Interpretación · [CE 99.5] · `def Proceso.ProcedeDisolucion`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:644`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:781`
 - **Decisión:** una investidura posterior al vencimiento no impide la disolución, porque al vencer el plazo ningún candidato había obtenido la confianza.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** primera votación el 1 de julio y confianza de otra candidatura el 1 de septiembre: de fecha a fecha los dos meses acaban ese mismo día y no procede disolver; contados sesenta días, el plazo habría vencido el 30 de agosto y procedería disolver antes de esa investidura.
+- **Fuente:** Reglamento del Congreso, arts. 90.1 y 172.2; Sinopsis del art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99), que no fija el método de cómputo.
+
+#### Interpretación · [CE 99.5] [CE 115.3] · `def Contexto.porAgotamiento`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1075`
+- **Decisión:** los dos meses se cuentan de fecha a fecha con el `Calendario` que se pasa, y el agotamiento se aprecia con los criterios de la investidura del Título IV.
+- **Caso:** primera votación el 1 de julio y confianza el 1 de septiembre: con el calendario de fecha a fecha el plazo vence el 1 de septiembre y no hay agotamiento; contado como sesenta días, venció el 30 de agosto.
+- **Fuente:** CE 99.5 y 115.3; Reglamento del Congreso, arts. 90.1 (plazos por meses, de fecha a fecha) y 172.2 (dos meses a partir de la primera votación de investidura).
 
 
-## Artículo 101
+### Artículo 101
 
-### Interpretación · [CE 101.1] [CE 115] [CE 101.2] · `def Suceso.ProvocaCese`
+#### Interpretación · [CE 101.1] [CE 115] [CE 101.2] · `def Suceso.ProvocaCese`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:772`
-- **Decisión:** la enumeración es taxativa, de modo que la disolución de las Cámaras ([CE 115]) no hace cesar al Gobierno, que continúa en funciones ([CE 101.2]), ni el cese de un miembro distinto del Presidente hace cesar al Gobierno entero.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:953`
+- **Decisión:** la enumeración es taxativa, de modo que ni la disolución de las Cámaras ([CE 115]) ni el cese de un miembro distinto del Presidente hacen cesar al Gobierno entero. El estado «en funciones» ([CE 101.2]) empieza con el cese, no con la disolución: disueltas las Cámaras y antes de las elecciones, el Gobierno conserva sus facultades plenas.
+- **Caso:** el Presidente propone la disolución el 1 de mayo y las elecciones se celebran el 30 de junio: el 15 de mayo el Gobierno no está en funciones; lo está desde el 30 de junio hasta que toma posesión el nuevo Gobierno.
+- **Fuente:** Sinopsis del art. 101 (https://constitucion.congreso.es/detalle-articulo?numero=101): el cese afecta al Gobierno «en su conjunto» y la remodelación de sus miembros «puede acordarse en cualquier momento por el Presidente»; el Gobierno cesante sigue en funciones hasta la toma de posesión del nuevo (art. 21.2 de la Ley 50/1997, citado por la Sinopsis).
 
 
-## Artículo 102
+### Artículo 102
 
-### Interpretación · [CE 102.1] · `def TribunalCompetente`
+#### Interpretación · [CE 102.1] · `def TribunalCompetente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:827`
-- **Decisión:** la función devuelve el mismo tribunal para todos los miembros; es una comprobación de consistencia de que el precepto no distingue entre el Presidente y los demás, no una regla que decida un caso.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1020`
+- **Decisión:** la función devuelve el mismo tribunal para todos los miembros; es una comprobación de consistencia de que el precepto no distingue entre el Presidente y los demás, no una regla que decida un caso. Solo alcanza al Gobierno central: los miembros de los gobiernos autonómicos no están cubiertos por el apartado, porque su fuero lo fijan los Estatutos. Según la STC 22/1997, el fuero no se mantiene automáticamente cuando el miembro ha dejado el cargo: lo decide la ley procesal, y el modelo no tiene dimensión temporal.
+- **Caso:** un ministro querellado por malversación en el ejercicio de su cargo se juzga en la Sala de lo Penal del Supremo y no en la Audiencia Provincial; un consejero de una Comunidad Autónoma, no.
+- **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102): la prerrogativa «únicamente comprende al Presidente y a los demás miembros del Gobierno central», alcanza a todos los ministros con o sin cartera (Ley 50/1997, art. 4.2) y no es un privilegio sustantivo (STC 22/1997).
 
-### Criterio · [CE 102.2] · `Criterios.elIncisoAlcanzaTambienALaTraicion`
+#### Criterio · [CE 102.2] [CE 102] [CE 169] · `Criterios.elIncisoAlcanzaTambienALaTraicion`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:55`
-- **Bifurcación:** Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado.
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:90`
+- **Bifurcación:** Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la traición (lectura adoptada); `false` = alcanza solo al delito contra la seguridad del Estado. Caso: un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada, la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí. Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: ninguno de los dos analiza el alcance del inciso.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un ministro que entrega secretos oficiales después de dejar el cargo: con la lectura adoptada, la traición fuera de funciones no queda sujeta al requisito especial de acusación; con la otra, sí.
+- **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: ninguno de los dos analiza el alcance del inciso.
 
-### Interpretación · [CE 102.2] · `def Acusacion.Procedente`
+#### Interpretación · [CE 102.2] · `def Acusacion.Procedente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:888`
-- **Decisión:** el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1090`
+- **Decisión:** el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento.
+- **Caso:** con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la Cámara vote por unanimidad; y por un delito distinto de los del apartado 2 puede acusarse por las vías ordinarias, sin pasar por el Congreso.
+- **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3).
 
 
-## Artículo 103
+### Artículo 103
 
-### Interpretación · [CE 103.1] · `def ActoAdministrativo.Conforme`
+#### Interpretación · [CE 103.1] · `def ActoAdministrativo.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:997`
-- **Decisión:** el servicio objetivo a los intereses generales y el catálogo de principios (`PrincipioAdministracion`) son mandatos de actuación sin supuesto de hecho; la regla comprobable del apartado es el sometimiento pleno, que se modela como condición de validez del acto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1206`
+- **Decisión:** el servicio objetivo a los intereses generales y el catálogo de principios (`PrincipioAdministracion`) son mandatos de actuación sin supuesto de hecho; la regla comprobable del apartado es el sometimiento pleno, que se modela como condición de validez del acto. La eficacia es el objetivo de la actuación y no un supuesto de hecho: no hay manera de comprobar si un acto es eficaz.
+- **Caso:** un acto administrativo ilegal pero muy eficaz no es conforme; uno legal pero poco eficaz sí lo es, porque la eficacia no tiene supuesto de hecho comprobable.
+- **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la eficacia es «el objetivo a alcanzar» y los demás principios son instrumentos; la Sinopsis no da un criterio de comprobación de la eficacia.
 
-### Interpretación · [CE 103.2] · `def CreacionOrgano.Conforme`
+#### Interpretación · [CE 103.2] · `def CreacionOrgano.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1018`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1233`
 - **Decisión:** el precepto no reserva esa creación a una norma con rango de ley ni prohíbe el reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un ministerio crea una subdirección general por real decreto que respeta la ley: el modelo lo da por conforme; si la Constitución exigiera ley formal para crear órganos, no lo sería.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Interpretación · [CE 103.3] · `def MateriaEstatutoFuncionarios.ReservadaALaLey`
+#### Criterio · [CE 103.3] [CE 86.1] [CE 103] · `Criterios.decretoLeySatisfaceLaReservaDelArt103_3`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1069`
-- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica; la reserva se satisface con ley ordinaria o con ley orgánica, y el modelo no excluye ninguna de las dos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 104
-
-### Interpretación · [CE 104.1] · `def DependenciaFuerzasSeguridad`
-
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1096`
-- **Decisión:** su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla comprobable; se recoge en este docstring y la regla del apartado es la dependencia.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 105
-
-### Interpretación · [CE 105] · `def MateriaProcedimiento.ReservadaALaLey`
-
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1134`
-- **Decisión:** el precepto no distingue entre ley ordinaria y orgánica, y `rangoDeLey` incluye también el decreto-ley; el modelo no decide si la reserva del art. 105 admite decreto-ley, porque el texto no lo dice.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 106
-
-### Interpretación · [CE 106.1] · `def ActoAdministrativo.Controlable`
-
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1184`
-- **Decisión:** el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad—, que queda a la ley.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 106.2] · `def Lesion.Indemnizable`
-
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1227`
-- **Decisión:** la ley fija «los términos» del derecho; aquí se formaliza el supuesto de hecho que determina la Constitución y no esos términos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 108
-
-### Simplificación · [CE 108] [CE 109] [CE 110.1] [CE 110.2] [CE 111.1] [CE 111.2] [CE 112] [CE 113.2] [CE 113.3] [CE 113.1] [CE 113.4] [CE 114.1] [CE 114.2] [CE 115.1] [CE 115.2] [CE 115.3] [CE 116.2] [CE 116.3] [CE 116.4] [CE 116.5] [CE 116.6] [CE 116.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:9`
-- **Decisión:** La votación se reduce a sus votos a favor, en contra y abstenciones: las mayorías se cuentan sobre los miembros de derecho (`Nucleo/Votacion.lean`).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 110
-
-### Interpretación · [CE 110.1] · `def Reclamacion.DeUnMiembroDelGobierno`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:154`
-- **Decisión:** el predicado describe el supuesto que el apartado afirma —la reclamación de un miembro del Gobierno— y no niega que las Cámaras puedan reclamar la presencia de otras personas (el art. 76 permite recabar la de los ciudadanos); el apartado no se pronuncia sobre ellas.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 110.2] · `def TieneLaFacultad`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:177`
-- **Decisión:** el apartado atribuye esas facultades a los miembros del Gobierno y no dice nada de los demás sujetos, de modo que el modelo no les niega el acceso —el art. 77 y los Reglamentos regulan la presencia de otros—: `TieneLaFacultad .otro _` dice que el precepto no se lo atribuye a él, no que se lo prohíba.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 111
-
-### Interpretación · [CE 111.1] · `def SometidoAInterpelaciones`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:214`
-- **Decisión:** el predicado describe el deber que el apartado impone al Gobierno y a sus miembros y no niega que otros sujetos puedan estar sometidos a preguntas por otras vías (los Reglamentos de las Cámaras lo regulan); el apartado no se pronuncia sobre ellos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 111.1] · `def ReglamentoCamara.CumpleTiempoMinimo`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:240`
-- **Decisión:** el tiempo mínimo es semanal, de modo que se mide en días de la semana; cualquier otra unidad —años, meses— no expresa un tiempo mínimo semanal y no satisface el precepto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 113
-
-### Interpretación · [CE 113.2] · `def Mocion.BienPropuesta`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:394`
-- **Decisión:** el candidato es un campo obligatorio de la estructura, de modo que una moción sin candidato no es la del art. 113.2. Los firmantes se cuentan sin repetir —un diputado firma una vez, así que las repeticiones de un mismo nombre no suman— y la décima parte se compara con los miembros de derecho del Congreso.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Criterio · [CE 113.3] · `Criterios.votacionDesdeElQuintoDia`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:61`
-- **Bifurcación:** Art. 113.3: «no podrá ser votada hasta que transcurran cinco días desde su presentación». El plazo se computa por días y se excluye el de la presentación, pero cabe discutir si transcurridos los cinco días ya puede votarse ese mismo día o si hace falta que acabe. `true` = la votación cabe desde el quinto día (`presentacion + 5 ≤ dia`, lectura adoptada); `false` = solo desde el sexto.
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:98`
+- **Bifurcación:** Art. 103.3: «la ley regulará» el estatuto de los funcionarios. `true` = el decreto-ley satisface la reserva, porque tiene rango de ley (art. 86.1) (lectura adoptada); `false` = no la satisface, porque la reserva se entiende de ley formal y el decreto-ley no puede regular los elementos estructurales de una institución básica. Caso: un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3. Fuente: Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita varias leyes que regulan la materia y no dice si el decreto-ley la satisface.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un decreto-ley que regula las peculiaridades de la sindicación de los funcionarios: con la lectura adoptada la materia queda regulada; con la otra, invade la reserva del art. 103.3.
+- **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» (el reglamento puede complementar, dentro de límites), cita varias leyes que regulan la materia y no dice si el decreto-ley la satisface.
 
-### Interpretación · [CE 113.3] · `def Mocion.AdmiteAlternativaEn`
+#### Interpretación · [CE 103.3] · `def MateriaEstatutoFuncionarios.ReservadaALaLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:419`
-- **Decisión:** el plazo de cinco días corre desde el día de la presentación, que no se cuenta, de modo que los dos primeros días del plazo son los dos siguientes a la presentación («dentro de los dos días siguientes a la presentación», Reglamento del Congreso).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 113.4] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:9`
-- **Decisión:** El «periodo de sesiones» del art. 113.4 se identifica con un número.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1287`
+- **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva la satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`.
+- **Caso:** una materia de sindicación de funcionarios regulada por decreto-ley: con la lectura adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley formal.
+- **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC 235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.
 
 
-## Artículo 115
+### Artículo 104
 
-### Interpretación · [CE 115.1] [CE 116.5] · `def Disolucion.PermitidaPorEstado`
+#### Interpretación · [CE 104.1] · `def DependenciaFuerzasSeguridad`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:875`
-- **Decisión:** se toma la literalidad del precepto; el modelo no decide si la disolución conjunta de las Cortes Generales queda prohibida cuando el que no puede disolverse es solo el Congreso.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 115.3] [CE 99.5] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:9`
-- **Decisión:** El tiempo se cuenta en días (`Dia`). Los plazos en meses o años no se convierten en constantes: su cómputo en días es un parámetro (`diasPorAnio` en el art. 115.3, `diasDeDosMeses` en el art. 99.5).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1336`
+- **Decisión:** su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla comprobable; se recoge en este docstring y la regla del apartado es la dependencia. El modelo recoge solo las Fuerzas y Cuerpos estatales: cada policía autonómica depende de su gobierno (STC 154/2017, según la Sinopsis) y las policías locales, de su ayuntamiento.
+- **Caso:** una orden dirigida a la Guardia Civil por el Congreso de los Diputados no es de su cadena de mando: la da el Gobierno. Un cuerpo policial autonómico, en cambio, no depende del Gobierno del Estado.
+- **Fuente:** Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la misión define una policía civil bajo el Gobierno (STC 55/1990) y la LO 2/1986, de Fuerzas y Cuerpos de Seguridad, desarrolla el marco y distingue los cuerpos del Estado, las policías autonómicas y las locales.
 
 
-## Artículo 116
+### Artículo 105
 
-### Interpretación · [CE 116.3] · `def Excepcion.Prorrogable`
+#### Criterio · [CE 105] [CE 103.3] · `Criterios.decretoLeySatisfaceLaReservaDelArt105`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:1192`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:108`
+- **Bifurcación:** Art. 105: «la ley regulará» la audiencia de los ciudadanos, el acceso a archivos y registros y el procedimiento de producción de los actos. `true` = el decreto-ley satisface la reserva, porque tiene rango de ley (lectura adoptada); `false` = no la satisface, por la misma razón que en el art. 103.3. Caso: un decreto-ley que fija el trámite de audiencia de un procedimiento administrativo: con la lectura adoptada la reserva queda satisfecha; con la otra, no. Fuente: Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013, ordinaria, desarrolla el apartado b, y el legislador ha extendido la audiencia a anteproyectos y decretos-leyes; la Sinopsis no dice si el decreto-ley satisface la reserva.
+- **Lectura por defecto:** `true`
+- **Caso:** un decreto-ley que fija el trámite de audiencia de un procedimiento administrativo: con la lectura adoptada la reserva queda satisfecha; con la otra, no.
+- **Fuente:** Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013, ordinaria, desarrolla el apartado b, y el legislador ha extendido la audiencia a anteproyectos y decretos-leyes; la Sinopsis no dice si el decreto-ley satisface la reserva.
+
+#### Interpretación · [CE 105] · `def MateriaProcedimiento.ReservadaALaLey`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1382`
+- **Decisión:** el precepto no distingue entre ley ordinaria y orgánica, y basta la ley ordinaria (la Ley 19/2013, de transparencia, desarrolla el apartado b). Si el decreto-ley satisface la reserva es el criterio `decretoLeySatisfaceLaReservaDelArt105`: la lectura adoptada lo admite porque tiene rango de ley, y la reserva no impide al reglamento desarrollar la materia.
+- **Caso:** un decreto-ley que fija el trámite de audiencia en un procedimiento: con la lectura adoptada la reserva queda satisfecha; con la otra, no, y hace falta ley formal.
+- **Fuente:** Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013 es ley ordinaria y desarrolla el apartado b, el legislador ha extendido la audiencia a anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por norma inferior; la Sinopsis no dice si el decreto-ley satisface la reserva.
+
+
+### Artículo 106
+
+#### Interpretación · [CE 106.1] · `def ActoAdministrativo.Controlable`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1448`
+- **Decisión:** el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad— ni el alcance de la sentencia, que quedan a la ley.
+- **Caso:** un reglamento contrario a la ley: un juez puede inaplicarlo en el pleito concreto o un tribunal anularlo con efectos generales; la Constitución no escoge, lo hace la ley.
+- **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): el control abarca reglamentos y actos, incluida la desviación de poder, y la consecuencia —anulación con efectos generales (LJCA, art. 46) o solo para el caso (LOPJ, art. 6)— la fija la ley; la nulidad y la anulabilidad están en los arts. 47 y 48 de la Ley 39/2015.
+
+#### Interpretación · [CE 106.2] · `def Lesion.Indemnizable`
+
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1497`
+- **Decisión:** la ley fija «los términos» del derecho; aquí se formaliza el supuesto de hecho que determina la Constitución y no esos términos. La lesión ha de ser además antijurídica, efectiva, evaluable económicamente e individualizada, pero la Sinopsis sitúa esos requisitos en la ley de desarrollo (Ley 40/2015, art. 34.1) y no en el texto constitucional, de modo que el modelo no los pide.
+- **Caso:** una farola que cae por mantenimiento defectuoso es indemnizable aunque nadie fuera culpable; una riada imprevisible y extraordinaria es fuerza mayor y no lo es.
+- **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): la responsabilidad es objetiva, «sin culpa»; solo se excluye la fuerza mayor, entendida como acontecimiento imprevisible y extraño (STC 15/2016).
+
+
+### Artículo 110
+
+#### Interpretación · [CE 110.1] · `def Reclamacion.DeUnMiembroDelGobierno`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:192`
+- **Decisión:** el predicado describe el supuesto que el apartado afirma —la reclamación de un miembro del Gobierno— y no niega que las Cámaras puedan reclamar la presencia de otras personas: el art. 109 permite requerir a las autoridades y funcionarios, el art. 76.2 hace obligatoria la comparecencia ante las comisiones de investigación y los Reglamentos de las Cámaras regulan otras comparecencias (Reglamento del Congreso, arts. 44.3, 44.4 y 202.3). El apartado no se pronuncia sobre ellas.
+- **Caso:** una comisión del Senado cita a un secretario de Estado: no es «un miembro del Gobierno» y el predicado devuelve `False`, que aquí solo quiere decir que este apartado no lo prevé, no que lo prohíba.
+- **Fuente:** Sinopsis del art. 110 (https://constitucion.congreso.es/detalle-articulo?numero=110): las Cámaras «también pueden requerir a autoridades y funcionarios» (art. 109) y no hay «obligación legal de comparecer» de los miembros del Gobierno; Reglamento del Congreso, arts. 44.3 y 44.4 (presencia de autoridades y personal funcionario y comparecencia de otras personas competentes en la materia).
+
+#### Interpretación · [CE 110.2] · `def TieneLaFacultad`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:223`
+- **Decisión:** el apartado atribuye esas facultades a los miembros del Gobierno y no dice nada de los demás sujetos, de modo que el modelo no les niega el acceso: el art. 109 regula el requerimiento de información y ayuda a autoridades y funcionarios, el art. 76.2 la comparecencia ante las comisiones de investigación y los Reglamentos de las Cámaras la presencia de otros sujetos (Reglamento del Congreso, arts. 44.3, 44.4 y 202.3). `TieneLaFacultad .otro _` dice que el precepto no se lo atribuye a él, no que se lo prohíba.
+- **Caso:** un ministro que no es diputado asiste al Pleno y pide la palabra: tiene la facultad de acceso. Un asesor sin cargo no la tiene por este apartado, aunque el Reglamento pueda admitirlo en sesiones públicas.
+- **Fuente:** Sinopsis del art. 110 (https://constitucion.congreso.es/detalle-articulo?numero=110): los miembros del Gobierno «tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas», y pedir que informen funcionarios es «una facultad de proponer»; Reglamento del Congreso, art. 202.3 (los miembros del Gobierno podrán comparecer asistidos de autoridades y personal funcionario).
+
+
+### Artículo 111
+
+#### Criterio · [CE 111.1] [CE 191] [CE 165] [CE 111] · `Criterios.tiempoPorSesionSatisfaceElMinimoSemanal`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:94`
+- **Bifurcación:** Art. 111.1: «los Reglamentos establecerán un tiempo mínimo semanal». El Reglamento del Congreso reserva dos horas cada semana con sesión ordinaria del Pleno (art. 191) y el del Senado, sesenta minutos en cada sesión plenaria (art. 165). `true` = el tiempo por sesión satisface el mínimo semanal del apartado (lectura adoptada); `false` = no lo satisface, porque no se fija por semana. Caso: los sesenta minutos por sesión plenaria del Senado: con la lectura adoptada cumplen el apartado; con la otra, no, porque no hay un tiempo mínimo semanal. Fuente: Reglamento del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos»); Reglamento del Congreso, art. 191; Sinopsis del art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que recoge las dos fórmulas.
+- **Lectura por defecto:** `true`
+- **Caso:** los sesenta minutos por sesión plenaria del Senado: con la lectura adoptada cumplen el apartado; con la otra, no, porque no hay un tiempo mínimo semanal.
+- **Fuente:** Reglamento del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos»); Reglamento del Congreso, art. 191; Sinopsis del art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que recoge las dos fórmulas.
+
+#### Interpretación · [CE 111.1] · `def SometidoAInterpelaciones`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:270`
+- **Decisión:** el predicado describe el deber que el apartado impone al Gobierno y a sus miembros y no niega que otros sujetos puedan estar sometidos a preguntas por otras vías (los Reglamentos de las Cámaras lo regulan); el apartado no se pronuncia sobre ellos.
+- **Caso:** un diputado pregunta a la Presidenta del Congreso sobre un asunto de su Cámara: el art. 111.1 no la obliga, porque no es una pregunta al Gobierno; puede ser requerida por otras vías (comparecencias, Reglamento del Congreso, art. 44.4).
+- **Fuente:** Sinopsis del art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que trata solo del Gobierno; Reglamento del Congreso, art. 185 («las diputadas y los diputados podrán formular preguntas al Gobierno y a sus miembros»); Reglamento del Senado, art. 160.1.
+
+#### Interpretación · [CE 111.1] · `def ReglamentoCamara.CumpleTiempoMinimo`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:305`
+- **Decisión:** el tiempo se mide en minutos, que es como lo cuentan los Reglamentos, y no en días de la semana; si el tiempo reservado por sesión plenaria satisface el mínimo semanal es el criterio `tiempoPorSesionSatisfaceElMinimoSemanal`.
+- **Caso:** el Reglamento del Congreso reserva dos horas semanales (120 minutos, que cumplen el apartado) y el del Senado sesenta minutos por sesión plenaria: con la lectura adoptada también cumple; con la otra, no, porque no se fija por semana.
+- **Fuente:** Reglamento del Congreso, art. 191 («las semanas en que exista sesión ordinaria del Pleno se dedicarán, por regla general, dos horas como tiempo mínimo, a preguntas e interpelaciones»); Reglamento del Senado, art. 165 («en cada sesión plenaria se dedicarán al menos sesenta minutos»); Sinopsis del art. 111 (https://constitucion.congreso.es/detalle-articulo?numero=111), que recoge las dos fórmulas y no utiliza la unidad «días de la semana».
+
+
+### Artículo 113
+
+#### Simplificación · [CE 113] [CE 169.3] [CE 567.2] [CE 174.5] [CE 112] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:10`
+- **Decisión:** La votación se reduce a sus votos a favor, en contra y abstenciones: las mayorías se cuentan sobre los miembros de derecho (`Nucleo/Votacion.lean`), que son los diputados de pleno derecho en el momento de la votación y no el número legal de escaños.
+- **Caso:** un Congreso de 350 escaños con tres diputados suspendidos que no votan: la mayoría absoluta se mide sobre 347 (hacen falta 174 votos) y no sobre 350 (176).
+- **Fuente:** Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría absoluta se calcula «sobre el número efectivo, y no sobre el teórico, de diputados» y «siempre sobre los Diputados de pleno derecho»; Reglamento del Congreso, arts. 169.3, 177.5 y 204.4; LOPJ, art. 567.2. (El art. 174.5, en su redacción de 2025, escribe «mayoría simple de los miembros de la Cámara» para la investidura; la Sinopsis del art. 112 lee la mayoría simple como «más votos a favor que en contra», que es la que usa `Mayoria.simple`.)
+
+#### Interpretación · [CE 113.1] [CE 113.2] [CE 113.3] · `def transicion`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:690`
+- **Decisión:** los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la primera moción, que puede no ser la que se vota si hay alternativas.
+- **Caso:** moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la transición no procede; con días naturales habría transcurrido el plazo.
+- **Fuente:** Reglamento del Congreso, arts. 176.2, 177.4 y 90.1.
+
+#### Interpretación · [CE 113.2] · `def Mocion.BienPropuesta`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:480`
+- **Decisión:** el candidato es un campo obligatorio de la estructura, de modo que una moción sin candidato no es la del art. 113.2. Los firmantes se cuentan sin repetir —un diputado firma una vez, así que las repeticiones de un mismo nombre no suman— y la décima parte se compara con los diputados de pleno derecho del Congreso. El Reglamento añade que el candidato «haya aceptado la candidatura», y ese dato es el campo `candidatoHaAceptado`.
+- **Caso:** con 350 diputados bastan 35 firmantes distintos, y 35 firmas del mismo diputado no bastan; un candidato que no ha aceptado la candidatura impide que la Mesa admita la moción a trámite.
+- **Fuente:** Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113), que recoge la comprobación de firmantes, motivación y candidato por la Mesa (art. 176.1 del Reglamento del Congreso); Reglamento del Congreso, art. 175.2: la moción ha de incluir «un candidato o candidata a la Presidencia del Gobierno que haya aceptado la candidatura» y proponerla «al menos, por la décima parte de la Cámara».
+
+#### Interpretación · [CE 113.3] · `def votacionProcede`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:500`
+- **Decisión:** los cinco días son hábiles, de modo que se cuentan con el `Calendario` que se pasa; los períodos sin sesiones del art. 90.2 del Reglamento se recogen en el campo `habil` de ese calendario.
+- **Caso:** moción presentada un viernes: con días hábiles la votación no cabe antes del jueves de la semana siguiente (cinco días hábiles después) y con días naturales cabría el miércoles.
+- **Fuente:** Reglamento del Congreso, arts. 177.4 («no podrá ser anterior al transcurso de cinco días desde la presentación de la primera en el Registro General») y 90.1 («los plazos señalados por días en este Reglamento se computarán en días hábiles»); Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): «resulta aplicable el artículo 90.1 del Reglamento del Congreso», que computa los plazos por días en días hábiles.
+
+#### Interpretación · [CE 113.3] · `def Mocion.AdmiteAlternativaEn`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:519`
+- **Decisión:** los dos días son hábiles y se cuentan desde el día siguiente a la presentación, que no se cuenta («dentro de los dos días siguientes a la presentación», Reglamento del Congreso), como en el resto de plazos por días. El plazo lo fija la Mesa al calificar la primera moción, de modo que el modelo lo calcula con el `Calendario` que se pasa; los períodos sin sesiones del art. 90.2 del Reglamento se recogen en el campo `habil` de ese calendario.
+- **Caso:** moción presentada un viernes: con días hábiles caben alternativas el lunes y el martes; con días naturales, el sábado y el domingo, y el lunes ya no.
+- **Fuente:** Reglamento del Congreso, arts. 176.2 («dentro de los dos días siguientes a la presentación de la moción de censura podrán presentarse mociones alternativas») y 90.1 (los plazos por días se computan en días hábiles); Sinopsis del art. 113, que aplica el art. 90.1 al cómputo.
+
+#### Simplificación · [CE 113.4] [CE 179] [CE 113] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:10`
+- **Decisión:** El «periodo de sesiones» del art. 113.4 se identifica con un número. El Reglamento del Congreso imputa al período siguiente el de la moción presentada entre períodos (art. 179), y así se anota en el campo `sesion` de cada moción.
+- **Caso:** una moción rechazada presentada el 15 de enero se imputa al período febrero-junio, de modo que sus firmantes no pueden firmar otra hasta septiembre; presentada el 15 de octubre, consume el período septiembre-diciembre y pueden volver a firmar en febrero.
+- **Fuente:** Reglamento del Congreso, art. 179: «la presentada en período entre sesiones se imputará al siguiente período de sesiones»; Sinopsis del art. 113, que no define el período de sesiones.
+
+
+### Artículo 115
+
+#### Interpretación · [CE 115.1] [CE 116.5] · `def Disolucion.PermitidaPorEstado`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1047`
+- **Decisión:** se toma la literalidad del precepto, y se decide también el caso de la disolución conjunta: las Cortes Generales están formadas por el Congreso y el Senado (art. 66.1), de modo que disolverlas arrastra la disolución del Congreso y queda prohibido mientras dure el estado. No es una cuestión abierta.
+- **Caso:** declarado el estado de alarma, la propuesta de disolver las Cortes Generales no cabe; la de disolver solo el Senado, sí.
+- **Fuente:** CE 66.1 y CE 116.5; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): «no puede disolverse durante su vigencia el Congreso»; la Sinopsis del art. 115 no trata el punto.
+
+#### Simplificación · [CE 115.3] [CE 99.5] [CE 90.1] [CE 115] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:10`
+- **Decisión:** El tiempo se cuenta en días (`Dia`). Los plazos en meses o años no se convierten en constantes: su cómputo es un parámetro (`diasPorAnio` en el art. 115.3) o se cuenta de fecha a fecha con el `Calendario` que se pasa (los dos meses del art. 99.5, Reglamento del Congreso, art. 90.1).
+- **Caso:** una disolución decretada el 15 de febrero de 2024 y otra propuesta el 14 de febrero de 2025: han pasado 365 días, que bastan con `diasPorAnio = 365`, pero no el año de fecha a fecha, porque 2024 fue bisiesto y el año se cumple el 15 de febrero de 2025.
+- **Fuente:** Sinopsis del art. 115 (https://constitucion.congreso.es/detalle-articulo?numero=115): el año se cuenta desde la disolución anterior y no desde la constitución de la nueva Cámara; ninguna fuente admitida fija cómo se cuenta un año en días. Reglamento del Congreso, art. 90.1, para los meses.
+
+
+### Artículo 116
+
+#### Interpretación · [CE 116.3] · `def Excepcion.Prorrogable`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1386`
 - **Decisión:** «prorrogables por otro plazo igual» admite una sola prórroga; el modelo la representa con una única estructura `ProrrogaExcepcion`, de modo que no cabe una segunda.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** excepción declarada por treinta días y prorrogada otros treinta: sesenta en total; una segunda prórroga de otros treinta (noventa días) no cabe.
+- **Fuente:** CE 116.3; LO 4/1981, arts. 13.2.c (la declaración no puede exceder de treinta días) y 15.3 (la prórroga «no podrá exceder de treinta días»); Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que habla de una sola prórroga. La Sinopsis dice «por otro término máximo de sesenta días»; manda la ley, que fija treinta, y el modelo sigue la ley.
 
 
-## Artículo 117
+### Artículo 117
 
-### Interpretación · [CE 117.1] [CE 117.2] [CE 117.5] · `(módulo)`
+#### Interpretación · [CE 117.1] [CE 117.2] [CE 127] [CE 117.5] [CE 117] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
-- **Decisión:** El art. 117.1 proclama que la justicia emana del pueblo y enumera los atributos de Jueces y Magistrados (independientes, inamovibles, responsables y sometidos únicamente al imperio de la ley). Se formaliza el reparto de la función («se administra ... por Jueces y Magistrados integrantes del poder judicial»); la proclamación queda fuera. La inamovilidad se desarrolla en el art. 117.2 y la independencia, en los arts. 117.5 y 127.2.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 117.1 proclama que la justicia emana del pueblo y enumera los atributos de Jueces y Magistrados (independientes, inamovibles, responsables y sometidos únicamente al imperio de la ley). Se formaliza el reparto de la función («se administra ... por Jueces y Magistrados integrantes del poder judicial»); la proclamación queda fuera. La inamovilidad se desarrolla en el art. 117.2 y la independencia personal, también en el art. 117.2 y en el art. 127; el art. 117.5 se refiere a la unidad jurisdiccional, no a la independencia.
+- **Caso:** un Juez trasladado sin causa legal: el art. 117.2 lo impide; que «la justicia emane del pueblo» no cambia ningún caso, porque no tiene regla comprobable.
+- **Fuente:** Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la legitimación democrática no implica elección popular, la inamovilidad «garantiza la independencia personal» y exige causas y procedimiento legales; la independencia y la responsabilidad se desarrollan en la LOPJ. Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades son «una derivación directa del principio de independencia judicial».
 
-### Simplificación · [CE 117.1] · `(módulo)`
+#### Simplificación · [CE 117.1] [CE 117] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** El art. 117.1 menciona la responsabilidad de Jueces y Magistrados sin fijar su régimen; queda fuera.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Juez que dicta una resolución arbitraria responde disciplinaria o penalmente según la LOPJ, no según el art. 117.1: el modelo no formaliza esa responsabilidad.
+- **Fuente:** Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): el comentario menciona los atributos del apartado y los desarrolla después, en la LOPJ; no fija un régimen de responsabilidad en la Constitución.
 
-### Interpretación · [CE 117.3] · `(módulo)`
+#### Interpretación · [CE 117.3] [CE 124.1] [CE 117] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** El art. 117.3 atribuye la potestad jurisdiccional a los Juzgados y Tribunales. El Juez o Magistrado la ejerce como integrante del órgano, de modo que el modelo se la atribuye también a él; la exclusividad se comprueba frente al Gobierno, al Fiscal y a los particulares.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el juez titular de un Juzgado de Instrucción dicta un auto: ejerce la potestad jurisdiccional; un Fiscal que archiva una denuncia, no, porque «promueve la acción de la justicia» (art. 124.1).
+- **Fuente:** Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la exclusividad significa «que los Jueces y Magistrados sean los únicos que juzguen y hagan ejecutar lo juzgado, sin injerencias de los otros poderes del Estado» (STC 265/1988).
 
-### Interpretación · [CE 117.3] · `def EjercePotestadJurisdiccional`
+#### Interpretación · [CE 117.3] · `def EjercePotestadJurisdiccional`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:111`
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:203`
 - **Decisión:** el Juez o Magistrado la ejerce como integrante del órgano (art. 117.1), de modo que el modelo se la atribuye también a él; la exclusividad se comprueba frente al Gobierno, al Fiscal y a los particulares.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el juez titular de un Juzgado de Instrucción dicta un auto: ejerce la potestad jurisdiccional; un Fiscal que archiva una denuncia, no.
+- **Fuente:** Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117): la exclusividad significa «que los Jueces y Magistrados sean los únicos que juzguen y hagan ejecutar lo juzgado, sin injerencias de los otros poderes del Estado» (STC 265/1988); el Fiscal «promueve la acción de la justicia» (CE 124.1).
 
-### Interpretación · [CE 117.5] · `def JurisdiccionMilitarCompetente`
+#### Interpretación · [CE 117.5] · `def JurisdiccionMilitarCompetente`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:213`
-- **Decisión:** de los estados del art. 116 solo el de sitio habilita la jurisdicción militar, como dice el texto, y se modela con el campo `coyuntura.estado`. El principio de unidad jurisdiccional de la primera frase figura en la lista «No formalizado» del módulo.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:314`
+- **Decisión:** de los estados del art. 116 solo el de sitio habilita la jurisdicción militar, y no la habilita para cualquier asunto: en el estado de sitio quedan sometidos a ella solo los delitos que el Congreso determine en la declaración, de modo que el modelo lo exige con el campo `delitoSometidoPorLaDeclaracion`. El principio de unidad jurisdiccional de la primera frase figura en la lista «No formalizado» del módulo.
+- **Caso:** durante un estado de sitio, un civil comete un robo sin relación con el conflicto: si la declaración del Congreso no incluyó ese delito, lo juzga la jurisdicción ordinaria y no la militar.
+- **Fuente:** LO 4/1981, art. 35: «en la declaración del estado de sitio el Congreso de los Diputados podrá determinar los delitos que durante su vigencia quedan sometidos a la Jurisdicción Militar»; Sinopsis del art. 117 (https://constitucion.congreso.es/detalle-articulo?numero=117), que limita lo castrense a los delitos «exclusiva y estrictamente militares» y no menciona los estados de alarma ni de excepción.
 
 
-## Artículo 122
+### Artículo 122
 
-### Interpretación · [CE 122.2] · `def EsOrganoDeGobiernoDelPoderJudicial`
+#### Interpretación · [CE 122.2] · `def EsOrganoDeGobiernoDelPoderJudicial`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:436`
-- **Decisión:** se formaliza que el gobierno de los Juzgados y Tribunales corresponde al Consejo y no al Gobierno; el estatuto, el régimen de incompatibilidades de sus miembros y sus funciones (nombramientos, ascensos, inspección y régimen disciplinario) se remiten a la ley orgánica.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:566`
+- **Decisión:** se formaliza que el gobierno de los Juzgados y Tribunales corresponde al Consejo y no al Gobierno; el estatuto, el régimen de incompatibilidades de sus miembros y sus funciones (nombramientos, ascensos, inspección y régimen disciplinario) se remiten a la ley orgánica y están enumeradas, con carácter ilustrativo, en el art. 560 de la LOPJ.
+- **Caso:** el Ministerio de Justicia no puede ascender ni sancionar a un Juez: lo hace el Consejo.
+- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): el Consejo es un órgano constitucional y no de autogobierno (STC 108/1986), y «ningún órgano, salvo el Consejo General del Poder Judicial, puede ejercer la función de gobierno» (STC 31/2010).
 
-### Interpretación · [CE 122.3] · `(módulo)`
+#### Interpretación · [CE 122.3] [CE 122] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** «Más de quince años de ejercicio» (arts. 122.3 y 159.2) se modela como `anios > 15`: quince años justos no bastan.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una abogada con quince años justos de ejercicio propuesta por el Senado no puede ser vocal del Consejo; con dieciséis, sí.
+- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): se exigen «más de» (no «al menos») quince años de ejercicio.
 
-### Simplificación · [CE 122.3] · `(módulo)`
+#### Simplificación · [CE 122.3] [CE 567.2] [CE 204.4] [CE 184.6] [CE 122] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
-- **Decisión:** El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o Magistrado», sin reparto por categorías.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o Magistrado», sin reparto por categorías. La Sinopsis no impone ese reparto, y el sistema vigente admite candidaturas de cualquier juez o magistrado en servicio activo. La mayoría de tres quintos que el modelo pide a los ocho vocales de las Cámaras la extiende la ley a los seis judiciales: la Constitución solo la fija para los ocho, pero la LOPJ la exige para los diez vocales que elige cada Cámara, cuatro juristas y seis judiciales (art. 567.2), y los Reglamentos la aplican a esas propuestas (Reglamento del Congreso, arts. 204.4-6 y 205.2.d; Reglamento del Senado, arts. 184.6 y 186.2).
+- **Caso:** los doce vocales judiciales son todos Magistrados del Supremo: el modelo lo da por válido, porque no hay reparto por categorías; si ese reparto fuera una regla comprobable del precepto, no.
+- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): los doce son «designados en los términos que establezca la LOPJ» y el comentario no impone reparto por categorías; Reglamento del Congreso, arts. 204.4, 204.5, 204.6 y 205.2, y Reglamento del Senado, art. 184.6.
 
-### Interpretación · [CE 122.3] · `def Vocal.Valido`
+#### Interpretación · [CE 122.3] · `def Vocal.Valido`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:549`
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:686`
 - **Decisión:** los datos de la votación corresponden a la Cámara que propone.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el Senado, de 265 miembros, vota 158 a favor de un candidato: no llega a los tres quintos (159); un voto más y sí. Y una abogada con quince años justos de ejercicio no vale: el texto exige «más de quince».
+- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): mayoría de 3/5 y «más de» quince años de ejercicio; Reglamento del Congreso, art. 204.4 (elegidas las personas con «tres quintos de los votos de los miembros del Congreso»).
 
 
-## Artículo 123
+### Artículo 123
 
-### Interpretación · [CE 123.1] · `def organoSuperior`
+#### Interpretación · [CE 123.1] · `def organoSuperior`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:704`
-- **Decisión:** el apartado no dice a qué órgano corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art. 161.1.a reserva el enjuiciamiento de las normas con rango de ley (`TituloIX`, importado).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:848`
+- **Decisión:** el apartado no dice a qué órgano corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art. 161.1 reserva el enjuiciamiento de las normas con rango de ley (161.1.a) y el recurso de amparo (161.1.b), y que la LOTC define como «intérprete supremo de la Constitución» (art. 1.1).
+- **Caso:** un recurso de amparo por violación del art. 24 contra una sentencia del Tribunal Supremo lo resuelve el Tribunal Constitucional; un recurso de casación civil, el Supremo.
+- **Fuente:** LOTC, art. 1.1 y CE 161.1; Sinopsis del art. 123 (https://constitucion.congreso.es/detalle-articulo?numero=123): atribuye la materia excluida al Tribunal Constitucional, «órgano supremo» en derechos fundamentales (SSTC 16/1981 y 144/1988; STC 7/1994 para el conflicto con el Supremo).
 
 
-## Artículo 124
+### Artículo 124
 
-### Interpretación · [CE 124.3] [CE 86] [CE 149.1] · `(módulo)`
+#### Interpretación · [CE 124.3] [CE 149.1] [CE 124] [CE 86] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
-- **Decisión:** En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria (el estatuto orgánico del Ministerio Fiscal es una ley ordinaria): ni el reglamento, ni el decreto-ley —materia del art. 86, Título III—, ni la ley autonómica, porque la Administración de Justicia es competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria (el estatuto orgánico del Ministerio Fiscal es una ley ordinaria): ni el reglamento ni la ley autonómica. Lo primero lo respalda la Sinopsis, que dice que la reserva «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento»; lo segundo, que la intervención del Fiscal en los procesos es «legislación procesal» del Estado (STC 341/2005, según la Sinopsis, art. 149.1.6.ª; el modelo usa además `TituloVIII.alcance149 .administracionDeJusticia`, art. 149.1.5.ª). Si el decreto-ley puede regular aspectos singulares del estatuto es el criterio `decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
+- **Caso:** un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada —la que rige— no vale; si se admitieran los «aspectos accidentales o singulares» de la STC 60/1986, podría valer.
+- **Fuente:** Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento», no dice si la ley ha de ser orgánica u ordinaria, cita la Ley 50/1981 y no trata el decreto-ley; cita la STC 341/2005 sobre el art. 149.1.6.ª. Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede tocar los «elementos estructurales esenciales» de las instituciones básicas, pero sí sus aspectos accidentales.
 
-### Interpretación · [CE 124.3] [CE 149.1] · `def RegulaEstatutoFiscal`
+#### Criterio · [CE 124.3] [CE 124] [CE 86] · `Criterios.decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:825`
-- **Decisión:** «ley» es una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el reglamento, ni el decreto-ley —materia del art. 86, Título III—, ni la ley autonómica: la organización del Ministerio Fiscal es competencia exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:160`
+- **Bifurcación:** Art. 124.3: «la ley regulará el estatuto orgánico del Ministerio Fiscal». `false` = el decreto-ley no puede regularlo, porque la reserva se entiende de ley formal y el decreto-ley no puede tocar los elementos estructurales de las instituciones básicas (lectura adoptada); `true` = sí puede regular «aspectos accidentales o singulares» de ese estatuto (STC 60/1986). Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no vale; con la otra, podría valer por ser un aspecto singular. Fuente: Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento» y no trata el decreto-ley; Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede regular los «elementos estructurales esenciales», pero sí los aspectos accidentales.
+- **Lectura por defecto:** `false`
+- **Caso:** un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no vale; con la otra, podría valer por ser un aspecto singular.
+- **Fuente:** Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento» y no trata el decreto-ley; Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede regular los «elementos estructurales esenciales», pero sí los aspectos accidentales.
+
+#### Interpretación · [CE 124.3] [CE 149.1] · `def RegulaEstatutoFiscal`
+
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:976`
+- **Decisión:** «ley» es una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el reglamento ni la ley autonómica: la intervención del Fiscal en los procesos es «legislación procesal» del Estado (`TituloVIII.alcance149 .administracionDeJusticia`, [CE 149.1.5.ª], y [CE 149.1.6.ª] según la Sinopsis). Si el decreto-ley puede regular aspectos singulares de ese estatuto es el criterio `decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
+- **Caso:** un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no regula el estatuto; con la otra, sí, por ser un aspecto singular.
+- **Fuente:** Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento», cita la Ley 50/1981 sin calificarla y no trata el decreto-ley; cita la STC 341/2005 sobre el art. 149.1.6.ª. Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede tocar los elementos estructurales de las instituciones básicas, pero sí sus aspectos accidentales o singulares.
 
 
-## Artículo 125
+### Artículo 125
 
-### Interpretación · [CE 125] · `(módulo)`
+#### Interpretación · [CE 125] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** En el art. 125, la «forma» y los concretos procesos penales en que cabe el Jurado quedan a la ley (se registran como datos); se formaliza el límite de que el Jurado solo alcanza a lo penal.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una ley que creara un Jurado para pleitos civiles sería contraria al art. 125; una que lo creara para homicidios, válida. La acción popular en un proceso civil no la impide el texto, que no la limita al orden penal, aunque la Sinopsis la sitúe en lo penal.
+- **Fuente:** Sinopsis del art. 125 (https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado es una institución penal, la desarrolla la LO 5/1995 y la acción popular se configura por ley (SSTC 67/2011 y 34/2018).
 
 
-## Artículo 126
+### Artículo 126
 
-### Interpretación · [CE 126] · `(módulo)`
+#### Interpretación · [CE 126] [CE 29] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** En el art. 126, las funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente se oponen a «otras funciones» policiales; solo las primeras quedan bajo la dependencia de Jueces, Tribunales y Ministerio Fiscal.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una patrulla que corta el tráfico por seguridad ciudadana actúa bajo el Gobierno; la misma patrulla que detiene al sospechoso por orden del juez de instrucción actúa bajo el juez.
+- **Fuente:** Sinopsis del art. 126 (https://constitucion.congreso.es/detalle-articulo?numero=126): la policía judicial depende «orgánicamente» del Ministerio del Interior y funcionalmente de jueces y fiscales, y no forma parte del Poder Judicial (LOFCS, arts. 29-36).
 
 
-## Artículo 127
+### Artículo 127
 
-### Interpretación · [CE 127.2] [CE 122.1] [CE 122.2] [CE 149.1] · `(módulo)`
+#### Interpretación · [CE 127.2] [CE 122.1] [CE 122.2] [CE 149.1] [CE 389] [CE 57] [CE 127.1] [CE 127] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
-- **Decisión:** En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª). La identificación con la LOPJ se apoya en esos dos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una afirmación expresa de la Sinopsis. El modelo solo la aplica a los miembros del poder judicial: los Fiscales tienen su régimen de incompatibilidades en el EOMF (art. 57), al que remite el art. 127.1.
+- **Caso:** una ley autonómica que permitiera a los Jueces destinados en su territorio ser asesores de la Comunidad no vale; tampoco un decreto-ley ni una ley ordinaria estatal.
+- **Fuente:** CE 122.1 y 122.2; Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades judiciales están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF, y el comentario no identifica la ley del art. 127.2 con el art. 122.1 ni menciona leyes autonómicas.
 
-### Simplificación · [CE 127.2] · `(módulo)`
+#### Simplificación · [CE 127.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
 - **Decisión:** «Asegurar la total independencia» (art. 127.2) se reduce a un dato booleano: la Constitución no dice cómo se comprueba.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una ley orgánica que permitiera a los Jueces dar clase remunerada sin límite: con el booleano `aseguraLaIndependencia := true` el modelo la da por válida, y no hay manera de contrastarlo con los datos.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Interpretación · [CE 127.2] [CE 149.1] · `def RegimenDeIncompatibilidades.Valido`
+#### Interpretación · [CE 127.2] [CE 149.1] · `def RegimenDeIncompatibilidades.Valido`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:1035`
-- **Decisión:** «ley» es la ley orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo. No vale la ley autonómica: la organización judicial es competencia exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 128
-
-### Interpretación · [CE 128.2] · `def DecisionEconomica.Admisible`
-
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:132`
-- **Decisión:** el «especialmente en caso de monopolio» es una orientación, no una condición; el interés general solo se exige para la intervención.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:1211`
+- **Decisión:** «ley» es la ley orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo; la identificación se apoya en esos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una afirmación expresa de la Sinopsis. No vale la ley autonómica: la organización judicial es competencia exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]). El modelo solo alcanza a los miembros del poder judicial: los Fiscales, a los que se refiere el art. 127.1, tienen su régimen en el EOMF (art. 57).
+- **Caso:** una ley orgánica que permitiera a los Jueces destinados en una Comunidad ser asesores de su gobierno no vale, y tampoco una ley autonómica o un decreto-ley que lo permitieran.
+- **Fuente:** CE 122.1 y 122.2; Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades de los Jueces y Magistrados están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF.
 
 
-## Artículo 131
+### Artículo 128
 
-### Interpretación · [CE 131.2] · `def ProyectoDePlanificacion.Conforme`
+#### Interpretación · [CE 128.2] · `def DecisionEconomica.Admisible`
 
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:231`
-- **Decisión:** «de acuerdo con» se lee como exigencia de que las previsiones autonómicas y el asesoramiento sindical hayan estado presentes al elaborar el proyecto; el Consejo del precepto se modela aparte, en `ConsejoDePlanificacion`, porque el texto lo quiere «a tal fin» y no como requisito de validez del proyecto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVII.lean:227`
+- **Decisión:** «esenciales» es condición de la reserva, mientras que «especialmente en caso de monopolio» es una orientación y no se exige; el interés general solo se exige para la intervención.
+- **Caso:** una ley que reserva al sector público el suministro de agua potable (servicio esencial) sin monopolio ni declaración de interés general es admisible; una que interviene una empresa sin que lo exija el interés general no lo es, y una que reserva al sector público las peluquerías tampoco.
+- **Fuente:** Sinopsis del art. 128 (https://constitucion.congreso.es/detalle-articulo?numero=128), apartados IV a VI: la reserva «no conlleva necesaria e inexorablemente el efecto del monopolio», ha de estar justificada, ser proporcionada y recaer solo en recursos o servicios esenciales.
 
 
-## Artículo 132
+### Artículo 131
 
-### Interpretación · [CE 132.1] · `(módulo)`
+#### Criterio · [CE 131.2] [CE 131] · `Criterios.previsionesAutonomicasVinculan`
+
+- **Dónde:** `LeyEspanola/CE/TituloVII.lean:137`
+- **Bifurcación:** Art. 131.2: «El Gobierno elaborará los proyectos de planificación, de acuerdo con las previsiones que le sean suministradas por las Comunidades Autónomas». `false` = basta con que las previsiones se hayan recabado al elaborar el proyecto (lectura adoptada, que es la que el texto permite comprobar sin decidir el contenido de la planificación); `true` = las previsiones vinculan, de modo que el proyecto ha de recogerlas. Caso: el Gobierno recaba las previsiones de Cataluña y las descarta: el proyecto es conforme con `false` y no lo es con `true`. Fuente: Sinopsis del art. 131 (https://constitucion.congreso.es/detalle-articulo?numero=131), que respalda el Consejo del apartado 2 pero no analiza qué significa «de acuerdo con las previsiones».
+- **Lectura por defecto:** `false`
+- **Caso:** el Gobierno recaba las previsiones de Cataluña y las descarta: el proyecto es conforme con `false` y no lo es con `true`.
+- **Fuente:** Sinopsis del art. 131 (https://constitucion.congreso.es/detalle-articulo?numero=131), que respalda el Consejo del apartado 2 pero no analiza qué significa «de acuerdo con las previsiones».
+
+
+### Artículo 132
+
+#### Interpretación · [CE 132.1] [CE 132] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 132.1 no declara que los bienes de dominio público «tengan» los principios de inalienabilidad, imprescriptibilidad e inembargabilidad: manda a la ley reguladora que se inspire en ellos y que regule la desafectación. Se modela ese mandato, no una cualidad absoluta de los bienes, y el precepto no se pronuncia sobre los bienes patrimoniales.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un solar municipal no afectado a ningún servicio (patrimonial) embargado por un acreedor no queda protegido por el art. 132.1.
+- **Fuente:** Sinopsis del art. 132 (https://constitucion.congreso.es/detalle-articulo?numero=132): la inembargabilidad «solo es constitucional respecto de los bienes demaniales», según las SSTC 166/1998 y 201/1998, de modo que los patrimoniales pueden embargarse si no están afectados a un servicio público.
 
-### Interpretación · [CE 132.2] · `(módulo)`
+#### Interpretación · [CE 132.2] [CE 132] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 132.2 remite a la ley la determinación de los bienes de dominio público estatal y enumera algunos «en todo caso»; se modela como que los enumerados lo son siempre y los demás solo si una ley los declara.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una playa es de dominio público estatal sin declaración legal; una cantera propiedad del Estado que ninguna ley declara demanial no lo es.
+- **Fuente:** Sinopsis del art. 132: desde la Constitución, según la STC 149/1991, «todos los espacios enumerados en el artículo 132.2 se integran en el dominio público del Estado»; los demás lo son por ley formal, y la STC 227/1988 advierte de que declararlos demaniales no puede hacerse desproporcionadamente.
 
-### Interpretación · [CE 132.3] [CE 82] [CE 129.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
-- **Decisión:** «Ley» en las reservas de los arts. 132.3, 133.1 y 133.3 es ley del Estado (`EsLeyEstatal`): la que aprueban las Cortes Generales, orgánica u ordinaria, no la ley autonómica, el decreto-ley ni el reglamento. El decreto legislativo, que tiene rango de ley (art. 82), se modela aparte con `TieneRangoDeLey`, porque su admisibilidad en cada materia la decide la ley de delegación. En el art. 129.1 el texto no atribuye la ley a un legislador concreto y vale la del Estado o la de la Comunidad, según el título competencial.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-
-## Artículo 134
-
-### Interpretación · [CE 134.3] [CE 161.2] · `(módulo)`
+#### Interpretación · [CE 132.3] [CE 133.1] [CE 86.1] [CE 129.1] [CE 133.3] [CE 133] [CE 31.1] [CE 82.4] [CE 132] [CE 129] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
-- **Decisión:** El art. 134.3 dice «al menos tres meses antes de la expiración» y no da una cifra en días: la conversión de tres meses en días (entre 89 y 92 según el calendario) se recibe como parámetro `diasPorTresMeses`, no como constante. Lo mismo vale para los cinco meses del art. 161.2, que se formalizan en el Título IX.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** En el art. 132.3 la ley es la del Estado (`EsLeyEstatal`): el Patrimonio del Estado y el Patrimonio Nacional los regula la ley que aprueban las Cortes Generales, orgánica u ordinaria, no la ley autonómica ni el reglamento. En los arts. 133.1 y 133.3 la reserva es relativa, como la tributaria en general: la satisface la ley del Estado y también una norma con rango de ley —el decreto-ley y el decreto legislativo— que respete los límites de los arts. 86.1 y 82.4 (`SatisfaceLaReservaTributaria`). En el art. 129.1 el texto no atribuye la ley a un legislador concreto y vale la del Estado o la de la Comunidad, según el título competencial.
+- **Caso:** un real decreto-ley que prorroga una bonificación existente sin crear el tributo ni tocar sus elementos esenciales satisface la reserva del art. 133.3; uno que crea un tributo nuevo, no, y una ley autonómica tampoco.
+- **Fuente:** Sinopsis del art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133): la reserva de ley tributaria es «de carácter relativo», de modo que el decreto-ley no queda excluido sin más; su uso lo limita el art. 86.1 (el deber general de contribuir del art. 31.1), con las SSTC 189/2005 y 104/2015; para el decreto legislativo, el art. 82.4. Para el art. 132.3, Sinopsis del art. 132; para el art. 129.1, Sinopsis del art. 129 y STC 39/1986.
 
 
-## Artículo 135
+### Artículo 134
 
-### Interpretación · [CE 135.1] · `(módulo)`
+#### Interpretación · [CE 134.3] [CE 161.2] [CE 134] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
+- **Decisión:** El art. 134.3 dice «al menos tres meses antes de la expiración» y no da una cifra en días: como el ejercicio económico acaba siempre el 31 de diciembre, tres meses de fecha a fecha desde el 1 de enero dan 92 días, que es la conversión de los casos. La cifra entra como parámetro `diasPorTresMeses`, no como constante, porque el texto no fija la equivalencia; lo mismo vale para los cinco meses del art. 161.2, que se formalizan en el Título IX.
+- **Caso:** unos Presupuestos presentados el 1 de octubre, con un ejercicio que expira el 31 de diciembre, quedan a 91 días: fuera de plazo con la conversión de 92 y dentro con una de 90.
+- **Fuente:** Sinopsis del art. 134 (https://constitucion.congreso.es/detalle-articulo?numero=134): los Presupuestos «entrarán en vigor el 1 de enero del ejercicio siguiente», y no da regla de cómputo; RCD 90.1 (los plazos por meses, de fecha a fecha) y LOTC 80 (el cómputo de plazos, supletoriamente, por la LOPJ y la LEC). El rango «de 89 a 92 días» es genérico y no tiene fuente.
+
+
+### Artículo 135
+
+#### Interpretación · [CE 135.1] [CE 135] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 135.1 sujeta a todas las Administraciones Públicas, pero el 135.2 solo pone límites numéricos al Estado, a las Comunidades Autónomas y a las Entidades Locales; la Seguridad Social queda sujeta al principio de estabilidad sin límite cifrado en el texto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una entidad de la Seguridad Social con un déficit estructural del 1 % del PIB no infringe el límite cifrado del 135.2, que no la alcanza, pero su actuación ha de adecuarse a la estabilidad del 135.1.
+- **Fuente:** CE 135.1 y 135.2; Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135): la Constitución «comienza por establecer un principio de actuación de todas las Administraciones Públicas» y no menciona a la Seguridad Social.
 
-### Interpretación · [CE 135.2] · `(módulo)`
+#### Interpretación · [CE 135.2] [CE 135] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 135.2 mide el déficit estructural en relación con el producto interior bruto; se modela como un número natural en décimas de punto del PIB, con el margen de la Unión Europea como `Option Nat` (el texto dice «en su caso») y el de la ley orgánica como dato. El apartado 2 solo rige desde 2020 según la disposición adicional única.3 de la reforma de 2011.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** con la ley orgánica en 4 décimas y la Unión Europea en 3, un déficit de 3 décimas cabe y uno de 5 no cabe con ninguno de los dos márgenes: aprieta el menor.
+- **Fuente:** CE 135.2 y la nota del texto consolidado sobre la entrada en vigor en 2020; Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que recoge el 0,4 % del PIB de la LO 2/2012 y el límite de la Unión Europea si es inferior.
 
-### Interpretación · [CE 135.2] · `(módulo)`
+#### Interpretación · [CE 135.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 135.2 exige a las Entidades Locales «equilibrio presupuestario», concepto que la Constitución no define: se modela como un dato booleano que fija la ley de desarrollo, y no se identifica con el déficit estructural cero.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio si la ley de desarrollo lo lee como «equilibrio o superávit», y no lo cumple si lo lee como igualdad exacta.
+- **Fuente:** no encontrada en las fuentes admitidas.
 
-### Interpretación · [CE 135.2] · `def SituacionPresupuestaria.Conforme`
-
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:828`
-- **Decisión:** el «equilibrio presupuestario» de las Entidades Locales no se identifica con el déficit estructural nulo —la Constitución no lo define— y se registra como dato que fija la ley de desarrollo. El margen solo es exigible si lo ha fijado una ley orgánica, como el propio apartado dispone. El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de 2011.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 135.3] · `(módulo)`
+#### Interpretación · [CE 135.3] [CE 135] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVII.lean:10`
 - **Decisión:** El art. 135.3 prohíbe enmendar los créditos de la deuda «mientras se ajusten a las condiciones de la ley de emisión»; fuera de ese supuesto el precepto no prohíbe la modificación.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una enmienda que reduce el crédito de intereses de una deuda cuyas condiciones fija la ley de emisión está prohibida; la que adapta un crédito que ya no se ajusta a esas condiciones no lo está.
+- **Fuente:** CE 135.3; Sinopsis del art. 135, que no trata la modificación de esos créditos.
 
-### Interpretación · [CE 135.3] · `def Credito.AdmiteEnmienda`
+#### Interpretación · [CE 135.3] · `def Credito.AdmiteEnmienda`
 
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:964`
+- **Dónde:** `LeyEspanola/CE/TituloVII.lean:1191`
 - **Decisión:** fuera de ese supuesto el precepto no prohíbe la modificación.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una enmienda al crédito de intereses de una deuda cuyas condiciones fija la ley de emisión está prohibida mientras el crédito se ajuste a ellas; la que adapta un crédito que ya no se ajusta no lo está.
+- **Fuente:** CE 135.3; Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que no analiza la modificación de esos créditos.
 
-### Criterio · [CE 135.4] · `Criterios.condicionesDel1354ParaTodasLasCausas`
+#### Criterio · [CE 135.4] [CE 135] · `Criterios.condicionesDel1354ParaTodasLasCausas`
 
-- **Dónde:** `LeyEspanola/CE/TituloVII.lean:78`
-- **Bifurcación:** Art. 135.4: «catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera ... del Estado». `true` = las dos condiciones («escapen al control del Estado» y «perjudiquen considerablemente») se exigen para las tres causas (lectura adoptada, que es la que sostiene el sentido de la excepción); `false` = se exigen solo para la emergencia extraordinaria, por la proximidad del relativo.
+- **Dónde:** `LeyEspanola/CE/TituloVII.lean:124`
+- **Bifurcación:** Art. 135.4: «catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera ... del Estado». `true` = las dos condiciones («escapen al control del Estado» y «perjudiquen considerablemente») se exigen para las tres causas (lectura adoptada, que es la que sostiene el sentido de la excepción); `false` = se exigen solo para la emergencia extraordinaria, por la proximidad del relativo. Caso: una recesión que el Gobierno pudo evitar (no «escapa al control del Estado») no permite superar los límites con `true` y sí con `false`, si el Congreso lo aprecia por mayoría absoluta. Fuente: Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135): parafrasea la condición como referida a las «situaciones de emergencia extraordinaria» y no dice si alcanza a las catástrofes y a la recesión; no recoge tampoco «perjudiquen considerablemente». La LO 2/2012, que podría zanjarlo, no está en `fuentes/es/`.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una recesión que el Gobierno pudo evitar (no «escapa al control del Estado») no permite superar los límites con `true` y sí con `false`, si el Congreso lo aprecia por mayoría absoluta.
+- **Fuente:** Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135): parafrasea la condición como referida a las «situaciones de emergencia extraordinaria» y no dice si alcanza a las catástrofes y a la recesión; no recoge tampoco «perjudiquen considerablemente». La LO 2/2012, que podría zanjarlo, no está en `fuentes/es/`.
 
 
-## Artículo 137
+### Artículo 137
 
-### Simplificación · [CE 137] [CE 69.3] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:10`
-- **Decisión:** Las provincias no se enumeran: la Constitución no las lista. El número de provincias peninsulares es un dato externo, del régimen provincial (art. 137 y Título VIII), y entra como parámetro (`provinciasPeninsulares`), no como constante. Las islas sí se enumeran, porque el art. 69.3 las nombra una a una.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Simplificación · [CE 137] [CE 138.2] [CE 139.1] [CE 139.2] [CE 140] [CE 141.1] [CE 141.2] [CE 141.3] [CE 141.4] [CE 142] [CE 143.1] [CE 143.2] [CE 143.3] [CE 144] [CE 145.1] [CE 145.2] [CE 146] [CE 147.1] [CE 147.2] [CE 147.3] [CE 148.1] [CE 148.2] [CE 149.1] [CE 149.3] [CE 150.1] [CE 150.2] [CE 150.3] [CE 151.1] [CE 151.2] [CE 151.3] [CE 152.1] [CE 152.2] [CE 152.3] [CE 153] [CE 154] [CE 155.1] [CE 155.2] [CE 156.1] [CE 156.2] [CE 157.1] [CE 157.2] [CE 157.3] [CE 158.1] [CE 158.2] [CE 138.1] [CE 149.2] · `(módulo)`
+#### Simplificación · [CE 137] [CE 138.2] [CE 139.1] [CE 139.2] [CE 140] [CE 141.1] [CE 141.2] [CE 141.3] [CE 141.4] [CE 142] [CE 143.1] [CE 143.2] [CE 143.3] [CE 144] [CE 145.1] [CE 145.2] [CE 146] [CE 147.1] [CE 147.2] [CE 147.3] [CE 148.1] [CE 148.2] [CE 149.1] [CE 149.3] [CE 150.1] [CE 150.2] [CE 150.3] [CE 151.1] [CE 151.2] [CE 151.3] [CE 152.1] [CE 152.2] [CE 152.3] [CE 153] [CE 154] [CE 155.1] [CE 155.2] [CE 156.1] [CE 156.2] [CE 157.1] [CE 157.2] [CE 157.3] [CE 158.1] [CE 158.2] [CE 138.1] [CE 149.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
 - **Decisión:** Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con división entera (2·10/3 = 6) se daría por bueno el 6.
+- **Fuente:** CE 143.2 («las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral»); `Mayoria.Alcanza` usa multiplicación cruzada.
 
 
-## Artículo 139
+### Artículo 139
 
-### Simplificación · [CE 139.1] [CE 149.1] · `(módulo)`
+#### Simplificación · [CE 139.1] [CE 149.1] [CE 139] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
 - **Decisión:** El art. 139.1 se modela sobre el contenido básico de los derechos, no sobre la extensión territorial del derecho: el propio texto admite diferencias territoriales (derechos forales del art. 149.1.8.ª, DA1 y DA2, competencias autonómicas).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Criterio · [CE 139.1] [CE 149.1] [CE 148] · `Criterios.igualdadSinUniformidadTerritorial`
-
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:81`
-- **Bifurcación:** Art. 139.1: «Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte del territorio del Estado». `true` = igualdad en las posiciones jurídicas básicas, que admite las diferencias territoriales que la propia Constitución prevé (derechos civiles forales del art. 149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149) — lectura adoptada y sostenida por la doctrina del Tribunal Constitucional (SSTC 37/1981, 76/1983, 319/1993); `false` = uniformidad absoluta del régimen de los derechos en todo el territorio.
-- **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el derecho civil foral de Navarra, distinto del Código Civil, no vulnera el art. 139.1.
+- **Fuente:** Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): la STC 37/1981, FJ 2, rechaza «una rigurosa y monolítica uniformidad del ordenamiento» y la STC 247/2007, FJ 13, describe «un principio de igualdad sustancial susceptible de modulaciones diferenciadas».
 
 
-## Artículo 141
+### Artículo 141
 
-### Interpretación · [CE 141.1] [CE 141.3] · `theorem agrupar_municipios_no_es_alterar_limites`
+#### Interpretación · [CE 141.1] [CE 141.3] [CE 141] · `theorem agrupar_municipios_no_es_alterar_limites`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:357`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:381`
 - **Decisión:** el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación distinta de la alteración de límites del apartado 1.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias, sí.
+- **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141) explica la ley orgánica del apartado 1 por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`.
 
 
-## Artículo 142
+### Artículo 142
 
-### Interpretación · [CE 142] · `def HaciendaLocal.NutridaFundamentalmente`
+#### Interpretación · [CE 142] · `def HaciendaLocal.NutridaFundamentalmente`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:418`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:448`
 - **Decisión:** se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos no se nutre «fundamentalmente» de ellos con este umbral, y sí con uno que exija alcanzar la mitad.
+- **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142) no da ningún umbral porcentual: solo cita «fundamentalmente, mediante tributos propios» en la STC 126/2019, y ni el `>` ni el `≥` tienen respaldo.
 
 
-## Artículo 143
+### Artículo 143
 
-### Simplificación · [CE 143.2] [CE 151.2] · `(módulo)`
+#### Simplificación · [CE 143.2] [CE 151.2] [CE 143] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
-- **Decisión:** Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se comparan con `DentroDeDias` recibiendo la conversión a días como parámetro: su duración depende del calendario y el texto no la fija.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se comparan con `DentroDeDias` recibiendo la conversión a días como parámetro: su duración depende del calendario y el texto no la fija. La lectura de fecha a fecha (RCD 90.1) es la que se adopta para indicar la cifra en los casos, sin que haya una fuente que la imponga a las Corporaciones locales.
+- **Caso:** primer acuerdo el 15 de enero: el plazo de seis meses vence el 15 de julio (181 días) contado de fecha a fecha y a los 180 días contado como seis meses de treinta.
+- **Fuente:** Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143): el plazo corre «desde el primer acuerdo adoptado» y la Sinopsis no regula el cómputo de los meses.
 
-### Interpretación · [CE 143.3] · `def PuedeReiterarse`
+#### Interpretación · [CE 143.3] · `def PuedeReiterarse`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:647`
-- **Decisión:** el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido al cumplirse el quinto.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:682`
+- **Decisión:** el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido al cumplirse el quinto. El hecho que inicia el cómputo —el primer acuerdo o el vencimiento del plazo de seis meses— lo elige quien llama: el precepto no lo dice.
+- **Caso:** si la iniciativa fracasa al vencer los seis meses (15 de julio de 2026), reiterarla el 15 de julio de 2031 es posible contando desde el primer acuerdo de enero de 2026 y no lo es contando desde el vencimiento.
+- **Fuente:** no encontrada en las fuentes admitidas: la Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143) solo dice que «no podría reiterarse hasta transcurridos cinco años», sin precisar desde cuándo.
 
 
-## Artículo 145
+### Artículo 145
 
-### Interpretación · [CE 145.2] · `def Convenio.NecesitaAutorizacionDeLasCortes`
+#### Interpretación · [CE 145.2] · `def Convenio.NecesitaAutorizacionDeLasCortes`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:808`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:850`
 - **Decisión:** «en los demás supuestos» se lee como los no previstos en los Estatutos, de modo que también un convenio no previsto necesita autorización.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** dos Comunidades firman un convenio de gestión de servicios que ningún Estatuto prevé: necesita autorización de las Cortes, aunque sea un convenio y no un acuerdo de cooperación.
+- **Fuente:** Sinopsis del art. 145 (https://constitucion.congreso.es/detalle-articulo?numero=145): los convenios previstos en los Estatutos tienen un régimen «de mera comunicación», y los acuerdos, que el texto define «de manera puramente residual («en los demás supuestos»)», requieren «autorización previa de las Cortes Generales»; si un convenio es en realidad un acuerdo, «puede exigirse la correspondiente autorización parlamentaria estatal».
 
 
-## Artículo 146
+### Artículo 146
 
-### Interpretación · [CE 146] · `def AsambleaDelEstatuto.BienCompuesta`
+#### Interpretación · [CE 146] · `def AsambleaDelEstatuto.BienCompuesta`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:882`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:931`
 - **Decisión:** se exige que las dos representaciones tengan algún miembro, porque la asamblea las compone y una de ellas vacía no compondría nada.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador no elabora el proyecto; con una lectura menos exigente, sí.
+- **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 146 (https://constitucion.congreso.es/detalle-articulo?numero=146) reproduce la composición y no dice si han de estar presentes las dos representaciones; el «y» del texto es conjuntivo.
 
 
-## Artículo 148
+### Artículo 148
 
-### Interpretación · [CE 148.1] [CE 149.1] [CE 149.3] · `def alcanceDelEstadoSobre148`
+#### Interpretación · [CE 148.1] [CE 149.1] [CE 149.3] · `def alcanceDelEstadoSobre148`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1296`
-- **Decisión:** se toma el título estatal que la letra del art. 149.1 da sobre el género de la materia; los límites territoriales o de interés general que alguna letra lleva dentro (obras de interés general, aguas que discurren por más de una Comunidad, puertos de interés general) son datos de cada caso y no se deciden aquí.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1481`
+- **Decisión:** las letras del art. 149.1 que vuelven sobre una materia del art. 148.1 lo hacen solo cuando concurre el supuesto que ellas mismas añaden —interés general o afección a más de una Comunidad, en las obras públicas (24.ª), los ferrocarriles y transportes (21.ª), las aguas (22.ª) y los puertos (20.ª); pesca marítima y no fluvial (19.ª); titularidad estatal o defensa contra la exportación y la expoliación del patrimonio cultural (28.ª); seguridad pública del 29.ª—. Ese supuesto entra como dato en `Reparto.alcanzaLoEstatal`: sin él, el Estado no tiene título sobre la materia y el art. 148.1 se queda entero.
+- **Caso:** una autovía cuyo itinerario va entero por Galicia (art. 148.1.5.ª) no tiene prevalencia estatal: sin el dato, el Estado no tiene título sobre ella y es de la exclusiva competencia de la Comunidad; una carretera que pasa por Galicia y Asturias sí lo tiene (art. 149.1.21.ª).
+- **Fuente:** CE 148.1.4.ª («obras públicas de interés de la Comunidad Autónoma en su propio territorio») frente a 149.1.24.ª («de interés general o cuya realización afecte a más de una Comunidad»); 148.1.5.ª frente a 149.1.21.ª («que transcurran por el territorio de más de una Comunidad»); 148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»); 148.1.11.ª frente a 149.1.19.ª («pesca marítima»); 148.1.15.ª y 16.ª frente a 149.1.28.ª. Sinopsis del art. 148 (https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª.
 
 
-## Artículo 149
+### Artículo 149
 
-### Simplificación · [CE 149.1] · `(módulo)`
+#### Simplificación · [CE 149.1] [CE 149] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
-- **Decisión:** El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se hace por funciones (legislación, bases, desarrollo, ejecución). Lo que el Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan una competencia estatal plena con bases o con legislación completa (11.ª, 13.ª, 16.ª, 17.ª, 18.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único. Lo que el Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
+- **Caso:** la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de bases, la Comunidad podría normar sobre la convertibilidad de divisas.
+- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales y las que mezclan bases con una función ejecutiva específica son «divisiones funcionales de carácter parcial».
 
-### Interpretación · [CE 149.1] · `def alcance149`
+#### Interpretación · [CE 149.1] · `def alcance149`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1216`
-- **Decisión:** tres letras mezclan un núcleo de competencia estatal plena con una parte de bases o de legislación básica (11.ª, sistema monetario junto a las bases de crédito, banca y seguros; 16.ª, sanidad exterior y productos farmacéuticos junto a las bases y coordinación general de la sanidad; 17.ª, régimen económico de la Seguridad Social junto a su legislación básica). Se les asigna el alcance más favorable a la Comunidad —el de bases—, que es el que el precepto permite comprobar sin decidir qué parte de la materia cae en cada mitad.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1347`
+- **Decisión:** las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 16.ª es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal propia.
+- **Caso:** una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título: el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la sanidad desarrolla y ejecuta si su Estatuto lo asume.
+- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales, y las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una función ejecutiva específica, dentro de las «divisiones funcionales de carácter parcial». Para el régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas», se lee como legislación estatal con ejecución autonómica.
 
-### Criterio · [CE 149.3] · `Criterios.supletoriedadSinExcepciones`
+#### Criterio · [CE 149.3] [CE 149] · `Criterios.supletoriedadSinExcepciones`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:88`
-- **Bifurcación:** Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice); `false` = la supletoriedad solo opera en las materias en que el Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional (SSTC 118/1996, 61/1997), que niega a la cláusula el carácter de título competencial.
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:104`
+- **Bifurcación:** Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice); `false` = la supletoriedad solo opera donde el Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional, que niega a la cláusula el carácter de título competencial. Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no. Fuente: Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
 - **Lectura por defecto:** `true`
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no.
+- **Fuente:** Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
 
 
-## Artículo 159
+### Artículo 159
 
-### Interpretación · [CE 159.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
-- **Decisión:** El art. 159.1 solo fija mayoría de tres quintos para las propuestas del Congreso y del Senado; para las del Gobierno y del Consejo General del Poder Judicial no fija ninguna, y así se modela.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 159.1] · `def Propuesta.Valida`
-
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:105`
-- **Decisión:** sin votación no hay mayoría que valga; por eso la propuesta de una Cámara con cero miembros no es válida, aunque los tres quintos de cero se alcancen trivialmente.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
-
-### Interpretación · [CE 159.2] · `(módulo)`
+#### Interpretación · [CE 159.1] [CE 122.3] [CE 159] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
-- **Decisión:** «Más de quince años de ejercicio profesional» (art. 159.2) se modela como `anios > 15`: quince años justos no bastan.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 159.1 fija la mayoría de tres quintos para las propuestas del Congreso y del Senado y no fija ninguna para la del Gobierno. La de las dos plazas del Consejo General del Poder Judicial la fija su ley: su Pleno las aprueba por mayoría de tres quintos.
+- **Caso:** el Pleno del Consejo General del Poder Judicial (21 miembros, art. 122.3) propone a un magistrado con 11 votos: no vale; con 13, sí. La propuesta del Gobierno no necesita mayoría cualificada.
+- **Fuente:** LOPJ 599.1.1.ª (BOE-A-1985-12666): «la propuesta de nombramiento, por mayoría de tres quintos, de los dos Magistrados del Tribunal Constitucional cuya designación corresponde al Consejo General del Poder Judicial»; Sinopsis del art. 159, que lo atribuye al Pleno del Consejo; LOTC 16.1 remite a la LOPJ.
 
-### Interpretación · [CE 159.4] [CE 127.2] · `(módulo)`
+#### Interpretación · [CE 159.1] · `def Propuesta.Valida`
+
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:171`
+- **Decisión:** sin votación no hay mayoría que valga; por eso la propuesta de una Cámara con cero miembros no es válida, aunque los tres quintos de cero se alcancen trivialmente. La mayoría que se pide es la de `ExigeTresQuintosPorLey`: la de la Constitución para las Cámaras y la de la LOPJ para el Pleno del Consejo.
+- **Caso:** el Pleno del Consejo (21 miembros) propone con 13 votos: válida; con 11, no.
+- **Fuente:** LOPJ 599.1.1.ª y LOTC 16.1; Sinopsis del art. 159.
+
+#### Interpretación · [CE 159.2] [CE 159] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
-- **Decisión:** El art. 159.4 remite, en su segundo párrafo, a las incompatibilidades propias del poder judicial (art. 127.2). La enumeración del primer párrafo se modela como lista cerrada de actividades incompatibles; la remisión se deja anotada y no se duplica.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** «Más de quince años de ejercicio profesional» (art. 159.2) se modela como `anios > 15`: quince años justos no bastan. `aniosDeEjercicio` son años cumplidos, de modo que quince años y medio cuentan como quince.
+- **Caso:** un abogado con quince años justos de ejercicio no puede ser nombrado; con dieciséis, sí.
+- **Fuente:** CE 159.2 y LOTC 18 («más de quince años de ejercicio profesional o en activo en la respectiva función»); Sinopsis del art. 159 (https://constitucion.congreso.es/detalle-articulo?numero=159), que recuerda que la «reconocida competencia» es un elemento «no ausente de control» (STS de 30 de noviembre de 2023).
+
+#### Interpretación · [CE 159.4] [CE 127.2] [CE 159] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
+- **Decisión:** El art. 159.4 remite, en su segundo párrafo, a las incompatibilidades propias del poder judicial (art. 127.2). La enumeración del primer párrafo es la de las incompatibilidades mínimas de la Constitución, no una lista cerrada: la ley de desarrollo añade el cargo de Defensor del Pueblo, los empleos en los Tribunales y Juzgados y las funciones directivas en asociaciones, fundaciones y colegios profesionales, y las incompatibilidades judiciales entran como dato.
+- **Caso:** un magistrado del Tribunal que preside una fundación es incompatible, aunque el primer párrafo de la Constitución no nombre esa función.
+- **Fuente:** LOTC 19.1 (BOE-A-1979-23709), que añade esas tres incompatibilidades y remite «en lo demás» a las de los miembros del Poder Judicial; Sinopsis del art. 159: la militancia «mera» en un partido es compatible.
+
+#### Interpretación · [CE 159.4] · `def Incompatible`
+
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:345`
+- **Decisión:** la enumeración del primer párrafo son las incompatibilidades mínimas de la Constitución, no una lista cerrada: la ley de desarrollo añade el cargo de Defensor del Pueblo, los empleos en los Tribunales y Juzgados y las funciones directivas en asociaciones, fundaciones y colegios profesionales, y el segundo párrafo remite a las incompatibilidades propias de los miembros del poder judicial.
+- **Caso:** un magistrado del Tribunal que preside una fundación es incompatible, aunque el primer párrafo del precepto no nombre esa función.
+- **Fuente:** LOTC 19.1 (BOE-A-1979-23709), que declara el cargo incompatible «con el de Defensor del Pueblo», con «empleos de todas clases en los Tribunales y Juzgados» y con «funciones directivas en los partidos políticos, sindicatos, asociaciones, fundaciones y colegios profesionales», y remite «en lo demás» a las incompatibilidades de los miembros del Poder Judicial; Sinopsis del art. 159 (https://constitucion.congreso.es/detalle-articulo?numero=159): la militancia «mera» en un partido es compatible.
 
 
-## Artículo 161
+### Artículo 161
 
-### Interpretación · [CE 161.1] · `(módulo)`
+#### Interpretación · [CE 161.1] [CE 161] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
 - **Decisión:** Las «demás materias» del art. 161.1.d se modelan como las que atribuya la Constitución o una ley orgánica, que son las fuentes que el propio precepto menciona.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una ley ordinaria que pretenda dar al Tribunal una competencia nueva no la crea; una ley orgánica, sí.
+- **Fuente:** Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): el apartado d) es «una cláusula genérica residual que remite a las demás materias que le atribuyan la Constitución o las leyes orgánicas»; LOTC 2.1.h) lo repite.
 
-### Interpretación · [CE 161.1] · `def ObjetoDelRecursoDeInconstitucionalidad`
+#### Interpretación · [CE 161.1] · `def ObjetoDelRecursoDeInconstitucionalidad`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:348`
-- **Decisión:** el apartado a) fija el límite constitucional del recurso; el apartado d) permite que la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que esa atribución amplíe el objeto del recurso (la LOTC 27.2 incluye los tratados internacionales y los reglamentos parlamentarios, que no tienen rango de ley).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:495`
+- **Decisión:** el apartado a) fija el límite constitucional del recurso; el apartado d) permite que la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que esa atribución amplíe el objeto del recurso.
+- **Caso:** un recurso contra el Reglamento del Congreso se admite aunque no sea ley (LOTC 27.2.d), y uno contra un reglamento del Gobierno no, porque no tiene rango de ley.
+- **Fuente:** LOTC 27.2.c) («Los Tratados Internacionales») y d) («Los Reglamentos de las Cámaras y de las Cortes Generales»); Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal Constitucional ha añadido los reglamentos parlamentarios (entre otras, STC 226/2004)».
 
-### Interpretación · [CE 161.2] · `(módulo)`
+#### Interpretación · [CE 161.2] [CE 161] [CE 30] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
-- **Decisión:** El art. 161.2 da al Tribunal «un plazo no superior a cinco meses» para ratificar o levantar la suspensión; la equivalencia de esos cinco meses en días es el parámetro `diasDeCincoMeses`, porque la Constitución no la fija.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 161.2 da al Tribunal «un plazo no superior a cinco meses» para ratificar o levantar la suspensión; la equivalencia de esos cinco meses en días es el parámetro `diasDeCincoMeses`, porque la Constitución no la fija y la LOTC 80 remite el cómputo de plazos a la LOPJ y a la LEC.
+- **Caso:** una impugnación el 31 de agosto: cinco meses de fecha a fecha vencen el 31 de enero (153 días); contados como 150 días vencen el 28 de enero.
+- **Fuente:** CE 161.2; LOTC 65.2, 77 y 80 (BOE-A-1979-23709). La Sinopsis del art. 161 no da regla de cómputo ni cita el art. 30 de la LOTC.
 
-### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.ResueltaEnPlazo`
+#### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.Suspende`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:541`
-- **Decisión:** el plazo se mide en días desde la impugnación y no puede superar `diasDeCincoMeses`.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:681`
+- **Decisión:** la suspensión del art. 161.2 no es el efecto de cualquier impugnación: exige que el Gobierno se ampare expresamente en ese precepto, que lo haga por medio de su Presidente y que el Tribunal formalice la impugnación con su comunicación.
+- **Caso:** una impugnación de una disposición autonómica sin invocar el art. 161.2 no suspende, y una impugnación de una ley estatal tampoco.
+- **Fuente:** LOTC 30 (BOE-A-1979-23709): la admisión no suspende «excepto en el caso en que el Gobierno se ampare en lo dispuesto por el artículo ciento sesenta y uno, dos, de la Constitución para impugnar, por medio de su Presidente, Leyes, disposiciones normativas o actos con fuerza de Ley de las Comunidades Autónomas»; LOTC 64.2 y 77: la formalización «comunicada por el Tribunal» suspende.
 
+#### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.ResueltaEnPlazo`
 
-## Artículo 162
-
-### Interpretación · [CE 162.1] · `def PuedeInterponerRecurso`
-
-- **Dónde:** `LeyEspanola/Nucleo/TribunalConstitucional.lean:90`
-- **Decisión:** el «en su caso» de las Asambleas se modela como el dato de que su Estatuto les atribuya la iniciativa; sin él no hay legitimación, y con él la hay (la LOTC 32.2 se la reconoce).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:708`
+- **Decisión:** `diasHastaLaDecisionDelTribunal` cuenta hasta el auto que ratifica o levanta la suspensión o hasta la sentencia, lo que ocurra antes, y el plazo corre desde la iniciación del conflicto o desde la formulación comunicada por el Tribunal.
+- **Caso:** el Tribunal dicta sentencia en el cuarto mes sin auto previo sobre la suspensión: el plazo se cumple; si pasan cinco meses y un día sin sentencia ni auto, no.
+- **Fuente:** LOTC 65.2 (si la sentencia no se produce «dentro de los cinco meses desde la iniciación del conflicto», el Tribunal resuelve por auto motivado sobre la suspensión) y LOTC 77 (la suspensión dura «hasta que el Tribunal resuelva ratificarla o levantarla en plazo no superior a cinco meses, salvo que, con anterioridad, hubiera dictado sentencia»); LOTC 64.2, sobre la formalización comunicada. Todo de BOE-A-1979-23709.
 
 
-## Artículo 164
+### Artículo 162
 
-### Interpretación · [CE 164.1] · `(módulo)`
+#### Interpretación · [CE 162.1] · `def PuedeInterponerRecurso`
+
+- **Dónde:** `LeyEspanola/Nucleo/TribunalConstitucional.lean:92`
+- **Decisión:** el «en su caso» de las Asambleas y de los órganos ejecutivos autonómicos no se modela como una habilitación del Estatuto, sino con las dos condiciones que la ley de desarrollo pone a esa legitimación: acuerdo previo adoptado al efecto y que la norma impugnada pueda afectar al propio ámbito de autonomía. Ni la Asamblea ni el Gobierno de una Comunidad pueden recurrir una ley que no afecte a su autonomía, ni una ley de su propio Parlamento.
+- **Caso:** la Asamblea de Aragón, sin que su Estatuto diga nada, recurre tras acuerdo expreso una ley estatal que afecta a sus competencias: está legitimada por la LOTC; con `acuerdoPrevio = false` o con `afectaASuAutonomia = false`, no.
+- **Fuente:** LOTC 32.2 (BOE-A-1979-23709): «para el ejercicio del recurso ... contra las Leyes, disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía, están también legitimados los órganos colegiados ejecutivos y las Asambleas de las Comunidades Autónomas, previo acuerdo adoptado al efecto». Sinopsis del art. 162 (https://constitucion.congreso.es/detalle-articulo?numero=162): STC 176/2019, el Consejo de Gobierno no tiene legitimación contra leyes de su propio Parlamento.
+
+
+### Artículo 164
+
+#### Interpretación · [CE 164.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
 - **Decisión:** El art. 164.1 ordena publicar las sentencias «con los votos particulares, si los hubiere».
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** una sentencia con un voto particular se publica sin él: incumple el 164.1; si el magistrado no defendió su discrepancia en la deliberación, no hay voto particular.
+- **Fuente:** CE 164.1; LOTC 90.2 (los votos particulares se publican con la resolución, siempre que la opinión discrepante «haya sido defendida en la deliberación») y LOTC 86.2 (publicación dentro de los treinta días siguientes al fallo).
 
-### Interpretación · [CE 164.1] · `(módulo)`
+#### Interpretación · [CE 164.1] [CE 164] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:10`
-- **Decisión:** El art. 164.1 afirma los efectos frente a todos de las sentencias que no se limiten a la estimación subjetiva de un derecho y no dice nada de las que sí se limitan. Se adopta la lectura de que estas últimas no tienen efectos frente a todos (LOTC 55.2) y así se declara en el predicado.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 164.1 afirma los efectos frente a todos de las sentencias que no se limiten a la estimación subjetiva de un derecho y no dice nada de las que sí se limitan. Se adopta la lectura de que estas últimas no tienen efectos frente a todos, que es la de la ley de desarrollo.
+- **Caso:** una sentencia de amparo que reconoce el derecho de A a un trámite no obliga a terceros; la que declara nulo un artículo de una ley vincula a todos desde su publicación.
+- **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164), que lo dice expresamente de las que «se limiten a la estimación subjetiva de un derecho»; LOTC 38.1 da efectos generales a las sentencias de los procedimientos de inconstitucionalidad. La LOTC 55.2 no dice eso: regula la elevación al Pleno cuando la ley aplicada lesiona derechos.
 
-### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
+#### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:784`
-- **Decisión:** el precepto afirma los efectos de esas sentencias y no dice nada de las que se limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los tienen (LOTC 55.2) y así se declara aquí.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:983`
+- **Decisión:** el precepto afirma los efectos de esas sentencias y no dice nada de las que se limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los tienen, que es la de la Sinopsis del precepto y la de la ley de desarrollo.
+- **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
+- **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
 
-### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
+#### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:784`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:983`
 - **Decisión:** las clases son excluyentes en el modelo, aunque en la práctica una sentencia de amparo pueda declarar además la inconstitucionalidad de una ley; el modelo toma una clase por sentencia.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
+- **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
 
 
-## Artículo 167
+### Artículo 167
 
-### Simplificación · [CE 167.1] · `(módulo)`
+#### Simplificación · [CE 167.1] [CE 167] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloX.lean:6`
 - **Decisión:** La Comisión paritaria del art. 167.1 no se modela como paso propio: su texto es otro texto que se vota, y `AprobadaOrdinaria` se evalúa sobre la votación final de cada Cámara.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** el texto de la Comisión obtiene tres quintos en el Congreso y en el Senado: queda aprobado, y el modelo evalúa esas votaciones finales.
+- **Fuente:** RCD 146.3 (el texto de la Comisión mixta paritaria «será sometido a votación en la que debe obtener la mayoría» de tres quintos); Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167): produce «un texto conciliador» que «será sometido a ambas Cámaras».
 
 
-## Artículo 168
+### Artículo 168
 
-### Simplificación · [CE 168.2] · `(módulo)`
+#### Interpretación · [CE 168] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloX.lean:6`
-- **Decisión:** El art. 168.2 no dice qué mayoría hace falta para que las Cámaras elegidas «ratifiquen la decisión»; se deja como dato (`ratificada : Bool`).
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Decisión:** El art. 168 no dice si reformar el propio art. 168 va por el 167 (lectura literal, adoptada) o por el 168 (doble reforma); la bifurcación queda en `Criterios.reformaDel168PorEl168`.
+- **Caso:** se reforma el art. 168 por el 167 —tres quintos y referéndum solo si lo piden una décima parte— para quitar la protección del Título II y luego se reforma este: con la lectura literal el segundo paso también va por el 167.
+- **Fuente:** Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado.
+
+#### Criterio · [CE 168] [CE 168.1] · `Criterios.reformaDel168PorEl168`
+
+- **Dónde:** `LeyEspanola/CE/TituloX.lean:58`
+- **Bifurcación:** Art. 168: ¿reformar el propio art. 168 va por el procedimiento agravado? `false` = no, porque el Título X no figura entre las partes protegidas del art. 168.1 (lectura literal, adoptada); `true` = sí, porque de otro modo se elude la protección en dos pasos. Caso: se reforma el art. 168 por el 167 para quitar la protección del Título II y luego se reforma este: con `false` el segundo paso también va por el 167; con `true`, por el 168. Fuente: Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado.
+- **Lectura por defecto:** `false`
+- **Caso:** se reforma el art. 168 por el 167 para quitar la protección del Título II y luego se reforma este: con `false` el segundo paso también va por el 167; con `true`, por el 168.
+- **Fuente:** Sinopsis del art. 168 (https://constitucion.congreso.es/detalle-articulo?numero=168): la lectura literal lleva al 167, y parte de la doctrina lo ha tildado de «fraude legal por ir contra el espíritu de la Constitución»; no cita ninguna STC ni dictamen del Consejo de Estado.
+
+#### Simplificación · [CE 168.2] [CE 168] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloX.lean:6`
+- **Decisión:** El art. 168.2 no dice qué mayoría hace falta para que las Cámaras elegidas «ratifiquen la decisión»; la fija la ley de desarrollo: mayoría simple en el Congreso y absoluta en el Senado, de modo que la ratificación se recibe como dos votaciones y no como un dato booleano.
+- **Caso:** el Congreso ratifica con 140 votos a favor, 100 en contra y 110 abstenciones: basta; el Senado, de 265 miembros, con 130 a favor no llega a la mayoría absoluta (133) y la decisión no queda ratificada.
+- **Fuente:** RCD 147.4 (la decisión de las Cortes disueltas «será sometida a ratificación», sin mayoría propia, de modo que rige la del RCD 79.1: «la mayoría simple de los miembros presentes») y RS 159 («deberá ratificar, por mayoría absoluta de sus miembros, la reforma propuesta»); Sinopsis del art. 168: en el Congreso «bastará la mayoría simple» y en el Senado se exige la absoluta.
 
 
-## Disposición DT4
+### Disposición DT4
 
-### Interpretación · [CE DT4.1] · `def IniciativaNavarra.Valida`
+#### Interpretación · [CE DT4.1] · `def IniciativaNavarra.Valida`
 
 - **Dónde:** `LeyEspanola/CE/Disposiciones.lean:332`
 - **Decisión:** «por mayoría de los miembros que lo componen» se lee como mayoría de los miembros de derecho del Órgano Foral, no de los presentes.
-- **Caso:** _falta_
-- **Fuente:** _sin contrastar_
+- **Caso:** Órgano Foral de 50 miembros, 30 presentes, 16 a favor y 14 en contra: mayoría de los presentes sí, de los miembros (26) no, de modo que la iniciativa no es válida.
+- **Fuente:** CE DT4.1 («por mayoría de los miembros que lo componen») y, para el sentido de la fórmula, CE DT1 («mayoría absoluta de sus miembros») y la Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143), que reproduce esa fórmula para los órganos preautonómicos. La Sinopsis de la DT4 no se pudo consultar: la página da un error de plantilla.
 
