@@ -980,6 +980,8 @@ instance : DecidablePred MotivoDeLimite.admiteLimite := fun m => by
 example : MotivoDeLimite.admiteLimite .honor := by decide
 example : MotivoDeLimite.admiteLimite .leyesDeDesarrollo := by decide
 example : ¬ MotivoDeLimite.admiteLimite .convenienciaPolitica := by decide
+/-- El interés general, que el texto no enumera, sí limita: la lista no es cerrada ([CE 20.4]). -/
+example : MotivoDeLimite.admiteLimite .otroBienConstitucional := by decide
 
 /-- El art. 20.4 no cierra la lista: un límite fundado en otro bien constitucional —el interés
 general, los derechos de otros— está amparado, y uno que solo invoque la conveniencia política no lo
