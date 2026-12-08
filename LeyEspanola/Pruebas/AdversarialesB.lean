@@ -701,7 +701,7 @@ example : ¬ TituloVI.MedidaJudicial.Admisible ⟨.traslado, true, false⟩ := b
 example : TituloVI.TribunalProhibido .excepcion := by decide
 example : ¬ TituloVI.TribunalProhibido .militar := by decide
 example : TituloVI.DebeCumplirse { firme := true } := by decide
-example : ¬ TituloVI.Sentencia.Valida ⟨true, false⟩ := by decide
+example : ¬ TituloVI.Sentencia.Valida { motivada := true, publica := false } := by decide
 example : TituloVI.Dano.derechoAIndemnizacion { funcionamientoAnormal := true } := by decide
 example : TituloVI.NombramientoPresidenteTS.Valido ⟨.consejoGeneralPoderJudicial, .rey⟩ := by decide
 example : ¬ TituloVI.NombramientoPresidenteTS.Valido ⟨.gobierno, .rey⟩ := by decide

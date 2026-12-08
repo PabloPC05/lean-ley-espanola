@@ -31,8 +31,8 @@ Se formaliza:
   prisión provisional ([CE 17.1], [CE 17.2], [CE 17.3], [CE 17.4]);
 * los tres títulos que permiten entrar y registrar un domicilio, el único que permite intervenir
   comunicaciones y la reserva del honor y la intimidad ([CE 18.1], [CE 18.2], [CE 18.3]);
-* la libertad de residencia y circulación y la prohibición de limitar la salida por motivos políticos
-  o ideológicos ([CE 19]);
+* la libertad de residencia y circulación y la prohibición de limitar la entrada y la salida por
+  motivos políticos o ideológicos ([CE 19]);
 * las libertades del art. 20: prohibición de censura previa, límites abiertos a cualquier bien
   constitucionalmente protegido —no a la mera conveniencia política— y secuestro por resolución
   judicial salvo que el Congreso haya autorizado la suspensión del apartado en estado de excepción
@@ -52,8 +52,10 @@ Se formaliza:
   civiles con privación de libertad ([CE 25.1], [CE 25.2], [CE 25.3]);
 * prohibición de Tribunales de Honor en la Administración civil y en las organizaciones profesionales
   ([CE 26]);
-* enseñanza básica obligatoria y gratuita, fines de la educación y libertad de creación de centros
-  ([CE 27.1], [CE 27.2], [CE 27.3], [CE 27.4], [CE 27.6], [CE 27.10]);
+* enseñanza básica obligatoria y gratuita en los centros sostenidos con fondos públicos, fines de la
+  educación, libertad de creación de centros, intervención de la comunidad educativa en el control y
+  gestión y autonomía universitaria ([CE 27.1], [CE 27.2], [CE 27.3], [CE 27.4], [CE 27.6],
+  [CE 27.7], [CE 27.10]);
 * libertad sindical —su contenido, el límite para los cuerpos armados, la regulación de las
   peculiaridades de los funcionarios y la prohibición de afiliación obligatoria— y garantías de los
   servicios esenciales en la huelga ([CE 28.1], [CE 28.2]);
@@ -62,10 +64,12 @@ Se formaliza:
 * defensa de España, servicio militar y deberes en la emergencia ([CE 30.1], [CE 30.2], [CE 30.4]);
 * sistema tributario justo, gasto público y reserva de ley para prestaciones públicas ([CE 31.1],
   [CE 31.2], [CE 31.3]);
-* igualdad jurídica de los cónyuges ([CE 32.1]);
+* igualdad jurídica de los cónyuges y las cinco materias del matrimonio que el apartado 2 remite a la
+  ley del Estado ([CE 32.1], [CE 32.2]);
 * propiedad, función social y requisitos de la privación de bienes ([CE 33.1], [CE 33.2], [CE 33.3]);
 * fundaciones y remisión a los apartados 2 y 4 del art. 22 ([CE 34.1], [CE 34.2]);
-* remuneración suficiente y no discriminatoria ([CE 35.1]);
+* remuneración suficiente para el trabajador y su familia, no discriminatoria, y estatuto de los
+  trabajadores ([CE 35.1], [CE 35.2]);
 * estructura democrática de los Colegios Profesionales ([CE 36]);
 * negociación colectiva con convenios vinculantes y conflicto colectivo ([CE 37.1], [CE 37.2]);
 * libertad de empresa ([CE 38]).
@@ -75,12 +79,9 @@ No formalizado:
 - [CE 18.4] no formalizado: manda a la ley limitar el uso de la informática para garantizar el honor y la intimidad; no fija contenido ni límite comprobable.
 - [CE 20.3] no formalizado: manda al legislador organizar y controlar parlamentariamente los medios públicos y dar acceso a los grupos significativos; no fija regla comprobable.
 - [CE 27.5] no formalizado: manda a los poderes públicos garantizar la educación mediante programación general, participación de los sectores afectados y creación de centros; es un mandato organizativo sin dato.
-- [CE 27.7] no formalizado: remite a la ley la intervención de profesores, padres y alumnos en el control y gestión de los centros sostenidos con fondos públicos.
 - [CE 27.8] no formalizado: manda inspeccionar y homologar el sistema educativo, sin fijar regla comprobable.
 - [CE 27.9] no formalizado: manda ayudar a los centros que reúnan los requisitos que la ley establezca; la ayuda y los requisitos quedan a la ley.
 - [CE 30.3] no formalizado: sólo habilita al legislador a establecer un servicio civil; no impone ni prohíbe nada comprobable.
-- [CE 32.2] no formalizado: manda a la ley regular las formas del matrimonio, la edad y capacidad, los derechos y deberes de los cónyuges y las causas de separación y disolución; no fija contenido.
-- [CE 35.2] no formalizado: manda a la ley regular un estatuto de los trabajadores; no fija contenido material.
 
 Simplificaciones:
 * El contenido prestacional de los derechos (cuantía de las pensiones, número de centros, salario
@@ -251,6 +252,15 @@ Interpretaciones:
   Fuente: Sinopsis del art. 32 (https://constitucion.congreso.es/detalle-articulo?numero=32), que
   explica que la mención del hombre y la mujer es una garantía contra la discriminación de la esposa y
   que la STC 198/2012 avaló la constitucionalidad del matrimonio entre personas del mismo sexo.
+* El art. 32.1 comprende tanto el derecho a contraer matrimonio como la libertad de no contraerlo, y el
+  modelo no las distingue: `matrimonio` registra el derecho con su titular y no lleva dato de si se
+  contrae. La ley puede además atribuir consecuencias distintas al matrimonio y a la convivencia
+  extramatrimonial sin vulnerar el apartado.
+  Caso: dos personas que conviven sin casarse no ejercen el derecho del art. 32.1 y la ley puede
+  negarles los efectos del matrimonio —la pensión de viudedad, por ejemplo— sin discriminación.
+  Fuente: STC 198/2012, FJ 11, recogida por la Sinopsis del art. 32
+  (https://constitucion.congreso.es/detalle-articulo?numero=32): «el derecho a contraer matrimonio, o a
+  no contraerlo, se limita a asegurar la capacidad de elección pero no a asegurar los mismos efectos».
 * El art. 33.2 «de acuerdo con las leyes» se modela como exigencia de ley para delimitar el contenido
   por la función social. La reserva se relativiza en la propiedad, de modo que un reglamento puede
   colaborar con la ley, pero no sustituirla.
@@ -269,6 +279,33 @@ Interpretaciones:
   (https://www.boe.es/buscar/doc.php?id=BOE-T-1987-161): «el art. 33.3 de la Constitución no exige el
   previo pago de la indemnización»; Sinopsis del art. 33
   (https://constitucion.congreso.es/detalle-articulo?numero=33), que glosa esa doctrina.
+
+Duda: el [CE 30.3] habilita a «establecer un servicio civil para el cumplimiento de fines de interés
+general», pero no dice si ese servicio es la prestación social sustitutoria del apartado 2 —la que se
+impone a quien objeta al servicio militar— o una figura distinta, ni si puede imponerse con carácter
+obligatorio. El modelo no resuelve la duda: deja el apartado como no formalizado y sitúa la prestación
+social sustitutoria en el apartado 2, que es donde el texto la nombra.
+Caso: un servicio civil de nueve meses que se ofrece a quien objeta al servicio militar es la prestación
+social sustitutoria del art. 30.2 y su régimen es el de la objeción de conciencia; un servicio civil
+voluntario de cooperación al desarrollo solo se ampararía en el art. 30.3.
+Fuente: CE 30.2 y 30.3; Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30),
+que sitúa la prestación social sustitutoria junto a la objeción de conciencia del apartado 2 y los
+servicios civiles de interés general en el apartado 3; Ley 22/1998, de 6 de julio, reguladora de la
+objeción de conciencia y de la prestación social sustitutoria.
+
+Fricción: el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula
+las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en
+`LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la
+petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la
+del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición
+colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede
+decidirla solo con `Peticion`.
+Caso: una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para
+el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del
+art. 77, formalizada en otro módulo.
+Fuente: CE 29.1 y 77.1; Sinopsis del art. 29
+(https://constitucion.congreso.es/detalle-articulo?numero=29), que remite las peticiones ante las Cortes
+Generales al comentario del art. 77; `LeyEspanola/CE/TituloIII/Camaras.lean` (`Peticion` del art. 77).
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo2
@@ -349,7 +386,8 @@ inductive Titular where
   | trabajadoresYEmpresarios
   /-- «Los padres» (art. 27.3). -/
   | padres
-  /-- «Las personas físicas y jurídicas» (art. 27.6). -/
+  /-- «Las personas físicas y jurídicas» (art. 27.6); «toda persona natural o jurídica, prescindiendo de
+  su nacionalidad» (art. 1.1 de la LO 4/2001, para el derecho de petición del art. 29). -/
   | personasFisicasYJuridicas
   /-- «Las Universidades» (art. 27.10). -/
   | universidades
@@ -372,7 +410,10 @@ def Derecho.enSeccionPrimera (d : Derecho) : Bool :=
   d.articulo.enSeccion .i 2 1
 
 /-- ¿Alcanza el derecho a los extranjeros? `none` cuando el titular no es una persona (las
-Universidades del art. 27.10). -/
+Universidades del art. 27.10). La respuesta sale del titular que el catálogo registra, y éste recoge lo
+que fijan la ley de desarrollo y la doctrina del Tribunal cuando el texto dice «españoles» sin reservar el
+derecho: así el art. 29 lo alcanza por el art. 1.1 de la LO 4/2001 y el art. 35 por las SSTC 107/1984 y
+150/1994. -/
 def Derecho.alcanzaExtranjeros (d : Derecho) : Option Bool :=
   match d.titular with
   | .universidades => none
@@ -1117,32 +1158,108 @@ def secretoDeLasComunicaciones : Derecho :=
   { nombre := "Secreto de las comunicaciones", articulo := 18, apartado := some 3, clase := .derecho,
     titular := .todos }
 
-/-! ## Art. 19. Residencia, circulación y salida -/
+/-! ## Art. 19. Residencia, circulación, entrada y salida -/
+
+/-- [CE 19] Sentido del viaje: el precepto protege «entrar y salir», y veda limitar con motivos
+políticos o ideológicos el derecho entero, no sólo la salida. -/
+inductive SentidoDelViaje where
+  | entrada
+  | salida
+  deriving Repr, DecidableEq
 
 /-- [CE 19] Limitación de la libertad de entrar y salir de España. El segundo párrafo la remite a la
-ley pero le prohíbe un motivo: los políticos o ideológicos. -/
-structure LimitacionDeSalida where
+ley pero le prohíbe un motivo: los políticos o ideológicos.
+
+Interpretación: «en los términos que la ley establezca» se lee como reserva de ley en sentido formal
+—no habilita al reglamento—, y el motivo vedado es la posición política o ideológica de la persona
+afectada, no la finalidad de interés público que invoque la autoridad. El régimen de entrada y salida
+no está sujeto a ley orgánica: la reserva del art. 81.1 alcanza al desarrollo de los derechos de
+residencia y circulación, que son los del primer párrafo.
+Caso: el Ministro del Interior prohíbe a un extranjero salir de España por razones de seguridad
+nacional (LO 4/2000, art. 28.2). El modelo lo tiene por admisible: lo prevé una ley y el motivo no es
+político ni ideológico en el sentido del precepto. Denegar el pasaporte a un español por su militancia
+política, en cambio, no es admisible. Prohibir a un español que regresa del exilio entrar en España por
+sus ideas políticas tampoco lo es, aunque lo prevea una ley.
+Fuente: Sinopsis del art. 19 (https://constitucion.congreso.es/detalle-articulo?numero=19), que sitúa
+la cláusula en la voluntad de «descartar limitaciones propias del régimen anterior» y afirma que «no
+precisará de ley orgánica la regulación del régimen de entrada y salida del país»; LO 4/2000,
+arts. 28.1 y 28.2 (BOE-A-2000-544); LO 4/2015, art. 11.2 (BOE-A-2015-3442).
+
+Simplificación: `admisible` mide una limitación, no una suspensión. Una prohibición general de salir
+—para toda la población o sin término— vacía el derecho y es suspensión, que sólo cabe en estado de
+excepción o de sitio y nunca en alarma (art. 55.1, con `suspendibleEn` en `TituloI/Capitulo5`), y este
+predicado no la distingue.
+Caso: una ley que prohíbe a todos los españoles salir del país durante una emergencia sanitaria es
+`admisible` aquí, pero es una suspensión del art. 19 y no cabe sin estado de excepción o de sitio.
+Fuente: CE 55.1, que incluye el art. 19 entre los derechos suspendibles; LO 4/1981, art. 20
+(fuentes/es/BOE-A-1981-12774.md); STC 148/2021, FJ 3 y 5, según la Sinopsis del art. 19. -/
+structure LimitacionDeEntradaOSalida where
+  /-- Se limita la entrada o la salida: el test es el mismo para las dos. -/
+  sentido : SentidoDelViaje
   previstaEnLey : Bool
   porMotivoPoliticoOIdeologico : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 19] -/
-def LimitacionDeSalida.admisible (l : LimitacionDeSalida) : Prop :=
+/-- [CE 19] Un límite a la entrada o a la salida es admisible si lo prevé una ley y su motivo no es
+político ni ideológico. -/
+def LimitacionDeEntradaOSalida.admisible (l : LimitacionDeEntradaOSalida) : Prop :=
   l.previstaEnLey = true ∧ l.porMotivoPoliticoOIdeologico = false
 
-instance (l : LimitacionDeSalida) : Decidable l.admisible :=
+instance (l : LimitacionDeEntradaOSalida) : Decidable l.admisible :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-example : LimitacionDeSalida.admisible ⟨true, false⟩ := by decide
-example : ¬ LimitacionDeSalida.admisible ⟨true, true⟩ := by decide
-example : ¬ LimitacionDeSalida.admisible ⟨false, false⟩ := by decide
+/-- Un límite legal por un motivo que no es político ni ideológico es admisible, entre o salga. -/
+example : LimitacionDeEntradaOSalida.admisible
+    { sentido := .salida, previstaEnLey := true, porMotivoPoliticoOIdeologico := false } := by decide
+example : LimitacionDeEntradaOSalida.admisible
+    { sentido := .entrada, previstaEnLey := true, porMotivoPoliticoOIdeologico := false } := by decide
+/-- El motivo político vicia el límite aunque lo prevea una ley, y también si limita la entrada. -/
+example : ¬ LimitacionDeEntradaOSalida.admisible
+    { sentido := .salida, previstaEnLey := true, porMotivoPoliticoOIdeologico := true } := by decide
+example : ¬ LimitacionDeEntradaOSalida.admisible
+    { sentido := .entrada, previstaEnLey := true, porMotivoPoliticoOIdeologico := true } := by decide
+/-- Sin ley no hay límite admisible. -/
+example : ¬ LimitacionDeEntradaOSalida.admisible
+    { sentido := .salida, previstaEnLey := false, porMotivoPoliticoOIdeologico := false } := by decide
 
-/-- El art. 19 prohíbe expresamente limitar la salida por motivos políticos o ideológicos. -/
-theorem salida_no_limitable_por_ideas (l : LimitacionDeSalida)
+/-- El art. 19 prohíbe expresamente limitar la entrada y la salida por motivos políticos o
+ideológicos: la prohibición no se queda en la salida. -/
+theorem entrada_o_salida_no_limitables_por_ideas (l : LimitacionDeEntradaOSalida)
     (h : l.porMotivoPoliticoOIdeologico = true) : ¬ l.admisible := by
-  simp [LimitacionDeSalida.admisible, h]
+  simp [LimitacionDeEntradaOSalida.admisible, h]
 
-/-- [CE 19] Derecho a elegir residencia y circular por el territorio nacional. -/
+/-- La misma limitación por un motivo político es inadmisible tanto para entrar como para salir. -/
+theorem la_prohibicion_cubre_entrada_y_salida :
+    ¬ LimitacionDeEntradaOSalida.admisible
+        { sentido := .entrada, previstaEnLey := true, porMotivoPoliticoOIdeologico := true } ∧
+      ¬ LimitacionDeEntradaOSalida.admisible
+        { sentido := .salida, previstaEnLey := true, porMotivoPoliticoOIdeologico := true } := by
+  decide
+
+/-- [CE 19] Derecho a elegir residencia y circular por el territorio nacional. Se registra con los
+españoles como titulares porque el precepto los nombra; el derecho a entrar y salir se formaliza
+aparte, en `LimitacionDeEntradaOSalida`.
+
+Interpretación: la reserva literal a los españoles no agota el art. 19. El art. 13.1 y la doctrina
+del Tribunal Constitucional completan el precepto: la entrada en España no es un derecho fundamental
+de los extranjeros, pero la residencia y la circulación sí quedan protegidas por el art. 19 cuando el
+extranjero se halla legalmente en España. `alcanzaExtranjeros = some false` significa «el art. 19 no
+lo reconoce por sí solo al extranjero», no «no hay derecho»: el del extranjero legalmente residente es
+el del art. 13.1 con la LO 4/2000.
+Caso: a un extranjero con autorización de residencia se le impide trasladar su residencia a otra
+provincia sin cobertura legal: el art. 19 le protege, aunque el texto diga «los españoles». A un
+extranjero que está fuera de España no le ampara un derecho fundamental a entrar (STC 72/2005, FJ 6).
+Fuente: Sinopsis del art. 19 (https://constitucion.congreso.es/detalle-articulo?numero=19), con
+STC 94/1993, FJ 2; STC 24/2000, FJ 4; STC 72/2005, FJ 6 y 8; LO 4/2000, art. 5.1 (BOE-A-2000-544).
+
+Simplificación: no se modela ningún límite a la residencia ni a la circulación interna, aunque su
+ejercicio esté sujeto a reserva de ley orgánica (arts. 81.1 y 53.1): sólo la entrada y la salida
+tienen regla propia.
+Caso: una ley ordinaria que prohibiera cambiar de residencia dentro de España no se detecta por esta
+vía, porque no hay predicado que la mida.
+Fuente: Sinopsis del art. 19, que somete circulación y residencia a la reserva del art. 81 y añade
+que «no precisará de ley orgánica la regulación del régimen de entrada y salida del país»;
+arts. 53.1 y 81.1 CE. -/
 def residenciaYCirculacion : Derecho :=
   { nombre := "Residencia y circulación por el territorio nacional", articulo := 19, clase := .derecho,
     titular := .espanoles }
@@ -1501,7 +1618,20 @@ inductive EfectoDeLaInscripcion where
   deriving Repr, DecidableEq
 
 /-- [CE 22.3] Las asociaciones se inscriben «a los solos efectos de publicidad»: la inscripción no
-puede ser constitutiva ni autorizatoria. -/
+puede ser constitutiva ni autorizatoria.
+
+Interpretación: la fórmula «a los solos efectos de publicidad» descarta los dos efectos que un
+registro podría tener, y no sólo uno. La inscripción no es constitutiva —la personalidad jurídica
+nace con el acta fundacional— ni autorizatoria: el ejercicio del derecho no se condiciona al
+consentimiento de la Administración. De ahí que la inscripción sea a la vez carga de la asociación
+ya creada y prestación debida por la Administración, cuya omisión o denegación infundada lesiona el
+derecho de asociación.
+Caso: una asociación con acta fundacional sin inscribir existe y no es «secreta» por ello
+(art. 22.5), pero incumple el deber del art. 22.3; una ley que la hiciera nacer con la inscripción o
+la sometiera a autorización previa contraviene el apartado.
+Fuente: CE 22.3; LO 1/2002 (BOE-A-2002-5852), arts. 2.2, 5.2 y 10; STC 219/2001, de 31 de octubre,
+FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2001-22350); Sinopsis del art. 22
+(https://constitucion.congreso.es/detalle-articulo?numero=22). -/
 def EfectoDeLaInscripcion.conforme : EfectoDeLaInscripcion → Prop
   | .publicidad => True
   | .constitutivo | .autorizacion => False
@@ -2133,53 +2263,74 @@ def formacionReligiosaYmoralDeLosHijos : Derecho :=
   { nombre := "Formación religiosa y moral de los hijos conforme a las convicciones de los padres",
     articulo := 27, apartado := some 3, clase := .derecho, titular := .padres }
 
-/-- [CE 27.4] Enseñanza básica: obligatoria y gratuita. -/
+/-- [CE 27.4] Enseñanza básica: obligatoria y gratuita.
+
+Interpretación: la gratuidad del apartado no alcanza a cualquier centro, sino a la enseñanza básica que
+se cursa en centros sostenidos con fondos públicos. El apartado 4 se lee con el 27.7, que habla de
+«todos los centros sostenidos por la Administración con fondos públicos», y la Sinopsis recoge que el
+derecho a la gratuidad «no comprende la gratuidad educativa en cualesquiera centros privados». Por eso
+el modelo separa la obligatoriedad, que no admite excepción, de la gratuidad, que se exige sólo cuando
+el centro se sostiene con fondos públicos.
+Caso: un centro privado no concertado que cobra la cuota de un alumno de enseñanza básica es conforme:
+la enseñanza es obligatoria y el centro no recibe fondos públicos. Un colegio público que cobra por la
+enseñanza básica, no.
+Fuente: Sinopsis del art. 27 (https://constitucion.congreso.es/detalle-articulo?numero=27), que recoge
+la STC 86/1985: «el derecho a la educación gratuita en la enseñanza básica no comprende el derecho a la
+gratuidad educativa en cualesquiera centros privados, porque los recursos públicos no han de acudir,
+incondicionalmente, allá donde vayan las preferencias individuales»; CE 27.4 y 27.7. -/
 structure EnsenanzaBasica where
   obligatoria : Bool
   gratuita : Bool
+  /-- El centro se sostiene con la Administración y fondos públicos, que es el supuesto en que el
+  apartado exige la gratuidad. -/
+  sostenidaConFondosPublicos : Bool := true
   deriving Repr, DecidableEq
 
-/-- [CE 27.4] -/
+/-- [CE 27.4] La enseñanza básica es obligatoria y gratuita en los centros sostenidos con fondos
+públicos; en los demás, la gratuidad no es exigible. -/
 def EnsenanzaBasica.conforme (e : EnsenanzaBasica) : Prop :=
-  e.obligatoria = true ∧ e.gratuita = true
+  e.obligatoria = true ∧ (e.gratuita = true ∨ e.sostenidaConFondosPublicos = false)
 
 instance (e : EnsenanzaBasica) : Decidable e.conforme :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-example : EnsenanzaBasica.conforme ⟨true, true⟩ := by decide
-example : ¬ EnsenanzaBasica.conforme ⟨true, false⟩ := by decide
-example : ¬ EnsenanzaBasica.conforme ⟨false, true⟩ := by decide
+example : EnsenanzaBasica.conforme ⟨true, true, true⟩ := by decide
+/-- El centro privado no concertado que cobra la cuota es conforme: no recibe fondos públicos. -/
+example : EnsenanzaBasica.conforme ⟨true, false, false⟩ := by decide
+example : ¬ EnsenanzaBasica.conforme ⟨true, false, true⟩ := by decide
+example : ¬ EnsenanzaBasica.conforme ⟨false, true, true⟩ := by decide
 
-/-- Una enseñanza básica obligatoria pero no gratuita incumple el art. 27.4, y también al revés. -/
-theorem ensenanza_basica_no_gratuita (e : EnsenanzaBasica) (h : e.gratuita = false) :
+/-- Un centro sostenido con fondos públicos que cobra la enseñanza básica incumple el art. 27.4:
+la gratuidad no es una opción cuando la enseñanza se paga con dinero público. -/
+theorem centro_publico_que_cobra_incumple (e : EnsenanzaBasica)
+    (hSostenida : e.sostenidaConFondosPublicos = true) (hCobra : e.gratuita = false) :
     ¬ e.conforme := by
-  simp [EnsenanzaBasica.conforme, h]
+  simp [EnsenanzaBasica.conforme, hSostenida, hCobra]
 
 /-- [CE 27.4] La enseñanza básica es obligatoria. -/
 theorem ensenanza_basica_no_obligatoria (e : EnsenanzaBasica) (h : e.obligatoria = false) :
     ¬ e.conforme := by
   simp [EnsenanzaBasica.conforme, h]
 
-/-- [CE 27.6] Libertad de creación de centros docentes por las personas físicas y jurídicas, dentro
-del respeto a los principios constitucionales. -/
+/-- [CE 27.6] Libertad de creación de centros docentes dentro del respeto a los principios
+constitucionales. El titular de la libertad son «las personas físicas y jurídicas», que el catálogo
+registra en `Titular.personasFisicasYJuridicas`: la condición que el precepto pone al centro es una
+sola, el respeto a los principios constitucionales, y no hay en el texto nada que excluya a los centros
+de creación pública. -/
 structure CreacionDeCentros where
-  personasFisicas : Bool
-  personasJuridicas : Bool
   respetaLosPrincipiosConstitucionales : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 27.6] -/
+/-- [CE 27.6] Un centro docente es conforme con el apartado si respeta los principios
+constitucionales, sea de titularidad privada o pública. -/
 def CreacionDeCentros.conforme (c : CreacionDeCentros) : Prop :=
-  (c.personasFisicas = true ∨ c.personasJuridicas = true) ∧
   c.respetaLosPrincipiosConstitucionales = true
 
 instance (c : CreacionDeCentros) : Decidable c.conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ = _))
 
-example : CreacionDeCentros.conforme ⟨true, false, true⟩ := by decide
-example : CreacionDeCentros.conforme ⟨false, true, true⟩ := by decide
-example : ¬ CreacionDeCentros.conforme ⟨false, false, true⟩ := by decide
-example : ¬ CreacionDeCentros.conforme ⟨true, true, false⟩ := by decide
+example : CreacionDeCentros.conforme ⟨true⟩ := by decide
+example : ¬ CreacionDeCentros.conforme ⟨false⟩ := by decide
 
 /-- La libertad de creación de centros no ampara a quien no respeta los principios constitucionales
 (art. 27.6). -/
@@ -2187,7 +2338,73 @@ theorem centro_sin_principios (c : CreacionDeCentros)
     (h : c.respetaLosPrincipiosConstitucionales = false) : ¬ c.conforme := by
   simp [CreacionDeCentros.conforme, h]
 
-/-- [CE 27.10] Autonomía de las Universidades, en los términos que establezca la ley. -/
+/-- [CE 27.7] Intervención de la comunidad educativa en el control y gestión de los centros sostenidos
+con fondos públicos.
+
+Interpretación: el apartado nombra a tres sujetos —los profesores, los padres y, «en su caso», los
+alumnos— pero remite a la ley los «términos» de la intervención, de modo que el modelo no fija forma
+alguna de participación ni exige que la intervención sea decisoria. Lo que comprueba es el mínimo que el
+texto no deja a la ley: en los centros sostenidos con fondos públicos intervienen los profesores y los
+padres. La intervención de los alumnos queda como campo que la ley decide, porque el propio apartado la
+condiciona con «en su caso».
+Caso: un centro concertado cuyo consejo escolar lo forman sólo los profesores y la dirección, sin
+representación de los padres, no cumple el apartado; el mismo centro con profesores y padres en el
+consejo sí lo cumple, aunque en él no participen los alumnos. Un centro privado no concertado queda
+fuera del precepto y puede organizarse sin esa intervención.
+Fuente: CE 27.7; Sinopsis del art. 27 (https://constitucion.congreso.es/detalle-articulo?numero=27),
+que describe el apartado como especificación del art. 9.2 —participación de todos los ciudadanos— y
+señala que la LOE lo desarrolla al regular, en el capítulo III del título V, los órganos de gobierno de
+los centros públicos; LO 2/2006, de 3 de mayo, de Educación, título V, capítulo III. -/
+structure IntervencionEnCentro where
+  /-- El centro se sostiene con la Administración y fondos públicos. -/
+  sostenidoConFondosPublicos : Bool := true
+  /-- Los profesores intervienen en el control y gestión. -/
+  profesores : Bool := false
+  /-- Los padres intervienen en el control y gestión. -/
+  padres : Bool := false
+  /-- Los alumnos intervienen: el apartado lo deja «en su caso», a lo que la ley establezca. -/
+  alumnos : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 27.7] En los centros sostenidos con fondos públicos intervienen los profesores y los padres; los
+centros no sostenidos con fondos públicos quedan fuera del precepto. -/
+def IntervencionEnCentro.respetaElMinimo (i : IntervencionEnCentro) : Prop :=
+  i.sostenidoConFondosPublicos = false ∨ (i.profesores = true ∧ i.padres = true)
+
+instance (i : IntervencionEnCentro) : Decidable i.respetaElMinimo :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : IntervencionEnCentro.respetaElMinimo ⟨true, true, true, false⟩ := by decide
+/-- El centro privado no concertado queda fuera del apartado y no necesita esa intervención. -/
+example : IntervencionEnCentro.respetaElMinimo ⟨false, false, false, false⟩ := by decide
+example : ¬ IntervencionEnCentro.respetaElMinimo ⟨true, true, false, true⟩ := by decide
+example : ¬ IntervencionEnCentro.respetaElMinimo ⟨true, false, true, true⟩ := by decide
+
+/-- En un centro sostenido con fondos públicos, dejar fuera a los padres del control y gestión incumple
+el art. 27.7: la participación de los alumnos es eventual, la de los padres no. -/
+theorem centro_sostenido_sin_padres (i : IntervencionEnCentro)
+    (hSostenido : i.sostenidoConFondosPublicos = true) (hPadres : i.padres = false) :
+    ¬ i.respetaElMinimo := by
+  simp [IntervencionEnCentro.respetaElMinimo, hSostenido, hPadres]
+
+/-- [CE 27.10] Autonomía de las Universidades, en los términos que establezca la ley.
+
+Interpretación: la autonomía es una garantía institucional con un contenido esencial que la ley no puede
+vaciar. El precepto la reconoce en la Sección 1.ª y la somete a los «términos» que fije la ley, pero el
+Tribunal Constitucional advierte que derecho fundamental y garantía institucional no son categorías
+incompatibles y ancla la autonomía en la libertad académica: la ley que la desarrolle la ordena, no la
+configura a su arbitrio, y no puede suprimir el núcleo que la hace reconocible —el autogobierno y la
+libertad de organización de la Universidad—. El modelo registra el derecho y su titular sin llevar el
+contenido esencial, que no se puede medir con un dato booleano.
+Caso: una ley autonómica que reservara al Gobierno de la Comunidad el nombramiento del rector y la
+aprobación de los planes de estudio, dejando a la Universidad sin capacidad de autogobierno, rebasaría
+los «términos» del apartado; una ley que fije el régimen de los departamentos sin tocar el autogobierno,
+no.
+Fuente: STC 26/1987, de 27 de febrero, FJ 4 (https://www.boe.es/buscar/doc.php?id=BOE-T-1987-7417), que
+descarta oponer derecho fundamental y garantía institucional y define la autonomía como «la dimensión
+institucional de la libertad académica que garantiza y completa su dimensión individual», según la
+Sinopsis del art. 27 (https://constitucion.congreso.es/detalle-articulo?numero=27); CE 27.10 y
+149.1.30.ª, que reserva al Estado las «normas básicas para el desarrollo del artículo 27». -/
 def autonomiaUniversitaria : Derecho :=
   { nombre := "Autonomía universitaria", articulo := 27, apartado := some 10, clase := .derecho,
     titular := .universidades }
@@ -2350,32 +2567,21 @@ def derechoDeHuelga : Derecho :=
 
 /-! ## Art. 29. Derecho de petición -/
 
-/-- [CE 29.1] Petición: individual o colectiva, y por escrito. -/
-structure Peticion where
-  individual : Bool
-  colectiva : Bool
-  porEscrito : Bool
-  deriving Repr, DecidableEq
+/-- [CE 29.2] Vía por la que se ejerce el derecho de petición.
 
-/-- [CE 29.1] La petición se ejerce en la forma y con los efectos que determine la ley; la
-Constitución fija dos cosas: que cabe individual y colectivamente y que es por escrito. -/
-def Peticion.conforme (p : Peticion) : Prop :=
-  (p.individual = true ∨ p.colectiva = true) ∧ p.porEscrito = true
-
-instance (p : Peticion) : Decidable p.conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
-
-example : Peticion.conforme ⟨true, false, true⟩ := by decide
-example : Peticion.conforme ⟨false, true, true⟩ := by decide
-example : Peticion.conforme ⟨true, true, true⟩ := by decide
-example : ¬ Peticion.conforme ⟨true, true, false⟩ := by decide
-example : ¬ Peticion.conforme ⟨false, false, true⟩ := by decide
-
-/-- La petición verbal no es la petición del art. 29.1: el precepto la exige por escrito. -/
-theorem peticion_verbal_no_conforme (p : Peticion) (h : p.porEscrito = false) : ¬ p.conforme := by
-  simp [Peticion.conforme, h]
-
-/-- [CE 29.2] Vía por la que se ejerce el derecho de petición. -/
+Simplificación: el apartado remite la petición de los miembros de las Fuerzas o Institutos armados y de
+los Cuerpos sometidos a disciplina militar «a lo dispuesto en su legislación específica». El modelo no
+reproduce esa legislación: reduce cada vía a la única regla que el apartado fija por sí mismo —sólo cabe
+la petición individual—, que es también la que hoy dicen la LO 9/2011, art. 16, para las Fuerzas
+Armadas, y la LO 11/2007, art. 13, para la Guardia Civil. Lo que la legislación específica añada sobre
+formas y destinatarios queda fuera, porque el art. 29.2 no lo fija.
+Caso: un guardia civil que presenta una petición individual por escrito ante su Dirección General entra
+en la vía que el modelo admite; si la firma junto con otros compañeros como petición colectiva, no.
+Fuente: CE 29.2; Sinopsis del art. 29 (https://constitucion.congreso.es/detalle-articulo?numero=29), que
+recoge el art. 13 de la LO 11/2007, de 22 de octubre, reguladora de los derechos y deberes de los
+miembros de la Guardia Civil, y el art. 16 de la LO 9/2011, de 27 de julio, de derechos y deberes de los
+miembros de las Fuerzas Armadas: «El militar podrá ejercer el derecho de petición sólo individualmente».
+-/
 inductive ViaDePeticion where
   | ordinaria
   | fuerzasOInstitutosArmados
@@ -2401,10 +2607,72 @@ theorem militares_sin_peticion_colectiva (v : ViaDePeticion) (h : v ≠ .ordinar
     ¬ v.admitePeticionColectiva := by
   cases v <;> simp_all [ViaDePeticion.admitePeticionColectiva]
 
-/-- [CE 29.1] Derecho de petición individual y colectiva, por escrito. -/
+/-- [CE 29.1] Clase de petición: individual o colectiva, que son las dos que el apartado nombra. -/
+inductive ClaseDePeticion where
+  | individual
+  | colectiva
+  deriving Repr, DecidableEq
+
+/-- [CE 29.1] Petición: su clase, la vía por la que se ejerce y si es por escrito. -/
+structure Peticion where
+  clase : ClaseDePeticion
+  /-- Vía por la que se ejerce: la ordinaria o una de las sometidas a disciplina militar. -/
+  via : ViaDePeticion := .ordinaria
+  porEscrito : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 29.1] La petición se ejerce en la forma y con los efectos que determine la ley; la
+Constitución fija dos cosas: que es por escrito y que la colectiva no cabe en las vías del apartado 2. -/
+def Peticion.conforme (p : Peticion) : Prop :=
+  p.porEscrito = true ∧ (p.clase = .colectiva → p.via.admitePeticionColectiva)
+
+instance (p : Peticion) : Decidable p.conforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : Peticion.conforme ⟨.individual, .ordinaria, true⟩ := by decide
+example : Peticion.conforme ⟨.colectiva, .ordinaria, true⟩ := by decide
+example : ¬ Peticion.conforme ⟨.individual, .ordinaria, false⟩ := by decide
+example : ¬ Peticion.conforme ⟨.colectiva, .fuerzasOInstitutosArmados, true⟩ := by decide
+
+/-- La petición verbal no es la petición del art. 29.1: el precepto la exige por escrito. -/
+theorem peticion_verbal_no_conforme (p : Peticion) (h : p.porEscrito = false) : ¬ p.conforme := by
+  simp [Peticion.conforme, h]
+
+/-- Una petición colectiva firmada por miembros de las Fuerzas o Institutos armados no es la petición del
+art. 29: el apartado 2 sólo se la permite individualmente. -/
+theorem militar_con_peticion_colectiva (p : Peticion) (hClase : p.clase = .colectiva)
+    (hVia : ¬ p.via.admitePeticionColectiva) : ¬ p.conforme := by
+  simp [Peticion.conforme, hClase, hVia]
+
+/-- [CE 29.1] Derecho de petición individual y colectiva, por escrito.
+
+Interpretación: el texto dice «todos los españoles», pero la titularidad del derecho no se reserva a los
+españoles. El art. 13.1 CE remite a lo que establezcan los tratados y la ley para el ejercicio de los
+derechos por los extranjeros, y el art. 1.1 de la LO 4/2001, que desarrolla el art. 29, reconoce el
+derecho a «toda persona natural o jurídica, prescindiendo de su nacionalidad». El catálogo lo recoge con
+`titular := .personasFisicasYJuridicas`, que es el titular que la ley orgánica nombra.
+Caso: una asociación de residentes ecuatorianos presenta por escrito una petición al ayuntamiento: el
+modelo la tiene por titular del art. 29.1 y no la excluye por no ser española, ni por ser persona
+jurídica.
+Fuente: LO 4/2001, de 12 de noviembre, reguladora del Derecho de Petición, art. 1.1
+(https://www.boe.es/buscar/act.php?id=BOE-A-2001-21090): «Toda persona natural o jurídica, prescindiendo
+de su nacionalidad, puede ejercer el derecho de petición, individual o colectivamente»; CE 13.1;
+Sinopsis del art. 29 (https://constitucion.congreso.es/detalle-articulo?numero=29).
+
+Simplificación: el apartado 2 de la LO 4/2001, que sometía la petición de los militares a su legislación
+específica, quedó sin contenido por la disposición final 3 de la LO 9/2011, de modo que esa regla vive
+hoy en la LO 9/2011, art. 16, y en la LO 11/2007, art. 13. El modelo no reproduce esas leyes: conserva la
+única regla que el art. 29.2 fija por sí mismo, la prohibición de la petición colectiva, que ya recoge
+`ViaDePeticion`.
+Caso: un guardia civil que firma una petición colectiva incumple el art. 29.2 y el modelo lo detecta por
+la vía; qué forma exacta ha de tener su petición individual lo decide la LO 11/2007, y el modelo no lo
+comprueba.
+Fuente: LO 4/2001, art. 1.2, que figura «Sin contenido» por la disposición final 3 de la LO 9/2011, de
+27 de julio (https://www.boe.es/buscar/act.php?id=BOE-A-2001-21090); Sinopsis del art. 29
+(https://constitucion.congreso.es/detalle-articulo?numero=29). -/
 def derechoDePeticion : Derecho :=
   { nombre := "Petición individual y colectiva, por escrito", articulo := 29, apartado := some 1,
-    clase := .derecho, titular := .espanoles }
+    clase := .derecho, titular := .personasFisicasYJuridicas }
 
 /-! ## Art. 30. Defensa de España y deberes públicos -/
 
@@ -2415,7 +2683,38 @@ def defensaDeEspana : Derecho :=
 
 /-- [CE 30.2] Obligaciones militares: las fija la ley y la ley regula la objeción de conciencia con
 las debidas garantías. Quedan fuera las «demás causas de exención del servicio militar obligatorio» y
-la eventual prestación social sustitutoria, que el apartado deja íntegramente a la ley. -/
+la eventual prestación social sustitutoria, que el apartado deja íntegramente a la ley.
+
+Interpretación: la ley que el apartado llama es la ordinaria, no la orgánica. La objeción de conciencia
+está en la Sección 2.ª y el Tribunal Constitucional declara que, aun en la hipótesis de estimarla
+fundamental, no está sujeta a reserva de ley orgánica. Su tutela es la del art. 53.2 por el recurso de
+amparo —la LOTC, art. 41.1, lo extiende expresamente a la objeción de conciencia del art. 30—, pero no
+por el procedimiento preferente y sumario, que el art. 53.2 reserva a los derechos de los arts. 14 a 29.
+Caso: una ley ordinaria que regule la objeción de conciencia con garantías cumple el apartado; exigirle
+rango orgánico sobraría, y negarle el amparo constitucional faltaría, porque el art. 30.2 entra en el
+recurso aunque no en el procedimiento preferente y sumario.
+Fuente: STC 160/1987, de 27 de octubre, FJ 2 (https://www.boe.es/buscar/doc.php?id=BOE-T-1987-25336):
+«el derecho a la objeción de conciencia, aun en la hipótesis de estimarlo fundamental, no está sujeto a
+la reserva de Ley Orgánica», y el art. 53.2 le otorga «la protección del recurso de amparo»; LOTC,
+art. 41.1 (https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709), que lo hace susceptible de amparo;
+Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30).
+
+Simplificación: el servicio militar obligatorio está suspendido, y con él la prestación social
+sustitutoria, de modo que el modelo describe el deber tal como lo escribe la Constitución y no como lo
+deja la legislación vigente. La suspensión es obra de la ley y de dos reglamentos que la adelantan: la
+disposición adicional decimotercera de la Ley 17/1999 la fijó en el 31 de diciembre de 2002, el Real
+Decreto 247/2001 la adelantó al 31 de diciembre de 2001 y el Real Decreto 342/2001 suspendió la
+prestación social sustitutoria. Es una decisión de rango legal, no constitucional: el art. 30.2 sigue
+diciendo lo que dice y una ley posterior podría reactivar el deber.
+Caso: un ciudadano llamado a filas hoy no tiene obligación de incorporarse, porque la prestación del
+servicio militar está suspendida desde el 31 de diciembre de 2001; eso no lo decide el art. 30.2, que no
+prohíbe el servicio militar, sino la disposición adicional decimotercera de la Ley 17/1999.
+Fuente: Ley 17/1999, de 18 de mayo, de Régimen del Personal de las Fuerzas Armadas, disposición
+adicional decimotercera; Real Decreto 247/2001, de 9 de marzo, por el que se adelanta la suspensión de la
+prestación del servicio militar; Real Decreto 342/2001, de 4 de abril, por el que se suspende la
+prestación social sustitutoria del servicio militar (https://www.boe.es/buscar/doc.php?id=BOE-A-2001-7421);
+Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que sitúa la
+supresión del servicio militar obligatorio en la Ley 17/1999. -/
 structure ServicioMilitar where
   obligacionesFijadasPorLey : Bool
   regulaObjecionDeConcienciaConGarantias : Bool
@@ -2460,33 +2759,58 @@ example : SupuestoDeEmergencia.admiteDeberes .catastrofe := by decide
 example : SupuestoDeEmergencia.admiteDeberes .calamidadPublica := by decide
 example : ¬ SupuestoDeEmergencia.admiteDeberes .otroSupuesto := by decide
 
-/-- [CE 30.4] Deberes de los ciudadanos en la emergencia: el supuesto y la norma que los impone. -/
+/-- [CE 30.4] Deberes de los ciudadanos en la emergencia: el supuesto y la norma que los impone.
+
+Interpretación: el apartado dice «mediante ley» y con eso basta la ley ordinaria, porque la Sección 2.ª
+no está sujeta a reserva orgánica; pero el decreto-ley no vale, aunque tenga rango de ley, porque el
+art. 86.1 le prohíbe afectar «a los derechos, deberes y libertades de los ciudadanos regulados en el
+Título I» y los deberes de emergencia son precisamente deberes de ese Título. El modelo lo comprueba con
+`TipoNorma.satisfaceReservaDeLey` y excluyendo el decreto-ley.
+Caso: un real decreto-ley que impone a los vecinos de una comarca la obligación de permanecer en sus
+domicilios ante una catástrofe no es la norma del art. 30.4, aunque concurra el supuesto; una ley
+ordinaria que imponga el mismo deber, sí, y un reglamento, no.
+Fuente: CE 30.4 y 86.1; Sinopsis del art. 86
+(https://constitucion.congreso.es/detalle-articulo?numero=86), sobre el límite material del decreto-ley
+en los derechos, deberes y libertades del Título I; LO 4/1981, art. 11.b
+(fuentes/es/BOE-A-1981-12774.md), que es la habilitación propia del estado de alarma para los deberes de
+emergencia. -/
 structure DeberesDeEmergencia where
   supuesto : SupuestoDeEmergencia
-  /-- Se imponen mediante ley. -/
-  porLey : Bool
+  /-- Norma que impone el deber. -/
+  tipo : TipoNorma := .leyOrdinaria
   deriving Repr, DecidableEq
 
-/-- [CE 30.4] Los deberes de la emergencia se regulan «mediante ley» y en los supuestos de grave
-riesgo, catástrofe o calamidad pública. -/
+/-- [CE 30.4] Los deberes de la emergencia se regulan «mediante ley», en los supuestos de grave riesgo,
+catástrofe o calamidad pública, y no por decreto-ley. -/
 def DeberesDeEmergencia.admisible (d : DeberesDeEmergencia) : Prop :=
-  d.supuesto.admiteDeberes ∧ d.porLey = true
+  d.supuesto.admiteDeberes ∧ d.tipo.satisfaceReservaDeLey = true ∧ d.tipo ≠ .decretoLey
 
-instance (d : DeberesDeEmergencia) : Decidable d.admisible :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (d : DeberesDeEmergencia) : Decidable d.admisible := by
+  unfold DeberesDeEmergencia.admisible
+  infer_instance
 
-example : DeberesDeEmergencia.admisible ⟨.catastrofe, true⟩ := by decide
-example : ¬ DeberesDeEmergencia.admisible ⟨.catastrofe, false⟩ := by decide
-example : ¬ DeberesDeEmergencia.admisible ⟨.otroSupuesto, true⟩ := by decide
+example : DeberesDeEmergencia.admisible ⟨.catastrofe, .leyOrdinaria⟩ := by decide
+example : ¬ DeberesDeEmergencia.admisible ⟨.catastrofe, .reglamento⟩ := by decide
+example : ¬ DeberesDeEmergencia.admisible ⟨.catastrofe, .decretoLey⟩ := by decide
+example : ¬ DeberesDeEmergencia.admisible ⟨.otroSupuesto, .leyOrdinaria⟩ := by decide
 
-/-- Fuera de los tres supuestos del art. 30.4 no cabe imponer deberes de emergencia, ni siquiera por
-ley. -/
+/-- Fuera de los tres supuestos del art. 30.4 no cabe fundar en el apartado un deber de emergencia, ni
+siquiera por ley: el precepto enumera los casos en que la ley puede regularlos. Otra cosa es el estado de
+alarma, cuyos deberes no se apoyan en el art. 30.4 sino en la habilitación propia del art. 116.2 y de la
+LO 4/1981, art. 11.b. -/
 theorem deberes_fuera_de_supuesto (d : DeberesDeEmergencia) (h : d.supuesto = .otroSupuesto) :
     ¬ d.admisible := by
   simp [DeberesDeEmergencia.admisible, SupuestoDeEmergencia.admiteDeberes, h]
 
-/-- Y dentro de ellos, tampoco sin ley: el art. 30.4 exige norma con rango de ley. -/
-theorem deberes_sin_ley (d : DeberesDeEmergencia) (h : d.porLey = false) : ¬ d.admisible := by
+/-- Con un supuesto del art. 30.4, el deber impuesto por reglamento no está amparado: el apartado exige
+ley. -/
+theorem deberes_sin_ley (d : DeberesDeEmergencia) (h : d.tipo.satisfaceReservaDeLey = false) :
+    ¬ d.admisible := by
+  simp [DeberesDeEmergencia.admisible, h]
+
+/-- Ni siquiera una norma con rango de ley sirve si es decreto-ley: el art. 86.1 le veda afectar a los
+deberes del Título I, y los del art. 30.4 lo son. -/
+theorem deberes_por_decreto_ley (d : DeberesDeEmergencia) (h : d.tipo = .decretoLey) : ¬ d.admisible := by
   simp [DeberesDeEmergencia.admisible, h]
 
 /-! ## Art. 31. Tributos y gasto público -/
@@ -2642,10 +2966,64 @@ theorem matrimonio_sin_igualdad (m : Matrimonio) (h : m.igualdadJuridicaPlena = 
   simp [Matrimonio.conforme, h]
 
 /-- [CE 32.1] Derecho a contraer matrimonio con plena igualdad jurídica. El titular es «el hombre y
-la mujer», como dice el precepto. -/
+la mujer», como dice el precepto: la mención de los dos sexos es una garantía contra la discriminación de
+la esposa y no encierra el matrimonio entre personas del mismo sexo, que la STC 198/2012, FJ 11, tiene
+por conforme con el artículo. -/
 def matrimonio : Derecho :=
   { nombre := "Matrimonio con plena igualdad jurídica", articulo := 32, apartado := some 1,
     clase := .derecho, titular := .hombreYMujer }
+
+/-- [CE 32.2] La ley regulará las formas de matrimonio, la edad y capacidad para contraerlo, los derechos
+y deberes de los cónyuges, las causas de separación y disolución y sus efectos.
+
+Interpretación: el apartado remite cada una de las cinco materias a la ley, pero no a cualquier ley. La
+regulación del matrimonio es «legislación civil» del Estado (art. 149.1.8.ª), así que no puede asumirla
+una ley autonómica, y la ordinaria basta: la Ley 13/2005, que reformó el Código Civil en materia del
+derecho a contraer matrimonio, es ley ordinaria, y la STC 198/2012 la enjuició sin pedirle rango
+orgánico. Las cinco materias se modelan por separado para poder comprobar cuál de ellas regula una norma
+que no es ley del Estado.
+Caso: una ley autonómica que fijara la edad para contraer matrimonio en su territorio no cumple el
+apartado, ni un reglamento que la fijara; una ley ordinaria del Estado que la fije, sí.
+Fuente: Sinopsis del art. 32 (https://constitucion.congreso.es/detalle-articulo?numero=32), que cita la
+STC 198/2012, FJ 10 y 11, sobre la constitucionalidad de la Ley 13/2005, de 1 de julio; CE 32.2 y
+149.1.8.ª. -/
+structure RegulacionDelMatrimonio where
+  /-- Formas de matrimonio. -/
+  formas : TipoNorma := .leyOrdinaria
+  /-- Edad y capacidad para contraerlo. -/
+  edadYCapacidad : TipoNorma := .leyOrdinaria
+  /-- Derechos y deberes de los cónyuges. -/
+  derechosYDeberes : TipoNorma := .leyOrdinaria
+  /-- Causas de separación y disolución. -/
+  separacionYDisolucion : TipoNorma := .leyOrdinaria
+  /-- Efectos del matrimonio. -/
+  efectos : TipoNorma := .leyOrdinaria
+  deriving Repr, DecidableEq
+
+/-- [CE 32.2] Cada una de las materias que el apartado remite a la ley ha de estar regulada por una ley
+del Estado: ni un reglamento ni una ley autonómica sirven. -/
+def RegulacionDelMatrimonio.conforme (r : RegulacionDelMatrimonio) : Prop :=
+  EsLeyEstatal r.formas ∧ EsLeyEstatal r.edadYCapacidad ∧ EsLeyEstatal r.derechosYDeberes ∧
+    EsLeyEstatal r.separacionYDisolucion ∧ EsLeyEstatal r.efectos
+
+instance (r : RegulacionDelMatrimonio) : Decidable r.conforme := by
+  unfold RegulacionDelMatrimonio.conforme
+  infer_instance
+
+/-- La Ley 13/2005 es una ley ordinaria del Estado: con las cinco materias en ley ordinaria, el apartado
+se cumple. -/
+example : RegulacionDelMatrimonio.conforme {} := by decide
+/-- Una ley orgánica también vale: el apartado no califica la ley. -/
+example : RegulacionDelMatrimonio.conforme { efectos := .leyOrganica } := by decide
+example : ¬ RegulacionDelMatrimonio.conforme { edadYCapacidad := .reglamento } := by decide
+example : ¬ RegulacionDelMatrimonio.conforme { formas := .leyAutonomica } := by decide
+example : ¬ RegulacionDelMatrimonio.conforme { separacionYDisolucion := .decretoLey } := by decide
+
+/-- La edad para contraer matrimonio fijada por reglamento no cumple el art. 32.2: el apartado la
+remite a la ley. -/
+theorem edad_por_reglamento_no_cumple (r : RegulacionDelMatrimonio)
+    (h : r.edadYCapacidad = .reglamento) : ¬ r.conforme := by
+  simp [RegulacionDelMatrimonio.conforme, h, EsLeyEstatal]
 
 /-! ## Art. 33. Propiedad y herencia -/
 
@@ -2762,7 +3140,21 @@ theorem fundacion_sin_ley (f : Fundacion) (h : f.conArregloALaLey = false) : ¬ 
 
 /-- [CE 34.2] Ilicitud de una fundación por la remisión del artículo a los apartados 2 y 4 del art.
 22: sólo cuentan los fines o medios tipificados como delito, no las demás causas de ilicitud de la
-asociación. -/
+asociación.
+
+Simplificación: el art. 34.2 remite sólo los apartados 2 y 4 del art. 22, no el 5, de modo que la
+prohibición de asociaciones secretas y de carácter paramilitar ([CE 22.5]) no alcanza a las
+fundaciones por esta vía: por eso `fundacionIlicita` mira únicamente los fines o medios tipificados
+como delito. El carácter secreto o paramilitar no entra en la ilicitud de la fundación; su reacción
+no está en la remisión, sino en la ley —causas de extinción del art. 31.f de la Ley 50/2002— y,
+cuando la ley la establece, por resolución judicial motivada (art. 32.3), que es lo que el art. 22.4
+remitido exige.
+Caso: dos fundaciones paramilitares, una con fines delictivos y otra sin ellos. La primera es
+ilícita por el art. 22.2 remitido —no por su carácter paramilitar— y la segunda no es ilícita en los
+términos del art. 34.2, por mucho que su carácter paramilitar sea el que el art. 22.5 prohíbe en las
+asociaciones.
+Fuente: CE 34.2 y 22.5; LO 1/2002 (BOE-A-2002-5852), art. 2.8; Ley 50/2002, de 26 de diciembre, de
+Fundaciones, arts. 31.f y 32. -/
 def fundacionIlicita (a : Asociacion) : Prop := a.ilicitaPorFinesOMedios
 
 instance (a : Asociacion) : Decidable (fundacionIlicita a) :=
@@ -2777,11 +3169,30 @@ art. 22.2, que el art. 34.2 remite expresamente ([CE 34.2]). -/
 theorem fundaciones_sujetas_a_22_2 (a : Asociacion) (h : a.finesDelictivos = true) :
     fundacionIlicita a := Or.inl h
 
-/-- Y a la disolución o suspensión sólo por resolución judicial motivada del art. 22.4, que también se
-remite ([CE 34.2]). -/
-theorem fundaciones_sujetas_a_22_4 :
-    AutoridadDeDisolucion.puedeDisolver .juezConResolucionMotivada ∧
-      ¬ AutoridadDeDisolucion.puedeDisolver .administracion := by decide
+/-- [CE 34.2] Disolución o suspensión de una fundación ilícita por fines o medios tipificados como
+delito: la fundación de la que se predica la ilicitud —lo que el art. 34.2 toma del art. 22.2— y la
+autoridad que la acuerda, que es lo que toma del art. 22.4. -/
+def disolucionAdmisible (f : Asociacion) (d : AutoridadDeDisolucion) : Prop :=
+  fundacionIlicita f ∧ d.puedeDisolver
+
+instance (f : Asociacion) (d : AutoridadDeDisolucion) : Decidable (disolucionAdmisible f d) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : disolucionAdmisible ⟨true, false, false, false⟩ .juezConResolucionMotivada := by decide
+example : ¬ disolucionAdmisible ⟨true, false, false, false⟩ .administracion := by decide
+/-- Sin ilicitud del art. 22.2 no hay disolución en el régimen que el art. 34.2 remite, aunque la
+fundación sea secreta y paramilitar: el apartado 5 del art. 22 no se remite. -/
+example : ¬ disolucionAdmisible ⟨false, false, true, true⟩ .juezConResolucionMotivada := by decide
+
+/-- Una fundación ilícita por fines o medios tipificados como delito sólo puede ser disuelta o
+suspendida por resolución judicial motivada: el art. 34.2 remite el art. 22.4, de modo que ni la
+Administración ni la autoridad gubernativa pueden acordarlo ([CE 34.2], [CE 22.4]). -/
+theorem fundaciones_sujetas_a_22_4 (f : Asociacion) (h : fundacionIlicita f) :
+    disolucionAdmisible f .juezConResolucionMotivada ∧
+      ¬ disolucionAdmisible f .administracion := by
+  refine ⟨⟨h, trivial⟩, ?_⟩
+  intro hadm
+  exact hadm.2
 
 /-- El art. 34.2 no remite el apartado 5 del art. 22: que una fundación sea secreta o paramilitar no
 la hace ilícita por esta vía, aunque el precepto no ampare constituirla así ([CE 34.2]). -/
@@ -2796,8 +3207,19 @@ def derechoDeFundacion : Derecho :=
 
 /-! ## Art. 35. Trabajo -/
 
-/-- [CE 35.1] Remuneración del trabajo: suficiente para satisfacer las necesidades y sin discriminación
-por razón de sexo. -/
+/-- [CE 35.1] Remuneración del trabajo: suficiente para satisfacer sus necesidades y las de su familia,
+y sin discriminación por razón de sexo.
+
+Simplificación: el modelo reduce «suficiente para satisfacer sus necesidades y las de su familia» a un
+solo dato booleano y no lleva cuantías, de modo que no puede medir qué remuneración basta ni comprobar
+que la familia del trabajador quede cubierta. La cuantía no la fija la Constitución: la determinan el
+salario mínimo interprofesional que aprueba la ley y los salarios que fijan los convenios colectivos.
+Caso: un salario que cubre al trabajador pero deja por debajo del umbral de pobreza a sus dos hijos pasa
+el filtro del modelo, aunque un jurista dudaría de que sea «suficiente» en el sentido del apartado.
+Fuente: Sinopsis del art. 35 (https://constitucion.congreso.es/detalle-articulo?numero=35), que subraya
+la referencia expresa a la prohibición de discriminación salarial por razón de sexo, en coherencia con
+el art. 14; Estatuto de los Trabajadores, texto refundido aprobado por el Real Decreto Legislativo 2/2015,
+de 23 de octubre, arts. 26 y 27, sobre el salario y el salario mínimo interprofesional. -/
 structure Remuneracion where
   suficienteParaLasNecesidades : Bool
   discriminaPorSexo : Bool
@@ -2825,10 +3247,64 @@ theorem remuneracion_insuficiente (r : Remuneracion) (h : r.suficienteParaLasNec
   simp [Remuneracion.conforme, h]
 
 /-- [CE 35.1] Deber de trabajar y derecho al trabajo, a la libre elección de profesión y a la
-promoción a través del trabajo. -/
+promoción a través del trabajo.
+
+Interpretación: el apartado dice «todos los españoles», pero la titularidad de los derechos del trabajo
+alcanza también a los extranjeros una vez contratados: la nacionalidad sólo pesa en el momento del
+acceso. Por eso el catálogo lo registra con `titular := .trabajadores` y no con `.espanoles`, y por eso
+`trabajo` no aparece entre los derechos que el capítulo reserva a los españoles.
+Caso: un trabajador marroquí con contrato en vigor reclama la remuneración del art. 35.1 o la promoción
+interna: es titular del derecho igual que un compañero español; la diferencia de trato por nacionalidad
+sólo cabe, si cabe, al contratarlo.
+Fuente: Sinopsis del art. 35 (https://constitucion.congreso.es/detalle-articulo?numero=35): la
+titularidad «corresponderá por igual a nacionales y extranjeros una vez que ya se haya producido la
+contratación (SSTC 107/1984 y 150/1994)», de modo que la ciudadanía «únicamente tendrá relevancia en el
+momento del acceso»; CE 13.1. -/
 def trabajo : Derecho :=
   { nombre := "Deber de trabajar y derecho al trabajo", articulo := 35, apartado := some 1,
-    clase := .derechoYDeber, titular := .espanoles }
+    clase := .derechoYDeber, titular := .trabajadores }
+
+/-- [CE 35.2] La ley regulará un estatuto de los trabajadores.
+
+Interpretación: el apartado pide «ley», no una ley orgánica: basta la ordinaria, y el decreto legislativo
+sirve porque su producto tiene rango de ley —el vigente Estatuto de los Trabajadores es el texto
+refundido aprobado por el Real Decreto Legislativo 2/2015—. La ley ha de ser del Estado: la «legislación
+laboral» es competencia exclusiva suya por el art. 149.1.7.ª, sin perjuicio de la ejecución autonómica,
+de modo que una ley de la Comunidad no puede aprobar el estatuto.
+Caso: el texto refundido del Estatuto de los Trabajadores aprobado por decreto legislativo cumple el
+apartado, aunque no sea ley formal; una ley autonómica que aprobara un estatuto de los trabajadores para
+su territorio, no; un reglamento que lo sustituyera, tampoco.
+Fuente: STC 227/1998, recogida por la Sinopsis del art. 35
+(https://constitucion.congreso.es/detalle-articulo?numero=35): el precepto «no se limita a configurar una
+reserva de ley, sino que, al deferir al legislador la normación de un régimen jurídico específico para los
+trabajadores, le encomienda simultáneamente la tarea de acotar [...] un determinado sector social»; CE
+149.1.7.ª («legislación laboral; sin perjuicio de su ejecución por los órganos de las Comunidades
+Autónomas»); Real Decreto Legislativo 2/2015, de 23 de octubre. -/
+structure EstatutoDeLosTrabajadores where
+  /-- Norma que regula el estatuto. -/
+  norma : TipoNorma := .leyOrdinaria
+  deriving Repr, DecidableEq
+
+/-- [CE 35.2] El estatuto de los trabajadores lo regula una norma con rango de ley que sea del Estado: no
+un reglamento ni una ley autonómica. -/
+def EstatutoDeLosTrabajadores.conforme (e : EstatutoDeLosTrabajadores) : Prop :=
+  e.norma.satisfaceReservaDeLey = true ∧ e.norma ≠ .leyAutonomica
+
+instance (e : EstatutoDeLosTrabajadores) : Decidable e.conforme := by
+  unfold EstatutoDeLosTrabajadores.conforme
+  infer_instance
+
+example : EstatutoDeLosTrabajadores.conforme ⟨.leyOrdinaria⟩ := by decide
+/-- El decreto legislativo vale: el Estatuto vigente se aprobó por texto refundido. -/
+example : EstatutoDeLosTrabajadores.conforme ⟨.decretoLegislativo⟩ := by decide
+example : ¬ EstatutoDeLosTrabajadores.conforme ⟨.leyAutonomica⟩ := by decide
+example : ¬ EstatutoDeLosTrabajadores.conforme ⟨.reglamento⟩ := by decide
+
+/-- Un estatuto de los trabajadores aprobado por ley de la Comunidad no cumple el art. 35.2: la
+legislación laboral es del Estado (art. 149.1.7.ª). -/
+theorem estatuto_autonomico_no_cumple (e : EstatutoDeLosTrabajadores)
+    (h : e.norma = .leyAutonomica) : ¬ e.conforme := by
+  simp [EstatutoDeLosTrabajadores.conforme, h]
 
 /-! ## Art. 36. Colegios Profesionales -/
 
@@ -2859,44 +3335,101 @@ theorem colegio_no_democratico (c : ColegioProfesional) (h : c.funcionamientoDem
 /-! ## Art. 37. Negociación colectiva y conflicto colectivo -/
 
 /-- [CE 37.1] Negociación colectiva entre representantes de los trabajadores y de los empresarios, con
-convenios de fuerza vinculante. -/
+convenios de fuerza vinculante.
+
+Interpretación: la fuerza vinculante del convenio no impone que éste tenga eficacia general. El apartado
+garantiza que lo pactado obligue a quienes lo pactan, y la ley puede optar por convenios de eficacia
+general o de eficacia limitada a los afiliados, sin que esa opción agote el precepto ni lo contradiga.
+Lo que el apartado sí exige es que la garantía venga de una ley del Estado: la «legislación laboral» es
+competencia exclusiva suya por el art. 149.1.7.ª.
+Caso: un convenio de empresa que sólo obliga a los afiliados al sindicato firmante tiene fuerza
+vinculante para ellos y no incumple el art. 37.1 por no obligar a toda la plantilla; una ley autonómica
+que pretendiera garantizar por sí la negociación colectiva, en cambio, no es la ley del apartado.
+Fuente: STC 73/1984, recogida por la Sinopsis del art. 37
+(https://constitucion.congreso.es/detalle-articulo?numero=37): la «legítima opción legislativa en favor de
+un Convenio Colectivo dotado de eficacia personal general [...] en todo caso no agota la virtualidad del
+precepto constitucional»; CE 37.1 y 149.1.7.ª; Estatuto de los Trabajadores, título III. -/
 structure NegociacionColectiva where
   entreRepresentantesDeTrabajadoresYEmpresarios : Bool
   conveniosConFuerzaVinculante : Bool
+  /-- Norma que garantiza el derecho y la fuerza vinculante de los convenios. -/
+  normaQueLaGarantiza : TipoNorma := .leyOrdinaria
   deriving Repr, DecidableEq
 
-/-- [CE 37.1] -/
+/-- [CE 37.1] La negociación colectiva entre representantes de unos y otros, con convenios de fuerza
+vinculante, garantizada por una ley del Estado. -/
 def NegociacionColectiva.conforme (n : NegociacionColectiva) : Prop :=
-  n.entreRepresentantesDeTrabajadoresYEmpresarios = true ∧ n.conveniosConFuerzaVinculante = true
+  n.entreRepresentantesDeTrabajadoresYEmpresarios = true ∧ n.conveniosConFuerzaVinculante = true ∧
+    EsLeyEstatal n.normaQueLaGarantiza
 
-instance (n : NegociacionColectiva) : Decidable n.conforme :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (n : NegociacionColectiva) : Decidable n.conforme := by
+  unfold NegociacionColectiva.conforme
+  infer_instance
 
-example : NegociacionColectiva.conforme ⟨true, true⟩ := by decide
-example : ¬ NegociacionColectiva.conforme ⟨false, true⟩ := by decide
-example : ¬ NegociacionColectiva.conforme ⟨true, false⟩ := by decide
+example : NegociacionColectiva.conforme
+    { entreRepresentantesDeTrabajadoresYEmpresarios := true, conveniosConFuerzaVinculante := true } := by
+  decide
+example : ¬ NegociacionColectiva.conforme
+    { entreRepresentantesDeTrabajadoresYEmpresarios := false, conveniosConFuerzaVinculante := true } := by
+  decide
+/-- Un reglamento no es la ley que el apartado manda dictar, aunque los convenios obliguen. -/
+example : ¬ NegociacionColectiva.conforme
+    { entreRepresentantesDeTrabajadoresYEmpresarios := true, conveniosConFuerzaVinculante := true,
+      normaQueLaGarantiza := .reglamento } := by
+  decide
 
 /-- Un convenio sin fuerza vinculante no es el convenio del art. 37.1. -/
 theorem convenio_sin_fuerza_vinculante (n : NegociacionColectiva)
     (h : n.conveniosConFuerzaVinculante = false) : ¬ n.conforme := by
   simp [NegociacionColectiva.conforme, h]
 
+/-- La negociación colectiva la garantiza la ley del Estado: una ley autonómica no cumple el art. 37.1,
+porque la legislación laboral es competencia exclusiva del Estado (art. 149.1.7.ª). -/
+theorem negociacion_por_ley_autonomica (n : NegociacionColectiva)
+    (h : n.normaQueLaGarantiza = .leyAutonomica) : ¬ n.conforme := by
+  simp [NegociacionColectiva.conforme, h, EsLeyEstatal]
+
 /-- [CE 37.2] La ley que regule el conflicto colectivo incluirá garantías para el funcionamiento de
 los servicios esenciales de la comunidad. Queda fuera la cláusula «sin perjuicio de las limitaciones
-que puedan establecer», que remite a la ley sin fijar contenido. -/
+que puedan establecer», que remite a la ley sin fijar contenido.
+
+Interpretación: el derecho de conflicto colectivo no es el derecho de huelga. El constituyente reconoció
+la huelga como derecho fundamental autónomo en el art. 28 y situó el cierre patronal y las demás medidas
+de conflicto en el art. 37.2, sin que el ordenamiento se funde en una paridad de armas entre empresarios
+y trabajadores: el régimen jurídico de una y otras figuras es distinto a propósito. La norma que lo regule
+ha de ser ley del Estado, y los servicios esenciales son los que atienden bienes e intereses
+constitucionalmente protegidos, no toda actividad que el público eche de menos.
+Caso: una ley ordinaria del Estado que garantice los servicios esenciales en el conflicto colectivo
+cumple el apartado; un reglamento que los fijara sin ley, no; una huelga no se mide con el mismo rasero
+que un cierre patronal, porque sólo la primera es derecho fundamental del art. 28.
+Fuente: STC 11/1981, de 8 de abril, FJ 18 (https://www.boe.es/buscar/doc.php?id=BOE-T-1981-9433): el
+ordenamiento «no se funda en el principio [...] de la igualdad de armas, de la paridad en la lucha», y el
+constituyente «ha reconocido la huelga como un derecho fundamental autónomo en el art. 28, mientras que ha
+incluido el “lock-out” entre las medidas generales de conflicto en el art. 37»; STC 26/1981, recogida por
+la Sinopsis del art. 37 (https://constitucion.congreso.es/detalle-articulo?numero=37), que define los
+servicios esenciales por «la naturaleza de los intereses a cuya satisfacción la prestación se endereza»,
+con los derechos fundamentales, las libertades públicas y los bienes constitucionales protegidos. -/
 structure RegulacionDelConflictoColectivo where
+  /-- Norma que regula el ejercicio del derecho. -/
+  norma : TipoNorma := .leyOrdinaria
   garantizaServiciosEsencialesDeLaComunidad : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 37.2] -/
+/-- [CE 37.2] La regulación del conflicto colectivo ha de ser ley del Estado que garantice los servicios
+esenciales de la comunidad. -/
 def RegulacionDelConflictoColectivo.conforme (r : RegulacionDelConflictoColectivo) : Prop :=
-  r.garantizaServiciosEsencialesDeLaComunidad = true
+  EsLeyEstatal r.norma ∧ r.garantizaServiciosEsencialesDeLaComunidad = true
 
-instance (r : RegulacionDelConflictoColectivo) : Decidable r.conforme :=
-  inferInstanceAs (Decidable (_ = _))
+instance (r : RegulacionDelConflictoColectivo) : Decidable r.conforme := by
+  unfold RegulacionDelConflictoColectivo.conforme
+  infer_instance
 
-example : RegulacionDelConflictoColectivo.conforme ⟨true⟩ := by decide
-example : ¬ RegulacionDelConflictoColectivo.conforme ⟨false⟩ := by decide
+example : RegulacionDelConflictoColectivo.conforme
+    { garantizaServiciosEsencialesDeLaComunidad := true } := by decide
+example : ¬ RegulacionDelConflictoColectivo.conforme
+    { garantizaServiciosEsencialesDeLaComunidad := false } := by decide
+example : ¬ RegulacionDelConflictoColectivo.conforme
+    { norma := .reglamento, garantizaServiciosEsencialesDeLaComunidad := true } := by decide
 
 /-- Las dos leyes que la Constitución manda dictar sobre el conflicto laboral —la de la huelga
 (art. 28.2) y la del conflicto colectivo (art. 37.2)— tienen que garantizar los servicios esenciales de
@@ -2905,7 +3438,7 @@ theorem servicios_esenciales_en_ambas_leyes (h : RegulacionDeLaHuelga)
     (c : RegulacionDelConflictoColectivo) (hh : h.conforme) (hc : c.conforme) :
     h.garantizaServiciosEsencialesDeLaComunidad = true ∧
     c.garantizaServiciosEsencialesDeLaComunidad = true :=
-  ⟨hh.2, hc⟩
+  ⟨hh.2, hc.2⟩
 
 /-- [CE 37.1] Derecho a la negociación colectiva laboral. -/
 def negociacionColectivaLaboral : Derecho :=
@@ -2960,13 +3493,26 @@ theorem derechos_y_deberes :
       [30, 35] := by decide
 
 /-- Los derechos que el capítulo reserva a los españoles, en el orden del catálogo: el 19 (residencia),
-los dos del 23 (participación y acceso a cargos), el 29 (petición), el 30 (defensa) y el 35 (trabajo).
+los dos del 23 (participación y acceso a cargos) y el 30 (defensa). Quedan fuera dos preceptos que el
+texto escribe con «todos los españoles»:
+
+* el 29 (petición), porque el art. 1.1 de la LO 4/2001 reconoce el derecho a «toda persona natural o
+  jurídica, prescindiendo de su nacionalidad», y el catálogo lo recoge con
+  `titular := .personasFisicasYJuridicas`;
+* el 35 (trabajo), porque la titularidad de los derechos del trabajo alcanza a los extranjeros ya
+  contratados y la nacionalidad sólo pesa en el acceso (SSTC 107/1984 y 150/1994), de modo que el
+  catálogo lo recoge con `titular := .trabajadores`.
+
+La reserva del 19 es la del texto: el art. 13.1 y la doctrina del Tribunal Constitucional protegen con
+el art. 19 la residencia y la circulación del extranjero que se halle legalmente en España (STC
+94/1993, FJ 2; STC 24/2000, FJ 4), y la entrada no es derecho fundamental suyo (STC 72/2005, FJ 6).
+
 El art. 13.2 explica la reserva del 23. El art. 14 no figura en la lista aunque su texto diga «los
-españoles son iguales ante la ley»: la STC 107/1984, FJ 2, leída con el art. 13.1, extiende la
-igualdad a los extranjeros, y el catálogo lo recoge con `igualdad` y su `titular := .todos`. -/
+españoles son iguales ante la ley»: la STC 107/1984, FJ 2, leída con el art. 13.1, extiende la igualdad a
+los extranjeros, y el catálogo lo recoge con `igualdad` y su `titular := .todos`. -/
 theorem derechos_reservados_a_espanoles :
     (registro.filter (fun d => d.alcanzaExtranjeros == some false)).map (fun d => d.articulo) =
-      [19, 23, 23, 29, 30, 35] := by decide
+      [19, 23, 23, 30] := by decide
 
 /-- Las Universidades son titulares de su autonomía (art. 27.10), pero no son personas: la pregunta por
 el alcance frente a extranjeros no se plantea y el catálogo la deja abierta. -/

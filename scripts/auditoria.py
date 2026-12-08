@@ -25,7 +25,7 @@ CITA = re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]")
 CLAVES = ("Interpretación:", "Simplificación:", "Duda:", "Laguna:", "Fricción:", "Caso:", "Fuente:")
 LISTAS = {"Interpretaciones:": "Interpretación", "Simplificaciones:": "Simplificación", "Dudas:": "Duda",
           "Lagunas:": "Laguna", "Fricciones:": "Fricción"}
-ART_PROSA = re.compile(r"\b(?:arts?\.|art[íi]culos?)\s*(\d+)(?:\.(\d+))?", re.I)
+ART_PROSA = re.compile(r"\b(?:arts?\.|art[íi]culos?)\s*(\d+)(?:\.(\d+))?(?!\s*[-–]\s*\d)", re.I)
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
     r"(def|theorem|lemma|structure|inductive|abbrev|instance|example|class)\s+([^\s:(\[{]*)"
@@ -107,6 +107,8 @@ def citas_de(doc: str) -> list[str]:
             vistas.append(c)
     if not vistas:
         for m in ART_PROSA.finditer(doc):
+            if not (1 <= int(m.group(1)) <= 169):
+                continue
             c = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
             if c not in vistas:
                 vistas.append(c)

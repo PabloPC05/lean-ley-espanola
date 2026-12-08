@@ -43,8 +43,11 @@ Se formaliza:
   [CE 157.3], [CE 158.1], [CE 158.2]).
 
 No formalizado:
-- [CE 138.1] no formalizado: manda al Estado velar por un equilibrio económico entre las partes del
-  territorio y atender al hecho insular, sin fijar criterio, órgano, mayoría ni plazo comprobable.
+- [CE 138.1] no formalizado en parte: se formaliza que la garantía de la solidaridad y del equilibrio
+  económico entre las partes del territorio corresponde al Estado; quedan fuera el criterio de lo
+  «adecuado y justo», la medida de la atención al hecho insular y el procedimiento, que fija la ley de
+  desarrollo (LOFCA art. 16.4.e), con el hecho insular entre los criterios de reparto, y Ley 22/2001,
+  arts. 4 y 5).
 - [CE 140] no formalizado en parte: quedan fuera la garantía de la autonomía municipal, la
   personalidad jurídica plena del municipio, el carácter «universal, igual, libre, directo y
   secreto» del sufragio y el régimen de concejo abierto, que el precepto remite a la ley.
@@ -85,12 +88,15 @@ Simplificaciones:
   mayoría del censo electoral»); `Mayoria.Alcanza` usa multiplicación cruzada.
 * Los plazos en meses (seis meses del art. 143.2, dos meses del art. 151.2.2.º) se comparan con
   `DentroDeDias` recibiendo la conversión a días como parámetro: su duración depende del calendario
-  y el texto no la fija. La lectura de fecha a fecha (RCD 90.1) es la que se adopta para indicar la
-  cifra en los casos, sin que haya una fuente que la imponga a las Corporaciones locales.
+  y el texto no la fija. Se adopta el cómputo de fecha a fecha del art. 30.4 de la Ley 39/2015, que
+  rige los plazos de las Entidades locales —empieza el día siguiente al acuerdo y concluye el mismo
+  día del mes de vencimiento—, con el art. 5.1 CC como regla común, y esa lectura es la que da la
+  cifra en días de los casos.
   Caso: primer acuerdo el 15 de enero: el plazo de seis meses vence el 15 de julio (181 días) contado
   de fecha a fecha y a los 180 días contado como seis meses de treinta.
   Fuente: Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143): el
-  plazo corre «desde el primer acuerdo adoptado» y la Sinopsis no regula el cómputo de los meses.
+  plazo corre «desde el primer acuerdo adoptado» y la Sinopsis no regula el cómputo de los meses;
+  art. 30.4 de la Ley 39/2015, que se aplica a las Entidades locales (art. 2.1.c), y art. 5.1 CC.
 * El art. 139.1 se modela sobre el contenido básico de los derechos, no sobre la extensión
   territorial del derecho: el propio texto admite diferencias territoriales (derechos forales del
   art. 149.1.8.ª, DA1 y DA2, competencias autonómicas).
@@ -149,7 +155,22 @@ structure GestionDeIntereses where
 
 /-- [CE 137] El Estado se organiza territorialmente en municipios, provincias y Comunidades
 Autónomas, y todas ellas gozan de autonomía para la gestión de sus respectivos intereses: la
-autonomía es gestión propia, incompatible con que otro ente gestione los intereses de la entidad. -/
+autonomía es gestión propia, incompatible con que otro ente los gestione en su lugar.
+
+Interpretación: el precepto reconoce la autonomía a las tres entidades sin graduarla, y por eso el
+modelo usa una sola definición y no distingue niveles: mide si la entidad gestiona o no, que es lo que
+el texto exige. No es autonomía soberana ni un catálogo cerrado de intereses propios: el Tribunal
+Constitucional la define como el derecho de la comunidad local «a participar, a través de sus órganos,
+en el gobierno y administración de sus propios asuntos, si bien el ámbito [...] debe ser el que el
+Estado fije mediante la legislación» (STC 4/1981) y niega que exista una lista de intereses «naturales»
+(STC 32/1981). La diferencia de grado entre autonomía local y autonomía política se registra en
+`Simplificaciones` y no cambia ningún resultado de este módulo.
+Caso: un municipio cuyas competencias ejerce íntegramente la Diputación (`gestionadosPorOtraEntidad
+:= true`) no goza de autonomía; uno sujeto al control de legalidad de la Comunidad o de la Diputación
+(art. 65 LBRL) sí, porque sigue gestionando sus intereses y el control no los sustituye.
+Fuente: Sinopsis del art. 137 (https://constitucion.congreso.es/detalle-articulo?numero=137), que cita
+la STC 4/1981 y la STC 32/1981 y advierte de que la autonomía local «diverge» de la de las Comunidades;
+art. 65 LBRL. -/
 def gozaDeAutonomia (g : GestionDeIntereses) : Prop :=
   g.gestionaSusPropiosIntereses = true ∧ g.gestionadosPorOtraEntidad = false
 
@@ -162,11 +183,56 @@ example : ¬ gozaDeAutonomia ⟨.provincia, false, false⟩ := by decide
 /-- Una entidad cuyos intereses gestiona otra no tiene autonomía, sea cual sea su nivel. -/
 example : ¬ gozaDeAutonomia ⟨.comunidadAutonoma, true, true⟩ := by decide
 
-/-- [CE 137] Ninguna de las tres entidades de la planta territorial carece de autonomía: el precepto
-no distingue entre ellas. -/
-theorem todas_las_entidades_gozan_de_autonomia (e : EntidadTerritorial) :
-    gozaDeAutonomia ⟨e, true, false⟩ :=
-  ⟨rfl, rfl⟩
+/-- [CE 137] La autonomía es gestión propia: si otra entidad gestiona los intereses en lugar de la
+entidad, esta no goza de autonomía, sea cual sea su nivel. -/
+theorem gestion_ajena_no_es_autonomia (g : GestionDeIntereses)
+    (h : g.gestionadosPorOtraEntidad = true) : ¬ gozaDeAutonomia g := by
+  simp [gozaDeAutonomia, h]
+
+/-- [CE 137] La planta territorial del precepto es exhaustiva: municipio, provincia o Comunidad. -/
+theorem la_planta_es_la_del_137 (e : EntidadTerritorial) :
+    e = .municipio ∨ e = .provincia ∨ e = .comunidadAutonoma := by
+  cases e <;> simp
+
+/-! ### Solidaridad y equilibrio (art. 138.1) -/
+
+/-- Quién garantiza la realización efectiva del principio de solidaridad del art. 2 y el equilibrio
+económico entre las partes del territorio. -/
+inductive GaranteDelEquilibrio where
+  /-- «El Estado garantiza» (art. 138.1). -/
+  | estado
+  /-- Una Comunidad Autónoma, que responde de su propio equilibrio interno (LOFCA art. 2.2). -/
+  | comunidadAutonoma
+  /-- Cualquier otro sujeto. -/
+  | otro
+  deriving Repr, DecidableEq
+
+/-- [CE 138.1] El Estado garantiza la realización efectiva de la solidaridad del art. 2 y vela por un
+equilibrio económico adecuado y justo entre las partes del territorio español: la garantía general no
+corresponde a ninguna Comunidad, que solo responde de su propio equilibrio interno.
+
+Caso: una ley estatal que atribuyera a una Comunidad la garantía del equilibrio entre todas las partes
+del territorio no cumple el art. 138.1 (`¬ garantizaElEquilibrioGeneral .comunidadAutonoma`); la que
+obliga a cada Comunidad a velar por su equilibrio interno sí (LOFCA art. 2.2), porque es un deber
+distinto del del precepto.
+Fuente: texto del art. 138.1; LOFCA (BOE-A-1980-21166) art. 2.1.b), que atribuye al Estado «la garantía
+del equilibrio económico [...] de acuerdo con lo establecido en los artículos 40.1, 131 y 138 de la
+Constitución», y art. 2.2; Ley 22/2001 (BOE-A-2001-24963), exposición de motivos, que ve en el art.
+138.1 el mandato al que sirve el Fondo del art. 158.2. -/
+def garantizaElEquilibrioGeneral (g : GaranteDelEquilibrio) : Prop :=
+  g = .estado
+
+instance (g : GaranteDelEquilibrio) : Decidable (garantizaElEquilibrioGeneral g) :=
+  inferInstanceAs (Decidable (g = GaranteDelEquilibrio.estado))
+
+example : garantizaElEquilibrioGeneral .estado := by decide
+example : ¬ garantizaElEquilibrioGeneral .comunidadAutonoma := by decide
+example : ¬ garantizaElEquilibrioGeneral .otro := by decide
+
+/-- El art. 138.1 no encomienda a una Comunidad la garantía del equilibrio entre las partes del
+territorio: se la encomienda al Estado. -/
+theorem la_garantia_del_equilibrio_no_es_autonomica :
+    ¬ garantizaElEquilibrioGeneral .comunidadAutonoma := by decide
 
 /-! ### Diferencias entre Estatutos (art. 138.2) -/
 
@@ -179,7 +245,20 @@ structure DiferenciaEntreEstatutos where
   deriving Repr
 
 /-- [CE 138.2] Las diferencias entre Estatutos no pueden implicar, en ningún caso, privilegios
-económicos o sociales. -/
+económicos o sociales.
+
+Interpretación: la diferencia no es el privilegio. Que las Comunidades regulen de modo distinto es
+inherente al sistema y no infringe el precepto; lo que se veda es la diferencia que favorece a los
+residentes por el solo hecho de residir en la Comunidad. Por eso el modelo pide un juicio —«¿es
+privilegio?»— y no lo deduce de que las normas difieran.
+Caso: dos Comunidades fijan tipos distintos en un tributo propio y los aplican a todos (admisibles,
+`Admisible ⟨false, false⟩`); una bonificación que solo alcanza a quienes residen en ella es privilegio
+económico (`¬ Admisible ⟨true, false⟩`), aunque la establezca el Estatuto.
+Fuente: Sinopsis del art. 138 (https://constitucion.congreso.es/detalle-articulo?numero=138): la STC
+60/2015 declara que «las diferencias territoriales no vulneran, per se, el derecho a la igualdad» y la
+STC 20/2022 fija el límite en que las Comunidades «no han de favorecer a sus residentes por el simple
+hecho de su residencia»; LOFCA (BOE-A-1980-21166) art. 2.1.a), que prohíbe los privilegios y las
+barreras fiscales «de conformidad con el apartado 2 del artículo 157 de la Constitución». -/
 def DiferenciaEntreEstatutos.Admisible (d : DiferenciaEntreEstatutos) : Prop :=
   d.privilegioEconomico = false ∧ d.privilegioSocial = false
 
@@ -200,56 +279,64 @@ theorem ningun_privilegio_es_admisible (d : DiferenciaEntreEstatutos)
 
 /-- Un régimen jurídico que trata de modo distinto a los españoles según el territorio. -/
 structure RegimenDeDerecho where
-  /-- ¿La diferencia territorial afecta al contenido básico del derecho constitucional, es decir, a
-  su configuración como derecho de todos los españoles? -/
+  /-- ¿La diferencia alcanza las condiciones básicas de ejercicio de los derechos o las posiciones
+  jurídicas fundamentales, que el art. 149.1.1.ª reserva al Estado? -/
   afectaAlContenidoBasicoDelDerecho : Bool := false
-  /-- ¿La diferencia está amparada por la propia Constitución (derecho civil foral del art.
-  149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149)? -/
+  /-- ¿La diferencia se mueve en una materia que la Constitución atribuye a la Comunidad (derecho
+  civil foral del art. 149.1.8.ª, derechos históricos de la DA1, competencias de los arts. 148 y 149)
+  y por eso no alcanza las condiciones básicas? Es un dato explicativo: no altera el resultado. -/
   amparadaPorLaConstitucion : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 139.1] Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte del
-territorio del Estado: es conforme una diferencia territorial que no afecte al contenido básico del
-derecho o que la Constitución ampare, y no lo es la que, afectándolo, carezca de cobertura
-constitucional.
+territorio del Estado: es conforme la diferencia territorial que no alcance las condiciones básicas de
+ejercicio de los derechos o las posiciones jurídicas fundamentales, y no lo es la que las alcance,
+aunque tenga cobertura competencial.
 
-No es una bifurcación: el precepto no impone uniformidad, porque el propio texto constitucional
-mantiene regímenes distintos por territorio (arts. 149.1.8.ª, DA1 y DA2, competencias autonómicas), y
-así lo tiene asentado el Tribunal Constitucional.
-Caso: el derecho civil foral de Navarra, distinto del Código Civil, no vulnera el art. 139.1; que un
-derecho fundamental se reconozca en Madrid y se niegue en Cádiz sí lo vulneraría.
-Fuente: Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): STC
-37/1981, FJ 2 (en igualdad de circunstancias se tienen los mismos derechos y obligaciones, sin
-«rigurosa y monolítica uniformidad» del ordenamiento) y STC 247/2007, FJ 13 («un principio de igualdad
-sustancial susceptible de modulaciones diferenciadas»). -/
+Interpretación: el precepto no impone uniformidad, pero la cobertura competencial no es una válvula de
+escape. La potestad legislativa de las Comunidades «no puede regular las condiciones básicas de
+ejercicio de los derechos o posiciones jurídicas fundamentales que quedan reservadas a la legislación
+del Estado (arts. 53 y 149.1.1)» (STC 37/1981, FJ 2): si la diferencia alcanza esas condiciones, el
+título autonómico no la salva, porque lo alcanzado es precisamente lo reservado al Estado. Al derecho
+foral lo salva no alcanzarlas (art. 149.1.8.ª), no que la Constitución lo «ampare».
+Caso: el derecho civil foral de Navarra, distinto del Código Civil, es conforme porque no alcanza lo
+básico (`Conforme ⟨false, true⟩`); que un derecho fundamental se reconozca en Madrid y se niegue en
+Cádiz no lo es aunque se invoque un título autonómico sobre la materia (`¬ Conforme ⟨true, true⟩`), y
+con la disyunción anterior pasaba por bueno.
+Fuente: Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): la STC
+37/1981, FJ 2 («la potestad legislativa de las Comunidades Autónomas no puede regular las condiciones
+básicas de ejercicio de los derechos o posiciones jurídicas fundamentales que quedan reservadas a la
+legislación del Estado (arts. 53 y 149.1.1)», sin «rigurosa y monolítica uniformidad») y la STC
+247/2007, FJ 13 («principio de igualdad sustancial susceptible de modulaciones diferenciadas [...] según
+el tipo de derecho de que se trate y el reparto competencial en la materia implicada»); CE 149.1.1.ª. -/
 def RegimenDeDerecho.Conforme (r : RegimenDeDerecho) : Prop :=
-  r.afectaAlContenidoBasicoDelDerecho = false ∨ r.amparadaPorLaConstitucion = true
+  r.afectaAlContenidoBasicoDelDerecho = false
 
 instance (r : RegimenDeDerecho) : Decidable r.Conforme :=
-  inferInstanceAs (Decidable (_ ∨ _))
+  inferInstanceAs (Decidable (r.afectaAlContenidoBasicoDelDerecho = false))
 
 example : RegimenDeDerecho.Conforme ⟨false, false⟩ := by decide
-/-- El derecho civil foral, distinto por territorio, es conforme: la Constitución lo ampara
-(art. 149.1.8.ª). -/
-example : RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
-/-- Una diferencia que afecte al contenido básico del derecho y no esté amparada no lo es. -/
+/-- El derecho civil foral, distinto por territorio, es conforme porque no alcanza las condiciones
+básicas de ejercicio de los derechos (art. 149.1.8.ª). -/
+example : RegimenDeDerecho.Conforme ⟨false, true⟩ := by decide
+/-- Una diferencia que alcance las condiciones básicas no lo es aunque tenga cobertura competencial. -/
+example : ¬ RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
+/-- Y sin cobertura, tampoco. -/
 example : ¬ RegimenDeDerecho.Conforme ⟨true, false⟩ := by decide
-/-- Una diferencia que afecte al contenido básico pero esté amparada por la Constitución tampoco
-vulnera el art. 139.1: el precepto no impone uniformidad. -/
-example : RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
 
-/-- Un régimen que afecte al contenido básico de un derecho constitucional y no esté amparado por la
-Constitución no cumple el art. 139.1: la falta de cobertura constitucional basta para la infracción,
-sin necesidad de leer el precepto como uniformidad absoluta. -/
-theorem un_regimen_no_amparado_no_es_conforme (r : RegimenDeDerecho)
-    (h : r.afectaAlContenidoBasicoDelDerecho = true) (h2 : r.amparadaPorLaConstitucion = false) :
+/-- La cobertura competencial no salva una diferencia que alcance las condiciones básicas de ejercicio
+de los derechos: esas condiciones están reservadas a la legislación del Estado (STC 37/1981, FJ 2;
+arts. 53.1 y 149.1.1.ª). -/
+theorem la_cobertura_no_salva_lo_basico (r : RegimenDeDerecho)
+    (h : r.afectaAlContenidoBasicoDelDerecho = true)
+    (_cobertura : r.amparadaPorLaConstitucion = true) :
     ¬ r.Conforme := by
-  simp [RegimenDeDerecho.Conforme, h, h2]
+  simp [RegimenDeDerecho.Conforme, h]
 
-/-- La diferencia territorial que la Constitución ampara no vulnera el art. 139.1: el precepto no
-impone uniformidad, y por eso el derecho foral puede seguir vigente solo en parte del territorio. -/
-theorem el_139_1_no_impone_uniformidad :
-    RegimenDeDerecho.Conforme ⟨true, true⟩ := by decide
+/-- La diferencia territorial que la Constitución deja a la competencia de la Comunidad no vulnera el
+art. 139.1: el precepto no impone uniformidad, y por eso el derecho foral puede seguir vigente solo en
+parte del territorio. -/
+theorem el_139_1_no_impone_uniformidad : RegimenDeDerecho.Conforme ⟨false, true⟩ := by decide
 
 /-- Una medida de una autoridad que afecta a la circulación de personas o bienes. -/
 structure MedidaDeCirculacion where
@@ -262,7 +349,24 @@ structure MedidaDeCirculacion where
   deriving Repr
 
 /-- [CE 139.2] Ninguna autoridad puede adoptar medidas que, directa o indirectamente, obstaculicen
-la libertad de circulación y establecimiento de las personas ni la libre circulación de bienes. -/
+la libertad de circulación y establecimiento de las personas ni la libre circulación de bienes.
+
+Interpretación: la prohibición alcanza al obstáculo, no a la diferencia de regulación. El Tribunal
+Constitucional admite «una pluralidad y diversidad de intervenciones de los poderes públicos en el
+ámbito económico, siempre que [...] la regulación autonómica se lleve a cabo dentro del ámbito de la
+competencia [...], resulte proporcionada al objeto legítimo que se persigue [...] y quede en todo caso a
+salvo la igualdad básica de todos los españoles» (STC 88/1986). Quedan fuera del modelo los regímenes
+excepcionales que la Sinopsis del art. 139 reconoce: los estados del art. 116 y la LO 4/1981, que
+permiten limitar la circulación, y el art. 3 de la LO 3/1986, de medidas especiales en materia de salud
+pública, aplicado durante la crisis del COVID-19. Un confinamiento acordado al amparo de ellos
+obstaculiza la circulación y no es la medida que el precepto prohíbe.
+Caso: cerrar una carretera comarcal para una prueba deportiva obstaculiza la circulación de personas y
+no es la medida vedada, porque se acuerda dentro de la competencia y de forma proporcionada; exigir la
+homologación autonómica de un producto ya legal en otra Comunidad obstaculiza la circulación de bienes y
+sí lo es, porque no hay título que la ampare.
+Fuente: Sinopsis del art. 139 (https://constitucion.congreso.es/detalle-articulo?numero=139): la STC
+88/1986 («unidad de mercado [...] no significa uniformidad»), la STC 64/1990 y la lista de «excepciones
+reconocidas» del precepto (art. 116 CE y LO 4/1981; art. 3 LO 3/1986, BOE-A-1986-10498). -/
 def MedidaDeCirculacion.Prohibida (m : MedidaDeCirculacion) : Prop :=
   m.obstaculizaPersonas = true ∨ m.obstaculizaBienes = true
 
@@ -390,8 +494,13 @@ instance (a : AgrupacionDeMunicipios) : Decidable a.Admisible :=
 example : (⟨false⟩ : AgrupacionDeMunicipios).Admisible := by decide
 example : ¬ (⟨true⟩ : AgrupacionDeMunicipios).Admisible := by decide
 
-/-- La agrupación distinta de la provincia no es una alteración de sus límites: no necesita la ley
-orgánica del art. 141.1.
+/-- [CE 141.1] Alterar los límites provinciales: el supuesto que el art. 141.1 reserva a las Cortes
+Generales mediante ley orgánica. -/
+def AgrupacionDeMunicipios.AlteraLimites (a : AgrupacionDeMunicipios) : Prop :=
+  a.coincideConLaProvincia = true
+
+/-- [CE 141.3] La agrupación distinta de la provincia no es una alteración de sus límites: no necesita
+la ley orgánica del art. 141.1.
 
 Interpretación: el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación
 distinta de la alteración de límites del apartado 1.
@@ -402,8 +511,9 @@ Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 141
 por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen
 Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`. -/
 theorem agrupar_municipios_no_es_alterar_limites (a : AgrupacionDeMunicipios)
-    (h : a.coincideConLaProvincia = false) : a.Admisible := by
-  simp [AgrupacionDeMunicipios.Admisible, h]
+    (h : a.Admisible) : ¬ a.AlteraLimites := by
+  simp [AgrupacionDeMunicipios.Admisible, AgrupacionDeMunicipios.AlteraLimites] at h ⊢
+  simp [h]
 
 /-- Un territorio a efectos de la administración insular del art. 141.4. -/
 structure TerritorioInsular where
@@ -602,7 +712,15 @@ def Iniciativa143.ProvinciasConformes (i : Iniciativa143) : Bool :=
   i.provincias.all (fun p => decide p.Conforme)
 
 /-- [CE 143.2] Los requisitos han de cumplirse en el plazo de seis meses desde el primer acuerdo
-adoptado por alguna de las Corporaciones locales interesadas. -/
+adoptado por alguna de las Corporaciones locales interesadas.
+
+Interpretación: el plazo se cuenta de fecha a fecha, desde el día siguiente al acuerdo y hasta el
+mismo día del mes de vencimiento, conforme al art. 30.4 de la Ley 39/2015 y, como regla común, al
+art. 5.1 CC. Su duración en días depende del calendario, así que entra como parámetro
+`diasPorSeisMeses`.
+Caso: primer acuerdo el 15 de enero: el plazo vence el 15 de julio, 181 días después, y no a los 180
+días que daría contar seis meses de treinta.
+Fuente: CE 143.2; art. 30.4 de la Ley 39/2015; art. 5.1 CC. -/
 def Iniciativa143.EnPlazo (diasPorSeisMeses : Nat) (i : Iniciativa143) : Prop :=
   DentroDeDias i.diaPrimerAcuerdo i.diaCumplimiento diasPorSeisMeses
 
@@ -693,29 +811,31 @@ theorem fuera_de_plazo_no_hay_iniciativa (diasPorSeisMeses : Nat) (i : Iniciativ
 
 /-- [CE 143.3] La iniciativa que no prospera solamente puede reiterarse pasados cinco años.
 
-Interpretación: el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido
-al cumplirse el quinto. El hecho que inicia el cómputo —el primer acuerdo o el vencimiento del plazo
-de seis meses— lo elige quien llama: el precepto no lo dice.
-Caso: si la iniciativa fracasa al vencer los seis meses (15 de julio de 2026), reiterarla el 15 de
-julio de 2031 es posible contando desde el primer acuerdo de enero de 2026 y no lo es contando desde
-el vencimiento.
-Fuente: no encontrada en las fuentes admitidas: la Sinopsis del art. 143
-(https://constitucion.congreso.es/detalle-articulo?numero=143) solo dice que «no podría reiterarse
-hasta transcurridos cinco años», sin precisar desde cuándo. -/
-def PuedeReiterarse (aniosDesdeLaIniciativaFallida : Nat) : Prop :=
-  CincoAniosCumplidos aniosDesdeLaIniciativaFallida
+Interpretación: el plazo se cuenta en días desde el fracaso de la iniciativa, que es el *dies a quo*
+—el día del fracaso o, si fracasa por caducidad, el día siguiente al vencimiento de los seis meses—.
+«Pasados cinco años» exige que el quinto aniversario haya quedado atrás: el mismo día en que se
+cumplen los cinco años el plazo aún no ha pasado y solo desde el día siguiente cabe reiterarla. Los
+cinco años se pasan a días con el parámetro `diasPorCincoAnios`, porque el calendario no da una
+cifra única (1826 días si en el periodo cae un año bisiesto y 1827 si caen dos).
+Caso: con 1826 días por cinco años, reiterar el día 1826 —el del quinto aniversario— no está
+permitido y el 1827 sí.
+Fuente: CE 143.3; art. 30.4 de la Ley 39/2015; art. 5.1 CC. -/
+def PuedeReiterarse (diasPorCincoAnios diasDesdeElFracaso : Nat) : Prop :=
+  diasPorCincoAnios < diasDesdeElFracaso
 
-instance (anios : Nat) : Decidable (PuedeReiterarse anios) :=
-  inferInstanceAs (Decidable (CincoAniosCumplidos anios))
+instance (diasPorCincoAnios dias : Nat) : Decidable (PuedeReiterarse diasPorCincoAnios dias) :=
+  inferInstanceAs (Decidable (_ < _))
 
-example : PuedeReiterarse 5 := by decide
-example : PuedeReiterarse 6 := by decide
-example : ¬ PuedeReiterarse 4 := by decide
+example : PuedeReiterarse 1826 1827 := by decide
+example : PuedeReiterarse 1826 2000 := by decide
+example : ¬ PuedeReiterarse 1826 1826 := by decide
+example : ¬ PuedeReiterarse 1826 1000 := by decide
 
-/-- La iniciativa fallida no se puede reiterar en los cinco años siguientes. -/
-theorem no_se_reitera_antes_de_cinco_anios (anios : Nat) (h : anios < 5) :
-    ¬ PuedeReiterarse anios := by
-  simp [PuedeReiterarse, CincoAniosCumplidos, aniosDelPlazo]
+/-- La iniciativa fallida no se puede reiterar mientras no hayan pasado los cinco años: el mismo día
+del quinto aniversario queda dentro de la espera ([CE 143.3]). -/
+theorem no_se_reitera_antes_de_cinco_anios (diasPorCincoAnios dias : Nat)
+    (h : dias ≤ diasPorCincoAnios) : ¬ PuedeReiterarse diasPorCincoAnios dias := by
+  unfold PuedeReiterarse
   omega
 
 /-- [CE 144] Supuestos en que las Cortes Generales pueden intervenir por motivos de interés
@@ -1532,7 +1652,24 @@ frente a 149.1.24.ª («de interés general o cuya realización afecte a más de
 148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»); 148.1.11.ª
 frente a 149.1.19.ª («pesca marítima»); 148.1.15.ª y 16.ª frente a 149.1.28.ª. Sinopsis del art. 148
 (https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura
-sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª. -/
+sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª.
+
+Interpretación: el art. 148.1.9.ª solo permite asumir la «gestión» en protección del medio ambiente,
+no el desarrollo legislativo; la potestad de dictar «normas adicionales de protección» viene del
+art. 149.1.23.ª y se modela en `Materia149.medioAmbiente`, no aquí.
+Caso: una Comunidad cuyo Estatuto solo asume el art. 148.1.9.ª ejecuta la ley estatal y no puede
+dictar una ley propia de desarrollo; con `basesEstatalesDesarrolloYEjecucionAutonomicos` el modelo
+le daba `desarrollo = .comunidad`.
+Fuente: CE 148.1.9.ª («La gestión en materia de protección del medio ambiente») y 149.1.23.ª.
+
+Fricción: el art. 148.1.17.ª agrupa el fomento de la cultura, el de la investigación y la enseñanza
+de la lengua propia, mientras que el art. 149.1.15.ª reserva al Estado el «fomento y coordinación
+general de la investigación científica y técnica». Con una sola entrada para las tres, el modelo no
+da título estatal sobre la 17.ª y la declara exclusiva de la Comunidad; la coordinación estatal se
+modela aparte, en `Materia149.investigacionCientifica`.
+Caso: una ley autonómica de fomento de la investigación y otra de fomento del turismo dan el mismo
+resultado, aunque en la primera el Estado conserva la coordinación general.
+Fuente: CE 148.1.17.ª y 149.1.15.ª. -/
 def alcanceDelEstadoSobre148 (alcanzaLoEstatal : Bool) : Materia148 → Option Alcance149
   | .institucionesDeAutogobierno => none
   | .terminosMunicipales => some .basesEstatalesDesarrolloYEjecucionAutonomicos
@@ -1542,7 +1679,7 @@ def alcanceDelEstadoSobre148 (alcanzaLoEstatal : Bool) : Materia148 → Option A
   | .puertosDeportivos => if alcanzaLoEstatal then some .exclusivaPlena else none
   | .agriculturaYGanaderia => some .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .montes => some .basesEstatalesDesarrolloYEjecucionAutonomicos
-  | .medioAmbiente => some .basesEstatalesDesarrolloYEjecucionAutonomicos
+  | .medioAmbiente => some .legislacionEstatalEjecucionAutonomica
   | .aprovechamientosHidraulicos => if alcanzaLoEstatal then some .exclusivaPlena else none
   | .pescaYCaza => if alcanzaLoEstatal then some .exclusivaConSalvedadAutonomica else none
   | .feriasInteriores => none
@@ -1889,9 +2026,26 @@ theorem la_supletoriedad_no_atribuye_competencia (r : Reparto)
   exact ⟨by simp [estadoPuedeDictarDerechoSupletorio, exclusivaDeLaComunidad, he, ha],
     la_materia_asumida_sin_titulo_estatal_es_de_la_comunidad r ha he⟩
 
-/-- [CE 148.2] Una ampliación de competencias al amparo del art. 148.2. -/
+/-- [CE 148.2] Una ampliación de competencias al amparo del art. 148.2.
+
+Interpretación: el plazo corre desde la entrada en vigor del Estatuto y queda cumplido en el quinto
+aniversario, no antes; la reforma que amplía ha de aprobarse una vez transcurrido el quinquenio, no
+basta con iniciarla antes.
+Caso: Estatuto en vigor el 1 de marzo de 1983: el 1 de marzo de 1988 procede (`5`) y el 28 de
+febrero de 1988 no (`4`); una reforma iniciada en 1987 y aprobada en 1988 cuenta por la aprobación.
+Fuente: Sinopsis del art. 148 (https://constitucion.congreso.es/detalle-articulo?numero=148):
+«cinco años, desde la entrada en vigor de sus Estatutos, para ampliar mediante la reforma de
+aquellos sus competencias dentro del marco establecido en el art. 149 CE».
+
+Simplificación: `dentroDelMarcoDel149` es un dato de quien aplica la norma; el modelo no comprueba
+que la materia ampliada no esté reservada en bloque al Estado por el art. 149.1, ni liga la
+ampliación a las materias de `Reparto`, de modo que no puede decir que una Comunidad del art. 143 no
+pudo asumir antes de los cinco años lo no enumerado en el art. 148.1.
+Caso: con `dentroDelMarcoDel149 := true` el modelo admite la ampliación de la defensa (149.1.4.ª).
+Fuente: CE 149.1.4.ª; Sinopsis del art. 148, que limita los Estatutos iniciales a lo no reservado en
+exclusiva al Estado y a lo enumerado en el art. 148. -/
 structure Ampliacion where
-  /-- Años transcurridos desde el Estatuto. -/
+  /-- Años transcurridos desde la entrada en vigor del Estatuto. -/
   aniosDesdeElEstatuto : Nat
   /-- ¿Se hace mediante la reforma del Estatuto? -/
   porReformaDelEstatuto : Bool
@@ -1913,15 +2067,25 @@ example : (⟨5, true, true⟩ : Ampliacion).Procede := by decide
 example : ¬ (⟨4, true, true⟩ : Ampliacion).Procede := by decide
 example : ¬ (⟨6, false, true⟩ : Ampliacion).Procede := by decide
 example : ¬ (⟨6, true, false⟩ : Ampliacion).Procede := by decide
+example : titular { materia := .del148 .medioAmbiente, asumida := true } .desarrollo = .estado := by
+  decide
+example : titular { materia := .del148 .medioAmbiente, asumida := true } .ejecucion = .comunidad := by
+  decide
 
 /-- La ampliación del art. 148.2 no cabe antes de los cinco años, aunque se reforme el Estatuto y la
 materia esté dentro del marco del art. 149. -/
-theorem la_ampliacion_no_es_inmediata (a : Ampliacion) (h : a.aniosDesdeElEstatuto < 5) :
+theorem la_ampliacion_no_es_inmediata (a : Ampliacion)
+    (h : a.aniosDesdeElEstatuto < aniosDelPlazo) :
     ¬ a.Procede := by
-  simp [Ampliacion.Procede, CincoAniosCumplidos, aniosDelPlazo]
+  simp [Ampliacion.Procede, CincoAniosCumplidos, aniosDelPlazo] at *
   omega
 
-/-- La ampliación exige reformar el Estatuto: una ley autonómica no basta. -/
+/-- La ampliación del art. 148.2 exige reformar el Estatuto: una ley autonómica no basta. El
+requisito no alcanza a la transferencia o delegación del art. 150.2, que no reforma el Estatuto.
+
+Caso: la LO 9/1992 (Pactos Autonómicos) extendió competencias a las Comunidades del art. 143 sin
+reformar sus Estatutos; no es una `Ampliacion` y por eso el teorema no la alcanza.
+Fuente: CE 148.2 («mediante la reforma de sus Estatutos») y CE 150.2; LO 9/1992, de 23 de diciembre. -/
 theorem sin_reforma_del_estatuto_no_hay_ampliacion (a : Ampliacion)
     (h : a.porReformaDelEstatuto = false) : ¬ a.Procede := by
   simp [Ampliacion.Procede, h]
@@ -2135,7 +2299,8 @@ structure Iniciativa151 where
   provincias : List Provincia151
   /-- Día del primer acuerdo de alguna Corporación local interesada (el plazo es el del art. 143.2). -/
   diaPrimerAcuerdo : Dia := 0
-  /-- Día en que queda cumplida la iniciativa. -/
+  /-- Día en que queda cumplida la iniciativa por el último acuerdo de las Corporaciones locales
+  interesadas (no la fecha del referéndum de ratificación posterior). -/
   diaCumplimiento : Dia := 0
   deriving Repr
 
@@ -2145,10 +2310,20 @@ def Iniciativa151.HayProvincias (i : Iniciativa151) : Prop := 0 < i.provincias.l
 instance (i : Iniciativa151) : Decidable i.HayProvincias :=
   inferInstanceAs (Decidable (_ > _))
 
-/-- [CE 151.1] La iniciativa exige el acuerdo de las Diputaciones, las tres cuartas partes de los
-municipios de cada provincia que representen la mayoría del censo y la ratificación por referéndum
-con mayoría absoluta de los electores de cada provincia, dentro del plazo de seis meses del art.
-143.2. -/
+/-- [CE 151.1] La iniciativa exige el acuerdo de las Diputaciones y de las tres cuartas partes de los
+municipios de cada provincia que representen la mayoría del censo dentro del plazo de seis meses del
+art. 143.2, más la ratificación posterior por referéndum con mayoría absoluta de los electores de
+cada provincia.
+
+Interpretación: el plazo de seis meses del art. 143.2 («dentro del plazo del artículo 143, 2») rige
+para los acuerdos de las Diputaciones y los municipios (`diaCumplimiento` es el día del último
+acuerdo corporativo), no para la celebración del referéndum de ratificación, que tiene lugar una vez
+cumplida la iniciativa corporativa conforme a la LO 2/1980.
+Caso: si las Diputaciones y tres cuartas partes de los municipios acuerdan la iniciativa en cinco
+meses y el referéndum se celebra en el octavo mes con mayoría absoluta del censo, la iniciativa es
+válida; si el último acuerdo municipal se adopta a los siete meses, no.
+Fuente: CE 151.1 y 143.2; LO 2/1980, de modalidades de referéndum, art. 8; Sinopsis del art. 151
+(https://constitucion.congreso.es/detalle-articulo?numero=151). -/
 def Iniciativa151.Valida (diasPorSeisMeses : Nat) (i : Iniciativa151) : Prop :=
   i.HayProvincias ∧ 0 < i.diputacionesInteresadas ∧
     i.diputacionesQueAcuerdan = i.diputacionesInteresadas ∧
@@ -2471,7 +2646,16 @@ structure ModificacionEstatuto where
 /-- [CE 152.2] Los Estatutos aprobados por la vía del art. 151 solo pueden modificarse mediante los
 procedimientos en ellos establecidos y con referéndum entre los electores inscritos en los censos
 correspondientes. La reforma sigue siendo la del art. 147.3: las Cortes la aprueban por ley orgánica,
-además de cumplirse estas dos exigencias. -/
+además de cumplirse estas dos exigencias.
+
+Interpretación: la aprobación por las Cortes Generales mediante ley orgánica del art. 147.3 («en
+todo caso») se acumula a los requisitos del art. 152.2 (procedimiento estatutario y referéndum): el
+referéndum no sustituye a la ley orgánica de las Cortes, ni viceversa.
+Caso: una reforma de un Estatuto del art. 151 aprobada por el Parlamento autonómico y ratificada en
+referéndum, pero sin ley orgánica de las Cortes Generales, no es válida; tampoco lo es con ley
+orgánica de las Cortes pero sin referéndum.
+Fuente: CE 152.2 y 147.3; Sinopsis del art. 152
+(https://constitucion.congreso.es/detalle-articulo?numero=152). -/
 def ModificacionEstatuto.Valida (m : ModificacionEstatuto) : Prop :=
   m.porElProcedimientoDelEstatuto = true ∧ m.conReferendum = true ∧
     m.aprobadaPorLasCortesPorLeyOrganica = true
@@ -2780,7 +2964,21 @@ def principiosFinancieros : List PrincipioFinanciero :=
   [.coordinacionConLaHaciendaEstatal, .solidaridadEntreTodosLosEspanoles]
 
 /-- [CE 156.1] La autonomía financiera de las Comunidades se ejerce con arreglo a los principios de
-coordinación con la Hacienda estatal y de solidaridad entre todos los españoles. -/
+coordinación con la Hacienda estatal y de solidaridad entre todos los españoles.
+
+Interpretación: los dos principios son acumulativos. El precepto dice «con arreglo a los principios de
+coordinación con la Hacienda estatal y de solidaridad entre todos los españoles»: la conjunción no
+ofrece elegir, de modo que un sistema que coordine y no sea solidario no cumple el art. 156.1.
+`aplicados` es la lista de principios que el sistema aplica de hecho; se exige que contenga los dos,
+no que sean los únicos.
+Caso: una Comunidad que rinde sus cuentas al Ministerio y ajusta su política presupuestaria a la del
+Estado, sin mecanismo alguno de solidaridad —ni aportación al Fondo de Compensación ni a los fondos de
+nivelación—, coordina pero no cumple el art. 156.1 (`¬ RespetaLosPrincipios
+[.coordinacionConLaHaciendaEstatal]`); con la lectura disyuntiva pasaría por buena.
+Fuente: CE 156.1; LOFCA (BOE-A-1980-21166) art. 2.1, que lo desarrolla: «la actividad financiera de
+las Comunidades Autónomas se ejercerá en coordinación con la Hacienda del Estado, con arreglo a los
+siguientes principios», entre ellos la «solidaridad entre las diversas nacionalidades y regiones»
+(letra e), en `fuentes/es/BOE-A-1980-21166.md`. -/
 def RespetaLosPrincipios (aplicados : List PrincipioFinanciero) : Prop :=
   contieneATodos aplicados principiosFinancieros = true
 
@@ -2815,7 +3013,8 @@ instance (c : ColaboracionTributaria) : Decidable c.Admisible :=
 example : (⟨true⟩ : ColaboracionTributaria).Admisible := by decide
 example : ¬ (⟨false⟩ : ColaboracionTributaria).Admisible := by decide
 
-/-- Clases de recursos de las Comunidades. -/
+/-- Clases de recursos de las Comunidades: las cinco del elenco del art. 157.1, que no cierra la
+lista (ver `Recurso.EsDel157_1`). -/
 inductive RecursoAutonomico where
   /-- [CE 157.1.a] Impuestos cedidos, recargos sobre impuestos estatales y participaciones en los
   ingresos del Estado. -/
@@ -2836,15 +3035,29 @@ def recursosPrevistos : List RecursoAutonomico :=
   [.impuestosCedidosYRecargos, .impuestosTasasYContribucionesPropias,
     .fondoDeCompensacionYAsignaciones, .rendimientosDelPatrimonio, .productoDeOperacionesDeCredito]
 
-/-- Un recurso de una Comunidad: la clase del art. 157.1 a que pertenece. `none` es un recurso que la
-enumeración no contempla. -/
+/-- Un recurso de una Comunidad: la clase del art. 157.1 a que pertenece. `none` es un recurso que no
+encaja en ninguna de las cinco clases —no necesariamente un ingreso improcedente: el producto de las
+multas y sanciones y los precios públicos propios están en ese caso. -/
 structure Recurso where
   /-- Clase del art. 157.1 a que pertenece el recurso, si pertenece a alguna. -/
   clase : Option RecursoAutonomico := none
   deriving Repr
 
-/-- [CE 157.1] Todo recurso de una Comunidad ha de encajar en una de las cinco clases enumeradas: el
-precepto no deja la lista abierta ni enumera una clase residual. -/
+/-- [CE 157.1] Un recurso de una Comunidad encaja en una de las cinco clases del art. 157.1.
+
+Interpretación: las cinco clases son el elenco del precepto, no un *numerus clausus*. El art. 157.1
+enumera de dónde proceden los recursos de las Comunidades, pero no cierra la lista: la propia LOFCA,
+dictada «de conformidad con el apartado 1 del artículo 157 de la Constitución», añade en su art. 4.1
+dos clases que no encajan literalmente en ninguna de las cinco —el producto de las multas y sanciones
+y los precios públicos propios—. Este predicado dice «encaja en el elenco del 157.1», no «es un
+recurso de la Comunidad».
+Caso: los precios públicos propios que una Comunidad cobra por la expedición de títulos y la venta de
+pliegos son ingresos suyos conformes al art. 157.1, pero en este modelo quedan con `clase := none` y
+`¬ r.EsDel157_1`: no encajan en las cinco clases. Con la lectura de lista cerrada habría que forzarlos
+en una clase que no les corresponde o tenerlos por contrarios al precepto.
+Fuente: CE 157.1; LOFCA (LO 8/1980, BOE-A-1980-21166) art. 4.1, letra h) —«El producto de las multas
+y sanciones en el ámbito de su competencia»— e i) —«Sus propios precios públicos»—, en
+`fuentes/es/BOE-A-1980-21166.md`. -/
 def Recurso.EsDel157_1 (r : Recurso) : Prop := r.clase.isSome = true
 
 instance (r : Recurso) : Decidable r.EsDel157_1 := inferInstanceAs (Decidable (_ = true))
@@ -2853,9 +3066,13 @@ example : (⟨some .productoDeOperacionesDeCredito⟩ : Recurso).EsDel157_1 := b
 example : (⟨some .impuestosCedidosYRecargos⟩ : Recurso).EsDel157_1 := by decide
 example : ¬ (⟨none⟩ : Recurso).EsDel157_1 := by decide
 
-/-- [CE 157.1] Un recurso que no encaja en ninguna de las cinco clases no es recurso de la Comunidad
-a efectos del precepto. -/
-theorem un_recurso_fuera_de_la_lista_no_cabe (r : Recurso) (h : r.clase = none) :
+/-- [CE 157.1] Un recurso que no encaja en ninguna de las cinco clases no encaja en el elenco del art.
+157.1.
+
+El teorema no afirma que la enumeración sea cerrada: `EsDel157_1` mide la pertenencia al elenco, y un
+recurso fuera de él —el producto de las multas y sanciones, los precios públicos propios (LOFCA
+art. 4.1.h y i)— no deja por eso de ser recurso de la Comunidad. -/
+theorem un_recurso_sin_clase_no_encaja (r : Recurso) (h : r.clase = none) :
     ¬ r.EsDel157_1 := by
   simp [Recurso.EsDel157_1, h]
 
@@ -2871,7 +3088,19 @@ structure MedidaTributaria where
   deriving Repr
 
 /-- [CE 157.2] Las Comunidades no pueden adoptar medidas tributarias sobre bienes situados fuera de
-su territorio ni que obstaculicen la libre circulación de mercancías o servicios. -/
+su territorio ni que obstaculicen la libre circulación de mercancías o servicios.
+
+Interpretación: el art. 157.2 tiene dos límites y solo dos: el territorio y la unidad de mercado. La
+prohibición de que un tributo autonómico recaiga sobre hechos imponibles gravados por el Estado —la
+doble imposición— no está en el 157.2; la establece la LOFCA, y por eso no se modela aquí como límite
+constitucional.
+Caso: un recargo autonómico sobre un tributo estatal grava un hecho imponible ya gravado por el Estado
+y no es por eso una medida «prohibida» en el sentido del art. 157.2: se enjuicia bajo el art. 6.2 de la
+LOFCA. En cambio, un impuesto autonómico que grave el patrimonio de quien reside en otra Comunidad sí
+está prohibido por el 157.2, aunque recaude poco.
+Fuente: CE 157.2; LOFCA (BOE-A-1980-21166) art. 6.2 —«Los tributos que establezcan las Comunidades
+Autónomas no podrán recaer sobre hechos imponibles gravados por el Estado»—, en
+`fuentes/es/BOE-A-1980-21166.md`. -/
 def MedidaTributaria.Prohibida (m : MedidaTributaria) : Prop :=
   m.gravaBienesFueraDeSuTerritorio = true ∨ m.obstaculizaLaLibreCirculacion = true
 
@@ -2888,7 +3117,17 @@ theorem gravar_fuera_del_territorio_esta_prohibido :
     (⟨true, false⟩ : MedidaTributaria).Prohibida := by decide
 
 /-- [CE 157.3] El ejercicio de las competencias financieras, las normas para resolver los conflictos y
-las formas de colaboración financiera se regulan mediante ley orgánica. -/
+las formas de colaboración financiera se regulan mediante ley orgánica.
+
+Interpretación: el precepto reserva a ley orgánica tres materias distintas —competencias financieras,
+resolución de conflictos y colaboración financiera— y el modelo exige ley orgánica para las tres por
+igual, sin graduarlas, porque el texto no distingue. La LOFCA es esa ley orgánica.
+Caso: la reforma del régimen de recursos de las Comunidades o del procedimiento de la Junta Arbitral no
+puede hacerse por ley ordinaria ni por reglamento; una ley ordinaria que reordenara las competencias
+financieras de las Comunidades no cumple el art. 157.3.
+Fuente: CE 157.3; LOFCA (LO 8/1980, BOE-A-1980-21166), ley orgánica que desarrolla esos bloques —los
+recursos y las competencias financieras en los arts. 4-21 y la resolución de conflictos por la Junta
+Arbitral en los arts. 23-24—, en `fuentes/es/BOE-A-1980-21166.md`. -/
 def regulacionDeLasCompetenciasFinancieras (norma : TipoNorma) : Prop := norma = .leyOrganica
 
 instance (norma : TipoNorma) : Decidable (regulacionDeLasCompetenciasFinancieras norma) :=
@@ -2907,7 +3146,19 @@ structure AsignacionPresupuestaria where
 
 /-- [CE 158.1] La asignación en los Presupuestos Generales del Estado se establece en función del
 volumen de los servicios y actividades estatales asumidos y de la garantía de un nivel mínimo en la
-prestación de los servicios públicos fundamentales. -/
+prestación de los servicios públicos fundamentales.
+
+Interpretación: los dos criterios son acumulativos —«en función del volumen ... y de la garantía»—, de
+modo que una asignación que atienda al coste de los servicios asumidos sin asegurar el nivel mínimo no
+cumple el precepto, ni al revés. El nivel mínimo se mide por referencia al nivel medio del territorio.
+Caso: repartir la asignación por población y competencias asumidas, sin suelo que garantice sanidad,
+educación y servicios sociales esenciales, deja el art. 158.1 sin cumplir, que es lo que comprueba el
+caso `¬ (⟨true, false⟩ : AsignacionPresupuestaria).Conforme`.
+Fuente: CE 158.1; LOFCA (BOE-A-1980-21166) art. 15.1 —el «nivel mínimo de los servicios públicos
+fundamentales», que son educación, sanidad y servicios sociales esenciales, y que no se cubre «cuando
+su cobertura se desvíe del nivel medio de los mismos en el territorio nacional»— y art. 15.2, dictado
+«en cumplimiento del artículo 158.1 de la Constitución»; también el art. 2.1.c, sobre la garantía de
+un «nivel base equivalente»; en `fuentes/es/BOE-A-1980-21166.md`. -/
 def AsignacionPresupuestaria.Conforme (a : AsignacionPresupuestaria) : Prop :=
   a.enFuncionDeLosServiciosAsumidos = true ∧ a.garantizaNivelMinimo = true
 
@@ -2929,33 +3180,73 @@ inductive DestinoDelFondo where
 
 /-- [CE 158.2] Fondo de Compensación destinado a corregir desequilibrios interterritoriales. -/
 structure FondoDeCompensacion where
+  /-- Qué financia: gastos de inversión u otros. -/
   destino : DestinoDelFondo
   /-- Quién distribuye sus recursos. -/
   distribuidor : Organo
-  /-- ¿Se distribuyen entre las Comunidades Autónomas y las provincias? -/
-  entreComunidadesYProvincias : Bool
+  /-- ¿Se distribuye entre las Comunidades Autónomas? -/
+  entreComunidades : Bool
+  /-- ¿Se distribuye además entre las provincias? («y provincias, en su caso»). -/
+  tambienEntreProvincias : Bool
   deriving Repr
 
 /-- [CE 158.2] El Fondo de Compensación se destina a gastos de inversión y sus recursos los
-distribuyen las Cortes Generales entre las Comunidades Autónomas y provincias. -/
+distribuyen las Cortes Generales entre las Comunidades Autónomas y, en su caso, las provincias.
+
+Interpretación: «y las provincias, en su caso» hace eventual el reparto a las provincias, no el
+reparto a las Comunidades. Por eso `Conforme` exige `entreComunidades = true` y no mira
+`tambienEntreProvincias`: el reparto que la LOFCA regula, entre Comunidades y Ciudades con Estatuto de
+Autonomía, sin provincia alguna, es conforme al art. 158.2; uno que fuera solo a las provincias y
+dejara fuera a las Comunidades, no lo es.
+Caso: el Fondo de Compensación dotado en los Presupuestos Generales del Estado y distribuido por las
+Cortes entre las Comunidades y Ciudades con Estatuto de Autonomía, sin provincias, es conforme
+(`⟨.gastosDeInversion, .cortesGenerales, true, false⟩`); el mismo reparto dirigido solo a las
+Diputaciones provinciales no lo es.
+Fuente: CE 158.2; LOFCA (LO 8/1980, BOE-A-1980-21166) art. 16.1 —el Fondo «se distribuirá por las
+Cortes Generales ... entre Comunidades Autónomas y Ciudades con Estatuto de Autonomía»—, art. 16.3
+—las cuantías «se destinarán a gastos de inversión»— y art. 16.4, que reparte «entre Comunidades
+Autónomas perceptoras»; en `fuentes/es/BOE-A-1980-21166.md`. -/
 def FondoDeCompensacion.Conforme (f : FondoDeCompensacion) : Prop :=
   f.destino = .gastosDeInversion ∧ f.distribuidor = .cortesGenerales ∧
-    f.entreComunidadesYProvincias = true
+    f.entreComunidades = true
 
 instance (f : FondoDeCompensacion) : Decidable f.Conforme := by
   unfold FondoDeCompensacion.Conforme
   infer_instance
 
-example : (⟨.gastosDeInversion, .cortesGenerales, true⟩ : FondoDeCompensacion).Conforme := by decide
-example : ¬ (⟨.otrosGastos, .cortesGenerales, true⟩ : FondoDeCompensacion).Conforme := by decide
-example : ¬ (⟨.gastosDeInversion, .gobierno, true⟩ : FondoDeCompensacion).Conforme := by decide
+example : (⟨.gastosDeInversion, .cortesGenerales, true, true⟩ : FondoDeCompensacion).Conforme := by decide
+example : (⟨.gastosDeInversion, .cortesGenerales, true, false⟩ : FondoDeCompensacion).Conforme := by decide
+example : ¬ (⟨.otrosGastos, .cortesGenerales, true, true⟩ : FondoDeCompensacion).Conforme := by decide
+example : ¬ (⟨.gastosDeInversion, .gobierno, true, true⟩ : FondoDeCompensacion).Conforme := by decide
+example :
+    ¬ (⟨.gastosDeInversion, .cortesGenerales, false, true⟩ : FondoDeCompensacion).Conforme := by
+  decide
 
 /-- Los recursos del Fondo de Compensación los distribuyen las Cortes Generales, no el Gobierno. -/
 theorem el_fondo_lo_distribuyen_las_cortes (f : FondoDeCompensacion) (h : f.Conforme) :
     f.distribuidor = .cortesGenerales := h.2.1
 
+/-- [CE 158.2] El Fondo se reparte entre las Comunidades. Las provincias pueden recibir parte «en su
+caso», pero no sustituirlas. -/
+theorem el_fondo_llega_a_las_comunidades (f : FondoDeCompensacion) (h : f.Conforme) :
+    f.entreComunidades = true := h.2.2
+
 /-- El Fondo de Compensación no puede destinarse a gastos corrientes. -/
 theorem el_fondo_es_para_inversion :
-    ¬ (⟨.otrosGastos, .cortesGenerales, true⟩ : FondoDeCompensacion).Conforme := by decide
+    ¬ (⟨.otrosGastos, .cortesGenerales, true, true⟩ : FondoDeCompensacion).Conforme := by decide
 
+/-- [CE 158.2] Un reparto que deja fuera a las Comunidades y va solo a las provincias no es el del
+art. 158.2, por muchos gastos de inversión que financie. -/
+theorem un_fondo_solo_para_provincias_no_es_el_del_158_2 :
+    ¬ (⟨.gastosDeInversion, .cortesGenerales, false, true⟩ : FondoDeCompensacion).Conforme := by
+  decide
+
+/-! ## Propuestas para el núcleo
+
+* `CincoAniosCumplidos`, que sirve al plazo de cinco años de los arts. 143.3, 148.2 y DT4.2, es
+  inclusivo en la frontera: da por cumplidos los cinco años el mismo día del quinto aniversario,
+  cuando el plazo todavía no ha pasado. Por eso `PuedeReiterarse` no lo usa y compara en días con
+  `<`. Si se sube al núcleo un cómputo común de plazos en años, conviene que distinga «cumplidos»
+  (≥) de «pasados» (>).
+-/
 end LeyEspanola.CE.TituloVIII

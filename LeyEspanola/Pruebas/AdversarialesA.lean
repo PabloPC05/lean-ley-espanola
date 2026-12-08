@@ -489,6 +489,8 @@ example : ¬ IniciativaSinRequisitos .popular := by decide
 example : ({ via := .proposicionDeLey, delegados := 3 } : IniciativaAutonomica).Conforme := by decide
 -- CE art. 87 (texto oficial: scripts/norma.py articulo 87): 500.000 firmas; máximo tres delegados; materias excluidas de la iniciativa popular
 example : ¬ ({ via := .proposicionDeLey, delegados := 4 } : IniciativaAutonomica).Conforme := by decide
+-- CE art. 87.2 y RC art. 127 (fuentes/es/BOE-A-1982-5196.md): los tres miembros se delegan para defender ante el Congreso la proposición de ley; la solicitud de proyecto al Gobierno no lleva delegación ni, por tanto, tope
+example : ({ via := .solicitudDeProyecto, delegados := 5 } : IniciativaAutonomica).Conforme := by decide
 -- CE art. 87 (texto oficial: scripts/norma.py articulo 87): 500.000 firmas; máximo tres delegados; materias excluidas de la iniciativa popular
 example : ({ firmas := 500000, materia := .ordinaria } : IniciativaPopular).CumpleMinimosConstitucionales := by decide
 -- CE art. 87 (texto oficial: scripts/norma.py articulo 87): 500.000 firmas; máximo tres delegados; materias excluidas de la iniciativa popular
@@ -895,9 +897,9 @@ example : SujetaADemocraciaInterna .sindicato := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
 example : ¬ SujetaADemocraciaInterna .asociacionComun := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
-example : ¬ ExigenciaDeDemocraciaInterna ⟨.partidoPolitico, true, true, false⟩ := by decide
+example : ¬ CumpleLaDemocraciaInterna ⟨.partidoPolitico, true, true, false⟩ := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
-example : ExigenciaDeDemocraciaInterna ⟨.partidoPolitico, true, true, true⟩ := by decide
+example : CumpleLaDemocraciaInterna ⟨.partidoPolitico, true, true, true⟩ := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)
 example : ¬ ActividadAmparada ⟨.partidoPolitico, false, true, true⟩ := by decide
 -- CE 1-9 (scripts/norma.py articulo 4, 6, 8, 9)

@@ -16,7 +16,8 @@ Se formaliza:
 * el estatuto de los Diputados y Senadores: incompatibilidades ([CE 67.1]), ausencia de mandato
   imperativo ([CE 67.2]), reuniones sin convocatoria ([CE 67.3]), causas de inelegibilidad
   ([CE 70.1]), control judicial de las actas ([CE 70.2]), inviolabilidad por opiniones
-  ([CE 71.1]), inmunidad ([CE 71.2]), tribunal competente ([CE 71.3]) y asignación ([CE 71.4]);
+  ([CE 71.1]), inmunidad ([CE 71.2]), tribunal competente y alcance temporal del fuero
+  ([CE 71.3]) y asignación ([CE 71.4]);
 * la composición del Congreso ([CE 68.1], [CE 68.2], [CE 68.3]), el cuerpo electoral
   ([CE 68.5]) y el calendario electoral ([CE 68.6]);
 * la composición del Senado: provincias ([CE 69.2]), islas ([CE 69.3]), Ceuta y Melilla
@@ -77,7 +78,12 @@ Simplificaciones:
   Salas no existen en `Nucleo/Organos.lean`.
   Caso: una causa contra un Senador seguida ante la Sala de lo Civil del Tribunal Supremo no se
   distingue de la de la Sala de lo Penal.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: LOPJ art. 57.1.2.º (BOE-A-1985-12666): de «la instrucción y enjuiciamiento de las causas
+  contra ... Diputados y Senadores» conoce la «Sala de lo Penal del Tribunal Supremo», mientras que
+  el art. 56.2.º del mismo texto reserva a la Sala de lo Civil las demandas de responsabilidad civil
+  por hechos realizados en el ejercicio del cargo; Sinopsis del art. 71
+  (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.1: el mandato del art. 71.3
+  «se encuentra desarrollado por el art. 57 LOPJ en concordancia con el texto superior».
 * [CE 76.1] Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
   representan por números (`Nat`), porque la Constitución no los limita materialmente.
   Caso: una Comisión de investigación sobre cualquier asunto de interés público es conforme; el
@@ -371,7 +377,7 @@ structure RepartoCongreso where
 def RepartoCongreso.RespetaMinimo (r : RepartoCongreso) : Bool :=
   r.provincias.all fun p => r.minimaInicial ≤ p.2
 
-/-- Proporcionalidad entre el apoyo y los puestos, en sus dos condiciones mínimas: quien tiene más
+/-- [CE 68.2] [CE 78.1] Proporcionalidad entre el apoyo y los puestos, en sus dos condiciones mínimas: quien tiene más
 apoyo no puede quedarse con menos puestos que quien tiene menos —monotonía— y dos grupos con el mismo
 apoyo no pueden diferir en más de un puesto.
 
@@ -1127,7 +1133,20 @@ structure Actuacion where
   deriving Repr, DecidableEq
 
 /-- [CE 71.1] Inviolabilidad: no se puede perseguir a un miembro de las Cámaras por las opiniones
-manifestadas en el ejercicio de sus funciones. -/
+manifestadas en el ejercicio de sus funciones.
+Interpretación: el texto constitucional no dice hasta cuándo dura la inviolabilidad, y el modelo
+toma la lectura de los Reglamentos y de la doctrina del Congreso: es perpetua, de modo que cubre
+también al ex Diputado o Senador y no necesita el mandato como dato. Queda fuera la inviolabilidad
+de los parlamentarios autonómicos, que depende de su Estatuto.
+Caso: ocho años después de dejar el escaño se querella contra un ex Diputado por unas palabras que
+dijo desde la tribuna; el modelo las tiene por no perseguibles, igual que si siguiera en el cargo.
+Fuente: RC art. 10 («gozarán de inviolabilidad, aun después de haber cesado en su mandato, por las
+opiniones manifestadas en el ejercicio de sus funciones»); RS art. 21 («aun después de haber cesado
+en su mandato, de inviolabilidad por las opiniones manifestadas en actos parlamentarios y por los
+votos emitidos en el ejercicio de su cargo»); Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), II.2.4: «La imposibilidad de
+perseguir a quienes están protegidos por la inviolabilidad es perpetua. Ni durante ni después de su
+mandato cabe acción alguna que violente esta prerrogativa». -/
 def Actuacion.Perseguible (a : Actuacion) : Prop :=
   (a.esOpinion && a.enEjercicioDeSusFunciones) = false
 
@@ -1166,7 +1185,21 @@ structure Inmunidad where
 
 /-- [CE 71.2] Durante el mandato, dos reglas independientes: la detención solo cabe por flagrante
 delito —el «sólo» del texto no lo levanta la Cámara— y la inculpación o el procesamiento exigen la
-previa autorización de la Cámara respectiva. -/
+previa autorización de la Cámara respectiva.
+Interpretación: la inmunidad es una garantía procesal penal y solo juega en el orden penal, de modo
+que el modelo la hace operar únicamente sobre las medidas penales —detención e inculpación o
+procesamiento—; una demanda civil contra un Diputado o Senador no pide suplicatorio ni la Cámara
+puede impedirla.
+Caso: una demanda civil por intromisión en el honor contra una Diputada se tramita ante el juez
+civil sin autorización del Congreso; si lo que se pretende es procesarla penalmente, sin la
+autorización de la Cámara no hay causa conforme.
+Fuente: CE 71.2 («detenidos», «inculpados ni procesados»); RC art. 11 y RS art. 22.1, que ciñen la
+prerrogativa a la detención y al «procesamiento o resolución judicial equivalente»; LOPJ art.
+56.2.º (BOE-A-1985-12666), que residencia en la Sala de lo Civil las demandas de responsabilidad
+civil por hechos del cargo sin exigir autorización de la Cámara; Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), III.3, que invoca la STC 9/1990:
+«Queda así cerrada de manera definitiva cualquier posibilidad de extender la inmunidad más allá del
+ámbito penal». -/
 def Inmunidad.Conforme (i : Inmunidad) : Prop :=
   i.enPeriodoDeMandato = false ∨
     (i.medida = .detencion ∧ i.flagranteDelito = true) ∨
@@ -1203,7 +1236,20 @@ theorem fuera_del_mandato_no_hay_inmunidad (i : Inmunidad) (h : i.enPeriodoDeMan
   simp [Inmunidad.Conforme, h]
 
 /-- [CE 71.3] En las causas contra Diputados y Senadores es competente la Sala de lo Penal del
-Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`. -/
+Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`.
+Interpretación: el fuero acompaña a la condición de Diputado o Senador mientras se sigue la causa y
+no alcanza a los hechos posteriores al cese, de modo que un ex parlamentario responde ante el juez
+ordinario; `tribunalCompetente` da el órgano y `Aforado` dice si la causa entra en el fuero.
+Caso: un Senador deja el escaño en julio y en octubre comete un delito; la causa va al juzgado de
+instrucción y no a la Sala de lo Penal, que es lo que el modelo resuelve con `Aforado false`.
+Fuente: CE 71.3 («En las causas contra Diputados y Senadores»); LOPJ art. 57.1.2.º
+(BOE-A-1985-12666): la Sala de lo Penal del Tribunal Supremo conoce «de la instrucción y
+enjuiciamiento de las causas contra ... Diputados y Senadores»; Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: «la literalidad del precepto
+permite afirmar que el fuero sólo entra en juego mientras se mantiene la condición de diputado o
+senador ... si éste está conociendo de una causa contra diputado o senador que pierde el mandato, la
+causa será remitida al órgano jurisdiccional que resulte competente en función de la nueva
+situación». -/
 def tribunalCompetente (_ : Camara) : Organo := .tribunalSupremo
 
 theorem causas_de_los_miembros_van_al_supremo :
@@ -1211,6 +1257,40 @@ theorem causas_de_los_miembros_van_al_supremo :
       tribunalCompetente .senado = .tribunalSupremo := by decide
 
 example : tribunalCompetente .senado ≠ .tribunalConstitucional := by decide
+
+/-- [CE 71.3] Alcance temporal del fuero para el ex parlamentario: `true` = los hechos ocurrieron
+dentro del período del mandato y la causa entra en el fuero de la Sala de lo Penal; `false` = los
+hechos son posteriores al cese y responde el juez ordinario.
+Simplificación: se pregunta por la fecha de los hechos y no por el curso de la causa, y por eso
+`Aforado` no se aplica al que está en el cargo —para él el órgano es siempre `tribunalCompetente`,
+también si la causa venía abierta de antes—; quedan fuera el aforamiento de los parlamentarios
+autonómicos y el de quienes van conectados en la misma causa.
+Caso: un Diputado que renuncia al acta en marzo y delinque en junio no está aforado (`false`); el
+que delinque en junio y sigue de Diputado, sí (`true`).
+Fuente: Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: si
+la causa se sigue contra quien accede a la condición de Diputado o Senador, el órgano que la tiene
+«debe inhibirse a favor del Tribunal Supremo», y si el aforado «pierde el mandato, la causa será
+remitida al órgano jurisdiccional que resulte competente en función de la nueva situación». -/
+def Aforado (hechosEnPeriodoDeMandato : Bool) : Prop := hechosEnPeriodoDeMandato = true
+
+instance (hechosEnPeriodoDeMandato : Bool) : Decidable (Aforado hechosEnPeriodoDeMandato) :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : Aforado true := by decide
+example : ¬ Aforado false := by decide
+
+/-- [CE 71.3] El cese en el mandato deja fuera del fuero los hechos posteriores: no hay aforamiento
+ante la Sala de lo Penal por lo que se hizo después de perder el acta. -/
+theorem fuera_del_mandato_no_hay_fuero (hechosEnPeriodoDeMandato : Bool)
+    (h : hechosEnPeriodoDeMandato = false) : ¬ Aforado hechosEnPeriodoDeMandato := by
+  simp [Aforado, h]
+
+/-- [CE 71.1] [CE 71.2] [CE 71.3] El cese en el mandato deja sin fuero y sin inmunidad al ex
+parlamentario, pero no levanta la inviolabilidad por lo que dijo en el cargo. -/
+theorem el_cese_no_levanta_la_inviolabilidad :
+    ¬ Aforado false ∧ Inmunidad.Conforme { enPeriodoDeMandato := false } ∧
+      ¬ ({ esOpinion := true, enEjercicioDeSusFunciones := true } : Actuacion).Perseguible := by
+  decide
 
 /-- [CE 71.4] La asignación de los Diputados y Senadores la fija la Cámara respectiva. -/
 def organoQueFijaLaAsignacion (c : Camara) : Organo := .camara c
@@ -1920,21 +2000,42 @@ theorem el_gobierno_debe_explicarse (t : TramitacionPeticion) (hr : t.remitidaAl
 
 /-- [CE 78.1] Diputación Permanente de cada Cámara: mínimo de veintiún miembros que representan a
 los grupos parlamentarios en proporción a su importancia numérica. `repartoPorGrupos` es una lista
-de pares (importancia numérica del grupo, puestos que se le asignan). -/
+de pares (importancia numérica del grupo, puestos que se le asignan).
+
+Interpretación: `miembros` cuenta exclusivamente a los representantes de los grupos parlamentarios y
+deja fuera al Presidente de la Cámara, que preside por derecho propio.
+Caso: una Diputación Permanente con 21 representantes de grupos más el Presidente aparte cumple el
+mínimo; computar al Presidente dentro de los 21 dejaría solo 20 representantes de grupos y alteraría
+la proporcionalidad.
+Fuente: RC art. 56.1; RS art. 45.1; Sinopsis del art. 78
+(https://constitucion.congreso.es/detalle-articulo?numero=78): en el Congreso y en el Senado el
+número de miembros fijado no incluye al Presidente de la Cámara. -/
 structure DiputacionPermanente where
   camara : Camara := .congreso
   miembros : Nat := 21
   repartoPorGrupos : List (Nat × Nat) := []
   deriving Repr
 
+/-- [CE 78.2] Presidencia de una Diputación Permanente: corresponde al Presidente de la Cámara
+respectiva, distinto del órgano Cámara en sí.
+
+Interpretación: el modelo distingue al Presidente de la Cámara del órgano Cámara, tal como dice el
+texto y confirman los Reglamentos.
+Caso: la Diputación Permanente del Senado la preside el Presidente del Senado, no el Pleno ni el
+Presidente del Congreso.
+Fuente: CE 78.2; RC art. 56.1 («presidida por la Presidenta o el Presidente del Congreso»); RS art.
+45.1 («presidida por el Presidente del Senado»); Sinopsis del art. 78 (los Presidentes «presiden
+dicho órgano por derecho propio»). -/
+inductive Presidencia where
+  | presidenteDe (c : Camara)
+  deriving Repr, DecidableEq
+
 /-- [CE 78.2] La Diputación Permanente está presidida por el Presidente de la Cámara respectiva. -/
-def presideLaDiputacion (c : Camara) : Organo := .camara c
+def presideLaDiputacion (c : Camara) : Presidencia := .presidenteDe c
 
-theorem la_diputacion_la_preside_su_camara (c : Camara) : presideLaDiputacion c = .camara c := rfl
-
-/-- La Diputación Permanente no la preside el Gobierno ni el Presidente de la otra Cámara. -/
-theorem el_gobierno_no_preside_la_diputacion :
-    presideLaDiputacion .senado ≠ .gobierno := by decide
+/-- La Diputación Permanente del Senado no la preside el Presidente del Congreso ([CE 78.2]). -/
+theorem el_presidente_del_congreso_no_preside_la_diputacion_del_senado :
+    presideLaDiputacion .senado ≠ .presidenteDe .congreso := by decide
 
 /-- [CE 78.1] La Diputación Permanente tiene al menos veintiún miembros y reparte sus puestos entre
 los grupos en proporción a su importancia numérica: los puestos asignados han de ser exactamente los
@@ -1996,22 +2097,40 @@ inductive MotivoSuplencia where
 
 /-- [CE 78.2] Funciones de la Diputación Permanente. -/
 inductive FuncionDiputacion where
-  /-- [CE 73.2] Pedir sesión extraordinaria. -/
+  /-- [CE 73.2] Pedir sesión extraordinaria fuera del período de sesiones. -/
   | pedirSesionExtraordinaria
   /-- [CE 78.2] Asumir las facultades de la Cámara disuelta o con mandato expirado, de acuerdo con
-  los arts. 86 y 116. -- ENLACE: CE art. 86 (TituloIII.Leyes) y art. 116 (TituloV) -/
+  los arts. 86 y 116 (corresponden a la Diputación Permanente del Congreso).
+  -- ENLACE: CE art. 86 (TituloIII.Leyes) y art. 116 (TituloV) -/
   | asumirFacultades (motivo : MotivoSuplencia)
+  /-- [CE 78.2] Tramitar por la Diputación Permanente del Senado un decreto-ley ya convalidado como
+  proyecto de ley por el procedimiento de urgencia, si el Congreso así lo acordó (art. 86.3; RS art.
+  48.2.b). -/
+  | tramitarDecretoLeyConvalidado (motivo : MotivoSuplencia)
   /-- [CE 78.2] Velar por los poderes de la Cámara cuando ésta no está reunida. -/
   | velarPorLosPoderes
   deriving Repr, DecidableEq
 
 /-- [CE 78.2] Estado de la Cámara a efectos de la suplencia por la Diputación Permanente. -/
 structure EstadoCamara where
+  /-- Cámara a la que pertenece la Diputación Permanente. -/
+  camara : Camara := .congreso
   disuelta : Bool := false
   mandatoExpirado : Bool := false
   /-- ¿Está reunida la Cámara? -/
   reunida : Bool := false
+  /-- ¿Se encuentra fuera de período ordinario de sesiones? -/
+  fueraDePeriodoDeSesiones : Bool := false
   deriving Repr, DecidableEq
+
+/-- [CE 78.2] ¿Se da efectivamente en `e` el motivo de suplencia `m` invocado? -/
+def MotivoSuplencia.CorrespondeA (m : MotivoSuplencia) (e : EstadoCamara) : Prop :=
+  match m with
+  | .camaraDisuelta => e.disuelta = true
+  | .mandatoExpirado => e.mandatoExpirado = true
+
+instance (m : MotivoSuplencia) (e : EstadoCamara) : Decidable (m.CorrespondeA e) := by
+  cases m <;> simp only [MotivoSuplencia.CorrespondeA] <;> infer_instance
 
 /-- [CE 78.2] La Diputación Permanente asume las facultades de la Cámara solo si ésta ha sido
 disuelta o su mandato ha expirado. -/
@@ -2022,12 +2141,25 @@ instance (e : EstadoCamara) : Decidable e.HabilitaSuplencia :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 /-- [CE 78.2] ¿Puede la Diputación Permanente ejercer la función `f` en el estado `e`? Pedir
-sesión extraordinaria siempre; asumir facultades solo con la Cámara disuelta o expirada; velar por
-los poderes solo cuando la Cámara no está reunida. -/
+sesión extraordinaria solo fuera del período de sesiones; asumir las facultades de los arts. 86 y
+116 solo la del Congreso cuando concurre el motivo invocado; tramitar un decreto-ley ya convalidado
+solo la del Senado cuando concurre el motivo; velar por los poderes cuando la Cámara no está reunida.
+
+Interpretación: la función del art. 73.2 no opera durante el período ordinario de sesiones, y las
+facultades de convalidación de decretos-leyes (art. 86.2) y estados excepcionales (art. 116)
+corresponden en exclusiva a la Diputación Permanente del Congreso; la del Senado solo puede tramitar
+decretos-leyes ya convalidados si el Congreso acordó tramitarlos como proyectos de ley por el
+procedimiento de urgencia.
+Caso: en marzo, con la Cámara en período ordinario, la Diputación Permanente no puede pedir sesión
+extraordinaria; en agosto, sí. La Diputación Permanente del Senado no puede convalidar un
+decreto-ley ni autorizar el estado de excepción.
+Fuente: RC arts. 57.1.º a) y b) y 57.2.º; RS art. 48.2.a) y b) (reforma de 12 de noviembre de 2025,
+BOE-A-2025-23055); Sinopsis del art. 78. -/
 def FuncionDiputacion.PuedeEjercerla (f : FuncionDiputacion) (e : EstadoCamara) : Prop :=
   match f with
-  | .pedirSesionExtraordinaria => True
-  | .asumirFacultades _ => e.HabilitaSuplencia
+  | .pedirSesionExtraordinaria => e.fueraDePeriodoDeSesiones = true
+  | .asumirFacultades m => e.camara = .congreso ∧ m.CorrespondeA e
+  | .tramitarDecretoLeyConvalidado m => e.camara = .senado ∧ m.CorrespondeA e
   | .velarPorLosPoderes => e.reunida = false
 
 instance (f : FuncionDiputacion) (e : EstadoCamara) : Decidable (f.PuedeEjercerla e) := by
@@ -2035,20 +2167,50 @@ instance (f : FuncionDiputacion) (e : EstadoCamara) : Decidable (f.PuedeEjercerl
 
 example : FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) { disuelta := true } :=
   by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta)
+    { camara := .senado, disuelta := true } := by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta)
+    { mandatoExpirado := true } := by decide
+example : FuncionDiputacion.PuedeEjercerla (.tramitarDecretoLeyConvalidado .camaraDisuelta)
+    { camara := .senado, disuelta := true } := by decide
 example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .mandatoExpirado) {} := by decide
 example : FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes {} := by decide
 example : ¬ FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes { reunida := true } := by decide
-example : FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria {} := by decide
+example : FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria
+    { fueraDePeriodoDeSesiones := true } := by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria {} := by decide
 
 /-- [CE 78.2] Con la Cámara en pleno funcionamiento (ni disuelta ni expirada), la Diputación
 Permanente no puede asumir sus facultades. -/
-theorem sin_disolver_o_expirar_no_hay_suplencia (e : EstadoCamara) (hd : e.disuelta = false)
-    (hm : e.mandatoExpirado = false) :
-    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) e := by
-  simp [FuncionDiputacion.PuedeEjercerla, EstadoCamara.HabilitaSuplencia, hd, hm]
+theorem sin_disolver_o_expirar_no_hay_suplencia (e : EstadoCamara) (m : MotivoSuplencia)
+    (hd : e.disuelta = false) (hm : e.mandatoExpirado = false) :
+    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades m) e := by
+  cases m <;> simp [FuncionDiputacion.PuedeEjercerla, MotivoSuplencia.CorrespondeA, hd, hm]
+
+/-- [CE 78.2] La Diputación Permanente del Senado no puede asumir las facultades de los arts. 86.2
+y 116, que corresponden en exclusiva al Congreso. -/
+theorem el_senado_no_asume_facultades_del_86_y_116 (e : EstadoCamara) (m : MotivoSuplencia)
+    (hs : e.camara = .senado) :
+    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades m) e := by
+  simp [FuncionDiputacion.PuedeEjercerla, hs]
+
+/-- [CE 78.2] En período ordinario de sesiones la Diputación Permanente no puede pedir sesión
+extraordinaria. -/
+theorem en_periodo_ordinario_no_cabe_pedir_sesion_extraordinaria (e : EstadoCamara)
+    (h : e.fueraDePeriodoDeSesiones = false) :
+    ¬ FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria e := by
+  simp [FuncionDiputacion.PuedeEjercerla, h]
 
 /-- [CE 78.3] ¿Sigue la Diputación Permanente en funciones? Expirado el mandato o disuelta la
-Cámara, sigue mientras no se hayan constituido las nuevas Cortes Generales. -/
+Cámara, sigue mientras no se hayan constituido las nuevas Cortes Generales.
+
+Simplificación: se modela la continuidad del órgano hasta la constitución de las nuevas Cortes, pero
+no la prórroga individual de la condición y prerrogativas de los parlamentarios que integran la
+Diputación Permanente.
+Caso: un Diputado miembro de la Diputación Permanente saliente conserva su condición y sus
+prerrogativas parlamentarias tras la disolución hasta la constitución de las nuevas Cortes; el modelo
+no representa ese estatuto individual.
+Fuente: RC art. 22.3; RS art. 46; STC 76/1989. -/
 def sigueEnFunciones (e : EstadoCamara) (nuevasCortesConstituidas : Bool) : Prop :=
   e.HabilitaSuplencia ∧ nuevasCortesConstituidas = false
 
@@ -2071,34 +2233,50 @@ theorem la_diputacion_cesa_con_las_nuevas_cortes (e : EstadoCamara) :
     ¬ sigueEnFunciones e true := by
   simp [sigueEnFunciones]
 
-/-- Con la Cámara en pleno funcionamiento no hay Diputación Permanente en funciones, aunque las
-nuevas Cortes no estén constituidas. -/
-theorem con_la_camara_en_funciones_no_hay_diputacion_activa :
+/-- Con la Cámara en pleno funcionamiento la Diputación Permanente existe en latencia, pero no está
+en el régimen de continuidad en funciones del art. 78.3, aunque las nuevas Cortes no estén
+constituidas. -/
+theorem con_la_camara_en_funciones_la_diputacion_no_esta_en_funciones :
     ¬ sigueEnFunciones {} false := by decide
 
 /-- [CE 78.4] Reunida la Cámara, la Diputación Permanente da cuenta de los asuntos tratados y de
 sus decisiones. -/
 structure InformeDiputacion where
   camaraReunida : Bool := true
+  /-- ¿Hubo asuntos tratados o decisiones adoptadas por la Diputación Permanente? -/
+  hayAsuntosTratados : Bool := true
   /-- ¿Ha dado cuenta de los asuntos y decisiones? -/
   daCuenta : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente ha de dar cuenta. -/
+/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente ha de dar cuenta si hubo asuntos tratados
+o decisiones adoptadas.
+
+Interpretación: se sigue la lectura literal del art. 78.4 («reunida la Cámara») acotada a que haya
+asuntos tratados; el RC art. 59 la circunscribe además a la constitución tras elecciones generales,
+mientras que la práctica del Senado incluye la lectura del informe en la Junta Preparatoria.
+Caso: una Cámara reunida en marzo tras un receso sin asuntos tratados por la Diputación Permanente no
+exige informe; si la Diputación adoptó decisiones durante el receso o la disolución, sí ha de dar
+cuenta.
+Fuente: CE 78.4; RC art. 59; Sinopsis del art. 78
+(https://constitucion.congreso.es/detalle-articulo?numero=78). -/
 def InformeDiputacion.Conforme (i : InformeDiputacion) : Prop :=
-  i.camaraReunida = true → i.daCuenta = true
+  i.camaraReunida = true → i.hayAsuntosTratados = true → i.daCuenta = true
 
 instance (i : InformeDiputacion) : Decidable i.Conforme :=
-  inferInstanceAs (Decidable (_ → _))
+  inferInstanceAs (Decidable (_ → _ → _))
 
 example : InformeDiputacion.Conforme { camaraReunida := true, daCuenta := true } := by decide
 example : ¬ InformeDiputacion.Conforme { camaraReunida := true } := by decide
+example : InformeDiputacion.Conforme { camaraReunida := true, hayAsuntosTratados := false } := by
+  decide
 example : InformeDiputacion.Conforme { camaraReunida := false } := by decide
 
-/-- [CE 78.4] La Cámara reunida sin informe de la Diputación Permanente incumple el art. 78.4. -/
+/-- [CE 78.4] La Cámara reunida sin informe de la Diputación Permanente cuando hubo asuntos tratados
+incumple el art. 78.4. -/
 theorem la_camara_reunida_exige_informe (i : InformeDiputacion) (hr : i.camaraReunida = true)
-    (hd : i.daCuenta = false) : ¬ i.Conforme := by
-  simp [InformeDiputacion.Conforme, hr, hd]
+    (ha : i.hayAsuntosTratados = true) (hd : i.daCuenta = false) : ¬ i.Conforme := by
+  simp [InformeDiputacion.Conforme, hr, ha, hd]
 
 /-! ## Quórum y mayorías (art. 79)
 

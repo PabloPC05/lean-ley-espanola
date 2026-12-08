@@ -509,7 +509,20 @@ Fuente: Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo
 recoge la comprobación de firmantes, motivación y candidato por la Mesa (art. 176.1 del Reglamento del
 Congreso); Reglamento del Congreso, art. 175.2: la moción ha de incluir «un candidato o candidata a la
 Presidencia del Gobierno que haya aceptado la candidatura» y proponerla «al menos, por la décima parte
-de la Cámara». -/
+de la Cámara».
+
+Interpretación: el candidato propuesto no ha de ser Diputado. El art. 113.2 pide «un candidato a la
+Presidencia del Gobierno» y el Reglamento le añade solo la aceptación de la candidatura, sin condición
+de escaño; por eso `candidato` es un número que no se comprueba contra `firmantes` ni contra la Cámara.
+Caso: una moción propuesta por 35 diputados cuyo candidato es un senador o un ciudadano sin cargo está
+bien propuesta y, adoptada, le hace Presidente (art. 114.2); si se exigiera la condición de diputado, la
+misma moción no se admitiría a trámite.
+Fuente: CE 113.2 y Reglamento del Congreso, art. 175.2, que no exigen la condición de diputado; Sinopsis
+del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): «en el pasado se teorizó, a
+mi juicio sin fundamento, si el candidato debiera ser diputado. Lo cierto es que ya no es solo que tal
+limitación no está prevista en ningún sitio [...] sino que la práctica ha arrojado que los candidatos
+han sido, en efecto, diputados, pero también un senador e, incluso, ciudadanos que no tenían la
+condición de parlamentarios ni ostentaban cargo público o representativo alguno». -/
 def Mocion.BienPropuesta (m : Mocion) : Prop :=
   m.candidatoHaAceptado = true ∧ 10 * m.firmantes.eraseDups.length ≥ m.diputados
 
@@ -521,7 +534,7 @@ presentación. El Reglamento del Congreso precisa que el plazo corre desde la pr
 moción (art. 177.4) y que se cuenta en días hábiles (art. 90.1).
 Interpretación: los cinco días son hábiles, de modo que se cuentan con el `Calendario` que se pasa; los
 períodos sin sesiones del art. 90.2 del Reglamento se recogen en el campo `habil` de ese calendario.
-Caso: moción presentada un viernes: con días hábiles la votación no cabe antes del jueves de la semana
+Caso: moción presentada un viernes: con días hábiles la votación no cabe antes del viernes de la semana
 siguiente (cinco días hábiles después) y con días naturales cabría el miércoles.
 Fuente: Reglamento del Congreso, arts. 177.4 («no podrá ser anterior al transcurso de cinco días desde
 la presentación de la primera en el Registro General») y 90.1 («los plazos señalados por días en este
@@ -538,16 +551,20 @@ instance (cal : Calendario) (primera : Mocion) (dia : Dia) :
 /-- [CE 113.3] En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.
 Interpretación: los dos días son hábiles y se cuentan desde el día siguiente a la presentación, que no se
 cuenta («dentro de los dos días siguientes a la presentación», Reglamento del Congreso), como en el resto
-de plazos por días. El plazo lo fija la Mesa al calificar la primera moción, de modo que el modelo lo
+de plazos por días. El día en que se presenta la alternativa ha de ser además hábil: los «dos días
+siguientes» son días de plazo y un día inhábil no lo es, así que el sábado y el domingo no admiten
+moción alternativa. El plazo lo fija la Mesa al calificar la primera moción, de modo que el modelo lo
 calcula con el `Calendario` que se pasa; los períodos sin sesiones del art. 90.2 del Reglamento se
 recogen en el campo `habil` de ese calendario.
 Caso: moción presentada un viernes: con días hábiles caben alternativas el lunes y el martes; con días
-naturales, el sábado y el domingo, y el lunes ya no.
+naturales, el sábado y el domingo, y el lunes ya no. Con el calendario de fines de semana y la primera
+moción presentada el viernes 4, el sábado 5 y el domingo 6 caen dentro de los dos días siguientes y, en
+cambio, no admiten alternativa; con la sola ventana de días, el sábado contaría como uno de los dos.
 Fuente: Reglamento del Congreso, arts. 176.2 («dentro de los dos días siguientes a la presentación de la
 moción de censura podrán presentarse mociones alternativas») y 90.1 (los plazos por días se computan en
 días hábiles); Sinopsis del art. 113, que aplica el art. 90.1 al cómputo. -/
 def Mocion.AdmiteAlternativaEn (m : Mocion) (cal : Calendario) (dia : Dia) : Prop :=
-  cal.DentroDeHabiles m.presentacion dia 2
+  cal.habil dia = true ∧ cal.DentroDeHabiles m.presentacion dia 2
 
 instance (m : Mocion) (cal : Calendario) (dia : Dia) :
     Decidable (m.AdmiteAlternativaEn cal dia) :=
@@ -607,7 +624,7 @@ example :
   decide
 
 /-- Con días hábiles y fines de semana, una moción presentada el viernes (día 4) no se vota hasta el
-jueves siguiente (día 11); el miércoles (día 10) aún no han transcurrido los cinco días hábiles. -/
+viernes siguiente (día 11); el jueves (día 10) aún no han transcurrido los cinco días hábiles. -/
 example :
     votacionProcede Calendario.conFinesDeSemana
       { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 4,
@@ -655,6 +672,20 @@ example :
         sesion := 1 } Calendario.conFinesDeSemana 8 := by
   decide
 
+/-- El sábado (día 5), dentro de los dos días siguientes pero inhábil, no admite alternativa. -/
+example :
+    ¬ Mocion.AdmiteAlternativaEn
+        { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 4,
+          sesion := 1 } Calendario.conFinesDeSemana 5 := by
+  decide
+
+/-- Tampoco el domingo (día 6): el segundo día del plazo ha de ser hábil. -/
+example :
+    ¬ Mocion.AdmiteAlternativaEn
+        { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 4,
+          sesion := 1 } Calendario.conFinesDeSemana 6 := by
+  decide
+
 /-- El mismo día de la presentación no es «de los dos primeros días del plazo»: el plazo corre desde el
 día siguiente. -/
 example :
@@ -688,7 +719,20 @@ example :
          sesion := 1 }] := by
   decide
 
-/-- [CE 113] Fases del procedimiento de la moción de censura. -/
+/-- [CE 113] Fases del procedimiento de la moción de censura.
+Simplificación: `Fase` tiene tres estados —`presentada`, `aprobada` y `rechazada`— y no modela la
+retirada de una moción por sus firmantes: el Reglamento regula la retirada de proyectos y proposiciones
+de ley (arts. 128 y 129), pero no la de la moción de censura, y los dos preceptos que fijan su desenlace
+hablan solo de moción «rechazada» (art. 179 del Reglamento) y de moción que «no fuere aprobada»
+(art. 113.4). Una moción retirada antes de la votación queda, pues, en `presentada`.
+Caso: moción presentada el lunes 7 y retirada el martes 8: en el modelo no hay paso que la retire, así
+que sigue contando como moción en trámite y la propuesta de disolver el Congreso sigue prohibida por el
+art. 115.2; con un estado `retirada`, la prohibición cesaría el martes 8.
+Fuente: CE 113.4 («si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán
+presentar otra durante el mismo período de sesiones»); Reglamento del Congreso, art. 179 («quienes hayan
+firmado una moción de censura rechazada no podrán firmar otra durante el mismo período de sesiones»),
+que tampoco prevé la retirada; arts. 128 y 129 del Reglamento, que sí la regulan para los proyectos y
+las proposiciones de ley. -/
 inductive Fase where
   /-- Presentada; pendiente el plazo de espera. -/
   | presentada
@@ -707,14 +751,16 @@ inductive Paso where
   deriving Repr, DecidableEq
 
 /-- [CE 113.1] [CE 113.2] [CE 113.3] Transición del procedimiento: la alternativa solo cabe en los dos
-días hábiles siguientes a la presentación; la votación solo si la moción está bien propuesta —la décima
-parte de los diputados y un candidato que ha aceptado—, han transcurrido cinco días hábiles desde la
-presentación de la primera moción y la votación es coherente, es decir, no votan más personas de las que
-forman el Congreso; y el resultado de la votación es la adopción de la moción por mayoría absoluta o su
-rechazo.
+días hábiles siguientes a la presentación de la primera moción; la votación solo si la moción está bien
+propuesta —la décima parte de los diputados y un candidato que ha aceptado—, han transcurrido cinco días
+hábiles desde la presentación de la primera moción y la votación es coherente, es decir, no votan más
+personas de las que forman el Congreso; y el resultado de la votación es la adopción de la moción por
+mayoría absoluta o su rechazo.
 Interpretación: los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la
-primera moción, que puede no ser la que se vota si hay alternativas. Una votación incoherente no se
-cuenta: no hay desenlace que sacar de unos votos que no caben en la Cámara.
+primera moción, que puede no ser la que se vota si hay alternativas. La ventana de las alternativas se
+mide también desde la primera moción —el Reglamento la cuenta «desde la presentación de la moción de
+censura», art. 176.2—, de modo que presentar una alternativa en plazo no reabre el plazo para otra. Una
+votación incoherente no se cuenta: no hay desenlace que sacar de unos votos que no caben en la Cámara.
 Caso: moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la
 transición no procede; con días naturales habría transcurrido el plazo. Y una votación de 200 a favor y
 200 en contra en un Congreso de 350 diputados no adopta ni rechaza la moción: los 400 votos emitidos no
@@ -725,7 +771,7 @@ que se cuenta sobre votos de miembros reales); Sinopsis del art. 113
 diputados de pleno derecho; `Nucleo/Votacion.lean` para la coherencia de la votación. -/
 def transicion (cal : Calendario) (primera m : Mocion) : Fase → Paso → Option Fase
   | .presentada, .alternativa dia =>
-      if m.AdmiteAlternativaEn cal dia then some .presentada else none
+      if primera.AdmiteAlternativaEn cal dia then some .presentada else none
   | .presentada, .votar dia votos =>
       if m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente then
         some (if Mayoria.absoluta.Alcanza votos then .aprobada else .rechazada)
@@ -818,19 +864,40 @@ example :
       .presentada (.votar 15 { miembros := 350, aFavor := 200, enContra := 100 }) = none := by
   decide
 
-/-- [CE 113.3] Pasados los dos primeros días del plazo ya no cabe moción alternativa. -/
+/-- [CE 113.3] Pasados los dos primeros días del plazo ya no cabe moción alternativa. El plazo se mide
+desde la primera moción, no desde la que se pretende presentar. -/
 theorem sin_alternativas_fuera_de_plazo (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (h : ¬ m.AdmiteAlternativaEn cal dia) :
+    (h : ¬ primera.AdmiteAlternativaEn cal dia) :
     transicion cal primera m .presentada (.alternativa dia) = none := by
   simp only [transicion]
   rw [ite_eq_right h]
 
-/-- [CE 113.3] Dentro de los dos primeros días del plazo cabe moción alternativa. -/
+/-- [CE 113.3] Dentro de los dos primeros días del plazo cabe moción alternativa: la ventana la abre la
+primera moción. -/
 theorem con_alternativa_en_plazo (cal : Calendario) (primera m : Mocion) (dia : Dia)
-    (h : m.AdmiteAlternativaEn cal dia) :
+    (h : primera.AdmiteAlternativaEn cal dia) :
     transicion cal primera m .presentada (.alternativa dia) = some .presentada := by
   simp only [transicion]
   rw [ite_eq_left h]
+
+/-- [CE 113.3] La alternativa presentada en plazo no reabre la ventana: con la primera moción presentada
+el viernes 4, una alternativa se presenta el lunes 7 y otra ya no cabe el miércoles 9, aunque contada
+desde la del lunes 7 sí cabría. -/
+example :
+    transicion Calendario.conFinesDeSemana
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 4, sesion := 1 }
+      { candidato := 2, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
+      .presentada (.alternativa 9) = none := by
+  decide
+
+/-- Contraste con la anterior: medida desde una moción presentada el lunes 7, el miércoles 9 sí está
+dentro de los dos días hábiles. -/
+example :
+    transicion Calendario.conFinesDeSemana
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
+      { candidato := 2, firmantes := List.range 35, diputados := 350, presentacion := 7, sesion := 1 }
+      .presentada (.alternativa 9) = some .presentada := by
+  decide
 
 /-- [CE 113.4] Una moción que comparte signatarios con otra rechazada en el mismo periodo de sesiones
 no es admisible. -/

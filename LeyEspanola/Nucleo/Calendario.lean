@@ -89,7 +89,7 @@ example : conFinesDeSemana.DentroDeHabiles 4 8 2 := by decide
 example : ¬ conFinesDeSemana.DentroDeHabiles 4 9 2 := by decide
 -- En días naturales, el martes ya queda fuera.
 example : ¬ naturales.DentroDeHabiles 4 8 2 := by decide
--- Cinco días hábiles desde el viernes 4 se cumplen el jueves 11, no el miércoles 10.
+-- Cinco días hábiles desde el viernes 4 se cumplen el viernes 11, no el jueves 10.
 example : conFinesDeSemana.TranscurridosHabiles 4 11 5 := by decide
 example : ¬ conFinesDeSemana.TranscurridosHabiles 4 10 5 := by decide
 

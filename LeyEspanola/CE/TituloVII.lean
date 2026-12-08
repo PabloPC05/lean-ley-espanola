@@ -1580,7 +1580,13 @@ theorem la_comunidad_aplica_la_estabilidad_dentro_de_los_limites :
 /-! ## Tribunal de Cuentas (art. 136) -/
 
 /-- [CE 136.1] El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas y de la
-gestión económica del Estado, así como del sector público. -/
+gestión económica del Estado, así como del sector público.
+
+Interpretación: «supremo» atribuye la fiscalización superior, no la exclusividad; los entes de
+control externo autonómicos no están en el tipo `Organo` y el módulo no los enjuicia.
+Caso: la Cámara de Cuentas de una Comunidad Autónoma fiscaliza su sector público autonómico sin
+infringir el art. 136.1; leído como «único», el modelo la declararía incompatible.
+Fuente: Sinopsis del art. 136, apartado 6 (STC 187/1988 y STC 18/1991, art. 153.d CE). -/
 def EsElSupremoFiscalizador : Organo → Prop
   | .tribunalCuentas => True
   | _ => False
@@ -1590,7 +1596,7 @@ instance : DecidablePred EsElSupremoFiscalizador := fun o => by
 
 /-- [CE 136.1] El Tribunal de Cuentas dependerá directamente de las Cortes Generales. -/
 def DependeDeLasCortes : Organo → Prop
-  | .cortesGenerales => True
+  | .tribunalCuentas => True
   | _ => False
 
 instance : DecidablePred DependeDeLasCortes := fun o => by
@@ -1600,12 +1606,17 @@ instance : DecidablePred DependeDeLasCortes := fun o => by
 structure ExamenDeLaCuentaGeneral where
   /-- ¿Lo ejerce el Tribunal de Cuentas? -/
   loEjerceElTribunal : Bool := false
-  /-- ¿Lo ejerce por delegación de las Cortes Generales, y no como competencia propia? -/
+  /-- ¿Lo ejerce por delegación de las Cortes Generales? -/
   porDelegacionDeLasCortes : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 136.1] El Tribunal de Cuentas ejerce por delegación de las Cortes Generales el examen y
-comprobación de la Cuenta General del Estado: no es una competencia propia del Tribunal. -/
+comprobación de la Cuenta General del Estado: no la ejerce desligada de las Cortes.
+
+Interpretación: la delegación es la fórmula literal de vinculación institucional, no una
+delegación revocable: la función es del Tribunal y las Cortes no pueden avocarla.
+Caso: unas Cortes que acordaran asumir directamente el examen no lo convierten en conforme.
+Fuente: Sinopsis del art. 136, apartados 1 y 5; art. 1.2 LO 2/1982 (LOTCu). -/
 def ExamenDeLaCuentaGeneral.Conforme (e : ExamenDeLaCuentaGeneral) : Prop :=
   e.loEjerceElTribunal = true ∧ e.porDelegacionDeLasCortes = true
 
@@ -1614,20 +1625,20 @@ instance (e : ExamenDeLaCuentaGeneral) : Decidable e.Conforme :=
 
 example : EsElSupremoFiscalizador .tribunalCuentas := by decide
 example : ¬ EsElSupremoFiscalizador .tribunalConstitucional := by decide
-example : DependeDeLasCortes .cortesGenerales := by decide
+example : DependeDeLasCortes .tribunalCuentas := by decide
 example : ¬ DependeDeLasCortes .gobierno := by decide
 example : (⟨true, true⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
-/-- Un Tribunal que examinara la Cuenta General como competencia propia no cumple el art. 136.1. -/
+/-- Un examen de la Cuenta General desligado de la delegación de las Cortes no cumple el 136.1. -/
 example : ¬ (⟨true, false⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
 example : ¬ (⟨false, true⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
 
-/-- El Tribunal de Cuentas depende de las Cortes y no del Gobierno ([CE 136.1]). -/
-theorem el_tribunal_de_cuentas_no_depende_del_gobierno :
-    DependeDeLasCortes .cortesGenerales ∧ ¬ DependeDeLasCortes .gobierno := by
+/-- El Tribunal de Cuentas depende directamente de las Cortes y el Gobierno no ([CE 136.1]). -/
+theorem el_tribunal_de_cuentas_depende_de_las_cortes_y_no_del_gobierno :
+    DependeDeLasCortes .tribunalCuentas ∧ ¬ DependeDeLasCortes .gobierno := by
   decide
 
-/-- La Cuenta General no la examina el Tribunal por competencia propia: obra por delegación de las
-Cortes ([CE 136.1]). -/
+/-- El examen de la Cuenta General requiere ejercer la función por delegación de las Cortes
+([CE 136.1]). -/
 theorem el_examen_de_la_cuenta_general_es_por_delegacion (e : ExamenDeLaCuentaGeneral)
     (h : e.porDelegacionDeLasCortes = false) : ¬ e.Conforme := by
   simp [ExamenDeLaCuentaGeneral.Conforme, h]
@@ -1653,6 +1664,8 @@ example : ¬ RendicionDeCuentas.Valida ⟨true, false⟩ := by decide
 
 /-- Informe anual del Tribunal de Cuentas. -/
 structure InformeAnual where
+  /-- Plazo con que se remite: el texto lo fija anual. -/
+  periodicidad : Plazo := ⟨1, .anios⟩
   /-- Órgano al que se remite. -/
   destinatario : Organo := .cortesGenerales
   /-- ¿Hay, a juicio del Tribunal, infracciones o responsabilidades en que se hubiere incurrido? -/
@@ -1665,13 +1678,17 @@ structure InformeAnual where
 Cortes Generales un informe anual en el que, cuando proceda, comunicará las infracciones o
 responsabilidades en que, a su juicio, se hubiere incurrido. -/
 def InformeAnual.Valido (i : InformeAnual) : Prop :=
-  i.destinatario = .cortesGenerales ∧ (i.hayInfracciones = true → i.comunicaInfracciones = true)
+  i.periodicidad.EsAnual ∧
+    i.destinatario = .cortesGenerales ∧
+      (i.hayInfracciones = true → i.comunicaInfracciones = true)
 
 instance (i : InformeAnual) : Decidable i.Valido :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : InformeAnual.Valido { comunicaInfracciones := false } := by decide
 example : ¬ InformeAnual.Valido { destinatario := .gobierno } := by decide
+/-- Un informe con periodicidad bienal no cumple el carácter anual del art. 136.2. -/
+example : ¬ InformeAnual.Valido { periodicidad := ⟨2, .anios⟩ } := by decide
 /-- Un informe que aprecia infracciones y no las comunica no cumple el art. 136.2. -/
 example : ¬ InformeAnual.Valido { hayInfracciones := true, comunicaInfracciones := false } := by
   decide
@@ -1687,12 +1704,6 @@ theorem las_infracciones_se_comunican (i : InformeAnual) (h : i.hayInfracciones 
     (h2 : i.comunicaInfracciones = false) : ¬ i.Valido := by
   simp [InformeAnual.Valido, h, h2]
 
-/-- Sujetos con las garantías del art. 136.3. -/
-inductive SujetoConGarantias where
-  | juez
-  | miembroDelTribunalDeCuentas
-  deriving Repr, DecidableEq
-
 /-- Garantías de independencia, inamovilidad y régimen de incompatibilidades. -/
 structure Garantias where
   independencia : Bool
@@ -1705,12 +1716,6 @@ structure Garantias where
 -- ENLACE: CE arts. 117.1 y 127.2 (TituloVI) -/
 def garantiasDeLosJueces : Garantias := ⟨true, true, true⟩
 
-/-- [CE 136.3] Las garantías del miembro del Tribunal de Cuentas son, por definición, las del Juez:
-el precepto no permite configurarlas aparte. -/
-def garantiasDe : SujetoConGarantias → Garantias
-  | .juez => garantiasDeLosJueces
-  | .miembroDelTribunalDeCuentas => garantiasDeLosJueces
-
 /-- ¿Cubre el régimen `a` todas las garantías que reconoce el régimen `b`? -/
 def Garantias.Cubre (a b : Garantias) : Prop :=
   (b.independencia = true → a.independencia = true) ∧
@@ -1720,37 +1725,79 @@ def Garantias.Cubre (a b : Garantias) : Prop :=
 instance (a b : Garantias) : Decidable (a.Cubre b) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-example : (garantiasDe .miembroDelTribunalDeCuentas).independencia = true := by decide
-example : (garantiasDe .juez).inamovilidad = true := by decide
-example : (garantiasDe .miembroDelTribunalDeCuentas).Cubre (garantiasDe .juez) := by decide
-/-- Un miembro del Tribunal de Cuentas sin la independencia de los Jueces no cumple el art. 136.3. -/
-example : ¬ ((⟨false, true, true⟩ : Garantias).Cubre (garantiasDe .juez)) := by decide
+/-- Régimen de garantías de los miembros del Tribunal de Cuentas. -/
+structure GarantiasDeLosMiembros where
+  garantias : Garantias := ⟨true, true, true⟩
+  deriving Repr, DecidableEq
 
-/-- Los miembros del Tribunal de Cuentas tienen exactamente las garantías de los Jueces: no hay un
-régimen propio con menos independencia, inamovilidad o incompatibilidades ([CE 136.3]). -/
-theorem los_miembros_del_tribunal_de_cuentas_como_los_jueces :
-    garantiasDe .miembroDelTribunalDeCuentas = garantiasDe .juez := by
-  decide
+/-- [CE 136.3] Los miembros del Tribunal de Cuentas gozarán de la misma independencia e
+inamovilidad y estarán sometidos a las mismas incompatibilidades que los Jueces.
 
-/-- Cualquier régimen de garantías que cubra el de los Jueces cubre también el del miembro del
-Tribunal de Cuentas ([CE 136.3]). -/
-theorem las_garantias_del_tribunal_de_cuentas_siguen_a_las_del_juez (g : Garantias) :
-    g.Cubre (garantiasDe .miembroDelTribunalDeCuentas) ↔ g.Cubre garantiasDeLosJueces := by
-  rw [show garantiasDe .miembroDelTribunalDeCuentas = garantiasDeLosJueces from rfl]
+Interpretación: «las mismas» opera como suelo de garantías, no como identidad cerrada: caben
+incompatibilidades adicionales, pero nunca menos independencia, inamovilidad o
+incompatibilidades que los Jueces.
+Caso: una ley orgánica que añadiera una incompatibilidad adicional a los Consejeros cumple; una
+que permitiera al Consejero ser consejero de una sociedad participada por el Estado, no.
+Fuente: Sinopsis del art. 136, apartado 2 (art. 33.1 LO 2/1982, LOTCu, remite a la LOPJ en
+incompatibilidades). -/
+def GarantiasDeLosMiembros.Conforme (m : GarantiasDeLosMiembros) : Prop :=
+  m.garantias.Cubre garantiasDeLosJueces
+
+instance (m : GarantiasDeLosMiembros) : Decidable m.Conforme :=
+  inferInstanceAs (Decidable (Garantias.Cubre _ _))
+
+example : (GarantiasDeLosMiembros.mk ⟨true, true, true⟩).Conforme := by decide
+/-- Un miembro del Tribunal de Cuentas sin la independencia de los Jueces no cumple el 136.3. -/
+example : ¬ (GarantiasDeLosMiembros.mk ⟨false, true, true⟩).Conforme := by decide
+example : ¬ (GarantiasDeLosMiembros.mk ⟨true, false, true⟩).Conforme := by decide
+example : ¬ (GarantiasDeLosMiembros.mk ⟨true, true, false⟩).Conforme := by decide
+
+/-- Sin la independencia de los Jueces el régimen de los miembros del Tribunal de Cuentas no
+cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_independencia_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.independencia = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Sin la inamovilidad de los Jueces el régimen no cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_inamovilidad_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.inamovilidad = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Sin el régimen de incompatibilidades de los Jueces no se cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_incompatibilidades_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.incompatibilidades = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Regulación del Tribunal de Cuentas. -/
+structure RegulacionDelTribunal where
+  /-- Tipo de norma que regula el Tribunal de Cuentas. -/
+  norma : TipoNorma := .leyOrganica
+  /-- ¿Regula su composición? -/
+  composicion : Bool := true
+  /-- ¿Regula su organización? -/
+  organizacion : Bool := true
+  /-- ¿Regula sus funciones? -/
+  funciones : Bool := true
+  deriving Repr, DecidableEq
 
 /-- [CE 136.4] Una ley orgánica regulará la composición, organización y funciones del Tribunal de
 Cuentas. -/
-def RegulaTribunalDeCuentas (t : TipoNorma) : Prop := t = .leyOrganica
+def RegulacionDelTribunal.Conforme (r : RegulacionDelTribunal) : Prop :=
+  r.norma = .leyOrganica ∧
+    r.composicion = true ∧ r.organizacion = true ∧ r.funciones = true
 
-instance (t : TipoNorma) : Decidable (RegulaTribunalDeCuentas t) :=
-  inferInstanceAs (Decidable (_ = _))
+instance (r : RegulacionDelTribunal) : Decidable r.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
-example : RegulaTribunalDeCuentas .leyOrganica := by decide
-example : ¬ RegulaTribunalDeCuentas .leyOrdinaria := by decide
+example : RegulacionDelTribunal.Conforme {} := by decide
+example : ¬ RegulacionDelTribunal.Conforme { norma := .leyOrdinaria } := by decide
+example : ¬ RegulacionDelTribunal.Conforme { funciones := false } := by decide
 
-/-- La ley del Tribunal de Cuentas es orgánica ([CE 136.4]). -/
-theorem el_tribunal_de_cuentas_se_regula_por_ley_organica :
-    ¬ RegulaTribunalDeCuentas .leyOrdinaria := by decide
+/-- La composición, organización y funciones del Tribunal de Cuentas requieren ley orgánica
+([CE 136.4]). -/
+theorem el_tribunal_de_cuentas_se_regula_por_ley_organica (r : RegulacionDelTribunal)
+    (h : r.norma ≠ .leyOrganica) : ¬ r.Conforme := by
+  simp [RegulacionDelTribunal.Conforme, h]
 
 /-! ## Propuestas para el núcleo
 

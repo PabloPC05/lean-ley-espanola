@@ -71,15 +71,35 @@ Simplificaciones:
 * [CE 87.3] [CE 92.3] Lo que la Constitución deja a los Reglamentos de las Cámaras o a una ley
   orgánica de desarrollo se modela como parámetro o comprobando solo lo que fija la Constitución.
   Caso: una iniciativa popular sobre los Presupuestos no está excluida por el art. 87.3, que no la
-  nombra, pero sí por la LO 3/1984, que el modelo no aplica.
-  Fuente: Sinopsis del art. 87 (https://constitucion.congreso.es/detalle-articulo?numero=87): la LO
-  3/1984 excluye más materias que la Constitución y añade requisitos (exposición de motivos, plazo de
-  nueve meses ampliable a tres).
+  nombra, pero sí por la LO 3/1984, que el modelo no aplica. La exclusión no la inventa la ley
+  orgánica: tiene su origen en los arts. 134.1 y 131 CE —los Presupuestos Generales del Estado y la
+  planificación económica—, y el art. 2.5 de la LO 3/1984 se limita a recogerla.
+  Fuente: LO 3/1984, art. 2.5 (https://www.boe.es/buscar/act.php?id=BOE-A-1984-7249), que excluye
+  «las mencionadas en los artículos 131 y 134.1 de la Constitución»: la exclusión es remisión a la
+  Constitución, no invención de la ley orgánica; Sinopsis del art. 87
+  (https://constitucion.congreso.es/detalle-articulo?numero=87): la LO 3/1984 excluye más materias
+  que el art. 87.3 y añade requisitos propios (exposición de motivos, plazo de nueve meses ampliable
+  a tres).
 * [CE 81.1] [CE 82.3] El procedimiento interno de las Cámaras (mesa, ponencia, comisión, pleno) no
   está en la Constitución y no se modela.
   Caso: un proyecto sin ponencia constituida no se distingue de otro con ella; para la validez
   constitucional da igual.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: CE 81.1 y 82.3, que no regulan el procedimiento interno; RC arts. 113 y 114 (la Comisión
+  nombra una Ponencia y el debate en Comisión se hace artículo por artículo).
+* [CE 92.1] El referéndum del art. 92 es consultivo: la Constitución no liga consecuencia jurídica
+  alguna a su resultado, de modo que se comprueba quién puede convocarlo y en qué orden, no qué se
+  hace con el resultado. La iniciativa es solo del Presidente del Gobierno
+  (`propuestaDelPresidente`), y por eso quedan fuera las consultas autonómicas: la autorización de
+  consultas populares por vía de referéndum es competencia exclusiva del Estado.
+  Caso: un parlamento autonómico convoca una «consulta popular» al cuerpo electoral sobre una
+  decisión política propia; no encaja en `ConvocatoriaReferendum`, porque no hay propuesta del
+  Presidente del Gobierno ni autorización del Congreso, y tampoco vale modelarla añadiéndole un
+  convocante autonómico: el sujeto consultado es el cuerpo electoral y la competencia es del Estado.
+  Fuente: CE 92.1 («referéndum consultivo») y 92.2; LO 2/1980 art. 2.1 (la autorización para la
+  convocatoria de consultas populares por vía de referéndum, en cualquiera de sus modalidades, es
+  competencia exclusiva del Estado); STC 103/2008, de 11 de septiembre, FJ 2 (la consulta al cuerpo
+  electoral por vía de referéndum queda en la reserva del art. 149.1.32 CE); Sinopsis del art. 92
+  (https://constitucion.congreso.es/detalle-articulo?numero=92).
 
 Interpretación: el «régimen de las Comunidades Autónomas» ([CE 86.1]) es la alteración directa y
 positiva del régimen competencial autonómico —el objeto de las leyes delimitadoras de competencias y
@@ -218,11 +238,14 @@ inductive ClaseDelegacion where
 /-- [CE 82.2] Vehículo de la delegación legislativa: el texto solo admite dos, la ley de bases para
 los textos articulados y la ley ordinaria para el refundido. `Nucleo/Normas.lean` no tiene
 constructor de ley de bases, así que se declara aquí.
-
+Simplificación: el tipo es local porque `Nucleo/Normas.lean` no conoce la ley de bases; se prefiere
+esto a añadir un `TipoNorma.leyDeBases` al núcleo, que obligaría a revisar todas las coincidencias
+exhaustivas sobre `TipoNorma` de los demás títulos.
 Caso: una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que pide
-ley ordinaria; el tipo permite distinguirlas.
-Fuente: Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): las dos
-modalidades son la ley de bases, para textos articulados, y la ley ordinaria, para refundir. -/
+ley ordinaria; el tipo local permite distinguirlas sin tocar el vocabulario común.
+Fuente: CE art. 82.2 y Sinopsis del art. 82
+(https://constitucion.congreso.es/detalle-articulo?numero=82): las dos modalidades son la ley de
+bases, para textos articulados, y la ley ordinaria, para refundir. -/
 inductive VehiculoDeLaDelegacion where
   /-- [CE 82.2] [CE 82.4] [CE 83] Ley de bases. -/
   | leyDeBases
@@ -240,7 +263,18 @@ structure LeyDeBases where
   deriving Repr, DecidableEq
 
 /-- [CE 83] Las leyes de bases no pueden autorizar la modificación de sí mismas ni facultar para
-dictar normas con carácter retroactivo. -/
+dictar normas con carácter retroactivo.
+Interpretación: las dos prohibiciones se comprueban solo cuando el objeto es formar textos
+articulados, porque su sujeto son las leyes de bases: una ley ordinaria de refundición no es ley de
+bases y no puede incurrir en ellas, de modo que a la modalidad del art. 82.5 no se le exige
+`Conforme`.
+Caso: una delegación para refundir con `alcance := some .soloTextoUnico` sigue siendo válida aunque
+su campo `leyDeBases` se rellenara con `autorizaModificarLaPropiaLeyDeBases := true`: el art. 83 no
+habla de esa ley, sino de la ley de bases.
+Fuente: CE art. 83 («Las leyes de bases no podrán en ningún caso…»); Sinopsis del art. 83
+(https://constitucion.congreso.es/detalle-articulo?numero=83) y del art. 85
+(https://constitucion.congreso.es/detalle-articulo?numero=85), que dice que las dos normas del art.
+83 «atañen específicamente a la delegación mediante Ley de bases». -/
 def LeyDeBases.Conforme (l : LeyDeBases) : Prop :=
   l.autorizaModificarLaPropiaLeyDeBases = false ∧ l.facultaNormasRetroactivas = false
 
@@ -288,8 +322,14 @@ structure Delegacion where
   controlesAdicionales : List String
   deriving Repr
 
-/-- [CE 82.3] ¿Fija la delegación un plazo para su ejercicio? Un plazo de cero no es plazo: el
-texto exige «fijación del plazo» y no cabe entender cumplido el requisito con una duración nula. -/
+/-- [CE 82.3] ¿Fija la delegación un plazo para su ejercicio?
+Interpretación: un plazo de cero no cumple el «con fijación del plazo para su ejercicio», porque una
+duración nula equivale a la delegación por tiempo indeterminado que el mismo apartado prohíbe.
+Caso: una delegación con `plazo := some (Plazo.dias 0)` no es válida; con `some (Plazo.dias 1)`, sí.
+Fuente: CE art. 82.3 («con fijación del plazo para su ejercicio»; «No podrá entenderse concedida de
+modo implícito o por tiempo indeterminado»); Sinopsis del art. 82
+(https://constitucion.congreso.es/detalle-articulo?numero=82): el plazo excluye «tanto la delegación
+sin plazo como la fijación de plazos tan dilatados que conviertan en inoperante este requisito». -/
 def Delegacion.PlazoFijado (d : Delegacion) : Prop :=
   match d.plazo with
   | none => False
@@ -409,7 +449,15 @@ theorem los_estatutos_no_se_delegan : ¬ ({ delegacionTipica with
   decide
 
 /-- [CE 82.3] La delegación se agota por el uso que de ella haga el Gobierno con la publicación de
-la norma: agotada, ya no habilita para dictar otra. -/
+la norma: agotada, ya no habilita para dictar otra.
+Interpretación: el agotamiento no invalida la delegación —sigue siendo un título válido para la
+norma ya publicada— sino que le quita la habilitación para dictar otra; por eso `PuedeDictar` es
+`Valida ∧ agotada = false` y no una condición de validez.
+Caso: una ley de bases usada para publicar el texto articulado sigue siendo una delegación válida,
+pero el Gobierno no puede dictar con ella un segundo texto articulado.
+Fuente: CE art. 82.3 («La delegación se agota por el uso que de ella haga el Gobierno mediante la
+publicación de la norma correspondiente»); Sinopsis del art. 82
+(https://constitucion.congreso.es/detalle-articulo?numero=82), requisitos objetivos del apartado 3. -/
 def Delegacion.PuedeDictar (d : Delegacion) : Prop := d.Valida ∧ d.agotada = false
 
 instance (d : Delegacion) : Decidable d.PuedeDictar :=
@@ -436,8 +484,18 @@ theorem los_textos_articulados_van_por_ley_de_bases (d : Delegacion) (h : d.Vali
   (h.2.2.2.2.2.1 hc).1
 
 /-- [CE 82.6] Las fórmulas adicionales de control que la ley de delegación puede establecer no
-condicionan su validez. Queda fuera el «sin perjuicio de la competencia propia de los Tribunales»,
-que pertenece al Título VI y aquí no se modela. -/
+condicionan su validez.
+Simplificación: queda fuera la cláusula «sin perjuicio de la competencia propia de los Tribunales»,
+que ancla el control judicial del exceso de delegación (*ultra vires*). El modelo no tiene
+jurisdicción ni formaliza el Título VI, así que `controlesAdicionales` solo recoge las fórmulas de
+control que la ley añade, y dar por buena la delegación no dice nada del acierto del decreto
+legislativo que la ejercita.
+Caso: una ley de bases que se excediera del mandato recibido sigue siendo aquí una delegación
+válida; que el decreto legislativo se haya salido del mandato se corrige ante los Tribunales, no
+cambiando el resultado de `Valida`.
+Fuente: CE art. 82.6 y Sinopsis del art. 82
+(https://constitucion.congreso.es/detalle-articulo?numero=82): del precepto se derivan dos controles
+*ex post*, el jurisdiccional y el parlamentario (RC arts. 152 y 153). -/
 theorem los_controles_adicionales_no_invalidan (d : Delegacion) (c : List String)
     (h : d.Valida) : ({ d with controlesAdicionales := c } : Delegacion).Valida := h
 
@@ -536,7 +594,10 @@ Decreto Legislativo, no está en la fuente, que dice que el precepto «carece de
 propio», y se añade para que el título sea único.
 Caso: una disposición del Gobierno con rango de ley no delegada (un decreto-ley) no es Decreto
 Legislativo: el modelo devuelve `none`.
-Fuente: no encontrada en las fuentes admitidas. -/
+Fuente: Sinopsis del art. 85 (https://constitucion.congreso.es/detalle-articulo?numero=85): los
+artículos 83, 84 y «especialmente» el 85 «carecen de contenido jurídico propio y sólo se entienden en
+relación con el artículo 82», de donde se sigue que el título se pega a la legislación delegada y no
+al revés; CE art. 85. -/
 def TituloQueCorresponde (contieneLegislacionDelegada : Bool) : Option TipoNorma :=
   if contieneLegislacionDelegada then some .decretoLegislativo else none
 
@@ -687,10 +748,10 @@ def DecretoLey.Permitido (d : DecretoLey) (c : Criterios := {}) : Prop :=
 instance (d : DecretoLey) (c : Criterios) : Decidable (d.Permitido c) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Calendario con el que se computan los treinta días del art. 86.2 cuando no se indica otro: días
-naturales, en los que todos los días cuentan. Quien quiera contrastar la práctica del Congreso pasa
-`Calendario.conFinesDeSemana` —sin sábados ni domingos, con los festivos y los períodos sin sesiones
-como dato—, que es el cómputo en días hábiles de los arts. 90.1 y 151.1 RC.
+/-- [CE 86.2] Calendario con el que se computan los treinta días del art. 86.2 cuando no se indica
+otro: días naturales, en los que todos los días cuentan. Quien quiera contrastar la práctica del
+Congreso pasa `Calendario.conFinesDeSemana` —sin sábados ni domingos, con los festivos y los períodos
+sin sesiones como dato—, que es el cómputo en días hábiles de los arts. 90.1 y 151.1 RC.
 
 Interpretación: el plazo de los treinta días del art. 86.2 se cuenta en días naturales. Es un plazo
 que fija la Constitución y no el Reglamento, y la regla del art. 90.1 RC —«los plazos señalados por
@@ -1010,22 +1071,40 @@ structure IniciativaAutonomica where
   delegados : Nat
   deriving Repr, DecidableEq
 
-/-- [CE 87.2] Solo cabe delegar un máximo de tres miembros de la Asamblea. -/
-def IniciativaAutonomica.Conforme (i : IniciativaAutonomica) : Prop := i.delegados ≤ 3
+/-- [CE 87.2] El tope de tres miembros delegados rige solo para la proposición de ley que la
+Asamblea remite a la Mesa del Congreso. La solicitud al Gobierno de que adopte un proyecto de ley no
+lleva delegación ante la Cámara, así que no tiene tope.
+Interpretación: el «delegando ante dicha Cámara un máximo de tres miembros de la Asamblea
+encargados de su defensa» del art. 87.2 cae sobre el segundo término de la disyuntiva —la remisión
+de una proposición de ley a la Mesa del Congreso—, no sobre los dos: la delegación sirve para
+defender ante el Congreso lo que se le remite, y lo que se solicita al Gobierno no se defiende ante
+la Cámara.
+Caso: una Asamblea solicita del Gobierno la adopción de un proyecto de ley y designa cinco miembros
+para su defensa ante el Congreso: la iniciativa es conforme, porque la solicitud no lleva
+delegación; cinco delegados de una proposición de ley, en cambio, no caben.
+Fuente: CE 87.2; RC art. 127 (fuentes/es/BOE-A-1982-5196.md), que da la defensa de la proposición
+en el trámite de toma en consideración a «la Delegación de aquélla» y solo para las proposiciones de
+ley de las Comunidades Autónomas; Sinopsis del art. 87
+(https://constitucion.congreso.es/detalle-articulo?numero=87). -/
+def IniciativaAutonomica.Conforme (i : IniciativaAutonomica) : Prop :=
+  i.via = .proposicionDeLey → i.delegados ≤ 3
 
 instance (i : IniciativaAutonomica) : Decidable i.Conforme :=
-  inferInstanceAs (Decidable (_ ≤ _))
+  inferInstanceAs (Decidable (_ → _))
 
-/-- [CE 87.2] Tres delegados caben; cuatro no. -/
+/-- [CE 87.2] Tres delegados caben en una proposición de ley; cuatro no. -/
 example : IniciativaAutonomica.Conforme ⟨.proposicionDeLey, 3⟩ := by decide
 example : ¬ IniciativaAutonomica.Conforme ⟨.proposicionDeLey, 4⟩ := by decide
 
-/-- [CE 87.2] Cuatro miembros delegados exceden el máximo de tres que fija el texto. -/
-theorem no_caben_mas_de_tres_delegados (i : IniciativaAutonomica) (h : 3 < i.delegados) :
-    ¬ i.Conforme := by
+/-- [CE 87.2] La solicitud de proyecto al Gobierno no lleva tope de delegados: cinco caben. -/
+example : IniciativaAutonomica.Conforme ⟨.solicitudDeProyecto, 5⟩ := by decide
+
+/-- [CE 87.2] Cuatro miembros delegados exceden el máximo de tres que fija el texto para la
+proposición de ley. -/
+theorem no_caben_mas_de_tres_delegados (i : IniciativaAutonomica)
+    (hv : i.via = .proposicionDeLey) (h : 3 < i.delegados) : ¬ i.Conforme := by
   intro hi
-  simp only [IniciativaAutonomica.Conforme] at hi
-  omega
+  exact absurd (hi hv) (Nat.not_le.mpr h)
 
 /-- [CE 87.3] Materias en las que no procede la iniciativa popular: las propias de ley orgánica, las
 tributarias, las de carácter internacional y lo relativo a la prerrogativa de gracia. -/
@@ -1105,7 +1184,24 @@ structure ProyectoDeLey where
   deriving Repr, DecidableEq
 
 /-- [CE 88] Los proyectos de ley se aprueban en Consejo de Ministros y llevan exposición de motivos
-y antecedentes. -/
+y antecedentes.
+
+Interpretación: «en Consejo de Ministros» es el órgano colegiado, no el Presidente ni un Ministro
+solo: el art. 88 usa «Consejo de Ministros» donde el art. 87.1 dice «Gobierno». El modelo toma como
+dato quién aprobó y comprueba solo el hecho.
+Caso: un proyecto aprobado por el Presidente del Gobierno y presentado con sus documentos no es
+conforme.
+Fuente: Sinopsis del art. 88 (https://constitucion.congreso.es/detalle-articulo?numero=88): «la
+atribución de la iniciativa al Gobierno como órgano colegiado»; Ley 50/1997, art. 5.1.a.
+
+Simplificación: la falta de exposición de motivos o de antecedentes se comprueba como defecto de
+forma del art. 88, no como causa de invalidez de la ley resultante.
+Caso: un proyecto aprobado en Consejo con exposición de motivos y sin antecedentes da `Conforme`
+falso, pero la ley que salga de él no es inconstitucional por eso mientras no menoscabe el ius in
+officium.
+Fuente: CE 88; Reglamento del Congreso, art. 109 (fuentes/es/BOE-A-1982-5196.md), que no prevé
+sanción de inadmisibilidad; Sinopsis del art. 88 y SSTC 35/1984 y 108/1986: el defecto «sólo tendría
+relevancia si hubiese menoscabado los derechos de Diputados o grupos parlamentarios». -/
 def ProyectoDeLey.Aprobado (p : ProyectoDeLey) : Prop :=
   p.aprobadoEnConsejoDeMinistros = true ∧ p.exposicionDeMotivos = true ∧ p.antecedentes = true
 
@@ -1153,7 +1249,24 @@ structure Reglamento where
 
 /-- [CE 89.1] El Reglamento es conforme si la prioridad debida a los proyectos de ley no impide el
 ejercicio de la iniciativa legislativa. Queda fuera el resto del contenido del Reglamento, al que la
-Constitución remite. -/
+Constitución remite.
+
+Interpretación: la prioridad es un mandato de ordenación de los trabajos dirigido a los Reglamentos
+cuyo contenido exigible es negativo: no puede cerrar el paso a las proposiciones. El modelo comprueba
+solo ese límite y no el lado positivo, que hoy no regula ningún Reglamento.
+Caso: un Reglamento que ordena los proyectos del Gobierno antes que las proposiciones es conforme;
+uno que no admite proposiciones mientras queden proyectos pendientes, no.
+Fuente: Sinopsis del art. 89 (https://constitucion.congreso.es/detalle-articulo?numero=89): «ambos
+Reglamentos obvian la cuestión de la prioridad», el art. 105 RS fue suprimido en la reforma de 12 de
+noviembre de 2025 y «esta prioridad no podría imponerse de tal modo que se evite finalmente el debate
+de las proposiciones de ley»; Reglamento del Senado, arts. 108.6 y 188 (conflicto de atribuciones por
+demora injustificada del Congreso).
+
+Simplificación: los cinco sujetos del art. 87 se reducen a un solo `Bool`, así que el modelo no
+distingue un Reglamento que cierra solo la iniciativa popular.
+Caso: un Reglamento que admite proposiciones de diputados y senadores pero no la iniciativa popular
+da `Conforme` verdadero, y no debería.
+Fuente: CE 87.1, 87.2 y 87.3. -/
 def Reglamento.Conforme (r : Reglamento) : Prop := r.laPrioridadImpideLaIniciativa = false
 
 instance (r : Reglamento) : Decidable r.Conforme :=
@@ -1172,30 +1285,41 @@ theorem la_prioridad_no_puede_cerrar_la_iniciativa (r : Reglamento)
 structure ProposicionDeLey where
   /-- Cámara que la toma en consideración. -/
   consideradaPor : Camara
-  /-- Cámara en la que se tramita. -/
+  /-- Cámara en la que se tramita en primer trámite tras la toma en consideración. -/
   tramitadaEn : Camara
+  /-- ¿La somete el Congreso a una nueva toma en consideración? El art. 89.2 y el RC art. 125 la
+  excluyen. -/
+  nuevaTomaEnConsideracionEnElCongreso : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 89.2] Las proposiciones de ley que tome en consideración el Senado se remiten al Congreso
-para su trámite en éste como tal proposición. -/
+para su trámite en éste como tal proposición, sin nueva toma en consideración.
+
+Interpretación: `tramitadaEn` es el primer trámite de la proposición, el que se abre tras la toma en
+consideración, no el paso posterior por el Senado del art. 90; por eso la condición no se escribe
+como implicación desde `consideradaPor`, que absolvería a cualquier proposición que no venga del
+Senado aunque se tramitara en el Senado.
+Caso: una proposición tomada en consideración por el Congreso y tramitada en el Senado no es
+conforme; con la implicación lo era por ser falso el antecedente.
+Fuente: CE 89.2; Reglamento del Congreso, art. 125 (fuentes/es/BOE-A-1982-5196.md): «serán tramitadas
+por el Congreso como tales proposiciones de ley, excluido el trámite de toma en consideración»;
+Reglamento del Senado, art. 108.5 (fuentes/es/BOE-A-1994-10830.md). -/
 def ProposicionDeLey.SeRemiteAlCongreso (p : ProposicionDeLey) : Prop :=
-  p.consideradaPor = .senado → p.tramitadaEn = .congreso
+  p.tramitadaEn = .congreso ∧ p.nuevaTomaEnConsideracionEnElCongreso = false
 
-instance (p : ProposicionDeLey) : Decidable p.SeRemiteAlCongreso := by
-  unfold ProposicionDeLey.SeRemiteAlCongreso
-  infer_instance
+instance (p : ProposicionDeLey) : Decidable p.SeRemiteAlCongreso :=
+  inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 89.2] Tomada en consideración por el Senado, va al Congreso; tramitarla en el Senado no
-vale. -/
-example : ProposicionDeLey.SeRemiteAlCongreso ⟨.senado, .congreso⟩ := by decide
-example : ¬ ProposicionDeLey.SeRemiteAlCongreso ⟨.senado, .senado⟩ := by decide
-example : ProposicionDeLey.SeRemiteAlCongreso ⟨.congreso, .congreso⟩ := by decide
+/-- [CE 89.2] Tomada en consideración por el Senado, va al Congreso sin nueva toma en consideración;
+tramitarla en el Senado o repetir la toma en consideración no vale. -/
+example : ProposicionDeLey.SeRemiteAlCongreso ⟨.senado, .congreso, false⟩ := by decide
+example : ¬ ProposicionDeLey.SeRemiteAlCongreso ⟨.senado, .senado, false⟩ := by decide
+example : ¬ ProposicionDeLey.SeRemiteAlCongreso ⟨.congreso, .senado, false⟩ := by decide
+example : ¬ ProposicionDeLey.SeRemiteAlCongreso ⟨.senado, .congreso, true⟩ := by decide
 
-/-- [CE 89.2] Lo que el Senado toma en consideración no se tramita en el Senado: va al Congreso. -/
+/-- [CE 89.2] Toda proposición tomada en consideración se tramita en primer trámite en el Congreso. -/
 theorem lo_que_toma_en_consideracion_el_senado_va_al_congreso (p : ProposicionDeLey)
-    (h : p.SeRemiteAlCongreso) (hs : p.consideradaPor = .senado) : p.tramitadaEn = .congreso := by
-  simp only [ProposicionDeLey.SeRemiteAlCongreso] at h
-  exact h hs
+    (h : p.SeRemiteAlCongreso) : p.tramitadaEn = .congreso := h.1
 
 /-! ## Arts. 90 y 91. Paso por el Senado, sanción y publicación -/
 
@@ -1578,7 +1702,8 @@ structure ConvocatoriaReferendum where
   especialTrascendencia : Bool
   /-- [CE 92.2] Propuesta del Presidente del Gobierno. -/
   propuestaDelPresidente : Bool
-  /-- [CE 92.2] Autorización previa del Congreso de los Diputados, por mayoría absoluta. -/
+  /-- [CE 92.2] Autorización previa del Congreso de los Diputados. La mayoría absoluta no la fija
+  este apartado —solo pide la autorización previa—, sino la LO 2/1980, art. 6. -/
   autorizacionDelCongreso : Votacion
   /-- [CE 92.2] Convocatoria por el Rey. -/
   convocadoPorElRey : Bool
@@ -1593,13 +1718,18 @@ structure ConvocatoriaReferendum where
 /-- [CE 92.2] La convocatoria exige propuesta del Presidente del Gobierno, autorización previa del
 Congreso por mayoría absoluta y convocatoria por el Rey; además, la autorización ha de ser anterior a
 la propuesta y ésta a la convocatoria.
-
+Interpretación: la mayoría absoluta no la pone el art. 92.2, que solo pide la «previa autorización»
+del Congreso; la añade la LO 2/1980, art. 6, que la quiere «por mayoría absoluta, a solicitud del
+Presidente del Gobierno», y por eso se cuenta sobre los miembros de derecho (`Mayoria.absoluta`) y no
+sobre los presentes.
 Caso: si el Presidente propone el decreto el día 1 y el Congreso autoriza el día 5, la convocatoria no
-es conforme: la autorización había de ser previa.
-Fuente: CE art. 92.2 («previamente autorizada por el Congreso»); RC art. 161.1 (requiere la previa
-autorización del Congreso la propuesta de Decreto que eleve el Presidente al Rey); Sinopsis del art.
-92 (https://constitucion.congreso.es/detalle-articulo?numero=92), con la LO 2/1980, art. 6: la
-autorización exige mayoría absoluta de la Cámara, a petición del Presidente del Gobierno. -/
+es conforme: la autorización había de ser previa. Y con 150 votos a favor, 140 en contra y 60
+abstenciones sobre 350 no hay autorización, aunque los síes superen a los noes: hacen falta 176.
+Fuente: CE art. 92.2 («previamente autorizada por el Congreso de los Diputados»); RC art. 161.1
+(requiere la previa autorización del Congreso la propuesta de Decreto que eleve el Presidente al
+Rey); LO 2/1980, art. 6 («requerirá la previa autorización del Congreso de los Diputados por mayoría
+absoluta, a solicitud del Presidente del Gobierno»); Sinopsis del art. 92
+(https://constitucion.congreso.es/detalle-articulo?numero=92). -/
 def ConvocatoriaReferendum.Conforme (c : ConvocatoriaReferendum) : Prop :=
   c.propuestaDelPresidente = true ∧ Mayoria.absoluta.Alcanza c.autorizacionDelCongreso ∧
     c.convocadoPorElRey = true ∧

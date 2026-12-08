@@ -43,14 +43,15 @@ inductive Comicio where
   | autonomicas
   deriving Repr, DecidableEq
 
-/-- [CE 13.2] Derechos reconocidos en el art. 23: la excepción del precepto alcanza solo al sufragio
-activo y pasivo, no al acceso a funciones y cargos públicos del art. 23.2. -/
+/-- [CE 13.2] Derechos reconocidos en el art. 23: la excepción del precepto alcanza al sufragio
+activo y pasivo en las elecciones municipales, y no al acceso a funciones públicas ni a cargos
+públicos no electivos del art. 23.2. -/
 inductive DerechoDel23 where
   /-- Art. 23.1: sufragio activo. -/
   | sufragioActivo
-  /-- Art. 23.1: sufragio pasivo. -/
+  /-- Art. 23.2: sufragio pasivo; ser elegido es acceder a un cargo público. -/
   | sufragioPasivo
-  /-- Art. 23.2: acceder en condiciones de igualdad a las funciones y cargos públicos. -/
+  /-- Art. 23.2: acceder en condiciones de igualdad a las funciones públicas y cargos no electivos. -/
   | accesoAFuncionesYCargosPublicos
   deriving Repr, DecidableEq
 

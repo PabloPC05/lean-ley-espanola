@@ -57,8 +57,9 @@ que la variante se obtenga con `{ … with … }` de un solo campo.
 Los plazos se cuentan con `calendarioDeLosFlujos`, que se declara en este módulo y no en el núcleo:
 día 0 es lunes, sábados y domingos no son hábiles (los mismos que `Calendario.conFinesDeSemana`) y
 los meses van de fecha a fecha. Donde el módulo del paso no recibe un `Calendario` sino el número de
-días ya computado (`IntervencionSenado.dias`, `dosMeses`, `SolicitudReferendum.dias`), el flujo le
-pasa el número que ese calendario produce, y lo dice en cada caso.
+días ya computado (`IntervencionSenado.dias`, `dosMeses`), el flujo le pasa el número que ese
+calendario produce, y lo dice en cada caso. `SolicitudReferendum.dias` es también un número ya
+computado, pero de días hábiles: el escenario lo entrega contado y su «Simplificación» lo explica.
 
 ## Desajustes del modelo y lagunas encontrados
 
@@ -120,14 +121,17 @@ Caso: decreto de disolución el día 5 con elecciones el día 50 y estado de exc
 adelante.
 Fuente: texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar.
 
-Interpretación: los quince días del [CE 167.3] se cuentan en días naturales, porque
-`SolicitudReferendum.dias` es un dato y no recibe `Calendario`; el Reglamento del Congreso cuenta en
-días hábiles los plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no
-es uno de ellos.
-Caso: reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días
-naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría.
-Fuente: CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167
-(https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo.
+Interpretación: los quince días del [CE 167.3] son hábiles, contados desde el día siguiente al de la
+aprobación y con los sábados como hábiles. El Reglamento del Congreso cuenta en días hábiles solo los
+plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no es uno de ellos,
+pero el del Senado —que es el que desarrolla la solicitud de referéndum— computa en hábiles todos los
+días salvo previsión en contra y tiene por tales los sábados (art. 69.2, con el art. 157 para el plazo
+del 167.3).
+Caso: la reforma del art. 49 se aprobó por el Senado el 25 de enero de 2024 y el plazo se cerró el 12
+de febrero —quince días hábiles— y no el 9 de febrero, que es lo que darían quince días naturales.
+Fuente: Reglamento del Senado, arts. 157 y 69.2; Sinopsis del art. 167
+(https://constitucion.congreso.es/detalle-articulo?numero=167), que data el cierre de los plazos del
+167.3 el 19 de agosto de 1992, el 12 de febrero de 2024 y el 12 de mayo de 2026.
 
 Simplificación: los dos meses de `calendarioDeLosFlujos` son sesenta días, salvo contados desde el 1 de
 enero —día 0—, que son cincuenta y nueve, para que el cómputo de fecha a fecha no sea siempre el mismo
@@ -246,7 +250,7 @@ structure EscenarioLeyOrdinaria where
   /-- [CE 89.1] El Reglamento de la Cámara por el que se tramita. -/
   reglamento : TituloIII.Leyes.Reglamento := {}
   /-- [CE 89.2] La proposición, cuando la iniciativa no es del Gobierno. -/
-  proposicion : TituloIII.Leyes.ProposicionDeLey := ⟨.congreso, .congreso⟩
+  proposicion : TituloIII.Leyes.ProposicionDeLey := ⟨.congreso, .congreso, false⟩
   /-- [CE 90.1] [CE 90.2] Lo que el Senado hace con el texto recibido. -/
   senado : TituloIII.Leyes.IntervencionSenado
   /-- [CE 90.2] Los dos meses del Senado, ya computados en días de este calendario. -/
@@ -349,9 +353,9 @@ proposición y el Reglamento pretende tramitarla en el propio Senado. El art. 89
 el flujo se corta antes del paso por el Senado del art. 90. -/
 example :
     ¬ ({ leyOrdinariaDelGobierno with
-          proposicion := ⟨.senado, .senado⟩ } : EscenarioLeyOrdinaria).proposicion.SeRemiteAlCongreso ∧
+          proposicion := ⟨.senado, .senado, false⟩ } : EscenarioLeyOrdinaria).proposicion.SeRemiteAlCongreso ∧
       ¬ ({ leyOrdinariaDelGobierno with
-            proposicion := ⟨.senado, .senado⟩ } : EscenarioLeyOrdinaria).Conforme := by
+            proposicion := ⟨.senado, .senado, false⟩ } : EscenarioLeyOrdinaria).Conforme := by
   decide
 
 /-- [CE 89.1] Un Reglamento que, con la excusa de la prioridad de los proyectos de ley, cerrara la
@@ -618,9 +622,11 @@ structure EscenarioReformaOrdinaria where
   propuesta : TituloX.Propuesta
   /-- [CE 167.1] [CE 167.2] Votación final de cada Cámara sobre el mismo texto. -/
   votacion : TituloX.VotacionCortes
-  /-- [CE 167.3] Día de la aprobación por las Cortes. -/
+  /-- [CE 167.3] Día de la aprobación por las Cortes: desde el día siguiente corren los quince días
+  hábiles del plazo para pedir el referéndum. -/
   diaAprobacion : Dia
-  /-- [CE 167.3] Día de la solicitud de referéndum. -/
+  /-- [CE 167.3] Día de la solicitud de referéndum: los días hábiles que lo separan de la aprobación
+  son el `dias` que recibe `SolicitudReferendum`. -/
   diaSolicitud : Dia
   /-- [CE 167.3] Diputados que la solicitan. -/
   solicitantesCongreso : Nat
@@ -630,14 +636,16 @@ structure EscenarioReformaOrdinaria where
 
 namespace EscenarioReformaOrdinaria
 
-/-- [CE 167.3] Las dos solicitudes posibles, del Congreso y del Senado, con los días que han pasado desde
-la aprobación: el plazo del art. 167.3 se mide con esas dos fechas.
-Simplificación: los días salen de la resta de los dos días del escenario, que trunca en cero, de modo que
-una solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el escenario pone siempre la
+/-- [CE 167.3] Las dos solicitudes posibles, del Congreso y del Senado, con los días hábiles que han
+pasado desde la aprobación: el plazo del art. 167.3 se mide con esas dos fechas.
+Simplificación: el escenario entrega ya contados los días hábiles —la resta de los dos días da un día
+hábil por día del calendario, sin domingos ni festivos en medio— y trunca en cero, de modo que una
+solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el escenario pone siempre la
 solicitud después de la aprobación.
-Caso: solicitud el día 116 con aprobación el 100: dieciséis días, fuera del plazo; con aprobación el 120,
-la resta daría cero y la solicitud pasaría.
-Fuente: texto del art. 167.3. -/
+Caso: solicitud el día 116 con aprobación el 100: dieciséis días hábiles, fuera del plazo; con aprobación
+el 120, la resta daría cero y la solicitud pasaría.
+Fuente: CE art. 167.3; Reglamento del Senado, arts. 157 y 69.2, que computan el plazo del 167.3 en días
+hábiles y tienen por hábiles los sábados. -/
 def solicitudes (e : EscenarioReformaOrdinaria) : List TituloX.SolicitudReferendum :=
   [ { camara := .congreso
       solicitantes := e.solicitantesCongreso
@@ -660,7 +668,7 @@ instance (e : EscenarioReformaOrdinaria) : Decidable e.Aprobada := by
   infer_instance
 
 /-- [CE 167.3] El escenario es conforme si la reforma queda aprobada y alguien pide el referéndum en los
-quince días siguientes. -/
+quince días hábiles siguientes. -/
 def Conforme (e : EscenarioReformaOrdinaria) : Prop :=
   e.Aprobada ∧ TituloX.HayReferendumOrdinario e.solicitudes
 
@@ -672,7 +680,7 @@ end EscenarioReformaOrdinaria
 
 /-- [CE 166] [CE 167.1] [CE 167.3] La reforma del art. 49 por el procedimiento ordinario —no está en las
 partes protegidas del art. 168.1—: tres quintos de cada Cámara (240 de 350 y 160 de 265), y treinta y
-cinco diputados piden el referéndum diez días después de la aprobación. -/
+cinco diputados piden el referéndum diez días hábiles después de la aprobación. -/
 def reformaDel49 : EscenarioReformaOrdinaria where
   coyuntura := Coyuntura.normal
   sujeto := .gobierno
@@ -687,9 +695,9 @@ def reformaDel49 : EscenarioReformaOrdinaria where
 
 example : reformaDel49.Conforme := by decide
 
-/-- [CE 167.3] Variante con un solo fallo: la solicitud llega el día 116, dieciséis días después de la
-aprobación. La reforma está aprobada, pero el referéndum ya no es obligatorio y el flujo se corta en el
-último paso. -/
+/-- [CE 167.3] Variante con un solo fallo: la solicitud llega el día 116, dieciséis días hábiles después
+de la aprobación. La reforma está aprobada, pero el referéndum ya no es obligatorio y el flujo se corta en
+el último paso. -/
 def reformaConSolicitudExtemporanea : EscenarioReformaOrdinaria :=
   { reformaDel49 with diaSolicitud := 116 }
 

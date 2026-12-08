@@ -101,8 +101,9 @@ Interpretaciones:
   Unión Europea por su condición.
 * El art. 13.2 llama «derechos reconocidos en el artículo 23» a todo el artículo, y tras la reforma
   de 1992 admite la excepción sólo para el sufragio activo y pasivo en las elecciones municipales: el
-  modelo no la extiende a las elecciones generales ni a las autonómicas, ni al acceso a funciones y
-  cargos públicos del art. 23.2.
+  modelo no la extiende a las elecciones generales ni a las autonómicas, ni al acceso a funciones
+  públicas ni a cargos públicos no electivos del art. 23.2 (el sufragio pasivo municipal sí entra en
+  la excepción, porque ser elegido concejal es acceder a un cargo público).
   Caso: un residente comunitario puede ser concejal pero no diputado, y no accede por esa vía a un
   cargo público no electivo.
   Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que

@@ -46,16 +46,18 @@ Simplificaciones:
   Fuente: LOTC, arts. 43.1, 43.2, 44.1.a y 44.2 (fuentes/es/BOE-A-1979-23709.md), y Sinopsis del
   art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que describe el amparo como
   recurso complementario que requiere el agotamiento de la vía judicial previa.
-* El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fija la ley
-  orgánica que lo desarrolla, y el modelo la recibe como parámetro (`mayoriaDeDesignacion`, tres
-  quintos de cada Cámara). Se modela la designación con esa mayoría y no sin ninguna.
-  Caso: un candidato con 190 diputados a favor —mayoría absoluta, pero por debajo de los 210 que son
-  tres quintos de 350— y 130 senadores no queda designado.
-  Fuente: LO 3/1981, del Defensor del Pueblo, art. 2.4 (fuentes/es/BOE-A-1981-10325.md), que exige
-  una votación favorable de las tres quintas partes de los miembros del Congreso y su ratificación por
-  la misma mayoría del Senado; la Sinopsis del art. 54
-  (https://constitucion.congreso.es/detalle-articulo?numero=54) lo resume en sendas mayorías de tres
-  quintos de cada Cámara.
+* El art. 54 no fija la mayoría con la que las Cortes designan al Defensor del Pueblo: la fijan los
+  arts. 2.4 y 2.5 de la ley orgánica que lo desarrolla, y el modelo las recibe como parámetros
+  (`mayoriaDeDesignacion`, tres quintos de cada Cámara en la primera votación; y
+  `mayoriaDeSegundaVuelta`, mayoría absoluta del Senado cuando la primera no prospera).
+  Caso: con 210 diputados y 133 senadores de 265 no queda designado en la primera votación y sí en la
+  segunda; con 190 diputados no queda designado en ninguna.
+  Fuente: LO 3/1981, del Defensor del Pueblo, arts. 2.4 y 2.5 (fuentes/es/BOE-A-1981-10325.md): la
+  primera votación exige «una votación favorable de las tres quintas partes de los miembros del
+  Congreso» ratificada «por esta misma mayoría del Senado», y, «caso de no alcanzarse las mencionadas
+  mayorías», «una vez conseguida la mayoría de los tres quintos en el Congreso, la designación quedará
+  realizada al alcanzarse la mayoría absoluta del Senado»; la Sinopsis del art. 54
+  (https://constitucion.congreso.es/detalle-articulo?numero=54) resume solo la primera votación.
 
 Interpretaciones:
 * «Sólo por ley» (art. 53.1) lo satisface cualquier norma con rango de ley: la orgánica y la ordinaria
@@ -481,20 +483,35 @@ fija: la fija la ley orgánica que lo desarrolla, y aquí se recibe con su valor
 los miembros de cada Cámara (LO 3/1981, art. 2.4). Es un parámetro, porque otra ley podría cambiarla. -/
 def mayoriaDeDesignacion : Mayoria := .tresQuintos
 
-/-- [CE 54] La designación del Defensor del Pueblo por las dos Cámaras, con la mayoría que exige la
+/-- [CE 54] Mayoría que la LO 3/1981 exige al Senado en la segunda vuelta: mayoría absoluta, una vez
+alcanzados los tres quintos del Congreso (art. 2.5). Es un parámetro, como la de la primera. -/
+def mayoriaDeSegundaVuelta : Mayoria := .absoluta
+
+/-- [CE 54] La designación del Defensor del Pueblo por las dos Cámaras, con las mayorías que exige la
 ley orgánica. -/
 structure DesignacionDelDefensor where
   congreso : Votacion
   senado : Votacion
-  /-- Mayoría que la ley orgánica exige en cada Cámara. -/
+  /-- Mayoría que la ley orgánica exige en cada Cámara en la primera votación. -/
   mayoria : Mayoria := mayoriaDeDesignacion
+  /-- Mayoría que la ley orgánica exige al Senado cuando la primera votación no prosperó. -/
+  mayoriaSenadoSegundaVuelta : Mayoria := mayoriaDeSegundaVuelta
   deriving Repr, DecidableEq
 
-/-- [CE 54] La designación es válida si cada Cámara alcanza la mayoría que fija la ley orgánica. -/
+/-- [CE 54] La designación es válida en la primera votación si cada Cámara alcanza la mayoría que fija
+la ley orgánica (LO 3/1981, art. 2.4). -/
 def DesignacionDelDefensor.valida (d : DesignacionDelDefensor) : Prop :=
   d.mayoria.Alcanza d.congreso ∧ d.mayoria.Alcanza d.senado
 
 instance (d : DesignacionDelDefensor) : Decidable d.valida :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 54] La designación es válida en la segunda vuelta si el Congreso alcanza los tres quintos y el
+Senado la mayoría absoluta (LO 3/1981, art. 2.5). -/
+def DesignacionDelDefensor.validaSegundaVuelta (d : DesignacionDelDefensor) : Prop :=
+  d.mayoria.Alcanza d.congreso ∧ d.mayoriaSenadoSegundaVuelta.Alcanza d.senado
+
+instance (d : DesignacionDelDefensor) : Decidable d.validaSegundaVuelta :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Con tres quintos en las dos Cámaras, el Defensor queda designado. -/
@@ -502,13 +519,29 @@ example : DesignacionDelDefensor.valida
     { congreso := { miembros := 350, aFavor := 210, enContra := 100 },
       senado := { miembros := 260, aFavor := 156, enContra := 100 } } := by decide
 
-/-- La mayoría absoluta no basta: 190 diputados y 130 senadores no llegan a los tres quintos de cada
-Cámara ([CE 54]). -/
+/-- Con tres quintos en el Congreso y mayoría absoluta en el Senado no basta en primera votación, pero
+sí en segunda vuelta (LO 3/1981, art. 2.5). -/
+example : DesignacionDelDefensor.validaSegundaVuelta
+    { congreso := { miembros := 350, aFavor := 210, enContra := 100 },
+      senado := { miembros := 265, aFavor := 133, enContra := 100 } } := by decide
+
+example : ¬ DesignacionDelDefensor.valida
+    { congreso := { miembros := 350, aFavor := 210, enContra := 100 },
+      senado := { miembros := 265, aFavor := 133, enContra := 100 } } := by decide
+
+/-- La mayoría absoluta no basta en la primera votación: 190 diputados y 130 senadores no llegan a los
+tres quintos de cada Cámara ([CE 54]). -/
 theorem no_basta_la_mayoria_absoluta :
     ¬ DesignacionDelDefensor.valida
       { congreso := { miembros := 350, aFavor := 190, enContra := 100 },
         senado := { miembros := 260, aFavor := 130, enContra := 100 } } := by
   decide
+
+/-- La segunda vuelta rebaja el umbral del Senado, pero no el del Congreso: sin tres quintos en el
+Congreso tampoco prospera ([CE 54]). -/
+theorem segunda_vuelta_no_rebaja_la_mayoria_del_congreso (d : DesignacionDelDefensor)
+    (h : ¬ d.mayoria.Alcanza d.congreso) : ¬ d.validaSegundaVuelta := by
+  simp [DesignacionDelDefensor.validaSegundaVuelta, h]
 
 /-- Basta con que una Cámara no alcance la mayoría para que la designación no valga, aunque la otra la
 supere: hacen falta las dos ([CE 54]). -/

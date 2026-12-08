@@ -978,12 +978,39 @@ inductive ActoSobreElCargo where
   | separacion
   deriving Repr, DecidableEq
 
-/-- [CE 100] Los miembros del Gobierno son nombrados y separados por el Rey. -/
-def QuienNombraYSepara (_ : MiembroGobierno) (_ : ActoSobreElCargo) : Organo := .rey
+/-- [CE 100] [CE 99.3] Quién dispone del cargo de un miembro del Gobierno. El art. 100 alcanza solo a
+«los demás miembros»: el Rey nombra y separa a los Vicepresidentes y a los Ministros, a propuesta de su
+Presidente. `none` = el acto no existe para ese miembro.
+Interpretación: al Presidente no lo separa el Rey —cesa por las causas del art. 101.1— y su
+nombramiento es el del art. 99.3, tras la investidura; el art. 100 no se extiende a él.
+Caso: un Rey que cesa por su sola voluntad a un Presidente del Gobierno: no hay acto que lo haga,
+porque el Presidente solo cesa por dimisión, fallecimiento, elecciones generales o pérdida de la
+confianza parlamentaria; a un Ministro, en cambio, sí lo separa el Rey a propuesta del Presidente.
+Fuente: Sinopsis del art. 100 (https://constitucion.congreso.es/detalle-articulo?numero=100): el
+precepto «completa la formación del ejecutivo» con el «mecanismo de nombramiento, y por ende también de
+cese, de los demás integrantes del Gobierno», y «el nombramiento es acto debido del Monarca que se
+refrenda por el Presidente del Gobierno»; Ley 50/1997, art. 12.1 («el nombramiento y cese del Presidente
+del Gobierno se producirá en los términos previstos en la Constitución», es decir, arts. 99 y 101),
+art. 12.2 («los Vicepresidentes y Ministros serán nombrados y separados por el Rey, a propuesta del
+Presidente del Gobierno») y art. 2.2.k) (corresponde al Presidente «proponer al Rey el nombramiento y
+separación de los Vicepresidentes y de los Ministros»). -/
+def QuienNombraYSepara : MiembroGobierno → ActoSobreElCargo → Option Organo
+  | .presidente, .nombramiento => some .rey
+  | .presidente, .separacion => none
+  | _, _ => some .rey
 
-/-- [CE 100] El nombramiento y la separación de los miembros del Gobierno corresponden al Rey. -/
-theorem el_rey_nombra_y_separa (m : MiembroGobierno) (a : ActoSobreElCargo) :
-    QuienNombraYSepara m a = .rey := rfl
+example : QuienNombraYSepara .ministro .nombramiento = some .rey := by decide
+example : QuienNombraYSepara .vicepresidente .separacion = some .rey := by decide
+example : QuienNombraYSepara .presidente .nombramiento = some .rey := by decide
+/-- Al Presidente no lo separa el Rey: cesa por las causas del art. 101.1. -/
+example : QuienNombraYSepara .presidente .separacion = none := by decide
+example : QuienNombraYSepara .presidente .separacion ≠ some .rey := by decide
+
+/-- [CE 100] A los miembros del Gobierno distintos del Presidente los nombra y separa el Rey, a
+propuesta de su Presidente. -/
+theorem el_rey_nombra_y_separa_a_los_demas_miembros (m : MiembroGobierno) (a : ActoSobreElCargo)
+    (h : m ≠ .presidente) : QuienNombraYSepara m a = some .rey := by
+  cases m <;> cases a <;> simp_all [QuienNombraYSepara]
 
 /-- [CE 100] El nombramiento y la separación de los miembros distintos del Presidente se hacen «a
 propuesta de su Presidente». Al Presidente no lo nombra ni lo separa así el Rey: lo nombra tras la
@@ -1030,7 +1057,11 @@ nuevo Gobierno.
 Fuente: Sinopsis del art. 101 (https://constitucion.congreso.es/detalle-articulo?numero=101): el cese
 afecta al Gobierno «en su conjunto» y la remodelación de sus miembros «puede acordarse en cualquier
 momento por el Presidente»; el Gobierno cesante sigue en funciones hasta la toma de posesión del nuevo
-(art. 21.2 de la Ley 50/1997, citado por la Sinopsis). -/
+(art. 21.2 de la Ley 50/1997, citado por la Sinopsis), y la pérdida de una votación parlamentaria que no
+sea de confianza —el rechazo del proyecto de Presupuestos, por ejemplo— no hace cesar al Gobierno.
+Las limitaciones de la Ley 50/1997 se aplican al Gobierno «en funciones» (art. 21.3) y no al que
+conserva la confianza con las Cámaras disueltas, que el modelo tiene por Gobierno en pleno; la Sinopsis
+no se pronuncia sobre ese intervalo. -/
 def Suceso.ProvocaCese : Suceso → Bool
   | .eleccionesGenerales | .perdidaDeConfianza | .dimisionDelPresidente
   | .fallecimientoDelPresidente => true
@@ -1056,7 +1087,24 @@ inductive SituacionGobierno where
 
 /-- [CE 101.2] El Gobierno cesante continúa en funciones hasta la toma de posesión del nuevo Gobierno:
 el modelo no tiene ninguna situación sin Gobierno, de modo que el cese se cuenta desde el suceso que lo
-provoca ([CE 101.1]) y solo dura hasta la toma de posesión. -/
+provoca ([CE 101.1]) y solo dura hasta la toma de posesión.
+Interpretación: el art. 101.2 fija la continuidad, no el alcance de las facultades; el modelo no
+distingue las del Gobierno en funciones de las del Gobierno en pleno, porque los límites no están en la
+Constitución sino en la ley que la desarrolla. Quedan fuera, como contenido de la Ley 50/1997, el
+despacho ordinario de los asuntos públicos (art. 21.3), la prohibición de proponer la disolución de las
+Cámaras, plantear la cuestión de confianza y proponer la convocatoria de un referéndum consultivo
+(art. 21.4), la de aprobar el proyecto de Ley de Presupuestos y presentar proyectos de ley (art. 21.5) y
+la suspensión de las delegaciones legislativas (art. 21.6). Tampoco se formaliza el control parlamentario
+del Gobierno en funciones, que la doctrina del Tribunal Constitucional mantiene.
+Caso: un Gobierno en funciones que aprueba el proyecto de Ley de Presupuestos Generales del Estado y lo
+remite al Congreso: el art. 21.5 de la Ley 50/1997 lo prohíbe, pero el modelo lo trata igual que si el
+Gobierno tuviera la confianza vigente.
+Fuente: Sinopsis del art. 101 (https://constitucion.congreso.es/detalle-articulo?numero=101): el art.
+21.2 de la Ley 50/1997 añade «algo de gran importancia» —la continuidad se produce «con las limitaciones
+establecidas en esta Ley»— y la Sinopsis describe los apartados 3 a 6; Ley 50/1997, arts. 21.1 a 21.6
+(texto consolidado del BOE, última actualización de 3 de enero de 2025, en vigor desde el 3 de abril de
+2025); STC 124/2018, de 14 de noviembre, FJ 9 (arts. 66.2 y 110 CE): el Gobierno en funciones está
+sujeto a las iniciativas de control del Congreso. -/
 def situacionDelGobierno (s : Suceso) (nuevoEnPosesion : Bool) : SituacionGobierno :=
   if s.ProvocaCese && !nuevoEnPosesion then .enFunciones else .enPleno
 
@@ -1441,21 +1489,42 @@ theorem la_sindicacion_de_los_funcionarios_se_regula_por_ley (c : Criterios) :
 Interpretación: su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la
 seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla
 comprobable; se recoge en este docstring y la regla del apartado es la dependencia. El modelo recoge
-solo las Fuerzas y Cuerpos estatales: cada policía autonómica depende de su gobierno (STC 154/2017,
-según la Sinopsis) y las policías locales, de su ayuntamiento.
+solo las Fuerzas y Cuerpos del Estado y se queda en el nivel del precepto: la ley reparte después esa
+dependencia entre los Ministros —el Cuerpo Nacional de Policía depende del Ministro del Interior y la
+Guardia Civil, del de Interior y del de Defensa en las misiones militares— y atribuye los demás cuerpos
+a las Comunidades Autónomas y a las Corporaciones Locales, que el modelo no tiene como órganos.
 Caso: una orden dirigida a la Guardia Civil por el Congreso de los Diputados no es de su cadena de
 mando: la da el Gobierno. Un cuerpo policial autonómico, en cambio, no depende del Gobierno del Estado.
-Fuente: Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la misión
-define una policía civil bajo el Gobierno (STC 55/1990) y la LO 2/1986, de Fuerzas y Cuerpos de
-Seguridad, desarrolla el marco y distingue los cuerpos del Estado, las policías autonómicas y las
-locales. -/
+Fuente: Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): atribuye
+a López Ramón (1991) la lectura de que el precepto instituye «las bases para una policía civil» bajo el
+Gobierno y a Barcelona (2018) la separación orgánica entre lo militar y lo policial, y cita la STC
+55/1990, de 28 de marzo, FJ 5: «de la Constitución se deduce que las Fuerzas de Policía están al servicio
+de la comunidad para garantizar al ciudadano el libre y pacífico ejercicio de los derechos que la
+Constitución y la Ley les reconocen» y «el art. 104.1 CE trata de asegurar la adaptación del sistema
+policial, de sus funciones y de sus principios básicos al orden constitucional»; LO 2/1986, de Fuerzas y
+Cuerpos de Seguridad (última actualización de 29 de julio de 2015), art. 1.1 («la Seguridad Pública es
+competencia exclusiva del Estado. Su mantenimiento corresponde al Gobierno de la Nación»), art. 2 (las
+del Estado dependientes del Gobierno de la Nación, los Cuerpos de Policía de las Comunidades Autónomas y
+los de las Corporaciones Locales) y art. 9 (dependencia del Cuerpo Nacional de Policía y de la Guardia
+Civil respecto de los Ministros del Interior y de Defensa). -/
 def DependenciaFuerzasSeguridad : Organo := .gobierno
 
 example : DependenciaFuerzasSeguridad = .gobierno := by decide
 example : DependenciaFuerzasSeguridad ≠ .camara .congreso := by decide
 
 /-- [CE 104.2] Una ley orgánica determina las funciones, los principios básicos de actuación y los
-estatutos de las Fuerzas y Cuerpos de seguridad. -/
+estatutos de las Fuerzas y Cuerpos de seguridad.
+Interpretación: la reserva cubre las tres materias del apartado —funciones, principios básicos de
+actuación y estatutos— y solo la satisface la ley orgánica; el modelo comprueba el rango de la norma y
+no que regule esas materias, porque el contenido lo fija la ley.
+Caso: un real decreto que fija los principios básicos de actuación de la Guardia Civil no satisface la
+reserva, aunque desarrolle la ley orgánica; la LO 2/1986, que los fija en su art. 5, sí la satisface.
+Fuente: Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la ley
+orgánica a la que la Constitución encomienda la regulación de ese marco competencial, así como la
+regulación de «las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de
+Seguridad», es la Ley Orgánica 2/1986; LO 2/1986, arts. 2 (los cuerpos), 5 (principios básicos de
+actuación) y 11 (misión y funciones); SSTC 86/2014, de 29 de mayo, y 154/2017, de 21 de diciembre, que
+la integran en el bloque de constitucionalidad para el reparto de competencias. -/
 def ReservaFuerzasSeguridad (t : TipoNorma) : Prop := t.rangoDeLey = true ∧ t = .leyOrganica
 
 instance (t : TipoNorma) : Decidable (ReservaFuerzasSeguridad t) :=
@@ -1557,7 +1626,10 @@ administrativa, así como el sometimiento de ésta a los fines que la justifican
 actuación ilegal y la que persigue fines distintos de los que justifican la potestad (desviación de
 poder).
 Interpretación: el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad— ni el
-alcance de la sentencia, que quedan a la ley.
+alcance de la sentencia, que quedan a la ley; y no condiciona el control a que el acto sea ilegal: la
+LJCA (art. 1.1) somete a los Tribunales toda la actuación administrativa sujeta al Derecho
+Administrativo y toda disposición general de rango inferior a la ley, de modo que el predicado describe
+la causa de anulación y no la existencia del control.
 Caso: un reglamento contrario a la ley: un juez puede inaplicarlo en el pleito concreto o un tribunal
 anularlo con efectos generales; la Constitución no escoge, lo hace la ley.
 Fuente: Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): el control
@@ -1583,15 +1655,48 @@ sometida al control de los Tribunales, aunque sea formalmente legal. -/
 theorem la_desviacion_de_poder_es_controlable (a : ActoAdministrativo)
     (h : a.conformeALosFines = false) : a.Controlable := Or.inr h
 
-/-- [CE 103.1] [CE 106.1] Una actuación sometida a la ley y a los fines no es controlable por
-ilegalidad ni por desviación de poder. -/
-theorem actuacion_conforme_a_la_ley_y_a_los_fines_no_es_controlable (a : ActoAdministrativo)
-    (h : a.Conforme) (hf : a.conformeALosFines = true) : ¬ a.Controlable := by
+/-- [CE 103.1] [CE 106.1] Una actuación sometida a la ley y a los fines no tiene causa de anulación
+por ilegalidad ni por desviación de poder. El sometimiento a los Tribunales no depende de ello: lo que
+falta es la causa de anulación (LJCA, arts. 1.1 y 71.1.a), no el control. -/
+theorem actuacion_legal_y_conforme_a_los_fines_no_tiene_causa_de_anulacion
+    (a : ActoAdministrativo) (h : a.Conforme) (hf : a.conformeALosFines = true) :
+    ¬ a.Controlable := by
   rintro (h1 | h2)
   · rw [h] at h1
     exact Bool.noConfusion h1
   · rw [hf] at h2
     exact Bool.noConfusion h2
+
+/-- [CE 106.1] La potestad reglamentaria está sometida al control de los Tribunales: la disposición
+reglamentaria que se aparta de la Constitución y de las leyes es controlable, sea desarrollo de una ley
+o independiente, y la sentencia la anula con efectos generales (LJCA, art. 71.1.a).
+Interpretación: el predicado describe la causa de anulación, no la existencia del control, que alcanza a
+toda disposición general (LJCA, art. 1.1); la actuación singular tiene el suyo en
+`ActoAdministrativo.Controlable`.
+Caso: una orden ministerial que fija una tasa sin habilitación legal se enjuicia y se anula con efectos
+generales; una que se ajusta a la ley se enjuicia igual y la pretensión se desestima.
+Fuente: LJCA, art. 1.1 («conocerán de las pretensiones … en relación con la actuación de las
+Administraciones públicas sujeta al Derecho Administrativo, con las disposiciones generales de rango
+inferior a la Ley»); Sinopsis del art. 106
+(https://constitucion.congreso.es/detalle-articulo?numero=106): el control abarca reglamentos y actos,
+incluida la desviación de poder. -/
+def Actuacion.Controlable (a : Actuacion) : Prop := a.conformeADerecho = false
+
+instance (a : Actuacion) : Decidable a.Controlable :=
+  inferInstanceAs (Decidable (_ = false))
+
+example : Actuacion.Controlable ⟨true, false⟩ := by decide
+example : ¬ Actuacion.Controlable ⟨true, true⟩ := by decide
+example : ¬ Actuacion.Controlable ⟨false, true⟩ := by decide
+
+/-- [CE 106.1] La disposición reglamentaria contraria a Derecho es controlable. -/
+theorem el_reglamento_ilegal_es_controlable (a : Actuacion) (h : a.conformeADerecho = false) :
+    a.Controlable := h
+
+/-- [CE 106.1] Una disposición reglamentaria conforme a Derecho no tiene causa de anulación. -/
+theorem el_reglamento_legal_no_tiene_causa_de_anulacion (a : Actuacion)
+    (h : a.conformeADerecho = true) : ¬ a.Controlable := by
+  simp [Actuacion.Controlable, h]
 
 /-- [CE 106.2] Lesión sufrida por un particular en sus bienes o derechos. -/
 structure Lesion where
@@ -1607,11 +1712,23 @@ Interpretación: la ley fija «los términos» del derecho; aquí se formaliza e
 determina la Constitución y no esos términos. La lesión ha de ser además antijurídica, efectiva,
 evaluable económicamente e individualizada, pero la Sinopsis sitúa esos requisitos en la ley de
 desarrollo (Ley 40/2015, art. 34.1) y no en el texto constitucional, de modo que el modelo no los pide.
-Caso: una farola que cae por mantenimiento defectuoso es indemnizable aunque nadie fuera culpable; una
-riada imprevisible y extraordinaria es fuerza mayor y no lo es.
+El «deber jurídico de soportar» no es una segunda excepción constitucional: el art. 34.1 de la Ley
+40/2015 lo formula como reverso de la antijuridicidad («sólo serán indemnizables las lesiones …
+provenientes de daños que éste no tenga el deber jurídico de soportar»), que es donde el modelo lo deja.
+Simplificación: el modelo no distingue el funcionamiento normal del anormal; la ley hace responder por
+los dos (art. 32.1) y el criterio no cambia el resultado.
+Caso: una farola que cae por mantenimiento defectuoso —funcionamiento anormal— es indemnizable aunque
+nadie fuera culpable; una riada imprevisible y extraordinaria es fuerza mayor y no lo es; una avería
+interna e imprevisible del propio servicio —caso fortuito— sí lo es, porque la fuerza mayor ha de ser
+exterior al servicio.
 Fuente: Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): la
-responsabilidad es objetiva, «sin culpa»; solo se excluye la fuerza mayor, entendida como acontecimiento
-imprevisible y extraño (STC 15/2016). -/
+responsabilidad es objetiva, «sin culpa», y solo se excluye la fuerza mayor. Ley 40/2015, art. 32.1:
+responde la Administración por el funcionamiento «normal o anormal de los servicios públicos salvo en los
+casos de fuerza mayor o de daños que el particular tenga el deber jurídico de soportar de acuerdo con la
+Ley»; art. 34.1 in fine: solo se exceptúan los daños que «no se hubiesen podido prever o evitar según el
+estado de los conocimientos de la ciencia o de la técnica». STC 15/2016, FJ 3: la responsabilidad es
+objetiva «por cualquier funcionamiento normal o anormal del servicio público, según … el art. 32.1» de la
+Ley 40/2015. -/
 def Lesion.Indemnizable (l : Lesion) : Prop :=
   l.consecuenciaDeLosServiciosPublicos = true ∧ l.fuerzaMayor = false
 

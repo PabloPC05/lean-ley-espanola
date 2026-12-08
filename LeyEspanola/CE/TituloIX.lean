@@ -24,7 +24,8 @@ Se formaliza:
   plazo de cinco meses ([CE 161.2]);
 * quién está legitimado para el recurso de inconstitucionalidad ([CE 162.1.a]) y para el amparo
   ([CE 162.1.b]), y la reserva de ley orgánica sobre los demás casos ([CE 162.2]);
-* la cuestión de inconstitucionalidad y la prohibición de efectos suspensivos ([CE 163]);
+* la cuestión de inconstitucionalidad y la prohibición de que suspenda la vigencia de la norma
+  cuestionada ([CE 163]);
 * los efectos de las sentencias: publicación con los votos particulares, cosa juzgada,
   irrecurribilidad, efectos frente a todos y subsistencia de la parte no afectada ([CE 164.1],
   [CE 164.2]);
@@ -89,6 +90,17 @@ Interpretaciones:
   lo dice expresamente de las que «se limiten a la estimación subjetiva de un derecho»; LOTC 38.1 da
   efectos generales a las sentencias de los procedimientos de inconstitucionalidad. La LOTC 55.2 no
   dice eso: regula la elevación al Pleno cuando la ley aplicada lesiona derechos.
+
+Simplificaciones:
+* [CE 163] La parálisis procesal del art. 35.3 LOTC no se modela: el planteamiento de la cuestión
+  suspende provisionalmente las actuaciones del proceso judicial, y ese efecto recae sobre el
+  proceso y no sobre la norma, de modo que no entra en `EfectosCuestion`.
+  Caso: un juez plantea la cuestión el 1 de junio y el Tribunal la inadmite el 1 de julio; durante ese
+  mes el pleito queda parado, y la norma cuestionada sigue vigente y aplicable en los demás procesos.
+  El modelo no registra esa suspensión de las actuaciones.
+  Fuente: LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md), añadido por la LO 6/2007: «El planteamiento de
+  la cuestión de constitucionalidad originará la suspensión provisional de las actuaciones en el
+  proceso judicial hasta que el Tribunal Constitucional se pronuncie sobre su admisión».
 -/
 
 namespace LeyEspanola.CE.TituloIX
@@ -989,28 +1001,53 @@ def CuestionDeInconstitucionalidad.Procede (c : CuestionDeInconstitucionalidad) 
 instance (c : CuestionDeInconstitucionalidad) : Decidable c.Procede :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 163] Efectos que la ley puede dar a la cuestión. -/
+/-- [CE 163] Efectos que la ley puede dar a la cuestión sobre la vigencia de la norma cuestionada.
+
+Interpretación: el tipo recoge solo lo que el precepto prohíbe, que la cuestión suspenda la
+«vigencia» de la norma. La suspensión provisional de las actuaciones judiciales del art. 35.3 LOTC
+(añadido por la LO 6/2007) no pertenece a este tipo: paraliza el proceso, no la norma.
+Caso: un juez plantea la cuestión sobre una ley que iba a aplicar; la ley sigue vigente y se aplica en
+los demás procesos, mientras el suyo queda parado a la espera de la admisión.
+Fuente: CE 163 y LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md). -/
 inductive EfectosCuestion where
-  /-- Suspende la norma. -/
-  | suspensivos
-  /-- No la suspende. -/
-  | noSuspensivos
+  /-- [CE 163] La cuestión suspende la vigencia de la norma cuestionada. -/
+  | suspendeLaVigencia
+  /-- [CE 163] La cuestión no suspende la vigencia de la norma: sigue aplicándose. -/
+  | noSuspendeLaVigencia
   deriving Repr, DecidableEq
 
 /-- [CE 163] «En ningún caso serán suspensivos»: ninguno de los efectos que la ley establezca para la
-cuestión puede ser suspensivo. -/
+cuestión puede suspender la vigencia de la norma cuestionada.
+
+Interpretación: la prohibición constitucional recae sobre la vigencia de la norma, no sobre la
+marcha del proceso. La norma cuestionada sigue vigente mientras el Tribunal Constitucional no
+resuelva —el art. 163 no anticipa la declaración de inconstitucionalidad—, y lo que la ley de
+desarrollo suspende es la tramitación del proceso que planteó la cuestión. Es lo contrario del
+régimen del art. 161.2, donde la impugnación del Gobierno sí suspende la vigencia de la disposición o
+resolución impugnada.
+Caso: una cuestión planteada sobre el artículo de una ley no impide que ese artículo se aplique en
+otro pleito ni que la ley siga publicada y en vigor; en cambio, la impugnación del Gobierno de una
+disposición autonómica la deja sin vigencia mientras el Tribunal no la ratifique o la levante.
+Fuente: CE 163, «en los supuestos, en la forma y con los efectos que establezca la ley, que en ningún
+caso serán suspensivos»; LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md), añadido por la LO 6/2007:
+«originará la suspensión provisional de las actuaciones en el proceso judicial hasta que el Tribunal
+Constitucional se pronuncie sobre su admisión». Frente a ello, el art. 161.2 CE y su desarrollo:
+LOTC 64.2 («su formalización comunicada por el Tribunal suspenderá inmediatamente la vigencia de la
+disposición, resolución o acto que hubiesen dado origen al conflicto») y LOTC 77 (la impugnación
+«producirá la suspensión de la disposición o resolución recurrida»). -/
 def EfectosCuestion.Admisibles : EfectosCuestion → Prop
-  | .suspensivos => False
-  | .noSuspensivos => True
+  | .suspendeLaVigencia => False
+  | .noSuspendeLaVigencia => True
 
 instance : DecidablePred EfectosCuestion.Admisibles := fun e => by
   cases e <;> simp only [EfectosCuestion.Admisibles] <;> infer_instance
 
-example : EfectosCuestion.Admisibles .noSuspensivos := by decide
-example : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+example : EfectosCuestion.Admisibles .noSuspendeLaVigencia := by decide
+example : ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by decide
 
-/-- [CE 163] Ningún efecto suspensivo es admisible: la cuestión no suspende la norma en ningún caso. -/
-theorem la_cuestion_nunca_suspende : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+/-- [CE 163] Ningún efecto que suspenda la vigencia de la norma es admisible: la cuestión no la
+suspende en ningún caso. -/
+theorem la_cuestion_nunca_suspende : ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by decide
 
 /-- Una cuestión con todos los presupuestos del art. 163. -/
 def CuestionDelTexto : CuestionDeInconstitucionalidad :=
@@ -1050,11 +1087,12 @@ theorem un_reglamento_no_plantea_cuestion (c : CuestionDeInconstitucionalidad)
   rw [h] at htrue
   exact Bool.noConfusion htrue
 
-/-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende, y el efecto suspensivo que la ley diera a
-la cuestión no sería admisible: son dos regímenes distintos. -/
+/-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende la vigencia de la disposición, y el
+efecto que suspendiera la vigencia de la norma cuestionada no sería admisible: son dos regímenes
+distintos. -/
 theorem la_impugnacion_suspende_y_la_cuestion_no :
     ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, true, false⟩ ∧
-      ¬ EfectosCuestion.Admisibles .suspensivos := by
+      ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by
   decide
 
 /-! ## Efectos de las sentencias (art. 164) -/
