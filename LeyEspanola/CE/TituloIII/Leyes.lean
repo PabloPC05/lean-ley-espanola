@@ -60,8 +60,7 @@ Simplificaciones:
   naturales, que es el cómputo por defecto, y dentro con `Calendario.conFinesDeSemana`, que da
   veintitrés días hábiles; el día 42 solo cabe con el cómputo parlamentario.
   Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
-  RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
-  `c4517537-095d-4fd3-ad27-4389c557ded5`).
+  RC arts. 90.1 y 151.1.
 * [CE 82.2] El art. 82.2 no tiene hueco en `Nucleo/Normas.lean`, que no conoce la ley de bases: la
   delegación se modela con el tipo local `VehiculoDeLaDelegacion`.
   Caso: una delegación para refundir hecha por ley de bases no es la modalidad del art. 82.5, que
@@ -702,8 +701,7 @@ Caso: un decreto-ley promulgado un lunes y convalidado el día 31 está fuera de
 naturales, que es el cómputo por defecto, y dentro con `Calendario.conFinesDeSemana`, que da
 veintitrés días hábiles.
 Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
-RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
-`c4517537-095d-4fd3-ad27-4389c557ded5`). -/
+RC arts. 90.1 y 151.1. -/
 def plazoDelDecretoLey : Calendario := Calendario.naturales
 
 /-- [CE 86.2] El Congreso ha de debatirlo y votarlo de totalidad en los treinta días siguientes a la
@@ -720,9 +718,15 @@ arts. 90.1 y 151.1) se conserva como parámetro explícito para contrastar la pr
 Caso: un decreto-ley promulgado un lunes (día 0) y convalidado el día 31 está fuera de plazo con el
 cómputo natural, que es el de por defecto, y dentro con el de días hábiles —veintitrés—; el día 42 solo
 cabe con el de hábiles, y el 43 no cabe con ninguno.
+
+Simplificación: `dias` se cuenta desde la promulgación, como dice el texto, y el modelo no distingue
+ese momento del de la publicación en el BOE: los supone el mismo. Cuando la publicación llega después,
+el plazo se abre antes de que el decreto-ley sea conocido y el Congreso dispone de menos días de los
+treinta.
+Caso: un decreto-ley promulgado el día 1 y publicado en el BOE el día 3 deja al Congreso veintiocho
+días desde que lo conoce; el modelo le cuenta los treinta desde la promulgación.
 Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86); CE 86.2;
-RC arts. 90.1 y 151.1; revisión jurídica externa (contraste con la IA de Legálitas, hilo
-`c4517537-095d-4fd3-ad27-4389c557ded5`). -/
+RC arts. 90.1 y 151.1. -/
 def DecretoLey.DentroDelPlazo (d : DecretoLey)
     (cal : Calendario := plazoDelDecretoLey) : Prop :=
   cal.DentroDeHabiles 0 d.dias 30

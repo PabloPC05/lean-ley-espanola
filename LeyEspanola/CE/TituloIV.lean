@@ -84,9 +84,10 @@ structure Criterios where
   que es la lectura literal estricta y se conserva para poder comprobarla.
   Caso: primera votación el martes y segunda el viernes: con `true`, adoptada por defecto, es la del
   art. 99.3, porque las cuarenta y ocho horas ya habían pasado; con `false`, no.
-  Fuente: Reglamento del Congreso, art. 171.5 («transcurridas cuarenta y ocho horas»); Sinopsis del
-  art. 99 (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de
-  reflexión, que la Presidencia debe fijar lo más cerca posible de él. -/
+  Fuente: Reglamento del Congreso, art. 171.5 («se procederá a nueva votación cuarenta y ocho horas
+  después de la anterior»); Sinopsis del art. 99
+  (https://constitucion.congreso.es/detalle-articulo?numero=99): es un plazo mínimo, de reflexión, que
+  la Presidencia debe fijar lo más cerca posible de él. -/
   segundaVotacionPuedeSerPosterior : Bool := true
   /-- Art. 102.2: «por traición o por cualquier delito contra la seguridad del Estado en el ejercicio
   de sus funciones». `true` = el inciso «en el ejercicio de sus funciones» alcanza también a la

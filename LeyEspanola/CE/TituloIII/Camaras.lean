@@ -110,8 +110,10 @@ structure Criterios where
   Caso: una Comunidad con 6.700.000 habitantes designa siete senadores contando millones completos y
   ocho contando la fracción.
   Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se
-  establece regla alguna para las fracciones y la cifra concreta de cada Comunidad no la confirma
-  ningún órgano del Estado; LOREG art. 165.4 solo remite al censo. -/
+  establece regla alguna para las fracciones; LOREG art. 165.4: el número de Senadores «se determinará
+  tomando como referencia el censo de población de derecho vigente en el momento de celebrarse las
+  últimas elecciones generales al Senado», y esa cifra de habitantes es un dato oficial que publica el
+  INE, de modo que lo único que queda abierto es qué se hace con la fracción de millón. -/
   fraccionDeMillonCuentaComoMillon : Bool := false
 
 /-- [CE 79.2] Los acuerdos se aprueban por la mayoría de los miembros presentes. La bifurcación va
@@ -860,9 +862,8 @@ por millones completos (lectura adoptada por defecto) o contando la fracción de
 Caso: una Comunidad con 6.700.000 habitantes designa siete senadores por millones completos y ocho
 contando la fracción.
 Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): no se
-establece regla alguna para las fracciones y la cifra de cada Comunidad no la confirma ningún
-órgano del Estado; LOREG art. 165.4 solo remite al censo vigente en las últimas elecciones al
-Senado. -/
+establece regla alguna para las fracciones; LOREG art. 165.4: la referencia es el censo de población de
+derecho vigente en las últimas elecciones generales al Senado, cifra oficial que publica el INE. -/
 def senadoresAutonomicos (habitantes : Nat) (c : Criterios := {}) : Nat :=
   match c.fraccionDeMillonCuentaComoMillon with
   | false => 1 + habitantes / 1_000_000

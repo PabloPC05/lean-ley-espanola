@@ -508,11 +508,14 @@ example : ¬ { coaccion2017 with incumplimiento := false, atentaAlInteresGeneral
 def alarma2020 : TituloV.Alarma :=
   { acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true, ambitoDeterminado := true }
 example : alarma2020.Conforme := by decide
--- La prórroga es un acto del Congreso con sus propios datos (CE 116.2): autorización expresa y
--- duración fijada por la Cámara.
+-- La prórroga es un acto del Congreso con sus propios datos (CE 116.2, LO 4/1981 art. 6.2,
+-- STC 183/2021 FJ 8): autorización expresa, duración y alcance/condiciones fijados por la Cámara.
 example : alarma2020.Prorrogable
     { autorizacionExpresaDelCongreso := true, dias := 15,
-      duracionDeterminadaPorElCongreso := true } := by decide
+      duracionDeterminadaPorElCongreso := true, alcanceYCondicionesDelCongreso := true } := by decide
+example : ¬ alarma2020.Prorrogable
+    { autorizacionExpresaDelCongreso := true, dias := 181,
+      duracionDeterminadaPorElCongreso := true, alcanceYCondicionesDelCongreso := false } := by decide
 example : ¬ alarma2020.Prorrogable {} := by decide
 -- Sin dar cuenta al Congreso (o sin Consejo de Ministros), el decreto no es conforme.
 example : ¬ TituloV.Alarma.Conforme ⟨true, 15, false, true⟩ := by decide

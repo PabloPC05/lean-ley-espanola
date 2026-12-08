@@ -132,23 +132,34 @@ structure Criterios where
   condiciones a las tres causas. `true` = las dos condiciones se exigen a las tres causas.
   Caso: una recesión económica que el Gobierno pudo evitar (no «escapa al control del Estado») permite
   superar los límites con `false` —si el Congreso lo aprecia por mayoría absoluta— y no con `true`; una
-  emergencia extraordinaria igual de controlada no los permite con ninguna de las dos lecturas.
-  Fuente: Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que ya
-  parafraseaba la condición como referida a las «situaciones de emergencia extraordinaria» y no dice
-  que alcance a las catástrofes ni a la recesión; la LO 2/2012, que podría zanjarlo, no está en
-  `fuentes/es/`. Revisión jurídica externa (contraste con la IA de Legálitas, hilo
-  `03abfd0a-f7a5-4f1e-9eb4-c0d8ec5648d7`). -/
+  emergencia extraordinaria igual de controlada no los permite con ninguna de las dos lecturas. El eje
+  del perjuicio se mueve igual: una catástrofe natural que no perjudica considerablemente autoriza la
+  superación con `false` (`catastrofeSinPerjuicio`) y no con `true`; una emergencia extraordinaria que
+  sí escapa al control del Estado pero no perjudica no la autoriza con ninguna de las dos
+  (`emergenciaSinPerjuicio`).
+  Fuente: CE 135.4; Sinopsis del art. 135
+  (https://constitucion.congreso.es/detalle-articulo?numero=135), que ya parafraseaba la condición como
+  referida a las «situaciones de emergencia extraordinaria» y no dice que alcance a las catástrofes ni
+  a la recesión; la LO 2/2012, que podría zanjarlo, no está en `fuentes/es/`. -/
   condicionesDel1354ParaTodasLasCausas : Bool := false
   /-- Art. 131.2: «El Gobierno elaborará los proyectos de planificación, de acuerdo con las
   previsiones que le sean suministradas por las Comunidades Autónomas». `false` = basta con que las
   previsiones se hayan recabado al elaborar el proyecto (lectura adoptada, que es la que el texto
   permite comprobar sin decidir el contenido de la planificación); `true` = las previsiones vinculan,
-  de modo que el proyecto ha de recogerlas.
-  Caso: el Gobierno recaba las previsiones de Cataluña y las descarta: el proyecto es conforme con
-  `false` y no lo es con `true`.
-  Fuente: Sinopsis del art. 131 (https://constitucion.congreso.es/detalle-articulo?numero=131), que
-  respalda el Consejo del apartado 2 pero no analiza qué significa «de acuerdo con las previsiones».
-  -/
+  de modo que el proyecto ha de recogerlas. Ninguna de las dos ramas es una tesis sobre la corrección
+  constitucional del proyecto: `Conforme` comprueba solo lo que el apartado deja ver en el expediente,
+  y el art. 131.2 no impone un deber judicializable de motivación para los proyectos de ley —no
+  establece cauce ni sanción para exigir que el proyecto recoja lo que las Comunidades le
+  suministran—, de modo que desatenderlas no es un vicio que este predicado pueda declarar. El grado
+  intermedio de ponderación política —recabar las previsiones y pesarlas sin quedar vinculado por
+  ellas— no se formaliza como predicado: queda entre las dos ramas, sin llamarse conforme ni
+  disconforme.
+  Caso: el Gobierno recaba las previsiones de Cataluña y las descarta: satisface el `Conforme` de la
+  lectura adoptada y no el de la que las hace vinculantes; que descartarlas sea reprochable en lo
+  político no lo dice el modelo, que no tiene predicado para ese juicio.
+  Fuente: CE 131.2; Sinopsis del art. 131
+  (https://constitucion.congreso.es/detalle-articulo?numero=131), que respalda el Consejo del apartado
+  2 pero no analiza qué significa «de acuerdo con las previsiones». -/
   previsionesAutonomicasVinculan : Bool := false
 
 /-! ## «Ley» en las reservas de este título
@@ -1348,6 +1359,30 @@ example : ¬ emergenciaBajoControl.Autorizada {} := by decide
 /-- [CE 135.4] La misma emergencia sí se aprecia en cuanto escapa al control del Estado y el Congreso lo
 acuerda por mayoría absoluta. -/
 example : ({ emergenciaBajoControl with escapaAlControlDelEstado := true }).Autorizada {} := by decide
+
+/-- Superación por catástrofe natural que no perjudica considerablemente la situación financiera o la
+sostenibilidad económica o social del Estado. -/
+def catastrofeSinPerjuicio : SuperacionDeLimites :=
+  { catastrofeApreciada 176 with perjuicioConsiderable := false }
+
+/-- [CE 135.4] Con la lectura adoptada el perjuicio tampoco se exige a la catástrofe natural: basta el
+hecho y la apreciación por mayoría absoluta. -/
+example : catastrofeSinPerjuicio.Autorizada {} := by decide
+/-- [CE 135.4] Con la lectura que exige las dos condiciones a las tres causas, la catástrofe que no
+perjudica considerablemente no autoriza la superación. -/
+example : ¬ catastrofeSinPerjuicio.Autorizada { condicionesDel1354ParaTodasLasCausas := true } := by
+  decide
+
+/-- Superación por emergencia extraordinaria que escapa al control del Estado pero no perjudica
+considerablemente. -/
+def emergenciaSinPerjuicio : SuperacionDeLimites :=
+  { causa := some .emergenciaExtraordinaria, escapaAlControlDelEstado := true,
+    perjuicioConsiderable := false,
+    apreciacionDelCongreso := { miembros := 350, aFavor := 176, enContra := 174 } }
+
+/-- [CE 135.4] El perjuicio considerable sí se exige a la emergencia extraordinaria en las dos lecturas:
+sin él no se aprecia aunque el hecho escape al control del Estado y haya mayoría absoluta. -/
+example : ¬ emergenciaSinPerjuicio.Autorizada {} := by decide
 
 /-- Votación del Congreso con más votos que diputados: no es una apreciación válida. -/
 def apreciacionIncoherente : SuperacionDeLimites :=

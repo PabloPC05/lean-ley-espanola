@@ -1402,33 +1402,48 @@ structure ProrrogaAlarma where
   deriving Repr, DecidableEq
 
 /-- [CE 116.2] La prórroga del estado de alarma exige autorización expresa del Congreso, una duración
-positiva determinada por el propio Congreso y que su terminación no quede al arbitrio del Gobierno.
+positiva determinada por el propio Congreso, que sea el Congreso quien fije el alcance y las
+condiciones vigentes durante la prórroga y que su terminación no quede al arbitrio del Gobierno.
 Interpretación: la Constitución no fija un plazo máximo para la prórroga —solo para la declaración— y
 la ley de desarrollo deja al Congreso «establecer el alcance y las condiciones vigentes durante la
 prórroga»; el modelo no pone tope de días a la prórroga y, en cambio, exige que sea el Congreso quien
-fije su duración, porque una prórroga de duración abierta o gobernada por el Gobierno no es la que el
-apartado autoriza.
-Caso: la prórroga del Real Decreto 926/2020, de 9 de noviembre de 2020, hasta el 9 de mayo de 2021 (181
-días), que dejaba al Gobierno la apreciación de las circunstancias para dar por terminada la alarma
-antes de plazo, no es conforme: el Congreso no determinó la duración. La de 25 de marzo de 2020, de
-quince días con la duración fijada por el Congreso, sí lo es.
+fije su duración y su alcance, porque una prórroga de duración abierta, gobernada por el Gobierno o
+cuyas condiciones quedan a disposición del Gobierno no es la que el apartado autoriza.
+Interpretación: que el art. 6.2 de la LO 4/1981 diga que el Congreso «podrá establecer el alcance y
+las condiciones» no convierte eso en una facultad renunciable. El Congreso autoriza la prórroga y con
+ella su alcance y sus condiciones: no puede desapoderarse de fijarlos, porque entonces el Gobierno
+prorrogaría el estado en los términos que él mismo eligiera. Así lo lee la STC 183/2021, FJ 8, y por
+eso el dato entra en la conformidad y no queda como mera facultad.
+Caso: la prórroga de seis meses del Real Decreto 956/2020, de 3 de noviembre —del 9 de noviembre de
+2020 al 9 de mayo de 2021, 181 días—, autorizada por el acuerdo del Congreso de 29 de octubre de 2020:
+el Congreso sí fijó la duración, pero no el alcance ni las condiciones, que quedaron en manos del
+Gobierno, y por eso la prórroga no es conforme. Es el vicio que aprecia la STC 183/2021. La de 25 de
+marzo de 2020, de quince días, con la duración y las condiciones fijadas por el Congreso, sí lo es.
 Fuente: CE 116.2 («sin cuya autorización no podrá ser prorrogado dicho plazo»); LO 4/1981, art. 6.2
 (fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los
 Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»;
 Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): la STC 183/2021,
-de 27 de octubre, declara que «la duración de la prórroga del estado de alarma se acordó sin fundamento
-discernible y en detrimento de la irrenunciable potestad constitucional del Congreso de los Diputados»,
-y cita el ATC 7/2012 y la STC 83/2016 para el valor de ley del acto de autorización de la prórroga. -/
+de 27 de octubre, FJ 8, sobre la autorización de la prórroga por el Congreso y su alcance, y el ATC
+7/2012 y la STC 83/2016 para el valor de ley del acto de autorización. -/
 def ProrrogaAlarma.Conforme (p : ProrrogaAlarma) : Prop :=
   p.autorizacionExpresaDelCongreso = true ∧ 0 < p.dias ∧
-    p.duracionDeterminadaPorElCongreso = true ∧ p.terminacionAlArbitrioDelGobierno = false
+    p.duracionDeterminadaPorElCongreso = true ∧ p.alcanceYCondicionesDelCongreso = true ∧
+      p.terminacionAlArbitrioDelGobierno = false
 
 instance (p : ProrrogaAlarma) : Decidable p.Conforme :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
 
 /-- [CE 116.2] El Congreso «podrá establecer el alcance y las condiciones vigentes durante la
-prórroga»: la facultad es suya y no del Gobierno, y por eso entra como dato propio de la autorización
-y no como requisito, ya que el precepto no la impone. -/
+prórroga»: lo que se autoriza es la prórroga con ese alcance y esas condiciones, de modo que fijarlos
+es contenido de la autorización y no una facultad de la que el Congreso pueda desprenderse. Un
+«podrá» no lo convierte en renunciable: la STC 183/2021, FJ 8, declara que el Congreso no puede
+desapoderarse de fijar el alcance y las condiciones, y el art. 6.2 de la LO 4/1981 se lee así. El dato
+se aísla aquí y `Conforme` lo exige.
+Caso: la autorización de la prórroga del RD 956/2020 fijó la duración y remitió el alcance y las
+condiciones al Gobierno: con esta lectura no hay prórroga conforme, y con la lectura contraria —el
+«podrá» como facultad disponible— sí la habría.
+Fuente: LO 4/1981, art. 6.2 (fuentes/es/BOE-A-1981-12774.md); Sinopsis del art. 116
+(https://constitucion.congreso.es/detalle-articulo?numero=116), que recoge la STC 183/2021, FJ 8. -/
 def ProrrogaAlarma.FijaElAlcance (p : ProrrogaAlarma) : Prop :=
   p.alcanceYCondicionesDelCongreso = true
 
@@ -1443,40 +1458,53 @@ def Alarma.Prorrogable (a : Alarma) (p : ProrrogaAlarma) : Prop := a.Conforme �
 instance (a : Alarma) (p : ProrrogaAlarma) : Decidable (a.Prorrogable p) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
--- La alarma del RD 463/2020, de 14 de marzo: quince días, acordada en Consejo de Ministros, con cuenta
--- al Congreso y ámbito territorial determinado.
+/-- [CE 116.2] La alarma del RD 463/2020, de 14 de marzo —quince días, acordada en Consejo de Ministros,
+con cuenta al Congreso y ámbito territorial determinado— prorrogada por quince días más con autorización
+expresa del Congreso que fija la duración, el alcance y las condiciones y no deja la terminación al
+Gobierno: la prórroga de 25 de marzo de 2020 es conforme. -/
 example :
     ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
        ambitoDeterminado := true } : Alarma).Prorrogable
       { autorizacionExpresaDelCongreso := true, dias := 15,
-        duracionDeterminadaPorElCongreso := true } := by
+        duracionDeterminadaPorElCongreso := true,
+        alcanceYCondicionesDelCongreso := true } := by
   decide
 /-- Sin autorización del Congreso no hay prórroga ([CE 116.2]). -/
 example :
     ¬ ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
          ambitoDeterminado := true } : Alarma).Prorrogable {} := by
   decide
-/-- [CE 116.2] La prórroga del RD 926/2020, de 9 de noviembre de 2020, hasta el 9 de mayo de 2021 (181
-días), con la duración no determinada por el Congreso y la terminación al arbitrio del Gobierno, no es
-conforme: es la que anuló la STC 183/2021. -/
+/-- [CE 116.2] La prórroga del Real Decreto 956/2020, de 3 de noviembre —del 9 de noviembre de 2020 al 9
+de mayo de 2021, 181 días—, autorizada por el acuerdo del Congreso de 29 de octubre de 2020, no es
+conforme: el Congreso fijó la duración, pero el alcance y las condiciones de la prórroga quedaron en
+manos del Gobierno. Es la que anuló la STC 183/2021, FJ 8. -/
 example :
     ¬ ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
          ambitoDeterminado := true } : Alarma).Prorrogable
         { autorizacionExpresaDelCongreso := true, dias := 181,
-          duracionDeterminadaPorElCongreso := false, terminacionAlArbitrioDelGobierno := true } := by
+          duracionDeterminadaPorElCongreso := true,
+          alcanceYCondicionesDelCongreso := false, terminacionAlArbitrioDelGobierno := false } := by
   decide
-/-- [CE 116.2] Una prórroga autorizada, con duración fijada por el Congreso y sin terminación al
-arbitrio del Gobierno sí lo es: la de 25 de marzo de 2020, de quince días. -/
+/-- [CE 116.2] Si el acuerdo del Congreso hubiera fijado también el alcance y las condiciones, la
+prórroga de seis meses habría sido conforme: el dato es el que marca `FijaElAlcance`. -/
 example :
-    ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
-       ambitoDeterminado := true } : Alarma).Prorrogable
-      { autorizacionExpresaDelCongreso := true, dias := 15,
-        duracionDeterminadaPorElCongreso := true, alcanceYCondicionesDelCongreso := true } := by
+    ProrrogaAlarma.FijaElAlcance
+      { autorizacionExpresaDelCongreso := true, dias := 181,
+        duracionDeterminadaPorElCongreso := true,
+        alcanceYCondicionesDelCongreso := true } := by
   decide
-/-- [CE 116.2] Fijar el alcance y las condiciones de la prórroga es una facultad del Congreso y no un
-requisito: la prórroga de quince días que no los fijó no es conforme por ello. -/
+/-- Y la que no las fija deja el dato en falso: es el vicio de la prórroga del RD 956/2020 ([CE
+116.2]). -/
 example :
     ¬ ProrrogaAlarma.FijaElAlcance
+        { autorizacionExpresaDelCongreso := true, dias := 181,
+          duracionDeterminadaPorElCongreso := true } := by
+  decide
+/-- [CE 116.2] Ni una prórroga corta se salva de fijar el alcance y las condiciones: la de quince días
+con la duración determinada por el Congreso y nada más no es conforme. -/
+example :
+    ¬ ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+         ambitoDeterminado := true } : Alarma).Prorrogable
         { autorizacionExpresaDelCongreso := true, dias := 15,
           duracionDeterminadaPorElCongreso := true } := by
   decide
@@ -1503,14 +1531,28 @@ theorem prorroga_sin_duracion_del_congreso_no_procede (a : Alarma) (p : Prorroga
   rw [h] at hdur
   exact Bool.noConfusion hdur
 
+/-- [CE 116.2] La prórroga cuyo alcance y condiciones no fija el Congreso tampoco procede: el Congreso
+no puede desapoderarse de fijarlos (STC 183/2021, FJ 8). -/
+theorem prorroga_sin_alcance_del_congreso_no_procede (a : Alarma) (p : ProrrogaAlarma)
+    (h : p.alcanceYCondicionesDelCongreso = false) : ¬ a.Prorrogable p := by
+  intro hP
+  have halc : p.alcanceYCondicionesDelCongreso = true := hP.2.2.2.2.1
+  rw [h] at halc
+  exact Bool.noConfusion halc
+
 /-- [CE 116.2] La prórroga que deja al Gobierno darla por terminada antes de plazo tampoco: el Congreso
 no puede renunciar a fijar la duración (STC 183/2021). -/
 theorem prorroga_al_arbitrio_del_gobierno_no_procede (a : Alarma) (p : ProrrogaAlarma)
     (h : p.terminacionAlArbitrioDelGobierno = true) : ¬ a.Prorrogable p := by
   intro hP
-  have hlib : p.terminacionAlArbitrioDelGobierno = false := hP.2.2.2.2
+  have hlib : p.terminacionAlArbitrioDelGobierno = false := hP.2.2.2.2.2
   rw [h] at hlib
   exact Bool.noConfusion hlib
+
+/-- [CE 116.2] Fijar el alcance y las condiciones no es una facultad que la prórroga conforme pueda
+dejar de ejercer: quien la autoriza los fija (STC 183/2021, FJ 8). -/
+theorem una_prorroga_conforme_fija_el_alcance (p : ProrrogaAlarma) (h : p.Conforme) :
+    p.FijaElAlcance := h.2.2.2.1
 
 /-- [CE 116.3] Declaración del estado de excepción. -/
 structure Excepcion where

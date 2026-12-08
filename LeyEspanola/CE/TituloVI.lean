@@ -63,24 +63,31 @@ Interpretaciones:
   Fuente: Sinopsis del art. 122
   (https://constitucion.congreso.es/detalle-articulo?numero=122): se exigen «más de» (no «al menos»)
   quince años de ejercicio.
-* En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria (el estatuto orgánico del
-  Ministerio Fiscal es una ley ordinaria): ni el reglamento ni la ley autonómica. Lo primero lo
-  respalda la Sinopsis, que dice que la reserva «elimina la clásica capacidad gubernamental de
-  regulación de su organización y funcionamiento»; lo segundo, que la intervención del Fiscal en los
-  procesos es «legislación procesal» del Estado (STC 341/2005, según la Sinopsis, art. 149.1.6.ª; el
-  modelo usa además `TituloVIII.alcance149 .administracionDeJusticia`, art. 149.1.5.ª). Si el
-  decreto-ley puede regular aspectos singulares del estatuto es el criterio
+* En el art. 124.3, «la ley» es una ley estatal, orgánica u ordinaria —el estatuto orgánico del
+  Ministerio Fiscal es una ley ordinaria, la Ley 50/1981— o un decreto legislativo: ni el reglamento
+  ni la ley autonómica. Lo primero lo respalda la Sinopsis, que dice que la reserva «elimina la
+  clásica capacidad gubernamental de regulación de su organización y funcionamiento»; lo segundo, que
+  la intervención del Fiscal en los procesos es «legislación procesal» del Estado (STC 341/2005, según
+  la Sinopsis, art. 149.1.6.ª; el modelo usa además `TituloVIII.alcance149
+  .administracionDeJusticia`, art. 149.1.5.ª). El decreto legislativo entra porque el art. 82.1 CE
+  solo veda la delegación legislativa sobre las materias del art. 81, y el estatuto del Ministerio
+  Fiscal no es materia de ley orgánica: la 50/1981 es ordinaria, de modo que las Cortes pueden delegar
+  en el Gobierno su regulación. Del decreto-ley, que no es norma delegada sino de dictado propio, no
+  se sigue lo mismo: si puede regular aspectos singulares del estatuto es el criterio
   `decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
-  Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada
-  —la que rige— no vale; si se admitieran los «aspectos accidentales o singulares» de la STC 60/1986,
+  Caso: un real decreto legislativo que refunde la Ley 50/1981 regula el estatuto fiscal; un
+  decreto-ley que cambia un plazo de traslado de la carrera fiscal, con la lectura adoptada —la que
+  rige— no vale y, si se admitieran los «aspectos accidentales o singulares» de la STC 60/1986, FJ 2,
   podría valer.
   Fuente: Sinopsis del art. 124
   (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la
   clásica capacidad gubernamental de regulación de su organización y funcionamiento», no dice si la
-  ley ha de ser orgánica u ordinaria, cita la Ley 50/1981 y no trata el decreto-ley; cita la STC
-  341/2005 sobre el art. 149.1.6.ª. Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede tocar
-  los «elementos estructurales esenciales» de las instituciones básicas, pero sí sus aspectos
-  accidentales.
+  ley ha de ser orgánica u ordinaria, cita la Ley 50/1981 sin calificarla de orgánica y no trata ni el
+  decreto-ley ni el decreto legislativo; cita la STC 341/2005 sobre el art. 149.1.6.ª. Art. 82.1 CE,
+  que excluye de la delegación las materias del art. 81. Sinopsis del art. 86
+  (https://constitucion.congreso.es/detalle-articulo?numero=86), que resume la STC 60/1986, FJ 2: el
+  decreto-ley no puede tocar los «elementos estructurales esenciales» de las instituciones básicas,
+  pero sí sus aspectos accidentales.
 * En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el
   estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de
   los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es
@@ -157,16 +164,21 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 124.3: «la ley regulará el estatuto orgánico del Ministerio Fiscal». `false` = el
-  decreto-ley no puede regularlo, porque la reserva se entiende de ley formal y el decreto-ley no puede
-  tocar los elementos estructurales de las instituciones básicas (lectura adoptada); `true` = sí puede
-  regular «aspectos accidentales o singulares» de ese estatuto (STC 60/1986).
+  /-- Art. 124.3: «la ley regulará el estatuto orgánico del Ministerio Fiscal». El criterio no alcanza
+  al decreto legislativo, que el modelo admite siempre porque la delegación del art. 82.1 CE solo está
+  vedada para las materias del art. 81 y este estatuto es de ley ordinaria: la bifurcación es la del
+  decreto-ley. `false` = el decreto-ley no puede regularlo, porque la reserva se entiende de ley formal
+  y el decreto-ley no puede tocar los elementos estructurales de las instituciones básicas (lectura
+  adoptada); `true` = sí puede regular «aspectos accidentales o singulares» de ese estatuto (STC
+  60/1986, FJ 2).
   Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada
   no vale; con la otra, podría valer por ser un aspecto singular.
   Fuente: Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la
   reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y
-  funcionamiento» y no trata el decreto-ley; Sinopsis del art. 86 (STC 60/1986): el decreto-ley no
-  puede regular los «elementos estructurales esenciales», pero sí los aspectos accidentales. -/
+  funcionamiento» y no trata el decreto-ley; Sinopsis del art. 86
+  (https://constitucion.congreso.es/detalle-articulo?numero=86), que resume la STC 60/1986, FJ 2: el
+  decreto-ley no puede regular los «elementos estructurales esenciales», pero sí los aspectos
+  accidentales. -/
   decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal : Bool := false
 
 /-! ## Quién administra justicia y quién ejerce la jurisdicción (art. 117) -/
@@ -1009,21 +1021,31 @@ theorem sin_imparcialidad_no_hay_actuacion_conforme (a : ActuacionFiscal)
   simp [ActuacionFiscal.Conforme, hu, hj, hi]
 
 /-- [CE 124.3] La ley regulará el estatuto orgánico del Ministerio Fiscal. Interpretación: «ley» es
-una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el
-reglamento ni la ley autonómica: la intervención del Fiscal en los procesos es «legislación procesal»
-del Estado (`TituloVIII.alcance149 .administracionDeJusticia`, [CE 149.1.5.ª], y [CE 149.1.6.ª] según
-la Sinopsis). Si el decreto-ley puede regular aspectos singulares de ese estatuto es el criterio
-`decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
-Caso: un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no
-regula el estatuto; con la otra, sí, por ser un aspecto singular.
+una ley estatal, orgánica u ordinaria —el estatuto vigente, la Ley 50/1981, de 30 de diciembre, es
+ordinaria— o un decreto legislativo; el decreto-ley queda aparte, a lo que diga el criterio
+`decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`. No valen el reglamento ni la ley
+autonómica: la intervención del Fiscal en los procesos es «legislación procesal» del Estado
+(`TituloVIII.alcance149 .administracionDeJusticia`, [CE 149.1.5.ª], y [CE 149.1.6.ª] según la
+Sinopsis).
+Interpretación: el decreto legislativo sí vale. El art. 82.1 CE solo veda la delegación legislativa
+sobre materias «incluidas en el artículo anterior», es decir, sobre las materias de ley orgánica del
+art. 81, y el estatuto del Ministerio Fiscal no lo es: su ley es ordinaria. No hay reserva que impida
+al Gobierno dictarlo por delegación de las Cortes, que es lo que el decreto legislativo es.
+Caso: un real decreto legislativo que refunde la Ley 50/1981 regula el estatuto fiscal; un reglamento
+del Ministerio Fiscal que fije la carrera fiscal, no; y un decreto-ley que cambia un plazo de traslado
+de la carrera fiscal, con la lectura adoptada no lo regula y con la otra sí, por ser un aspecto
+singular.
 Fuente: Sinopsis del art. 124
 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica
 capacidad gubernamental de regulación de su organización y funcionamiento», cita la Ley 50/1981 sin
-calificarla y no trata el decreto-ley; cita la STC 341/2005 sobre el art. 149.1.6.ª. Sinopsis del
-art. 86 (STC 60/1986): el decreto-ley no puede tocar los elementos estructurales de las instituciones
-básicas, pero sí sus aspectos accidentales o singulares. -/
+calificarla de orgánica y no trata ni el decreto-ley ni el decreto legislativo; cita la STC 341/2005
+sobre el art. 149.1.6.ª. Art. 82.1 CE, que excluye de la delegación legislativa las materias del
+art. 81. Sinopsis del art. 86
+(https://constitucion.congreso.es/detalle-articulo?numero=86), que resume la STC 60/1986, FJ 2: el
+decreto-ley no puede tocar los «elementos estructurales esenciales» de las instituciones básicas, pero
+sí sus aspectos accidentales o singulares. -/
 def RegulaEstatutoFiscal (c : Criterios) (t : TipoNorma) : Prop :=
-  EsLeyEstatal t ∨
+  EsLeyEstatal t ∨ t = .decretoLegislativo ∨
     (t = .decretoLey ∧ c.decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal = true)
 
 instance (c : Criterios) (t : TipoNorma) : Decidable (RegulaEstatutoFiscal c t) :=
@@ -1031,6 +1053,7 @@ instance (c : Criterios) (t : TipoNorma) : Decidable (RegulaEstatutoFiscal c t) 
 
 example : RegulaEstatutoFiscal {} .leyOrganica := by decide
 example : RegulaEstatutoFiscal {} .leyOrdinaria := by decide
+example : RegulaEstatutoFiscal {} .decretoLegislativo := by decide
 example : ¬ RegulaEstatutoFiscal {} .reglamento := by decide
 example : ¬ RegulaEstatutoFiscal {} .leyAutonomica := by decide
 example : ¬ RegulaEstatutoFiscal {} .decretoLey := by decide
@@ -1044,17 +1067,24 @@ example :
 judicial es competencia del Estado ([CE 124.3]). -/
 theorem una_ley_autonomica_no_regula_el_estatuto_fiscal (c : Criterios) :
     ¬ RegulaEstatutoFiscal c .leyAutonomica := by
-  intro h
-  rcases h with h | ⟨h, -⟩
+  rintro (h | h | ⟨h, -⟩)
   · exact absurd h (by decide)
   · exact absurd h (by decide)
+  · exact absurd h (by decide)
+
+/-- El estatuto orgánico del Ministerio Fiscal sí lo puede regular un decreto legislativo: no es
+materia de ley orgánica y por eso la delegación del art. 82.1 CE alcanza ([CE 124.3]). -/
+theorem un_decreto_legislativo_regula_el_estatuto_fiscal (c : Criterios) :
+    RegulaEstatutoFiscal c .decretoLegislativo :=
+  Or.inr (Or.inl rfl)
 
 /-- Ni un decreto-ley, mientras no se le reconozca la regulación de aspectos singulares del estatuto
 ([CE 124.3]). -/
 theorem un_decreto_ley_no_regula_el_estatuto_fiscal (c : Criterios)
     (hc : c.decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal = false) :
     ¬ RegulaEstatutoFiscal c .decretoLey := by
-  rintro (h | ⟨-, h⟩)
+  rintro (h | h | ⟨-, h⟩)
+  · exact absurd h (by decide)
   · exact absurd h (by decide)
   · rw [hc] at h
     exact Bool.noConfusion h

@@ -1092,12 +1092,21 @@ def Sentencia.CosaJuzgada (s : Sentencia) : Prop :=
 
 instance (s : Sentencia) : Decidable s.CosaJuzgada := inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 164.1] Los efectos frente a todos de la sentencia. -/
+/-- [CE 164.1] Los efectos frente a todos de la sentencia exigen que se haya publicado: los produce
+la sentencia publicada en el boletín oficial y no la meramente dictada.
+Interpretación: la publicación no es un adorno de la sentencia, sino el hecho del que la ley hace
+depender los efectos generales; el modelo la pide para tenerlos.
+Caso: una sentencia que declara inconstitucional una ley el 5 de marzo y se publica el 20 de marzo no
+tiene efectos frente a todos entre esas dos fechas: la ley sigue vinculando hasta la publicación.
+Fuente: [LOTC 38.1], art. 38.1 (fuentes/es/BOE-A-1979-23709.md): las sentencias de los procedimientos
+de inconstitucionalidad «vincularán a todos los Poderes Públicos y producirán efectos generales desde
+la fecha de su publicación en el Boletín Oficial del Estado»; LOTC art. 86.2: «las sentencias ... se
+publicarán en el Boletín Oficial del Estado dentro de los 30 días siguientes a la fecha del fallo». -/
 def Sentencia.EfectosFrenteATodos (s : Sentencia) : Prop :=
-  TieneEfectosFrenteATodos s.clase
+  s.publicadaEnElBoletinOficial = true ∧ TieneEfectosFrenteATodos s.clase
 
 instance (s : Sentencia) : Decidable s.EfectosFrenteATodos :=
-  inferInstanceAs (Decidable (TieneEfectosFrenteATodos s.clase))
+  inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 164.1] Recursos que podrían interponerse contra una sentencia del Tribunal Constitucional. -/
 inductive RecursoContraSentencia where
@@ -1172,6 +1181,18 @@ theorem la_estimacion_subjetiva_no_es_erga_omnes :
 /-- Una sentencia que declara la inconstitucionalidad de una ley sí los tiene ([CE 164.1]). -/
 theorem la_inconstitucionalidad_de_una_ley_es_erga_omnes :
     Sentencia.EfectosFrenteATodos ⟨.declaraInconstitucionalidad, true, false, false, 5⟩ := by
+  decide
+
+/-- [CE 164.1] La sentencia que declara la inconstitucionalidad de una ley pero no se ha publicado en
+el boletín oficial todavía no tiene efectos frente a todos: los generales corren «desde la fecha de su
+publicación» ([LOTC 38.1]). -/
+example :
+    ¬ Sentencia.EfectosFrenteATodos ⟨.declaraInconstitucionalidad, false, false, false, 0⟩ := by
+  decide
+
+/-- Y la que se publica los tiene, aunque no haya votos particulares ([CE 164.1]). -/
+example :
+    Sentencia.EfectosFrenteATodos ⟨.declaraInconstitucionalidad, true, false, false, 0⟩ := by
   decide
 
 /-- Efecto de la sentencia sobre la ley enjuiciada. -/
