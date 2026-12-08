@@ -478,12 +478,12 @@ def duracionDeLaAlarmaConProrroga (diasDeLaProrroga : Nat) (a : TituloV.Alarma) 
   a.duracion + diasDeLaProrroga
 
 /-- Declaración de quince días y prórroga de otros quince: treinta ([CE 116.2]). -/
-example : duracionDeLaAlarmaConProrroga 15 ⟨true, 15, true, true, true⟩ = 30 := by decide
+example : duracionDeLaAlarmaConProrroga 15 ⟨true, 15, true, true⟩ = 30 := by decide
 
 /-- La misma declaración, prorrogada noventa días, dura ciento cinco y sigue siendo conforme con el art.
 116.2, que no pone tope a la prórroga ([CE 116.2]). -/
-example : (⟨true, 15, true, true, true⟩ : TituloV.Alarma).Conforme ∧
-    duracionDeLaAlarmaConProrroga 90 ⟨true, 15, true, true, true⟩ = 105 := by
+example : (⟨true, 15, true, true⟩ : TituloV.Alarma).Conforme ∧
+    duracionDeLaAlarmaConProrroga 90 ⟨true, 15, true, true⟩ = 105 := by
   decide
 
 /-- Laguna: [CE 99.5] El precepto manda disolver cuando «transcurrido el plazo de dos meses ... ningún

@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 235 (25 criterios, 135 interpretaciones, 64 simplificaciones, 0 dudas, 7 lagunas, 4 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 241 (25 criterios, 141 interpretaciones, 64 simplificaciones, 0 dudas, 7 lagunas, 4 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 854. Casos (`example`): 1627.
+Estado de `lake build`: compila. Teoremas: 903. Casos (`example`): 2619.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -34,7 +34,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 | Módulo | Teoremas | Casos |
 |---|---|---|
-| `LeyEspanola/CE/Disposiciones.lean` | 41 | 80 |
+| `LeyEspanola/CE/Disposiciones.lean` | 42 | 83 |
 | `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
 | `LeyEspanola/CE/Flujos.lean` | 18 | 43 |
 | `LeyEspanola/CE/Integracion.lean` | 24 | 10 |
@@ -48,13 +48,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/TituloIII/Camaras.lean` | 98 | 154 |
 | `LeyEspanola/CE/TituloIII/Leyes.lean` | 55 | 85 |
 | `LeyEspanola/CE/TituloIII/Tratados.lean` | 18 | 30 |
-| `LeyEspanola/CE/TituloIV.lean` | 29 | 106 |
-| `LeyEspanola/CE/TituloIX.lean` | 52 | 96 |
+| `LeyEspanola/CE/TituloIV.lean` | 30 | 108 |
+| `LeyEspanola/CE/TituloIX.lean` | 54 | 103 |
 | `LeyEspanola/CE/TituloPreliminar.lean` | 30 | 52 |
-| `LeyEspanola/CE/TituloV.lean` | 37 | 85 |
-| `LeyEspanola/CE/TituloVI.lean` | 45 | 81 |
+| `LeyEspanola/CE/TituloV.lean` | 41 | 96 |
+| `LeyEspanola/CE/TituloVI.lean` | 47 | 83 |
 | `LeyEspanola/CE/TituloVII.lean` | 61 | 133 |
-| `LeyEspanola/CE/TituloVIII.lean` | 90 | 197 |
+| `LeyEspanola/CE/TituloVIII.lean` | 92 | 204 |
 | `LeyEspanola/CE/TituloX.lean` | 12 | 9 |
 | `LeyEspanola/Nucleo/Calendario.lean` | 2 | 5 |
 | `LeyEspanola/Nucleo/Derechos.lean` | 0 | 0 |
@@ -69,6 +69,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Nucleo/Tiempo.lean` | 0 | 0 |
 | `LeyEspanola/Nucleo/TribunalConstitucional.lean` | 0 | 2 |
 | `LeyEspanola/Nucleo/Votacion.lean` | 3 | 6 |
+| `LeyEspanola/Pruebas/AdversarialesA.lean` | 18 | 660 |
+| `LeyEspanola/Pruebas/AdversarialesB.lean` | 19 | 300 |
 
 </details>
 
@@ -81,7 +83,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 235; con fuente verificable: 216; sin ella: 19.
+- Decisiones interpretativas en el código: 241; con fuente verificable: 222; sin ella: 19.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -1272,7 +1274,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 99.5] [CE 115.3] · `def Contexto.porAgotamiento`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:1075`
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1124`
 - **Decisión:** los dos meses se cuentan de fecha a fecha con el `Calendario` que se pasa, y el agotamiento se aprecia con los criterios de la investidura del Título IV.
 - **Caso:** primera votación el 1 de julio y confianza el 1 de septiembre: con el calendario de fecha a fecha el plazo vence el 1 de septiembre y no hay agotamiento; contado como sesenta días, venció el 30 de agosto.
 - **Fuente:** CE 99.5 y 115.3; Reglamento del Congreso, arts. 90.1 (plazos por meses, de fecha a fecha) y 172.2 (dos meses a partir de la primera votación de investidura).
@@ -1308,23 +1310,23 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Interpretación · [CE 102.2] · `def Acusacion.Procedente`
 
 - **Dónde:** `LeyEspanola/CE/TituloIV.lean:1090`
-- **Decisión:** el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento.
-- **Caso:** con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la Cámara vote por unanimidad; y por un delito distinto de los del apartado 2 puede acusarse por las vías ordinarias, sin pasar por el Congreso.
-- **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3).
+- **Decisión:** el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento. La mayoría absoluta se cuenta sobre votos reales: si los votos emitidos no caben en el Congreso, no hay votación que contar y la acusación no procede.
+- **Caso:** con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la Cámara vote por unanimidad; por un delito distinto de los del apartado 2 puede acusarse por las vías ordinarias, sin pasar por el Congreso; y una Cámara de 350 diputados que da 300 votos a favor y 300 en contra no ha aprobado nada.
+- **Fuente:** Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3); `Nucleo/Votacion.lean` para la coherencia de la votación.
 
 
 ### Artículo 103
 
 #### Interpretación · [CE 103.1] · `def ActoAdministrativo.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1206`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1234`
 - **Decisión:** el servicio objetivo a los intereses generales y el catálogo de principios (`PrincipioAdministracion`) son mandatos de actuación sin supuesto de hecho; la regla comprobable del apartado es el sometimiento pleno, que se modela como condición de validez del acto. La eficacia es el objetivo de la actuación y no un supuesto de hecho: no hay manera de comprobar si un acto es eficaz.
 - **Caso:** un acto administrativo ilegal pero muy eficaz no es conforme; uno legal pero poco eficaz sí lo es, porque la eficacia no tiene supuesto de hecho comprobable.
 - **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la eficacia es «el objetivo a alcanzar» y los demás principios son instrumentos; la Sinopsis no da un criterio de comprobación de la eficacia.
 
 #### Interpretación · [CE 103.2] · `def CreacionOrgano.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1233`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1261`
 - **Decisión:** el precepto no reserva esa creación a una norma con rango de ley ni prohíbe el reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley.
 - **Caso:** un ministerio crea una subdirección general por real decreto que respeta la ley: el modelo lo da por conforme; si la Constitución exigiera ley formal para crear órganos, no lo sería.
 - **Fuente:** no encontrada en las fuentes admitidas.
@@ -1339,7 +1341,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 103.3] · `def MateriaEstatutoFuncionarios.ReservadaALaLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1287`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1315`
 - **Decisión:** el precepto dice «la ley» sin calificarla de orgánica, de modo que la reserva la satisface la ley ordinaria y también la orgánica; y, al ser una reserva «de alcance relativo», el reglamento puede desarrollar la materia, pero no regularla por sí solo. El modelo no restringe la reserva a la ley estatal: admite también la ley autonómica, porque el apartado no distingue. Si el decreto-ley la satisface es el criterio `decretoLeySatisfaceLaReservaDelArt103_3`.
 - **Caso:** una materia de sindicación de funcionarios regulada por decreto-ley: con la lectura adoptada la reserva queda satisfecha, porque el decreto-ley tiene rango de ley; con la otra, no, y hace falta ley formal.
 - **Fuente:** Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103): la reserva «tiene un alcance relativo» y el reglamento puede complementarla dentro de límites (STC 235/2000); la Sinopsis no clasifica la reserva como ordinaria u orgánica ni dice si admite decreto-ley.
@@ -1349,7 +1351,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 104.1] · `def DependenciaFuerzasSeguridad`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1336`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1364`
 - **Decisión:** su misión —proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana— es un mandato sin supuesto de hecho y no genera, por sí sola, una regla comprobable; se recoge en este docstring y la regla del apartado es la dependencia. El modelo recoge solo las Fuerzas y Cuerpos estatales: cada policía autonómica depende de su gobierno (STC 154/2017, según la Sinopsis) y las policías locales, de su ayuntamiento.
 - **Caso:** una orden dirigida a la Guardia Civil por el Congreso de los Diputados no es de su cadena de mando: la da el Gobierno. Un cuerpo policial autonómico, en cambio, no depende del Gobierno del Estado.
 - **Fuente:** Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): la misión define una policía civil bajo el Gobierno (STC 55/1990) y la LO 2/1986, de Fuerzas y Cuerpos de Seguridad, desarrolla el marco y distingue los cuerpos del Estado, las policías autonómicas y las locales.
@@ -1367,7 +1369,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 105] · `def MateriaProcedimiento.ReservadaALaLey`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1382`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1410`
 - **Decisión:** el precepto no distingue entre ley ordinaria y orgánica, y basta la ley ordinaria (la Ley 19/2013, de transparencia, desarrolla el apartado b). Si el decreto-ley satisface la reserva es el criterio `decretoLeySatisfaceLaReservaDelArt105`: la lectura adoptada lo admite porque tiene rango de ley, y la reserva no impide al reglamento desarrollar la materia.
 - **Caso:** un decreto-ley que fija el trámite de audiencia en un procedimiento: con la lectura adoptada la reserva queda satisfecha; con la otra, no, y hace falta ley formal.
 - **Fuente:** Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105): la Ley 19/2013 es ley ordinaria y desarrolla el apartado b, el legislador ha extendido la audiencia a anteproyectos y decretos-leyes, y la STC 110/2018 impide añadir trámites por norma inferior; la Sinopsis no dice si el decreto-ley satisface la reserva.
@@ -1377,14 +1379,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 106.1] · `def ActoAdministrativo.Controlable`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1448`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1476`
 - **Decisión:** el precepto atribuye el control, no fija la consecuencia —nulidad, anulabilidad— ni el alcance de la sentencia, que quedan a la ley.
 - **Caso:** un reglamento contrario a la ley: un juez puede inaplicarlo en el pleito concreto o un tribunal anularlo con efectos generales; la Constitución no escoge, lo hace la ley.
 - **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): el control abarca reglamentos y actos, incluida la desviación de poder, y la consecuencia —anulación con efectos generales (LJCA, art. 46) o solo para el caso (LOPJ, art. 6)— la fija la ley; la nulidad y la anulabilidad están en los arts. 47 y 48 de la Ley 39/2015.
 
 #### Interpretación · [CE 106.2] · `def Lesion.Indemnizable`
 
-- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1497`
+- **Dónde:** `LeyEspanola/CE/TituloIV.lean:1525`
 - **Decisión:** la ley fija «los términos» del derecho; aquí se formaliza el supuesto de hecho que determina la Constitución y no esos términos. La lesión ha de ser además antijurídica, efectiva, evaluable económicamente e individualizada, pero la Sinopsis sitúa esos requisitos en la ley de desarrollo (Ley 40/2015, art. 34.1) y no en el texto constitucional, de modo que el modelo no los pide.
 - **Caso:** una farola que cae por mantenimiento defectuoso es indemnizable aunque nadie fuera culpable; una riada imprevisible y extraordinaria es fuerza mayor y no lo es.
 - **Fuente:** Sinopsis del art. 106 (https://constitucion.congreso.es/detalle-articulo?numero=106): la responsabilidad es objetiva, «sin culpa»; solo se excluye la fuerza mayor, entendida como acontecimiento imprevisible y extraño (STC 15/2016).
@@ -1444,9 +1446,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Interpretación · [CE 113.1] [CE 113.2] [CE 113.3] · `def transicion`
 
 - **Dónde:** `LeyEspanola/CE/TituloV.lean:690`
-- **Decisión:** los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la primera moción, que puede no ser la que se vota si hay alternativas.
-- **Caso:** moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la transición no procede; con días naturales habría transcurrido el plazo.
-- **Fuente:** Reglamento del Congreso, arts. 176.2, 177.4 y 90.1.
+- **Decisión:** los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la primera moción, que puede no ser la que se vota si hay alternativas. Una votación incoherente no se cuenta: no hay desenlace que sacar de unos votos que no caben en la Cámara.
+- **Caso:** moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la transición no procede; con días naturales habría transcurrido el plazo. Y una votación de 200 a favor y 200 en contra en un Congreso de 350 diputados no adopta ni rechaza la moción: los 400 votos emitidos no caben en la Cámara.
+- **Fuente:** Reglamento del Congreso, arts. 176.2, 177.4 y 90.1; CE 113.1 («mayoría absoluta del Congreso», que se cuenta sobre votos de miembros reales); Sinopsis del art. 113 (https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría se calcula sobre los diputados de pleno derecho; `Nucleo/Votacion.lean` para la coherencia de la votación.
 
 #### Interpretación · [CE 113.2] · `def Mocion.BienPropuesta`
 
@@ -1479,9 +1481,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 115
 
+#### Interpretación · [CE 115.1] · `def Disolucion.Requisitos`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1051`
+- **Decisión:** la disolución del art. 99.5 alcanza a las dos Cámaras y no a una sola, porque el precepto dice que «el Rey disolverá ambas Cámaras»; disolver únicamente el Congreso por esa causa no es la disolución que el apartado manda. La del art. 115.1 sí puede recaer sobre el Congreso, el Senado o las Cortes Generales, porque el apartado 1 no dice cuál.
+- **Caso:** agotados los dos meses de investidura, el Rey disuelve Congreso y Senado (RD 184/2016 y RD 551/2019): cumple el apartado; disolver solo el Congreso por la misma causa, no.
+- **Fuente:** CE 99.5 («el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso») frente a CE 115.1; RD 184/2016, de 3 de mayo, y RD 551/2019, de 24 de septiembre, que disolvieron Congreso y Senado; Sinopsis del art. 115 (https://constitucion.congreso.es/detalle-articulo?numero=115).
+
 #### Interpretación · [CE 115.1] [CE 116.5] · `def Disolucion.PermitidaPorEstado`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:1047`
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1096`
 - **Decisión:** se toma la literalidad del precepto, y se decide también el caso de la disolución conjunta: las Cortes Generales están formadas por el Congreso y el Senado (art. 66.1), de modo que disolverlas arrastra la disolución del Congreso y queda prohibido mientras dure el estado. No es una cuestión abierta.
 - **Caso:** declarado el estado de alarma, la propuesta de disolver las Cortes Generales no cabe; la de disolver solo el Senado, sí.
 - **Fuente:** CE 66.1 y CE 116.5; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): «no puede disolverse durante su vigencia el Congreso»; la Sinopsis del art. 115 no trata el punto.
@@ -1510,12 +1519,26 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** una alarma declarada por quince días y prorrogada noventa más dura ciento cinco días y no incumple ninguna cifra del art. 116.2, porque el texto no da ninguna para la prórroga.
 - **Fuente:** texto del art. 116.2 y LO 4/1981, art. 6.2 (fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116).
 
+#### Interpretación · [CE 116.2] · `def ProrrogaAlarma.Conforme`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1404`
+- **Decisión:** la Constitución no fija un plazo máximo para la prórroga —solo para la declaración— y la ley de desarrollo deja al Congreso «establecer el alcance y las condiciones vigentes durante la prórroga»; el modelo no pone tope de días a la prórroga y, en cambio, exige que sea el Congreso quien fije su duración, porque una prórroga de duración abierta o gobernada por el Gobierno no es la que el apartado autoriza.
+- **Caso:** la prórroga del Real Decreto 926/2020, de 9 de noviembre de 2020, hasta el 9 de mayo de 2021 (181 días), que dejaba al Gobierno la apreciación de las circunstancias para dar por terminada la alarma antes de plazo, no es conforme: el Congreso no determinó la duración. La de 25 de marzo de 2020, de quince días con la duración fijada por el Congreso, sí lo es.
+- **Fuente:** CE 116.2 («sin cuya autorización no podrá ser prorrogado dicho plazo»); LO 4/1981, art. 6.2 (fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): la STC 183/2021, de 27 de octubre, declara que «la duración de la prórroga del estado de alarma se acordó sin fundamento discernible y en detrimento de la irrenunciable potestad constitucional del Congreso de los Diputados», y cita el ATC 7/2012 y la STC 83/2016 para el valor de ley del acto de autorización de la prórroga.
+
 #### Interpretación · [CE 116.3] · `def Excepcion.Prorrogable`
 
-- **Dónde:** `LeyEspanola/CE/TituloV.lean:1386`
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1578`
 - **Decisión:** «prorrogables por otro plazo igual» admite una sola prórroga; el modelo la representa con una única estructura `ProrrogaExcepcion`, de modo que no cabe una segunda.
 - **Caso:** excepción declarada por treinta días y prorrogada otros treinta: sesenta en total; una segunda prórroga de otros treinta (noventa días) no cabe.
 - **Fuente:** CE 116.3; LO 4/1981, arts. 13.2.c (la declaración no puede exceder de treinta días) y 15.3 (la prórroga «no podrá exceder de treinta días»); Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que habla de una sola prórroga. La Sinopsis dice «por otro término máximo de sesenta días»; manda la ley, que fija treinta, y el modelo sigue la ley.
+
+#### Interpretación · [CE 116.4] · `def Sitio.Conforme`
+
+- **Dónde:** `LeyEspanola/CE/TituloV.lean:1627`
+- **Decisión:** la mayoría absoluta se cuenta sobre votos reales de miembros reales, de modo que una votación incoherente no declara el estado, por mucha que sea la diferencia entre los votos a favor y los que no lo son.
+- **Caso:** un Congreso de 350 diputados con 300 votos a favor y 300 en contra no ha declarado el estado de sitio, aunque 300 supere la mitad de 350; con 176 a favor y 174 en contra, sí.
+- **Fuente:** CE 116.4; `Nucleo/Votacion.lean` para la coherencia de la votación; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116) para la mayoría absoluta de la Cámara.
 
 
 ### Artículo 117
@@ -1582,16 +1605,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Interpretación · [CE 122.3] · `def Vocal.Valido`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:686`
-- **Decisión:** los datos de la votación corresponden a la Cámara que propone.
-- **Caso:** el Senado, de 265 miembros, vota 158 a favor de un candidato: no llega a los tres quintos (159); un voto más y sí. Y una abogada con quince años justos de ejercicio no vale: el texto exige «más de quince».
-- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): mayoría de 3/5 y «más de» quince años de ejercicio; Reglamento del Congreso, art. 204.4 (elegidas las personas con «tres quintos de los votos de los miembros del Congreso»).
+- **Decisión:** los datos de la votación corresponden a la Cámara que propone, y sin votación no hay elección: los tres quintos se cuentan sobre los miembros de la Cámara y sobre votos reales, de modo que un vocal propuesto sin que nadie lo votara no está elegido.
+- **Caso:** el Senado, de 265 miembros, vota 158 a favor de un candidato: no llega a los tres quintos (159); un voto más y sí. Una abogada con quince años justos de ejercicio no vale: el texto exige «más de quince». Y un vocal propuesto por el Congreso al que no votó nadie no está elegido por tres quintos, aunque la cuenta de tres quintos sobre cero miembros se cumpla sola.
+- **Fuente:** Sinopsis del art. 122 (https://constitucion.congreso.es/detalle-articulo?numero=122): mayoría de 3/5 y «más de» quince años de ejercicio; Reglamento del Congreso, art. 204.4 (elegidas las personas con «tres quintos de los votos de los miembros del Congreso»); `Nucleo/Votacion.lean` para la coherencia de la votación.
 
 
 ### Artículo 123
 
 #### Interpretación · [CE 123.1] · `def organoSuperior`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:848`
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:882`
 - **Decisión:** el apartado no dice a qué órgano corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art. 161.1 reserva el enjuiciamiento de las normas con rango de ley (161.1.a) y el recurso de amparo (161.1.b), y que la LOTC define como «intérprete supremo de la Constitución» (art. 1.1).
 - **Caso:** un recurso de amparo por violación del art. 24 contra una sentencia del Tribunal Supremo lo resuelve el Tribunal Constitucional; un recurso de casación civil, el Supremo.
 - **Fuente:** LOTC, art. 1.1 y CE 161.1; Sinopsis del art. 123 (https://constitucion.congreso.es/detalle-articulo?numero=123): atribuye la materia excluida al Tribunal Constitucional, «órgano supremo» en derechos fundamentales (SSTC 16/1981 y 144/1988; STC 7/1994 para el conflicto con el Supremo).
@@ -1616,7 +1639,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 124.3] [CE 149.1] · `def RegulaEstatutoFiscal`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:976`
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:1010`
 - **Decisión:** «ley» es una ley estatal, orgánica u ordinaria (el estatuto vigente es una ley ordinaria). No valen el reglamento ni la ley autonómica: la intervención del Fiscal en los procesos es «legislación procesal» del Estado (`TituloVIII.alcance149 .administracionDeJusticia`, [CE 149.1.5.ª], y [CE 149.1.6.ª] según la Sinopsis). Si el decreto-ley puede regular aspectos singulares de ese estatuto es el criterio `decretoLeyPuedeRegularAspectosSingularesDelEstatutoFiscal`.
 - **Caso:** un decreto-ley que cambia un plazo de traslado de la carrera fiscal: con la lectura adoptada no regula el estatuto; con la otra, sí, por ser un aspecto singular.
 - **Fuente:** Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124): la reserva de ley «elimina la clásica capacidad gubernamental de regulación de su organización y funcionamiento», cita la Ley 50/1981 sin calificarla y no trata el decreto-ley; cita la STC 341/2005 sobre el art. 149.1.6.ª. Sinopsis del art. 86 (STC 60/1986): el decreto-ley no puede tocar los elementos estructurales de las instituciones básicas, pero sí sus aspectos accidentales o singulares.
@@ -1660,7 +1683,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 127.2] [CE 149.1] · `def RegimenDeIncompatibilidades.Valido`
 
-- **Dónde:** `LeyEspanola/CE/TituloVI.lean:1211`
+- **Dónde:** `LeyEspanola/CE/TituloVI.lean:1245`
 - **Decisión:** «ley» es la ley orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo; la identificación se apoya en esos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una afirmación expresa de la Sinopsis. No vale la ley autonómica: la organización judicial es competencia exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]). El modelo solo alcanza a los miembros del poder judicial: los Fiscales, a los que se refiere el art. 127.1, tienen su régimen en el EOMF (art. 57).
 - **Caso:** una ley orgánica que permitiera a los Jueces destinados en una Comunidad ser asesores de su gobierno no vale, y tampoco una ley autonómica o un decreto-ley que lo permitieran.
 - **Fuente:** CE 122.1 y 122.2; Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades de los Jueces y Magistrados están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF.
@@ -1791,7 +1814,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 141.1] [CE 141.3] [CE 141] · `theorem agrupar_municipios_no_es_alterar_limites`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:381`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:387`
 - **Decisión:** el art. 141.3 no dice nada del régimen de creación; se lee como una habilitación distinta de la alteración de límites del apartado 1.
 - **Caso:** una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias, sí.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141) explica la ley orgánica del apartado 1 por ser la provincia circunscripción electoral y no comenta el 141.3; la Ley de Bases de Régimen Local, que sí reconoce otras agrupaciones, no está en `fuentes/es/`.
@@ -1801,7 +1824,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 142] · `def HaciendaLocal.NutridaFundamentalmente`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:448`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:454`
 - **Decisión:** se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
 - **Caso:** un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos no se nutre «fundamentalmente» de ellos con este umbral, y sí con uno que exija alcanzar la mitad.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142) no da ningún umbral porcentual: solo cita «fundamentalmente, mediante tributos propios» en la STC 126/2019, y ni el `>` ni el `≥` tienen respaldo.
@@ -1818,7 +1841,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 143.3] · `def PuedeReiterarse`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:682`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:688`
 - **Decisión:** el plazo se cuenta en años completos desde la iniciativa fallida y queda transcurrido al cumplirse el quinto. El hecho que inicia el cómputo —el primer acuerdo o el vencimiento del plazo de seis meses— lo elige quien llama: el precepto no lo dice.
 - **Caso:** si la iniciativa fracasa al vencer los seis meses (15 de julio de 2026), reiterarla el 15 de julio de 2031 es posible contando desde el primer acuerdo de enero de 2026 y no lo es contando desde el vencimiento.
 - **Fuente:** no encontrada en las fuentes admitidas: la Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143) solo dice que «no podría reiterarse hasta transcurridos cinco años», sin precisar desde cuándo.
@@ -1828,7 +1851,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 145.2] · `def Convenio.NecesitaAutorizacionDeLasCortes`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:850`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:856`
 - **Decisión:** «en los demás supuestos» se lee como los no previstos en los Estatutos, de modo que también un convenio no previsto necesita autorización.
 - **Caso:** dos Comunidades firman un convenio de gestión de servicios que ningún Estatuto prevé: necesita autorización de las Cortes, aunque sea un convenio y no un acuerdo de cooperación.
 - **Fuente:** Sinopsis del art. 145 (https://constitucion.congreso.es/detalle-articulo?numero=145): los convenios previstos en los Estatutos tienen un régimen «de mera comunicación», y los acuerdos, que el texto define «de manera puramente residual («en los demás supuestos»)», requieren «autorización previa de las Cortes Generales»; si un convenio es en realidad un acuerdo, «puede exigirse la correspondiente autorización parlamentaria estatal».
@@ -1845,7 +1868,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 146] · `def AsambleaDelEstatuto.BienCompuesta`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:931`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:937`
 - **Decisión:** se exige que las dos representaciones tengan algún miembro, porque la asamblea las compone y una de ellas vacía no compondría nada.
 - **Caso:** una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador no elabora el proyecto; con una lectura menos exigente, sí.
 - **Fuente:** no encontrada en las fuentes admitidas. La Sinopsis del art. 146 (https://constitucion.congreso.es/detalle-articulo?numero=146) reproduce la composición y no dice si han de estar presentes las dos representaciones; el «y» del texto es conjuntivo.
@@ -1855,7 +1878,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 148.1] [CE 149.1] [CE 149.3] · `def alcanceDelEstadoSobre148`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1481`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1508`
 - **Decisión:** las letras del art. 149.1 que vuelven sobre una materia del art. 148.1 lo hacen solo cuando concurre el supuesto que ellas mismas añaden —interés general o afección a más de una Comunidad, en las obras públicas (24.ª), los ferrocarriles y transportes (21.ª), las aguas (22.ª) y los puertos (20.ª); pesca marítima y no fluvial (19.ª); titularidad estatal o defensa contra la exportación y la expoliación del patrimonio cultural (28.ª); seguridad pública del 29.ª—. Ese supuesto entra como dato en `Reparto.alcanzaLoEstatal`: sin él, el Estado no tiene título sobre la materia y el art. 148.1 se queda entero.
 - **Caso:** una autovía cuyo itinerario va entero por Galicia (art. 148.1.5.ª) no tiene prevalencia estatal: sin el dato, el Estado no tiene título sobre ella y es de la exclusiva competencia de la Comunidad; una carretera que pasa por Galicia y Asturias sí lo tiene (art. 149.1.21.ª).
 - **Fuente:** CE 148.1.4.ª («obras públicas de interés de la Comunidad Autónoma en su propio territorio») frente a 149.1.24.ª («de interés general o cuya realización afecte a más de una Comunidad»); 148.1.5.ª frente a 149.1.21.ª («que transcurran por el territorio de más de una Comunidad»); 148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»); 148.1.11.ª frente a 149.1.19.ª («pesca marítima»); 148.1.15.ª y 16.ª frente a 149.1.28.ª. Sinopsis del art. 148 (https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura sistemática» de los arts. 148 y 149, con el ejemplo de las obras públicas del 149.1.24.ª.
@@ -1866,20 +1889,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Simplificación · [CE 149.1] [CE 149] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
-- **Decisión:** El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan una competencia estatal plena con bases o con legislación completa (11.ª, 13.ª, 16.ª, 17.ª, 18.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único. Lo que el Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
-- **Caso:** la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de bases, la Comunidad podría normar sobre la convertibilidad de divisas.
-- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales y las que mezclan bases con una función ejecutiva específica son «divisiones funcionales de carácter parcial».
+- **Decisión:** El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan una competencia estatal plena con bases o con legislación completa (11.ª, 12.ª, 13.ª, 16.ª, 17.ª, 18.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único; y las que solo reservan al Estado una función ejecutiva concreta (la determinación de la hora oficial en la 12.ª y la autorización de la convocatoria de consultas populares en la 32.ª) tienen un alcance propio, `soloFuncionEjecutivaEstatal`, que deja la legislación a la Comunidad que la asuma. Lo que el Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
+- **Caso:** la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de bases, la Comunidad podría normar sobre la convertibilidad de divisas. Y la 32.ª no da al Estado la legislación sobre consultas populares, solo la autorización de cada convocatoria.
+- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales, las que mezclan bases con una función ejecutiva específica son «divisiones funcionales de carácter parcial» y «en otros el Estado se reserva solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas populares (p. ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)».
 
 #### Interpretación · [CE 149.1] · `def alcance149`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1347`
-- **Decisión:** las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 16.ª es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal propia.
-- **Caso:** una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título: el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la sanidad desarrolla y ejecuta si su Estatuto lo asume.
-- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales, y las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una función ejecutiva específica, dentro de las «divisiones funcionales de carácter parcial». Para el régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas», se lee como legislación estatal con ejecución autonómica.
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:1360`
+- **Decisión:** las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 12.ª es legislación sobre pesas y medidas (competencia entera) y determinación de la hora oficial, que es una función ejecutiva concreta del Estado; la 16.ª es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal propia. La 32.ª solo reserva al Estado la autorización de la convocatoria, que es una función ejecutiva y no una potestad legislativa.
+- **Caso:** una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título: el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la sanidad desarrolla y ejecuta si su Estatuto lo asume. Y si su Estatuto asume la materia, la Comunidad puede legislar sobre consultas populares por vía de referéndum y sobre la hora oficial, pero la autorización de la convocatoria y la determinación de la hora siguen siendo del Estado.
+- **Fuente:** texto del art. 149.1; Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan la materia» son exclusivas totales, las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una función ejecutiva específica dentro de las «divisiones funcionales de carácter parcial», y «en otros el Estado se reserva solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas populares (p. ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)». Para el régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas», se lee como legislación estatal con ejecución autonómica. La lectura alternativa de la 32.ª —que el Estado pueda además regular el régimen general del referéndum— no se modela aquí, porque el precepto solo le reserva la autorización.
 
 #### Criterio · [CE 149.3] [CE 149] · `Criterios.supletoriedadSinExcepciones`
 
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:104`
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:110`
 - **Bifurcación:** Art. 149.3: «El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas». `true` = lectura literal, sin excepciones (adoptada, porque es lo que el texto dice); `false` = la supletoriedad solo opera donde el Estado tiene competencia, como entiende la doctrina del Tribunal Constitucional, que niega a la cláusula el carácter de título competencial. Caso: materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no. Fuente: Sinopsis del art. 149 (https://constitucion.congreso.es/detalle-articulo?numero=149): STC 147/1991, FJ 7, según la Sinopsis, la supletoriedad «no es una norma competencial sino ordenadora de la aplicación de las normas» y es «una cláusula de cierre» del «principio de plenitud del ordenamiento»; no dice si opera solo donde el Estado tiene competencia. Las SSTC 118/1996 y 61/1997 que citaba antes este fichero no figuran en la Sinopsis consultada.
 - **Lectura por defecto:** `true`
 - **Caso:** materia de exclusiva competencia autonómica con una laguna en la ley de la Comunidad: con `true` se aplica el derecho estatal y con `false` no.
@@ -1946,9 +1969,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Interpretación · [CE 161.1] · `def ObjetoDelRecursoDeInconstitucionalidad`
 
 - **Dónde:** `LeyEspanola/CE/TituloIX.lean:495`
-- **Decisión:** el apartado a) fija el límite constitucional del recurso; el apartado d) permite que la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que esa atribución amplíe el objeto del recurso.
-- **Caso:** un recurso contra el Reglamento del Congreso se admite aunque no sea ley (LOTC 27.2.d), y uno contra un reglamento del Gobierno no, porque no tiene rango de ley.
-- **Fuente:** LOTC 27.2.c) («Los Tratados Internacionales») y d) («Los Reglamentos de las Cámaras y de las Cortes Generales»); Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal Constitucional ha añadido los reglamentos parlamentarios (entre otras, STC 226/2004)».
+- **Decisión:** el apartado a) es el título constitucional del recurso y el apartado d) permite que la Constitución o una ley orgánica atribuyan al Tribunal otras materias; el modelo recoge la atribución del art. 27.2 de la LOTC. Esa atribución no hace objeto del recurso a cualquier reglamento, solo a los de las Cámaras y al de la Asamblea legislativa autonómica.
+- **Caso:** un recurso contra el Reglamento del Congreso y otro contra un Tratado internacional se admiten aunque no sean leyes; uno contra un reglamento del Gobierno no, porque no tiene rango de ley; y el recurso de cincuenta y dos diputados contra el Real Decreto 463/2020, de 14 de marzo, que declaró el estado de alarma, se admite porque ese decreto tiene valor de ley, mientras que la Orden ministerial que lo desarrollaba no era impugnable por esta vía.
+- **Fuente:** CE 161.1.d; LOTC 27.2 (fuentes/es/BOE-A-1979-23709.md), que declara susceptibles de declaración de inconstitucionalidad «b) Las demás Leyes, disposiciones normativas y actos del Estado con fuerza de Ley», «c) Los Tratados Internacionales», «d) Los Reglamentos de las Cámaras y de las Cortes Generales» y «f) Los Reglamentos de las Asambleas legislativas de las Comunidades Autónomas», y LOTC 32.1, que legitima también contra «Tratados Internacionales y Reglamentos de las Cámaras»; Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal Constitucional ha añadido los reglamentos parlamentarios (entre otras, STC 226/2004)»; Sinopsis del art. 116 y STC 83/2016 para el valor de ley del decreto de alarma; STC 148/2021, que resolvió el recurso contra el Real Decreto 463/2020.
+
+#### Interpretación · [CE 161.1] [CE 116] · `def TipoNorma.rangoDeLey`
+
+- **Dónde:** `LeyEspanola/Nucleo/Normas.lean:28`
+- **Decisión:** el rango de ley de los actos del art. 116 se toma de la doctrina del Tribunal Constitucional y no de su forma, porque el texto constitucional no califica el decreto de alarma.
+- **Caso:** el recurso de inconstitucionalidad de 52 diputados contra el Real Decreto 463/2020, de 14 de marzo, que el Tribunal admitió y resolvió por la STC 148/2021, no cabría si el decreto de alarma no tuviera valor de ley, porque la Orden ministerial que lo desarrollaba se declaró inadmisible por no tenerlo.
+- **Fuente:** Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que cita el ATC 7/2012 y la STC 83/2016: «aunque formalizada mediante decreto del Consejo de Ministros, la decisión de declarar el estado de alarma [...] debe entenderse que queda configurada en nuestro ordenamiento como una decisión o disposición con rango o valor de ley [...] En otras palabras, son actos objeto de control de constitucionalidad»; STC 148/2021 y STC 183/2021, que resolvieron sendos recursos de inconstitucionalidad contra decretos de alarma.
 
 #### Interpretación · [CE 161.2] [CE 161] [CE 30] · `(módulo)`
 
@@ -1959,14 +1989,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.Suspende`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:686`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:722`
 - **Decisión:** la suspensión del art. 161.2 no es el efecto de cualquier impugnación: exige que el Gobierno se ampare expresamente en ese precepto, que lo haga por medio de su Presidente y que el Tribunal formalice la impugnación con su comunicación.
 - **Caso:** una impugnación de una disposición autonómica sin invocar el art. 161.2 no suspende, y una impugnación de una ley estatal tampoco.
 - **Fuente:** LOTC 30 (BOE-A-1979-23709): la admisión no suspende «excepto en el caso en que el Gobierno se ampare en lo dispuesto por el artículo ciento sesenta y uno, dos, de la Constitución para impugnar, por medio de su Presidente, Leyes, disposiciones normativas o actos con fuerza de Ley de las Comunidades Autónomas»; LOTC 64.2 y 77: la formalización «comunicada por el Tribunal» suspende.
 
 #### Interpretación · [CE 161.2] · `def ImpugnacionDelGobierno.ResueltaEnPlazo`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:713`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:749`
 - **Decisión:** `diasHastaLaDecisionDelTribunal` cuenta hasta el auto que ratifica o levanta la suspensión o hasta la sentencia, lo que ocurra antes, y el plazo corre desde la iniciación del conflicto o desde la formulación comunicada por el Tribunal.
 - **Caso:** el Tribunal dicta sentencia en el cuarto mes sin auto previo sobre la suspensión: el plazo se cumple; si pasan cinco meses y un día sin sentencia ni auto, no.
 - **Fuente:** LOTC 65.2 (si la sentencia no se produce «dentro de los cinco meses desde la iniciación del conflicto», el Tribunal resuelve por auto motivado sobre la suspensión) y LOTC 77 (la suspensión dura «hasta que el Tribunal resuelva ratificarla o levantarla en plazo no superior a cinco meses, salvo que, con anterioridad, hubiera dictado sentencia»); LOTC 64.2, sobre la formalización comunicada. Todo de BOE-A-1979-23709.
@@ -2000,17 +2030,24 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:988`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:1024`
 - **Decisión:** el precepto afirma los efectos de esas sentencias y no dice nada de las que se limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los tienen, que es la de la Sinopsis del precepto y la de la ley de desarrollo.
 - **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
 - **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
 
 #### Interpretación · [CE 164.1] · `def TieneEfectosFrenteATodos`
 
-- **Dónde:** `LeyEspanola/CE/TituloIX.lean:988`
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:1024`
 - **Decisión:** las clases son excluyentes en el modelo, aunque en la práctica una sentencia de amparo pueda declarar además la inconstitucionalidad de una ley; el modelo toma una clase por sentencia.
 - **Caso:** la sentencia que desestima un recurso de inconstitucionalidad tiene efectos frente a todos en el sentido de impedir un nuevo planteamiento por la misma infracción, y la que se limita a la estimación subjetiva de un derecho, no. / un amparo contra un acto que aplicó una ley inconstitucional produce dos resoluciones, la del Pleno sobre la ley (efectos generales) y la de la Sala sobre el amparo (efectos entre las partes).
 - **Fuente:** Sinopsis del art. 164 (https://constitucion.congreso.es/detalle-articulo?numero=164): las sentencias que «se limiten a la estimación subjetiva de un derecho tienen efectos únicamente entre las partes»; LOTC 38.1 (efectos generales de las sentencias de los procedimientos de inconstitucionalidad) y 38.2 (las desestimatorias impiden «cualquier planteamiento ulterior» fundado en la misma infracción). La LOTC 55.2 no dice eso: cuando el amparo deba estimarse porque la ley aplicada lesiona derechos, eleva la cuestión al Pleno. / LOTC 55.2: «se elevará la cuestión al Pleno con suspensión del plazo para dictar sentencia», de modo que son dos pronunciamientos y no uno mixto.
+
+#### Interpretación · [CE 164.1] · `def Sentencia.CosaJuzgada`
+
+- **Dónde:** `LeyEspanola/CE/TituloIX.lean:1077`
+- **Decisión:** el valor de cosa juzgada se liga a que la sentencia se publique y al día, no a la forma de la publicación. Que se omita un voto particular es un defecto de la publicación —regla aparte, `PublicacionConforme`— y no retrasa ni impide la firmeza de la sentencia.
+- **Caso:** sentencia publicada en el boletín oficial el 5 de marzo con un voto particular que no se publicó con ella: el 6 de marzo ya es cosa juzgada, y el defecto se corrige publicando el voto, sin que la sentencia deje de ser firme entretanto.
+- **Fuente:** texto del art. 164.1, que son dos mandatos distintos: «Las sentencias del Tribunal Constitucional se publicarán en el boletín oficial del Estado con los votos particulares, si los hubiere. Tienen el valor de cosa juzgada a partir del día siguiente de su publicación y no cabe recurso alguno contra ellas»; LOTC 86.2 y 90.2, que regulan por separado la publicación de la sentencia y la del voto particular y no ligan la firmeza a esta última.
 
 
 ### Artículo 167
@@ -2070,4 +2107,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** «por mayoría de los miembros que lo componen» se lee como mayoría de los miembros de derecho del Órgano Foral, no de los presentes.
 - **Caso:** Órgano Foral de 50 miembros, 30 presentes, 16 a favor y 14 en contra: mayoría de los presentes sí, de los miembros (26) no, de modo que la iniciativa no es válida.
 - **Fuente:** CE DT4.1 («por mayoría de los miembros que lo componen») y, para el sentido de la fórmula, CE DT1 («mayoría absoluta de sus miembros») y la Sinopsis del art. 143 (https://constitucion.congreso.es/detalle-articulo?numero=143), que reproduce esa fórmula para los órganos preautonómicos. La Sinopsis de la DT4 no se pudo consultar: la página da un error de plantilla.
+
+
+### Disposición DT9
+
+#### Interpretación · [CE DT9] · `def RenovacionTC.ReglaAPartirDeEntonces`
+
+- **Dónde:** `LeyEspanola/CE/Disposiciones.lean:803`
+- **Decisión:** un segundo sorteo que repite el grupo del primero no es el que la disposición ordena, de modo que no abre el paso al art. 159.3 y la renovación sigue rigiéndose por el sorteo de la DT9.
+- **Caso:** primer sorteo a los tres años sobre el grupo del Gobierno y del Consejo y segundo sorteo a los seis años que vuelve a recaer sobre ese mismo grupo: no es conforme, y la renovación sigue por el sorteo; hecho sobre el del Congreso o el del Senado, se pasa al art. 159.3.
+- **Fuente:** texto de la DT9: «Del mismo modo se procederá transcurridos otros tres años entre los dos grupos no afectados por el sorteo anterior. A partir de entonces se estará a lo establecido en el número 3 del artículo 159».
 

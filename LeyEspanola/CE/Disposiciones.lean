@@ -800,9 +800,19 @@ art. 159.3; antes, rige el sorteo de la DT9. -/
 def reglaDeRenovacion (hechosLosDosSorteos : Bool) : ReglaDeRenovacion :=
   if hechosLosDosSorteos then .articulo159_3 else .sorteoDeLaDT9
 
-/-- [CE DT9] A partir del segundo sorteo se está a lo establecido en el art. 159.3. -/
+/-- [CE DT9] A partir del segundo sorteo se está a lo establecido en el art. 159.3. El paso al régimen
+del art. 159.3 exige que los dos sorteos se hayan hecho en la forma que la disposición manda: a los tres
+años de la elección por vez primera y «entre los dos grupos no afectados por el sorteo anterior».
+Interpretación: un segundo sorteo que repite el grupo del primero no es el que la disposición ordena, de
+modo que no abre el paso al art. 159.3 y la renovación sigue rigiéndose por el sorteo de la DT9.
+Caso: primer sorteo a los tres años sobre el grupo del Gobierno y del Consejo y segundo sorteo a los seis
+años que vuelve a recaer sobre ese mismo grupo: no es conforme, y la renovación sigue por el sorteo;
+hecho sobre el del Congreso o el del Senado, se pasa al art. 159.3.
+Fuente: texto de la DT9: «Del mismo modo se procederá transcurridos otros tres años entre los dos grupos
+no afectados por el sorteo anterior. A partir de entonces se estará a lo establecido en el número 3 del
+artículo 159». -/
 def RenovacionTC.ReglaAPartirDeEntonces (r : RenovacionTC) : ReglaDeRenovacion :=
-  reglaDeRenovacion (decide (0 < r.aniosHastaElSegundoSorteo))
+  reglaDeRenovacion (decide (r.PrimerSorteoConforme ∧ r.SegundoSorteoConforme))
 
 example : (⟨3, .gobiernoYConsejo, 6, .senado⟩ : RenovacionTC).PrimerSorteoConforme := by decide
 example : ¬ (⟨2, .gobiernoYConsejo, 6, .senado⟩ : RenovacionTC).PrimerSorteoConforme := by decide
@@ -820,10 +830,36 @@ theorem el_primer_sorteo_no_se_adelanta (r : RenovacionTC) (h : r.aniosHastaElPr
 theorem el_segundo_sorteo_es_otro_grupo (r : RenovacionTC) (h : r.SegundoSorteoConforme) :
     r.segundoGrupo ≠ r.primerGrupo := h.2
 
-/-- Tras los dos sorteos se aplica la regla del art. 159.3. -/
-theorem tras_dos_sorteos_rige_el_159_3 (r : RenovacionTC) (h : 0 < r.aniosHastaElSegundoSorteo) :
+/-- Tras los dos sorteos hechos en forma se aplica la regla del art. 159.3. -/
+theorem tras_dos_sorteos_rige_el_159_3 (r : RenovacionTC)
+    (h : r.PrimerSorteoConforme ∧ r.SegundoSorteoConforme) :
     r.ReglaAPartirDeEntonces = .articulo159_3 := by
-  simp [RenovacionTC.ReglaAPartirDeEntonces, reglaDeRenovacion, h]
+  simp [RenovacionTC.ReglaAPartirDeEntonces, reglaDeRenovacion, h.1, h.2]
+
+/-- [CE DT9] Un segundo sorteo que repite el grupo del primero no abre el paso al art. 159.3: la
+renovación sigue rigiéndose por el sorteo de la DT9. -/
+example : RenovacionTC.ReglaAPartirDeEntonces ⟨3, .congreso, 6, .congreso⟩ ≠ .articulo159_3 := by
+  decide
+
+/-- [CE DT9] Con los dos sorteos en forma, en cambio, se está a lo establecido en el art. 159.3. -/
+example : RenovacionTC.ReglaAPartirDeEntonces ⟨3, .congreso, 6, .senado⟩ = .articulo159_3 := by
+  decide
+
+/-- [CE DT9] Y antes del segundo sorteo rige todavía el sorteo de la DT9, no el art. 159.3. -/
+example : RenovacionTC.ReglaAPartirDeEntonces ⟨3, .congreso, 3, .senado⟩ = .sorteoDeLaDT9 := by
+  decide
+
+/-- [CE DT9] El sorteo que repite grupo no pasa al régimen del art. 159.3, aunque hayan transcurrido los
+seis años. -/
+theorem segundo_sorteo_repetido_no_pasa_al_159_3 (r : RenovacionTC)
+    (h : r.segundoGrupo = r.primerGrupo) :
+    r.ReglaAPartirDeEntonces = .sorteoDeLaDT9 := by
+  have hno : ¬ (r.PrimerSorteoConforme ∧ r.SegundoSorteoConforme) := by
+    intro hc
+    exact hc.2.2 h
+  simp only [RenovacionTC.ReglaAPartirDeEntonces, reglaDeRenovacion]
+  rw [ite_eq_right]
+  simpa using hno
 
 /-- Antes del segundo sorteo no rige todavía la regla del art. 159.3: rige el sorteo de la DT9. -/
 theorem antes_del_segundo_sorteo_rige_el_sorteo :

@@ -1092,16 +1092,21 @@ de la cuarta parte de los miembros del Congreso y con la aprobación de la mayor
 cuarta parte se cuenta sobre los miembros de derecho del Congreso, que son los de la votación.
 Interpretación: el precepto regula solo ese supuesto y no dice cómo se plantea la acusación en los
 demás; el modelo no impone ahí ningún requisito y no afirma que baste la iniciativa de un diputado. La
-base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento.
+base de la cuarta parte son los miembros del Congreso, como precisa el Reglamento. La mayoría absoluta
+se cuenta sobre votos reales: si los votos emitidos no caben en el Congreso, no hay votación que
+contar y la acusación no procede.
 Caso: con 350 diputados, 88 firmantes y 176 votos favorables procede; con 87 firmantes no, aunque la
-Cámara vote por unanimidad; y por un delito distinto de los del apartado 2 puede acusarse por las vías
-ordinarias, sin pasar por el Congreso.
+Cámara vote por unanimidad; por un delito distinto de los del apartado 2 puede acusarse por las vías
+ordinarias, sin pasar por el Congreso; y una Cámara de 350 diputados que da 300 votos a favor y 300 en
+contra no ha aprobado nada.
 Fuente: Sinopsis del art. 102 (https://constitucion.congreso.es/detalle-articulo?numero=102) y
 Reglamento del Congreso, art. 169: la iniciativa ha de firmarla «un número no inferior a la cuarta parte
-de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3). -/
+de los miembros del Congreso» y la aprueba la mayoría absoluta de la Cámara (art. 169.1 y 3);
+`Nucleo/Votacion.lean` para la coherencia de la votación. -/
 def Acusacion.Procedente (c : Criterios) (a : Acusacion) : Prop :=
   a.RequiereRequisitoEspecial c →
-    4 * a.iniciativa ≥ a.votacion.miembros ∧ Mayoria.absoluta.Alcanza a.votacion
+    4 * a.iniciativa ≥ a.votacion.miembros ∧ Mayoria.absoluta.Alcanza a.votacion ∧
+      a.votacion.Coherente
 
 instance (c : Criterios) (a : Acusacion) : Decidable (a.Procedente c) :=
   inferInstanceAs (Decidable (_ → _))
@@ -1135,6 +1140,22 @@ example :
           votacion := { miembros := 350, aFavor := 160, enContra := 100 } } := by
   decide
 
+/-- [CE 102.2] Una votación incoherente no aprueba nada: 300 votos a favor y 300 en contra no caben en
+un Congreso de 350 diputados, así que la acusación no procede aunque parezca haber mayoría absoluta. -/
+example :
+    ¬ Acusacion.Procedente {}
+        { delito := .traicion, enEjercicioDeFunciones := true, iniciativa := 88
+          votacion := { miembros := 350, aFavor := 300, enContra := 300 } } := by
+  decide
+
+/-- [CE 102.2] La acusación aprobada por mayoría absoluta de votos reales sí procede: 176 de 350 con
+los demás en contra. -/
+example :
+    Acusacion.Procedente {}
+      { delito := .contraLaSeguridadDelEstado, enEjercicioDeFunciones := true, iniciativa := 88
+        votacion := { miembros := 350, aFavor := 176, enContra := 174 } } := by
+  decide
+
 /-- Con la lectura adoptada, una acusación por traición cometida fuera del ejercicio de las funciones no
 queda sujeta al requisito especial del art. 102.2. -/
 example :
@@ -1166,7 +1187,14 @@ theorem sin_absoluta_no_procede (c : Criterios) (a : Acusacion)
     (he : a.RequiereRequisitoEspecial c) (hv : ¬ Mayoria.absoluta.Alcanza a.votacion) :
     ¬ a.Procedente c := by
   intro hProc
-  exact hv (hProc he).2
+  exact hv (hProc he).2.1
+
+/-- [CE 102.2] Una votación incoherente no aprueba la acusación: los votos emitidos no caben en el
+Congreso, de modo que no hay mayoría que contar por mucha que parezca. -/
+theorem votacion_incoherente_no_aprueba_la_acusacion (c : Criterios) (a : Acusacion)
+    (he : a.RequiereRequisitoEspecial c) (hc : ¬ a.votacion.Coherente) : ¬ a.Procedente c := by
+  intro hProc
+  exact hc (hProc he).2.2
 
 /-- [CE 102.3] Sujetos a los que alcanza el artículo: los miembros del Gobierno enjuiciados por los
 delitos de los apartados anteriores. -/

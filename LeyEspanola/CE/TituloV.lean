@@ -689,19 +689,26 @@ inductive Paso where
 
 /-- [CE 113.1] [CE 113.2] [CE 113.3] Transición del procedimiento: la alternativa solo cabe en los dos
 días hábiles siguientes a la presentación; la votación solo si la moción está bien propuesta —la décima
-parte de los diputados y un candidato que ha aceptado— y han transcurrido cinco días hábiles desde la
-presentación de la primera moción; y el resultado de la votación es la adopción de la moción por mayoría
-absoluta o su rechazo.
+parte de los diputados y un candidato que ha aceptado—, han transcurrido cinco días hábiles desde la
+presentación de la primera moción y la votación es coherente, es decir, no votan más personas de las que
+forman el Congreso; y el resultado de la votación es la adopción de la moción por mayoría absoluta o su
+rechazo.
 Interpretación: los plazos se cuentan con el `Calendario` que se pasa, y el de cinco días desde la
-primera moción, que puede no ser la que se vota si hay alternativas.
+primera moción, que puede no ser la que se vota si hay alternativas. Una votación incoherente no se
+cuenta: no hay desenlace que sacar de unos votos que no caben en la Cámara.
 Caso: moción presentada un viernes y votada el miércoles siguiente: con días hábiles faltan días y la
-transición no procede; con días naturales habría transcurrido el plazo.
-Fuente: Reglamento del Congreso, arts. 176.2, 177.4 y 90.1. -/
+transición no procede; con días naturales habría transcurrido el plazo. Y una votación de 200 a favor y
+200 en contra en un Congreso de 350 diputados no adopta ni rechaza la moción: los 400 votos emitidos no
+caben en la Cámara.
+Fuente: Reglamento del Congreso, arts. 176.2, 177.4 y 90.1; CE 113.1 («mayoría absoluta del Congreso»,
+que se cuenta sobre votos de miembros reales); Sinopsis del art. 113
+(https://constitucion.congreso.es/detalle-articulo?numero=113): la mayoría se calcula sobre los
+diputados de pleno derecho; `Nucleo/Votacion.lean` para la coherencia de la votación. -/
 def transicion (cal : Calendario) (primera m : Mocion) : Fase → Paso → Option Fase
   | .presentada, .alternativa dia =>
       if m.AdmiteAlternativaEn cal dia then some .presentada else none
   | .presentada, .votar dia votos =>
-      if m.BienPropuesta ∧ votacionProcede cal primera dia then
+      if m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente then
         some (if Mayoria.absoluta.Alcanza votos then .aprobada else .rechazada)
       else none
   | _, _ => none
@@ -710,7 +717,8 @@ def transicion (cal : Calendario) (primera m : Mocion) : Fase → Paso → Optio
 theorem no_se_vota_antes_de_cinco_dias (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (h : ¬ votacionProcede cal primera dia) :
     transicion cal primera m .presentada (.votar dia votos) = none := by
-  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia) := fun hc => h hc.2
+  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente) :=
+    fun hc => h hc.2.1
   simp only [transicion]
   rw [ite_eq_right h']
 
@@ -718,7 +726,8 @@ theorem no_se_vota_antes_de_cinco_dias (cal : Calendario) (primera m : Mocion) (
 theorem sin_decima_parte_no_hay_votacion (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (h : ¬ m.BienPropuesta) :
     transicion cal primera m .presentada (.votar dia votos) = none := by
-  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia) := fun hc => h hc.1
+  have h' : ¬ (m.BienPropuesta ∧ votacionProcede cal primera dia ∧ votos.Coherente) :=
+    fun hc => h hc.1
   simp only [transicion]
   rw [ite_eq_right h']
 
@@ -733,21 +742,32 @@ theorem sin_aceptacion_del_candidato_no_hay_votacion (cal : Calendario) (primera
     exact Bool.noConfusion hc.1
   exact sin_decima_parte_no_hay_votacion cal primera m dia votos hb
 
-/-- [CE 113.1] [CE 113.2] Votada con mayoría absoluta, la moción se adopta. -/
+/-- [CE 113.1] [CE 113.2] Votada con mayoría absoluta y con una votación coherente, la moción se
+adopta. -/
 theorem aprobada_con_mayoria_absoluta (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
     transicion cal primera m .presentada (.votar dia votos) = some .aprobada := by
   simp only [transicion]
-  rw [ite_eq_left ⟨hb, hp⟩, ite_eq_left ha]
+  rw [ite_eq_left ⟨hb, hp, hc⟩, ite_eq_left ha]
 
 /-- [CE 113.1] Sin mayoría absoluta, la moción se rechaza. -/
 theorem rechazada_sin_mayoria_absoluta (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : ¬ Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
     transicion cal primera m .presentada (.votar dia votos) = some .rechazada := by
   simp only [transicion]
-  rw [ite_eq_left ⟨hb, hp⟩, ite_eq_right ha]
+  rw [ite_eq_left ⟨hb, hp, hc⟩, ite_eq_right ha]
+
+/-- [CE 113.1] Una votación incoherente no se cuenta: 200 votos a favor y 200 en contra no caben en un
+Congreso de 350 diputados, así que la moción ni se adopta ni se rechaza, pese a parecer que hay mayoría
+absoluta. -/
+example :
+    transicion Calendario.naturales
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      .presentada (.votar 10 { miembros := 350, aFavor := 200, enContra := 200 }) = none := by
+  decide
 
 /-- Con mayoría simple, pero no absoluta, la moción de censura no se adopta: se rechaza. -/
 example :
@@ -911,26 +931,44 @@ def efectoTrasVotar (cal : Calendario) (primera m : Mocion) (dia : Dia) (votos :
     Option EfectoCensura :=
   (transicion cal primera m .presentada (.votar dia votos)).bind (EfectoCensura.De m)
 
+/-- [CE 113.1] Una votación incoherente no nombra Presidente al candidato de la moción: sin votación
+que contar no hay desenlace, aunque la mayoría absoluta sobre los miembros se cumpla. -/
+example :
+    nombramientoTrasVotar Calendario.naturales
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      10 { miembros := 350, aFavor := 200, enContra := 200 } = none := by
+  decide
+
+/-- [CE 113.1] [CE 114.2] Una votación incoherente tampoco hace dimitir al Gobierno ni cambia la
+Presidencia. -/
+example :
+    efectoTrasVotar Calendario.naturales
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      { candidato := 1, firmantes := List.range 35, diputados := 350, presentacion := 0, sesion := 1 }
+      10 { miembros := 350, aFavor := 200, enContra := 200 } = none := by
+  decide
+
 /-- [CE 113.1] [CE 114.2] Adoptada la moción por mayoría absoluta, el Rey nombra Presidente al candidato
 que incluye. -/
 theorem mocion_aprobada_hace_presidente (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
     ∃ n, nombramientoTrasVotar cal primera m dia votos = some n ∧ n.candidato = m.candidato ∧
       n.via = .mocionDeCensura ∧ n.quienNombra = .rey := by
   refine ⟨nombramientoDeLaCensura m, ?_, rfl, rfl, rfl⟩
   simp only [nombramientoTrasVotar,
-    aprobada_con_mayoria_absoluta cal primera m dia votos hb hp ha]
+    aprobada_con_mayoria_absoluta cal primera m dia votos hb hp hc ha]
   rfl
 
 /-- [CE 113.1] [CE 114.2] Una moción rechazada no cambia al Presidente del Gobierno: ni nombra a su
 candidato ni hace dimitir al Gobierno. -/
 theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : ¬ Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : ¬ Mayoria.absoluta.Alcanza votos) :
     nombramientoTrasVotar cal primera m dia votos = none ∧
       efectoTrasVotar cal primera m dia votos = none := by
-  have h := rechazada_sin_mayoria_absoluta cal primera m dia votos hb hp ha
+  have h := rechazada_sin_mayoria_absoluta cal primera m dia votos hb hp hc ha
   constructor <;>
     · simp only [nombramientoTrasVotar, efectoTrasVotar, h]
       rfl
@@ -939,11 +977,11 @@ theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m :
 -/
 theorem la_censura_hace_dimitar_al_gobierno (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
     ∃ e, efectoTrasVotar cal primera m dia votos = some e ∧ e.dimisionDelGobierno = true ∧
       e.candidatoNombrado = m.candidato := by
   refine ⟨⟨true, m.candidato⟩, ?_, rfl, rfl⟩
-  simp only [efectoTrasVotar, aprobada_con_mayoria_absoluta cal primera m dia votos hb hp ha]
+  simp only [efectoTrasVotar, aprobada_con_mayoria_absoluta cal primera m dia votos hb hp hc ha]
   rfl
 
 /-- [CE 114.2] El candidato de la moción adoptada se entiende investido: su nombramiento no pasa por
@@ -959,11 +997,11 @@ instance : DecidablePred ViaNombramiento.RequiereInvestidura := fun v => by
 votación de investidura del art. 99. -/
 theorem la_censura_no_exige_investidura (cal : Calendario) (primera m : Mocion) (dia : Dia)
     (votos : Votacion) (hb : m.BienPropuesta) (hp : votacionProcede cal primera dia)
-    (ha : Mayoria.absoluta.Alcanza votos) :
+    (hc : votos.Coherente) (ha : Mayoria.absoluta.Alcanza votos) :
     ∃ n, nombramientoTrasVotar cal primera m dia votos = some n ∧
       ¬ ViaNombramiento.RequiereInvestidura n.via := by
   obtain ⟨n, hn, -, hvia, -⟩ :=
-    mocion_aprobada_hace_presidente cal primera m dia votos hb hp ha
+    mocion_aprobada_hace_presidente cal primera m dia votos hb hp hc ha
   refine ⟨n, hn, ?_⟩
   rw [hvia]
   exact nofun
@@ -1013,17 +1051,28 @@ structure Disolucion where
 /-- [CE 115.1] La disolución por la vía del apartado 1 la propone el Presidente del Gobierno, previa
 deliberación del Consejo de Ministros y bajo su exclusiva responsabilidad; la decreta el Rey y el decreto
 fija la fecha de las elecciones. La del art. 99.5 no la propone el Presidente del Gobierno: la acuerda el
-Rey al agotarse la investidura y la convocatoria va refrendada por el Presidente del Congreso. -/
+Rey al agotarse la investidura y la convocatoria va refrendada por el Presidente del Congreso.
+Interpretación: la disolución del art. 99.5 alcanza a las dos Cámaras y no a una sola, porque el precepto
+dice que «el Rey disolverá ambas Cámaras»; disolver únicamente el Congreso por esa causa no es la
+disolución que el apartado manda. La del art. 115.1 sí puede recaer sobre el Congreso, el Senado o las
+Cortes Generales, porque el apartado 1 no dice cuál.
+Caso: agotados los dos meses de investidura, el Rey disuelve Congreso y Senado (RD 184/2016 y RD
+551/2019): cumple el apartado; disolver solo el Congreso por la misma causa, no.
+Fuente: CE 99.5 («el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del
+Presidente del Congreso») frente a CE 115.1; RD 184/2016, de 3 de mayo, y RD 551/2019, de 24 de
+septiembre, que disolvieron Congreso y Senado; Sinopsis del art. 115
+(https://constitucion.congreso.es/detalle-articulo?numero=115). -/
 def Disolucion.Requisitos (d : Disolucion) : Prop :=
   d.fechaEleccionesFijada = true ∧ d.decretadaPorElRey = true ∧
     (d.causa = .propuestaDelPresidente →
         d.quienPropone = .presidenteGobierno ∧ d.deliberacionConsejo = true ∧
           d.bajoExclusivaResponsabilidad = true) ∧
       (d.causa = .porAgotamientoDelPlazo →
-        d.quienPropone = .rey ∧ d.refrendoPresidenteCongreso = true)
+        d.quienPropone = .rey ∧ d.refrendoPresidenteCongreso = true) ∧
+        (d.causa = .porAgotamientoDelPlazo → d.objeto = .cortesGenerales)
 
 instance (d : Disolucion) : Decidable d.Requisitos :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
 
 /-- [CE 115.2] La propuesta de disolución no puede presentarse cuando está en trámite una moción de
 censura. -/
@@ -1150,6 +1199,34 @@ example :
           deliberacionConsejo := false, fechaEleccionesFijada := true
           refrendoPresidenteCongreso := true }
         { agotamientoArt99_5 := false } 365 := by
+  decide
+
+/-- [CE 99.5] La disolución por agotamiento del plazo es de ambas Cámaras: la que solo afecta al
+Congreso no cumple el apartado, aunque la acuerde el Rey con el refrendo del Presidente del Congreso. -/
+example :
+    ¬ Disolucion.Requisitos
+        { objeto := .congreso, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+          deliberacionConsejo := false, fechaEleccionesFijada := true
+          refrendoPresidenteCongreso := true } := by
+  decide
+
+/-- [CE 99.5] Y por eso tampoco es una disolución posible del art. 99.5: permite esquivar el plazo del
+año del art. 115.3 disolviendo una sola Cámara. -/
+example :
+    ¬ Disolucion.Posible
+        { objeto := .congreso, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+          deliberacionConsejo := false, fechaEleccionesFijada := true
+          refrendoPresidenteCongreso := true, huboAnterior := true, diasDesdeLaAnterior := 200 }
+        { agotamientoArt99_5 := true } 365 := by
+  decide
+
+/-- [CE 99.5] Las dos Cámaras sí: la disolución que alcanza a las Cortes Generales cumple el
+apartado. -/
+example :
+    Disolucion.Requisitos
+      { objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo, quienPropone := .rey
+        deliberacionConsejo := false, fechaEleccionesFijada := true
+        refrendoPresidenteCongreso := true } := by
   decide
 
 /-- Con el estado de alarma declarado no puede disolverse el Congreso. -/
@@ -1280,8 +1357,6 @@ structure Alarma where
   cuentaAlCongreso : Bool
   /-- ¿El decreto determina el ámbito territorial? -/
   ambitoDeterminado : Bool
-  /-- ¿Autorizó el Congreso la prórroga del plazo? -/
-  autorizoProrroga : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 116.2] El estado de alarma lo declara el Gobierno mediante decreto acordado en Consejo de
@@ -1310,15 +1385,132 @@ example :
           ambitoDeterminado := true } := by
   decide
 
-/-- [CE 116.2] «Sin cuya autorización no podrá ser prorrogado dicho plazo»: la prórroga del estado de
-alarma exige autorización del Congreso. -/
-def Alarma.Prorrogable (a : Alarma) : Prop := a.autorizoProrroga = true
+/-- [CE 116.2] Prórroga del estado de alarma: la autoriza el Congreso y es un acto distinto de la
+declaración, con sus propios datos, como la prórroga del estado de excepción (art. 116.3). -/
+structure ProrrogaAlarma where
+  /-- ¿Autorizó expresamente el Congreso de los Diputados la prórroga? -/
+  autorizacionExpresaDelCongreso : Bool := false
+  /-- Duración de la prórroga, en días. -/
+  dias : Nat := 0
+  /-- ¿Determinó el Congreso la duración de la prórroga, en lugar de dejarla abierta o remitirla al
+  Gobierno? -/
+  duracionDeterminadaPorElCongreso : Bool := false
+  /-- ¿Estableció el Congreso el alcance y las condiciones vigentes durante la prórroga? -/
+  alcanceYCondicionesDelCongreso : Bool := false
+  /-- ¿Quedó al arbitrio del Gobierno dar por terminada la prórroga antes de su plazo? -/
+  terminacionAlArbitrioDelGobierno : Bool := false
+  deriving Repr, DecidableEq
 
-instance (a : Alarma) : Decidable a.Prorrogable :=
+/-- [CE 116.2] La prórroga del estado de alarma exige autorización expresa del Congreso, una duración
+positiva determinada por el propio Congreso y que su terminación no quede al arbitrio del Gobierno.
+Interpretación: la Constitución no fija un plazo máximo para la prórroga —solo para la declaración— y
+la ley de desarrollo deja al Congreso «establecer el alcance y las condiciones vigentes durante la
+prórroga»; el modelo no pone tope de días a la prórroga y, en cambio, exige que sea el Congreso quien
+fije su duración, porque una prórroga de duración abierta o gobernada por el Gobierno no es la que el
+apartado autoriza.
+Caso: la prórroga del Real Decreto 926/2020, de 9 de noviembre de 2020, hasta el 9 de mayo de 2021 (181
+días), que dejaba al Gobierno la apreciación de las circunstancias para dar por terminada la alarma
+antes de plazo, no es conforme: el Congreso no determinó la duración. La de 25 de marzo de 2020, de
+quince días con la duración fijada por el Congreso, sí lo es.
+Fuente: CE 116.2 («sin cuya autorización no podrá ser prorrogado dicho plazo»); LO 4/1981, art. 6.2
+(fuentes/es/BOE-A-1981-12774.md): «Sólo se podrá prorrogar con autorización expresa del Congreso de los
+Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga»;
+Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): la STC 183/2021,
+de 27 de octubre, declara que «la duración de la prórroga del estado de alarma se acordó sin fundamento
+discernible y en detrimento de la irrenunciable potestad constitucional del Congreso de los Diputados»,
+y cita el ATC 7/2012 y la STC 83/2016 para el valor de ley del acto de autorización de la prórroga. -/
+def ProrrogaAlarma.Conforme (p : ProrrogaAlarma) : Prop :=
+  p.autorizacionExpresaDelCongreso = true ∧ 0 < p.dias ∧
+    p.duracionDeterminadaPorElCongreso = true ∧ p.terminacionAlArbitrioDelGobierno = false
+
+instance (p : ProrrogaAlarma) : Decidable p.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
+
+/-- [CE 116.2] El Congreso «podrá establecer el alcance y las condiciones vigentes durante la
+prórroga»: la facultad es suya y no del Gobierno, y por eso entra como dato propio de la autorización
+y no como requisito, ya que el precepto no la impone. -/
+def ProrrogaAlarma.FijaElAlcance (p : ProrrogaAlarma) : Prop :=
+  p.alcanceYCondicionesDelCongreso = true
+
+instance (p : ProrrogaAlarma) : Decidable p.FijaElAlcance :=
   inferInstanceAs (Decidable (_ = true))
 
-example : Alarma.Prorrogable ⟨true, 15, true, true, true⟩ := by decide
-example : ¬ Alarma.Prorrogable ⟨true, 15, true, true, false⟩ := by decide
+/-- [CE 116.2] «Sin cuya autorización no podrá ser prorrogado dicho plazo»: la prórroga del estado de
+alarma exige autorización del Congreso y que se cumplan los requisitos de la declaración y los propios
+de la prórroga. -/
+def Alarma.Prorrogable (a : Alarma) (p : ProrrogaAlarma) : Prop := a.Conforme ∧ p.Conforme
+
+instance (a : Alarma) (p : ProrrogaAlarma) : Decidable (a.Prorrogable p) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+-- La alarma del RD 463/2020, de 14 de marzo: quince días, acordada en Consejo de Ministros, con cuenta
+-- al Congreso y ámbito territorial determinado.
+example :
+    ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+       ambitoDeterminado := true } : Alarma).Prorrogable
+      { autorizacionExpresaDelCongreso := true, dias := 15,
+        duracionDeterminadaPorElCongreso := true } := by
+  decide
+/-- Sin autorización del Congreso no hay prórroga ([CE 116.2]). -/
+example :
+    ¬ ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+         ambitoDeterminado := true } : Alarma).Prorrogable {} := by
+  decide
+/-- [CE 116.2] La prórroga del RD 926/2020, de 9 de noviembre de 2020, hasta el 9 de mayo de 2021 (181
+días), con la duración no determinada por el Congreso y la terminación al arbitrio del Gobierno, no es
+conforme: es la que anuló la STC 183/2021. -/
+example :
+    ¬ ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+         ambitoDeterminado := true } : Alarma).Prorrogable
+        { autorizacionExpresaDelCongreso := true, dias := 181,
+          duracionDeterminadaPorElCongreso := false, terminacionAlArbitrioDelGobierno := true } := by
+  decide
+/-- [CE 116.2] Una prórroga autorizada, con duración fijada por el Congreso y sin terminación al
+arbitrio del Gobierno sí lo es: la de 25 de marzo de 2020, de quince días. -/
+example :
+    ({ acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true,
+       ambitoDeterminado := true } : Alarma).Prorrogable
+      { autorizacionExpresaDelCongreso := true, dias := 15,
+        duracionDeterminadaPorElCongreso := true, alcanceYCondicionesDelCongreso := true } := by
+  decide
+/-- [CE 116.2] Fijar el alcance y las condiciones de la prórroga es una facultad del Congreso y no un
+requisito: la prórroga de quince días que no los fijó no es conforme por ello. -/
+example :
+    ¬ ProrrogaAlarma.FijaElAlcance
+        { autorizacionExpresaDelCongreso := true, dias := 15,
+          duracionDeterminadaPorElCongreso := true } := by
+  decide
+/-- [CE 116.2] Y una prórroga de duración cero no prorroga nada. -/
+example :
+    ¬ ProrrogaAlarma.Conforme
+        { autorizacionExpresaDelCongreso := true, dias := 0,
+          duracionDeterminadaPorElCongreso := true } := by
+  decide
+
+/-- [CE 116.2] La prórroga del estado de alarma no se hace sin autorización del Congreso. -/
+theorem sin_autorizacion_del_congreso_no_hay_prorroga (a : Alarma) (p : ProrrogaAlarma)
+    (h : p.autorizacionExpresaDelCongreso = false) : ¬ a.Prorrogable p := by
+  intro hP
+  have hauth : p.autorizacionExpresaDelCongreso = true := hP.2.1
+  rw [h] at hauth
+  exact Bool.noConfusion hauth
+
+/-- [CE 116.2] La prórroga cuya duración no fija el Congreso no procede (STC 183/2021). -/
+theorem prorroga_sin_duracion_del_congreso_no_procede (a : Alarma) (p : ProrrogaAlarma)
+    (h : p.duracionDeterminadaPorElCongreso = false) : ¬ a.Prorrogable p := by
+  intro hP
+  have hdur : p.duracionDeterminadaPorElCongreso = true := hP.2.2.2.1
+  rw [h] at hdur
+  exact Bool.noConfusion hdur
+
+/-- [CE 116.2] La prórroga que deja al Gobierno darla por terminada antes de plazo tampoco: el Congreso
+no puede renunciar a fijar la duración (STC 183/2021). -/
+theorem prorroga_al_arbitrio_del_gobierno_no_procede (a : Alarma) (p : ProrrogaAlarma)
+    (h : p.terminacionAlArbitrioDelGobierno = true) : ¬ a.Prorrogable p := by
+  intro hP
+  have hlib : p.terminacionAlArbitrioDelGobierno = false := hP.2.2.2.2
+  rw [h] at hlib
+  exact Bool.noConfusion hlib
 
 /-- [CE 116.3] Declaración del estado de excepción. -/
 structure Excepcion where
@@ -1434,18 +1626,30 @@ structure Sitio where
 
 /-- [CE 116.4] El estado de sitio lo declara la mayoría absoluta del Congreso de los Diputados, a
 propuesta exclusiva del Gobierno, y el Congreso determina su ámbito territorial, duración y
-condiciones. -/
+condiciones.
+Interpretación: la mayoría absoluta se cuenta sobre votos reales de miembros reales, de modo que una
+votación incoherente no declara el estado, por mucha que sea la diferencia entre los votos a favor y
+los que no lo son.
+Caso: un Congreso de 350 diputados con 300 votos a favor y 300 en contra no ha declarado el estado de
+sitio, aunque 300 supere la mitad de 350; con 176 a favor y 174 en contra, sí.
+Fuente: CE 116.4; `Nucleo/Votacion.lean` para la coherencia de la votación; Sinopsis del art. 116
+(https://constitucion.congreso.es/detalle-articulo?numero=116) para la mayoría absoluta de la Cámara. -/
 def Sitio.Conforme (s : Sitio) : Prop :=
   s.propuestaExclusivaGobierno = true ∧ Mayoria.absoluta.Alcanza s.votacion ∧
-    s.determinadosPorElCongreso = true
+    s.determinadosPorElCongreso = true ∧ s.votacion.Coherente
 
 instance (s : Sitio) : Decidable s.Conforme :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
 example :
     Sitio.Conforme ⟨true, { miembros := 350, aFavor := 176, enContra := 174 }, true⟩ := by decide
 example :
     ¬ Sitio.Conforme ⟨true, { miembros := 350, aFavor := 175, enContra := 175 }, true⟩ := by decide
+
+/-- [CE 116.4] Una votación incoherente no declara el estado de sitio: 300 votos a favor y 300 en
+contra no caben en un Congreso de 350 diputados. -/
+example :
+    ¬ Sitio.Conforme ⟨true, { miembros := 350, aFavor := 300, enContra := 300 }, true⟩ := by decide
 
 /-- Con mayoría simple pero no absoluta, el Congreso no declara el estado de sitio. -/
 example :
@@ -1457,6 +1661,11 @@ example :
 lo declara. -/
 theorem el_sitio_exige_mayoria_absoluta_del_congreso (s : Sitio) (h : s.Conforme) :
     Mayoria.absoluta.Alcanza s.votacion := h.2.1
+
+/-- [CE 116.4] Y exige que los votos quepan en la Cámara: sin votación coherente no hay declaración del
+estado de sitio. -/
+theorem el_sitio_exige_votacion_coherente (s : Sitio) (h : s.Conforme) : s.votacion.Coherente :=
+  h.2.2.2
 
 /-- [CE 116.5] Situación del Congreso durante la vigencia de un estado excepcional. -/
 structure CongresoBajoEstado where

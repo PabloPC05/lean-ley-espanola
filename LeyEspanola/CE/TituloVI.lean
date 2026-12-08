@@ -686,19 +686,23 @@ example : ¬ vocalDelSenadoSinTresQuintos.TresQuintos := by decide
 /-- [CE 122.3] Requisitos del vocal: nombrado por el Rey por cinco años; los doce, Jueces o
 Magistrados de cualquier categoría (la ley orgánica fija el procedimiento de elección); los ocho de
 las Cámaras, abogados u otros juristas con más de quince años de ejercicio y elegidos por tres
-quintos. Interpretación: los datos de la votación corresponden a la Cámara que propone.
+quintos. Interpretación: los datos de la votación corresponden a la Cámara que propone, y sin votación
+no hay elección: los tres quintos se cuentan sobre los miembros de la Cámara y sobre votos reales, de
+modo que un vocal propuesto sin que nadie lo votara no está elegido.
 Caso: el Senado, de 265 miembros, vota 158 a favor de un candidato: no llega a los tres quintos (159);
-un voto más y sí. Y una abogada con quince años justos de ejercicio no vale: el texto exige «más de
-quince».
+un voto más y sí. Una abogada con quince años justos de ejercicio no vale: el texto exige «más de
+quince». Y un vocal propuesto por el Congreso al que no votó nadie no está elegido por tres quintos,
+aunque la cuenta de tres quintos sobre cero miembros se cumpla sola.
 Fuente: Sinopsis del art. 122
 (https://constitucion.congreso.es/detalle-articulo?numero=122): mayoría de 3/5 y «más de» quince años
 de ejercicio; Reglamento del Congreso, art. 204.4 (elegidas las personas con «tres quintos de los votos
-de los miembros del Congreso»). -/
+de los miembros del Congreso»); `Nucleo/Votacion.lean` para la coherencia de la votación. -/
 def Vocal.Valido (v : Vocal) : Prop :=
   v.NombradoPorCincoAnios ∧
   (v.clase = .entreJueces → v.esJuez = true) ∧
   (v.clase ≠ .entreJueces →
-    v.esJurista = true ∧ v.aniosEjercicio > 15 ∧ v.TresQuintos)
+    v.esJurista = true ∧ v.aniosEjercicio > 15 ∧ 0 < v.votacion.miembros ∧
+      v.votacion.Coherente ∧ v.TresQuintos)
 
 instance (v : Vocal) : Decidable v.Valido := by
   unfold Vocal.Valido
@@ -724,6 +728,36 @@ theorem quince_anios_no_bastan_para_el_consejo :
       { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 15, aniosMandato := 5,
         votacion := { miembros := 350, aFavor := 350, enContra := 0 } } := by
   decide
+
+/-- [CE 122.3] Un vocal propuesto por el Congreso al que no votó nadie no está elegido por tres
+quintos: sin miembros ni votos no hay elección. -/
+example :
+    ¬ Vocal.Valido
+        { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 20,
+          aniosMandato := 5 } := by
+  decide
+
+/-- [CE 122.3] Y con una votación incoherente tampoco: 300 votos a favor y 300 en contra no caben en un
+Congreso de 350 diputados. -/
+example :
+    ¬ Vocal.Valido
+        { clase := .propuestoCongreso, esJurista := true, aniosEjercicio := 20, aniosMandato := 5,
+          votacion := { miembros := 350, aFavor := 300, enContra := 300 } } := by
+  decide
+
+/-- [CE 122.3] Sin votación no hay vocal de las Cámaras: los tres quintos se cuentan sobre votos de
+miembros reales, no sobre cero. -/
+theorem sin_votacion_no_hay_vocal_de_las_camaras (v : Vocal) (hc : v.clase ≠ .entreJueces)
+    (hm : v.votacion.miembros = 0) : ¬ v.Valido := by
+  intro h
+  have hpos : 0 < v.votacion.miembros := (h.2.2 hc).2.2.1
+  omega
+
+/-- [CE 122.3] Una votación incoherente no elige vocal de las Cámaras. -/
+theorem votacion_incoherente_no_elige_vocal (v : Vocal) (hc : v.clase ≠ .entreJueces)
+    (hi : ¬ v.votacion.Coherente) : ¬ v.Valido := by
+  intro h
+  exact hi (h.2.2 hc).2.2.2.1
 
 /-- Sin tres quintos de la Cámara no hay vocal a propuesta del Senado, aunque se cumplan los demás
 requisitos ([CE 122.3]). -/

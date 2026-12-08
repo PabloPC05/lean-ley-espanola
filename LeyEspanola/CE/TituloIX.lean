@@ -492,29 +492,65 @@ theorem el_presidente_sale_de_sus_miembros :
 
 /-! ## Competencias (art. 161.1) -/
 
-/-- [CE 161.1.a] El recurso de inconstitucionalidad alcanza a las leyes y disposiciones normativas con
-fuerza de ley.
-Interpretación: el apartado a) fija el límite constitucional del recurso; el apartado d) permite que
-la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que
-esa atribución amplíe el objeto del recurso.
-Caso: un recurso contra el Reglamento del Congreso se admite aunque no sea ley (LOTC 27.2.d), y uno
-contra un reglamento del Gobierno no, porque no tiene rango de ley.
-Fuente: LOTC 27.2.c) («Los Tratados Internacionales») y d) («Los Reglamentos de las Cámaras y de las
-Cortes Generales»); Sinopsis del art. 161
-(https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal Constitucional ha añadido
-los reglamentos parlamentarios (entre otras, STC 226/2004)». -/
-def ObjetoDelRecursoDeInconstitucionalidad (t : TipoNorma) : Prop := t.rangoDeLey = true
+/-- [CE 161.1.a] [CE 161.1.d] El recurso de inconstitucionalidad alcanza a las leyes y disposiciones
+normativas con fuerza de ley y, por la atribución que la Constitución o una ley orgánica hacen al
+Tribunal, a los Tratados internacionales y a los Reglamentos de las Cámaras y de las Asambleas
+legislativas de las Comunidades Autónomas.
+
+Interpretación: el apartado a) es el título constitucional del recurso y el apartado d) permite que la
+Constitución o una ley orgánica atribuyan al Tribunal otras materias; el modelo recoge la atribución
+del art. 27.2 de la LOTC. Esa atribución no hace objeto del recurso a cualquier reglamento, solo a los
+de las Cámaras y al de la Asamblea legislativa autonómica.
+Caso: un recurso contra el Reglamento del Congreso y otro contra un Tratado internacional se admiten
+aunque no sean leyes; uno contra un reglamento del Gobierno no, porque no tiene rango de ley; y el
+recurso de cincuenta y dos diputados contra el Real Decreto 463/2020, de 14 de marzo, que declaró el
+estado de alarma, se admite porque ese decreto tiene valor de ley, mientras que la Orden ministerial
+que lo desarrollaba no era impugnable por esta vía.
+Fuente: CE 161.1.d; LOTC 27.2 (fuentes/es/BOE-A-1979-23709.md), que declara susceptibles de
+declaración de inconstitucionalidad «b) Las demás Leyes, disposiciones normativas y actos del Estado
+con fuerza de Ley», «c) Los Tratados Internacionales», «d) Los Reglamentos de las Cámaras y de las
+Cortes Generales» y «f) Los Reglamentos de las Asambleas legislativas de las Comunidades Autónomas»,
+y LOTC 32.1, que legitima también contra «Tratados Internacionales y Reglamentos de las Cámaras»;
+Sinopsis del art. 161 (https://constitucion.congreso.es/detalle-articulo?numero=161): «el Tribunal
+Constitucional ha añadido los reglamentos parlamentarios (entre otras, STC 226/2004)»; Sinopsis del
+art. 116 y STC 83/2016 para el valor de ley del decreto de alarma; STC 148/2021, que resolvió el
+recurso contra el Real Decreto 463/2020. -/
+def ObjetoDelRecursoDeInconstitucionalidad (t : TipoNorma) : Prop :=
+  t.rangoDeLey = true ∨ t = .tratadoInternacional ∨ t = .reglamentoParlamentario ∨
+    t = .reglamentoDeAsambleaAutonomica
 
 instance (t : TipoNorma) : Decidable (ObjetoDelRecursoDeInconstitucionalidad t) :=
-  inferInstanceAs (Decidable (_ = true))
+  inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _))
 
 example : ObjetoDelRecursoDeInconstitucionalidad .leyOrganica := by decide
+example : ObjetoDelRecursoDeInconstitucionalidad .decretoLey := by decide
+/-- [CE 161.1.a] LOTC 27.2.c: los Tratados internacionales son objeto del recurso aunque no sean
+leyes. -/
+example : ObjetoDelRecursoDeInconstitucionalidad .tratadoInternacional := by decide
+/-- [CE 161.1.a] LOTC 27.2.d: el Reglamento del Congreso también (STC 226/2004). -/
+example : ObjetoDelRecursoDeInconstitucionalidad .reglamentoParlamentario := by decide
+/-- [CE 161.1.a] LOTC 27.2.f: y el de la Asamblea legislativa de una Comunidad. -/
+example : ObjetoDelRecursoDeInconstitucionalidad .reglamentoDeAsambleaAutonomica := by decide
+/-- [CE 161.1.a] STC 148/2021: el decreto que declara el estado de alarma tiene valor de ley y es
+impugnable por la vía del recurso. -/
+example : ObjetoDelRecursoDeInconstitucionalidad .decretoDeEstadoExcepcional := by decide
 example : ¬ ObjetoDelRecursoDeInconstitucionalidad .reglamento := by decide
 
-/-- Un reglamento no es objeto del recurso de inconstitucionalidad por la vía del art. 161.1.a): no
-tiene rango de ley ([CE 161.1]). -/
+/-- Un reglamento del Gobierno no es objeto del recurso de inconstitucionalidad por la vía del art.
+161.1.a): no tiene rango de ley ([CE 161.1]). -/
 theorem un_reglamento_no_es_objeto_del_recurso :
     ¬ ObjetoDelRecursoDeInconstitucionalidad .reglamento := by decide
+
+/-- [CE 161.1.a] Los Tratados y los Reglamentos de las Cámaras sí son objeto del recurso aunque no
+tengan rango de ley (LOTC 27.2.c y d). -/
+theorem tratados_y_reglamentos_de_las_camaras_si_son_objeto :
+    ObjetoDelRecursoDeInconstitucionalidad .tratadoInternacional ∧
+      ObjetoDelRecursoDeInconstitucionalidad .reglamentoParlamentario := by decide
+
+/-- [CE 161.1.a] El decreto de declaración del estado de alarma se enjuicia por el recurso de
+inconstitucionalidad: tiene valor de ley (STC 148/2021, STC 183/2021). -/
+theorem el_decreto_de_alarma_admite_recurso :
+    ObjetoDelRecursoDeInconstitucionalidad .decretoDeEstadoExcepcional := by decide
 
 /-- Declaración de inconstitucionalidad de una norma interpretada por la jurisprudencia. -/
 structure DeclaracionDeInconstitucionalidad where
@@ -1039,9 +1075,20 @@ instance (s : Sentencia) : Decidable s.PublicacionConforme :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 164.1] Las sentencias tienen el valor de cosa juzgada a partir del día siguiente de su
-publicación. -/
+publicación.
+Interpretación: el valor de cosa juzgada se liga a que la sentencia se publique y al día, no a la
+forma de la publicación. Que se omita un voto particular es un defecto de la publicación —regla
+aparte, `PublicacionConforme`— y no retrasa ni impide la firmeza de la sentencia.
+Caso: sentencia publicada en el boletín oficial el 5 de marzo con un voto particular que no se publicó
+con ella: el 6 de marzo ya es cosa juzgada, y el defecto se corrige publicando el voto, sin que la
+sentencia deje de ser firme entretanto.
+Fuente: texto del art. 164.1, que son dos mandatos distintos: «Las sentencias del Tribunal
+Constitucional se publicarán en el boletín oficial del Estado con los votos particulares, si los
+hubiere. Tienen el valor de cosa juzgada a partir del día siguiente de su publicación y no cabe
+recurso alguno contra ellas»; LOTC 86.2 y 90.2, que regulan por separado la publicación de la
+sentencia y la del voto particular y no ligan la firmeza a esta última. -/
 def Sentencia.CosaJuzgada (s : Sentencia) : Prop :=
-  s.PublicacionConforme ∧ 1 ≤ s.diasDesdeLaPublicacion
+  s.publicadaEnElBoletinOficial = true ∧ 1 ≤ s.diasDesdeLaPublicacion
 
 instance (s : Sentencia) : Decidable s.CosaJuzgada := inferInstanceAs (Decidable (_ ∧ _))
 
@@ -1075,6 +1122,21 @@ example : ¬ AdmiteRecurso .casacion := by decide
 example : Sentencia.CosaJuzgada ⟨.otra, true, false, false, 1⟩ := by decide
 example : ¬ Sentencia.CosaJuzgada ⟨.otra, true, false, false, 0⟩ := by decide
 example : ¬ Sentencia.CosaJuzgada ⟨.otra, false, false, false, 300⟩ := by decide
+
+/-- El voto particular omitido no retrasa la cosa juzgada: la sentencia publicada en el boletín
+oficial lo es al día siguiente, y el defecto de la publicación se corrige aparte ([CE 164.1]). -/
+example :
+    Sentencia.CosaJuzgada
+      { publicadaEnElBoletinOficial := true, hayVotosParticulares := true,
+        publicadosConLaSentencia := false, diasDesdeLaPublicacion := 5 } := by
+  decide
+
+/-- Y ese mismo defecto sí incumple el mandato de publicación del apartado ([CE 164.1]). -/
+example :
+    ¬ Sentencia.PublicacionConforme
+        { publicadaEnElBoletinOficial := true, hayVotosParticulares := true,
+          publicadosConLaSentencia := false, diasDesdeLaPublicacion := 5 } := by
+  decide
 
 /-- El mismo día de la publicación la sentencia aún no es cosa juzgada: lo es «a partir del día
 siguiente» ([CE 164.1]). -/

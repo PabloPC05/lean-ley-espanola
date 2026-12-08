@@ -62,16 +62,22 @@ No formalizado:
 Simplificaciones:
 * El art. 149.1 se modela con el alcance que cada letra da al Estado (`Alcance149`) y el reparto se
   hace por funciones (legislación, bases, desarrollo, ejecución). Las letras que en el texto mezclan
-  una competencia estatal plena con bases o con legislación completa (11.ª, 13.ª, 16.ª, 17.ª, 18.ª y
-  30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único. Lo que el
+  una competencia estatal plena con bases o con legislación completa (11.ª, 12.ª, 13.ª, 16.ª, 17.ª,
+  18.ª y 30.ª) se parten en sub-materias, una por función, en vez de asignarles un alcance único; y las
+  que solo reservan al Estado una función ejecutiva concreta (la determinación de la hora oficial en la
+  12.ª y la autorización de la convocatoria de consultas populares en la 32.ª) tienen un alcance propio,
+  `soloFuncionEjecutivaEstatal`, que deja la legislación a la Comunidad que la asuma. Lo que el
   Estatuto asuma dentro de ese alcance no se decide aquí: los campos `asumida` son datos.
   Caso: la 11.ª no es toda de bases: el sistema monetario es del Estado entero y solo las bases de la
   ordenación de crédito, banca y seguros dejan desarrollo a la Comunidad; con una sola materia de
-  bases, la Comunidad podría normar sobre la convertibilidad de divisas.
+  bases, la Comunidad podría normar sobre la convertibilidad de divisas. Y la 32.ª no da al Estado la
+  legislación sobre consultas populares, solo la autorización de cada convocatoria.
   Fuente: texto del art. 149.1; Sinopsis del art. 149
   (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente
-  mencionan la materia» son exclusivas totales y las que mezclan bases con una función ejecutiva
-  específica son «divisiones funcionales de carácter parcial».
+  mencionan la materia» son exclusivas totales, las que mezclan bases con una función ejecutiva
+  específica son «divisiones funcionales de carácter parcial» y «en otros el Estado se reserva
+  solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas populares (p.
+  ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)».
 * Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
   Caso: 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con
   división entera (2·10/3 = 6) se daría por bueno el 6.
@@ -1184,8 +1190,10 @@ inductive Materia149 where
   | sistemaMonetario
   /-- 11.ª, segunda parte: bases de la ordenación de crédito, banca y seguros. -/
   | basesDeCreditoBancaYSeguros
-  /-- 12.ª Pesas y medidas; determinación de la hora oficial. -/
+  /-- 12.ª, primera parte: legislación sobre pesas y medidas. -/
   | pesasYMedidas
+  /-- 12.ª, segunda parte: determinación de la hora oficial. -/
+  | horaOficial
   /-- 13.ª, primera parte: bases de la planificación general de la actividad económica. -/
   | basesDeLaPlanificacionEconomica
   /-- 13.ª, segunda parte: coordinación general de esa planificación. -/
@@ -1254,12 +1262,12 @@ inductive Materia149 where
   | consultasPopulares
   deriving Repr, DecidableEq
 
-/-- Las cuarenta y una sub-materias del art. 149.1, en el orden del precepto. -/
+/-- Las cuarenta y dos sub-materias del art. 149.1, en el orden del precepto. -/
 def materias149 : List Materia149 :=
   [.condicionesBasicasIgualdad, .nacionalidadEInmigracion, .relacionesInternacionales, .defensa,
     .administracionDeJusticia, .legislacionMercantilPenal, .legislacionLaboral, .legislacionCivil,
     .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario,
-    .basesDeCreditoBancaYSeguros, .pesasYMedidas, .basesDeLaPlanificacionEconomica,
+    .basesDeCreditoBancaYSeguros, .pesasYMedidas, .horaOficial, .basesDeLaPlanificacionEconomica,
     .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda, .investigacionCientifica,
     .sanidadExterior, .basesYCoordinacionDeLaSanidad, .productosFarmaceuticos,
     .legislacionBasicaDeLaSeguridadSocial, .regimenEconomicoDeLaSeguridadSocial,
@@ -1285,6 +1293,7 @@ def letra149 : Materia149 → Nat
   | .sistemaMonetario => 11
   | .basesDeCreditoBancaYSeguros => 11
   | .pesasYMedidas => 12
+  | .horaOficial => 12
   | .basesDeLaPlanificacionEconomica => 13
   | .coordinacionDeLaPlanificacionEconomica => 13
   | .haciendaGeneralYDeuda => 14
@@ -1314,15 +1323,15 @@ def letra149 : Materia149 → Nat
   | .estadistica => 31
   | .consultasPopulares => 32
 
-/-- [CE 149.1] El precepto enumera treinta y dos letras: las cuarenta y una sub-materias del modelo se
+/-- [CE 149.1] El precepto enumera treinta y dos letras: las cuarenta y dos sub-materias del modelo se
 reparten en esas treinta y dos. -/
 theorem el_149_1_tiene_treinta_y_dos_letras :
     (materias149.map letra149).eraseDups.length = 32 := by
   decide
 
-/-- [CE 149.1] Las letras que el texto divide en funciones dan cuarenta y una sub-materias: nueve más
+/-- [CE 149.1] Las letras que el texto divide en funciones dan cuarenta y dos sub-materias: diez más
 que las treinta y dos letras. -/
-theorem el_149_1_da_cuarenta_y_una_submaterias : materias149.length = 41 := rfl
+theorem el_149_1_da_cuarenta_y_dos_submaterias : materias149.length = 42 := rfl
 
 /-- [CE 149.1] El tipo no se deja ninguna materia del precepto. -/
 theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias149 = true := by
@@ -1330,8 +1339,8 @@ theorem todas_las_materias_del_149_1_estan (m : Materia149) : estaEn m materias1
 
 /-- [CE 149.1] Alcance con que cada letra del art. 149.1 atribuye la materia al Estado. -/
 inductive Alcance149 where
-  /-- Competencia exclusiva entera: la letra no llama a la Comunidad (2.ª a 5.ª, 9.ª, 10.ª, 12.ª,
-  14.ª, 20.ª a 22.ª, 24.ª, 26.ª, 31.ª y 32.ª), con los límites territoriales o de interés general
+  /-- Competencia exclusiva entera: la letra no llama a la Comunidad (2.ª a 5.ª, 9.ª, 10.ª,
+  14.ª, 20.ª a 22.ª, 24.ª, 26.ª y 31.ª), con los límites territoriales o de interés general
   que alguna de ellas lleva dentro (20.ª a 22.ª y 24.ª). -/
   | exclusivaPlena
   /-- Legislación estatal plena, «sin perjuicio de su ejecución» o de su gestión por las Comunidades
@@ -1342,30 +1351,42 @@ inductive Alcance149 where
   | basesEstatalesDesarrolloYEjecucionAutonomicos
   /-- Competencia estatal con salvedad expresa a favor de la Comunidad (6.ª, 8.ª, 19.ª y 29.ª). -/
   | exclusivaConSalvedadAutonomica
+  /-- El Estado no conserva la legislación sobre la materia: solo una función ejecutiva concreta, la que
+  la letra nombra (la determinación de la hora oficial en la 12.ª y la autorización de la convocatoria
+  de consultas populares en la 32.ª). -/
+  | soloFuncionEjecutivaEstatal
   deriving Repr, DecidableEq
 
-/-- [CE 149.1] Alcance de cada una de las cuarenta y una sub-materias, letra por letra.
+/-- [CE 149.1] Alcance de cada una de las cuarenta y dos sub-materias, letra por letra.
 
 Interpretación: las letras que el texto divide en funciones no reciben un alcance único. La 11.ª es
-sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 16.ª
-es sanidad exterior (entera), bases y coordinación general de la sanidad y legislación sobre productos
-farmacéuticos (legislación estatal con ejecución autonómica); la 17.ª es legislación básica de la
-Seguridad Social y régimen económico de la misma; la 18.ª mezcla bases (régimen jurídico de las
-Administraciones, contratos y responsabilidad) con legislación completa (procedimiento administrativo
-común y expropiación forzosa); la 30.ª mezcla la regulación completa de los títulos académicos con las
-normas básicas del art. 27; y la 13.ª, las bases con la coordinación general, que es función estatal
-propia.
+sistema monetario (competencia entera) y bases de la ordenación de crédito, banca y seguros; la 12.ª es
+legislación sobre pesas y medidas (competencia entera) y determinación de la hora oficial, que es una
+función ejecutiva concreta del Estado; la 16.ª es sanidad exterior (entera), bases y coordinación
+general de la sanidad y legislación sobre productos farmacéuticos (legislación estatal con ejecución
+autonómica); la 17.ª es legislación básica de la Seguridad Social y régimen económico de la misma; la
+18.ª mezcla bases (régimen jurídico de las Administraciones, contratos y responsabilidad) con
+legislación completa (procedimiento administrativo común y expropiación forzosa); la 30.ª mezcla la
+regulación completa de los títulos académicos con las normas básicas del art. 27; y la 13.ª, las bases
+con la coordinación general, que es función estatal propia. La 32.ª solo reserva al Estado la
+autorización de la convocatoria, que es una función ejecutiva y no una potestad legislativa.
 Caso: una Comunidad que pretendiera normar sobre la convertibilidad de divisas (11.ª) no tiene título:
 el sistema monetario es del Estado entero, y lo mismo la sanidad exterior y la legislación sobre
 productos farmacéuticos; en cambio, en las bases de crédito, banca y seguros y en las bases de la
-sanidad desarrolla y ejecuta si su Estatuto lo asume.
+sanidad desarrolla y ejecuta si su Estatuto lo asume. Y si su Estatuto asume la materia, la Comunidad
+puede legislar sobre consultas populares por vía de referéndum y sobre la hora oficial, pero la
+autorización de la convocatoria y la determinación de la hora siguen siendo del Estado.
 Fuente: texto del art. 149.1; Sinopsis del art. 149
 (https://constitucion.congreso.es/detalle-articulo?numero=149): las materias que «únicamente mencionan
-la materia» son exclusivas totales, y las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una
-función ejecutiva específica, dentro de las «divisiones funcionales de carácter parcial». Para el
-régimen económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo
-califica de básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades
-Autónomas», se lee como legislación estatal con ejecución autonómica. -/
+la materia» son exclusivas totales, las letras 16.ª, 17.ª y 25.ª aparecen como mezcla de bases y una
+función ejecutiva específica dentro de las «divisiones funcionales de carácter parcial», y «en otros el
+Estado se reserva solamente funciones ejecutivas concretas: así ocurre en la autorización de consultas
+populares (p. ej., ap. 32) y en la determinación de la hora oficial (p. ej., ap. 12)». Para el régimen
+económico de la Seguridad Social la Sinopsis no precisa el alcance: como el texto no lo califica de
+básico y la letra dice «sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas»,
+se lee como legislación estatal con ejecución autonómica. La lectura alternativa de la 32.ª —que el
+Estado pueda además regular el régimen general del referéndum— no se modela aquí, porque el precepto
+solo le reserva la autorización. -/
 def alcance149 : Materia149 → Alcance149
   | .condicionesBasicasIgualdad => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .nacionalidadEInmigracion => .exclusivaPlena
@@ -1380,6 +1401,7 @@ def alcance149 : Materia149 → Alcance149
   | .sistemaMonetario => .exclusivaPlena
   | .basesDeCreditoBancaYSeguros => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .pesasYMedidas => .exclusivaPlena
+  | .horaOficial => .soloFuncionEjecutivaEstatal
   | .basesDeLaPlanificacionEconomica => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .coordinacionDeLaPlanificacionEconomica => .exclusivaPlena
   | .haciendaGeneralYDeuda => .exclusivaPlena
@@ -1408,15 +1430,14 @@ def alcance149 : Materia149 → Alcance149
   | .titulosAcademicos => .legislacionEstatalEjecucionAutonomica
   | .normasBasicasParaElDesarrolloDel27 => .basesEstatalesDesarrolloYEjecucionAutonomicos
   | .estadistica => .exclusivaPlena
-  | .consultasPopulares => .exclusivaPlena
+  | .consultasPopulares => .soloFuncionEjecutivaEstatal
 
 /-- [CE 149.1] Las sub-materias de competencia exclusiva entera del Estado. -/
 def materias149Exclusivas : List Materia149 :=
   [.nacionalidadEInmigracion, .relacionesInternacionales, .defensa, .administracionDeJusticia,
     .propiedadIntelectualEIndustrial, .regimenAduanero, .sistemaMonetario, .pesasYMedidas,
     .coordinacionDeLaPlanificacionEconomica, .haciendaGeneralYDeuda, .sanidadExterior, .marinaMercante,
-    .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas, .armasYExplosivos, .estadistica,
-    .consultasPopulares]
+    .ferrocarrilesYTransportes, .recursosHidraulicos, .obrasPublicas, .armasYExplosivos, .estadistica]
 
 /-- [CE 149.1] Las sub-materias en que el Estado solo fija bases o legislación básica. -/
 def materias149DeBases : List Materia149 :=
@@ -1425,8 +1446,14 @@ def materias149DeBases : List Materia149 :=
     .basesDelRegimenJuridicoDeLasAdministraciones, .legislacionBasicaSobreContratosYResponsabilidad,
     .medioAmbiente, .regimenMineroYEnergia, .mediosDeComunicacion, .normasBasicasParaElDesarrolloDel27]
 
-example : materias149Exclusivas.length = 18 := by decide
+/-- [CE 149.1] Las sub-materias en que el Estado solo conserva una función ejecutiva concreta y no la
+legislación. -/
+def materias149SoloFuncionEjecutiva : List Materia149 := [.horaOficial, .consultasPopulares]
+
+example : materias149Exclusivas.length = 17 := by decide
 example : materias149DeBases.length = 12 := by decide
+example : materias149SoloFuncionEjecutiva.length = 2 := by decide
+
 example : alcance149 .sanidadExterior = .exclusivaPlena := by decide
 example : alcance149 .defensa = .exclusivaPlena := by decide
 example : alcance149 .legislacionCivil = .exclusivaConSalvedadAutonomica := by decide
@@ -1574,7 +1601,8 @@ el reparto es el de la letra: la legislación (plena o de bases) es del Estado, 
 puede tener desarrollo o ejecución en el ámbito que la letra le deje y que su Estatuto haya asumido;
 lo que el Estatuto no asuma lo cubre el Estado por la cláusula residual del art. 149.3. En las
 materias sin título estatal, todas las funciones son de la Comunidad si el Estatuto las asume y del
-Estado si no. -/
+Estado si no. Y en las que el Estado solo se reserva una función ejecutiva concreta, la legislación y su
+desarrollo son de la Comunidad que los asuma, y esa función ejecutiva, del Estado. -/
 def titular (r : Reparto) (f : Funcion) : Titularidad :=
   match alcanceDelEstado r, f with
   | none, _ => if r.asumida then .comunidad else .estado
@@ -1592,6 +1620,9 @@ def titular (r : Reparto) (f : Funcion) : Titularidad :=
   | some .exclusivaConSalvedadAutonomica, .legislacion => .estado
   | some .exclusivaConSalvedadAutonomica, _ =>
     if r.asumida then .comunidad else .estado
+  | some .soloFuncionEjecutivaEstatal, .bases => .noAtribuida
+  | some .soloFuncionEjecutivaEstatal, .ejecucion => .estado
+  | some .soloFuncionEjecutivaEstatal, _ => if r.asumida then .comunidad else .estado
 
 /-- [CE 149.3] La competencia es exclusiva de la Comunidad solo cuando no hay título estatal alguno
 sobre la materia y el Estatuto la ha asumido. Las materias del art. 149.1 nunca lo son, ni siquiera
@@ -1705,6 +1736,53 @@ theorem las_materias_del_149_1_exclusivas_son_del_estado (m : Materia149) (asumi
     (hm : alcance149 m = .exclusivaPlena) (f : Funcion) (hf : f ≠ .bases) :
     titular { materia := .del149 m, asumida := asumida } f = .estado := by
   cases f <;> simp_all [titular, alcanceDelEstado]
+
+/-- [CE 149.1] 32.ª: el Estado solo se reserva la autorización de la convocatoria, que es una función
+ejecutiva; si el Estatuto asume la materia, la legislación sobre consultas populares es de la Comunidad. -/
+example : titular { materia := .del149 .consultasPopulares, asumida := true } .legislacion =
+    .comunidad := by decide
+/-- [CE 149.1] 12.ª: lo mismo con la determinación de la hora oficial, que es la función ejecutiva que la
+letra reserva al Estado. -/
+example : titular { materia := .del149 .horaOficial, asumida := true } .legislacion =
+    .comunidad := by decide
+/-- [CE 149.1] 12.ª: pero la «legislación sobre pesas y medidas» es del Estado, que es lo que la letra
+dice, y la Comunidad no la asume. -/
+example : titular { materia := .del149 .pesasYMedidas, asumida := true } .legislacion =
+    .estado := by decide
+/-- [CE 149.1] Sin asumir la materia, la cláusula residual del art. 149.3 deja también la legislación en
+el Estado. -/
+example : titular { materia := .del149 .consultasPopulares, asumida := false } .legislacion =
+    .estado := by decide
+/-- [CE 149.1] Y la determinación de la hora oficial es del Estado aunque la Comunidad legisle sobre la
+materia. -/
+example : titular { materia := .del149 .horaOficial, asumida := true } .ejecucion = .estado := by
+  decide
+/-- [CE 149.1] Las bases no caben donde el Estado no legisla: son `noAtribuida`. -/
+example : titular { materia := .del149 .consultasPopulares, asumida := true } .bases =
+    .noAtribuida := by decide
+
+/-- [CE 149.1] 12.ª y 32.ª: el Estado solo se reserva la determinación de la hora oficial y la
+autorización de la convocatoria de consultas populares, de modo que la legislación sobre ambas materias
+es de la Comunidad que las asuma. -/
+theorem las_funciones_ejecutivas_del_149_1_no_son_legislacion :
+    (∀ m ∈ materias149SoloFuncionEjecutiva, alcance149 m = .soloFuncionEjecutivaEstatal) ∧
+      titular { materia := .del149 .horaOficial, asumida := true } .legislacion = .comunidad ∧
+        titular { materia := .del149 .consultasPopulares, asumida := true } .legislacion =
+          .comunidad := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro m hm
+    simp only [materias149SoloFuncionEjecutiva, List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl <;> decide
+  · decide
+  · decide
+
+/-- [CE 149.1] Pero la función ejecutiva que la letra nombra sigue siendo del Estado: la hora oficial y
+la autorización de la convocatoria no pasan a la Comunidad aunque su Estatuto asuma la materia. -/
+theorem la_hora_y_la_autorizacion_siguen_siendo_del_estado :
+    titular { materia := .del149 .horaOficial, asumida := true } .ejecucion = .estado ∧
+      titular { materia := .del149 .consultasPopulares, asumida := true } .ejecucion =
+        .estado := by
+  decide
 
 /-- [CE 149.1] En las materias en que el Estado solo fija bases o legislación básica, el desarrollo
 legislativo y la ejecución son de la Comunidad si su Estatuto los asume: la competencia exclusiva del

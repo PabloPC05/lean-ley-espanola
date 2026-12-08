@@ -163,8 +163,8 @@ example : ¬ Calendario.DentroDeMeses calendarioReal (dia 2016 3 2) (dia 2016 5 
 example : Calendario.DentroDeMeses calendarioReal (dia 2019 7 23) (dia 2019 9 23) 2 := by decide
 example : ¬ Calendario.DentroDeMeses calendarioReal (dia 2019 7 23) (dia 2019 9 24) 2 := by decide
 -- Fuente: CE 116.2: alarma, máximo quince días.
-example : TituloV.Alarma.Conforme ⟨true, 15, true, true, false⟩ := by decide
-example : ¬ TituloV.Alarma.Conforme ⟨true, 16, true, true, false⟩ := by decide
+example : TituloV.Alarma.Conforme ⟨true, 15, true, true⟩ := by decide
+example : ¬ TituloV.Alarma.Conforme ⟨true, 16, true, true⟩ := by decide
 -- Fuente: CE 116.3: excepción, treinta días y prórroga de otros treinta.
 example : TituloV.Excepcion.Conforme ⟨true, true, true, true, 30⟩ := by decide
 example : ¬ TituloV.Excepcion.Conforme ⟨true, true, true, true, 31⟩ := by decide
@@ -506,11 +506,15 @@ example : ¬ { coaccion2017 with incumplimiento := false, atentaAlInteresGeneral
 def alarma2020 : TituloV.Alarma :=
   { acuerdoConsejo := true, duracion := 15, cuentaAlCongreso := true, ambitoDeterminado := true }
 example : alarma2020.Conforme := by decide
-example : { alarma2020 with autorizoProrroga := true }.Prorrogable := by decide
-example : ¬ alarma2020.Prorrogable := by decide
+-- La prórroga es un acto del Congreso con sus propios datos (CE 116.2): autorización expresa y
+-- duración fijada por la Cámara.
+example : alarma2020.Prorrogable
+    { autorizacionExpresaDelCongreso := true, dias := 15,
+      duracionDeterminadaPorElCongreso := true } := by decide
+example : ¬ alarma2020.Prorrogable {} := by decide
 -- Sin dar cuenta al Congreso (o sin Consejo de Ministros), el decreto no es conforme.
-example : ¬ TituloV.Alarma.Conforme ⟨true, 15, false, true, false⟩ := by decide
-example : ¬ TituloV.Alarma.Conforme ⟨false, 15, true, true, false⟩ := by decide
+example : ¬ TituloV.Alarma.Conforme ⟨true, 15, false, true⟩ := by decide
+example : ¬ TituloV.Alarma.Conforme ⟨false, 15, true, true⟩ := by decide
 -- Quién declara cada estado (CE 116.2-4) y duración máxima constitucional.
 example : TituloV.Declarante .alarma = .gobierno ∧ TituloV.Declarante .excepcion = .gobierno ∧
     TituloV.Declarante .sitio = .camara .congreso := by decide
@@ -753,24 +757,25 @@ theorem no_hay_dos_absolutas (v : Votacion) (hc : v.Coherente)
   simp only [Votacion.Coherente, Mayoria.Alcanza] at *
   omega
 -- Una moción rechazada nunca cambia al Presidente: ni nombramiento ni efectos de la censura.
+-- La votación ha de ser coherente para que se cuente: sin eso no hay desenlace que sacar.
 theorem mocion_rechazada_no_cambia_el_presidente (cal : Calendario) (primera m : TituloV.Mocion)
     (dia : Dia) (votos : Votacion) (h : ¬ Mayoria.absoluta.Alcanza votos) :
     TituloV.nombramientoTrasVotar cal primera m dia votos = none ∧
       TituloV.efectoTrasVotar cal primera m dia votos = none := by
   unfold TituloV.nombramientoTrasVotar TituloV.efectoTrasVotar TituloV.transicion
-  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia
+  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ votos.Coherente
   · simp [hc, h, TituloV.nombramientoPorCensura, TituloV.EfectoCensura.De]
   · simp [hc]
--- Y solo hay nombramiento si la moción estaba bien propuesta, había transcurrido el plazo y se
--- alcanzó la absoluta.
+-- Y solo hay nombramiento si la moción estaba bien propuesta, había transcurrido el plazo, la
+-- votación era coherente y se alcanzó la absoluta.
 theorem nombramiento_exige_todo (cal : Calendario) (primera m : TituloV.Mocion) (dia : Dia)
     (votos : Votacion) (n : TituloV.Nombramiento)
     (h : TituloV.nombramientoTrasVotar cal primera m dia votos = some n) :
     m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ Mayoria.absoluta.Alcanza votos := by
   unfold TituloV.nombramientoTrasVotar TituloV.transicion at h
-  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia
+  by_cases hc : m.BienPropuesta ∧ TituloV.votacionProcede cal primera dia ∧ votos.Coherente
   · by_cases ha : Mayoria.absoluta.Alcanza votos
-    · exact ⟨hc.1, hc.2, ha⟩
+    · exact ⟨hc.1, hc.2.1, ha⟩
     · simp [hc, ha, TituloV.nombramientoPorCensura] at h
   · simp [hc] at h
 -- Con 99.5 y 115.3: una disolución ordinaria no es posible dentro del año.
