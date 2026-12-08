@@ -4,6 +4,7 @@ import LeyEspanola.Nucleo.Normas
 import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloI.Capitulo2
 
 /-!
 # Título I. Capítulo tercero. Principios rectores de la política social y económica (arts. 39-52)
@@ -51,34 +52,99 @@ No formalizado:
 Simplificaciones:
 * El Capítulo no fija plazos, órganos ni cuantías: los mandatos que no tienen regla comprobable (los
   catorce apartados de la lista anterior) se registran como no formalizados en lugar de traducirse
-  palabra por palabra.
+  palabra por palabra. Eso no significa que no tengan eficacia jurídica: la tienen, y la imponen al
+  legislador, pero el modelo solo comprueba lo que tiene un dato. El art. 39.2, el art. 41 y el
+  art. 49 se modelan además con un predicado mínimo, que depende de `Criterios`.
+  Caso: una ley que prohíbe expresamente la investigación de la paternidad; el modelo la contrasta con
+  el art. 39.2, y una ley que deroga el sistema público de Seguridad Social, con el art. 41.
+  Fuente: Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que dice
+  que los principios no carecen de eficacia jurídica y que imponen obligaciones al legislador, y
+  Sinopsis del art. 49 (https://constitucion.congreso.es/detalle-articulo?numero=49), que los describe
+  como mandato a los poderes públicos.
 * El art. 51.2 se formaliza solo en su remisión a la ley; la audiencia de las organizaciones de
   consumidores en las cuestiones que les afecten no fija por sí misma ningún procedimiento.
+  Caso: dos leyes distintas con una audiencia a las asociaciones de consumidores de 10 y de 30 días:
+  ambas cumplen el art. 51.2, porque la Constitución no fija el plazo.
+  Fuente: Sinopsis del art. 51 (https://constitucion.congreso.es/detalle-articulo?numero=51), que lee
+  la fórmula «en los términos que la ley establezca» como remisión al legislador ordinario.
 
-Interpretación:
+Interpretaciones:
 * «La ley» en este Capítulo se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las
   exclusiones adicionales (decreto-ley en materias del Título I, art. 86.1; ley orgánica cuando la
   materia la exige, art. 81) son reglas de esos artículos y el modelo no las duplica: aquí un
   decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
+  Caso: el art. 41 manda mantener prestaciones: la reforma por ley ordinaria vale, y por decreto-ley
+  vale mientras no afecte al régimen general de un derecho del Título I.
+  Fuente: Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que
+  cita la STC 111/1983 para el límite del Título I, y Sinopsis del art. 53
+  (https://constitucion.congreso.es/detalle-articulo?numero=53), que reserva la ley orgánica al
+  desarrollo de los derechos de la Sección 1.ª.
 * Las fórmulas «la ley posibilitará», «se regulará por ley», «la ley establecerá», «en los términos
   que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley.
+  Caso: «la ley posibilitará» la investigación de la paternidad (art. 39.2): si fuera una remisión más
+  débil que «la ley regulará», bastaría con no impedirla, y el modelo la trata igual que las demás.
+  Fuente: no encontrada en las fuentes admitidas.
 * Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la
   protección integral de hijos y madres y la igualdad con independencia de la filiación son
-  proclamación sin criterio comprobable. El art. 49.1, solo en su remisión a la ley: el ejercicio de
-  los derechos del Título por las personas con discapacidad «en condiciones de libertad e igualdad
-  reales y efectivas» no fija criterio. El art. 49.2, solo en su remisión a la ley: el fomento de la
+  proclamación, salvo el trato peyorativo por el origen de la filiación, que se contrasta con el motivo
+  «nacimiento» del art. 14. El art. 49.1, solo en su remisión a la ley: el ejercicio de los derechos
+  del Título por las personas con discapacidad «en condiciones de libertad e igualdad reales y
+  efectivas» no fija criterio. El art. 49.2, solo en su remisión a la ley: el fomento de la
   participación de las organizaciones y la atención a mujeres y menores con discapacidad quedan como
-  mandato. El art. 41, solo en el carácter libre de las prestaciones complementarias: el
-  mantenimiento del régimen público de Seguridad Social y la suficiencia de sus prestaciones son
-  mandato.
+  mandato. El art. 41, con un predicado mínimo sobre el mantenimiento del régimen público de
+  Seguridad Social, que es su núcleo indisponible.
+  Caso: una ley que deroga el sistema público de Seguridad Social: el modelo no la tachaba y ahora la
+  declara contraria al art. 41, porque el precepto impone mantener el sistema aunque la suficiencia de
+  las prestaciones quede a la discrecionalidad del legislador.
+  Fuente: Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que con
+  la STC 91/2019 describe una obligación de establecer o mantener un sistema protector con un núcleo
+  indisponible, y Sinopsis del art. 39
+  (https://constitucion.congreso.es/detalle-articulo?numero=39), que considera incompatible con el
+  orden constitucional cualquier trato peyorativo fundado en el origen de la filiación.
 * Nada de este Capítulo vincula con arreglo al art. 53.1 ni tiene el amparo del art. 53.2: son
   principios que informan la legislación y solo se alegan según las leyes que los desarrollen
   (art. 53.3).
+  Caso: una persona pide amparo ante el Tribunal Constitucional por no tener vivienda digna (art. 47):
+  no tiene amparo, porque el principio rector no está en el art. 53.2.
+  Fuente: Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que
+  limita la alegación a la jurisdicción ordinaria y según las leyes de desarrollo, y cita la
+  STC 19/1982 para decir que no son normas sin contenido.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo3
 
 open LeyEspanola
+
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure Criterios where
+  /-- Art. 41: ¿el mantenimiento de un régimen público de Seguridad Social es un núcleo indisponible
+  para el legislador?
+  Interpretación: `true` = sí, la garantía institucional del precepto lo hace indisponible (lectura
+  adoptada por defecto); `false` = el precepto es un mandato sin predicado y el modelo no tacha la ley
+  que lo deroga.
+  Caso: una ley que suprime el sistema público de Seguridad Social y deja solo seguros privados: con
+  `true` es contraria al art. 41 y con `false` el modelo no la contrasta.
+  Fuente: Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), que con
+  la STC 91/2019 describe una obligación de establecer o mantener un sistema protector con un núcleo
+  indisponible, y advierte de que la suficiencia queda a la discrecionalidad del legislador
+  (STC 65/1987). -/
+  el41TieneNucleoIndisponible : Bool := true
+  /-- Arts. 39.2, 41, 49 y 51: ¿los principios rectores imponen al legislador obligaciones que el
+  modelo puede comprobar?
+  Interpretación: `true` = sí, no son normas sin contenido y su incumplimiento se contrasta (lectura
+  adoptada por defecto); `false` = se registran como mandatos sin regla y nada se les opone.
+  Caso: una ley que prohíbe expresamente la investigación de la paternidad: con `true` no cumple el
+  art. 39.2 y con `false` queda sin contraste.
+  Fuente: Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39), que
+  afirma que los principios no carecen de eficacia jurídica y que imponen obligaciones al legislador. -/
+  losPrincipiosImponenObligaciones : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 39.2] La igualdad de los hijos con independencia de su filiación se contrasta con el motivo
+«nacimiento» del art. 14: el trato peyorativo fundado en el origen de la filiación es discriminación
+del art. 14, no un mandato sin regla. -/
+theorem la_filiacion_es_el_motivo_nacimiento :
+    ¬ LeyEspanola.CE.TituloI.Capitulo2.Motivo.admiteTratoDistinto .nacimiento := by decide
 
 /-! ## Materias que el Capítulo remite a la ley -/
 
@@ -135,7 +201,12 @@ structure NormaDeDesarrollo where
 /-- [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] La materia se
 atiende con una norma de rango de ley y, cuando el texto pide ley penal, con ley penal.
 Interpretación: la ley penal del art. 46 ha de ser del Estado, porque la legislación penal es
-competencia exclusiva suya (art. 149.1.6): una ley autonómica no puede atender esa remisión. -/
+competencia exclusiva suya (art. 149.1.6): una ley autonómica no puede atender esa remisión.
+Caso: una Comunidad Autónoma aprueba una ley que sanciona penalmente la destrucción de bienes
+culturales: no cumple la remisión del art. 46, y el Código Penal, que es ley orgánica del Estado, sí.
+Fuente: texto del art. 149.1.6 de la Constitución, que atribuye al Estado la legislación penal; la
+Sinopsis del art. 46 (https://constitucion.congreso.es/detalle-articulo?numero=46) concreta la
+garantía penal en los arts. 321 a 324 del Código Penal y no excluye la ley autonómica. -/
 def MateriaRemitida.CumplidaPor (m : MateriaRemitida) (n : NormaDeDesarrollo) : Prop :=
   n.tipo.rangoDeLey = true ∧
     (m.exigeLeyPenal = false ∨ (n.penal = true ∧ n.tipo ≠ .leyAutonomica))
@@ -287,6 +358,78 @@ example : ¬ ({ obligatoria := true } : Complementaria).Libre := by decide
 theorem complementaria_obligatoria_no_es_libre (c : Complementaria) (h : c.obligatoria = true) :
     ¬ c.Libre := by
   simp [Complementaria.Libre, h]
+
+/-! ## El régimen público de Seguridad Social (art. 41) -/
+
+/-- [CE 41] Situación del régimen público de Seguridad Social tras una reforma legal. -/
+structure RegimenDeSeguridadSocial where
+  /-- ¿Queda un régimen público de Seguridad Social para todos los ciudadanos? -/
+  regimenPublico : Bool
+  /-- ¿La reforma atiende a la suficiencia de las prestaciones? Es lo que la Sinopsis deja a la
+  discrecionalidad del legislador. -/
+  suficienciaDePrestaciones : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 41] «Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los
+ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de
+necesidad». El núcleo que el legislador no puede suprimir es el régimen público; la suficiencia de las
+prestaciones la pondera él. Criterio del módulo: `Criterios.el41TieneNucleoIndisponible`. -/
+def RegimenDeSeguridadSocial.conforme (r : RegimenDeSeguridadSocial) (c : Criterios := {}) : Prop :=
+  c.el41TieneNucleoIndisponible = false ∨ r.regimenPublico = true
+
+instance (r : RegimenDeSeguridadSocial) (c : Criterios) : Decidable (r.conforme c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- Un régimen público que no alcanza la suficiencia que uno quisiera sigue cumpliendo el art. 41: la
+suficiencia es discrecional para el legislador. -/
+example : RegimenDeSeguridadSocial.conforme ⟨true, false⟩ := by decide
+/-- Suprimir el régimen público no lo cumple. -/
+example : ¬ RegimenDeSeguridadSocial.conforme ⟨false, true⟩ := by decide
+/-- Sin la garantía institucional (lectura `false` del criterio), el modelo no la contrasta. -/
+example : RegimenDeSeguridadSocial.conforme ⟨false, true⟩
+    { el41TieneNucleoIndisponible := false } := by decide
+
+/-- Una ley que suprime el régimen público de Seguridad Social es contraria al art. 41 aunque aumente
+las prestaciones privadas: el núcleo indisponible es el régimen público ([CE 41]). -/
+theorem el_regimen_publico_es_indisponible :
+    ¬ RegimenDeSeguridadSocial.conforme ⟨false, true⟩ := by decide
+
+/-- La suficiencia de las prestaciones no es lo que el modelo comprueba: el mismo régimen público
+cumple con las dos valoraciones de suficiencia ([CE 41]). -/
+theorem la_suficiencia_no_cambia_la_conformidad (b : Bool) :
+    RegimenDeSeguridadSocial.conforme ⟨true, b⟩ := by
+  cases b <;> decide
+
+/-! ## Investigación de la paternidad (art. 39.2) -/
+
+/-- [CE 39.2] Una ley en materia de investigación de la paternidad. -/
+structure LeyDeInvestigacionDeLaPaternidad where
+  /-- ¿Posibilita la investigación de la paternidad? -/
+  posibilitaLaInvestigacion : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 39.2] «La ley posibilitará la investigación de la paternidad»: una ley que la impide no cumple
+el precepto, porque los principios rectores imponen obligaciones al legislador. Criterio del módulo:
+`Criterios.losPrincipiosImponenObligaciones`. -/
+def LeyDeInvestigacionDeLaPaternidad.conforme (l : LeyDeInvestigacionDeLaPaternidad)
+    (c : Criterios := {}) : Prop :=
+  c.losPrincipiosImponenObligaciones = false ∨ l.posibilitaLaInvestigacion = true
+
+instance (l : LeyDeInvestigacionDeLaPaternidad) (c : Criterios) : Decidable (l.conforme c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- Una ley que posibilita la investigación de la paternidad cumple el art. 39.2. -/
+example : LeyDeInvestigacionDeLaPaternidad.conforme ⟨true⟩ := by decide
+/-- Una ley que la prohíbe no lo cumple. -/
+example : ¬ LeyDeInvestigacionDeLaPaternidad.conforme ⟨false⟩ := by decide
+/-- Sin eficacia de los principios (lectura `false` del criterio), no hay contraste. -/
+example : LeyDeInvestigacionDeLaPaternidad.conforme ⟨false⟩
+    { losPrincipiosImponenObligaciones := false } := by decide
+
+/-- Una ley que prohíbe la investigación de la paternidad contradice el art. 39.2: los principios
+rectores no son normas sin contenido ([CE 39.2]). -/
+theorem prohibir_la_investigacion_no_cumple :
+    ¬ LeyDeInvestigacionDeLaPaternidad.conforme ⟨false⟩ := by decide
 
 /-! ## Sanciones por daño al medio ambiente (art. 45.3) -/
 
