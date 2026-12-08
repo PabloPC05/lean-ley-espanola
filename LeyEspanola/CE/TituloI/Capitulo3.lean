@@ -8,12 +8,354 @@ import LeyEspanola.CE.Estructura
 /-!
 # Título I. Capítulo tercero. Principios rectores de la política social y económica (arts. 39-52)
 
-PENDIENTE de formalizar. Rango para la cobertura: `--rango 39-52`. Reglas en `AGENTS.md`;
-modelo a seguir: `LeyEspanola/CE/TituloX.lean`.
+Se formaliza:
+* las materias que el Capítulo remite a la ley y el instrumento que admite ([CE 39.2], [CE 43.2],
+  [CE 46], [CE 49.1], [CE 49.2], [CE 51.2], [CE 51.3], [CE 52]);
+* el deber de los padres de prestar asistencia a los hijos ([CE 39.3]);
+* el descanso mediante limitación de la jornada y vacaciones retribuidas ([CE 40.2]);
+* el carácter libre de la asistencia y prestaciones complementarias ([CE 41]);
+* las sanciones y la obligación de reparar el daño por violar el deber de conservar el medio
+  ambiente ([CE 45.3]);
+* la estructura y el funcionamiento democráticos de las organizaciones profesionales ([CE 52]).
+
+No formalizado:
+- [CE 39.1] no formalizado: manda a los poderes públicos asegurar la protección social, económica y
+  jurídica de la familia, sin fijar conducta, órgano ni instrumento comprobables.
+- [CE 39.4] no formalizado: remite en bloque a los acuerdos internacionales que velan por los derechos
+  del niño, cuyo contenido no fija la Constitución.
+- [CE 40.1] no formalizado: manda promover condiciones favorables al progreso social y económico, una
+  distribución de la renta más equitativa y una política de pleno empleo, sin criterio comprobable.
+- [CE 42] no formalizado: manda al Estado velar por los derechos de los trabajadores españoles en el
+  extranjero y orientar su política hacia el retorno, sin regla concreta.
+- [CE 43.1] no formalizado: reconoce el derecho a la protección de la salud, pero no fija su contenido
+  ni su régimen: el art. 43.2 los remite a la ley.
+- [CE 43.3] no formalizado: manda fomentar la educación sanitaria, la educación física y el deporte y
+  facilitar el uso del ocio, sin criterio comprobable.
+- [CE 44.1] no formalizado: manda promover y tutelar el acceso a la cultura, sin regla concreta.
+- [CE 44.2] no formalizado: manda promover la ciencia y la investigación en beneficio del interés
+  general, sin regla concreta.
+- [CE 45.1] no formalizado: reconoce el derecho a disfrutar de un medio ambiente adecuado y el deber
+  de conservarlo, sin fijar el contenido del derecho ni su régimen.
+- [CE 45.2] no formalizado: manda velar por la utilización racional de los recursos naturales, sin
+  criterio comprobable; el art. 45.3 solo tipifica la reacción frente a su violación.
+- [CE 47] no formalizado: reconoce el derecho a la vivienda y manda al legislador regular el suelo e
+  impedir la especulación, sin criterio; la participación de la comunidad en las plusvalías
+  urbanísticas queda sin cuota, plazo ni procedimiento.
+- [CE 48] no formalizado: manda promover la participación de la juventud, sin regla concreta.
+- [CE 50] no formalizado: manda garantizar la suficiencia económica de la tercera edad mediante
+  pensiones y promover su bienestar, sin fijar cuantía ni instrumento.
+- [CE 51.1] no formalizado: manda garantizar la defensa de consumidores y usuarios con procedimientos
+  eficaces, sin regla concreta; la regulación se remite a la ley por el art. 51.3.
+
+Simplificaciones:
+* El Capítulo no fija plazos, órganos ni cuantías: los mandatos que no tienen regla comprobable (los
+  catorce apartados de la lista anterior) se registran como no formalizados en lugar de traducirse
+  palabra por palabra.
+* El art. 51.2 se formaliza solo en su remisión a la ley; la audiencia de las organizaciones de
+  consumidores en las cuestiones que les afecten no fija por sí misma ningún procedimiento.
+
+Interpretación:
+* «La ley» en este Capítulo se entiende como norma con rango de ley (`TipoNorma.rangoDeLey`). Las
+  exclusiones adicionales (decreto-ley en materias del Título I, art. 86.1; ley orgánica cuando la
+  materia la exige, art. 81) son reglas de esos artículos y el modelo no las duplica: aquí un
+  decreto-ley cuenta como ley, y si puede regular la materia lo decide el art. 86.
+* Las fórmulas «la ley posibilitará», «se regulará por ley», «la ley establecerá», «en los términos
+  que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley.
+* Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la
+  protección integral de hijos y madres y la igualdad con independencia de la filiación son
+  proclamación sin criterio comprobable. El art. 49.1, solo en su remisión a la ley: el ejercicio de
+  los derechos del Título por las personas con discapacidad «en condiciones de libertad e igualdad
+  reales y efectivas» no fija criterio. El art. 49.2, solo en su remisión a la ley: el fomento de la
+  participación de las organizaciones y la atención a mujeres y menores con discapacidad quedan como
+  mandato. El art. 41, solo en el carácter libre de las prestaciones complementarias: el
+  mantenimiento del régimen público de Seguridad Social y la suficiencia de sus prestaciones son
+  mandato.
+* Nada de este Capítulo vincula con arreglo al art. 53.1 ni tiene el amparo del art. 53.2: son
+  principios que informan la legislación y solo se alegan según las leyes que los desarrollen
+  (art. 53.3).
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo3
 
 open LeyEspanola
+
+/-! ## Materias que el Capítulo remite a la ley -/
+
+/-- Materias del Capítulo tercero que la Constitución remite a la ley. La fórmula varía (la ley
+posibilitará, se regulará por ley, la ley establecerá, en los términos que la ley establezca, la ley
+regulará) y la consecuencia es la misma: la materia no se regula por reglamento. -/
+inductive MateriaRemitida where
+  /-- [CE 39.2] «La ley posibilitará la investigación de la paternidad.» -/
+  | investigacionPaternidad
+  /-- [CE 43.2] «La ley establecerá los derechos y deberes de todos al respecto.» -/
+  | derechosYDeberesDeSalud
+  /-- [CE 46] «La ley penal sancionará los atentados contra este patrimonio.» -/
+  | proteccionDelPatrimonio
+  /-- [CE 49.1] «Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.» -/
+  | proteccionEspecialDiscapacidad
+  /-- [CE 49.2] «... fomentarán la participación de sus organizaciones, en los términos que la ley
+  establezca.» -/
+  | participacionOrganizacionesDiscapacidad
+  /-- [CE 51.2] «... oirán a éstas en las cuestiones que puedan afectar a aquéllos, en los términos
+  que la ley establezca.» -/
+  | audienciaDeConsumidores
+  /-- [CE 51.3] «La ley regulará el comercio interior y el régimen de autorización de productos
+  comerciales.» -/
+  | comercioInterior
+  /-- [CE 52] «La ley regulará las organizaciones profesionales que contribuyan a la defensa de los
+  intereses económicos que les sean propios.» -/
+  | organizacionesProfesionales
+  deriving Repr, DecidableEq
+
+/-- Precepto que remite la materia a la ley. -/
+def MateriaRemitida.precepto : MateriaRemitida → Precepto
+  | .investigacionPaternidad => { articulo := 39, apartado := some 2 }
+  | .derechosYDeberesDeSalud => { articulo := 43, apartado := some 2 }
+  | .proteccionDelPatrimonio => { articulo := 46 }
+  | .proteccionEspecialDiscapacidad => { articulo := 49, apartado := some 1 }
+  | .participacionOrganizacionesDiscapacidad => { articulo := 49, apartado := some 2 }
+  | .audienciaDeConsumidores => { articulo := 51, apartado := some 2 }
+  | .comercioInterior => { articulo := 51, apartado := some 3 }
+  | .organizacionesProfesionales => { articulo := 52 }
+
+/-- [CE 46] De las materias remitidas a la ley, la del patrimonio histórico exige además ley penal;
+las demás admiten cualquier ley. -/
+def MateriaRemitida.exigeLeyPenal : MateriaRemitida → Bool
+  | .proteccionDelPatrimonio => true
+  | _ => false
+
+/-- Norma con la que se atiende una remisión a la ley. -/
+structure NormaDeDesarrollo where
+  tipo : TipoNorma
+  /-- ¿Tiene carácter penal? Lo pide el art. 46 y lo admite el art. 45.3. -/
+  penal : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 39.2] [CE 43.2] [CE 46] [CE 49.1] [CE 49.2] [CE 51.2] [CE 51.3] [CE 52] La materia se
+atiende con una norma de rango de ley y, cuando el texto pide ley penal, con ley penal. -/
+def MateriaRemitida.CumplidaPor (m : MateriaRemitida) (n : NormaDeDesarrollo) : Prop :=
+  n.tipo.rangoDeLey = true ∧ (m.exigeLeyPenal = false ∨ n.penal = true)
+
+instance (m : MateriaRemitida) (n : NormaDeDesarrollo) : Decidable (m.CumplidaPor n) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Una ley ordinaria atiende la remisión del art. 51.3 sobre comercio interior. -/
+example : MateriaRemitida.comercioInterior.CumplidaPor
+    { tipo := .leyOrdinaria, penal := false } := by decide
+
+/-- Un reglamento no atiende ninguna de las remisiones del Capítulo tercero, tampoco la del art.
+51.3. -/
+example : ¬ MateriaRemitida.comercioInterior.CumplidaPor
+    { tipo := .reglamento, penal := false } := by decide
+
+/-- Una ley orgánica no penal no atiende la remisión del art. 46: el texto pide ley penal. -/
+example : ¬ MateriaRemitida.proteccionDelPatrimonio.CumplidaPor
+    { tipo := .leyOrganica, penal := false } := by decide
+
+/-- Una ley orgánica penal sí la atiende. -/
+example : MateriaRemitida.proteccionDelPatrimonio.CumplidaPor
+    { tipo := .leyOrganica, penal := true } := by decide
+
+/-- Sin rango de ley no se atiende ninguna de las remisiones del Capítulo tercero. -/
+theorem sin_rango_de_ley_no_hay_desarrollo (m : MateriaRemitida) (n : NormaDeDesarrollo)
+    (h : n.tipo.rangoDeLey = false) : ¬ m.CumplidaPor n := by
+  simp [MateriaRemitida.CumplidaPor, h]
+
+/-- Las ocho materias remitidas están en el Capítulo tercero del Título I. -/
+theorem remisiones_en_el_capitulo_tercero :
+    ([.investigacionPaternidad, .derechosYDeberesDeSalud, .proteccionDelPatrimonio,
+      .proteccionEspecialDiscapacidad, .participacionOrganizacionesDiscapacidad,
+      .audienciaDeConsumidores, .comercioInterior, .organizacionesProfesionales] :
+        List MateriaRemitida).all (fun m => m.precepto.articulo.enCapitulo .i 3) = true := by
+  decide
+
+/-! ## Deber de asistencia de los padres (art. 39.3) -/
+
+/-- [CE 39.3] Situación de un hijo a efectos del deber de asistencia de los padres. -/
+structure Hijo where
+  /-- ¿Está en la minoría de edad? La Constitución no fija la edad: la fija la ley. -/
+  menorDeEdad : Bool
+  /-- ¿Concurre alguno de los demás casos en que legalmente proceda? -/
+  casoLegal : Bool
+  /-- Nacido dentro del matrimonio o fuera de él: el deber es el mismo. -/
+  nacidoEnMatrimonio : Bool := true
+  deriving Repr, DecidableEq
+
+/-- [CE 39.3] Los padres deben prestar asistencia de todo orden a los hijos durante su minoría de
+edad y en los demás casos en que legalmente proceda. -/
+def Hijo.ExigeAsistencia (h : Hijo) : Prop := h.menorDeEdad = true ∨ h.casoLegal = true
+
+instance (h : Hijo) : Decidable h.ExigeAsistencia := inferInstanceAs (Decidable (_ ∨ _))
+
+/-- Un hijo menor de edad exige asistencia. -/
+example : ({ menorDeEdad := true, casoLegal := false } : Hijo).ExigeAsistencia := by decide
+
+/-- Un hijo mayor de edad, sin más, no la exige. -/
+example : ¬ ({ menorDeEdad := false, casoLegal := false } : Hijo).ExigeAsistencia := by decide
+
+/-- Pero la exige si concurre un caso de los que la ley determine. -/
+example : ({ menorDeEdad := false, casoLegal := true, nacidoEnMatrimonio := false } :
+    Hijo).ExigeAsistencia := by decide
+
+/-- El deber de asistencia es el mismo para el hijo habido dentro del matrimonio y fuera de él. -/
+theorem asistencia_igual_dentro_y_fuera (menor legal : Bool) :
+    Hijo.ExigeAsistencia { menorDeEdad := menor, casoLegal := legal, nacidoEnMatrimonio := true } ↔
+    Hijo.ExigeAsistencia { menorDeEdad := menor, casoLegal := legal, nacidoEnMatrimonio := false } := by
+  cases menor <;> cases legal <;> simp [Hijo.ExigeAsistencia]
+
+/-! ## Descanso laboral (art. 40.2) -/
+
+/-- [CE 40.2] Política de descanso: el texto lo garantiza mediante la limitación de la jornada
+laboral y las vacaciones periódicas retribuidas. La «promoción de centros adecuados» que añade el
+apartado no tiene contenido comprobable y no se modela. -/
+structure PoliticaDeDescanso where
+  jornadaLimitada : Bool
+  vacacionesRetribuidas : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 40.2] El descanso se garantiza con jornada limitada y vacaciones periódicas retribuidas. -/
+def PoliticaDeDescanso.Conforme (p : PoliticaDeDescanso) : Prop :=
+  p.jornadaLimitada = true ∧ p.vacacionesRetribuidas = true
+
+instance (p : PoliticaDeDescanso) : Decidable p.Conforme := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Política de descanso que cumple el art. 40.2. -/
+def descansoConforme : PoliticaDeDescanso where
+  jornadaLimitada := true
+  vacacionesRetribuidas := true
+
+/-- Con jornada limitada y vacaciones retribuidas se cumple el art. 40.2. -/
+example : descansoConforme.Conforme := by decide
+
+/-- Limitar la jornada sin vacaciones retribuidas no cumple el art. 40.2. -/
+example : ¬ ({ descansoConforme with vacacionesRetribuidas := false }).Conforme := by decide
+
+/-- Vacaciones retribuidas sin límite de jornada tampoco. -/
+theorem sin_jornada_limitada_no_hay_descanso (p : PoliticaDeDescanso)
+    (h : p.jornadaLimitada = false) : ¬ p.Conforme := by
+  simp [PoliticaDeDescanso.Conforme, h]
+
+/-! ## Asistencia y prestaciones complementarias (art. 41) -/
+
+/-- [CE 41] La asistencia y prestaciones complementarias del régimen público de Seguridad Social. -/
+structure Complementaria where
+  /-- ¿Se impone con carácter obligatorio? -/
+  obligatoria : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 41] «La asistencia y prestaciones complementarias serán libres»: no pueden imponerse. -/
+def Complementaria.Libre (c : Complementaria) : Prop := c.obligatoria = false
+
+instance (c : Complementaria) : Decidable c.Libre := inferInstanceAs (Decidable (_ = false))
+
+/-- Una prestación complementaria no obligatoria es libre. -/
+example : ({ obligatoria := false } : Complementaria).Libre := by decide
+
+/-- Una prestación complementaria obligatoria no lo es. -/
+example : ¬ ({ obligatoria := true } : Complementaria).Libre := by decide
+
+/-- Una prestación complementaria obligatoria contradice el art. 41. -/
+theorem complementaria_obligatoria_no_es_libre (c : Complementaria) (h : c.obligatoria = true) :
+    ¬ c.Libre := by
+  simp [Complementaria.Libre, h]
+
+/-! ## Sanciones por daño al medio ambiente (art. 45.3) -/
+
+/-- [CE 45.3] Clase de sanción con la que se responde a la violación del deber de conservar el medio
+ambiente. -/
+inductive SancionMedioAmbiente where
+  | penal
+  | administrativa
+  deriving Repr, DecidableEq
+
+/-- [CE 45.3] Reacción frente a quien viola el apartado anterior: sanción penal o, en su caso,
+administrativa, en los términos que la ley fije, y obligación de reparar el daño causado. -/
+structure ReaccionPorViolacion where
+  sancion : SancionMedioAmbiente
+  /-- ¿La establece una ley («en los términos que la ley fije»)? -/
+  porLey : Bool
+  /-- ¿Impone la obligación de reparar el daño causado? -/
+  reparaElDanio : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 45.3] La reacción es válida si la establece una ley e impone reparar el daño. -/
+def ReaccionPorViolacion.Valida (r : ReaccionPorViolacion) : Prop :=
+  r.porLey = true ∧ r.reparaElDanio = true
+
+instance (r : ReaccionPorViolacion) : Decidable r.Valida := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Reacción frente a la violación que cumple el art. 45.3. -/
+def reaccionConforme : ReaccionPorViolacion where
+  sancion := .penal
+  porLey := true
+  reparaElDanio := true
+
+/-- Una sanción penal con reparación del daño es válida. -/
+example : reaccionConforme.Valida := by decide
+
+/-- Una sanción administrativa sin reparación del daño no lo es: el art. 45.3 impone además la
+obligación de reparar. -/
+example : ¬ ({ reaccionConforme with sancion := .administrativa, reparaElDanio := false }).Valida :=
+  by decide
+
+/-- Una sanción sin ley que la establezca no vale, aunque repare el daño. -/
+example : ¬ ({ reaccionConforme with porLey := false }).Valida := by decide
+
+/-- Las dos clases de sanción del art. 45.3, penal y administrativa, son válidas si cumplen el resto
+de requisitos. -/
+theorem ambas_clases_de_sancion :
+    reaccionConforme.Valida ∧ ({ reaccionConforme with sancion := .administrativa }).Valida := by
+  decide
+
+/-- Sin ley que la fije no hay sanción: el art. 45.3 remite a la ley. -/
+theorem sin_ley_no_hay_sancion (r : ReaccionPorViolacion) (h : r.porLey = false) : ¬ r.Valida := by
+  simp [ReaccionPorViolacion.Valida, h]
+
+/-! ## Organizaciones profesionales (art. 52) -/
+
+/-- [CE 52] Organización profesional que contribuye a la defensa de los intereses económicos que le
+son propios. -/
+structure OrganizacionProfesional where
+  /-- ¿Contribuye a la defensa de intereses económicos propios? -/
+  defiendeInteresesEconomicos : Bool
+  /-- ¿Su estructura interna es democrática? -/
+  estructuraDemocratica : Bool
+  /-- ¿Su funcionamiento es democrático? -/
+  funcionamientoDemocratico : Bool
+  deriving Repr, DecidableEq
+
+/-- [CE 52] «Su estructura interna y funcionamiento deberán ser democráticos.» -/
+def OrganizacionProfesional.Democratica (o : OrganizacionProfesional) : Prop :=
+  o.estructuraDemocratica = true ∧ o.funcionamientoDemocratico = true
+
+instance (o : OrganizacionProfesional) : Decidable o.Democratica :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Una organización profesional con estructura y funcionamiento democráticos. -/
+def organizacionDemocratica : OrganizacionProfesional where
+  defiendeInteresesEconomicos := true
+  estructuraDemocratica := true
+  funcionamientoDemocratico := true
+
+/-- Una organización con estructura y funcionamiento democráticos cumple el art. 52. -/
+example : organizacionDemocratica.Democratica := by decide
+
+/-- Con estructura democrática pero funcionamiento no democrático no lo cumple: el art. 52 exige las
+dos cosas. -/
+example : ¬ ({ organizacionDemocratica with funcionamientoDemocratico := false }).Democratica :=
+  by decide
+
+/-- La estructura democrática, por sí sola, no basta. -/
+theorem estructura_sin_funcionamiento (o : OrganizacionProfesional)
+    (h : o.funcionamientoDemocratico = false) : ¬ o.Democratica := by
+  simp [OrganizacionProfesional.Democratica, h]
+
+/-! ## Propuestas para el núcleo
+
+`MateriaRemitida` y `NormaDeDesarrollo` describen un patrón que se repite fuera de este Capítulo: la
+Constitución remite una materia a la ley y, a veces, a una clase concreta de ley («ley orgánica»,
+«ley penal»). El Título III (arts. 81, 86) y el Título VI (art. 122.1) hacen lo mismo. Convendría un
+vocabulario común `LeyEspanola.ReservaLey` con la materia, la clase de norma exigida y la clase de
+norma admitida, en lugar de repetir `NormaDeDesarrollo` en cada módulo. -/
 
 end LeyEspanola.CE.TituloI.Capitulo3
