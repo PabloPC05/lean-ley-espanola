@@ -22,9 +22,10 @@ Los textos vienen de [legalize-dev/legalize-es](https://github.com/legalize-dev/
 Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), reutilizados
 conforme a sus condiciones de reutilización.
 
-Para actualizar una norma: `scripts/traer_norma.sh <ruta-en-legalize-es> [commit]`, y luego
-`git diff fuentes/` dice qué artículos han cambiado y, con `scripts/cobertura.py`, qué módulos de
-Lean hay que revisar.
+Para actualizar una norma: `scripts/traer_norma.sh es/bb/BOE-A-1978-31229.md [commit]`, y luego
+`git diff fuentes/` dice qué artículos han cambiado y, con `scripts/norma.py desfase`, qué
+declaraciones de Lean los citan (el desfase se mide contra el manifiesto de huellas de
+`fuentes/manifiesto/`, que hoy solo existe para la Constitución).
 
 Las leyes de desarrollo sirven para contrastar las interpretaciones (ver `AGENTS.md`, regla 3):
 `scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md`. Para la doctrina, la

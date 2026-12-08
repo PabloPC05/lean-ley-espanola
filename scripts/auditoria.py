@@ -33,6 +33,10 @@ DECL = re.compile(
 CAMPO = re.compile(r"^\s+([a-zA-Z_][\w']*)\s*:\s*([^:=]+?)(?::=\s*(.+))?$")
 
 
+class ErrorComprobacion(RuntimeError):
+    """Falló una comprobación mecánica de los scripts: sin ella el informe no es de fiar."""
+
+
 @dataclass
 class Nota:
     tipo: str                    # "Interpretación", "Simplificación", "Duda", "Laguna", "Fricción" o "Criterio"
@@ -120,8 +124,7 @@ def analizar(f: Path) -> list[Nota]:
         if m := re.match(r"^\s*structure\s+(\w+)", l):
             estructura_actual = m.group(1)
         elif re.match(r"^\S", l) and not l.startswith("/-"):
-            if not re.match(r"^\s*structure", l):
-                estructura_actual = estructura_actual if l.startswith(" ") else ""
+            estructura_actual = ""
         ini = l.find("/--")
         ini_mod = l.find("/-!")
         if ini < 0 and ini_mod < 0:
@@ -205,11 +208,15 @@ def nivel_mecanico() -> list[str]:
         r = subprocess.run(["python3", "-I", str(RAIZ / "scripts/norma.py"), *args], cwd=RAIZ,
                            capture_output=True, text=True)
         return r.returncode, (r.stdout + r.stderr).strip()
-    _, cob = correr("cobertura")
+    cd, cob = correr("cobertura")
+    if cd != 0:
+        raise ErrorComprobacion(f"`scripts/norma.py cobertura` falló (código {cd}):\n{cob}")
     cd, des = correr("desfase")
+    if cd != 0:
+        raise ErrorComprobacion(f"`scripts/norma.py desfase` falló (código {cd}):\n{des}")
     prohibidos = subprocess.run(
         ["grep", "-rnE", r"\bsorry\b|\badmit\b|^\s*(private\s+)?axiom\b|native_decide|implemented_by|\bunsafe\b",
-         "LeyEspanola", "--include=*.lean"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+         "LeyEspanola", "LeyEspanola.lean", "--include=*.lean"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
     enlaces = subprocess.run(["grep", "-rc", "ENLACE", "LeyEspanola", "--include=*.lean"], cwd=RAIZ,
                              capture_output=True, text=True).stdout
     n_enlaces = sum(int(l.rsplit(":", 1)[1]) for l in enlaces.splitlines() if l.strip())
@@ -349,9 +356,13 @@ def main() -> int:
         notas += analizar(f)
     if a.pendientes:
         notas = [n for n in notas if not n.caso or not n.fuente]
-        if a.salida == str(RAIZ / "auditoria/CE.md"):
+        if Path(a.salida).resolve() == (RAIZ / "auditoria/CE.md").resolve():
             a.salida = "-"   # listar pendientes nunca sobrescribe el informe completo
-    texto = informe(notas)
+    try:
+        texto = informe(notas)
+    except ErrorComprobacion as e:
+        print(f"Error: no se genera el informe: {e}", file=sys.stderr)
+        return 1
     if a.salida == "-":
         sys.stdout.write(texto)
     else:

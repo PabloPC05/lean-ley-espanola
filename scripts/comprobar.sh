@@ -9,7 +9,7 @@ fallo=0
 echo "== lake build $modulo"
 lake build "$modulo" 2>&1 | grep -vE '^(✔|info:|⣿)' ; [ "${PIPESTATUS[0]}" -eq 0 ] || fallo=1
 echo "== Atajos prohibidos (sorry, admit, axiom, native_decide, implemented_by, unsafe)"
-if grep -rnE '\bsorry\b|\badmit\b|^\s*(private\s+)?axiom\b|native_decide|implemented_by|\bunsafe\b' LeyEspanola --include=*.lean; then
+if grep -rnE '\bsorry\b|\badmit\b|^\s*(private\s+)?axiom\b|native_decide|implemented_by|\bunsafe\b' LeyEspanola LeyEspanola.lean --include=*.lean; then
   fallo=1
 else
   echo "ninguno"
@@ -17,7 +17,7 @@ fi
 echo "== Cobertura"
 python3 -I scripts/norma.py cobertura --faltan "$@" || fallo=1
 echo "== Registro de remisiones externas (fuentes/remisiones/CE.tsv contra el texto)"
-python3 -I scripts/remisiones.py lean >/dev/null && git diff --quiet -- LeyEspanola/CE/Remisiones.lean 2>/dev/null \
+python3 -I scripts/remisiones.py lean --check \
   && echo "coherente" || { echo "el registro no casa con el texto o CE/Remisiones.lean no está regenerado"; fallo=1; }
 echo "== Desfase entre fuentes/ y el manifiesto de huellas (reformas sin revisar)"
 python3 -I scripts/norma.py desfase || fallo=1

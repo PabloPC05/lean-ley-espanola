@@ -110,8 +110,10 @@ contenido ejecutable.
 ```
 fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un commit
 scripts/norma.py         texto por artículo, estructura generada, cobertura
-scripts/comprobar.sh     compilar + atajos prohibidos + cobertura
+scripts/comprobar.sh     compilar + atajos prohibidos + cobertura + remisiones + desfase
 scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md
+scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean
+scripts/traer_norma.sh   baja una norma de legalize-es a fuentes/
 LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por tema:
   Votacion.lean          `Votacion`, tipos de `Mayoria` y umbrales
   Quorum.lean            quórum de asistencia (art. 79.1) y mayoría de los presentes (art. 79.2)
@@ -127,4 +129,5 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
+LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
 ```

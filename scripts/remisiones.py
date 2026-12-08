@@ -6,6 +6,7 @@ las Cámaras, tratados, Estatutos de Autonomía...).
                                        fuentes/remisiones/candidatos.tsv (mecánico, con ruido)
   scripts/remisiones.py lean           genera LeyEspanola/CE/Remisiones.lean desde el registro
                                        revisado fuentes/remisiones/CE.tsv
+  scripts/remisiones.py lean --check   comprueba sin escribir que está regenerado (no toca el árbol)
 
 El registro revisado (`CE.tsv`) tiene una fila por remisión real, con estas columnas separadas
 por tabuladores:
@@ -84,8 +85,14 @@ def precepto_lean(clave: str) -> str:
     return f"⟨.disposicion {lean_str(base)}, {apartado}⟩"
 
 
-def lean() -> int:
+def generar_lean() -> tuple[str, int, int] | None:
+    """Contenido de `LeyEspanola/CE/Remisiones.lean`, remisiones y normas vigentes del registro;
+    `None` si falta el registro o no casa con el texto (los motivos, por stderr)."""
     origen = RAIZ / "fuentes/remisiones/CE.tsv"
+    if not origen.exists():
+        print(f"Falta {origen.relative_to(RAIZ)}: es el registro revisado de remisiones con una "
+              "fila por remisión (ver la cabecera de scripts/remisiones.py)", file=sys.stderr)
+        return None
     filas = []
     preceptos = norma.leer(norma.NORMA_CE)
     validas = {a for p in preceptos for a in p.apartados()}
@@ -107,7 +114,7 @@ def lean() -> int:
             print(f"{origen.name}:{n}: {vigente} no está en fuentes/es/", file=sys.stderr); errores += 1
         filas.append((apartado, tipo, frag, vigente, nota))
     if errores:
-        return 1
+        return None
     normas = sorted({v for *_, v, _ in filas if v})
     titulos = {}
     for v in normas:
@@ -230,9 +237,25 @@ theorem vigentes_conocidas : todas.all (fun r => match r.vigente with
 
 end LeyEspanola.CE.Remisiones
 '''
+    return contenido, len(filas), len(normas)
+
+
+def lean(comprobar: bool = False) -> int:
+    generado = generar_lean()
+    if generado is None:
+        return 1
+    contenido, n_filas, n_normas = generado
     destino = RAIZ / "LeyEspanola/CE/Remisiones.lean"
+    rel = destino.relative_to(RAIZ)
+    if comprobar:
+        actual = destino.read_text(encoding="utf-8") if destino.exists() else ""
+        if actual != contenido:
+            print(f"{rel} no está regenerado: scripts/remisiones.py lean", file=sys.stderr)
+            return 1
+        print(f"{rel} está al día: {n_filas} remisiones, {n_normas} normas vigentes")
+        return 0
     destino.write_text(contenido, encoding="utf-8")
-    print(f"Escrito {destino.relative_to(RAIZ)}: {len(filas)} remisiones, {len(normas)} normas vigentes")
+    print(f"Escrito {rel}: {n_filas} remisiones, {n_normas} normas vigentes")
     return 0
 
 
@@ -241,6 +264,6 @@ if __name__ == "__main__":
     if orden == "candidatos":
         sys.exit(candidatos())
     if orden == "lean":
-        sys.exit(lean())
+        sys.exit(lean(comprobar="--check" in sys.argv[2:]))
     print(__doc__)
     sys.exit(2)

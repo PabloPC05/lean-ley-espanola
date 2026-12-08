@@ -7,12 +7,16 @@
                                            Reglamento del Congreso; ver fuentes/FUENTES.md)
   scripts/norma.py apartados               lista de apartados citables ([CE 167.1], ...)
   scripts/norma.py estructura              genera LeyEspanola/CE/Estructura.lean
-  scripts/norma.py cobertura [--faltan] [--rango 66-80]   qué apartados están citados en los .lean
+  scripts/norma.py cobertura [--faltan] [--rango 66-80]
+                                           qué apartados están citados en los .lean; con --faltan
+                                           sale 1 si alguno del rango queda sin citar
   scripts/norma.py manifiesto [--aceptar 69.3 ...]   huella del texto de cada apartado
   scripts/norma.py desfase                 apartados cuyo texto cambió desde el manifiesto y
                                            qué declaraciones .lean los citan
 
-La norma por defecto es la Constitución (--norma para otra; --sigla para su sigla en las citas).
+La norma por defecto es la Constitución (`--norma` para otra). Las citas que imprime llevan la
+sigla de `--sigla`; sin ella, «CE» para la Constitución y el identificador BOE de la norma
+(`BOE-A-1982-5196`) para cualquier otra, para no etiquetar como constitucional un texto ajeno.
 """
 from __future__ import annotations
 
@@ -212,6 +216,30 @@ end LeyEspanola.CE
 
 CITA = re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]")
 
+TRAMO_RANGO = re.compile(r"([0-9]+)(?:-([0-9]+))?|D|D[ATDF][0-9]*")
+
+
+def validar_rango(rango: str) -> str | None:
+    """Motivo por el que `--rango` no se entiende, o `None` si es válido."""
+    for tramo in rango.split(","):
+        if not tramo.strip():
+            return "hay un tramo vacío (¿una coma de más?)"
+        m = TRAMO_RANGO.fullmatch(tramo)
+        if m is None:
+            return (f"«{tramo}» no es un tramo: usa un artículo (66), un intervalo (66-80), "
+                    "D (todas las disposiciones) o una disposición (DT4)")
+        if m.group(2) and int(m.group(2)) < int(m.group(1)):
+            return f"el intervalo {tramo} está al revés (empieza por encima del final)"
+    return None
+
+
+def sigla_de(norma: Path, sigla: str | None) -> str:
+    """Sigla con la que se etiquetan las citas de `norma`: la de `--sigla`; «CE» si es la
+    Constitución; si no, su identificador, para no etiquetar como «CE» un texto que no lo es."""
+    if sigla:
+        return sigla
+    return "CE" if norma.resolve() == NORMA_CE.resolve() else norma.stem
+
 
 def en_rango(clave: str, rango: str | None) -> bool:
     if not rango:
@@ -253,16 +281,21 @@ def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int
                 nf += a in no_formalizados or p.clave in no_formalizados
             else:
                 pendientes.append(a)
-    print(f"Apartados citados: {cubiertos}/{total} ({100 * cubiertos / max(total, 1):.0f} %), "
+    if total == 0:
+        print(f"Error: --rango {rango!r} no selecciona ningún apartado de la norma", file=sys.stderr)
+        return 1
+    print(f"Apartados citados: {cubiertos}/{total} ({100 * cubiertos / total:.0f} %), "
           f"de ellos marcados «no formalizado»: {nf}")
+    fallo = 0
     if faltan and pendientes:
         print("Sin citar:", " ".join(pendientes))
+        fallo = 1
     if inexistentes:
         print("ERROR: citas a preceptos que no existen:")
         for c in inexistentes:
             print(f"  [CE {c}] en {', '.join(citados[c])}")
-        return 1
-    return 0
+        fallo = 1
+    return fallo
 
 
 def textos_por_apartado(preceptos: list[Precepto]) -> dict[str, str]:
@@ -314,6 +347,16 @@ def escribir_manifiesto(norma: Path, preceptos: list[Precepto], solo: list[str] 
     actual = {c: huella(t) for c, t in textos_por_apartado(preceptos).items()}
     previo = leer_manifiesto(ruta)
     if solo:
+        if not ruta.exists():
+            print(f"Error: no hay manifiesto previo ({ruta.relative_to(RAIZ)}); genéralo entero "
+                  "antes de aceptar apartados: scripts/norma.py manifiesto", file=sys.stderr)
+            return 1
+        desconocidos = [c for c in solo if c not in actual and c not in previo]
+        if desconocidos:
+            print(f"Error: no existe en {norma.name} ni en el manifiesto previo: "
+                  f"{', '.join(desconocidos)}", file=sys.stderr)
+            print("Los apartados citables los lista: scripts/norma.py apartados", file=sys.stderr)
+            return 1
         nuevo = dict(previo)
         for c in solo:
             if c in actual:
@@ -356,7 +399,7 @@ def citas_por_clave() -> dict[str, list[str]]:
     return res
 
 
-def desfase(norma: Path, preceptos: list[Precepto]) -> int:
+def desfase(norma: Path, preceptos: list[Precepto], sigla: str) -> int:
     ruta = ruta_manifiesto(norma)
     previo = leer_manifiesto(ruta)
     if not previo:
@@ -375,7 +418,7 @@ def desfase(norma: Path, preceptos: list[Precepto]) -> int:
         for c in lista:
             art = c.split(".")[0]
             usos = citas.get(c, []) + [u for u in citas.get(art, []) if art != c]
-            print(f"  [CE {c}] {etiqueta}")
+            print(f"  [{sigla} {c}] {etiqueta}")
             for u in usos or ["(ningún .lean lo cita)"]:
                 print(f"      {u}")
     print("Revisa esas declaraciones y luego: scripts/norma.py manifiesto --aceptar <apartados>")
@@ -387,10 +430,17 @@ def main() -> int:
     ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura", "manifiesto", "desfase"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--norma", type=Path, default=NORMA_CE)
+    ap.add_argument("--sigla", metavar="SIGLA",
+                    help="sigla de las citas que imprime (por defecto: CE para la Constitución, "
+                         "el identificador BOE de la norma para las demás)")
     ap.add_argument("--faltan", action="store_true")
     ap.add_argument("--aceptar", nargs="+", metavar="APARTADO")
     ap.add_argument("--rango", help="p. ej. 66-80 o 137-158,D (D = disposiciones)")
     a = ap.parse_args()
+    if a.rango is not None and (problema := validar_rango(a.rango)):
+        print(f"Error: --rango {a.rango!r}: {problema}", file=sys.stderr)
+        return 1
+    sigla = sigla_de(a.norma, a.sigla)
     preceptos = leer(a.norma)
     if a.orden == "articulo":
         claves = {p.clave: p for p in preceptos}
@@ -404,7 +454,8 @@ def main() -> int:
                 ubic += f", Capítulo {p.capitulo}"
             if p.seccion:
                 ubic += f", Sección {p.seccion}"
-            print(f"## {c} ({ubic}) — citas: {' '.join('[CE ' + x + ']' for x in p.apartados())}\n")
+            print(f"## {c} ({ubic}) — citas: "
+                  f"{' '.join(f'[{sigla} {x}]' for x in p.apartados())}\n")
             print(p.texto + "\n")
     elif a.orden == "apartados":
         for p in preceptos:
@@ -416,7 +467,7 @@ def main() -> int:
     elif a.orden == "manifiesto":
         return escribir_manifiesto(a.norma, preceptos, a.aceptar)
     elif a.orden == "desfase":
-        return desfase(a.norma, preceptos)
+        return desfase(a.norma, preceptos, sigla)
     else:
         return cobertura(preceptos, a.faltan, a.rango)
     return 0
