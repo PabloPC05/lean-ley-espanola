@@ -9,20 +9,23 @@ import LeyEspanola.CE.Estructura
 # Título IX. Del Tribunal Constitucional (arts. 159-165)
 
 Se formaliza:
-* la composición del Tribunal Constitucional y las mayorías que exige cada propuesta ([CE 159.1]);
+* la composición del Tribunal Constitucional y las mayorías que exige cada propuesta ([CE 159.1]),
+  con el reparto de los doce miembros ligado a las propuestas tramitadas;
 * los requisitos de sus miembros ([CE 159.2]);
 * el mandato de nueve años y la renovación por terceras partes cada tres ([CE 159.3]);
 * las incompatibilidades ([CE 159.4]) y las garantías de independencia e inamovilidad ([CE 159.5]);
 * el nombramiento y el mandato del Presidente ([CE 160]);
-* las competencias del Tribunal y el alcance de la declaración de inconstitucionalidad
-  ([CE 161.1]);
-* la impugnación por el Gobierno de disposiciones y resoluciones autonómicas, con su suspensión y
-  el plazo de cinco meses ([CE 161.2]);
-* quién está legitimado para el recurso de inconstitucionalidad y para el recurso de amparo
-  ([CE 162.1]), y la reserva de ley orgánica sobre los demás casos ([CE 162.2]);
-* la cuestión de inconstitucionalidad y su falta de efectos suspensivos ([CE 163]);
-* los efectos de las sentencias: publicación, cosa juzgada, irrecurribilidad, efectos frente a
-  todos y subsistencia de la parte no afectada ([CE 164.1], [CE 164.2]);
+* las competencias del Tribunal: el recurso de inconstitucionalidad y el alcance de la declaración
+  ([CE 161.1.a]), el amparo por los derechos del art. 53.2 ([CE 161.1.b]), los conflictos de
+  competencia ([CE 161.1.c]) y las demás materias ([CE 161.1.d]);
+* la impugnación por el Gobierno de disposiciones y resoluciones autonómicas, con su suspensión y el
+  plazo de cinco meses ([CE 161.2]);
+* quién está legitimado para el recurso de inconstitucionalidad ([CE 162.1.a]) y para el amparo
+  ([CE 162.1.b]), y la reserva de ley orgánica sobre los demás casos ([CE 162.2]);
+* la cuestión de inconstitucionalidad y la prohibición de efectos suspensivos ([CE 163]);
+* los efectos de las sentencias: publicación con los votos particulares, cosa juzgada,
+  irrecurribilidad, efectos frente a todos y subsistencia de la parte no afectada ([CE 164.1],
+  [CE 164.2]);
 * la reserva de ley orgánica sobre el funcionamiento, el estatuto, el procedimiento y las acciones
   ([CE 165]).
 
@@ -32,13 +35,17 @@ Interpretaciones:
 * El art. 159.1 solo fija mayoría de tres quintos para las propuestas del Congreso y del Senado;
   para las del Gobierno y del Consejo General del Poder Judicial no fija ninguna, y así se modela.
 * El art. 161.2 da al Tribunal «un plazo no superior a cinco meses» para ratificar o levantar la
-  suspensión; se cuentan cinco meses como 150 días (30 días por mes), igual que los tres meses del
-  art. 134.3.
+  suspensión; la equivalencia de esos cinco meses en días es el parámetro `diasDeCincoMeses`, porque
+  la Constitución no la fija.
 * El art. 159.4 remite, en su segundo párrafo, a las incompatibilidades propias del poder judicial
   (art. 127.2). La enumeración del primer párrafo se modela como lista cerrada de actividades
   incompatibles; la remisión se anota con `ENLACE` y no se duplica.
-* Las «demás materias» del art. 161.1.d se modelan como las que atribuya una ley orgánica, que es
-  la fuente que el propio precepto menciona.
+* Las «demás materias» del art. 161.1.d se modelan como las que atribuya la Constitución o una ley
+  orgánica, que son las fuentes que el propio precepto menciona.
+* El art. 164.1 ordena publicar las sentencias «con los votos particulares, si los hubiere».
+* El art. 164.1 afirma los efectos frente a todos de las sentencias que no se limiten a la
+  estimación subjetiva de un derecho y no dice nada de las que sí se limitan. Se adopta la lectura de
+  que estas últimas no tienen efectos frente a todos (LOTC 55.2) y así se declara en el predicado.
 -/
 
 namespace LeyEspanola.CE.TituloIX
@@ -53,7 +60,7 @@ inductive OrigenDeLaPropuesta where
   | senado
   | gobierno
   | consejoGeneralPoderJudicial
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, BEq
 
 /-- Reparto de los doce miembros del Tribunal Constitucional. -/
 structure Reparto where
@@ -75,6 +82,15 @@ instance (r : Reparto) : Decidable r.Correcto := inferInstanceAs (Decidable (_ �
 def Reparto.Total (r : Reparto) : Nat :=
   r.congreso + r.senado + r.gobierno + r.consejoGeneralPoderJudicial
 
+/-- [CE 159.1] Reparto que resulta de las propuestas efectivamente tramitadas: cuántas hace cada
+órgano. Es el mismo dato que el de `Propuesta.origen`, de modo que el reparto y las propuestas no
+pueden discrepar. -/
+def Reparto.De (propuestas : List OrigenDeLaPropuesta) : Reparto :=
+  { congreso := propuestas.count .congreso
+    senado := propuestas.count .senado
+    gobierno := propuestas.count .gobierno
+    consejoGeneralPoderJudicial := propuestas.count .consejoGeneralPoderJudicial }
+
 example : Reparto.Correcto ⟨4, 4, 2, 2⟩ := by decide
 example : ¬ Reparto.Correcto ⟨4, 4, 2, 1⟩ := by decide
 example : ¬ Reparto.Correcto ⟨6, 4, 2, 0⟩ := by decide
@@ -83,6 +99,19 @@ example : ¬ Reparto.Correcto ⟨6, 4, 2, 0⟩ := by decide
 theorem el_reparto_da_doce_miembros (r : Reparto) (h : r.Correcto) : r.Total = 12 := by
   rcases h with ⟨h1, h2, h3, h4⟩
   simp [Reparto.Total, h1, h2, h3, h4]
+
+/-- [CE 159.1] Doce propuestas repartidas cuatro del Congreso, cuatro del Senado, dos del Gobierno y
+dos del Consejo General del Poder Judicial dan el reparto que el precepto ordena. -/
+theorem doce_propuestas_dan_el_reparto_del_precepto :
+    (Reparto.De
+      [.congreso, .congreso, .congreso, .congreso,
+       .senado, .senado, .senado, .senado,
+       .gobierno, .gobierno,
+       .consejoGeneralPoderJudicial, .consejoGeneralPoderJudicial]).Correcto := by
+  decide
+
+/-- [CE 159.1] Con menos de doce propuestas el reparto no es el del precepto. -/
+example : ¬ (Reparto.De [.congreso, .congreso, .congreso, .congreso]).Correcto := by decide
 
 /-- Una propuesta de miembro del Tribunal Constitucional. -/
 structure Propuesta where
@@ -105,10 +134,15 @@ example : ({ origen := .senado } : Propuesta).ExigeTresQuintos := by decide
 example : ¬ ({ origen := .gobierno } : Propuesta).ExigeTresQuintos := by decide
 example : ¬ ({ origen := .consejoGeneralPoderJudicial } : Propuesta).ExigeTresQuintos := by decide
 
-/-- [CE 159.1] Los doce miembros del Tribunal Constitucional son nombrados por el Rey; la propuesta
-es válida si, además, cuando la hace una Cámara, alcanza los tres quintos de sus miembros. -/
+/-- [CE 159.1] Los doce miembros del Tribunal Constitucional son nombrados por el Rey; la propuesta es
+válida si, además, cuando la hace una Cámara, hay votación real —miembros y votos coherentes— y
+alcanza los tres quintos de sus miembros.
+Interpretación: sin votación no hay mayoría que valga; por eso la propuesta de una Cámara con cero
+miembros no es válida, aunque los tres quintos de cero se alcancen trivialmente. -/
 def Propuesta.Valida (p : Propuesta) : Prop :=
-  p.nombra = .rey ∧ (p.ExigeTresQuintos → Mayoria.tresQuintos.Alcanza p.votacion)
+  p.nombra = .rey ∧
+    (p.ExigeTresQuintos →
+      0 < p.votacion.miembros ∧ p.votacion.Coherente ∧ Mayoria.tresQuintos.Alcanza p.votacion)
 
 instance (p : Propuesta) : Decidable p.Valida := inferInstanceAs (Decidable (_ ∧ _))
 
@@ -133,6 +167,16 @@ def propuestaDelGobiernoSinElRey : Propuesta := { propuestaDelGobierno with nomb
 example : propuestaDelCongreso.Valida := by decide
 example : ¬ propuestaDelCongresoSinTresQuintos.Valida := by decide
 example : propuestaDelGobierno.Valida := by decide
+
+/-- [CE 159.1] Una propuesta del Congreso sin ninguna votación no es válida: los tres quintos no se
+alcanzan sobre cero miembros. -/
+example : ¬ ({ origen := .congreso } : Propuesta).Valida := by decide
+
+/-- [CE 159.1] Una votación con más votos que miembros no es una votación: la propuesta no vale. -/
+example :
+    ¬ ({ origen := .senado,
+         votacion := { miembros := 100, aFavor := 90, enContra := 30 } } : Propuesta).Valida := by
+  decide
 
 /-- Sin tres quintos del Congreso no hay propuesta válida ([CE 159.1]). -/
 theorem sin_tres_quintos_del_congreso_no_hay_propuesta :
@@ -218,8 +262,9 @@ example : aniosDeMandato = 9 := by decide
 (doce entre tres). -/
 theorem cada_renovacion_afecta_a_cuatro_miembros : miembrosPorRenovacion = 4 := by decide
 
-/-- [CE 159.3] El mandato de nueve años abarca tres tandas de renovación, que es lo que dura el
-mandato de un tercio (tres años) multiplicado por tres. -/
+/-- [CE 159.3] Comprobación de consistencia de las cifras del precepto: el mandato de nueve años
+abarca tres tandas de tres años, y las tres tandas de cuatro miembros cubren los doce del Tribunal.
+No es una regla del texto, sino la verificación de que los números que fija encajan entre sí. -/
 theorem el_mandato_cubre_tres_renovaciones :
     aniosDeMandato = aniosEntreRenovaciones * 3 ∧ miembros = miembrosPorRenovacion * 3 := by
   decide
@@ -332,19 +377,22 @@ theorem el_presidente_sale_de_sus_miembros :
 
 /-! ## Competencias (art. 161.1) -/
 
-/-- [CE 161.1.a] El Tribunal conoce del recurso de inconstitucionalidad contra leyes y
-disposiciones normativas con fuerza de ley: solo las normas con rango de ley son susceptibles de
-ese recurso. -/
+/-- [CE 161.1.a] El recurso de inconstitucionalidad alcanza a las leyes y disposiciones normativas con
+fuerza de ley.
+Interpretación: el apartado a) fija el límite constitucional del recurso; el apartado d) permite que
+la Constitución o una ley orgánica atribuyan al Tribunal otras materias, y el modelo no excluye que
+esa atribución amplíe el objeto del recurso (la LOTC 27.2 incluye los tratados internacionales y los
+reglamentos parlamentarios, que no tienen rango de ley). -/
 def ObjetoDelRecursoDeInconstitucionalidad (t : TipoNorma) : Prop := t.rangoDeLey = true
 
 instance (t : TipoNorma) : Decidable (ObjetoDelRecursoDeInconstitucionalidad t) :=
-  inferInstanceAs (Decidable (_ = _))
+  inferInstanceAs (Decidable (_ = true))
 
 example : ObjetoDelRecursoDeInconstitucionalidad .leyOrganica := by decide
 example : ¬ ObjetoDelRecursoDeInconstitucionalidad .reglamento := by decide
 
-/-- Un reglamento no es objeto del recurso de inconstitucionalidad: no tiene rango de ley
-([CE 161.1]). -/
+/-- Un reglamento no es objeto del recurso de inconstitucionalidad por la vía del art. 161.1.a): no
+tiene rango de ley ([CE 161.1]). -/
 theorem un_reglamento_no_es_objeto_del_recurso :
     ¬ ObjetoDelRecursoDeInconstitucionalidad .reglamento := by decide
 
@@ -355,6 +403,8 @@ structure DeclaracionDeInconstitucionalidad where
   interpretadaPorLaJurisprudencia : Bool := false
   /-- Sentencias recaídas sobre la norma así interpretada. -/
   sentenciasRecaidas : Nat := 0
+  /-- Sentencias que la declaración anula por haber perdido el valor de cosa juzgada. -/
+  sentenciasAnuladas : Nat := 0
   deriving Repr, DecidableEq
 
 /-- [CE 161.1] La declaración de inconstitucionalidad de una norma jurídica con rango de ley,
@@ -366,36 +416,77 @@ def DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
 instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.AfectaALaJurisprudencia :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 161.1] Las sentencias recaídas sobre la norma interpretada no pierden el valor de cosa
-juzgada: la declaración no las anula, de modo que ninguna deja de tenerlo. -/
-def DeclaracionDeInconstitucionalidad.sentenciasQuePierdenCosaJuzgada
-    (_ : DeclaracionDeInconstitucionalidad) : Nat := 0
+/-- [CE 161.1] «Si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada»: la
+declaración no anula las sentencias recaídas sobre la norma así interpretada, de modo que es conforme
+solo si no anula ninguna. -/
+def DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    (d : DeclaracionDeInconstitucionalidad) : Prop :=
+  d.sentenciasAnuladas = 0
+
+instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.RespetaLaCosaJuzgada :=
+  inferInstanceAs (Decidable (_ = _))
 
 example : DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, true, 3⟩ := by decide
+    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
 example : ¬ DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, false, 3⟩ := by decide
+    ⟨.leyOrdinaria, false, 3, 0⟩ := by decide
+example : DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
 
-/-- La declaración afecta a la jurisprudencia, pero no deja sin valor de cosa juzgada a las
-sentencias recaídas ([CE 161.1]). -/
-theorem ninguna_sentencia_pierde_el_valor_de_cosa_juzgada
-    (d : DeclaracionDeInconstitucionalidad) : d.sentenciasQuePierdenCosaJuzgada = 0 := rfl
+/-- [CE 161.1] La declaración afecta a la jurisprudencia, pero no anula las sentencias recaídas: la
+que las anula infringe el precepto. -/
+theorem anular_sentencias_recaidas_infringe_el_precepto (d : DeclaracionDeInconstitucionalidad)
+    (h : d.sentenciasAnuladas > 0) : ¬ d.RespetaLaCosaJuzgada := by
+  simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada]
+  omega
+
+/-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo según el
+art. 53.2: el art. 14, los de la Sección 1.ª del Capítulo 2.º del Título I y el art. 30. -/
+def AmparoProtege (a : Articulo) : Bool :=
+  a == 14 || a == 30 || a.enSeccion .i 2 1
+
+example : AmparoProtege 14 := by decide
+example : AmparoProtege 24 := by decide
+example : AmparoProtege 30 := by decide
+/-- Un derecho de la Sección 2.ª del Capítulo 2.º (el art. 35) no está entre los del art. 53.2. -/
+example : ¬ AmparoProtege 35 := by decide
 
 /-- Recurso de amparo por violación de los derechos del art. 53.2. -- ENLACE: CE art. 53.2
 (TituloI). -/
 structure RecursoDeAmparo where
-  /-- ¿Se invoca la violación de un derecho o libertad de los del art. 53.2? -/
-  violaDerechosDel532 : Bool := false
+  /-- Precepto que reconoce el derecho o libertad cuya violación se invoca. -/
+  derechoInvocado : Articulo := 14
+  /-- ¿Se cumplen los casos y formas que la ley establece para la admisión? -/
+  cumpleLosCasosYFormasDeLaLey : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 161.1.b] El Tribunal conoce del recurso de amparo por violación de los derechos y
-libertades referidos en el art. 53.2, en los casos y formas que la ley establezca. -/
-def RecursoDeAmparo.Procede (r : RecursoDeAmparo) : Prop := r.violaDerechosDel532 = true
+/-- [CE 161.1.b] El Tribunal conoce del recurso de amparo por violación de los derechos y libertades
+referidos en el art. 53.2: la competencia se determina por el derecho invocado. -/
+def RecursoDeAmparo.EsDeLaCompetenciaDelTribunal (r : RecursoDeAmparo) : Prop :=
+  AmparoProtege r.derechoInvocado = true
 
-instance (r : RecursoDeAmparo) : Decidable r.Procede := inferInstanceAs (Decidable (_ = _))
+instance (r : RecursoDeAmparo) : Decidable r.EsDeLaCompetenciaDelTribunal :=
+  inferInstanceAs (Decidable (_ = true))
 
-example : RecursoDeAmparo.Procede ⟨true⟩ := by decide
-example : ¬ RecursoDeAmparo.Procede ⟨false⟩ := by decide
+/-- [CE 161.1.b] La admisión del recurso queda a «los casos y formas que la ley establezca»: la
+Constitución no la decide y el modelo la recoge como dato, separada de la competencia. -/
+def RecursoDeAmparo.Admisible (r : RecursoDeAmparo) : Prop :=
+  r.cumpleLosCasosYFormasDeLaLey = true
+
+instance (r : RecursoDeAmparo) : Decidable r.Admisible :=
+  inferInstanceAs (Decidable (_ = true))
+
+example : RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨24, false⟩ := by decide
+example : ¬ RecursoDeAmparo.EsDeLaCompetenciaDelTribunal ⟨35, true⟩ := by decide
+example : RecursoDeAmparo.Admisible ⟨24, true⟩ := by decide
+example : ¬ RecursoDeAmparo.Admisible ⟨24, false⟩ := by decide
+
+/-- [CE 161.1.b] La admisión no cambia la competencia: el Tribunal conoce del recurso por el derecho
+invocado, cumpla o no los casos y formas que la ley establece para admitirlo. -/
+theorem la_admision_no_cambia_la_competencia (r : RecursoDeAmparo) :
+    (⟨r.derechoInvocado, true⟩ : RecursoDeAmparo).EsDeLaCompetenciaDelTribunal ↔
+      (⟨r.derechoInvocado, false⟩ : RecursoDeAmparo).EsDeLaCompetenciaDelTribunal := by
+  simp [RecursoDeAmparo.EsDeLaCompetenciaDelTribunal]
 
 /-- Conflictos de competencia. -/
 inductive Conflicto where
@@ -405,31 +496,49 @@ inductive Conflicto where
   | otrosSujetos
   deriving Repr, DecidableEq
 
-/-- [CE 161.1.c] El Tribunal conoce de los conflictos de competencia entre el Estado y las
-Comunidades Autónomas o de los de éstas entre sí. -/
-def Conflicto.Procede : Conflicto → Prop
+/-- [CE 161.1.c] El Tribunal conoce de los conflictos de competencia entre el Estado y las Comunidades
+Autónomas o de los de éstas entre sí. -/
+def Conflicto.EsDeLosDelApartadoC : Conflicto → Prop
+  | .entreElEstadoYUnaComunidad | .entreComunidades => True
   | .otrosSujetos => False
-  | _ => True
 
-instance : DecidablePred Conflicto.Procede := fun c => by
-  cases c <;> simp only [Conflicto.Procede] <;> infer_instance
+instance : DecidablePred Conflicto.EsDeLosDelApartadoC := fun c => by
+  cases c <;> simp only [Conflicto.EsDeLosDelApartadoC] <;> infer_instance
 
-example : Conflicto.Procede .entreComunidades := by decide
-example : ¬ Conflicto.Procede .otrosSujetos := by decide
+example : Conflicto.EsDeLosDelApartadoC .entreComunidades := by decide
+example : ¬ Conflicto.EsDeLosDelApartadoC .otrosSujetos := by decide
 
-/-- [CE 161.1.d] El Tribunal conoce también de las demás materias que le atribuyan la Constitución
-o las leyes orgánicas. -/
-def AtribuidaPorLeyOrganica (t : TipoNorma) : Prop := t = .leyOrganica
+/-- [CE 161.1.d] Los conflictos entre otros sujetos no están en el apartado c): el apartado d) permite
+que la Constitución o una ley orgánica atribuyan al Tribunal esas y otras materias (los conflictos
+entre órganos constitucionales, por ejemplo), de modo que el modelo no afirma que el Tribunal carezca
+de competencia sobre ellos. -/
+def CompetenciaDelTribunal (t : TipoNorma) (c : Conflicto) : Prop :=
+  c.EsDeLosDelApartadoC ∨ (t = .leyOrganica ∧ c = .otrosSujetos)
 
-instance (t : TipoNorma) : Decidable (AtribuidaPorLeyOrganica t) :=
-  inferInstanceAs (Decidable (_ = _))
+instance (t : TipoNorma) (c : Conflicto) : Decidable (CompetenciaDelTribunal t c) :=
+  inferInstanceAs (Decidable (_ ∨ _))
 
-example : AtribuidaPorLeyOrganica .leyOrganica := by decide
-example : ¬ AtribuidaPorLeyOrganica .leyOrdinaria := by decide
+/-- [CE 161.1.d] Las demás materias que le atribuyan la Constitución o las leyes orgánicas. -/
+def AtribucionDeCompetencias (t : TipoNorma) : Prop := t = .constitucion ∨ t = .leyOrganica
 
-/-- Solo una ley orgánica puede atribuir nuevas materias al Tribunal ([CE 161.1]). -/
-theorem solo_la_ley_organica_amplia_las_competencias :
-    ¬ AtribuidaPorLeyOrganica .leyOrdinaria := by decide
+instance (t : TipoNorma) : Decidable (AtribucionDeCompetencias t) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : CompetenciaDelTribunal .leyOrganica .otrosSujetos := by decide
+example : ¬ CompetenciaDelTribunal .leyOrdinaria .otrosSujetos := by decide
+example : CompetenciaDelTribunal .leyOrdinaria .entreComunidades := by decide
+example : AtribucionDeCompetencias .constitucion := by decide
+example : AtribucionDeCompetencias .leyOrganica := by decide
+
+/-- [CE 161.1.d] La Constitución, y no solo la ley orgánica, puede atribuir al Tribunal nuevas
+materias. -/
+theorem la_constitucion_tambien_atribuye_competencias :
+    AtribucionDeCompetencias .constitucion := by decide
+
+/-- [CE 161.1.d] Una ley ordinaria no puede ampliar las competencias del Tribunal: solo la
+Constitución o una ley orgánica. -/
+theorem solo_la_constitucion_o_la_ley_organica_amplian_las_competencias :
+    ¬ AtribucionDeCompetencias .leyOrdinaria := by decide
 
 /-! ## Impugnación por el Gobierno (art. 161.2) -/
 
@@ -439,6 +548,8 @@ structure ImpugnacionDelGobierno where
   deOrganoDeUnaComunidad : Bool := false
   /-- Días transcurridos hasta que el Tribunal ratifica o levanta la suspensión. -/
   diasHastaLaDecisionDelTribunal : Nat := 0
+  /-- ¿El Tribunal ratificó la suspensión? -/
+  ratificadaPorElTribunal : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 161.2] El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y
@@ -450,27 +561,51 @@ def ImpugnacionDelGobierno.Suspende (i : ImpugnacionDelGobierno) : Prop :=
 instance (i : ImpugnacionDelGobierno) : Decidable i.Suspende :=
   inferInstanceAs (Decidable (_ = _))
 
-/-- [CE 161.2] El Tribunal deberá ratificar o levantar la suspensión en un plazo no superior a
-cinco meses. Interpretación: cinco meses se cuentan como 150 días. -/
-def ImpugnacionDelGobierno.ResueltaEnPlazo (i : ImpugnacionDelGobierno) : Prop :=
-  i.diasHastaLaDecisionDelTribunal ≤ 150
+/-- [CE 161.2] La suspensión se mantiene mientras el Tribunal no la levante: «en su caso, deberá
+ratificarla o levantarla». -/
+def ImpugnacionDelGobierno.SuspensionVigente (i : ImpugnacionDelGobierno) : Prop :=
+  i.Suspende ∧ i.ratificadaPorElTribunal = true
 
-instance (i : ImpugnacionDelGobierno) : Decidable i.ResueltaEnPlazo :=
+instance (i : ImpugnacionDelGobierno) : Decidable i.SuspensionVigente :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 161.2] El Tribunal deberá ratificar o levantar la suspensión en un plazo no superior a cinco
+meses. `diasDeCincoMeses` es un parámetro: la Constitución no fija la equivalencia en días.
+Interpretación: el plazo se mide en días desde la impugnación y no puede superar `diasDeCincoMeses`. -/
+def ImpugnacionDelGobierno.ResueltaEnPlazo (i : ImpugnacionDelGobierno) (diasDeCincoMeses : Nat) :
+    Prop :=
+  i.diasHastaLaDecisionDelTribunal ≤ diasDeCincoMeses
+
+instance (i : ImpugnacionDelGobierno) (d : Nat) : Decidable (i.ResueltaEnPlazo d) :=
   inferInstanceAs (Decidable (_ ≤ _))
 
-example : ImpugnacionDelGobierno.Suspende ⟨true, 0⟩ := by decide
-example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, 0⟩ := by decide
-example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 150⟩ := by decide
-example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151⟩ := by decide
+example : ImpugnacionDelGobierno.Suspende ⟨true, 0, false⟩ := by decide
+example : ¬ ImpugnacionDelGobierno.Suspende ⟨false, 0, false⟩ := by decide
+/-- Con cinco meses contados como 150 días, el Tribunal resuelve dentro de plazo el día 150 y fuera el
+151. -/
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 150, true⟩ 150 := by decide
+example : ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151, true⟩ 150 := by decide
+/-- Si el plazo se cuenta de otra manera (153 días), el día 151 sí está en plazo. -/
+example : ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151, true⟩ 153 := by decide
 
-/-- La impugnación del Gobierno suspende la disposición o resolución autonómica ([CE 161.2]). -/
-theorem la_impugnacion_del_gobierno_suspende :
-    ImpugnacionDelGobierno.Suspende ⟨true, 0⟩ := by decide
+/-- [CE 161.2] La impugnación de una disposición o resolución autonómica suspende su vigencia. -/
+theorem la_impugnacion_del_gobierno_suspende (i : ImpugnacionDelGobierno)
+    (h : i.deOrganoDeUnaComunidad = true) : i.Suspende := h
 
-/-- El Tribunal no puede tardar más de cinco meses en ratificar o levantar la suspensión
-([CE 161.2]). -/
-theorem el_tribunal_resuelve_en_cinco_meses :
-    ¬ ImpugnacionDelGobierno.ResueltaEnPlazo ⟨true, 151⟩ := by decide
+/-- [CE 161.2] La suspensión no se mantiene si el Tribunal no la ratifica: puede levantarla. -/
+theorem sin_ratificacion_no_se_mantiene_la_suspension (i : ImpugnacionDelGobierno)
+    (h : i.ratificadaPorElTribunal = false) : ¬ i.SuspensionVigente := by
+  intro hV
+  have htrue : i.ratificadaPorElTribunal = true := hV.2
+  rw [h] at htrue
+  exact Bool.noConfusion htrue
+
+/-- [CE 161.2] Pasado el plazo de cinco meses, el Tribunal ha incumplido el mandato de ratificar o
+levantar la suspensión. -/
+theorem el_tribunal_resuelve_en_cinco_meses (i : ImpugnacionDelGobierno) (d : Nat)
+    (h : d < i.diasHastaLaDecisionDelTribunal) : ¬ i.ResueltaEnPlazo d := by
+  simp [ImpugnacionDelGobierno.ResueltaEnPlazo]
+  omega
 
 /-! ## Legitimación (art. 162.1) -/
 
@@ -482,8 +617,11 @@ inductive SujetoLegitimado where
   | diputados (n : Nat)
   /-- Un número de Senadores. -/
   | senadores (n : Nat)
+  /-- Los órganos colegiados ejecutivos de las Comunidades Autónomas. -/
   | organoColegiadoEjecutivoDeUnaComunidad
-  | asambleaDeUnaComunidad
+  /-- Las Asambleas de las Comunidades Autónomas, con el dato de si su Estatuto se lo atribuye: el
+  precepto dice «y, en su caso». -/
+  | asambleaDeUnaComunidad (habilitadaPorSuEstatuto : Bool)
   /-- El Gobierno como órgano colegiado. -/
   | gobierno
   /-- Cualquier otro. -/
@@ -492,10 +630,14 @@ inductive SujetoLegitimado where
 
 /-- [CE 162.1.a] Están legitimados para interponer el recurso de inconstitucionalidad el Presidente
 del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos
-de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas. -/
+de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.
+Interpretación: el «en su caso» de las Asambleas se modela como el dato de que su Estatuto les
+atribuya la iniciativa; sin él no hay legitimación, y con él la hay (la LOTC 32.2 se la reconoce).
+-/
 def PuedeInterponerRecurso : SujetoLegitimado → Prop
   | .diputados n => n ≥ 50
   | .senadores n => n ≥ 50
+  | .asambleaDeUnaComunidad habilitada => habilitada = true
   | .gobierno => False
   | .particular => False
   | _ => True
@@ -509,6 +651,10 @@ example : PuedeInterponerRecurso (.senadores 50) := by decide
 example : ¬ PuedeInterponerRecurso (.senadores 49) := by decide
 example : PuedeInterponerRecurso .presidenteDelGobierno := by decide
 example : ¬ PuedeInterponerRecurso .particular := by decide
+/-- La Asamblea de una Comunidad está legitimada «en su caso»: con la habilitación de su Estatuto
+([CE 162.1.a]). -/
+example : PuedeInterponerRecurso (.asambleaDeUnaComunidad true) := by decide
+example : ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false) := by decide
 
 /-- 49 diputados no pueden interponer el recurso de inconstitucionalidad: hacen falta 50
 ([CE 162.1]). -/
@@ -532,6 +678,10 @@ theorem el_gobierno_como_tal_no_esta_legitimado :
 /-- El Defensor del Pueblo puede interponer el recurso sin necesidad de acompañamiento
 ([CE 162.1]). -/
 theorem el_defensor_del_pueblo_puede : PuedeInterponerRecurso .defensorDelPueblo := by decide
+
+/-- [CE 162.1.a] La Asamblea de una Comunidad sin habilitación de su Estatuto no está legitimada. -/
+theorem sin_habilitacion_estatutaria_no_hay_legitimacion :
+    ¬ PuedeInterponerRecurso (.asambleaDeUnaComunidad false) := by decide
 
 /-- Clases de sujetos a efectos del recurso de amparo. -/
 inductive ClaseDeSujeto where
@@ -586,6 +736,12 @@ instance (t : TipoNorma) : Decidable (RegulaLaLegitimacion t) :=
 example : RegulaLaLegitimacion .leyOrganica := by decide
 example : ¬ RegulaLaLegitimacion .leyOrdinaria := by decide
 
+/-- [CE 162.2] La determinación de los demás legitimados no puede hacerla una ley ordinaria ni un
+reglamento: el precepto la reserva a la ley orgánica. -/
+theorem los_demas_legitimados_los_fija_la_ley_organica :
+    ¬ RegulaLaLegitimacion .leyOrdinaria ∧ ¬ RegulaLaLegitimacion .reglamento := by
+  decide
+
 /-! ## Cuestión de inconstitucionalidad (art. 163) -/
 
 /-- Cuestión de inconstitucionalidad planteada por un órgano judicial. -/
@@ -598,8 +754,8 @@ structure CuestionDeInconstitucionalidad where
   aplicableAlCaso : Bool := false
   /-- ¿Depende el fallo de su validez? -/
   deSuValidezDependeElFallo : Bool := false
-  /-- ¿Tiene efectos suspensivos? -/
-  efectosSuspensivos : Bool := false
+  /-- ¿Considera el órgano judicial que la norma pueda ser contraria a la Constitución? -/
+  consideraQuePuedeSerContraria : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 163] Cuando un órgano judicial considere, en algún proceso, que una norma con rango de ley,
@@ -608,55 +764,76 @@ planteará la cuestión ante el Tribunal Constitucional en los supuestos, en la 
 efectos que establezca la ley. -/
 def CuestionDeInconstitucionalidad.Procede (c : CuestionDeInconstitucionalidad) : Prop :=
   c.planteadaPorOrganoJudicial = true ∧ c.norma.rangoDeLey = true ∧ c.aplicableAlCaso = true ∧
-    c.deSuValidezDependeElFallo = true
+    c.deSuValidezDependeElFallo = true ∧ c.consideraQuePuedeSerContraria = true
 
 instance (c : CuestionDeInconstitucionalidad) : Decidable c.Procede :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 163] El planteamiento de la cuestión no tiene, en ningún caso, efectos suspensivos. -/
-def CuestionDeInconstitucionalidad.NuncaSuspensiva (c : CuestionDeInconstitucionalidad) : Prop :=
-  c.efectosSuspensivos = false
+/-- [CE 163] Efectos que la ley puede dar a la cuestión. -/
+inductive EfectosCuestion where
+  /-- Suspende la norma. -/
+  | suspensivos
+  /-- No la suspende. -/
+  | noSuspensivos
+  deriving Repr, DecidableEq
 
-instance (c : CuestionDeInconstitucionalidad) : Decidable c.NuncaSuspensiva :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 163] «En ningún caso serán suspensivos»: ninguno de los efectos que la ley establezca para la
+cuestión puede ser suspensivo. -/
+def EfectosCuestion.Admisibles : EfectosCuestion → Prop
+  | .suspensivos => False
+  | .noSuspensivos => True
 
-example : CuestionDeInconstitucionalidad.Procede
-    ⟨true, .leyOrdinaria, true, true, false⟩ := by decide
-example : ¬ CuestionDeInconstitucionalidad.Procede
-    ⟨false, .leyOrdinaria, true, true, false⟩ := by decide
-example : ¬ CuestionDeInconstitucionalidad.Procede
-    ⟨true, .reglamento, true, true, false⟩ := by decide
-example : CuestionDeInconstitucionalidad.NuncaSuspensiva
-    ⟨true, .leyOrdinaria, true, true, false⟩ := by decide
-example : ¬ CuestionDeInconstitucionalidad.NuncaSuspensiva
-    ⟨true, .leyOrdinaria, true, true, true⟩ := by decide
+instance : DecidablePred EfectosCuestion.Admisibles := fun e => by
+  cases e <;> simp only [EfectosCuestion.Admisibles] <;> infer_instance
+
+example : EfectosCuestion.Admisibles .noSuspensivos := by decide
+example : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+
+/-- [CE 163] Ningún efecto suspensivo es admisible: la cuestión no suspende la norma en ningún caso. -/
+theorem la_cuestion_nunca_suspende : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+
+/-- Una cuestión con todos los presupuestos del art. 163. -/
+def CuestionDelTexto : CuestionDeInconstitucionalidad :=
+  { planteadaPorOrganoJudicial := true, aplicableAlCaso := true,
+    deSuValidezDependeElFallo := true, consideraQuePuedeSerContraria := true }
 
 /-- Un particular no plantea la cuestión de inconstitucionalidad: la plantea el órgano judicial
 ([CE 163]). -/
-theorem la_cuestion_la_plantea_el_juez :
-    ¬ CuestionDeInconstitucionalidad.Procede ⟨false, .leyOrdinaria, true, true, false⟩ := by decide
+example :
+    ¬ ({ CuestionDelTexto with planteadaPorOrganoJudicial := false }).Procede := by
+  decide
 
-/-- Una norma reglamentaria no da lugar a la cuestión: el art. 163 la reserva a las normas con
-rango de ley ([CE 163]). -/
-theorem un_reglamento_no_plantea_cuestion :
-    ¬ CuestionDeInconstitucionalidad.Procede ⟨true, .reglamento, true, true, false⟩ := by decide
+/-- Una norma reglamentaria no da lugar a la cuestión: el art. 163 la reserva a las normas con rango
+de ley ([CE 163]). -/
+example : ¬ ({ CuestionDelTexto with norma := .reglamento }).Procede := by decide
 
-/-- Una cuestión con todos los presupuestos del art. 163 y sin efectos suspensivos. -/
-def CuestionDelTexto : CuestionDeInconstitucionalidad :=
-  { planteadaPorOrganoJudicial := true, aplicableAlCaso := true,
-    deSuValidezDependeElFallo := true }
+/-- Sin la duda de constitucionalidad no hay cuestión: el art. 163 exige que el órgano judicial
+«considere ... que pueda ser contraria a la Constitución» ([CE 163]). -/
+example : ¬ ({ CuestionDelTexto with consideraQuePuedeSerContraria := false }).Procede := by decide
 
-/-- La misma cuestión con efectos suspensivos. -/
-def CuestionSuspensiva : CuestionDeInconstitucionalidad :=
-  { CuestionDelTexto with efectosSuspensivos := true }
+/-- [CE 163] El órgano judicial que no aprecia la posible contradicción con la Constitución no puede
+plantear la cuestión. -/
+theorem sin_duda_de_constitucionalidad_no_hay_cuestion
+    (h : CuestionDelTexto.consideraQuePuedeSerContraria = false) : ¬ CuestionDelTexto.Procede := by
+  simp [CuestionDeInconstitucionalidad.Procede, h]
 
-/-- La cuestión de inconstitucionalidad nunca suspende la norma ([CE 163]). -/
-theorem la_cuestion_nunca_suspende : ¬ CuestionSuspensiva.NuncaSuspensiva := by decide
+/-- [CE 163] La cuestión exige órgano judicial, rango de ley, norma aplicable al caso y fallo que
+dependa de su validez. -/
+theorem la_cuestion_la_plantea_el_juez (c : CuestionDeInconstitucionalidad) (h : c.Procede) :
+    c.planteadaPorOrganoJudicial = true := h.1
 
-/-- Frente a la impugnación del Gobierno, que suspende ([CE 161.2]), la cuestión judicial no
-suspende nunca ([CE 163]). -/
+/-- [CE 163] Sin rango de ley no hay cuestión de inconstitucionalidad. -/
+theorem un_reglamento_no_plantea_cuestion (c : CuestionDeInconstitucionalidad)
+    (h : c.norma.rangoDeLey = false) : ¬ c.Procede := by
+  intro hP
+  have htrue : c.norma.rangoDeLey = true := hP.2.1
+  rw [h] at htrue
+  exact Bool.noConfusion htrue
+
+/-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende, y el efecto suspensivo que la ley diera a
+la cuestión no sería admisible: son dos regímenes distintos. -/
 theorem la_impugnacion_suspende_y_la_cuestion_no :
-    ImpugnacionDelGobierno.Suspende ⟨true, 0⟩ ∧ CuestionDelTexto.NuncaSuspensiva := by
+    ImpugnacionDelGobierno.Suspende ⟨true, 0, true⟩ ∧ ¬ EfectosCuestion.Admisibles .suspensivos := by
   decide
 
 /-! ## Efectos de las sentencias (art. 164) -/
@@ -673,7 +850,13 @@ inductive ClaseDeSentencia where
 
 /-- [CE 164.1] Las sentencias que declaren la inconstitucionalidad de una ley o de una norma con
 fuerza de ley y todas las que no se limiten a la estimación subjetiva de un derecho tienen plenos
-efectos frente a todos. -/
+efectos frente a todos.
+Interpretación: el precepto afirma los efectos de esas sentencias y no dice nada de las que se
+limitan a la estimación subjetiva de un derecho; se adopta la lectura de que estas últimas no los
+tienen (LOTC 55.2) y así se declara aquí.
+Interpretación: las clases son excluyentes en el modelo, aunque en la práctica una sentencia de
+amparo pueda declarar además la inconstitucionalidad de una ley; el modelo toma una clase por
+sentencia. -/
 def TieneEfectosFrenteATodos : ClaseDeSentencia → Prop
   | .estimacionSubjetivaDeUnDerecho => False
   | _ => True
@@ -688,14 +871,27 @@ example : ¬ TieneEfectosFrenteATodos .estimacionSubjetivaDeUnDerecho := by deci
 structure Sentencia where
   clase : ClaseDeSentencia := .otra
   publicadaEnElBoletinOficial : Bool := false
+  /-- ¿Hay votos particulares? -/
+  hayVotosParticulares : Bool := false
+  /-- ¿Se publicaron con la sentencia? -/
+  publicadosConLaSentencia : Bool := false
   /-- Días transcurridos desde la publicación. -/
   diasDesdeLaPublicacion : Nat := 0
   deriving Repr, DecidableEq
 
-/-- [CE 164.1] Las sentencias se publican en el boletín oficial del Estado y tienen el valor de
-cosa juzgada a partir del día siguiente de su publicación. -/
+/-- [CE 164.1] Las sentencias se publican en el boletín oficial del Estado «con los votos
+particulares, si los hubiere». -/
+def Sentencia.PublicacionConforme (s : Sentencia) : Prop :=
+  s.publicadaEnElBoletinOficial = true ∧
+    (s.hayVotosParticulares = false ∨ s.publicadosConLaSentencia = true)
+
+instance (s : Sentencia) : Decidable s.PublicacionConforme :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 164.1] Las sentencias tienen el valor de cosa juzgada a partir del día siguiente de su
+publicación. -/
 def Sentencia.CosaJuzgada (s : Sentencia) : Prop :=
-  s.publicadaEnElBoletinOficial = true ∧ s.diasDesdeLaPublicacion ≥ 1
+  s.PublicacionConforme ∧ 1 ≤ s.diasDesdeLaPublicacion
 
 instance (s : Sentencia) : Decidable s.CosaJuzgada := inferInstanceAs (Decidable (_ ∧ _))
 
@@ -706,44 +902,65 @@ def Sentencia.EfectosFrenteATodos (s : Sentencia) : Prop :=
 instance (s : Sentencia) : Decidable s.EfectosFrenteATodos :=
   inferInstanceAs (Decidable (TieneEfectosFrenteATodos s.clase))
 
-example : ({ clase := .declaraInconstitucionalidad } : Sentencia).EfectosFrenteATodos := by decide
-example : ¬ ({ clase := .estimacionSubjetivaDeUnDerecho } : Sentencia).EfectosFrenteATodos := by
-  decide
+/-- [CE 164.1] Recursos que podrían interponerse contra una sentencia del Tribunal Constitucional. -/
+inductive RecursoContraSentencia where
+  /-- Nuevo amparo ante el propio Tribunal. -/
+  | amparoAnteElPropioTribunal
+  /-- Casación. -/
+  | casacion
+  /-- Revisión. -/
+  | revision
+  /-- Cualquier otro. -/
+  | otroRecurso
+  deriving Repr, DecidableEq
 
-/-- [CE 164.1] Contra las sentencias del Tribunal Constitucional no cabe recurso alguno. -/
-def Sentencia.CabeRecurso (_ : Sentencia) : Prop := False
+/-- [CE 164.1] «No cabe recurso alguno contra ellas»: ninguno de los recursos posibles procede. -/
+def AdmiteRecurso (_ : RecursoContraSentencia) : Prop := False
 
-instance (s : Sentencia) : Decidable s.CabeRecurso :=
-  inferInstanceAs (Decidable False)
+instance : DecidablePred AdmiteRecurso := fun r => by
+  cases r <;> simp only [AdmiteRecurso] <;> infer_instance
 
-example : ¬ ({ clase := .otra } : Sentencia).CabeRecurso := by decide
+example : ¬ AdmiteRecurso .casacion := by decide
 
-example : Sentencia.CosaJuzgada ⟨.otra, true, 1⟩ := by decide
-example : ¬ Sentencia.CosaJuzgada ⟨.otra, true, 0⟩ := by decide
-example : ¬ Sentencia.CosaJuzgada ⟨.otra, false, 300⟩ := by decide
+example : Sentencia.CosaJuzgada ⟨.otra, true, false, false, 1⟩ := by decide
+example : ¬ Sentencia.CosaJuzgada ⟨.otra, true, false, false, 0⟩ := by decide
+example : ¬ Sentencia.CosaJuzgada ⟨.otra, false, false, false, 300⟩ := by decide
 
 /-- El mismo día de la publicación la sentencia aún no es cosa juzgada: lo es «a partir del día
 siguiente» ([CE 164.1]). -/
 theorem el_mismo_dia_no_hay_cosa_juzgada :
-    ¬ Sentencia.CosaJuzgada ⟨.otra, true, 0⟩ := by decide
+    ¬ Sentencia.CosaJuzgada ⟨.otra, true, false, false, 0⟩ := by decide
 
 /-- Al día siguiente sí ([CE 164.1]). -/
 theorem al_dia_siguiente_hay_cosa_juzgada :
-    Sentencia.CosaJuzgada ⟨.otra, true, 1⟩ := by decide
+    Sentencia.CosaJuzgada ⟨.otra, true, false, false, 1⟩ := by decide
 
-/-- Contra una sentencia del Tribunal Constitucional no cabe recurso ([CE 164.1]). -/
-theorem contra_las_sentencias_del_constitucional_no_cabe_recurso (s : Sentencia) :
-    ¬ s.CabeRecurso := by
+/-- [CE 164.1] Una sentencia con votos particulares que no los publica incumple el precepto, y por eso
+no es cosa juzgada. -/
+theorem sin_los_votos_particulares_no_hay_publicacion_conforme
+    (s : Sentencia) (hv : s.hayVotosParticulares = true)
+    (hp : s.publicadosConLaSentencia = false) : ¬ s.PublicacionConforme := by
   intro h
-  exact h
+  rcases h.2 with hno | hpub
+  · rw [hv] at hno
+    exact Bool.noConfusion hno
+  · rw [hp] at hpub
+    exact Bool.noConfusion hpub
+
+/-- [CE 164.1] Contra una sentencia del Tribunal Constitucional no cabe ningún recurso. -/
+theorem contra_las_sentencias_del_constitucional_no_cabe_recurso (r : RecursoContraSentencia) :
+    ¬ AdmiteRecurso r := by
+  cases r <;> decide
 
 /-- La estimación subjetiva de un derecho no tiene efectos frente a todos ([CE 164.1]). -/
 theorem la_estimacion_subjetiva_no_es_erga_omnes :
-    ¬ Sentencia.EfectosFrenteATodos ⟨.estimacionSubjetivaDeUnDerecho, true, 5⟩ := by decide
+    ¬ Sentencia.EfectosFrenteATodos ⟨.estimacionSubjetivaDeUnDerecho, true, false, false, 5⟩ := by
+  decide
 
 /-- Una sentencia que declara la inconstitucionalidad de una ley sí los tiene ([CE 164.1]). -/
 theorem la_inconstitucionalidad_de_una_ley_es_erga_omnes :
-    Sentencia.EfectosFrenteATodos ⟨.declaraInconstitucionalidad, true, 5⟩ := by decide
+    Sentencia.EfectosFrenteATodos ⟨.declaraInconstitucionalidad, true, false, false, 5⟩ := by
+  decide
 
 /-- Efecto de la sentencia sobre la ley enjuiciada. -/
 structure EfectoEnLaLey where
@@ -795,8 +1012,9 @@ theorem el_tribunal_constitucional_se_regula_por_ley_organica :
       ¬ RegulaElTribunalConstitucional .reglamento := by
   decide
 
-/-! ## Propuestas para el núcleo
+/-! ## Propuestas para el núcleo -/
 
+/-!
 * `SujetoLegitimado`: la legitimación para el recurso de inconstitucionalidad aparece también en el
   Título X al hablar de la iniciativa de reforma y en el Título III para los procedimientos
   legislativos; conviene un tipo único en `Nucleo/Organos.lean` con las variantes «n diputados» y
@@ -805,7 +1023,8 @@ theorem el_tribunal_constitucional_se_regula_por_ley_organica :
   arts. 118 y 120 del Título VI; la noción de cosa juzgada debería estar en el núcleo cuando se
   formalicen conjuntamente.
 * La conversión de meses en días (art. 161.2, cinco meses; art. 134.3, tres meses) obliga a fijar
-  una convención. Aquí se toman 30 días por mes; debería ser un parámetro de `Nucleo/Tiempo.lean`.
+  una convención. Aquí es el parámetro `diasDeCincoMeses`; debería ser un campo de una estructura
+  `ComputoDeMeses` en `Nucleo/Tiempo.lean`.
 -/
 
 end LeyEspanola.CE.TituloIX
