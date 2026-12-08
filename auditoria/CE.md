@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 806. Casos (`example`): 1572.
+Estado de `lake build`: compila. Teoremas: 812. Casos (`example`): 1572.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -36,6 +36,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 |---|---|---|
 | `LeyEspanola/CE/Disposiciones.lean` | 41 | 80 |
 | `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
+| `LeyEspanola/CE/Remisiones.lean` | 6 | 0 |
 | `LeyEspanola/CE/TituloI/Capitulo1.lean` | 16 | 41 |
 | `LeyEspanola/CE/TituloI/Capitulo2.lean` | 101 | 215 |
 | `LeyEspanola/CE/TituloI/Capitulo3.lean` | 13 | 24 |
@@ -89,6 +90,24 @@ Ninguna anotada todavía con «Laguna:» en el código.
 ## Fricciones de alcance entre preceptos
 
 Ninguna anotada todavía con «Fricción:» en el código.
+
+## Remisiones a normas externas
+
+198 remisiones (registro revisado en `fuentes/remisiones/CE.tsv`, tipado en `LeyEspanola/CE/Remisiones.lean`, con el mapa por tipo fijado por teoremas): ley 107, leyOrganica 34, estatutoAutonomia 17, reglamentoCamaras 15, normaConcreta 10, tratado 7, leyPresupuestos 3, leyDeBases 2, reglamentoEjecutivo 1, leyMarco 1, leyArmonizacion 1.
+
+| Norma vigente que las desarrolla | Apartados |
+|---|---|
+| Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial (BOE-A-1985-12666) | [CE 117.2] [CE 117.3] [CE 117.4] [CE 121] [CE 122.1] [CE 122.2] [CE 122.3] [CE 123.2] [CE 126] [CE 127.1] [CE 127.2] [CE 152.1] [CE DA4] |
+| Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General (BOE-A-1985-11672) | [CE 13.2] [CE 68.1] [CE 68.2] [CE 68.5] [CE 69.2] [CE 70.1] [CE 70.2] [CE 140] |
+| Resolución de 24 de febrero de 1982 por la que se ordena la publicación en el «Boletín Oficial del Estado» del nuevo Reglamento del Congreso de los Diputados (BOE-A-1982-5196) | [CE 72.1] [CE 79.1] [CE 79.2] [CE 80] [CE 86.2] [CE 87.1] [CE 89.1] [CE 111.1] |
+| Texto refundido del Reglamento del Senado aprobado por la Mesa del Senado, oída la Junta de Portavoces, en su reunión del día 3 de mayo de 1994 (BOE-A-1994-10830) | [CE 72.1] [CE 79.1] [CE 79.2] [CE 80] [CE 87.1] [CE 89.1] |
+| Ley Orgánica 2/1979, de 3 de octubre, del Tribunal Constitucional (BOE-A-1979-23709) | [CE 161.1] [CE 162.2] [CE 163] [CE 165] |
+| Ley 50/1997, de 27 de noviembre, del Gobierno (BOE-A-1997-25336) | [CE 97] [CE 98.1] [CE 98.4] |
+| Ley Orgánica 5/2005, de 17 de noviembre, de la Defensa Nacional (BOE-A-2005-18933) | [CE 8.2] |
+| Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo (BOE-A-1981-10325) | [CE 54] |
+| Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio (BOE-A-1981-12774) | [CE 116.1] |
+| Ley 50/1981, de 30 de diciembre, por la que se regula el Estatuto Orgánico del Ministerio Fiscal (BOE-A-1982-837) | [CE 124.3] |
+| Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas (BOE-A-1980-21166) | [CE 157.3] |
 
 ## Decisiones por artículo
 

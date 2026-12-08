@@ -87,7 +87,9 @@ def precepto_lean(clave: str) -> str:
 def lean() -> int:
     origen = RAIZ / "fuentes/remisiones/CE.tsv"
     filas = []
-    validas = {a for p in norma.leer(norma.NORMA_CE) for a in p.apartados()}
+    preceptos = norma.leer(norma.NORMA_CE)
+    validas = {a for p in preceptos for a in p.apartados()}
+    textos = norma.textos_por_apartado(preceptos)
     errores = 0
     for n, linea in enumerate(origen.read_text(encoding="utf-8").splitlines(), 1):
         if not linea.strip() or linea.startswith("#") or linea.startswith("apartado\t"):
@@ -98,6 +100,9 @@ def lean() -> int:
             print(f"{origen.name}:{n}: apartado inexistente {apartado}", file=sys.stderr); errores += 1
         if tipo not in TIPOS:
             print(f"{origen.name}:{n}: tipo desconocido {tipo}", file=sys.stderr); errores += 1
+        texto = re.sub(r"\s+", " ", textos.get(apartado, ""))
+        if frag and re.sub(r"\s+", " ", frag) not in texto:
+            print(f"{origen.name}:{n}: el fragmento no está en el texto de {apartado}: {frag!r}", file=sys.stderr); errores += 1
         if vigente and not (RAIZ / "fuentes/es" / f"{vigente}.md").exists():
             print(f"{origen.name}:{n}: {vigente} no está en fuentes/es/", file=sys.stderr); errores += 1
         filas.append((apartado, tipo, frag, vigente, nota))
@@ -119,6 +124,21 @@ def lean() -> int:
             f"    vigente := {('some ' + lean_str(vigente)) if vigente else 'none'} }}")
     tipos_lean = "\n".join(f"  | {t}" for t in TIPOS)
     normas_lean = "\n".join(f"  | {lean_str(v)} => some {lean_str(titulos[v])}" for v in normas)
+    def arts_de(t):
+        vistos = []
+        for apartado, tipo, *_ in filas:
+            base = apartado.split(".")[0]
+            if tipo == t and base.isdigit() and int(base) not in vistos:
+                vistos.append(int(base))
+        return vistos
+    bloques = [f"""/-- El registro tiene {len(filas)} remisiones. Si cambia, el TSV se ha tocado: revisa este mapa. -/
+theorem total_remisiones : todas.length = {len(filas)} := by decide"""]
+    for t, nombre in (("leyOrganica", "ley orgánica"), ("reglamentoCamaras", "los Reglamentos de las Cámaras"),
+                      ("estatutoAutonomia", "los Estatutos de Autonomía"), ("tratado", "tratados")):
+        lista = arts_de(t)
+        bloques.append(f"""/-- Artículos que remiten a {nombre}, en el orden del texto. -/
+theorem articulos_{t} : articulosQueRemitenA .{t} = {lista} := by decide""")
+    mapas = "\n\n".join(bloques)
     contenido = f'''/-
   GENERADO por `scripts/remisiones.py lean` a partir de `fuentes/remisiones/CE.tsv` (registro
   revisado). No editar a mano: se corrige el TSV y se regenera.
@@ -140,6 +160,9 @@ vigentes desarrollan cada artículo, etc.
 namespace LeyEspanola.CE.Remisiones
 
 open LeyEspanola.CE
+
+-- La lista del registro es larga: el `decide` de los teoremas del mapa necesita más recursión.
+set_option maxRecDepth 100000
 
 /-- Tipo de norma a la que remite un precepto. -/
 inductive Tipo where
@@ -197,6 +220,8 @@ def vigentesDe (a : Articulo) : List String :=
 def tituloDeNorma : String → Option String
 {normas_lean}
   | _ => none
+
+{mapas}
 
 /-- Toda norma vigente citada en el registro tiene título conocido (está en `fuentes/es/`). -/
 theorem vigentes_conocidas : todas.all (fun r => match r.vigente with

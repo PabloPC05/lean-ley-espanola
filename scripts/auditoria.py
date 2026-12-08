@@ -240,6 +240,30 @@ def nivel_interpretativo(notas: list[Nota]) -> list[str]:
     return lineas
 
 
+
+def seccion_remisiones() -> list[str]:
+    """Mapa de remisiones a normas externas (de fuentes/remisiones/CE.tsv)."""
+    ruta = RAIZ / "fuentes/remisiones/CE.tsv"
+    if not ruta.exists():
+        return ["Sin registro todavía (`fuentes/remisiones/CE.tsv`)."]
+    filas = [l.split("\t") for l in ruta.read_text(encoding="utf-8").splitlines()
+             if l.strip() and not l.startswith(("#", "apartado\t"))]
+    por_tipo: dict[str, int] = {}
+    por_norma: dict[str, list[str]] = {}
+    for f in filas:
+        f += [""] * (5 - len(f))
+        por_tipo[f[1]] = por_tipo.get(f[1], 0) + 1
+        if f[3].strip():
+            por_norma.setdefault(f[3].strip(), []).append(f"[CE {f[0]}]")
+    out = [f"{len(filas)} remisiones (registro revisado en `fuentes/remisiones/CE.tsv`, tipado en "
+           "`LeyEspanola/CE/Remisiones.lean`, con el mapa por tipo fijado por teoremas): "
+           + ", ".join(f"{k} {v}" for k, v in sorted(por_tipo.items(), key=lambda x: -x[1])) + ".", "",
+           "| Norma vigente que las desarrolla | Apartados |", "|---|---|"]
+    for norma_id, citas in sorted(por_norma.items(), key=lambda x: -len(x[1])):
+        t = re.search(r'^title: "(.*)"', (RAIZ / "fuentes/es" / f"{norma_id}.md").read_text(encoding="utf-8"), re.M)
+        out.append(f"| {t.group(1) if t else norma_id} ({norma_id}) | {' '.join(dict.fromkeys(citas))} |")
+    return out
+
 def informe(notas: list[Nota]) -> str:
     total = len(notas)
     sin_caso = sum(1 for n in notas if not n.caso)
@@ -291,6 +315,7 @@ def informe(notas: list[Nota]) -> str:
             citas = " ".join(f"[CE {c}]" for c in n.citas) or "—"
             extra = f" Caso: {n.caso}" if n.caso else ""
             out.append(f"- {citas} — {n.texto}{extra} (`{n.fichero}:{n.linea}`)")
+    out += ["", "## Remisiones a normas externas", ""] + seccion_remisiones()
     out += ["", "## Decisiones por artículo", ""]
     actual = None
     for n in sorted(notas, key=lambda n: n.orden):

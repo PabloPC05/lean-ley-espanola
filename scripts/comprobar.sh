@@ -16,6 +16,9 @@ else
 fi
 echo "== Cobertura"
 python3 -I scripts/norma.py cobertura --faltan "$@" || fallo=1
+echo "== Registro de remisiones externas (fuentes/remisiones/CE.tsv contra el texto)"
+python3 -I scripts/remisiones.py lean >/dev/null && git diff --quiet -- LeyEspanola/CE/Remisiones.lean 2>/dev/null \
+  && echo "coherente" || { echo "el registro no casa con el texto o CE/Remisiones.lean no está regenerado"; fallo=1; }
 echo "== Desfase entre fuentes/ y el manifiesto de huellas (reformas sin revisar)"
 python3 -I scripts/norma.py desfase || fallo=1
 [ $fallo -eq 0 ] && echo "OK" || { echo "HAY ERRORES"; exit 1; }

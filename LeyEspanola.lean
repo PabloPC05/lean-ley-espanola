@@ -12,6 +12,7 @@ import LeyEspanola.Nucleo.Quorum
 import LeyEspanola.Nucleo.Sufragio
 import LeyEspanola.Nucleo.TribunalConstitucional
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.Remisiones
 import LeyEspanola.CE.TituloPreliminar
 import LeyEspanola.CE.TituloI.Capitulo1
 import LeyEspanola.CE.TituloI.Capitulo2
