@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CITA = re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]")
 CLAVES = ("Interpretación:", "Simplificación:", "Duda:", "Caso:", "Fuente:")
 LISTAS = {"Interpretaciones:": "Interpretación", "Simplificaciones:": "Simplificación", "Dudas:": "Duda"}
-ART_PROSA = re.compile(r"\barts?\.\s*(\d+)(?:\.(\d+))?")
+ART_PROSA = re.compile(r"\b(?:arts?\.|art[íi]culos?)\s*(\d+)(?:\.(\d+))?", re.I)
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
     r"(def|theorem|lemma|structure|inductive|abbrev|instance|example|class)\s+([^\s:(\[{]*)"
