@@ -1838,12 +1838,19 @@ def diferenciaPresunta95 (valorDeAdquisicion : Centimos) : Centimos :=
 /-- [LIRPF 95.1] [LIRPF 95.3] Diferencia que se imputa en la base imponible: la presunta mientras no se
 destruya la presunción y la efectiva cuando se destruye.
 
-Duda: el art. 95.3 fija la presunción en el 15 % del «valor de adquisición», sin precisar si en
-ejercicios posteriores debe tomarse el valor original o el valor ya minorado por los beneficios
-distribuidos del art. 95.2; el parámetro `valorDeAdquisicion` permite pasar cualquiera de ambos.
-Caso: con 20.000 € de adquisición original y 5.000 € de beneficios distribuidos, el 15 % da 3.000 €
-sobre el valor original o 2.250 € sobre el valor minorado.
-Fuente: art. 95.2 y 95.3 LIRPF. -/
+Simplificación: el art. 95.3 fija la presunción en el 15 % del «valor de adquisición», sin precisar si en
+ejercicios posteriores debe tomarse el valor original o el valor ya minorado por los beneficios distribuidos
+del art. 95.2, y solo el apartado 4 dice expresamente que se tome el valor «que resulte de la aplicación de lo
+previsto en los apartados anteriores», y lo dice a efectos de la transmisión o reembolso. El modelo recibe el
+valor de adquisición como parámetro y no elige entre los dos: el que corresponda lo determina quien tenga los
+datos del apartado 2.
+Caso: con 20.000 € de adquisición original y 5.000 € de beneficios distribuidos, el 15 % da 3.000 € sobre el
+valor original o 2.250 € sobre el valor minorado.
+Fuente: arts. 95.2, 95.3 y 95.4 LIRPF (BOE-A-2006-20764): «Los beneficios distribuidos por la institución de
+inversión colectiva no se imputarán y minorarán el valor de adquisición de la participación», «Se presumirá,
+salvo prueba en contrario, que la diferencia a que se refiere el apartado 1 es el 15 por ciento del valor de
+adquisición de la acción o participación» y «debiendo tomarse a estos efectos como valor de adquisición el que
+resulte de la aplicación de lo previsto en los apartados anteriores». -/
 def diferenciaImputable95 (valorLiquidativo valorDeAdquisicion : Centimos)
     (pruebaEnContrario : Bool) : Centimos :=
   if pruebaEnContrario then diferenciaPositiva95 valorLiquidativo valorDeAdquisicion

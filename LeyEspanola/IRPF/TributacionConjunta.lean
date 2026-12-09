@@ -1,4 +1,7 @@
 import LeyEspanola.IRPF.Tipos
+import LeyEspanola.IRPF.BaseImponibleYLiquidable
+import LeyEspanola.IRPF.CuotaYEscalas
+import LeyEspanola.IRPF.Minimos
 
 /-!
 # Título IX de la LIRPF: tributación familiar (arts. 82 a 84)
@@ -89,10 +92,10 @@ Fuente: LIRPF art. 84.6 y, para el redondeo al céntimo, el art. 11 de la Ley 46
 
 No formalizado: ninguno del rango 82 a 84; todos los apartados se citan en las declaraciones que los
 formalizan. Lo que el Título IX remite a otros artículos de la misma ley se formaliza en sus módulos
-propios: `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` (arts. 15 y 44 a 55 y disposición adicional
-undécima, con el orden de las reducciones), `LeyEspanola/IRPF/Minimos.lean` (arts. 56 a 61) y
-`LeyEspanola/IRPF/CuotaYEscalas.lean` (arts. 62 a 66). Las cuantías que necesita el art. 84.2 se recogen
-aquí y se marcan con `-- ENLACE` a esos módulos.
+propios, que este importa y usa en vez de copiarlos: `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`
+(arts. 15 y 44 a 55 y disposición adicional undécima, con las reducciones y su orden del art. 50.1),
+`LeyEspanola/IRPF/Minimos.lean` (arts. 56 a 61, con las cuantías del mínimo) y
+`LeyEspanola/IRPF/CuotaYEscalas.lean` (arts. 62 a 66, con la escala general estatal).
 
 Simplificación: el art. 84.2.3.º y el art. 84.2.4.º sitúan la reducción por tributación conjunta en la base
 imponible «con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición
@@ -110,24 +113,28 @@ Fuente: LIRPF arts. 84.2.3.º y 84.2.4.º, texto consolidado (BOE-A-2006-20764):
 carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición adicional
 undécima de esta Ley, se reducirá en 3.400 euros anuales».
 
-Duda: el art. 83.2 prohíbe modificar la opción «una vez finalizado el plazo reglamentario de declaración»,
-pero no fija ese plazo ni su cómputo: los deja a la normativa de desarrollo, que no está en `fuentes/`. El
-modelo recibe el dato como hecho (`Modificacion.trasElPlazoReglamentario`) y no lo calcula; el carácter
-estricto del precepto se mantiene, sin margen para una modificación tardía del mismo período.
+Simplificación: [LIRPF 83.2] el art. 83.2 prohíbe modificar la opción «una vez finalizado el plazo
+reglamentario de declaración», pero no fija ese plazo ni su cómputo: la Ley lo deja al desarrollo reglamentario
+y el Reglamento del Impuesto, a su vez, a la orden ministerial que aprueba los modelos y establece «la forma,
+lugar y plazos de su presentación». El modelo recibe el dato como hecho
+(`Modificacion.trasElPlazoReglamentario`) y no lo calcula; el carácter estricto del precepto se mantiene, sin
+margen para una modificación tardía del mismo período.
 Caso: opción por la conjunta ejercitada en la declaración de 2025 y declaración individual presentada
 después del plazo reglamentario de ese mismo período: no es admisible, porque el precepto no permite
 modificar la opción del período una vez vencido el plazo.
 Fuente: LIRPF art. 83.2, párrafo segundo, texto consolidado (BOE-A-2006-20764): «La opción ejercitada para
 un período impositivo no podrá ser modificada con posterioridad respecto del mismo una vez finalizado el
-plazo reglamentario de declaración».
+plazo reglamentario de declaración», y art. 61.5 del Reglamento del Impuesto, aprobado por el Real Decreto
+439/2007, de 30 de marzo (BOE-A-2007-6820): «El Ministro de Economía y Hacienda aprobará los modelos de
+declaración y establecerá la forma, lugar y plazos de su presentación».
 
 Simplificación: las cuantías del mínimo que el Título IX remite —los 5.550 € del art. 57.1, los incrementos
 por edad del art. 57.2, el mínimo por discapacidad del art. 60.1 y la tabla del mínimo por descendientes del
-art. 58.1— se repiten aquí en versión mínima y autocontenida en lugar de importar
-`LeyEspanola/IRPF/Minimos.lean`, porque `Pruebas/AdversarialesIRPF.lean` comprueba
-`TributacionConjunta.minimoDelContribuyente` como cuantía suelta (`Centimos`) y porque el art. 84.2.2.º
-necesita el mínimo del contribuyente sin la edad incorporada, que es la forma que tiene aquí y no la de
-`Minimos.minimoDelContribuyente`, que la recibe como argumento.
+art. 58.1— se toman de `LeyEspanola/IRPF/Minimos.lean`, que las formaliza, pero el art. 84.2.2.º necesita
+el mínimo del contribuyente sin la edad incorporada: este módulo conserva `minimoDelContribuyente` como la
+cuantía suelta del art. 57.1 (`Minimos.importeGeneralArt57`) y suma el incremento por edad de cada cónyuge
+con `Minimos.incrementoPorEdad`, mientras que `Minimos.minimoDelContribuyente` recibe la edad como argumento
+y da el mínimo de un contribuyente individual.
 Caso: `TributacionConjunta.minimoDelContribuyente` vale 5.550 € y se aplica una sola vez por la unidad
 familiar, mientras que `Minimos.minimoDelContribuyente 66` vale 6.700 € porque ya suma el incremento por
 edad.
@@ -743,9 +750,12 @@ theorem elImporteNoDependeDelNumeroDeMiembros (i : Centimos) (n m : Nat) :
 /-- [LIRPF 84.2.1.º] Reducción por aportaciones a sistemas de previsión social de un partícipe o mutualista:
 se aplica su límite máximo individual, sea cual sea el número de miembros de la unidad familiar.
 
--- ENLACE: LIRPF arts. 52, 53 y 54 y disposición adicional undécima (límites de reducción por aportaciones),
-formalizados en `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`; el art. 84.2.1.º solo añade que el límite
-se aplique individualmente, y por eso el importe entra aquí como parámetro. -/
+El art. 84.2.1.º no fija cuantía alguna: manda que los «límites máximos de reducción» de los arts. 52, 53 y
+54 y de la disposición adicional undécima se apliquen «individualmente a cada partícipe o mutualista». Cada
+límite es el que formaliza `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`, que este módulo importa y con
+cuyo `limiteArt52` se compone unas líneas más abajo; aquí entra como parámetro porque depende de los
+rendimientos del partícipe, que el Título IX no da: lo que este módulo modela es la individualidad del
+límite. -/
 def reduccionDeUnParticipe (aportacion limiteIndividual : Centimos) : Centimos :=
   minCentimos aportacion limiteIndividual
 
@@ -768,13 +778,34 @@ theorem elLimiteNoSeTransfiereEntreConyuges (limite aportacion : Centimos) (h : 
   rw [minCentimos_derecha h, minCentimos_izquierda (Nat.zero_le _)]
   rw [Nat.zero_add, Nat.add_zero]
 
-/-- [LIRPF 84.2.2.º] [LIRPF 57.1] Mínimo del contribuyente con carácter general: 5.550 € anuales.
+/-- [LIRPF 84.2.1.º] [LIRPF 52.1] Composición con el límite del art. 52 que formaliza
+`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`: dos partícipes con 20.000 € de rendimientos netos del
+trabajo tienen cada uno el límite de 1.500 € y reducen 3.000 € entre los dos, no 1.500 €. -/
+example : reduccionTotalAportaciones
+    (BaseImponibleYLiquidable.limiteArt52 (eurosInt 20000) 0 { aportacionesPropias := euros 3000 })
+    [euros 3000, euros 3000] = euros 3000 := by decide
 
--- ENLACE: LIRPF art. 57.1 (mínimo del contribuyente), formalizado en `LeyEspanola/IRPF/Minimos.lean`
-(`importeGeneralArt57`); aquí se repite la cuantía suelta, sin la edad incorporada, porque el
-art. 84.2.2.º la aplica una sola vez por la unidad familiar. -/
+/-- [LIRPF 84.2.1.º] [LIRPF 52.1] Cada partícipe aporta contra su propio límite del art. 52: la reducción de
+la unidad no pasa de ese límite una vez por aportante, porque el límite se aplica a cada partícipe y no se
+reparte entre ellos ni se computa una sola vez para todos. -/
+theorem elLimiteDelArt52EsPorCadaParticipes (rnt rnae : Saldo)
+    (a : BaseImponibleYLiquidable.AportacionesPrevisionSocial) (aportaciones : List Centimos) :
+    reduccionTotalAportaciones (BaseImponibleYLiquidable.limiteArt52 rnt rnae a) aportaciones ≤
+      aportaciones.length * BaseImponibleYLiquidable.limiteArt52 rnt rnae a := by
+  show (aportaciones.map (fun x => minCentimos x (BaseImponibleYLiquidable.limiteArt52 rnt rnae a))).sum ≤
+    aportaciones.length * BaseImponibleYLiquidable.limiteArt52 rnt rnae a
+  induction aportaciones with
+  | nil => simp
+  | cons x xs ih =>
+    rw [List.map_cons, List.sum_cons, List.length_cons, Nat.add_mul, Nat.one_mul,
+      Nat.add_comm (minCentimos x (BaseImponibleYLiquidable.limiteArt52 rnt rnae a))]
+    exact Nat.add_le_add ih (Minimos.minCentimos_le_derecha _ _)
+
+/-- [LIRPF 84.2.2.º] [LIRPF 57.1] Mínimo del contribuyente con carácter general: 5.550 € anuales, la cuantía
+que formaliza `LeyEspanola/IRPF/Minimos.lean` (`importeGeneralArt57`). Se toma sin la edad incorporada porque
+el art. 84.2.2.º la aplica una sola vez por la unidad familiar y suma aparte el incremento de cada cónyuge. -/
 def minimoDelContribuyente : Centimos :=
-  euros 5550
+  Minimos.importeGeneralArt57
 
 /-- Circunstancias personales de cada cónyuge que el art. 84.2.2.º manda tener en cuenta para cuantificar el
 mínimo del contribuyente: la edad (art. 57.2) y el grado de discapacidad (art. 60.1). -/
@@ -786,29 +817,18 @@ structure Conyuge where
   deriving Repr, DecidableEq
 
 /-- [LIRPF 57.2] Incremento del mínimo del contribuyente por edad: 1.150 € anuales si tiene más de 65 años y
-1.400 € anuales más si tiene más de 75.
-
--- ENLACE: LIRPF art. 57.2 (incremento por edad), formalizado en `LeyEspanola/IRPF/Minimos.lean`
-(`incrementoPorEdad`); aquí se repite para no depender de ese módulo, por la razón que explica la
-simplificación del docstring de este módulo sobre las cuantías del mínimo. -/
+1.400 € anuales más si tiene más de 75, en la formalización del art. 57.2 de
+`LeyEspanola/IRPF/Minimos.lean` (`incrementoPorEdad`). -/
 def incrementoPorEdad (edad : Nat) : Centimos :=
-  if 75 < edad then euros 1150 + euros 1400
-  else if 65 < edad then euros 1150
-  else 0
+  Minimos.incrementoPorEdad edad
 
 /-- [LIRPF 60.1] Mínimo por discapacidad del contribuyente: 3.000 € anuales y 9.000 € si el grado es igual o
 superior al 65 %, más 3.000 € en concepto de gastos de asistencia cuando acredite necesitar ayuda de
-terceras personas, movilidad reducida o un grado igual o superior al 65 %.
-
--- ENLACE: LIRPF arts. 60.1 y 60.3 (mínimo por discapacidad del contribuyente y grado relevante),
-formalizados en `LeyEspanola/IRPF/Minimos.lean` (`minimoPorDiscapacidadDelContribuyente`, sobre la
-estructura `Discapacidad`); aquí se expresan sobre `GradoDiscapacidad`, el grado acreditado que ya usa
-`LeyEspanola/IRPF/Tipos.lean`. -/
-def minimoPorDiscapacidadDelContribuyente : GradoDiscapacidad → Centimos
-  | .ninguna => 0
-  | .grado33 => euros 3000
-  | .grado33MovilidadOAsistencia => euros 3000 + euros 3000
-  | .grado65OMas => euros 9000 + euros 3000
+terceras personas, movilidad reducida o un grado igual o superior al 65 %. Se toma de la formalización del
+art. 60.1 de `LeyEspanola/IRPF/Minimos.lean` (`minimoPorDiscapacidadDelContribuyente`, sobre la estructura
+`Discapacidad`) para el grado acreditado que ya usa `LeyEspanola/IRPF/Tipos.lean`. -/
+def minimoPorDiscapacidadDelContribuyente (grado : GradoDiscapacidad) : Centimos :=
+  Minimos.minimoPorDiscapacidadDelContribuyente { grado := grado }
 
 /-- [LIRPF 84.2.2.º] Mínimo del contribuyente de la declaración conjunta: el importe del art. 57.1 (5.550 €)
 se aplica una sola vez, con independencia del número de miembros, y se completa con el incremento por edad
@@ -837,18 +857,12 @@ superior al 65 % son 9.000 € más 3.000 € de gastos de asistencia. -/
 example : minimoDelContribuyenteConjunto [{ edad := 40 }, { edad := 40, grado := .grado65OMas }] = euros 17550 := by decide
 
 /-- [LIRPF 58.1] Mínimo por descendientes: 2.400 € por el primero, 2.700 € por el segundo, 4.000 € por el
-tercero y 4.500 € por el cuarto y siguientes (`orden` = 0 si no hay descendiente).
-
--- ENLACE: LIRPF art. 58.1 (mínimo por descendientes), formalizado en `LeyEspanola/IRPF/Minimos.lean`
-(`importePorOrdenDescendiente`); aquí se repite la tabla de cuantías por orden del descendiente, sin el
-aumento del art. 58.2 (menor de tres años y adopción o acogimiento) ni la cuantía del art. 61, norma 4.ª,
-por fallecimiento del descendiente, que el art. 84.2.2.º no altera. -/
-def minimoPorDescendiente : Nat → Centimos
-  | 0 => 0
-  | 1 => euros 2400
-  | 2 => euros 2700
-  | 3 => euros 4000
-  | _ => euros 4500
+tercero y 4.500 € por el cuarto y siguientes (`orden` = 0 si no hay descendiente), en la tabla del art. 58.1
+que formaliza `LeyEspanola/IRPF/Minimos.lean` (`importePorOrdenDescendiente`). No se aplica aquí el aumento
+del art. 58.2 (menor de tres años y adopción o acogimiento) ni la cuantía del art. 61, norma 4.ª, por
+fallecimiento del descendiente, que el art. 84.2.2.º no altera. -/
+def minimoPorDescendiente (orden : Nat) : Centimos :=
+  Minimos.importePorOrdenDescendiente orden
 
 /-- [LIRPF 84.2.2.º] En ningún caso procede la aplicación del mínimo del contribuyente por los hijos: lo que
 los hijos generan es el mínimo por descendientes del art. 58.1 (y, en su caso, el mínimo por discapacidad
@@ -958,10 +972,9 @@ tampoco puede resultar negativa.
 
 Se aplica «con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición
 adicional undécima», de modo que recibe la base imponible sin minorar por ellas y su remanente minora la
-base del ahorro antes de que operen.
-
--- ENLACE: LIRPF arts. 51, 52, 53 y 54 y disposición adicional undécima (reducciones de la base imponible),
-formalizados en `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`. -/
+base del ahorro antes de que operen. Esas reducciones, con sus importes y su orden, son las que formaliza
+`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` (`Reducciones` y `Reducciones.enOrdenArt50`); este módulo
+solo fija el lugar de la reducción conjunta respecto de ellas. -/
 def aplicarReduccion (reduccion : Centimos) (b : BasesImponibles) : BasesImponibles :=
   { general := minorarBaseGeneral reduccion b.general
     ahorro :=
@@ -1011,26 +1024,30 @@ theorem laReduccionCeroNoAlteraLasBases (b : BasesImponibles) : aplicarReduccion
   unfold aplicarReduccion minorarBaseGeneral remanenteDeLaReduccion restarSinNegativo
   simp [minCentimos, Nat.sub_zero]
 
-/-- Escala meramente ilustrativa de dos tramos, al 20 % hasta 20.000 € y al 30 % el exceso; no reproduce las
-escalas reales, que fija cada año la ley de presupuestos (arts. 63 y 66 LIRPF).
-
--- ENLACE: LIRPF arts. 63 y 66 (escala general estatal y escalas autonómicas), formalizados en
-`LeyEspanola/IRPF/CuotaYEscalas.lean` (`escalaGeneralEstatal` y las escalas autonómicas); aquí solo se toma
-una escala cualquiera para comprobar la mecánica del art. 84.1. -/
-def escalaIlustrativa : List TramoEscala :=
-  [{ hasta := 0, cuotaPrevia := 0, tipoPB := 2000 },
-    { hasta := euros 20000, cuotaPrevia := euros 4000, tipoPB := 3000 }]
+/-- [LIRPF 84.2.3.º] [LIRPF 50.1] La reducción conjunta se practica antes que las de los arts. 51, 53 y 54 y
+la disposición adicional undécima, cuyos importes y orden formaliza
+`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` (`Reducciones.enOrdenArt50`): puesta la primera en la lista
+del art. 50.1, nunca deja una base general mayor que si no se practicara, que es lo que prohíbe el precepto
+al ordenarla «con carácter previo». -/
+theorem laConjuntaSeRestaAntesQueElArt50 (reduccion baseGeneral : Centimos)
+    (r : BaseImponibleYLiquidable.Reducciones) :
+    BaseImponibleYLiquidable.descontarEnOrden baseGeneral (reduccion :: r.enOrdenArt50) ≤
+      BaseImponibleYLiquidable.descontarEnOrden baseGeneral r.enOrdenArt50 :=
+  BaseImponibleYLiquidable.descontarEnOrden_monotona _ (Nat.sub_le _ _)
 
 /-- [LIRPF 84.1] La cuota íntegra de la declaración conjunta se obtiene con las reglas generales del impuesto:
 se aplica la misma escala del art. 63.1 a la base liquidable acumulada del art. 84.5 y se deduce la cuota
-correspondiente al mínimo personal y familiar de los arts. 56 a 60, sin que la deducción supere la cuota. -/
+correspondiente al mínimo personal y familiar de los arts. 56 a 60, sin que la deducción supere la cuota. La
+escala es la que formaliza `LeyEspanola/IRPF/CuotaYEscalas.lean` (`escalaGeneralEstatal` para el art. 63.1 y
+las autonómicas del art. 66), y entra como parámetro porque cada año la fija la ley de presupuestos y el
+art. 84.1 no la reproduce. -/
 def cuotaIntegra (escala : List TramoEscala) (baseLiquidable minimo : Centimos) : Centimos :=
   restarSinNegativo (aplicarEscala escala baseLiquidable)
     (minCentimos (aplicarEscala escala minimo) (aplicarEscala escala baseLiquidable))
 
-/-- [LIRPF 84.1] Con la escala ilustrativa, una base liquidable de 30.000 € y un mínimo de 5.550 € dan una cuota
-íntegra de 5.890 €: 7.000 € de la escala menos 1.110 € del mínimo. -/
-example : cuotaIntegra escalaIlustrativa (euros 30000) (euros 5550) = euros 5890 := by decide
+/-- [LIRPF 84.1] Con la escala general estatal del art. 63.1, una base liquidable de 30.000 € y un mínimo de
+5.550 € dan una cuota íntegra de 3.055,50 €: 3.582,75 € de la escala menos 527,25 € del mínimo. -/
+example : cuotaIntegra CuotaYEscalas.escalaGeneralEstatal (euros 30000) (euros 5550) = 305550 := by decide
 
 /-- [LIRPF 84.1] La cuota del mínimo personal y familiar no puede superar la cuota íntegra: la deducción del
 art. 63.1 se limita a lo que hay. -/

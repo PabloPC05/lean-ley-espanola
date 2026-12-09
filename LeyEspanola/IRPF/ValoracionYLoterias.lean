@@ -83,10 +83,10 @@ Interpretaciones:
   Fuente: LIRPF DA 33.2, párrafo tercero, y DA 33.3, párrafo segundo.
 
 Fricción:
-* La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la
-  DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio
-  de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación
-  por cuota cero si no se practicó retención.
+* [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía
+  exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe
+  exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar
+  autoliquidación por cuota cero si no se practicó retención.
   Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y
   `DebeAutoliquidar` es verdadero.
   Fuente: LIRPF DA 33.2, párrafo primero («igual o inferior»), y DA 33.7, párrafo segundo («inferior

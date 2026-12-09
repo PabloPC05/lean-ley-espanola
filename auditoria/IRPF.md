@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 221 (54 criterios, 74 interpretaciones, 77 simplificaciones, 4 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 219 (54 criterios, 74 interpretaciones, 79 simplificaciones, 0 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1427. Casos (`example`): 2853.
+Estado de `lake build`: compila. Teoremas: 1420. Casos (`example`): 2865.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -35,7 +35,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | Módulo | Teoremas | Casos |
 |---|---|---|
 | `LeyEspanola/IRPF/ActividadesEconomicas.lean` | 80 | 184 |
-| `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` | 75 | 145 |
+| `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` | 76 | 145 |
 | `LeyEspanola/IRPF/CapitalInmobiliario.lean` | 24 | 129 |
 | `LeyEspanola/IRPF/CapitalMobiliario.lean` | 77 | 195 |
 | `LeyEspanola/IRPF/CuotaYEscalas.lean` | 92 | 101 |
@@ -43,7 +43,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/Exenciones.lean` | 56 | 127 |
 | `LeyEspanola/IRPF/GananciasPatrimoniales.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/Gestion.lean` | 98 | 267 |
-| `LeyEspanola/IRPF/HechoImponible.lean` | 80 | 152 |
+| `LeyEspanola/IRPF/HechoImponible.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/ImputacionTemporal.lean` | 72 | 104 |
 | `LeyEspanola/IRPF/Minimos.lean` | 71 | 148 |
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
@@ -52,8 +52,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/Remisiones.lean` | 11 | 0 |
 | `LeyEspanola/IRPF/RendimientosTrabajo.lean` | 24 | 111 |
 | `LeyEspanola/IRPF/RentasEnEspecie.lean` | 58 | 113 |
-| `LeyEspanola/IRPF/Tipos.lean` | 4 | 7 |
-| `LeyEspanola/IRPF/TributacionConjunta.lean` | 36 | 49 |
+| `LeyEspanola/IRPF/Tipos.lean` | 4 | 18 |
+| `LeyEspanola/IRPF/TributacionConjunta.lean` | 38 | 50 |
 | `LeyEspanola/IRPF/ValoracionYLoterias.lean` | 55 | 71 |
 | `LeyEspanola/IRPF.lean` | 0 | 0 |
 | `LeyEspanola/Pruebas/AdversarialesIRPF.lean` | 32 | 198 |
@@ -66,11 +66,11 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Cobertura de los artículos** (`--rango 1-108`): Apartados citados del rango 1-108: 322/322 (100 %); formalizados ejecutables: 183/322 (57 %); citados como no formalizado: 139/322 (43 %)
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 641 apartados coinciden con el manifiesto
-- **Remisiones sin tipar** (`-- ENLACE`): 10
+- **Remisiones sin tipar** (`-- ENLACE`): 0
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 221; con fuente verificable: 221; sin ella: 0.
+- Decisiones interpretativas en el código: 219; con fuente verificable: 219; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -88,7 +88,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 31.1] [LIRPF 32.2] [LIRPF 31] [LIRPF 2.3] [LIRPF 30.1] — * Los límites del art. 31.1.3.ª.b).a´) y c) del texto consolidado de la LIRPF son 150.000, 75.000 y 150.000 euros, pero la DT 32.ª los fija en 250.000, 125.000 y 250.000 para los ejercicios 2016 a 2027. El RIRPF, en su art. 32.2, sigue redactado con las cifras legales sin actualizar. El módulo aplica la disposición transitoria, que es norma legal posterior y especial. Caso: en 2026 un contribuyente con 200.000 € de rendimientos íntegros no agrícolas no está excluido de los módulos (200.000 ≤ 250.000), mientras que con el texto del art. 31 sin la DT 32.ª sí lo estaría (200.000 > 150.000). (`LeyEspanola/IRPF/ActividadesEconomicas.lean:3`)
 - [LIRPF 42.3] [LIRPF 42.2] [LIRPF 1.25] —  Caso: las primas de un seguro de enfermedad satisfechas por la empresa se valoran por su coste para el pagador conforme a la letra d) —sin perjuicio de la exención del art. 42.3.c)—, porque las letras e) y f) que la letra d) invoca no figuran en el apartado 2. (`LeyEspanola/IRPF/RentasEnEspecie.lean:3`)
 - [LIRPF 68.6] [LIRPF 67.1] — * La deducción por alquiler de la vivienda habitual del art. 68.6, vigente desde 2026, se resta íntegra de la cuota íntegra estatal (art. 67.1.a), mientras que la del régimen transitorio de la DT 15.ª se rige por la redacción a 31 de diciembre de 2014, que la repartía entre las dos cuotas. Además, el art. 68.6 y la DT 15.ª son incompatibles para la misma vivienda y período. Caso: quien celebró el contrato en 2014 no puede aplicar el art. 68.6 por esa vivienda, y quien lo celebró en 2024 no puede aplicar la DT 15.ª. (`LeyEspanola/IRPF/Deducciones.lean:3`)
-- — — * La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
+- [LIRPF DA33.2] [LIRPF DA33.7] — * [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF DA33.7] — el apartado libera de autoliquidar los premios de cuantía «inferior» al importe exento, mientras que el apartado 2 exime los de importe «igual o inferior»; el criterio `Criterios.exentoIgualObligaAutoliquidar` parametriza ambos extremos (`true` = literal, obliga por cuota cero; `false` = no obliga). Caso: premio de 40.000 euros sin retención: con `c.exentoIgualObligaAutoliquidar = true` la obligación existe; con `false`, no. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:941`)
 
 ## Remisiones a normas externas
@@ -102,6 +102,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 ## Decisiones por artículo
 
 
+### Artículo 4
+
+#### Simplificación · [LIRPF 4.2] [LIRPF 8.2] [LIRPF 9.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
+- **Decisión:** [LIRPF 4.2] [LIRPF 8.2] [LIRPF 9.1] Las calificaciones que el texto presupone pero no enumera se reciben como datos: qué territorios están considerados como paraíso fiscal (arts. 8.2 y 9.1.a) y qué regímenes forales se encuentran en vigor (art. 4.2). La Ley no dice qué territorios son ni quién y con qué instrumento los califica, y el Reglamento del Impuesto confirma que la calificación es reglamentaria («un país o territorio calificado reglamentariamente como paraíso fiscal»), de modo que el módulo la modela como dato (`ClaseJurisdiccion`) y no como definición.
+- **Caso:** dos personas trasladan su residencia al extranjero en el mismo año; si el territorio de una no está considerado como paraíso fiscal, el art. 8.2 no la retiene como contribuyente y deja de tributar en España, mientras que la otra queda sujeta cinco períodos impositivos.
+- **Fuente:** arts. 4.2, 8.2 y 9.1.a LIRPF: «regímenes tributarios forales de concierto y convenio económico en vigor» y «un país o territorio considerado como paraíso fiscal», sin enumeración de territorios ni de regímenes en el texto, y art. 6, requisito 2.º, del Reglamento del Impuesto, aprobado por el Real Decreto 439/2007, de 30 de marzo (BOE-A-2007-6820), que habla del «país o territorio calificado reglamentariamente como paraíso fiscal».
+
+
 ### Artículo 5
 
 #### Interpretación · [LIRPF 5] [LIRPF 28] · `(módulo)`
@@ -113,7 +123,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 5] [LIRPF 96.1] · `Criterios.prevalenciaDelTratadoDeOficio`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:246`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:239`
 - **Bifurcación:** Art. 5: el texto dice que la Ley «se entenderá sin perjuicio» de los tratados incorporados. Con `true` el tratado se aplica de oficio, sin necesidad de que el contribuyente lo invoque (lectura adoptada: el tratado forma parte del ordenamiento interno y vincula a la Administración); con `false` solo se aplica si el contribuyente lo invoca. Caso: una pensión pagada por otro Estado cuya potestad tributaria exclusiva atribuye el convenio al Estado de residencia. Con `true` no se somete a este Impuesto aunque el contribuyente no lo invoque; con `false` se sometería si no lo invoca. Fuente: art. 5 LIRPF (BOE-A-2006-20764) y art. 96.1 de la Constitución, formalizado en `LeyEspanola/CE/TituloIII/Tratados.lean`.
 - **Lectura por defecto:** `true`
 - **Caso:** una pensión pagada por otro Estado cuya potestad tributaria exclusiva atribuye el convenio al Estado de residencia. Con `true` no se somete a este Impuesto aunque el contribuyente no lo invoque; con `false` se sometería si no lo invoca.
@@ -145,7 +155,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 6.4] [LIRPF 2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 6.4 se aplica como regla de no sujeción material y no como exclusión del objeto del Impuesto: la renta sujeta al Impuesto sobre Sucesiones y Donaciones sigue siendo renta en el sentido del art. 2, pero no se somete a este Impuesto.
 - **Caso:** una donación de 10.000 euros recibida por un contribuyente tributa por el Impuesto sobre Sucesiones y Donaciones y no se integra en la base del IRPF, aunque sea un incremento de patrimonio.
 - **Fuente:** art. 6.4 LIRPF: «No estará sujeta a este impuesto la renta que se encuentre sujeta al Impuesto sobre Sucesiones y Donaciones».
@@ -236,23 +246,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 8
 
-#### Simplificación · [LIRPF 8.2] [LIRPF 4.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
-- **Decisión:** Las calificaciones que el texto presupone pero no enumera se reciben como datos: qué territorios están considerados como paraíso fiscal (arts. 8.2 y 9.1.a) y qué regímenes forales se encuentran en vigor (art. 4.2).
-- **Caso:** dos personas trasladan su residencia al extranjero en el mismo año; si el territorio de una no está considerado como paraíso fiscal, el art. 8.2 no la retiene como contribuyente y deja de tributar en España, mientras que la otra queda sujeta cinco períodos impositivos.
-- **Fuente:** arts. 4.2 y 8.2 LIRPF: «regímenes tributarios forales de concierto y convenio económico en vigor» y «un país o territorio considerado como paraíso fiscal», sin enumeración de territorios ni de regímenes en el texto.
-
-#### Duda · [LIRPF 8.2] [LIRPF 9.1] [LIRPF 95] [LIRPF 6] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
-- **Decisión:** El texto no dice qué territorios están «considerados como paraíso fiscal» ni quién y con qué instrumento los califica: el art. 8.2 y el art. 9.1.a usan la expresión como un dato externo y el art. 95bis.7 lo confirma al remitirse a la pérdida de condición del art. 8.2. La calificación se modela como dato (`ClaseJurisdiccion`), no como definición.
-- **Caso:** el mismo traslado de residencia a dos territorios distintos produce cuarentena de cinco ejercicios en uno y ninguna en el otro, sin que el texto permita decidir cuál es cuál.
-- **Fuente:** arts. 8.2, 9.1.a y 95bis.7 LIRPF (BOE-A-2006-20764) y art. 6, requisito 2.º, del Reglamento del Impuesto sobre la Renta de las Personas Físicas, aprobado por el Real Decreto 439/2007, de 30 de marzo (BOE-A-2007-6820), que confirma el carácter reglamentario de la calificación al hablar de «un país o territorio calificado reglamentariamente como paraíso fiscal»: la Ley no enumera territorios ni fija el instrumento, y este módulo los recibe como dato.
-
 #### Criterio · [LIRPF 8.2] · `Criterios.cuarentenaRequiereCondicionPrevia`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:226`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:219`
 - **Bifurcación:** Art. 8.2: el precepto dice que los nacionales españoles «no perderán la condición de contribuyentes», lo que presupone tenerla. Con `true` la cuarentena exige esa condición previa (lectura adoptada); con `false` alcanza también a quien nunca fue contribuyente. Caso: un español nacido y residente siempre en el extranjero traslada su residencia fiscal a un paraíso fiscal. Con `true` no es contribuyente por este impuesto; con `false` lo sería durante el período del cambio y los cuatro siguientes. Fuente: art. 8.2 LIRPF (BOE-A-2006-20764): «No perderán la condición de contribuyentes por este impuesto las personas físicas de nacionalidad española que acrediten su nueva residencia fiscal en un país o territorio considerado como paraíso fiscal».
 - **Lectura por defecto:** `true`
 - **Caso:** un español nacido y residente siempre en el extranjero traslada su residencia fiscal a un paraíso fiscal. Con `true` no es contribuyente por este impuesto; con `false` lo sería durante el período del cambio y los cuatro siguientes.
@@ -260,7 +256,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 8.3] · `def Entidad.atribuyeSusRentas`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:1231`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:1237`
 - **Decisión:** la exclusión del apartado se refiere a las sociedades civiles NO sujetas al Impuesto sobre Sociedades, de modo que la sociedad civil con objeto mercantil, sujeta a ese Impuesto, queda fuera de la atribución; la sujeción se recibe como dato, porque la fija la ley de ese Impuesto y no esta Ley.
 - **Caso:** dos sociedades civiles con el mismo patrimonio arrendado; la que tiene objeto mercantil y está sujeta al Impuesto sobre Sociedades no atribuye nada a sus socios, mientras que la que no está sujeta atribuye la renta a los suyos.
 - **Fuente:** art. 8.3 LIRPF (BOE-A-2006-20764): «No tendrán la consideración de contribuyente las sociedades civiles no sujetas al Impuesto sobre Sociedades...», con la nota de la propia consolidación que sitúa la redacción vigente en el art. 1.6 de la Ley 26/2014 y su entrada en vigor el 1 de enero de 2016.
@@ -270,28 +266,28 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 9.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** Los días del año natural se reciben como datos: el módulo no cuenta días entre fechas, porque el art. 9.1.a habla de «días» de permanencia y su cómputo material se hace sobre la estancia efectiva, no con meses de fecha a fecha ni con días hábiles.
 - **Caso:** 184 días de presencia en España en un año natural bastan para la residencia del art. 9.1.a; 183 días exactos, no. La suma de presencia y ausencias no se limita a 365, porque el texto no fija ese tope y el umbral de 183 no depende de él.
 - **Fuente:** art. 9.1.a LIRPF: «permanezca más de 183 días, durante el año natural, en territorio español».
 
 #### Simplificación · [LIRPF 9.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 9.1.b habla de que el núcleo o la base radiquen en España «de forma directa o indirecta». El dato `arraigoDeFormaIndirecta` recoge esa forma, pero no interviene en el cálculo: como la letra b) equipara las dos, el resultado es el mismo y solo el núcleo o la base —uno u otro— deciden.
 - **Caso:** un contribuyente que solo tiene en España el interés indirecto de una sociedad a la que pertenecen sus inmuebles es residente igual que si los tuviera a su nombre; y quien no tiene ninguno de los dos no lo es por más que su arraigo sea indirecto.
 - **Fuente:** art. 9.1.b LIRPF (BOE-A-2006-20764): «Que radique en España el núcleo principal o la base de sus actividades o intereses económicos, de forma directa o indirecta».
 
 #### Interpretación · [LIRPF 9.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 9.1.b, párrafo 2.º, se lee como criterio autónomo de residencia y no como mera regla de prueba de las letras anteriores: cuando el cónyuge no separado legalmente y los hijos menores dependientes residen habitualmente en España conforme a los criterios del apartado 1, se presume la residencia habitual del contribuyente aunque él no alcance los 183 días ni tenga aquí su núcleo de intereses, y la presunción solo cede ante prueba en contrario.
 - **Caso:** un contribuyente pasa 150 días en España y mantiene su actividad profesional en el extranjero, pero su cónyuge no separado legalmente y sus dos hijos menores viven en Madrid: la presunción del párrafo 2.º le hace residente, salvo que pruebe su residencia efectiva fuera.
 - **Fuente:** art. 9.1.b, párrafo 2.º, LIRPF: «Se presumirá, salvo prueba en contrario, que el contribuyente tiene su residencia habitual en territorio español cuando, de acuerdo con los criterios anteriores, resida habitualmente en España el cónyuge no separado legalmente y los hijos menores de edad que dependan de aquél».
 
 #### Criterio · [LIRPF 9.1] · `Criterios.computaTodasLasAusencias`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:215`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:208`
 - **Bifurcación:** Art. 9.1.a: el precepto computa «las ausencias esporádicas». Con `false` solo las ausencias esporádicas suman días de permanencia, de modo que un traslado duradero, que no es esporádico, no suma (lectura literal, adoptada); con `true`, toda ausencia suma salvo que se acredite la residencia fiscal en otro país. Caso: un trabajador desplazado 275 días al año a Alemania y presente 90 días en España. Con `false` computa 90 días y no es residente por la letra a); con `true` computa los 365 días del año y es residente. Fuente: art. 9.1.a LIRPF (BOE-A-2006-20764): «se computarán las ausencias esporádicas, salvo que el contribuyente acredite su residencia fiscal en otro país», que cualifica de esporádicas las ausencias computables.
 - **Lectura por defecto:** `false`
 - **Caso:** un trabajador desplazado 275 días al año a Alemania y presente 90 días en España. Con `false` computa 90 días y no es residente por la letra a); con `true` computa los 365 días del año y es residente.
@@ -299,7 +295,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 9.1] · `Criterios.presuncionExigeHijosMenores`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:236`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:229`
 - **Bifurcación:** Art. 9.1.b, párrafo 2.º: la presunción se anuda a que «resida habitualmente en España el cónyuge no separado legalmente y los hijos menores de edad que dependan de aquél». Con `false` la presunción opera con el cónyuge solo cuando no hay hijos menores dependientes (lectura adoptada, porque el segundo término del sujeto compuesto se cumple entonces de modo vacío); con `true` se exige al menos un hijo menor dependiente. Caso: matrimonio sin hijos, no separado, con el cónyuge residente en España y el contribuyente trabajando en el extranjero. Con `false` la presunción le hace residente; con `true` no hay presunción y habrá que acudir a las letras a) y b). Fuente: art. 9.1.b, párrafo 2.º, LIRPF (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** matrimonio sin hijos, no separado, con el cónyuge residente en España y el contribuyente trabajando en el extranjero. Con `false` la presunción le hace residente; con `true` no hay presunción y habrá que acudir a las letras a) y b).
@@ -310,14 +306,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 10.1] [LIRPF 10] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 10.1 se modela con un vínculo por sujeto (`VinculoConElTitular`): el cónyuge no separado legalmente y los hijos menores de edad se tratan como contribuyentes propios por el art. 10 si no incurren en la exclusión de la letra b) del apartado 2, sin comprobar la convivencia efectiva con el titular en el extranjero ni exigir que el propio titular sea contribuyente.
 - **Caso:** el cónyuge de un miembro de una oficina consular española computa como contribuyente por el art. 10 aunque el modelo no verifique que vive con él en el extranjero; si ya residía fuera antes de la adscripción, la letra b) del apartado 2 lo excluye.
 - **Fuente:** art. 10.1 y 10.2.b LIRPF (BOE-A-2006-20764): «las personas de nacionalidad española, su cónyuge no separado legalmente e hijos menores de edad que tuviesen su residencia habitual en el extranjero» y «En el caso de los cónyuges no separados legalmente o hijos menores de edad, cuando tuvieran su residencia habitual en el extranjero con anterioridad a la adquisición por el cónyuge, el padre o la madre, de las condiciones enumeradas en el apartado 1 de este artículo».
 
 #### Interpretación · [LIRPF 10.1] [LIRPF 10] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 10.1 se lee distribuyendo la exigencia de nacionalidad española solo sobre «las personas», y no sobre el cónyuge y los hijos que el precepto enumera a continuación: el cónyuge no separado legalmente y los hijos menores de edad siguen al titular sin que el texto les pida nacionalidad.
 - **Caso:** el cónyuge francés de un funcionario español destinado en el extranjero es contribuyente por el art. 10; si la nacionalidad se exigiera también a él, no lo sería y sus rentas quedarían fuera del Impuesto.
 - **Fuente:** art. 10.1 LIRPF (BOE-A-2006-20764): «se considerarán contribuyentes las personas de nacionalidad española, su cónyuge no separado legalmente e hijos menores de edad que tuviesen su residencia habitual en el extranjero», que solo califica de españolas a las primeras.
@@ -384,7 +380,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Simplificación · [LIRPF 11] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/Tipos.lean:1`
-- **Decisión:** El redondeo al céntimo en operaciones porcentuales usa división entera truncada (`/` en `Nat`), igual que la convención de cálculo exacto sin punto flotante; las diferencias de 1 céntimo respecto al redondeo al céntimo más próximo del art. 11 de la Ley 46/1998 no alteran los umbrales ni los requisitos normativos.
+- **Decisión:** El redondeo al céntimo en operaciones porcentuales usa división entera truncada (`/` en `Nat`), igual que la convención de cálculo exacto sin punto flotante; las diferencias de 1 céntimo respecto al redondeo al céntimo más próximo del art. 11 de la Ley 46/1998 no alteran los umbrales ni los requisitos normativos. El redondeo del art. 11 está disponible aparte, en `divRedondeoMitadArriba`, para los repartos en que el céntimo sí se nota; no se aplica por defecto porque cambiaría las definiciones y los teoremas ya probados con `/`.
 - **Caso:** un 15 % sobre 333 céntimos (3,33 €) da `333 * 1500 / 10000 = 49` céntimos en división entera frente a 50 céntimos con redondeo simétrico.
 - **Fuente:** Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (regla de redondeo al céntimo más próximo).
 
@@ -404,21 +400,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 11.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** Los importes se expresan en céntimos de euro y los porcentajes en puntos básicos, como el resto de `LeyEspanola/IRPF/`. La cuota de participación de los bienes comunes del art. 11.3 se expresa en puntos básicos sobre el total (`5000` = la mitad, `10000` = la totalidad).
 - **Caso:** dos cónyuges casados en gananciales, titulares por igual de un inmueble arrendado, computan cada uno la mitad del rendimiento (`5000` pb); con separación de bienes y el inmueble solo a nombre de uno, este computa el rendimiento entero (`10000` pb).
 - **Fuente:** art. 11.3, párrafo 3.º, LIRPF (BOE-A-2006-20764): «La titularidad de los bienes y derechos que conforme a las disposiciones o pactos reguladores del correspondiente régimen económico matrimonial, sean comunes a ambos cónyuges, se atribuirá por mitad a cada uno de ellos, salvo que se justifique otra cuota de participación».
 
 #### Interpretación · [LIRPF 11.3] [LIRPF 7] [LIRPF 1.7] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 11.3 no contiene remisión a la Ley 19/1991: el texto consolidado vigente atribuye los rendimientos del capital «según las normas sobre titularidad jurídica aplicables en cada caso», sin mención del art. 7 de la Ley del Impuesto sobre el Patrimonio, por lo que esas normas se reciben como dato y no como remisión que este módulo deba desarrollar.
 - **Caso:** un inmueble adquirido constante matrimonio en gananciales y escriturado a nombre de ambos se atribuye por mitad por el párrafo 3.º del propio art. 11.3, sin acudir a ninguna otra ley.
 - **Fuente:** art. 11.3 LIRPF (BOE-A-2006-20764), con la nota de la propia consolidación «Se modifican los apartados 3 y 5 por el art. 1.7 de la Ley 26/2014, de 27 de noviembre»: la redacción vigente no remite a la Ley 19/1991.
 
 #### Interpretación · [LIRPF 11.5] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/HechoImponible.lean:4`
 - **Decisión:** El art. 11.5, párrafo 3.º, se lee como alternativa ordenada y no como concurrencia: la ganancia de una adquisición que no deriva de una transmisión previa se atribuye a la persona a quien corresponda el derecho a su obtención y, solo si no hay tal persona, a quien la haya ganado directamente; el precepto no reparte la ganancia entre ambas ni permite elegir.
 - **Caso:** un premio de juego ganado materialmente por un hijo con el décimo comprado por su padre se atribuye a quien sea titular del derecho al premio, sin dividirlo entre los dos ni dejarlo a su elección.
 - **Fuente:** art. 11.5, párrafo 3.º, LIRPF (BOE-A-2006-20764): «se considerarán ganancias patrimoniales de la persona a quien corresponda el derecho a su obtención o que las haya ganado directamente».
@@ -749,7 +745,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 27.2] · `Criterios.personaEmpleadaArrendamientoPorActividad`
 
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:185`
+- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:180`
 - **Bifurcación:** Art. 27.2: el arrendamiento es actividad económica cuando «para la ordenación de esta se utilice, al menos, una persona empleada con contrato laboral y a jornada completa». `true` = la persona se computa para la actividad en su conjunto (lectura adoptada); `false` = se exige una persona por cada inmueble arrendado. Caso: cinco pisos alquilados con una empleada a jornada completa: con `true` hay actividad económica; con `false`, no. Fuente: LIRPF art. 27.2 (BOE-A-2006-20764): «se entenderá que el arrendamiento de inmuebles se realiza como actividad económica, únicamente cuando para la ordenación de esta se utilice, al menos, una persona empleada».
 - **Lectura por defecto:** `true`
 - **Caso:** cinco pisos alquilados con una empleada a jornada completa: con `true` hay actividad económica; con `false`, no.
@@ -757,7 +753,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 27.2] · `Criterios.personaEmpleadaArrendamientoPuedeSerFamiliar`
 
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:195`
+- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:190`
 - **Bifurcación:** Art. 27.2: la persona empleada puede ser un familiar del arrendador. `true` = sí, si hay contrato laboral y jornada completa (lectura adoptada, porque el precepto no excluye a nadie); `false` = solo se computan personas ajenas a la familia. Caso: arrendador que contrata a su hijo con contrato laboral y jornada completa: con `true` el arrendamiento es actividad económica; con `false`, no. Fuente: LIRPF art. 27.2 (BOE-A-2006-20764), que exige «contrato laboral y a jornada completa» sin excluir a los familiares.
 - **Lectura por defecto:** `true`
 - **Caso:** arrendador que contrata a su hijo con contrato laboral y jornada completa: con `true` el arrendamiento es actividad económica; con `false`, no.
@@ -785,7 +781,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 30.2] [LIRPF 9.3] · `Criterios.manutencionExigeDesplazamiento`
 
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:167`
+- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:162`
 - **Bifurcación:** Art. 30.2.5.ª.c): la ley exige gastos «incurridos en el desarrollo de la actividad económica» y remite a «los límites cuantitativos establecidos reglamentariamente para las dietas y asignaciones para gastos normales de manutención de los trabajadores», que el RIRPF fija para los desplazamientos a municipio distinto del de trabajo y residencia. `false` = solo se toman los límites cuantitativos, sin exigir desplazamiento (lectura adoptada, porque la letra remite a los límites y no al supuesto); `true` = se exige además el desplazamiento. Caso: una comida de 20 € pagada con tarjeta en el restaurante de al lado del despacho, sin desplazamiento: con `false` se deduce dentro del límite diario; con `true` no se deduce nada. Fuente: LIRPF art. 30.2.5.ª.c) y RIRPF art. 9.3 (BOE-A-2006-20764 y BOE-A-2007-6820).
 - **Lectura por defecto:** `false`
 - **Caso:** una comida de 20 € pagada con tarjeta en el restaurante de al lado del despacho, sin desplazamiento: con `false` se deduce dentro del límite diario; con `true` no se deduce nada.
@@ -793,7 +789,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 30.2] · `Criterios.retribucionFamiliarSeLimitaAlValorDeMercado`
 
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:177`
+- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:172`
 - **Bifurcación:** Art. 30.2.2.ª: las retribuciones del cónyuge o los hijos menores se deducen «siempre que no sean superiores a las de mercado». `true` = si las superan, se deduce hasta el valor de mercado (lectura adoptada); `false` = si las superan, no se deduce nada. Caso: retribución estipulada de 30.000 € y de mercado de 24.000 €: con `true` se deducen 24.000 €; con `false`, 0 €. Fuente: LIRPF art. 30.2.2.ª (BOE-A-2006-20764): «se deducirán ... las retribuciones estipuladas con cada uno de ellos, siempre que no sean superiores a las de mercado».
 - **Lectura por defecto:** `true`
 - **Caso:** retribución estipulada de 30.000 € y de mercado de 24.000 €: con `true` se deducen 24.000 €; con `false`, 0 €.
@@ -833,16 +829,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un rendimiento generado en 25 meses se reduce; uno generado en 24 meses exactos, no, porque el texto exige un período «superior a dos años».
 - **Fuente:** LIRPF art. 32.1 (BOE-A-2006-20764): «con un período de generación superior a dos años».
 
-#### Duda · [LIRPF 32.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:3`
-- **Decisión:** * El art. 32.2.1.º dice que, cuando se cumplen los requisitos del número 2.º, se reduce el rendimiento neto en 2.000 € y que «Adicionalmente» se minora en las cuantías de las letras a) y b). El texto no aclara si esas dos letras se acumulan cuando concurren sus supuestos; el criterio `acumulaAdicionales32_2` recoge la bifurcación.
-- **Caso:** persona con discapacidad del 33 % y rendimiento neto de 10.000 €: acumulando, 2.000 + 6.498 + 3.500 = 11.998 €, que se corta en 10.000 € por el número 4.º; sin acumular, 2.000 + 6.498 = 8.498 €.
-- **Fuente:** LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
-
 #### Criterio · [LIRPF 32.2] · `Criterios.acumulaAdicionales32_2`
 
-- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:203`
+- **Dónde:** `LeyEspanola/IRPF/ActividadesEconomicas.lean:198`
 - **Bifurcación:** Art. 32.2.1.º: ¿se acumulan las letras a) y b) cuando concurren sus supuestos? `true` = sí (lectura adoptada, por el «Adicionalmente ... se minorará en las siguientes cuantías»); `false` = solo se aplica la de mayor importe. Caso: persona con discapacidad del 33 % y rendimiento neto de 10.000 €: con `true`, 2.000 + 6.498 + 3.500 = 11.998 €, cortados en 10.000 €; con `false`, 2.000 + 6.498 = 8.498 €. Fuente: LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
 - **Lectura por defecto:** `true`
 - **Caso:** persona con discapacidad del 33 % y rendimiento neto de 10.000 €: con `true`, 2.000 + 6.498 + 3.500 = 11.998 €, cortados en 10.000 €; con `false`, 2.000 + 6.498 = 8.498 €.
@@ -1116,7 +1105,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 51] · `def totalAportacionesPrevisionSocial`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1283`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1290`
 - **Decisión:** el cuadro del art. 52.1.1.º no recorta aquí la aportación del trabajador, porque condiciona el incremento del límite y no el importe de lo aportado; el exceso sobre el cuadro sigue compitiendo por el límite general del art. 52.1, que es la menor entre el 30 por ciento de los rendimientos netos y 1.500 euros más los incrementos.
 - **Caso:** con una contribución empresarial de 500 euros y 3.000 aportados por el trabajador, lo aportado son 3.500 y la reducción 3.250; truncando la aportación del trabajador por el cuadro (1.250) lo aportado serían 1.750 y la reducción se quedaría en 1.750.
 - **Fuente:** LIRPF arts. 51 (aportaciones que dan derecho a reducción) y 52.1 (límite conjunto de la menor entre el 30 por ciento y 1.500 euros más los incrementos), texto consolidado BOE-A-2006-20764.
@@ -1126,7 +1115,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 52.1] · `def incrementoEmpresarialArt52`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1247`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1254`
 - **Decisión:** el cuadro condiciona el incremento de hasta 8.500 euros y no el importe de lo aportado; aquí sólo se computa la aportación del trabajador hasta el máximo del cuadro y su exceso queda para `totalAportacionesPrevisionSocial`.
 - **Caso:** con una contribución empresarial de 500 euros y 3.000 de aportación del trabajador, el incremento es 1.750 (500 más los 1.250 del cuadro) y el límite 3.250, de modo que la reducción llega a 3.250 y no a los 1.750 que saldrían si el cuadro recortara también lo aportado.
 - **Fuente:** LIRPF art. 52.1.1.º («por importe igual o inferior a las cantidades que resulten del siguiente cuadro») y art. 52.1, texto consolidado BOE-A-2006-20764.
@@ -1157,8 +1146,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 57.1] [LIRPF 57.2] [LIRPF 60.1] [LIRPF 58.1] [LIRPF 84.2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
-- **Decisión:** las cuantías del mínimo que el Título IX remite —los 5.550 € del art. 57.1, los incrementos por edad del art. 57.2, el mínimo por discapacidad del art. 60.1 y la tabla del mínimo por descendientes del art. 58.1— se repiten aquí en versión mínima y autocontenida en lugar de importar `LeyEspanola/IRPF/Minimos.lean`, porque `Pruebas/AdversarialesIRPF.lean` comprueba `TributacionConjunta.minimoDelContribuyente` como cuantía suelta (`Centimos`) y porque el art. 84.2.2.º necesita el mínimo del contribuyente sin la edad incorporada, que es la forma que tiene aquí y no la de `Minimos.minimoDelContribuyente`, que la recibe como argumento.
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
+- **Decisión:** las cuantías del mínimo que el Título IX remite —los 5.550 € del art. 57.1, los incrementos por edad del art. 57.2, el mínimo por discapacidad del art. 60.1 y la tabla del mínimo por descendientes del art. 58.1— se toman de `LeyEspanola/IRPF/Minimos.lean`, que las formaliza, pero el art. 84.2.2.º necesita el mínimo del contribuyente sin la edad incorporada: este módulo conserva `minimoDelContribuyente` como la cuantía suelta del art. 57.1 (`Minimos.importeGeneralArt57`) y suma el incremento por edad de cada cónyuge con `Minimos.incrementoPorEdad`, mientras que `Minimos.minimoDelContribuyente` recibe la edad como argumento y da el mínimo de un contribuyente individual.
 - **Caso:** `TributacionConjunta.minimoDelContribuyente` vale 5.550 € y se aplica una sola vez por la unidad familiar, mientras que `Minimos.minimoDelContribuyente 66` vale 6.700 € porque ya suma el incremento por edad.
 - **Fuente:** LIRPF arts. 57.1, 57.2, 58.1 y 60.1, texto consolidado (BOE-A-2006-20764).
 
@@ -1417,21 +1406,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 82.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** la regla 1.ª del art. 82.1 no exige comprobar la convivencia de los hijos menores; solo excluye a «los que, con el consentimiento de los padres, vivan independientes de éstos», y esa exclusión es la que aplica `Persona.cumpleRequisitosHijo`. La convivencia solo se comprueba en la modalidad 2.ª, donde el texto la exige expresamente («todos los hijos que convivan con uno u otro»).
 - **Caso:** un hijo de 10 años interno en un colegio lejos del domicilio familiar sigue integrando la unidad familiar del matrimonio; si la regla 1.ª exigiera convivencia, quedaría fuera.
 - **Fuente:** LIRPF art. 82.1.1.ª.a y art. 82.1.2.ª, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 82.1] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** el art. 82.1.1.ª.b dice «hijos mayores de edad incapacitados judicialmente sujetos a patria potestad prorrogada o rehabilitada». El modelo los describe con dos marcas (`incapacitadoJudicialmente` y `patriaPotestadProrrogada`), que representan igual cualquier otra terminología con que la ley civil designe el apoyo a la persona mayor que sigue sujeta a la potestad de sus padres.
 - **Caso:** un hijo de 30 años con patria potestad prorrogada integra la unidad familiar del matrimonio; con 30 años y sin ella, no.
 - **Fuente:** LIRPF art. 82.1.1.ª.b, texto consolidado (BOE-A-2006-20764).
 
 #### Criterio · [LIRPF 82.1] · `Criterios.excluirMenorIndependienteSinConsentimiento`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:145`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:152`
 - **Bifurcación:** Art. 82.1.1.ª.a: ¿queda fuera de la unidad familiar el hijo menor que vive independiente de los padres **sin** su consentimiento? `false` = no queda fuera (lectura literal, adoptada), porque el precepto solo exceptúa a los que viven independientes «con el consentimiento de los padres»; `true` = sí queda fuera, porque la independencia de hecho excluye igual que la consentida. Caso: un hijo de 17 años que vive con su pareja desde marzo sin consentimiento de los padres: con `false` sigue integrando la unidad familiar y cuenta para la modalidad 1.ª; con `true`, no. Fuente: LIRPF art. 82.1.1.ª.a, texto consolidado (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** un hijo de 17 años que vive con su pareja desde marzo sin consentimiento de los padres: con `false` sigue integrando la unidad familiar y cuenta para la modalidad 1.ª; con `true`, no.
@@ -1442,38 +1431,38 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 83.2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** los 10 días del art. 83.2 se cuentan como días transcurridos desde el requerimiento, sin distinguir naturales o hábiles.
 - **Caso:** requerimiento notificado el 20 de junio: en el modelo la opción manifestada el 30 de junio (diez días después) es válida.
 - **Fuente:** LIRPF art. 83.2 («en el plazo de 10 días a partir del requerimiento»); el precepto no precisa el cómputo, que en el derecho tributario general fija la Ley 58/2003, no incluida en `fuentes/`.
 
-#### Duda · [LIRPF 83.2] · `(módulo)`
+#### Simplificación · [LIRPF 83.2] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
-- **Decisión:** el art. 83.2 prohíbe modificar la opción «una vez finalizado el plazo reglamentario de declaración», pero no fija ese plazo ni su cómputo: los deja a la normativa de desarrollo, que no está en `fuentes/`. El modelo recibe el dato como hecho (`Modificacion.trasElPlazoReglamentario`) y no lo calcula; el carácter estricto del precepto se mantiene, sin margen para una modificación tardía del mismo período.
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
+- **Decisión:** [LIRPF 83.2] el art. 83.2 prohíbe modificar la opción «una vez finalizado el plazo reglamentario de declaración», pero no fija ese plazo ni su cómputo: la Ley lo deja al desarrollo reglamentario y el Reglamento del Impuesto, a su vez, a la orden ministerial que aprueba los modelos y establece «la forma, lugar y plazos de su presentación». El modelo recibe el dato como hecho (`Modificacion.trasElPlazoReglamentario`) y no lo calcula; el carácter estricto del precepto se mantiene, sin margen para una modificación tardía del mismo período.
 - **Caso:** opción por la conjunta ejercitada en la declaración de 2025 y declaración individual presentada después del plazo reglamentario de ese mismo período: no es admisible, porque el precepto no permite modificar la opción del período una vez vencido el plazo.
-- **Fuente:** LIRPF art. 83.2, párrafo segundo, texto consolidado (BOE-A-2006-20764): «La opción ejercitada para un período impositivo no podrá ser modificada con posterioridad respecto del mismo una vez finalizado el plazo reglamentario de declaración».
+- **Fuente:** LIRPF art. 83.2, párrafo segundo, texto consolidado (BOE-A-2006-20764): «La opción ejercitada para un período impositivo no podrá ser modificada con posterioridad respecto del mismo una vez finalizado el plazo reglamentario de declaración», y art. 61.5 del Reglamento del Impuesto, aprobado por el Real Decreto 439/2007, de 30 de marzo (BOE-A-2007-6820): «El Ministro de Economía y Hacienda aprobará los modelos de declaración y establecerá la forma, lugar y plazos de su presentación».
 
 
 ### Artículo 84
 
 #### Simplificación · [LIRPF 84.2] [LIRPF 56.3] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** el ajuste del mínimo personal y familiar para el cálculo del gravamen autonómico que el art. 84.2.2.º remite al art. 56.3 se recibe como parámetro (`ajusteAutonomico`), porque sus importes los aprueba cada comunidad autónoma y el texto no fija cifra.
 - **Caso:** una comunidad autónoma que incremente el mínimo en 200 € lo pasa como parámetro; el modelo no fija ninguna cifra por su cuenta.
 - **Fuente:** LIRPF art. 84.2.2.º y art. 56.3, que remite a la Ley 22/2009, de 18 de diciembre.
 
 #### Simplificación · [LIRPF 84.2] [LIRPF 51] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** el art. 84.2.3.º y el art. 84.2.4.º sitúan la reducción por tributación conjunta en la base imponible «con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición adicional undécima». Este módulo la aplica sobre la base imponible que recibe y no modela el orden frente a esas otras reducciones, cuyos límites y cuantías están en `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean`: la prioridad del precepto se traduce en que la reducción conjunta se calcula sobre la base sin minorar y en que su remanente pasa a la base del ahorro antes de aquellas.
 - **Caso:** base imponible general de 2.000 €, aportación de 1.500 € a un plan de pensiones (art. 51) y reducción conjunta de 3.400 €: por el orden del precepto los 2.000 € de la base general los absorbe la reducción conjunta, 1.400 € de remanente minoran la base del ahorro y la aportación al plan ya no reduce nada; con el orden inverso la aportación absorbería 1.500 €, la reducción conjunta solo 500 € y pasarían 2.900 € al ahorro.
 - **Fuente:** LIRPF arts. 84.2.3.º y 84.2.4.º, texto consolidado (BOE-A-2006-20764): «la base imponible, con carácter previo a las reducciones previstas en los artículos 51, 53 y 54 y en la disposición adicional undécima de esta Ley, se reducirá en 3.400 euros anuales».
 
 #### Simplificación · [LIRPF 84.6] [LIRPF 11] · `(módulo)`
 
-- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:3`
+- **Dónde:** `LeyEspanola/IRPF/TributacionConjunta.lean:6`
 - **Decisión:** el prorrateo de la deuda del art. 84.6 se calcula con división entera truncada en céntimos, de modo que los prorrateos pueden sumar algún céntimo menos que la cuota.
 - **Caso:** cuota de 100 céntimos entre tres miembros con rentas iguales: 33 céntimos cada uno y 1 céntimo sin repartir.
 - **Fuente:** LIRPF art. 84.6 y, para el redondeo al céntimo, el art. 11 de la Ley 46/1998 que ya cita `LeyEspanola/IRPF/Tipos.lean`.
@@ -1584,12 +1573,12 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** cuenta con 160.000 euros de aportaciones pendientes: con `false` hay disposición total presunta en la fecha del exceso, sin la exclusión de gravamen del art. 95 ter.4; con `true` el régimen sigue y solo los 10.000 euros de exceso quedan al margen.
 - **Fuente:** BOE-A-2006-20764, art. 95 ter.1.f, párrafo primero, y art. 95 ter.9, párrafos primero y segundo.
 
-#### Duda · [LIRPF 95.1] [LIRPF 95.3] · `def diferenciaImputable95`
+#### Simplificación · [LIRPF 95.1] [LIRPF 95.3] · `def diferenciaImputable95`
 
 - **Dónde:** `LeyEspanola/IRPF/RegimenesInternacionales.lean:1838`
-- **Decisión:** el art. 95.3 fija la presunción en el 15 % del «valor de adquisición», sin precisar si en ejercicios posteriores debe tomarse el valor original o el valor ya minorado por los beneficios distribuidos del art. 95.2; el parámetro `valorDeAdquisicion` permite pasar cualquiera de ambos.
+- **Decisión:** el art. 95.3 fija la presunción en el 15 % del «valor de adquisición», sin precisar si en ejercicios posteriores debe tomarse el valor original o el valor ya minorado por los beneficios distribuidos del art. 95.2, y solo el apartado 4 dice expresamente que se tome el valor «que resulte de la aplicación de lo previsto en los apartados anteriores», y lo dice a efectos de la transmisión o reembolso. El modelo recibe el valor de adquisición como parámetro y no elige entre los dos: el que corresponda lo determina quien tenga los datos del apartado 2.
 - **Caso:** con 20.000 € de adquisición original y 5.000 € de beneficios distribuidos, el 15 % da 3.000 € sobre el valor original o 2.250 € sobre el valor minorado.
-- **Fuente:** art. 95.2 y 95.3 LIRPF.
+- **Fuente:** arts. 95.2, 95.3 y 95.4 LIRPF (BOE-A-2006-20764): «Los beneficios distribuidos por la institución de inversión colectiva no se imputarán y minorarán el valor de adquisición de la participación», «Se presumirá, salvo prueba en contrario, que la diferencia a que se refiere el apartado 1 es el 15 por ciento del valor de adquisición de la acción o participación» y «debiendo tomarse a estos efectos como valor de adquisición el que resulte de la aplicación de lo previsto en los apartados anteriores».
 
 
 ### Artículo 96
@@ -1757,13 +1746,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** una ganancia anterior al 20 de enero de 2006 de 100.000 € de un inmueble con 15 años de permanencia a 31-12-1996, un valor de transmisión de 300.000 € y 100.000 € ya consumidos en transmisiones desde 2015 (suma exacta de 400.000 €): con `true` la parte queda no sujeta y no se integra nada; con `false` se integra la totalidad de los 100.000 €.
 - **Fuente:** BOE-A-2006-20764, DT 9.ª, regla 1.ª, letras c) («cuando sea inferior a 400.000 euros la suma del valor de transmisión del elemento patrimonial y la cuantía a que se refiere la letra b) anterior») y d) («cuando sea superior a 400.000 euros la suma ... pero el resultado de lo dispuesto en la letra b) anterior sea inferior a 400.000 euros»).
 
-#### Fricción · — · `(módulo)`
-
-- **Dónde:** `LeyEspanola/IRPF/ValoracionYLoterias.lean:3`
-- **Decisión:** * La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención.
-- **Caso:** décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero.
-- **Fuente:** LIRPF DA 33.2, párrafo primero («igual o inferior»), y DA 33.7, párrafo segundo («inferior al importe exento»).
-
 #### Interpretación · — · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/ValoracionYLoterias.lean:3`
@@ -1791,7 +1773,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 95ter.4] · `def exclusionDeGravamen95ter`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesInternacionales.lean:2066`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesInternacionales.lean:2073`
 - **Decisión:** el límite de 10.000 euros se aplica a la ganancia de cada disposición; el texto lo fija «por contribuyente en aplicación de este régimen», es decir, acumulado, y este módulo no lleva el acumulado de ejercicios anteriores.
 - **Caso:** dos disposiciones en años distintos, cada una con 8.000 euros de ganancia de aportaciones de más de cinco años: el módulo excluye los 8.000 euros de cada una (16.000 en total) y el límite acumulado solo habría excluido 10.000.
 - **Fuente:** BOE-A-2006-20764, art. 95 ter.4, letra a) («cuantía máxima total de 10.000 euros por contribuyente en aplicación de este régimen»).
@@ -1842,6 +1824,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Disposición DA33
+
+#### Fricción · [LIRPF DA33.2] [LIRPF DA33.7] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ValoracionYLoterias.lean:3`
+- **Decisión:** * [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención.
+- **Caso:** décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero.
+- **Fuente:** LIRPF DA 33.2, párrafo primero («igual o inferior»), y DA 33.7, párrafo segundo («inferior al importe exento»).
 
 #### Interpretación · [LIRPF DA33.2] · `def cuantiaExenta`
 
