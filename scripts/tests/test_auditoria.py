@@ -180,5 +180,55 @@ class Comprobacion(unittest.TestCase):
             self.assertEqual(auditoria.comprobar("uno\n"), 1)
 
 
+class OtraLey(unittest.TestCase):
+    """La auditoría vale para cualquier ley registrada: la Ley del IRPF cita `[LIRPF …]` y su
+    informe sale de sus módulos, no de los de la Constitución."""
+
+    def test_las_citas_del_irpf_se_leen_con_su_sigla(self):
+        ley = auditoria.norma.LEYES["IRPF"]
+        self.assertEqual(auditoria.citas_de("ver [LIRPF 93.1] y [LIRPF 61 bis]", ley), ["93.1", "61bis"])
+        self.assertEqual(auditoria.citas_de("[LIRPF DT38, párrafo tercero]", ley), ["DT38"])
+        self.assertEqual(auditoria.citas_de("ver [LIRPF 89.1.1.ª]", ley), ["89.1"])
+
+    def test_una_cita_del_irpf_no_cuenta_como_cita_constitucional(self):
+        # Leídas con la ley por defecto, las citas de la Ley del IRPF no son citas de la Constitución.
+        self.assertEqual(auditoria.citas_de("[LIRPF 93.1] y [LIRPF DA33]"), [])
+        self.assertEqual(auditoria.citas_de("[CE 93.1]"), ["93.1"])
+
+    def test_cada_ley_cuenta_solo_sus_modulos(self):
+        ce = [str(f.relative_to(auditoria.RAIZ)) for f in auditoria.modulos_de(auditoria.LEYES["CE"])]
+        irpf = [str(f.relative_to(auditoria.RAIZ)) for f in auditoria.modulos_de(auditoria.LEYES["IRPF"])]
+        self.assertIn("LeyEspanola/CE/TituloIII/Leyes.lean", ce)
+        self.assertNotIn("LeyEspanola/CE/TituloIII/Leyes.lean", irpf)
+        self.assertIn("LeyEspanola/IRPF/Gestion.lean", irpf)
+        self.assertNotIn("LeyEspanola/IRPF/Gestion.lean", ce)
+        # La Constitución cuenta también el vocabulario común y sus pruebas adversariales.
+        self.assertIn("LeyEspanola/Nucleo/Votacion.lean", ce)
+        self.assertIn("LeyEspanola/Pruebas/AdversarialesB.lean", ce)
+        self.assertIn("LeyEspanola/Pruebas/AdversarialesIRPF.lean", irpf)
+        self.assertNotIn("LeyEspanola/Pruebas/AdversarialesB.lean", irpf)
+
+    def test_el_informe_de_cada_ley_lleva_su_titulo_y_su_registro(self):
+        for clave, titulo, sigla in (("CE", "de la Constitución", "CE"),
+                                     ("IRPF", "de la Ley 35/2006", "LIRPF")):
+            ley = auditoria.norma.LEYES[clave]
+            texto = auditoria.informe([], ley, comprobar_build=False)
+            self.assertIn(titulo, texto.splitlines()[0])
+            self.assertIn(f"`fuentes/remisiones/{clave}.tsv`", texto)
+
+    def test_el_check_compara_con_el_fichero_de_su_ley(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "auditoria").mkdir()
+            (raiz / "auditoria/IRPF.md").write_text("uno\ndos\n", encoding="utf-8")
+            with mock.patch.object(auditoria, "RAIZ", raiz), \
+                    contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(auditoria.comprobar("uno\ndos\n", auditoria.norma.LEYES["IRPF"]), 0)
+                self.assertEqual(auditoria.comprobar("uno\ntres\n", auditoria.norma.LEYES["IRPF"]), 1)
+                # El informe de la Constitución no existe en esa raíz: es un error, no un «al día».
+                self.assertEqual(auditoria.comprobar("uno\ndos\n"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
