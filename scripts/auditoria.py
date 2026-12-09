@@ -336,7 +336,9 @@ def nivel_mecanico(ley: norma.Ley) -> list[str]:
     ).strip()
     n_enlaces = sum(1 for f in modulos_de(ley)
                     for l in f.read_text(encoding="utf-8").splitlines() if "ENLACE" in l)
-    lineas = [f"- **Cobertura de citas** (`scripts/norma.py cobertura`): {cob.splitlines()[0] if cob else '?'}"]
+    lineas = [f"- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que "
+              f"solo se cita como «no formalizado» (`scripts/norma.py cobertura`): "
+              f"{cob.splitlines()[0] if cob else '?'}"]
     if ley.rango:
         # La ley que no se ha formalizado entera: se mide también el trozo que sí se revisa.
         cd, art = correr("cobertura", "--ley", ley.clave, "--rango", ley.rango)

@@ -4,11 +4,12 @@
 # que no queda ningún candidato de error de redacción sin triar y detecta apartados reformados
 # desde que se formalizaron (manifiesto de huellas).
 #
-# Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley CE|IRPF]
+# Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley LEY]
 #
-# Sin argumentos comprueba las dos leyes formalizadas (la Constitución y la Ley 35/2006, del IRPF).
-# Con un módulo, solo la ley de ese módulo, y con --rango, solo ese tramo de apartados; así se trabaja
-# módulo a módulo sin arrastrar la comprobación de la otra ley. `--ley` fuerza una sola ley.
+# Sin argumentos comprueba todas las leyes registradas en `scripts/norma.py` (hoy, la Constitución y
+# la Ley 35/2006, del IRPF; mañana, las que se añadan a `LEYES`). Con un módulo, solo la ley de ese
+# módulo, y con --rango, solo ese tramo de apartados; así se trabaja módulo a módulo sin arrastrar
+# la comprobación de las demás. `--ley` fuerza una sola ley.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -25,14 +26,23 @@ while [ $# -gt 0 ]; do
 done
 modulo="${modulo:-LeyEspanola}"
 
+# Las leyes salen del registro de `scripts/norma.py` (`leyes --detalle`), no de una lista escrita
+# aquí: formalizar una ley nueva solo se toca en el registro. Con `--ley` se fuerza una, y sin él
+# `--modulo` dice qué leyes cubre el módulo que se compila; el árbol entero y el vocabulario
+# compartido (`LeyEspanola/Nucleo`) cubren todas.
+claves=()
+modos=()
 if [ -n "$ley" ]; then
-  leyes=("$ley")
-elif [ -z "$modulo" ] || [ "$modulo" = "LeyEspanola" ]; then
-  leyes=(CE IRPF)                       # la comprobación completa: las dos leyes
-elif [[ "$modulo" == LeyEspanola.IRPF* ]]; then
-  leyes=(IRPF)                          # un módulo suelto: solo su ley
+  criterio=(--ley "$ley")
 else
-  leyes=(CE)
+  criterio=(--modulo "$modulo")
+fi
+while IFS=$'\t' read -r clave _ modo; do
+  [ -n "$clave" ] && { claves+=("$clave"); modos+=("${modo:-validar}"); }
+done < <(python3 -I scripts/norma.py leyes --detalle "${criterio[@]}")
+if [ "${#claves[@]}" -eq 0 ]; then
+  echo "Error: scripts/norma.py leyes no devuelve ninguna ley (¿«${ley:-$modulo}»?)" >&2
+  exit 2
 fi
 
 fallo=0
@@ -69,7 +79,8 @@ else
   echo "ninguno"
 fi
 
-for l in "${leyes[@]}"; do
+for i in "${!claves[@]}"; do
+  l="${claves[$i]}"
   echo "== [$l] Cobertura"
   uso="${rango:-$(python3 -I scripts/norma.py rango --ley "$l")}"
   if [ -n "$uso" ]; then
@@ -78,12 +89,12 @@ for l in "${leyes[@]}"; do
     python3 -I scripts/norma.py cobertura --faltan --ley "$l" || fallo=1
   fi
 
-  if [ "$l" = "CE" ]; then
-    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/CE.tsv contra el texto)"
+  echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
+  if [ "${modos[$i]}" = "lean" ]; then
+    # La ley con el registro tipado en Lean: el módulo generado tiene que estar al día.
     python3 -I scripts/remisiones.py lean --check \
-      && echo "coherente" || { echo "el registro no casa con el texto o CE/Remisiones.lean no está regenerado"; fallo=1; }
+      && echo "coherente" || { echo "el registro no casa con el texto o LeyEspanola/$l/Remisiones.lean no está regenerado"; fallo=1; }
   else
-    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
     python3 -I scripts/remisiones.py validar --ley "$l" || fallo=1
   fi
 

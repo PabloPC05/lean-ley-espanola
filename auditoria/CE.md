@@ -76,7 +76,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (b) Comprobación mecánica (scripts)
 
-- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 425/425 (100 %), de ellos marcados «no formalizado»: 36
+- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que solo se cita como «no formalizado» (`scripts/norma.py cobertura`): Apartados citados: 425/425 (100 %); formalizados ejecutables: 389/425 (92 %); citados como no formalizado: 36/425 (8 %)
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 425 apartados coinciden con el manifiesto
 - **Remisiones sin tipar** (`-- ENLACE`): 2
