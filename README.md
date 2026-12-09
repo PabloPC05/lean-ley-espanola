@@ -33,6 +33,21 @@ Reglamentos del Congreso y del Senado…).
 
 Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
 
+## Explorador web
+
+Un explorador estático (texto oficial, reglas que lo citan, notas interpretativas, lagunas,
+procedimientos y grafo de módulos) generado desde el repositorio:
+
+```
+python3 scripts/web.py && python3 -m http.server -d web
+```
+
+Las fuentes del front end están en `web-src/`; `web/` es salida generada (ignorada por git). Todas
+las URLs son relativas, así que se sirve desde cualquier subruta. Se publica en el portfolio con
+`scripts/publicar_en_portfolio.sh <ruta-al-portfolio>`, que lo copia a
+`public/lean-ley-espanola/explorador/`. Usa los colores y tipografías de ppardocotos.com (fuentes
+locales en `web-src/fonts/`, licencia OFL).
+
 ## Licencia
 
 El código, la formalización en Lean y los scripts se publican bajo licencia [Apache-2.0](LICENSE).
