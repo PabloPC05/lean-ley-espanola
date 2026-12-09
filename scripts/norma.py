@@ -3,27 +3,34 @@
 
   scripts/norma.py articulo 167            texto del artículo 167 de la CE
   scripts/norma.py articulo 'DT4'          disposición transitoria cuarta (DA, DT, DD, DF)
+  scripts/norma.py articulo 93.1 --ley IRPF              la Ley 35/2006 del IRPF
   scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md   otra norma (aquí, el
                                            Reglamento del Congreso; ver fuentes/FUENTES.md)
   scripts/norma.py apartados               lista de apartados citables ([CE 167.1], ...)
   scripts/norma.py estructura              genera LeyEspanola/CE/Estructura.lean
-  scripts/norma.py cobertura [--faltan] [--rango 66-80]
+  scripts/norma.py cobertura [--faltan] [--rango 66-80] [--ley IRPF]
                                            qué apartados están citados en los .lean; con --faltan
                                            sale 1 si alguno del rango queda sin citar
   scripts/norma.py manifiesto [--aceptar 69.3 ...]   huella del texto de cada apartado
   scripts/norma.py desfase                 apartados cuyo texto cambió desde el manifiesto y
                                            qué declaraciones .lean los citan
+  scripts/norma.py rango                   el rango que se comprueba de la ley cuando no se le da
+                                           otro (`comprobar.sh` lo usa: 1-108 en el IRPF, nada en la CE)
 
-La norma por defecto es la Constitución (`--norma` para otra). Las citas que imprime llevan la
-sigla de `--sigla`; sin ella, «CE» para la Constitución y el identificador BOE de la norma
-(`BOE-A-1982-5196`) para cualquier otra, para no etiquetar como constitucional un texto ajeno.
+Las normas que tienen formalización en Lean están en `LEYES` y se eligen con `--ley` (por
+defecto, la Constitución): cada una fija su texto en `fuentes/es/`, el directorio de módulos que
+la formaliza y el formato de sus citas (`[CE 87.1]`, `[LIRPF 93.1]`). `--norma` sigue sirviendo
+para leer cualquier otra norma de `fuentes/es/` (una ley de desarrollo, el Reglamento del
+Congreso). Las citas que imprime llevan la sigla de `--sigla`; sin ella, «CE» para la
+Constitución y el identificador BOE de la norma (`BOE-A-1982-5196`) para cualquier otra, para no
+etiquetar como constitucional un texto ajeno.
 """
 from __future__ import annotations
 
 import argparse
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -32,7 +39,16 @@ NORMA_CE = RAIZ / "fuentes/es/BOE-A-1978-31229.md"
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 ORDINALES = {
     "primera": 1, "segunda": 2, "tercera": 3, "cuarta": 4, "quinta": 5,
-    "sexta": 6, "séptima": 7, "octava": 8, "novena": 9,
+    "sexta": 6, "séptima": 7, "octava": 8, "novena": 9, "décima": 10,
+    "undécima": 11, "duodécima": 12, "decimotercera": 13, "decimocuarta": 14,
+    "decimoquinta": 15, "decimosexta": 16, "decimoséptima": 17, "decimoctava": 18,
+    "decimonovena": 19,
+}
+# Las decenas, con la variante masculina que a veces trae el BOE («trigésimo segunda»).
+DECENAS = {
+    "vigésima": 20, "vigésimo": 20, "trigésima": 30, "trigésimo": 30,
+    "cuadragésima": 40, "cuadragésimo": 40, "quincuagésima": 50, "quincuagésimo": 50,
+    "sexagésima": 60, "sexagésimo": 60,
 }
 CAPITULOS = {
     "PRIMERO": 1, "SEGUNDO": 2, "TERCERO": 3, "CUARTO": 4, "QUINTO": 5,
@@ -74,6 +90,77 @@ def romano_a_int(r: str) -> int | None:
     return n
 
 
+def ordinal_de(texto: str) -> str | None:
+    """«decimonovena» → "19"; «vigésima primera» → "21"; «» → ""; si no se entiende, `None`.
+
+    El BOE numera las disposiciones con ordinales en palabras, una o dos («vigésima primera»), y a
+    veces con la concordancia cambiada («trigésimo segunda»). La clave citable los reduce a cifras:
+    «Disposición adicional decimonovena» → `DA19`.
+    """
+    t = texto.strip().lower().rstrip(".")
+    if not t:
+        return ""
+    if t in ORDINALES:
+        return str(ORDINALES[t])
+    if t in DECENAS:
+        return str(DECENAS[t])
+    partes = t.split()
+    if len(partes) == 2 and partes[0] in DECENAS and partes[1] in ORDINALES:
+        return str(DECENAS[partes[0]] + ORDINALES[partes[1]])
+    return None
+
+
+@dataclass(frozen=True)
+class Ley:
+    """Una norma con formalización en Lean: su texto, sus módulos y el formato de sus citas."""
+
+    clave: str            # nombre corto del registro: "CE", "IRPF"
+    nombre: str           # cómo se llama en los informes
+    sigla: str            # etiqueta de las citas: "CE", "LIRPF"
+    norma: Path           # texto consolidado en fuentes/es/
+    modulo: str           # directorio de módulos que la formaliza
+    cita: re.Pattern      # citas de sus apartados en los .lean
+    rango: str | None     # rango que comprueba `comprobar.sh` si no se le da otro
+    ejemplo: str          # apartado de ejemplo en la cabecera del manifiesto
+    articulos: int        # número del último artículo (para no leer como cita un «art. 190»)
+
+    def citas_de(self, texto: str) -> list[str]:
+        """Claves citadas en `texto` («[LIRPF 89.1.1.ª]» → "89.1"), sin repetir."""
+        vistas: list[str] = []
+        for m in self.cita.finditer(texto):
+            clave = re.sub(r"\s+", "", m.group(1))
+            clave += f".{m.group(2)}" if m.group(2) else ""
+            if clave not in vistas:
+                vistas.append(clave)
+        return vistas
+
+
+LEYES = {
+    "CE": Ley(clave="CE", nombre="la Constitución", sigla="CE", norma=NORMA_CE,
+              modulo="LeyEspanola/CE",
+              cita=re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
+              rango=None, ejemplo="69.3", articulos=169),
+    "IRPF": Ley(clave="IRPF", nombre="la Ley 35/2006, del IRPF", sigla="LIRPF",
+                norma=RAIZ / "fuentes/es/BOE-A-2006-20764.md", modulo="LeyEspanola/IRPF",
+                cita=re.compile(r"\[LIRPF (\d+(?:\s?(?:bis|ter))?|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
+                rango="1-108", ejemplo="23.2", articulos=108),
+}
+
+
+# Las pruebas adversariales escritas contra cada ley (`LeyEspanola/Pruebas/`).
+PRUEBAS = {
+    "CE": ("LeyEspanola/Pruebas/AdversarialesA.lean", "LeyEspanola/Pruebas/AdversarialesB.lean"),
+    "IRPF": ("LeyEspanola/Pruebas/AdversarialesIRPF.lean",),
+}
+
+
+def ley_de(clave: str) -> Ley:
+    """La ley registrada con ese nombre; si no está, lo dice con las que hay."""
+    if clave not in LEYES:
+        raise SystemExit(f"Error: ley desconocida {clave!r}: usa --ley {' o '.join(LEYES)}")
+    return LEYES[clave]
+
+
 @dataclass
 class Precepto:
     clave: str                 # "167", "DT4", "DD"
@@ -89,6 +176,16 @@ class Precepto:
     def apartados(self) -> list[str]:
         nums = [m.group(1) for l in self.lineas if (m := re.match(r"^(\d+)\\\.", l))]
         return [f"{self.clave}.{n}" for n in nums] if nums else [self.clave]
+
+
+def clave_de_articulo(encabezado: str) -> str:
+    """«167» → "167"; «61 bis. Reducciones» → "61bis"; «cuarenta y uno» → "41".
+
+    La Constitución rotula el artículo sin más; la Ley del IRPF le añade un título tras el punto
+    («Artículo 17. Rendimientos íntegros del trabajo.»), así que la clave es lo que va antes del
+    primer punto.
+    """
+    return numero_de(encabezado.split(".")[0])
 
 
 def leer(ruta: Path) -> list[Precepto]:
@@ -109,12 +206,17 @@ def leer(ruta: Path) -> list[Precepto]:
             seccion, actual = int(m.group(1)), None
             continue
         if m := re.match(r"^###### Artículo (.+)$", linea):
-            actual = Precepto(numero_de(m.group(1)), titulo, capitulo, seccion)
+            actual = Precepto(clave_de_articulo(m.group(1)), titulo, capitulo, seccion)
             preceptos.append(actual)
             continue
-        if m := re.match(r"^###### Disposici[óo]n (adicional|transitoria|derogatoria|final)\s*(\w*)", linea, re.I):
+        if m := re.match(r"^###### Disposici[óo]n (adicional|transitoria|derogatoria|final)\b(.*)$",
+                         linea, re.I):
             tipo = TIPOS_DISP[m.group(1).lower()]
-            ordinal = ORDINALES.get(m.group(2).rstrip("."), "") if m.group(2) else ""
+            # El ordinal va tras el tipo y acaba en el punto que abre el título («cuarta. Estado
+            # de alarma», «sexagésima séptima. Deducciones»).
+            ordinal = ordinal_de(m.group(2).split(".")[0])
+            if ordinal is None:
+                raise SystemExit(f"Error: no se entiende el ordinal de «{linea.strip()}»")
             actual = Precepto(f"{tipo}{ordinal}", None, None, None)
             preceptos.append(actual)
             continue
@@ -256,17 +358,17 @@ def en_rango(clave: str, rango: str | None) -> bool:
     return False
 
 
-def leer_citas() -> tuple[dict[str, list[str]], set[str], dict[str, str]]:
-    """Citas `[CE x.y]` de los .lean: (clave → «fichero:línea», claves marcadas «no formalizado»,
-    clave → motivo escrito tras «no formalizado:»)."""
+def leer_citas(ley: Ley) -> tuple[dict[str, list[str]], set[str], dict[str, str]]:
+    """Citas `[CE x.y]` (o `[LIRPF x.y]`) de los .lean: (clave → «fichero:línea», claves marcadas
+    «no formalizado», clave → motivo escrito tras «no formalizado:»)."""
     citados: dict[str, list[str]] = {}
     no_formalizados: set[str] = set()
     motivos: dict[str, str] = {}
     for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
         lineas = f.read_text(encoding="utf-8").splitlines()
         for i, linea in enumerate(lineas, 1):
-            for m in CITA.finditer(linea):
-                clave = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+            for m in ley.cita.finditer(linea):
+                clave = re.sub(r"\s+", "", m.group(1)) + (f".{m.group(2)}" if m.group(2) else "")
                 citados.setdefault(clave, []).append(f"{f.relative_to(RAIZ)}:{i}")
                 if "no formalizado" in linea.lower():
                     no_formalizados.add(clave)
@@ -280,8 +382,10 @@ def leer_citas() -> tuple[dict[str, list[str]], set[str], dict[str, str]]:
     return citados, no_formalizados, motivos
 
 
-def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int:
-    citados, no_formalizados, _ = leer_citas()
+def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None,
+              ley: Ley | None = None) -> int:
+    ley = ley or LEYES["CE"]
+    citados, no_formalizados, _ = leer_citas(ley)
     validas = {p.clave for p in preceptos} | {a for p in preceptos for a in p.apartados()}
     inexistentes = sorted(set(citados) - validas)
     total = cubiertos = nf = 0
@@ -300,7 +404,8 @@ def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int
     if total == 0:
         print(f"Error: --rango {rango!r} no selecciona ningún apartado de la norma", file=sys.stderr)
         return 1
-    print(f"Apartados citados: {cubiertos}/{total} ({100 * cubiertos / total:.0f} %), "
+    alcance = f" del rango {rango}" if rango else ""
+    print(f"Apartados citados{alcance}: {cubiertos}/{total} ({100 * cubiertos / total:.0f} %), "
           f"de ellos marcados «no formalizado»: {nf}")
     fallo = 0
     if faltan and pendientes:
@@ -309,7 +414,7 @@ def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int
     if inexistentes:
         print("ERROR: citas a preceptos que no existen:")
         for c in inexistentes:
-            print(f"  [CE {c}] en {', '.join(citados[c])}")
+            print(f"  [{ley.sigla} {c}] en {', '.join(citados[c])}")
         fallo = 1
     return fallo
 
@@ -358,7 +463,8 @@ def leer_manifiesto(ruta: Path) -> dict[str, str]:
     return res
 
 
-def escribir_manifiesto(norma: Path, preceptos: list[Precepto], solo: list[str] | None) -> int:
+def escribir_manifiesto(norma: Path, preceptos: list[Precepto], solo: list[str] | None,
+                        ejemplo: str = "69.3") -> int:
     ruta = ruta_manifiesto(norma)
     actual = {c: huella(t) for c, t in textos_por_apartado(preceptos).items()}
     previo = leer_manifiesto(ruta)
@@ -385,7 +491,8 @@ def escribir_manifiesto(norma: Path, preceptos: list[Precepto], solo: list[str] 
     orden = [c for c in actual if c in nuevo] + sorted(c for c in nuevo if c not in actual)
     cab = (f"# Huella (sha256 normalizado, 16 hex) del texto de cada apartado de {norma.name}\n"
            "# tal como estaba cuando se formalizó. Generado por scripts/norma.py manifiesto.\n"
-           "# Tras revisar los .lean de un apartado reformado: scripts/norma.py manifiesto --aceptar 69.3\n")
+           "# Tras revisar los .lean de un apartado reformado: scripts/norma.py manifiesto "
+           f"--aceptar {ejemplo}\n")
     ruta.write_text(cab + "".join(f"{c}\t{nuevo[c]}\n" for c in orden), encoding="utf-8")
     print(f"Escrito {ruta.relative_to(RAIZ)}: {len(nuevo)} apartados")
     return 0
@@ -395,14 +502,15 @@ DECL_LEAN = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|nonco
                        r"(?:def|theorem|lemma|structure|inductive|abbrev|instance|example|class)\s+([^\s:(\[{]*)")
 
 
-def citas_por_clave() -> dict[str, list[str]]:
+def citas_por_clave(ley: Ley | None = None) -> dict[str, list[str]]:
     """clave → lista de «fichero:línea (declaración)» que la citan."""
+    ley = ley or LEYES["CE"]
     res: dict[str, list[str]] = {}
     for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
         lineas = f.read_text(encoding="utf-8").splitlines()
         for i, linea in enumerate(lineas):
-            for m in CITA.finditer(linea):
-                clave = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+            for m in ley.cita.finditer(linea):
+                clave = re.sub(r"\s+", "", m.group(1)) + (f".{m.group(2)}" if m.group(2) else "")
                 decl = "(módulo)"
                 for j in range(i, min(i + 60, len(lineas))):
                     if "-/" in lineas[j]:
@@ -415,7 +523,8 @@ def citas_por_clave() -> dict[str, list[str]]:
     return res
 
 
-def desfase(norma: Path, preceptos: list[Precepto], sigla: str) -> int:
+def desfase(norma: Path, preceptos: list[Precepto], sigla: str,
+            ley: Ley | None = None) -> int:
     ruta = ruta_manifiesto(norma)
     previo = leer_manifiesto(ruta)
     if not previo:
@@ -428,7 +537,7 @@ def desfase(norma: Path, preceptos: list[Precepto], sigla: str) -> int:
     if not (cambiados or nuevos or quitados):
         print(f"Sin desfase: los {len(actual)} apartados coinciden con el manifiesto")
         return 0
-    citas = citas_por_clave()
+    citas = citas_por_clave(ley)
     print("DESFASE entre fuentes/ y el manifiesto (texto reformado desde que se formalizó):")
     for etiqueta, lista in (("cambiado", cambiados), ("nuevo", nuevos), ("desaparecido", quitados)):
         for c in lista:
@@ -443,9 +552,13 @@ def desfase(norma: Path, preceptos: list[Precepto], sigla: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura", "manifiesto", "desfase"])
+    ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura", "manifiesto",
+                                      "desfase", "rango"])
     ap.add_argument("args", nargs="*")
-    ap.add_argument("--norma", type=Path, default=NORMA_CE)
+    ap.add_argument("--ley", choices=list(LEYES), default="CE",
+                    help="norma formalizada sobre la que se trabaja (por defecto, CE)")
+    ap.add_argument("--norma", type=Path,
+                    help="texto suelto de fuentes/es/ (una ley de desarrollo); manda sobre --ley")
     ap.add_argument("--sigla", metavar="SIGLA",
                     help="sigla de las citas que imprime (por defecto: CE para la Constitución, "
                          "el identificador BOE de la norma para las demás)")
@@ -456,8 +569,13 @@ def main() -> int:
     if a.rango is not None and (problema := validar_rango(a.rango)):
         print(f"Error: --rango {a.rango!r}: {problema}", file=sys.stderr)
         return 1
-    sigla = sigla_de(a.norma, a.sigla)
-    preceptos = leer(a.norma)
+    ley = ley_de(a.ley)
+    norma = a.norma or ley.norma
+    # Un texto suelto (`--norma`) se etiqueta con su identificador BOE, no con la sigla de la ley.
+    sigla = sigla_de(norma, a.sigla) if a.norma else (a.sigla or ley.sigla)
+    cita = ley.cita if norma.resolve() == ley.norma.resolve() else CITA
+    ley = replace(ley, norma=norma, sigla=sigla, cita=cita)
+    preceptos = leer(norma)
     if a.orden == "articulo":
         claves = {p.clave: p for p in preceptos}
         for c in a.args:
@@ -476,16 +594,22 @@ def main() -> int:
     elif a.orden == "apartados":
         for p in preceptos:
             print(" ".join(p.apartados()))
+    elif a.orden == "rango":
+        print(ley.rango or "")
     elif a.orden == "estructura":
+        if ley.clave != "CE":
+            print(f"Error: la estructura generada solo existe para la Constitución, no para "
+                  f"{ley.nombre}", file=sys.stderr)
+            return 1
         destino = RAIZ / "LeyEspanola/CE/Estructura.lean"
         destino.write_text(lean_estructura(preceptos), encoding="utf-8")
         print(f"Escrito {destino.relative_to(RAIZ)}")
     elif a.orden == "manifiesto":
-        return escribir_manifiesto(a.norma, preceptos, a.aceptar)
+        return escribir_manifiesto(norma, preceptos, a.aceptar, ley.ejemplo)
     elif a.orden == "desfase":
-        return desfase(a.norma, preceptos, sigla)
+        return desfase(norma, preceptos, sigla, ley)
     else:
-        return cobertura(preceptos, a.faltan, a.rango)
+        return cobertura(preceptos, a.faltan, a.rango, ley)
     return 0
 
 

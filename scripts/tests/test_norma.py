@@ -76,6 +76,82 @@ class Cobertura(unittest.TestCase):
         self.assertEqual(codigo, 0)
         self.assertIn("Apartados citados: 3/3", salida)
 
+    def test_con_la_ley_del_irpf_se_cuentan_sus_citas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "LeyEspanola").mkdir()
+            (raiz / "LeyEspanola/Falso.lean").write_text("-- [LIRPF 87.1] [LIRPF 87.2]\n-- [LIRPF 88]\n",
+                                                         encoding="utf-8")
+            salida = io.StringIO()
+            with mock.patch.object(norma, "RAIZ", raiz), contextlib.redirect_stdout(salida):
+                codigo = norma.cobertura(self.PRECEPTOS, faltan=True, rango=None,
+                                         ley=norma.LEYES["IRPF"])
+        self.assertEqual(codigo, 0)
+        self.assertIn("Apartados citados: 3/3", salida.getvalue())
+
+    def test_el_rango_se_dice_en_la_linea_de_cobertura(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "LeyEspanola").mkdir()
+            (raiz / "LeyEspanola/Falso.lean").write_text("-- [CE 87.1] [CE 87.2]\n", encoding="utf-8")
+            salida = io.StringIO()
+            with mock.patch.object(norma, "RAIZ", raiz), contextlib.redirect_stdout(salida):
+                norma.cobertura(self.PRECEPTOS, faltan=False, rango="87")
+        self.assertIn("Apartados citados del rango 87: 2/2", salida.getvalue())
+
+
+class CitasDeCadaLey(unittest.TestCase):
+    """El intérprete de citas de `--ley`: la Constitución y la Ley del IRPF citan distinto."""
+
+    def test_el_irpf_cita_articulos_con_bis_y_letras(self):
+        ley = norma.LEYES["IRPF"]
+        self.assertEqual(ley.citas_de("ver [LIRPF 93.1]"), ["93.1"])
+        self.assertEqual(ley.citas_de("[LIRPF 61 bis.2]"), ["61bis.2"])
+        self.assertEqual(ley.citas_de("ver [LIRPF 95ter.4]"), ["95ter.4"])
+        self.assertEqual(ley.citas_de("[LIRPF 89.1.1.ª]"), ["89.1"])
+        self.assertEqual(ley.citas_de("[LIRPF DT38, párrafo tercero]"), ["DT38"])
+        self.assertEqual(ley.citas_de("[LIRPF DA33.7] y [LIRPF 96.2]"), ["DA33.7", "96.2"])
+
+    def test_la_constitucion_ignora_los_corchetes_del_irpf(self):
+        self.assertEqual(norma.LEYES["CE"].citas_de("[LIRPF 93.1]"), [])
+        self.assertEqual(norma.LEYES["CE"].citas_de("[CE 87.1]"), ["87.1"])
+
+
+class Encabezados(unittest.TestCase):
+    """Los dos textos del BOE rotulan distinto: la Constitución, «Artículo 167»; la Ley del IRPF,
+    «Artículo 17. Rendimientos íntegros del trabajo.»."""
+
+    def test_la_clave_de_un_articulo_sin_titulo(self):
+        self.assertEqual(norma.clave_de_articulo("167"), "167")
+
+    def test_la_clave_de_un_articulo_con_titulo_y_con_bis(self):
+        self.assertEqual(norma.clave_de_articulo("17. Rendimientos íntegros del trabajo."), "17")
+        self.assertEqual(norma.clave_de_articulo("61 bis. Reducciones."), "61bis")
+
+    def test_los_ordinales_de_las_disposiciones(self):
+        self.assertEqual(norma.ordinal_de("cuarta"), "4")
+        self.assertEqual(norma.ordinal_de(""), "")
+        self.assertEqual(norma.ordinal_de("decimonovena"), "19")
+        self.assertEqual(norma.ordinal_de("vigésima primera"), "21")
+        self.assertEqual(norma.ordinal_de("trigésimo segunda"), "32")   # concordancia del BOE
+        self.assertIsNone(norma.ordinal_de("enésima"))
+
+
+class LeyDelIRPF(unittest.TestCase):
+    """La ley del registro: su texto, su manifiesto y el rango que se comprueba."""
+
+    def test_el_manifiesto_va_por_identificador_de_la_norma(self):
+        ley = norma.LEYES["IRPF"]
+        self.assertEqual(norma.ruta_manifiesto(ley.norma).name, "BOE-A-2006-20764.tsv")
+
+    def test_el_irpf_se_comprueba_en_su_rango_de_articulos_y_la_ce_entera(self):
+        self.assertEqual(norma.LEYES["IRPF"].rango, "1-108")
+        self.assertIsNone(norma.LEYES["CE"].rango)
+
+    def test_una_ley_desconocida_lo_dice(self):
+        with self.assertRaises(SystemExit):
+            norma.ley_de("LOTK")
+
 
 class Huella(unittest.TestCase):
     def test_la_huella_ignora_los_espacios(self):
