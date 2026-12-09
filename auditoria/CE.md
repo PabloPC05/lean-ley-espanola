@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 424 (25 criterios, 278 interpretaciones, 105 simplificaciones, 1 dudas, 7 lagunas, 8 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 425 (26 criterios, 278 interpretaciones, 105 simplificaciones, 1 dudas, 7 lagunas, 8 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -83,7 +83,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 424; con fuente verificable: 424; sin ella: 0.
+- Decisiones interpretativas en el código: 425; con fuente verificable: 425; sin ella: 0.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -2387,6 +2387,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** El estado del art. 116 en vigor se toma del `Coyuntura` del núcleo, no de las estructuras de declaración del Título V: los dos módulos describen el mismo hecho desde lados distintos y aquí se enlazan solo donde el texto lo exige (qué estados suspenden derechos y cuáles no).
 - **Caso:** declarado el estado de alarma, ningún derecho del art. 55.1 queda suspendido aunque la declaración sea conforme con el art. 116.2.
 - **Fuente:** texto de los arts. 55.1 y 116.2; LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
+
+#### Criterio · [CE 116] [CE 11.1] [CE 53.1] [CE 1] · `CriteriosNormas.decretoDeEstadoSatisfaceReserva`
+
+- **Dónde:** `LeyEspanola/Nucleo/Normas.lean:53`
+- **Bifurcación:** Art. 116 y reservas de ley (arts. 11.1, 53.1…): ¿puede el decreto con que se declara el estado de alarma o de excepción cumplir una reserva de ley? `false` = no: tiene «rango o valor de ley» a efectos de su control y de su fuerza frente a las leyes, pero no es la fuente con la que el Gobierno regula con carácter general una materia reservada (lectura adoptada por defecto, por cautela: ninguna fuente admitida dice que pueda); `true` = sí, porque la doctrina lo equipara a la ley. Caso: un real decreto de declaración del estado de alarma limita con carácter general el ejercicio de un derecho del Capítulo segundo (art. 53.1, «sólo por ley»): con `false` no cumple la reserva; con `true` sí la cumple, aunque la STC 148/2021 le impida suspender derechos fundamentales. Fuente: Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): el ATC 7/2012 y la STC 83/2016 lo configuran como «una decisión o disposición con rango o valor de ley», de «valor normativo equiparable, por su contenido y efectos, al de las leyes y normas asimilables» «cuya aplicación puede excepcionar, suspender o modificar durante el estado de alarma»; la STC 148/2021 impide con él «la suspensión de la vigencia de un concreto derecho fundamental». La Sinopsis no dice si puede regular una materia reservada a la ley: la cuestión queda abierta. LO 4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), acotan su contenido a la situación excepcional.
+- **Lectura por defecto:** `false`
+- **Caso:** un real decreto de declaración del estado de alarma limita con carácter general el ejercicio de un derecho del Capítulo segundo (art. 53.1, «sólo por ley»): con `false` no cumple la reserva; con `true` sí la cumple, aunque la STC 148/2021 le impida suspender derechos fundamentales.
+- **Fuente:** Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): el ATC 7/2012 y la STC 83/2016 lo configuran como «una decisión o disposición con rango o valor de ley», de «valor normativo equiparable, por su contenido y efectos, al de las leyes y normas asimilables» «cuya aplicación puede excepcionar, suspender o modificar durante el estado de alarma»; la STC 148/2021 impide con él «la suspensión de la vigencia de un concreto derecho fundamental». La Sinopsis no dice si puede regular una materia reservada a la ley: la cuestión queda abierta. LO 4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), acotan su contenido a la situación excepcional.
 
 #### Laguna · [CE 116.2] · `def duracionDeLaAlarmaConProrroga`
 

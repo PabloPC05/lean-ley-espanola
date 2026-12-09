@@ -186,8 +186,8 @@ def analizar(f: Path) -> list[Nota]:
             decl = f"{m.group(1)} {m.group(2)}".strip()
             if m.group(1) == "structure":
                 estructura_actual = m.group(2)
-        elif (m := CAMPO.match(sig)) and estructura_actual == "Criterios":
-            decl = f"Criterios.{m.group(1)}"
+        elif (m := CAMPO.match(sig)) and estructura_actual.startswith("Criterios"):
+            decl = f"{estructura_actual}.{m.group(1)}"
             defecto = (m.group(3) or "").strip()
             es_campo_criterio = True
         elif ini_mod >= 0:
