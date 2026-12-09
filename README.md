@@ -21,9 +21,11 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 ## Cómo se garantiza
 
 1. **Kernel de Lean:** cada regla es `def` + `Decidable` + `theorem`/`example`.
-2. **Scripts:** `scripts/comprobar.sh` compila, rechaza atajos, mide la cobertura por apartado,
-   valida el registro de remisiones contra el texto y compara las huellas del texto con el manifiesto
-   (`fuentes/manifiesto/`) para detectar reformas sin revisar.
+2. **Scripts:** `scripts/comprobar.sh` compila, cuenta los avisos, rechaza atajos, mide la cobertura
+   por apartado, valida el registro de remisiones contra el texto, comprueba que
+   [`auditoria/CE.md`](auditoria/CE.md) está al día, pasa los tests de los scripts (`scripts/tests/`)
+   y compara las huellas del texto con el manifiesto (`fuentes/manifiesto/`) para detectar reformas
+   sin revisar.
 3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`), contraste de cada
    interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`), y
    contraste jurídico artículo a artículo con la IA de Legálitas ([`revision/contraste-legalitas.md`](revision/contraste-legalitas.md)).

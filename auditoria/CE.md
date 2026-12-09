@@ -89,22 +89,22 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ## Lagunas procedimentales detectadas al formalizar
 
-- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo separa la sanción hecha —`Sancion.Hecha`, los tres actos que el precepto pide del Rey— del plazo en que ha de hacerse, y hace de la sanción hecha, y no del plazo, la condición de `LeyPublicada`: el plazo es un mandato dirigido al Rey, que además responde de su cumplimiento ante las Cámaras, y no una condición de validez de la ley. El flujo, en cambio, sí exige que el escenario cumpla el plazo, porque su tarea es comprobar el encadenamiento de todos los pasos; lo que no puede es deducir de ahí que la ley sancionada tarde no sea ley. Caso: sanción el día vigésimo desde la aprobación por las Cortes: el escenario deja de ser conforme —incumple el art. 91— y, sin embargo, `LeyPublicada` sigue siendo verdadero, porque la sanción tardía está hecha y el texto no la priva de eficacia. (`LeyEspanola/CE/Flujos.lean:18`)
-- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior. Caso: decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. (`LeyEspanola/CE/Flujos.lean:18`)
 - [CE 90.2] — [CE 90.2] El precepto fija el plazo del Senado y los efectos del veto y de las enmiendas, pero no dice qué ocurre si el Senado se pronuncia una vez vencido: ni la caducidad del acuerdo extemporáneo ni la reapertura del plazo del Congreso tienen regla en el texto, que solo describe lo que el Senado «puede» hacer «en el plazo de dos meses». El modelo no decide si el acuerdo tardío cuenta —lo recibe como parámetro, y el valor que rige hoy lo pone el Reglamento del Senado, no la Constitución—, pero sí fija cómo se lee cuando cuenta: el acuerdo conserva su contenido y se evalúa como si hubiera llegado en plazo, de modo que un veto tardío con mayoría absoluta sigue siendo veto que hay que levantar y no la nada que `Supera` ve en el acuerdo extemporáneo. Caso: el Senado veta el día 62 de un plazo que vencía el 61: con `false` el texto se entendía definitivamente aprobado el día 61, el veto llega tarde y el proyecto va al Rey; con `true` el veto vale y, como lo apoya la mayoría absoluta y el Congreso no lo levantó, el proyecto no va al Rey. (`LeyEspanola/CE/Integracion.lean:387`)
+- [CE 91] — el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo separa la sanción hecha —`Sancion.Hecha`, los tres actos que el precepto pide del Rey— del plazo en que ha de hacerse, y hace de la sanción hecha, y no del plazo, la condición de `LeyPublicada`: el plazo es un mandato dirigido al Rey, que además responde de su cumplimiento ante las Cámaras, y no una condición de validez de la ley. El flujo, en cambio, sí exige que el escenario cumpla el plazo, porque su tarea es comprobar el encadenamiento de todos los pasos; lo que no puede es deducir de ahí que la ley sancionada tarde no sea ley. Caso: sanción el día vigésimo desde la aprobación por las Cortes: el escenario deja de ser conforme —incumple el art. 91— y, sin embargo, `LeyPublicada` sigue siendo verdadero, porque la sanción tardía está hecha y el texto no la priva de eficacia. (`LeyEspanola/CE/Flujos.lean:18`)
 - [CE 99.5] — [CE 99.5] El precepto manda disolver cuando «transcurrido el plazo de dos meses ... ningún candidato hubiere obtenido la confianza», pero no dice qué pasa con la investidura que llega después: ni si vale, ni si deja sin efecto la disolución ya acordada. El modelo tiene que recibir la regla, porque el texto no la da. Caso: primera votación el día 0, plazo de dos meses vencido el día 59 y confianza obtenida el día 61: con `true` hay Presidente y no procede disolver; con `false` no lo hay al vencer el plazo y el art. 99.5 manda disolver. (`LeyEspanola/CE/Integracion.lean:510`)
 - [CE 116.2] — [CE 116.2] El precepto fija un plazo máximo de quince días a la declaración del estado de alarma y exige autorización del Congreso para prorrogar «dicho plazo», pero no fija plazo máximo a la prórroga, y la ley orgánica que lo desarrolla tampoco: deja al Congreso «el alcance y las condiciones vigentes durante la prórroga», sin cifra. El modelo no inventa un tope y recibe los días de la prórroga como parámetro. Caso: una alarma declarada por quince días y prorrogada noventa más dura ciento cinco días y no incumple ninguna cifra del art. 116.2, porque el texto no da ninguna para la prórroga. (`LeyEspanola/CE/Integracion.lean:487`)
+- [CE 116.5] — el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior. Caso: decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante. (`LeyEspanola/CE/Flujos.lean:18`)
 - [CE 155.1] — [CE 155.1] El precepto exige «previo requerimiento al Presidente de la Comunidad Autónoma y, en el caso de no ser atendido», la aprobación del Senado por mayoría absoluta, pero no fija plazo al requerimiento ni exige esperar un tiempo a la respuesta: nada impide, según el texto, adoptar las medidas el mismo día del requerimiento. El modelo recibe el plazo como parámetro, porque la Constitución no lo da, y lo lee como el plazo que tiene la Comunidad para atender: habilitado el supuesto, la coacción procede una vez transcurrido, no antes. Caso: con plazo cero, el Gobierno requiere el día 100, adopta las medidas ese mismo día y la coacción es habilitada; con un plazo de tres días, las medidas del día 102 no proceden y las del 104, sí. (`LeyEspanola/CE/Integracion.lean:459`)
 - [CE 168.1] [CE 167.1] — [CE 168.1] [CE 167.1] El art. 168.1 protege el Título preliminar, la Sección 1.ª del Capítulo segundo y el Título II, y no el Título X: reformar el propio art. 168 para sacar de la lista una de esas partes va, según el texto, por el art. 167, y el art. 168 no dice nada de sí mismo. La Constitución no cierra esa «doble reforma»: el modelo no tiene texto reformado, porque `TituloX.procedimiento` se evalúa siempre sobre la Constitución vigente, de modo que el hueco se muestra pasando como parámetro la protección que quedaría tras la primera reforma. Caso: reformado el art. 168 para desproteger el Título II, la reforma de la Corona (art. 57) se aprueba por tres quintos y sin referéndum obligatorio, y en dos pasos se elude la protección que el art. 168.1 quería para el Título II. (`LeyEspanola/CE/Integracion.lean:433`)
 
 ## Fricciones de alcance entre preceptos
 
 - [CE 6] [CE 7] — el art. 7 impone democracia interna a las asociaciones empresariales, pero el Tribunal Constitucional sitúa su derecho en el art. 22 (SSTC 4/1983, 52/1992 y 75/1992) y no en la libertad sindical del art. 28.1; los sindicatos tienen en el 28.1 un derecho fundamental con amparo que el art. 7 no da, porque está en el Título preliminar. Caso: un sindicato impugna en amparo una intromisión en su libertad sindical (arts. 28.1 y 53.2); una asociación empresarial con la misma intromisión no tiene amparo por el art. 7 y acude al 22. (`LeyEspanola/CE/TituloPreliminar.lean:573`)
-- [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 55.1] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.7] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 32.2] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 35.2] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 27.5] [CE 27.8] [CE 30.3] [CE 118] [CE 77.1] — el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en `LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede decidirla solo con `Peticion`. Caso: una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del art. 77, formalizada en otro módulo. (`LeyEspanola/CE/TituloI/Capitulo2.lean:10`)
+- [CE 29.1] [CE 77.1] — el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en `LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede decidirla solo con `Peticion`. Caso: una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del art. 77, formalizada en otro módulo. (`LeyEspanola/CE/TituloI/Capitulo2.lean:10`)
 - [CE 53.2] [CE 86.1] — [CE 53.2] [CE 86.1] Lo que el art. 86.1 llama derechos del Título I es más amplio que lo que el art. 53.2 declara amparable: los principios rectores del Capítulo tercero están en el Título I y no tienen amparo. El art. 43.1 (protección de la salud) está dentro del límite del decreto-ley y fuera del recurso de amparo, así que la norma que lo regula puede impugnarse por la vía del art. 161.1.a pero la lesión del derecho no da amparo. Caso: una ley que reduce la protección de la salud del art. 43.1: no hay amparo contra ella, y el decreto-ley que la sustituya está vedado por el art. 86.1 con la lectura por defecto del Título III. (`LeyEspanola/CE/Integracion.lean:114`)
 - [CE 53.2] [CE 81.1] [CE 168.1] — [CE 53.2] [CE 81.1] [CE 168.1] El art. 14 está en el amparo del art. 53.2 —el precepto lo nombra expresamente, fuera de la Sección 1.ª— y no está ni en la reserva de ley orgánica del art. 81.1 ni entre las partes protegidas por el procedimiento agravado del art. 168.1: tres listas que se leen a menudo como la misma y que el texto separa. Caso: reformar el art. 14 va por el procedimiento ordinario del art. 167 y sin referéndum obligatorio, mientras que la lesión del derecho a la igualdad sí tiene amparo ante el Tribunal Constitucional. (`LeyEspanola/CE/Integracion.lean:128`)
 - [CE 81.1] [CE 86.1] — [CE 81.1] [CE 86.1] «Derechos fundamentales y libertades públicas» y «derechos, deberes y libertades de los ciudadanos regulados en el Título I» no cubren los mismos artículos: el primero se queda en la Sección 1.ª (arts. 15 a 29) y el segundo alcanza el Título I entero. El art. 35 (derecho al trabajo) está dentro del límite del decreto-ley y fuera de la reserva de ley orgánica, de modo que una disposición del Gobierno que lo regule está vedada por el art. 86.1 y, a la vez, no invade el art. 81.1. Caso: un real decreto-ley sobre el derecho al trabajo del art. 35: vedado por el 86.1 y no reservado a ley orgánica por el 81.1. (`LeyEspanola/CE/Integracion.lean:99`)
-- [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] — el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente. Caso: veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. (`LeyEspanola/CE/Flujos.lean:18`)
+- [CE 90.2] [CE 81.2] — el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente. Caso: veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso. (`LeyEspanola/CE/Flujos.lean:18`)
 - [CE 148.1] [CE 149.1] [CE 149.3] — el art. 148.1.17.ª agrupa el fomento de la cultura, el de la investigación y la enseñanza de la lengua propia, mientras que el art. 149.1.15.ª reserva al Estado el «fomento y coordinación general de la investigación científica y técnica». Con una sola entrada para las tres, el modelo no da título estatal sobre la 17.ª y la declara exclusiva de la Comunidad; la coordinación estatal se modela aparte, en `Materia149.investigacionCientifica`. Caso: una ley autonómica de fomento de la investigación y otra de fomento del turismo dan el mismo resultado, aunque en la primera el Estado conserva la coordinación general. (`LeyEspanola/CE/TituloVIII.lean:1816`)
 - [CE DT8.3] — la DT8.3 remite al «inciso segundo de la letra b) del apartado 1 del artículo 70», y esa letra b) es en el texto consolidado una sola frase («A los altos cargos de la Administración del Estado que determine la ley, con la excepción de los miembros del Gobierno»): no hay un inciso segundo al que remitir, de modo que el modelo registra la excepción como la materia entera de inelegibilidades e incompatibilidades del art. 70.1. Caso: la letra b) contiene dos mandatos —la ley determina qué altos cargos son inelegibles y los miembros del Gobierno quedan exceptuados— y la remisión al segundo no encaja en la redacción publicada del precepto. (`LeyEspanola/CE/Disposiciones.lean:787`)
 
@@ -127,16 +127,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas (BOE-A-1980-21166) | [CE 157.3] |
 
 ## Decisiones por artículo
-
-
-### Artículo 1
-
-#### Interpretación · [CE 1.2] [CE 1.3] [CE 2] [CE 3.1] [CE 3.2] [CE 4.1] [CE 4.2] [CE 5] [CE 6] [CE 7] [CE 8.1] [CE 8.2] [CE 9.1] [CE 9.3] [CE 1.1] [CE 3.3] [CE 9.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
-- **Decisión:** art. 9.3. «Las disposiciones sancionadoras no favorables o restrictivas de derechos individuales» admite leerse como una sola clase (sancionadoras [no favorables o restrictivas]) o como dos (sancionadoras no favorables, de un lado, y restrictivas de derechos individuales, de otro). El modelo toma la segunda lectura: una disposición restrictiva está prohibida aunque no sea sancionadora. «Derechos individuales» se acota a los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I, y no a cualquier derecho del Título.
-- **Caso:** una ley de 2026 que, aplicándose a manifestaciones ya celebradas en 2025, las declara retroactivamente sujetas a una nueva restricción del derecho de reunión (art. 21, Sección 1.ª) no es sancionadora y está prohibida; una ley de 2026 que sube un tributo (art. 31) con efectos de 2025 no es sancionadora ni restringe derechos de esa Sección, y el legislador puede darle retroactividad.
-- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), «Contenido del precepto», apartado 3, que acota las disposiciones restrictivas al ámbito de los derechos fundamentales y libertades públicas de la Sección 1.ª; la Sinopsis cita la STC 8/1981 para la retroactividad de la ley penal favorable y solo menciona la STC 27/1981 para la seguridad jurídica.
 
 
 ### Artículo 2
@@ -243,6 +233,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** la sujeción del art. 9.1 alcanza también al ciudadano, pero no se traduce en una habilitación previa para cada acto suyo —le vale lo no prohibido—, así que el modelo exige la habilitación a los actos de los poderes públicos y no a los del ciudadano.
 - **Caso:** el Ayuntamiento cierra un local sin ninguna norma que le dé competencia (no conforme) y el dueño del local abre un domingo sin que ninguna norma se lo autorice expresamente (conforme).
 - **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 101/1983: el ciudadano tiene un deber general negativo de abstenerse de lo que la Constitución prohíbe y los titulares de los poderes públicos, además, un deber general positivo de realizar sus funciones.
+
+#### Interpretación · [CE 9.3] [CE 21] [CE 31] [CE 9] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
+- **Decisión:** art. 9.3. «Las disposiciones sancionadoras no favorables o restrictivas de derechos individuales» admite leerse como una sola clase (sancionadoras [no favorables o restrictivas]) o como dos (sancionadoras no favorables, de un lado, y restrictivas de derechos individuales, de otro). El modelo toma la segunda lectura: una disposición restrictiva está prohibida aunque no sea sancionadora. «Derechos individuales» se acota a los derechos fundamentales y libertades públicas de la Sección 1.ª del Capítulo II del Título I, y no a cualquier derecho del Título.
+- **Caso:** una ley de 2026 que, aplicándose a manifestaciones ya celebradas en 2025, las declara retroactivamente sujetas a una nueva restricción del derecho de reunión (art. 21, Sección 1.ª) no es sancionadora y está prohibida; una ley de 2026 que sube un tributo (art. 31) con efectos de 2025 no es sancionadora ni restringe derechos de esa Sección, y el legislador puede darle retroactividad.
+- **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), «Contenido del precepto», apartado 3, que acota las disposiciones restrictivas al ámbito de los derechos fundamentales y libertades públicas de la Sección 1.ª; la Sinopsis cita la STC 8/1981 para la retroactividad de la ley penal favorable y solo menciona la STC 27/1981 para la seguridad jurídica.
 
 #### Simplificación · [CE 9.3] · `(módulo)`
 
@@ -396,20 +393,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 14
-
-#### Duda · [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 55.1] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.7] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 32.2] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 35.2] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 27.5] [CE 27.8] [CE 30.3] [CE 118] [CE 77.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:10`
-- **Decisión:** el [CE 30.3] habilita a «establecer un servicio civil para el cumplimiento de fines de interés general», pero no dice si ese servicio es la prestación social sustitutoria del apartado 2 —la que se impone a quien objeta al servicio militar— o una figura distinta, ni si puede imponerse con carácter obligatorio. El modelo no resuelve la duda: deja el apartado como no formalizado y sitúa la prestación social sustitutoria en el apartado 2, que es donde el texto la nombra.
-- **Caso:** un servicio civil de nueve meses que se ofrece a quien objeta al servicio militar es la prestación social sustitutoria del art. 30.2 y su régimen es el de la objeción de conciencia; un servicio civil voluntario de cooperación al desarrollo solo se ampararía en el art. 30.3.
-- **Fuente:** CE 30.2 y 30.3; Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que sitúa la prestación social sustitutoria junto a la objeción de conciencia del apartado 2 y los servicios civiles de interés general en el apartado 3; Ley 22/1998, de 6 de julio, reguladora de la objeción de conciencia y de la prestación social sustitutoria.
-
-#### Fricción · [CE 14] [CE 15] [CE 16.1] [CE 16.2] [CE 16.3] [CE 17.1] [CE 17.2] [CE 17.3] [CE 17.4] [CE 18.1] [CE 18.2] [CE 18.3] [CE 19] [CE 20.1] [CE 20.2] [CE 20.4] [CE 20.5] [CE 55.1] [CE 21.1] [CE 21.2] [CE 22.1] [CE 22.2] [CE 22.3] [CE 22.4] [CE 22.5] [CE 23.1] [CE 23.2] [CE 24.1] [CE 24.2] [CE 25.1] [CE 25.2] [CE 25.3] [CE 26] [CE 27.1] [CE 27.2] [CE 27.3] [CE 27.4] [CE 27.6] [CE 27.7] [CE 27.10] [CE 28.1] [CE 28.2] [CE 29.1] [CE 29.2] [CE 30.1] [CE 30.2] [CE 30.4] [CE 31.1] [CE 31.2] [CE 31.3] [CE 32.1] [CE 32.2] [CE 33.1] [CE 33.2] [CE 33.3] [CE 34.1] [CE 34.2] [CE 35.1] [CE 35.2] [CE 36] [CE 37.1] [CE 37.2] [CE 38] [CE 27.5] [CE 27.8] [CE 30.3] [CE 118] [CE 77.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:10`
-- **Decisión:** el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en `LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede decidirla solo con `Peticion`.
-- **Caso:** una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del art. 77, formalizada en otro módulo.
-- **Fuente:** CE 29.1 y 77.1; Sinopsis del art. 29 (https://constitucion.congreso.es/detalle-articulo?numero=29), que remite las peticiones ante las Cortes Generales al comentario del art. 77; `LeyEspanola/CE/TituloIII/Camaras.lean` (`Peticion` del art. 77).
 
 #### Interpretación · [CE 14] [CE 13.1] · `(módulo)`
 
@@ -701,6 +684,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 29
 
+#### Fricción · [CE 29.1] [CE 77.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:10`
+- **Decisión:** el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en `LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede decidirla solo con `Peticion`.
+- **Caso:** una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del art. 77, formalizada en otro módulo.
+- **Fuente:** CE 29.1 y 77.1; Sinopsis del art. 29 (https://constitucion.congreso.es/detalle-articulo?numero=29), que remite las peticiones ante las Cortes Generales al comentario del art. 77; `LeyEspanola/CE/TituloIII/Camaras.lean` (`Peticion` del art. 77).
+
 #### Interpretación · [CE 29.1] · `def derechoDePeticion`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:2998`
@@ -738,6 +728,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el servicio militar obligatorio está suspendido, y con él la prestación social sustitutoria, de modo que el modelo describe el deber tal como lo escribe la Constitución y no como lo deja la legislación vigente. La suspensión es obra de la ley y de dos reglamentos que la adelantan: la disposición adicional decimotercera de la Ley 17/1999 la fijó en el 31 de diciembre de 2002, el Real Decreto 247/2001 la adelantó al 31 de diciembre de 2001 y el Real Decreto 342/2001 suspendió la prestación social sustitutoria. Es una decisión de rango legal, no constitucional: el art. 30.2 sigue diciendo lo que dice y una ley posterior podría reactivar el deber.
 - **Caso:** un ciudadano llamado a filas hoy no tiene obligación de incorporarse, porque la prestación del servicio militar está suspendida desde el 31 de diciembre de 2001; eso no lo decide el art. 30.2, que no prohíbe el servicio militar, sino la disposición adicional decimotercera de la Ley 17/1999.
 - **Fuente:** Ley 17/1999, de 18 de mayo, de Régimen del Personal de las Fuerzas Armadas, disposición adicional decimotercera; Real Decreto 247/2001, de 9 de marzo, por el que se adelanta la suspensión de la prestación del servicio militar; Real Decreto 342/2001, de 4 de abril, por el que se suspende la prestación social sustitutoria del servicio militar (https://www.boe.es/buscar/doc.php?id=BOE-A-2001-7421); Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que sitúa la supresión del servicio militar obligatorio en la Ley 17/1999.
+
+#### Duda · [CE 30.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:10`
+- **Decisión:** el [CE 30.3] habilita a «establecer un servicio civil para el cumplimiento de fines de interés general», pero no dice si ese servicio es la prestación social sustitutoria del apartado 2 —la que se impone a quien objeta al servicio militar— o una figura distinta, ni si puede imponerse con carácter obligatorio. El modelo no resuelve la duda: deja el apartado como no formalizado y sitúa la prestación social sustitutoria en el apartado 2, que es donde el texto la nombra.
+- **Caso:** un servicio civil de nueve meses que se ofrece a quien objeta al servicio militar es la prestación social sustitutoria del art. 30.2 y su régimen es el de la objeción de conciencia; un servicio civil voluntario de cooperación al desarrollo solo se ampararía en el art. 30.3.
+- **Fuente:** CE 30.2 y 30.3; Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que sitúa la prestación social sustitutoria junto a la objeción de conciencia del apartado 2 y los servicios civiles de interés general en el apartado 3; Ley 22/1998, de 6 de julio, reguladora de la objeción de conciencia y de la prestación social sustitutoria.
 
 #### Interpretación · [CE 30.4] · `structure DeberesDeEmergencia`
 
@@ -1070,13 +1067,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 56
 
-#### Interpretación · [CE 56.1] [CE 56.2] [CE 56.3] [CE 57.1] [CE 57.2] [CE 57.3] [CE 57.4] [CE 57.5] [CE 58] [CE 59.1] [CE 59.2] [CE 59.3] [CE 59.4] [CE 59.5] [CE 60.1] [CE 60.2] [CE 61.1] [CE 61.2] [CE 62] [CE 167.3] [CE 168.3] [CE 63.1] [CE 63.2] [CE 63.3] [CE 64.1] [CE 64.2] [CE 65.1] [CE 65.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloII.lean:11`
-- **Decisión:** la representación del art. 57.1 opera en todos los niveles. Cada descendiente se sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos. `RutasConformes` comprueba que las posiciones de la ruta respetan ese orden. La regla del prefijo se apoya en el texto del art. 57.1 y en la Sinopsis, que la lee como que ningún integrante de una línea posterior es llamado mientras haya descendientes de una línea anterior; la representación en generaciones de más de dos niveles no la trata la Sinopsis y es una extensión por analogía del propio precepto.
-- **Caso:** el Rey tiene dos hijas; la mayor ha premuerto y deja un hijo varón: el nieto precede a la hija menor, aunque la hija menor esté viva.
-- **Fuente:** texto del art. 57.1 y Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que describe la prioridad de los nietos sobre padres, tíos y hermanos del Rey fallecido o que abdica.
-
 #### Simplificación · [CE 56.1] · `def preceptoQueLaAtribuye`
 
 - **Dónde:** `LeyEspanola/CE/TituloII.lean:655`
@@ -1086,6 +1076,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 57
+
+#### Interpretación · [CE 57.1] [CE 57] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloII.lean:11`
+- **Decisión:** la representación del art. 57.1 opera en todos los niveles. Cada descendiente se sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico sobre esa ruta: la línea anterior —el prefijo— va antes que sus extensiones, y en el primer punto en que dos ramas divergen manda la posición entre hermanos, que es el orden varón/mujer y edad que fija el propio precepto. Quien ha premuerto no hereda, pero su rama ocupa su lugar frente a sus hermanos. `RutasConformes` comprueba que las posiciones de la ruta respetan ese orden. La regla del prefijo se apoya en el texto del art. 57.1 y en la Sinopsis, que la lee como que ningún integrante de una línea posterior es llamado mientras haya descendientes de una línea anterior; la representación en generaciones de más de dos niveles no la trata la Sinopsis y es una extensión por analogía del propio precepto.
+- **Caso:** el Rey tiene dos hijas; la mayor ha premuerto y deja un hijo varón: el nieto precede a la hija menor, aunque la hija menor esté viva.
+- **Fuente:** texto del art. 57.1 y Sinopsis del art. 57 (https://constitucion.congreso.es/detalle-articulo?numero=57), que describe la prioridad de los nietos sobre padres, tíos y hermanos del Rey fallecido o que abdica.
 
 #### Interpretación · [CE 57.1] · `def precedeEntre`
 
@@ -1446,7 +1443,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 79
 
-#### Interpretación · [CE 79.1] · `def Alcanza`
+#### Interpretación · [CE 79.1] [CE 167.1] · `def Alcanza`
 
 - **Dónde:** `LeyEspanola/Nucleo/Votacion.lean:49`
 - **Decisión:** una mayoría solo la alcanza una votación posible, y por eso `Alcanza` incluye las tres condiciones que la hacen posible. La primera es `Votacion.Coherente`: no pueden votar más personas de las que forman el órgano, de modo que cuatro mil votos a favor sobre trescientos cincuenta diputados no alcanzan nada. Las otras dos valen para las mayorías cualificadas. La segunda es que el órgano ha de tener algún miembro, porque «tres quintos de cada una de las Cámaras» supone una Cámara con miembros y una Cámara vacía no aprueba una reforma constitucional. La tercera es que la fracción exigida ha de ser una fracción: un umbral con numerador cero no pide nada y lo cumple cualquier votación, y uno con denominador cero no es un cociente, de modo que ni `cualificada 0 0` ni `cualificada 1 0` son mayorías que la Constitución pueda imponer. La mayoría absoluta y la simple ya niegan el caso del órgano vacío por su propia aritmética.
@@ -1492,20 +1489,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un reglamento del Gobierno que fijara el procedimiento de «habeas corpus» no cumpliría el art. 17.4; un decreto-ley sí contaría como ley, con los límites del art. 86.1.
 - **Fuente:** texto de los arts. 17.4, 18.4, 20.3 y 27.9; `TipoNorma.satisfaceReservaDeLey` (`Nucleo/Normas.lean`).
 
-#### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
-- **Decisión:** el «régimen de las Comunidades Autónomas» ([CE 86.1]) es la alteración directa y positiva del régimen competencial autonómico —el objeto de las leyes delimitadoras de competencias y de armonización—, no la sola mención de un precepto del Título VIII, y «la extraordinaria y urgente necesidad» es un presupuesto que la Constitución no define. Por eso el ámbito se modela con los artículos afectados más los datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma.
-- **Caso:** un decreto-ley que fija directamente el reparto de competencias entre el Estado y las Comunidades sobre una materia afecta al régimen autonómico; uno que se limita a mencionar el art. 140 o el art. 142, o que solo incide de rebote en competencias autonómicas, no.
-- **Fuente:** SSTC 18/2016, de 4 de febrero, FJ 6 b), y 81/2015, de 30 de abril, FJ 6 b): el límite «no podría nunca llegar a comprender cualquier medida que de algún modo pudiese afectar a las Comunidades Autónomas»; el juicio de urgencia es político y el control del Tribunal Constitucional es externo (STC 29/1982), con justificación explícita y razonada (STC 110/2021).
-
-#### Interpretación · [CE 81.1] [CE 81.2] [CE 82.1] [CE 82.2] [CE 82.3] [CE 82.4] [CE 82.5] [CE 82.6] [CE 83] [CE 84] [CE 85] [CE 86.1] [CE 86.2] [CE 86.3] [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 92.1] [CE 92.2] [CE 92.3] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
-- **Decisión:** la «ley de bases» del art. 82.2 no recibe nombre propio de ley orgánica; se exige solo que la delegación se otorgue por ley de las Cortes, y para refundir, expresamente por ley ordinaria, como dice el texto.
-- **Caso:** una ley de bases aprobada como ley ordinaria es una delegación válida; el modelo no pide que sea orgánica.
-- **Fuente:** Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): «no hay base alguna en el art. 82» para exigir que la ley de bases sea orgánica.
-
 #### Simplificación · [CE 81.1] [CE 82.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
@@ -1529,6 +1512,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 82
+
+#### Interpretación · [CE 82.2] [CE 82] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** la «ley de bases» del art. 82.2 no recibe nombre propio de ley orgánica; se exige solo que la delegación se otorgue por ley de las Cortes, y para refundir, expresamente por ley ordinaria, como dice el texto.
+- **Caso:** una ley de bases aprobada como ley ordinaria es una delegación válida; el modelo no pide que sea orgánica.
+- **Fuente:** Sinopsis del art. 82 (https://constitucion.congreso.es/detalle-articulo?numero=82): «no hay base alguna en el art. 82» para exigir que la ley de bases sea orgánica.
 
 #### Simplificación · [CE 82.2] · `(módulo)`
 
@@ -1619,6 +1609,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** el art. 41 manda mantener prestaciones: la reforma por ley ordinaria vale, y por decreto-ley vale mientras no afecte al régimen general de un derecho del Título I.
 - **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que cita la STC 111/1983 para el límite del Título I, y Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que reserva la ley orgánica al desarrollo de los derechos de la Sección 1.ª.
 
+#### Interpretación · [CE 86.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:11`
+- **Decisión:** el «régimen de las Comunidades Autónomas» ([CE 86.1]) es la alteración directa y positiva del régimen competencial autonómico —el objeto de las leyes delimitadoras de competencias y de armonización—, no la sola mención de un precepto del Título VIII, y «la extraordinaria y urgente necesidad» es un presupuesto que la Constitución no define. Por eso el ámbito se modela con los artículos afectados más los datos (`regimenAutonomico`, `institucionesBasicas`) que aporta quien aplica la norma.
+- **Caso:** un decreto-ley que fija directamente el reparto de competencias entre el Estado y las Comunidades sobre una materia afecta al régimen autonómico; uno que se limita a mencionar el art. 140 o el art. 142, o que solo incide de rebote en competencias autonómicas, no.
+- **Fuente:** SSTC 18/2016, de 4 de febrero, FJ 6 b), y 81/2015, de 30 de abril, FJ 6 b): el límite «no podría nunca llegar a comprender cualquier medida que de algún modo pudiese afectar a las Comunidades Autónomas»; el juicio de urgencia es político y el control del Tribunal Constitucional es externo (STC 29/1982), con justificación explícita y razonada (STC 110/2021).
+
 #### Criterio · [CE 86.1] [CE 53] [CE 11] [CE 43] [CE 86] [CE 81] · `Criterios.tituloIEnteroEnElDecretoLey`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:147`
@@ -1679,41 +1676,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 87
 
-#### Fricción · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
-- **Decisión:** el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente.
-- **Caso:** veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso.
-- **Fuente:** CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81).
-
-#### Laguna · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
-- **Decisión:** el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo separa la sanción hecha —`Sancion.Hecha`, los tres actos que el precepto pide del Rey— del plazo en que ha de hacerse, y hace de la sanción hecha, y no del plazo, la condición de `LeyPublicada`: el plazo es un mandato dirigido al Rey, que además responde de su cumplimiento ante las Cámaras, y no una condición de validez de la ley. El flujo, en cambio, sí exige que el escenario cumpla el plazo, porque su tarea es comprobar el encadenamiento de todos los pasos; lo que no puede es deducir de ahí que la ley sancionada tarde no sea ley.
-- **Caso:** sanción el día vigésimo desde la aprobación por las Cortes: el escenario deja de ser conforme —incumple el art. 91— y, sin embargo, `LeyPublicada` sigue siendo verdadero, porque la sanción tardía está hecha y el texto no la priva de eficacia.
-- **Fuente:** texto del art. 91; CE arts. 56.3 y 64.1 (los actos del Rey van refrendados y la responsabilidad es de quien los refrenda, no del plazo); Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento».
-
-#### Laguna · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
-- **Decisión:** el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior.
-- **Caso:** decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante.
-- **Fuente:** texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar.
-
-#### Interpretación · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
-- **Decisión:** los quince días del [CE 167.3] son hábiles, contados desde el día siguiente al de la aprobación y con los sábados como hábiles. El Reglamento del Congreso cuenta en días hábiles solo los plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no es uno de ellos, pero el del Senado —que es el que desarrolla la solicitud de referéndum— computa en hábiles todos los días salvo previsión en contra y tiene por tales los sábados (art. 69.2, con el art. 157 para el plazo del 167.3).
-- **Caso:** la reforma del art. 49 se aprobó por el Senado el 25 de enero de 2024 y el plazo se cerró el 12 de febrero —quince días hábiles— y no el 9 de febrero, que es lo que darían quince días naturales.
-- **Fuente:** Reglamento del Senado, arts. 157 y 69.2; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que data el cierre de los plazos del 167.3 el 19 de agosto de 1992, el 12 de febrero de 2024 y el 12 de mayo de 2026.
-
-#### Simplificación · [CE 87.1] [CE 87.2] [CE 87.3] [CE 88] [CE 89.1] [CE 89.2] [CE 90.1] [CE 90.2] [CE 90.3] [CE 91] [CE 81.2] [CE 81.1] [CE 86.1] [CE 86.2] [CE 86.3] [CE 166] [CE 169] [CE 167.1] [CE 167.2] [CE 167.3] [CE 168.1] [CE 168.2] [CE 168.3] [CE 99.1] [CE 99.3] [CE 99.4] [CE 99.5] [CE 68.6] [CE 68.4] [CE 115.3] [CE 113.2] [CE 113.3] [CE 113.1] [CE 114.2] [CE 115.2] [CE 116.3] [CE 55.1] [CE 116.5] [CE 95.2] [CE 94.1] [CE 96.1] [CE 95.1] [CE 143.2] [CE 146] [CE 147.1] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
-- **Decisión:** los dos meses de `calendarioDeLosFlujos` son sesenta días, salvo contados desde el 1 de enero —día 0—, que son cincuenta y nueve, para que el cómputo de fecha a fecha no sea siempre el mismo número de días; los meses reales dependen del calendario y por eso los módulos reciben el plazo como parámetro.
-- **Caso:** dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
-- **Fuente:** Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
-
 #### Interpretación · [CE 87.2] · `def IniciativaAutonomica.Conforme`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1145`
@@ -1772,12 +1734,26 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 90
 
+#### Simplificación · [CE 90.1] [CE 106.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** los dos meses de `calendarioDeLosFlujos` son sesenta días, salvo contados desde el 1 de enero —día 0—, que son cincuenta y nueve, para que el cómputo de fecha a fecha no sea siempre el mismo número de días; los meses reales dependen del calendario y por eso los módulos reciben el plazo como parámetro.
+- **Caso:** dos meses desde el día 0 vencen el día 59 y desde el día 10, el 70.
+- **Fuente:** Reglamento del Congreso, art. 90.1 («los señalados por meses de fecha a fecha»); Reglamento del Senado, arts. 106.2 y 134.
+
 #### Simplificación · [CE 90.1] [CE 106.2] · `def calendarioDeLosFlujos`
 
 - **Dónde:** `LeyEspanola/CE/Flujos.lean:136`
 - **Decisión:** los meses no tienen treinta días exactos, pero el calendario los cuenta así para que la distinción de fecha a fecha no desaparezca.
 - **Caso:** dos meses desde el día 0 vencen el día 59; desde el día 10, el 70.
 - **Fuente:** Reglamento del Congreso, art. 90.1; Reglamento del Senado, arts. 106.2, 133 y 134.
+
+#### Fricción · [CE 90.2] [CE 81.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses, cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto de ley orgánica y el Reglamento del Congreso (art. 132.1.ª) no deja bajar de ella para levantar el veto de una ley orgánica. Son dos preceptos que fijan mayorías distintas para el mismo paso: `IntervencionSenado.Supera` aplicado solo a una ley orgánica daría por superado el Senado con la mayoría simple que el art. 81.2 no consiente.
+- **Caso:** veto de 140 senadores de 265 y ratificación del Congreso con 170 votos a favor y 165 en contra pasados sesenta y un días: `Supera` es verdadero y `SuperaComoOrganica` es falso.
+- **Fuente:** CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis del art. 81 (https://constitucion.congreso.es/detalle-articulo?numero=81).
 
 #### Laguna · [CE 90.2] · `def llegaAlReyConAcuerdoTardio`
 
@@ -1802,6 +1778,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 91
+
+#### Laguna · [CE 91] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o hábiles. El modelo separa la sanción hecha —`Sancion.Hecha`, los tres actos que el precepto pide del Rey— del plazo en que ha de hacerse, y hace de la sanción hecha, y no del plazo, la condición de `LeyPublicada`: el plazo es un mandato dirigido al Rey, que además responde de su cumplimiento ante las Cámaras, y no una condición de validez de la ley. El flujo, en cambio, sí exige que el escenario cumpla el plazo, porque su tarea es comprobar el encadenamiento de todos los pasos; lo que no puede es deducir de ahí que la ley sancionada tarde no sea ley.
+- **Caso:** sanción el día vigésimo desde la aprobación por las Cortes: el escenario deja de ser conforme —incumple el art. 91— y, sin embargo, `LeyPublicada` sigue siendo verdadero, porque la sanción tardía está hecha y el texto no la priva de eficacia.
+- **Fuente:** texto del art. 91; CE arts. 56.3 y 64.1 (los actos del Rey van refrendados y la responsabilidad es de quien los refrenda, no del plazo); Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los plazos señalados por días en este Reglamento».
 
 #### Simplificación · [CE 91] · `def sancionDesde`
 
@@ -1837,14 +1820,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 93
 
-#### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
+#### Interpretación · [CE 93] [CE 94.1] [CE 154] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
 - **Decisión:** el art. 93 exige ley orgánica para autorizar la celebración; no basta la autorización previa del art. 94.1, porque el art. 93 es una reserva específica de ley orgánica. Los dos cauces se modelan por separado.
 - **Caso:** un tratado de cesión de competencias que solo cuenta con la autorización previa del art. 94.1, sin ley orgánica, no es conforme.
 - **Fuente:** RC art. 154 (la celebración de tratados que atribuyan competencias derivadas de la Constitución «requerirá la previa aprobación por las Cortes de una Ley Orgánica de autorización») y Sinopsis del art. 93 (https://constitucion.congreso.es/detalle-articulo?numero=93): la autorización por ley orgánica es previa al consentimiento.
 
-#### Interpretación · [CE 93] [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] [CE 96.2] · `(módulo)`
+#### Interpretación · [CE 93] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:9`
 - **Decisión:** «competencias derivadas de la Constitución» ([CE 93]) no se enumera; se modela como el hecho de que el tratado atribuya su ejercicio, dato que aporta quien aplica la norma.
@@ -2445,6 +2428,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un Congreso de 350 diputados con 300 votos a favor y 300 en contra no ha declarado el estado de sitio, aunque 300 supere la mitad de 350; con 176 a favor y 174 en contra, sí.
 - **Fuente:** CE 116.4; `Nucleo/Votacion.lean` para la coherencia de la votación; Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116) para la mayoría absoluta de la Cámara.
 
+#### Laguna · [CE 116.5] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se declara. El modelo evalúa `Disolucion.PermitidaPorEstado` en el momento del decreto y no tiene un segundo control sobre un decreto anterior.
+- **Caso:** decreto de disolución el día 5 con elecciones el día 50 y estado de excepción declarado el día 10: la disolución era procedente cuando se decretó y el modelo no puede decir si las elecciones siguen adelante.
+- **Fuente:** texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar.
+
 
 ### Artículo 117
 
@@ -2866,13 +2856,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 137
 
-#### Simplificación · [CE 137] [CE 138.2] [CE 139.1] [CE 139.2] [CE 140] [CE 141.1] [CE 141.2] [CE 141.3] [CE 141.4] [CE 142] [CE 143.1] [CE 143.2] [CE 143.3] [CE 144] [CE 145.1] [CE 145.2] [CE 146] [CE 147.1] [CE 147.2] [CE 147.3] [CE 148.1] [CE 148.2] [CE 149.1] [CE 149.3] [CE 150.1] [CE 150.2] [CE 150.3] [CE 151.1] [CE 151.2] [CE 151.3] [CE 152.1] [CE 152.2] [CE 152.3] [CE 153] [CE 154] [CE 155.1] [CE 155.2] [CE 156.1] [CE 156.2] [CE 157.1] [CE 157.2] [CE 157.3] [CE 158.1] [CE 158.2] [CE 138.1] [CE 149.2] · `(módulo)`
-
-- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
-- **Decisión:** Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
-- **Caso:** 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con división entera (2·10/3 = 6) se daría por bueno el 6.
-- **Fuente:** CE 143.2 («las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral»); `Mayoria.Alcanza` usa multiplicación cruzada.
-
 #### Interpretación · [CE 137] · `def gozaDeAutonomia`
 
 - **Dónde:** `LeyEspanola/CE/TituloVIII.lean:185`
@@ -2937,6 +2920,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 143
+
+#### Simplificación · [CE 143.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/TituloVIII.lean:10`
+- **Decisión:** Las mayorías sobre censos y municipios se cuentan con números naturales, como en `Nucleo`.
+- **Caso:** 10 municipios interesados: 7 cumplen las dos terceras partes (21 ≥ 20) y 6 no (18 < 20); con división entera (2·10/3 = 6) se daría por bueno el 6.
+- **Fuente:** CE 143.2 («las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral»); `Mayoria.Alcanza` usa multiplicación cruzada.
 
 #### Simplificación · [CE 143.2] [CE 151.2] [CE 30.4] [CE 5.1] [CE 143] [CE 2.1] · `(módulo)`
 
@@ -3415,6 +3405,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** La Comisión paritaria del art. 167.1 no se modela como paso propio: su texto es otro texto que se vota, y `AprobadaOrdinaria` se evalúa sobre la votación final de cada Cámara.
 - **Caso:** el texto de la Comisión obtiene tres quintos en el Congreso y en el Senado: queda aprobado, y el modelo evalúa esas votaciones finales.
 - **Fuente:** RCD 146.3 (el texto de la Comisión mixta paritaria «será sometido a votación en la que debe obtener la mayoría» de tres quintos); Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167): produce «un texto conciliador» que «será sometido a ambas Cámaras».
+
+#### Interpretación · [CE 167.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:18`
+- **Decisión:** los quince días del [CE 167.3] son hábiles, contados desde el día siguiente al de la aprobación y con los sábados como hábiles. El Reglamento del Congreso cuenta en días hábiles solo los plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no es uno de ellos, pero el del Senado —que es el que desarrolla la solicitud de referéndum— computa en hábiles todos los días salvo previsión en contra y tiene por tales los sábados (art. 69.2, con el art. 157 para el plazo del 167.3).
+- **Caso:** la reforma del art. 49 se aprobó por el Senado el 25 de enero de 2024 y el plazo se cerró el 12 de febrero —quince días hábiles— y no el 9 de febrero, que es lo que darían quince días naturales.
+- **Fuente:** Reglamento del Senado, arts. 157 y 69.2; Sinopsis del art. 167 (https://constitucion.congreso.es/detalle-articulo?numero=167), que data el cierre de los plazos del 167.3 el 19 de agosto de 1992, el 12 de febrero de 2024 y el 12 de mayo de 2026.
 
 #### Simplificación · [CE 167.3] · `def calendarioDel167_3`
 
