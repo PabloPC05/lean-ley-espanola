@@ -205,7 +205,7 @@ LEYES = {
     "IRPF": Ley(clave="IRPF", nombre="la Ley 35/2006, del IRPF", sigla="LIRPF",
                 norma=RAIZ / "fuentes/es/BOE-A-2006-20764.md", modulo="LeyEspanola/IRPF",
                 cita=re.compile(r"\[LIRPF (\d+(?:\s?(?:bis|ter))?|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
-                rango="1-108", ejemplo="23.2", articulos=108, remisiones="validar"),
+                rango="1-108", ejemplo="23.2", articulos=108, remisiones="lean"),
 }
 
 

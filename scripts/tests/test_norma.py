@@ -135,7 +135,7 @@ class RegistroDeLeyes(unittest.TestCase):
 
     def test_cada_ley_dice_como_se_comprueban_sus_remisiones(self):
         self.assertEqual(norma.LEYES["CE"].remisiones, "lean")
-        self.assertEqual(norma.LEYES["IRPF"].remisiones, "validar")
+        self.assertEqual(norma.LEYES["IRPF"].remisiones, "lean")
 
     def ejecutar(self, *args: str) -> list[str]:
         salida = io.StringIO()
@@ -152,7 +152,7 @@ class RegistroDeLeyes(unittest.TestCase):
     def test_el_subcomando_leyes_con_detalle_da_clave_modulos_y_remisiones(self):
         campos = [linea.split("\t") for linea in self.ejecutar("leyes", "--detalle")]
         self.assertEqual(campos, [["CE", "LeyEspanola/CE", "lean"],
-                                  ["IRPF", "LeyEspanola/IRPF", "validar"]])
+                                  ["IRPF", "LeyEspanola/IRPF", "lean"]])
 
 
 class CitasDeCadaLey(unittest.TestCase):

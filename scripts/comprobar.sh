@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Comprobación completa: compila, busca atajos prohibidos, mide la cobertura, valida los registros de
-# remisiones, comprueba que las auditorías están al día, pasa los tests de los scripts, comprueba
-# que no queda ningún candidato de error de redacción sin triar y detecta apartados reformados
-# desde que se formalizaron (manifiesto de huellas).
+# remisiones y comprueba que su mapa tipado en Lean está regenerado, comprueba que las auditorías
+# están al día, pasa los tests de los scripts, comprueba que no queda ningún candidato de error de
+# redacción sin triar y detecta apartados reformados desde que se formalizaron (manifiesto de
+# huellas).
 #
 # Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley LEY]
 #
@@ -92,7 +93,7 @@ for i in "${!claves[@]}"; do
   echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
   if [ "${modos[$i]}" = "lean" ]; then
     # La ley con el registro tipado en Lean: el módulo generado tiene que estar al día.
-    python3 -I scripts/remisiones.py lean --check \
+    python3 -I scripts/remisiones.py lean --check --ley "$l" \
       && echo "coherente" || { echo "el registro no casa con el texto o LeyEspanola/$l/Remisiones.lean no está regenerado"; fallo=1; }
   else
     python3 -I scripts/remisiones.py validar --ley "$l" || fallo=1
