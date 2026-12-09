@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 425 (26 criterios, 278 interpretaciones, 105 simplificaciones, 1 dudas, 7 lagunas, 8 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 456 (28 criterios, 300 interpretaciones, 105 simplificaciones, 6 dudas, 7 lagunas, 10 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1026. Casos (`example`): 2980.
+Estado de `lake build`: compila. Teoremas: 1052. Casos (`example`): 2988.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -34,6 +34,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 | Módulo | Teoremas | Casos |
 |---|---|---|
+| `LeyEspanola/CE/Conceptos/Ciudadano.lean` | 26 | 8 |
 | `LeyEspanola/CE/Disposiciones.lean` | 46 | 92 |
 | `LeyEspanola/CE/Estructura.lean` | 0 | 0 |
 | `LeyEspanola/CE/Flujos.lean` | 18 | 45 |
@@ -83,7 +84,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 425; con fuente verificable: 425; sin ella: 0.
+- Decisiones interpretativas en el código: 456; con fuente verificable: 456; sin ella: 0.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 123, zanjada por ley 27, opinable 24, sin fuente 2.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -100,6 +101,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 ## Fricciones de alcance entre preceptos
 
 - [CE 6] [CE 7] — el art. 7 impone democracia interna a las asociaciones empresariales, pero el Tribunal Constitucional sitúa su derecho en el art. 22 (SSTC 4/1983, 52/1992 y 75/1992) y no en la libertad sindical del art. 28.1; los sindicatos tienen en el 28.1 un derecho fundamental con amparo que el art. 7 no da, porque está en el Título preliminar. Caso: un sindicato impugna en amparo una intromisión en su libertad sindical (arts. 28.1 y 53.2); una asociación empresarial con la misma intromisión no tiene amparo por el art. 7 y acude al 22. (`LeyEspanola/CE/TituloPreliminar.lean:573`)
+- [CE 23.1] [CE 125] — [CE 23.1] [CE 125] «Ciudadano» no puede significar lo mismo en los dos preceptos: la LOPJ 19.1, con la STC 53/1983, hace ciudadana a una sociedad española para la acción popular y el art. 23.1 no admite personas jurídicas. El modelo lo demuestra: el conjunto de extensiones compatible con los veinte usos y las fuentes de desarrollo es vacío, y las familias del sufragio y de la acción popular no tienen ninguna extensión común. Caso: una sociedad anónima española puede ejercer la acción popular del 125 y no puede votar en el referéndum del 92.1; si «ciudadano» fuera un solo concepto, una de las dos cosas estaría mal. (`LeyEspanola/CE/Conceptos/Ciudadano.lean:4`)
+- [CE 23.1] [CE 31.1] — [CE 23.1] [CE 31.1] La rúbrica de la Sección 2.ª llama «ciudadanos» a los titulares de los arts. 30 a 38, y entre ellos el 31.1 pone a «Todos», que alcanza al extranjero residente que tributa; el art. 23.1 lo deja fuera. Leída como identificación, la rúbrica vacía el concepto. Caso: un residente británico paga IRPF por el 31.1 y no es ciudadano por el 23.1, y la rúbrica de la sección los mete a los dos en el mismo epígrafe. (`LeyEspanola/CE/Conceptos/Ciudadano.lean:4`)
 - [CE 29.1] [CE 77.1] — el [CE 29.1] reconoce el derecho de petición ante los poderes públicos y el [CE 77.1] regula las peticiones que se dirigen a las Cámaras, que este módulo no formaliza porque viven en `LeyEspanola/CE/TituloIII/Camaras.lean`. Son dos preceptos con el mismo nombre y distinto régimen: la petición del art. 29 la ejerce toda persona natural o jurídica ante cualquier autoridad, mientras que la del art. 77 la recibe el Congreso o el Senado por escrito y puede ser remitida al Gobierno. Una petición colectiva de los ciudadanos a las Cortes cumple las dos cosas a la vez, de modo que el modelo no puede decidirla solo con `Peticion`. Caso: una petición colectiva por escrito dirigida al Congreso: `Peticion.conforme` la da por buena para el art. 29.1 y, sin embargo, su tramitación —admisión, remisión al Gobierno y explicación— es la del art. 77, formalizada en otro módulo. (`LeyEspanola/CE/TituloI/Capitulo2.lean:10`)
 - [CE 53.2] [CE 86.1] — [CE 53.2] [CE 86.1] Lo que el art. 86.1 llama derechos del Título I es más amplio que lo que el art. 53.2 declara amparable: los principios rectores del Capítulo tercero están en el Título I y no tienen amparo. El art. 43.1 (protección de la salud) está dentro del límite del decreto-ley y fuera del recurso de amparo, así que la norma que lo regula puede impugnarse por la vía del art. 161.1.a pero la lesión del derecho no da amparo. Caso: una ley que reduce la protección de la salud del art. 43.1: no hay amparo contra ella, y el decreto-ley que la sustituya está vedado por el art. 86.1 con la lectura por defecto del Título III. (`LeyEspanola/CE/Integracion.lean:114`)
 - [CE 53.2] [CE 81.1] [CE 168.1] — [CE 53.2] [CE 81.1] [CE 168.1] El art. 14 está en el amparo del art. 53.2 —el precepto lo nombra expresamente, fuera de la Sección 1.ª— y no está ni en la reserva de ley orgánica del art. 81.1 ni entre las partes protegidas por el procedimiento agravado del art. 168.1: tres listas que se leen a menudo como la misma y que el texto separa. Caso: reformar el art. 14 va por el procedimiento ordinario del art. 167 y sin referéndum obligatorio, mientras que la lesión del derecho a la igualdad sí tiene amparo ante el Tribunal Constitucional. (`LeyEspanola/CE/Integracion.lean:128`)
@@ -220,6 +223,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** dos candidatos distintos con el mismo número serían el mismo para el modelo; no tiene consecuencia jurídica, porque ningún precepto del título compara candidatos por su identidad.
 - **Fuente:** ninguna necesaria, porque es una mera simplificación de modelado que no altera ningún resultado jurídico: los arts. 97-107 no atribuyen consecuencia alguna a la identidad personal del candidato o del diputado, solo a su condición (proponer, votar, ser propuesto) y a los votos que reúnen; basta con que sean distinguibles entre sí.
 
+#### Interpretación · [CE 9.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 9.1] «Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico»: deja fuera al extranjero no residente, que no está sujeto al ordenamiento español. Es uno de los cinco usos que excluyen a alguien del universo: el 9.1, el 23.1, el 50, el 105.a y el 105.b dejan fuera al extranjero no residente o a la sociedad, y los demás no excluyen a nadie.
+- **Caso:** un turista alemán que no ha pisado España no es «ciudadano» del art. 9.1; el alemán residente en Alicante queda dentro de lo que el precepto dice, aunque el 9.1 no lo haga ciudadano para el art. 23.1.
+- **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que explica el art. 13 por «la sujeción de los extranjeros residentes en un Estado a su ordenamiento jurídico».
+
 #### Simplificación · [CE 9.1] [CE 9.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:9`
@@ -233,6 +243,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** la sujeción del art. 9.1 alcanza también al ciudadano, pero no se traduce en una habilitación previa para cada acto suyo —le vale lo no prohibido—, así que el modelo exige la habilitación a los actos de los poderes públicos y no a los del ciudadano.
 - **Caso:** el Ayuntamiento cierra un local sin ninguna norma que le dé competencia (no conforme) y el dueño del local abre un domingo sin que ninguna norma se lo autorice expresamente (conforme).
 - **Fuente:** Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9), que cita la STC 101/1983: el ciudadano tiene un deber general negativo de abstenerse de lo que la Constitución prohíbe y los titulares de los poderes públicos, además, un deber general positivo de realizar sus funciones.
+
+#### Interpretación · [CE 9.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 9.2] «facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social»: no restringe, porque el destinatario de la norma es el poder público y «todos» no identifica a nadie —dice lo mismo del español y del extranjero residente—.
+- **Caso:** que no haya cauces de participación ciudadana en un reglamento se imputa al 9.2, no a este módulo; el precepto no permite decir si un residente marroquí es ciudadano.
+- **Fuente:** Sinopsis del art. 105 (https://constitucion.congreso.es/detalle-articulo?numero=105), que cita el 9.2 como principio de participación sin fijar titulares.
 
 #### Interpretación · [CE 9.3] [CE 21] [CE 31] [CE 9] · `(módulo)`
 
@@ -292,6 +309,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley). La garantía alcanza a la privación —la pérdida impuesta por la ley, como la del Código Civil, art. 25—, no a la pérdida voluntaria: el Código Civil la impone también al español de origen emancipado que, residiendo en el extranjero, adquiere voluntariamente otra nacionalidad o usa sólo la extranjera durante tres años (art. 24.1).
 - **Caso:** un español de origen que, emancipado y residente en Argentina, adquiere la nacionalidad argentina y usa sólo la argentina durante tres años pierde la española por el art. 24.1 del Código Civil; el art. 11.2 no lo impide porque no es privación. Al naturalizado que durante tres años usa sólo la nacionalidad a la que había renunciado, el art. 25 del Código Civil le priva de la española, y el art. 11.2 lo permite.
 - **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que lee que el precepto permite privar de la nacionalidad a quien no es español de origen, con el régimen sancionador del Código Civil (art. 25); Código Civil, arts. 24.1 (pérdida voluntaria, que alcanza al español de origen) y 25 (privación, solo para quien no lo es de origen).
+
+#### Interpretación · [CE 11.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 11.3] «aun cuando no reconozcan a sus ciudadanos un derecho recíproco»: no restringe, porque son los ciudadanos de otro Estado, no los españoles. Es la acepción internacional del término.
+- **Caso:** un venezolano es «ciudadano» de Venezuela para el art. 11.3 y no es ciudadano español para el art. 23.1; la nacionalidad de la Unión Europea del art. 13.2 es la de otro Estado miembro, no una nacionalidad española.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11), que trata la nacionalidad como «cualidad jurídica de la persona que conecta con la existencia misma del Estado».
+
+#### Duda · [CE 11.3] [CE 92.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 11.3] [CE 92.1] El español residente en el extranjero vota en las elecciones generales por el censo de residentes ausentes (LOREG 75.1), pero el referéndum del 92.1 se rige por la LO 2/1980, que no está en `fuentes/`: no se puede verificar si vota, y el módulo lo deja dentro del concepto con el texto y con la LOREG.
+- **Caso:** un español inscrito en el consulado de Buenos Aires vota al Congreso por el 23.1 y no consta que vote en un referéndum consultivo.
+- **Fuente:** LOREG 75.1 (`fuentes/es/BOE-A-1985-11672.md`), que envía la documentación a «cada persona de nacionalidad española inscrita en el censo de los electores residentes-ausentes».
 
 #### Interpretación · [CE 11.3] [CE 11] [CE 24.1] · `(módulo)`
 
@@ -356,6 +387,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un extranjero en situación irregular puede convocar una manifestación, pero no votar en unas generales.
 - **Fuente:** Sinopsis del art. 14 (https://constitucion.congreso.es/detalle-articulo?numero=14), que cita la STC 107/1984 y distingue los derechos que alcanzan a los extranjeros del sufragio del art. 23.
 
+#### Criterio · [CE 13.2] [CE 23] [CE 11] [CE 23.1] [CE 13] · `Criterios.ueTitularDel23`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:333`
+- **Bifurcación:** Art. 13.2: los residentes de la Unión Europea, ¿son ciudadanos para el art. 23? `false` = no, porque la excepción del 13.2 les atribuye un derecho del art. 23 sin llamarlos ciudadanos y la Sinopsis del art. 11 los pone como excepción de la coextensión (lectura adoptada); `true` = sí, porque el 13.2 dice que «serán titulares» de ese derecho y el art. 23.1 llama ciudadano a su titular. Caso: un residente italiano en Madrid. Con `false` no entra en el concepto y el texto deja una sola extensión; con `true` entra, y el texto deja dos (con él y sin él), con la misma cota inferior. Fuente: Sinopsis del art. 11 y del art. 23 (https://constitucion.congreso.es/detalle-articulo?numero=23): «La titularidad de los derechos recogidos en este precepto se reconoce únicamente a "los ciudadanos", lo que obliga a ponerlo en conexión con el artículo 13»; LOREG 176.1 y 177.1.a (`fuentes/es/BOE-A-1985-11672.md`), que les reconocen el sufragio municipal.
+- **Lectura por defecto:** `false`
+- **Caso:** un residente italiano en Madrid. Con `false` no entra en el concepto y el texto deja una sola extensión; con `true` entra, y el texto deja dos (con él y sin él), con la misma cota inferior.
+- **Fuente:** Sinopsis del art. 11 y del art. 23 (https://constitucion.congreso.es/detalle-articulo?numero=23): «La titularidad de los derechos recogidos en este precepto se reconoce únicamente a "los ciudadanos", lo que obliga a ponerlo en conexión con el artículo 13»; LOREG 176.1 y 177.1.a (`fuentes/es/BOE-A-1985-11672.md`), que les reconocen el sufragio municipal.
+
+#### Interpretación · [CE 13.2] [CE 23.1] · `theorem la_nacionalidad_sola_no_distingue_la_sociedad`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:400`
+- **Decisión:** la nacionalidad de las personas jurídicas es una noción de Derecho privado y el Título I no las llama «españoles» a estos efectos: sus deberes son militares (art. 30.2) y de trabajo (art. 35.1), que solo caben en personas físicas.
+- **Caso:** una sociedad anónima domiciliada en Madrid tiene nacionalidad española para el Código de comercio y no es «español» para el art. 13.2, de modo que no es titular del art. 23 por esa vía.
+- **Fuente:** los arts. 30.2 («obligaciones militares de los españoles») y 35.1 («deber de trabajar»), que presuponen persona física; la Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11) trata la nacionalidad como «cualidad jurídica de la persona».
+
 #### Interpretación · [CE 13.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo1.lean:10`
@@ -383,6 +429,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos.
 - **Caso:** la extradición pedida por un atentado terrorista se puede conceder aunque el atentado persiguiera un fin político; la pedida por la militancia en un partido prohibido, no.
 - **Fuente:** Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13), que señala la indefinición de la expresión, y el art. 4 de la Ley 4/1985, que excluye de los delitos políticos los actos de terrorismo y cita la propia Sinopsis.
+
+#### Interpretación · [CE 13.4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 13.4] «los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo»: no restringe, porque el precepto los distingue entre sí y les da asilo, es decir, los trata como no ciudadanos; «ciudadano de otro país» vuelve a ser el nacional de ese país.
+- **Caso:** quien pide asilo por el art. 13.4 no lo pide como ciudadano español; un apátrida no es «ciudadano de otro país» y el precepto lo nombra aparte.
+- **Fuente:** el propio texto, que separa «ciudadanos de otros países» y «apátridas»; Sinopsis del art. 13.
 
 #### Simplificación · [CE 13.4] [CE 13] · `(módulo)`
 
@@ -512,6 +565,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** el Ministro del Interior ordena intervenir el teléfono de un presunto terrorista, comunica la medida al juez al día siguiente y el juez la confirma dos días después: la intervención se ampara en el art. 18.3. Si la confirmación llegara al quinto día, si la comunicación al juez tardara más de veinticuatro horas, o si la medida se hubiera ordenado por un delito común, no.
 - **Fuente:** art. 588 ter d) de la LECrim (https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036): la medida acordada en caso de urgencia «se comunicará inmediatamente al juez competente y, en todo caso, dentro del plazo máximo de veinticuatro horas» y «el juez competente, también de forma motivada, revocará o confirmará tal actuación en un plazo máximo de setenta y dos horas desde que fue ordenada la medida», y sólo para investigaciones «en el ámbito de la actuación de bandas armadas o elementos terroristas»; CE 55.2, que admite suspender el art. 18.3 «de forma individual y con la necesaria intervención judicial»; STC 49/1999, FJ 11, sobre el carácter constitucional de la intervención judicial.
 
+#### Interpretación · [CE 18.4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 18.4] «garantizar el honor y la intimidad personal y familiar de los ciudadanos»: no restringe (ver la duda sobre el honor de las personas jurídicas).
+- **Caso:** una sociedad mercantil tiene honor para el Tribunal Constitucional y no tiene «intimidad personal y familiar»; el precepto no dice si es ciudadana, y por eso no se computa.
+- **Fuente:** Sinopsis del art. 18 (https://constitucion.congreso.es/detalle-articulo?numero=18): «el derecho al honor ... del mismo gozan todas las personas, con independencia de su nacionalidad», y el Tribunal ha «reconocido este derecho a las personas jurídicas».
+
+#### Duda · [CE 18.4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 18.4] El honor alcanza a las personas jurídicas y la intimidad personal y familiar no, y el precepto protege las dos cosas con la misma palabra: no se puede decidir si la sociedad española es ciudadana para el 18.4, y por eso la restricción no se computa.
+- **Caso:** una sociedad mercantil difamada tiene honor y no tiene intimidad familiar; con el precepto solo no se sabe si entra o no.
+- **Fuente:** Sinopsis del art. 18, que reconoce el honor a las personas jurídicas y describe la intimidad como derecho «vinculado a la propia personalidad».
+
 
 ### Artículo 19
 
@@ -594,6 +661,45 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** la fórmula «a los solos efectos de publicidad» descarta los dos efectos que un registro podría tener, y no sólo uno. La inscripción no es constitutiva —la personalidad jurídica nace con el acta fundacional— ni autorizatoria: el ejercicio del derecho no se condiciona al consentimiento de la Administración. De ahí que la inscripción sea a la vez carga de la asociación ya creada y prestación debida por la Administración, cuya omisión o denegación infundada lesiona el derecho de asociación.
 - **Caso:** una asociación con acta fundacional sin inscribir existe y no es «secreta» por ello (art. 22.5), pero incumple el deber del art. 22.3; una ley que la hiciera nacer con la inscripción o la sometiera a autorización previa contraviene el apartado.
 - **Fuente:** CE 22.3; LO 1/2002 (BOE-A-2002-5852), arts. 2.2, 5.2 y 10; STC 219/2001, de 31 de octubre, FJ 5 (https://www.boe.es/buscar/doc.php?id=BOE-T-2001-22350); Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22).
+
+
+### Artículo 23
+
+#### Interpretación · [CE 23.1] [CE 13.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 23.1] «Los ciudadanos tienen el derecho a participar en los asuntos públicos ... por sufragio universal», leído con el [CE 13.2] «solamente los españoles serán titulares de los derechos reconocidos en el artículo 23»: dentro los tres españoles —salvo que la mayoría de edad sea condición de la ciudadanía, que es el criterio `mayoriaComoCiudadania`—; fuera la sociedad española, los cinco no españoles y, si no se sigue la excepción, el residente de la Unión.
+- **Caso:** un residente marroquí con veinte años en España no es ciudadano para el 23.1; un español de diecisiete años lo es y no vota.
+- **Fuente:** Sinopsis del art. 23 (https://constitucion.congreso.es/detalle-articulo?numero=23): «La titularidad de los derechos recogidos en este precepto se reconoce únicamente a "los ciudadanos", lo que obliga a ponerlo en conexión con el artículo 13»; la DTC 1/1992, que obligó a reformar el 13.2 para el sufragio municipal de los residentes de la Unión; LOREG 2.1 (`fuentes/es/BOE-A-1985-11672.md`), «españoles mayores de edad».
+
+#### Interpretación · [CE 23.1] [CE 30.4] [CE 31.1] [CE 35.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 23.1] [CE 30.4] [CE 31.1] [CE 35.1] la rúbrica de la Sección 2.ª del Capítulo segundo, «De los derechos y deberes de los ciudadanos», no restringe por sí sola, pero comparada con los titulares que nombran sus artículos no cuadra: el 30.1 y el 35.1 dicen «los españoles», el 31.1 dice «Todos contribuirán» y el 30.4 «los deberes de los ciudadanos». Leída como identificación de sus titulares, vacía el concepto (ver la fricción).
+- **Caso:** un residente extranjero contribuye por el 31.1 y no es ciudadano por el 23.1; la rúbrica los mete en la misma sección.
+- **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53), que llama a los arts. 30 a 38 «derechos y deberes de los ciudadanos»; Sinopsis del art. 41, que lee el «todos» del 31.1 como universal.
+
+#### Fricción · [CE 23.1] [CE 125] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 23.1] [CE 125] «Ciudadano» no puede significar lo mismo en los dos preceptos: la LOPJ 19.1, con la STC 53/1983, hace ciudadana a una sociedad española para la acción popular y el art. 23.1 no admite personas jurídicas. El modelo lo demuestra: el conjunto de extensiones compatible con los veinte usos y las fuentes de desarrollo es vacío, y las familias del sufragio y de la acción popular no tienen ninguna extensión común.
+- **Caso:** una sociedad anónima española puede ejercer la acción popular del 125 y no puede votar en el referéndum del 92.1; si «ciudadano» fuera un solo concepto, una de las dos cosas estaría mal.
+- **Fuente:** LOPJ 19.1 y Sinopsis del art. 125 (STC 53/1983); CE 23.1 y 13.2; LOREG 4.1, «el derecho de sufragio se ejerce personalmente».
+
+#### Fricción · [CE 23.1] [CE 31.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 23.1] [CE 31.1] La rúbrica de la Sección 2.ª llama «ciudadanos» a los titulares de los arts. 30 a 38, y entre ellos el 31.1 pone a «Todos», que alcanza al extranjero residente que tributa; el art. 23.1 lo deja fuera. Leída como identificación, la rúbrica vacía el concepto.
+- **Caso:** un residente británico paga IRPF por el 31.1 y no es ciudadano por el 23.1, y la rúbrica de la sección los mete a los dos en el mismo epígrafe.
+- **Fuente:** Sinopsis del art. 53, que llama a los arts. 30 a 38 «derechos y deberes de los ciudadanos»; Sinopsis del art. 41, que lee el «todos» del 41 y del 31.1 como universal.
+
+#### Criterio · [CE 23.1] [CE 12] [CE 11] [CE 13.2] · `Criterios.mayoriaComoCiudadania`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:319`
+- **Bifurcación:** Art. 23.1 con el art. 12 y la LOREG 2.1: ¿la mayoría de edad es condición de la ciudadanía o solo del ejercicio del sufragio? `false` = solo del sufragio, porque la nacionalidad y la ciudadanía son coextensas y la edad no cambia la nacionalidad (lectura adoptada); `true` = también de la ciudadanía, porque el art. 23.1 llama ciudadano al titular del derecho de sufragio, que la LOREG 2.1 reserva a los españoles mayores de edad. Caso: un español de dieciséis años. Con `false` es ciudadano y no vota; con `true` no es ciudadano, y el conjunto de extensiones compatibles con el texto baja de tres españoles a dos. Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11): «la coextensión entre ambos [nacionalidad y ciudadanía] se deriva de la lectura conjunta de los artículos 13.2 y 23.1 de la Constitución, sobre la titularidad del derecho de sufragio, con la excepción de los ciudadanos europeos»; LOREG 2.1 (`fuentes/es/BOE-A-1985-11672.md`): «El derecho de sufragio corresponde a los españoles mayores de edad».
+- **Lectura por defecto:** `false`
+- **Caso:** un español de dieciséis años. Con `false` es ciudadano y no vota; con `true` no es ciudadano, y el conjunto de extensiones compatibles con el texto baja de tres españoles a dos.
+- **Fuente:** Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11): «la coextensión entre ambos [nacionalidad y ciudadanía] se deriva de la lectura conjunta de los artículos 13.2 y 23.1 de la Constitución, sobre la titularidad del derecho de sufragio, con la excepción de los ciudadanos europeos»; LOREG 2.1 (`fuentes/es/BOE-A-1985-11672.md`): «El derecho de sufragio corresponde a los españoles mayores de edad».
 
 
 ### Artículo 24
@@ -735,6 +841,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el [CE 30.3] habilita a «establecer un servicio civil para el cumplimiento de fines de interés general», pero no dice si ese servicio es la prestación social sustitutoria del apartado 2 —la que se impone a quien objeta al servicio militar— o una figura distinta, ni si puede imponerse con carácter obligatorio. El modelo no resuelve la duda: deja el apartado como no formalizado y sitúa la prestación social sustitutoria en el apartado 2, que es donde el texto la nombra.
 - **Caso:** un servicio civil de nueve meses que se ofrece a quien objeta al servicio militar es la prestación social sustitutoria del art. 30.2 y su régimen es el de la objeción de conciencia; un servicio civil voluntario de cooperación al desarrollo solo se ampararía en el art. 30.3.
 - **Fuente:** CE 30.2 y 30.3; Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que sitúa la prestación social sustitutoria junto a la objeción de conciencia del apartado 2 y los servicios civiles de interés general en el apartado 3; Ley 22/1998, de 6 de julio, reguladora de la objeción de conciencia y de la prestación social sustitutoria.
+
+#### Interpretación · [CE 30.4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 30.4] «Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública»: no restringe, porque el precepto habilita al legislador y no atribuye un deber concreto; «los ciudadanos» es la fórmula general del Título I.
+- **Caso:** una ley de protección civil que impone deberes a los residentes, extranjeros incluidos, no se opone al 30.4; el precepto no dice si el residente es ciudadano.
+- **Fuente:** Sinopsis del art. 30 (https://constitucion.congreso.es/detalle-articulo?numero=30), que remite los apartados 3 y 4 a «los deberes de los ciudadanos en supuestos de grave riesgo».
 
 #### Interpretación · [CE 30.4] · `structure DeberesDeEmergencia`
 
@@ -911,6 +1024,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 41
 
+#### Interpretación · [CE 41] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 41] «un régimen público de Seguridad Social para todos los ciudadanos»: no restringe, porque es un mandato a los poderes públicos y su «todos» es vocación universal, no una definición.
+- **Caso:** la Seguridad Social cubre a los residentes según la ley; el art. 41 no permite decir si un residente sin papeles es ciudadano, y por eso se registra como uso que no limita.
+- **Fuente:** Sinopsis del art. 41 (https://constitucion.congreso.es/detalle-articulo?numero=41), § 7.2 «Universalidad del ámbito de aplicación»: el artículo se refiere a «todos los ciudadanos» como destinatarios, lo que implica «una vocación universalista de su ámbito subjetivo de aplicación».
+
 #### Simplificación · [CE 41] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloI/Capitulo2.lean:10`
@@ -932,6 +1052,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** solo se comprueba que subsista un régimen público, no que se conserve «en términos recognoscibles»: el modelo mira si hay régimen público y no contrasta su alcance, su extensión subjetiva ni su contenido protector.
 - **Caso:** una ley que mantiene el régimen público pero deja fuera de él a los funcionarios o suprime la cobertura de desempleo sigue cumpliendo el art. 41 en el modelo, mientras que una que deja el sistema solo en manos de aseguradoras privadas no lo cumple.
 - **Fuente:** SSTC 26/1987, FJ 4, 76/1988, FJ 4, y 91/2019, FJ 5, que exigen que la garantía institucional se conserve «en términos recognoscibles» (Sinopsis del art. 41, https://constitucion.congreso.es/detalle-articulo?numero=41).
+
+
+### Artículo 50
+
+#### Interpretación · [CE 50] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 50] «suficiencia económica a los ciudadanos durante la tercera edad»: deja fuera a la sociedad española, que no puede estar en la tercera edad.
+- **Caso:** una sociedad no es pensionista de jubilación, y por eso no es ciudadana del art. 50; su trabajador de sesenta y siete años, sí.
+- **Fuente:** Sinopsis del art. 50 (https://constitucion.congreso.es/detalle-articulo?numero=50): la «tercera edad» es «aquel estado vital de la persona en el que, por razón de su longevidad, se sitúa en un punto de declive o vulnerabilidad psicofísica».
 
 
 ### Artículo 51
@@ -966,6 +1096,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** la reserva la cumple cualquier norma con rango de ley —la orgánica y la ordinaria del Estado, el decreto legislativo y la ley autonómica en su ámbito competencial— sin más condición que el contenido esencial; solo el decreto-ley queda limitado a un aspecto parcial. El art. 53.1 no dice «ley estatal» ni distingue la ley de las Cortes de la ley de la Asamblea: la Constitución dota a las disposiciones normativas autonómicas de fuerza de ley ([CE 153.a], [CE 161.1.a]) y llama «normas con rango de ley» a las que produce la delegación del art. 82.1. El art. 149.1.1 no es un límite de esta reserva: reserva al Estado las condiciones básicas que garanticen la igualdad en el ejercicio de los derechos, que no se confunden con el régimen general del derecho, y lo que de esa competencia se siga lo resuelve el Título VIII, que este modelo no formaliza. Queda el decreto-ley, al que el art. 86.1 veda los derechos del Título I y que el Tribunal Constitucional solo admite para aspectos parciales y concretos, sin regular el régimen general ni las líneas esenciales del derecho (STC 111/1983); por eso `aspectoParcial` no se exige más que ahí. La ley orgánica que la Sección 1.ª requiere además la pone el art. 81.1, y la comprueba `CE/Integracion.lean`. Un reglamento no la cumple nunca: la reserva es de materia.
 - **Caso:** el texto refundido de la Ley del Suelo (RDLeg 7/2015), que regula la propiedad del art. 33, es una regulación válida; una ley autonómica que ordena el ejercicio del derecho de reunión en su territorio, también; un decreto-ley que fija el importe de una indemnización concreta, también, y otro que reordena el conjunto del derecho a la tutela judicial efectiva, no.
 - **Fuente:** Sinopsis del art. 53 (https://constitucion.congreso.es/detalle-articulo?numero=53); CE 53.1, 81.1, 82.1, 86.1, 149.1.1, 153.a y 161.1.a; STC 111/1983, de 2 de diciembre, FJ 8 (https://www.boe.es/buscar/doc.php?id=BOE-T-1983-32826); `Nucleo/Fuentes.lean` (`EsLeyEstatal`).
+
+#### Interpretación · [CE 53.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 53.2] «Cualquier ciudadano podrá recabar la tutela ... y, en su caso, a través del recurso de amparo»: no restringe por sí solo, porque «cualquier» es universal sobre la incógnita y quien legitima para el amparo es el art. 162.1.b (ver la duda sobre la lectura contraria).
+- **Caso:** un extranjero con interés legítimo recurre en amparo por el 162.1.b y no por el 53.2; si se leyera el 53.2 como identificación de su clase, el texto solo se contradiría ya con el 23.1.
+- **Fuente:** CE 162.1.b, «toda persona natural o jurídica que invoque un interés legítimo».
+
+#### Duda · [CE 53.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 53.2] Si «cualquier ciudadano» se lee como identificación de la clase de legitimados para el amparo, el texto se contradice ya solo: el 162.1.b legitima a «toda persona natural o jurídica que invoque un interés legítimo» y el 23.1 reserva el derecho a los españoles. La lectura adoptada es la otra, y la contradicción se pone de manifiesto con la STC 53/1983.
+- **Caso:** una sociedad extranjera con interés legítimo en un amparo: por el 162.1.b está legitimada y por el 23.1 no sería ciudadana.
+- **Fuente:** CE 162.1.b; el teorema `ninguna_extension_del_texto_hace_ciudadanos_a_todos` demuestra que ninguna extensión compatible con el texto hace ciudadanos a todos los tipos.
 
 #### Simplificación · [CE 53.2] [CE 168.1] [CE 35] [CE 86.1] [CE 81.1] [CE 14] [CE 86] [CE 81] · `(módulo)`
 
@@ -1150,6 +1294,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 61
+
+#### Interpretación · [CE 61.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 61.1] «respetar los derechos de los ciudadanos y de las Comunidades Autónomas»: no restringe, porque es un reenvío a los derechos del Título I dentro del juramento del Rey.
+- **Caso:** el juramento de Felipe VI, con la fórmula del 61.1, no dice si una sociedad es ciudadana: la Sinopsis recoge la fórmula y no la interpreta como definición.
+- **Fuente:** Sinopsis del art. 61 (https://constitucion.congreso.es/detalle-articulo?numero=61), que transcribe la fórmula del juramento.
 
 #### Simplificación · [CE 61.1] [CE 61.2] · `def MomentoDelJuramento`
 
@@ -1388,6 +1539,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 77
 
+#### Interpretación · [CE 77.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 77.1] «quedando prohibida la presentación directa por manifestaciones ciudadanas»: no restringe, porque «ciudadanas» es un adjetivo que califica la manifestación —el modo de presentación— y no una clase de personas.
+- **Caso:** una manifestación ante el Congreso no es una petición válida venga de quien venga; el precepto no distingue entre manifestantes españoles y extranjeros.
+- **Fuente:** Sinopsis del art. 77 (https://constitucion.congreso.es/detalle-articulo?numero=77), que trata el precepto como modalidad del derecho de petición del art. 29.
+
 #### Interpretación · [CE 77.2] · `def TramitacionPeticion.Conforme`
 
 - **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2231`
@@ -1594,6 +1752,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 86
+
+#### Interpretación · [CE 86.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 86.1] «los derechos, deberes y libertades de los ciudadanos regulados en el Título I»: no restringe, porque es un reenvío a los derechos del Título I y la prohibición se dirige al Gobierno.
+- **Caso:** un decreto-ley que regula el derecho del art. 27.6, del que son titulares personas jurídicas, está prohibido por el 86.1 sin necesidad de llamar ciudadana a la sociedad.
+- **Fuente:** Sinopsis del art. 86 (https://constitucion.congreso.es/detalle-articulo?numero=86), que lee la expresión como un ámbito material «más amplio que el vedado en el artículo 81».
 
 #### Interpretación · [CE 86.1] · `def delTituloI`
 
@@ -1802,6 +1967,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 92
+
+#### Interpretación · [CE 92.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 92.1] «referéndum consultivo de todos los ciudadanos»: en el texto no restringe, porque «todos» es universal; la ley electoral y la doctrina lo remiten al cuerpo electoral del censo.
+- **Caso:** un residente italiano vota en las municipales por el 13.2 y no en el referéndum del 92.1; el texto no lo dice y la LOREG lo resuelve por el censo.
+- **Fuente:** Sinopsis del art. 92 (https://constitucion.congreso.es/detalle-articulo?numero=92), que define el referéndum como consulta al «cuerpo electoral ... basado en el censo».
 
 #### Simplificación · [CE 92.1] · `(módulo)`
 
@@ -2118,6 +2290,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 104
 
+#### Interpretación · [CE 104.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 104.1] «garantizar la seguridad ciudadana»: no es un uso del concepto, sino un bien jurídico de ámbito colectivo; no entra en el cómputo.
+- **Caso:** la seguridad ciudadana del 104.1 se protege con la ley de seguridad ciudadana; no dice quién es ciudadano.
+- **Fuente:** Sinopsis del art. 104 (https://constitucion.congreso.es/detalle-articulo?numero=104): «la seguridad ciudadana, que el artículo 104 configura como un bien jurídico de ámbito colectivo».
+
 #### Interpretación · [CE 104.1] · `def DependenciaFuerzasSeguridad`
 
 - **Dónde:** `LeyEspanola/CE/TituloIV.lean:1550`
@@ -2134,6 +2313,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 105
+
+#### Interpretación · [CE 105] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 105] letra a) «la audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley»: deja fuera a la sociedad española, porque las organizaciones son el cauce de los ciudadanos y no ciudadanos ellas mismas.
+- **Caso:** una asociación comparece en la audiencia del 105.a en nombre de sus socios; la sociedad mercantil afectada por el reglamento no es «ciudadano» del precepto, aunque sea interesada del 105.c.
+- **Fuente:** Sinopsis del art. 105: la participación «puede articularse, solo o simultáneamente, como participación directa de los ciudadanos o indirecta a través de las organizaciones y asociaciones "reconocidas por la ley"».
+
+#### Interpretación · [CE 105] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 105] letra b) «el acceso de los ciudadanos a los archivos y registros administrativos»: deja fuera a la sociedad española, por la misma razón y porque el precepto protege «la intimidad de las personas».
+- **Caso:** el acceso de una sociedad a un registro administrativo no es el derecho del 105.b; el de un vecino, sí.
+- **Fuente:** Sinopsis del art. 105, que describe el acceso como derecho de los ciudadanos y lo limita por «la intimidad de las personas».
+
+#### Duda · [CE 105] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 105] La lectura de «a través de las organizaciones y asociaciones» como cauce y no como titular deja fuera a la sociedad; la lectura contraria la metería dentro del 105 y con ella el texto seguiría teniendo una sola extensión, porque el 23.1 la excluye igual.
+- **Caso:** una sociedad que alega el 105.a para ser oída en un reglamento: con la lectura adoptada no es ciudadana del precepto y el reglamento la oye como interesada del 105.c.
+- **Fuente:** Sinopsis del art. 105, que distingue la participación «directa de los ciudadanos» de la «indirecta a través de las organizaciones y asociaciones».
 
 #### Criterio · [CE 105] [CE 103.3] · `Criterios.decretoLeySatisfaceLaReservaDelArt105`
 
@@ -2592,6 +2792,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 124
 
+#### Interpretación · [CE 124.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 124.1] «en defensa de la legalidad, de los derechos de los ciudadanos y del interés público»: no restringe, porque es un mandato al Ministerio Fiscal y no atribuye nada a los ciudadanos.
+- **Caso:** el Fiscal actúa de oficio por el 124.1 sin que nadie sea ciudadano; el precepto no delimita.
+- **Fuente:** Sinopsis del art. 124 (https://constitucion.congreso.es/detalle-articulo?numero=124), que lee la referencia como la misión del Fiscal, copiada en la LOPJ 541.
+
 #### Interpretación · [CE 124.3] [CE 149.1] [CE 82.1] [CE 81] [CE 124] [CE 86] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/CE/TituloVI.lean:11`
@@ -2623,6 +2830,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 125
+
+#### Interpretación · [CE 125] [CE 50] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** un precepto que atribuye a «los ciudadanos» un derecho, un deber o una garantía fija la clase de sus destinatarios: trata como ciudadano a quien puede serlo y no trata como ciudadano a quien no puede. Es la operación que hace el Tribunal Constitucional cuando lee «ciudadanos españoles» del art. 125 como comprensivo de las personas jurídicas, y por eso se adopta aquí.
+- **Caso:** si el art. 50 habla de «los ciudadanos durante la tercera edad», una sociedad no puede estar en la tercera edad y el precepto no la cuenta como ciudadana; si el art. 125 permite ejercer la acción popular y la STC 53/1983 dice que la ejerce una sociedad, el 125 sí la cuenta.
+- **Fuente:** STC 53/1983, citada en la Sinopsis del art. 125 (https://constitucion.congreso.es/detalle-articulo?numero=125): «Están legitimados para concurrir como acción popular todos los ciudadanos españoles ... Queda excluida la acción popular para los ciudadanos extranjeros»; según la STC 53/1983 la expresión «ciudadanos españoles» «debe ser entendida referida tanto a personas físicas como a personas jurídicas». Sinopsis del art. 50: la «tercera edad» se asocia a «aquel estado vital de la persona en el que, por razón de su longevidad, se sitúa en un punto de declive o vulnerabilidad psicofísica».
+
+#### Interpretación · [CE 125] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 125] «Los ciudadanos podrán ejercer la acción popular»: en el texto no restringe; con la LOPJ 19.1 y la STC 53/1983 entran los españoles, personas físicas o jurídicas, y quedan fuera los extranjeros y los apátridas. Es la familia que rompe el concepto.
+- **Caso:** una sociedad española ejerce la acción popular y un ciudadano francés no; el texto no lo dice y la ley y el Tribunal sí.
+- **Fuente:** LOPJ 19.1 (`fuentes/es/BOE-A-1985-12666.md`), «los ciudadanos de nacionalidad española podrán ejercer la acción popular»; Sinopsis del art. 125: la STC 53/1983 entiende «ciudadanos españoles» referido «tanto a personas físicas como a personas jurídicas».
+
+#### Duda · [CE 125] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/CE/Conceptos/Ciudadano.lean:4`
+- **Decisión:** [CE 125] El art. 125 cubre la acción popular y la participación en el Jurado, y la edad para el Jurado la fija la LO 5/1995, que no está en `fuentes/`: por eso la familia de la acción popular deja al menor sin decidir y sus cotas son los tres españoles como seguros y el menor como posible.
+- **Caso:** un español de diecisiete años como jurado: el módulo no lo decide.
+- **Fuente:** LOPJ 19.2 y 20.3 (`fuentes/es/BOE-A-1985-12666.md`), que regulan la participación sin fijar la edad; la LO 5/1995, del Tribunal del Jurado, no está entre las fuentes.
 
 #### Interpretación · [CE 125] [CE 117.5] [CE 117] [CE 1.1] · `(módulo)`
 
