@@ -454,7 +454,9 @@ def _lean_irpf(filas: list[tuple[str, str, str, str, str, str]], normas: list[st
     """El registro del IRPF, que distingue la remisión de la mención (columna `clase`)."""
     entradas = []
     for apartado, tipo, clase, frag, vigente, nota in filas:
-        cita = f"[LIRPF {apartado}]"
+        # Sin corchetes a propósito: este módulo es el registro de citas, no la formalización de
+        # cada apartado, y la cobertura de `scripts/norma.py` no debe contar estas líneas.
+        cita = f"cita LIRPF {apartado}"
         motivo = motivo_de(nota)
         entradas.append(
             f"  -- {cita}{(' ' + nota) if nota else ''}\n"
