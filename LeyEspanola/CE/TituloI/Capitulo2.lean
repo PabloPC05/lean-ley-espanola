@@ -119,8 +119,17 @@ Simplificaciones:
   propias, porque el texto enuncia el derecho sin fijar condiciones sobre datos. El art. 23.1 sí
   tiene regla propia (`EleccionDeRepresentantes`), además de su entrada en el catálogo.
   Caso: el art. 18.1 reconoce el derecho al honor, pero sin una regla sobre qué es una intromisión no
-  hay dato finito que lo decida.
-  Fuente: no encontrada en las fuentes admitidas.
+  hay dato finito que lo decida. No cambia ningún resultado jurídico: lo que el modelo comprueba de
+  estos derechos es su titular y su clase, y eso lo fija el catálogo.
+  Fuente: Sinopsis del art. 18 (https://constitucion.congreso.es/detalle-articulo?numero=18): el
+  honor y la intimidad «se reconocen como derechos autónomos» y su protección civil y penal corre por
+  LO 1/1982 y el Código Penal, no por una regla del apartado 1; Sinopsis del art. 33
+  (https://constitucion.congreso.es/detalle-articulo?numero=33): la delimitación del contenido de la
+  propiedad «ha de ser operada primariamente por el legislador»; Sinopsis del art. 38
+  (https://constitucion.congreso.es/detalle-articulo?numero=38): la libertad de empresa se limita por
+  «la reserva de ley» y el «contenido esencial»; Sinopsis del art. 30
+  (https://constitucion.congreso.es/detalle-articulo?numero=30): derecho/deber de defender España, cuyo
+  alcance no queda «en todos sus extremos, a disposición del legislador» pero sin condición sobre datos.
 * `PrivacionDeBienes.indemnizacion` comprueba que se abone una indemnización, no que su cuantía
   guarde proporción con el valor del bien privado: el modelo no lleva precios ni valores, así que no
   puede medir el «proporcional equilibrio» que el Tribunal exige entre uno y otra, y una

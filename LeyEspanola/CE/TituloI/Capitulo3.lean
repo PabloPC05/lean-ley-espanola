@@ -83,7 +83,12 @@ Interpretaciones:
   que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley.
   Caso: «la ley posibilitará» la investigación de la paternidad (art. 39.2): si fuera una remisión más
   débil que «la ley regulará», bastaría con no impedirla, y el modelo la trata igual que las demás.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39): el
+  precepto contiene un mandato dirigido al legislador, que ha de «posibilitar» la investigación de la
+  paternidad, y los principios del Capítulo tercero, «aunque sometidos al régimen del artículo 53.3 CE,
+  no carecen de eficacia jurídica». Por eso exigir una ley que la haga posible es lo que el texto
+  pide; la Sinopsis no distingue entre las fórmulas, y la única diferencia que cabría hacer —cuánta
+  eficacia tiene la remisión— la recoge `Criterios.losPrincipiosImponenObligaciones`, no la fórmula.
 * Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la
   protección integral de hijos y madres y la igualdad con independencia de la filiación son
   proclamación, salvo el trato peyorativo por el origen de la filiación, que se contrasta con el motivo

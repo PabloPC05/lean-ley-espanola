@@ -61,7 +61,12 @@ Simplificaciones:
   regulan esas materias.
   Caso: el modelo da por buena una actuación de la Regente si el dato «actúa en nombre del Rey» viene
   a `true`, sin saber de dónde sale ese dato; si alguien lo rellena mal, el resultado cambia.
-  Fuente: no encontrada en las fuentes admitidas.
+  Es una simplificación de modelado que no altera ningún resultado jurídico: lo que el precepto exige
+  es precisamente que se dé ese hecho, y quién lo acredita (el refrendo, la propia Mesa) es otra
+  cuestión que no está en estos artículos.
+  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59): la
+  regencia se ejerce «por mandato constitucional» y «siempre en nombre del Rey», con carácter
+  representativo o vicarial; el art. 59.5 no condiciona esa regla a ningún procedimiento.
 
 Interpretación: la representación del art. 57.1 opera en todos los niveles. Cada descendiente se
 sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico
@@ -95,9 +100,12 @@ structure Criterios where
   una consecuencia del texto.
   Caso: el padre y la madre del Rey menor viven y son mayores de edad: quién ejerce la Regencia
   depende del criterio.
-  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59), que
-  nombra «el padre o la madre» sin fijar orden ni preferencia; no encontrada en las fuentes
-  admitidas ninguna que decida entre los dos. -/
+  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59): la
+  regencia se defiere «al padre o la madre del rey» o, en su defecto, «al pariente que le siga en el
+  orden sucesorio», y el comentario no establece ninguna preferencia entre los dos, a los que
+  menciona conjuntamente y sin orden de prioridad (solo recuerda que la Constitución de 1876 condicionaba
+  la regencia de los progenitores a que permanecieran viudos, norma histórica). Cuestión abierta: el
+  texto no la zanja y ninguna ley de desarrollo la resuelve, por eso es un criterio. -/
   madreAntesQueElPadre : Bool := false
   /-- Art. 60.1: ¿un tutor testamentario que no reúne los requisitos cuenta como no nombrado?
   Interpretación: `true` = sí, y el llamamiento pasa al padre o a la madre (lectura adoptada por

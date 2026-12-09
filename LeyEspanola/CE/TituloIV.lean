@@ -50,7 +50,10 @@ Simplificaciones:
 * Candidatos y diputados se identifican con números.
   Caso: dos candidatos distintos con el mismo número serían el mismo para el modelo; no tiene
   consecuencia jurídica, porque ningún precepto del título compara candidatos por su identidad.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: ninguna necesaria, porque es una mera simplificación de modelado que no altera ningún
+  resultado jurídico: los arts. 97-107 no atribuyen consecuencia alguna a la identidad personal del
+  candidato o del diputado, solo a su condición (proponer, votar, ser propuesto) y a los votos que
+  reúnen; basta con que sean distinguibles entre sí.
 * Las remisiones a leyes de desarrollo se dejan como parámetro (campos `Bool` o `TipoNorma`): la
   Constitución fija la reserva, no el contenido.
   Caso: la reserva de ley del art. 98.4 se comprueba por el rango de la norma que regula el estatuto
@@ -1425,7 +1428,14 @@ Interpretación: el precepto no reserva esa creación a una norma con rango de l
 reglamento; lo que exige es que la norma que crea, rige o coordina el órgano se ajuste a la ley.
 Caso: un ministerio crea una subdirección general por real decreto que respeta la ley: el modelo lo da
 por conforme; si la Constitución exigiera ley formal para crear órganos, no lo sería.
-Fuente: no encontrada en las fuentes admitidas. -/
+Fuente: CE 103.2; Sinopsis del art. 103 (https://constitucion.congreso.es/detalle-articulo?numero=103):
+«los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la
+ley»; su reserva de ley se discute a propósito del apartado 3 (estatuto de los funcionarios), no del 2.
+Ley 40/2015, art. 5.2 y 5.3 (fuentes/es/BOE-A-2015-10566.md): «Corresponde a cada Administración
+Pública delimitar, en su respectivo ámbito competencial, las unidades administrativas que configuran
+los órganos administrativos» y la creación de cualquier órgano «exigirá, al menos» determinar su
+integración y dependencia, delimitar sus funciones y dotar los créditos, sin exigir norma con rango de
+ley. -/
 def CreacionOrgano.Conforme (c : CreacionOrgano) : Prop := c.conformeALaLey = true
 
 instance (c : CreacionOrgano) : Decidable c.Conforme := inferInstanceAs (Decidable (_ = true))

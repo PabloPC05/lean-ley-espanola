@@ -44,7 +44,9 @@ Simplificaciones:
   régimen se remite a tratados y ley.
   Caso: la libertad de asociación la reconoce el Capítulo segundo a «todos»; el art. 13.1 solo añade
   que los extranjeros la disfrutan en los términos que fijen los tratados y la ley.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13): «el goce
+  de las libertades públicas por los extranjeros se remite a los términos fijados por los tratados y la
+  ley»; el contenido de cada libertad es el del Capítulo segundo, no el del art. 13.1.
 * El art. 13.4 remite los términos del asilo a la ley: el modelo fija quiénes pueden gozar del
   derecho, no las condiciones que la ley añada.
   Caso: un nacional de un tercer país pide asilo; la Constitución solo exige que haya una ley y las
@@ -120,10 +122,17 @@ Interpretaciones:
 * Los apátridas no son españoles, así que se les aplica el mismo régimen que a los extranjeros en el
   art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado. Es una
   inferencia del texto del 13.2 y del mecanismo de la LOREG, no una regla que ninguna fuente
-  admitida formule para los apátridas.
+  admitida formule expresamente para los apátridas.
   Caso: un apátrida residente diez años en un municipio no vota, porque no es español y la LOREG ata
   el voto del extranjero al país de su nacionalidad.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: LOREG, art. 176.1 (fuentes/es/BOE-A-1985-11672.md): solo votan en las municipales los
+  «residentes extranjeros en España cuyos respectivos países permitan el voto a los españoles en dichas
+  elecciones, en los términos de un tratado» y los ciudadanos de la Unión Europea; un apátrida no
+  cumple ninguna de las dos condiciones (no tiene «país» cuya reciprocidad exista ni es ciudadano de la
+  Unión), de modo que queda fuera de la excepción. Sinopsis del art. 13
+  (https://constitucion.congreso.es/detalle-articulo?numero=13): el art. 13.2 reserva los derechos del
+  art. 23 a los españoles con la sola excepción del sufragio municipal por reciprocidad, y el apátrida
+  es mencionado en la Sinopsis solo a propósito del asilo (art. 13.4).
 * El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción
   que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos.
   Caso: la extradición pedida por un atentado terrorista se puede conceder aunque el atentado

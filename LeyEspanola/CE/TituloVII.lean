@@ -83,11 +83,16 @@ Interpretaciones:
   art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que recoge el 0,4 % del PIB
   de la LO 2/2012 y el límite de la Unión Europea si es inferior.
 * El art. 135.2 exige a las Entidades Locales «equilibrio presupuestario», concepto que la
-  Constitución no define: se modela como un dato booleano que fija la ley de desarrollo, y no se
-  identifica con el déficit estructural cero.
-  Caso: un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio si la ley
-  de desarrollo lo lee como «equilibrio o superávit», y no lo cumple si lo lee como igualdad exacta.
-  Fuente: no encontrada en las fuentes admitidas.
+  Constitución no define: la ley de desarrollo lo precisa como «equilibrio o superávit» y no lo
+  identifica con el déficit estructural cero; se modela como un dato booleano que verifica esa ley.
+  Caso: un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio, porque la
+  ley admite el superávit; uno con déficit presupuestario no lo cumple.
+  Fuente: LO 2/2012, de Estabilidad Presupuestaria y Sostenibilidad Financiera, art. 11.4
+  (fuentes/es/BOE-A-2012-5730.md): «Las Corporaciones Locales deberán mantener una posición de
+  equilibrio o superávit presupuestario»; es distinto del déficit estructural del art. 11.2
+  («definido como déficit ajustado del ciclo, neto de medidas excepcionales y temporales»), que es la
+  medida de las demás Administraciones. Sinopsis del art. 135
+  (https://constitucion.congreso.es/detalle-articulo?numero=135), que remite a esa ley.
 * El art. 135.1 sujeta a todas las Administraciones Públicas, pero el 135.2 solo pone límites
   numéricos al Estado, a las Comunidades Autónomas y a las Entidades Locales; la Seguridad Social
   queda sujeta al principio de estabilidad sin límite cifrado en el texto.
@@ -1106,8 +1111,8 @@ structure SituacionPresupuestaria where
   margenDeLaUnionEuropea : Option Nat := none
   /-- Norma que ha fijado el déficit estructural máximo permitido. -/
   normaQueFijaElDeficit : TipoNorma := .leyOrganica
-  /-- ¿Presenta la Entidad Local equilibrio presupuestario, en el sentido que fije la ley de
-  desarrollo? -/
+  /-- ¿Presenta la Entidad Local equilibrio presupuestario, en el sentido de la ley de desarrollo
+  (LO 2/2012, art. 11.4: «posición de equilibrio o superávit presupuestario»)? -/
   equilibrioPresupuestario : Bool := false
   deriving Repr, DecidableEq
 
@@ -1160,11 +1165,12 @@ bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.
 El margen de la Unión Europea se aplica por sí solo; el máximo de la ley orgánica, cuando lo hay, se
 suma a él. El «equilibrio presupuestario» de las Entidades Locales no se identifica con el déficit
 estructural nulo —la Constitución no lo define— y se registra como dato que fija la ley de
-desarrollo. El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de
+desarrollo: «equilibrio o superávit presupuestario» (LO 2/2012, art. 11.4). El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de
 2011.
 Caso: sin ley orgánica que fije el máximo, un déficit de 2 décimas con un margen europeo de 3 es
 conforme; uno de 4 con ese mismo margen no lo es.
-Fuente: CE 135.2 y la nota del texto consolidado sobre 2020; Sinopsis del art. 135
+Fuente: CE 135.2 y la nota del texto consolidado sobre 2020; LO 2/2012, art. 11.4
+(fuentes/es/BOE-A-2012-5730.md); Sinopsis del art. 135
 (https://constitucion.congreso.es/detalle-articulo?numero=135). -/
 def SituacionPresupuestaria.Conforme (s : SituacionPresupuestaria) : Prop :=
   ((s.administracion = .estado ∨ s.administracion = .comunidadAutonoma) →

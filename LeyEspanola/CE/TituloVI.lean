@@ -167,7 +167,13 @@ Simplificaciones:
   Caso: una ley orgánica que permitiera a los Jueces dar clase remunerada sin límite: con el booleano
   `aseguraLaIndependencia := true` el modelo la da por válida, y no hay manera de contrastarlo con los
   datos.
-  Fuente: no encontrada en las fuentes admitidas.
+  Es una simplificación de modelado: lo que asegura la independencia es el régimen de la LOPJ (arts.
+  389 y ss., fuentes/es/BOE-A-1985-12666.md), que no cabe reproducir entero, y el modelo recibe como
+  dato si la ley orgánica de que se trate lo cumple.
+  Fuente: Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127), que
+  sitúa el régimen de incompatibilidades en la LOPJ; LOPJ, art. 389 («El cargo de Juez o Magistrado es
+  incompatible [...] 5.º Con todo empleo, cargo o profesión retribuida, salvo la docencia o
+  investigación jurídica»), que es el contenido concreto de esa garantía.
 * El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los
   doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con
   los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o
