@@ -364,7 +364,10 @@ example : ¬ consejoDescompensado.Valido := by decide
 /-! ## D. Supuestos reales -/
 
 -- Moción de censura de 2018. Fuente: Sinopsis art. 113 (registrada el 25-V-2018, votada el
--- 1-VI-2018) y votos [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones]: 180 a favor, 169 en contra, 1 abstención, de 350.
+-- 1-VI-2018) y votos: 350 emitidos, 180 a favor, 169 en contra, 1 abstención.
+-- Fuente (votos): DSCD, XII Legislatura, Pleno y Diputación Permanente, núm. 127, sesión plenaria 122,
+-- 1-VI-2018, p. 23 (https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-127.PDF); coincide con
+-- https://www.congreso.es/es/cem/mociones-de-censura.
 def mocion2018 : TituloV.Mocion :=
   { candidato := 1, firmantes := List.range 84, diputados := 350, presentacion := dia 2018 5 25,
     sesion := 2 }
@@ -390,8 +393,17 @@ example : TituloV.transicion calendarioReal mocion2018 [mocion2018] mocion2018 .
     (.votar (dia 2018 6 1) votos2018) = none := by decide
 example : TituloV.nombramientoTrasVotar calendarioReal mocion2018 [mocion2018] mocion2018
     (dia 2018 6 1) votos2018 = none := by decide
--- Mociones rechazadas. Fuente: fechas de la Sinopsis art. 113; votos [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones]
--- (1980: 152-166-21; 1987: 67-194-71; 2017: 82-170-97; 2020: 52-298-0; 2023: 53-201-91 sobre 349).
+-- Mociones rechazadas. Fuente: fechas de registro de la Sinopsis art. 113; votos (a favor-en contra-abstenciones)
+-- de los Diarios de Sesiones del Congreso (resultado anunciado por la Presidencia al final de la votación):
+--   1980: 152-166-21 (11 ausencias), DSCD, I Leg., Pleno, núm. 95, 30-V-1980 ("Queda rechazada la moción de censura",
+--     sumario de la sesión) (https://www.congreso.es/public_oficiales/L1/CONG/DS/PL/PL_095.PDF).
+--   1987: 66-195-71 (332 emitidos), DSCD, III Leg., Pleno, núm. 40, 30-III-1987 (https://www.congreso.es/public_oficiales/L3/CONG/DS/PL/PL_040.PDF).
+--   2017: 82-170-97 (349 emitidos), DSCD, XII Leg., Pleno, núm. 61, 14-VI-2017, p. 59 (https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-61.PDF).
+--   2020: 52-298-0 (350 emitidos), DSCD, XIV Leg., Pleno, núm. 56, 22-X-2020, p. 56 (https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-56.PDF).
+--   2023: 53-201-91 (345 emitidos), DSCD, XIV Leg., Pleno, núm. 256, 22-III-2023, p. 36 (https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-256.PDF).
+-- Cotejadas también con https://www.congreso.es/es/cem/mociones-de-censura. Los Diarios no consignan el total de miembros de
+-- la Cámara: en 2023 se usa 349 (número efectivo, Sinopsis art. 113, ver arriba); en los demás casos `miembros := 350` es un
+-- parámetro uniforme (la mayoría absoluta, 176, no cambia el resultado de ninguno).
 def mocionRechazada (presentacion : Dia) (miembros : Nat) : TituloV.Mocion :=
   { candidato := 1, firmantes := List.range 35, diputados := miembros, presentacion := presentacion,
     sesion := 1 }
@@ -400,7 +412,7 @@ def rechazo (pres voto : Dia) (miembros a c ab : Nat) : Option TituloV.Fase :=
     (mocionRechazada pres miembros)
     .presentada (.votar voto { miembros := miembros, aFavor := a, enContra := c, abstenciones := ab })
 example : rechazo (dia 1980 5 21) (dia 1980 5 30) 350 152 166 21 = some .rechazada := by decide
-example : rechazo (dia 1987 3 23) (dia 1987 3 30) 350 67 194 71 = some .rechazada := by decide
+example : rechazo (dia 1987 3 23) (dia 1987 3 30) 350 66 195 71 = some .rechazada := by decide
 example : rechazo (dia 2017 5 19) (dia 2017 6 14) 350 82 170 97 = some .rechazada := by decide
 example : rechazo (dia 2020 9 29) (dia 2020 10 22) 350 52 298 0 = some .rechazada := by decide
 example : rechazo (dia 2023 2 27) (dia 2023 3 22) 349 53 201 91 = some .rechazada := by decide
@@ -422,7 +434,9 @@ example : TituloV.Mocion.Admisible { mocionCon (List.range 35 |>.map (· + 35)) 
 
 -- Investidura fallida de Sánchez en 2016 y disolución automática (RD 184/2016, de 3-V).
 -- Fuente: Sinopsis art. 99 (votaciones del 2 y 4-III-2016, disolución por el 99.5) y votos
--- [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones] (130-219-1 y 131-219-0).
+-- (350 emitidos en ambas): 130-219-1 y 131-219-0. Fuente (votos): DSCD, XI Legislatura, Pleno y Diputación Permanente,
+-- núm. 3, 2-III-2016, p. 104 (https://www.congreso.es/public_oficiales/L11/CONG/DS/PL/DSCD-11-PL-3.PDF) y núm. 4, 4-III-2016,
+-- p. 28 (https://www.congreso.es/public_oficiales/L11/CONG/DS/PL/DSCD-11-PL-4.PDF).
 def proceso2016 : TituloIV.Proceso :=
   { primera :=
       { candidato := 1
@@ -435,7 +449,8 @@ example : TituloIV.EfectoConfianza.De {} proceso2016.primera = .sucesivasPropues
 example : proceso2016.ProcedeDisolucion {} calendarioReal (dia 2016 5 3) := by decide
 example : ¬ proceso2016.ProcedeDisolucion {} calendarioReal (dia 2016 5 2) := by decide
 example : proceso2016.DisolucionConforme := by decide
--- La disolución del 3-V-2016 es posible aunque la anterior fuera el 26-X-2015 (RD 977/2015, número de memoria, sin contrastar):
+-- La disolución del 3-V-2016 es posible aunque la anterior fuera el 26-X-2015 (RD 977/2015, de 26-X, BOE 27-X-2015,
+-- https://www.boe.es/eli/es/rd/2015/10/26/977):
 -- el art. 115.3 exceptúa el 99.5.
 def disolucion99_5 (anterior hoy : Dia) : TituloV.Disolucion :=
   { objeto := .cortesGenerales, causa := .porAgotamientoDelPlazo, quienPropone := .rey,
@@ -454,16 +469,20 @@ example : ¬ (comoOrdinaria (disolucion99_5 (dia 2015 10 26) (dia 2016 5 3))).Po
   decide
 
 -- Disolución automática de 2019 (RD 551/2019, de 24-IX). Fuente: Sinopsis art. 99 (primera votación
--- el 23-VII-2019, segunda dos días después) y votos [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones] (124-155-67 en ambas).
+-- el 23-VII-2019, segunda dos días después) y votos (346 emitidos en ambas):
+-- 124-170-52 el 23-VII (DSCD, XIII Legislatura, Pleno y Diputación Permanente, núm. 3, 23-VII-2019, p. 56,
+-- https://www.congreso.es/public_oficiales/L13/CONG/DS/PL/DSCD-13-PL-3.PDF) y 124-155-67 el 25-VII (núm. 5, 25-VII-2019,
+-- p. 25, https://www.congreso.es/public_oficiales/L13/CONG/DS/PL/DSCD-13-PL-5.PDF). La primera votación difería de la cifra que
+-- figuraba antes (155 en contra y 67 abstenciones): corregida con el Diario.
 def proceso2019 : TituloIV.Proceso :=
   { primera :=
       { candidato := 1
-        primera := ⟨1, .primera, dia 2019 7 23, { miembros := 350, aFavor := 124, enContra := 155, abstenciones := 67 }⟩
+        primera := ⟨1, .primera, dia 2019 7 23, { miembros := 350, aFavor := 124, enContra := 170, abstenciones := 52 }⟩
         segunda := [⟨1, .segunda, dia 2019 7 25, { miembros := 350, aFavor := 124, enContra := 155, abstenciones := 67 }⟩] }
     disolucion := true, convocatoria := true, refrendo := true }
 example : proceso2019.ProcedeDisolucion {} calendarioReal (dia 2019 9 24) := by decide
 example : ¬ proceso2019.ProcedeDisolucion {} calendarioReal (dia 2019 9 23) := by decide
--- Disuelta el 4-III-2019 (RD 129/2019, número de memoria, sin contrastar) y otra vez el 24-IX-2019, a 204 días: solo por el 99.5.
+-- Disuelta el 4-III-2019 (RD 129/2019, de 4-III, BOE 5-III-2019, https://www.boe.es/eli/es/rd/2019/03/04/129) y otra vez el 24-IX-2019, a 204 días: solo por el 99.5.
 example : (disolucion99_5 (dia 2019 3 4) (dia 2019 9 24)).Posible
     (TituloV.Contexto.porAgotamiento {} proceso2019 calendarioReal (dia 2019 9 24)) 365 := by decide
 example : ¬ (comoOrdinaria (disolucion99_5 (dia 2019 3 4) (dia 2019 9 24))).Posible {} 365 := by
@@ -471,7 +490,12 @@ example : ¬ (comoOrdinaria (disolucion99_5 (dia 2019 3 4) (dia 2019 9 24))).Pos
 
 -- Investidura de Rajoy en 2016. Fuente: Sinopsis art. 99: primera propuesta denegada el 31-VIII y
 -- el 2-IX; segunda propuesta con confianza el 29-X-2016 (la primera votación fue 48 h antes, el
--- 27-X, por CE 99.3). Votos [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones]: 170-180 (en las tres primeras) y 170-111-68.
+-- 27-X, por CE 99.3). Votos (a favor-en contra-abstenciones), todos de
+-- DSCD, XII Legislatura, Pleno y Diputación Permanente: 170-180-0 (350 emitidos) en las tres primeras votaciones, el
+-- 31-VIII-2016 (núm. 4, p. 108, https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-4.PDF), el 2-IX-2016 (núm. 5, p. 24,
+-- https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-5.PDF) y el 27-X-2016 (núm. 13, p. 103,
+-- https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-13.PDF); y 170-111-68 (349 emitidos) el 29-X-2016 (núm. 14, p. 22,
+-- https://www.congreso.es/public_oficiales/L12/CONG/DS/PL/DSCD-12-PL-14.PDF).
 def propuestaRajoyOctubre2016 : TituloIV.Propuesta :=
   { candidato := 2
     primera := ⟨2, .primera, dia 2016 10 27, { miembros := 350, aFavor := 170, enContra := 180 }⟩
@@ -499,8 +523,11 @@ example : ¬ ({ primera := { procesoRajoy2016.primera with segunda := [] },
   decide
 
 -- Art. 155 en 2017. Fuente: Sinopsis art. 155 (requerimiento de 11-X-2017, aprobación del Pleno del
--- Senado el 27-X) y votos del Senado [cifras SIN CONTRASTAR: el agente las tomó de memoria o de Wikipedia; pendiente de verificar en el Diario de Sesiones] (214 a favor, 47 en contra, 1 abstención; 266
--- senadores).
+-- Senado el 27-X) y votos del Senado: 214 a favor, 47 en contra, 1 abstención (262 presentes y 262 votos
+-- emitidos). Fuente (votos): DSSenado, XII Legislatura, Pleno, núm. 45, 27-X-2017, p. 67
+-- (https://www.senado.es/legis12/publicaciones/pdf/senado/ds/DS_P_12_45.PDF); aprobada "con la requerida mayoría absoluta de
+-- la Cámara", publicada en BOE-A-2017-12327 (https://www.boe.es/buscar/doc.php?id=BOE-A-2017-12327). El Diario no consigna
+-- el total de miembros: `miembros := 266` es un parámetro (la mayoría absoluta, 134, no cambia el resultado: 214 la supera).
 def coaccion2017 : TituloVIII.Coaccion :=
   { incumplimiento := true, atentaAlInteresGeneral := true, requerimientoAlPresidente := true,
     atendidoElRequerimiento := false,
