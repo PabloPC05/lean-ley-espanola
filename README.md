@@ -7,10 +7,10 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 ## Estado de la Constitución
 
 - Los 425 apartados citados: 385 formalizados y 40 marcados «no formalizado» con su motivo.
-- 960 teoremas y 2.836 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
-- 23 criterios interpretativos parametrizados (las lecturas que el texto no zanja) y 383 decisiones
-  interpretativas —todas con un caso concreto y 369 con fuente verificable—, reunidas en
-  [`auditoria/CE.md`](auditoria/CE.md).
+- 1.004 teoremas y 2.959 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
+- 24 criterios interpretativos parametrizados (las lecturas que el texto no zanja) y 421 notas
+  interpretativas —todas con un caso concreto y 408 con fuente verificable—, con 7 lagunas y 8
+  fricciones, reunidas en [`auditoria/CE.md`](auditoria/CE.md).
 - Módulos de integración entre títulos (`CE/Integracion.lean`), procedimientos de extremo a extremo
   (`CE/Flujos.lean`), registro tipado de remisiones a normas externas (`CE/Remisiones.lean`) y
   tests adversariales independientes (`Pruebas/`).
