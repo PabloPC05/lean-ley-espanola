@@ -6,6 +6,7 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
 import LeyEspanola.Nucleo.Personas
 import LeyEspanola.CE.TituloX
+import LeyEspanola.CE.TituloIII.Tratados
 
 /-!
 # Título II. De la Corona (arts. 56-65)
@@ -1588,33 +1589,36 @@ theorem los_embajadores_los_acredita_el_rey :
     AcreditaRepresentantesDiplomaticos .rey ∧ ¬ AcreditaRepresentantesDiplomaticos .gobierno := by
   decide
 
-/-- [CE 63.2] Tratado, con los datos que exige el consentimiento del Estado. -/
+/-- [CE 63.2] Tratado cuyo consentimiento manifiesta el Rey. Qué tratados exigen la autorización
+previa de las Cortes Generales lo fija el art. 94.1 y lo formaliza `TituloIII.Tratados.Tratado`
+(`RequiereAutorizacionPrevia`): este módulo lo importa y no repite la lista. -/
 structure Tratado where
-  /-- ¿Es de los que exigen autorización previa de las Cortes Generales? (`-- ENLACE: CE art. 94.1
-  (TituloIII.Tratados)`). -/
-  exigeAutorizacionDeLasCortes : Bool
+  /-- Rasgos del tratado que el art. 94.1 toma en cuenta. -/
+  tratado : TituloIII.Tratados.Tratado
   /-- ¿Han autorizado las Cortes Generales? -/
   autorizadoPorLasCortes : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 63.2] Al Rey corresponde manifestar el consentimiento del Estado para obligarse
 internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes: si el
-tratado es de los que exigen autorización de las Cortes Generales, sin ella no hay consentimiento
-constitucionalmente válido. -/
-def ConsentimientoConforme (t : Tratado) : Prop :=
-  t.exigeAutorizacionDeLasCortes = false ∨ t.autorizadoPorLasCortes = true
+tratado es de los que exigen autorización de las Cortes Generales según el art. 94.1
+(`TituloIII.Tratados.Tratado.RequiereAutorizacionPrevia`), sin ella no hay consentimiento
+constitucionalmente válido. La lectura del Título I del art. 94.1.c se recibe como criterio de ese
+módulo. -/
+def ConsentimientoConforme (t : Tratado) (c : TituloIII.Tratados.Criterios := {}) : Prop :=
+  ¬ t.tratado.RequiereAutorizacionPrevia c ∨ t.autorizadoPorLasCortes = true
 
-instance (t : Tratado) : Decidable (ConsentimientoConforme t) :=
+instance (t : Tratado) (c : TituloIII.Tratados.Criterios) : Decidable (ConsentimientoConforme t c) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-example : ConsentimientoConforme ⟨true, true⟩ := by decide
-example : ¬ ConsentimientoConforme ⟨true, false⟩ := by decide
-example : ConsentimientoConforme ⟨false, false⟩ := by decide
+example : ConsentimientoConforme ⟨{ politico := true }, true⟩ := by decide
+example : ¬ ConsentimientoConforme ⟨{ politico := true }, false⟩ := by decide
+example : ConsentimientoConforme ⟨{ articulos := [149] }, false⟩ := by decide
 
 /-- El Rey no puede obligar al Estado por un tratado que exige autorización de las Cortes Generales
 si no la tiene ([CE 63.2]). -/
 theorem sin_autorizacion_no_hay_consentimiento :
-    ¬ ConsentimientoConforme ⟨true, false⟩ := by decide
+    ¬ ConsentimientoConforme ⟨{ politico := true }, false⟩ := by decide
 
 /-- [CE 63.3] Declarar la guerra y hacer la paz corresponde al Rey previa autorización de las Cortes
 Generales. -/

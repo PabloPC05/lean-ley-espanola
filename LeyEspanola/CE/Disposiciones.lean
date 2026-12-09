@@ -6,6 +6,8 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Listas
 import LeyEspanola.Nucleo.TribunalConstitucional
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloI.Capitulo1
+import LeyEspanola.CE.TituloIV
 
 /-!
 # Disposiciones adicionales, transitorias, derogatoria y final
@@ -101,9 +103,9 @@ instance (s : SituacionForal) : Decidable s.AfectadaPorElArt12 :=
 
 /-- [CE DA2] La declaración de mayoría de edad del art. 12 no perjudica las situaciones amparadas por
 los derechos forales en el ámbito del Derecho privado: si la situación está amparada por el fuero, la
-regla general no la alcanza.
-
--- ENLACE: CE art. 12 (TituloI.Capitulo1) -/
+regla general no la alcanza. La declaración de mayoría de edad del art. 12 es
+`TituloI.Capitulo1.MayorDeEdad` (los dieciocho años de `Nucleo.Personas`); el modelo recibe solo si la
+situación la alcanza (`afectadaPorArt12`), porque lo que el fuero ampara es un dato de la situación. -/
 def SituacionForal.Conforme (s : SituacionForal) : Prop :=
   s.amparadaPorElFuero = true → s.afectadaPorArt12 = false
 
@@ -119,6 +121,14 @@ example : ¬ (⟨true, true⟩ : SituacionForal).Conforme := by decide
 theorem el_fuero_prevalece_sobre_el_art_12 (s : SituacionForal)
     (h : s.amparadaPorElFuero = true) (h2 : s.afectadaPorArt12 = true) : ¬ s.Conforme := by
   simp [SituacionForal.Conforme, h, h2]
+
+/-- [CE DA2] [CE 12] La regla general que el fuero desplaza es la mayoría de edad a los dieciocho años
+(`TituloI.Capitulo1.MayorDeEdad`): a los diecisiete no se es mayor de edad por el art. 12, y una
+situación amparada por el fuero que la regla no alcanza es conforme con la DA2. -/
+theorem la_regla_del_art_12_es_la_de_los_dieciocho_anios :
+    TituloI.Capitulo1.MayorDeEdad 18 ∧ ¬ TituloI.Capitulo1.MayorDeEdad 17 ∧
+      (⟨true, false⟩ : SituacionForal).Conforme := by
+  decide
 
 /-- Quién informa el proyecto de modificación del régimen económico y fiscal de Canarias. -/
 inductive InformanteDelREF where
@@ -713,13 +723,30 @@ example : ¬ (⟨31, some .disolverSegunElArt115⟩ : PeriodoDelArt99).OpcionVal
 theorem pasados_treinta_dias_no_hay_facultad :
     ¬ (⟨31, some .disolverSegunElArt115⟩ : PeriodoDelArt99).PuedeOptar := by decide
 
-/-- Ejercida la opción de dimitir, el Presidente queda en la situación del art. 101.2 ([CE DT8.2]).
--- ENLACE: CE art. 101.2 (TituloIV.Gobierno) -/
-def PeriodoDelArt99.TrasLaDimision (p : PeriodoDelArt99) : Prop :=
-  p.opcion = some .dimitirYAplicarElArt99 ∧ p.EnElPeriodo
+/-- Suceso del art. 101.1 que corresponde a cada opción de la DT8.2: dimitir es la dimisión del
+Presidente y disolver por el art. 115 es la disolución de las Cámaras, que no hace cesar al Gobierno
+([CE 101.1]). -/
+def OpcionDelPresidente.suceso : OpcionDelPresidente → TituloIV.Suceso
+  | .disolverSegunElArt115 => .disolucionDeLasCamaras
+  | .dimitirYAplicarElArt99 => .dimisionDelPresidente
 
-instance (p : PeriodoDelArt99) : Decidable p.TrasLaDimision :=
-  inferInstanceAs (Decidable (_ ∧ _))
+/-- ¿Deja la opción al Gobierno en funciones mientras no toma posesión el nuevo, según el art. 101.2
+(`TituloIV.situacionDelGobierno`)? -/
+def OpcionDelPresidente.DejaEnFunciones (o : OpcionDelPresidente) : Prop :=
+  TituloIV.situacionDelGobierno o.suceso false = .enFunciones
+
+instance (o : OpcionDelPresidente) : Decidable o.DejaEnFunciones :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- Ejercida la opción de dimitir dentro del período, el Presidente queda en la situación del art.
+101.2, la del Gobierno cesante en funciones ([CE DT8.2]): `TituloIV.situacionDelGobierno` da esa
+situación a la dimisión y no a la disolución del art. 115. -/
+def PeriodoDelArt99.TrasLaDimision (p : PeriodoDelArt99) : Prop :=
+  (match p.opcion with | some o => o.DejaEnFunciones | none => False) ∧ p.EnElPeriodo
+
+instance (p : PeriodoDelArt99) : Decidable p.TrasLaDimision := by
+  unfold PeriodoDelArt99.TrasLaDimision
+  cases p.opcion <;> simp only [] <;> infer_instance
 
 example : (⟨10, some .dimitirYAplicarElArt99⟩ : PeriodoDelArt99).TrasLaDimision := by decide
 example : ¬ (⟨10, some .disolverSegunElArt115⟩ : PeriodoDelArt99).TrasLaDimision := by decide
@@ -729,7 +756,8 @@ example : ¬ (⟨31, some .dimitirYAplicarElArt99⟩ : PeriodoDelArt99).TrasLaDi
 ([CE DT8.2]). -/
 theorem solo_la_dimision_lleva_al_101_2 (p : PeriodoDelArt99)
     (h : p.opcion = some .disolverSegunElArt115) : ¬ p.TrasLaDimision := by
-  simp [PeriodoDelArt99.TrasLaDimision, h]
+  simp [PeriodoDelArt99.TrasLaDimision, h, OpcionDelPresidente.DejaEnFunciones,
+    OpcionDelPresidente.suceso, TituloIV.situacionDelGobierno, TituloIV.Suceso.ProvocaCese]
 
 /-- Agotado el período de treinta días no queda ni facultad de optar, ni opción válida, ni dimisión que
 lleve al art. 101.2: la DT8.2 habilita solo durante ese período ([CE DT8.2]). -/

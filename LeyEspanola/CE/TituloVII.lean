@@ -6,6 +6,7 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 import LeyEspanola.CE.TituloVIII
+import LeyEspanola.CE.TituloVI
 
 /-!
 # Título VII. Economía y Hacienda (arts. 128-136)
@@ -1753,10 +1754,25 @@ structure Garantias where
   incompatibilidades : Bool
   deriving Repr, DecidableEq
 
-/-- Garantías de los Jueces. Se reciben como dato: las fija el Título VI, no este precepto.
-
--- ENLACE: CE arts. 117.1 y 127.2 (TituloVI) -/
+/-- Garantías de los Jueces: independencia, inamovilidad y régimen de incompatibilidades. Las fija el
+Título VI, no este precepto: la inamovilidad es la del art. 117.2 (`TituloVI.MedidaJudicial.Admisible`),
+y la independencia y las incompatibilidades, las del régimen del art. 127.2
+(`TituloVI.RegimenDeIncompatibilidades.Valido`). El Título VI las formaliza como reglas y no como un
+conjunto de marcas, así que aquí se toman las tres como reconocidas a los Jueces y los teoremas
+`garantiasDeLosJueces_son_las_del_titulo_vi` comprueban que cada una tiene su regla en ese título. -/
 def garantiasDeLosJueces : Garantias := ⟨true, true, true⟩
+
+/-- [CE 136.3] [CE 117.2] [CE 127.2] Las tres garantías que este módulo atribuye a los Jueces están
+respaldadas por el Título VI: la inamovilidad por la que ninguna medida sobre un Juez vale sin causa y
+garantías legales, y la independencia y las incompatibilidades por un régimen de incompatibilidades
+válido, que ha de establecer la ley orgánica y asegurar la independencia. -/
+theorem garantiasDeLosJueces_son_las_del_titulo_vi :
+    garantiasDeLosJueces = ⟨true, true, true⟩ ∧
+      (∀ m : TituloVI.MedidaJudicial, m.causaPrevistaEnLey = false → ¬ m.Admisible) ∧
+      TituloVI.RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, true⟩ ∧
+      ¬ TituloVI.RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, false⟩ :=
+  ⟨rfl, TituloVI.ninguna_medida_sin_causa_legal, by decide,
+    TituloVI.regimen_que_no_asegura_la_independencia_no_vale⟩
 
 /-- ¿Cubre el régimen `a` todas las garantías que reconoce el régimen `b`? -/
 def Garantias.Cubre (a b : Garantias) : Prop :=

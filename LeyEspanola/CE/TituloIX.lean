@@ -387,7 +387,12 @@ Caso: una actividad que el primer párrafo no enumera es compatible si el régim
 declara incompatible, e incompatible si sí.
 Fuente: CE 159.4, segundo párrafo, y 127.2; LOTC 19.1: «en lo demás, los miembros del Tribunal
 Constitucional tendrán las incompatibilidades propias de los miembros del Poder Judicial».
--- ENLACE: CE art. 127.2 (TituloVI)
+-- ENLACE: CE art. 127.2 (TituloVI). Se mantiene por un ciclo de importaciones: `TituloVI` importa
+`TituloIX` (usa `ObjetoDelRecursoDeInconstitucionalidad` en su teorema sobre el control de normas),
+así que `TituloIX` no puede importar `TituloVI`. Además `TituloVI.RegimenDeIncompatibilidades` solo
+modela la norma que lo establece y si asegura la independencia, no una lista de actividades: esta
+estructura es el parámetro que el art. 159.4 deja a la ley y no copia ninguna definición de ese
+título.
 -/
 structure IncompatibilidadesJudiciales where
   /-- Actividades que el régimen del Poder Judicial declara incompatibles. -/
