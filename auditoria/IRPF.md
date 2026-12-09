@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 219 (54 criterios, 74 interpretaciones, 79 simplificaciones, 0 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 228 (55 criterios, 74 interpretaciones, 77 simplificaciones, 4 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1420. Casos (`example`): 2865.
+Estado de `lake build`: compila. Teoremas: 1441. Casos (`example`): 2924.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -45,6 +45,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/Gestion.lean` | 98 | 267 |
 | `LeyEspanola/IRPF/HechoImponible.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/ImputacionTemporal.lean` | 72 | 104 |
+| `LeyEspanola/IRPF/Liquidacion.lean` | 25 | 71 |
 | `LeyEspanola/IRPF/Minimos.lean` | 71 | 148 |
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
 | `LeyEspanola/IRPF/RegimenesInternacionales.lean` | 154 | 118 |
@@ -70,7 +71,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 219; con fuente verificable: 219; sin ella: 0.
+- Decisiones interpretativas en el código: 228; con fuente verificable: 228; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -78,6 +79,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 11] — * Ni la DA 33.2 ni la DA 33.3 dicen cómo se redondea la reducción proporcional de la cuantía exenta ni el prorrateo entre cotitulares cuando la división no es exacta. Se trunca al céntimo, que es la convención del módulo y nunca aumenta la exención. Caso: premio de 100.000 € de titularidad compartida entre 3 cotitulares iguales: cada uno prorratea 13.333,33 € y la suma de las cuantías exentas queda un céntimo por debajo de 40.000 €. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF 25.3] [LIRPF 18] — * La edad de 70 años exactos queda sin porcentaje en la tabla del art. 25.3.a).2.º: el texto salta de «entre 66 y 69 años» a «más de 70 años». El valor por defecto del criterio (`Criterios.edad70AplicaOcho := true`) la resuelve aplicando el 8 %, que es lo que hace el Manual práctico de Renta de la AEAT; la lectura literal sigue disponible con `Criterios.edad70AplicaOcho := false` y `porcentajeVitaliciaLiteral`, y entonces esa edad se queda sin porcentaje, de modo que la elección entre ambas cambia el resultado del módulo. Caso: renta vitalicia inmediata de 100.000 euros constituida a los 70 años exactos: con el criterio por defecto el porcentaje es el 8 % (8.000 euros de renta anual) y con la lectura literal la tabla no le da ninguno. (`LeyEspanola/IRPF/CapitalMobiliario.lean:3`)
 - [LIRPF 48] [LIRPF 50.3] — el art. 48 no dice qué ocurre si el compartimento a) es negativo y el b) también; el modelo deja la base imponible general negativa y la conduce al art. 50.3, que es la única regla de compensación de bases negativas que el texto da. Caso: a) = -1.000 y b) = -500 euros dan base imponible general de -1.000 euros, porque el b) negativo sólo puede compensarse con un a) positivo, y base liquidable general de -1.000, compensable en los cuatro años siguientes. (`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:3`)
+- [LIRPF 56.2] [LIRPF 63.1] — el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `Liquidacion.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda. El efecto práctico coincide con el texto —el contribuyente no paga nada—, pero el modelo no puede afirmar que esa parte esté «consumida». Caso: base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550. Las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
 - [LIRPF 56.2] — el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide. Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse. (`LeyEspanola/IRPF/Minimos.lean:442`)
 - [LIRPF 64] [LIRPF 64.1] [LIRPF 57.2] — * Los arts. 64 y 75 no fijan un importe mínimo de las anualidades ni exigen que superen el incremento de 1.980 €, de modo que la fórmula legal, aplicada con un importe muy bajo, rebaja la cuota sin que el contribuyente soporte apenas anualidad; el modelo lo resuelve con el criterio `Criterios.anualidadesRequierenImportePositivo` y no con una regla que el texto no da. Caso: un contribuyente con 30.000 euros de base liquidable general y una anualidad por alimentos de 100 euros: con el criterio por defecto la anualidad no altera la cuota, y con la lectura literal la escala se aplica por separado a los 100 euros y al resto, de modo que la cuota baja. (`LeyEspanola/IRPF/CuotaYEscalas.lean:3`)
 
@@ -87,8 +89,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 15.3] [LIRPF 50.1] [LIRPF 51] — el art. 15.3 y el art. 50.1 enumeran las reducciones de la base liquidable de forma distinta (el 15.3 habla de «dependencia y envejecimiento y pensiones compensatorias» y el 50.1 de los arts. 51, 53, 54, 55 y la disposición adicional undécima); se sigue la enumeración del art. 50.1, que es la regla de cálculo. Caso: una reducción por aportaciones a un plan de pensiones no es «de dependencia o envejecimiento», pero el art. 50.1 la incluye en la base liquidable general. (`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:3`)
 - [LIRPF 31.1] [LIRPF 32.2] [LIRPF 31] [LIRPF 2.3] [LIRPF 30.1] — * Los límites del art. 31.1.3.ª.b).a´) y c) del texto consolidado de la LIRPF son 150.000, 75.000 y 150.000 euros, pero la DT 32.ª los fija en 250.000, 125.000 y 250.000 para los ejercicios 2016 a 2027. El RIRPF, en su art. 32.2, sigue redactado con las cifras legales sin actualizar. El módulo aplica la disposición transitoria, que es norma legal posterior y especial. Caso: en 2026 un contribuyente con 200.000 € de rendimientos íntegros no agrícolas no está excluido de los módulos (200.000 ≤ 250.000), mientras que con el texto del art. 31 sin la DT 32.ª sí lo estaría (200.000 > 150.000). (`LeyEspanola/IRPF/ActividadesEconomicas.lean:3`)
 - [LIRPF 42.3] [LIRPF 42.2] [LIRPF 1.25] —  Caso: las primas de un seguro de enfermedad satisfechas por la empresa se valoran por su coste para el pagador conforme a la letra d) —sin perjuicio de la exención del art. 42.3.c)—, porque las letras e) y f) que la letra d) invoca no figuran en el apartado 2. (`LeyEspanola/IRPF/RentasEnEspecie.lean:3`)
+- [LIRPF 50.1] [LIRPF 63.1] [LIRPF 48] — la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el art. 50.1 permite que la base imponible general sea negativa y que esa pérdida se compense en los cuatro ejercicios siguientes; `CuotaYEscalas.BasesLiquidables.general` es un `Centimos`, porque los arts. 63.1 y 74.1 solo aplican la escala a una base efectiva. El flujo pasa de una a otra con `partePositiva`, y solo en el paso del gravamen: la pérdida sigue guardada en `Liquidacion.baseLiquidable`. Caso: base imponible general de −1.000 euros y base del ahorro de 8.000. La base liquidable general es −1.000 euros y se conserva como tal en `baseLiquidable`; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro. El flujo no puede, por sí solo, decidir cuánto de esa pérdida se compensa en el ejercicio siguiente. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 56.2] [LIRPF 63.1] — el reparto del mínimo personal y familiar del art. 56.2 se calcula dos veces. `Minimos.repartoArt56` da la parte de la base general y la del ahorro sin limitar la segunda por la base del ahorro, y por eso `Minimos.parteSinBase` mide aparte lo que no encuentra base; `CuotaYEscalas.minimoEnGeneral` y `minimoEnAhorro` repiten el reparto limitando cada parte por su base liquidable, que es lo que necesitan los arts. 63.1.2.º y 74.1.2.º para calcular la cuota. Las dos versiones coinciden en la parte general (`repartoArt56_coincideConLaCuotaGeneral`) y difieren exactamente en el tope de la base del ahorro (`repartoArt56_acotaLaParteDelAhorro`). Caso: base liquidable general 0, base del ahorro 1.000 euros y mínimo 5.550. `repartoArt56` imputa 5.550 euros a la base del ahorro y `minimoEnAhorro` solo 1.000: las dos son fieles al texto y describen cosas distintas, pero solo la segunda sirve para calcular la cuota. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 68] [LIRPF 68.3] [LIRPF 67.1] — las deducciones de los apartados 2, 3, 4 y 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo calcula por su cuenta con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad redondeada al alza. `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado: justo al revés. Encadenar los dos valores por defecto resta una vez menos el céntimo impar, y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo, como demuestra `elRepartoPorDefectoPierdeElCentimoImpar`. Caso: 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5+1)/2 = 3`, y se deducen los 5. Si la cuota líquida autonómica se calcula con el criterio por defecto de `CuotaYEscalas`, la comunidad resta `5/2 = 2` y solo se deducen 4: falta un céntimo. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
 - [LIRPF 68.6] [LIRPF 67.1] — * La deducción por alquiler de la vivienda habitual del art. 68.6, vigente desde 2026, se resta íntegra de la cuota íntegra estatal (art. 67.1.a), mientras que la del régimen transitorio de la DT 15.ª se rige por la redacción a 31 de diciembre de 2014, que la repartía entre las dos cuotas. Además, el art. 68.6 y la DT 15.ª son incompatibles para la misma vivienda y período. Caso: quien celebró el contrato en 2014 no puede aplicar el art. 68.6 por esa vivienda, y quien lo celebró en 2024 no puede aplicar la DT 15.ª. (`LeyEspanola/IRPF/Deducciones.lean:3`)
-- [LIRPF DA33.2] [LIRPF DA33.7] — * [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
+- [LIRPF 73] [LIRPF 62] [LIRPF 74.1] [LIRPF 76] — la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero, aunque la cuota íntegra estatal del art. 62 sea positiva. El flujo no puede rellenarla: el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad conforme a la Ley 22/2009. Caso: el escenario `asalariadoSimple` con `escalas := {}` da una cuota íntegra estatal de 2.425,50 euros y una autonómica de 0, cuando la misma escala estatal aplicada como autonómica da 2.425,50 en las dos. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 99.5] [LIRPF 79.1] — el art. 99.5 limita qué retención es deducible y el art. 79.1.e) la resta sin mirar cómo se practicó. `PagosACuenta.retencionDeducible` aplica la elevación al íntegro del art. 99.5 y decide entre lo retenido y lo que debió retenerse según quién causó el defecto; `CuotaYEscalas.MinoracionesCuotaDiferencial` recibe el importe ya resuelto en sus campos y no llama a esa función, de modo que el encadenamiento es responsabilidad del flujo y ningún módulo lo comprueba. Caso: una paga de 3.000 euros de una Administración Pública satisfecha sin retención por error de la habilitación. El flujo debe pasar a `retencionesEIngresosACuenta` el resultado de `retencionDeducible`, que es 0; si pasa la retención que debió practicarse, 570 euros, la cuota diferencial baja en esa cuantía. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- — — * La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF DA33.7] — el apartado libera de autoliquidar los premios de cuantía «inferior» al importe exento, mientras que el apartado 2 exime los de importe «igual o inferior»; el criterio `Criterios.exentoIgualObligaAutoliquidar` parametriza ambos extremos (`true` = literal, obliga por cuota cero; `false` = no obliga). Caso: premio de 40.000 euros sin retención: con `c.exentoIgualObligaAutoliquidar = true` la obligación existe; con `false`, no. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:941`)
 
 ## Remisiones a normas externas
@@ -1101,6 +1108,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Fuente:** LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764.
 
 
+### Artículo 50
+
+#### Fricción · [LIRPF 50.1] [LIRPF 63.1] [LIRPF 48] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el art. 50.1 permite que la base imponible general sea negativa y que esa pérdida se compense en los cuatro ejercicios siguientes; `CuotaYEscalas.BasesLiquidables.general` es un `Centimos`, porque los arts. 63.1 y 74.1 solo aplican la escala a una base efectiva. El flujo pasa de una a otra con `partePositiva`, y solo en el paso del gravamen: la pérdida sigue guardada en `Liquidacion.baseLiquidable`.
+- **Caso:** base imponible general de −1.000 euros y base del ahorro de 8.000. La base liquidable general es −1.000 euros y se conserva como tal en `baseLiquidable`; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro. El flujo no puede, por sí solo, decidir cuánto de esa pérdida se compensa en el ejercicio siguiente.
+- **Fuente:** LIRPF arts. 48, 50.1, 63.1.1.º y 74.1.1.º (BOE-A-2006-20764), y el distinto tratamiento del saldo en cada uno.
+
+
 ### Artículo 51
 
 #### Interpretación · [LIRPF 51] · `def totalAportacionesPrevisionSocial`
@@ -1133,6 +1150,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 56
+
+#### Fricción · [LIRPF 56.2] [LIRPF 63.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** el reparto del mínimo personal y familiar del art. 56.2 se calcula dos veces. `Minimos.repartoArt56` da la parte de la base general y la del ahorro sin limitar la segunda por la base del ahorro, y por eso `Minimos.parteSinBase` mide aparte lo que no encuentra base; `CuotaYEscalas.minimoEnGeneral` y `minimoEnAhorro` repiten el reparto limitando cada parte por su base liquidable, que es lo que necesitan los arts. 63.1.2.º y 74.1.2.º para calcular la cuota. Las dos versiones coinciden en la parte general (`repartoArt56_coincideConLaCuotaGeneral`) y difieren exactamente en el tope de la base del ahorro (`repartoArt56_acotaLaParteDelAhorro`).
+- **Caso:** base liquidable general 0, base del ahorro 1.000 euros y mínimo 5.550. `repartoArt56` imputa 5.550 euros a la base del ahorro y `minimoEnAhorro` solo 1.000: las dos son fieles al texto y describen cosas distintas, pero solo la segunda sirve para calcular la cuota.
+- **Fuente:** LIRPF art. 56.2 (BOE-A-2006-20764): «cuando la base liquidable general sea inferior al mínimo personal y familiar, este formará parte de la base liquidable del ahorro en sus términos», sin decir qué ocurre si el resto excede esa base.
+
+#### Laguna · [LIRPF 56.2] [LIRPF 63.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `Liquidacion.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda. El efecto práctico coincide con el texto —el contribuyente no paga nada—, pero el modelo no puede afirmar que esa parte esté «consumida».
+- **Caso:** base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550. Las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior.
+- **Fuente:** LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º (BOE-A-2006-20764), que solo aplican la escala a la base liquidable efectiva.
 
 #### Laguna · [LIRPF 56.2] · `def parteSinBase`
 
@@ -1276,6 +1307,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 68
 
+#### Fricción · [LIRPF 68] [LIRPF 68.3] [LIRPF 67.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** las deducciones de los apartados 2, 3, 4 y 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo calcula por su cuenta con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad redondeada al alza. `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado: justo al revés. Encadenar los dos valores por defecto resta una vez menos el céntimo impar, y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo, como demuestra `elRepartoPorDefectoPierdeElCentimoImpar`.
+- **Caso:** 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5+1)/2 = 3`, y se deducen los 5. Si la cuota líquida autonómica se calcula con el criterio por defecto de `CuotaYEscalas`, la comunidad resta `5/2 = 2` y solo se deducen 4: falta un céntimo.
+- **Fuente:** LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». El texto fija el porcentaje pero no el redondeo del céntimo impar.
+
+#### Criterio · [LIRPF 68] [LIRPF 67.1] [LIRPF 68.3] · `Criterios.centimoImparDelArt68ALaComunidad`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:150`
+- **Bifurcación:** Reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68 entre las cuotas íntegras estatal y autonómica (arts. 67.1.a) y 77.1.a). `true` = la comunidad resta la mitad redondeada al alza, que es el complemento exacto de la mitad truncada que le da al Estado `Deducciones.DeduccionesArt68.totalEstatal` (lectura adoptada por el flujo); `false` = se usa el criterio por defecto de `CuotaYEscalas`, que también da la mitad truncada a la comunidad y deja un céntimo sin deducir. Caso: 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2). Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
+- **Lectura por defecto:** `true`
+- **Caso:** 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2).
+- **Fuente:** LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
+
 #### Simplificación · [LIRPF 68.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:3`
@@ -1346,6 +1392,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** Los tres años de permanencia continuada que consolidan el cambio de residencia del art. 72.3 se computan en 36 meses.
 - **Caso:** una nueva residencia de 35 meses no consolida el cambio y la presunción del art. 72.3 puede operar; una de 36 meses sí lo consolida.
 - **Fuente:** LIRPF art. 72.3 (BOE-A-2006-20764): «salvo que la nueva residencia se prolongue de manera continuada durante, al menos, tres años».
+
+
+### Artículo 73
+
+#### Fricción · [LIRPF 73] [LIRPF 62] [LIRPF 74.1] [LIRPF 76] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero, aunque la cuota íntegra estatal del art. 62 sea positiva. El flujo no puede rellenarla: el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad conforme a la Ley 22/2009.
+- **Caso:** el escenario `asalariadoSimple` con `escalas := {}` da una cuota íntegra estatal de 2.425,50 euros y una autonómica de 0, cuando la misma escala estatal aplicada como autonómica da 2.425,50 en las dos.
+- **Fuente:** LIRPF art. 74.1.1.º (BOE-A-2006-20764) y Ley 22/2009, de 18 de diciembre, a la que remite; el art. 76 sí fija la escala del ahorro y por eso `EscalasAutonomicas.ahorro` no viene vacía.
 
 
 ### Artículo 77
@@ -1601,6 +1657,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 99
+
+#### Fricción · [LIRPF 99.5] [LIRPF 79.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
+- **Decisión:** el art. 99.5 limita qué retención es deducible y el art. 79.1.e) la resta sin mirar cómo se practicó. `PagosACuenta.retencionDeducible` aplica la elevación al íntegro del art. 99.5 y decide entre lo retenido y lo que debió retenerse según quién causó el defecto; `CuotaYEscalas.MinoracionesCuotaDiferencial` recibe el importe ya resuelto en sus campos y no llama a esa función, de modo que el encadenamiento es responsabilidad del flujo y ningún módulo lo comprueba.
+- **Caso:** una paga de 3.000 euros de una Administración Pública satisfecha sin retención por error de la habilitación. El flujo debe pasar a `retencionesEIngresosACuenta` el resultado de `retencionDeducible`, que es 0; si pasa la retención que debió practicarse, 570 euros, la cuota diferencial baja en esa cuantía.
+- **Fuente:** LIRPF arts. 79.1.e) y 99.5 (BOE-A-2006-20764).
 
 #### Simplificación · [LIRPF 99.5] · `(módulo)`
 

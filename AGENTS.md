@@ -139,7 +139,7 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
-LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (21 módulos); cita `[LIRPF …]`
+LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (22 módulos); cita `[LIRPF …]`
 auditoria/               informes generados: CE.md (Constitución) e IRPF.md (Ley del IRPF)
 LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
 ```

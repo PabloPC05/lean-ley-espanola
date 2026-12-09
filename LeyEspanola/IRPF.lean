@@ -19,6 +19,7 @@ import LeyEspanola.IRPF.PagosACuenta
 import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
 import LeyEspanola.IRPF.Remisiones
+import LeyEspanola.IRPF.Liquidacion
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
@@ -26,7 +27,7 @@ import LeyEspanola.IRPF.Remisiones
 Módulo agregador de la formalización en Lean 4 de la Ley 35/2006, de 28 de noviembre, del IRPF
 (`BOE-A-2006-20764`, texto consolidado oficial del BOE a 25/11/2026).
 
-Comprende los 21 módulos temáticos bajo `LeyEspanola/IRPF/`:
+Comprende los 22 módulos temáticos bajo `LeyEspanola/IRPF/`:
 * `Tipos`: aritmética exacta en céntimos de euro (`Centimos`, `Saldo`) y puntos básicos (`PuntosBasicos`), escalas progresivas y tipos comunes.
 * `HechoImponible`: Título Preliminar y Título I Capítulos I–II salvo art. 7 (arts. 1–6 y 8–11).
 * `ImputacionTemporal`: Título I Capítulo III (arts. 12–14).
@@ -50,4 +51,5 @@ Comprende los 21 módulos temáticos bajo `LeyEspanola/IRPF/`:
 * `Remisiones`: mapa tipado, generado desde `fuentes/remisiones/IRPF.tsv`, de las remisiones de la
   ley a normas externas (el reglamento del impuesto, la Ley General Tributaria, los textos
   refundidos, la Ley de Presupuestos, los convenios de doble imposición y el Derecho de la Unión).
+* `Liquidacion`: la liquidación completa encadenada de extremo a extremo (arts. 15, 17 a 26, 33, 35, 47 a 50, 51 a 61, 62, 63, 66, 67, 68, 73, 74, 76, 77 y 79), con seis escenarios comprobados y las fricciones y lagunas que aparecen al encadenar los demás módulos.
 -/
