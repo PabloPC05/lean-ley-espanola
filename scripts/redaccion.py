@@ -1364,6 +1364,14 @@ def _estado(texto: str) -> str:
     raise SystemExit(f"no sé leer el estado de este texto: {_limpio(texto)[:80]!r}")
 
 
+def _ruta_citada(ruta: Path) -> str:
+    """La ruta tal como se cita en un docstring: relativa al repositorio, o el nombre y ya."""
+    try:
+        return ruta.relative_to(RAIZ).as_posix()
+    except ValueError:
+        return ruta.name
+
+
 def _norma_por_sigla(sigla: str) -> Norma:
     for norma in NORMAS:
         if norma.sigla == sigla:
@@ -1456,7 +1464,7 @@ def _certificado(fila: dict[str, str], corpus: dict[str, dict[str, Precepto]],
                  actual: Norma) -> tuple[_Dato, str, str]:
     """El dato, la proposición y el nombre del teorema que certifican un veredicto `error`."""
     norma, precepto, apartado, letra = _cita(fila["destino"], corpus)
-    fichero = norma.ruta.relative_to(RAIZ).as_posix()
+    fichero = _ruta_citada(norma.ruta)
     sigla = "" if norma.clave == actual.clave else norma.sigla
     tipo = fila["tipo"]
 

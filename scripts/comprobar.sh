@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Comprobación completa: compila, busca atajos prohibidos, mide la cobertura, valida los registros de
-# remisiones, comprueba que las auditorías están al día, pasa los tests de los scripts y detecta
-# apartados reformados desde que se formalizaron (manifiesto de huellas).
+# remisiones, comprueba que las auditorías están al día, pasa los tests de los scripts, comprueba
+# que no queda ningún candidato de error de redacción sin triar y detecta apartados reformados
+# desde que se formalizaron (manifiesto de huellas).
 #
 # Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley CE|IRPF]
 #
@@ -92,6 +93,13 @@ for l in "${leyes[@]}"; do
   echo "== [$l] Desfase entre fuentes/ y el manifiesto de huellas (reformas sin revisar)"
   python3 -I scripts/norma.py desfase --ley "$l" || fallo=1
 done
+
+echo "== Errores de redacción (candidatos, veredictos y certificados en Lean)"
+# Regenera la lista de sospechosos de las dieciocho normas, comprueba que cada uno tiene veredicto
+# en redaccion/hallazgos.tsv y que los módulos de LeyEspanola/Redaccion/ están al día.
+python3 -I scripts/redaccion.py candidatos || fallo=1
+python3 -I scripts/redaccion.py veredictos || fallo=1
+python3 -I scripts/redaccion.py lean --check || fallo=1
 
 echo "== Tests de los scripts"
 python3 -m unittest discover -s scripts/tests -q || fallo=1
