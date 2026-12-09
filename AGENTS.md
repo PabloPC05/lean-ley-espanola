@@ -31,12 +31,13 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
   manifiesto y el formato de las citas (`[CE 87.1]`, `[LIRPF 93.1]`).
 - `scripts/comprobar.sh LeyEspanola.CE.TituloIII.Camaras --rango 66-80` — compila tu módulo,
   busca atajos prohibidos y dice qué apartados de tu rango faltan por citar. Con el módulo de otra
-  ley comprueba esa ley (`--ley IRPF` la fuerza); sin argumentos, las dos.
+  ley comprueba esa ley (`--ley IRPF` la fuerza); sin argumentos, todas las registradas en
+  `scripts/norma.py` (la lista sale de `scripts/norma.py leyes`, no de una lista escrita a mano).
 - `lake build` compila todo (las dos leyes).
 - `scripts/norma.py desfase` — compara el texto actual de `fuentes/` con el manifiesto de huellas
   (`fuentes/manifiesto/<BOE-id>.tsv`, uno por ley) y lista los apartados reformados y las
   declaraciones que los citan. Tras revisarlas: `scripts/norma.py manifiesto --aceptar 69.3`
-  (`--ley IRPF` para la otra ley). `comprobar.sh` lo ejecuta para las dos.
+  (`--ley IRPF` para la otra ley). `comprobar.sh` lo ejecuta para todas.
 - `scripts/auditoria.py --ley IRPF` — informe de interpretaciones y criterios de esa ley
   (`auditoria/IRPF.md`); con `--check`, si está al día.
 
@@ -118,7 +119,7 @@ fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un 
 fuentes/manifiesto/      huella del texto de cada apartado, una por ley (BOE-A-1978-31229.tsv, BOE-A-2006-20764.tsv)
 fuentes/remisiones/      registros revisados de remisiones externas: CE.tsv e IRPF.tsv
 scripts/norma.py         texto por artículo, estructura generada, cobertura, manifiesto y desfase, por ley
-scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase, para las dos leyes
+scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase, para todas las leyes del registro
 scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md y auditoria/IRPF.md
 scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean y `validar` comprueba el del IRPF
 scripts/tests/           tests de los scripts (solo `unittest`, sin dependencias)

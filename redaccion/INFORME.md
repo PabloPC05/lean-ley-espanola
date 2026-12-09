@@ -19,13 +19,18 @@ cerrar con el texto en la mano y 85 candidatos que no son errores.
 
 Un lector propio del Markdown de legalize-es saca, para cada norma, artículos y disposiciones con
 sus apartados, letras y números, y marca lo que el BOE rotula como `**(Derogado)**`,
-`**(Suprimido)**` o `**(Sin contenido)**`. No se usa `norma.leer` porque en estos dieciocho
-ficheros corta el cuerpo del artículo a media página: el texto refundido de Haciendas Locales mete
-fórmulas como `### PIVA~t~ = …`, el Reglamento del Congreso `##### Subsección 1.ª`, la LOPJ
-`# LIBRO II` y la Ley 40/2015 un `## «TÍTULO V…»` entre comillas. De `norma.py` se reutilizan las
-tablas (`CAPITULOS`, `UNIDADES`, `ORDINALES`, `DECENAS`, `TIPOS_DISP`) para que las claves casen
-con las citas `[CE 87.1]` de la formalización; un test comprueba que las claves que salen de los
-dos lectores son las mismas en la Constitución y en el IRPF.
+`**(Suprimido)**` o `**(Sin contenido)**`. Necesita lector propio porque `norma.leer` delimita
+preceptos y no baja a apartados, letras ni notas; de `norma.py` se reutilizan las tablas
+(`CAPITULOS`, `UNIDADES`, `ORDINALES`, `DECENAS`, `TIPOS_DISP`) para que las claves casen con las
+citas `[CE 87.1]` de la formalización, y un test comprueba que las claves que salen de los dos
+lectores son las mismas en la Constitución y en el IRPF. Las rotulaciones irregulares de estas
+dieciocho normas —las fórmulas `### PIVA~t~ = …` del texto refundido de Haciendas Locales, las
+subsecciones de ese texto y de la Ley 40/2015, el `# LIBRO II` de la LOPJ, las secciones
+`#### Sección *1.ª*` y las rúbricas `##### I. Presentación de enmiendas.` del Reglamento del
+Congreso, el `## «TÍTULO V…»` entre comillas de la Ley 40/2015 o las finales rotuladas
+`###### Primera.` de la Ley Orgánica 9/1983— las entienden los dos lectores: `norma.leer` las
+trata como encabezado o como texto según nombren estructura, y no corta ya el cuerpo del artículo
+por la mitad.
 
 Sobre ese texto se buscan las remisiones con expresiones regulares: `artículo N`,
 `apartado N del artículo M`, `letra x) del apartado N`, `el apartado anterior`, `los artículos N a

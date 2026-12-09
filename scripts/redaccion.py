@@ -19,14 +19,13 @@ La salida bruta (`candidatos.tsv`) no es el resultado: es la lista de sospechoso
 humano y vive en `redaccion/hallazgos.tsv` (ver `redaccion/INFORME.md`).
 
 Reutiliza de `scripts/norma.py` las claves de los preceptos (`clave_de_articulo`, `ordinal_de`,
-`TIPOS_DISP`) para que las ubicaciones coincidan con las citas de la formalización (`[CE 87.1]`).
-El lector de líneas es propio porque `norma.leer` supone que todo encabezado no reconocido cierra
-el precepto, y en estas dieciocho normas no es así: el texto refundido de Haciendas Locales lleva
-fórmulas como «### PIVA~t~ = …» a media página, el Reglamento del Congreso «##### Subsección 1.ª»,
-la Ley Orgánica 2/2012 y la 40/2015 «Subsección», la LOPJ «# LIBRO II», la Ley 40/2015
-«## «TÍTULO V…»» entre comillas y la Ley Orgánica 9/1983 rotula sus disposiciones finales como
-«###### Primera.». Todo eso, leído con `norma.leer`, corta el cuerpo del artículo por la mitad y
-pierde disposiciones enteras.
+`TIPOS_DISP`) para que las ubicaciones coincidan con las citas de la formalización (`[CE 87.1]`);
+el lector de `norma.leer` ya tolera las rotulaciones raras de estas dieciocho normas (fórmulas como
+«### PIVA~t~ = …» a media página, «##### Subsección 1.ª», «# LIBRO II», «## «TÍTULO V…»» entre
+comillas o las disposiciones finales rotuladas como «###### Primera.»), y un test comprueba que las
+claves de los dos lectores coinciden en la Constitución y en el IRPF. Aun así, aquí se lee con un
+lector propio porque la auditoría necesita lo que `norma.leer` no da: el apartado y la letra de
+cada remisión, las notas del BOE, y distinguir las disposiciones que reforman otra norma.
 """
 from __future__ import annotations
 

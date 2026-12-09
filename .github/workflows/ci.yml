@@ -53,10 +53,9 @@ jobs:
           elan show
           lean --version
 
-      # Las dos leyes formalizadas: la Constitución y la Ley 35/2006, del IRPF. La segunda ejecución
-      # reaprovecha lo ya compilado, así que solo paga sus propias comprobaciones.
-      - name: Constitución (compilar, atajos, cobertura, remisiones, auditoría y desfase)
-        run: ./scripts/comprobar.sh --ley CE
-
-      - name: Ley del IRPF (compilar, atajos, cobertura, remisiones, auditoría y desfase)
-        run: ./scripts/comprobar.sh --ley IRPF
+      # Una sola pasada para todas las leyes formalizadas: `comprobar.sh` sin argumentos saca la
+      # lista de `scripts/norma.py leyes`, así que formalizar una ley nueva no exige tocar este
+      # fichero. Compila el árbol entero una vez y luego comprueba cada ley (cobertura, remisiones,
+      # auditoría y desfase), que es exactamente lo que hacían las dos ejecuciones anteriores.
+      - name: Todas las leyes (compilar, atajos, cobertura, remisiones, auditoría y desfase)
+        run: ./scripts/comprobar.sh

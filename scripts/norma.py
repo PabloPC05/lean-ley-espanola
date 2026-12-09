@@ -9,13 +9,19 @@
   scripts/norma.py apartados               lista de apartados citables ([CE 167.1], ...)
   scripts/norma.py estructura              genera LeyEspanola/CE/Estructura.lean
   scripts/norma.py cobertura [--faltan] [--rango 66-80] [--ley IRPF]
-                                           qué apartados están citados en los .lean; con --faltan
-                                           sale 1 si alguno del rango queda sin citar
+                                           qué apartados están citados en los .lean, separando los
+                                           que tienen formalización ejecutable de los que solo se
+                                           citan como «no formalizado» (los dos porcentajes, sobre
+                                           el total de la ley o del rango); con --faltan sale 1 si
+                                           alguno del rango queda sin citar
   scripts/norma.py manifiesto [--aceptar 69.3 ...]   huella del texto de cada apartado
   scripts/norma.py desfase                 apartados cuyo texto cambió desde el manifiesto y
                                            qué declaraciones .lean los citan
   scripts/norma.py rango                   el rango que se comprueba de la ley cuando no se le da
                                            otro (`comprobar.sh` lo usa: 1-108 en el IRPF, nada en la CE)
+  scripts/norma.py leyes                   las leyes formalizadas, una por línea; con --modulo, las
+                                           que toca un módulo de lake, y con --detalle, una línea
+                                           TSV por ley (clave, módulos, comprobación de remisiones)
 
 Las normas que tienen formalización en Lean están en `LEYES` y se eligen con `--ley` (por
 defecto, la Constitución): cada una fija su texto en `fuentes/es/`, el directorio de módulos que
@@ -64,19 +70,58 @@ UNIDADES = {"uno": 1, "un": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "se
             "setenta": 70, "ochenta": 80, "noventa": 90, "cien": 100, "ciento": 100,
             "primero": 1, "segundo": 2, "tercero": 3, "cuarto": 4, "quinto": 5, "sexto": 6,
             "séptimo": 7, "octavo": 8, "noveno": 9, "décimo": 10}
+# Las centenas, que el BOE usa en las normas largas («Artículo doscientos veintisiete»).
+CENTENAS = {
+    "doscientos": 200, "doscientas": 200, "trescientos": 300, "trescientas": 300,
+    "cuatrocientos": 400, "cuatrocientas": 400, "quinientos": 500, "quinientas": 500,
+    "seiscientos": 600, "seiscientas": 600, "setecientos": 700, "setecientas": 700,
+    "ochocientos": 800, "ochocientas": 800, "novecientos": 900, "novecientas": 900,
+}
+# Los adjetivos con los que el BOE numera los artículos añadidos («61 bis», «22 quáter»,
+# «22 sexies»). Se guardan sin tilde ni espacio: la clave citable es «22quater».
+ADJETIVOS = ("bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "nonies", "decies")
+SIN_TILDE = str.maketrans("áéíóúüàèìòùÁÉÍÓÚÜ", "aeiouuaeiouAEIOUU")
+# Las mismas tablas, sin tilde, para entender los encabezados que el BOE acentúa de otra manera.
+UNIDADES_LLANAS = {k.translate(SIN_TILDE): v for k, v in UNIDADES.items()}
+ORDINALES_LLANOS = {k.translate(SIN_TILDE): v for k, v in ORDINALES.items()}
+DECENAS_LLANAS = {k.translate(SIN_TILDE): v for k, v in DECENAS.items()}
+
+
+def sin_tilde(texto: str) -> str:
+    """Quita las tildes sin tocar el resto: «quáter» → "quater", «dieciséis» → "dieciseis"."""
+    return texto.translate(SIN_TILDE)
 
 
 def numero_de(texto: str) -> str:
-    """«cuarenta y uno» → "41"; «90.» → "90"; «5 bis» → "5bis". Si no se entiende, el texto."""
-    t = texto.strip().rstrip(".").lower()
-    if re.fullmatch(r"\d+(\s*(bis|ter|quater))?", t):
+    """«cuarenta y uno» → "41"; «90.» → "90"; «5 bis» → "5bis"; «22 quáter» → "22quater".
+
+    Entiende los números en palabras con los que el BOE rotula los artículos de las normas largas
+    («doscientos veintisiete»). La «y» solo suma cuando el sumando baja, como en cualquier número
+    escrito (doscientos treinta y uno): si sube, une dos números de una lista («diez y once» son
+    los artículos 10 y 11) y entonces no hay número que devolver. Si no se entiende, el texto,
+    sin espacios ni tildes, para que la clave no lleve blancos.
+    """
+    t = re.sub(r"\s+", " ", sin_tilde(texto.strip()).lower()).rstrip(".")
+    if re.fullmatch(r"\d+( (bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies))?", t):
         return re.sub(r"\s+", "", t)
     total = 0
+    resto: list[str] = []
+    anterior = 10 ** 9
     for palabra in t.replace(" y ", " ").split():
-        if palabra not in UNIDADES:
-            return t
-        total += UNIDADES[palabra]
-    return str(total) if total else t
+        if palabra in CENTENAS:
+            valor = CENTENAS[palabra]
+        elif palabra in UNIDADES_LLANAS:
+            valor = UNIDADES_LLANAS[palabra]
+        elif palabra in ADJETIVOS:
+            resto.append(palabra)
+            continue
+        else:
+            return re.sub(r"\s+", "", t)
+        if valor >= anterior:
+            return re.sub(r"\s+", "", t)
+        total += valor
+        anterior = valor
+    return str(total) + "".join(resto) if total else re.sub(r"\s+", "", t)
 
 
 def romano_a_int(r: str) -> int | None:
@@ -91,22 +136,35 @@ def romano_a_int(r: str) -> int | None:
 
 
 def ordinal_de(texto: str) -> str | None:
-    """«decimonovena» → "19"; «vigésima primera» → "21"; «» → ""; si no se entiende, `None`.
+    """«decimonovena» → "19"; «vigésima primera» → "21"; «vigesimoprimera» → "21"; «» → ""; si no
+    se entiende, `None`.
 
-    El BOE numera las disposiciones con ordinales en palabras, una o dos («vigésima primera»), y a
-    veces con la concordancia cambiada («trigésimo segunda»). La clave citable los reduce a cifras:
-    «Disposición adicional decimonovena» → `DA19`.
+    El BOE numera las disposiciones con ordinales en palabras, en una o en dos («vigésima
+    primera», «vigesimoprimera») y a veces con la concordancia cambiada («trigésimo segunda»). La
+    clave citable los reduce a cifras: «Disposición adicional decimonovena» → `DA19`. La
+    disposición única no lleva número: «Disposición final única» → `DF`.
     """
-    t = texto.strip().lower().rstrip(".")
+    t = sin_tilde(texto.strip().lower().rstrip("."))
     if not t:
         return ""
-    if t in ORDINALES:
-        return str(ORDINALES[t])
-    if t in DECENAS:
-        return str(DECENAS[t])
+    if t == "unica":
+        return ""
+    if t in ORDINALES_LLANOS:
+        return str(ORDINALES_LLANOS[t])
+    if t in DECENAS_LLANAS:
+        return str(DECENAS_LLANAS[t])
     partes = t.split()
-    if len(partes) == 2 and partes[0] in DECENAS and partes[1] in ORDINALES:
-        return str(DECENAS[partes[0]] + ORDINALES[partes[1]])
+    if len(partes) == 2 and partes[0] in DECENAS_LLANAS and partes[1] in ORDINALES_LLANOS:
+        return str(DECENAS_LLANAS[partes[0]] + ORDINALES_LLANOS[partes[1]])
+    # De una sola palabra la vocal de unión se elide: «vigesimo» + «primera» → «vigesimoprimera»,
+    # «vigesimo» + «octava» → «vigesimoctava».
+    for decena, valor in DECENAS_LLANAS.items():
+        raiz = decena.rstrip("ao")
+        if not t.startswith(raiz):
+            continue
+        for resto in (t[len(raiz):], t[len(raiz) + 1:]):
+            if resto in ORDINALES_LLANOS and ORDINALES_LLANOS[resto] < 10:
+                return str(valor + ORDINALES_LLANOS[resto])
     return None
 
 
@@ -123,6 +181,7 @@ class Ley:
     rango: str | None     # rango que comprueba `comprobar.sh` si no se le da otro
     ejemplo: str          # apartado de ejemplo en la cabecera del manifiesto
     articulos: int        # número del último artículo (para no leer como cita un «art. 190»)
+    remisiones: str = "validar"   # cómo comprueba `comprobar.sh` su registro de remisiones
 
     def citas_de(self, texto: str) -> list[str]:
         """Claves citadas en `texto` («[LIRPF 89.1.1.ª]» → "89.1"), sin repetir."""
@@ -135,15 +194,18 @@ class Ley:
         return vistas
 
 
+# El registro de leyes formalizadas. Es la única lista: `comprobar.sh` la lee con
+# `scripts/norma.py leyes`, así que formalizar una ley nueva es añadir aquí su entrada (y su
+# directorio de módulos), sin tocar el shell ni la integración continua.
 LEYES = {
     "CE": Ley(clave="CE", nombre="la Constitución", sigla="CE", norma=NORMA_CE,
               modulo="LeyEspanola/CE",
               cita=re.compile(r"\[CE (\d+|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
-              rango=None, ejemplo="69.3", articulos=169),
+              rango=None, ejemplo="69.3", articulos=169, remisiones="lean"),
     "IRPF": Ley(clave="IRPF", nombre="la Ley 35/2006, del IRPF", sigla="LIRPF",
                 norma=RAIZ / "fuentes/es/BOE-A-2006-20764.md", modulo="LeyEspanola/IRPF",
                 cita=re.compile(r"\[LIRPF (\d+(?:\s?(?:bis|ter))?|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
-                rango="1-108", ejemplo="23.2", articulos=108),
+                rango="1-108", ejemplo="23.2", articulos=108, remisiones="validar"),
 }
 
 
@@ -161,6 +223,25 @@ def ley_de(clave: str) -> Ley:
     return LEYES[clave]
 
 
+def leyes_de_modulo(modulo: str) -> list[Ley]:
+    """Las leyes cuya comprobación toca el módulo de lake `modulo` (con puntos, `LeyEspanola.CE`).
+
+    Solo la ley cuyo directorio contiene el módulo; si el módulo es una prueba adversarial, su ley;
+    y si es vocabulario compartido (`LeyEspanola/Nucleo`, `LeyEspanola/Redaccion`) o el árbol
+    entero, todas, porque un cambio ahí puede afectar a cualquiera.
+    """
+    ruta = modulo.replace(".", "/").strip("/")
+    if ruta in ("", "LeyEspanola"):
+        return list(LEYES.values())
+    for ley in LEYES.values():
+        if ruta == ley.modulo or ruta.startswith(ley.modulo + "/"):
+            return [ley]
+    for clave, ficheros in PRUEBAS.items():
+        if any(Path(f).with_suffix("").as_posix() == ruta for f in ficheros):
+            return [LEYES[clave]]
+    return list(LEYES.values())
+
+
 @dataclass
 class Precepto:
     clave: str                 # "167", "DT4", "DD"
@@ -168,6 +249,7 @@ class Precepto:
     capitulo: int | None
     seccion: int | None
     lineas: list[str] = field(default_factory=list)
+    rango_hasta: str | None = None   # «Artículos 279 a 291»: el encabezado cubre una serie
 
     @property
     def texto(self) -> str:
@@ -188,40 +270,117 @@ def clave_de_articulo(encabezado: str) -> str:
     return numero_de(encabezado.split(".")[0])
 
 
+def _clave_y_rango(encabezado: str) -> tuple[str, str | None]:
+    """«veintitrés.» → ("23", None); «279 a 291.» → ("279", "291")."""
+    limpio = encabezado.strip().rstrip("*").strip().rstrip(".")
+    if m := re.match(r"(.+?)\s+a\s+(.+)$", limpio):
+        desde, hasta = numero_de(m.group(1).split(".")[0]), numero_de(m.group(2).split(".")[0])
+        if desde.isdigit() and hasta.isdigit():
+            return desde, hasta
+    return clave_de_articulo(limpio), None
+
+
+# Los encabezados del Markdown del BOE. Son irregulares de una norma a otra: el título puede ir
+# entre comillas («## «TÍTULO V…»», Ley 40/2015), la sección entre asteriscos («#### Sección
+# *1.ª*», Reglamento del Congreso), el artículo en plural cuando cubre una serie («###### Artículos
+# 54 a 57.») y la disposición también entre comillas («###### «Disposición transitoria primera.»).
+RE_TITULO = re.compile(r"^## «?T[ÍI]TULO (PRELIMINAR|[IVX]+(?: BIS)?)")
+RE_CAPITULO = re.compile(r"^### CAP[ÍI]TULO (\w+)")
+RE_SECCION = re.compile(r"^#### \*?Secci[óo]n \*?(\d+)")
+RE_ARTICULO = re.compile(r"^###### «?Art[íi]culos? (.+?)\*?\*?$")
+RE_DISPOSICION = re.compile(
+    r"^###### «?Disposici[óo]n (adicional|transitoria|derogatoria|final)\b(.*)$", re.I)
+# Las normas que agrupan sus disposiciones bajo un rótulo y numeran cada una con el ordinal suelto
+# («### DISPOSICIÓN ADICIONAL» y luego «###### Primera.»), como la Ley Orgánica 9/1983.
+RE_BLOQUE_DISP = re.compile(
+    r"^### DISPOSICI(?:ÓN|ONES|ON) (ADICIONAL|TRANSITORIA|DEROGATORIA|FINAL)(?:ES)?\b", re.I)
+BLOQUE_A_TIPO = {"adicional": "DA", "transitoria": "DT", "derogatoria": "DD", "final": "DF"}
+RE_ORDINAL_SUELTO = re.compile(
+    r"^###### (primera|segunda|tercera|cuarta|quinta|sexta|séptima|octava|novena|décima|única)\b\.?",
+    re.I)
+# Encabezados que no dan un dato citable pero cierran el precepto: un libro de la LOPJ («# LIBRO
+# II»), una subsección del texto refundido de Haciendas Locales o una sección rotulada con ordinal
+# («#### Sección primera», LOTC). Sin esto se cerrarían igual, pero con la lista se distinguen de
+# las líneas que son texto del artículo y no encabezado de nada.
+RE_ESTRUCTURA = re.compile(
+    r"^(?:LIBRO|T[ÍI]TULO|CAP[ÍI]TULO|SECCI[ÓO]N|SUBSECCI[ÓO]N|PARTE|PRE[ÁA]MBULO|EXPOSICI[ÓO]N|"
+    r"ANEXO)\b", re.I)
+MINUSCULA = re.compile(r"[a-záéíóúñü]")
+
+
+def _es_estructura(cuerpo: str) -> bool:
+    """¿El encabezado nombra estructura y no es texto del precepto abierto?
+
+    Son estructura los que empiezan por una palabra de la lista (`# LIBRO II`, `#### Sección
+    primera`, del Reglamento del Congreso y la LOTC) y los que van enteros en mayúsculas (el
+    `### TEXTO REFUNDIDO DE LA LEY REGULADORA DE LAS HACIENDAS LOCALES` del Real Decreto
+    Legislativo 2/2004, el `### REGLAMENTO DEL IMPUESTO SOBRE LA RENTA…` del RD 439/2007). No lo
+    son las rúbricas en minúscula (`##### I. Presentación de enmiendas.`) ni las fórmulas
+    (`### PIVA<sub>t</sub> = …`), que son parte del artículo.
+    """
+    return bool(RE_ESTRUCTURA.match(cuerpo)) or not MINUSCULA.search(cuerpo)
+
+
 def leer(ruta: Path) -> list[Precepto]:
+    """Preceptos de una norma de `fuentes/es/`, en el orden del texto.
+
+    El Markdown del BOE no es regular entre normas, y el lector lo tiene en cuenta: un encabezado
+    reconocido (título, capítulo, sección, artículo, disposición) mueve el cursor; uno que nombra
+    estructura sin dar dato citable (``# LIBRO II``, ``##### Subsección 1.ª``, ``#### Sección
+    primera``) cierra el precepto; y cualquier otra línea que empiece por ``#`` —la fórmula
+    ``### PIVA<sub>t</sub> = …`` del texto refundido de Haciendas Locales, la rúbrica ``##### I.
+    Presentación de enmiendas.`` del Reglamento del Congreso— es texto del precepto abierto y se
+    conserva: cerrar el precepto ahí partiría el artículo por la mitad.
+    """
     preceptos: list[Precepto] = []
     titulo = capitulo = seccion = None
+    tipo_bloque: str | None = None
     actual: Precepto | None = None
     for linea in ruta.read_text(encoding="utf-8").splitlines():
-        if m := re.match(r"^## T[ÍI]TULO (PRELIMINAR|[IVX]+(?: BIS)?)", linea):
+        if m := RE_TITULO.match(linea):
             titulo = "preliminar" if m.group(1) == "PRELIMINAR" else m.group(1)
             capitulo = seccion = None
             actual = None
             continue
-        if m := re.match(r"^### CAP[ÍI]TULO (\w+)", linea):
+        if m := RE_CAPITULO.match(linea):
             capitulo = CAPITULOS.get(m.group(1)) or romano_a_int(m.group(1))
             seccion, actual = None, None
             continue
-        if m := re.match(r"^#### Sección (\d+)", linea):
+        if m := RE_SECCION.match(linea):
             seccion, actual = int(m.group(1)), None
             continue
-        if m := re.match(r"^###### Artículo (.+)$", linea):
-            actual = Precepto(clave_de_articulo(m.group(1)), titulo, capitulo, seccion)
+        if m := RE_BLOQUE_DISP.match(linea):
+            tipo_bloque = BLOQUE_A_TIPO[m.group(1).lower()]
+            actual = None
+            continue
+        if m := RE_ARTICULO.match(linea):
+            clave, hasta = _clave_y_rango(m.group(1))
+            actual = Precepto(clave, titulo, capitulo, seccion, rango_hasta=hasta)
             preceptos.append(actual)
             continue
-        if m := re.match(r"^###### Disposici[óo]n (adicional|transitoria|derogatoria|final)\b(.*)$",
-                         linea, re.I):
+        if m := RE_DISPOSICION.match(linea):
             tipo = TIPOS_DISP[m.group(1).lower()]
             # El ordinal va tras el tipo y acaba en el punto que abre el título («cuarta. Estado
-            # de alarma», «sexagésima séptima. Deducciones»).
+            # de alarma», «sexagésima séptima. Deducciones», «única. Derogación normativa»).
             ordinal = ordinal_de(m.group(2).split(".")[0])
             if ordinal is None:
                 raise SystemExit(f"Error: no se entiende el ordinal de «{linea.strip()}»")
             actual = Precepto(f"{tipo}{ordinal}", None, None, None)
             preceptos.append(actual)
             continue
+        if m := RE_ORDINAL_SUELTO.match(linea):
+            if tipo_bloque is not None:
+                ordinal = ordinal_de(m.group(1))
+                if ordinal is None:
+                    raise SystemExit(f"Error: no se entiende el ordinal de «{linea.strip()}»")
+                actual = Precepto(f"{tipo_bloque}{ordinal}", None, None, None)
+                preceptos.append(actual)
+                continue
         if linea.startswith("#"):
-            actual = None
+            if _es_estructura(linea.lstrip("#").strip()):
+                actual = None
+            elif actual is not None:
+                actual.lineas.append(linea)
             continue
         if actual is not None:
             actual.lineas.append(linea)
@@ -384,6 +543,13 @@ def leer_citas(ley: Ley) -> tuple[dict[str, list[str]], set[str], dict[str, str]
 
 def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None,
               ley: Ley | None = None) -> int:
+    """Cobertura de citas del rango, separando lo que tiene formalización ejecutable de lo que
+    solo está citado como «no formalizado».
+
+    Sin la separación, una ley nueva con doscientos preceptos declarados «no formalizado» daría
+    «100 % citado» sin haber formalizado nada; con ella, el porcentaje que cuenta es el de
+    apartados con `def` + `Decidable` + casos detrás.
+    """
     ley = ley or LEYES["CE"]
     citados, no_formalizados, _ = leer_citas(ley)
     validas = {p.clave for p in preceptos} | {a for p in preceptos for a in p.apartados()}
@@ -404,9 +570,11 @@ def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None,
     if total == 0:
         print(f"Error: --rango {rango!r} no selecciona ningún apartado de la norma", file=sys.stderr)
         return 1
+    ejecutables = cubiertos - nf
     alcance = f" del rango {rango}" if rango else ""
-    print(f"Apartados citados{alcance}: {cubiertos}/{total} ({100 * cubiertos / total:.0f} %), "
-          f"de ellos marcados «no formalizado»: {nf}")
+    print(f"Apartados citados{alcance}: {cubiertos}/{total} ({100 * cubiertos / total:.0f} %); "
+          f"formalizados ejecutables: {ejecutables}/{total} ({100 * ejecutables / total:.0f} %); "
+          f"citados como no formalizado: {nf}/{total} ({100 * nf / total:.0f} %)")
     fallo = 0
     if faltan and pendientes:
         print("Sin citar:", " ".join(pendientes))
@@ -553,10 +721,11 @@ def desfase(norma: Path, preceptos: list[Precepto], sigla: str,
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("orden", choices=["articulo", "apartados", "estructura", "cobertura", "manifiesto",
-                                      "desfase", "rango"])
+                                      "desfase", "rango", "leyes"])
     ap.add_argument("args", nargs="*")
-    ap.add_argument("--ley", choices=list(LEYES), default="CE",
-                    help="norma formalizada sobre la que se trabaja (por defecto, CE)")
+    ap.add_argument("--ley", choices=list(LEYES), default=None,
+                    help="norma formalizada sobre la que se trabaja (por defecto, CE; con `leyes`, "
+                         "solo esa ley)")
     ap.add_argument("--norma", type=Path,
                     help="texto suelto de fuentes/es/ (una ley de desarrollo); manda sobre --ley")
     ap.add_argument("--sigla", metavar="SIGLA",
@@ -565,11 +734,23 @@ def main() -> int:
     ap.add_argument("--faltan", action="store_true")
     ap.add_argument("--aceptar", nargs="+", metavar="APARTADO")
     ap.add_argument("--rango", help="p. ej. 66-80 o 137-158,D (D = disposiciones)")
+    ap.add_argument("--modulo", metavar="MODULO",
+                    help="con `leyes`: el módulo de lake del que se quieren las leyes que lo "
+                         "comprueban (p. ej. LeyEspanola.IRPF.Gestion); por defecto, todas")
+    ap.add_argument("--detalle", action="store_true",
+                    help="con `leyes`: una línea por ley con clave, directorio de módulos y cómo se "
+                         "comprueban sus remisiones (TSV)")
     a = ap.parse_args()
     if a.rango is not None and (problema := validar_rango(a.rango)):
         print(f"Error: --rango {a.rango!r}: {problema}", file=sys.stderr)
         return 1
-    ley = ley_de(a.ley)
+    if a.orden == "leyes":
+        # El registro, para que `comprobar.sh` y la integración continua no lo dupliquen.
+        seleccion = [ley_de(a.ley)] if a.ley else leyes_de_modulo(a.modulo or "")
+        for ley in seleccion:
+            print("\t".join((ley.clave, ley.modulo, ley.remisiones)) if a.detalle else ley.clave)
+        return 0
+    ley = ley_de(a.ley or "CE")
     norma = a.norma or ley.norma
     # Un texto suelto (`--norma`) se etiqueta con su identificador BOE, no con la sigla de la ley.
     sigla = sigla_de(norma, a.sigla) if a.norma else (a.sigla or ley.sigla)
