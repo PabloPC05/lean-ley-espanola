@@ -240,7 +240,7 @@ def titulo_remision(norma_id: str) -> str:
 def construir() -> tuple[dict, list[dict]]:
     preceptos = norma.leer(norma.NORMA_CE)
     textos = norma.textos_por_apartado(preceptos)
-    citados, no_form, motivos = norma.leer_citas()
+    citados, no_form, motivos = norma.leer_citas(norma.LEYES["CE"])
     nombres = nombres_estructura()
 
     # Declaraciones
