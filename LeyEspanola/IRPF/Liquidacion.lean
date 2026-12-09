@@ -29,30 +29,42 @@ para obtener la cuota diferencial. Los pasos, por orden:
 2. Rendimientos del capital inmobiliario: arts. 22 y 23, con los gastos y el límite conjunto del
    art. 23.1.a.1.º (`CapitalInmobiliario.rendimientoNetoDel23punto1`) y la reducción del art. 23.2
    por arrendamiento de vivienda (`CapitalInmobiliario.reduccionPorArrendamientoDeVivienda`).
-3. Rendimientos del capital mobiliario: arts. 25 y 26, con los gastos deducibles del art. 26.1
+3. Imputación de rentas inmobiliarias: art. 85, con la renta que el módulo del capital inmobiliario
+   calcula para el conjunto de los inmuebles del contribuyente
+   (`CapitalInmobiliario.rentaImputadaConjunta`).
+4. Rendimientos de actividades económicas: arts. 27 a 32, con el rendimiento neto que determina
+   `ActividadesEconomicas.rendimientoNetoActividad`.
+5. Rendimientos del capital mobiliario: arts. 25 y 26, con los gastos deducibles del art. 26.1
    (`CapitalMobiliario.rendimientoNeto`) y clasificados con el art. 46
    (`BaseImponibleYLiquidable.claseDe`).
-4. Ganancias y pérdidas patrimoniales: arts. 33 y 35, con la diferencia del art. 15.2.1.º
+6. Ganancias y pérdidas patrimoniales: arts. 33 y 35, con la diferencia del art. 15.2.1.º
    (`BaseImponibleYLiquidable.RentasOrigen.gananciaPatrimonial`) y la exclusión de la ganancia exenta
    del art. 33.4 (`GananciasPatrimoniales.importeIntegrable`).
-5. Base imponible: arts. 47 a 49, con la compensación del 25 % del art. 48
+7. Base imponible: arts. 47 a 49, con la compensación del 25 % del art. 48
    (`SaldosGenerales.baseImponibleGeneral`) y la del art. 49.1 (`SaldosAhorro.baseImponible`).
-6. Base liquidable: art. 50, con el orden de reducciones del art. 50.1 y el remanente del art. 55
+8. Base liquidable: art. 50, con el orden de reducciones del art. 50.1 y el remanente del art. 55
    (`baseLiquidable`).
-7. Mínimos: arts. 56 a 61 (`Minimos.minimoPersonalYFamiliar`) y el mínimo autonómico del art. 56.3
+9. Mínimos: arts. 56 a 61 (`Minimos.minimoPersonalYFamiliar`) y el mínimo autonómico del art. 56.3
    (`Minimos.minimoPersonalYFamiliarAutonomico`).
-8. Cuota íntegra estatal: arts. 62 y 63, y del ahorro del art. 66.1 (`cuotaIntegraEstatal`).
-9. Cuota íntegra autonómica: arts. 73, 74 y 76 (`cuotaIntegraAutonomica`).
-10. Deducciones y cuota líquida estatal: arts. 67 y 68 (`Deducciones.cuotaLiquidaEstatal`), y
+10. Cuota íntegra estatal: arts. 62 y 63, y del ahorro del art. 66.1 (`cuotaIntegraEstatal`).
+11. Cuota íntegra autonómica: arts. 73, 74 y 76 (`cuotaIntegraAutonomica`).
+12. Deducciones y cuota líquida estatal: arts. 67 y 68 (`Deducciones.cuotaLiquidaEstatal`), y
     autonómica: art. 77 (`CuotaYEscalas.cuotaLiquidaAutonomica`).
-11. Cuota líquida total del art. 79 y cuota diferencial con los pagos a cuenta de sus letras a) a e)
+13. Cuota líquida total del art. 79 y cuota diferencial con los pagos a cuenta de sus letras a) a e)
     (`CuotaYEscalas.cuotaLiquidaTotal`, `CuotaYEscalas.cuotaDiferencial`).
 
-Cinco escenarios completos —un asalariado, un asalariado que además arrienda una vivienda con la
+Seis escenarios completos —un asalariado, un asalariado que además arrienda una vivienda con la
 reducción del art. 23.2, un inversor cuya base del ahorro se compensa hasta el tope del 25 por ciento,
 un caso límite con el mínimo por encima de la base liquidable general que se queda sin base a la que
-imputarse, y el mismo caso absorbido por la base del ahorro— están comprobados con `decide` paso a
-paso, y un sexto ejercicio con deducciones de los arts. 67, 68 y 77.
+imputarse, el mismo caso absorbido por la base del ahorro y un contribuyente sin rentas del trabajo ni
+del capital con un piso vacío y una actividad económica— están comprobados con `decide` paso a paso, y
+un séptimo ejercicio con deducciones de los arts. 67, 68 y 77.
+
+El flujo solo liquida lo que cada módulo sabe calcular: la imputación del art. 85 entra por el campo
+`Datos.imputacionesInmobiliarias`, que recibe el importe ya calculado por
+`CapitalInmobiliario.rentaImputadaConjunta`, y los rendimientos de actividades económicas por
+`Datos.actividadesEconomicas`, que recibe el rendimiento neto ya determinado de los arts. 27 a 32. Los
+dos son renta general por el art. 45 y van al compartimento a) del art. 48.
 
 Las escalas autonómicas son parámetros: el art. 74.1.1.º remite a las escalas que «hayan sido aprobadas
 por la Comunidad Autónoma» conforme a la Ley 22/2009 y la LIRPF no las fija. Los escenarios usan
@@ -191,6 +203,17 @@ structure Datos where
   inmobiliarioRegularizado : Centimos := 0
   /-- Criterios del módulo del capital inmobiliario que el flujo hereda. -/
   inmobiliarioCriterios : CapitalInmobiliario.Criterios := {}
+  /-- [LIRPF 45] [LIRPF 85] Renta imputada por los bienes inmuebles urbanos del contribuyente: el
+  importe que devuelve `CapitalInmobiliario.rentaImputadaConjunta` para los inmuebles del contribuyente
+  en el período impositivo. Si el inmueble tiene varios titulares, la parte que corresponde a este la
+  da `CapitalInmobiliario.rentaImputadaAlTitular` (art. 85.2) y es esa la que se pasa aquí: el flujo no
+  repite la atribución. El art. 45 la hace renta general y el art. 48.a) la integra en el compartimento
+  a) sin limitación alguna. -/
+  imputacionesInmobiliarias : Centimos := 0
+  /-- [LIRPF 27] [LIRPF 28] [LIRPF 45] Rendimiento neto de las actividades económicas de los arts. 27
+  a 32, que formaliza `ActividadesEconomicas.rendimientoNetoActividad`; va a la renta general por el
+  art. 45 y al compartimento a) del art. 48. -/
+  actividadesEconomicas : Saldo := 0
   /-- [LIRPF 25] Rendimiento íntegro del capital mobiliario. -/
   capitalMobiliarioIntegros : Centimos := 0
   /-- [LIRPF 26.1] Gastos del capital mobiliario, de los que solo se deducen los que admite el art. 26.1
@@ -335,10 +358,21 @@ def gananciaDeTransmision (d : Datos) : Saldo :=
 
 /-! ## Base imponible: arts. 47 a 49 -/
 
-/-- [LIRPF 47.2] [LIRPF 48] Saldos generales: en el compartimento a) los rendimientos y la parte general
-del capital mobiliario, y en el b) las ganancias y pérdidas patrimoniales no derivadas de transmisión. -/
+/-- [LIRPF 45] [LIRPF 47.2] [LIRPF 48] Saldos generales: en el compartimento a) los rendimientos del
+trabajo, del capital inmobiliario y de actividades económicas, la parte general del capital mobiliario y
+las imputaciones de renta inmobiliaria del art. 85 —todo lo que el art. 45 hace renta general—, y en el
+b) las ganancias y pérdidas patrimoniales no derivadas de transmisión. El art. 48.a) manda integrar y
+compensar «sin limitación alguna» el compartimento a) antes de que el saldo negativo del b) se compense
+con el 25 por ciento de su saldo positivo, de modo que la imputación y la actividad económica ensanchan
+ese tope.
+Caso: una imputación inmobiliaria de 618,79 euros y un rendimiento de actividades económicas de 5.000
+euros dan un compartimento a) de 5.618,79 y un tope del 25 por ciento de 1.404,69; sin la imputación el
+tope sería 1.250 euros.
+Fuente: LIRPF arts. 45 y 48.a), en los que las «imputaciones de renta a que se refieren los artículos 85,
+91, 92 y 95» forman la renta general y se integran en el saldo del compartimento a) sin limitación. -/
 def saldosGenerales (d : Datos) : BaseImponibleYLiquidable.SaldosGenerales :=
-  { compartimentoA := rendimientoTrabajo d + rendimientoInmobiliario d + capitalMobiliarioGeneral d
+  { compartimentoA := rendimientoTrabajo d + rendimientoInmobiliario d + capitalMobiliarioGeneral d +
+      (d.imputacionesInmobiliarias : Saldo) + d.actividadesEconomicas
     compartimentoB := d.gananciaSinTransmision }
 
 /-- [LIRPF 49.1] Saldos del ahorro: los rendimientos del capital mobiliario de los apartados 1 a 3 del
@@ -441,6 +475,10 @@ structure Liquidacion where
   rendimientoTrabajo : Saldo
   /-- [LIRPF 22] [LIRPF 23] Rendimiento neto del capital inmobiliario, ya reducido por el art. 23.2. -/
   rendimientoInmobiliario : Saldo
+  /-- [LIRPF 85] Renta imputada por los inmuebles del contribuyente. -/
+  imputacionesInmobiliarias : Centimos
+  /-- [LIRPF 27] [LIRPF 28] Rendimiento neto de las actividades económicas de los arts. 27 a 32. -/
+  actividadesEconomicas : Saldo
   /-- [LIRPF 25] [LIRPF 26] Capital mobiliario que va a la renta general. -/
   capitalMobiliarioGeneral : Saldo
   /-- [LIRPF 33] Ganancia o pérdida patrimonial no derivada de una transmisión. -/
@@ -481,6 +519,8 @@ structure Liquidacion where
 def liquidacion (d : Datos) (c : Criterios := {}) : Liquidacion where
   rendimientoTrabajo := rendimientoTrabajo d
   rendimientoInmobiliario := rendimientoInmobiliario d
+  imputacionesInmobiliarias := d.imputacionesInmobiliarias
+  actividadesEconomicas := d.actividadesEconomicas
   capitalMobiliarioGeneral := capitalMobiliarioGeneral d
   gananciaNoTransmision := d.gananciaSinTransmision
   baseImponible := baseImponible d
@@ -562,6 +602,24 @@ def minimoSuperiorALaBaseGeneral : Datos where
   origenCapitalMobiliario := .capitalMobiliario .dos
   escalas := { general := CuotaYEscalas.escalaGeneralEstatal }
   minoraciones := { retencionesEIngresosACuenta := euros 600 }
+
+/-- Piso vacío de 30.939,50 euros de valor catastral en un municipio sin revisión catastral, poseído todo
+2025: el art. 85.1 imputa el 2 por ciento, 618,79 euros. -/
+def pisoVacio : CapitalInmobiliario.Inmueble where
+  clase := .urbano
+  valorCatastral := some (euros 30939 + 50)
+  diasDePosesionEnElPeriodo := 365
+
+/-- Contribuyente sin rentas del trabajo ni del capital mobiliario: el piso vacío del art. 85, una
+actividad económica con 5.000 euros de rendimiento neto y una pérdida patrimonial de 4.000 euros no
+derivada de una transmisión. Los dos primeros van al compartimento a) del art. 48 y el tercero al b), de
+modo que la pérdida solo se compensa hasta el 25 por ciento del saldo positivo de a). -/
+def pisoVacioYActividadEconomica : Datos where
+  imputacionesInmobiliarias := CapitalInmobiliario.rentaImputadaConjunta [pisoVacio] 2025 none
+  actividadesEconomicas := eurosInt 5000
+  gananciaSinTransmision := eurosInt (-4000)
+  escalas := { general := CuotaYEscalas.escalaGeneralEstatal }
+  minoraciones := { retencionesEIngresosACuenta := euros 1200 }
 
 /-- Asalariado con 40.000 euros de sueldo que deduce 34.973 céntimos del art. 68.6 por el alquiler de su
 vivienda habitual y 1.000 euros de donativos del art. 68.3, más 200 euros de deducción autonómica. -/
@@ -678,7 +736,39 @@ example : (liquidacion minimoSuperiorALaBaseGeneral).cuotaIntegraEstatal = 10906
 example : (liquidacion minimoSuperiorALaBaseGeneral).cuotaIntegraTotal = 21812 := by decide
 example : (liquidacion minimoSuperiorALaBaseGeneral).cuotaDiferencial = -38188 := by decide
 
-/-! ### Escenario 6: deducciones de los arts. 67, 68 y 77 -/
+/-! ### Escenario 6: el piso vacío del art. 85 y una actividad económica en la base imponible -/
+
+/-- [LIRPF 85] La imputación del piso vacío, 618,79 euros, es lo que el flujo recibe en el campo. -/
+example : pisoVacioYActividadEconomica.imputacionesInmobiliarias = euros 618 + 79 := by decide
+
+/-- [LIRPF 45] [LIRPF 48.a)] La imputación y la actividad económica se integran sin limitación en el
+compartimento a): 618,79 + 5.000 euros. -/
+example : (saldosGenerales pisoVacioYActividadEconomica).compartimentoA = euros 5618 + 79 := by decide
+
+/-- [LIRPF 48] La pérdida del compartimento b) se compensa solo hasta el 25 por ciento del saldo positivo
+de a), 1.404,69 euros, y el resto queda pendiente para los cuatro ejercicios siguientes. -/
+example : (saldosGenerales pisoVacioYActividadEconomica).compensacion = euros 1404 + 69 := by decide
+example : (saldosGenerales pisoVacioYActividadEconomica).pendiente = euros 2595 + 31 := by decide
+
+/-- [LIRPF 48] La base imponible general es el saldo de a) menos la compensación: 5.618,79 − 1.404,69. -/
+example : (baseImponible pisoVacioYActividadEconomica).general = euros 4214 + 10 := by decide
+
+/-- La liquidación completa lleva las dos rentas nuevas a su resumen. -/
+example : (liquidacion pisoVacioYActividadEconomica).imputacionesInmobiliarias = euros 618 + 79 := by decide
+example : (liquidacion pisoVacioYActividadEconomica).actividadesEconomicas = eurosInt 5000 := by decide
+example : (liquidacion pisoVacioYActividadEconomica).baseImponible.general = euros 4214 + 10 := by decide
+
+/-- [LIRPF 48] Sin la imputación, el tope del 25 por ciento baja a 1.250 euros: los 618,79 euros del piso
+vacío ensanchan la compensación en 154,69 euros. -/
+example : (saldosGenerales { pisoVacioYActividadEconomica with imputacionesInmobiliarias := 0 }).compensacion
+    = euros 1250 := by decide
+
+/-- [LIRPF 48] Sin la actividad económica, el compartimento a) se queda en los 618,79 euros de la
+imputación y el tope del 25 por ciento en 154,69 euros. -/
+example : (saldosGenerales { pisoVacioYActividadEconomica with actividadesEconomicas := 0 }).compensacion
+    = euros 154 + 69 := by decide
+
+/-! ### Escenario 7: deducciones de los arts. 67, 68 y 77 -/
 
 example : rendimientoTrabajo conDeduccionesDelArt68 = euros 35500 := by decide
 example : (baseLiquidable conDeduccionesDelArt68).general = eurosInt 35500 := by decide

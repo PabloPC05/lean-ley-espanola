@@ -53,8 +53,9 @@ Simplificaciones:
 * El art. 23.2 tiene dos redacciones con efectos distintos en el tiempo: la vigente a 31 de diciembre
   de 2025, que la DT 38.ª.2 mantiene para los contratos celebrados entre la entrada en vigor de la
   Ley 12/2023, de 24 de mayo, y el 1 de diciembre de 2026, y la del texto consolidado vigente desde
-  esa última fecha. El módulo devuelve, para cada contrato, los puntos básicos de la redacción que le
-  corresponde según su fecha de celebración.
+  esa última fecha. El módulo devuelve, para cada contrato, la reducción de la redacción que le
+  corresponde según su fecha de celebración: en la de 2021 son puntos básicos y en la de 2025, además,
+  el importe puede quedar limitado a la parte proporcional de los arrendatarios de 18 a 35 años.
   Caso: un contrato celebrado el 30 de noviembre de 2026 con una subida de renta del 15 por ciento en
   zona de mercado residencial tensionado se reduce en el 50 por ciento (redacción de 2025) y uno
   celebrado el 1 de diciembre de 2026 en las mismas condiciones en el 25 por ciento, por la letra
@@ -75,6 +76,20 @@ Interpretaciones:
   Fuente: BOE-A-2006-20764, art. 85.1 y su anotación («Se modifica el apartado 1, con efectos desde 1
   de enero de 2027, por el art. 6.3.2 del Real Decreto-ley 29/2026») y DA 55.ª, que habla del
   «porcentaje de imputación del 1,1 por ciento previsto en el artículo 85».
+* El art. 85.1 prorratea el valor «en función del número de días que corresponda en cada período
+  impositivo», de modo que el divisor es la duración del año a que se imputa la renta —365 días o 366 en
+  los bisiestos— y no una constante de 365. Con un divisor fijo, un inmueble poseído los 366 días de 2024
+  imputaría 366/365 del valor catastral, esto es, un 2,0055 por ciento con el tipo del 2 por ciento: más
+  que el porcentaje anual que el precepto y la DA 55.ª fijan. El módulo calcula la duración del período
+  con `diasDelPeriodo`, que aplica la regla gregoriana completa de los años bisiestos —múltiplos de
+  cuatro, salvo los múltiplos de cien que no lo sean de cuatrocientos: 2000 fue bisiesto y 2100 no lo
+  será—, que es la del calendario oficial.
+  Caso: 46.200 € de valor catastral poseídos 90 días de 2024 imputan al 2 por ciento 227,21 € (90/366) y
+  los mismos 90 días de 2023, 227,83 € (90/365); poseídos los 366 días de 2024, 100.000 € imputan
+  exactamente 2.000 € y nunca más del 2 por ciento.
+  Fuente: BOE-A-2006-20764, art. 85.1, párrafo segundo; AEAT, Manual práctico de Renta 2024, capítulo 4,
+  «Caso práctico» («2 % (46.200 euros × 90/366) = 227,21»),
+  https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c04-rendimientos-capital-inmobiliario/caso-practico.html
 * El prorrateo por días del art. 85.1 alcanza también al valor sustitutivo del párrafo tercero (el 50
   por ciento del mayor entre el valor comprobado y el de adquisición), porque el precepto prorratea
   «el valor catastral correspondiente a cada inmueble» y ese párrafo sustituye al valor catastral, no
@@ -104,6 +119,39 @@ Interpretaciones:
   vencido después del 1 de diciembre de 2026, se reduce en el 80 por ciento si su renta no excede del
   límite máximo de precios y se queda en el 50 por ciento de su redacción si la excede.
   Fuente: BOE-A-2006-20764, DT 38.ª, apartado 3, y art. 23.2, párrafo sexto.
+* La redacción del art. 23.2 «vigente a 31 de diciembre de 2025» a la que remite la DT 38.ª.2 no es la del
+  texto consolidado: es la que dio al apartado la disposición final 2.1 de la Ley 12/2023, en vigor desde el
+  1 de enero de 2024 según su disposición final 9, y que se mantuvo hasta la modificación del art. 6.2.2 del
+  Real Decreto-ley 29/2026, de 6 de octubre; las anotaciones del texto consolidado no registran ninguna
+  otra reforma del apartado en ese intervalo (la del Real Decreto-ley 26/2026, de 29 de septiembre, quedó
+  sin efecto). Difieren en la estructura y en las cuantías: la de 2025 alcanza el 90 por ciento solo con un
+  nuevo contrato del mismo arrendador sobre vivienda en zona de mercado residencial tensionado y con rebaja
+  de la renta superior al 5 por ciento; la primera vez que se alquila la vivienda da el 70 por ciento, y
+  solo si está en zona tensionada y el arrendatario tiene entre 18 y 35 años; los tramos del 100, 95 y 85
+  por ciento, los del incremento de renta del número 3.º y la exclusión del gran tenedor son de la
+  redacción del texto consolidado. El
+  módulo aplica a los contratos de la DT 38.ª.2 la primera de esas redacciones, con la maquinaria de
+  candidatas y el orden de exclusiones de sus letras (`candidatasDel2025`, `reduccionDel2025`).
+  Caso: un contrato de 1 de enero de 2024 de una vivienda alquilada por primera vez en zona tensionada a
+  un arrendatario de 40 años se reduce en el 50 por ciento —letra d) de su redacción— y el mismo contrato
+  celebrado el 1 de diciembre de 2026, con un arrendatario de la misma edad, en el 90 por ciento de la
+  letra b).3.º del texto consolidado; y el mismo arrendador que en 2024 rebaja la renta más del 5 por
+  ciento en zona tensionada reduce el 90 por ciento aunque sea gran tenedor, mientras que desde el 1 de
+  diciembre de 2026 no reduce nada.
+  Fuente: BOE-A-2023-12203, disposición final 2.1, que redacta el art. 23.2 aplicable a los contratos
+  desde el 26 de mayo de 2023 (https://www.boe.es/buscar/act.php?id=BOE-A-2023-12203); BOE-A-2006-20764,
+  DT 38.ª.2 y las anotaciones de reforma del art. 23.2 (Ley 12/2023, Real Decreto-ley 26/2026 y Real
+  Decreto-ley 29/2026).
+
+Dudas:
+* La DT 38.ª.2 remite a una redacción que el texto consolidado ya no reproduce y que el módulo toma de la
+  disposición final 2.1 de la Ley 12/2023, la única reforma del art. 23.2 que el propio texto consolidado
+  registra entre la entrada en vigor de esa redacción (1 de enero de 2024) y el 31 de diciembre de 2025. Si
+  apareciera otra reforma con efectos anteriores a esa fecha, la rama `.del2025` habría que rehacerla.
+  Caso: si una norma de 2025 hubiera elevado al 90 por ciento la primera vez que se alquila la vivienda en
+  zona tensionada, el contrato de 2024 del ejemplo anterior daría 90.000 céntimos sobre 100.000 y no los
+  70.000 del 70 por ciento proporcional.
+  Fuente: BOE-A-2006-20764, art. 23.2 (anotaciones de reforma) y DT 38.ª.2.
 
 Lo que no se formaliza:
 - [LIRPF 21.2.b] no formalizado en parte: el módulo solo califica la renta como rendimiento del
@@ -133,6 +181,11 @@ open LeyEspanola.IRPF
 theorem aplicarPB_mono (base : Centimos) {p q : PuntosBasicos} (h : p ≤ q) :
     aplicarPB base p ≤ aplicarPB base q :=
   Nat.div_le_div_right (Nat.mul_le_mul_left base h)
+
+/-- `aplicarPB` es monótona en la base. -/
+theorem aplicarPB_monoBase {a b : Centimos} (p : PuntosBasicos) (h : a ≤ b) :
+    aplicarPB a p ≤ aplicarPB b p :=
+  Nat.div_le_div_right (Nat.mul_le_mul_right p h)
 
 /-- Mínimo de dos importes: cota por la izquierda. -/
 theorem minCentimos_le_izquierda (a b : Centimos) : minCentimos a b ≤ a := by
@@ -831,15 +884,31 @@ del art. 9 de la LAU se produce con posterioridad al 1 de diciembre de 2026. -/
 def prorrogaTacitaDeLaDT38punto3 (d : ArrendamientoDeVivienda) : Bool :=
   prorrogaTacitaDelOchentaPorCiento d && d.plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026
 
+/-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] La prórroga tácita del art. 10 de la LAU abre el 80 por
+ciento sobre una reducción de una redacción anterior ya calculada en importe: con el criterio de la
+reducción de mayor cuantía entra en el máximo y, con el criterio contrario, la sustituye. -/
+def reduccionDeUnaRedaccionAnteriorPorImporte (d : ArrendamientoDeVivienda) (base : Centimos)
+    (importe : Centimos) (c : Criterios := {}) : Centimos :=
+  if !prorrogaTacitaDeLaDT38punto3 d then importe
+  else if c.prorrogaTacitaEntraEnElMaximo then max importe (aplicarPB base reduccionPorProrrogaTacita)
+  else aplicarPB base reduccionPorProrrogaTacita
+
 /-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] Reducción del art. 23.2 en las redacciones a las que remiten los
 apartados 1 y 2 de la DT 38.ª cuando la prórroga tácita abre el 80 por ciento de la DT 38.ª.3: entra en
 la regla de la reducción de mayor cuantía con el criterio sobre la prórroga tácita. -/
 def reduccionDeUnaRedaccionAnterior (d : ArrendamientoDeVivienda) (base : Centimos)
     (puntosDeLaRedaccion : PuntosBasicos) (c : Criterios := {}) : Centimos :=
-  if !prorrogaTacitaDeLaDT38punto3 d then aplicarPB base puntosDeLaRedaccion
-  else if c.prorrogaTacitaEntraEnElMaximo then
-    max (aplicarPB base puntosDeLaRedaccion) (aplicarPB base reduccionPorProrrogaTacita)
-  else aplicarPB base reduccionPorProrrogaTacita
+  reduccionDeUnaRedaccionAnteriorPorImporte d base (aplicarPB base puntosDeLaRedaccion) c
+
+/-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] Con el criterio de la reducción de mayor cuantía, el 80 por
+ciento de la prórroga tácita nunca rebaja la reducción que ya daba la redacción anterior. -/
+theorem prorrogaTacitaDeLaDT38punto3NoReduceElImporte (d : ArrendamientoDeVivienda) (base : Centimos)
+    (importe : Centimos) (c : Criterios) (h : c.prorrogaTacitaEntraEnElMaximo = true) :
+    importe ≤ reduccionDeUnaRedaccionAnteriorPorImporte d base importe c := by
+  unfold reduccionDeUnaRedaccionAnteriorPorImporte
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_max_left _ _
 
 /-- [LIRPF 23.2] Reducciones del apartado 2 aplicables al contrato, según el criterio sobre la prórroga
 tácita. -/
@@ -909,23 +978,126 @@ Fuente: Ley 35/2006, texto original publicado en el BOE de 29 de noviembre de 20
 un 60 por ciento». -/
 def reduccionDel2021 : PuntosBasicos := 6000
 
-/-- [LIRPF DT38.2] Redacción vigente a 31 de diciembre de 2025 del art. 23.2: 90 por ciento con rebaja de
-más del 5 por ciento en zona de mercado residencial tensionado, 70 por ciento para el nuevo contrato con
-arrendatario de 18 a 35 años en zona tensionada o para la Administración Pública o entidad sin fines
-lucrativos que destine la vivienda al alquiler social o a personas vulnerables, 60 por ciento con
-actuación de rehabilitación y 50 por ciento en los restantes casos.
-Fuente: disposición final 2.1 de la Ley 12/2023, de 24 de mayo (BOE-A-2023-12203), que dio al art. 23.2
-la redacción vigente a 31 de diciembre de 2025 y a la que remite el apartado 2 de la DT 38.ª. -/
-def reduccionDel2025 (d : ArrendamientoDeVivienda) : PuntosBasicos :=
+/-- [LIRPF DT38.2] [LIRPF 23.2, letra a), redacción vigente a 31 de diciembre de 2025] Nuevo contrato
+formalizado por el mismo arrendador sobre una vivienda situada en zona de mercado residencial tensionado
+en el que la renta inicial se rebaja en más de un 5 por ciento: 90 por ciento. La redacción de 2025 no
+exige que el arrendador no sea gran tenedor; esa condición la añaden las letras a) y b) del texto
+consolidado. -/
+def candidataRebajaEnZonaTensionadaDel2025 (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
   if d.nuevoContratoDelMismoArrendador && rebajaMayorQueElCincoPorCiento d &&
-      d.zonaDeMercadoResidencialTensionado then 9000
-  else if (d.nuevoContratoDelMismoArrendador && d.zonaDeMercadoResidencialTensionado &&
-      d.arrendatarioEntre18y35) ||
-      (d.arrendatarioAdministracionOEntidadSinFinesLucrativos &&
-        d.destinoSocialOAlojamientoDeVulnerables) ||
-      d.programaPublicoDeViviendaConLimitacionDeRenta then 7000
-  else if d.rehabilitacionFinalizadaEnLosDosAniosAnteriores then 6000
-  else 5000
+      d.zonaDeMercadoResidencialTensionado then ⟨9000, false⟩
+  else ⟨0, false⟩
+
+/-- [LIRPF DT38.2] [LIRPF 23.2, letra b).1.º, redacción vigente a 31 de diciembre de 2025] Vivienda
+alquilada por primera vez, situada en zona de mercado residencial tensionado y arrendada a un arrendatario
+de 18 a 35 años: 70 por ciento, que se aplica a la parte del rendimiento neto que proporcionalmente
+corresponda a los arrendatarios que cumplan esos requisitos. -/
+def candidataPrimeraVezDel2025 (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
+  if d.primeraVezQueSeAlquila && d.zonaDeMercadoResidencialTensionado && d.arrendatarioEntre18y35 then
+    ⟨7000, true⟩
+  else ⟨0, false⟩
+
+/-- [LIRPF DT38.2] [LIRPF 23.2, redacción vigente a 31 de diciembre de 2025] Candidatas del apartado en el
+orden de sus letras: el 90 por ciento de la letra a); el 70 por ciento de la letra b).1.º (primera vez en
+zona tensionada con arrendatario de 18 a 35 años) y el de la letra b).2.º (Administración Pública,
+entidad sin fines lucrativos o programa público de vivienda con limitación de renta); el 60 por ciento de
+la letra c) (rehabilitación); y, «en cualquier otro caso», el 50 por ciento de la letra d), que cierra la
+lista. La redacción de 2025 no tiene los tramos del 100, 95 y 85 por ciento ni los del incremento de renta
+del número 3.º del texto consolidado.
+
+La lista reutiliza `candidataLetraC` y `candidataLetraD`, que llevan los nombres de las letras c) y d) del
+texto consolidado, porque en la redacción de 2025 son la letra b).2.º (Administración Pública o programa
+público de vivienda, 70 por ciento) y la letra c) (rehabilitación, 60 por ciento) y el importe coincide.
+
+Interpretación: las letras se encadenan con «cuando no cumpliéndose los requisitos anteriores» y no con la
+regla de la mayor cuantía, que el texto consolidado añade después; por eso manda el orden de la lista. La
+letra d) es una cláusula residual —«en cualquier otro caso»—, de modo que el 50 por ciento no alcanza a la
+parte del rendimiento que no corresponde a los arrendatarios de 18 a 35 años cuando procede el 70 por
+ciento proporcional de la letra b).1.º: esa parte se queda sin reducción.
+Caso: dos arrendatarios de una vivienda alquilada por primera vez en zona tensionada, uno de 30 años y
+otro de 45, con 10.000 € de rendimiento neto y una proporción del 50 por ciento para el de 30 años: la
+reducción es el 70 por ciento de 5.000 € (3.500 €) y no esa cifra más el 50 por ciento de los otros 5.000
+€ (6.000 €).
+Fuente: BOE-A-2023-12203, disposición final 2.1, art. 23.2, letra b).1.º («esta reducción se aplicará
+sobre la parte del rendimiento neto que proporcionalmente corresponda a los arrendatarios que cumplan los
+requisitos previstos en esta letra») y letra d) («En un 50 por ciento, en cualquier otro caso»); y AEAT,
+Manual práctico de Renta 2025, capítulo 4, «Cuadro-resumen: reducciones por arrendamiento de viviendas del
+artículo 23.2 de la Ley del IRPF aplicables en 2025», que da el 70 por ciento «cuando no cumpliéndose
+requisitos anteriores» concurra alguno de sus supuestos y el 60 por ciento «cuando no cumpliéndose
+requisitos anteriores» haya rehabilitación
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/reducciones-rendimiento-neto/arrendamiento-inmuebles-destinados-vivienda/cuadro-reducciones-arrendamiento.html -/
+def candidatasDel2025 (d : ArrendamientoDeVivienda) : List CandidataDeReduccion :=
+  [candidataRebajaEnZonaTensionadaDel2025 d, candidataPrimeraVezDel2025 d, candidataLetraC d,
+    candidataLetraD d, ⟨5000, false⟩]
+
+/-- Primera candidata que procede —puntos básicos distintos de cero— en el orden en que se da la lista:
+así se resuelven las exclusiones del art. 23.2, que encadena sus letras con «cuando no cumpliéndose los
+requisitos señalados en la letra anterior» y cierra con «en cualquier otro caso». -/
+def primeraCandidataQueProcede (d : ArrendamientoDeVivienda) (base : Centimos) :
+    List CandidataDeReduccion → CandidataDeReduccion
+  | [] => ⟨0, false⟩
+  | k :: ks =>
+    if importeDeLaCandidata d base k = 0 then primeraCandidataQueProcede d base ks else k
+
+/-- [LIRPF DT38.2] Redacción vigente a 31 de diciembre de 2025 del art. 23.2: 90 por ciento con rebaja de
+más del 5 por ciento en zona de mercado residencial tensionado; 70 por ciento cuando la vivienda se alquila
+por primera vez en zona tensionada a un arrendatario de 18 a 35 años, o cuando el arrendatario es una
+Administración Pública o entidad sin fines lucrativos que la destine al alquiler social o a personas
+vulnerables, o cuando la vivienda está acogida a un programa público de vivienda con limitación de renta;
+60 por ciento con actuación de rehabilitación; y 50 por ciento en cualquier otro caso.
+Fuente: disposición final 2.1 de la Ley 12/2023, de 24 de mayo (BOE-A-2023-12203,
+https://www.boe.es/buscar/act.php?id=BOE-A-2023-12203), que dio al art. 23.2 la redacción vigente a 31 de
+diciembre de 2025 y a la que remite el apartado 2 de la DT 38.ª. -/
+def reduccionDel2025 (d : ArrendamientoDeVivienda) (base : Centimos) : Centimos :=
+  importeDeLaCandidata d base (primeraCandidataQueProcede d base (candidatasDel2025 d))
+
+/-- [LIRPF DT38.2] La cascada decide por el importe y no por los puntos: una candidata que no reduce nada
+—porque la parte proporcional de los arrendatarios de 18 a 35 años es cero— deja paso a la siguiente letra
+y no bloquea el 50 por ciento residual. -/
+example :
+    reduccionDel2025
+      { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 1000,
+        primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true,
+        arrendatarioEntre18y35 := true,
+        proporcionDelRendimientoDeArrendatariosEntre18y35 := 0 } (euros 1000) = euros 500 :=
+  by decide
+
+/-- [LIRPF DT38.2] [LIRPF 23.2, letra c), redacción vigente a 31 de diciembre de 2025] La cascada decide
+por el orden de las letras y no por la cuantía: con 10.000 € de rendimiento, la mitad imputable a un
+arrendatario de 30 años y una rehabilitación terminada en el plazo, procede el 70 por ciento de la letra
+b).1.º sobre esa mitad —3.500 €— y la rehabilitación de la letra c), que daría 6.000 € sobre el
+rendimiento íntegro, no se aplica ni se suma, porque su letra exige «no cumpliéndose los requisitos
+anteriores». Es la diferencia con la redacción del texto consolidado, donde sí rige la reducción de mayor
+cuantía.
+
+Fuente: AEAT, Manual práctico de Renta 2025, capítulo 4, «Cuadro-resumen: reducciones por arrendamiento de
+viviendas del artículo 23.2 de la Ley del IRPF aplicables en 2025»
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/reducciones-rendimiento-neto/arrendamiento-inmuebles-destinados-vivienda/cuadro-reducciones-arrendamiento.html -/
+example :
+    reduccionDel2025
+      { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 1000,
+        primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true,
+        arrendatarioEntre18y35 := true,
+        proporcionDelRendimientoDeArrendatariosEntre18y35 := 5000,
+        rehabilitacionFinalizadaEnLosDosAniosAnteriores := true } (euros 10000) = euros 3500 :=
+  by decide
+
+/-- [LIRPF DT38.2] Ninguna reducción de la redacción de 2025 supera el 90 por ciento: la letra a) es su
+techo y los tramos del 100 y del 95 por ciento del texto consolidado no existen en ella. -/
+theorem candidatasDel2025NoSuperanElNoventaPorCiento (d : ArrendamientoDeVivienda)
+    (k : CandidataDeReduccion) (h : k ∈ candidatasDel2025 d) : k.puntos ≤ 9000 := by
+  unfold candidatasDel2025 at h
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl
+  · unfold candidataRebajaEnZonaTensionadaDel2025
+    split <;> decide
+  · unfold candidataPrimeraVezDel2025
+    split <;> decide
+  · unfold candidataLetraC
+    split <;> decide
+  · unfold candidataLetraD
+    split <;> decide
+  · decide
 
 /-- [LIRPF 23.2] Reducción por arrendamiento de vivienda sobre el rendimiento neto positivo: solo
 procede con autoliquidación presentada antes del procedimiento de verificación, comprobación limitada o
@@ -940,7 +1112,7 @@ def reduccionPorArrendamientoDeVivienda (d : ArrendamientoDeVivienda) (netoPosit
     let base := netoPositivo - parteRegularizadaEnElProcedimiento
     match redaccionAplicable d.fechaDeCelebracion with
     | .del2021 => reduccionDeUnaRedaccionAnterior d base reduccionDel2021 c
-    | .del2025 => reduccionDeUnaRedaccionAnterior d base (reduccionDel2025 d) c
+    | .del2025 => reduccionDeUnaRedaccionAnteriorPorImporte d base (reduccionDel2025 d base) c
     | .del2026 => reduccionDelArticulo23punto2 d base c
 
 /-- [LIRPF 23.2.a).1.º] Una rebaja de 51 € sobre 1.000 € supera el 5 por ciento. -/
@@ -984,6 +1156,47 @@ example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2023, 6
 /-- [LIRPF DT38.2] Con una subida de renta del 15 por ciento la redacción de 2025 no aplica ninguna
 reducción específica y deja el 50 por ciento restante. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2026, 11, 30⟩, rentaInicial := euros 1150, ultimaRentaDelContratoAnteriorActualizada := euros 1000, nuevoContratoDelMismoArrendador := true, zonaDeMercadoResidencialTensionado := true } (euros 1000) 0 = euros 500 := by decide
+
+/-- [LIRPF DT38.2] Un contrato de 2024 sin ninguno de los supuestos cualificados de la redacción de 2025 se
+reduce en el 50 por ciento de su letra d). -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 1000 } (euros 1000) 0 = euros 500 := by decide
+
+/-- [LIRPF DT38.1] Regresión: un contrato de 25 de mayo de 2023, anterior a la Ley 12/2023, sigue en el 60
+por ciento de la redacción de 2021, que no cambia. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2023, 5, 25⟩, rentaInicial := euros 1000, zonaDeMercadoResidencialTensionado := true, arrendatarioEntre18y35 := true } (euros 1000) 0 = euros 600 := by decide
+
+/-- [LIRPF DT38.2] Un contrato de 2024 con rebaja de más del 5 por ciento en zona tensionada sobre los
+3.287,09 € del supuesto de la AEAT: el 90 por ciento de la letra a) son 2.958,38 €. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 650, ultimaRentaDelContratoAnteriorActualizada := euros 700, nuevoContratoDelMismoArrendador := true, zonaDeMercadoResidencialTensionado := true } 328709 0 = 295838 := by decide
+
+/-- [LIRPF DT38.2] La redacción de 2025 no excluye al gran tenedor: el 90 por ciento de la letra a) exige
+rebaja de más del 5 por ciento en zona tensionada, pero no que el arrendador no sea gran tenedor. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 900, ultimaRentaDelContratoAnteriorActualizada := euros 1000, nuevoContratoDelMismoArrendador := true, zonaDeMercadoResidencialTensionado := true, granTenedor := true } (euros 1000) 0 = euros 900 := by decide
+
+/-- [LIRPF DT38.2] [LIRPF 23.2, letra b).1.º, redacción de 2025] Vivienda alquilada por primera vez en
+zona tensionada a un arrendatario de 18 a 35 años: el 70 por ciento de los 3.287,09 € del supuesto de la
+AEAT son 2.300,96 €. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := 328709, primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true, arrendatarioEntre18y35 := true } 328709 0 = 230096 := by decide
+
+/-- [LIRPF DT38.2] La primera vez que se alquila solo abre el 70 por ciento con arrendatario de 18 a 35
+años en zona tensionada; sin ese requisito de edad la letra d) deja el 50 por ciento: 1.643,54 € sobre los
+mismos 3.287,09 €. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := 328709, primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true } 328709 0 = 164354 := by decide
+
+/-- [LIRPF DT38.2] Fuera de zona tensionada la primera vez que se alquila tampoco alcanza el 70 por ciento:
+la letra d) reduce el 50 por ciento. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := 328709, primeraVezQueSeAlquila := true, arrendatarioEntre18y35 := true } 328709 0 = 164354 := by decide
+
+/-- [LIRPF DT38.2] La letra d) de la redacción de 2025 es residual: con el 70 por ciento proporcional de la
+letra b).1.º y una rehabilitación del 60 por ciento, procede la primera —el 70 por ciento de la mitad del
+rendimiento, 3.500 €— y no el 60 por ciento de todo él (6.000 €), porque la letra c) exige «no cumpliéndose
+los requisitos de las letras anteriores». -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 1, 1⟩, rentaInicial := euros 1000, primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true, arrendatarioEntre18y35 := true, proporcionDelRendimientoDeArrendatariosEntre18y35 := 5000, rehabilitacionFinalizadaEnLosDosAniosAnteriores := true } (euros 10000) 0 = euros 3500 := by decide
+
+/-- [LIRPF 23.2.b).3.º] El mismo contrato de primera vez en zona tensionada celebrado desde el 1 de
+diciembre de 2026 se reduce en el 90 por ciento por la letra b).3.º del texto consolidado, y no en el 50
+por ciento de la redacción de 2025: la fecha del contrato cambia la cuantía. -/
+example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2026, 12, 1⟩, rentaInicial := 328709, primeraVezQueSeAlquila := true, zonaDeMercadoResidencialTensionado := true } 328709 0 = 295838 := by decide
 
 /-- [LIRPF 23.2.a).3.º.c´)] El mismo contrato celebrado el 1 de diciembre de 2026 baja al 25 por ciento:
 la redacción del texto consolidado reduce por tramos de incremento. -/
@@ -1074,9 +1287,7 @@ theorem prorrogaTacitaDeLaDT38punto3NoReduceLaReduccion (d : ArrendamientoDeVivi
     (puntos : PuntosBasicos) (c : Criterios) (h : c.prorrogaTacitaEntraEnElMaximo = true) :
     aplicarPB base puntos ≤ reduccionDeUnaRedaccionAnterior d base puntos c := by
   unfold reduccionDeUnaRedaccionAnterior
-  split
-  · exact Nat.le_refl _
-  · exact Nat.le_max_left _ _
+  exact prorrogaTacitaDeLaDT38punto3NoReduceElImporte d base (aplicarPB base puntos) c h
 
 /-- [LIRPF 23.2] Sin autoliquidación previa al procedimiento no hay reducción. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 500, autoliquidacionPresentadaAntesDelProcedimiento := false } (euros 1000) 0 = 0 := by decide
@@ -1305,7 +1516,8 @@ structure Inmueble where
   valorComprobadoPorLaAdministracion : Centimos := 0
   /-- Precio, contraprestación o valor de la adquisición. -/
   valorDeAdquisicion : Centimos := 0
-  /-- Días del período impositivo en que el inmueble corresponde al contribuyente. -/
+  /-- Días del período impositivo en que el inmueble corresponde al contribuyente. Por defecto 365, que es
+  el año completo de un año común; en un año bisiesto el año completo son 366 días. -/
   diasDePosesionEnElPeriodo : Nat := 365
   deriving Repr, DecidableEq
 
@@ -1317,22 +1529,84 @@ def esImputable (i : Inmueble) : Bool :=
   i.clase.esDelArticulo85 && !i.esViviendaHabitual && !i.afectoAActividadEconomica &&
     !i.generaRendimientosDelCapital
 
+/-- El año es bisiesto en el calendario gregoriano: múltiplo de cuatro, salvo los múltiplos de cien que
+no lo sean de cuatrocientos. -/
+def esAnioBisiesto (anio : Nat) : Bool :=
+  (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0
+
+/-- [LIRPF 85.1, párrafo segundo] Duración del período impositivo en días: 366 si el año es bisiesto y
+365 en los demás. Es el divisor del prorrateo del art. 85, que reparte el valor «en función del número
+de días que corresponda en cada período impositivo» y no de una duración fija. -/
+def diasDelPeriodo (anio : Nat) : Nat :=
+  if esAnioBisiesto anio then 366 else 365
+
+/-- [LIRPF 85.1] 2023 no fue bisiesto: el período tiene 365 días. -/
+example : diasDelPeriodo 2023 = 365 := by decide
+
+/-- [LIRPF 85.1] 2024 fue bisiesto: el período tiene 366 días. -/
+example : diasDelPeriodo 2024 = 366 := by decide
+
+/-- [LIRPF 85.1] La regla gregoriana completa: 2000 fue bisiesto por ser múltiplo de 400 y 2100 no lo
+será por ser múltiplo de 100 sin serlo de 400. -/
+example : diasDelPeriodo 2000 = 366 := by decide
+example : diasDelPeriodo 2100 = 365 := by decide
+example : diasDelPeriodo 1900 = 365 := by decide
+
+/-- [LIRPF 85.1] El divisor del prorrateo nunca es cero. -/
+theorem diasDelPeriodo_pos (anio : Nat) : 0 < diasDelPeriodo anio := by
+  unfold diasDelPeriodo
+  split <;> decide
+
 /-- [LIRPF 85.1, párrafo segundo] El valor catastral se prorratea por los días del período impositivo
-que correspondan a cada inmueble. -/
-def prorratearPorDias (importe : Centimos) (dias : Nat) : Centimos :=
-  importe * dias / 365
+que correspondan a cada inmueble, sobre la duración del año: 90 días de 2024 son 90/366 y 90 días de 2023,
+90/365.
+
+Los días computables se acotan a la duración del período: nadie posee un inmueble más días de los que
+tiene el año, y sin la cota un dato de 367 días en 2024 imputaría más del 2 por ciento del valor
+catastral, que es el techo del art. 85.1. -/
+def prorratearPorDias (importe : Centimos) (dias : Nat) (anio : Nat) : Centimos :=
+  importe * minCentimos dias (diasDelPeriodo anio) / diasDelPeriodo anio
+
+/-- El mínimo de un importe consigo mismo es el importe. -/
+theorem minCentimos_self (a : Centimos) : minCentimos a a = a := by
+  unfold minCentimos
+  split <;> rfl
+
+/-- [LIRPF 85.1] Los días de posesión no pueden pasar de los del período: un dato de 367 días en 2024 se
+computa como los 366 del año. -/
+example : prorratearPorDias (euros 46200) 367 2024 = euros 46200 := by decide
+
+/-- [LIRPF 85.1] Y la cota no recorta la posesión de un año de 365 días. -/
+example : prorratearPorDias (euros 46200) 365 2023 = euros 46200 := by decide
+
+/-- [LIRPF 85.1] Poseído todo el período impositivo, el prorrateo devuelve el valor íntegro: el año
+completo no infla la base con los días de más de un bisiesto. -/
+theorem prorratearPorDias_anioCompleto (importe : Centimos) (anio : Nat) :
+    prorratearPorDias importe (diasDelPeriodo anio) anio = importe := by
+  unfold prorratearPorDias
+  rw [minCentimos_self]
+  exact Nat.mul_div_left importe (diasDelPeriodo_pos anio)
+
+/-- [LIRPF 85.1] El prorrateo nunca supera el importe prorrateado: la cota de los días lo garantiza para
+cualquier dato de días, aunque exceda de la duración del año. -/
+theorem prorratearPorDias_le (importe : Centimos) (dias : Nat) (anio : Nat) :
+    prorratearPorDias importe dias anio ≤ importe := by
+  unfold prorratearPorDias
+  refine Nat.div_le_of_le_mul ?_
+  rw [Nat.mul_comm (diasDelPeriodo anio) importe]
+  exact Nat.mul_le_mul_left importe (minCentimos_le_derecha dias (diasDelPeriodo anio))
 
 /-- [LIRPF 85.1] Base de la imputación: el valor catastral y, si el inmueble carece de él o no se ha
 notificado al titular, el 50 por ciento del mayor entre el valor comprobado por la Administración a
 efectos de otros tributos y el precio, contraprestación o valor de la adquisición; en ambos casos
-prorrateado por los días de posesión. -/
-def baseDeLaImputacion (i : Inmueble) : Centimos :=
+prorrateado por los días de posesión del período impositivo, cuya duración depende del año. -/
+def baseDeLaImputacion (i : Inmueble) (anio : Nat) : Centimos :=
   match i.valorCatastral with
-  | some v => prorratearPorDias v i.diasDePosesionEnElPeriodo
+  | some v => prorratearPorDias v i.diasDePosesionEnElPeriodo anio
   | none =>
     prorratearPorDias
       (aplicarPorcentaje (max i.valorComprobadoPorLaAdministracion i.valorDeAdquisicion) 50)
-      i.diasDePosesionEnElPeriodo
+      i.diasDePosesionEnElPeriodo anio
 
 /-- Año de entrada en vigor de la revisión catastral del municipio; `none` si no la ha habido. -/
 abbrev AnioDeRevisionCatastral := Option Nat
@@ -1385,18 +1659,51 @@ inductive RedaccionDel85 where
 def redaccionArt85 (anio : Nat) : RedaccionDel85 :=
   if anio ≤ 2026 then .tipoUnico else .escala
 
-/-- [LIRPF 85.1] Renta imputada por un inmueble en el período impositivo. -/
+/-- [LIRPF 85.1] Renta imputada por un inmueble en el período impositivo. El año fija a la vez la
+duración del prorrateo y la redacción aplicable del precepto. -/
 def rentaImputada (i : Inmueble) (anio : Nat) (revision : AnioDeRevisionCatastral) : Centimos :=
   if esImputable i then
     match redaccionArt85 anio with
-    | .tipoUnico => aplicarPB (baseDeLaImputacion i) (tipoUnicoDeImputacion revision anio)
-    | .escala => imputacionPorEscala (baseDeLaImputacion i)
+    | .tipoUnico => aplicarPB (baseDeLaImputacion i anio) (tipoUnicoDeImputacion revision anio)
+    | .escala => imputacionPorEscala (baseDeLaImputacion i anio)
   else 0
+
+/-- [LIRPF 85.1] Con la redacción del tipo único, la renta imputada nunca supera el porcentaje anual del
+precepto aplicado al valor catastral íntegro: el prorrateo de los días, acotado a la duración del
+período, no puede añadir días que el año no tenga. -/
+theorem rentaImputadaNoSuperaElTipoDeImputacion (i : Inmueble) (anio : Nat)
+    (revision : AnioDeRevisionCatastral) (v : Centimos) (hcat : i.valorCatastral = some v)
+    (hanio : anio ≤ 2026) :
+    rentaImputada i anio revision ≤ aplicarPB v (tipoUnicoDeImputacion revision anio) := by
+  have hbase : baseDeLaImputacion i anio ≤ v := by
+    simp only [baseDeLaImputacion, hcat]
+    exact prorratearPorDias_le v i.diasDePosesionEnElPeriodo anio
+  by_cases h : esImputable i = true
+  · rw [rentaImputada, ite_eq_left h, redaccionArt85, ite_eq_left hanio]
+    exact aplicarPB_monoBase _ hbase
+  · rw [rentaImputada, ite_eq_right h]
+    exact Nat.zero_le _
+
+/-- [LIRPF 85.1] El tipo único de imputación es el 1,1 o el 2 por ciento: nunca supera el 2 por ciento. -/
+theorem tipoUnicoDeImputacionNoSuperaElDosPorCiento (revision : AnioDeRevisionCatastral) (anio : Nat) :
+    tipoUnicoDeImputacion revision anio ≤ 200 := by
+  unfold tipoUnicoDeImputacion
+  split <;> decide
+
+/-- [LIRPF 85.1] [LIRPF DA55] La renta imputada nunca supera el 2 por ciento del valor catastral, que es
+el porcentaje anual máximo del art. 85.1 en la redacción del tipo único: el 1,1 por ciento queda por
+debajo y ningún año bisiesto lo rebasa. -/
+theorem rentaImputadaNoSuperaElDosPorCiento (i : Inmueble) (anio : Nat)
+    (revision : AnioDeRevisionCatastral) (v : Centimos) (hcat : i.valorCatastral = some v)
+    (hanio : anio ≤ 2026) :
+    rentaImputada i anio revision ≤ aplicarPB v 200 :=
+  Nat.le_trans (rentaImputadaNoSuperaElTipoDeImputacion i anio revision v hcat hanio)
+    (aplicarPB_mono v (tipoUnicoDeImputacionNoSuperaElDosPorCiento revision anio))
 
 /-- [LIRPF 85.1] Suma de las bases de los inmuebles a los que se imputa renta: es la magnitud sobre la
 que el texto consolidado aplica la escala. -/
-def sumaDeBasesImputables (is : List Inmueble) : Centimos :=
-  sumaImportes (is.map (fun i => if esImputable i then baseDeLaImputacion i else 0))
+def sumaDeBasesImputables (is : List Inmueble) (anio : Nat) : Centimos :=
+  sumaImportes (is.map (fun i => if esImputable i then baseDeLaImputacion i anio else 0))
 
 /-- [LIRPF 85.1] Renta imputada al contribuyente por el conjunto de sus inmuebles: con el tipo único se
 suma la de cada inmueble y con la escala se aplica esta a la suma de los valores catastrales. -/
@@ -1404,7 +1711,7 @@ def rentaImputadaConjunta (is : List Inmueble) (anio : Nat)
     (revision : AnioDeRevisionCatastral) : Centimos :=
   match redaccionArt85 anio with
   | .tipoUnico => sumaImportes (is.map (fun i => rentaImputada i anio revision))
-  | .escala => imputacionPorEscala (sumaDeBasesImputables is)
+  | .escala => imputacionPorEscala (sumaDeBasesImputables is anio)
 
 /-- [LIRPF 85.2] Atribución de la renta imputada a los titulares de los inmuebles conforme al art.
 11.3. -/
@@ -1438,11 +1745,11 @@ def superaDosSemanasPorAnio (a : AprovechamientoPorTurno) : Bool :=
   decide (14 < a.diasAnualesDelPeriodoDeAprovechamiento)
 
 /-- [LIRPF 85.3] Base de la imputación del derecho de aprovechamiento por turno: el valor catastral
-prorrateado en función de la duración anual del período de aprovechamiento y, si falta, el precio de
-adquisición del derecho. -/
-def baseDelAprovechamientoPorTurno (a : AprovechamientoPorTurno) : Centimos :=
+prorrateado en función de la duración anual del período de aprovechamiento —sobre los días del año del
+período impositivo— y, si falta, el precio de adquisición del derecho. -/
+def baseDelAprovechamientoPorTurno (a : AprovechamientoPorTurno) (anio : Nat) : Centimos :=
   match a.valorCatastral with
-  | some v => prorratearPorDias v a.diasAnualesDelPeriodoDeAprovechamiento
+  | some v => prorratearPorDias v a.diasAnualesDelPeriodoDeAprovechamiento anio
   | none => a.precioDeAdquisicionDelDerecho
 
 /-- [LIRPF 85.3] Renta imputada al titular del derecho de aprovechamiento por turno. -/
@@ -1451,8 +1758,8 @@ def rentaImputadaPorAprovechamientoPorTurno (a : AprovechamientoPorTurno) (anio 
   if superaDosSemanasPorAnio a then
     match redaccionArt85 anio with
     | .tipoUnico =>
-      aplicarPB (baseDelAprovechamientoPorTurno a) (tipoUnicoDeImputacion revision anio)
-    | .escala => imputacionPorEscala (baseDelAprovechamientoPorTurno a)
+      aplicarPB (baseDelAprovechamientoPorTurno a anio) (tipoUnicoDeImputacion revision anio)
+    | .escala => imputacionPorEscala (baseDelAprovechamientoPorTurno a anio)
   else 0
 
 /-- [LIRPF 85.1] Un inmueble urbano que genera rendimientos del capital inmobiliario no imputa
@@ -1510,12 +1817,36 @@ example : revisadoEnElPeriodoOLosDiezAnteriores (some 2011) 2020 = true := by de
 
 /-- [LIRPF 85.1] Sin valor catastral, la base es el 50 por ciento del mayor entre el valor comprobado y
 el de adquisición: 50 por ciento de 300.000 € son 150.000 €. -/
-example : baseDeLaImputacion { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, valorDeAdquisicion := euros 250000 } = euros 150000 := by decide
+example : baseDeLaImputacion { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, valorDeAdquisicion := euros 250000 } 2026 = euros 150000 := by decide
 
 /-- [LIRPF 85.1] Prorrateo por días: 73 días de 2026 son la quinta parte del año, de modo que la base de
 un inmueble sin valor catastral con 300.000 € comprobados es 30.000 € y la renta imputada 600 €. -/
-example : baseDeLaImputacion { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, diasDePosesionEnElPeriodo := 73 } = euros 30000 := by decide
+example : baseDeLaImputacion { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, diasDePosesionEnElPeriodo := 73 } 2026 = euros 30000 := by decide
 example : rentaImputada { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, diasDePosesionEnElPeriodo := 73 } 2026 none = euros 600 := by decide
+
+/-- [LIRPF 85.1] El prorrateo de 2024, año bisiesto, divide entre 366: los 73 días son 73/366 y no
+73/365, de modo que la misma base baja de 30.000 € a 29.918,03 €. -/
+example : baseDeLaImputacion { clase := .urbano, valorComprobadoPorLaAdministracion := euros 300000, diasDePosesionEnElPeriodo := 73 } 2024 = 2991803 := by decide
+
+/-- [LIRPF 85.1] El caso que publica la AEAT para 2024: 46.200 € de valor catastral poseídos 90 días de
+un año de 366, al 2 por ciento, dan 227,21 €. -/
+example : rentaImputada { clase := .urbano, valorCatastral := some (euros 46200), diasDePosesionEnElPeriodo := 90 } 2024 none = 22721 := by decide
+
+/-- [LIRPF 85.1] El mismo inmueble y los mismos 90 días en 2023, año de 365 días: el prorrateo conserva
+el importe que daba la división entre 365, 227,83 €. -/
+example : rentaImputada { clase := .urbano, valorCatastral := some (euros 46200), diasDePosesionEnElPeriodo := 90 } 2023 none = 22783 := by decide
+
+/-- [LIRPF 85.1] Un inmueble de 100.000 € poseído los 366 días de 2024 imputa exactamente los 2.000 € del
+2 por ciento anual: el año completo no supera el porcentaje legal. -/
+example : rentaImputada { clase := .urbano, valorCatastral := some (euros 100000), diasDePosesionEnElPeriodo := 366 } 2024 none = euros 2000 := by decide
+
+/-- [LIRPF 85.1] Con la escala de 2027 el prorrateo de un año de 365 días tampoco altera la base: los
+365 días de 2027 sobre 100.000 € dan el 1,1 por ciento del primer tramo. -/
+example : rentaImputada { clase := .urbano, valorCatastral := some (euros 100000), diasDePosesionEnElPeriodo := 365 } 2027 none = euros 1100 := by decide
+
+/-- [LIRPF 85.3] El prorrateo del derecho de aprovechamiento por turno también depende de la duración
+del año: 73 días de 2024 son 73/366 y no 73/365. -/
+example : rentaImputadaPorAprovechamientoPorTurno { diasAnualesDelPeriodoDeAprovechamiento := 73, valorCatastral := some (euros 200000) } 2024 none = 79781 := by decide
 
 /-- [LIRPF 85.1] Con revisión catastral del municipio, el 1,1 por ciento se aplica también sobre el
 valor sustitutivo: los mismos 30.000 € de base imputan 330 €. -/

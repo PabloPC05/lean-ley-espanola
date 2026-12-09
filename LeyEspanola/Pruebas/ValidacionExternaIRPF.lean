@@ -7,7 +7,10 @@ import LeyEspanola.IRPF.TributacionConjunta
 Este módulo no formaliza preceptos: contrasta las definiciones de `LeyEspanola/IRPF/` y de
 `Liquidacion.lean` con **soluciones numéricas publicadas** por la AEAT, por Iberley y por otras
 fuentes docentes. Cada caso es un `example ... := by decide` que reproduce la magnitud que la fuente
-publica, con su URL en el docstring.
+publica, con su URL en el docstring. Los casos 1 a 26 reproducen cifras publicadas; los casos 27 y 28
+comprueban además el encadenamiento de `Liquidacion` de extremo a extremo, el primero con un supuesto
+de construcción propia sobre magnitudes normativas y el segundo con el «Ejemplo 1» del Manual de Renta
+2024.
 
 Qué se comprueba, por bloques:
 
@@ -24,8 +27,11 @@ Qué se comprueba, por bloques:
    conjunta del art. 84.
 9. Capital mobiliario (art. 26.1), ganancias y pérdidas patrimoniales (arts. 33 y 35), previsión
    social (arts. 51 y 52) y vivienda habitual del régimen transitorio (DT 18.ª).
+10. La liquidación de extremo a extremo: las rentas imputadas del art. 85 y las actividades económicas
+    de los arts. 27 a 32 en la base imponible general y en la compensación del art. 48, y el prorrateo
+    del mínimo de la norma 1.ª del art. 61 tal como lo aplica el flujo.
 
-Veintiséis supuestos y noventa y cuatro comprobaciones, con la solución numérica de la fuente en el
+Veintiocho supuestos y ciento diecisiete comprobaciones, con la solución numérica de la fuente en el
 docstring de cada una.
 
 ## Cómo leer las diferencias
@@ -35,11 +41,15 @@ la AEAT redondea al céntimo más próximo (art. 11 de la Ley 46/1998). Donde el
 último céntimo, el `example` afirma **el importe que da el modelo** y el docstring dice cuál publica la
 fuente y por qué difieren: son discrepancias de redondeo, no de regla.
 
-Hay una diferencia que **no** es de redondeo: el caso 6. El ejemplo oficial de 2024 imputa
-«2 % (46.200 euros × 90/366) = 227,21», mientras que `CapitalInmobiliario.prorratearPorDias` divide
-siempre entre 365 —`importe * dias / 365`— y da 227,83. Los 62 céntimos no son el último dígito: son
-el resultado de prorratear un año de 366 días como si tuviera 365. El `example` afirma el importe del
-modelo y aísla la diferencia; la corrección y su reproducción están en el informe de la rama.
+Hubo una diferencia que **no** era de redondeo y que esta batería destapó: el caso 6. El ejemplo
+oficial de 2024 imputa «2 % (46.200 euros × 90/366) = 227,21», mientras que
+`CapitalInmobiliario.prorratearPorDias` dividía siempre entre 365 —`importe * dias / 365`— y daba
+227,83. Los 62 céntimos no eran el último dígito: eran el resultado de prorratear un año de 366 días
+como si tuviera 365, y llevado al límite hacían que un inmueble poseído todo un bisiesto imputara más
+que el porcentaje anual que fija el art. 85.1. La batería afirmaba el importe del modelo y aislaba la
+diferencia, que es como se destapó el defecto; hoy el prorrateo usa la duración real del período
+(`CapitalInmobiliario.diasDelPeriodo`, 365 o 366) y los cuatro `example` del caso 6 comprueban el
+importe publicado, una diferencia de cero céntimos y el tope del 2 por ciento en el año completo.
 -/
 
 namespace LeyEspanola.Pruebas.ValidacionExternaIRPF
@@ -200,6 +210,12 @@ example :
     CapitalInmobiliario.reduccionPorArrendamientoDeVivienda contratoRebajaZonaTensionada
       (cts 3287 09) 0 = cts 2958 38 := by decide
 
+/-- Caso 4: la firma de `reduccionDel2025`, que recibe además la base sobre la que se aplica el
+porcentaje, da el mismo importe publicado: el 90 por ciento de 3.287,09 euros son 2.958,38. -/
+example :
+    CapitalInmobiliario.reduccionDel2025 contratoRebajaZonaTensionada (cts 3287 09) = cts 2958 38 :=
+  by decide
+
 /-- Caso 5. El manual de 2025 repite el supuesto con la única novedad del tipo de imputación: la renta
 imputada del inmueble de 46.200 euros de valor catastral, poseído 90 días, pasa a
 «1,1 % (46.200 euros × (90/365)) = 125,31» y la de la vivienda alquilada a un familiar, de 13.800
@@ -221,39 +237,39 @@ example :
 /-! ## 3. Imputación de rentas inmobiliarias: el prorrateo por días del art. 85.1 -/
 
 /-- Caso 6. El mismo inmueble, los mismos 90 días, en 2024: el manual de 2024 publica
-«2 % (46.200 euros × 90/366) = 227,21».
-
-**El modelo da 227,83.** No es redondeo: `CapitalInmobiliario.prorratearPorDias` divide siempre entre
-365 (`importe * dias / 365`), y 2024 tiene 366 días. El ejemplo oficial usa el número de días del año.
+«2 % (46.200 euros × 90/366) = 227,21» y el modelo da **227,21**, de modo que ahora coincide. El
+divisor del prorrateo es la duración del período —366 días en el bisiesto—, que es lo que manda el
+art. 85.1 al repartir el valor catastral «de forma proporcional al número de días que corresponda en
+cada período impositivo».
 
 Fuente: AEAT, Manual práctico de Renta 2024, capítulo 4, «Caso práctico»
 https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c04-rendimientos-capital-inmobiliario/caso-practico.html -/
 example :
     CapitalInmobiliario.rentaImputada
       { clase := .urbano, valorCatastral := some (cts 46200 0), diasDePosesionEnElPeriodo := 90 }
-      2024 none = cts 227 83 := by decide
+      2024 none = cts 227 21 := by decide
 
-/-- Caso 6: la renta imputada que publica la AEAT para 2024 es 62 céntimos menor que la del modelo.
-Es la discrepancia del prorrateo, aislada. -/
+/-- Caso 6: la diferencia entre la renta imputada del modelo para 2024 y los 227,21 euros que publica
+la AEAT es de cero céntimos: el prorrateo ya no se separa del ejemplo oficial. -/
 example :
     CapitalInmobiliario.rentaImputada
         { clase := .urbano, valorCatastral := some (cts 46200 0), diasDePosesionEnElPeriodo := 90 }
-        2024 none - cts 227 21 = 62 := by decide
+        2024 none - cts 227 21 = 0 := by decide
 
-/-- Caso 6: el mismo defecto llevado al límite. Un inmueble poseído los 366 días de 2024 imputa
-2.005,47 euros sobre 100.000 de valor catastral, más que el 2 por ciento anual que fija el art. 85.1:
-el prorrateo hace crecer la renta imputada por encima de su cuantía legal en todo año bisiesto. -/
+/-- Caso 6: el mismo defecto llevado al límite ya no existe. Un inmueble poseído los 366 días de 2024
+imputa 200.000 céntimos sobre 100.000 euros de valor catastral: exactamente el 2 por ciento anual que
+fija el art. 85.1, ni un céntimo más. -/
 example :
     CapitalInmobiliario.rentaImputada
       { clase := .urbano, valorCatastral := some (euros 100000), diasDePosesionEnElPeriodo := 366 }
-      2024 none = cts 2005 47 := by decide
+      2024 none = 200000 := by decide
 
-/-- Caso 6: el exceso sobre el tope legal, aislado: 5,47 euros de más sobre los 2.000 que como máximo
-admite el art. 85.1. -/
+/-- Caso 6: el exceso sobre los 2.000 euros que como máximo admite el art. 85.1 es de cero céntimos:
+el año completo no hace crecer la renta imputada por encima de su cuantía legal. -/
 example :
     CapitalInmobiliario.rentaImputada
         { clase := .urbano, valorCatastral := some (euros 100000), diasDePosesionEnElPeriodo := 366 }
-        2024 none - euros 2000 = cts 5 47 := by decide
+        2024 none - euros 2000 = 0 := by decide
 
 /-- Caso 7. El 2 por ciento se aplica cuando el municipio no ha revisado los valores catastrales en el
 período ni en los diez anteriores: 2 % × 200.000 euros = 4.000 euros en 2026.
@@ -472,53 +488,52 @@ example :
 
 /-! ## 7. Mínimos personales y familiares: arts. 57 a 61 -/
 
-/-- Los tres descendientes del ejemplo de la AEAT: el primero con discapacidad del 50 por ciento y 27
-años, que por eso genera el mínimo aunque haya superado los 25.
+/-- Caso 15. Tributación conjunta del «Ejemplo 1» del Manual de Renta 2024: los tres hijos que declara
+`Minimos.hijosDelEjemploDeLaAeat` —el mayor, de 27 años, con un grado de discapacidad acreditado del 33
+por 100, que por eso genera el mínimo aunque haya superado los 25; el segundo de 22 años y el tercero de
+19—. La AEAT publica el mínimo por descendientes (2.400 + 2.700 + 4.000 = 9.100), el de discapacidad
+(3.000) y el **total 17.650** con los 5.550 del contribuyente.
 
 Fuente: AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1»
 https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
-def descendientesCaso15 : List Minimos.Descendiente :=
-  [{ edad := 27, discapacidad := { grado := .grado33 } }, { edad := 12 }, { edad := 8 }]
-
-/-- Caso 15. Tributación conjunta: la AEAT publica el mínimo por descendientes (2.400 + 2.700 + 4.000 =
-9.100), el de discapacidad (3.000) y el **total 17.650** con los 5.550 del contribuyente. -/
-example : Minimos.minimoPorDescendientes descendientesCaso15 = euros 9100 := by decide
+example : Minimos.minimoPorDescendientes Minimos.hijosDelEjemploDeLaAeat = euros 9100 := by decide
 
 /-- Caso 15: el mínimo por discapacidad del descendiente, 3.000 euros. -/
 example :
-    Minimos.minimoPorDiscapacidad {} descendientesCaso15 []
+    Minimos.minimoPorDiscapacidad {} Minimos.hijosDelEjemploDeLaAeat []
       = euros 3000 := by decide
 
 /-- Caso 15: el mínimo personal y familiar de la declaración conjunta, 17.650 euros. -/
 example :
     Minimos.minimoPersonalYFamiliar
-      { descendientes := descendientesCaso15, discapacidadDelContribuyente := {} } = euros 17650 :=
+      { descendientes := Minimos.hijosDelEjemploDeLaAeat, discapacidadDelContribuyente := {} } = euros 17650 :=
   by decide
 
 /-- Caso 16. Declaración individual de los mismos padres: la AEAT publica el mínimo por descendientes
 prorrateado por partes iguales (1.200 + 1.350 + 2.000 = 4.550), el de discapacidad también por mitad
 (50 % de 3.000 = 1.500) y el **total 11.600**.
 
-Es el prorrateo de la norma 1.ª del art. 61, que `Minimos.prorrateo` implementa pero que
-`Minimos.Circunstancias` no puede expresar: no hay ningún campo que diga que el mínimo se comparte. -/
+Es el prorrateo de la norma 1.ª del art. 61. Aquí se calcula con `Minimos.prorrateo` directamente;
+`Minimos.Circunstancias.concurrentes` lo expresa dentro del mínimo personal y familiar y el caso 28 lo
+comprueba de extremo a extremo con el flujo de `Liquidacion`. -/
 def dosProgenitores : List Minimos.Concurrente :=
   [{ grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }]
 
 /-- Caso 16: el mínimo por descendientes prorrateado, 4.550 euros. -/
 example :
-    (Minimos.prorrateo (Minimos.minimoPorDescendientes descendientesCaso15) dosProgenitores).headD 0 =
+    (Minimos.prorrateo (Minimos.minimoPorDescendientes Minimos.hijosDelEjemploDeLaAeat) dosProgenitores).headD 0 =
       euros 4550 := by decide
 
 /-- Caso 16: el mínimo por discapacidad prorrateado, 1.500 euros. -/
 example :
-    (Minimos.prorrateo (Minimos.minimoPorDiscapacidad {} descendientesCaso15 [])
+    (Minimos.prorrateo (Minimos.minimoPorDiscapacidad {} Minimos.hijosDelEjemploDeLaAeat [])
         dosProgenitores).headD 0 = euros 1500 := by decide
 
 /-- Caso 16: el mínimo personal y familiar de la declaración individual, 11.600 euros. -/
 example :
     Minimos.minimoDelContribuyente 40 +
-        (Minimos.prorrateo (Minimos.minimoPorDescendientes descendientesCaso15) dosProgenitores).headD 0 +
-      (Minimos.prorrateo (Minimos.minimoPorDiscapacidad {} descendientesCaso15 [])
+        (Minimos.prorrateo (Minimos.minimoPorDescendientes Minimos.hijosDelEjemploDeLaAeat) dosProgenitores).headD 0 +
+      (Minimos.prorrateo (Minimos.minimoPorDiscapacidad {} Minimos.hijosDelEjemploDeLaAeat [])
         dosProgenitores).headD 0 = euros 11600 := by decide
 
 /-- Caso 17. Los incrementos por edad del art. 57.2: 5.550 de base, 1.150 por encima de 65 años y 1.400
@@ -727,6 +742,156 @@ example : Deducciones.deduccionViviendaTotal { importeSatisfecho := euros 20000 
 
 /-- Caso 26: la deducción se reparte por mitad entre las dos cuotas. -/
 example : Deducciones.deduccionViviendaEstatal { importeSatisfecho := euros 7500 } = cts 562 50 :=
+  by decide
+
+/-! ## 10. La liquidación de extremo a extremo: rentas imputadas, actividades económicas y el
+prorrateo del mínimo del art. 61 norma 1.ª -/
+
+/-- Caso 27. Un piso vacío de 30.939,50 euros de valor catastral en un municipio sin revisión
+catastral, poseído todo 2025: el art. 85.1 imputa el 2 por ciento, **618,79 euros**. Es una de las dos
+rentas que el flujo de `Liquidacion` no podía recibir, porque `Datos` no tenía campo donde ponerla, y
+se comprueba aquí que llega hasta la base imponible general y que ensancha el tope de compensación del
+art. 48.
+
+Es un supuesto de construcción propia —no reproduce una liquidación publicada— armado con las
+magnitudes normativas: el 2 por ciento del art. 85.1 para el municipio sin revisión, los 5.000 euros
+de rendimiento neto de una actividad económica de los arts. 27 a 32 y una pérdida de 4.000 euros no
+derivada de una transmisión.
+
+Fuente: LIRPF arts. 45, 48.a) y 85.1, BOE-A-2006-20764 -/
+def pisoVacioCaso27 : CapitalInmobiliario.Inmueble where
+  clase := .urbano
+  valorCatastral := some (cts 30939 50)
+  diasDePosesionEnElPeriodo := 365
+
+/-- Caso 27: el contribuyente del piso vacío y la actividad económica, con la pérdida patrimonial en el
+compartimento b). La imputación se pide a `CapitalInmobiliario.rentaImputadaConjunta`, que es lo que el
+campo `imputacionesInmobiliarias` documenta. -/
+def conImputacionYActividad : Liquidacion.Datos where
+  imputacionesInmobiliarias := CapitalInmobiliario.rentaImputadaConjunta [pisoVacioCaso27] 2025 none
+  actividadesEconomicas := eurosInt 5000
+  gananciaSinTransmision := eurosInt (-4000)
+  escalas := { general := CuotaYEscalas.escalaGeneralEstatal }
+  minoraciones := { retencionesEIngresosACuenta := euros 1200 }
+
+/-- Caso 27: los 618,79 euros de renta imputada que el art. 85.1 calcula para el piso vacío. -/
+example : CapitalInmobiliario.rentaImputadaConjunta [pisoVacioCaso27] 2025 none = cts 618 79 :=
+  by decide
+
+/-- Caso 27: el campo nuevo del `Datos` recibe esa renta imputada. -/
+example : conImputacionYActividad.imputacionesInmobiliarias = cts 618 79 := by decide
+
+/-- Caso 27: el campo nuevo de las actividades económicas recibe el rendimiento neto. -/
+example : conImputacionYActividad.actividadesEconomicas = eurosInt 5000 := by decide
+
+/-- Caso 27: [LIRPF 45] [LIRPF 48.a)] Las dos rentas nuevas son renta general y se integran sin
+limitación en el compartimento a): 618,79 + 5.000 = 5.618,79 euros. -/
+example : (Liquidacion.saldosGenerales conImputacionYActividad).compartimentoA = cts 5618 79 :=
+  by decide
+
+/-- Caso 27: la base imponible general las incluye: 5.618,79 − 1.404,69 de compensación. -/
+example : (Liquidacion.baseImponible conImputacionYActividad).general = cts 4214 10 := by decide
+
+/-- Caso 27: la base liquidable general es la misma, porque el supuesto no tiene reducciones del
+art. 50. -/
+example : (Liquidacion.baseLiquidable conImputacionYActividad).general = cts 4214 10 := by decide
+
+/-- Caso 27: [LIRPF 48] La compensación del compartimento b) se limita al 25 por ciento del saldo
+positivo de a), 1.404,69 euros, y no a los 1.250 que saldrían sin la imputación. -/
+example : (Liquidacion.saldosGenerales conImputacionYActividad).compensacion = cts 1404 69 :=
+  by decide
+
+/-- Caso 27: [LIRPF 48] El tope que se aplica es exactamente el 25 por ciento del compartimento a), que
+es el que las rentas nuevas han ensanchado. -/
+example : (Liquidacion.saldosGenerales conImputacionYActividad).compensacion =
+    BaseImponibleYLiquidable.limiteVeinticinco
+      (Liquidacion.saldosGenerales conImputacionYActividad).compartimentoA := by decide
+
+/-- Caso 27: sin la imputación el tope baja a 1.250 euros y sin la actividad a 154,69: cada una de las
+dos rentas nuevas cuenta por separado, que es lo que distingue la integración del art. 48 de una suma
+de importes. -/
+example :
+    (Liquidacion.saldosGenerales
+      { conImputacionYActividad with imputacionesInmobiliarias := 0 }).compensacion = euros 1250 :=
+  by decide
+
+example :
+    (Liquidacion.saldosGenerales
+      { conImputacionYActividad with actividadesEconomicas := 0 }).compensacion = cts 154 69 :=
+  by decide
+
+/-- Caso 27: la liquidación completa lleva las dos rentas y la base a su resumen. -/
+example : (Liquidacion.liquidacion conImputacionYActividad).imputacionesInmobiliarias = cts 618 79 :=
+  by decide
+
+example : (Liquidacion.liquidacion conImputacionYActividad).actividadesEconomicas = eurosInt 5000 :=
+  by decide
+
+example : (Liquidacion.liquidacion conImputacionYActividad).baseImponible.general = cts 4214 10 :=
+  by decide
+
+/-- Caso 28. El «Ejemplo 1» del Manual de Renta 2024, con los hijos y los concurrentes que ya declara
+`Minimos.hijosDelEjemploDeLaAeat` y `Minimos.concurrentesDelEjemploDeLaAeat`, en tributación individual de
+cada cónyuge: tres descendientes que generan 2.400 + 2.700 + 4.000 = 9.100 euros de mínimo por
+descendientes, un grado de discapacidad del 33 por ciento del mayor que añade 3.000 y los 5.550 del
+contribuyente. El art. 61 norma 1.ª reparte los mínimos por descendientes y por discapacidad entre los dos
+progenitores, de modo que cada uno aplica 5.550 + 4.550 + 1.500 = **11.600 euros** y no los **17.650** de
+la declaración conjunta.
+
+Fuente: AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1»
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
+def conDosProgenitores : Liquidacion.Datos where
+  trabajoIntegro := euros 30000
+  trabajoGastos := { cotizacionesSeguridadSocial := euros 2000, cuotasSindicales := euros 200 }
+  circunstancias :=
+    { descendientes := Minimos.hijosDelEjemploDeLaAeat
+      concurrentes := Minimos.concurrentesDelEjemploDeLaAeat }
+  escalas := { general := CuotaYEscalas.escalaGeneralEstatal }
+  minoraciones := { retencionesEIngresosACuenta := euros 6000 }
+
+/-- Caso 28: [LIRPF 58] [LIRPF 61] El mínimo por descendientes que aplica cada progenitor es la mitad
+del de la declaración conjunta: 9.100 / 2 = 4.550 euros, que son 1.200 + 1.350 + 2.000. -/
+example : Minimos.Circunstancias.minimoDescendientes conDosProgenitores.circunstancias =
+    euros 4550 := by decide
+
+/-- Caso 28: [LIRPF 60] [LIRPF 61] El mínimo por discapacidad del hijo mayor también se reparte: la
+mitad de 3.000 son 1.500 euros. -/
+example : Minimos.Circunstancias.minimoDiscapacidad conDosProgenitores.circunstancias = euros 1500 :=
+  by decide
+
+/-- Caso 28: [LIRPF 56.3] [LIRPF 61] El mínimo personal y familiar que usa el flujo es 11.600 euros:
+5.550 del contribuyente más 4.550 de descendientes más 1.500 de discapacidad. -/
+example : Liquidacion.minimo conDosProgenitores = euros 11600 := by decide
+
+/-- Caso 28: el mínimo que llega a la liquidación completa es el prorrateado, 11.600 euros. -/
+example : (Liquidacion.liquidacion conDosProgenitores).minimo = euros 11600 := by decide
+
+/-- Caso 28: [LIRPF 56.3] El mínimo del gravamen autonómico coincide, porque el supuesto no declara
+ajuste de la comunidad. -/
+example : (Liquidacion.liquidacion conDosProgenitores).minimoAutonomico = euros 11600 := by decide
+
+/-- Caso 28: [LIRPF 56.2] Con una base liquidable general de 25.800 euros, todo el mínimo prorrateado se
+imputa a la base general y nada a la del ahorro. -/
+example : CuotaYEscalas.minimoEnGeneral (Liquidacion.minimo conDosProgenitores)
+    (partePositiva (Liquidacion.baseLiquidable conDosProgenitores).general) = euros 11600 := by decide
+
+example : CuotaYEscalas.minimoEnAhorro (Liquidacion.minimo conDosProgenitores)
+    (partePositiva (Liquidacion.baseLiquidable conDosProgenitores).general)
+    (Liquidacion.baseLiquidable conDosProgenitores).ahorro = 0 := by decide
+
+/-- Caso 28: sin los concurrentes declarados —el valor por defecto de `Circunstancias`— el mismo
+contribuyente aplicaría el mínimo íntegro de la declaración conjunta, 17.650 euros: el reparto de la
+norma 1.ª rebaja 6.050 euros lo que el flujo resta de la cuota. -/
+example : Liquidacion.minimo
+    { conDosProgenitores with
+      circunstancias := { descendientes := Minimos.hijosDelEjemploDeLaAeat } } =
+      euros 17650 := by decide
+
+/-- Caso 28: el mínimo del flujo es estrictamente menor con el prorrateo que sin él. -/
+example : Liquidacion.minimo conDosProgenitores <
+    Liquidacion.minimo
+      { conDosProgenitores with
+        circunstancias := { descendientes := Minimos.hijosDelEjemploDeLaAeat } } :=
   by decide
 
 end LeyEspanola.Pruebas.ValidacionExternaIRPF

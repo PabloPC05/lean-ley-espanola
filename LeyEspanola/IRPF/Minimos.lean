@@ -35,15 +35,19 @@ Se formaliza:
   de persona con discapacidad (grado igual o superior al 33 por ciento, pensionistas de incapacidad
   permanente y supuestos de incapacidad declarada judicialmente);
 * [LIRPF 61] las cinco normas comunes: el prorrateo por partes iguales y la preferencia del grado de
-  parentesco más cercano (norma 1.ª), la exclusión por declaración con rentas superiores a 1.800
-  euros (norma 2.ª), la fecha de devengo (norma 3.ª), el fallecimiento del descendiente o ascendiente
-  (norma 4.ª) y la convivencia del ascendiente al menos la mitad del período (norma 5.ª).
+  parentesco más cercano (norma 1.ª), que `Circunstancias` aplica a los mínimos por descendientes,
+  ascendientes y discapacidad de ascendientes y descendientes al calcular el mínimo personal y familiar;
+  la exclusión por declaración con rentas superiores a 1.800 euros (norma 2.ª); la fecha de devengo
+  (norma 3.ª); el fallecimiento del descendiente o ascendiente (norma 4.ª); y la convivencia del
+  ascendiente al menos la mitad del período (norma 5.ª).
 
 Estructura del modelo: `Discapacidad` recoge los hechos del art. 60.3; `Descendiente` y `Ascendiente`
 los requisitos de los arts. 58.1 y 59.1 con las marcas que necesitan las normas comunes del art. 61;
-`Circunstancias` reúne al contribuyente y a sus ascendientes y descendientes y da el mínimo del
-art. 56.3; `Reparto` y `prorrateo` cubren los arts. 56.2 y 61.1.ª. Todos los importes van en céntimos
-(`Centimos` de `Tipos`) para que se comprueben con `decide`.
+`Circunstancias` reúne al contribuyente, a sus ascendientes y descendientes y a los contribuyentes con
+los que comparte el mínimo, y da el mínimo del art. 56.3; `Reparto` cubre el art. 56.2; `Concurrente`,
+`prorrateo`, `ConcurrentesDelMinimo` y `parteDelMinimo` cubren el prorrateo de la norma 1.ª del art. 61,
+que `Circunstancias` aplica a cada mínimo por separado. Todos los importes van en céntimos (`Centimos` de
+`Tipos`) para que se comprueben con `decide`.
 
 Simplificaciones:
 
@@ -62,8 +66,12 @@ Simplificaciones:
   Fuente: LIRPF art. 61 norma 1.ª y, para el redondeo al céntimo, el art. 11 de la Ley 46/1998, de 17
   de diciembre, sobre introducción del euro, que ya cita `LeyEspanola/IRPF/Tipos.lean`.
 
-* El período impositivo se computa en días y se toma como 365 salvo que se indique otra cosa, sin
-  distinguir años bisiestos.
+* El período impositivo se computa en días y el campo `Ascendiente.diasDelPeriodo` se toma como 365
+  salvo que se indique otra cosa: el módulo no distingue por sí mismo los años bisiestos. La duración
+  real del período —366 días en un bisiesto— la calcula `CapitalInmobiliario.diasDelPeriodo` para el
+  prorrateo del art. 85, y aquí no hace falta porque la norma 5.ª solo compara la convivencia con la
+  mitad: medio día de diferencia no cambia ningún cómputo entero, ya que 183 días alcanzan la mitad
+  tanto de 365 como de 366 y 182 no la alcanzan en ninguno de los dos.
   Caso: 183 días de convivencia de 365 bastan para la mitad del período (la mitad es 182,5) y 182 no
   bastan.
   Fuente: LIRPF art. 61 norma 5.ª («al menos, la mitad del período impositivo») y art. 12.1 (el
@@ -120,6 +128,19 @@ Interpretaciones:
   cuenta como convivencia; sin discapacidad o sin dependencia, no.
   Fuente: LIRPF art. 59.1, párrafo 2.º, texto consolidado (BOE-A-2006-20764).
 
+* La norma 1.ª del art. 61 manda prorratear «el mínimo por descendientes, ascendientes o discapacidad»,
+  mientras que el encabezamiento del artículo habla de «los mínimos a que se refieren los artículos 57,
+  58, 59 y 60», entre los que está el mínimo del contribuyente. El modelo entiende que el prorrateo recae
+  solo sobre los mínimos por descendientes, ascendientes y discapacidad de ascendientes y descendientes, y
+  que el mínimo del contribuyente del art. 57 y el mínimo por discapacidad del propio contribuyente se
+  aplican íntegros; la lectura contraria queda en `Criterios.prorrateaTambienElMinimoDelContribuyente`.
+  Caso: en el «Ejemplo 1» del Manual de la AEAT, la declaración individual de cada cónyuge suma los 5.550
+  euros íntegros del mínimo del contribuyente, 4.550 del mínimo por descendientes prorrateado y 1.500 del
+  de discapacidad prorrateado: 11.600 euros; si el prorrateo alcanzara al mínimo del art. 57, serían 8.825.
+  Fuente: LIRPF art. 61, encabezamiento y norma 1.ª, texto consolidado (BOE-A-2006-20764); AEAT, Manual
+  práctico de Renta 2024, capítulo 14, «Ejemplo 1»:
+  https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
+
 Lagunas:
 
 * El art. 56.2 imputa a la base liquidable del ahorro «el resto» del mínimo cuando la base general es
@@ -162,6 +183,21 @@ structure Criterios where
   fallecido más 2.400 y 4.000, la cuantía del tercer orden).
   Fuente: LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764). -/
   elFallecidoConservaSuOrden : Bool := false
+  /-- Art. 61: la norma 1.ª manda prorratear «el mínimo por descendientes, ascendientes o discapacidad»,
+  pero el encabezamiento del artículo habla de «los mínimos a que se refieren los artículos 57, 58, 59 y
+  60», entre los que está el mínimo del contribuyente. ¿Alcanza el prorrateo también a ese mínimo?
+  `false` = no (lectura adoptada): cada contribuyente aplica íntegro su mínimo del art. 57 y el prorrateo
+  recae solo sobre los mínimos por descendientes, ascendientes y discapacidad de ascendientes y
+  descendientes; `true` = sí, se reparte también el mínimo del contribuyente con los concurrentes que
+  declare `Circunstancias.concurrentes.contribuyente`.
+  Caso: el matrimonio con tres hijos del «Ejemplo 1» del Manual de la AEAT, en declaración individual: con
+  `false` el mínimo personal y familiar es 5.550 + 4.550 + 1.500 = 11.600 euros; con `true` sería
+  2.775 + 4.550 + 1.500 = 8.825 y no cuadraría con la cifra publicada.
+  Fuente: LIRPF art. 61, encabezamiento y norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual
+  práctico de Renta 2024, capítulo 14, «Ejemplo 1», que en la declaración individual de cada cónyuge parte
+  de los 5.550 euros íntegros del mínimo del contribuyente:
+  https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
+  prorrateaTambienElMinimoDelContribuyente : Bool := false
 
 /-! ## La persona con discapacidad (art. 60.3) -/
 
@@ -1455,10 +1491,162 @@ theorem lasCuantiasDelFallecimiento :
       importePorFallecimiento .ascendiente = euros 1150 := by
   decide
 
+/-! ## El mínimo que aplica cada contribuyente (art. 61 norma 1.ª) -/
+
+/-- [LIRPF 61] Norma 1.ª: contribuyentes con los que este comparte cada uno de los mínimos. Cada lista ha de
+contener a los contribuyentes que tienen derecho al mismo mínimo respecto de los mismos ascendientes o
+descendientes, **incluido el propio declarante**, cada uno con su grado de parentesco y sus rentas anuales.
+La lista vacía —el valor por defecto— declara que el mínimo no se comparte, de modo que el contribuyente lo
+aplica íntegro, que es lo que la norma dispone cuando no hay «dos o más contribuyentes».
+
+Interpretación: el art. 61 norma 1.ª solo reparte «cuando dos o más contribuyentes tengan derecho a la
+aplicación del mínimo [...] respecto de los mismos ascendientes o descendientes», y cada mínimo se reparte
+por separado (el de descendientes entre los que tienen derecho por el mismo descendiente, el de ascendientes
+y el de discapacidad de dependientes con sus propios concurrentes), de modo que el modelo da una lista a cada
+uno y deja vacías las que no se compartan.
+Caso: dos hermanos sostienen el mínimo por ascendientes de su madre, que convive solo con uno de ellos: el
+que convive con ella se queda los 1.150 euros enteros —lista vacía en `ascendientes`— aunque los dos
+hermanos compartan, en cambio, el mínimo por descendientes de sus propios hijos.
+Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764). -/
+structure ConcurrentesDelMinimo where
+  /-- Contribuyentes que concurren al mínimo por descendientes del art. 58 (art. 61 norma 1.ª). -/
+  descendientes : List Concurrente := []
+  /-- Contribuyentes que concurren al mínimo por ascendientes del art. 59 (art. 61 norma 1.ª). -/
+  ascendientes : List Concurrente := []
+  /-- Contribuyentes que concurren al mínimo por discapacidad de los ascendientes y descendientes del
+  art. 60.2 (art. 61 norma 1.ª). El mínimo por discapacidad del propio contribuyente (art. 60.1) no se
+  comparte. -/
+  discapacidadDeDependientes : List Concurrente := []
+  /-- Contribuyentes que concurren al mínimo del contribuyente del art. 57. Solo se usa con la lectura
+  `Criterios.prorrateaTambienElMinimoDelContribuyente`, que no es la adoptada. -/
+  contribuyente : List Concurrente := []
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 61] Norma 1.ª: parte del mínimo que aplica el contribuyente cuando concurre con otros respecto de
+los mismos ascendientes o descendientes. Con la lista vacía no hay «dos o más contribuyentes» que compartan
+el mínimo y el importe es íntegro; con una lista no vacía se toma una de las partes iguales que reparte
+`prorrateo`, que ya elige el grado de parentesco que aplica la norma y trunca el céntimo impar.
+
+Interpretación: como `prorrateo` da partes iguales, cualquiera de ellas vale para el declarante, y la lista
+ha de contenerlo con el grado de parentesco que aplica; si no lo contiene, la parte devuelta es la de otro
+concurrente y el modelo no puede detectarlo.
+Caso: dos cónyuges con un hijo comparten el mínimo por descendientes de 2.400 euros: con
+`[{ grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }]` cada uno
+aplica 1.200 euros; con la lista vacía, 2.400.
+Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta
+2024, capítulo 14, «Ejemplo 1», que reparte el mínimo por descendientes al 50 por ciento entre los dos
+cónyuges:
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
+def parteDelMinimo (importe : Centimos) (cs : List Concurrente) (c : Criterios := {}) : Centimos :=
+  match cs with
+  | [] => importe
+  | _ => (prorrateo importe cs c).headD 0
+
+/-- [LIRPF 61] Norma 1.ª: la cabeza de una lista de importes no supera su suma, de modo que el reparto que
+`prorrateo` hace por partes iguales nunca da a uno más que el total. -/
+theorem laCabezaNoSuperaLaSuma (l : List Centimos) : l.headD 0 ≤ l.sum := by
+  cases l with
+  | nil => simp
+  | cons x xs => simp only [List.headD_cons, List.sum_cons, Centimos]; omega
+
+/-- [LIRPF 61] Norma 1.ª: la cabeza de una lista de importes iguales repetidos es el importe, salvo que la
+lista esté vacía. -/
+theorem laCabezaDeRepetidos (n a d : Nat) :
+    (List.replicate n a).headD d = (if n = 0 then d else a) := by
+  cases n with
+  | zero => rfl
+  | succ n => rfl
+
+/-- [LIRPF 61] Norma 1.ª: sin concurrentes no hay nada que prorratear y el mínimo es íntegro. -/
+theorem parteDelMinimo_sinConcurrentes (importe : Centimos) (c : Criterios) :
+    parteDelMinimo importe [] c = importe :=
+  rfl
+
+/-- [LIRPF 61] Norma 1.ª: con concurrentes declarados, la parte que aplica el contribuyente es una de las
+del prorrateo. -/
+theorem parteDelMinimo_de_cons (importe : Centimos) (q : Concurrente) (qs : List Concurrente)
+    (c : Criterios) :
+    parteDelMinimo importe (q :: qs) c = (prorrateo importe (q :: qs) c).headD 0 :=
+  rfl
+
+/-- [LIRPF 61] Norma 1.ª: la parte que aplica un contribuyente nunca supera el importe íntegro del mínimo;
+lo que falta es lo que se llevan los demás concurrentes o el céntimo que la división entera no reparte. -/
+theorem parteDelMinimo_noSupera (importe : Centimos) (cs : List Concurrente) (c : Criterios) :
+    parteDelMinimo importe cs c ≤ importe := by
+  cases cs with
+  | nil => exact Nat.le_refl importe
+  | cons x xs =>
+    exact Nat.le_trans (laCabezaNoSuperaLaSuma _)
+      (elProrrateoNoReparteDeMas importe (x :: xs) c)
+
+/-- [LIRPF 61] Norma 1.ª: el reparto es por partes iguales entre los concurrentes del grado que aplica, de
+modo que lo que se aplica cada uno, multiplicado por el número de ellos, no excede del mínimo. -/
+theorem laPartePorLosConcurrentesNoExcede (importe : Centimos) (cs : List Concurrente)
+    (c : Criterios) (g : Nat) (h : gradoQueAplica cs c = some g) :
+    parteDelMinimo importe cs c * (concurrentesDelGrado cs g).length ≤ importe := by
+  cases cs with
+  | nil =>
+    unfold parteDelMinimo concurrentesDelGrado
+    simp
+  | cons x xs =>
+    rw [parteDelMinimo_de_cons, elRepartoEsPorPartesIguales importe (x :: xs) c g h, laCabezaDeRepetidos]
+    cases hlen : (concurrentesDelGrado (x :: xs) g).length with
+    | zero => simp
+    | succ k =>
+      simp only [Nat.succ_ne_zero, ite_false]
+      exact Nat.div_mul_le_self importe (k + 1)
+
+example : parteDelMinimo (euros 2400) [] = euros 2400 := by decide
+example : parteDelMinimo (euros 2400) [{}] = euros 2400 := by decide
+example : parteDelMinimo (euros 2400) [{}, {}] = euros 1200 := by decide
+example : parteDelMinimo (euros 9100) [{}, {}] = euros 4550 := by decide
+example : parteDelMinimo (euros 2401) [{}, {}, {}] = 80033 := by decide
+example : parteDelMinimo (euros 2400) [{ grado := 1 }, { grado := 2 }] = euros 2400 := by decide
+
+/-- [LIRPF 61] Norma 1.ª: con un solo concurrente, el grado de parentesco que aplica es el suyo. -/
+theorem gradoQueAplica_de_un_concurrente (q : Concurrente) (c : Criterios) :
+    gradoQueAplica [q] c = some q.grado := by
+  have hgrados : gradosDeLosConcurrentes [q] = [q.grado] := by
+    unfold gradosDeLosConcurrentes
+    simp only [List.map_cons, List.map_nil]
+    rw [List.eraseDups_cons]
+    simp
+  unfold gradoQueAplica gradoMasCercanoConRentas gradoMasCercano
+  rw [hgrados]
+  by_cases hp : elGradoSuperaElUmbral [q] q.grado c <;>
+    simp [hp, menorGrado, List.foldr_cons, List.foldr_nil]
+
+/-- [LIRPF 61] Norma 1.ª: con un solo concurrente el mínimo no cambia: es suyo por entero, igual que sin
+concurrentes declarados. -/
+theorem unSoloConcurrenteNoCambiaNada (importe : Centimos) (q : Concurrente) (c : Criterios) :
+    parteDelMinimo importe [q] c = importe := by
+  unfold parteDelMinimo
+  rw [elRepartoEsPorPartesIguales importe [q] c q.grado (gradoQueAplica_de_un_concurrente q c)]
+  simp [concurrentesDelGrado]
+
+/-- [LIRPF 61] Norma 1.ª: dos concurrentes con el mismo grado de parentesco se reparten el mínimo por
+mitades. -/
+theorem dosConcurrentesSeRepartenPorMitades (importe : Centimos) (c : Criterios) :
+    parteDelMinimo importe [({} : Concurrente), {}] c = importe / 2 := by
+  have hgrados : gradosDeLosConcurrentes [({} : Concurrente), {}] = [1] := by
+    unfold gradosDeLosConcurrentes
+    simp only [List.map_cons, List.map_nil]
+    rw [List.eraseDups_cons]
+    simp
+  have hg : gradoQueAplica [({} : Concurrente), {}] c = some 1 := by
+    unfold gradoQueAplica gradoMasCercanoConRentas gradoMasCercano
+    rw [hgrados]
+    cases h : c.exigeTodasLasRentasAlGradoMasCercano <;>
+      simp [h, menorGrado, elGradoSuperaElUmbral, concurrentesDelGrado, umbralDeRentasDelGrado]
+  unfold parteDelMinimo
+  rw [elRepartoEsPorPartesIguales importe [({} : Concurrente), {}] c 1 hg]
+  simp [concurrentesDelGrado]
+
 /-! ## Composición del mínimo personal y familiar (art. 56.3) -/
 
 /-- [LIRPF 56.1] [LIRPF 56.3] Circunstancias personales y familiares del contribuyente a la fecha de
-devengo: su edad y su discapacidad, sus descendientes y ascendientes y el ajuste autonómico del mínimo. -/
+devengo: su edad y su discapacidad, sus descendientes y ascendientes, los contribuyentes con los que comparte
+el mínimo (art. 61 norma 1.ª) y el ajuste autonómico del mínimo. -/
 structure Circunstancias where
   /-- Edad del contribuyente a la fecha de devengo (arts. 57.2 y 61 norma 3.ª). -/
   edadDelContribuyente : Nat := 30
@@ -1471,35 +1659,72 @@ structure Circunstancias where
   /-- Ajuste del mínimo aprobado por la comunidad autónoma para el cálculo del gravamen autonómico
   (art. 56.3): positivo si lo incrementa y negativo si lo disminuye. -/
   ajusteAutonomico : Saldo := 0
+  /-- [LIRPF 61] Contribuyentes con los que este comparte cada mínimo, por separado para el de
+  descendientes, el de ascendientes, el de discapacidad de sus ascendientes y descendientes y —solo con la
+  lectura que lo permite— el del contribuyente. Sin concurrentes declarados, que es el valor por defecto, no
+  hay prorrateo y el mínimo personal y familiar es la suma íntegra de los cuatro mínimos. -/
+  concurrentes : ConcurrentesDelMinimo := {}
   deriving Repr, DecidableEq
 
 /-- [LIRPF 57.1] [LIRPF 57.2] Mínimo del contribuyente de estas circunstancias. -/
 def Circunstancias.minimoContribuyente (x : Circunstancias) : Centimos :=
   minimoDelContribuyente x.edadDelContribuyente
 
-/-- [LIRPF 58.1] [LIRPF 58.2] Mínimo por descendientes de estas circunstancias. -/
-def Circunstancias.minimoDescendientes (x : Circunstancias) : Centimos :=
-  minimoPorDescendientes x.descendientes
+/-- [LIRPF 57] [LIRPF 61] Mínimo del contribuyente que se aplica: íntegro, porque el art. 57 lo refiere a cada
+contribuyente y la norma 1.ª del art. 61 solo prorratea los mínimos por descendientes, ascendientes y
+discapacidad. Solo con la lectura `Criterios.prorrateaTambienElMinimoDelContribuyente` se reparte con los
+concurrentes declarados en `Circunstancias.concurrentes.contribuyente`. -/
+def Circunstancias.minimoContribuyenteAplicable (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  if c.prorrateaTambienElMinimoDelContribuyente then
+    parteDelMinimo x.minimoContribuyente x.concurrentes.contribuyente c
+  else x.minimoContribuyente
 
-/-- [LIRPF 59.1] [LIRPF 59.2] Mínimo por ascendientes de estas circunstancias. -/
-def Circunstancias.minimoAscendientes (x : Circunstancias) : Centimos :=
-  minimoPorAscendientes x.ascendientes
+/-- [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] Mínimo por descendientes de estas circunstancias, prorrateado con
+los contribuyentes que concurran al mismo mínimo por los mismos descendientes. -/
+def Circunstancias.minimoDescendientes (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  parteDelMinimo (minimoPorDescendientes x.descendientes c) x.concurrentes.descendientes c
 
-/-- [LIRPF 60] Mínimo por discapacidad de estas circunstancias: el del contribuyente y el de sus
-ascendientes y descendientes que generan derecho a los mínimos de los arts. 58 y 59. -/
-def Circunstancias.minimoDiscapacidad (x : Circunstancias) : Centimos :=
-  minimoPorDiscapacidad x.discapacidadDelContribuyente x.descendientes x.ascendientes
+/-- [LIRPF 59.1] [LIRPF 59.2] [LIRPF 61] Mínimo por ascendientes de estas circunstancias, prorrateado con
+los contribuyentes que concurran al mismo mínimo por los mismos ascendientes. -/
+def Circunstancias.minimoAscendientes (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  parteDelMinimo (minimoPorAscendientes x.ascendientes) x.concurrentes.ascendientes c
 
-/-- [LIRPF 56.1] [LIRPF 56.3] Mínimo personal y familiar: el resultado de sumar el mínimo del contribuyente
-y los mínimos por descendientes, ascendientes y discapacidad a que se refieren los arts. 57, 58, 59 y 60. -/
-def minimoPersonalYFamiliar (x : Circunstancias) : Centimos :=
-  x.minimoContribuyente + x.minimoDescendientes + x.minimoAscendientes + x.minimoDiscapacidad
+/-- [LIRPF 60.1] Mínimo por discapacidad del propio contribuyente: no se prorratea, porque el art. 60.1 lo
+refiere a él y la norma 1.ª del art. 61 solo alcanza a los mínimos por descendientes, ascendientes y
+discapacidad de ascendientes y descendientes. -/
+def Circunstancias.minimoDiscapacidadDelContribuyente (x : Circunstancias) : Centimos :=
+  minimoPorDiscapacidadDelContribuyente x.discapacidadDelContribuyente
+
+/-- [LIRPF 60.2] Mínimo por discapacidad de los ascendientes y descendientes de estas circunstancias, sin
+prorratear: el reparto lo hace `Circunstancias.minimoDiscapacidad`. -/
+def Circunstancias.minimoDiscapacidadDeDependientes (x : Circunstancias) : Centimos :=
+  minimoPorDiscapacidadDeDependientes x.descendientes x.ascendientes
+
+/-- [LIRPF 60] [LIRPF 61] Mínimo por discapacidad de estas circunstancias: el del contribuyente, íntegro, más
+el de sus ascendientes y descendientes, prorrateado con los contribuyentes que concurran a él. -/
+def Circunstancias.minimoDiscapacidad (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  x.minimoDiscapacidadDelContribuyente +
+    parteDelMinimo x.minimoDiscapacidadDeDependientes x.concurrentes.discapacidadDeDependientes c
+
+/-- [LIRPF 56.1] [LIRPF 56.3] [LIRPF 61] Mínimo personal y familiar: el resultado de sumar el mínimo del
+contribuyente y los mínimos por descendientes, ascendientes y discapacidad a que se refieren los arts. 57, 58,
+59 y 60, cada uno con el prorrateo que manda la norma 1.ª del art. 61 cuando concurran otros contribuyentes. -/
+def minimoPersonalYFamiliar (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  x.minimoContribuyenteAplicable c + x.minimoDescendientes c + x.minimoAscendientes c +
+    x.minimoDiscapacidad c
+
+/-- [LIRPF 56.1] [LIRPF 56.3] Mínimo personal y familiar sin prorratear: la suma íntegra de los cuatro
+mínimos, que es la que se aplicaría un contribuyente al que no concurre nadie. Es el término de comparación
+que acredita que el prorrateo nunca da más de lo que corresponde. -/
+def minimoPersonalYFamiliarSinProrrateo (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  x.minimoContribuyente + minimoPorDescendientes x.descendientes c + minimoPorAscendientes x.ascendientes +
+    minimoPorDiscapacidad x.discapacidadDelContribuyente x.descendientes x.ascendientes
 
 /-- [LIRPF 56.3] Mínimo personal y familiar a efectos del cálculo del gravamen autonómico: el del art. 56.3
 incrementado o disminuido en los importes que haya aprobado la comunidad autónoma, sin que pueda resultar
 negativo. -/
-def minimoPersonalYFamiliarAutonomico (x : Circunstancias) : Centimos :=
-  ((minimoPersonalYFamiliar x : Saldo) + x.ajusteAutonomico).toNat
+def minimoPersonalYFamiliarAutonomico (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  ((minimoPersonalYFamiliar x c : Saldo) + x.ajusteAutonomico).toNat
 
 example : minimoPersonalYFamiliar {} = euros 5550 := by decide
 example : minimoPersonalYFamiliar { edadDelContribuyente := 68 } = euros 6700 := by decide
@@ -1517,59 +1742,259 @@ example : minimoPersonalYFamiliarAutonomico {} = minimoPersonalYFamiliar {} := b
 example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -20000 } = euros 5350 := by decide
 example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -900000 } = 0 := by decide
 
-/-- [LIRPF 56.3] Sin cargas ni discapacidad y con 65 años o menos, el mínimo personal y familiar es el del
-contribuyente: 5.550 euros. -/
-theorem sinCargasElMinimoEsElDelContribuyente (x : Circunstancias)
-    (hd : x.descendientes = []) (ha : x.ascendientes = [])
-    (hdis : x.discapacidadDelContribuyente = {}) (hedad : x.edadDelContribuyente ≤ 65) :
-    minimoPersonalYFamiliar x = euros 5550 := by
-  unfold minimoPersonalYFamiliar Circunstancias.minimoContribuyente
-    Circunstancias.minimoDescendientes Circunstancias.minimoAscendientes
-    Circunstancias.minimoDiscapacidad minimoPorDiscapacidad
-  rw [hd, ha, hdis, minimoDelContribuyente_general x.edadDelContribuyente hedad]
+/-! ### El prorrateo de la norma 1.ª del art. 61: el «Ejemplo 1» del Manual de la AEAT -/
+
+/-- Los tres hijos del «Ejemplo 1» del Manual práctico de Renta 2024: el mayor, de 27 años, con un grado de
+discapacidad acreditado del 33 por 100, el segundo de 22 años y el tercero de 19. Ninguno tiene rentas
+superiores a 8.000 euros ni presenta declaración por el impuesto.
+
+Fuente: AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1» (matrimonio con hijos comunes)
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
+def hijosDelEjemploDeLaAeat : List Descendiente :=
+  [{ edad := 27, discapacidad := { grado := .grado33 } }, { edad := 22 }, { edad := 19 }]
+
+/-- [LIRPF 61] Los dos cónyuges del «Ejemplo 1», que concurren en el grado 1 y entre los que se reparte el
+mínimo al 50 por ciento. El ejemplo no publica sus rentas y el reparto es el mismo con cualquier importe,
+porque el art. 61 norma 1.ª solo mira las rentas para elegir entre grados de parentesco distintos. -/
+def losDosConyuges : List Concurrente := [{}, {}]
+
+/-- [LIRPF 61] Los concurrentes del «Ejemplo 1»: los dos cónyuges concurren tanto al mínimo por descendientes
+como al mínimo por discapacidad del hijo mayor. -/
+def concurrentesDelEjemploDeLaAeat : ConcurrentesDelMinimo :=
+  { descendientes := losDosConyuges, discapacidadDeDependientes := losDosConyuges }
+
+/-- [LIRPF 61] Los mismos concurrentes con la lectura que prorratea también el mínimo del contribuyente. -/
+def concurrentesDelEjemploDeLaAeatConElContribuyente : ConcurrentesDelMinimo :=
+  { descendientes := losDosConyuges, discapacidadDeDependientes := losDosConyuges,
+    contribuyente := losDosConyuges }
+
+/-- [LIRPF 58.1] El «Ejemplo 1» en tributación conjunta: el mínimo por descendientes es 2.400 + 2.700 + 4.000 =
+9.100 euros. -/
+example : minimoPorDescendientes hijosDelEjemploDeLaAeat = euros 9100 := by decide
+
+/-- [LIRPF 60.2] El «Ejemplo 1»: el mínimo por la discapacidad del hijo mayor es de 3.000 euros. -/
+example : minimoPorDiscapacidadDeDependientes hijosDelEjemploDeLaAeat [] = euros 3000 := by decide
+
+/-- [LIRPF 56.3] El «Ejemplo 1» en tributación conjunta: 5.550 + 9.100 + 3.000 = 17.650 euros. -/
+example :
+    minimoPersonalYFamiliar { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat } =
+      euros 17650 := by
   decide
 
-/-- [LIRPF 56.3] El mínimo personal y familiar nunca es menor que el mínimo del contribuyente. -/
-theorem elMinimoIncluyeElDelContribuyente (x : Circunstancias) :
-    x.minimoContribuyente ≤ minimoPersonalYFamiliar x := by
+/-- [LIRPF 61] El «Ejemplo 1» en tributación individual: el mínimo por descendientes se prorratea entre los dos
+cónyuges y queda en 1.200 + 1.350 + 2.000 = 4.550 euros. -/
+example :
+    Circunstancias.minimoDescendientes
+        { descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := ({ descendientes := losDosConyuges } : ConcurrentesDelMinimo) } =
+      euros 4550 := by
+  decide
+
+/-- [LIRPF 61] El «Ejemplo 1»: el mínimo por discapacidad del hijo mayor se reparte igual entre los dos
+cónyuges, el 50 por ciento de 3.000 = 1.500 euros para cada uno. -/
+example :
+    Circunstancias.minimoDiscapacidad
+        { descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes :=
+            ({ discapacidadDeDependientes := losDosConyuges } : ConcurrentesDelMinimo) } =
+      euros 1500 := by
+  decide
+
+/-- [LIRPF 56.3] [LIRPF 61] El «Ejemplo 1» en tributación individual de cada cónyuge: 5.550 + 4.550 + 1.500 =
+11.600 euros, el total que publica el Manual. -/
+example :
+    minimoPersonalYFamiliar
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := concurrentesDelEjemploDeLaAeat } = euros 11600 := by
+  decide
+
+/-- [LIRPF 61] El mínimo que aplica cada cónyuge del «Ejemplo 1» en el gravamen autonómico coincide con el
+estatal: el Principado de Asturias no ha ejercido competencias normativas sobre las cuantías del mínimo, de
+modo que el cónyuge aplica los mismos 11.600 euros.
+Fuente: AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», nota previa a la solución
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html -/
+example :
+    minimoPersonalYFamiliarAutonomico
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := concurrentesDelEjemploDeLaAeat } = euros 11600 := by
+  decide
+
+/-- [LIRPF 61] Regresión: un solo concurrente no cambia nada, porque el mínimo es suyo por entero; el ejemplo
+en tributación conjunta sigue dando 17.650 euros. -/
+example :
+    minimoPersonalYFamiliar
+        { descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := ({ descendientes := [{}] } : ConcurrentesDelMinimo) } =
+      euros 17650 := by
+  decide
+
+/-- [LIRPF 61] Regresión: sin concurrentes declarados —el valor por defecto— el mínimo personal y familiar es
+la suma íntegra de los cuatro mínimos. -/
+example : minimoPersonalYFamiliar { descendientes := [{ edad := 10 }] } =
+    minimoPersonalYFamiliarSinProrrateo { descendientes := [{ edad := 10 }] } := by
+  decide
+
+/-- [LIRPF 61] Norma 1.ª: el reparto sí cambia el resultado —4.550 euros en vez de 9.100— cuando concurren los
+dos cónyuges. -/
+example :
+    Circunstancias.minimoDescendientes
+        { descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := ({ descendientes := losDosConyuges } : ConcurrentesDelMinimo) } ≠
+      Circunstancias.minimoDescendientes { descendientes := hijosDelEjemploDeLaAeat } := by
+  decide
+
+/-- [LIRPF 61] Norma 1.ª: el mínimo prorrateado nunca supera el mínimo sin prorratear. Quien comparte el
+mínimo con otro contribuyente no puede aplicarse más de lo que le corresponde, con ninguna de las dos
+lecturas del criterio. -/
+theorem elMinimoProrrateadoNoSuperaElMinimoSinProrratear (x : Circunstancias) (c : Criterios) :
+    minimoPersonalYFamiliar x c ≤ minimoPersonalYFamiliarSinProrrateo x c := by
+  unfold minimoPersonalYFamiliar minimoPersonalYFamiliarSinProrrateo
+    Circunstancias.minimoContribuyenteAplicable Circunstancias.minimoDescendientes
+    Circunstancias.minimoAscendientes Circunstancias.minimoDiscapacidad
+    Circunstancias.minimoDiscapacidadDeDependientes Circunstancias.minimoDiscapacidadDelContribuyente
+    minimoPorDiscapacidad
+  have h1 : (if c.prorrateaTambienElMinimoDelContribuyente then
+      parteDelMinimo x.minimoContribuyente x.concurrentes.contribuyente c
+      else x.minimoContribuyente) ≤ x.minimoContribuyente := by
+    split
+    · exact parteDelMinimo_noSupera _ _ _
+    · exact Nat.le_refl _
+  have h2 : parteDelMinimo (minimoPorDescendientes x.descendientes c) x.concurrentes.descendientes c ≤
+      minimoPorDescendientes x.descendientes c := parteDelMinimo_noSupera _ _ _
+  have h3 : parteDelMinimo (minimoPorAscendientes x.ascendientes) x.concurrentes.ascendientes c ≤
+      minimoPorAscendientes x.ascendientes := parteDelMinimo_noSupera _ _ _
+  have h4 : parteDelMinimo
+        (minimoPorDiscapacidadDeDependientes x.descendientes x.ascendientes)
+        x.concurrentes.discapacidadDeDependientes c ≤
+      minimoPorDiscapacidadDeDependientes x.descendientes x.ascendientes := parteDelMinimo_noSupera _ _ _
+  simp only [Centimos] at *
+  omega
+
+/-- [LIRPF 61] Norma 1.ª: sin concurrentes declarados no hay prorrateo y el mínimo personal y familiar es la
+suma íntegra de los cuatro mínimos, que es el comportamiento por defecto de `Circunstancias`. -/
+theorem sinConcurrentesElMinimoNoCambia (x : Circunstancias) (c : Criterios)
+    (h : x.concurrentes = {}) :
+    minimoPersonalYFamiliar x c = minimoPersonalYFamiliarSinProrrateo x c := by
+  unfold minimoPersonalYFamiliar minimoPersonalYFamiliarSinProrrateo
+    Circunstancias.minimoContribuyenteAplicable Circunstancias.minimoDescendientes
+    Circunstancias.minimoAscendientes Circunstancias.minimoDiscapacidad
+    Circunstancias.minimoDiscapacidadDeDependientes Circunstancias.minimoDiscapacidadDelContribuyente
+    minimoPorDiscapacidad
+  rw [h]
+  simp [parteDelMinimo]
+
+/-- [LIRPF 61] Norma 1.ª: el prorrateo se nota en las cifras del «Ejemplo 1» del Manual de la AEAT: la misma
+familia tiene un mínimo personal y familiar de 17.650 euros en tributación conjunta y de 11.600 en la
+individual de cada cónyuge. -/
+theorem elProrrateoDecideElMinimoDelEjemploDeLaAeat :
+    minimoPersonalYFamiliar
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat } = euros 17650 ∧
+      minimoPersonalYFamiliar
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := concurrentesDelEjemploDeLaAeat } = euros 11600 := by
+  decide
+
+/-- [LIRPF 61] La lectura del criterio `prorrateaTambienElMinimoDelContribuyente` cambia el resultado: si el
+prorrateo alcanzara al mínimo del art. 57, el cónyuge del «Ejemplo 1» aplicaría 8.825 euros y no los 11.600
+que publica el Manual. -/
+theorem elCriterioDelMinimoDelContribuyenteCambiaElEjemplo :
+    minimoPersonalYFamiliar
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := concurrentesDelEjemploDeLaAeat } = euros 11600 ∧
+      minimoPersonalYFamiliar
+        { edadDelContribuyente := 57, descendientes := hijosDelEjemploDeLaAeat,
+          concurrentes := concurrentesDelEjemploDeLaAeatConElContribuyente }
+        { prorrateaTambienElMinimoDelContribuyente := true } = euros 8825 := by
+  decide
+
+/-- [LIRPF 58.1] Sin descendientes que generen derecho no hay mínimo por descendientes. -/
+theorem minimoPorDescendientes_sinDescendientes (c : Criterios) :
+    minimoPorDescendientes [] c = 0 := by
+  cases h : c.elFallecidoConservaSuOrden <;>
+    simp [minimoPorDescendientes, h, descendientesComputables, descendientesVivos,
+      descendientesFallecidos, incrementosArt582, sumaPorOrdenDescendientes,
+      sumaPorOrdenConElPuestoDelFallecido]
+
+/-- [LIRPF 59.1] Sin ascendientes que generen derecho no hay mínimo por ascendientes. -/
+theorem minimoPorAscendientes_sinAscendientes : minimoPorAscendientes [] = 0 := by
+  unfold minimoPorAscendientes
+  simp
+
+/-- [LIRPF 60.2] Sin ascendientes ni descendientes con discapacidad no hay mínimo por discapacidad de
+dependientes. -/
+theorem minimoPorDiscapacidadDeDependientes_sinDependientes :
+    minimoPorDiscapacidadDeDependientes [] [] = 0 := by
+  unfold minimoPorDiscapacidadDeDependientes
+  simp
+
+/-- [LIRPF 56.3] Sin descendientes, sin ascendientes, sin discapacidad, con 65 años o menos y sin concurrentes,
+el mínimo personal y familiar es el del contribuyente: 5.550 euros. -/
+theorem sinCargasElMinimoEsElDelContribuyente (x : Circunstancias) (c : Criterios)
+    (hd : x.descendientes = []) (ha : x.ascendientes = [])
+    (hdis : x.discapacidadDelContribuyente = {}) (hedad : x.edadDelContribuyente ≤ 65)
+    (hcon : x.concurrentes = {}) : minimoPersonalYFamiliar x c = euros 5550 := by
+  rw [sinConcurrentesElMinimoNoCambia x c hcon]
+  unfold minimoPersonalYFamiliarSinProrrateo Circunstancias.minimoContribuyente minimoPorDiscapacidad
+  rw [hd, ha, hdis, minimoDelContribuyente_general x.edadDelContribuyente hedad,
+    minimoPorDescendientes_sinDescendientes, minimoPorAscendientes_sinAscendientes,
+    minimoPorDiscapacidadDeDependientes_sinDependientes]
+  decide
+
+/-- [LIRPF 56.3] El mínimo del contribuyente forma parte del mínimo personal y familiar: prorrateado o no,
+nunca falta de la suma. -/
+theorem elMinimoIncluyeElDelContribuyente (x : Circunstancias) (c : Criterios) :
+    x.minimoContribuyenteAplicable c ≤ minimoPersonalYFamiliar x c := by
   unfold minimoPersonalYFamiliar
   simp only [Centimos] at *
   omega
 
+/-- [LIRPF 57] [LIRPF 61] Con la lectura adoptada —la norma 1.ª del art. 61 solo prorratea los mínimos por
+descendientes, ascendientes y discapacidad de los dependientes— el mínimo personal y familiar incluye el
+mínimo del contribuyente íntegro, no una parte suya. -/
+theorem elMinimoIncluyeElDelContribuyenteIntegro (x : Circunstancias) (c : Criterios)
+    (h : c.prorrateaTambienElMinimoDelContribuyente = false) :
+    x.minimoContribuyente ≤ minimoPersonalYFamiliar x c := by
+  unfold minimoPersonalYFamiliar Circunstancias.minimoContribuyenteAplicable
+  rw [h]
+  simp only [Bool.false_eq_true, ite_false]
+  exact Nat.le_trans (Nat.le_add_right _ _)
+    (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))
+
 /-- [LIRPF 56.3] El ajuste autonómico solo afecta al gravamen autonómico: sin ajuste, el mínimo del art. 56.3
 y el del gravamen autonómico coinciden. -/
-theorem sinAjusteAutonomicoLosDosMinimosCoinciden (x : Circunstancias) (h : x.ajusteAutonomico = 0) :
-    minimoPersonalYFamiliarAutonomico x = minimoPersonalYFamiliar x := by
+theorem sinAjusteAutonomicoLosDosMinimosCoinciden (x : Circunstancias) (c : Criterios)
+    (h : x.ajusteAutonomico = 0) :
+    minimoPersonalYFamiliarAutonomico x c = minimoPersonalYFamiliar x c := by
   unfold minimoPersonalYFamiliarAutonomico
   rw [h]
   simp
 
 /-- [LIRPF 56.3] El ajuste autonómico positivo eleva el mínimo del gravamen autonómico y el negativo lo
 rebaja, sin que pueda quedar por debajo de cero. -/
-theorem elAjusteAutonomicoSeSuma (x : Circunstancias) (a : Saldo) (h : 0 ≤ a) :
-    minimoPersonalYFamiliarAutonomico { x with ajusteAutonomico := a } =
-      minimoPersonalYFamiliar x + a.toNat := by
+theorem elAjusteAutonomicoSeSuma (x : Circunstancias) (c : Criterios) (a : Saldo) (h : 0 ≤ a) :
+    minimoPersonalYFamiliarAutonomico { x with ajusteAutonomico := a } c =
+      minimoPersonalYFamiliar x c + a.toNat := by
   unfold minimoPersonalYFamiliarAutonomico
   rw [Int.toNat_add (Int.natCast_nonneg _) h, Int.toNat_natCast]
   rfl
 
 /-- [LIRPF 56.2] [LIRPF 56.3] El reparto entre las dos bases liquidables agota el mínimo personal y familiar
 del art. 56.3. -/
-theorem elRepartoAgotaElMinimo (x : Circunstancias) (baseGeneral : Centimos) :
-    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).general +
-      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).ahorro =
-        minimoPersonalYFamiliar x :=
+theorem elRepartoAgotaElMinimo (x : Circunstancias) (c : Criterios) (baseGeneral : Centimos) :
+    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x c)).general +
+      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x c)).ahorro =
+        minimoPersonalYFamiliar x c :=
   repartoArt56_suma _ _
 
 /-- [LIRPF 56.2] [LIRPF 56.3] Cuando la base liquidable general supera el mínimo personal y familiar, todo el
 mínimo se imputa a la base general y nada a la del ahorro. -/
-theorem conBaseSuficienteElMinimoEsGeneral (x : Circunstancias) (baseGeneral : Centimos)
-    (h : minimoPersonalYFamiliar x ≤ baseGeneral) :
-    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).general = minimoPersonalYFamiliar x ∧
-      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x)).ahorro = 0 := by
-  have hs := repartoArt56_suma baseGeneral (minimoPersonalYFamiliar x)
-  have hg := repartoArt56_general_no_excede baseGeneral (minimoPersonalYFamiliar x)
-  have ha := repartoArt56_ahorro_cero baseGeneral (minimoPersonalYFamiliar x) h
+theorem conBaseSuficienteElMinimoEsGeneral (x : Circunstancias) (c : Criterios) (baseGeneral : Centimos)
+    (h : minimoPersonalYFamiliar x c ≤ baseGeneral) :
+    (repartoArt56 baseGeneral (minimoPersonalYFamiliar x c)).general = minimoPersonalYFamiliar x c ∧
+      (repartoArt56 baseGeneral (minimoPersonalYFamiliar x c)).ahorro = 0 := by
+  have hs := repartoArt56_suma baseGeneral (minimoPersonalYFamiliar x c)
+  have hg := repartoArt56_general_no_excede baseGeneral (minimoPersonalYFamiliar x c)
+  have ha := repartoArt56_ahorro_cero baseGeneral (minimoPersonalYFamiliar x c) h
   refine ⟨?_, ha⟩
   simp only [Centimos] at *
   omega

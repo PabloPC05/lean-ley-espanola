@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 226 (55 criterios, 74 interpretaciones, 79 simplificaciones, 0 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 233 (56 criterios, 79 interpretaciones, 79 simplificaciones, 1 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1456. Casos (`example`): 2936.
+Estado de `lake build`: compila. Teoremas: 1483. Casos (`example`): 2986.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -36,7 +36,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 |---|---|---|
 | `LeyEspanola/IRPF/ActividadesEconomicas.lean` | 80 | 184 |
 | `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` | 76 | 145 |
-| `LeyEspanola/IRPF/CapitalInmobiliario.lean` | 24 | 129 |
+| `LeyEspanola/IRPF/CapitalInmobiliario.lean` | 34 | 153 |
 | `LeyEspanola/IRPF/CapitalMobiliario.lean` | 77 | 195 |
 | `LeyEspanola/IRPF/CuotaYEscalas.lean` | 92 | 101 |
 | `LeyEspanola/IRPF/Deducciones.lean` | 87 | 227 |
@@ -45,8 +45,8 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/Gestion.lean` | 98 | 267 |
 | `LeyEspanola/IRPF/HechoImponible.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/ImputacionTemporal.lean` | 72 | 104 |
-| `LeyEspanola/IRPF/Liquidacion.lean` | 25 | 71 |
-| `LeyEspanola/IRPF/Minimos.lean` | 71 | 148 |
+| `LeyEspanola/IRPF/Liquidacion.lean` | 25 | 81 |
+| `LeyEspanola/IRPF/Minimos.lean` | 88 | 164 |
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
 | `LeyEspanola/IRPF/RegimenesInternacionales.lean` | 154 | 118 |
 | `LeyEspanola/IRPF/RegimenesTransitorios.lean` | 71 | 86 |
@@ -71,7 +71,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 226; con fuente verificable: 226; sin ella: 0.
+- Decisiones interpretativas en el código: 233; con fuente verificable: 233; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -80,7 +80,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 25.3] [LIRPF 18] — * La edad de 70 años exactos queda sin porcentaje en la tabla del art. 25.3.a).2.º: el texto salta de «entre 66 y 69 años» a «más de 70 años». El valor por defecto del criterio (`Criterios.edad70AplicaOcho := true`) la resuelve aplicando el 8 %, que es lo que hace el Manual práctico de Renta de la AEAT; la lectura literal sigue disponible con `Criterios.edad70AplicaOcho := false` y `porcentajeVitaliciaLiteral`, y entonces esa edad se queda sin porcentaje, de modo que la elección entre ambas cambia el resultado del módulo. Caso: renta vitalicia inmediata de 100.000 euros constituida a los 70 años exactos: con el criterio por defecto el porcentaje es el 8 % (8.000 euros de renta anual) y con la lectura literal la tabla no le da ninguno. (`LeyEspanola/IRPF/CapitalMobiliario.lean:3`)
 - [LIRPF 48] [LIRPF 50.3] — el art. 48 no dice qué ocurre si el compartimento a) es negativo y el b) también; el modelo deja la base imponible general negativa y la conduce al art. 50.3, que es la única regla de compensación de bases negativas que el texto da. Caso: a) = -1.000 y b) = -500 euros dan base imponible general de -1.000 euros, porque el b) negativo sólo puede compensarse con un a) positivo, y base liquidable general de -1.000, compensable en los cuatro años siguientes. (`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:3`)
 - [LIRPF 56.2] [LIRPF 63.1] — el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `Liquidacion.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda. El efecto práctico coincide con el texto —el contribuyente no paga nada—, pero el modelo no puede afirmar que esa parte esté «consumida». Caso: base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550. Las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
-- [LIRPF 56.2] — el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide. Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse. (`LeyEspanola/IRPF/Minimos.lean:442`)
+- [LIRPF 56.2] — el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide. Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse. (`LeyEspanola/IRPF/Minimos.lean:478`)
 - [LIRPF 64] [LIRPF 64.1] [LIRPF 57.2] — * Los arts. 64 y 75 no fijan un importe mínimo de las anualidades ni exigen que superen el incremento de 1.980 €, de modo que la fórmula legal, aplicada con un importe muy bajo, rebaja la cuota sin que el contribuyente soporte apenas anualidad; el modelo lo resuelve con el criterio `Criterios.anualidadesRequierenImportePositivo` y no con una regla que el texto no da. Caso: un contribuyente con 30.000 euros de base liquidable general y una anualidad por alimentos de 100 euros: con el criterio por defecto la anualidad no altera la cuota, y con la lectura literal la escala se aplica por separado a los 100 euros y al resto, de modo que la cuota baja. (`LeyEspanola/IRPF/CuotaYEscalas.lean:3`)
 
 ## Fricciones de alcance entre preceptos
@@ -620,7 +620,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 23.1] [LIRPF 13] · `Criterios.gastosDelEjercicioPrimero`
 
-- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:184`
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:237`
 - **Bifurcación:** Art. 23.1.a.1.º: el texto dice que el importe total de intereses, financiación, reparación y conservación «no podrá exceder» los rendimientos íntegros y que «el exceso se podrá deducir en los cuatro años siguientes», pero no dice qué gastos consumen primero el límite. `true` = gastos del propio ejercicio y después los excesos pendientes (lectura adoptada); `false` = primero los excesos pendientes. Caso: 6.000 € de intereses y 1.000 € de exceso pendiente del año anterior, con 5.000 € de rendimientos íntegros: con `true` se deducen 5.000 € del ejercicio, pasan al año siguiente 1.000 € de este y el exceso antiguo envejece sin consumirse; con `false` se deduce primero el exceso antiguo y pasan 2.000 € del ejercicio. Fuente: BOE-A-2006-20764, art. 23.1.a.1.º, y art. 13.a) del RD 439/2007, que limita el cómputo conjunto de cada año sin fijar el orden de consumo del exceso.
 - **Lectura por defecto:** `true`
 - **Caso:** 6.000 € de intereses y 1.000 € de exceso pendiente del año anterior, con 5.000 € de rendimientos íntegros: con `true` se deducen 5.000 € del ejercicio, pasan al año siguiente 1.000 € de este y el exceso antiguo envejece sin consumirse; con `false` se deduce primero el exceso antiguo y pasan 2.000 € del ejercicio.
@@ -629,7 +629,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Simplificación · [LIRPF 23.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
-- **Decisión:** El art. 23.2 tiene dos redacciones con efectos distintos en el tiempo: la vigente a 31 de diciembre de 2025, que la DT 38.ª.2 mantiene para los contratos celebrados entre la entrada en vigor de la Ley 12/2023, de 24 de mayo, y el 1 de diciembre de 2026, y la del texto consolidado vigente desde esa última fecha. El módulo devuelve, para cada contrato, los puntos básicos de la redacción que le corresponde según su fecha de celebración.
+- **Decisión:** El art. 23.2 tiene dos redacciones con efectos distintos en el tiempo: la vigente a 31 de diciembre de 2025, que la DT 38.ª.2 mantiene para los contratos celebrados entre la entrada en vigor de la Ley 12/2023, de 24 de mayo, y el 1 de diciembre de 2026, y la del texto consolidado vigente desde esa última fecha. El módulo devuelve, para cada contrato, la reducción de la redacción que le corresponde según su fecha de celebración: en la de 2021 son puntos básicos y en la de 2025, además, el importe puede quedar limitado a la parte proporcional de los arrendatarios de 18 a 35 años.
 - **Caso:** un contrato celebrado el 30 de noviembre de 2026 con una subida de renta del 15 por ciento en zona de mercado residencial tensionado se reduce en el 50 por ciento (redacción de 2025) y uno celebrado el 1 de diciembre de 2026 en las mismas condiciones en el 25 por ciento, por la letra a).3.º.c´) de la redacción vigente: la misma situación de hecho cambia de precepto y de cuantía.
 - **Fuente:** BOE-A-2006-20764, DT 38.ª, apartados 1 y 2; el apartado 2 fija el límite en «el 1 de diciembre de 2026».
 
@@ -647,9 +647,23 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un contrato de 1 de junio de 2024, prorrogado tácitamente con el plazo mínimo de cinco años vencido después del 1 de diciembre de 2026, se reduce en el 80 por ciento si su renta no excede del límite máximo de precios y se queda en el 50 por ciento de su redacción si la excede.
 - **Fuente:** BOE-A-2006-20764, DT 38.ª, apartado 3, y art. 23.2, párrafo sexto.
 
+#### Interpretación · [LIRPF 23.2] [LIRPF 6.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
+- **Decisión:** La redacción del art. 23.2 «vigente a 31 de diciembre de 2025» a la que remite la DT 38.ª.2 no es la del texto consolidado: es la que dio al apartado la disposición final 2.1 de la Ley 12/2023, en vigor desde el 1 de enero de 2024 según su disposición final 9, y que se mantuvo hasta la modificación del art. 6.2.2 del Real Decreto-ley 29/2026, de 6 de octubre; las anotaciones del texto consolidado no registran ninguna otra reforma del apartado en ese intervalo (la del Real Decreto-ley 26/2026, de 29 de septiembre, quedó sin efecto). Difieren en la estructura y en las cuantías: la de 2025 alcanza el 90 por ciento solo con un nuevo contrato del mismo arrendador sobre vivienda en zona de mercado residencial tensionado y con rebaja de la renta superior al 5 por ciento; la primera vez que se alquila la vivienda da el 70 por ciento, y solo si está en zona tensionada y el arrendatario tiene entre 18 y 35 años; los tramos del 100, 95 y 85 por ciento, los del incremento de renta del número 3.º y la exclusión del gran tenedor son de la redacción del texto consolidado. El módulo aplica a los contratos de la DT 38.ª.2 la primera de esas redacciones, con la maquinaria de candidatas y el orden de exclusiones de sus letras (`candidatasDel2025`, `reduccionDel2025`).
+- **Caso:** un contrato de 1 de enero de 2024 de una vivienda alquilada por primera vez en zona tensionada a un arrendatario de 40 años se reduce en el 50 por ciento —letra d) de su redacción— y el mismo contrato celebrado el 1 de diciembre de 2026, con un arrendatario de la misma edad, en el 90 por ciento de la letra b).3.º del texto consolidado; y el mismo arrendador que en 2024 rebaja la renta más del 5 por ciento en zona tensionada reduce el 90 por ciento aunque sea gran tenedor, mientras que desde el 1 de diciembre de 2026 no reduce nada.
+- **Fuente:** BOE-A-2023-12203, disposición final 2.1, que redacta el art. 23.2 aplicable a los contratos desde el 26 de mayo de 2023 (https://www.boe.es/buscar/act.php?id=BOE-A-2023-12203); BOE-A-2006-20764, DT 38.ª.2 y las anotaciones de reforma del art. 23.2 (Ley 12/2023, Real Decreto-ley 26/2026 y Real Decreto-ley 29/2026).
+
+#### Duda · [LIRPF 23.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
+- **Decisión:** La DT 38.ª.2 remite a una redacción que el texto consolidado ya no reproduce y que el módulo toma de la disposición final 2.1 de la Ley 12/2023, la única reforma del art. 23.2 que el propio texto consolidado registra entre la entrada en vigor de esa redacción (1 de enero de 2024) y el 31 de diciembre de 2025. Si apareciera otra reforma con efectos anteriores a esa fecha, la rama `.del2025` habría que rehacerla.
+- **Caso:** si una norma de 2025 hubiera elevado al 90 por ciento la primera vez que se alquila la vivienda en zona tensionada, el contrato de 2024 del ejemplo anterior daría 90.000 céntimos sobre 100.000 y no los 70.000 del 70 por ciento proporcional.
+- **Fuente:** BOE-A-2006-20764, art. 23.2 (anotaciones de reforma) y DT 38.ª.2.
+
 #### Criterio · [LIRPF 23.2] [LIRPF 10] · `Criterios.prorrogaTacitaEntraEnElMaximo`
 
-- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:197`
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:250`
 - **Bifurcación:** Art. 23.2: la regla de la prórroga tácita del art. 10 de la LAU rebaja la reducción al 80 por ciento «no obstante» las letras anteriores, mientras que la regla general manda aplicar la de mayor cuantía. `true` = la candidata del 80 por ciento entra en el máximo y se aplica solo si no procede otra mayor (lectura adoptada); `false` = el 80 por ciento sustituye a cualquier otra durante la prórroga. Caso: prórroga tácita de un contrato en zona tensionada con rebaja de renta de más del 5 por ciento: con `true` se aplica el 90 por ciento de la letra c´); con `false`, el 80 por ciento. Fuente: BOE-A-2006-20764, art. 23.2, párrafo sexto (la prórroga) y párrafo séptimo (la reducción de mayor cuantía).
 - **Lectura por defecto:** `true`
 - **Caso:** prórroga tácita de un contrato en zona tensionada con rebaja de renta de más del 5 por ciento: con `true` se aplica el 90 por ciento de la letra c´); con `false`, el 80 por ciento.
@@ -657,7 +671,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 23.2] [LIRPF 23.3] · `Criterios.arrendamientoDeViviendaAntesQueIrregularidad`
 
-- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:208`
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:261`
 - **Bifurcación:** Arts. 23.2 y 23.3: los dos apartados reducen el rendimiento neto y el texto no fija el orden. `true` = primero la reducción por arrendamiento de vivienda y después la del 30 por ciento sobre el resultado (lectura adoptada); `false` = al revés. Caso: 500.000 € de rendimiento neto positivo de un arrendamiento de vivienda con derecho al 90 por ciento y con período de generación superior a dos años, donde el tope de 300.000 € del art. 23.3 cambia el resultado: con `true` el 90 por ciento deja 50.000 € y el 30 por ciento baja 15.000 € (quedan 35.000 €); con `false` el 30 por ciento se calcula sobre los 300.000 € del tope (baja 90.000 €) y el 90 por ciento de los 410.000 € restantes baja 369.000 € (quedan 41.000 €). Fuente: BOE-A-2006-20764, art. 23.2, párrafo primero («el rendimiento neto positivo calculado con arreglo a lo dispuesto en el apartado anterior»), y art. 23.3 («los rendimientos netos»).
 - **Lectura por defecto:** `true`
 - **Caso:** 500.000 € de rendimiento neto positivo de un arrendamiento de vivienda con derecho al 90 por ciento y con período de generación superior a dos años, donde el tope de 300.000 € del art. 23.3 cambia el resultado: con `true` el 90 por ciento deja 50.000 € y el 30 por ciento baja 15.000 € (quedan 35.000 €); con `false` el 30 por ciento se calcula sobre los 300.000 € del tope (baja 90.000 €) y el 90 por ciento de los 410.000 € restantes baja 369.000 € (quedan 41.000 €).
@@ -1167,7 +1181,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Laguna · [LIRPF 56.2] · `def parteSinBase`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:442`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:478`
 - **Decisión:** el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide.
 - **Caso:** base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse.
 - **Fuente:** LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º, que solo aplican la escala a la base liquidable efectiva.
@@ -1187,14 +1201,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] · `structure Descendiente`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:583`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:619`
 - **Decisión:** el art. 58.1 asimila a la convivencia la dependencia respecto del contribuyente «salvo cuando resulte de aplicación lo dispuesto en los artículos 64 y 75», que son las especialidades de las anualidades por alimentos a los hijos; el modelo lo recoge con la marca `anualidadesPorAlimentosArt64o75`, que desactiva la asimilación.
 - **Caso:** un hijo que no convive pero depende del contribuyente genera el mínimo; si se le satisfacen anualidades por alimentos de las de los arts. 64 y 75, no.
 - **Fuente:** LIRPF art. 58.1, párrafo 2.º, y arts. 64 y 75, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] · `def minimoPorDescendientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:821`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:857`
 - **Decisión:** el art. 61 norma 4.ª da 2.400 euros por el descendiente fallecido «no obstante lo dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 58.1 y al aumento del art. 58.2. El texto no dice qué número de orden ocupaba el fallecido: el modelo entiende que los descendientes que sobreviven se ordenan entre sí, y la lectura contraria, que conserva el puesto del fallecido y lo deja vacío, queda en `Criterios.elFallecidoConservaSuOrden`.
 - **Caso:** de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido más 2.400 y 2.700 por los otros dos, en total 7.500; si el fallecido conservara el segundo puesto, serían 8.800.
 - **Fuente:** LIRPF art. 61 norma 4.ª y art. 58.1 y 58.2, texto consolidado (BOE-A-2006-20764).
@@ -1204,7 +1218,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 59.1] [LIRPF 59.2] [LIRPF 61] · `def minimoPorAscendientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:991`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1027`
 - **Decisión:** el art. 61 norma 4.ª da 1.150 euros por el ascendiente fallecido «no obstante lo dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 59.1 y al aumento del art. 59.2.
 - **Caso:** un padre de 80 años que fallece en el período aporta 1.150 euros y no 1.150 más 1.400.
 - **Fuente:** LIRPF art. 61 norma 4.ª y art. 59.1 y 59.2, texto consolidado (BOE-A-2006-20764).
@@ -1214,21 +1228,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 60.2] · `def minimoPorDiscapacidadDeDependientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1104`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1140`
 - **Decisión:** el art. 60.2 exige que el ascendiente o descendiente «genere derecho a la aplicación del mínimo a que se refieren los artículos 58 y 59»; el que ha fallecido en el período lo genera por la norma 4.ª del art. 61, de modo que también aporta el mínimo por discapacidad aunque el fallecimiento reduzca su mínimo por descendientes o ascendientes a los 2.400 o 1.150 euros.
 - **Caso:** un hijo con grado del 65 por ciento que fallece en el período aporta los 2.400 euros de la norma 4.ª y, además, 9.000 euros más 3.000 de gastos de asistencia del art. 60.2; si el fallecido no computara aquí, solo serían 2.400 euros.
 - **Fuente:** LIRPF art. 60.2, art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 60.3] · `structure Discapacidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:168`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:204`
 - **Decisión:** el art. 60.3 considera acreditado el grado igual o superior al 65 por ciento cuando la incapacidad sea declarada judicialmente «aunque no alcance dicho grado», de modo que esa marca eleva el grado a los efectos de los arts. 60.1 y 60.2.
 - **Caso:** una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente aplica 9.000 euros más 3.000 de gastos de asistencia, no 3.000.
 - **Fuente:** LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 60.3] · `structure Discapacidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:168`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:204`
 - **Decisión:** la Ley 8/2021, de 2 de junio, suprimió la incapacitación judicial y la sustituyó por las medidas de apoyo del Código Civil; el art. 60.3 sigue hablando de «personas cuya incapacidad sea declarada judicialmente» y la AEAT asimila a ese supuesto la curatela representativa establecida por resolución judicial, pero no la curatela meramente asistencial, que no acredita por sí sola ni la condición de persona con discapacidad ni el grado del 65 por ciento.
 - **Caso:** con grado reconocido del 33 por ciento y curatela representativa se aplican 9.000 euros más 3.000 de gastos de asistencia; con curatela meramente asistencial y el mismo grado, solo 3.000.
 - **Fuente:** LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764); Ley 8/2021, de 2 de junio, por la que se reforma la legislación civil y procesal para el apoyo a las personas con discapacidad en el ejercicio de su capacidad jurídica; INFORMA de la AEAT 134574, «Acreditación condición de discapacitado: incapacidad judicial».
@@ -1238,7 +1252,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 61] · `Criterios.exigeTodasLasRentasAlGradoMasCercano`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:148`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:169`
 - **Bifurcación:** Art. 61 norma 1.ª: cuando varios contribuyentes con distinto grado de parentesco concurren sobre el mismo ascendiente o descendiente, ¿han de superar los 8.000 euros de rentas todos los del grado más cercano para que el mínimo se quede en ese grado? `false` = no, basta con que uno los supere (lectura adoptada); `true` = sí, han de superarlos todos. Caso: dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000: con `false` el mínimo se queda en el grado 1 y se prorratea entre los dos; con `true` va al grado 2. Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000: con `false` el mínimo se queda en el grado 1 y se prorratea entre los dos; con `true` va al grado 2.
@@ -1246,18 +1260,40 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 61] [LIRPF 58.1] · `Criterios.elFallecidoConservaSuOrden`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:156`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:177`
 - **Bifurcación:** Art. 61 norma 4.ª: el descendiente que fallece en el período impositivo, ¿conserva su número de orden del art. 58.1, de modo que los supervivientes se ordenan como si siguiera vivo? `false` = no lo conserva (adoptado): los supervivientes se ordenan entre sí; `true` = lo conserva y su puesto queda vacío, de modo que el que le sigue pasa a la cuantía del orden que ocupa. Caso: de tres hijos fallece el segundo, de dos años: con `false` el mínimo por descendientes es de 7.500 euros (2.400 del fallecido más 2.400 y 2.700 de los otros dos); con `true`, de 8.800 (2.400 del fallecido más 2.400 y 4.000, la cuantía del tercer orden). Fuente: LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** de tres hijos fallece el segundo, de dos años: con `false` el mínimo por descendientes es de 7.500 euros (2.400 del fallecido más 2.400 y 2.700 de los otros dos); con `true`, de 8.800 (2.400 del fallecido más 2.400 y 4.000, la cuantía del tercer orden).
 - **Fuente:** LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
 
+#### Criterio · [LIRPF 61] [LIRPF 57] · `Criterios.prorrateaTambienElMinimoDelContribuyente`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:186`
+- **Bifurcación:** Art. 61: la norma 1.ª manda prorratear «el mínimo por descendientes, ascendientes o discapacidad», pero el encabezamiento del artículo habla de «los mínimos a que se refieren los artículos 57, 58, 59 y 60», entre los que está el mínimo del contribuyente. ¿Alcanza el prorrateo también a ese mínimo? `false` = no (lectura adoptada): cada contribuyente aplica íntegro su mínimo del art. 57 y el prorrateo recae solo sobre los mínimos por descendientes, ascendientes y discapacidad de ascendientes y descendientes; `true` = sí, se reparte también el mínimo del contribuyente con los concurrentes que declare `Circunstancias.concurrentes.contribuyente`. Caso: el matrimonio con tres hijos del «Ejemplo 1» del Manual de la AEAT, en declaración individual: con `false` el mínimo personal y familiar es 5.550 + 4.550 + 1.500 = 11.600 euros; con `true` sería 2.775 + 4.550 + 1.500 = 8.825 y no cuadraría con la cifra publicada. Fuente: LIRPF art. 61, encabezamiento y norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», que en la declaración individual de cada cónyuge parte de los 5.550 euros íntegros del mínimo del contribuyente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
+- **Lectura por defecto:** `false`
+- **Caso:** el matrimonio con tres hijos del «Ejemplo 1» del Manual de la AEAT, en declaración individual: con `false` el mínimo personal y familiar es 5.550 + 4.550 + 1.500 = 11.600 euros; con `true` sería 2.775 + 4.550 + 1.500 = 8.825 y no cuadraría con la cifra publicada.
+- **Fuente:** LIRPF art. 61, encabezamiento y norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», que en la declaración individual de cada cónyuge parte de los 5.550 euros íntegros del mínimo del contribuyente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
+
 #### Interpretación · [LIRPF 61] · `def gradoQueAplica`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1259`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1295`
 - **Decisión:** el art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del grado más cercano no superan los 8.000 euros. El modelo aplica esa regla grado a grado, de modo que el mínimo pasa al siguiente y, si tampoco este los supera, al primero que sí los supere; solo cuando no los supera ningún grado se queda en el más cercano, porque el texto no dice entonces a quién corresponde.
 - **Caso:** con 5.000 euros en el grado 1, 6.000 en el grado 2 y 20.000 en el grado 3, el modelo atribuye el mínimo a los del grado 3; con 5.000, 6.000 y 7.000 lo deja en el grado 1.
 - **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
+
+#### Interpretación · [LIRPF 61] · `structure ConcurrentesDelMinimo`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1496`
+- **Decisión:** el art. 61 norma 1.ª solo reparte «cuando dos o más contribuyentes tengan derecho a la aplicación del mínimo [...] respecto de los mismos ascendientes o descendientes», y cada mínimo se reparte por separado (el de descendientes entre los que tienen derecho por el mismo descendiente, el de ascendientes y el de discapacidad de dependientes con sus propios concurrentes), de modo que el modelo da una lista a cada uno y deja vacías las que no se compartan.
+- **Caso:** dos hermanos sostienen el mínimo por ascendientes de su madre, que convive solo con uno de ellos: el que convive con ella se queda los 1.150 euros enteros —lista vacía en `ascendientes`— aunque los dos hermanos compartan, en cambio, el mínimo por descendientes de sus propios hijos.
+- **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
+
+#### Interpretación · [LIRPF 61] · `def parteDelMinimo`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1525`
+- **Decisión:** como `prorrateo` da partes iguales, cualquiera de ellas vale para el declarante, y la lista ha de contenerlo con el grado de parentesco que aplica; si no lo contiene, la parte devuelta es la de otro concurrente y el modelo no puede detectarlo.
+- **Caso:** dos cónyuges con un hijo comparten el mínimo por descendientes de 2.400 euros: con `[{ grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }]` cada uno aplica 1.200 euros; con la lista vacía, 2.400.
+- **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», que reparte el mínimo por descendientes al 50 por ciento entre los dos cónyuges: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
 
 
 ### Artículo 63
@@ -1316,7 +1352,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 68] [LIRPF 67.1] [LIRPF 68.3] · `Criterios.centimoImparDelArt68ALaComunidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:150`
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:162`
 - **Bifurcación:** Reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68 entre las cuotas íntegras estatal y autonómica (arts. 67.1.a) y 77.1.a). `true` = la comunidad resta la mitad redondeada al alza, que es el complemento exacto de la mitad truncada que le da al Estado `Deducciones.DeduccionesArt68.totalEstatal` (lectura adoptada por el flujo); `false` = se usa el criterio por defecto de `CuotaYEscalas`, que también da la mitad truncada a la comunidad y deja un céntimo sin deducir. Caso: 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2). Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
 - **Lectura por defecto:** `true`
 - **Caso:** 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2).
@@ -1532,6 +1568,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** Hasta el 31 de diciembre de 2026 el art. 85.1 se aplica con un tipo único —el 2 por ciento y, si los valores catastrales se revisaron en el período o en los diez anteriores, el 1,1 por ciento— y desde el 1 de enero de 2027 con la escala por tramos que reproduce el texto consolidado: la modificación del art. 6.3.2 del Real Decreto-ley 29/2026, de 6 de octubre, tiene efectos desde esa fecha según la anotación del propio texto. El módulo selecciona la redacción por el año del período impositivo (`redaccionArt85`).
 - **Caso:** un inmueble urbano con 200.000 € de valor catastral de un municipio sin revisión imputa 4.000 € en 2026 (2 por ciento) y 2.600 € en 2027 (1,1 por ciento sobre los primeros 100.000 € y 1,5 por ciento sobre los otros 100.000 €).
 - **Fuente:** BOE-A-2006-20764, art. 85.1 y su anotación («Se modifica el apartado 1, con efectos desde 1 de enero de 2027, por el art. 6.3.2 del Real Decreto-ley 29/2026») y DA 55.ª, que habla del «porcentaje de imputación del 1,1 por ciento previsto en el artículo 85».
+
+#### Interpretación · [LIRPF 85.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
+- **Decisión:** El art. 85.1 prorratea el valor «en función del número de días que corresponda en cada período impositivo», de modo que el divisor es la duración del año a que se imputa la renta —365 días o 366 en los bisiestos— y no una constante de 365. Con un divisor fijo, un inmueble poseído los 366 días de 2024 imputaría 366/365 del valor catastral, esto es, un 2,0055 por ciento con el tipo del 2 por ciento: más que el porcentaje anual que el precepto y la DA 55.ª fijan. El módulo calcula la duración del período con `diasDelPeriodo`, que aplica la regla gregoriana completa de los años bisiestos —múltiplos de cuatro, salvo los múltiplos de cien que no lo sean de cuatrocientos: 2000 fue bisiesto y 2100 no lo será—, que es la del calendario oficial.
+- **Caso:** 46.200 € de valor catastral poseídos 90 días de 2024 imputan al 2 por ciento 227,21 € (90/366) y los mismos 90 días de 2023, 227,83 € (90/365); poseídos los 366 días de 2024, 100.000 € imputan exactamente 2.000 € y nunca más del 2 por ciento.
+- **Fuente:** BOE-A-2006-20764, art. 85.1, párrafo segundo; AEAT, Manual práctico de Renta 2024, capítulo 4, «Caso práctico» («2 % (46.200 euros × 90/366) = 227,21»), https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c04-rendimientos-capital-inmobiliario/caso-practico.html
 
 #### Interpretación · [LIRPF 85.1] · `(módulo)`
 
@@ -1990,4 +2033,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** la disposición no escribe la fecha de entrada en vigor del Real Decreto-ley, sino que remite a ella; se toma el 12 de febrero de 2012, que es el que el propio texto consolidado declara como fecha de efectos de la norma que introdujo este apartado, y el día de la publicación del Real Decreto-ley (11 de febrero de 2012) más uno, conforme a su propia disposición final.
 - **Caso:** un despido comunicado el 11 de febrero de 2012 queda fuera del apartado 1 y otro el 12 de febrero de 2012 queda dentro.
 - **Fuente:** BOE-A-2006-20764, DT 22.ª, apartado 1 («desde la entrada en vigor del Real Decreto-ley 3/2012, de 10 de febrero»), y nota de la disposición final 11.2 de la Ley 3/2012, de 6 de julio, que lo añade «con efectos desde el 12 de febrero de 2012» (BOE-A-2012-9110); Real Decreto-ley 3/2012, de 10 de febrero (BOE-A-2012-2466), disposición final quinta.
+
+
+### Disposición DT38
+
+#### Interpretación · [LIRPF DT38.2] [LIRPF 23.2] · `def candidatasDel2025`
+
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:1000`
+- **Decisión:** las letras se encadenan con «cuando no cumpliéndose los requisitos anteriores» y no con la regla de la mayor cuantía, que el texto consolidado añade después; por eso manda el orden de la lista. La letra d) es una cláusula residual —«en cualquier otro caso»—, de modo que el 50 por ciento no alcanza a la parte del rendimiento que no corresponde a los arrendatarios de 18 a 35 años cuando procede el 70 por ciento proporcional de la letra b).1.º: esa parte se queda sin reducción.
+- **Caso:** dos arrendatarios de una vivienda alquilada por primera vez en zona tensionada, uno de 30 años y otro de 45, con 10.000 € de rendimiento neto y una proporción del 50 por ciento para el de 30 años: la reducción es el 70 por ciento de 5.000 € (3.500 €) y no esa cifra más el 50 por ciento de los otros 5.000 € (6.000 €).
+- **Fuente:** BOE-A-2023-12203, disposición final 2.1, art. 23.2, letra b).1.º («esta reducción se aplicará sobre la parte del rendimiento neto que proporcionalmente corresponda a los arrendatarios que cumplan los requisitos previstos en esta letra») y letra d) («En un 50 por ciento, en cualquier otro caso»); y AEAT, Manual práctico de Renta 2025, capítulo 4, «Cuadro-resumen: reducciones por arrendamiento de viviendas del artículo 23.2 de la Ley del IRPF aplicables en 2025», que da el 70 por ciento «cuando no cumpliéndose requisitos anteriores» concurra alguno de sus supuestos y el 60 por ciento «cuando no cumpliéndose requisitos anteriores» haya rehabilitación https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/reducciones-rendimiento-neto/arrendamiento-inmuebles-destinados-vivienda/cuadro-reducciones-arrendamiento.html
 
