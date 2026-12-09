@@ -257,7 +257,7 @@ EXTERNAS = (
 RE_TITULO = re.compile(r"^## «?T[ÍI]TULO (PRELIMINAR|[IVX]+(?: BIS)?)")
 RE_CAPITULO = re.compile(r"^### CAP[ÍI]TULO ([\w]+)")
 RE_SECCION = re.compile(r"^#### \*?Secci[óo]n (\d+)")
-RE_ARTICULO = re.compile(r"^###### «?Art[íi]culo (.+?)\*?\*?$")
+RE_ARTICULO = re.compile(r"^###### «?Art[íi]culos? (.+?)\*?\*?$")
 RE_DISPOSICION = re.compile(
     r"^###### «?Disposici[óo]n (adicional|transitoria|derogatoria|final)\b(.*)$", re.I)
 RE_BLOQUE_DISP = re.compile(r"^### DISPOSICI[ÓO]N(?:ES)? (ADICIONAL|TRANSITORIA|DEROGATORIA|FINAL)"
@@ -319,6 +319,10 @@ class Apartado:
         return "\n".join(p for p in partes if p).strip()
 
 
+# «Disposición final primera. Modificación del texto refundido de la Ley del IRPF…»: el título ya
+# dice que lo que sigue es la reforma de otra norma.
+RE_ROTULO_REFORMA = re.compile(r"\bmodificaci[oó]n de|\bmodifica(?:n)? (?:el|la|los|las|un)\b|"
+                               r"\bderoga(?:cion)? ")
 RE_REFORMA = re.compile(r"\b(queda redactad|quedan redactad|se modific|se aniad|se anad|"
                         r"con la siguiente redaccion|en los siguientes terminos|quedan derogad|"
                         r"se deroga|se suprimen)", re.I)
@@ -351,7 +355,9 @@ class Precepto:
         reformada, y no se auditan: el destino no está en `fuentes/es/`."""
         if self.tipo == "articulo":
             return False
-        return bool(RE_REFORMA.search(self.texto))
+        if RE_ROTULO_REFORMA.search(sin_tilde(self.rotulo.lower())):
+            return True
+        return bool(RE_REFORMA.search(sin_tilde(self.texto.lower())))
 
     def unidades(self) -> list[tuple[str, str]]:
         """Pares (ubicación dentro del precepto, texto) sobre los que buscar remisiones.
@@ -375,7 +381,7 @@ def _clave_articulo(encabezado: str) -> tuple[str, str | None]:
     """«veintitrés.» → ("23", None); «279 a 291.» → ("279", "291"); «61 bis. X» → ("61bis", None)."""
     limpio = encabezado.strip().rstrip("*").strip().rstrip(".")
     m = re.match(r"(.+?)\s+a\s+(.+)$", limpio)
-    if m and not re.search(r"\bart[íi]culo", limpio, re.I):
+    if m:
         desde = numero_de(m.group(1).split(".")[0])
         hasta = numero_de(m.group(2).split(".")[0])
         if es_clave_numerica(desde) and es_clave_numerica(hasta):
@@ -554,8 +560,10 @@ RE_DISP_MENCION = re.compile(
     r"(\d{1,2}|[a-z]+(?:\s+[a-z]+)?)\b")
 RE_ART_MENCION = re.compile(rf"\b(?:articulos?|arts?\.)\s+({LISTA_NUMS})")
 RE_AP_MENCION = re.compile(rf"\bapartados?\s+({LISTA_NUMS})")
-RE_AP_DEL_ART = re.compile(rf"\bapartados?\s+({LISTA_NUMS})\s+(?:del|de el)\s+"
-                           rf"(?:articulo|art\.)\s+({LISTA_NUMS})")
+RE_AP_DEL_ART = re.compile(rf"\bapartados?\s+({LISTA_NUMS})\s*(?:[a-z]\))?\s+(?:del|de el)\s+"
+                           rf"(?:articulo|art\.)?\s*({LISTA_NUMS})")
+# El «artículo» puede ir detrás sin la palabra: «los apartados uno y dos del ciento treinta y ocho».
+RE_AP_DEL_NUM = re.compile(rf"\bapartados?\s+({LISTA_NUMS})\s+(?:del|de el)\s+({NUM})\b")
 RE_LETRA_DE_AP = re.compile(rf"\bletras?\s+([a-z])(?![a-z])[)]?\s+(?:del|de el)\s+apartado\s+({NUM})")
 RE_LETRA_AP_ART = re.compile(
     rf"\bletras?\s+((?:[a-z](?![a-z])[)]?(?:\s*(?:,|y|e|o|u)\s+(?=[a-z](?![a-z])\)))?)+)"
@@ -582,9 +590,9 @@ def _frases() -> list[tuple[str, Norma | bool]]:
     frases: list[tuple[str, Norma | bool]] = []
     for n in NORMAS:
         for alias in n.alias:
-            frases.append((sin_tilde(alias.lower()), n))
+            frases.append((alias, n))
     for externa in EXTERNAS:
-        frases.append((sin_tilde(externa.lower()), False))
+        frases.append((externa, False))
     return sorted(frases, key=lambda par: -len(par[0]))
 
 
@@ -605,9 +613,10 @@ def _norma_citada(trozo: str, actual: Norma) -> Norma | None | bool:
     for frase, n in FRASES:
         if frase in trozo:
             return n
-    if RE_PRESENTE_LEY.search(trozo) or RE_ESTE.search(trozo):
+    llano = sin_tilde(trozo.lower())
+    if RE_PRESENTE_LEY.search(llano) or RE_ESTE.search(llano):
         return actual
-    if RE_LEY_NUMERO.search(trozo) or RE_NORMA_GENERICA.search(trozo):
+    if RE_LEY_NUMERO.search(llano) or RE_NORMA_GENERICA.search(llano):
         return False
     return None
 
@@ -667,6 +676,12 @@ def indice(preceptos: list[Precepto]) -> dict[str, Precepto]:
         previo = indice.get(p.clave)
         if previo is None or (previo.rango_hasta and not p.rango_hasta):
             indice[p.clave] = p
+    # «Artículos 54 a 57.» es un solo encabezado que cubre los cuatro: cada uno existe (vacío).
+    for p in preceptos:
+        if not p.rango_hasta or not p.clave.isdigit() or not p.rango_hasta.isdigit():
+            continue
+        for numero in range(int(p.clave), int(p.rango_hasta) + 1):
+            indice.setdefault(str(numero), p)
     return indice
 
 
@@ -772,10 +787,11 @@ def _menciones(plano: str) -> list[_Mencion]:
         if mencion.clase != "apartado" or mencion.numeros is None:
             continue
         continuacion = plano[mencion.hasta:mencion.hasta + 48]
-        if re.match(r"\s+de[l]?\s+(?:el\s+)?(?:articulo)\s+(?:anterior|siguiente)", continuacion):
+        if re.search(r"de[l]?\s+(?:el\s+)?(?:articulo|apartado)\s+(?:anterior|siguiente)",
+                     continuacion[:45]):
             mencion.clase = "ignorar"
             continue
-        if re.match(r"\s+de\s+(?:la|el)\s+disposicion", continuacion):
+        if re.match(r"[\s.,;)]*(?:[a-z]\)\s*)?de\s+(?:la|el)\s+disposicion", continuacion):
             mencion.clase = "ignorar"
             continue
         if mencion.articulo or not mencion.numeros:
@@ -789,6 +805,34 @@ def _menciones(plano: str) -> list[_Mencion]:
             if re.fullmatch(r"[\s,;:()y]*|.*\bapartados?\b[\d\s,y]*", entre, re.S) and "." not in entre:
                 mencion.articulo = articulo.numeros[-1]
                 break
+    # «la letra c) del artículo anterior»: el artículo es el de al lado.
+    for mencion in crudas:
+        if mencion.clase != "letra" or mencion.articulo or mencion.numeros:
+            continue
+        sigue = plano[mencion.hasta:mencion.hasta + 40]
+        if re.search(r"de[l]?\s+(?:el\s+)?articulo\s+(anterior|siguiente)", sigue[:45]):
+            mencion.clase = "letra_relativa"
+            mencion.articulo = sigue  # se resuelve al vuelo en `_resolver`
+    # «apartado 2 de dicho artículo»: el artículo es el último citado en la misma unidad.
+    ultimo_articulo = None
+    for mencion in sorted(crudas, key=lambda m: m.desde):
+        if mencion.clase in ("articulo", "articulo_punto") and mencion.numeros:
+            ultimo_articulo = mencion.numeros[-1]
+        elif mencion.clase in ("apartado", "letra") and not mencion.articulo and ultimo_articulo:
+            sigue = plano[mencion.hasta:mencion.hasta + 40]
+            if re.match(r"[\s.,;)]*de\s+(?:dicho|este|el\s+mismo|aquel)\s+articulo", sigue):
+                mencion.articulo = ultimo_articulo
+    # El artículo puede estar detrás de la lista: «del apartado cuatro y el apartado cinco del
+    # artículo dieciocho». Se toma el del apartado que sí lo lleva.
+    con_articulo = [m for m in crudas if m.clase in ("apartado", "letra") and m.articulo]
+    for mencion in crudas:
+        if mencion.clase != "apartado" or mencion.articulo:
+            continue
+        for otro in con_articulo:
+            if 0 <= otro.desde - mencion.hasta <= 60 and otro is not mencion:
+                if "." not in plano[mencion.hasta:otro.desde]:
+                    mencion.articulo = otro.articulo
+                    break
     # Fuera las menciones contenidas en otra: «apartado 2» dentro de «letra a) del apartado 2».
     crudas.sort(key=lambda x: (x.desde, -(x.hasta - x.desde)))
     elegidas: list[_Mencion] = []
@@ -801,12 +845,20 @@ def _menciones(plano: str) -> list[_Mencion]:
 
 
 FIN_SINTAGMA = re.compile(r"[;.\n]|,\s+(?:que|y|con|en|a los|salvo|excepto|sin|segun|por)\b")
+# En la ventana ancha solo corta el final de la frase: un punto seguido de mayúscula.
+FIN_LARGO = re.compile(r"[;\n]|\.\s+(?:[A-ZÁÉÍÓÚ]|«)")
 
 
-def _coletilla(plano: str, fin: int) -> str:
-    """Lo que sigue a la mención y la califica: «de la Ley Orgánica 5/1985», «de esta Ley»."""
-    trozo = plano[fin:fin + 150].lstrip(" .·,;)ºª")
-    return FIN_SINTAGMA.split(trozo, maxsplit=1)[0]
+def _coletilla(texto: str, plano: str, fin: int, largo: int = 150) -> str:
+    """Lo que sigue a la mención y la califica: «de la Ley Orgánica 5/1985», «de esta Ley».
+
+    Se corta con el texto sin tildes (las pautas están escritas así) pero se devuelve el original:
+    «la Constitución» nombra la norma; «la constitución definitiva» de una mesa, no.
+    """
+    trozo = plano[fin:fin + largo].lstrip(" .·,;)ºª")
+    ini = fin + len(plano[fin:fin + largo]) - len(trozo)
+    corte = FIN_SINTAGMA.split(trozo, maxsplit=1)[0]
+    return texto[ini:ini + len(corte)]
 
 
 def _apartado_actual(unidad: str) -> str:
@@ -816,6 +868,14 @@ def _apartado_actual(unidad: str) -> str:
     if unidad.isdigit():
         return unidad
     return unidad.split(".")[0]
+
+
+def _coletilla_larga(texto: str, plano: str, fin: int, largo: int = 300) -> str:
+    """La coletilla sin cortar en los puntos de las citas («159.1»), para el segundo intento."""
+    trozo = plano[fin:fin + largo].lstrip(" .·,;)ºª")
+    ini = fin + len(plano[fin:fin + largo]) - len(trozo)
+    corte = FIN_LARGO.split(trozo, maxsplit=1)[0]
+    return texto[ini:ini + len(corte)]
 
 
 def _resolver(norma_actual: Norma, precepto: Precepto, unidad: str, mencion: _Mencion,
@@ -835,6 +895,14 @@ def _resolver(norma_actual: Norma, precepto: Precepto, unidad: str, mencion: _Me
         if hallado.sin_contenido:
             return "derogado", destino_txt
         return "resuelve", destino_txt
+
+    if mencion.clase == "letra_relativa":
+        if not precepto.clave.isdigit() or "anterior" not in (mencion.articulo or ""):
+            return "resuelve", _destino(destino, precepto.clave)
+        vecino = str(int(precepto.clave) - 1)
+        mencion.articulo = vecino
+        mencion.clase = "letra"
+        return _resolver(norma_actual, precepto, unidad, mencion, destino, corpus)
 
     if mencion.clase in ("apartado", "letra"):
         clave_art = mencion.articulo or precepto.clave
@@ -942,7 +1010,14 @@ def remisiones_de(norma_actual: Norma, preceptos: list[Precepto],
             plano = re.sub(r"(?<=\d)\.(?=\s*[ªº])", "·", plano)
             for mencion in _menciones(plano):
                 crudo = texto[mencion.desde:mencion.hasta]
-                citada = _norma_citada(_coletilla(plano, mencion.hasta), norma_actual)
+                corta = _coletilla(texto, plano, mencion.hasta)
+                citada = _norma_citada(corta, norma_actual)
+                if citada is None and not corta.strip():
+                    # El nombre de la norma puede estar más lejos («… en el artículo 149.1.4.ª y en
+                    # relación con lo dispuesto en el artículo 8.2 … , todos ellos de la
+                    # Constitución»): segundo intento con una ventana más ancha.
+                    citada = _norma_citada(_coletilla_larga(texto, plano, mencion.hasta),
+                                           norma_actual)
                 if citada is False:
                     tipo, destino_txt = "externa", _destino(norma_actual, "?")
                 else:
@@ -1075,8 +1150,19 @@ class Auditoria:
 
     @property
     def candidatos(self) -> list[Remision]:
-        """Lo que hay que triar: remisiones que no resuelven y problemas de forma."""
-        return [r for r in self.remisiones if r.tipo not in ("resuelve", "externa")] + self.forma
+        """Lo que hay que triar: remisiones que no resuelven y problemas de forma.
+
+        Sin repeticiones: dos apariciones de la misma remisión en el mismo sitio son un solo
+        hallazgo, y el TSV de candidatos también las funde.
+        """
+        filas = [r for r in self.remisiones if r.tipo not in ("resuelve", "externa")] + self.forma
+        vistas: set[tuple[str, str, str]] = set()
+        unicas: list[Remision] = []
+        for r in filas:
+            if (r.ubicacion, r.mencion, r.tipo) not in vistas:
+                vistas.add((r.ubicacion, r.mencion, r.tipo))
+                unicas.append(r)
+        return unicas
 
     @property
     def resueltas(self) -> list[Remision]:
@@ -1190,6 +1276,345 @@ def resumen(auditorias: list[Auditoria]) -> str:
         for veredicto, cuantos in sorted(cuenta.items(), key=lambda t: -t[1]):
             lineas.append(f"  {veredicto:22} {cuantos}")
     return "\n".join(lineas)
+
+
+# --------------------------------------------------------------------------------------
+# Certificados en Lean: un módulo por norma con errores, un teorema por error
+# --------------------------------------------------------------------------------------
+
+LEAN_RAIZ = RAIZ / "LeyEspanola/Redaccion.lean"
+MODULO_LEAN = RAIZ / "LeyEspanola.lean"
+IMPORT_RAIZ = "import LeyEspanola.Redaccion"
+CABECERA_LEAN = """\
+/-
+  GENERADO por `scripts/redaccion.py lean` a partir de `redaccion/hallazgos.tsv`.
+  No editar a mano: regenerar.
+-/
+"""
+VOCABULARIO = CABECERA_LEAN + """
+/-!
+# Vocabulario de los errores de redacción
+
+Lo mínimo para certificar un error de remisión: en qué estado está el precepto citado y qué
+apartados y letras tiene. Todo son datos finitos, así que cada certificado se cierra con `decide`.
+-/
+
+namespace LeyEspanola.Redaccion
+
+/-- Estado de un precepto (o de uno de sus apartados) en el texto consolidado de `fuentes/es/`. -/
+inductive Estado where
+  /-- Se aplica hoy. -/
+  | vigente
+  /-- El precepto entero está derogado: el texto dice `**(Derogado)**`. -/
+  | derogado
+  /-- El precepto o el apartado está suprimido: el texto dice `**(Suprimido)**`. -/
+  | suprimido
+  /-- Quedó sin contenido sin decir cómo. -/
+  | sinContenido
+  deriving Repr, DecidableEq
+
+/-- Una remisión en vigor solo puede cumplirse si el destino se aplica. -/
+def Estado.aplicable : Estado → Bool
+  | .vigente => true
+  | .derogado => false
+  | .suprimido => false
+  | .sinContenido => false
+
+end LeyEspanola.Redaccion
+"""
+
+
+def _envolver(texto: str, anchura: int = 96, sangria: str = "") -> list[str]:
+    """Reparte un texto en líneas de como mucho `anchura` columnas."""
+    lineas: list[str] = []
+    actual = ""
+    for palabra in _limpio(texto).split(" "):
+        if actual and len(sangria) + len(actual) + 1 + len(palabra) > anchura:
+            lineas.append(sangria + actual)
+            actual = palabra
+        else:
+            actual = f"{actual} {palabra}" if actual else palabra
+    if actual:
+        lineas.append(sangria + actual)
+    return lineas
+
+
+def _doc(cuerpo: list[str], bloque: bool = False) -> list[str]:
+    """Un docstring de Lean con esas líneas dentro."""
+    return ["/-!" if bloque else "/--", *cuerpo, "-/"]
+
+
+def _ident(texto: str) -> str:
+    """Un nombre de declaración de Lean a partir de una ubicación: «46.1.a» → «art_46_1_a»."""
+    nombre = re.sub(r"[^0-9A-Za-z]+", "_", texto).strip("_")
+    if nombre[:1].isdigit():
+        nombre = "art_" + nombre
+    return nombre
+
+
+def _estado(texto: str) -> str:
+    """El estado que declara una marca del BOE: «**(Derogado)**» → `derogado`."""
+    plano = sin_tilde(texto.lower())
+    if "derogad" in plano:
+        return "derogado"
+    if "suprimid" in plano:
+        return "suprimido"
+    if "sin contenido" in plano:
+        return "sinContenido"
+    raise SystemExit(f"no sé leer el estado de este texto: {_limpio(texto)[:80]!r}")
+
+
+def _norma_por_sigla(sigla: str) -> Norma:
+    for norma in NORMAS:
+        if norma.sigla == sigla:
+            return norma
+    raise SystemExit(f"sigla desconocida en un destino: {sigla!r}")
+
+
+@dataclass
+class _Dato:
+    """Un dato finito del texto citado, tal como lo lee el extractor, para el certificado."""
+
+    nombre: str
+    clase: str                              # «apartados» | «letras» | «estado»
+    doc: str
+    valor: list[int] | list[str] | str
+
+    def render(self) -> list[str]:
+        if self.clase == "apartados":
+            tipo, cuerpo = "List Nat", "[" + ", ".join(str(n) for n in self.valor) + "]"
+        elif self.clase == "letras":
+            tipo, cuerpo = "List String", "[" + ", ".join(f'"{v}"' for v in self.valor) + "]"
+        else:
+            tipo, cuerpo = "Estado", f".{self.valor}"
+        salida = _doc(_envolver(self.doc))
+        salida.append(f"def {self.nombre} : {tipo} :=")
+        salida.append(f"  {cuerpo}")
+        salida.append("")
+        salida.extend(self._ejemplo())
+        return salida
+
+    def _ejemplo(self) -> list[str]:
+        """Un caso que sí cumple, para que se vea que el dato no está vacío por accidente."""
+        if self.clase == "estado":
+            return _doc(_envolver(f"El dato es el que dice el texto, no un valor por defecto: "
+                                  f"`decide` lo reconoce en el constructivo `.{self.valor}`.")) + [
+                f"example : {self.nombre} = .{self.valor} := by decide", ""]
+        primero = self.valor[0]
+        if self.clase == "apartados":
+            return _doc(_envolver("El primer elemento de la lista está: no es una lista vacía.")) + [
+                f"example : ({primero} : Nat) ∈ {self.nombre} := by decide", ""]
+        return _doc(_envolver("La primera letra de la lista está: no es una lista vacía.")) + [
+            f'example : ("{primero}" : String) ∈ {self.nombre} := by decide', ""]
+
+
+def _cita(destino: str, corpus: dict[str, dict[str, Precepto]]) -> tuple[Norma, Precepto, str | None,
+                                                                        str | None]:
+    """Parte un destino («LOTC 59.3») en la norma, el precepto y —si los hay— apartado y letra."""
+    sigla, _, resto = destino.partition(" ")
+    norma = _norma_por_sigla(sigla)
+    partes = resto.split(".")
+    precepto = corpus[norma.clave].get(partes[0])
+    if precepto is None:
+        raise SystemExit(f"el destino {destino!r} de un error no existe en {norma.ruta.name}")
+    apartado = partes[1] if len(partes) > 1 else None
+    letra = partes[2] if len(partes) > 2 else None
+    return norma, precepto, apartado, letra
+
+
+def _de(nombre: str) -> str:
+    """«de» con el nombre de la norma, contraído: «del Reglamento del Senado», «de la LOPJ»."""
+    for articulo, contraido in (("el ", "del "), ("los ", "de los "), ("la ", "de la "),
+                                ("las ", "de las ")):
+        if nombre.startswith(articulo):
+            return contraido + nombre[len(articulo):]
+    return f"de {nombre}"
+
+
+def _contra(texto: str) -> str:
+    """«de» + un sintagma con artículo, contraído: «el artículo 45» → «del artículo 45»."""
+    for articulo, contraido in (("el ", "del "), ("los ", "de los "), ("la ", "de la "),
+                                ("las ", "de las ")):
+        if texto.startswith(articulo):
+            return contraido + texto[len(articulo):]
+    return f"de {texto}"
+
+
+def _etiqueta(norma: Norma, clave: str) -> str:
+    """«el artículo 87 ter de la Ley Orgánica 6/1985, del Poder Judicial», con su artículo."""
+    disposiciones = {"DA": "la disposición adicional", "DT": "la disposición transitoria",
+                     "DD": "la disposición derogatoria", "DF": "la disposición final"}
+    siglas = re.fullmatch(r"(DA|DT|DD|DF)(\d*)", clave)
+    if siglas:
+        cual = f"{disposiciones[siglas.group(1)]} {siglas.group(2)}".strip()
+    else:
+        cual = f"el artículo {re.sub(r'ter$', ' ter', clave)}"
+    return f"{cual} {_de(norma.nombre)}"
+
+
+def _certificado(fila: dict[str, str], corpus: dict[str, dict[str, Precepto]],
+                 actual: Norma) -> tuple[_Dato, str, str]:
+    """El dato, la proposición y el nombre del teorema que certifican un veredicto `error`."""
+    norma, precepto, apartado, letra = _cita(fila["destino"], corpus)
+    fichero = norma.ruta.relative_to(RAIZ).as_posix()
+    sigla = "" if norma.clave == actual.clave else norma.sigla
+    tipo = fila["tipo"]
+
+    if tipo in ("apartado_inexistente", "letra_inexistente") and apartado is None:
+        raise SystemExit(f"falta el apartado en el destino {fila['destino']!r}")
+
+    if tipo == "apartado_inexistente":
+        vigentes = sorted(int(k) for k in precepto.apartados if k.isdigit())
+        dato = _Dato(f"apartados{sigla}Art{precepto.clave}", "apartados",
+                     f"Apartados numerados que tiene {_etiqueta(norma, precepto.clave)} "
+                     f"en `{fichero}`: ni uno más. Los lee `scripts/redaccion.py` del encabezado de "
+                     f"cada apartado (`1\\.`, `2\\.`…), no de una lista escrita a mano.", vigentes)
+        return dato, f"({apartado} : Nat) ∉ {dato.nombre}", "apartado_inexistente"
+
+    if tipo == "letra_inexistente":
+        objetivo = precepto.apartados.get(apartado or "")
+        if objetivo is None:
+            raise SystemExit(f"el apartado {apartado} de {fila['destino']!r} no existe")
+        letras = [k for k in objetivo.letras if k]
+        dato = _Dato(f"letras{sigla}Art{precepto.clave}Apartado{apartado}", "letras",
+                     f"Letras que tiene el apartado {apartado} "
+                     f"{_contra(_etiqueta(norma, precepto.clave))} en `{fichero}`.", letras)
+        return dato, f'("{letra}" : String) ∉ {dato.nombre}', "letra_inexistente"
+
+    if tipo == "derogado":
+        if apartado:
+            objetivo = precepto.apartados.get(apartado)
+            if objetivo is None:
+                raise SystemExit(f"el apartado {apartado} de {fila['destino']!r} no existe")
+            texto, donde = objetivo.texto, f"del apartado {apartado} "
+        else:
+            texto, donde = precepto.texto, "del "
+        estado = _estado(texto)
+        if apartado:
+            dato = _Dato(f"estado{sigla}Art{precepto.clave}Apartado{apartado}", "estado",
+                         f"Estado {donde}{_contra(_etiqueta(norma, precepto.clave))}. El texto vigente de "
+                         f"`{fichero}` dice `{_limpio(texto)[:60]}`.", estado)
+        else:
+            dato = _Dato(f"estado{sigla}Art{precepto.clave}", "estado",
+                         f"Estado {_contra(_etiqueta(norma, precepto.clave))}. El texto vigente de "
+                         f"`{fichero}` dice `{_limpio(texto)[:60]}`.", estado)
+        return dato, f"¬ Estado.aplicable {dato.nombre}", f"destino_{estado}"
+
+    raise SystemExit(f"no sé certificar un error de tipo {tipo!r} ({fila['norma']} "
+                     f"{fila['ubicacion']}): añade el caso a `scripts/redaccion.py lean`")
+def _teorema(nombre: str, fila: dict[str, str], proposicion: str) -> list[str]:
+    """Un teorema con la ubicación, el texto de la remisión y el veredicto en el docstring."""
+    destino = fila["destino"] if fila["destino"] not in ("", "?") else "—"
+    porque = _limpio(fila["justificacion"])
+    parrafos = [f"Ubicación: `{fila['norma']} {fila['ubicacion']}`.",
+                f"Remisión: «{_limpio(fila['mencion'])}» → {destino}.",
+                f"Veredicto: `error`. {porque[:1].upper()}{porque[1:]}"]
+    cuerpo: list[str] = []
+    for parrafo in parrafos:
+        cuerpo.extend(_envolver(parrafo))
+        cuerpo.append("")
+    cuerpo.pop()
+    salida = _doc(cuerpo)
+    salida.extend([f"theorem {nombre} :", f"    {proposicion} := by decide", ""])
+    return salida
+
+
+def _modulo_lean(norma: Norma, errores: list[dict[str, str]],
+                 corpus: dict[str, dict[str, Precepto]]) -> str:
+    """El módulo `LeyEspanola/Redaccion/<Sigla>.lean`: los datos y un teorema por error."""
+    cuantos = (f"Los {len(errores)} errores" if len(errores) > 1 else "El único error")
+    salida = [CABECERA_LEAN, "import LeyEspanola.Redaccion.Vocabulario", ""]
+    salida.extend(_doc(_envolver(
+        f"Errores de redacción en {norma.nombre}.") + [""] + _envolver(
+        f"{cuantos} que el triage de `redaccion/hallazgos.tsv` marca como `error` "
+        "en esta norma, con su certificado. Cada error apunta a un precepto —o a un apartado, o a "
+        "una letra— del texto vigente: aquí va como dato finito, leído de `fuentes/es/` al generar, "
+        "y el teorema lo comprueba con `decide`. El método y los veredictos están en "
+        "`redaccion/INFORME.md`; el generador es `scripts/redaccion.py lean`."),
+        bloque=True))
+    salida.extend(["", f"namespace LeyEspanola.Redaccion.{norma.sigla}", ""])
+    datos: dict[str, _Dato] = {}
+    nombres: set[str] = set()
+    for fila in errores:
+        dato, proposicion, sufijo = _certificado(fila, corpus, norma)
+        tema = f"{fila['ubicacion']} → {fila['destino']}"
+        salida.extend([f"/-! ## {tema} -/", ""])
+        if dato.nombre not in datos:
+            datos[dato.nombre] = dato
+            salida.extend(dato.render())
+        elif datos[dato.nombre].valor != dato.valor:
+            raise SystemExit(f"dos errores piden valores distintos para {dato.nombre}")
+        nombre = f"{_ident(fila['ubicacion'])}_{sufijo}"
+        while nombre in nombres:
+            nombre += "_bis"
+        nombres.add(nombre)
+        salida.extend(_teorema(nombre, fila, proposicion))
+    salida.append(f"end LeyEspanola.Redaccion.{norma.sigla}")
+    return "\n".join(salida) + "\n"
+
+
+def _raiz_lean(por_norma: list[tuple[Norma, list[dict[str, str]]]]) -> str:
+    """El módulo `LeyEspanola/Redaccion.lean`, que importa todos los de las normas con errores."""
+    total = sum(len(e) for _, e in por_norma)
+    resumen = [f"- `{n.sigla}`: {len(e)} — {n.nombre}." for n, e in por_norma]
+    salida = [CABECERA_LEAN]
+    salida.extend(f"import LeyEspanola.Redaccion.{n.sigla}" for n, _ in por_norma)
+    salida.append("")
+    salida.extend(_doc(_envolver(
+        f"Errores de redacción de las normas de `fuentes/es/`: {total} certificados, uno por cada "
+        "veredicto `error` del triage de `redaccion/hallazgos.tsv`.") + [""] +
+        ["Importa un módulo por norma con errores:", ""] + resumen + [""] + _envolver(
+        "Cada módulo lleva los datos del precepto citado —apartados, letras o estado— y un teorema "
+        "comprobado con `decide`. El método, el recuento por norma y veredicto y la explicación de "
+        "cada error están en `redaccion/INFORME.md`.") + [""] + _envolver(
+        "Esto no es la formalización de la norma: es la prueba de que su redacción tiene las "
+        "grietas que dice el informe."), bloque=True))
+    return "\n".join(salida) + "\n"
+
+
+def generar_lean(check: bool = False) -> int:
+    """Escribe (o comprueba) los módulos de `LeyEspanola/Redaccion/` desde `hallazgos.tsv`."""
+    _, corpus = leer_todas()
+    errores = [fila for fila in leer_hallazgos().values() if fila["veredicto"] == "error"]
+    orden = {n.sigla: i for i, n in enumerate(NORMAS)}
+    errores.sort(key=lambda f: (orden[f["norma"]], _orden_ubicacion(f["ubicacion"])))
+    por_norma = [(n, [f for f in errores if f["norma"] == n.sigla]) for n in NORMAS]
+    por_norma = [(n, e) for n, e in por_norma if e]
+
+    ficheros = {DIR_LEAN / "Vocabulario.lean": VOCABULARIO}
+    for norma, suyos in por_norma:
+        ficheros[DIR_LEAN / f"{norma.sigla}.lean"] = _modulo_lean(norma, suyos, corpus)
+    ficheros[LEAN_RAIZ] = _raiz_lean(por_norma)
+
+    sobrantes = sorted(set(DIR_LEAN.glob("*.lean")) - set(ficheros)) if DIR_LEAN.is_dir() else []
+    problemas = [f"no está al día: {p.relative_to(RAIZ).as_posix()}"
+                 for p, texto in sorted(ficheros.items())
+                 if not p.exists() or p.read_text(encoding="utf-8") != texto]
+    problemas += [f"sobra: {p.relative_to(RAIZ).as_posix()} (ningún error en esa norma)"
+                  for p in sobrantes]
+    if IMPORT_RAIZ not in MODULO_LEAN.read_text(encoding="utf-8").splitlines():
+        problemas.append(f"falta «{IMPORT_RAIZ}» en LeyEspanola.lean")
+
+    if check:
+        for problema in problemas:
+            print(problema, file=sys.stderr)
+        if problemas:
+            print(f"{len(problemas)} problemas: `scripts/redaccion.py lean` los arregla",
+                  file=sys.stderr)
+            return 1
+        print(f"al día: {len(ficheros)} módulos, {len(errores)} certificados")
+        return 0
+
+    for ruta, texto in ficheros.items():
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(texto, encoding="utf-8")
+    for ruta in sobrantes:
+        ruta.unlink()
+    if IMPORT_RAIZ not in MODULO_LEAN.read_text(encoding="utf-8").splitlines():
+        print(f"añade «{IMPORT_RAIZ}» a LeyEspanola.lean", file=sys.stderr)
+    print(f"{DIR_LEAN.relative_to(RAIZ).as_posix()}/: {len(ficheros) - 1} módulos, "
+          f"{len(errores)} certificados en {len(por_norma)} normas")
+    return 0
 
 
 # --------------------------------------------------------------------------------------
