@@ -48,33 +48,56 @@ def TipoNorma.rangoDeLey : TipoNorma → Bool
   | .constitucion | .tratadoInternacional | .reglamentoParlamentario
   | .reglamentoDeAsambleaAutonomica | .reglamento => false
 
+/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
+structure CriteriosNormas where
+  /-- Art. 116 y reservas de ley (arts. 11.1, 53.1…): ¿puede el decreto con que se declara el estado de
+  alarma o de excepción cumplir una reserva de ley? `false` = no: tiene «rango o valor de ley» a
+  efectos de su control y de su fuerza frente a las leyes, pero no es la fuente con la que el Gobierno
+  regula con carácter general una materia reservada (lectura adoptada por defecto, por cautela: ninguna
+  fuente admitida dice que pueda); `true` = sí, porque la doctrina lo equipara a la ley.
+  Caso: un real decreto de declaración del estado de alarma limita con carácter general el ejercicio de
+  un derecho del Capítulo segundo (art. 53.1, «sólo por ley»): con `false` no cumple la reserva; con
+  `true` sí la cumple, aunque la STC 148/2021 le impida suspender derechos fundamentales.
+  Fuente: Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116): el ATC
+  7/2012 y la STC 83/2016 lo configuran como «una decisión o disposición con rango o valor de ley», de
+  «valor normativo equiparable, por su contenido y efectos, al de las leyes y normas asimilables»
+  «cuya aplicación puede excepcionar, suspender o modificar durante el estado de alarma»; la STC
+  148/2021 impide con él «la suspensión de la vigencia de un concreto derecho fundamental». La
+  Sinopsis no dice si puede regular una materia reservada a la ley: la cuestión queda abierta. LO
+  4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), acotan su contenido a la situación excepcional. -/
+  decretoDeEstadoSatisfaceReserva : Bool := false
+  deriving Repr, DecidableEq
+
 /-- ¿Puede esta norma cumplir una reserva de ley («sólo por ley», «la ley regulará», «mediante
-ley»)? Las de rango de ley, salvo el decreto con que se declara un estado del art. 116.
-Interpretación: el decreto de alarma o de excepción tiene «rango o valor de ley» a efectos de su
-control por el Tribunal Constitucional, pero no es una fuente con la que el Gobierno pueda
-desarrollar las materias reservadas a la ley: su contenido lo acota la LO 4/1981 y se limita a la
-situación excepcional. Por eso `rangoDeLey` (objeto del control del art. 161.1.a) y esta función
-(fuente apta para una reserva) se separan.
-Caso: un real decreto de declaración del estado de alarma no puede regular con carácter general la
-adquisición de la nacionalidad (art. 11.1, «de acuerdo con lo establecido por la ley») ni el
-ejercicio de un derecho del Capítulo segundo (art. 53.1); un decreto-ley sí cuenta como ley, con los
-límites del art. 86.1.
-Fuente: Sinopsis del art. 116 (https://constitucion.congreso.es/detalle-articulo?numero=116), que
-cita el ATC 7/2012 y la STC 83/2016 para el «rango o valor de ley» del decreto de alarma «a efectos
-de control»; LO 4/1981, arts. 1 y 6 (fuentes/es/BOE-A-1981-12774.md), que acotan su contenido. La
-exclusión como fuente de las reservas es lectura del modelo: no encontrada en las fuentes admitidas
-como regla expresa. -/
-def TipoNorma.satisfaceReservaDeLey (t : TipoNorma) : Bool :=
-  t.rangoDeLey && t != .decretoDeEstadoExcepcional
+ley»)? Las de rango de ley y, según `CriteriosNormas.decretoDeEstadoSatisfaceReserva`, el decreto con
+que se declara un estado del art. 116 (por defecto, no).
+`rangoDeLey` (objeto del control del art. 161.1.a) y esta función (fuente apta para una reserva) se
+separan porque el Tribunal Constitucional da al decreto «rango o valor de ley» y la Sinopsis no dice si
+basta para una reserva; la decisión es un criterio, no un hecho del texto.
+Caso: un decreto-ley sí cuenta como ley, con los límites del art. 86.1; un real decreto de declaración
+del estado de alarma cuenta o no según el criterio. -/
+def TipoNorma.satisfaceReservaDeLey (t : TipoNorma) (c : CriteriosNormas := {}) : Bool :=
+  t.rangoDeLey && (t != .decretoDeEstadoExcepcional || c.decretoDeEstadoSatisfaceReserva)
 
 example : TipoNorma.decretoDeEstadoExcepcional.rangoDeLey = true := by decide
 example : TipoNorma.decretoDeEstadoExcepcional.satisfaceReservaDeLey = false := by decide
+/-- Con la lectura que equipara el decreto de estado a la ley, sí la cumple. -/
+example : TipoNorma.decretoDeEstadoExcepcional.satisfaceReservaDeLey
+    { decretoDeEstadoSatisfaceReserva := true } = true := by decide
 example : TipoNorma.decretoLey.satisfaceReservaDeLey = true := by decide
 example : TipoNorma.reglamento.satisfaceReservaDeLey = false := by decide
 
-/-- Lo que cumple una reserva de ley tiene rango de ley. -/
-theorem TipoNorma.rangoDeLey_de_satisfaceReserva {t : TipoNorma} (h : t.satisfaceReservaDeLey = true) :
+/-- Lo que cumple una reserva de ley tiene rango de ley, sea cual sea el criterio. -/
+theorem TipoNorma.rangoDeLey_de_satisfaceReserva {t : TipoNorma} {c : CriteriosNormas}
+    (h : t.satisfaceReservaDeLey c = true) :
     t.rangoDeLey = true := by
   cases t <;> simp_all [TipoNorma.satisfaceReservaDeLey, TipoNorma.rangoDeLey]
+
+/-- El decreto de estado cumple una reserva de ley exactamente si se adopta la lectura que lo equipara
+a la ley: el resultado depende del criterio y de nada más. -/
+theorem TipoNorma.decretoDeEstado_satisfaceReserva_sii (c : CriteriosNormas) :
+    TipoNorma.decretoDeEstadoExcepcional.satisfaceReservaDeLey c = true ↔
+      c.decretoDeEstadoSatisfaceReserva = true := by
+  simp [TipoNorma.satisfaceReservaDeLey, TipoNorma.rangoDeLey]
 
 end LeyEspanola

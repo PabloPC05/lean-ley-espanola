@@ -148,6 +148,18 @@ structure Criterios where
   cierre» del «principio de plenitud del ordenamiento». Las dos primeras no figuran en la Sinopsis
   consultada, pero son doctrina asentada y por eso la lectura se adopta (regla 3). -/
   supletoriedadSinExcepciones : Bool := false
+  /-- Art. 142: «fundamentalmente» no da cifra, y el umbral de la fracción de ingresos que han de
+  proceder de tributos propios y participaciones lo fija quien aplique el modelo (`umbral`). Queda
+  abierto si basta con alcanzarlo. `false` = hay que superarlo (lectura adoptada por defecto, porque
+  «fundamentalmente» es más que una parte igual); `true` = basta con alcanzarlo.
+  Caso: un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos:
+  con el umbral de la mitad y `false` no se nutre «fundamentalmente» de ellos; con `true` sí.
+  Fuente: Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142) y la
+  STC 126/2019 que cita: la autonomía financiera local se ejerce «fundamentalmente, mediante tributos
+  propios», sin ningún porcentaje; el Texto Refundido de la Ley Reguladora de las Haciendas Locales
+  (fuentes/es/BOE-A-2004-4214.md) no fija umbral alguno para el art. 142. Cuestión abierta: ni el `>`
+  ni el `≥` tienen respaldo en las fuentes admitidas. -/
+  bastaAlcanzarElUmbral : Bool := false
 
 /-! ## La planta territorial (arts. 137-142) -/
 
@@ -632,19 +644,24 @@ en los del Estado y de las Comunidades Autónomas. «Fundamentalmente» no da ci
 como parámetro (`umbral`), expresado como la fracción num/den de los ingresos totales que ha de
 proceder de esos dos recursos.
 
-Interpretación: se exige superar el umbral, no alcanzarlo —«fundamentalmente» es más que una
-parte igual—, y los datos han de ser coherentes (los dos recursos no pueden sumar más que el total).
+Criterio: `Criterios.bastaAlcanzarElUmbral` decide si hay que superar el umbral (`false`, por defecto)
+o basta alcanzarlo (`true`). Los datos han de ser coherentes en las dos lecturas (los dos recursos no
+pueden sumar más que el total).
 Caso: un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos no se
-nutre «fundamentalmente» de ellos con este umbral, y sí con uno que exija alcanzar la mitad.
-Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 142
-(https://constitucion.congreso.es/detalle-articulo?numero=142) no da ningún umbral porcentual: solo
-cita «fundamentalmente, mediante tributos propios» en la STC 126/2019, y ni el `>` ni el `≥` tienen
-respaldo. -/
-def HaciendaLocal.NutridaFundamentalmente (umbral : Fraccion) (h : HaciendaLocal) : Prop :=
-  h.Coherente ∧ umbral.den * (h.tributosPropios + h.participacion) > umbral.num * h.total
+nutre «fundamentalmente» de ellos con el umbral de la mitad por defecto, y sí con `true`.
+Fuente: Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142), que no da
+ningún umbral porcentual y cita «fundamentalmente, mediante tributos propios» (STC 126/2019); el
+TRLRHL (fuentes/es/BOE-A-2004-4214.md) tampoco. -/
+def HaciendaLocal.NutridaFundamentalmente (umbral : Fraccion) (h : HaciendaLocal)
+    (c : Criterios := {}) : Prop :=
+  h.Coherente ∧
+    (if c.bastaAlcanzarElUmbral then umbral.den * (h.tributosPropios + h.participacion) ≥ umbral.num * h.total
+     else umbral.den * (h.tributosPropios + h.participacion) > umbral.num * h.total)
 
-instance (umbral : Fraccion) (h : HaciendaLocal) : Decidable (h.NutridaFundamentalmente umbral) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (umbral : Fraccion) (h : HaciendaLocal) (c : Criterios) :
+    Decidable (h.NutridaFundamentalmente umbral c) := by
+  unfold HaciendaLocal.NutridaFundamentalmente
+  infer_instance
 
 /-- Con el umbral de la mitad: 600 de 1000 basta. -/
 example : (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩ := by decide
@@ -655,13 +672,33 @@ example : ¬ (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨2
 /-- Los datos incoherentes no valen, aunque salgan por encima del umbral. -/
 example : ¬ (⟨900, 900, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩ := by decide
 
+/-- Con la lectura que basta alcanzar el umbral, justo la mitad sí llega. -/
+example : (⟨500, 0, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩
+    { bastaAlcanzarElUmbral := true } := by decide
+/-- Y superándolo, las dos lecturas coinciden. -/
+example : (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨1, 2⟩
+    { bastaAlcanzarElUmbral := false } := by decide
+/-- Con un umbral de dos tercios, 600 de 1000 no basta en ninguna lectura. -/
+example : ¬ (⟨500, 100, 1000⟩ : HaciendaLocal).NutridaFundamentalmente ⟨2, 3⟩
+    { bastaAlcanzarElUmbral := true } := by decide
+
 /-- Una Hacienda local que se financie de otra cosa no cumple el art. 142, sea cual sea el umbral que
-se adopte para «fundamentalmente». -/
+se adopte para «fundamentalmente» y cualquiera que sea el criterio, siempre que el umbral no sea nulo
+(con umbral cero y la lectura «basta alcanzarlo» nada exigiría). -/
 theorem sin_tributos_ni_participacion_no_cumple (umbral : Fraccion) (h : HaciendaLocal)
+    (c : Criterios) (hu : 0 < umbral.num) (ht : 0 < h.total)
     (h1 : h.tributosPropios = 0) (h2 : h.participacion = 0) :
-    ¬ h.NutridaFundamentalmente umbral := by
+    ¬ h.NutridaFundamentalmente umbral c := by
   rintro ⟨_, hle⟩
-  simp [h1, h2] at hle
+  have : 0 < umbral.num * h.total := Nat.mul_pos hu ht
+  cases hc : c.bastaAlcanzarElUmbral <;> simp [hc, h1, h2] at hle <;> omega
+
+/-- Lo que se supera, se alcanza: la lectura que exige superar el umbral es más estricta. -/
+theorem superar_implica_alcanzar (umbral : Fraccion) (h : HaciendaLocal) :
+    h.NutridaFundamentalmente umbral { bastaAlcanzarElUmbral := false } →
+      h.NutridaFundamentalmente umbral { bastaAlcanzarElUmbral := true } := by
+  rintro ⟨hc, hg⟩
+  exact ⟨hc, by simp at hg ⊢; omega⟩
 
 /-! ## El acceso a la autonomía (arts. 143-146) -/
 
@@ -1124,12 +1161,18 @@ structure AsambleaDelEstatuto where
 provincias afectadas y de los Diputados y Senadores elegidos en ellas; no admite otros miembros.
 
 Interpretación: se exige que las dos representaciones tengan algún miembro, porque la asamblea las
-compone y una de ellas vacía no compondría nada.
+compone y una de ellas vacía no compondría nada: es la lectura literal del texto, no una exigencia
+añadida.
 Caso: una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador no elabora el
 proyecto; con una lectura menos exigente, sí.
-Fuente: no encontrada en las fuentes admitidas. La Sinopsis del art. 146
-(https://constitucion.congreso.es/detalle-articulo?numero=146) reproduce la composición y no dice si
-han de estar presentes las dos representaciones; el «y» del texto es conjuntivo. -/
+Fuente: CE 146: la asamblea está «compuesta por los miembros de la Diputación u órgano interinsular
+de las provincias afectadas y por los Diputados y Senadores elegidos en ellas», con una «y» conjuntiva
+que hace de las dos representaciones componentes de la asamblea; Sinopsis del art. 146
+(https://constitucion.congreso.es/detalle-articulo?numero=146), que la reproduce como «una asamblea
+integrada por los miembros de las Diputaciones provinciales u órganos interinsulares [...] y por los
+diputados y senadores elegidos en ellas», y cita la STC 89/1984, que la califica de «órgano nuevo y
+autónomo» respecto de las entidades impulsoras. Ni la Sinopsis ni la STC la formulan expresamente
+como regla de composición mínima: es el sentido literal del «y». -/
 def AsambleaDelEstatuto.BienCompuesta (a : AsambleaDelEstatuto) : Prop :=
   a.ajenos = 0 ∧ 0 < a.miembrosDeLasDiputaciones ∧ 0 < a.diputadosYSenadores
 
