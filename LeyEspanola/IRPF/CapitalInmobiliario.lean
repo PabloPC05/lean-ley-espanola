@@ -25,7 +25,7 @@ Se formaliza:
   redacciones a las que remite la DT 38.ª ([LIRPF DT38.1], [LIRPF DT38.2]), la del 80 por ciento de
   la prórroga tácita ([LIRPF 23.2]) y su aplicación, con independencia de la fecha del contrato, a las
   prórrogas cuyo plazo mínimo de cinco años del art. 9 de la LAU se produzca después del 1 de diciembre
-  de 2026 ([LIRPF DT38.3]), los requisitos de la autoliquidación previa al procedimiento y del art. 17.6
+  de 2026 ([LIRPF DT38, párrafo tercero]), los requisitos de la autoliquidación previa al procedimiento y del art. 17.6
   de la LAU, y la regla de la reducción de mayor cuantía ([LIRPF 23.2]);
 * la reducción del 30 por ciento por rendimientos con período de generación superior a dos años o
   notoriamente irregulares, con el tope de 300.000 euros ([LIRPF 23.3]);
@@ -825,13 +825,13 @@ por ciento. -/
 def candidataProrrogaTacita (d : ArrendamientoDeVivienda) : CandidataDeReduccion :=
   if prorrogaTacitaDelOchentaPorCiento d then ⟨reduccionPorProrrogaTacita, false⟩ else ⟨0, false⟩
 
-/-- [LIRPF DT38.3] La reducción del 80 por ciento de la prórroga tácita alcanza, con independencia de la
+/-- [LIRPF DT38, párrafo tercero] La reducción del 80 por ciento de la prórroga tácita alcanza, con independencia de la
 fecha en que se celebró el contrato, a los rendimientos de la prórroga cuyo plazo mínimo de cinco años
 del art. 9 de la LAU se produce con posterioridad al 1 de diciembre de 2026. -/
 def prorrogaTacitaDeLaDT38punto3 (d : ArrendamientoDeVivienda) : Bool :=
   prorrogaTacitaDelOchentaPorCiento d && d.plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026
 
-/-- [LIRPF 23.2] [LIRPF DT38.3] Reducción del art. 23.2 en las redacciones a las que remiten los
+/-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] Reducción del art. 23.2 en las redacciones a las que remiten los
 apartados 1 y 2 de la DT 38.ª cuando la prórroga tácita abre el 80 por ciento de la DT 38.ª.3: entra en
 la regla de la reducción de mayor cuantía con el criterio sobre la prórroga tácita. -/
 def reduccionDeUnaRedaccionAnterior (d : ArrendamientoDeVivienda) (base : Centimos)
@@ -1051,24 +1051,24 @@ example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1
 /-- [LIRPF 23.2] Sin otra reducción mayor, la prórroga tácita aplica el 80 por ciento. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 1000, ultimaRentaDelContratoAnteriorActualizada := euros 1000, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
 
-/-- [LIRPF DT38.3] Un contrato de 1 de junio de 2024 prorrogado tácitamente con el plazo mínimo de cinco
+/-- [LIRPF DT38, párrafo tercero] Un contrato de 1 de junio de 2024 prorrogado tácitamente con el plazo mínimo de cinco
 años del art. 9 de la LAU vencido después del 1 de diciembre de 2026 se reduce en el 80 por ciento,
 aunque su redacción de 2025 solo diera el 50 por ciento. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 6, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026 := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
 
-/-- [LIRPF DT38.3] El mismo contrato de 2024 cuya prórroga tácita no alcanza el plazo mínimo posterior al
+/-- [LIRPF DT38, párrafo tercero] El mismo contrato de 2024 cuya prórroga tácita no alcanza el plazo mínimo posterior al
 1 de diciembre de 2026 queda en el 50 por ciento de su redacción. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2024, 6, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 500 := by decide
 
-/-- [LIRPF DT38.3] La regla no distingue fechas: un contrato de 2020, sujeto al 60 por ciento de la
+/-- [LIRPF DT38, párrafo tercero] La regla no distingue fechas: un contrato de 2020, sujeto al 60 por ciento de la
 DT 38.ª.1, se reduce igualmente en el 80 por ciento durante esa prórroga. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2020, 1, 1⟩, rentaInicial := euros 1000, prorrogaTacitaDelArt10LAU := true, plazoMinimoDeCincoAniosVencidoTrasElUnoDeDiciembreDe2026 := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 = euros 800 := by decide
 
-/-- [LIRPF 23.2] [LIRPF DT38.3] Con el criterio contrario, el 80 por ciento de la prórroga tácita
+/-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] Con el criterio contrario, el 80 por ciento de la prórroga tácita
 sustituye al 90 por ciento de la letra c´) en lugar de entrar en el máximo. -/
 example : reduccionPorArrendamientoDeVivienda { fechaDeCelebracion := ⟨2027, 1, 10⟩, rentaInicial := euros 900, ultimaRentaDelContratoAnteriorActualizada := euros 1000, nuevoContratoDelMismoArrendador := true, zonaDeMercadoResidencialTensionado := true, prorrogaTacitaDelArt10LAU := true, rentaNoExcedeDelLimiteMaximoDePrecios := true } (euros 1000) 0 { prorrogaTacitaEntraEnElMaximo := false } = euros 800 := by decide
 
-/-- [LIRPF 23.2] [LIRPF DT38.3] Con el criterio adoptado, la reducción de la DT 38.ª.3 nunca rebaja la
+/-- [LIRPF 23.2] [LIRPF DT38, párrafo tercero] Con el criterio adoptado, la reducción de la DT 38.ª.3 nunca rebaja la
 que ya daba la redacción aplicable al contrato. -/
 theorem prorrogaTacitaDeLaDT38punto3NoReduceLaReduccion (d : ArrendamientoDeVivienda) (base : Centimos)
     (puntos : PuntosBasicos) (c : Criterios) (h : c.prorrogaTacitaEntraEnElMaximo = true) :

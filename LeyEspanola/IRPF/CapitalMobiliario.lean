@@ -141,10 +141,23 @@ Laguna:
   práctico de Renta de la AEAT; la lectura literal sigue disponible con
   `Criterios.edad70AplicaOcho := false` y `porcentajeVitaliciaLiteral`, y entonces esa edad se queda
   sin porcentaje, de modo que la elección entre ambas cambia el resultado del módulo.
+  Caso: renta vitalicia inmediata de 100.000 euros constituida a los 70 años exactos: con el criterio
+  por defecto el porcentaje es el 8 % (8.000 euros de renta anual) y con la lectura literal la tabla
+  no le da ninguno.
+  Fuente: LIRPF art. 25.3.a).2.º (BOE-A-2006-20764): la tabla salta de «entre 66 y 69 años» (6 %) a
+  «más de 70 años» (8 %) sin fila para los 70 exactos; el Manual práctico de Renta de la AEAT aplica
+  esa edad al 8 %, que es la lectura adoptada por defecto.
 * El art. 25.3.a).4.º manda incrementar el porcentaje «en la rentabilidad obtenida hasta la
   constitución de la renta, en la forma que reglamentariamente se determine», y la ley no fija ni el
   método de cálculo ni el período de reparto: lo hace el art. 18 del Reglamento del Impuesto, que es
   el que el modelo aplica.
+  Caso: renta diferida constituida con 100.000 euros de primas cuyo valor actual financiero-actuarial
+  al constituirse es de 106.000: la rentabilidad de 6.000 euros se reparte linealmente en los diez
+  primeros años de cobro, y sin esa regla no hay forma de decidir en cuántos años se integra.
+  Fuente: art. 18 del Reglamento del IRPF (RD 439/2007, BOE-A-2007-6820), que desarrolla el primer
+  párrafo del art. 25.3.a).4.º de la Ley: determina la rentabilidad por diferencia con las primas
+  satisfechas y la reparte linealmente en los diez primeros años de cobro (o en los años de duración
+  de la renta temporal, con ese máximo).
 
 No formalizado:
 * [LIRPF 25.2.a.1] no formalizado en parte: se formaliza el momento del endoso o transmisión del

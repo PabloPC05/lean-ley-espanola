@@ -135,6 +135,12 @@ Laguna:
   1.980 €, de modo que la fórmula legal, aplicada con un importe muy bajo, rebaja la cuota sin que el
   contribuyente soporte apenas anualidad; el modelo lo resuelve con el criterio
   `Criterios.anualidadesRequierenImportePositivo` y no con una regla que el texto no da.
+  Caso: un contribuyente con 30.000 euros de base liquidable general y una anualidad por alimentos de
+  100 euros: con el criterio por defecto la anualidad no altera la cuota, y con la lectura literal la
+  escala se aplica por separado a los 100 euros y al resto, de modo que la cuota baja.
+  Fuente: LIRPF arts. 64.1 y 75.1 (BOE-A-2006-20764), que aplican la escala a la anualidad y al resto
+  de la base sin exigir importe mínimo ni relación con el incremento de 1.980 € del mínimo personal y
+  familiar (art. 57.2).
 -/
 
 namespace LeyEspanola.IRPF.CuotaYEscalas

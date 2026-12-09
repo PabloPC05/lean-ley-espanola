@@ -997,7 +997,7 @@ example : ValoracionYLoterias.importeDelContribuyente ValoracionYLoterias.premio
     euros 50000 := by
   decide
 
-/-- [LIRPF 41.1] Propiedad de seguridad: en el premio en especie la base imponible, incrementada en
+/-- [LIRPF 41] Propiedad de seguridad: en el premio en especie la base imponible, incrementada en
 el ingreso a cuenta, nunca es menor que el exceso puesto de manifiesto. -/
 theorem baseImponibleEspecieCubreElExceso (exceso : Nat) :
     exceso ≤ ValoracionYLoterias.baseImponibleEspecie exceso := by
@@ -1272,7 +1272,7 @@ example : RegimenesTransitorios.enElAmbito ⟨1994, 12, 31⟩ true = false := by
 /-- [LIRPF DT12] El bien afecto a actividades económicas queda excluido del régimen transitorio. -/
 example : RegimenesTransitorios.enElAmbito ⟨1990, 1, 1⟩ false = false := by decide
 
-/-- [LIRPF DT9.3] El límite de 400.000 euros de la disposición transitoria novena es el último euro
+/-- [LIRPF DT9] El límite de 400.000 euros de la disposición transitoria novena es el último euro
 valorado conforme a la anterior ordenación. -/
 example : RegimenesTransitorios.limiteDeCuatrocientosMil = euros 400000 := by decide
 
