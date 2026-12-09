@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 228 (55 criterios, 74 interpretaciones, 77 simplificaciones, 4 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 226 (55 criterios, 74 interpretaciones, 79 simplificaciones, 0 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1441. Casos (`example`): 2924.
+Estado de `lake build`: compila. Teoremas: 1456. Casos (`example`): 2936.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -63,7 +63,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (b) Comprobación mecánica (scripts)
 
-- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que solo se cita como «no formalizado» (`scripts/norma.py cobertura`): Apartados citados: 433/641 (68 %); formalizados ejecutables: 258/641 (40 %); citados como no formalizado: 175/641 (27 %)
+- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que solo se cita como «no formalizado» (`scripts/norma.py cobertura`): Apartados citados: 504/641 (79 %); formalizados ejecutables: 329/641 (51 %); citados como no formalizado: 175/641 (27 %)
 - **Cobertura de los artículos** (`--rango 1-108`): Apartados citados del rango 1-108: 322/322 (100 %); formalizados ejecutables: 183/322 (57 %); citados como no formalizado: 139/322 (43 %)
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 641 apartados coinciden con el manifiesto
@@ -71,7 +71,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 228; con fuente verificable: 228; sin ella: 0.
+- Decisiones interpretativas en el código: 226; con fuente verificable: 226; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -95,7 +95,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 68.6] [LIRPF 67.1] — * La deducción por alquiler de la vivienda habitual del art. 68.6, vigente desde 2026, se resta íntegra de la cuota íntegra estatal (art. 67.1.a), mientras que la del régimen transitorio de la DT 15.ª se rige por la redacción a 31 de diciembre de 2014, que la repartía entre las dos cuotas. Además, el art. 68.6 y la DT 15.ª son incompatibles para la misma vivienda y período. Caso: quien celebró el contrato en 2014 no puede aplicar el art. 68.6 por esa vivienda, y quien lo celebró en 2024 no puede aplicar la DT 15.ª. (`LeyEspanola/IRPF/Deducciones.lean:3`)
 - [LIRPF 73] [LIRPF 62] [LIRPF 74.1] [LIRPF 76] — la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero, aunque la cuota íntegra estatal del art. 62 sea positiva. El flujo no puede rellenarla: el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad conforme a la Ley 22/2009. Caso: el escenario `asalariadoSimple` con `escalas := {}` da una cuota íntegra estatal de 2.425,50 euros y una autonómica de 0, cuando la misma escala estatal aplicada como autonómica da 2.425,50 en las dos. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
 - [LIRPF 99.5] [LIRPF 79.1] — el art. 99.5 limita qué retención es deducible y el art. 79.1.e) la resta sin mirar cómo se practicó. `PagosACuenta.retencionDeducible` aplica la elevación al íntegro del art. 99.5 y decide entre lo retenido y lo que debió retenerse según quién causó el defecto; `CuotaYEscalas.MinoracionesCuotaDiferencial` recibe el importe ya resuelto en sus campos y no llama a esa función, de modo que el encadenamiento es responsabilidad del flujo y ningún módulo lo comprueba. Caso: una paga de 3.000 euros de una Administración Pública satisfecha sin retención por error de la habilitación. El flujo debe pasar a `retencionesEIngresosACuenta` el resultado de `retencionDeducible`, que es 0; si pasa la retención que debió practicarse, 570 euros, la cuota diferencial baja en esa cuantía. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
-- — — * La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
+- [LIRPF DA33.2] [LIRPF DA33.7] — * [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF DA33.7] — el apartado libera de autoliquidar los premios de cuantía «inferior» al importe exento, mientras que el apartado 2 exime los de importe «igual o inferior»; el criterio `Criterios.exentoIgualObligaAutoliquidar` parametriza ambos extremos (`true` = literal, obliga por cuota cero; `false` = no obliga). Caso: premio de 40.000 euros sin retención: con `c.exentoIgualObligaAutoliquidar = true` la obligación existe; con `false`, no. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:941`)
 
 ## Remisiones a normas externas
