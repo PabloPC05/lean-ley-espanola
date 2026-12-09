@@ -19,6 +19,7 @@ import LeyEspanola.IRPF.PagosACuenta
 import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
 import LeyEspanola.IRPF.Remisiones
+import LeyEspanola.IRPF.Disposiciones
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
@@ -49,4 +50,7 @@ Comprende los 20 módulos temáticos bajo `LeyEspanola/IRPF/`:
 * `RegimenesTransitorios`: DT 2.ª, DT 9.ª, DT 12.ª y DT 22.ª.
 * `Remisiones`: las 340 citas de la ley a normas externas, con su clase (remisión o simple mención) y su
   motivo, generadas desde `fuentes/remisiones/IRPF.tsv`.
+* `Disposiciones`: las disposiciones adicionales, transitorias, derogatorias y finales con regla vigente
+  (DA 2.ª, 4.ª, 5.ª, 6.ª, 7.ª, 15.ª, 17.ª, 18.ª, 20.ª, 23.ª, 37.ª, 54.ª, 59.ª y 60.ª; DT 1.ª, 3.ª, 5.ª y
+  8.ª; DD 1.ª y 2.ª; DF 7.ª y 8.ª) y la lista razonada de las que no la tienen.
 -/

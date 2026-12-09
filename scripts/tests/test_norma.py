@@ -144,9 +144,18 @@ class LeyDelIRPF(unittest.TestCase):
         ley = norma.LEYES["IRPF"]
         self.assertEqual(norma.ruta_manifiesto(ley.norma).name, "BOE-A-2006-20764.tsv")
 
-    def test_el_irpf_se_comprueba_en_su_rango_de_articulos_y_la_ce_entera(self):
-        self.assertEqual(norma.LEYES["IRPF"].rango, "1-108")
+    def test_las_dos_leyes_se_comprueban_enteras(self):
+        # `comprobar.sh` no recorta el IRPF a los artículos: con rango None se mide la ley entera,
+        # disposiciones adicionales, transitorias, derogatorias y finales incluidas.
+        self.assertIsNone(norma.LEYES["IRPF"].rango)
         self.assertIsNone(norma.LEYES["CE"].rango)
+
+    def test_el_irpf_tiene_apartados_en_las_disposiciones(self):
+        apartados = [a for p in norma.leer(norma.LEYES["IRPF"].norma) for a in p.apartados()]
+        disposiciones = [a for a in apartados if not a.split(".")[0].isdigit()]
+        self.assertGreater(len(disposiciones), 300)
+        self.assertIn("DA60.1", disposiciones)
+        self.assertIn("DF8.2", disposiciones)
 
     def test_una_ley_desconocida_lo_dice(self):
         with self.assertRaises(SystemExit):

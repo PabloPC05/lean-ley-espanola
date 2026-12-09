@@ -15,7 +15,7 @@
   scripts/norma.py desfase                 apartados cuyo texto cambió desde el manifiesto y
                                            qué declaraciones .lean los citan
   scripts/norma.py rango                   el rango que se comprueba de la ley cuando no se le da
-                                           otro (`comprobar.sh` lo usa: 1-108 en el IRPF, nada en la CE)
+                                           otro (`comprobar.sh` lo usa: las dos leyes enteras)
 
 Las normas que tienen formalización en Lean están en `LEYES` y se eligen con `--ley` (por
 defecto, la Constitución): cada una fija su texto en `fuentes/es/`, el directorio de módulos que
@@ -120,7 +120,7 @@ class Ley:
     norma: Path           # texto consolidado en fuentes/es/
     modulo: str           # directorio de módulos que la formaliza
     cita: re.Pattern      # citas de sus apartados en los .lean
-    rango: str | None     # rango que comprueba `comprobar.sh` si no se le da otro
+    rango: str | None     # tramo que comprueba `comprobar.sh` si no se le da otro; None = la ley entera
     ejemplo: str          # apartado de ejemplo en la cabecera del manifiesto
     articulos: int        # número del último artículo (para no leer como cita un «art. 190»)
 
@@ -143,7 +143,7 @@ LEYES = {
     "IRPF": Ley(clave="IRPF", nombre="la Ley 35/2006, del IRPF", sigla="LIRPF",
                 norma=RAIZ / "fuentes/es/BOE-A-2006-20764.md", modulo="LeyEspanola/IRPF",
                 cita=re.compile(r"\[LIRPF (\d+(?:\s?(?:bis|ter))?|D[ATDF]\d*)(?:\.(\d+))?[^\]]*\]"),
-                rango="1-108", ejemplo="23.2", articulos=108),
+                rango=None, ejemplo="23.2", articulos=108),
 }
 
 

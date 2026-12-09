@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 221 (54 criterios, 74 interpretaciones, 77 simplificaciones, 4 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 223 (54 criterios, 75 interpretaciones, 78 simplificaciones, 4 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1416. Casos (`example`): 2853.
+Estado de `lake build`: compila. Teoremas: 1456. Casos (`example`): 2944.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -40,6 +40,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/CapitalMobiliario.lean` | 77 | 195 |
 | `LeyEspanola/IRPF/CuotaYEscalas.lean` | 92 | 101 |
 | `LeyEspanola/IRPF/Deducciones.lean` | 87 | 227 |
+| `LeyEspanola/IRPF/Disposiciones.lean` | 29 | 85 |
 | `LeyEspanola/IRPF/Exenciones.lean` | 56 | 127 |
 | `LeyEspanola/IRPF/GananciasPatrimoniales.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/Gestion.lean` | 98 | 267 |
@@ -49,6 +50,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
 | `LeyEspanola/IRPF/RegimenesInternacionales.lean` | 154 | 118 |
 | `LeyEspanola/IRPF/RegimenesTransitorios.lean` | 71 | 86 |
+| `LeyEspanola/IRPF/Remisiones.lean` | 11 | 6 |
 | `LeyEspanola/IRPF/RendimientosTrabajo.lean` | 24 | 111 |
 | `LeyEspanola/IRPF/RentasEnEspecie.lean` | 58 | 113 |
 | `LeyEspanola/IRPF/Tipos.lean` | 4 | 7 |
@@ -61,15 +63,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (b) Comprobación mecánica (scripts)
 
-- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 433/641 (68 %), de ellos marcados «no formalizado»: 175
-- **Cobertura de los artículos** (`--rango 1-108`): Apartados citados del rango 1-108: 322/322 (100 %), de ellos marcados «no formalizado»: 139
+- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 641/641 (100 %), de ellos marcados «no formalizado»: 344
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 641 apartados coinciden con el manifiesto
 - **Remisiones sin tipar** (`-- ENLACE`): 10
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 221; con fuente verificable: 221; sin ella: 0.
+- Decisiones interpretativas en el código: 223; con fuente verificable: 223; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -92,13 +93,23 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ## Remisiones a normas externas
 
-340 remisiones (registro revisado en `fuentes/remisiones/IRPF.tsv`, sin registro tipado en Lean todavía): reglamentoEjecutivo 189, textoRefundido 52, normaConcreta 50, tratado 13, leyTributaria 13, leyPresupuestos 11, normaComunitaria 6, leyOrganica 4, constitucion 2.
+340 citas externas —270 remision, 70 mencion (registro revisado en `fuentes/remisiones/IRPF.tsv`, tipado en `LeyEspanola/IRPF/Remisiones.lean`, con la clase y el motivo de cada mención fijados por teoremas): reglamentoEjecutivo 189, textoRefundido 52, normaConcreta 50, tratado 13, leyTributaria 13, leyPresupuestos 11, normaComunitaria 6, leyOrganica 4, constitucion 2.
 
 | Norma vigente que las desarrolla | Apartados |
 |---|---|
 | Real Decreto 439/2007, de 30 de marzo, por el que se aprueba el Reglamento del Impuesto sobre la Renta de las Personas Físicas y se modifica el Reglamento de Planes y Fondos de Pensiones, aprobado por Real Decreto 304/2004, de 20 de febrero (BOE-A-2007-6820) | [LIRPF 7] [LIRPF 14.1] [LIRPF 14.3] [LIRPF 16.2] [LIRPF 17.1] [LIRPF 18.2] [LIRPF 19.2] [LIRPF 23.1] [LIRPF 23.2] [LIRPF 23.3] [LIRPF 25.3] [LIRPF 26.2] [LIRPF 29.2] [LIRPF 30.1] [LIRPF 30.2] [LIRPF 31.1] [LIRPF 32.1] [LIRPF 32.2] [LIRPF 35.1] [LIRPF 37.1] [LIRPF 38.1] [LIRPF 38.2] [LIRPF 38.3] [LIRPF 42.3] [LIRPF 43.1] [LIRPF 51.3] [LIRPF 51.4] [LIRPF 51.5] [LIRPF 60.3] [LIRPF 68.2] [LIRPF 68.4] [LIRPF 81.5] [LIRPF 81bis.4] [LIRPF 90.1] [LIRPF 90.3] [LIRPF 92.8] [LIRPF 93.1] [LIRPF 93.2] [LIRPF 93.3] [LIRPF 94.1] [LIRPF 94.3] [LIRPF 95bis.2] [LIRPF 95bis.4] [LIRPF 95bis.6] [LIRPF 96.1] [LIRPF 96.2] [LIRPF 96.3] [LIRPF 97.6] [LIRPF 98.5] [LIRPF 99.2] [LIRPF 99.3] [LIRPF 99.7] [LIRPF 99.8] [LIRPF 99.10] [LIRPF 100.1] [LIRPF 100.2] [LIRPF 100.5] [LIRPF 101.1] [LIRPF 101.2] [LIRPF 101.5] [LIRPF 101.6] [LIRPF 101.11] [LIRPF 104.2] [LIRPF 104.3] [LIRPF 104.4] [LIRPF 104.5] [LIRPF 105.1] [LIRPF 105.2] [LIRPF DA3] [LIRPF DA10.4] [LIRPF DA10.5] [LIRPF DA10.6] [LIRPF DA11.2] [LIRPF DA13.1] [LIRPF DA13.2] [LIRPF DA13.3] [LIRPF DA13.4] [LIRPF DA13.5] [LIRPF DA13.6] [LIRPF DA13.7] [LIRPF DA22] [LIRPF DA26.3] [LIRPF DA26.6] [LIRPF DA31.2] [LIRPF DA35.2] [LIRPF DA35.3] [LIRPF DA42.1] [LIRPF DA42.4] [LIRPF DA45.2] [LIRPF DA47.2] [LIRPF DA47.3] [LIRPF DA56.1] [LIRPF DA56.2] [LIRPF DA57.2] [LIRPF DA58.6] [LIRPF DA64.1] [LIRPF DA67.1] [LIRPF DT19.1] [LIRPF DF2.10] [LIRPF DF2.18] [LIRPF DF2.22] [LIRPF DF3.2] [LIRPF DF3.5] [LIRPF DF3.6] [LIRPF DF5.2] [LIRPF DF5.3] [LIRPF DF5.5] [LIRPF DF5.6] |
 
 ## Decisiones por artículo
+
+
+### Artículo 2
+
+#### Interpretación · [LIRPF 2.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Disposiciones.lean:3`
+- **Decisión:** la DA 37.ª exige que el inmueble se haya adquirido «a partir de la entrada en vigor del Real Decreto-Ley 18/2012», que el texto no fecha; se toma el 12 de mayo de 2012, día de su publicación en el BOE, porque los reales decretos-leyes entran en vigor el día de su publicación salvo que dispongan otra cosa.
+- **Caso:** un inmueble comprado el 11 de mayo de 2012 no entra en la exención del 50 por ciento y uno comprado el 12 de mayo sí.
+- **Fuente:** Real Decreto-ley 18/2012, de 11 de mayo, de medidas urgentes para la reducción del déficit público, publicado en el BOE de 12 de mayo de 2012 (https://www.boe.es/buscar/doc.php?id=BOE-A-2012-6376) y art. 2.1 del Código Civil.
 
 
 ### Artículo 5
@@ -1726,6 +1737,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Lectura por defecto:** `true`
 - **Caso:** resto de 5 céntimos: con `true` se minoran 3 céntimos la cuota estatal y 2 la autonómica; con `false`, al contrario.
 - **Fuente:** LIRPF DA 48.ª.1.4.º (BOE-A-2006-20764): «se minorará la cuota íntegra estatal del Impuesto en la proporción que representen las cuotas del Impuesto sobre la Renta de no Residentes respecto de la cuantía total ... y el resto minorará la cuota íntegra estatal y autonómica por partes iguales».
+
+#### Simplificación · — · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Disposiciones.lean:3`
+- **Decisión:** los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como en todo `LeyEspanola/IRPF/`.
+- **Caso:** el 30 por ciento de 150.000 euros (15.000.000 de céntimos) da 4.500.000 céntimos, los 45.000 euros que como máximo reduce la DA 60.ª; la multiplicación es exacta y no hay céntimos que redondear.
+- **Fuente:** `LeyEspanola/IRPF/Tipos.lean` y BOE-A-2006-20764, DA 60.ª, apartado 1.
 
 #### Simplificación · — · `(módulo)`
 
