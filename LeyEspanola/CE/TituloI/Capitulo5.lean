@@ -5,6 +5,7 @@ import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Derechos
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloV
 
 /-!
 # Título I. Capítulo quinto. Suspensión de los derechos y libertades (art. 55)
@@ -231,12 +232,26 @@ intervención de comunicaciones del art. 18.1 de la LO 4/1981 no procede, aunque
 18.3 es suspendible en esa coyuntura.
 Fuente: CE 116.3; LO 4/1981, arts. 13.2.a, 14, 17.1 y 18.1 (fuentes/es/BOE-A-1981-12774.md);
 Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
--- ENLACE: CE art. 116 (TituloV) -/
+La declaración del estado y la determinación de sus efectos son las del art. 116.3, que formaliza
+`TituloV.Excepcion`; ver `la_excepcion_conforme_determina_los_efectos_suspendibles`. -/
 def suspendibleEnCoyuntura (c : Coyuntura) (d : Derecho) : Bool :=
   match c.estado with
   | some .excepcion => suspendibleEn .excepcion d
   | some .sitio => suspendibleEn .sitio d
   | _ => false
+
+/-- [CE 55.1] [CE 116.3] Una declaración de excepción conforme al art. 116.3
+(`TituloV.Excepcion.Conforme`) determina expresamente sus efectos, y es sobre ese estado sobre el que
+el modelo dice qué derechos pueden suspenderse: el domicilio (18.2) sí, y la detención del art. 17.3
+no, que solo cede en estado de sitio. -/
+theorem la_excepcion_conforme_determina_los_efectos_suspendibles (e : TituloV.Excepcion)
+    (h : e.Conforme) :
+    e.efectosDeterminados = true ∧
+      suspendibleEnCoyuntura { estado := some .excepcion } { articulo := 18, apartado := some 2 } =
+        true ∧
+      suspendibleEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
+        false :=
+  ⟨h.2.2.1, by decide, by decide⟩
 
 /-- Sin estado declarado no hay suspensión de derechos. -/
 theorem sin_estado_no_hay_suspension (c : Coyuntura) (h : c.estado = none) (d : Derecho) :

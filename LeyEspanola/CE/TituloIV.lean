@@ -1048,7 +1048,13 @@ inductive Suceso where
   /-- Celebración de elecciones generales. -/
   | eleccionesGenerales
   /-- Pérdida de la confianza parlamentaria: cuestión de confianza negada o moción de censura
-  adoptada. -- ENLACE: CE arts. 112-114 (TituloV.lean) -/
+  adoptada ([CE 112], [CE 113], [CE 114]).
+  -- ENLACE: CE arts. 112-114 (TituloV). Se mantiene por un ciclo de importaciones: `TituloV`
+  importa `TituloIV` (usa su investidura y su Gobierno), así que `TituloIV` no puede importar
+  `TituloV` para tomar de allí la cuestión de confianza y la moción de censura. El suceso es un
+  único caso: lo que lo causa (votación negada o censura adoptada, con sus mayorías y plazos) lo
+  decide `TituloV`, que ya enlaza en sentido contrario: `TituloV` (art. 114.2) usa este suceso en
+  `situacionDelGobierno .perdidaDeConfianza`. -/
   | perdidaDeConfianza
   | dimisionDelPresidente
   | fallecimientoDelPresidente

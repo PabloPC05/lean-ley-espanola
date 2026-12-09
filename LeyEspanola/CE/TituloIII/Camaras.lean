@@ -6,6 +6,11 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Quorum
 import LeyEspanola.Nucleo.Sufragio
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloII
+import LeyEspanola.CE.TituloIII.Leyes
+import LeyEspanola.CE.TituloIII.Tratados
+import LeyEspanola.CE.TituloV
+import LeyEspanola.CE.TituloVIII
 
 /-!
 # Título III. Capítulo primero. De las Cámaras (arts. 66-80)
@@ -1607,14 +1612,11 @@ theorem no_hay_sesion_extraordinaria_con_el_orden_agotado :
 /-- [CE 74.2] Materias en que las Cámaras deciden por separado y, si discrepan, actúa una Comisión
 Mixta. Las dos últimas están en el Título VIII y se citan por remisión. -/
 inductive MateriaDeAcuerdo where
-  /-- [CE 94.1] Autorización previa de las Cortes para obligarse por determinados tratados.
-  -- ENLACE: CE art. 94 (TituloIII.Tratados) -/
+  /-- [CE 94.1] Autorización previa de las Cortes para obligarse por determinados tratados. -/
   | tratados
-  /-- [CE 145.2] Autorización de los acuerdos de cooperación entre Comunidades Autónomas.
-  -- ENLACE: CE art. 145 (TituloVIII) -/
+  /-- [CE 145.2] Autorización de los acuerdos de cooperación entre Comunidades Autónomas. -/
   | acuerdosDeCooperacion
-  /-- [CE 158.2] Distribución de los recursos del Fondo de Compensación.
-  -- ENLACE: CE art. 158 (TituloVIII) -/
+  /-- [CE 158.2] Distribución de los recursos del Fondo de Compensación. -/
   | fondoDeCompensacion
   deriving Repr, DecidableEq
 
@@ -1632,32 +1634,23 @@ de su ámbito la ley orgánica prevista en el art. 57.5 CE»; CE art. 57.5 («se
 orgánica»). -/
 inductive CompetenciaDeLaCorona where
   /-- [CE 57.3] Provisión de la sucesión en la Corona, extinguidas todas las líneas llamadas en
-  Derecho.
-  -- ENLACE: CE art. 57.3 (TituloII) -/
+  Derecho. -/
   | sucesionEnLaCorona
-  /-- [CE 57.4] Prohibición del matrimonio de quien tiene derecho a la sucesión en el trono.
-  -- ENLACE: CE art. 57.4 (TituloII) -/
+  /-- [CE 57.4] Prohibición del matrimonio de quien tiene derecho a la sucesión en el trono. -/
   | prohibicionDeMatrimonio
-  /-- [CE 59.2] Reconocimiento de la inhabilitación del Rey para ejercer su autoridad.
-  -- ENLACE: CE art. 59.2 (TituloII) -/
+  /-- [CE 59.2] Reconocimiento de la inhabilitación del Rey para ejercer su autoridad. -/
   | inhabilitacionDelRey
-  /-- [CE 59.3] Nombramiento de la Regencia cuando no hay persona a quien corresponda.
-  -- ENLACE: CE art. 59.3 (TituloII) -/
+  /-- [CE 59.3] Nombramiento de la Regencia cuando no hay persona a quien corresponda. -/
   | nombramientoDeLaRegencia
-  /-- [CE 60.1] Nombramiento del tutor del Rey menor.
-  -- ENLACE: CE art. 60.1 (TituloII) -/
+  /-- [CE 60.1] Nombramiento del tutor del Rey menor. -/
   | nombramientoDeTutor
-  /-- [CE 61.1] Proclamación del Rey y juramento ante las Cortes Generales.
-  -- ENLACE: CE art. 61.1 (TituloII) -/
+  /-- [CE 61.1] Proclamación del Rey y juramento ante las Cortes Generales. -/
   | juramentoDelRey
-  /-- [CE 61.2] Juramento del Príncipe heredero al alcanzar la mayoría de edad.
-  -- ENLACE: CE art. 61.2 (TituloII) -/
+  /-- [CE 61.2] Juramento del Príncipe heredero al alcanzar la mayoría de edad. -/
   | juramentoDelPrincipeHeredero
-  /-- [CE 61.2] Juramento del Regente o Regentes al hacerse cargo de sus funciones.
-  -- ENLACE: CE art. 61.2 (TituloII) -/
+  /-- [CE 61.2] Juramento del Regente o Regentes al hacerse cargo de sus funciones. -/
   | juramentoDelRegente
-  /-- [CE 63.3] Autorización previa para que el Rey declare la guerra y haga la paz.
-  -- ENLACE: CE art. 63.3 (TituloII) -/
+  /-- [CE 63.3] Autorización previa para que el Rey declare la guerra y haga la paz. -/
   | declaracionDeGuerraYPaz
   deriving Repr, DecidableEq
 
@@ -1679,8 +1672,7 @@ no legislativas del Título II atribuidas a las Cortes Generales, que son las de
 `CompetenciaDeLaCorona`. -/
 inductive AsuntoCortes where
   /-- [CE 74.1] Competencia no legislativa del Título II: sucesión, Regencia, tutor del Rey,
-  juramentos y declaración de guerra o paz.
-  -- ENLACE: CE arts. 57.3, 57.4, 59.2, 59.3, 60.1, 61.1, 61.2 y 63.3 (TituloII) -/
+  juramentos y declaración de guerra o paz. -/
   | corona (c : CompetenciaDeLaCorona)
   /-- [CE 74.1] Asunto legislativo: no va a sesión conjunta. -/
   | legislativo
@@ -1748,6 +1740,85 @@ theorem inicia_el_congreso_los_tratados : camaraQueInicia .tratados = .congreso 
 /-- Los acuerdos entre Comunidades Autónomas se tramitan iniciando por el Senado. -/
 theorem inicia_el_senado_la_cooperacion :
     camaraQueInicia .acuerdosDeCooperacion = .senado := by decide
+
+/-! ### Las decisiones del art. 74 frente a las definiciones de los otros títulos
+
+Las competencias de `CompetenciaDeLaCorona` y las materias de `MateriaDeAcuerdo` se definen aquí por
+el art. 74; las reglas de fondo de cada una viven en su título y se importan. Estos teoremas
+comprueban que el modelo de este módulo y el del título correspondiente hablan de lo mismo. -/
+
+/-- [CE 74.2] [CE 94.1] Un tratado político exige autorización previa de las Cortes
+(`TituloIII.Tratados.Tratado.RequiereAutorizacionPrevia`), y esa autorización se decide con
+iniciativa del Congreso y por separado en cada Cámara, no en sesión conjunta. -/
+theorem el_tratado_que_exige_autorizacion_va_por_el_74_2 (t : TituloIII.Tratados.Tratado)
+    (c : TituloIII.Tratados.Criterios) (h : t.politico = true) :
+    t.RequiereAutorizacionPrevia c ∧ requiereSesionConjunta (.acuerdoEntreCamaras .tratados) = false ∧
+      camaraQueInicia .tratados = .congreso :=
+  ⟨Or.inl h, rfl, rfl⟩
+
+/-- [CE 74.2] [CE 145.2] Los acuerdos de cooperación entre Comunidades necesitan siempre
+autorización de las Cortes (`TituloVIII.Convenio.NecesitaAutorizacionDeLasCortes`), que se tramita
+iniciando por el Senado y no en sesión conjunta. -/
+theorem el_acuerdo_de_cooperacion_va_por_el_74_2 (previsto comunicado : Bool) :
+    (TituloVIII.Convenio.mk .acuerdoDeCooperacion previsto comunicado).NecesitaAutorizacionDeLasCortes ∧
+      requiereSesionConjunta (.acuerdoEntreCamaras .acuerdosDeCooperacion) = false ∧
+        camaraQueInicia .acuerdosDeCooperacion = .senado :=
+  ⟨TituloVIII.el_acuerdo_de_cooperacion_siempre_necesita_autorizacion previsto, rfl, rfl⟩
+
+/-- [CE 74.2] [CE 158.2] El Fondo de Compensación conforme al art. 158.2 lo distribuyen las Cortes
+Generales (`TituloVIII.FondoDeCompensacion.Conforme`); la distribución se decide por separado en cada
+Cámara, iniciando por el Senado. -/
+theorem el_fondo_de_compensacion_va_por_el_74_2 (f : TituloVIII.FondoDeCompensacion)
+    (h : f.Conforme) :
+    f.distribuidor = .cortesGenerales ∧
+      requiereSesionConjunta (.acuerdoEntreCamaras .fondoDeCompensacion) = false ∧
+        camaraQueInicia .fondoDeCompensacion = .senado :=
+  ⟨TituloVIII.el_fondo_lo_distribuyen_las_cortes f h, rfl, rfl⟩
+
+/-- [CE 74.1] [CE 57.3] [CE 57.4] [CE 59.2] [CE 59.3] Las competencias de las Cortes sobre la
+sucesión y la Regencia son las que el Título II formaliza: proveer la sucesión extinguidas las líneas
+(`TituloII.via`), prohibir con el Rey el matrimonio del llamado (`TituloII.ExcluidoPorMatrimonio`),
+reconocer la inhabilitación del Rey (`TituloII.regentePorInhabilitacion`) y nombrar la Regencia
+(`TituloII.RegenciaPorLasCortes.Conforme`); todas se ejercen en sesión conjunta. -/
+theorem la_sucesion_y_la_regencia_de_las_cortes_van_en_sesion_conjunta :
+    TituloII.via [] = .cortesGenerales ∧
+      requiereSesionConjunta (.corona .sucesionEnLaCorona) = true ∧
+      ¬ TituloII.ExcluidoPorMatrimonio ⟨true, false, true⟩ ∧
+      TituloII.ExcluidoPorMatrimonio ⟨true, true, true⟩ ∧
+      requiereSesionConjunta (.corona .prohibicionDeMatrimonio) = true ∧
+      (∀ (h padre madre : Option TituloII.Persona) (l : List TituloII.Descendiente)
+        (c : TituloII.Criterios),
+        TituloII.regentePorInhabilitacion false h padre madre l c = none) ∧
+      requiereSesionConjunta (.corona .inhabilitacionDelRey) = true ∧
+      (∀ r : TituloII.RegenciaPorLasCortes, r.Conforme → r.nombradaPorLasCortes = true) ∧
+      requiereSesionConjunta (.corona .nombramientoDeLaRegencia) = true :=
+  ⟨by decide, rfl, by decide, by decide, rfl,
+    fun h padre madre l c => TituloII.sin_las_cortes_no_hay_regencia h padre madre l c, rfl,
+    fun _ h => h.2.1, rfl⟩
+
+/-- [CE 74.1] [CE 61.1] [CE 61.2] [CE 63.3] El juramento ante las Cortes y la autorización de la
+guerra y la paz son las del Título II: el Rey jura ante las Cortes (`TituloII.MomentoDelJuramento`) y
+el art. 62 remite la guerra y la paz a la autorización previa de las Cortes (`TituloII.RequisitoDe`);
+ambos van en sesión conjunta. -/
+theorem el_juramento_y_la_guerra_van_en_sesion_conjunta :
+    ¬ TituloII.MomentoDelJuramento .rey 40 false ∧ TituloII.MomentoDelJuramento .rey 40 true ∧
+      requiereSesionConjunta (.corona .juramentoDelRey) = true ∧
+      requiereSesionConjunta (.corona .juramentoDelPrincipeHeredero) = true ∧
+      requiereSesionConjunta (.corona .juramentoDelRegente) = true ∧
+      TituloII.RequisitoDe .declararLaGuerra = .previaAutorizacionDeLasCortes ∧
+      TituloII.RequisitoDe .hacerLaPaz = .previaAutorizacionDeLasCortes ∧
+      requiereSesionConjunta (.corona .declaracionDeGuerraYPaz) = true :=
+  ⟨by decide, by decide, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- [CE 74.1] [CE 60.1] Nombrar tutor al Rey menor es de las Cortes Generales en defecto de tutor
+testamentario y de progenitor viudo (`TituloII.tutor` con `porLasCortes`), y se decide en sesión
+conjunta. -/
+theorem el_tutor_de_las_cortes_va_en_sesion_conjunta :
+    TituloII.tutor { porLasCortes := some TituloII.elAbuelo } = some TituloII.elAbuelo.persona ∧
+      TituloII.tutor { testamentario := some TituloII.elAbuelo, porLasCortes := some TituloII.laMinistra } =
+        some TituloII.elAbuelo.persona ∧
+      requiereSesionConjunta (.corona .nombramientoDeTutor) = true := by
+  decide
 
 /-- [CE 74.2] Tramitación de una decisión de las del apartado 2 del art. 74. Hay dos votaciones
 sucesivas de las Cámaras —el texto inicial y el que presenta la Comisión Mixta— y, si ninguna
@@ -2257,8 +2328,8 @@ inductive FuncionDiputacion where
   /-- [CE 73.2] Pedir sesión extraordinaria fuera del período de sesiones. -/
   | pedirSesionExtraordinaria
   /-- [CE 78.2] Asumir las facultades de la Cámara disuelta o con mandato expirado, de acuerdo con
-  los arts. 86 y 116 (corresponden a la Diputación Permanente del Congreso).
-  -- ENLACE: CE art. 86 (TituloIII.Leyes) y art. 116 (TituloV) -/
+  los arts. 86 y 116 (corresponden a la Diputación Permanente del Congreso). Su regla se comprueba contra `TituloV.titularCompetencias` (art. 116.5) y
+  `TituloIII.Leyes.DecretoLey` (art. 86.2) más abajo. -/
   | asumirFacultades (motivo : MotivoSuplencia)
   /-- [CE 78.2] Tramitar por la Diputación Permanente del Senado un decreto-ley ya convalidado como
   proyecto de ley por el procedimiento de urgencia, si el Congreso así lo acordó (art. 86.3; RS art.
@@ -2350,6 +2421,25 @@ theorem el_senado_no_asume_facultades_del_86_y_116 (e : EstadoCamara) (m : Motiv
     (hs : e.camara = .senado) :
     ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades m) e := by
   simp [FuncionDiputacion.PuedeEjercerla, hs]
+
+/-- [CE 78.2] [CE 116.5] Cuando el art. 116.5 atribuye a la Diputación Permanente las competencias
+del Congreso (`TituloV.titularCompetencias`), la Cámara está disuelta o con el mandato expirado: el
+mismo requisito que este módulo exige a `asumirFacultades`. -/
+theorem la_asuncion_del_116_5_habilita_la_suplencia (e : EstadoCamara) (s : Bool)
+    (h : TituloV.titularCompetencias e.disuelta e.mandatoExpirado s = .diputacionPermanente) :
+    e.HabilitaSuplencia := by
+  unfold EstadoCamara.HabilitaSuplencia
+  cases hd : e.disuelta <;> cases hm : e.mandatoExpirado <;> cases s <;>
+    simp_all [TituloV.titularCompetencias]
+
+/-- [CE 78.2] [CE 86.2] La convalidación de un decreto-ley por la Diputación Permanente del Congreso
+no suple la convocatoria que el art. 86.2 exige al Congreso no reunido
+(`TituloIII.Leyes.DecretoLey.SometidoAlCongreso`): sin Congreso reunido, el sometimiento depende de
+que se le haya convocado al efecto. -/
+theorem sin_congreso_reunido_el_sometimiento_es_la_convocatoria (d : TituloIII.Leyes.DecretoLey)
+    (h : d.congresoReunido = false) :
+    d.SometidoAlCongreso ↔ d.congresoConvocadoAlEfecto = true := by
+  simp [TituloIII.Leyes.DecretoLey.SometidoAlCongreso, h]
 
 /-- [CE 78.2] En período ordinario de sesiones la Diputación Permanente no puede pedir sesión
 extraordinaria. -/
