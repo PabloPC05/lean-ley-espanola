@@ -43,8 +43,9 @@ Se formaliza:
   retenciones, ingresos a cuenta y pagos fraccionados ([LIRPF 79]);
 * la deducción por doble imposición internacional: la menor de las dos cantidades (impuesto satisfecho en
   el extranjero y tipo medio efectivo aplicado a la parte de base liquidable gravada en el extranjero),
-  con el tipo medio efectivo diferenciado por clases de renta y la regla del establecimiento permanente
-  ([LIRPF 80.1], [LIRPF 80.2], [LIRPF 80.3]).
+  con el tipo medio efectivo de cada clase de renta calculado sobre la parte de cuota líquida que se le
+  atribuye en proporción a su cuota íntegra (el reparto del Modelo 100) y la regla del establecimiento
+  permanente ([LIRPF 80.1], [LIRPF 80.2], [LIRPF 80.3]).
 
 No formalizado:
 - [LIRPF 72.2] no formalizado en su cuantía: la obligación de presentar autoliquidaciones
@@ -68,6 +69,12 @@ Simplificaciones:
   Caso: una cuota de 3.055,50 € sobre una base liquidable de 30.000 € da un tipo medio exacto del
   10,185 %, que el modelo expresa como 10,18 % (1.018 puntos básicos) en vez de 10,19 %.
   Fuente: LIRPF arts. 63.2, 74.2 y 80.2 (BOE-A-2006-20764): «se expresará con dos decimales».
+* El reparto de la cuota líquida del art. 80.2 se trunca al céntimo en cada clase, de modo que la suma de
+  las cuotas atribuidas puede quedarse un céntimo por debajo de la cuota líquida total.
+  Caso: 7.330,25 € de cuota líquida total repartidos entre una clase con 6.430,25 € de cuota íntegra
+  (5.337,93 €) y otra con 2.400 € (1.992,31 €) suman 7.330,24 €.
+  Fuente: LIRPF art. 80.2 (BOE-A-2006-20764); Ley 46/1998, art. 11 (redondeo al céntimo más próximo); el
+  céntimo no repartido no altera el tipo medio de ninguna de las dos clases.
 * La escala autonómica general es un parámetro (`EscalasAutonomicas.general`), porque el art. 74.1.1.º
   remite a las escalas «que, conforme a lo previsto en la Ley 22/2009, … hayan sido aprobadas por la
   Comunidad Autónoma»; el único módulo de escala autonómica que fija la propia ley es el de Ceuta y
@@ -113,6 +120,16 @@ Interpretaciones:
   sobre el conjunto.
   Fuente: LIRPF art. 80.2 (BOE-A-2006-20764): «A tal fin, se deberá diferenciar el tipo de gravamen que
   corresponda a las rentas generales y del ahorro, según proceda».
+* El art. 80.2 no dice cómo se reparte la cuota líquida total entre las dos clases de renta. Se adopta el
+  reparto del Modelo 100, que atribuye a cada clase la parte de la cuota líquida proporcional a su cuota
+  íntegra (`cuotaLiquidaAtribuida`), porque sin él el tipo medio de una clase se calcula sobre una cuota
+  que no es la suya.
+  Caso: el ejemplo del Manual práctico de Renta 2025 da 1.885,20 € de deducción con el reparto (889,20 € por
+  la renta general y 996,00 € por la del ahorro) y 2.180 € sin él, que es lo que sale de aplicar a cada
+  clase los 7.330,25 € de cuota líquida total.
+  Fuente: LIRPF art. 80.2 (BOE-A-2006-20764); Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por
+  doble imposición internacional», letras B.1 y B.2
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/deducciones-cuota-liquida-total/deduccion-doble-imposicion-internacional/ejemplo-deduccion-doble-imposicion-internacional.html).
 * El art. 77.1.a) ordena restar el 50 % del importe total de las deducciones de los apartados 2 a 5 del
   art. 68 sin fijar el reparto del céntimo impar con la otra mitad del art. 67.1.a); la bifurcación queda
   en `Criterios.centimoImparDeLaMitadAlEstado`.
@@ -156,11 +173,14 @@ structure Criterios where
   empateDeDiasSeResuelvePorViviendaHabitual : Bool := true
   /-- Art. 80.1.b) y 80.2: ¿el límite del tipo medio efectivo se aplica por clases de renta (general y del
   ahorro) por separado, como pide diferenciar el tipo (lectura adoptada), o sobre el conjunto de la base
-  liquidable? `true` = por clases.
+  liquidable? `true` = por clases, cada una con el tipo medio de la cuota líquida que se le atribuye
+  (`cuotaLiquidaAtribuida`); `false` = el tipo medio de la cuota líquida total sobre la base liquidable total.
   Caso: 10.000 € de renta general al 20 % y 10.000 € de renta del ahorro al 10 %: con `true` el límite es
   2.000 € + 1.000 €; con `false`, 3.000 € sobre el conjunto.
   Fuente: LIRPF art. 80.2 (BOE-A-2006-20764): «se deberá diferenciar el tipo de gravamen que corresponda a
-  las rentas generales y del ahorro, según proceda». -/
+  las rentas generales y del ahorro, según proceda»; Manual práctico de Renta 2025, cap. 18, «Ejemplo:
+  Deducción por doble imposición internacional», letras B.1 y B.2, que atribuye a cada clase su parte de la
+  cuota líquida antes de calcular el tipo medio. -/
   tipoMedioDeDobleImposicionPorClaseDeRenta : Bool := true
   /-- Art. 77.1.a) frente al art. 67.1.a): reparto del céntimo impar de la mitad de las deducciones de los
   apartados 2 a 5 del art. 68. `true` = la mitad estatal se lleva el céntimo impar (lectura adoptada);
@@ -1493,23 +1513,79 @@ structure RentaGravadaEnElExtranjero where
   impuestoSatisfechoEnElExtranjero : Centimos := 0
   deriving Repr, DecidableEq
 
-/-- [LIRPF 80.2] Tipo medio efectivo de gravamen: el resultado de multiplicar por 100 el cociente de dividir
-la cuota líquida total por la base liquidable, expresado en puntos básicos con dos decimales. -/
-def tipoMedioEfectivo (cuotaLiquidaTotal baseLiquidable : Centimos) : PuntosBasicos :=
-  tipoMedio cuotaLiquidaTotal baseLiquidable
+/-- [LIRPF 80.2] Cuota líquida atribuida a una clase de renta: la parte de la cuota líquida total que
+corresponde a la cuota íntegra de esa clase, en proporción a la cuota íntegra total, truncada al céntimo. Si
+la cuota íntegra total es cero, no hay cuota que atribuir.
 
-/-- [LIRPF 80.1.b)] Límite de la deducción: el resultado de aplicar el tipo medio efectivo de gravamen a la
-parte de base liquidable gravada en el extranjero. -/
-def limiteDobleImposicion (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal
-    baseLiquidable : Centimos) : Centimos :=
-  aplicarPB r.baseGravadaEnElExtranjero (tipoMedioEfectivo cuotaLiquidaTotal baseLiquidable)
+Interpretación: el art. 80.2 manda «diferenciar el tipo de gravamen que corresponda a las rentas generales y
+del ahorro», pero no dice cómo se reparte entre las dos clases la cuota líquida total. Se adopta el reparto
+con el que opera el Modelo 100: la cuota líquida de cada clase es la cuota líquida total multiplicada por el
+cociente entre su cuota íntegra y la cuota íntegra total.
+Caso: cuota líquida total de 7.330,25 € y cuotas íntegras general de 6.430,25 € y total de 8.830,25 €: la
+clase general recibe 5.337,93 € y la del ahorro 1.992,31 €. Sin atribuir, cada clase partiría de los
+7.330,25 € y el ejemplo del Manual daría 2.180 € de deducción en vez de 1.885,20 €.
+Fuente: LIRPF art. 80.2 (BOE-A-2006-20764); Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por
+doble imposición internacional», letras B.1 y B.2, de la sede electrónica de la AEAT
+(https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/deducciones-cuota-liquida-total/deduccion-doble-imposicion-internacional/ejemplo-deduccion-doble-imposicion-internacional.html). -/
+def cuotaLiquidaAtribuida (cuotaLiquidaTotal cuotaIntegraDeLaClase cuotaIntegraTotal : Centimos) :
+    Centimos :=
+  if cuotaIntegraTotal = 0 then 0 else cuotaLiquidaTotal * cuotaIntegraDeLaClase / cuotaIntegraTotal
+
+/-- [LIRPF 80.2] Tipo medio efectivo de gravamen de una clase de renta: el resultado de dividir la cuota
+líquida atribuida a esa clase por su base liquidable y multiplicarlo por 100, expresado en puntos básicos con
+dos decimales y truncado.
+
+Interpretación: el apartado 2 divide «la cuota líquida total» por «la base liquidable» sin decir de qué clase;
+en la lectura por clases de renta que adopta `Criterios.tipoMedioDeDobleImposicionPorClaseDeRenta` se toma la
+base liquidable de la propia clase, que es la que el Manual emplea para la general (31.200 €) y para el ahorro
+(12.000 €).
+Caso: con la base del ahorro (12.000 €) el tipo del ejemplo del Manual es el 16,60 %; con la base general
+(31.200 €), el 6,38 %.
+Fuente: LIRPF art. 80.2 (BOE-A-2006-20764): «multiplicar por 100 el cociente obtenido de dividir la cuota
+líquida total por la base liquidable»; Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble
+imposición internacional», letras B.1 y B.2. -/
+def tipoMedioEfectivoDeLaClase (cuotaLiquidaTotal cuotaIntegraDeLaClase cuotaIntegraTotal
+    baseLiquidableDeLaClase : Centimos) : PuntosBasicos :=
+  tipoMedio (cuotaLiquidaAtribuida cuotaLiquidaTotal cuotaIntegraDeLaClase cuotaIntegraTotal)
+    baseLiquidableDeLaClase
+
+/-- [LIRPF 80.2] Tipo medio efectivo de gravamen sobre el conjunto de la base liquidable: la cuota líquida
+total dividida por la base liquidable total. Es la lectura alternativa de
+`Criterios.tipoMedioDeDobleImposicionPorClaseDeRenta`; la lectura adoptada atribuye antes a cada clase su
+parte de la cuota líquida (`tipoMedioEfectivoDeLaClase`). -/
+def tipoMedioEfectivoDelConjunto (cuotaLiquidaTotal baseLiquidableTotal : Centimos) : PuntosBasicos :=
+  tipoMedio cuotaLiquidaTotal baseLiquidableTotal
+
+/-- [LIRPF 80.1.b), LIRPF 80.2] Límite de la deducción por doble imposición internacional de una clase de
+renta: el tipo medio efectivo atribuido a esa clase aplicado a la parte de base liquidable de esa clase
+gravada en el extranjero. -/
+def limiteDobleImposicion (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal cuotaIntegraDeLaClase
+    cuotaIntegraTotal baseLiquidableDeLaClase : Centimos) : Centimos :=
+  aplicarPB r.baseGravadaEnElExtranjero
+    (tipoMedioEfectivoDeLaClase cuotaLiquidaTotal cuotaIntegraDeLaClase cuotaIntegraTotal
+      baseLiquidableDeLaClase)
+
+/-- [LIRPF 80.1.b), LIRPF 80.2] Límite de la deducción en la lectura del conjunto: el tipo medio efectivo de
+toda la base liquidable aplicado a la parte de base liquidable gravada en el extranjero. -/
+def limiteDobleImposicionDelConjunto (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal
+    baseLiquidableTotal : Centimos) : Centimos :=
+  aplicarPB r.baseGravadaEnElExtranjero
+    (tipoMedioEfectivoDelConjunto cuotaLiquidaTotal baseLiquidableTotal)
 
 /-- [LIRPF 80.1] Deducción por doble imposición internacional de una clase de renta: la menor de las dos
-cantidades de las letras a) y b). -/
-def deduccionDobleImposicion (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal
-    baseLiquidable : Centimos) : Centimos :=
+cantidades de las letras a) y b), con el límite del tipo medio efectivo atribuido a esa clase. -/
+def deduccionDobleImposicion (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal cuotaIntegraDeLaClase
+    cuotaIntegraTotal baseLiquidableDeLaClase : Centimos) : Centimos :=
   minCentimos r.impuestoSatisfechoEnElExtranjero
-    (limiteDobleImposicion r cuotaLiquidaTotal baseLiquidable)
+    (limiteDobleImposicion r cuotaLiquidaTotal cuotaIntegraDeLaClase cuotaIntegraTotal
+      baseLiquidableDeLaClase)
+
+/-- [LIRPF 80.1] Deducción por doble imposición internacional de una clase de renta en la lectura del
+conjunto: la menor de las dos cantidades de las letras a) y b) con el tipo medio único. -/
+def deduccionDobleImposicionDelConjunto (r : RentaGravadaEnElExtranjero) (cuotaLiquidaTotal
+    baseLiquidableTotal : Centimos) : Centimos :=
+  minCentimos r.impuestoSatisfechoEnElExtranjero
+    (limiteDobleImposicionDelConjunto r cuotaLiquidaTotal baseLiquidableTotal)
 
 /-- [LIRPF 80.1, LIRPF 80.2] Rentas gravadas en el extranjero por clases de renta, general y del ahorro. -/
 structure DobleImposicion where
@@ -1520,20 +1596,23 @@ structure DobleImposicion where
   deriving Repr, DecidableEq
 
 /-- [LIRPF 80.1, LIRPF 80.2] Deducción por doble imposición internacional: con el criterio
-`tipoMedioDeDobleImposicionPorClaseDeRenta` se aplica el tipo medio efectivo de cada clase de renta a la base
-gravada en el extranjero de esa clase; en otro caso se aplica un tipo medio único al conjunto. -/
-def deduccionDobleImposicionInternacional (d : DobleImposicion) (cuotaLiquidaGeneral cuotaLiquidaAhorro
-    baseGeneral baseAhorro : Centimos) (c : Criterios := {}) : Centimos :=
+`tipoMedioDeDobleImposicionPorClaseDeRenta` se atribuye a cada clase de renta (general y del ahorro) su parte
+de la cuota líquida total en proporción a su cuota íntegra y se aplica el tipo medio efectivo de esa clase a
+su parte de base liquidable gravada en el extranjero; en otro caso se aplica un tipo medio único al conjunto.
+Las cuotas íntegras de las clases se suman para obtener la cuota íntegra total con la que se reparte. -/
+def deduccionDobleImposicionInternacional (d : DobleImposicion) (cuotaIntegraGeneral cuotaIntegraAhorro
+    cuotaLiquidaTotal baseGeneral baseAhorro : Centimos) (c : Criterios := {}) : Centimos :=
   if c.tipoMedioDeDobleImposicionPorClaseDeRenta then
-    deduccionDobleImposicion d.general cuotaLiquidaGeneral baseGeneral
-      + deduccionDobleImposicion d.ahorro cuotaLiquidaAhorro baseAhorro
+    let cuotaIntegraTotal := cuotaIntegraGeneral + cuotaIntegraAhorro
+    deduccionDobleImposicion d.general cuotaLiquidaTotal cuotaIntegraGeneral cuotaIntegraTotal baseGeneral
+      + deduccionDobleImposicion d.ahorro cuotaLiquidaTotal cuotaIntegraAhorro cuotaIntegraTotal baseAhorro
   else
-    deduccionDobleImposicion
+    deduccionDobleImposicionDelConjunto
       { baseGravadaEnElExtranjero :=
           d.general.baseGravadaEnElExtranjero + d.ahorro.baseGravadaEnElExtranjero
       , impuestoSatisfechoEnElExtranjero :=
           d.general.impuestoSatisfechoEnElExtranjero + d.ahorro.impuestoSatisfechoEnElExtranjero }
-      (cuotaLiquidaGeneral + cuotaLiquidaAhorro) (baseGeneral + baseAhorro)
+      cuotaLiquidaTotal (baseGeneral + baseAhorro)
 
 /-- [LIRPF 80.3] Con rentas obtenidas a través de un establecimiento permanente se practica esta deducción y
 en ningún caso la exención del art. 22 de la Ley del Impuesto sobre Sociedades. -/
@@ -1544,48 +1623,139 @@ def aplicaExencionArt22LIS (_conEstablecimientoPermanente : Bool) : Bool :=
 def aplicaDeduccionArt80 (_conEstablecimientoPermanente : Bool) : Bool :=
   true
 
-/-- Caso del art. 80 con el impuesto extranjero por debajo del límite. -/
+/-- Caso del art. 80 con el impuesto extranjero por debajo del límite: 20.000 € de renta general gravada en
+el extranjero y 4.000 € satisfechos allí. -/
 def dobleImposicionGeneral : DobleImposicion :=
   { general := { baseGravadaEnElExtranjero := euros 20000
                , impuestoSatisfechoEnElExtranjero := euros 4000 } }
 
-example : tipoMedioEfectivo 1976350 (euros 80000) = 2470 := by decide
-example : tipoMedioEfectivo (euros 1000) (euros 100000) = 100 := by decide
-example : limiteDobleImposicion { baseGravadaEnElExtranjero := euros 20000 } 1976350 (euros 80000) =
-    euros 4940 := by decide
+/-- Ejemplo del Manual práctico de Renta 2025: 5.200 € de base liquidable general y 6.000 € de base liquidable
+del ahorro gravadas en el extranjero, con 1.100 € y 1.080 € satisfechos allí. -/
+def dobleImposicionManual : DobleImposicion :=
+  { general := { baseGravadaEnElExtranjero := euros 5200
+               , impuestoSatisfechoEnElExtranjero := euros 1100 }
+  , ahorro := { baseGravadaEnElExtranjero := euros 6000
+              , impuestoSatisfechoEnElExtranjero := euros 1080 } }
+
+/-- El reparto del art. 80.2 en el ejemplo del Manual: la clase general se lleva 5.337,93 € de los 7.330,25 €
+de cuota líquida total y la del ahorro, 1.992,31 €; el truncamiento al céntimo deja un céntimo sin repartir. -/
+example : cuotaLiquidaAtribuida 733025 643025 883025 = 533793 := by decide
+example : cuotaLiquidaAtribuida 733025 240000 883025 = 199231 := by decide
+example : cuotaLiquidaAtribuida (euros 1000) 0 0 = 0 := by decide
+
+/-- Tipos medios del ejemplo del Manual: 17,10 % para la renta general y 16,60 % para la del ahorro, y
+16,96 % para el conjunto. -/
+example : tipoMedioEfectivoDeLaClase 733025 643025 883025 (euros 31200) = 1710 := by decide
+example : tipoMedioEfectivoDeLaClase 733025 240000 883025 (euros 12000) = 1660 := by decide
+example : tipoMedioEfectivoDelConjunto 733025 (euros 43200) = 1696 := by decide
+
+/-- La base liquidable del denominador cambia el tipo: la misma cuota del ahorro sobre la base general da el
+6,38 %, no el 16,60 %. -/
+example : tipoMedioEfectivoDeLaClase 733025 240000 883025 (euros 31200) = 638 := by decide
+
+/-- Límites de las letras B.3 a B.5 del ejemplo del Manual: 5.200 € × 17,10 % = 889,20 € y
+6.000 € × 16,60 % = 996,00 €. -/
+example : limiteDobleImposicion { baseGravadaEnElExtranjero := euros 5200 } 733025 643025 883025
+    (euros 31200) = 88920 := by decide
+example : limiteDobleImposicion { baseGravadaEnElExtranjero := euros 6000 } 733025 240000 883025
+    (euros 12000) = 99600 := by decide
+
+/-- En el ejemplo del Manual la deducción queda limitada por el tipo medio en las dos clases, porque el
+impuesto satisfecho en el extranjero (1.100 € y 1.080 €) excede el límite (889,20 € y 996,00 €). -/
 example : deduccionDobleImposicion
-    { baseGravadaEnElExtranjero := euros 20000
-    , impuestoSatisfechoEnElExtranjero := euros 4000 } 1976350 (euros 80000) = euros 4000 := by
-  decide
+    { baseGravadaEnElExtranjero := euros 5200, impuestoSatisfechoEnElExtranjero := euros 1100 }
+    733025 643025 883025 (euros 31200) = 88920 := by decide
 example : deduccionDobleImposicion
-    { baseGravadaEnElExtranjero := euros 20000
-    , impuestoSatisfechoEnElExtranjero := euros 6000 } 1976350 (euros 80000) = euros 4940 := by
-  decide
+    { baseGravadaEnElExtranjero := euros 6000, impuestoSatisfechoEnElExtranjero := euros 1080 }
+    733025 240000 883025 (euros 12000) = 99600 := by decide
+
+/-- Caso en que la deducción no queda limitada por el tipo medio: con una sola clase de renta y 19.763,50 € de
+cuota líquida atribuida a la base general de 80.000 €, el tipo medio del art. 80.2 es el 24,70 % y el límite
+(4.940 €) supera los 4.000 € satisfechos en el extranjero, que se deducen íntegramente. -/
+example : tipoMedioEfectivoDeLaClase 1976350 1976350 1976350 (euros 80000) = 2470 := by decide
+example : limiteDobleImposicion { baseGravadaEnElExtranjero := euros 20000 } 1976350 1976350 1976350
+    (euros 80000) = euros 4940 := by decide
 example : deduccionDobleImposicion
-    { baseGravadaEnElExtranjero := euros 20000
-    , impuestoSatisfechoEnElExtranjero := euros 3000 } (euros 1000) (euros 100000) = euros 200 := by
-  decide
+    { baseGravadaEnElExtranjero := euros 20000, impuestoSatisfechoEnElExtranjero := euros 4000 }
+    1976350 1976350 1976350 (euros 80000) = euros 4000 := by decide
+
+/-- La lectura del conjunto, con el tipo medio de toda la base liquidable, da los mismos importes cuando no hay
+más que una clase de renta; con 1.000 € de cuota líquida sobre 100.000 € de base el tipo medio es el 1 %. -/
+example : tipoMedioEfectivoDelConjunto 1976350 (euros 80000) = 2470 := by decide
+example : tipoMedioEfectivoDelConjunto (euros 1000) (euros 100000) = 100 := by decide
+example : limiteDobleImposicionDelConjunto { baseGravadaEnElExtranjero := euros 20000 } 1976350
+    (euros 80000) = euros 4940 := by decide
+example : deduccionDobleImposicionDelConjunto
+    { baseGravadaEnElExtranjero := euros 20000, impuestoSatisfechoEnElExtranjero := euros 4000 }
+    1976350 (euros 80000) = euros 4000 := by decide
+
+/-- Caso en que el tipo medio corta la deducción: 20.000 € gravados en el extranjero sobre una base de
+100.000 € con un tipo medio del 1 % dan un límite de 200 € frente a 3.000 € satisfechos allí. -/
+example : deduccionDobleImposicion
+    { baseGravadaEnElExtranjero := euros 20000, impuestoSatisfechoEnElExtranjero := euros 3000 }
+    (euros 1000) (euros 1000) (euros 1000) (euros 100000) = euros 200 := by decide
+
+/-- El total del ejemplo del Manual con las cifras brutas: 6.430,25 € y 2.400 € de cuota íntegra,
+7.330,25 € de cuota líquida total y bases de 31.200 € y 12.000 € dan 1.885,20 €. -/
+example : deduccionDobleImposicionInternacional dobleImposicionManual 643025 240000 733025 (euros 31200)
+    (euros 12000) = 188520 := by decide
+example : deduccionDobleImposicionInternacional dobleImposicionManual 643025 240000 733025 (euros 31200)
+    (euros 12000) { tipoMedioDeDobleImposicionPorClaseDeRenta := false } = 189952 := by decide
+
+/-- La ruta que el modelo ya no ofrece, como contraste: aplicar a cada clase el tipo medio de la cuota líquida
+total sin atribuirla (23,49 % en la general y 61,08 % en el ahorro) da 1.100 € + 1.080 € = 2.180 €, 294,80 €
+más que el resultado oficial del Manual. -/
+example :
+    minCentimos (euros 1100)
+        (aplicarPB (euros 5200) (tipoMedioEfectivoDelConjunto 733025 (euros 31200)))
+      + minCentimos (euros 1080)
+        (aplicarPB (euros 6000) (tipoMedioEfectivoDelConjunto 733025 (euros 12000)))
+      = euros 2180 := by decide
+example : deduccionDobleImposicionInternacional dobleImposicionGeneral 1976350 0 1976350 (euros 80000) 0 =
+    euros 4000 := by decide
+example : deduccionDobleImposicionInternacional dobleImposicionGeneral 1976350 0 1976350 (euros 80000) 0
+    { tipoMedioDeDobleImposicionPorClaseDeRenta := false } = euros 4000 := by decide
 example : aplicaExencionArt22LIS true = false := by decide
 example : aplicaDeduccionArt80 true = true := by decide
-example : deduccionDobleImposicionInternacional dobleImposicionGeneral 1976350 0 (euros 80000) 0 =
-    euros 4000 := by decide
-example : deduccionDobleImposicionInternacional dobleImposicionGeneral 1976350 0 (euros 80000) 0
-    { tipoMedioDeDobleImposicionPorClaseDeRenta := false } = euros 4000 := by decide
 
-/-- [LIRPF 80.1] La deducción nunca supera el importe efectivamente satisfecho en el extranjero: es la menor
-de las dos cantidades. -/
-theorem deduccionDobleImposicion_le_impuesto (r : RentaGravadaEnElExtranjero) (clt base : Centimos) :
-    deduccionDobleImposicion r clt base ≤ r.impuestoSatisfechoEnElExtranjero := by
+/-- La suma de los cocientes enteros de dos números por el mismo divisor no excede el cociente de la suma. -/
+theorem div_add_div_le (a b n : Centimos) (h : 0 < n) : a / n + b / n ≤ (a + b) / n := by
+  have hmul : (a / n + b / n) * n ≤ a + b := by
+    rw [Nat.add_mul]
+    exact Nat.add_le_add (Nat.div_mul_le_self a n) (Nat.div_mul_le_self b n)
+  calc a / n + b / n = (a / n + b / n) * n / n := (Nat.mul_div_cancel _ h).symm
+    _ ≤ (a + b) / n := Nat.div_le_div_right hmul
+
+/-- [LIRPF 80.2] El reparto de la cuota líquida entre la clase general y la del ahorro nunca excede la cuota
+líquida total: el truncamiento al céntimo de cada clase puede dejar céntimos sin repartir, pero no crea cuota.
+Con 7.330,25 € de cuota líquida total y cuotas íntegras de 6.430,25 € y 2.400 €, las dos clases suman
+7.330,24 € —un céntimo perdido— y en ningún caso 14.660,50 €. -/
+theorem cuotaLiquidaAtribuida_suma (clt ciGeneral ciAhorro : Centimos)
+    (h : 0 < ciGeneral + ciAhorro) :
+    cuotaLiquidaAtribuida clt ciGeneral (ciGeneral + ciAhorro)
+      + cuotaLiquidaAtribuida clt ciAhorro (ciGeneral + ciAhorro) ≤ clt := by
+  have hdiv := div_add_div_le (clt * ciGeneral) (clt * ciAhorro) (ciGeneral + ciAhorro) h
+  rw [← Nat.mul_add, Nat.mul_div_cancel _ h] at hdiv
+  simp only [cuotaLiquidaAtribuida, Nat.ne_of_gt h, ↓reduceIte]
+  exact hdiv
+
+/-- [LIRPF 80.1] La deducción de una clase de renta nunca supera el importe efectivamente satisfecho en el
+extranjero: es la menor de las dos cantidades. -/
+theorem deduccionDobleImposicion_le_impuesto (r : RentaGravadaEnElExtranjero) (clt ciClase ciTotal
+    base : Centimos) :
+    deduccionDobleImposicion r clt ciClase ciTotal base ≤ r.impuestoSatisfechoEnElExtranjero := by
   unfold deduccionDobleImposicion minCentimos
   split
   · exact Nat.le_refl _
   · rename_i h
     exact Nat.le_of_lt (Nat.lt_of_not_le h)
 
-/-- [LIRPF 80.1.b)] La deducción nunca supera el límite del tipo medio efectivo aplicado a la base gravada en
-el extranjero. -/
-theorem deduccionDobleImposicion_le_limite (r : RentaGravadaEnElExtranjero) (clt base : Centimos) :
-    deduccionDobleImposicion r clt base ≤ limiteDobleImposicion r clt base := by
+/-- [LIRPF 80.1.b)] La deducción de una clase de renta nunca supera el límite del tipo medio efectivo
+atribuido a esa clase aplicado a la base gravada en el extranjero. -/
+theorem deduccionDobleImposicion_le_limite (r : RentaGravadaEnElExtranjero) (clt ciClase ciTotal
+    base : Centimos) :
+    deduccionDobleImposicion r clt ciClase ciTotal base
+      ≤ limiteDobleImposicion r clt ciClase ciTotal base := by
   unfold deduccionDobleImposicion minCentimos
   split
   · rename_i h
@@ -1594,26 +1764,71 @@ theorem deduccionDobleImposicion_le_limite (r : RentaGravadaEnElExtranjero) (clt
 
 /-- [LIRPF 80.1] Si el impuesto satisfecho en el extranjero no excede el límite del tipo medio efectivo, se
 deduce íntegramente. -/
-theorem deduccionDobleImposicion_integra (r : RentaGravadaEnElExtranjero) (clt base : Centimos)
-    (h : r.impuestoSatisfechoEnElExtranjero ≤ limiteDobleImposicion r clt base) :
-    deduccionDobleImposicion r clt base = r.impuestoSatisfechoEnElExtranjero := by
+theorem deduccionDobleImposicion_integra (r : RentaGravadaEnElExtranjero) (clt ciClase ciTotal
+    base : Centimos)
+    (h : r.impuestoSatisfechoEnElExtranjero ≤ limiteDobleImposicion r clt ciClase ciTotal base) :
+    deduccionDobleImposicion r clt ciClase ciTotal base = r.impuestoSatisfechoEnElExtranjero := by
   unfold deduccionDobleImposicion minCentimos
   rw [ite_eq_left h]
 
 /-- [LIRPF 80.1.b)] Si el impuesto satisfecho en el extranjero excede el límite, la deducción se corta en el
-límite del tipo medio efectivo. -/
-theorem deduccionDobleImposicion_limitada (r : RentaGravadaEnElExtranjero) (clt base : Centimos)
-    (h : limiteDobleImposicion r clt base < r.impuestoSatisfechoEnElExtranjero) :
-    deduccionDobleImposicion r clt base = limiteDobleImposicion r clt base := by
+límite del tipo medio efectivo atribuido a la clase. -/
+theorem deduccionDobleImposicion_limitada (r : RentaGravadaEnElExtranjero) (clt ciClase ciTotal
+    base : Centimos)
+    (h : limiteDobleImposicion r clt ciClase ciTotal base < r.impuestoSatisfechoEnElExtranjero) :
+    deduccionDobleImposicion r clt ciClase ciTotal base
+      = limiteDobleImposicion r clt ciClase ciTotal base := by
   unfold deduccionDobleImposicion minCentimos
   rw [ite_eq_right (Nat.not_le.mpr h)]
 
 /-- [LIRPF 80.1] Sin impuesto satisfecho en el extranjero no hay nada que deducir. -/
-theorem deduccionDobleImposicion_sinImpuesto (clt base : Centimos) (r : RentaGravadaEnElExtranjero)
-    (h : r.impuestoSatisfechoEnElExtranjero = 0) : deduccionDobleImposicion r clt base = 0 := by
+theorem deduccionDobleImposicion_sinImpuesto (clt ciClase ciTotal base : Centimos)
+    (r : RentaGravadaEnElExtranjero) (h : r.impuestoSatisfechoEnElExtranjero = 0) :
+    deduccionDobleImposicion r clt ciClase ciTotal base = 0 := by
   unfold deduccionDobleImposicion minCentimos
   rw [h]
   exact ite_eq_left (Nat.zero_le _)
+
+/-- [LIRPF 80.1] La deducción en la lectura del conjunto tampoco supera el impuesto satisfecho en el
+extranjero: es la menor de las dos cantidades. -/
+theorem deduccionDobleImposicionDelConjunto_le_impuesto (r : RentaGravadaEnElExtranjero)
+    (clt base : Centimos) :
+    deduccionDobleImposicionDelConjunto r clt base ≤ r.impuestoSatisfechoEnElExtranjero := by
+  unfold deduccionDobleImposicionDelConjunto minCentimos
+  split
+  · exact Nat.le_refl _
+  · rename_i h
+    exact Nat.le_of_lt (Nat.lt_of_not_le h)
+
+/-- [LIRPF 80.1] La deducción por doble imposición internacional nunca supera el impuesto efectivamente
+satisfecho en el extranjero por las dos clases de renta juntas: con 1.100 € y 1.080 € satisfechos, no puede
+pasar de 2.180 € sean cuales sean las cuotas. -/
+theorem deduccionInternacional_le_impuestoTotal (d : DobleImposicion) (ciGeneral ciAhorro clt baseGeneral
+    baseAhorro : Centimos) (c : Criterios) :
+    deduccionDobleImposicionInternacional d ciGeneral ciAhorro clt baseGeneral baseAhorro c
+      ≤ d.general.impuestoSatisfechoEnElExtranjero + d.ahorro.impuestoSatisfechoEnElExtranjero := by
+  unfold deduccionDobleImposicionInternacional
+  split
+  · exact Nat.add_le_add (deduccionDobleImposicion_le_impuesto _ _ _ _ _)
+      (deduccionDobleImposicion_le_impuesto _ _ _ _ _)
+  · exact deduccionDobleImposicionDelConjunto_le_impuesto _ _ _
+
+/-- [LIRPF 80.1.b), LIRPF 80.2] El ejemplo del Manual práctico de Renta 2025 da la deducción oficial partiendo
+de las cifras brutas: 889,20 € por la renta general y 996,00 € por la del ahorro, 1.885,20 € en total. -/
+theorem deduccionManual_resultadoOficial :
+    deduccionDobleImposicionInternacional dobleImposicionManual 643025 240000 733025 (euros 31200)
+      (euros 12000) = 188520 := by decide
+
+/-- [LIRPF 80.1.b), LIRPF 80.2] En el ejemplo del Manual la atribución rebaja la deducción: con el tipo medio
+único del conjunto el límite sería 11.200 € × 16,96 % = 1.899,52 €, mayor que los 1.885,20 € que resultan del
+reparto, porque la base del ahorro está gravada en el extranjero en el 50 % de su importe y su tipo medio
+(16,60 %) es menor que el del conjunto (16,97 %). En los dos casos la deducción queda por debajo de los
+2.180 € satisfechos en el extranjero. -/
+theorem atribucionReduceLaDeduccion :
+    deduccionDobleImposicionInternacional dobleImposicionManual 643025 240000 733025 (euros 31200)
+        (euros 12000)
+      < deduccionDobleImposicionInternacional dobleImposicionManual 643025 240000 733025 (euros 31200)
+          (euros 12000) { tipoMedioDeDobleImposicionPorClaseDeRenta := false } := by decide
 
 /-- [LIRPF 80.3] Con establecimiento permanente la exención del art. 22 de la Ley del Impuesto sobre
 Sociedades no resulta de aplicación en ningún caso. -/
@@ -1629,20 +1844,21 @@ theorem establecimientoPermanente_deduceSinExencion :
 
 /-- [LIRPF 62, LIRPF 73, LIRPF 77, LIRPF 79, LIRPF 80] Cuota diferencial de una liquidación completa: cuota
 líquida total menos la deducción por doble imposición internacional del art. 80 y las demás minoraciones del
-art. 79. -/
+art. 79. La deducción se calcula con la misma cuota líquida total que minora el resultado y con las cuotas
+íntegras de las dos clases de renta, que son las que fijan el reparto del art. 80.2. -/
 def cuotaDiferencialConDobleImposicion (clt : Centimos) (m : MinoracionesCuotaDiferencial)
-    (d : DobleImposicion) (cuotaLiquidaGeneral cuotaLiquidaAhorro baseGeneral baseAhorro : Centimos)
+    (d : DobleImposicion) (cuotaIntegraGeneral cuotaIntegraAhorro baseGeneral baseAhorro : Centimos)
     (c : Criterios := {}) : Saldo :=
   cuotaDiferencial clt
     { m with
       dobleImposicionInternacional :=
-        deduccionDobleImposicionInternacional d cuotaLiquidaGeneral cuotaLiquidaAhorro baseGeneral
+        deduccionDobleImposicionInternacional d cuotaIntegraGeneral cuotaIntegraAhorro clt baseGeneral
           baseAhorro c }
 
-/-- Liquidación de ejemplo: base liquidable general de 60.000 €, base liquidable del ahorro de 20.000 € y
-mínimo personal y familiar de 5.550 €, residente en Ceuta (escala autonómica del art. 65), con 20.000 € de
-renta general gravada en el extranjero y 4.000 € de impuesto satisfecho, 1.000 € de deducciones de los
-apartados 2 a 5 del art. 68, 200 € de deducciones autonómicas y 5.000 € de retenciones e ingresos a cuenta. -/
+/-- Liquidación de ejemplo: cuota líquida total de 19.763,50 € y base liquidable de 80.000 € toda ella de la
+base general, con 20.000 € de renta general gravada en el extranjero y 4.000 € de impuesto satisfecho allí,
+1.000 € de deducciones de los apartados 2 a 5 del art. 68, 200 € de deducciones autonómicas y 5.000 € de
+retenciones e ingresos a cuenta. -/
 def liquidacionDeEjemplo : Saldo :=
   cuotaDiferencialConDobleImposicion 1976350
     { retencionesEIngresosACuenta := euros 5000 } dobleImposicionGeneral 1976350 0 (euros 80000) 0

@@ -785,15 +785,23 @@ structure Conyuge where
   grado : GradoDiscapacidad := .ninguna
   deriving Repr, DecidableEq
 
-/-- [LIRPF 57.2] Incremento del mínimo del contribuyente por edad: 1.150 € anuales si tiene más de 65 años y
-1.400 € anuales más si tiene más de 75.
+/-- [LIRPF 57.2] Incremento del mínimo del contribuyente por edad: 1.150 € anuales desde los 65 años cumplidos y
+1.400 € anuales más desde los 75 cumplidos.
+
+Interpretación: «más de 65 años» se aplica con 65 años cumplidos a 31 de diciembre, como hace la AEAT, igual
+que `Minimos.incrementoPorEdad` con su criterio por defecto (`incrementoDesdeEdadCumplida := true`); aquí no
+hay `Criterios` porque la lectura literal solo se ofrece en `Minimos.lean`.
+Caso: un cónyuge que cumple 65 años en el período: con esta lectura el mínimo conjunto es 5.550 + 1.150 €, con la
+literal 5.550 €.
+Fuente: Manual Práctico de Renta 2025, cap. 14, ejemplo 3 (la mujer de 65 años recibe el incremento de 1.150 €):
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html
 
 -- ENLACE: LIRPF art. 57.2 (incremento por edad), formalizado en `LeyEspanola/IRPF/Minimos.lean`
 (`incrementoPorEdad`); aquí se repite para no depender de ese módulo, por la razón que explica la
 simplificación del docstring de este módulo sobre las cuantías del mínimo. -/
 def incrementoPorEdad (edad : Nat) : Centimos :=
-  if 75 < edad then euros 1150 + euros 1400
-  else if 65 < edad then euros 1150
+  if 75 ≤ edad then euros 1150 + euros 1400
+  else if 65 ≤ edad then euros 1150
   else 0
 
 /-- [LIRPF 60.1] Mínimo por discapacidad del contribuyente: 3.000 € anuales y 9.000 € si el grado es igual o
@@ -831,6 +839,13 @@ example : minimoDelContribuyenteConjunto [{ edad := 40 }, { edad := 66 }] = euro
 
 /-- [LIRPF 84.2.2.º] [LIRPF 57.2] Con más de 75 años el incremento es de 1.150 € más 1.400 €. -/
 example : minimoDelContribuyenteConjunto [{ edad := 76 }] = euros 8100 := by decide
+
+/-- [LIRPF 84.2.2.º] [LIRPF 57.2] Fronteras de edad (65 y 75 años cumplidos): 64 años no incrementa, 65 sí
+(ejemplo 3 del Manual de la AEAT), 74 sigue en 1.150 € y 75 suma ya los 1.400 €. -/
+example : minimoDelContribuyenteConjunto [{ edad := 64 }] = euros 5550 ∧
+    minimoDelContribuyenteConjunto [{ edad := 65 }] = euros 6700 ∧
+    minimoDelContribuyenteConjunto [{ edad := 74 }] = euros 6700 ∧
+    minimoDelContribuyenteConjunto [{ edad := 75 }] = euros 8100 := by decide
 
 /-- [LIRPF 84.2.2.º] [LIRPF 60.1] La discapacidad de un cónyuge se computa con su propio grado: grado igual o
 superior al 65 % son 9.000 € más 3.000 € de gastos de asistencia. -/

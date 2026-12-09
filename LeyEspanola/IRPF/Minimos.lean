@@ -20,7 +20,8 @@ Se formaliza:
   por descendientes, ascendientes y discapacidad, más el ajuste autonómico que aprueba cada
   comunidad autónoma;
 * [LIRPF 57.1] el mínimo del contribuyente de 5.550 euros anuales y [LIRPF 57.2] sus incrementos de
-  1.150 euros por edad superior a 65 años y de 1.400 euros más por edad superior a 75;
+  1.150 euros por edad superior a 65 años y de 1.400 euros más por edad superior a 75, contados desde
+  los 65 y los 75 años cumplidos con el criterio que se adopta (lo que aplica la AEAT);
 * [LIRPF 58.1] el mínimo por descendientes: los requisitos de cada descendiente (menor de 25 años o
   con discapacidad, convivencia o dependencia asimilada, rentas anuales no superiores a 8.000 euros,
   asimilación de la tutela y el acogimiento) y las cuantías por orden (2.400, 2.700, 4.000 y 4.500
@@ -70,6 +71,22 @@ Simplificaciones:
   período impositivo es el año natural).
 
 Interpretaciones:
+
+* El art. 57.2 dice «cuando el contribuyente tenga una edad superior a 65 años» y «si la edad es superior a
+  75 años». La AEAT aplica los dos incrementos con la edad cumplida: su Manual práctico de Renta 2025 los
+  cuantifica «para la cuantificación del incremento del mínimo correspondiente a contribuyentes de edad
+  igual o superior a 65 años o a 75 años» y su ejemplo 3 da el incremento de 1.150 euros a una
+  contribuyente de «65 años de edad». El modelo adopta esa lectura y deja la literal —que la edad los
+  supere— en `Criterios.incrementoDesdeEdadCumplida`.
+  Caso: un contribuyente que cumple 65 años en el período impositivo tiene un mínimo del contribuyente de
+  6.700 euros (5.550 + 1.150); con la lectura literal, de 5.550.
+  Fuente: LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764); Manual práctico de Renta 2025 de la AEAT,
+  «Mínimo del contribuyente»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html);
+  «Ejemplo 3. Matrimonio con el que convive un nieto y el padre de uno de los cónyuges»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html),
+  cuyo total de 53.800 euros suma los dos incrementos de 1.150 euros, el del marido de 67 años y el de la
+  mujer de 65.
 
 * El art. 61 norma 1.ª dice «salvo que éstos no tengan rentas anuales, excluidas las exentas,
   superiores a 8.000 euros». El modelo entiende que basta con que uno de los contribuyentes del grado
@@ -132,6 +149,20 @@ Lagunas:
   Fuente: LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º, que solo aplican la escala a la
   base liquidable efectiva.
 
+Dudas:
+
+* El art. 59.1 exige, para el mínimo por ascendientes, que el ascendiente sea «mayor de sesenta y cinco
+  años» y el art. 59.2 suma 1.400 euros al que sea «mayor de setenta y cinco años». El modelo aplica esos
+  requisitos con el texto literal (más de 65 y más de 75 años) y no les extiende la lectura de la AEAT
+  sobre el art. 57.2, porque el Manual práctico solo la enuncia para el mínimo del contribuyente y su
+  ejemplo 3 aplica el aumento del art. 59.2 a un ascendiente de 95 años, que no aclara la frontera.
+  Caso: un padre de 65 años justos no genera el mínimo por ascendientes y uno de 66 sí; si se le
+  extendiera la regla de la edad cumplida, el de 65 años aportaría 1.150 euros.
+  Fuente: LIRPF arts. 59.1 y 59.2, texto consolidado (BOE-A-2006-20764), frente al Manual práctico de
+  Renta 2025 de la AEAT, «Mínimo del contribuyente»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html),
+  que solo menciona la edad igual o superior a 65 años para el mínimo del contribuyente.
+
 No formalizado: ninguno del rango 56 a 61; todos los apartados se citan en las declaraciones que los
 formalizan. El art. 56.3, en lo que se refiere a los importes aprobados por cada comunidad autónoma,
 se deja como parámetro porque los fija la Ley 22/2009 y las leyes autonómicas, no la LIRPF.
@@ -145,6 +176,20 @@ open LeyEspanola.IRPF
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
+  /-- Art. 57.2: la ley dice «cuando el contribuyente tenga una edad superior a 65 años» y «si la edad es
+  superior a 75 años», pero la AEAT aplica los dos incrementos con la edad cumplida. `true` = basta con
+  haber cumplido la edad, 65 o 75 años (lectura de la AEAT, adoptada por defecto); `false` = lectura
+  literal, que exige superarla, de modo que los incrementos empiezan a los 66 y a los 76 años.
+  Caso: un contribuyente que cumple 65 años en el período impositivo: con `true` su mínimo del
+  contribuyente es de 6.700 euros (5.550 + 1.150); con `false`, de 5.550. La AEAT lo resuelve con `true`:
+  en el ejemplo 3 de su Manual práctico de Renta 2025 da «Incremento por edad superior a 65 años de la
+  mujer 1.150» a una contribuyente de «65 años de edad».
+  Fuente: LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764); Manual práctico de Renta 2025 de la
+  AEAT, «Mínimo del contribuyente»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html),
+  que habla de «contribuyentes de edad igual o superior a 65 años o a 75 años», y «Ejemplo 3»
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html). -/
+  incrementoDesdeEdadCumplida : Bool := true
   /-- Art. 61 norma 1.ª: cuando varios contribuyentes con distinto grado de parentesco concurren sobre
   el mismo ascendiente o descendiente, ¿han de superar los 8.000 euros de rentas todos los del grado
   más cercano para que el mínimo se quede en ese grado? `false` = no, basta con que uno los supere
@@ -481,65 +526,146 @@ anuales. -/
 def incrementoMayorDe75 : Centimos :=
   euros 1400
 
-/-- [LIRPF 57.2] Incrementos del mínimo del contribuyente por edad: 1.150 euros si la edad supera los 65
-años y 1.400 euros más si supera los 75. -/
-def incrementoPorEdad (edad : Nat) : Centimos :=
-  (if 65 < edad then incrementoMayorDe65 else 0) +
-    (if 75 < edad then incrementoMayorDe75 else 0)
+/-- [LIRPF 57.2] Edad a partir de la cual se aplica cada incremento del mínimo del contribuyente: el umbral
+del precepto, 65 o 75 años, si se cuenta desde la edad cumplida (lectura de la AEAT, adoptada), y uno más
+si se exige estrictamente superar la edad del texto.
+
+Interpretación: el art. 57.2 dice «una edad superior a 65 años» y «si la edad es superior a 75»; la AEAT
+aplica los incrementos desde la edad cumplida, como queda en `Criterios.incrementoDesdeEdadCumplida`.
+Caso: con el criterio por defecto la edad mínima del primer incremento son 65 años y con el literal 66.
+Fuente: LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764), y Manual práctico de Renta 2025 de la AEAT,
+«Mínimo del contribuyente»
+(https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html). -/
+def edadDelIncremento (umbral : Nat) (c : Criterios := {}) : Nat :=
+  if c.incrementoDesdeEdadCumplida then umbral else umbral + 1
+
+/-- [LIRPF 57.2] La edad del primer incremento es la del texto, 65 años, con el criterio por defecto. -/
+theorem edadDelIncremento_porDefecto (umbral : Nat) : edadDelIncremento umbral = umbral := by
+  unfold edadDelIncremento
+  rfl
+
+/-- [LIRPF 57.2] Con la lectura literal, el incremento no empieza hasta el año siguiente al del umbral: a
+los 66 y a los 76 años. -/
+theorem edadDelIncremento_literal (umbral : Nat) :
+    edadDelIncremento umbral { incrementoDesdeEdadCumplida := false } = umbral + 1 := by
+  unfold edadDelIncremento
+  rfl
+
+/-- [LIRPF 57.2] Incrementos del mínimo del contribuyente por edad: 1.150 euros si el contribuyente alcanza
+los 65 años y 1.400 euros más si alcanza los 75. -/
+def incrementoPorEdad (edad : Nat) (c : Criterios := {}) : Centimos :=
+  (if edadDelIncremento 65 c ≤ edad then incrementoMayorDe65 else 0) +
+    (if edadDelIncremento 75 c ≤ edad then incrementoMayorDe75 else 0)
 
 /-- [LIRPF 57.1] [LIRPF 57.2] Mínimo del contribuyente: 5.550 euros anuales, más los incrementos por
-edad de 1.150 euros (más de 65 años) y de 1.400 euros (más de 75). -/
-def minimoDelContribuyente (edad : Nat) : Centimos :=
-  importeGeneralArt57 + incrementoPorEdad edad
+edad de 1.150 euros (65 años) y de 1.400 euros (75 años). -/
+def minimoDelContribuyente (edad : Nat) (c : Criterios := {}) : Centimos :=
+  importeGeneralArt57 + incrementoPorEdad edad c
 
 example : minimoDelContribuyente 30 = euros 5550 := by decide
-example : minimoDelContribuyente 65 = euros 5550 := by decide
+example : minimoDelContribuyente 64 = euros 5550 := by decide
+example : minimoDelContribuyente 65 = euros 6700 := by decide
 example : minimoDelContribuyente 66 = euros 6700 := by decide
-example : minimoDelContribuyente 75 = euros 6700 := by decide
+example : minimoDelContribuyente 74 = euros 6700 := by decide
+example : minimoDelContribuyente 75 = euros 8100 := by decide
 example : minimoDelContribuyente 76 = euros 8100 := by decide
 example : minimoDelContribuyente 90 = euros 8100 := by decide
-example : minimoDelContribuyente 66 ≠ euros 5550 := by decide
-example : minimoDelContribuyente 76 ≠ euros 6700 := by decide
+example : minimoDelContribuyente 65 ≠ euros 5550 := by decide
+example : minimoDelContribuyente 74 ≠ euros 8100 := by decide
+example : incrementoPorEdad 65 = incrementoMayorDe65 := by decide
+example : incrementoPorEdad 74 = incrementoMayorDe65 := by decide
+example : incrementoPorEdad 75 = incrementoMayorDe65 + incrementoMayorDe75 := by decide
 
-/-- [LIRPF 57.1] Con 65 años o menos el mínimo es el general: el precepto exige una edad superior a 65. -/
-theorem minimoDelContribuyente_general (edad : Nat) (h : edad ≤ 65) :
+/-- [LIRPF 57.2] Con la lectura literal del «superior a 65 años», el primer incremento no empieza hasta los
+66 años y el segundo hasta los 76: quien cumple 65 o 75 años en el período se queda en el mínimo general. -/
+example :
+    minimoDelContribuyente 64 { incrementoDesdeEdadCumplida := false } = euros 5550 ∧
+      minimoDelContribuyente 65 { incrementoDesdeEdadCumplida := false } = euros 5550 ∧
+      minimoDelContribuyente 66 { incrementoDesdeEdadCumplida := false } = euros 6700 ∧
+      minimoDelContribuyente 74 { incrementoDesdeEdadCumplida := false } = euros 6700 ∧
+      minimoDelContribuyente 75 { incrementoDesdeEdadCumplida := false } = euros 6700 ∧
+      minimoDelContribuyente 76 { incrementoDesdeEdadCumplida := false } = euros 8100 := by
+  decide
+
+/-- [LIRPF 57.2] Por debajo de los 65 años el mínimo es el general: no procede ningún incremento. -/
+theorem minimoDelContribuyente_general (edad : Nat) (h : edad < 65) :
     minimoDelContribuyente edad = euros 5550 := by
-  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57
-  have h65 : ¬ 65 < edad := by omega
-  have h75 : ¬ 75 < edad := by omega
+  unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
+    incrementoMayorDe75
+  simp only [edadDelIncremento_porDefecto]
+  have h65 : ¬ 65 ≤ edad := by omega
+  have h75 : ¬ 75 ≤ edad := by omega
   simp [h65, h75, euros]
 
-/-- [LIRPF 57.2] Con más de 65 años y hasta 75 el incremento es de 1.150 euros: el de 1.400 no se suma
-hasta superar los 75. -/
-theorem minimoDelContribuyente_mayorDe65 (edad : Nat) (h65 : 65 < edad) (h75 : edad ≤ 75) :
+/-- [LIRPF 57.2] De los 65 a los 74 años el incremento es de 1.150 euros: el de 1.400 no se suma hasta
+alcanzar los 75. -/
+theorem minimoDelContribuyente_de65A74 (edad : Nat) (h65 : 65 ≤ edad) (h75 : edad < 75) :
     minimoDelContribuyente edad = euros 6700 := by
   unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
     incrementoMayorDe75
-  have h : ¬ 75 < edad := by omega
+  simp only [edadDelIncremento_porDefecto]
+  have h : ¬ 75 ≤ edad := by omega
   simp [h65, h, euros]
 
-/-- [LIRPF 57.2] Con más de 75 años el incremento es de 1.150 más 1.400 euros sobre el mínimo general. -/
-theorem minimoDelContribuyente_mayorDe75 (edad : Nat) (h : 75 < edad) :
+/-- [LIRPF 57.2] Al alcanzar los 75 años se suman los dos incrementos, 1.150 y 1.400 euros, sobre el
+mínimo general. -/
+theorem minimoDelContribuyente_desde75 (edad : Nat) (h : 75 ≤ edad) :
     minimoDelContribuyente edad = euros 8100 := by
   unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
     incrementoMayorDe75
-  have h65 : 65 < edad := by omega
+  simp only [edadDelIncremento_porDefecto]
+  have h65 : 65 ≤ edad := by omega
   simp [h65, h, euros]
 
-/-- [LIRPF 57.2] El mínimo del contribuyente no disminuye al crecer la edad: los dos incrementos solo se
-añaden. -/
-theorem minimoDelContribuyente_monotono (e e' : Nat) (h : e ≤ e') :
-    minimoDelContribuyente e ≤ minimoDelContribuyente e' := by
+/-- [LIRPF 57.2] Con la lectura literal, el mínimo general llega hasta los 65 años inclusive. -/
+theorem minimoDelContribuyente_general_literal (edad : Nat) (h : edad ≤ 65) :
+    minimoDelContribuyente edad { incrementoDesdeEdadCumplida := false } = euros 5550 := by
   unfold minimoDelContribuyente incrementoPorEdad importeGeneralArt57 incrementoMayorDe65
     incrementoMayorDe75
-  split <;> split <;> split <;> split <;> simp_all <;> omega
+  simp only [edadDelIncremento_literal]
+  have h65 : ¬ 66 ≤ edad := by omega
+  have h75 : ¬ 76 ≤ edad := by omega
+  simp [h65, h75, euros]
 
-/-- [LIRPF 57.2] Los dos incrementos son acumulativos: superar los 75 años suma también el de 65. -/
+/-- [LIRPF 57.2] El criterio de la edad decide el mínimo de quien cumple 65 años en el período impositivo:
+con la lectura de la AEAT, que es la adoptada, son 5.550 más 1.150 euros; con la literal del texto, 5.550. -/
+theorem elCriterioDeLaEdadDecideElMinimo :
+    minimoDelContribuyente 65 = importeGeneralArt57 + incrementoMayorDe65 ∧
+      minimoDelContribuyente 65 { incrementoDesdeEdadCumplida := false } = importeGeneralArt57 := by
+  decide
+
+/-- Un incremento que solo se suma a partir de una edad no disminuye al crecer la edad. -/
+theorem elIncrementoEscalonadoNoDisminuye (umbral edad edad' : Nat) (importe : Centimos)
+    (h : edad ≤ edad') :
+    (if umbral ≤ edad then importe else 0) ≤ (if umbral ≤ edad' then importe else 0) := by
+  by_cases h1 : umbral ≤ edad
+  · have h2 : umbral ≤ edad' := Nat.le_trans h1 h
+    simp [h1, h2]
+  · by_cases h2 : umbral ≤ edad'
+    · simp [h1, h2]
+    · simp [h1, h2]
+
+/-- [LIRPF 57.2] El mínimo del contribuyente no disminuye al crecer la edad: los dos incrementos solo se
+añaden, cualquiera que sea el criterio con que se cuente la edad. -/
+theorem minimoDelContribuyente_monotono (e e' : Nat) (h : e ≤ e') (c : Criterios := {}) :
+    minimoDelContribuyente e c ≤ minimoDelContribuyente e' c := by
+  unfold minimoDelContribuyente incrementoPorEdad
+  generalize edadDelIncremento 65 c = u65
+  generalize edadDelIncremento 75 c = u75
+  have h1 : (if u65 ≤ e then incrementoMayorDe65 else 0) ≤
+      (if u65 ≤ e' then incrementoMayorDe65 else 0) :=
+    elIncrementoEscalonadoNoDisminuye u65 e e' incrementoMayorDe65 h
+  have h2 : (if u75 ≤ e then incrementoMayorDe75 else 0) ≤
+      (if u75 ≤ e' then incrementoMayorDe75 else 0) :=
+    elIncrementoEscalonadoNoDisminuye u75 e e' incrementoMayorDe75 h
+  exact Nat.add_le_add_left (Nat.add_le_add h1 h2) _
+
+/-- [LIRPF 57.2] Los dos incrementos son acumulativos: alcanzar los 75 años suma también el de 65. -/
 theorem losDosIncrementosSonAcumulativos :
     minimoDelContribuyente 76 = minimoDelContribuyente 66 + incrementoMayorDe75 := by
   have h1 : minimoDelContribuyente 66 = euros 6700 :=
-    minimoDelContribuyente_mayorDe65 66 (by omega) (by omega)
-  have h2 : minimoDelContribuyente 76 = euros 8100 := minimoDelContribuyente_mayorDe75 76 (by omega)
+    minimoDelContribuyente_de65A74 66 (by omega) (by omega)
+  have h2 : minimoDelContribuyente 76 = euros 8100 := minimoDelContribuyente_desde75 76 (by omega)
   rw [h1, h2]
   unfold incrementoMayorDe75
   decide
@@ -1061,7 +1187,9 @@ theorem sinDerechoNoHayMinimo (a : Ascendiente) (h : a.generaDerecho = false) :
   rw [h]
   rfl
 
-/-- [LIRPF 59.1] Un ascendiente de 65 años justos no genera derecho: el precepto exige ser mayor de 65. -/
+/-- [LIRPF 59.1] Un ascendiente de 65 años justos no genera derecho: el precepto exige ser mayor de 65. No
+se le extiende la lectura de la edad cumplida que el módulo adopta para el mínimo del contribuyente, por la
+duda que se anota en el docstring del módulo. -/
 theorem losSesentaYCincoAniosJustosNoBastan :
     ({ edad := 65 } : Ascendiente).cumpleRequisitosArt59 = false := by
   decide
@@ -1474,12 +1602,12 @@ structure Circunstancias where
   deriving Repr, DecidableEq
 
 /-- [LIRPF 57.1] [LIRPF 57.2] Mínimo del contribuyente de estas circunstancias. -/
-def Circunstancias.minimoContribuyente (x : Circunstancias) : Centimos :=
-  minimoDelContribuyente x.edadDelContribuyente
+def Circunstancias.minimoContribuyente (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  minimoDelContribuyente x.edadDelContribuyente c
 
 /-- [LIRPF 58.1] [LIRPF 58.2] Mínimo por descendientes de estas circunstancias. -/
-def Circunstancias.minimoDescendientes (x : Circunstancias) : Centimos :=
-  minimoPorDescendientes x.descendientes
+def Circunstancias.minimoDescendientes (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  minimoPorDescendientes x.descendientes c
 
 /-- [LIRPF 59.1] [LIRPF 59.2] Mínimo por ascendientes de estas circunstancias. -/
 def Circunstancias.minimoAscendientes (x : Circunstancias) : Centimos :=
@@ -1492,17 +1620,21 @@ def Circunstancias.minimoDiscapacidad (x : Circunstancias) : Centimos :=
 
 /-- [LIRPF 56.1] [LIRPF 56.3] Mínimo personal y familiar: el resultado de sumar el mínimo del contribuyente
 y los mínimos por descendientes, ascendientes y discapacidad a que se refieren los arts. 57, 58, 59 y 60. -/
-def minimoPersonalYFamiliar (x : Circunstancias) : Centimos :=
-  x.minimoContribuyente + x.minimoDescendientes + x.minimoAscendientes + x.minimoDiscapacidad
+def minimoPersonalYFamiliar (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  x.minimoContribuyente c + x.minimoDescendientes c + x.minimoAscendientes + x.minimoDiscapacidad
 
 /-- [LIRPF 56.3] Mínimo personal y familiar a efectos del cálculo del gravamen autonómico: el del art. 56.3
 incrementado o disminuido en los importes que haya aprobado la comunidad autónoma, sin que pueda resultar
 negativo. -/
-def minimoPersonalYFamiliarAutonomico (x : Circunstancias) : Centimos :=
-  ((minimoPersonalYFamiliar x : Saldo) + x.ajusteAutonomico).toNat
+def minimoPersonalYFamiliarAutonomico (x : Circunstancias) (c : Criterios := {}) : Centimos :=
+  ((minimoPersonalYFamiliar x c : Saldo) + x.ajusteAutonomico).toNat
 
 example : minimoPersonalYFamiliar {} = euros 5550 := by decide
 example : minimoPersonalYFamiliar { edadDelContribuyente := 68 } = euros 6700 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 64 } = euros 5550 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 65 } = euros 6700 := by decide
+example : minimoPersonalYFamiliar { edadDelContribuyente := 65 } { incrementoDesdeEdadCumplida := false } =
+    euros 5550 := by decide
 example : minimoPersonalYFamiliar { edadDelContribuyente := 76 } = euros 8100 := by decide
 example : minimoPersonalYFamiliar { descendientes := [{ edad := 2 }] } = euros 5550 + euros 5200 := by
   decide
@@ -1517,11 +1649,53 @@ example : minimoPersonalYFamiliarAutonomico {} = minimoPersonalYFamiliar {} := b
 example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -20000 } = euros 5350 := by decide
 example : minimoPersonalYFamiliarAutonomico { ajusteAutonomico := -900000 } = 0 := by decide
 
-/-- [LIRPF 56.3] Sin cargas ni discapacidad y con 65 años o menos, el mínimo personal y familiar es el del
+/-- Ejemplo 3 del Manual práctico de Renta 2025 de la AEAT: matrimonio en declaración conjunta con el que
+conviven un nieto y el padre de uno de los cónyuges. El marido tiene 67 años y un grado de discapacidad del
+33 por ciento; la mujer, 65 años. Conviven tres hijos —de 28 años con un grado del 65 por ciento, de 23 y de
+20— y un nieto de un año, ninguno con rentas superiores a 8.000 euros ni con declaración. Convive también el
+padre del marido, de 95 años, con un grado del 65 por ciento, 7.500 euros de pensión y sin declaración. El
+mínimo personal y familiar del art. 56.3 suma el mínimo del contribuyente con el incremento por edad de cada
+cónyuge (5.550 + 1.150 + 1.150 = 7.850), el mínimo por descendientes (2.400 + 2.700 + 4.000 + 4.500 + 2.800
+= 16.400), el de ascendientes (1.150 + 1.400 = 2.550) y el de discapacidad (3.000 del contribuyente, 9.000 +
+3.000 del descendiente y 9.000 + 3.000 del ascendiente = 27.000): 53.800 euros.
+
+Interpretación: en la declaración conjunta el art. 84.2.2.º aplica el importe general del art. 57.1 una sola
+vez por unidad familiar y añade el incremento por edad que corresponda a cada cónyuge, de modo que el mínimo
+del contribuyente se compone aquí con `minimoDelContribuyente 67` y `incrementoPorEdad 65` en lugar de con
+dos mínimos completos.
+Caso: el total de la AEAT son 53.800 euros; con la lectura literal del art. 57.2 la mujer de 65 años no
+sumaría su incremento y el mismo ejemplo daría 52.650 euros, que es lo que daba el modelo antes de corregir
+la frontera de la edad.
+Fuente: Manual práctico de Renta 2025 de la AEAT, «Ejemplo 3. Matrimonio con el que convive un nieto y el
+padre de uno de los cónyuges, residentes en la Comunidad Autónoma de Aragón»
+(https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html);
+LIRPF arts. 56.3, 57, 58, 59, 60 y 84.2.2.º. -/
+example :
+    minimoDelContribuyente 67 + incrementoPorEdad 65 +
+        minimoPorDescendientes [{ edad := 28, discapacidad := { grado := .grado65OMas } },
+          { edad := 23 }, { edad := 20 }, { edad := 1 }] +
+        minimoPorAscendientes
+          [{ edad := 95, discapacidad := { grado := .grado65OMas }, rentasAnuales := euros 7500 }] +
+        minimoPorDiscapacidad { grado := .grado33 }
+          [{ edad := 28, discapacidad := { grado := .grado65OMas } }, { edad := 23 }, { edad := 20 },
+            { edad := 1 }]
+          [{ edad := 95, discapacidad := { grado := .grado65OMas }, rentasAnuales := euros 7500 }] =
+      euros 53800 := by
+  decide
+
+/-- [LIRPF 57.2] Con la lectura literal, el mínimo del contribuyente del ejemplo 3 del Manual baja en
+exactamente el incremento de la mujer —1.150 euros—, de 7.850 a 6.700, y el total del ejemplo pasa de 53.800
+a 52.650 euros: es la diferencia con que se detectó el defecto de la frontera de la edad. -/
+example :
+    minimoDelContribuyente 67 + incrementoPorEdad 65 { incrementoDesdeEdadCumplida := false } = euros 6700 ∧
+      euros 53800 - incrementoMayorDe65 = euros 52650 := by
+  decide
+
+/-- [LIRPF 56.3] Sin cargas ni discapacidad y con menos de 65 años, el mínimo personal y familiar es el del
 contribuyente: 5.550 euros. -/
 theorem sinCargasElMinimoEsElDelContribuyente (x : Circunstancias)
     (hd : x.descendientes = []) (ha : x.ascendientes = [])
-    (hdis : x.discapacidadDelContribuyente = {}) (hedad : x.edadDelContribuyente ≤ 65) :
+    (hdis : x.discapacidadDelContribuyente = {}) (hedad : x.edadDelContribuyente < 65) :
     minimoPersonalYFamiliar x = euros 5550 := by
   unfold minimoPersonalYFamiliar Circunstancias.minimoContribuyente
     Circunstancias.minimoDescendientes Circunstancias.minimoAscendientes

@@ -24,7 +24,8 @@ Se formaliza:
   a los cuatro años siguientes, con la compensación de la cuantía máxima cada ejercicio;
 * la integración y compensación en la base imponible del ahorro ([LIRPF 49.1], [LIRPF 49.2]): los dos
   compartimentos del art. 46, la compensación cruzada recíproca con el límite del 25 % del saldo
-  positivo del otro compartimento y el arrastre a los cuatro años siguientes;
+  positivo que el otro compartimento obtiene en el mismo período impositivo y el arrastre a los cuatro
+  años siguientes;
 * la base liquidable general y del ahorro ([LIRPF 50.1], [LIRPF 50.2]): el orden de las reducciones
   (arts. 51, 53, 54, 55 y disposición adicional undécima), la prohibición de que la base liquidable
   general resulte negativa por esas reducciones, el remanente de la reducción del art. 55 que pasa a
@@ -96,6 +97,19 @@ Interpretaciones:
   antigüedad deja pendiente sólo la de 2022 y la de 2021 no caduca; el orden inverso deja 1.000 euros
   de 2021, que caduca en 2025.
   Fuente: LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764.
+* El art. 49.1.a) limita la compensación de los rendimientos negativos de la base del ahorro al 25 por
+  ciento del «saldo positivo de las rentas previstas en la letra b) de este apartado, obtenido en el
+  mismo período impositivo», esto es, al saldo del propio ejercicio, no al que resulta de minorarlo con
+  las pérdidas pendientes de ejercicios anteriores; esa misma lectura aplica el manual de la AEAT.
+  Caso: con 4.000 euros de ganancias del ejercicio, 800 de rendimientos negativos del propio ejercicio y
+  pendientes de 700 (2021), 2.100 (2022) y 500 (2021), la base imponible del ahorro es 200 euros porque
+  el techo es 1.000 (el 25 % de 4.000) y se agota con 800 + 200; midiendo el 25 % sobre el saldo ya
+  minorado por los pendientes (1.200) el techo sería 300 y la base 900. El supuesto inverso —ganancias
+  negativas contra rendimientos positivos— se modela con la misma regla por la simetría del art. 49.1.b);
+  ese caso práctico no publica cifras de él.
+  Fuente: LIRPF art. 49.1.a), párrafo segundo, texto consolidado BOE-A-2006-20764, y Manual práctico de
+  Renta 2025, capítulo 12, caso práctico
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html).
 * El art. 53.1.b) ordena reducir «en primer lugar» las aportaciones de la propia persona con
   discapacidad y, sólo si no alcanzan los 24.250 euros, las de otras personas «de forma proporcional»;
   el texto no dice proporcional a qué, y se interpreta proporcional a lo aportado por cada una
@@ -187,8 +201,14 @@ structure Criterios where
   y prohíbe que la compensación se practique fuera del plazo de cuatro años (lectura adoptada);
   `false` = se compensan antes las más recientes.
   Caso: con 1.000 euros de capacidad y pendientes de 1.000 (2021) y 1.500 (2022), con `true` el cierre
-  deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025.
-  Fuente: LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764. -/
+  deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025. En la base
+  del ahorro decide además qué partida consume el techo compartido del 25 %: en el caso práctico del
+  manual de 2025, con `true` se compensa el pendiente de rendimientos de 2021 (500) y quedan 300 del
+  negativo del propio ejercicio (no caducan); con `false` se compensa antes el propio ejercicio (800) y
+  los 300 que quedan son de 2021, que caducan. La base es 200 en las dos lecturas.
+  Fuente: LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025,
+  capítulo 12, caso práctico
+  (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html). -/
   compensarPrimeroLosMasAntiguos : Bool := true
   /-- Art. 53.1.b): el reparto entre las personas que aportan a favor de una misma persona con
   discapacidad es proporcional a lo aportado (`true`, lectura adoptada) o por partes iguales (`false`).
@@ -247,6 +267,20 @@ theorem partePositiva_cero {s : Saldo} (h : s ≤ 0) : partePositiva s = 0 := by
 /-- Restar en céntimos nunca aumenta el importe. -/
 theorem restarSinNegativo_le (a b : Centimos) : restarSinNegativo a b ≤ a := by
   simp [restarSinNegativo]
+
+/-- La parte positiva menos la parte negativa devuelve el saldo. -/
+theorem saldo_positiva_menos_negativa (s : Saldo) :
+    (partePositiva s : Int) - (parteNegativa s : Int) = s := by
+  rcases Int.le_total 0 s with h | h
+  · have h1 : (partePositiva s : Int) = s := Int.toNat_of_nonneg h
+    rw [h1, parteNegativa_cero h]
+    simp
+  · have h1 : partePositiva s = 0 := partePositiva_cero h
+    have h2 : (parteNegativa s : Int) = -s := by
+      unfold parteNegativa
+      exact Int.toNat_of_nonneg (by omega)
+    rw [h1, h2]
+    simp
 
 /-! ## Plazos de arrastre de los arts. 48 a 54 -/
 
@@ -640,6 +674,11 @@ def limiteVeinticinco (saldoPositivo : Saldo) : Centimos :=
 example : limiteVeinticinco (eurosInt 10000) = euros 2500 := by decide
 example : limiteVeinticinco (eurosInt (-1000)) = 0 := by decide
 
+/-- [LIRPF 48] [LIRPF 49.1] El 25 por ciento de un saldo positivo nunca supera ese saldo. -/
+theorem limiteVeinticinco_le_parte_positiva (s : Saldo) :
+    limiteVeinticinco s ≤ partePositiva s :=
+  porcentaje_no_supera_la_base (partePositiva s) 25 (by decide)
+
 /-- [LIRPF 48] Compensación del saldo negativo de b) con el saldo positivo de a): la menor entre el
 importe negativo y el 25 por ciento del saldo positivo de a). -/
 def SaldosGenerales.compensacion (s : SaldosGenerales) : Centimos :=
@@ -900,12 +939,111 @@ structure EjercicioAhorro where
   gananciasPerdidasTransmision : Saldo
   deriving Repr, DecidableEq
 
+/-- [LIRPF 49.1] Cola de negativos de un compartimento del ahorro en un ejercicio: los pendientes que
+siguen dentro del plazo de cuatro años y, al final, el saldo negativo que aporta el propio ejercicio. -/
+def colaAhorro (vigentes : List Pendiente) (saldoDelEjercicio : Saldo) (anio : Nat) : List Pendiente :=
+  if saldoDelEjercicio < 0 then
+    vigentes ++ [{ importe := parteNegativa saldoDelEjercicio, anioOrigen := anio }]
+  else vigentes
+
+example : colaAhorro [⟨euros 500, 2021⟩] (eurosInt (-800)) 2025
+    = [⟨euros 500, 2021⟩, ⟨euros 800, 2025⟩] := by decide
+example : colaAhorro [⟨euros 500, 2021⟩] (eurosInt 800) 2025 = [⟨euros 500, 2021⟩] := by decide
+
+/-- [LIRPF 49.1] Sin pendientes, la cola de un compartimento suma exactamente el saldo negativo del
+propio ejercicio. -/
+theorem suma_colaAhorro_vacia (s : Saldo) (anio : Nat) :
+    ((colaAhorro [] s anio).map (·.importe)).sum = parteNegativa s := by
+  unfold colaAhorro
+  by_cases h : s < 0
+  · simp [h]
+  · have h0 : 0 ≤ s := Int.not_lt.mp h
+    simp [h, parteNegativa_cero h0]
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.1.b)] Capacidad que el ejercicio ofrece a la compensación cruzada de los
+negativos del otro compartimento: el 25 por ciento del saldo positivo que ese otro compartimento obtiene
+en el propio ejercicio —sin minorarlo con sus pendientes— y, como tope material, el saldo positivo que de
+él queda una vez aplicados sus propios pendientes.
+
+Interpretación: el art. 49.1.a) mide el límite sobre el «saldo positivo de las rentas previstas en la
+letra b) de este apartado, obtenido en el mismo período impositivo», es decir sobre el saldo del propio
+ejercicio y no sobre el que resulta después de compensar en él las pérdidas de ejercicios anteriores. El
+segundo tope no es un límite distinto del texto, sino que se sigue de que la base del ahorro es «el saldo
+positivo de sumar» los dos compartimentos: sin él la compensación podría dejar la base en negativo.
+Caso: en el caso práctico del Manual de Renta 2025 (cap. 12), con 4.000 euros de ganancias del ejercicio y
+2.800 de ganancias pendientes (700 de 2021 y 2.100 de 2022), la capacidad es 1.000 euros (el 25 % de
+4.000) y no los 300 que saldrían del saldo ya minorado (1.200); con ella se compensan los 800 de
+rendimientos negativos del ejercicio y 200 de los 500 pendientes de 2021.
+Fuente: LIRPF art. 49.1.a), párrafo segundo, texto consolidado BOE-A-2006-20764, y Manual práctico de
+Renta 2025, capítulo 12, caso práctico
+(https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html). -/
+def capacidadCruzadaDelEjercicio (positivoDelEjercicio saldoDelOtroTrasPendientes : Saldo) : Centimos :=
+  minCentimos (limiteVeinticinco positivoDelEjercicio) (partePositiva saldoDelOtroTrasPendientes)
+
+example : capacidadCruzadaDelEjercicio (eurosInt 4000) (eurosInt 1200) = euros 1000 := by decide
+example : capacidadCruzadaDelEjercicio (eurosInt 4000) (eurosInt (-100)) = 0 := by decide
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.1.b)] Compensación de los negativos de un compartimento contra el saldo
+positivo del otro: la menor entre esos negativos y la capacidad cruzada del ejercicio. -/
+def compensacionCruzadaDelEjercicio (negativos : Centimos)
+    (positivoDelEjercicio saldoDelOtroTrasPendientes : Saldo) : Centimos :=
+  minCentimos negativos (capacidadCruzadaDelEjercicio positivoDelEjercicio saldoDelOtroTrasPendientes)
+
+example : compensacionCruzadaDelEjercicio (euros 1300) (eurosInt 4000) (eurosInt 1200)
+    = euros 1000 := by decide
+example : compensacionCruzadaDelEjercicio (euros 800) (eurosInt 4000) (eurosInt 1200)
+    = euros 800 := by decide
+
+/-- [LIRPF 49.1.a)] La capacidad cruzada nunca supera el 25 por ciento del saldo positivo del ejercicio. -/
+theorem la_capacidad_cruzada_no_supera_el_veinticinco (positivoDelEjercicio
+    saldoDelOtroTrasPendientes : Saldo) :
+    capacidadCruzadaDelEjercicio positivoDelEjercicio saldoDelOtroTrasPendientes ≤
+      limiteVeinticinco positivoDelEjercicio :=
+  minCentimos_le_izquierda _ _
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.1.b)] Tampoco la compensación cruzada que se practica con ella. -/
+theorem la_compensacion_cruzada_del_ejercicio_no_supera_el_veinticinco (negativos : Centimos)
+    (positivoDelEjercicio saldoDelOtroTrasPendientes : Saldo) :
+    compensacionCruzadaDelEjercicio negativos positivoDelEjercicio saldoDelOtroTrasPendientes ≤
+      limiteVeinticinco positivoDelEjercicio :=
+  Nat.le_trans (minCentimos_le_derecha _ _)
+    (la_capacidad_cruzada_no_supera_el_veinticinco _ _)
+
+/-- [LIRPF 49.1.a)] Los pendientes del otro compartimento no estrechan el techo del 25 por ciento mientras
+dejen saldo positivo suficiente: con 4.000 euros de ganancias del ejercicio la capacidad es 1.000 tanto
+sin pendientes como con 2.800 de pendientes; sólo baja si esos pendientes dejan menos saldo que el techo. -/
+theorem los_pendientes_del_otro_compartimento_no_estrechan_el_techo
+    (positivoDelEjercicio saldoDelOtroTrasPendientes : Saldo)
+    (h : limiteVeinticinco positivoDelEjercicio ≤ partePositiva saldoDelOtroTrasPendientes) :
+    capacidadCruzadaDelEjercicio positivoDelEjercicio saldoDelOtroTrasPendientes =
+      limiteVeinticinco positivoDelEjercicio :=
+  minCentimos_eq_izquierda h
+
+/-- [LIRPF 49.1.a)] Sin saldo positivo en el otro compartimento el ejercicio no ofrece capacidad cruzada
+aunque ese compartimento tenga pendientes: la capacidad la crea el saldo positivo del ejercicio, no los
+pendientes. -/
+theorem sin_saldo_positivo_no_hay_capacidad_cruzada (negativos : Centimos)
+    (positivoDelEjercicio saldoDelOtroTrasPendientes : Saldo) (h : positivoDelEjercicio ≤ 0) :
+    compensacionCruzadaDelEjercicio negativos positivoDelEjercicio saldoDelOtroTrasPendientes = 0 := by
+  have hlim : limiteVeinticinco positivoDelEjercicio = 0 := by
+    unfold limiteVeinticinco
+    rw [partePositiva_cero h]
+    simp [aplicarPorcentaje]
+  unfold compensacionCruzadaDelEjercicio capacidadCruzadaDelEjercicio
+  rw [hlim, minCentimos_eq_izquierda (Nat.zero_le _), minCentimos_eq_derecha (Nat.zero_le _)]
+
 /-- [LIRPF 49] Liquidación de un ejercicio de la base imponible del ahorro. -/
 structure LiquidacionAhorro where
   /-- Ejercicio liquidado. -/
   anio : Nat
   /-- Base imponible del ahorro del ejercicio. -/
   baseImponible : Centimos
+  /-- [LIRPF 49.1.a)] Rendimientos negativos compensados —los del ejercicio y los pendientes— contra el
+  saldo positivo de las ganancias del ejercicio. -/
+  compensacionRendimientos : Centimos := 0
+  /-- [LIRPF 49.1.b)] Ganancias negativas compensadas —las del ejercicio y las pendientes— contra el
+  saldo positivo de los rendimientos del ejercicio. -/
+  compensacionGanancias : Centimos := 0
   /-- Rendimientos negativos pendientes al cierre. -/
   pendientesRendimientos : List Pendiente
   /-- Ganancias negativas pendientes al cierre. -/
@@ -913,32 +1051,82 @@ structure LiquidacionAhorro where
   deriving Repr, DecidableEq
 
 /-- [LIRPF 49] Liquida un ejercicio del ahorro: cada compartimento integra sus propios pendientes y su
-saldo negativo del año, y el saldo negativo resultante se compensa con el 25 por ciento del positivo del
-otro compartimento. -/
+saldo del año, y el saldo negativo resultante se compensa contra el 25 por ciento del saldo positivo que el
+otro compartimento obtiene en el mismo ejercicio (`capacidadCruzadaDelEjercicio`). El negativo del propio
+ejercicio y los pendientes de ejercicios anteriores compiten por ese único techo, en el orden que fija
+`Criterios.compensarPrimeroLosMasAntiguos`.
+
+Interpretación: el art. 49.1.a) fija un solo techo por ejercicio —el 25 por ciento del saldo positivo del
+otro compartimento «obtenido en el mismo período impositivo»— y no uno por cada partida negativa, de modo
+que lo que consume una partida no queda disponible para la otra; el texto no dice cuál de ellas se
+compensa antes.
+Caso: en el caso práctico del Manual de Renta 2025 (cap. 12), con 4.000 euros de ganancias del ejercicio,
+800 de rendimientos negativos del propio ejercicio, 500 de rendimientos pendientes de 2021 y 2.800 de
+ganancias pendientes, la base imponible del ahorro es 200 euros; compensando antes el negativo del propio
+ejercicio (800) quedan 300 de 2021, que caducan al cerrar 2025, y compensando antes el pendiente de 2021
+quedan 300 del propio ejercicio, que llegan hasta 2029.
+Fuente: LIRPF art. 49.1.a) y 49.2, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025,
+capítulo 12, caso práctico
+(https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html). -/
 def liquidarEjercicioAhorro (c : Criterios) (e : EjercicioAhorro)
     (pendientesRendimientos pendientesGanancias : List Pendiente) : LiquidacionAhorro :=
-  let vigentesR := pendientesRendimientos.filter (fun p => decide (DentroDePlazo p.anioOrigen e.anio))
-  let vigentesG := pendientesGanancias.filter (fun p => decide (DentroDePlazo p.anioOrigen e.anio))
   let colaR :=
-    if e.rendimientosCapitalMobiliario < 0 then
-      vigentesR ++ [{ importe := parteNegativa e.rendimientosCapitalMobiliario, anioOrigen := e.anio }]
-    else vigentesR
+    colaAhorro (pendientesRendimientos.filter (fun p => decide (DentroDePlazo p.anioOrigen e.anio)))
+      e.rendimientosCapitalMobiliario e.anio
   let colaG :=
-    if e.gananciasPerdidasTransmision < 0 then
-      vigentesG ++ [{ importe := parteNegativa e.gananciasPerdidasTransmision, anioOrigen := e.anio }]
-    else vigentesG
+    colaAhorro (pendientesGanancias.filter (fun p => decide (DentroDePlazo p.anioOrigen e.anio)))
+      e.gananciasPerdidasTransmision e.anio
   let totalR : Centimos := (colaR.map (·.importe)).sum
   let totalG : Centimos := (colaG.map (·.importe)).sum
   let saldoR : Saldo := (partePositiva e.rendimientosCapitalMobiliario : Int) - (totalR : Int)
   let saldoG : Saldo := (partePositiva e.gananciasPerdidasTransmision : Int) - (totalG : Int)
-  let compensacionR : Centimos := minCentimos (parteNegativa saldoR) (limiteVeinticinco saldoG)
-  let compensacionG : Centimos := minCentimos (parteNegativa saldoG) (limiteVeinticinco saldoR)
+  let compensacionR : Centimos :=
+    compensacionCruzadaDelEjercicio (parteNegativa saldoR) e.gananciasPerdidasTransmision saldoG
+  let compensacionG : Centimos :=
+    compensacionCruzadaDelEjercicio (parteNegativa saldoG) e.rendimientosCapitalMobiliario saldoR
   let restoR : Centimos := parteNegativa saldoR - compensacionR
   let restoG : Centimos := parteNegativa saldoG - compensacionG
   { anio := e.anio,
     baseImponible := partePositiva saldoR + partePositiva saldoG - compensacionR - compensacionG,
+    compensacionRendimientos := compensacionR,
+    compensacionGanancias := compensacionG,
     pendientesRendimientos := redimirCola c (totalR - restoR) colaR,
     pendientesGanancias := redimirCola c (totalG - restoG) colaG }
+
+/-- [LIRPF 49.1.a)] La compensación de los rendimientos negativos de un ejercicio —los del propio
+ejercicio y los pendientes— nunca supera el 25 por ciento del saldo positivo que las ganancias obtienen en
+él, por mucho que el compartimento de ganancias arrastre pendientes. -/
+theorem la_compensacion_de_rendimientos_no_supera_el_veinticinco (c : Criterios) (e : EjercicioAhorro)
+    (pendientesRendimientos pendientesGanancias : List Pendiente) :
+    (liquidarEjercicioAhorro c e pendientesRendimientos pendientesGanancias).compensacionRendimientos ≤
+      limiteVeinticinco e.gananciasPerdidasTransmision := by
+  simp only [liquidarEjercicioAhorro]
+  exact la_compensacion_cruzada_del_ejercicio_no_supera_el_veinticinco _ _ _
+
+/-- [LIRPF 49.1.a)] Sin ganancias positivas en el ejercicio no se compensa ningún rendimiento negativo
+—ni el del ejercicio ni los pendientes—: los pendientes de ganancias no generan capacidad. -/
+theorem sin_ganancias_positivas_no_se_compensan_rendimientos (c : Criterios) (e : EjercicioAhorro)
+    (pendientesRendimientos pendientesGanancias : List Pendiente)
+    (h : e.gananciasPerdidasTransmision ≤ 0) :
+    (liquidarEjercicioAhorro c e pendientesRendimientos pendientesGanancias).compensacionRendimientos
+      = 0 := by
+  simp only [liquidarEjercicioAhorro]
+  exact sin_saldo_positivo_no_hay_capacidad_cruzada _ _ _ h
+
+/-- [LIRPF 49.1.a)] Si los rendimientos negativos del propio ejercicio no superan el 25 por ciento del
+saldo positivo de las ganancias, se compensan íntegros y no queda nada pendiente: con 800 euros de
+rendimientos negativos y 4.000 de ganancias caben en el techo de 1.000 y se compensan los 800. -/
+theorem los_rendimientos_negativos_caben_en_el_techo (c : Criterios) (e : EjercicioAhorro)
+    (h : parteNegativa e.rendimientosCapitalMobiliario ≤
+      limiteVeinticinco e.gananciasPerdidasTransmision) :
+    (liquidarEjercicioAhorro c e [] []).compensacionRendimientos =
+      parteNegativa e.rendimientosCapitalMobiliario := by
+  simp only [liquidarEjercicioAhorro, List.filter_nil, suma_colaAhorro_vacia,
+    saldo_positiva_menos_negativa]
+  unfold compensacionCruzadaDelEjercicio capacidadCruzadaDelEjercicio
+  rw [minCentimos_eq_izquierda
+      (limiteVeinticinco_le_parte_positiva e.gananciasPerdidasTransmision),
+    minCentimos_eq_izquierda h]
 
 /-- [LIRPF 49] Liquida una serie de ejercicios del ahorro arrastrando las pérdidas pendientes. -/
 def liquidarAhorro (c : Criterios) :
@@ -963,6 +1151,100 @@ positivas del otro compartimento: 4.000 de rendimientos negativos y 30.000 de ga
 de 26.000 euros. -/
 example : (⟨eurosInt (-4000), eurosInt 30000⟩ : SaldosAhorro).pendienteRendimientos
     = 0 := by decide
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.2] Caso práctico del Manual de Renta 2025 (capítulo 12): 4.000 euros de
+ganancias por transmisión del ejercicio, 800 de rendimientos negativos del propio ejercicio, 500 de
+rendimientos negativos pendientes de 2021 y, en el compartimento de ganancias, 700 de 2021 y 2.100 de
+2022. La base imponible del ahorro es 200 euros: el techo del 25 % se mide sobre los 4.000 del ejercicio
+(1.000 euros) y se agota con 800 + 200. -/
+example : (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 }
+    [⟨euros 500, 2021⟩]
+    [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).baseImponible = euros 200 := by decide
+
+/-- [LIRPF 49.1.a)] En el mismo caso práctico las ganancias pendientes se compensan enteras dentro de su
+propio compartimento —700 y 2.100 contra los 4.000 del ejercicio— y el techo compartido del 25 % se agota
+con el pendiente de rendimientos de 2021 (500): sobran 300 euros de rendimientos negativos del propio
+ejercicio, que no caducan hasta 2029. -/
+example : (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 }
+    [⟨euros 500, 2021⟩]
+    [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).pendientesRendimientos
+    = [⟨euros 300, 2025⟩] := by decide
+
+/-- [LIRPF 49.1.a)] Y no queda pendiente ninguno en el compartimento de ganancias: los 2.800 euros
+pendientes caben en los 4.000 del ejercicio. -/
+example : (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 }
+    [⟨euros 500, 2021⟩]
+    [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).pendientesGanancias = [] := by decide
+
+/-- [LIRPF 49.1.a)] La otra lectura del reparto del techo compartido (`false`: compensar antes el negativo
+del propio ejercicio) da la misma base de 200 euros, pero los 300 que quedan son del pendiente de 2021 y
+caducan al cerrar 2025: qué partida consume el techo cambia qué pérdida se pierde. -/
+example : ((liquidarEjercicioAhorro { compensarPrimeroLosMasAntiguos := false }
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 }
+    [⟨euros 500, 2021⟩]
+    [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).baseImponible,
+   (liquidarEjercicioAhorro { compensarPrimeroLosMasAntiguos := false }
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 }
+    [⟨euros 500, 2021⟩]
+    [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).pendientesRendimientos)
+    = (euros 200, [⟨euros 300, 2021⟩]) := by decide
+
+/-- [LIRPF 49.1.a)] Sin pendientes el mismo ejercicio deja la base del ahorro en 3.200 euros: la
+compensación propia son los 800 de rendimientos negativos, que caben en el 25 % de 4.000. -/
+example : (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 } [] []).baseImponible = euros 3200 := by decide
+
+/-- [LIRPF 49.1.a)] Con el techo agotado por el propio ejercicio: 5.000 de rendimientos negativos contra
+4.000 de ganancias compensan sólo 1.000, dejan 4.000 pendientes y la base en 3.000 euros. -/
+example : ((liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-5000),
+      gananciasPerdidasTransmision := eurosInt 4000 } [] []).baseImponible,
+   (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-5000),
+      gananciasPerdidasTransmision := eurosInt 4000 } [] []).pendientesRendimientos)
+    = (euros 3000, [⟨euros 4000, 2025⟩]) := by decide
+
+/-- [LIRPF 49.1.a)] El segundo tope, el del saldo disponible: si los pendientes de ganancias dejan sólo
+100 euros de saldo positivo (3.900 sobre 4.000), la compensación de los rendimientos negativos se queda en
+esos 100 aunque el 25 % del ejercicio sean 1.000, y la base del ahorro es 0. -/
+example : ((liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 } [] [⟨euros 3900, 2023⟩]).baseImponible,
+   (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+      gananciasPerdidasTransmision := eurosInt 4000 } [] [⟨euros 3900, 2023⟩]).pendientesRendimientos)
+    = (0, [⟨euros 700, 2025⟩]) := by decide
+
+/-- [LIRPF 49.1.b)] La regla es simétrica: las ganancias negativas —del ejercicio y pendientes— se
+compensan contra el saldo positivo de los rendimientos con el techo del 25 % del saldo del ejercicio. Con
+2.000 de rendimientos del ejercicio y un pendiente de rendimientos de 1.000 (que se compensa dentro de su
+compartimento), el techo son 500 euros —el 25 % de 2.000— y no los 250 que saldrían de minorarlo con el
+pendiente: la base es 500 y quedan 2.500 de ganancias pendientes. -/
+example : ((liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt 2000,
+      gananciasPerdidasTransmision := 0 }
+    [⟨euros 1000, 2021⟩] [⟨euros 3000, 2022⟩]).baseImponible,
+   (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := eurosInt 2000,
+      gananciasPerdidasTransmision := 0 }
+    [⟨euros 1000, 2021⟩] [⟨euros 3000, 2022⟩]).pendientesGanancias)
+    = (euros 500, [⟨euros 2500, 2022⟩]) := by decide
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.2] Un pendiente de rendimientos de 2020 ya no se compensa en 2025, quinto
+año: la base del ahorro es la ganancia íntegra de 4.000 euros. -/
+example : (liquidarEjercicioAhorro {}
+    { anio := 2025, rendimientosCapitalMobiliario := 0,
+      gananciasPerdidasTransmision := eurosInt 4000 } [⟨euros 500, 2020⟩] []).baseImponible
+    = euros 4000 := by decide
 
 /-! ## Art. 50: base liquidable general y del ahorro -/
 

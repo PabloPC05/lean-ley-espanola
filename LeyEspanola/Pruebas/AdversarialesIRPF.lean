@@ -19,7 +19,7 @@ cuando dice «supere» o «exceda de». Cada caso lleva en el comentario la lect
 Los nombres se citan cualificados por módulo (`RendimientosTrabajo.limiteRentasDistintasDelTrabajo`)
 porque los 20 módulos declaran sus propios `Criterios`, `Renta` y `Gasto`, que no son el mismo tipo.
 
-Cobertura: 230 comprobaciones en 21 bloques, con las dos liquidaciones de extremo a extremo del
+Cobertura: más de 230 comprobaciones en 21 bloques, con las dos liquidaciones de extremo a extremo del
 final, que encadenan `RendimientosTrabajo` → `BaseImponibleYLiquidable` → `Minimos` →
 `CuotaYEscalas` → `Deducciones`.
 
@@ -1079,9 +1079,49 @@ example :
       euros 12000 := by
   decide
 
-/-- [LIRPF 57.2] El incremento por edad es estricto: a los 65 años no hay incremento y a los 66 sí. -/
-theorem incrementoPorEdadEmpiezaADescontarDe66 :
-    Minimos.incrementoPorEdad 65 = 0 ∧ Minimos.incrementoPorEdad 66 = Minimos.incrementoMayorDe65 := by
+/-- [LIRPF 57.2] El incremento por edad se aplica desde los 65 años cumplidos, que es como lo lee la AEAT: a
+los 64 años no hay incremento y a los 65 sí; con la lectura literal del «superior a 65 años» empezaría a los
+66. -/
+theorem incrementoPorEdadEmpiezaALosSesentaYCincoCumplidos :
+    Minimos.incrementoPorEdad 64 = 0 ∧ Minimos.incrementoPorEdad 65 = Minimos.incrementoMayorDe65 ∧
+      Minimos.incrementoPorEdad 65 { incrementoDesdeEdadCumplida := false } = 0 := by
+  decide
+
+/-- [LIRPF 57.2] El mínimo del contribuyente de quien cumple 65 años en el período impositivo es de 6.700
+euros, y el de quien cumple 75, de 8.100: los dos incrementos se aplican con la edad cumplida. -/
+theorem minimoDelContribuyenteEnLasFronterasDeLaEdad :
+    Minimos.minimoDelContribuyente 65 = euros 6700 ∧ Minimos.minimoDelContribuyente 74 = euros 6700 ∧
+      Minimos.minimoDelContribuyente 75 = euros 8100 := by
+  decide
+
+/-- [LIRPF 49.1.a)] [LIRPF 49.2] Caso práctico del Manual de Renta 2025 (capítulo 12) con pendientes: 800 de
+rendimientos negativos y 4.000 de ganancias del ejercicio, y pendientes de 500 (rendimientos, 2021) y de
+700 (2021) y 2.100 (2022) en ganancias. El techo del 25 % se mide sobre el saldo del ejercicio (4.000), no
+sobre el ya minorado por los pendientes, así que la base del ahorro es 200 euros y no 900. Sin pendientes
+la base es 3.200. -/
+theorem compensacionDelAhorroConPendientesDelManual :
+    (BaseImponibleYLiquidable.liquidarEjercicioAhorro {}
+      { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+        gananciasPerdidasTransmision := eurosInt 4000 }
+      [⟨euros 500, 2021⟩] [⟨euros 700, 2021⟩, ⟨euros 2100, 2022⟩]).baseImponible = euros 200 ∧
+    (BaseImponibleYLiquidable.liquidarEjercicioAhorro {}
+      { anio := 2025, rendimientosCapitalMobiliario := eurosInt (-800),
+        gananciasPerdidasTransmision := eurosInt 4000 } [] []).baseImponible = euros 3200 := by
+  decide
+
+/-- [LIRPF 80.1.b)] [LIRPF 80.2] Ejemplo del Manual de Renta 2025 (capítulo 18): la cuota líquida se atribuye
+por clase de renta antes de calcular el tipo medio, y la deducción por doble imposición internacional es
+1.885,20 euros, no los 2.180 satisfechos en el extranjero que saldrían con el tipo medio del conjunto. -/
+theorem dobleImposicionDelManualAtribuyendoLaCuota :
+    CuotaYEscalas.deduccionDobleImposicionInternacional CuotaYEscalas.dobleImposicionManual 643025 240000
+      733025 (euros 31200) (euros 12000) = 188520 := by
+  decide
+
+/-- [LIRPF 84.2.2.º] [LIRPF 57.2] En tributación conjunta un cónyuge que cumple 65 años en el período suma
+también el incremento por edad (6.700 euros), igual que en la declaración individual. -/
+theorem minimoConjuntoYEdadCumplidaCoinciden :
+    TributacionConjunta.minimoDelContribuyenteConjunto [{ edad := 65 }] = euros 6700 ∧
+    Minimos.minimoDelContribuyente 65 = euros 6700 := by
   decide
 
 /-- [LIRPF 56.2] Propiedad de seguridad: la parte no sujeta más la parte sujeta reconstruyen la base, no
