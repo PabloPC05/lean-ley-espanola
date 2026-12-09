@@ -1,0 +1,15 @@
+import LeyEspanola.LGT.Tipos
+import LeyEspanola.LGT.PrincipiosYFuentes
+import LeyEspanola.LGT.ObligacionesYRecargos
+import LeyEspanola.LGT.ObligadosYResponsables
+import LeyEspanola.LGT.CuantificacionYDeuda
+import LeyEspanola.LGT.Prescripcion
+import LeyEspanola.LGT.NormasComunesProcedimientos
+import LeyEspanola.LGT.GestionTributaria
+import LeyEspanola.LGT.Inspeccion
+import LeyEspanola.LGT.Recaudacion
+import LeyEspanola.LGT.SancionesPrincipiosYCuantificacion
+import LeyEspanola.LGT.SancionesTipificacionYProcedimiento
+import LeyEspanola.LGT.RevisionYReposicion
+import LeyEspanola.LGT.EconomicoAdministrativa
+import LeyEspanola.LGT.DelitoFiscalYAyudasEstado
