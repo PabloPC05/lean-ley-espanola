@@ -84,7 +84,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
 - Decisiones interpretativas en el código: 425; con fuente verificable: 425; sin ella: 0.
-- Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
+- Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 123, zanjada por ley 27, opinable 24, sin fuente 2.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
 ## Lagunas procedimentales detectadas al formalizar
