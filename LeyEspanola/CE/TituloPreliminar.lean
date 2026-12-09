@@ -35,31 +35,75 @@ No formalizado:
   comprobable.
 
 Simplificaciones:
-* Del [CE 2] queda fuera la «indisoluble unidad de la Nación española» y su consecuencia —que la
-  autonomía no comprende la independencia—: son afirmaciones sin regla comprobable, y el modelo no
-  las traduce a una definición falsa que se limite a repetir el resultado.
+* De la «indisoluble unidad de la Nación española» ([CE 2]) se deja fuera la afirmación en
+  abstracto: no fija conducta, órgano ni procedimiento, y definirla por decreto como verdadera no
+  comprobaría nada. Lo que sí tiene regla —que la autonomía no es soberanía— se formaliza en
+  `ProclamacionDeSoberania.EsContrariaALaConstitucion`.
+  Caso: un parlamento autonómico aprueba una resolución que declara a su pueblo «sujeto político y
+  jurídico soberano»: con el modelo es contraria a la Constitución, porque el único titular de la
+  soberanía es el pueblo español; sin esa regla el sistema no podría decirlo.
+  Fuente: Sinopsis del art. 2 (https://constitucion.congreso.es/detalle-articulo?numero=2): STC
+  4/1981, «autonomía no es soberanía»; Sinopsis del art. 1 (…numero=1): STC 42/2014, FJ 3, declaró
+  nula la proclamación de un «principio de soberanía» por un parlamento autonómico.
 * Del [CE 9.1] se registra la sujeción de ciudadanos y poderes públicos, pero sin un predicado que la
   enumere —sería trivial—: lo que tiene consecuencia jurídica es el principio de legalidad del
   [CE 9.3], que se modela en `ActoConforme`.
+  Caso: un alcalde dicta una orden sin norma que lo habilite (no conforme); un ciudadano hace algo
+  que ninguna norma le autoriza expresamente pero tampoco prohíbe (conforme).
+  Fuente: Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9): STC
+  101/1983, el ciudadano tiene un deber general negativo de abstenerse de vulnerar la Constitución y
+  los poderes públicos, además, un deber positivo de realizar sus funciones.
 * Las garantías del [CE 9.3] que no tienen regla propia (jerarquía normativa, publicidad, seguridad
   jurídica, responsabilidad e interdicción de la arbitrariedad) se registran en `garantias` como la
   enumeración del precepto, sin predicado que las compruebe.
+  Caso: una orden ministerial contradice una ley y se publica sin plazo; la jerarquía normativa y la
+  publicidad dicen cuál prevalece y desde cuándo obliga, pero no hay dato finito que comprobar sin
+  definir antes qué es contradecir una ley.
+  Fuente: Sinopsis del art. 9 (…numero=9): STC 27/1981, la seguridad jurídica es «suma de certeza y
+  legalidad, jerarquía y publicidad normativa, irretroactividad de lo no favorable»; la Sinopsis las
+  trata como principios de contenido abierto.
 * Las lenguas, las Comunidades Autónomas y las ciudades se identifican por su nombre; la
   Constitución no las enumera. Lo que cada Estatuto declara oficial queda como dato
   (`Estatutos.oficiales`), porque el art. 3.2 remite a los Estatutos.
+  Caso: un Estatuto declara cooficial una lengua propia y otro no declara ninguna: la misma lengua
+  es oficial en una Comunidad y no en la otra.
+  Fuente: Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3): la
+  cooficialidad depende de la previsión estatutaria; STC 31/2010, FJ 25, la Constitución remite al
+  legislador estatutario para determinarla.
 * Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten
   estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna)
   están redactados en los mismos términos. El tipo de asociación interviene para dejar fuera del
-  deber de democracia interna a la asociación común del art. 22, que no es ninguno de los tres.
+  deber de democracia interna a la asociación común del art. 22, que no es ninguno de los tres; la
+  exclusión no alcanza a los colegios profesionales ni a las organizaciones profesionales, a los que
+  los arts. 36 y 52 imponen esa misma exigencia y que este Título preliminar no formaliza.
+  Caso: una asociación de vecinos con presidente vitalicio y sin asamblea no vulnera la Constitución
+  por ese motivo (sí puede incumplir la LO 1/2002); un sindicato con la misma estructura vulnera el
+  art. 7.
+  Fuente: Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22): «el
+  artículo 22 CE nada dice al respecto» y solo los arts. 6, 7, 36 y 52 imponen la democracia
+  interna.
 * El art. 9.3 se formaliza en su parte comprobable: la irretroactividad cualificada y la exigencia
   de habilitación normativa.
+  Caso: una norma sancionadora retroactiva más gravosa está prohibida; en cambio, no hay dato que
+  decida si una publicación fue suficiente para dar publicidad a la norma.
+  Fuente: Sinopsis del art. 9 (…numero=9), que destaca como reglas con contenido propio la
+  irretroactividad de lo no favorable y la legalidad.
 
-Interpretación:
+Interpretaciones:
 * Art. 9.3: «las disposiciones sancionadoras no favorables o restrictivas de derechos individuales»
   admite leerse como una sola clase (sancionadoras [no favorables o restrictivas]) o como dos
   (sancionadoras no favorables, de un lado, y restrictivas de derechos individuales, de otro). El
-  modelo toma la segunda lectura, que es la del Tribunal Constitucional (STC 27/1981): una
-  disposición restrictiva de derechos está prohibida aunque no sea sancionadora.
+  modelo toma la segunda: una disposición restrictiva de derechos está prohibida aunque no sea
+  sancionadora.
+  Caso: una ley que, aplicándose a manifestaciones ya celebradas, las sujeta retroactivamente a una
+  nueva restricción del derecho de reunión no es sancionadora pero está prohibida; una ley que sube
+  un tributo con efectos anteriores no es sancionadora ni restrictiva en este sentido y el
+  legislador puede darle retroactividad.
+  Fuente: Sinopsis del art. 9 (…numero=9), «Contenido del precepto», apartado 3: las disposiciones
+  restrictivas han de entenderse referidas, «según opinión generalizada», al ámbito de los derechos
+  fundamentales y de las libertades públicas, y fuera de esos dos supuestos nada impide al legislador
+  dotar a la ley de la retroactividad que estime oportuno. La Sinopsis cita la STC 27/1981 solo para
+  la seguridad jurídica y la STC 8/1981 para la ley penal favorable.
 -/
 
 namespace LeyEspanola.CE.TituloPreliminar
@@ -68,12 +112,15 @@ open LeyEspanola
 
 /-! ## Artículo 1. Soberanía y forma política -/
 
-/-- [CE 1.2] Titulares posibles de la soberanía nacional. -/
+/-- [CE 1.2] Titulares posibles de la soberanía nacional. Se incluye la Comunidad Autónoma para poder
+comprobar que no lo es ([CE 2]): la autonomía no comprende la soberanía. -/
 inductive Titular where
   | pueblo
   | rey
   | cortesGenerales
   | gobierno
+  /-- Una Comunidad Autónoma, que ejerce autonomía y no soberanía ([CE 2]). -/
+  | comunidadAutonoma
   deriving Repr, DecidableEq
 
 /-- [CE 1.2] La soberanía nacional reside en el pueblo español, del que emanan los poderes del
@@ -89,6 +136,7 @@ example : EsTitularDeLaSoberania .pueblo := by decide
 example : ¬ EsTitularDeLaSoberania .rey := by decide
 example : ¬ EsTitularDeLaSoberania .cortesGenerales := by decide
 example : ¬ EsTitularDeLaSoberania .gobierno := by decide
+example : ¬ EsTitularDeLaSoberania .comunidadAutonoma := by decide
 
 /-- El Rey no es titular de la soberanía: la ejerce el pueblo y de él emanan los poderes. -/
 theorem el_rey_no_es_soberano : ¬ EsTitularDeLaSoberania .rey := by decide
@@ -143,10 +191,32 @@ example : TieneDerechoALaAutonomia .region := by decide
 example : ¬ TieneDerechoALaAutonomia .municipio := by decide
 example : ¬ TieneDerechoALaAutonomia .provincia := by decide
 
-/-! [CE 2] Queda fuera del modelo la «indisoluble unidad de la Nación española» y su consecuencia
-—que la autonomía no comprende la independencia—: no fijan conducta, órgano ni procedimiento, y
-definirlas por decreto como falsas o como verdaderas no comprobaría nada del texto. El apartado se
-formaliza en lo que sí tiene regla, el derecho a la autonomía de nacionalidades y regiones. -/
+/-- [CE 2] Proclamación de un ente que se declara titular de la soberanía. -/
+structure ProclamacionDeSoberania where
+  /-- Titular que la proclamación se atribuye. -/
+  titular : Titular
+  deriving Repr, DecidableEq
+
+/-- [CE 2] «La autonomía no es soberanía»: una proclamación de soberanía es contraria a la
+Constitución salvo que su titular sea el pueblo español, a quien el art. 1.2 atribuye la soberanía
+nacional de forma exclusiva e indivisible. La lectura de la que sale esta regla está explicada en el
+docstring del módulo (Simplificaciones). -/
+def ProclamacionDeSoberania.EsContrariaALaConstitucion (p : ProclamacionDeSoberania) : Prop :=
+  ¬ EsTitularDeLaSoberania p.titular
+
+instance (p : ProclamacionDeSoberania) : Decidable p.EsContrariaALaConstitucion :=
+  inferInstanceAs (Decidable (¬ EsTitularDeLaSoberania p.titular))
+
+example : ProclamacionDeSoberania.EsContrariaALaConstitucion ⟨.comunidadAutonoma⟩ := by decide
+example : ProclamacionDeSoberania.EsContrariaALaConstitucion ⟨.rey⟩ := by decide
+/-- Declarar soberano al pueblo español no es contrario a la Constitución: lo es atribuir la
+soberanía a cualquier otro sujeto. -/
+example : ¬ ProclamacionDeSoberania.EsContrariaALaConstitucion ⟨.pueblo⟩ := by decide
+
+/-- La autonomía no comprende la soberanía: la proclamación de soberanía de una Comunidad Autónoma es
+contraria a la Constitución ([CE 2], art. 1.2). -/
+theorem una_comunidad_no_puede_proclamarse_soberana :
+    ProclamacionDeSoberania.EsContrariaALaConstitucion ⟨.comunidadAutonoma⟩ := by decide
 
 /-! ## Artículo 3. Las lenguas de España -/
 
@@ -542,7 +612,12 @@ habilite; sin ella no hay acto conforme al ordenamiento, porque el poder públic
 donde la ley no le ha dado cobertura.
 Interpretación: la sujeción del art. 9.1 alcanza también al ciudadano, pero no se traduce en una
 habilitación previa para cada acto suyo —le vale lo no prohibido—, así que el modelo exige la
-habilitación a los actos de los poderes públicos y no a los del ciudadano. -/
+habilitación a los actos de los poderes públicos y no a los del ciudadano.
+Caso: el Ayuntamiento cierra un local sin ninguna norma que le dé competencia (no conforme); el dueño
+del local decide abrir un domingo sin que ninguna norma se lo autorice expresamente (conforme).
+Fuente: Sinopsis del art. 9 (https://constitucion.congreso.es/detalle-articulo?numero=9): STC
+101/1983, deber general negativo del ciudadano y deber general positivo de los poderes públicos;
+«el principio de legalidad implica que todos los poderes públicos se encuentran sujetos a la ley». -/
 def ActoConforme (a : ActoPublico) : Prop :=
   a.sujeto = .poderPublico → a.habilitacion.isSome = true
 
@@ -595,7 +670,10 @@ structure Disposicion where
   sancionadora : Bool
   /-- ¿Es favorable al sancionado? -/
   favorable : Bool
-  /-- ¿Restringe derechos individuales? -/
+  /-- ¿Restringe derechos individuales? A los efectos del art. 9.3 son los derechos fundamentales y
+  las libertades públicas de la Sección 1.ª del Capítulo segundo del Título I, que es a lo que la
+  Sinopsis del art. 9 refiere, «según opinión generalizada», las disposiciones restrictivas: una ley
+  que no afecte a derechos de ese bloque no es «restrictiva» en este sentido. -/
   restrictivaDeDerechos : Bool
   deriving Repr, DecidableEq
 

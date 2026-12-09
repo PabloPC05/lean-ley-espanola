@@ -35,39 +35,96 @@ No formalizado:
 Simplificaciones:
 * El art. 11.1 remite la adquisición, conservación y pérdida de la nacionalidad a la ley: se modelan
   las situaciones de nacionalidad, no las reglas legales que llevan de una a otra.
+  Caso: el plazo de residencia para naturalizarse es dato de la ley y no de la Constitución; el
+  modelo solo comprueba que quien lo fija es una ley.
+  Fuente: Sinopsis del art. 11 (https://constitucion.congreso.es/detalle-articulo?numero=11): el
+  11.1 remite íntegramente a la ley, cuyo desarrollo está en el Código Civil, arts. 17 a 26.
 * El art. 13.1 no se modela como catálogo de libertades: eso está en el Capítulo segundo, que
   registra el titular de cada derecho. Aquí se modela sólo lo que el precepto añade, que es que el
   régimen se remite a tratados y ley.
+  Caso: el catálogo del Capítulo II da la libertad de asociación a «todos»; el 13.1 solo añade que
+  los extranjeros la disfrutan en los términos de los tratados y la ley.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 13.4 remite los términos del asilo a la ley: el modelo fija quiénes pueden gozar del
   derecho, no las condiciones que la ley añada.
+  Caso: un nacional de un tercer país pide asilo: la Constitución solo exige que haya una ley y las
+  condiciones las pone esa ley.
+  Fuente: Sinopsis del art. 13 (https://constitucion.congreso.es/detalle-articulo?numero=13): el
+  asilo es un derecho de configuración legal, fuera del Capítulo II del Título I; STC 53/2002, FJ 4.
 * El art. 12 dice «los españoles»: se formaliza la edad a la que se alcanza la mayoría de edad, y el
   modelo no se pronuncia sobre la de los extranjeros, que el art. 13.1 remite a tratados y ley.
+  Caso: una persona de 19 años, cuya ley personal fija la mayoría a los 21, solo es mayor de edad en
+  el modelo si es española.
+  Fuente: Sinopsis del art. 12 (https://constitucion.congreso.es/detalle-articulo?numero=12): la
+  Constitución fija la mayoría de edad de los españoles en 18 años y para los extranjeros rige su ley
+  personal (Código Civil, art. 9.1).
 
-Interpretación:
+Interpretaciones:
 * «Español de origen» es una categoría que define la ley; el modelo la toma como dato.
+  Caso: un hijo de padres extranjeros nacido en España cuyo padre también nació en España es español
+  de origen (Código Civil, art. 17.1); si no concurre ese supuesto, será español por residencia.
+  Fuente: Sinopsis del art. 11 (…numero=11), que remite al Código Civil, art. 17.1; DTC 1/1992,
+  FJ 5: «el legislador de la nacionalidad debe, como es obvio, definir quiénes son españoles».
 * El art. 11.1 dice «la ley» sin nombrar ley orgánica: el modelo exige ley y descarta el reglamento,
   pero no distingue entre ley orgánica y ordinaria.
+  Caso: una reforma de la adquisición de la nacionalidad por residencia hecha por ley ordinaria es
+  conforme al 11.1; hecha por reglamento, no.
+  Fuente: Sinopsis del art. 11 (…numero=11): reserva de ley que «no es orgánica sino ordinaria».
 * El art. 11.2 prohíbe privar de la nacionalidad sólo al español de origen; para el naturalizado el
   precepto calla, de modo que el modelo no lo prohíbe (lo deja a la ley).
+  Caso: un español naturalizado que usa durante tres años exclusivamente otra nacionalidad puede
+  perder la española por ley (Código Civil, art. 25); uno de origen, no.
+  Fuente: Sinopsis del art. 11 (…numero=11): el precepto permite privar de la nacionalidad a quienes
+  no son españoles de origen.
 * El art. 11.3 habilita a concertar tratados de doble nacionalidad con los países iberoamericanos o
   con los que hayan tenido o tengan particular vinculación con España, y permite que en ellos los
   españoles se naturalicen sin perder la nacionalidad de origen. El modelo lo lee como la
   habilitación constitucional que es: no afirma que con los demás países no quepa, sino que no hay
   cobertura en el precepto y la materia queda a la ley.
-* El art. 13.2 dice «atendiendo a criterios de reciprocidad». Si la reciprocidad es requisito o
-  criterio de política legislativa lo decide `Criterios.reciprocidadComoRequisito`, porque la
-  diferencia cambia el resultado. El precepto llama «derechos reconocidos en el artículo 23» a todo
-  el artículo: la excepción municipal solo alcanza al sufragio activo y pasivo, no al acceso a
-  funciones y cargos públicos del art. 23.2.
+  Caso: un español de origen se naturaliza en un país iberoamericano y conserva la española; con un
+  país sin tratado de doble nacionalidad no tiene esa cobertura y depende de lo que diga la ley.
+  Fuente: Sinopsis del art. 11 (…numero=11): tratados de doble nacionalidad con países de particular
+  vinculación con España; Código Civil, art. 24.1.
+* El art. 13.2 dice «atendiendo a criterios de reciprocidad». La reciprocidad no es un criterio de
+  ponderación que el modelo pueda dejar abierto: la LOREG la exige por tratado a los residentes de
+  países que no son de la Unión Europea y exime de ella a los ciudadanos de la Unión, de modo que el
+  modelo la fija como regla (`ExtranjeroResidente.gozaDelSufragioMunicipal`) y no como bifurcación.
+  El precepto llama «derechos reconocidos en el artículo 23» a todo el artículo: la excepción
+  municipal solo alcanza al sufragio activo y pasivo, no al acceso a funciones y cargos públicos del
+  art. 23.2.
+  Caso: un residente marroquí cuyo país no reconoce el voto municipal a los españoles no vota; un
+  residente alemán vota aunque Alemania no haya firmado tratado de reciprocidad, por ser ciudadano de
+  la Unión Europea.
+  Fuente: LOREG (LO 5/1985), arts. 176.1 y 177.1.a: los residentes extranjeros cuyos países permitan
+  el voto a los españoles gozan del sufragio activo y pasivo municipal en los términos de un tratado,
+  y los ciudadanos de la Unión Europea lo gozan sin esa condición.
 * El art. 13.2, tras la reforma de 1992, admite la excepción sólo para el sufragio activo y pasivo
   en las elecciones municipales; el modelo no la extiende a las elecciones generales ni a las
   autonómicas.
+  Caso: un residente comunitario puede ser concejal pero no diputado.
+  Fuente: Sinopsis del art. 13 (…numero=13): el apartado 2 ciñe a los españoles la titularidad de los
+  derechos del artículo 23 y la excepción es municipal; LOREG, art. 2.1: el derecho de sufragio
+  corresponde a los españoles mayores de edad.
 * Los apátridas no son españoles, así que se les aplica el mismo régimen que a los extranjeros en el
-  art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado.
+  art. 13.2, aunque los criterios de reciprocidad encajen mal en quien carece de Estado. No es una
+  lectura respaldada por una fuente, sino una inferencia del texto y de la LOREG.
+  Caso: un apátrida residente diez años en un municipio no vota: el modelo se lo niega porque no es
+  español, y la LOREG también en la práctica, porque condiciona el voto a que un país se lo reconozca
+  a los españoles.
+  Fuente: no encontrada en las fuentes admitidas.
 * El art. 13.3 no define «delito político»: el modelo lo toma como dato, y recoge la única excepción
   que el propio precepto fija, que los actos de terrorismo no se consideran delitos políticos.
-* El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: se lee como que cualquiera de las
-  dos normas puede fijarlo, no como que hagan falta las dos a la vez.
+  Caso: una extradición pedida por un atentado terrorista se puede conceder aunque el atentado tenga
+  fin político; una pedida por la militancia en un partido prohibido, no.
+  Fuente: Sinopsis del art. 13 (…numero=13): el límite tiene «cierta indefinición»; Ley 4/1985, art.
+  4, excluye de los delitos políticos los actos de terrorismo.
+* El art. 13.1 dice que el régimen lo fijan «los tratados y la ley»: el texto no resuelve si basta
+  una de las dos normas o hacen falta las dos, y el modelo lo deja como bifurcación
+  (`Criterios.tratadoYLeyAcumulativos`, por defecto «cualquiera de las dos»).
+  Caso: la libertad de reunión de un extranjero regulada solo por una ley, sin tratado: con la
+  lectura por defecto se aplica; con la acumulativa, no hay términos que aplicar.
+  Fuente: Sinopsis del art. 13 (…numero=13): el disfrute de las libertades por los extranjeros «se
+  remite a los términos fijados por los tratados y la ley», sin decidir si basta una.
 -/
 
 namespace LeyEspanola.CE.TituloI.Capitulo1
