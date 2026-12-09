@@ -209,8 +209,7 @@ class OtraLey(unittest.TestCase):
         self.assertNotIn("LeyEspanola/Pruebas/AdversarialesB.lean", irpf)
 
     def test_el_informe_de_cada_ley_lleva_su_titulo_y_su_registro(self):
-        for clave, titulo, sigla in (("CE", "de la Constitución", "CE"),
-                                     ("IRPF", "de la Ley 35/2006", "LIRPF")):
+        for clave, titulo in (("CE", "de la Constitución"), ("IRPF", "de la Ley 35/2006")):
             ley = auditoria.norma.LEYES[clave]
             texto = auditoria.informe([], ley, comprobar_build=False)
             self.assertIn(titulo, texto.splitlines()[0])
