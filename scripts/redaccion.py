@@ -1408,6 +1408,12 @@ class _Dato:
             return _doc(_envolver(f"El dato es el que dice el texto, no un valor por defecto: "
                                   f"`decide` lo reconoce en el constructivo `.{self.valor}`.")) + [
                 f"example : {self.nombre} = .{self.valor} := by decide", ""]
+        if not self.valor:
+            # Un precepto sin apartados numerados (o sin letras) deja la lista vacía: el
+            # certificado lo dice en vez de suponer que siempre hay un primero.
+            return _doc(_envolver("La lista está vacía: el precepto no numera apartados (o letras), "
+                                  "y por eso cualquier remisión a un apartado suyo apunta a nada.")) + [
+                f"example : {self.nombre} = [] := by decide", ""]
         primero = self.valor[0]
         if self.clase == "apartados":
             return _doc(_envolver("El primer elemento de la lista está: no es una lista vacía.")) + [

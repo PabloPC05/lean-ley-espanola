@@ -9,9 +9,9 @@ estructura real del texto y tria los 97 casos en que la promesa no se cumple a p
 
 El método es el del trabajo de Lexifina con el *Title 26* del código fiscal de EE. UU.: la mayor
 parte de las remisiones resuelven, unas pocas no resuelven porque la redacción cambió y el texto
-no se actualizó, y distinguir unas de otras exige leer el contexto. El resultado son **siete
-errores**, cada uno con un teorema de Lean que lo certifica, **cinco dudosos** que no se pueden
-cerrar con el texto en la mano y 85 candidatos que no son errores.
+no se actualizó, y distinguir unas de otras exige leer el contexto. El resultado son **ocho
+errores**, cada uno con un teorema de Lean que lo certifica, **dos dudosos** que no se pueden
+cerrar con el texto en la mano y 87 candidatos que no son errores.
 
 ## Método
 
@@ -112,15 +112,15 @@ python3 -I scripts/redaccion.py lean --check  # falla si los módulos no están 
 | TRLHL | 11 | 0 | 0 | 0 | 11 |
 | LODN | 1 | 0 | 0 | 0 | 1 |
 | LIRPF | 28 | 0 | 0 | 6 | 22 |
-| RIRPF | 29 | 0 | 3 | 4 | 22 |
+| RIRPF | 29 | 1 | 1 | 4 | 23 |
 | LOEPSF | 0 | 0 | 0 | 0 | 0 |
 | LRJSP | 3 | 0 | 0 | 0 | 3 |
-| **total** | **97** | **7** | **5** | **13** | **72** |
+| **total** | **97** | **8** | **2** | **13** | **74** |
 
 La Constitución sale con cero candidatos: sus remisiones internas resuelven todas, incluido el
 artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeración que él mismo fija.
 
-## Los siete errores
+## Los ocho errores
 
 ### 1. LOTC 73.1 remite al artículo 59.3, que no existe
 
@@ -200,7 +200,20 @@ artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeraci
   correspondencia.
 - **Certificado**: `LeyEspanola.Redaccion.LOPJ.DA1_2_destino_derogado`.
 
-## Los cinco dudosos
+### 8. RIRPF 72.2 remite a un artículo 20.3 de la LIRPF que ya no existe
+
+- **Texto**: «A efectos de la reducción por rendimientos del trabajo obtenidos por personas con
+  discapacidad prevista en el artículo 20.3 de la Ley del Impuesto, los contribuyentes con
+  discapacidad deberán acreditar la necesidad de ayuda de terceras personas…».
+- **Por qué es un error**: el artículo 20 de la LIRPF tenía cuatro apartados en el texto de 2006 y
+  su apartado 3 era, efectivamente, la reducción por discapacidad (3.200 euros, 7.100 con ayuda de
+  terceras personas o movilidad reducida). El art. 1.12 de la Ley 26/2014, de 27 de noviembre,
+  reescribió el artículo sin apartados numerados y llevó la reducción al artículo 19.2.f), párrafo
+  segundo, con 3.500 y 7.750 euros, y el Reglamento no se adaptó: la remisión apunta a un apartado
+  que no existe desde el 1 de enero de 2015.
+- **Certificado**: `LeyEspanola.Redaccion.RIRPF.apartado_inexistente`.
+
+## Los dos dudosos
 
 No se pudieron cerrar con el texto en la mano. Se quedan como están, con el motivo escrito, porque
 un `error` que resulta ser intencionado es peor que un dudoso.
@@ -209,13 +222,29 @@ un `error` que resulta ser intencionado es peor que un dudoso.
 |---|---|---|
 | EOMF 20 | comillas «» | el apartado 4 acaba en un `»` sin ningún `«` que lo abra; el texto del BOE no trae la apertura, pero no se puede saber si el cierre huérfano está en el BOE o lo añadió la conversión a Markdown |
 | LOPJ 468bis | apartados `[1, 1, 2, 3]` | el artículo tiene dos apartados numerados «1.»; parece una renumeración pendiente, pero también podría ser una segunda serie deliberada, y no aparece la reforma que lo explique |
-| RIRPF 50 | artículos 51.8 y 53.4 | en la LIRPF vigente el 51 tiene siete apartados; no se puede verificar si el 51.8 existió y se renumeró |
-| RIRPF 60bis | apartados `[1, 2, 3, 5, 6]` | falta el 4: puede ser una supresión no renumerada o un salto deliberado |
-| RIRPF 72.2 | artículo 20.3 de la LIRPF | la LIRPF vigente no numera apartados en el artículo 20; puede ser una remisión a la redacción anterior |
 
-Tres candidatos de la LOPJ (349.2, 424.2 y DA1.2) estaban aquí en la primera pasada y se
+Tres candidatos de la LOPJ (349.2, 424.2 y DA1.2) estuvieron aquí en la primera pasada y se
 cerraron como errores al comprobar en el BOE que la LO 4/2013 no trae regla de correspondencia
 para los artículos 107 a 148 que deroga.
+
+### Los tres dudosos del Reglamento del IRPF, cerrados con el BOE consolidado
+
+Se cerraron con las versiones del BOE consolidadas por fecha: dos eran falsas alarmas del extractor
+y uno, un error de remisión que provocó una reforma de la ley.
+
+- **RIRPF 50 — `falso_positivo`.** Remite a «los artículos 51.8 y 53.4 … de la Ley del Impuesto».
+  El artículo 51 de la LIRPF tiene nueve apartados (el 8 es el supuesto de disposición de derechos
+  consolidados de sistemas de previsión social, el mismo al que remite el 53.4), así que la
+  remisión resuelve. El extractor buscaba el «51.8» en el propio Reglamento, cuyo artículo 51 es de
+  un solo párrafo.
+- **RIRPF 60 bis — `falso_positivo`.** El apartado 4 existe: el BOE lo publica pegado al primer
+  número de su lista, «4.1.º La tramitación del abono anticipado se efectuará de acuerdo con el
+  siguiente procedimiento», y el extractor solo cuenta los apartados rotulados con el punto
+  escapado, de modo que se saltaba el 4. Ni el Real Decreto 1003/2014, que añadió el artículo, ni
+  el 1461/2018, que lo modificó, tocaron la numeración.
+- **RIRPF 72.2 — `error`.** El artículo 20.3 de la LIRPF existió hasta el 31 de diciembre de 2014 y
+  el art. 1.12 de la Ley 26/2014 lo renumeró fuera de la ley sin adaptar el Reglamento; el detalle
+  está en el error 8.
 
 ## Los trece intencionados
 
@@ -231,7 +260,7 @@ obras pagadas en 2011 y 2012, con la redacción del RDL 5/2011, cuando el 68.7 e
 de periodos pasados, como las transitorias. Es exactamente lo que la instrucción del encargo
 señalaba como «lo que no es un error».
 
-## Los 72 falsos positivos
+## Los 74 falsos positivos
 
 El extractor se equivocó al leer, y en cada caso se corrigió lo que se pudo:
 
