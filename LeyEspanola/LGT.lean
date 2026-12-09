@@ -13,3 +13,10 @@ import LeyEspanola.LGT.SancionesTipificacionYProcedimiento
 import LeyEspanola.LGT.RevisionYReposicion
 import LeyEspanola.LGT.EconomicoAdministrativa
 import LeyEspanola.LGT.DelitoFiscalYAyudasEstado
+import LeyEspanola.LGT.DelitosHaciendaPublica
+import LeyEspanola.LGT.ReglamentoGestionInspeccion
+import LeyEspanola.LGT.ReglamentoRecaudacion
+import LeyEspanola.LGT.ReglamentoSancionador
+import LeyEspanola.LGT.ReglamentoRevision
+import LeyEspanola.LGT.ReglamentoFacturacion
+import LeyEspanola.LGT.FlujosLGT
