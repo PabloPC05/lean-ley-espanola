@@ -51,5 +51,5 @@ jobs:
           elan show
           lean --version
 
-      - name: Compilar, atajos prohibidos, cobertura, remisiones y desfase
+      - name: Compilar, atajos prohibidos, cobertura, remisiones, auditoría, tests y desfase
         run: ./scripts/comprobar.sh

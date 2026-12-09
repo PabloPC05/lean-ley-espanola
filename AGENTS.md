@@ -110,9 +110,10 @@ contenido ejecutable.
 ```
 fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un commit
 scripts/norma.py         texto por artículo, estructura generada, cobertura
-scripts/comprobar.sh     compilar + atajos prohibidos + cobertura + remisiones + desfase
+scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase
 scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md
 scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean
+scripts/tests/           tests de los scripts (solo `unittest`, sin dependencias)
 scripts/traer_norma.sh   baja una norma de legalize-es a fuentes/
 LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por tema:
   Votacion.lean          `Votacion`, tipos de `Mayoria` y umbrales
