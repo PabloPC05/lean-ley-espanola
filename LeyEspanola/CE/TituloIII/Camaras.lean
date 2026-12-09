@@ -870,6 +870,39 @@ example : CalendarioElectoral.ConformeALaLeyElectoral 20
 example : ¬ CalendarioElectoral.ConformeALaLeyElectoral 20
     { finMandato := 20, elecciones := 70, convocatoria := 94 } := by decide
 
+/-- [CE 68.4] [CE 68.6] Calendario electoral que sigue a la disolución de la Cámara: el mandato termina
+«el día de la disolución» —el del decreto, que el art. 99.5 o el art. 115 dictan desde el Título V— y
+desde ahí corren los treinta a sesenta días de las elecciones.
+
+Interpretación: el día de la disolución es el del decreto que la acuerda, y la terminación del mandato
+coincide con él sin más demora.
+Caso: decreto de disolución el día 60 y elecciones el 105: el mandato termina el 60 y los cuarenta y
+cinco días están dentro del marco; con elecciones el 125 serían sesenta y cinco y no cabrían.
+Fuente: CE art. 68.4 («El mandato de los Diputados y Senadores termina cuatro años después de su
+elección o el día de la disolución de la Cámara») y art. 68.6. -/
+def CalendarioElectoral.trasLaDisolucion (diaDisolucion elecciones convocatoria : Dia) :
+    CalendarioElectoral :=
+  { finMandato := diaDisolucion, elecciones := elecciones, convocatoria := convocatoria }
+
+example : (CalendarioElectoral.trasLaDisolucion 60 105 125).EleccionesEnPlazo := by decide
+example : ¬ (CalendarioElectoral.trasLaDisolucion 60 125 145).EleccionesEnPlazo := by decide
+
+/-- [CE 68.4] [CE 68.6] El mandato del calendario que sigue a una disolución termina el día de esta, y
+las elecciones están en plazo exactamente cuando caen entre treinta y sesenta días después de ella. -/
+theorem el_mandato_termina_el_dia_de_la_disolucion (d e c : Dia) :
+    (CalendarioElectoral.trasLaDisolucion d e c).finMandato = d ∧
+      ((CalendarioElectoral.trasLaDisolucion d e c).EleccionesEnPlazo ↔ d + 30 ≤ e ∧ e ≤ d + 60) :=
+  ⟨rfl, Iff.rfl⟩
+
+/-- [CE 68.4] [CE 68.6] Convocadas las elecciones el día de la disolución con el plazo de la ley
+electoral (el 54.º posterior), caen dentro del marco constitucional: 54 está entre 30 y 60. -/
+theorem la_ley_electoral_cabe_en_el_marco_tras_la_disolucion (d c : Dia) :
+    (CalendarioElectoral.trasLaDisolucion d (d + 54) c).EleccionesEnPlazo ∧
+      CalendarioElectoral.ConformeALaLeyElectoral d (CalendarioElectoral.trasLaDisolucion d (d + 54) c) := by
+  refine ⟨?_, rfl⟩
+  simp only [CalendarioElectoral.EleccionesEnPlazo, CalendarioElectoral.trasLaDisolucion]
+  constructor <;> simp only [Dia] <;> omega
+
 /-! ## El Senado (art. 69) -/
 
 /-- [CE 69.3] Islas mayores: eligen tres Senadores cada una. -/

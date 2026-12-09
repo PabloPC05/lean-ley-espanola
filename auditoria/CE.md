@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 421 (24 criterios, 276 interpretaciones, 105 simplificaciones, 1 dudas, 7 lagunas, 8 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 13.
+Total: 423 (24 criterios, 278 interpretaciones, 105 simplificaciones, 1 dudas, 7 lagunas, 8 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 13.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1004. Casos (`example`): 2959.
+Estado de `lake build`: compila. Teoremas: 1011. Casos (`example`): 2968.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -45,9 +45,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/CE/TituloI/Capitulo4.lean` | 24 | 41 |
 | `LeyEspanola/CE/TituloI/Capitulo5.lean` | 21 | 24 |
 | `LeyEspanola/CE/TituloII.lean` | 78 | 143 |
-| `LeyEspanola/CE/TituloIII/Camaras.lean` | 108 | 176 |
-| `LeyEspanola/CE/TituloIII/Leyes.lean` | 56 | 115 |
-| `LeyEspanola/CE/TituloIII/Tratados.lean` | 18 | 32 |
+| `LeyEspanola/CE/TituloIII/Camaras.lean` | 110 | 178 |
+| `LeyEspanola/CE/TituloIII/Leyes.lean` | 58 | 118 |
+| `LeyEspanola/CE/TituloIII/Tratados.lean` | 21 | 36 |
 | `LeyEspanola/CE/TituloIV.lean` | 36 | 125 |
 | `LeyEspanola/CE/TituloIX.lean` | 56 | 111 |
 | `LeyEspanola/CE/TituloPreliminar.lean` | 33 | 60 |
@@ -83,7 +83,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 421; con fuente verificable: 408; sin ella: 13.
+- Decisiones interpretativas en el código: 423; con fuente verificable: 410; sin ella: 13.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 103, opinable 24, zanjada por ley 24, sin fuente 17, contradicha 8.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -1253,12 +1253,12 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** con 365 días por año, un mandato de cuatro años que empieza un 29 de febrero acaba un día antes que contado de fecha a fecha; una disolución en ese día cae dentro o fuera del mandato según el dato.
 - **Fuente:** RC art. 90.1: los plazos señalados por meses se computan «de fecha a fecha», de modo que el Reglamento no convierte el mes en un número fijo de días; para los años las fuentes no dan regla.
 
-#### Interpretación · [CE 68.6] [CE 68.4] · `def elecciones`
+#### Interpretación · [CE 68.4] [CE 68.6] · `def CalendarioElectoral.trasLaDisolucion`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:887`
-- **Decisión:** la disolución anticipada hace terminar el mandato el día del decreto, que es lo que dice el art. 68.4; los módulos no traen la función que lleva del decreto al calendario, así que el flujo fija `finMandato` con el día de la disolución.
-- **Caso:** decreto de disolución el día 60 y elecciones el 105: cuarenta y cinco días, dentro del plazo; con el día 125 serían sesenta y cinco y no cabrían.
-- **Fuente:** CE arts. 68.4 y 68.6.
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:873`
+- **Decisión:** el día de la disolución es el del decreto que la acuerda, y la terminación del mandato coincide con él sin más demora.
+- **Caso:** decreto de disolución el día 60 y elecciones el 105: el mandato termina el 60 y los cuarenta y cinco días están dentro del marco; con elecciones el 125 serían sesenta y cinco y no cabrían.
+- **Fuente:** CE art. 68.4 («El mandato de los Diputados y Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara») y art. 68.6.
 
 #### Interpretación · [CE 68.6] · `def CalendarioElectoral.EleccionesEnPlazo`
 
@@ -1301,7 +1301,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 69.5] · `def RepartoProporcionalAutonomico`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1060`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1093`
 - **Decisión:** se toma como condición mínima de proporcionalidad la monotonía entre el apoyo de cada grupo y los puestos que recibe, sin imponer ninguna fórmula de reparto; la que fije el Estatuto no se modela.
 - **Caso:** un Estatuto que diera un senador al grupo con 45 diputados autonómicos y dos al de 30 no asegura la «adecuada representación proporcional»: no pasa la monotonía.
 - **Fuente:** Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69): según la STC 56/2022 la proporcionalidad «no es estrictamente matemática» y ha de mantenerse dentro de una flexibilidad razonable, y según la STC 116/2023 la fórmula no es obligatoriamente D'Hondt.
@@ -1311,7 +1311,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 70.2] · `def Acta.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1159`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1192`
 - **Decisión:** el apartado remite los «términos» del control a la ley electoral, que aquí no se modela; se formaliza solo lo que fija la Constitución, que la validez del acta y de las credenciales no puede quedar en manos de la Cámara, sino que ha de poder resolverla un juez.
 - **Caso:** el Pleno de una Cámara anula el acta de un diputado por mayoría, sin que un juez pueda revisarlo: no cumple el apartado.
 - **Fuente:** Sinopsis del art. 70 (https://constitucion.congreso.es/detalle-articulo?numero=70): España eligió el control judicial en vez de la verificación de poderes por la propia Cámara; LOREG arts. 109 a 113 (recurso contencioso electoral, competente la Sala de lo Contencioso-Administrativo del Tribunal Supremo en las elecciones generales); STC 27/1990.
@@ -1321,14 +1321,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 71.1] · `def Actuacion.Perseguible`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1199`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1232`
 - **Decisión:** el texto constitucional no dice hasta cuándo dura la inviolabilidad, y el modelo toma la lectura de los Reglamentos y de la doctrina del Congreso: es perpetua, de modo que cubre también al ex Diputado o Senador y no necesita el mandato como dato. Queda fuera la inviolabilidad de los parlamentarios autonómicos, que depende de su Estatuto.
 - **Caso:** ocho años después de dejar el escaño se querella contra un ex Diputado por unas palabras que dijo desde la tribuna; el modelo las tiene por no perseguibles, igual que si siguiera en el cargo.
 - **Fuente:** RC art. 10 («gozarán de inviolabilidad, aun después de haber cesado en su mandato, por las opiniones manifestadas en el ejercicio de sus funciones»); RS art. 21 («aun después de haber cesado en su mandato, de inviolabilidad por las opiniones manifestadas en actos parlamentarios y por los votos emitidos en el ejercicio de su cargo»); Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), II.2.4: «La imposibilidad de perseguir a quienes están protegidos por la inviolabilidad es perpetua. Ni durante ni después de su mandato cabe acción alguna que violente esta prerrogativa».
 
 #### Interpretación · [CE 71.2] · `def Inmunidad.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1250`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1283`
 - **Decisión:** la inmunidad es una garantía procesal penal y solo juega en el orden penal, de modo que el modelo la hace operar únicamente sobre las medidas penales —detención e inculpación o procesamiento—; una demanda civil contra un Diputado o Senador no pide suplicatorio ni la Cámara puede impedirla.
 - **Caso:** una demanda civil por intromisión en el honor contra una Diputada se tramita ante el juez civil sin autorización del Congreso; si lo que se pretende es procesarla penalmente, sin la autorización de la Cámara no hay causa conforme.
 - **Fuente:** CE 71.2 («detenidos», «inculpados ni procesados»); RC art. 11 y RS art. 22.1, que ciñen la prerrogativa a la detención y al «procesamiento o resolución judicial equivalente»; LOPJ art. 56.2.º (BOE-A-1985-12666), que residencia en la Sala de lo Civil las demandas de responsabilidad civil por hechos del cargo sin exigir autorización de la Cámara; Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), III.3, que invoca la STC 9/1990: «Queda así cerrada de manera definitiva cualquier posibilidad de extender la inmunidad más allá del ámbito penal».
@@ -1342,14 +1342,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 71.3] · `def tribunalCompetente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1302`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1335`
 - **Decisión:** el fuero dura mientras se mantiene la condición de Diputado o Senador, salvo que el juicio oral se hubiera abierto antes del cese, porque entonces la competencia ya está fijada y no decae. `tribunalCompetente` da la Sala que tiene el fuero en las causas contra los miembros de cada Cámara y `Aforado` dice si la causa entra en ese fuero: un ex parlamentario cuya causa no llegó a juicio oral responde ante el juez ordinario.
 - **Caso:** un Senador deja el escaño en julio y en octubre se dicta el auto de apertura del juicio oral; la causa sigue en la Sala de lo Penal. Si la causa no hubiera llegado a juicio oral antes del cese, seguiría en el juzgado de instrucción.
 - **Fuente:** CE 71.3 («En las causas contra Diputados y Senadores»); LOPJ art. 57.1.2.º (BOE-A-1985-12666): la Sala de lo Penal del Tribunal Supremo conoce «de la instrucción y enjuiciamiento de las causas contra ... Diputados y Senadores»; Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: «el fuero sólo entra en juego mientras se mantiene la condición de diputado o senador ... si éste está conociendo de una causa contra diputado o senador que pierde el mandato, la causa será remitida al órgano jurisdiccional que resulte competente en función de la nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala Segunda del Tribunal Supremo de 2 de diciembre de 2014: «en las causas con aforados la resolución judicial que acuerda la apertura del juicio oral constituye el momento en el que queda definitivamente fijada la competencia del Tribunal de enjuiciamiento, aunque con posterioridad a dicha fecha se haya perdido la condición de aforado»; ATS de 19 de febrero de 2020, que lo aplica.
 
 #### Interpretación · [CE 71.3] · `def Aforado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1340`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1373`
 - **Decisión:** la regla de la condición actual es la literal del precepto y la de la Sinopsis; la del juicio oral es la que fijó el Tribunal Supremo para que la competencia no se pierda por el cese posterior a la apertura del juicio oral.
 - **Caso:** un Diputado al que se abre juicio oral en febrero renuncia al acta en marzo: sigue aforado. Si en febrero no hubiera más que diligencias previas, el cese de marzo deja la causa en el juzgado ordinario.
 - **Fuente:** Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: si se sigue una causa «contra persona que accede a dicha condición, el Juzgado o Tribunal que está conociendo de la misma, debe inhibirse a favor del Tribunal Supremo», y si el aforado «pierde el mandato, la causa será remitida al órgano jurisdiccional que resulte competente en función de la nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala Segunda del Tribunal Supremo de 2 de diciembre de 2014; ATS de 19 de febrero de 2020.
@@ -1359,7 +1359,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 74.2] · `def TramiteAcuerdo.Aprobado`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1782`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:1815`
 - **Decisión:** la «mayoría de cada una de las Cámaras» es la mayoría simple de los Reglamentos —más votos a favor que en contra, con las abstenciones indiferentes—, no la absoluta: los Reglamentos solo fijan una mayoría especial para la decisión final del Congreso.
 - **Caso:** un tratado con 150 votos a favor, 140 en contra y 60 abstenciones en un Congreso de 350 sale por mayoría simple; si se pidiera la mayoría absoluta (176) no pasaría.
 - **Fuente:** RC art. 79.1 y RS art. 93.1: los acuerdos se aprueban «por la mayoría simple de los miembros presentes»; RC art. 158: solo la decisión final del Congreso es por mayoría absoluta; Sinopsis del art. 74 (https://constitucion.congreso.es/detalle-articulo?numero=74) no fija otra mayoría.
@@ -1379,7 +1379,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 77.2] · `def TramitacionPeticion.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2127`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2160`
 - **Decisión:** el texto hace nacer la obligación de explicarse «siempre que las Cámaras lo exijan», sin decir sobre qué peticiones; se entiende que la exigencia recae sobre una petición que la Cámara haya remitido al Gobierno, porque sin remisión no hay contenido sobre el que explicarse. La remisión es además potestativa («pueden remitir»), no obligatoria.
 - **Caso:** el Congreso remite una petición al Gobierno y le exige que se explique, y el Gobierno calla: no es conforme; si la Comisión archiva la petición sin remitirla, no hay obligación de explicarse.
 - **Fuente:** Sinopsis del art. 77 (https://constitucion.congreso.es/detalle-articulo?numero=77): las Cámaras pueden remitir las peticiones al Gobierno y la obligación de explicarse surge cuando lo exigen; RC art. 49.2.3.º y RS art. 193.1.3.º regulan esa remisión.
@@ -1389,42 +1389,42 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 78.1] · `structure DiputacionPermanente`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2158`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2191`
 - **Decisión:** `miembros` cuenta exclusivamente a los representantes de los grupos parlamentarios y deja fuera al Presidente de la Cámara, que preside por derecho propio.
 - **Caso:** una Diputación Permanente con 21 representantes de grupos más el Presidente aparte cumple el mínimo; computar al Presidente dentro de los 21 dejaría solo 20 representantes de grupos y alteraría la proporcionalidad.
 - **Fuente:** RC art. 56.1; RS art. 45.1; Sinopsis del art. 78 (https://constitucion.congreso.es/detalle-articulo?numero=78): en el Congreso y en el Senado el número de miembros fijado no incluye al Presidente de la Cámara.
 
 #### Interpretación · [CE 78.1] · `def DiputacionPermanente.ComposicionValida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2197`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2230`
 - **Decisión:** la proporcionalidad se toma en ese sentido mínimo, sin imponer la fórmula de reparto que fijen los Reglamentos.
 - **Caso:** con dos grupos de 100 y 50 Diputados y 21 puestos, un reparto de 14 y 7 es conforme y uno de 7 y 14 no.
 - **Fuente:** RC art. 56.1: «un mínimo de veintiún miembros, que representarán a los grupos parlamentarios en proporción a su importancia numérica»; RC arts. 56.2 y 40.1: el número y el reparto entre grupos los fija la Mesa, oída la Junta de Portavoces; Sinopsis del art. 78 (https://constitucion.congreso.es/detalle-articulo?numero=78).
 
 #### Interpretación · [CE 78.2] · `inductive Presidencia`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2176`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2209`
 - **Decisión:** el modelo distingue al Presidente de la Cámara del órgano Cámara, tal como dice el texto y confirman los Reglamentos.
 - **Caso:** la Diputación Permanente del Senado la preside el Presidente del Senado, no el Pleno ni el Presidente del Congreso.
 - **Fuente:** CE 78.2; RC art. 56.1 («presidida por la Presidenta o el Presidente del Congreso»); RS art. 45.1 («presidida por el Presidente del Senado»); Sinopsis del art. 78 (los Presidentes «presiden dicho órgano por derecho propio»).
 
 #### Interpretación · [CE 78.2] · `def FuncionDiputacion.PuedeEjercerla`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2300`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2333`
 - **Decisión:** la función del art. 73.2 no opera durante el período ordinario de sesiones, y las facultades de convalidación de decretos-leyes (art. 86.2) y estados excepcionales (art. 116) corresponden en exclusiva a la Diputación Permanente del Congreso; la del Senado solo puede tramitar decretos-leyes ya convalidados si el Congreso acordó tramitarlos como proyectos de ley por el procedimiento de urgencia.
 - **Caso:** en marzo, con la Cámara en período ordinario, la Diputación Permanente no puede pedir sesión extraordinaria; en agosto, sí. La Diputación Permanente del Senado no puede convalidar un decreto-ley ni autorizar el estado de excepción.
 - **Fuente:** RC arts. 57.1.º a) y b) y 57.2.º; RS art. 48.2.a) y b) (reforma de 12 de noviembre de 2025, BOE-A-2025-23055); Sinopsis del art. 78.
 
 #### Simplificación · [CE 78.3] · `def sigueEnFunciones`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2361`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2394`
 - **Decisión:** se modela la continuidad del órgano hasta la constitución de las nuevas Cortes, pero no la prórroga individual de la condición y prerrogativas de los parlamentarios que integran la Diputación Permanente.
 - **Caso:** un Diputado miembro de la Diputación Permanente saliente conserva su condición y sus prerrogativas parlamentarias tras la disolución hasta la constitución de las nuevas Cortes; el modelo no representa ese estatuto individual.
 - **Fuente:** RC art. 22.3; RS art. 46; STC 76/1989.
 
 #### Interpretación · [CE 78.4] · `def InformeDiputacion.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2409`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2442`
 - **Decisión:** se sigue la lectura literal del art. 78.4 («reunida la Cámara») acotada a que haya asuntos tratados; el RC art. 59 la circunscribe además a la constitución tras elecciones generales, mientras que la práctica del Senado incluye la lectura del informe en la Junta Preparatoria.
 - **Caso:** una Cámara reunida en marzo tras un receso sin asuntos tratados por la Diputación Permanente no exige informe; si la Diputación adoptó decisiones durante el receso o la disolución, sí ha de dar cuenta.
 - **Fuente:** CE 78.4; RC art. 59; Sinopsis del art. 78 (https://constitucion.congreso.es/detalle-articulo?numero=78).
@@ -1449,7 +1449,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 79.3] · `structure VotoEmitido`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2604`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Camaras.lean:2637`
 - **Decisión:** el precepto declara personal e indelegable el voto y no regula el modo de emitirlo, de modo que el modelo separa al titular —el miembro a quien corresponde— del emisor —quien lo expresa materialmente— y solo tiene por válido el voto que emite su titular. La presencialidad es regla y el voto telemático, excepción de uso restrictivo que ha de configurarse lo más cerca posible del voto presencial; junto a ella, la doctrina constitucional contempla supuestos excepcionales en que el voto se emite sin presencia física, incluso expresando otro diputado el voto que el titular había manifestado previamente de forma fehaciente. Esos cauces no se modelan aquí porque su habilitación y sus requisitos los fija la Mesa caso por caso: el modelo recoge la regla general de la que son excepción.
 - **Caso:** el diputado 7 emite su propio voto y el diputado 8 emite el del 7; el primero vale y el segundo no, aunque los dos se cuenten en la misma sesión.
 - **Fuente:** CE 79.3 («El voto de los Diputados y Senadores es personal e indelegable»); SSTC 19/2019, de 12 de febrero, FJ 4 (la presencialidad es un elemento esencial de los debates y votaciones y el voto telemático es una excepción que ha de usarse de forma restrictiva, ajustándose lo más posible al voto presencial), 65/2022, de 31 de mayo, y 86/2024, de 3 de junio, que enjuician la habilitación del voto telemático en supuestos excepcionales.
@@ -1753,7 +1753,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [CE 90.1] [CE 106.2] · `def calendarioDeLosFlujos`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:152`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:136`
 - **Decisión:** los meses no tienen treinta días exactos, pero el calendario los cuenta así para que la distinción de fecha a fecha no desaparezca.
 - **Caso:** dos meses desde el día 0 vencen el día 59; desde el día 10, el 70.
 - **Fuente:** Reglamento del Congreso, art. 90.1; Reglamento del Senado, arts. 106.2, 133 y 134.
@@ -1772,19 +1772,26 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un proyecto recibido el 15 de junio no agota sus dos meses el 15 de agosto contados por días corridos: según RS art. 106.2 solo corren los días de junio y el resto sigue en septiembre.
 - **Fuente:** RC arts. 90.1 y 90.2 (días hábiles y meses de fecha a fecha); RS arts. 106.2, 133 y 134.
 
+#### Interpretación · [CE 90.2] [CE 91] · `def IntervencionSenado.diaDeAprobacionPorLasCortes`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1592`
+- **Decisión:** con enmiendas, el último acto del procedimiento es el pronunciamiento del Congreso sobre ellas y no el acuerdo del Senado, así que el plazo del art. 91 se cuenta desde aquel.
+- **Caso:** Senado que enmienda el día 40 y Congreso que se pronuncia quince días después: las Cortes aprueban el día 55 y no el 40, y una sanción el día 70 son quince días, justo el plazo, y no treinta.
+- **Fuente:** Reglamento del Congreso, art. 123: «Las enmiendas propuestas por el Senado serán objeto de debate y votación y quedarán incorporadas al texto del Congreso las que obtengan la mayoría simple de los votos emitidos», que sitúa el pronunciamiento del Congreso después del acuerdo del Senado.
+
 
 ### Artículo 91
 
 #### Simplificación · [CE 91] · `def sancionDesde`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:194`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:165`
 - **Decisión:** los tres actos del art. 91 —sancionar, promulgar y ordenar la publicación— se dan por hechos, porque lo que el flujo comprueba es el plazo y el encadenamiento; el escenario pone el día de la sanción y la resta da los días transcurridos. Y el viaje del texto aprobado hasta el Rey no se modela: el art. 91 cuenta desde que el Rey lo recibe y el flujo supone que lo recibe el mismo día en que las Cortes lo aprueban, de modo que la sanción del día 16 de un texto que tardó un día en llegar sería conforme en la realidad y no aquí.
 - **Caso:** texto aprobado por las Cortes el día 60 y sancionado el 70: diez días, dentro de los quince.
 - **Fuente:** texto del art. 91; Sinopsis del art. 91 (https://constitucion.congreso.es/detalle-articulo?numero=91), que cuenta el plazo desde la recepción del texto por el Rey.
 
 #### Interpretación · [CE 91] · `def Sancion.EnPlazo`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1737`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1782`
 - **Decisión:** los quince días corren desde que el Rey recibe el texto aprobado por las Cortes, no desde la aprobación parlamentaria. La sanción es un acto debido sobre el texto que se le remite, y el plazo se cuenta desde que lo tiene; el modelo no distingue la remisión de la recepción ni la aprobación de la remisión, así que `dias` se cuenta desde el momento en que el texto queda a disposición del Rey.
 - **Caso:** una ley aprobada el día 1 y remitida al Rey el día 5: el modelo cuenta los quince días desde el día 1 y tiene por tardía la sanción del día 20, aunque desde la recepción hayan sido quince.
 - **Fuente:** Sinopsis del art. 91 (https://constitucion.congreso.es/detalle-articulo?numero=91), que sitúa el comienzo del plazo en la recepción del texto por el Rey; CE art. 91.
@@ -1801,7 +1808,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 92.2] · `def ConvocatoriaReferendum.Conforme`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1838`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Leyes.lean:1883`
 - **Decisión:** la mayoría absoluta no la pone el art. 92.2, que solo pide la «previa autorización» del Congreso; la añade la LO 2/1980, art. 6, que la quiere «por mayoría absoluta, a solicitud del Presidente del Gobierno», y por eso se cuenta sobre los miembros de derecho (`Mayoria.absoluta`) y no sobre los presentes.
 - **Caso:** si el Presidente propone el decreto el día 1 y el Congreso autoriza el día 5, la convocatoria no es conforme: la autorización había de ser previa. Y con 150 votos a favor, 140 en contra y 60 abstenciones sobre 350 no hay autorización, aunque los síes superen a los noes: hacen falta 176.
 - **Fuente:** CE art. 92.2 («previamente autorizada por el Congreso de los Diputados»); RC art. 161.1 (requiere la previa autorización del Congreso la propuesta de Decreto que eleve el Presidente al Rey); LO 2/1980, art. 6 («requerirá la previa autorización del Congreso de los Diputados por mayoría absoluta, a solicitud del Presidente del Gobierno»); Sinopsis del art. 92 (https://constitucion.congreso.es/detalle-articulo?numero=92).
@@ -1843,7 +1850,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 94.2] · `def Consentimiento.InformacionCumplida`
 
-- **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:278`
+- **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:281`
 - **Decisión:** la información a las Cámaras es un deber propio del Gobierno, que se cumple con la remisión del tratado a las Cámaras, y no un requisito del consentimiento. Por eso va en predicado aparte de `Conforme`: su incumplimiento se reconduce por el control político y no deja sin efecto el consentimiento ya prestado.
 - **Caso:** un tratado de los del art. 94.2 concluido sin informar a las Cámaras tiene el consentimiento conforme —no había autorización que pedir— y `InformacionCumplida` falso.
 - **Fuente:** Ley 25/2014, de 27 de noviembre, de tratados y otros acuerdos internacionales, arts. 17.1 y 18, que configuran la información a las Cortes Generales como un deber de comunicación del Gobierno con remisión de la documentación; RC art. 159 y RS art. 146 (la Comisión de Asuntos Exteriores recibe esa información); Sinopsis del art. 94 (https://constitucion.congreso.es/detalle-articulo?numero=94).
@@ -1851,9 +1858,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 95
 
+#### Interpretación · [CE 95.1] [CE 95.2] · `def Consentimiento.Admisible`
+
+- **Dónde:** `LeyEspanola/CE/TituloIII/Tratados.lean:301`
+- **Decisión:** si el dato del tratado y la declaración del Tribunal discrepan, vale la más exigente: la declaración de contradicción exige la revisión aunque el dato diga lo contrario. Y una declaración de que no hay contradicción no exime si el tratado lleva el dato de que la hay, que la Constitución no deja a la sola declaración.
+- **Caso:** el Tribunal declara que hay contradicción (`some true`) y el tratado lleva `contrarioALaConstitucion := false`: sin revisión previa el consentimiento no es admisible.
+- **Fuente:** texto de los arts. 95.1 («La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional») y 95.2 («El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción»), que hacen de la declaración del Tribunal la forma de establecer la contradicción.
+
 #### Simplificación · [CE 95.2] [CE 94.1] [CE 78] · `structure EscenarioTratado`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:1238`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:1197`
 - **Decisión:** el requerimiento del art. 95.2 es potestativo —«puede requerir»— y solo tiene sentido si hay duda de contradicción; el flujo lo exige porque es el primer paso del encadenamiento y sin él no hay nada que encadenar.
 - **Caso:** un tratado comercial que no roza la Constitución puede celebrarse sin requerir al Tribunal; el escenario lo pide en todo caso y ese tratado no sería conforme al flujo.
 - **Fuente:** texto del art. 95.2; LOTC, art. 78.
@@ -2944,7 +2958,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [CE 146] · `def asamblea`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:1397`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:1354`
 - **Decisión:** el número de miembros que aporta cada Diputación es un dato del escenario, porque el art. 146 no lo fija; lo que se comprueba es la composición y no el tamaño.
 - **Caso:** una provincia con veinte miembros de Diputación y doce Diputados y Senadores compone la asamblea; con tres miembros ajenos, no.
 - **Fuente:** texto del art. 146.
@@ -3388,14 +3402,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [CE 167.3] · `def calendarioDel167_3`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:644`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:605`
 - **Decisión:** el calendario no tiene festivos, de modo que un festivo en medio retrasaría el cierre del plazo un día y aquí no se ve; los quince días se cuentan desde el día siguiente a la aprobación, como todos los plazos por días.
 - **Caso:** aprobación el día 100 —lunes— y solicitud el 119 —también lunes—: diecinueve días de fecha a fecha pero dieciséis hábiles, porque los domingos 104, 111 y 118 no cuentan; el sábado 117 sí cuenta.
 - **Fuente:** Reglamento del Senado, arts. 69.2 y 157; CE art. 167.3.
 
 #### Simplificación · [CE 167.3] · `def solicitudes`
 
-- **Dónde:** `LeyEspanola/CE/Flujos.lean:684`
+- **Dónde:** `LeyEspanola/CE/Flujos.lean:645`
 - **Decisión:** el cómputo salta solo los domingos, porque el calendario no tiene festivos, y trunca en cero, de modo que una solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el escenario pone siempre la solicitud después de la aprobación.
 - **Caso:** aprobación el día 100 y solicitud el 110: nueve días hábiles —el domingo 104 no cuenta—, dentro de los quince; la del 119 son dieciséis —los domingos 104, 111 y 118 no cuentan— y queda fuera.
 - **Fuente:** CE art. 167.3; Reglamento del Senado, arts. 157 y 69.2, que computan el plazo del 167.3 en días hábiles y tienen por hábiles los sábados.

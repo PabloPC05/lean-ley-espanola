@@ -263,6 +263,9 @@ structure Consentimiento where
   /-- [CE 95.1] ¿Se ha hecho la revisión constitucional previa, cuando el tratado tiene
   estipulaciones contrarias a la Constitución? -/
   revisionPreviaHecha : Bool := false
+  /-- [CE 95.2] Declaración del Tribunal Constitucional si se le requirió: `some true` si hay
+  contradicción, `some false` si no la hay, `none` si no se le ha requerido o no se ha pronunciado. -/
+  declaracionDelTribunal : Option Bool := none
   deriving Repr, DecidableEq
 
 /-- [CE 94.1] [CE 94.2] El consentimiento se presta conforme al art. 94 si los tratados que exigen
@@ -295,13 +298,63 @@ def Consentimiento.InformacionCumplida (x : Consentimiento) (c : Criterios := {}
 instance (x : Consentimiento) (c : Criterios) : Decidable (x.InformacionCumplida c) :=
   inferInstanceAs (Decidable (_ → _))
 
-/-- [CE 95.1] El consentimiento no puede prestarse a un tratado con estipulaciones contrarias a la
-Constitución mientras no se haya hecho la revisión constitucional previa. -/
+/-- [CE 95.1] [CE 95.2] El consentimiento no puede prestarse mientras haya estipulaciones contrarias a
+la Constitución sin la previa revisión constitucional. Que las haya lo dicen el dato del tratado y, si
+se le requirió, la declaración del Tribunal Constitucional: cualquiera de los dos basta para exigir la
+revisión, de modo que la declaración del Tribunal no puede quedar sin efecto por un dato del tratado
+que diga otra cosa.
+
+Interpretación: si el dato del tratado y la declaración del Tribunal discrepan, vale la más exigente: la
+declaración de contradicción exige la revisión aunque el dato diga lo contrario. Y una declaración de
+que no hay contradicción no exime si el tratado lleva el dato de que la hay, que la Constitución no
+deja a la sola declaración.
+Caso: el Tribunal declara que hay contradicción (`some true`) y el tratado lleva
+`contrarioALaConstitucion := false`: sin revisión previa el consentimiento no es admisible.
+Fuente: texto de los arts. 95.1 («La celebración de un tratado internacional que contenga estipulaciones
+contrarias a la Constitución exigirá la previa revisión constitucional») y 95.2 («El Gobierno o
+cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa
+contradicción»), que hacen de la declaración del Tribunal la forma de establecer la contradicción. -/
 def Consentimiento.Admisible (x : Consentimiento) : Prop :=
-  x.tratado.ExigeRevisionPrevia → x.revisionPreviaHecha = true
+  (x.tratado.ExigeRevisionPrevia ∨ x.declaracionDelTribunal = some true) →
+    x.revisionPreviaHecha = true
 
 instance (x : Consentimiento) : Decidable x.Admisible :=
   inferInstanceAs (Decidable (_ → _))
+
+/-- [CE 95.1] [CE 95.2] Coherencia entre lo que el Tribunal declara y el dato del tratado: o no se ha
+pronunciado o dice lo mismo que el tratado. Con ella, la declaración y el dato no se contradicen; sin
+ella, `Admisible` ya impide que la declaración de contradicción quede sin efecto. -/
+def Consentimiento.DeclaracionCoherente (x : Consentimiento) : Prop :=
+  x.declaracionDelTribunal = none ∨
+    x.declaracionDelTribunal = some x.tratado.contrarioALaConstitucion
+
+instance (x : Consentimiento) : Decidable x.DeclaracionCoherente :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- [CE 95.1] [CE 95.2] Un tratado que el Tribunal declara contrario a la Constitución no puede
+consentirse sin revisión previa, diga lo que diga el dato `contrarioALaConstitucion` del tratado. -/
+theorem declarado_contrario_sin_revision_no_hay_consentimiento (x : Consentimiento)
+    (hd : x.declaracionDelTribunal = some true) (hr : x.revisionPreviaHecha = false) :
+    ¬ x.Admisible := by
+  simp [Consentimiento.Admisible, hd, hr]
+
+/-- [CE 95.1] [CE 95.2] Y con la revisión previa hecha, la declaración de contradicción no cierra el
+consentimiento: lo que el art. 95.1 exige es la revisión, no la ausencia de contradicción. -/
+theorem declarado_contrario_con_revision_es_admisible (x : Consentimiento)
+    (hr : x.revisionPreviaHecha = true) : x.Admisible := by
+  simp [Consentimiento.Admisible, hr]
+
+/-- [CE 95.2] Si el Tribunal declara que no hay contradicción y el tratado no la tiene, no hace falta
+revisión. -/
+theorem declarado_conforme_no_exige_revision (x : Consentimiento)
+    (hd : x.declaracionDelTribunal = some false) (ht : x.tratado.contrarioALaConstitucion = false) :
+    x.Admisible := by
+  simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hd, ht]
+
+example : ¬ ({ tratado := { contrarioALaConstitucion := false }, autorizadoPorLasCortes := true, camarasInformadas := true, declaracionDelTribunal := some true } : Consentimiento).Admisible := by decide
+example : ({ tratado := { contrarioALaConstitucion := false }, autorizadoPorLasCortes := true, camarasInformadas := true, declaracionDelTribunal := some true, revisionPreviaHecha := true } : Consentimiento).Admisible := by decide
+example : ¬ ({ tratado := { contrarioALaConstitucion := false }, autorizadoPorLasCortes := true, camarasInformadas := true, declaracionDelTribunal := some true } : Consentimiento).DeclaracionCoherente := by decide
+example : ({ tratado := { contrarioALaConstitucion := true }, autorizadoPorLasCortes := true, camarasInformadas := true, declaracionDelTribunal := some true } : Consentimiento).DeclaracionCoherente := by decide
 
 /-- [CE 95.1] Con estipulaciones contrarias a la Constitución y sin revisión previa no hay
 consentimiento admisible, lo autorice quien lo autorice. -/
@@ -310,11 +363,12 @@ theorem sin_revision_previa_no_hay_consentimiento (x : Consentimiento)
     ¬ x.Admisible := by
   simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc, hr]
 
-/-- [CE 95.1] Un tratado sin estipulaciones contrarias a la Constitución no necesita revisión
-previa. -/
+/-- [CE 95.1] Un tratado sin estipulaciones contrarias a la Constitución, y que el Tribunal no declara
+contrario, no necesita revisión previa. -/
 theorem sin_contradiccion_no_hace_falta_revision_previa (x : Consentimiento)
-    (hc : x.tratado.contrarioALaConstitucion = false) : x.Admisible := by
-  simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc]
+    (hc : x.tratado.contrarioALaConstitucion = false)
+    (hd : x.declaracionDelTribunal ≠ some true) : x.Admisible := by
+  simp [Consentimiento.Admisible, Tratado.ExigeRevisionPrevia, hc, hd]
 
 /-- [CE 94.1] Con autorización de las Cortes, un tratado político presta conforme su consentimiento
 aunque no se haya informado a las Cámaras: la información del art. 94.2 es de los tratados restantes. -/

@@ -1473,6 +1473,10 @@ structure IntervencionSenado where
   diasDesdeElVeto : Nat := 0
   /-- [CE 90.2] Votación del Congreso sobre las enmiendas. -/
   votacionEnmiendas : Votacion := { miembros := 0, aFavor := 0, enContra := 0 }
+  /-- [CE 90.2] Días transcurridos desde el acuerdo del Senado hasta que el Congreso se pronuncia sobre
+  sus enmiendas; solo cuenta si el Senado enmendó el texto, igual que `diasDesdeElVeto` solo cuenta si
+  hubo veto. -/
+  diasDesdeLasEnmiendas : Nat := 0
   /-- [CE 90.2] Sentido del pronunciamiento: las aceptó o las rechazó. -/
   resultadoSobreEnmiendas : ResultadoSobreEnmiendas := .rechazadas
   deriving Repr, DecidableEq
@@ -1582,8 +1586,49 @@ def IntervencionSenado.SePronunciaSobreEnmiendas (i : IntervencionSenado) : Prop
 instance (i : IntervencionSenado) : Decidable i.SePronunciaSobreEnmiendas := by
   cases i with
   | mk dias urgente acuerdo votacionVeto votacionCongreso diasDesdeElVeto votacionEnmiendas
-       resultado =>
+       diasDesdeLasEnmiendas resultado =>
     cases resultado <;> unfold IntervencionSenado.SePronunciaSobreEnmiendas <;> infer_instance
+
+/-- [CE 90.2] Día, contado desde la recepción del texto por el Senado, en que las Cortes dan por
+aprobado el texto definitivo: el del acuerdo del Senado si no hubo veto ni enmiendas, el del
+levantamiento del veto si lo hubo (`diasDesdeElVeto` después del acuerdo) y el del pronunciamiento del
+Congreso sobre las enmiendas si las hubo (`diasDesdeLasEnmiendas` después del acuerdo). Es el día desde
+el que el [CE 91] cuenta los quince días de la sanción.
+
+Interpretación: con enmiendas, el último acto del procedimiento es el pronunciamiento del Congreso sobre
+ellas y no el acuerdo del Senado, así que el plazo del art. 91 se cuenta desde aquel.
+Caso: Senado que enmienda el día 40 y Congreso que se pronuncia quince días después: las Cortes aprueban
+el día 55 y no el 40, y una sanción el día 70 son quince días, justo el plazo, y no treinta.
+Fuente: Reglamento del Congreso, art. 123: «Las enmiendas propuestas por el Senado serán objeto de
+debate y votación y quedarán incorporadas al texto del Congreso las que obtengan la mayoría simple de
+los votos emitidos», que sitúa el pronunciamiento del Congreso después del acuerdo del Senado. -/
+def IntervencionSenado.diaDeAprobacionPorLasCortes (i : IntervencionSenado) : Nat :=
+  if i.acuerdo = .veto then i.dias + i.diasDesdeElVeto
+  else if i.acuerdo = .enmiendas then i.dias + i.diasDesdeLasEnmiendas
+  else i.dias
+
+example : ({ dias := 40, acuerdo := .enmiendas, diasDesdeLasEnmiendas := 15 } : IntervencionSenado).diaDeAprobacionPorLasCortes = 55 := by decide
+example : ({ dias := 40, acuerdo := .veto, diasDesdeElVeto := 61, diasDesdeLasEnmiendas := 15 } : IntervencionSenado).diaDeAprobacionPorLasCortes = 101 := by decide
+example : ¬ ({ dias := 40, acuerdo := .enmiendas, diasDesdeLasEnmiendas := 15 } : IntervencionSenado).diaDeAprobacionPorLasCortes = 40 := by decide
+
+/-- [CE 90.2] Con enmiendas, las Cortes aprueban el texto en el día del pronunciamiento del Congreso, y
+ese día no precede al acuerdo del Senado: el plazo del art. 91 no puede contarse desde el acuerdo. -/
+theorem con_enmiendas_se_aprueba_tras_el_pronunciamiento_del_congreso (i : IntervencionSenado)
+    (h : i.acuerdo = .enmiendas) :
+    i.diaDeAprobacionPorLasCortes = i.dias + i.diasDesdeLasEnmiendas ∧
+      i.dias ≤ i.diaDeAprobacionPorLasCortes ∧
+        (0 < i.diasDesdeLasEnmiendas → i.dias < i.diaDeAprobacionPorLasCortes) := by
+  have e : i.diaDeAprobacionPorLasCortes = i.dias + i.diasDesdeLasEnmiendas := by
+    simp [IntervencionSenado.diaDeAprobacionPorLasCortes, h]
+  refine ⟨e, ?_, ?_⟩ <;> omega
+
+/-- [CE 90.2] Con veto, el día de aprobación no depende de lo que tarde el Congreso en pronunciarse
+sobre unas enmiendas que no hubo. -/
+theorem con_veto_los_dias_de_las_enmiendas_no_cuentan (i : IntervencionSenado) (n : Nat)
+    (h : i.acuerdo = .veto) :
+    ({ i with diasDesdeLasEnmiendas := n } : IntervencionSenado).diaDeAprobacionPorLasCortes =
+      i.diaDeAprobacionPorLasCortes := by
+  simp [IntervencionSenado.diaDeAprobacionPorLasCortes, h]
 
 /-- [CE 90.2] El proyecto supera el paso por el Senado, y puede someterse al Rey para sanción, si:
 no habiendo acuerdo del Senado, ha vencido su plazo; habiendo veto, este no alcanzó la mayoría
