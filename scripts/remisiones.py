@@ -7,6 +7,15 @@ las Cámaras, tratados, Estatutos de Autonomía...).
   scripts/remisiones.py lean           genera LeyEspanola/CE/Remisiones.lean desde el registro
                                        revisado fuentes/remisiones/CE.tsv
   scripts/remisiones.py lean --check   comprueba sin escribir que está regenerado (no toca el árbol)
+  scripts/remisiones.py validar --ley IRPF  valida fuentes/remisiones/IRPF.tsv contra el texto de la
+                                       Ley 35/2006 sin generar registro en Lean (no lo tiene)
+
+Con `--ley IRPF` los candidatos salen del texto de la Ley 35/2006 y se escriben en
+`fuentes/remisiones/candidatos-IRPF.tsv`; ahí los candidatos son remisiones a normas distintas de la
+propia ley (el reglamento, la Ley General Tributaria, la Ley de Presupuestos, los convenios de doble
+imposición, los textos refundidos y el Derecho de la Unión), y solo se dan por candidatos los de
+estas últimas clases si el contexto remite de verdad («de conformidad con», «en los términos
+previstos en»…), para no llenar el registro de menciones de paso.
 
 El registro revisado (`CE.tsv`) tiene una fila por remisión real, con estas columnas separadas
 por tabuladores:
@@ -34,6 +43,7 @@ import norma  # noqa: E402
 TIPOS = ["leyOrganica", "ley", "leyDeBases", "leyMarco", "leyArmonizacion", "leyPresupuestos",
          "reglamentoCamaras", "estatutoAutonomia", "tratado", "reglamentoEjecutivo", "normaConcreta"]
 
+
 PATRONES = [
     ("leyOrganica", r"\bley(?:es)? org[áa]nicas?\b"),
     ("leyDeBases", r"\bley(?:es)? de bases\b"),
@@ -48,23 +58,64 @@ PATRONES = [
 ]
 
 
-def candidatos() -> int:
-    preceptos = norma.leer(norma.NORMA_CE)
-    textos = norma.textos_por_apartado(preceptos)
+# La Ley del IRPF no manda a los Reglamentos de las Cámaras ni a los Estatutos, pero sí al reglamento
+# del impuesto, a la Ley General Tributaria, a los textos refundidos, a las leyes autonómicas y al
+# Derecho de la Unión.
+TIPOS_IRPF = ["ley", "leyOrganica", "leyTributaria", "textoRefundido", "leyPresupuestos",
+              "leyAutonomica", "reglamentoEjecutivo", "tratado", "normaComunitaria", "normaConcreta",
+              "constitucion"]
+
+PATRONES_IRPF = [
+    ("leyTributaria", r"\bLey General Tributaria\b|\bLey 58/2003\b"),
+    ("leyPresupuestos", r"\bLey de Presupuestos Generales del Estado\b"),
+    ("tratado", r"\bconvenios? (?:para evitar la doble imposición|de doble imposición)\b"
+                r"|\btratados? internacionales?\b"),
+    ("constitucion", r"\bConstitución Española\b"),
+    ("leyAutonomica", r"\b(?:normativa|legislación) autonómica\b"),
+    ("textoRefundido", r"\btexto refundido de la (?:Ley|ley)\b"),
+    ("normaComunitaria", r"\bDirectiva\b|\bReglamento \(UE\)\b|\bDerecho de la Unión\b"),
+    ("normaConcreta", r"\bLey \d+/\d{4}\b|\bReal Decreto Legislativo \d+/\d{4}\b"
+                      r"|\bReal Decreto-ley \d+/\d{4}\b"),
+    ("leyOrganica", r"\bley(?:es)? org[áa]nicas?\b"),
+    ("reglamentoEjecutivo", r"\breglamentariamente\b|\bReglamento del Impuesto\b"
+                            r"|\bel reglamento\b|\bpor real decreto\b"),
+]
+
+# Clases que solo son remisión si el contexto la enuncia (si no, son menciones de paso).
+CON_REMISION = {"textoRefundido", "normaConcreta", "normaComunitaria", "leyOrganica"}
+REMISION = re.compile(r"de conformidad con|de acuerdo con|conforme a|en los términos|se regir|se aplicar"
+                      r"|lo dispuesto en|previst[oa]s? en|reglamentariamente|el reglamento"
+                      r"|Reglamento del Impuesto|se determin|se establez|se desarroll|según lo|tal como")
+
+PATRONES_DE = {"CE": PATRONES, "IRPF": PATRONES_IRPF}
+TIPOS_DE = {"CE": TIPOS, "IRPF": TIPOS_IRPF}
+# La norma de `fuentes/es/` que hoy desarrolla lo que el fragmento remite, si está.
+VIGENTE_DE = {"reglamentoEjecutivo": "BOE-A-2007-6820"}
+
+
+def candidatos(ley: norma.Ley | None = None) -> int:
+    """Menciones candidatas del texto de `ley`, a `fuentes/remisiones/candidatos[-LEY].tsv`."""
+    ley = ley or norma.LEYES["CE"]
+    textos = norma.textos_por_apartado(norma.leer(ley.norma))
     filas = []
     for clave, texto in textos.items():
         plano = re.sub(r"\s+", " ", texto)
         ocupado: list[tuple[int, int]] = []
-        for tipo, patron in PATRONES:
-            for m in re.finditer(patron, plano, flags=0 if tipo in ("reglamentoCamaras", "estatutoAutonomia", "normaConcreta", "leyPresupuestos") else re.I):
+        for tipo, patron in PATRONES_DE[ley.clave]:
+            for m in re.finditer(patron, plano,
+                                 flags=0 if tipo in ("reglamentoCamaras", "estatutoAutonomia",
+                                                     "normaConcreta", "leyPresupuestos") else re.I):
                 if any(a <= m.start() < b for a, b in ocupado):
+                    continue
+                if tipo in CON_REMISION and not REMISION.search(plano[max(0, m.start() - 90):m.start()]):
                     continue
                 ocupado.append((m.start(), m.end()))
                 ini = max(0, m.start() - 60)
                 fin = min(len(plano), m.end() + 60)
                 frag = plano[ini:fin].replace("\t", " ")
                 filas.append((clave, tipo, frag))
-    destino = RAIZ / "fuentes/remisiones/candidatos.tsv"
+    nombre = "candidatos.tsv" if ley.clave == "CE" else f"candidatos-{ley.clave}.tsv"
+    destino = RAIZ / "fuentes/remisiones" / nombre
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text("apartado\ttipo\tcontexto\n" + "".join(f"{a}\t{t}\t…{f}…\n" for a, t, f in filas),
                        encoding="utf-8")
@@ -85,18 +136,22 @@ def precepto_lean(clave: str) -> str:
     return f"⟨.disposicion {lean_str(base)}, {apartado}⟩"
 
 
-def generar_lean() -> tuple[str, int, int] | None:
-    """Contenido de `LeyEspanola/CE/Remisiones.lean`, remisiones y normas vigentes del registro;
-    `None` si falta el registro o no casa con el texto (los motivos, por stderr)."""
-    origen = RAIZ / "fuentes/remisiones/CE.tsv"
+def leer_registro(ley: norma.Ley | None = None) -> list[tuple[str, str, str, str, str]] | None:
+    """Filas del registro revisado de `ley`, comprobadas contra el texto de la norma.
+
+    Cada fila se valida igual para todas las leyes: el apartado ha de existir, el tipo ha de ser de
+    los suyos, el fragmento ha de estar literalmente en el texto de ese apartado y la norma vigente,
+    si la hay, ha de estar en `fuentes/es/`. `None` si algo no casa (los motivos, por stderr).
+    """
+    ley = ley or norma.LEYES["CE"]
+    origen = RAIZ / "fuentes/remisiones" / f"{ley.clave}.tsv"
     if not origen.exists():
         print(f"Falta {origen.relative_to(RAIZ)}: es el registro revisado de remisiones con una "
               "fila por remisión (ver la cabecera de scripts/remisiones.py)", file=sys.stderr)
         return None
     filas = []
-    preceptos = norma.leer(norma.NORMA_CE)
-    validas = {a for p in preceptos for a in p.apartados()}
-    textos = norma.textos_por_apartado(preceptos)
+    validas = {a for p in norma.leer(ley.norma) for a in p.apartados()}
+    textos = norma.textos_por_apartado(norma.leer(ley.norma))
     errores = 0
     for n, linea in enumerate(origen.read_text(encoding="utf-8").splitlines(), 1):
         if not linea.strip() or linea.startswith("#") or linea.startswith("apartado\t"):
@@ -105,7 +160,7 @@ def generar_lean() -> tuple[str, int, int] | None:
         apartado, tipo, frag, vigente, nota = (c.strip() for c in cols)
         if apartado not in validas:
             print(f"{origen.name}:{n}: apartado inexistente {apartado}", file=sys.stderr); errores += 1
-        if tipo not in TIPOS:
+        if tipo not in TIPOS_DE[ley.clave]:
             print(f"{origen.name}:{n}: tipo desconocido {tipo}", file=sys.stderr); errores += 1
         texto = re.sub(r"\s+", " ", textos.get(apartado, ""))
         if frag and re.sub(r"\s+", " ", frag) not in texto:
@@ -115,6 +170,34 @@ def generar_lean() -> tuple[str, int, int] | None:
         filas.append((apartado, tipo, frag, vigente, nota))
     if errores:
         return None
+    return filas
+
+
+def validar(ley: norma.Ley | None = None) -> int:
+    """Comprueba el registro de `ley` contra el texto, sin generar nada. Es lo que se hace con la
+    Ley del IRPF, que no tiene registro tipado en Lean: sirve que el TSV siga casando con el texto."""
+    ley = ley or norma.LEYES["CE"]
+    filas = leer_registro(ley)
+    if filas is None:
+        return 1
+    tipos: dict[str, int] = {}
+    for _, tipo, *_ in filas:
+        tipos[tipo] = tipos.get(tipo, 0) + 1
+    vigentes = sorted({f[3] for f in filas if f[3]})
+    print(f"fuentes/remisiones/{ley.clave}.tsv: {len(filas)} remisiones de {ley.nombre} que casan "
+          f"con el texto (" + ", ".join(f"{k} {v}" for k, v in sorted(tipos.items(), key=lambda x: -x[1]))
+          + f"); normas vigentes citadas: {len(vigentes)}")
+    return 0
+
+
+def generar_lean(ley: norma.Ley | None = None) -> tuple[str, int, int] | None:
+    """Contenido de `LeyEspanola/CE/Remisiones.lean`, remisiones y normas vigentes del registro;
+    `None` si falta el registro o no casa con el texto (los motivos, por stderr)."""
+    ley = ley or norma.LEYES["CE"]
+    filas = leer_registro(ley)
+    if filas is None:
+        return None
+    origen = RAIZ / "fuentes/remisiones" / f"{ley.clave}.tsv"
     normas = sorted({v for *_, v, _ in filas if v})
     titulos = {}
     for v in normas:
@@ -259,11 +342,24 @@ def lean(comprobar: bool = False) -> int:
     return 0
 
 
+def ley_de_argumentos(args: list[str]) -> norma.Ley:
+    """La ley que pide `--ley`, con la Constitución por defecto."""
+    for i, a in enumerate(args):
+        if a == "--ley" and i + 1 < len(args):
+            return norma.ley_de(args[i + 1])
+        if a.startswith("--ley="):
+            return norma.ley_de(a.split("=", 1)[1])
+    return norma.LEYES["CE"]
+
+
 if __name__ == "__main__":
     orden = sys.argv[1] if len(sys.argv) > 1 else ""
+    resto = sys.argv[2:]
     if orden == "candidatos":
-        sys.exit(candidatos())
+        sys.exit(candidatos(ley_de_argumentos(resto)))
     if orden == "lean":
-        sys.exit(lean(comprobar="--check" in sys.argv[2:]))
+        sys.exit(lean(comprobar="--check" in resto))
+    if orden == "validar":
+        sys.exit(validar(ley_de_argumentos(resto)))
     print(__doc__)
     sys.exit(2)
