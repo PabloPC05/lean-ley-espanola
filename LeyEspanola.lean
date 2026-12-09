@@ -89,3 +89,10 @@ import LeyEspanola.Pruebas.AdversarialesEstabilidad
 import LeyEspanola.Subvenciones
 import LeyEspanola.Pruebas.AdversarialesSubvenciones
 import LeyEspanola.Pruebas.AdversarialesRLGS
+import LeyEspanola.AEAT.CasillasModelo100
+import LeyEspanola.AEAT.CasillasModelo303Y130
+import LeyEspanola.AEAT.VerificacionBorradorRenta
+import LeyEspanola.API.ContratosJSON
+import LeyEspanola.Autonomos.CotizacionRETA
+import LeyEspanola.Autonomos.LibroFacturasYModelo303
+import LeyEspanola.Autonomos.Modelo130Trimestral

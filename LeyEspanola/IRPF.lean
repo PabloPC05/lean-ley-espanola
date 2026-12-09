@@ -19,6 +19,11 @@ import LeyEspanola.IRPF.PagosACuenta
 import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
 import LeyEspanola.IRPF.ReglamentoIRPF
+import LeyEspanola.IRPF.ArrendamientoDetallado
+import LeyEspanola.IRPF.FIFOValoresYCripto
+import LeyEspanola.IRPF.HerenciasYTransmisionesComplejas
+import LeyEspanola.IRPF.Liquidacion
+import LeyEspanola.IRPF.LiquidacionAutonomo
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
