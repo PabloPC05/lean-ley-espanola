@@ -244,7 +244,8 @@ def construir() -> tuple[dict, list[dict]]:
     nombres = nombres_estructura()
 
     # Declaraciones
-    ficheros = sorted((RAIZ / "LeyEspanola").rglob("*.lean"))
+    # Solo la Constitución (y Nucleo/): los módulos de otras leyes no entran en este explorador.
+    ficheros = auditoria.modulos_de(norma.LEYES["CE"])
     decls: list[dict] = []
     for f in ficheros:
         decls += parsear_lean(f, {})
@@ -254,7 +255,7 @@ def construir() -> tuple[dict, list[dict]]:
     # Notas (auditoría)
     notas = []
     for f in ficheros:
-        notas += auditoria.analizar(f)
+        notas += auditoria.analizar(f, norma.LEYES["CE"])
     notas_json = []
     for n in notas:
         notas_json.append({"tipo": n.tipo, "fichero": n.fichero, "linea": n.linea,
