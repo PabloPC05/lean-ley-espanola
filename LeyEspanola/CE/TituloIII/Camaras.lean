@@ -44,18 +44,39 @@ enuncian `∀ c : Criterios`.
 
 Simplificaciones:
 * Los años y los meses no se convierten en días: se pasan como dato (`DiasPorAnio`), porque su
-  duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`).
+  duración depende del calendario (igual que `Plazo` en `Nucleo/Tiempo.lean`). El Reglamento del
+  Congreso no convierte un mes en un número fijo de días: los plazos por meses van «de fecha a
+  fecha» (RC 90.1).
+  Caso: con 365 días por año, un mandato de cuatro años acabaría un día antes que contado de fecha
+  a fecha cuando entre un 29 de febrero, y una disolución ese día pasaría de estar dentro del
+  mandato a estar fuera.
+  Fuente: RC art. 90.1 («los señalados por meses de fecha a fecha»), en
+  `fuentes/es/BOE-A-1982-5196.md`; para los años no hay regla en las fuentes.
 * Las provincias no se enumeran: la Constitución no las lista. El número de provincias
   peninsulares es un dato externo, del régimen provincial (art. 137 y Título VIII), y entra como
   parámetro (`provinciasPeninsulares`), no como constante. Las islas sí se enumeran, porque el
   art. 69.3 las nombra una a una.
-* El reparto de escaños de la ley electoral no se modela: se comprueban sus condiciones
-  constitucionales —representación mínima inicial, proporción a la población y total dentro de los
-  límites del art. 68.1—, no la fórmula concreta.
+* El reparto de escaños que hace la ley electoral se modela en una capa aparte
+  (`RepartoCongreso.ConformeALaLeyElectoral` y `RepartoDeLaCircunscripcion`, LOREG 162 y 163): las
+  condiciones constitucionales que se comprueban en `RepartoCongreso.Valido` son mínimos —mínimo
+  inicial, monotonía entre población y escaños y total dentro de los límites del art. 68.1—, no la
+  fórmula de la ley electoral.
+  Caso: un Congreso de 299 o de 401 Diputados no cumple el art. 68.1; uno de 350 sí, aunque la
+  LOREG reparta después los 248 escaños que no son mínimo inicial entre las provincias.
+  Fuente: Sinopsis del art. 68 (https://constitucion.congreso.es/detalle-articulo?numero=68), que
+  fija la horquilla de 300 a 400 y remite el número y el reparto a la ley electoral; LOREG 162.1
+  («El Congreso está formado por trescientos cincuenta Diputados»), en
+  `fuentes/es/BOE-A-1985-11672.md`.
 * «Sala de lo Penal del Tribunal Supremo» se modela como `Organo.tribunalSupremo`: las Salas no
   existen en `Nucleo/Organos.lean`.
+  Caso: una causa contra un Senador que conociera la Sala de lo Civil del Tribunal Supremo no se
+  distingue en el modelo de la que conoce la Sala de lo Penal, que es la que el art. 71.3 designa.
+  Fuente: no encontrada en las fuentes admitidas.
 * Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
   representan por números (`Nat`), porque la Constitución no los limita materialmente.
+  Caso: una comisión de investigación sobre cualquier asunto de interés público es conforme; el
+  modelo no distingue asuntos y no puede rechazar uno por su materia.
+  Fuente: CE art. 76.1, que permite crearlas «sobre cualquier asunto de interés público».
 -/
 
 namespace LeyEspanola.CE.TituloIII.Camaras
@@ -64,12 +85,31 @@ open LeyEspanola
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. -/
 structure Criterios where
-  /-- Art. 79.2: «la mayoría de los miembros presentes». `true` = lectura literal, más de la mitad
-  de los presentes, de modo que las abstenciones cuentan para el total y no como favorables
-  (lectura adoptada por defecto); `false` = lectura de la práctica parlamentaria, más votos a favor
-  que en contra, con las abstenciones indiferentes —`Mayoria.simple`—. Solo difieren cuando hay
-  abstenciones. -/
-  abstencionesCuentanEnContra : Bool := true
+  /-- Art. 79.2: «la mayoría de los miembros presentes». `false` = más votos a favor que en contra,
+  con las abstenciones indiferentes —`Mayoria.simple`—, que es la regla de los Reglamentos y la
+  práctica parlamentaria (lectura adoptada por defecto); `true` = lectura literal, más de la mitad de
+  los presentes, de modo que las abstenciones cuentan para el total y no como favorables. Solo
+  difieren cuando hay abstenciones.
+
+  Caso: en un Congreso de 350 miembros, 90 síes, ningún voto en contra y 100 abstenciones: con el
+  valor por defecto hay mayoría simple y el acuerdo se aprueba; con la lectura literal se rechaza.
+
+  Fuente: RC art. 79.1 y RS art. 93.1 (la mayoría simple de los miembros presentes), en
+  `fuentes/es/BOE-A-1982-5196.md` y `fuentes/es/BOE-A-1994-10830.md`; Sinopsis del art. 79
+  (https://constitucion.congreso.es/detalle-articulo?numero=79), que recoge que desde 1978 la
+  práctica excluye las abstenciones. -/
+  abstencionesCuentanEnContra : Bool := false
+  /-- Art. 69.5: «otro por cada millón de habitantes de su territorio». `false` = solo los millones
+  completos, de modo que 6.700.000 habitantes designan siete senadores (lectura adoptada por
+  defecto); `true` = cualquier fracción de millón cuenta como millón entero y designa ocho.
+
+  Caso: una Comunidad con 6.700.000 habitantes designa siete senadores con el valor por defecto y
+  ocho con la otra lectura.
+
+  Fuente: Sinopsis del art. 69 (https://constitucion.congreso.es/detalle-articulo?numero=69), que
+  advierte de que no se establece regla alguna para las fracciones y de que la cifra de cada
+  Comunidad no la confirma ningún órgano del Estado; LOREG 165.4 solo remite al censo. -/
+  fraccionDeMillonCuentaComoMillon : Bool := false
 
 /-! ## Las Cortes Generales (art. 66) -/
 
