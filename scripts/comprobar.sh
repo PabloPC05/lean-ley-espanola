@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Comprobación completa: compila, busca atajos prohibidos, mide la cobertura, valida los registros de
-# remisiones, comprueba que las auditorías están al día, pasa los tests de los scripts, comprueba
-# que no queda ningún candidato de error de redacción sin triar y detecta apartados reformados
-# desde que se formalizaron (manifiesto de huellas).
+# remisiones y comprueba que su mapa tipado en Lean está regenerado, comprueba que las auditorías
+# están al día, pasa los tests de los scripts, comprueba que no queda ningún candidato de error de
+# redacción sin triar y detecta apartados reformados desde que se formalizaron (manifiesto de
+# huellas).
 #
 # Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley CE|IRPF]
 #
@@ -78,14 +79,10 @@ for l in "${leyes[@]}"; do
     python3 -I scripts/norma.py cobertura --faltan --ley "$l" || fallo=1
   fi
 
-  if [ "$l" = "CE" ]; then
-    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/CE.tsv contra el texto)"
-    python3 -I scripts/remisiones.py lean --check \
-      && echo "coherente" || { echo "el registro no casa con el texto o CE/Remisiones.lean no está regenerado"; fallo=1; }
-  else
-    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
-    python3 -I scripts/remisiones.py validar --ley "$l" || fallo=1
-  fi
+  echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
+  python3 -I scripts/remisiones.py lean --check --ley "$l" \
+    && echo "coherente" \
+    || { echo "el registro no casa con el texto o $l/Remisiones.lean no está regenerado"; fallo=1; }
 
   echo "== [$l] Auditoría sincronizada con los docstrings (auditoria/$l.md)"
   python3 -I scripts/auditoria.py --check --ley "$l" || fallo=1

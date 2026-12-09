@@ -120,7 +120,7 @@ fuentes/remisiones/      registros revisados de remisiones externas: CE.tsv e IR
 scripts/norma.py         texto por artículo, estructura generada, cobertura, manifiesto y desfase, por ley
 scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase, para las dos leyes
 scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md y auditoria/IRPF.md
-scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean y `validar` comprueba el del IRPF
+scripts/remisiones.py    registro de remisiones externas; `lean --ley X` genera LeyEspanola/X/Remisiones.lean (CE e IRPF) y `validar` comprueba el TSV contra el texto
 scripts/tests/           tests de los scripts (solo `unittest`, sin dependencias)
 scripts/traer_norma.sh   baja una norma de legalize-es a fuentes/
 LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por tema:
@@ -138,7 +138,7 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
-LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (20 módulos); cita `[LIRPF …]`
+LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (21 módulos); cita `[LIRPF …]`
 auditoria/               informes generados: CE.md (Constitución) e IRPF.md (Ley del IRPF)
 LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
 ```

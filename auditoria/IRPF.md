@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1416. Casos (`example`): 2853.
+Estado de `lake build`: compila. Teoremas: 1427. Casos (`example`): 2853.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -49,6 +49,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
 | `LeyEspanola/IRPF/RegimenesInternacionales.lean` | 154 | 118 |
 | `LeyEspanola/IRPF/RegimenesTransitorios.lean` | 71 | 86 |
+| `LeyEspanola/IRPF/Remisiones.lean` | 11 | 0 |
 | `LeyEspanola/IRPF/RendimientosTrabajo.lean` | 24 | 111 |
 | `LeyEspanola/IRPF/RentasEnEspecie.lean` | 58 | 113 |
 | `LeyEspanola/IRPF/Tipos.lean` | 4 | 7 |
@@ -61,7 +62,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (b) Comprobación mecánica (scripts)
 
-- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 433/641 (68 %), de ellos marcados «no formalizado»: 175
+- **Cobertura de citas** (`scripts/norma.py cobertura`): Apartados citados: 504/641 (79 %), de ellos marcados «no formalizado»: 175
 - **Cobertura de los artículos** (`--rango 1-108`): Apartados citados del rango 1-108: 322/322 (100 %), de ellos marcados «no formalizado»: 139
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 641 apartados coinciden con el manifiesto
@@ -92,7 +93,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ## Remisiones a normas externas
 
-340 remisiones (registro revisado en `fuentes/remisiones/IRPF.tsv`, sin registro tipado en Lean todavía): reglamentoEjecutivo 189, textoRefundido 52, normaConcreta 50, tratado 13, leyTributaria 13, leyPresupuestos 11, normaComunitaria 6, leyOrganica 4, constitucion 2.
+340 remisiones (registro revisado en `fuentes/remisiones/IRPF.tsv`, tipado en `LeyEspanola/IRPF/Remisiones.lean`, con el mapa por tipo fijado por teoremas): reglamentoEjecutivo 189, textoRefundido 52, normaConcreta 50, tratado 13, leyTributaria 13, leyPresupuestos 11, normaComunitaria 6, leyOrganica 4, constitucion 2.
 
 | Norma vigente que las desarrolla | Apartados |
 |---|---|

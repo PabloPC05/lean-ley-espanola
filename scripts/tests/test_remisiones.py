@@ -89,6 +89,15 @@ class Registro(unittest.TestCase):
         self.assertIsNone(generado)
         self.assertIn("el fragmento no está en el texto de 1.1", errores)
 
+    def test_el_mapa_de_la_ce_cita_los_articulos_por_su_numero(self):
+        generado, errores, _ = self.generar("1.1\tley\tLa ley regulará el procedimiento\t\t\n")
+        self.assertEqual(errores, "")
+        contenido, _, _ = generado
+        self.assertIn("namespace LeyEspanola.CE.Remisiones", contenido)
+        self.assertIn("import LeyEspanola.CE.Estructura", contenido)
+        self.assertIn("  | articulo (n : Articulo)", contenido)
+        self.assertIn("⟨.articulo 1, some 1⟩", contenido)
+
 
 class LeyDelIRPF(unittest.TestCase):
     """La Ley del IRPF tiene su propio extractor y su propio registro, validado igual que el de la CE."""
@@ -127,6 +136,99 @@ de lo que es un texto refundido.
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(remisiones.candidatos(falsa), 0)
             return (raiz / "fuentes/remisiones/candidatos-IRPF.tsv").read_text(encoding="utf-8")
+
+    def registrar(self, raiz: Path, filas: str, texto: str | None = None) -> norma.Ley:
+        """La ley del IRPF de mentira con un registro revisado en `raiz`."""
+        falsa = ley_falsa(raiz, "IRPF", texto or self.NORMA_IRPF)
+        (raiz / "fuentes/remisiones").mkdir(parents=True, exist_ok=True)
+        (raiz / "fuentes/remisiones/IRPF.tsv").write_text(
+            "apartado\ttipo\tfragmento\tnorma_vigente\tnota\n" + filas, encoding="utf-8")
+        return falsa
+
+    def generar(self, filas: str, texto: str | None = None) -> tuple[object, str]:
+        """`generar_lean` de la Ley del IRPF, con su norma y su registro de mentira."""
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            falsa = self.registrar(raiz, filas, texto)
+            errores = io.StringIO()
+            with mock.patch.object(remisiones, "RAIZ", raiz), \
+                    mock.patch.dict(norma.LEYES, {"IRPF": falsa}), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errores):
+                generado = remisiones.generar_lean(falsa)
+        return generado, errores.getvalue()
+
+    TRES_REMISIONES = (
+        "1\tleyTributaria\tpor la Ley 58/2003, de 17 de diciembre, General Tributaria\t\t\n"
+        "2\treglamentoEjecutivo\ten los términos que reglamentariamente se establezcan\t\t\n"
+        "3\ttextoRefundido\ttexto refundido de la Ley de Regulación de los Planes y Fondos de "
+        "Pensiones\t\t\n")
+
+    NORMA_IRPF_CON_BIS = """---
+title: "Ley de mentira del IRPF"
+---
+
+## TÍTULO I
+
+###### Artículo 81 bis. Deducción por maternidad.
+
+1\\. Reglamentariamente se regularán las condiciones para tener derecho a la práctica de esta
+deducción.
+"""
+
+    def test_el_mapa_del_irpf_cita_los_preceptos_por_su_clave(self):
+        generado, errores = self.generar(self.TRES_REMISIONES)
+        self.assertEqual(errores, "")
+        contenido, n_filas, _ = generado
+        self.assertEqual(n_filas, 3)
+        self.assertIn("namespace LeyEspanola.IRPF.Remisiones", contenido)
+        self.assertNotIn("import LeyEspanola.CE.Estructura", contenido)
+        self.assertIn("  | articulo (clave : String)", contenido)
+        self.assertIn('⟨.articulo "1", none⟩', contenido)
+        self.assertIn("-- [LIRPF 1]", contenido)
+
+    def test_el_mapa_del_irpf_usa_las_claves_con_letras_del_texto(self):
+        generado, errores = self.generar(
+            "81bis.1\treglamentoEjecutivo\tReglamentariamente se regularán las condiciones\t\t\n",
+            self.NORMA_IRPF_CON_BIS)
+        self.assertEqual(errores, "")
+        contenido, n_filas, _ = generado
+        self.assertEqual(n_filas, 1)
+        self.assertIn('⟨.articulo "81bis", some 1⟩', contenido)
+        self.assertIn('preceptosQueRemitenA .reglamentoEjecutivo = ["81bis.1"]', contenido)
+
+    def test_el_mapa_del_irpf_fija_por_teorema_los_preceptos_de_cada_tipo(self):
+        generado, _ = self.generar(self.TRES_REMISIONES)
+        contenido, _, _ = generado
+        self.assertIn("def preceptosQueRemitenA (t : Tipo) : List String", contenido)
+        self.assertIn("theorem total_remisiones : todas.length = 3 := by decide", contenido)
+        self.assertIn('theorem preceptos_leyTributaria : preceptosQueRemitenA .leyTributaria '
+                      '= ["1"] := by decide', contenido)
+        self.assertIn('theorem preceptos_reglamentoEjecutivo : '
+                      'preceptosQueRemitenA .reglamentoEjecutivo = ["2"] := by decide', contenido)
+        self.assertIn('theorem preceptos_textoRefundido : preceptosQueRemitenA .textoRefundido '
+                      '= ["3"] := by decide', contenido)
+
+    def test_los_tipos_del_mapa_del_irpf_son_los_de_su_registro(self):
+        generado, _ = self.generar(self.TRES_REMISIONES)
+        contenido, _, _ = generado
+        for tipo in remisiones.TIPOS_IRPF:
+            self.assertIn(f"  | {tipo}\n", contenido)
+        self.assertNotIn("  | reglamentoCamaras", contenido)
+
+    def test_lean_escribe_el_modulo_de_cada_ley_y_el_check_lo_aprueba(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            falsa = self.registrar(raiz, self.TRES_REMISIONES)
+            with mock.patch.object(remisiones, "RAIZ", raiz), \
+                    mock.patch.dict(norma.LEYES, {"IRPF": falsa}), \
+                    contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                # Sin generar: el destino no existe y `--check` no lo da por bueno.
+                self.assertEqual(remisiones.lean(comprobar=True, ley=falsa), 1)
+                self.assertEqual(remisiones.lean(ley=falsa), 0)
+                self.assertEqual(remisiones.lean(comprobar=True, ley=falsa), 0)
+            self.assertTrue((raiz / "LeyEspanola/IRPF/Remisiones.lean").exists())
+            self.assertFalse((raiz / "LeyEspanola/CE/Remisiones.lean").exists())
 
     def test_los_candidatos_del_irpf_van_a_su_fichero(self):
         # El fichero de candidatos de la CE no se toca al extraer los del IRPF.
@@ -194,6 +296,15 @@ class Citas(unittest.TestCase):
         self.assertEqual(remisiones.precepto_lean("81.1"), "⟨.articulo 81, some 1⟩")
         self.assertEqual(remisiones.precepto_lean("166"), "⟨.articulo 166, none⟩")
         self.assertEqual(remisiones.precepto_lean("DT4.1"), '⟨.disposicion "DT4", some 1⟩')
+
+    def test_apartado_a_cita_de_lean_por_clave_del_texto(self):
+        # En la Ley del IRPF el artículo se cita por su clave: hay artículos «81bis» y «95ter».
+        self.assertEqual(remisiones.precepto_lean("3.1", por_clave=True),
+                         '⟨.articulo "3", some 1⟩')
+        self.assertEqual(remisiones.precepto_lean("81bis", por_clave=True),
+                         '⟨.articulo "81bis", none⟩')
+        self.assertEqual(remisiones.precepto_lean("DA47.2", por_clave=True),
+                         '⟨.disposicion "DA47", some 2⟩')
 
 
 if __name__ == "__main__":

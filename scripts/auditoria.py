@@ -406,8 +406,7 @@ def seccion_remisiones(ley: norma.Ley) -> list[str]:
         por_tipo[f[1]] = por_tipo.get(f[1], 0) + 1
         if f[3].strip():
             por_norma.setdefault(f[3].strip(), []).append(f"[{ley.sigla} {f[0]}]")
-    tipado = {"CE": "tipado en `LeyEspanola/CE/Remisiones.lean`, con el mapa por tipo fijado por teoremas",
-              "IRPF": "sin registro tipado en Lean todavía"}[ley.clave]
+    tipado = f"tipado en `{ley.modulo}/Remisiones.lean`, con el mapa por tipo fijado por teoremas"
     out = [f"{len(filas)} remisiones (registro revisado en `fuentes/remisiones/{ley.clave}.tsv`, "
            f"{tipado}): "
            + ", ".join(f"{k} {v}" for k, v in sorted(por_tipo.items(), key=lambda x: -x[1])) + ".", "",
