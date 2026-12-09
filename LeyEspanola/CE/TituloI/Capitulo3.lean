@@ -26,7 +26,7 @@ No formalizado:
 - [CE 39.4] no formalizado: remite en bloque a los acuerdos internacionales que velan por los derechos
   del niño, cuyo contenido no fija la Constitución.
 - [CE 40.1] no formalizado: manda promover condiciones favorables al progreso social y económico, una
-  distribución de la renta más equitativa y una política de pleno empleo, sin criterio comprobable.
+  distribución de la renta más equitativa y una política de pleno empleo, sin criterio comprobable; ninguna cifra de renta ni de empleo, ni órgano que las mida (el art. 40.2 sí fija conductas y se formaliza).
 - [CE 42] no formalizado: manda al Estado velar por los derechos de los trabajadores españoles en el
   extranjero y orientar su política hacia el retorno, sin regla concreta.
 - [CE 43.1] no formalizado: reconoce el derecho a la protección de la salud, pero no fija su contenido

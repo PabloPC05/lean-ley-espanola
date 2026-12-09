@@ -77,16 +77,13 @@ Se formaliza:
   trabajadores ([CE 35.1], [CE 35.2]);
 * estructura democrática de los Colegios Profesionales ([CE 36]);
 * negociación colectiva con convenios vinculantes y conflicto colectivo ([CE 37.1], [CE 37.2]);
-* libertad de empresa ([CE 38]).
+* libertad de empresa ([CE 38]);
+* las materias que los arts. 17.4, 18.4 y 27.9 reservan a la ley y la regulación legal de los medios de comunicación públicos del art. 20.3 (`MateriaReservada`, `RegulacionDeMedioPublico`).
 
 No formalizado:
-- [CE 17.4] no formalizado: el «habeas corpus» se remite por completo a la ley, que ha de regular el procedimiento; solo se modela el otro inciso del apartado, el plazo máximo de la prisión provisional, que también fija la ley y se recibe como parámetro.
-- [CE 18.4] no formalizado: manda a la ley limitar el uso de la informática para garantizar el honor y la intimidad; no fija contenido ni límite comprobable.
-- [CE 20.3] no formalizado: manda al legislador organizar y controlar parlamentariamente los medios públicos y dar acceso a los grupos significativos; no fija regla comprobable.
 - [CE 27.5] no formalizado: manda a los poderes públicos garantizar la educación mediante programación general, participación de los sectores afectados y creación de centros; es un mandato organizativo sin dato.
 - [CE 27.8] no formalizado: manda inspeccionar y homologar el sistema educativo, sin fijar regla comprobable.
-- [CE 27.9] no formalizado: manda ayudar a los centros que reúnan los requisitos que la ley establezca; la ayuda y los requisitos quedan a la ley.
-- [CE 30.3] no formalizado: sólo habilita al legislador a establecer un servicio civil; no impone ni prohíbe nada comprobable.
+- [CE 30.3] no formalizado: es una habilitación facultativa («podrá establecerse») sin sujeto, forma ni consecuencia; no impone ni prohíbe nada, y la duda de si es la prestación social sustitutoria queda anotada en el docstring.
 
 Simplificaciones:
 * El contenido prestacional de los derechos (cuantía de las pensiones, número de centros, salario
@@ -3912,6 +3909,79 @@ theorem art30_fuera_de_la_seccion_primera : Articulo.enSeccion 30 .i 2 1 = false
 protección reforzada. -/
 theorem seccion_primera_del_catalogo :
     (registro.filter (fun d => d.enSeccionPrimera)).length = 26 := by decide
+
+/-! ## Materias reservadas a la ley (arts. 17.4, 18.4, 20.3 y 27.9) -/
+
+/-- Materias de la Sección 1.ª que la Constitución encomienda a «la ley» y que no tienen otra regla
+comprobable.
+Interpretación: «la ley» se entiende como norma con rango de ley que sirve de fuente de una reserva
+(`TipoNorma.satisfaceReservaDeLey`); si además hace falta ley orgánica lo decide el art. 81.1 y el
+modelo no lo duplica.
+Caso: un reglamento del Gobierno que fijara el procedimiento de «habeas corpus» no cumpliría el
+art. 17.4; un decreto-ley sí contaría como ley, con los límites del art. 86.1.
+Fuente: texto de los arts. 17.4, 18.4, 20.3 y 27.9; `TipoNorma.satisfaceReservaDeLey`
+(`Nucleo/Normas.lean`). -/
+inductive MateriaReservada where
+  /-- [CE 17.4] «La ley regulará un procedimiento de "habeas corpus"». -/
+  | habeasCorpus
+  /-- [CE 18.4] «La ley limitará el uso de la informática». -/
+  | usoDeLaInformatica
+  /-- [CE 27.9] «los requisitos que la ley establezca» para que los centros reciban ayuda. -/
+  | requisitosDeAyudaACentros
+  deriving Repr, DecidableEq
+
+/-- [CE 17.4] [CE 18.4] [CE 27.9] La materia se atiende con una norma que cumple una reserva de ley. -/
+def MateriaReservada.CumplidaPor (_m : MateriaReservada) (t : TipoNorma) : Prop :=
+  t.satisfaceReservaDeLey = true
+
+instance (m : MateriaReservada) (t : TipoNorma) : Decidable (m.CumplidaPor t) :=
+  inferInstanceAs (Decidable (_ = _))
+
+example : MateriaReservada.habeasCorpus.CumplidaPor .leyOrganica := by decide
+example : MateriaReservada.usoDeLaInformatica.CumplidaPor .leyOrdinaria := by decide
+example : ¬ MateriaReservada.requisitosDeAyudaACentros.CumplidaPor .reglamento := by decide
+example : ¬ MateriaReservada.habeasCorpus.CumplidaPor .decretoDeEstadoExcepcional := by decide
+
+/-- Una norma que no cumple la reserva de ley no atiende ninguna de estas materias. -/
+theorem sin_reserva_de_ley_no_se_cumple (m : MateriaReservada) {t : TipoNorma}
+    (h : t.satisfaceReservaDeLey = false) : ¬ m.CumplidaPor t := by
+  simp [MateriaReservada.CumplidaPor, h]
+
+/-- [CE 20.3] Regulación de un medio de comunicación social.
+Interpretación: lo que el apartado reserva a la ley es la organización y el control parlamentario de
+los medios dependientes del Estado o de un ente público; un medio privado queda fuera. Qué grupos son
+«significativos» lo decide la ley y el modelo lo recibe como la garantía de acceso ya valorada.
+Caso: un canal autonómico regulado por una orden de la consejería no cumple; una emisora privada
+regulada por contrato queda fuera del apartado.
+Fuente: texto del art. 20.3. -/
+structure RegulacionDeMedioPublico where
+  /-- ¿El medio depende del Estado o de cualquier ente público? -/
+  dependeDeEntePublico : Bool := true
+  /-- Norma que regula su organización y control parlamentario. -/
+  norma : TipoNorma
+  /-- ¿Garantiza el acceso de los grupos sociales y políticos significativos? -/
+  garantizaAcceso : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 20.3] Un medio público se regula por ley y garantiza el acceso de los grupos significativos;
+un medio privado queda fuera del apartado. -/
+def RegulacionDeMedioPublico.conforme (r : RegulacionDeMedioPublico) : Prop :=
+  r.dependeDeEntePublico = false ∨
+    (r.norma.satisfaceReservaDeLey = true ∧ r.garantizaAcceso = true)
+
+instance (r : RegulacionDeMedioPublico) : Decidable r.conforme :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : RegulacionDeMedioPublico.conforme ⟨true, .leyOrdinaria, true⟩ := by decide
+example : ¬ RegulacionDeMedioPublico.conforme ⟨true, .reglamento, true⟩ := by decide
+example : ¬ RegulacionDeMedioPublico.conforme ⟨true, .leyOrdinaria, false⟩ := by decide
+example : RegulacionDeMedioPublico.conforme ⟨false, .reglamento, false⟩ := by decide
+
+/-- Un medio público cuya regulación no garantiza el acceso incumple el art. 20.3 aunque sea por
+ley. -/
+theorem medio_publico_sin_acceso (r : RegulacionDeMedioPublico)
+    (hp : r.dependeDeEntePublico = true) (ha : r.garantizaAcceso = false) : ¬ r.conforme := by
+  simp [RegulacionDeMedioPublico.conforme, hp, ha]
 
 /-! ## Propuestas para el núcleo
 
