@@ -57,7 +57,7 @@ No formalizado:
   la ley atribuye a las Corporaciones es un mandato sin cifra ni órgano de control que lo haga
   comprobable; solo se formaliza la composición de los ingresos.
 - [CE 149.2] no formalizado: declara el servicio de la cultura deber y atribución esencial del
-  Estado y manda facilitar la comunicación cultural, sin regla de ejercicio.
+  Estado y manda facilitar la comunicación cultural «de acuerdo con» las Comunidades, sin competencia, órgano ni procedimiento que comprobar; modelarlo exigiría decidir si la cultura es competencia concurrente (Fricción del art. 148.1.17.ª) y esa decisión sin fuente verificable no se toma aquí.
 - [CE 152.1] no formalizado en parte: quedan fuera la participación de la Comunidad en la
   organización de las demarcaciones judiciales, la remisión a la ley orgánica del poder judicial,
   el «sin perjuicio» de la jurisdicción del Tribunal Supremo y el del art. 123.

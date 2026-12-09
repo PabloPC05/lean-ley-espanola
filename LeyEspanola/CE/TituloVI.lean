@@ -196,7 +196,7 @@ Simplificaciones:
 No formalizado:
 - [CE 117.5] no formalizado: el principio de unidad jurisdiccional, base de la organización y funcionamiento de los Tribunales, no fija por sí solo una regla sobre datos; se formaliza la segunda frase, el ámbito de la jurisdicción militar.
 - [CE 120.2] no formalizado: manda que el procedimiento sea «predominantemente oral», sin fijar una regla comprobable; su concreción corresponde a las leyes de procedimiento.
-- [CE 124.1] no formalizado: enumera la misión y los fines del Ministerio Fiscal y su modo de actuación (de oficio o a petición de los interesados) sin fijar una regla comprobable.
+- [CE 124.1] no formalizado: enumera la misión y los fines del Ministerio Fiscal y su modo de actuación (de oficio o a petición de los interesados) sin fijar una regla comprobable: son fines y un modo de actuación sin sujeto, plazo ni condición; las reglas del Ministerio Fiscal con dato (órganos, principios, nombramiento del Fiscal General) están en los apartados 2 a 4.
 -/
 
 namespace LeyEspanola.CE.TituloVI
