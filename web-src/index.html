@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* Las rutas son relativas: sin barra final se resolverían contra la carpeta padre. */
+if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explorador · Lean Ley Española</title>
 <meta name="description" content="Explorador de la formalización en Lean 4 de la Constitución Española: texto oficial, reglas formalizadas, interpretaciones, lagunas y procedimientos.">
@@ -13,7 +15,7 @@
 <header class="top">
   <div class="wrap ancho">
     <div class="top-row">
-      <a class="back" href="../../projects/lean-ley-espanola">← Proyecto</a>
+      <a class="back" href="../../es/projects/lean-ley-espanola">← Proyecto</a>
       <a class="brand" href="#inicio">Explorador de la Constitución formalizada</a>
     </div>
     <nav aria-label="Secciones" class="nav">
