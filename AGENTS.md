@@ -27,12 +27,18 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
 - `scripts/norma.py articulo 87 88 DT4` — texto oficial de esos preceptos y las citas que les
   corresponden. **Trabaja siempre sobre este texto**, no de memoria: está consolidado a 2026 (el
   art. 69.3 se reformó en 2026, el 49 en 2024, el 135 en 2011, el 13.2 en 1992).
+  Las normas formalizadas se eligen con `--ley` (`CE`, por defecto, o `IRPF`): cambia el texto, el
+  manifiesto y el formato de las citas (`[CE 87.1]`, `[LIRPF 93.1]`).
 - `scripts/comprobar.sh LeyEspanola.CE.TituloIII.Camaras --rango 66-80` — compila tu módulo,
-  busca atajos prohibidos y dice qué apartados de tu rango faltan por citar.
-- `lake build` compila todo.
+  busca atajos prohibidos y dice qué apartados de tu rango faltan por citar. Con el módulo de otra
+  ley comprueba esa ley (`--ley IRPF` la fuerza); sin argumentos, las dos.
+- `lake build` compila todo (las dos leyes).
 - `scripts/norma.py desfase` — compara el texto actual de `fuentes/` con el manifiesto de huellas
-  (`fuentes/manifiesto/`) y lista los apartados reformados y las declaraciones que los citan.
-  Tras revisarlas: `scripts/norma.py manifiesto --aceptar 69.3`. `comprobar.sh` lo ejecuta.
+  (`fuentes/manifiesto/<BOE-id>.tsv`, uno por ley) y lista los apartados reformados y las
+  declaraciones que los citan. Tras revisarlas: `scripts/norma.py manifiesto --aceptar 69.3`
+  (`--ley IRPF` para la otra ley). `comprobar.sh` lo ejecuta para las dos.
+- `scripts/auditoria.py --ley IRPF` — informe de interpretaciones y criterios de esa ley
+  (`auditoria/IRPF.md`); con `--check`, si está al día.
 
 Las reglas se escriben siempre como `def` + instancia `Decidable` + `theorem`/`example`
 comprobados por el kernel; no se sustituyen por etiquetas de texto ni por normas genéricas sin
@@ -109,10 +115,12 @@ contenido ejecutable.
 
 ```
 fuentes/                 textos de legalize-es (Markdown del BOE), fijados a un commit
-scripts/norma.py         texto por artículo, estructura generada, cobertura
-scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase
-scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md
-scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean
+fuentes/manifiesto/      huella del texto de cada apartado, una por ley (BOE-A-1978-31229.tsv, BOE-A-2006-20764.tsv)
+fuentes/remisiones/      registros revisados de remisiones externas: CE.tsv e IRPF.tsv
+scripts/norma.py         texto por artículo, estructura generada, cobertura, manifiesto y desfase, por ley
+scripts/comprobar.sh     compilar + avisos + atajos prohibidos + cobertura + remisiones + auditoría al día + tests de los scripts + desfase, para las dos leyes
+scripts/auditoria.py     informe de interpretaciones, criterios y dudas → auditoria/CE.md y auditoria/IRPF.md
+scripts/remisiones.py    registro de remisiones externas; `lean` genera LeyEspanola/CE/Remisiones.lean y `validar` comprueba el del IRPF
 scripts/tests/           tests de los scripts (solo `unittest`, sin dependencias)
 scripts/traer_norma.sh   baja una norma de legalize-es a fuentes/
 LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por tema:
@@ -130,5 +138,7 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
+LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (20 módulos); cita `[LIRPF …]`
+auditoria/               informes generados: CE.md (Constitución) e IRPF.md (Ley del IRPF)
 LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
 ```

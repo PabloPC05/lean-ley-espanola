@@ -30,7 +30,9 @@ conforme a sus condiciones de reutilización.
 Para actualizar una norma: `scripts/traer_norma.sh es/bb/BOE-A-1978-31229.md [commit]`, y luego
 `git diff fuentes/` dice qué artículos han cambiado y, con `scripts/norma.py desfase`, qué
 declaraciones de Lean los citan (el desfase se mide contra el manifiesto de huellas de
-`fuentes/manifiesto/`, que hoy solo existe para la Constitución).
+`fuentes/manifiesto/`, uno por ley formalizada: `BOE-A-1978-31229.tsv` para la Constitución y
+`BOE-A-2006-20764.tsv` para la Ley 35/2006, del IRPF; las demás normas de la tabla se leen con
+`--norma` y no tienen manifiesto).
 
 Las leyes de desarrollo sirven para contrastar las interpretaciones (ver `AGENTS.md`, regla 3):
 `scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md`. Para la doctrina, la
