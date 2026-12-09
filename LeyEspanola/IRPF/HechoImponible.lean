@@ -1,4 +1,5 @@
 import LeyEspanola.IRPF.Tipos
+import LeyEspanola.IRPF.Gestion
 
 /-!
 # Sujeción al Impuesto: Título Preliminar y Capítulos I y II del Título I (arts. 1 a 11 LIRPF)
@@ -76,15 +77,20 @@ Simplificaciones:
   ese tope y el umbral de 183 no depende de él.
   Fuente: art. 9.1.a LIRPF: «permanezca más de 183 días, durante el año natural, en territorio
   español».
-* Las calificaciones que el texto presupone pero no enumera se reciben como datos: qué territorios
-  están considerados como paraíso fiscal (arts. 8.2 y 9.1.a) y qué regímenes forales se encuentran en
-  vigor (art. 4.2).
+* [LIRPF 4.2] [LIRPF 8.2] [LIRPF 9.1] Las calificaciones que el texto presupone pero no enumera se reciben
+  como datos: qué territorios están considerados como paraíso fiscal (arts. 8.2 y 9.1.a) y qué regímenes
+  forales se encuentran en vigor (art. 4.2). La Ley no dice qué territorios son ni quién y con qué
+  instrumento los califica, y el Reglamento del Impuesto confirma que la calificación es reglamentaria («un
+  país o territorio calificado reglamentariamente como paraíso fiscal»), de modo que el módulo la modela como
+  dato (`ClaseJurisdiccion`) y no como definición.
   Caso: dos personas trasladan su residencia al extranjero en el mismo año; si el territorio de una
   no está considerado como paraíso fiscal, el art. 8.2 no la retiene como contribuyente y deja de
   tributar en España, mientras que la otra queda sujeta cinco períodos impositivos.
-  Fuente: arts. 4.2 y 8.2 LIRPF: «regímenes tributarios forales de concierto y convenio económico en
-  vigor» y «un país o territorio considerado como paraíso fiscal», sin enumeración de territorios ni
-  de regímenes en el texto.
+  Fuente: arts. 4.2, 8.2 y 9.1.a LIRPF: «regímenes tributarios forales de concierto y convenio
+  económico en vigor» y «un país o territorio considerado como paraíso fiscal», sin enumeración de
+  territorios ni de regímenes en el texto, y art. 6, requisito 2.º, del Reglamento del Impuesto,
+  aprobado por el Real Decreto 439/2007, de 30 de marzo (BOE-A-2007-6820), que habla del «país o
+  territorio calificado reglamentariamente como paraíso fiscal».
 * El art. 9.1.b habla de que el núcleo o la base radiquen en España «de forma directa o indirecta».
   El dato `arraigoDeFormaIndirecta` recoge esa forma, pero no interviene en el cálculo: como la letra
   b) equipara las dos, el resultado es el mismo y solo el núcleo o la base —uno u otro— deciden.
@@ -160,19 +166,6 @@ Criterios:
   esporádicas del art. 9.1.a, exigencia de la condición previa de contribuyente en la cuarentena del
   art. 8.2, exigencia de hijos menores en la presunción familiar del art. 9.1.b y aplicación de
   oficio del tratado del art. 5), cada una con su caso y su fuente.
-
-Dudas:
-* El texto no dice qué territorios están «considerados como paraíso fiscal» ni quién y con qué
-  instrumento los califica: el art. 8.2 y el art. 9.1.a usan la expresión como un dato externo y el
-  art. 95bis.7 lo confirma al remitirse a la pérdida de condición del art. 8.2. La calificación se
-  modela como dato (`ClaseJurisdiccion`), no como definición.
-  Caso: el mismo traslado de residencia a dos territorios distintos produce cuarentena de cinco
-  ejercicios en uno y ninguna en el otro, sin que el texto permita decidir cuál es cuál.
-  Fuente: arts. 8.2, 9.1.a y 95bis.7 LIRPF (BOE-A-2006-20764) y art. 6, requisito 2.º, del Reglamento
-  del Impuesto sobre la Renta de las Personas Físicas, aprobado por el Real Decreto 439/2007, de 30 de
-  marzo (BOE-A-2007-6820), que confirma el carácter reglamentario de la calificación al hablar de «un
-  país o territorio calificado reglamentariamente como paraíso fiscal»: la Ley no enumera territorios
-  ni fija el instrumento, y este módulo los recibe como dato.
 
 No formalizado:
 * [LIRPF 3.1] no formalizado en parte: se formaliza que la cesión es parcial y que la competencia
@@ -1203,11 +1196,10 @@ theorem conyugeDelTitular_esContribuyente (p : Persona)
 
 /-! ## Contribuyentes (art. 8) -/
 
--- ENLACE: LIRPF art. 8.3 remite a la Sección 2.ª del Título X (arts. 86 a 90), formalizada en
--- `LeyEspanola/IRPF/Gestion.lean` con la lista ampliada del art. 87.1. Aquí se enumera solo la lista
--- del art. 8.3, que no incluye la entidad extranjera análoga del art. 87.1.
-
-/-- [LIRPF 8.3] Entidades a las que se refiere el apartado, junto con las sociedades civiles. -/
+/-- [LIRPF 8.3] Entidades a las que se refiere el apartado, junto con las sociedades civiles. Es la lista del
+art. 87.1, que formaliza `LeyEspanola/IRPF/Gestion.lean` (`EntidadAtribucion`), sin la entidad constituida en
+el extranjero de naturaleza idéntica o análoga que el art. 87.1 añade: el art. 8.3 no la enumera. La
+correspondencia entre las dos listas se comprueba con `EntidadDelArt83.enElArt871`. -/
 inductive EntidadDelArt83 where
   /-- Sociedad civil, sujeta o no al Impuesto sobre Sociedades según su objeto. -/
   | sociedadCivil
@@ -1218,6 +1210,20 @@ inductive EntidadDelArt83 where
   /-- Demás entidades a que se refiere el art. 35.4 de la Ley 58/2003, General Tributaria. -/
   | otraDelArt354LGT
   deriving Repr, DecidableEq
+
+/-- [LIRPF 8.3] [LIRPF 87.1] La entidad del art. 8.3 vista en la lista del art. 87.1, que formaliza
+`LeyEspanola/IRPF/Gestion.lean` (`EntidadAtribucion`). -/
+def EntidadDelArt83.enElArt871 : EntidadDelArt83 → Gestion.EntidadAtribucion
+  | .sociedadCivil => .sociedadCivilNoSujetaIS
+  | .herenciaYacente => .herenciaYacente
+  | .comunidadDeBienes => .comunidadDeBienes
+  | .otraDelArt354LGT => .otraDelArt354LGT
+
+/-- [LIRPF 8.3] [LIRPF 87.1] Ninguna entidad del art. 8.3 es la extranjera análoga: la lista del art. 8.3 se
+queda en las cuatro clases que el art. 87.1 comparte con ella. -/
+theorem laEntidadDelArt83NoEsLaExtranjera (e : EntidadDelArt83) :
+    e.enElArt871 ≠ .extranjeraAnaloga := by
+  cases e <;> decide
 
 /-- [LIRPF 8.3] Entidad concreta: su tipo y si está sujeta al Impuesto sobre Sociedades, dato que el
 apartado presupone y que fija la ley de ese Impuesto. -/

@@ -144,16 +144,11 @@ Fricción:
   operaciones se sumarían.
   Fuente: LIRPF arts. 30.1 y 31.1.3.ª.b) (BOE-A-2006-20764).
 
-Duda:
-* El art. 32.2.1.º dice que, cuando se cumplen los requisitos del número 2.º, se reduce el
-  rendimiento neto en 2.000 € y que «Adicionalmente» se minora en las cuantías de las letras a) y
-  b). El texto no aclara si esas dos letras se acumulan cuando concurren sus supuestos; el criterio
-  `acumulaAdicionales32_2` recoge la bifurcación.
-  Caso: persona con discapacidad del 33 % y rendimiento neto de 10.000 €: acumulando, 2.000 + 6.498
-  + 3.500 = 11.998 €, que se corta en 10.000 € por el número 4.º; sin acumular, 2.000 + 6.498 =
-  8.498 €.
-  Fuente: LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas
-  actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
+Criterios:
+* Una bifurcación del texto se parametriza en `Criterios`: el art. 32.2.1.º reduce el rendimiento neto en
+  2.000 € y dice que «Adicionalmente» se minora en las cuantías de las letras a) y b), sin aclarar si esas
+  dos letras se acumulan cuando concurren sus supuestos. `acumulaAdicionales32_2` recoge la bifurcación, con
+  su caso y su fuente en el campo.
 -/
 
 namespace LeyEspanola.IRPF.ActividadesEconomicas

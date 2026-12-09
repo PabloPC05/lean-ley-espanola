@@ -16,7 +16,9 @@ Simplificaciones:
 * El redondeo al céntimo en operaciones porcentuales usa división entera truncada (`/` en `Nat`),
   igual que la convención de cálculo exacto sin punto flotante; las diferencias de 1 céntimo
   respecto al redondeo al céntimo más próximo del art. 11 de la Ley 46/1998 no alteran los
-  umbrales ni los requisitos normativos.
+  umbrales ni los requisitos normativos. El redondeo del art. 11 está disponible aparte, en
+  `divRedondeoMitadArriba`, para los repartos en que el céntimo sí se nota; no se aplica por defecto
+  porque cambiaría las definiciones y los teoremas ya probados con `/`.
   Caso: un 15 % sobre 333 céntimos (3,33 €) da `333 * 1500 / 10000 = 49` céntimos en división
   entera frente a 50 céntimos con redondeo simétrico.
   Fuente: Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (regla de redondeo
@@ -47,6 +49,21 @@ def aplicarPB (base : Centimos) (pb : PuntosBasicos) : Centimos :=
 /-- Aplica un porcentaje entero (`pct` %) a una base no negativa en céntimos. -/
 def aplicarPorcentaje (base : Centimos) (pct : Nat) : Centimos :=
   (base * pct) / 100
+
+/-- División de `a` entre `b` redondeando al céntimo más próximo y las mitades hacia arriba: `(2 * a + b) /
+(2 * b)`, que es `⌊a / b + 1/2⌋`, el redondeo del art. 11 de la Ley 46/1998, de 17 de diciembre, sobre
+introducción del euro. `b = 0` devuelve 0, como `/`.
+
+Cuándo conviene frente a `/` truncado: la división truncada es la convención de todo
+`LeyEspanola/IRPF/` y con ella están enunciados `aplicarPB`, `aplicarPorcentaje` y los teoremas y los
+casos que los usan, así que sigue siendo la que hay que aplicar cuando lo que se mide son importes
+sujetos a umbrales o a requisitos que un céntimo no altera. Esta función es para lo que el precepto
+manda redondear de verdad y el céntimo se nota: los repartos entre cotitulares y los prorrateos de la
+disposición adicional trigésima tercera y del art. 84.6, y las cuantías que la Administración publica ya
+redondeadas. No se usa para reenunciar las definiciones existentes: haría falsos los teoremas que ya
+están probados sobre `/`. -/
+def divRedondeoMitadArriba (a b : Nat) : Nat :=
+  (2 * a + b) / (2 * b)
 
 /-- Parte positiva de un saldo: `max 0 s` como `Centimos`. -/
 def partePositiva (s : Saldo) : Centimos :=
@@ -156,6 +173,17 @@ def Fecha.lt (a b : Fecha) : Bool :=
 example : euros 12450 = 1245000 := by decide
 example : aplicarPB (euros 12450) 950 = 118275 := by decide
 example : aplicarPorcentaje (euros 1000) 30 = euros 300 := by decide
+example : divRedondeoMitadArriba 800 100 = 8 := by decide
+example : divRedondeoMitadArriba 333 100 = 3 := by decide
+example : divRedondeoMitadArriba 335 100 = 3 := by decide
+example : divRedondeoMitadArriba 349 100 = 3 := by decide
+example : divRedondeoMitadArriba 350 100 = 4 := by decide
+example : divRedondeoMitadArriba 150 100 = 2 := by decide
+example : divRedondeoMitadArriba 149 100 = 1 := by decide
+example : divRedondeoMitadArriba 0 7 = 0 := by decide
+example : divRedondeoMitadArriba 7 0 = 0 := by decide
+example : divRedondeoMitadArriba (333 * 1500) 10000 = 50 := by decide
+example : aplicarPB 333 1500 = 49 := by decide
 example : partePositiva (-500) = 0 := by decide
 example : parteNegativa (-500) = 500 := by decide
 example : Fecha.le ⟨2012, 12, 31⟩ ⟨2013, 1, 1⟩ = true := by decide

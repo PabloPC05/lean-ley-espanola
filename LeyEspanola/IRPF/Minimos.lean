@@ -1587,9 +1587,4 @@ Los umbrales del título —8.000 euros de rentas del ascendiente o descendiente
 declaración— se repiten en los arts. 58.1, 59.1 y 61 normas 1.ª y 2.ª; aquí se han dejado como constantes
 propias del módulo (`umbralDeRentasDelGrado` y `umbralDeDeclaracion`). Si otro título los necesita, el sitio
 es el mismo `Tipos`.
-
-Queda pendiente sustituir las copias provisionales que `LeyEspanola/IRPF/TributacionConjunta.lean` marca con
-`-- ENLACE`: su `minimoDelContribuyente`, `incrementoPorEdad`, `minimoPorDiscapacidadDelContribuyente` y
-`minimoPorDescendiente` son los arts. 57.1, 57.2, 60.1 y 58.1, que ya tienen módulo propio aquí. Este
-módulo no los toca porque no es suyo, pero el enlace ya puede apuntar a `LeyEspanola.IRPF.Minimos`.
 -/

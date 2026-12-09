@@ -998,6 +998,13 @@ theorem descontarEnOrden_le (base : Centimos) :
   | x :: xs =>
     Nat.le_trans (descontarEnOrden_le (restarSinNegativo base x) xs) (restarSinNegativo_le base x)
 
+/-- [LIRPF 50.1] Las mismas reducciones practicadas sobre una base mayor dejan una base mayor. -/
+theorem descontarEnOrden_monotona (l : List Centimos) {b b' : Centimos} (h : b ≤ b') :
+    descontarEnOrden b l ≤ descontarEnOrden b' l := by
+  induction l generalizing b b' with
+  | nil => exact h
+  | cons x xs ih => exact ih (Nat.sub_le_sub_right h x)
+
 /-- [LIRPF 50.1] Base liquidable general cuando la base imponible general es no negativa. -/
 def baseLiquidableGeneralPositiva (biGeneral : Centimos) (r : Reducciones) : Centimos :=
   descontarEnOrden biGeneral r.enOrdenArt50
