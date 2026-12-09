@@ -77,18 +77,37 @@ abstenciones son indiferentes; con `true` (lectura literal) hace falta más de l
 presentes, de modo que las abstenciones suman al total y no como favorables. Solo difieren cuando hay
 abstenciones.
 
+En las dos lecturas la votación ha de ser coherente: la lectura por defecto la hereda de
+`simple.Alcanza` y la literal la exige aquí, de modo que 400 votos a favor sobre 350 miembros no son
+mayoría de los presentes en ningún caso.
+
 Caso: 90 votos a favor, ninguno en contra y 100 abstenciones sobre 350 miembros: hay acuerdo con la
-lectura por defecto y no con la literal.
+lectura por defecto y no con la literal; los mismos 90 síes con 400 en contra no son mayoría con
+ninguna de las dos.
 Fuente: RC art. 79.1 y RS art. 93.1 («la mayoría simple de los miembros presentes»); Sinopsis del
 art. 79 (https://constitucion.congreso.es/detalle-articulo?numero=79): la práctica excluye las
 abstenciones. -/
 def deLosPresentes (v : Votacion) (abstencionesCuentanEnContra : Bool := false) : Prop :=
   match abstencionesCuentanEnContra with
-  | true => 2 * v.aFavor > v.presentes
+  | true => v.Coherente ∧ 2 * v.aFavor > v.presentes
   | false => simple.Alcanza v
 
 instance (v : Votacion) (b : Bool) : Decidable (deLosPresentes v b) := by
   cases b <;> unfold deLosPresentes <;> infer_instance
+
+/-- 400 votos a favor sobre 350 miembros no son mayoría de los presentes con la lectura literal:
+votan más personas de las que forman el órgano. -/
+example : ¬ Mayoria.deLosPresentes { miembros := 350, aFavor := 400, enContra := 0 } true := by
+  decide
+
+/-- [CE 79.2] Una votación incoherente no alcanza la mayoría de los presentes con ninguna de las dos
+lecturas de la abstención: son votos que no existen. -/
+theorem incoherente_no_alcanza_de_los_presentes (v : Votacion)
+    (abstencionesCuentanEnContra : Bool) (h : ¬ v.Coherente) :
+    ¬ deLosPresentes v abstencionesCuentanEnContra := by
+  cases abstencionesCuentanEnContra with
+  | true => intro hd; exact h hd.1
+  | false => intro hd; exact h hd.1
 
 end Mayoria
 

@@ -6,6 +6,7 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.CE.Estructura
 import LeyEspanola.Nucleo.Personas
 import LeyEspanola.CE.TituloX
+import LeyEspanola.CE.TituloIII.Tratados
 
 /-!
 # Título II. De la Corona (arts. 56-65)
@@ -26,6 +27,9 @@ Se formaliza:
 * el contenido y el momento del juramento ([CE 61.1], [CE 61.2]);
 * las funciones del Rey, con el precepto que atribuye cada una, y los requisitos con que se
   ejercen ([CE 62]);
+* las dos convocatorias de referéndum que el Rey hace: la del consultivo del art. 92.2, con propuesta
+  del Presidente autorizada por el Congreso, y la del referéndum de ratificación de la reforma
+  constitucional ([CE 167.3], [CE 168.3]), que no lleva esa autorización;
 * la acreditación de diplomáticos, el consentimiento en tratados y la declaración de guerra y de
   paz ([CE 63.1], [CE 63.2], [CE 63.3]);
 * el refrendo: quiénes pueden refrendar cada acto y quién responde de él ([CE 64.1], [CE 64.2]);
@@ -58,7 +62,12 @@ Simplificaciones:
   regulan esas materias.
   Caso: el modelo da por buena una actuación de la Regente si el dato «actúa en nombre del Rey» viene
   a `true`, sin saber de dónde sale ese dato; si alguien lo rellena mal, el resultado cambia.
-  Fuente: no encontrada en las fuentes admitidas.
+  Es una simplificación de modelado que no altera ningún resultado jurídico: lo que el precepto exige
+  es precisamente que se dé ese hecho, y quién lo acredita (el refrendo, la propia Mesa) es otra
+  cuestión que no está en estos artículos.
+  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59): la
+  regencia se ejerce «por mandato constitucional» y «siempre en nombre del Rey», con carácter
+  representativo o vicarial; el art. 59.5 no condiciona esa regla a ningún procedimiento.
 
 Interpretación: la representación del art. 57.1 opera en todos los niveles. Cada descendiente se
 sitúa por su ruta en el árbol (la lista de posiciones entre hermanos) y el orden es el lexicográfico
@@ -92,9 +101,12 @@ structure Criterios where
   una consecuencia del texto.
   Caso: el padre y la madre del Rey menor viven y son mayores de edad: quién ejerce la Regencia
   depende del criterio.
-  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59), que
-  nombra «el padre o la madre» sin fijar orden ni preferencia; no encontrada en las fuentes
-  admitidas ninguna que decida entre los dos. -/
+  Fuente: Sinopsis del art. 59 (https://constitucion.congreso.es/detalle-articulo?numero=59): la
+  regencia se defiere «al padre o la madre del rey» o, en su defecto, «al pariente que le siga en el
+  orden sucesorio», y el comentario no establece ninguna preferencia entre los dos, a los que
+  menciona conjuntamente y sin orden de prioridad (solo recuerda que la Constitución de 1876 condicionaba
+  la regencia de los progenitores a que permanecieran viudos, norma histórica). Cuestión abierta: el
+  texto no la zanja y ninguna ley de desarrollo la resuelve, por eso es un criterio. -/
   madreAntesQueElPadre : Bool := false
   /-- Art. 60.1: ¿un tutor testamentario que no reúne los requisitos cuenta como no nombrado?
   Interpretación: `true` = sí, y el llamamiento pasa al padre o a la madre (lectura adoptada por
@@ -591,8 +603,9 @@ theorem solo_el_rey_es_jefe_del_estado (o : Organo) (h : EsJefeDelEstado o) : o 
   cases o <;> simp_all [EsJefeDelEstado]
 
 /-- [CE 56.1] [CE 62] [CE 63] [CE 65] Funciones que el Rey ejerce. Además de las que enumeran los
-arts. 62, 63 y 65, el texto atribuye al Rey nombramientos y disoluciones en los arts. 92.2, 99.5, 115,
-122.3, 123.2, 124.4, 159.1 y 160, y también se registran. -/
+arts. 62, 63 y 65, el texto atribuye al Rey nombramientos, disoluciones y convocatorias de referéndum
+en los arts. 92.2, 99.5, 115, 122.3, 123.2, 124.4, 159.1, 160, 167.3 y 168.3, y también se
+registran. -/
 inductive FuncionDelRey where
   | sancionarLeyes
   | promulgarLeyes
@@ -622,6 +635,11 @@ inductive FuncionDelRey where
   /-- [CE 115.1] Decretar la disolución anticipada de las Cámaras, a propuesta del Presidente del
   Gobierno. -/
   | disolverCortesAnticipadamente
+  /-- [CE 167.3] [CE 168.3] Convocar el referéndum de ratificación de una reforma constitucional ya
+  aprobada por las Cortes Generales. Es un referéndum distinto del consultivo del art. 92.2: no lleva
+  la propuesta previa autorizada por el Congreso, sino el acuerdo del Consejo de Ministros a propuesta
+  del Presidente del Gobierno. -/
+  | convocarReferendumDeRatificacion
   /-- [CE 122.3] Nombrar a los veinte vocales del Consejo General del Poder Judicial. -/
   | nombrarVocalesDelConsejoGeneralDelPoderJudicial
   /-- [CE 123.2] Nombrar al Presidente del Tribunal Supremo. -/
@@ -636,26 +654,29 @@ inductive FuncionDelRey where
 
 /-- [CE 56.1] Precepto que atribuye expresamente cada función del Rey: el art. 62 para las que
 enumera su lista, el art. 63 para las relaciones internacionales y la guerra, el art. 65 para la Casa
-y la asignación y, además, los preceptos que atribuyen al Rey un nombramiento o una disolución fuera de
-esos artículos: el 92.2 (convocatoria del referéndum), el 99 (propuesta y nombramiento del Presidente
-del Gobierno y disolución del apartado 5), el 115 (disolución anticipada), el 122.3 (vocales del
-Consejo General del Poder Judicial), el 123.2 (Presidente del Tribunal Supremo), el 124.4 (Fiscal
-General del Estado), el 159.1 (miembros del Tribunal Constitucional) y el 160 (Presidente del Tribunal
-Constitucional). El art. 56.1 dice que el Rey ejerce «las funciones que le atribuyen expresamente la
-Constitución y las leyes»: esta es la tabla que lo comprueba. El art. 117.2 no atribuye ninguna
-función al Rey —trata de la inamovilidad de los jueces— y por eso no aparece.
+y la asignación y, además, los preceptos que atribuyen al Rey un nombramiento, una disolución o una
+convocatoria de referéndum fuera de esos artículos: el 92.2 (convocatoria del referéndum consultivo),
+el 99 (propuesta y nombramiento del Presidente del Gobierno y disolución del apartado 5), el 115
+(disolución anticipada), el 122.3 (vocales del Consejo General del Poder Judicial), el 123.2
+(Presidente del Tribunal Supremo), el 124.4 (Fiscal General del Estado), el 159.1 (miembros del
+Tribunal Constitucional), el 160 (Presidente del Tribunal Constitucional) y el 167.3 (referéndum de
+ratificación de la reforma constitucional). El art. 56.1 dice que el Rey ejerce «las funciones que le
+atribuyen expresamente la Constitución y las leyes»: esta es la tabla que lo comprueba. El art. 117.2
+no atribuye ninguna función al Rey —trata de la inamovilidad de los jueces— y por eso no aparece.
 Simplificación: quedan fuera las funciones que el texto remite a «las leyes», que no se pueden
 enumerar aquí, y el nombramiento de los demás miembros del Gobierno del art. 100, que el art. 62.e ya
 recoge.
 Caso: el Rey nombra al Presidente del Tribunal Supremo (123.2) y declara la guerra (63.3): el modelo
 registra las dos funciones y cita el precepto que atribuye cada una.
-Fuente: texto de la Constitución, arts. 62, 63, 65, 92.2, 99, 115, 122.3, 123.2, 124.4, 159.1 y 160;
-Sinopsis del art. 56 (https://constitucion.congreso.es/detalle-articulo?numero=56), que cita como
-atribuciones expresas los arts. 62 y 63, y además el 65, el 57, el 61.1 y el 64. -/
+Fuente: texto de la Constitución, arts. 62, 63, 65, 92.2, 99, 115, 122.3, 123.2, 124.4, 159.1, 160,
+167.3 y 168.3; Sinopsis del art. 56
+(https://constitucion.congreso.es/detalle-articulo?numero=56), que cita como atribuciones expresas los
+arts. 62 y 63, y además el 65, el 57, el 61.1 y el 64. -/
 def preceptoQueLaAtribuye : FuncionDelRey → Precepto
   | .convocarReferendum => { articulo := 92, apartado := some 2 }
   | .disolverCortesArticulo99 => { articulo := 99, apartado := some 5 }
   | .disolverCortesAnticipadamente => { articulo := 115, apartado := some 1 }
+  | .convocarReferendumDeRatificacion => { articulo := 167, apartado := some 3 }
   | .nombrarVocalesDelConsejoGeneralDelPoderJudicial => { articulo := 122, apartado := some 3 }
   | .nombrarPresidenteDelTribunalSupremo => { articulo := 123, apartado := some 2 }
   | .nombrarFiscalGeneralDelEstado => { articulo := 124, apartado := some 4 }
@@ -667,11 +688,16 @@ def preceptoQueLaAtribuye : FuncionDelRey → Precepto
   | _ => { articulo := 62 }
 
 /-- Toda función que el modelo registra está atribuida expresamente por un precepto de la Constitución,
-sea uno de los que enumeran las funciones del Rey o el que atribuye el nombramiento o la disolución de
-que se trate ([CE 56.1]). -/
+sea uno de los que enumeran las funciones del Rey o el que atribuye el nombramiento, la disolución o la
+convocatoria de referéndum de que se trate ([CE 56.1]). -/
 theorem toda_funcion_esta_atribuida (f : FuncionDelRey) :
-    (preceptoQueLaAtribuye f).articulo ∈ [62, 63, 65, 92, 99, 115, 122, 123, 124, 159, 160] := by
+    (preceptoQueLaAtribuye f).articulo ∈ [62, 63, 65, 92, 99, 115, 122, 123, 124, 159, 160, 167] := by
   cases f <;> decide
+
+/-- El referéndum de ratificación de la reforma lo atribuye el art. 167.3 (y el 168.3), no el art. 62
+ni el 92.2 ([CE 56.1], [CE 167.3]). -/
+theorem el_referendum_de_ratificacion_esta_en_el_167 :
+    (preceptoQueLaAtribuye .convocarReferendumDeRatificacion).articulo ≠ 92 := by decide
 
 /-- La sanción y la promulgación de las leyes son funciones del Rey por el art. 62, no por el 56.1:
 el 56.1 se remite a lo que otros preceptos le atribuyen ([CE 56.1], art. 62.a). -/
@@ -1292,7 +1318,19 @@ inductive QuienJura where
 
 /-- [CE 61.1] [CE 61.2] Momento del juramento: el Rey al ser proclamado ante las Cortes Generales;
 el Príncipe heredero al alcanzar la mayoría de edad; el Regente o Regentes al hacerse cargo de sus
-funciones. -/
+funciones.
+
+Simplificación: el modelo registra el momento como condición del juramento y no como fecha ni como
+solemnidad. Del Regente no comprueba nada, porque «hacerse cargo de sus funciones» depende del
+nombramiento del art. 59.3 y no de un dato del juramento; y la comparecencia ante las Cortes solo se
+exige al Rey, que es el único al que el texto la impone literalmente, aunque el Príncipe herede y jure
+ante ellas cuando llega a la mayoría de edad.
+Caso: el Príncipe heredero presta juramento el día en que cumple la mayoría de edad ante las Cortes
+(30 de enero de 1986 y 31 de octubre de 2023); el modelo lo da por conforme por la mayoría de edad sin
+comprobar la comparecencia, mientras que un Rey que jurase por escrito y sin Cortes no sería conforme.
+Fuente: Sinopsis del art. 61 (https://constitucion.congreso.es/detalle-articulo?numero=61); sesiones
+del Congreso de los Diputados de 30 de enero de 1986 y de 31 de octubre de 2023, en las que el Príncipe
+heredero presta juramento ante las Cortes al alcanzar la mayoría de edad. -/
 def MomentoDelJuramento : QuienJura → Nat → Bool → Prop
   | .rey, _, anteLasCortes => anteLasCortes = true
   | .principeHeredero, edad, _ => EsMayorDeEdad edad
@@ -1322,11 +1360,12 @@ que cada precepto que le atribuye una función añade a la hora de ejercerla.
 
 Interpretación: cada constructor nombra la condición completa, aunque el precepto la componga de varios
 requisitos —la disolución del art. 115.1 pide propuesta del Presidente y previa deliberación del Consejo
-de Ministros; la convocatoria del referéndum, propuesta y autorización del Congreso—. Lo que se acredita
-en `Ejercicio.requisitoCumplido` es el conjunto, no cada pieza por separado.
+de Ministros; la convocatoria del referéndum consultivo, propuesta y autorización del Congreso—. Lo que
+se acredita en `Ejercicio.requisitoCumplido` es el conjunto, no cada pieza por separado.
 Caso: convocar un referéndum con la propuesta del Presidente pero sin la autorización del Congreso no
 acredita `propuestaDelPresidenteAutorizadaPorElCongreso`, y el ejercicio no es conforme.
-Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1 y 160 (ver `RequisitoDe`). -/
+Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1, 160, 167.3 y 168.3 (ver
+`RequisitoDe`); LO 2/1980, de 18 de enero, de modalidades de referéndum, arts. 2.2 y 2.3. -/
 inductive Requisito where
   /-- Ninguna condición previa distinta del refrendo. Es la respuesta para las funciones del art. 62 que
   no añaden nada y para las de los arts. 63.1 y 63.2. -/
@@ -1347,6 +1386,10 @@ inductive Requisito where
   /-- [CE 92.2] Mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de
   los Diputados. -/
   | propuestaDelPresidenteAutorizadaPorElCongreso
+  /-- [CE 167.3] [CE 168.3] Real decreto acordado en Consejo de Ministros, a propuesta del Presidente
+  del Gobierno: la forma que la LO 2/1980 fija a la convocatoria, y que no incluye la autorización
+  previa del Congreso, reservada al referéndum consultivo del art. 92.2. -/
+  | acordadoEnConsejoDeMinistrosAPropuestaDelPresidente
   /-- [CE 99.5] Agotado el procedimiento de investidura: transcurridos dos meses desde la primera
   votación sin que el Congreso haya investido a ningún candidato. -/
   | procedimientoDeInvestiduraAgotado
@@ -1373,15 +1416,20 @@ i). «Con arreglo a las leyes» no alcanza a los decretos de la letra f, cuyo re
 del Consejo de Ministros.
 
 Y del precepto que atribuye la función fuera del art. 62, que también exige algo para ejercerla: la
-disolución anticipada del art. 115.1, la disolución del art. 99.5, el referéndum del art. 92.2 y los
-nombramientos de los arts. 122.3, 123.2, 124.4, 159.1 y 160. Ninguno de esos preceptos deja el acto en
-manos del Rey: todos dicen «a propuesta de» quién o con qué presupuesto se ejerce.
+disolución anticipada del art. 115.1, la disolución del art. 99.5, el referéndum consultivo del art.
+92.2, el referéndum de ratificación de la reforma de los arts. 167.3 y 168.3 y los nombramientos de los
+arts. 122.3, 123.2, 124.4, 159.1 y 160. Ninguno de esos preceptos deja el acto en manos del Rey: todos
+dicen «a propuesta de» quién o con qué presupuesto se ejerce. El referéndum de ratificación no lleva la
+autorización previa del Congreso: lo convoca el Rey por real decreto acordado en Consejo de Ministros a
+propuesta del Presidente, y la reforma ya viene aprobada por las Cortes.
 
 Caso: decretar la disolución anticipada de las Cámaras sin la propuesta del Presidente del Gobierno no
 es conforme, y nombrar al Fiscal General del Estado sin propuesta del Gobierno oído el Consejo General
 del Poder Judicial, tampoco.
-Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1 y 160
-(`python3 -I scripts/norma.py articulo 92 99 115 122 123 124 159 160`). -/
+Fuente: arts. 92.2, 99.5, 115.1, 122.3, 123.2, 124.4, 159.1, 160, 167.3 y 168.3
+(`python3 -I scripts/norma.py articulo 92 99 115 122 123 124 159 160 167 168`); LO 2/1980, de 18 de
+enero, arts. 2.2 y 2.3 (real decreto acordado en Consejo de Ministros a propuesta del Presidente, que
+lo refrenda) y 6 (la autorización previa del Congreso es la del referéndum consultivo). -/
 def RequisitoDe : FuncionDelRey → Requisito
   | .nombrarMinistros | .separarMinistros => .propuestaDelPresidente
   | .presidirConsejoDeMinistros => .peticionDelPresidente
@@ -1390,6 +1438,7 @@ def RequisitoDe : FuncionDelRey → Requisito
   | .declararLaGuerra | .hacerLaPaz => .previaAutorizacionDeLasCortes
   | .disolverCortesAnticipadamente => .propuestaDelPresidentePreviaDeliberacion
   | .convocarReferendum => .propuestaDelPresidenteAutorizadaPorElCongreso
+  | .convocarReferendumDeRatificacion => .acordadoEnConsejoDeMinistrosAPropuestaDelPresidente
   | .disolverCortesArticulo99 => .procedimientoDeInvestiduraAgotado
   | .nombrarVocalesDelConsejoGeneralDelPoderJudicial => .propuestaDeLasCamarasPorTresQuintos
   | .nombrarPresidenteDelTribunalSupremo => .propuestaDelConsejoGeneralDelPoderJudicial
@@ -1474,6 +1523,24 @@ theorem la_disolucion_anticipada_exige_propuesta_del_presidente :
 theorem el_referendum_exige_propuesta_y_autorizacion :
     RequisitoDe .convocarReferendum = .propuestaDelPresidenteAutorizadaPorElCongreso := rfl
 
+/-- El referéndum de ratificación de la reforma no exige la autorización previa del Congreso que el
+art. 92.2 pide para el consultivo: la reforma ya está aprobada por las Cortes Generales ([CE 167.3],
+[CE 168.3]). -/
+theorem el_referendum_de_ratificacion_no_exige_autorizacion_del_congreso :
+    RequisitoDe .convocarReferendumDeRatificacion ≠
+      .propuestaDelPresidenteAutorizadaPorElCongreso := by decide
+
+/-- El referéndum de ratificación exige el acuerdo del Consejo de Ministros a propuesta del Presidente
+del Gobierno ([CE 167.3], [CE 168.3]). -/
+theorem el_referendum_de_ratificacion_exige_acuerdo_del_consejo :
+    RequisitoDe .convocarReferendumDeRatificacion =
+      .acordadoEnConsejoDeMinistrosAPropuestaDelPresidente := rfl
+
+/-- Convocar el referéndum de ratificación sin el acuerdo del Consejo de Ministros a propuesta del
+Presidente no es conforme; con él, sí ([CE 167.3], [CE 168.3]). -/
+example : ¬ EjercicioConforme { funcion := .convocarReferendumDeRatificacion, requisitoCumplido := false } := by decide
+example : EjercicioConforme { funcion := .convocarReferendumDeRatificacion, requisitoCumplido := true } := by decide
+
 /-- El Fiscal General del Estado exige propuesta del Gobierno oído el Consejo General del Poder
 Judicial ([CE 124.4]). -/
 theorem el_fiscal_general_exige_propuesta_del_gobierno :
@@ -1530,33 +1597,36 @@ theorem los_embajadores_los_acredita_el_rey :
     AcreditaRepresentantesDiplomaticos .rey ∧ ¬ AcreditaRepresentantesDiplomaticos .gobierno := by
   decide
 
-/-- [CE 63.2] Tratado, con los datos que exige el consentimiento del Estado. -/
+/-- [CE 63.2] Tratado cuyo consentimiento manifiesta el Rey. Qué tratados exigen la autorización
+previa de las Cortes Generales lo fija el art. 94.1 y lo formaliza `TituloIII.Tratados.Tratado`
+(`RequiereAutorizacionPrevia`): este módulo lo importa y no repite la lista. -/
 structure Tratado where
-  /-- ¿Es de los que exigen autorización previa de las Cortes Generales? (`-- ENLACE: CE art. 94.1
-  (TituloIII.Tratados)`). -/
-  exigeAutorizacionDeLasCortes : Bool
+  /-- Rasgos del tratado que el art. 94.1 toma en cuenta. -/
+  tratado : TituloIII.Tratados.Tratado
   /-- ¿Han autorizado las Cortes Generales? -/
   autorizadoPorLasCortes : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 63.2] Al Rey corresponde manifestar el consentimiento del Estado para obligarse
 internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes: si el
-tratado es de los que exigen autorización de las Cortes Generales, sin ella no hay consentimiento
-constitucionalmente válido. -/
-def ConsentimientoConforme (t : Tratado) : Prop :=
-  t.exigeAutorizacionDeLasCortes = false ∨ t.autorizadoPorLasCortes = true
+tratado es de los que exigen autorización de las Cortes Generales según el art. 94.1
+(`TituloIII.Tratados.Tratado.RequiereAutorizacionPrevia`), sin ella no hay consentimiento
+constitucionalmente válido. La lectura del Título I del art. 94.1.c se recibe como criterio de ese
+módulo. -/
+def ConsentimientoConforme (t : Tratado) (c : TituloIII.Tratados.Criterios := {}) : Prop :=
+  ¬ t.tratado.RequiereAutorizacionPrevia c ∨ t.autorizadoPorLasCortes = true
 
-instance (t : Tratado) : Decidable (ConsentimientoConforme t) :=
+instance (t : Tratado) (c : TituloIII.Tratados.Criterios) : Decidable (ConsentimientoConforme t c) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
-example : ConsentimientoConforme ⟨true, true⟩ := by decide
-example : ¬ ConsentimientoConforme ⟨true, false⟩ := by decide
-example : ConsentimientoConforme ⟨false, false⟩ := by decide
+example : ConsentimientoConforme ⟨{ politico := true }, true⟩ := by decide
+example : ¬ ConsentimientoConforme ⟨{ politico := true }, false⟩ := by decide
+example : ConsentimientoConforme ⟨{ articulos := [149] }, false⟩ := by decide
 
 /-- El Rey no puede obligar al Estado por un tratado que exige autorización de las Cortes Generales
 si no la tiene ([CE 63.2]). -/
 theorem sin_autorizacion_no_hay_consentimiento :
-    ¬ ConsentimientoConforme ⟨true, false⟩ := by decide
+    ¬ ConsentimientoConforme ⟨{ politico := true }, false⟩ := by decide
 
 /-- [CE 63.3] Declarar la guerra y hacer la paz corresponde al Rey previa autorización de las Cortes
 Generales. -/
@@ -1607,17 +1677,26 @@ asignación de refrendantes coincide con la del modelo y añade las excepciones 
 actos de carácter estrictamente privado.
 Interpretación: el Ministro competente no alcanza a los actos que la Constitución imputa en
 exclusiva al Presidente del Gobierno: la disolución del art. 115.1 (que propone «bajo su exclusiva
-responsabilidad») y la convocatoria de referéndum del art. 92.2 (que propone el Presidente previa
-autorización del Congreso), cuyo refrendo corresponde al Presidente del Gobierno.
-Caso: un real decreto de disolución de las Cortes (art. 115.1) o de convocatoria de referéndum
-(art. 92.2) refrendado por un Ministro en vez del Presidente del Gobierno no es un refrendo válido.
-Fuente: CE arts. 64.1, 64.2, 92.2 y 115.1; Sinopsis del art. 64
+responsabilidad»), la convocatoria del referéndum consultivo del art. 92.2 (que propone el Presidente
+previa autorización del Congreso) y la del referéndum de ratificación de la reforma, cuyo real decreto
+se acuerda en Consejo de Ministros a propuesta del Presidente del Gobierno. Todos ellos los refrenda el
+Presidente del Gobierno, y no un Ministro.
+Caso: un real decreto de disolución de las Cortes (art. 115.1), de convocatoria de referéndum
+consultivo (art. 92.2) o de referéndum de ratificación (art. 168.3) refrendado por un Ministro en vez
+del Presidente del Gobierno no es un refrendo válido.
+Fuente: CE arts. 64.1, 64.2, 92.2 y 115.1; LOREG (BOE-A-1985-11672), arts. 167.2 («el Decreto de
+convocatoria se expide con el refrendo del Presidente del Gobierno, a propuesta del mismo bajo su
+exclusiva responsabilidad y previa deliberación del Consejo de Ministros», fuera del supuesto del
+art. 99.5) y 167.4 (que reserva al Presidente del Congreso el del art. 99.5); RD 977/2015, de 26 de
+octubre, y RD 400/2023, de 29 de mayo, de disolución de las Cortes, refrendados los dos por el
+Presidente del Gobierno; LO 2/1980, de 18 de enero, arts. 2.2 y 2.3; Sinopsis del art. 64
 (https://constitucion.congreso.es/detalle-articulo?numero=64). -/
 def refrendantesValidos : FuncionDelRey → List Refrendante
   | .proponerCandidatoAPresidente | .nombrarPresidente | .disolverCortesArticulo99 =>
     [.presidenteDelCongreso]
   | .nombrarYRelevarLaCasa => []
-  | .convocarReferendum | .disolverCortes => [.presidenteDelGobierno]
+  | .convocarReferendum | .disolverCortes | .disolverCortesAnticipadamente
+  | .convocarReferendumDeRatificacion => [.presidenteDelGobierno]
   | _ => [.presidenteDelGobierno, .ministroCompetente]
 
 /-- La pregunta del refrendo en `Bool`, para los ejemplos y las estructuras. -/
@@ -1664,6 +1743,10 @@ example : RefrendoValido ⟨.nombrarYRelevarLaCasa, .ministroCompetente⟩ := by
 example : ¬ RefrendoValido ⟨.convocarReferendum, .ministroCompetente⟩ := by decide
 example : ¬ RefrendoValido ⟨.disolverCortes, .ministroCompetente⟩ := by decide
 example : RefrendoValido ⟨.convocarReferendum, .presidenteDelGobierno⟩ := by decide
+/-- El referéndum de ratificación de la reforma lo convoca el Rey con el refrendo del Presidente del
+Gobierno: un Ministro no lo refrenda. -/
+example : RefrendoValido ⟨.convocarReferendumDeRatificacion, .presidenteDelGobierno⟩ := by decide
+example : ¬ RefrendoValido ⟨.convocarReferendumDeRatificacion, .ministroCompetente⟩ := by decide
 
 /-- El Ministro competente refrenda los actos ordinarios del Rey: el art. 64.1 lo prevé junto al
 Presidente del Gobierno, salvo los actos reservados al refrendo del Presidente del Congreso, los
@@ -1671,7 +1754,8 @@ exentos del art. 65.2 y los atribuidos en exclusiva al Presidente del Gobierno (
 theorem el_ministro_competente_refrenda (f : FuncionDelRey)
     (h : f ≠ .proponerCandidatoAPresidente) (h2 : f ≠ .nombrarPresidente)
     (h3 : f ≠ .disolverCortesArticulo99) (h4 : f ≠ .nombrarYRelevarLaCasa)
-    (h5 : f ≠ .convocarReferendum) (h6 : f ≠ .disolverCortes) :
+    (h5 : f ≠ .convocarReferendum) (h6 : f ≠ .disolverCortes)
+    (h7 : f ≠ .disolverCortesAnticipadamente) (h8 : f ≠ .convocarReferendumDeRatificacion) :
     RefrendoValido ⟨f, .ministroCompetente⟩ := by
   cases f <;> simp_all [RefrendoValido, necesitaRefrendo, refrendantesValidos]
 
@@ -1685,6 +1769,30 @@ theorem el_nombramiento_del_presidente_no_lo_refrenda_el_presidente :
 theorem la_disolucion_del_99_la_refrenda_el_presidente_del_congreso :
     RefrendoValido ⟨.disolverCortesArticulo99, .presidenteDelCongreso⟩ ∧
       RefrendoValido ⟨.disolverCortes, .presidenteDelGobierno⟩ := by
+  decide
+
+/-- La disolución anticipada del art. 115.1 la refrenda el Presidente del Gobierno —lo hace con su
+propia firma el decreto que la acuerda y convoca elecciones—, no un Ministro ni el Presidente del
+Congreso ([CE 64.1], [CE 115.1]). -/
+theorem la_disolucion_anticipada_la_refrenda_el_presidente_del_gobierno :
+    RefrendoValido ⟨.disolverCortesAnticipadamente, .presidenteDelGobierno⟩ ∧
+      ¬ RefrendoValido ⟨.disolverCortesAnticipadamente, .ministroCompetente⟩ ∧
+        ¬ RefrendoValido ⟨.disolverCortesAnticipadamente, .presidenteDelCongreso⟩ := by
+  decide
+
+/-- Las dos disoluciones que el modelo distingue no comparten refrendante: el del art. 99.5 es el
+Presidente del Congreso y el del art. 115.1 el Presidente del Gobierno ([CE 64.1], [CE 99.5],
+[CE 115.1]). -/
+theorem las_dos_disoluciones_las_refrendan_personas_distintas (r : Refrendante)
+    (h : RefrendoValido ⟨.disolverCortesArticulo99, r⟩) :
+    ¬ RefrendoValido ⟨.disolverCortesAnticipadamente, r⟩ := by
+  cases r <;> simp_all [RefrendoValido, necesitaRefrendo, refrendantesValidos]
+
+/-- El real decreto de convocatoria del referéndum de ratificación lo refrenda el Presidente del
+Gobierno, no un Ministro ni el Presidente del Congreso ([CE 64.1], [CE 167.3], [CE 168.3]). -/
+theorem el_referendum_de_ratificacion_la_refrenda_el_presidente_del_gobierno :
+    RefrendoValido ⟨.convocarReferendumDeRatificacion, .presidenteDelGobierno⟩ ∧
+      ¬ RefrendoValido ⟨.convocarReferendumDeRatificacion, .ministroCompetente⟩ := by
   decide
 
 /-- [CE 64.2] De los actos del Rey son responsables las personas que los refrendan: la que firma,

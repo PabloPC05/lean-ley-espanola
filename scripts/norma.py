@@ -256,16 +256,32 @@ def en_rango(clave: str, rango: str | None) -> bool:
     return False
 
 
-def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int:
+def leer_citas() -> tuple[dict[str, list[str]], set[str], dict[str, str]]:
+    """Citas `[CE x.y]` de los .lean: (clave → «fichero:línea», claves marcadas «no formalizado»,
+    clave → motivo escrito tras «no formalizado:»)."""
     citados: dict[str, list[str]] = {}
     no_formalizados: set[str] = set()
+    motivos: dict[str, str] = {}
     for f in sorted((RAIZ / "LeyEspanola").rglob("*.lean")):
-        for i, linea in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        lineas = f.read_text(encoding="utf-8").splitlines()
+        for i, linea in enumerate(lineas, 1):
             for m in CITA.finditer(linea):
                 clave = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
                 citados.setdefault(clave, []).append(f"{f.relative_to(RAIZ)}:{i}")
                 if "no formalizado" in linea.lower():
                     no_formalizados.add(clave)
+                    if clave not in motivos and (mm := re.search(r"no formalizado( en parte)?:", linea, re.I)):
+                        motivo = [("[en parte] " if mm.group(1) else "") + linea[mm.end():].strip()]
+                        for sig in lineas[i:i + 6]:
+                            if not sig.strip() or sig.lstrip().startswith(("-", "*", "/-", "-/")):
+                                break
+                            motivo.append(sig.strip())
+                        motivos[clave] = " ".join(motivo).replace("-/", "").strip()
+    return citados, no_formalizados, motivos
+
+
+def cobertura(preceptos: list[Precepto], faltan: bool, rango: str | None) -> int:
+    citados, no_formalizados, _ = leer_citas()
     validas = {p.clave for p in preceptos} | {a for p in preceptos for a in p.apartados()}
     inexistentes = sorted(set(citados) - validas)
     total = cubiertos = nf = 0

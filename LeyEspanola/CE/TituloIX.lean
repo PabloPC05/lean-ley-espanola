@@ -24,7 +24,8 @@ Se formaliza:
   plazo de cinco meses ([CE 161.2]);
 * quién está legitimado para el recurso de inconstitucionalidad ([CE 162.1.a]) y para el amparo
   ([CE 162.1.b]), y la reserva de ley orgánica sobre los demás casos ([CE 162.2]);
-* la cuestión de inconstitucionalidad y la prohibición de efectos suspensivos ([CE 163]);
+* la cuestión de inconstitucionalidad y la prohibición de que suspenda la vigencia de la norma
+  cuestionada ([CE 163]);
 * los efectos de las sentencias: publicación con los votos particulares, cosa juzgada,
   irrecurribilidad, efectos frente a todos y subsistencia de la parte no afectada ([CE 164.1],
   [CE 164.2]);
@@ -89,6 +90,17 @@ Interpretaciones:
   lo dice expresamente de las que «se limiten a la estimación subjetiva de un derecho»; LOTC 38.1 da
   efectos generales a las sentencias de los procedimientos de inconstitucionalidad. La LOTC 55.2 no
   dice eso: regula la elevación al Pleno cuando la ley aplicada lesiona derechos.
+
+Simplificaciones:
+* [CE 163] La parálisis procesal del art. 35.3 LOTC no se modela: el planteamiento de la cuestión
+  suspende provisionalmente las actuaciones del proceso judicial, y ese efecto recae sobre el
+  proceso y no sobre la norma, de modo que no entra en `EfectosCuestion`.
+  Caso: un juez plantea la cuestión el 1 de junio y el Tribunal la inadmite el 1 de julio; durante ese
+  mes el pleito queda parado, y la norma cuestionada sigue vigente y aplicable en los demás procesos.
+  El modelo no registra esa suspensión de las actuaciones.
+  Fuente: LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md), añadido por la LO 6/2007: «El planteamiento de
+  la cuestión de constitucionalidad originará la suspensión provisional de las actuaciones en el
+  proceso judicial hasta que el Tribunal Constitucional se pronuncie sobre su admisión».
 -/
 
 namespace LeyEspanola.CE.TituloIX
@@ -375,7 +387,12 @@ Caso: una actividad que el primer párrafo no enumera es compatible si el régim
 declara incompatible, e incompatible si sí.
 Fuente: CE 159.4, segundo párrafo, y 127.2; LOTC 19.1: «en lo demás, los miembros del Tribunal
 Constitucional tendrán las incompatibilidades propias de los miembros del Poder Judicial».
--- ENLACE: CE art. 127.2 (TituloVI)
+-- ENLACE: CE art. 127.2 (TituloVI). Se mantiene por un ciclo de importaciones: `TituloVI` importa
+`TituloIX` (usa `ObjetoDelRecursoDeInconstitucionalidad` en su teorema sobre el control de normas),
+así que `TituloIX` no puede importar `TituloVI`. Además `TituloVI.RegimenDeIncompatibilidades` solo
+modela la norma que lo establece y si asegura la independencia, no una lista de actividades: esta
+estructura es el parámetro que el art. 159.4 deja a la ley y no copia ninguna definición de ese
+título.
 -/
 structure IncompatibilidadesJudiciales where
   /-- Actividades que el régimen del Poder Judicial declara incompatibles. -/
@@ -561,6 +578,11 @@ structure DeclaracionDeInconstitucionalidad where
   sentenciasRecaidas : Nat := 0
   /-- Sentencias que la declaración anula por haber perdido el valor de cosa juzgada. -/
   sentenciasAnuladas : Nat := 0
+  /-- ¿La anulación es la revisión que el art. 40.1 de la LOTC permite —procesos penales o
+  contencioso-administrativos sancionadores en que, como consecuencia de la nulidad de la norma,
+  resulte una reducción de la pena o de la sanción o una exclusión, exención o limitación de la
+  responsabilidad—? -/
+  revisionDelArt40_1DeLaLOTC : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 161.1] La declaración de inconstitucionalidad de una norma jurídica con rango de ley,
@@ -573,28 +595,59 @@ instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.AfectaALaJurispru
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- [CE 161.1] «Si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada»: la
-declaración no anula las sentencias recaídas sobre la norma así interpretada, de modo que es conforme
-solo si no anula ninguna. -/
+declaración no anula las sentencias recaídas sobre la norma así interpretada, salvo la revisión que la
+ley orgánica permite a favor del condenado.
+
+Interpretación: el precepto niega el efecto revisor de la declaración, pero no lo prohíbe en todo caso:
+la LOTC 40.1 exceptúa los procesos penales o contencioso-administrativos referentes a un procedimiento
+sancionador en que, como consecuencia de la nulidad de la norma aplicada, resulte una reducción de la
+pena o de la sanción o una exclusión, exención o limitación de la responsabilidad. El modelo recoge esa
+excepción como dato (`revisionDelArt40_1DeLaLOTC`) y no como umbral, porque exige comparar la pena o la
+sanción impuesta con la que la norma anulada permitía.
+Caso: la sentencia firme que condenó por un tipo penal declarado después inconstitucional puede
+revisarse por la LOTC 40.1 y el art. 161.1 no lo impide; anular una sentencia civil firme por la misma
+declaración, en cambio, infringe el precepto.
+Fuente: CE 161.1; LOTC 40.1 (fuentes/es/BOE-A-1979-23709.md); Sinopsis del art. 164
+(https://constitucion.congreso.es/detalle-articulo?numero=164) y del art. 161
+(https://constitucion.congreso.es/detalle-articulo?numero=161), que remiten a la ley orgánica los
+efectos de la declaración sobre los procesos fenecidos. -/
 def DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
     (d : DeclaracionDeInconstitucionalidad) : Prop :=
-  d.sentenciasAnuladas = 0
+  d.sentenciasAnuladas = 0 ∨ d.revisionDelArt40_1DeLaLOTC = true
 
 instance (d : DeclaracionDeInconstitucionalidad) : Decidable d.RespetaLaCosaJuzgada :=
-  inferInstanceAs (Decidable (_ = _))
+  inferInstanceAs (Decidable (_ ∨ _))
 
 example : DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, true, 3, 0, false⟩ := by decide
 example : ¬ DeclaracionDeInconstitucionalidad.AfectaALaJurisprudencia
-    ⟨.leyOrdinaria, false, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, false, 3, 0, false⟩ := by decide
 example : DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
-    ⟨.leyOrdinaria, true, 3, 0⟩ := by decide
+    ⟨.leyOrdinaria, true, 3, 0, false⟩ := by decide
+/-- [CE 161.1] LOTC 40.1: anular una sentencia recaída sí es conforme cuando es la revisión que la ley
+orgánica permite a favor del condenado. -/
+example : DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    ⟨.leyOrdinaria, true, 3, 1, true⟩ := by decide
+example : ¬ DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada
+    ⟨.leyOrdinaria, true, 3, 1, false⟩ := by decide
 
 /-- [CE 161.1] La declaración afecta a la jurisprudencia, pero no anula las sentencias recaídas: la
-que las anula infringe el precepto. -/
+que las anula infringe el precepto, salvo que sea la revisión a favor del condenado del art. 40.1 de la
+LOTC. -/
 theorem anular_sentencias_recaidas_infringe_el_precepto (d : DeclaracionDeInconstitucionalidad)
-    (h : d.sentenciasAnuladas > 0) : ¬ d.RespetaLaCosaJuzgada := by
-  simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada]
-  omega
+    (h : d.sentenciasAnuladas > 0) (h40 : d.revisionDelArt40_1DeLaLOTC = false) :
+    ¬ d.RespetaLaCosaJuzgada := by
+  rintro (h0 | hr)
+  · omega
+  · rw [h40] at hr
+    exact Bool.noConfusion hr
+
+/-- [CE 161.1] Y al revés: la revisión que la LOTC 40.1 permite —la que reduce la pena o la sanción o
+excluye, exime o limita la responsabilidad— no es una infracción del precepto, aunque anule sentencias
+recaídas. -/
+theorem la_revision_del_40_1_no_infringe_el_precepto (d : DeclaracionDeInconstitucionalidad)
+    (h40 : d.revisionDelArt40_1DeLaLOTC = true) : d.RespetaLaCosaJuzgada := by
+  simp [DeclaracionDeInconstitucionalidad.RespetaLaCosaJuzgada, h40]
 
 /-- [CE 161.1.b] Los preceptos cuyos derechos y libertades protege el recurso de amparo: el art.
 161.1.b remite a «los derechos y libertades referidos en el artículo 53, 2», así que es exactamente
@@ -989,28 +1042,53 @@ def CuestionDeInconstitucionalidad.Procede (c : CuestionDeInconstitucionalidad) 
 instance (c : CuestionDeInconstitucionalidad) : Decidable c.Procede :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- [CE 163] Efectos que la ley puede dar a la cuestión. -/
+/-- [CE 163] Efectos que la ley puede dar a la cuestión sobre la vigencia de la norma cuestionada.
+
+Interpretación: el tipo recoge solo lo que el precepto prohíbe, que la cuestión suspenda la
+«vigencia» de la norma. La suspensión provisional de las actuaciones judiciales del art. 35.3 LOTC
+(añadido por la LO 6/2007) no pertenece a este tipo: paraliza el proceso, no la norma.
+Caso: un juez plantea la cuestión sobre una ley que iba a aplicar; la ley sigue vigente y se aplica en
+los demás procesos, mientras el suyo queda parado a la espera de la admisión.
+Fuente: CE 163 y LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md). -/
 inductive EfectosCuestion where
-  /-- Suspende la norma. -/
-  | suspensivos
-  /-- No la suspende. -/
-  | noSuspensivos
+  /-- [CE 163] La cuestión suspende la vigencia de la norma cuestionada. -/
+  | suspendeLaVigencia
+  /-- [CE 163] La cuestión no suspende la vigencia de la norma: sigue aplicándose. -/
+  | noSuspendeLaVigencia
   deriving Repr, DecidableEq
 
 /-- [CE 163] «En ningún caso serán suspensivos»: ninguno de los efectos que la ley establezca para la
-cuestión puede ser suspensivo. -/
+cuestión puede suspender la vigencia de la norma cuestionada.
+
+Interpretación: la prohibición constitucional recae sobre la vigencia de la norma, no sobre la
+marcha del proceso. La norma cuestionada sigue vigente mientras el Tribunal Constitucional no
+resuelva —el art. 163 no anticipa la declaración de inconstitucionalidad—, y lo que la ley de
+desarrollo suspende es la tramitación del proceso que planteó la cuestión. Es lo contrario del
+régimen del art. 161.2, donde la impugnación del Gobierno sí suspende la vigencia de la disposición o
+resolución impugnada.
+Caso: una cuestión planteada sobre el artículo de una ley no impide que ese artículo se aplique en
+otro pleito ni que la ley siga publicada y en vigor; en cambio, la impugnación del Gobierno de una
+disposición autonómica la deja sin vigencia mientras el Tribunal no la ratifique o la levante.
+Fuente: CE 163, «en los supuestos, en la forma y con los efectos que establezca la ley, que en ningún
+caso serán suspensivos»; LOTC 35.3 (fuentes/es/BOE-A-1979-23709.md), añadido por la LO 6/2007:
+«originará la suspensión provisional de las actuaciones en el proceso judicial hasta que el Tribunal
+Constitucional se pronuncie sobre su admisión». Frente a ello, el art. 161.2 CE y su desarrollo:
+LOTC 64.2 («su formalización comunicada por el Tribunal suspenderá inmediatamente la vigencia de la
+disposición, resolución o acto que hubiesen dado origen al conflicto») y LOTC 77 (la impugnación
+«producirá la suspensión de la disposición o resolución recurrida»). -/
 def EfectosCuestion.Admisibles : EfectosCuestion → Prop
-  | .suspensivos => False
-  | .noSuspensivos => True
+  | .suspendeLaVigencia => False
+  | .noSuspendeLaVigencia => True
 
 instance : DecidablePred EfectosCuestion.Admisibles := fun e => by
   cases e <;> simp only [EfectosCuestion.Admisibles] <;> infer_instance
 
-example : EfectosCuestion.Admisibles .noSuspensivos := by decide
-example : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+example : EfectosCuestion.Admisibles .noSuspendeLaVigencia := by decide
+example : ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by decide
 
-/-- [CE 163] Ningún efecto suspensivo es admisible: la cuestión no suspende la norma en ningún caso. -/
-theorem la_cuestion_nunca_suspende : ¬ EfectosCuestion.Admisibles .suspensivos := by decide
+/-- [CE 163] Ningún efecto que suspenda la vigencia de la norma es admisible: la cuestión no la
+suspende en ningún caso. -/
+theorem la_cuestion_nunca_suspende : ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by decide
 
 /-- Una cuestión con todos los presupuestos del art. 163. -/
 def CuestionDelTexto : CuestionDeInconstitucionalidad :=
@@ -1050,11 +1128,12 @@ theorem un_reglamento_no_plantea_cuestion (c : CuestionDeInconstitucionalidad)
   rw [h] at htrue
   exact Bool.noConfusion htrue
 
-/-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende, y el efecto suspensivo que la ley diera a
-la cuestión no sería admisible: son dos regímenes distintos. -/
+/-- [CE 161.2] [CE 163] La impugnación del Gobierno suspende la vigencia de la disposición, y el
+efecto que suspendiera la vigencia de la norma cuestionada no sería admisible: son dos regímenes
+distintos. -/
 theorem la_impugnacion_suspende_y_la_cuestion_no :
     ImpugnacionDelGobierno.Suspende ⟨true, true, true, 0, true, false⟩ ∧
-      ¬ EfectosCuestion.Admisibles .suspensivos := by
+      ¬ EfectosCuestion.Admisibles .suspendeLaVigencia := by
   decide
 
 /-! ## Efectos de las sentencias (art. 164) -/
@@ -1204,8 +1283,12 @@ theorem el_mismo_dia_no_hay_cosa_juzgada :
 theorem al_dia_siguiente_hay_cosa_juzgada :
     Sentencia.CosaJuzgada ⟨.otra, true, false, false, 1⟩ := by decide
 
-/-- [CE 164.1] Una sentencia con votos particulares que no los publica incumple el precepto, y por eso
-no es cosa juzgada. -/
+/-- [CE 164.1] Una sentencia con votos particulares que no los publica incumple el deber de publicarlos,
+pero la sentencia sigue siendo cosa juzgada: la publicación de los votos es un mandato aparte del de la
+firmeza y su incumplimiento no la retrasa ni la deja sin efecto (LOTC 38.1: las sentencias de los
+procedimientos de inconstitucionalidad «tendrán el valor de cosa juzgada ... desde la fecha de su
+publicación en el Boletín Oficial del Estado»), de modo que lo que aquí se niega es la publicación
+conforme, no la cosa juzgada. -/
 theorem sin_los_votos_particulares_no_hay_publicacion_conforme
     (s : Sentencia) (hv : s.hayVotosParticulares = true)
     (hp : s.publicadosConLaSentencia = false) : ¬ s.PublicacionConforme := by

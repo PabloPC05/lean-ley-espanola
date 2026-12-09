@@ -65,8 +65,9 @@ Sinopsis del Congreso y la jurisprudencia verificada del Tribunal Constitucional
 
 ### Art. 116.2 — Prórroga del estado de alarma (`LeyEspanola/CE/TituloV.lean`)
 - **Hilos Legálitas:** `2aa0e651-cb7f-4b54-982a-7e8161737824` y `69e9e9c3-952f-4088-b95f-c74590e9d406`
-- **Veredicto:** `CORREGIR` → aplicado en `7180b97`.
+- **Veredicto:** `CORREGIR` → aplicado en `7180b97`; requisito de la terminación anticipada revertido en la auditoría de cierre (T19).
 - **Justificación:** Contrastado con el texto oficial de la STC 183/2021 (FJ 8) y la LO 4/1981 art. 6.2: no hay tope constitucional de 15 días por prórroga (Legálitas rectificó al ser confrontada), pero el Congreso **sí** debe fijar el alcance y las condiciones de la prórroga (`alcanceYCondicionesDelCongreso = true` añadido a `ProrrogaAlarma.Conforme`). Se corrigió además el error de hecho del ejemplo (la prórroga de 6 meses fue el RD 956/2020, de 3 de noviembre, no el RD 926/2020).
+  **Revertido en parte (T19):** se elimina de `ProrrogaAlarma.Conforme` el requisito `terminacionAlArbitrioDelGobierno = false`, que no se sostiene. La STC 183/2021, FJ 8.C.b y 8.D.b, no hace de la terminación anticipada un requisito de la autorización —su reproche a la prórroga del RD 956/2020 fue no haber fijado el alcance y las condiciones—, y la LO 4/1981 admite expresamente que el Gobierno ponga fin al estado antes de su plazo (art. 15.2, dando cuenta inmediatamente al Congreso), con el límite material de que las medidas y la duración sean «las estrictamente indispensables» y proporcionadas (art. 1.2). Se mantiene `alcanceYCondicionesDelCongreso = true`, que es lo que la STC exige; el teorema `prorroga_al_arbitrio_del_gobierno_no_procede` se sustituye por un ejemplo de prórroga conforme.
 
 ### Art. 124.3 — Estatuto Orgánico del Ministerio Fiscal (`LeyEspanola/CE/TituloVI.lean`)
 - **Hilos Legálitas:** `17d739c4-96ee-4871-a4b9-457e4fc875c1` y `a5834d27-c6c7-4828-9822-e49d3e554569`

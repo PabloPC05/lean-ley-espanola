@@ -72,7 +72,19 @@ Simplificaciones:
   Caso: un Estatuto declara cooficial una lengua propia y otro no declara ninguna: la misma lengua es
   oficial en una Comunidad y no en la otra.
   Fuente: Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3), que
-  remite la cooficialidad a la previsión estatutaria y cita la STC 31/2010, FJ 25.
+  remite la cooficialidad a la previsión estatutaria y cita las SSTC 82/1986 y 31/2010.
+* El deber de conocer el castellano se formaliza como propiedad de la lengua, no del sujeto, y como
+  deber no sancionable: la doctrina constitucional lo trata como presunción de conocimiento que cede
+  cuando se acredita ignorancia, y solo el castellano tiene deber constitucional (la STC 31/2010 no
+  descartó que un Estatuto lo imponga para su lengua cooficial; el modelo no lo recoge).
+  Caso: un extranjero detenido que no sabe castellano no incumple el art. 3.1 —no es español— y
+  tiene derecho a intérprete en sus declaraciones; el modelo no puede distinguirlo, porque el deber
+  se predica de la lengua.
+  Fuente: Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3): «sólo
+  del castellano se establece constitucionalmente un deber individualizado de conocimiento, y con él
+  la presunción de que todos los españoles lo conocen» (SSTC 82/86 y 84/86) y «el deber de conocer
+  el castellano [...] no tiene la misma naturaleza que otros deberes jurídicos, a cuyo incumplimiento
+  personal se impone una sanción».
 * Los partidos, sindicatos y asociaciones empresariales del art. 6 y del art. 7 comparten
   estructura de datos: sus dos apartados de régimen (libertad condicionada y democracia interna)
   están redactados en los mismos términos. El tipo de asociación interviene para dejar fuera del
@@ -85,6 +97,25 @@ Simplificaciones:
   atribuye la democracia interna solo a los arts. 6, 7, 36 y 52, y Sinopsis del art. 7
   (https://constitucion.congreso.es/detalle-articulo?numero=7), que describe el art. 7 como paralelo
   al 6.
+* El mandato de democracia interna es también un derecho de los afiliados: «no sólo encierra una
+  carga impuesta a los partidos, sino que al mismo tiempo se traduce en un derecho o un conjunto de
+  derechos subjetivos y de facultades atribuidos a los afiliados» (participar, votar, ser informado,
+  impugnar los acuerdos). El modelo solo registra si la estructura es democrática, no los derechos
+  del afiliado frente a su organización.
+  Caso: un partido que elige a su dirección sin convocar a los afiliados ni permitirles votar
+  incumple el art. 6 frente a ellos; el modelo solo puede decir que su estructura no es democrática.
+  Fuente: Sinopsis del art. 6 (https://constitucion.congreso.es/detalle-articulo?numero=6), que
+  transcribe la STC 56/1995, FJ 3; LO 6/2002 (BOE-A-2002-12756), arts. 7.2 a 7.5, 8.2 y 10.2.b;
+  LOLS (BOE-A-1985-16660), art. 4.2.c.
+* De la primera frase del art. 6 (los partidos «expresan el pluralismo político, concurren a la
+  formación y manifestación de la voluntad popular y son instrumento fundamental para la
+  participación política») no se formaliza ninguna regla: describe la función del partido y no fija
+  órgano, procedimiento ni consecuencia comprobable. El tipo `.partidoPolitico` se toma como dato.
+  Caso: una asociación que no presenta candidatos ni concurre a formar voluntad popular no es un
+  partido del art. 6, pero el modelo no puede clasificarla: recibe el tipo ya decidido.
+  Fuente: Sinopsis del art. 6 (https://constitucion.congreso.es/detalle-articulo?numero=6), que cita
+  la STC 48/2003, FJ 5 («No ejercen, pues, funciones públicas», sino que proveen al ejercicio de
+  tales funciones por los órganos estatales).
 * El art. 9.3 se formaliza en su parte comprobable: la irretroactividad cualificada y la exigencia
   de habilitación normativa.
   Caso: una norma sancionadora retroactiva más gravosa queda prohibida, mientras que de la publicidad
@@ -248,7 +279,10 @@ inductive Lengua where
   | otra (nombre : String)
   deriving Repr, DecidableEq
 
-/-- [CE 3.1] El castellano es la lengua española oficial del Estado. -/
+/-- [CE 3.1] El castellano es la lengua española oficial del Estado. «Del Estado» se toma en el
+sentido del art. 3.1 (lengua oficial en todo el territorio); las cooficiales lo son ante todos los
+poderes públicos radicados en su Comunidad, también los estatales ([CE 3.2], SSTC 82/1986 y
+123/1988). -/
 def EsOficialDelEstado : Lengua → Prop
   | .castellano => True
   | .otra _ => False
@@ -258,8 +292,9 @@ def HayDeberDeConocer : Lengua → Prop
   | .castellano => True
   | .otra _ => False
 
-/-- [CE 3.1] Todos los españoles tienen el derecho a usar el castellano. -/
-def HayDerechoAUsar : Lengua → Prop
+/-- [CE 3.1] Todos los españoles tienen el derecho a usar el castellano. Es el derecho del art. 3.1:
+el de las demás lenguas oficiales nace de su oficialidad ([CE 3.2], `HayDerechoAUsarEn`). -/
+def DerechoAUsarElCastellano : Lengua → Prop
   | .castellano => True
   | .otra _ => False
 
@@ -269,8 +304,8 @@ instance : DecidablePred EsOficialDelEstado := fun l => by
 instance : DecidablePred HayDeberDeConocer := fun l => by
   cases l <;> simp only [HayDeberDeConocer] <;> infer_instance
 
-instance : DecidablePred HayDerechoAUsar := fun l => by
-  cases l <;> simp only [HayDerechoAUsar] <;> infer_instance
+instance : DecidablePred DerechoAUsarElCastellano := fun l => by
+  cases l <;> simp only [DerechoAUsarElCastellano] <;> infer_instance
 
 example : EsOficialDelEstado .castellano := by decide
 example : HayDeberDeConocer .castellano := by decide
@@ -318,6 +353,36 @@ theorem otra_lengua_exige_estatuto (e : Estatutos) (c : String) (l : Lengua)
   rcases h with h | h
   · exact absurd h hc
   · exact h
+
+/-- [CE 3.2] La oficialidad de una lengua en una Comunidad implica el derecho a usarla: en ese
+territorio, el uso por los particulares ante cualquier poder público radicado en él tiene plena
+validez jurídica.
+Interpretación: se identifica «ser oficial en» con «poder usarse con plena validez en», que es lo
+que la doctrina constitucional extrae del art. 3.2; no se modela el uso de una lengua que el
+Estatuto no declara oficial.
+Caso: un escrito en catalán presentado ante la Administración General del Estado en Cataluña es
+válido; el mismo escrito en una Comunidad cuyo Estatuto no declara oficial el catalán no lo es.
+Fuente: Sinopsis del art. 3 (https://constitucion.congreso.es/detalle-articulo?numero=3), que cita
+las SSTC 82/1986 y 123/1988: «la cooficialidad de las demás lenguas españolas lo es con respecto a
+todos los poderes públicos radicados en el territorio autonómico, sin exclusión de los órganos
+dependientes de la Administración Central» y «el uso de los particulares de cualquier lengua
+oficial tiene efectivamente plena validez jurídica en las relaciones que mantengan con cualquier
+poder público radicado en dicho territorio». -/
+def HayDerechoAUsarEn (e : Estatutos) (comunidad : String) (l : Lengua) : Prop :=
+  EsOficialEn e comunidad l
+
+instance (e : Estatutos) (c : String) (l : Lengua) : Decidable (HayDerechoAUsarEn e c l) :=
+  inferInstanceAs (Decidable (EsOficialEn e c l))
+
+example : DerechoAUsarElCastellano .castellano := by decide
+example : ¬ DerechoAUsarElCastellano (.otra "catalan") := by decide
+example : HayDerechoAUsarEn estatutosDeEjemplo "comunidad A" (.otra "lengua propia A") := by decide
+example : ¬ HayDerechoAUsarEn estatutosDeEjemplo "comunidad B" (.otra "lengua propia A") := by decide
+
+/-- Fuera del castellano, el uso solo tiene validez donde el Estatuto declara oficial la lengua. -/
+theorem uso_valido_solo_donde_es_oficial (e : Estatutos) (c : String) (l : Lengua)
+    (hc : l ≠ .castellano) (h : HayDerechoAUsarEn e c l) : l ∈ e.oficiales c :=
+  otra_lengua_exige_estatuto e c l h hc
 
 /-! ## Artículo 4. La bandera -/
 
@@ -409,28 +474,68 @@ structure UsoDeBanderas where
   propiaDeLaComunidad : Bool
   deriving Repr, DecidableEq
 
-/-- [CE 4.2] En los edificios públicos y en los actos oficiales de la Comunidad, la bandera propia se
-utiliza junto a la bandera de España: no puede sustituirla. Fuera de esos lugares el precepto no
-impone nada, de modo que allí no hay regla que incumplir. -/
+/-- [CE 4.2] La bandera propia sustituye a la de España cuando se iza sola: el precepto manda
+utilizarla «junto a la bandera de España». -/
+def SustituyeALaDeEspana (u : UsoDeBanderas) : Prop :=
+  u.propiaDeLaComunidad = true ∧ u.deEspana = false
+
+instance (u : UsoDeBanderas) : Decidable (SustituyeALaDeEspana u) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- [CE 4.2] En los edificios públicos y en los actos oficiales de la Comunidad se utiliza la bandera
+de España —sola o junto a la bandera propia— y la propia no se iza nunca sola: se utiliza «junto a la
+bandera de España» y no puede sustituirla. Fuera de esos lugares el precepto no impone nada, de modo
+que allí no hay regla que incumplir.
+
+Interpretación: el art. 4.2 no obliga a izar la bandera propia —los Estatutos podrán reconocerla y su
+uso depende de esa previsión estatutaria—, pero sí exige que la de España ondee en esos edificios y
+actos, de modo que tampoco basta con no izar ninguna de las dos.
+Caso: en el salón de plenos de la Comunidad ondea solo la bandera autonómica: el uso no es conforme, y
+tampoco lo es el salón sin ninguna bandera; con la de España sola sí lo es, y en una vivienda
+particular no hay nada que cumplir.
+Fuente: texto del art. 4.2 del texto consolidado («Estas se utilizarán junto a la bandera de España en
+sus edificios públicos y en sus actos oficiales»); Sinopsis del art. 4
+(https://constitucion.congreso.es/detalle-articulo?numero=4); Ley 39/1981, de 28 de octubre, sobre uso
+de la bandera de España y el de otras banderas y enseñas, art. 4, que impone que la bandera de España
+ondee en los edificios públicos. -/
 def UsoConforme (l : Lugar) (u : UsoDeBanderas) : Prop :=
-  l = .otroLugar ∨ (u.propiaDeLaComunidad = true → u.deEspana = true)
+  l = .otroLugar ∨ (u.deEspana = true ∧ ¬ SustituyeALaDeEspana u)
 
 instance (l : Lugar) (u : UsoDeBanderas) : Decidable (UsoConforme l u) :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 example : UsoConforme .edificioPublicoDeLaComunidad ⟨true, true⟩ := by decide
+/-- El art. 4.2 no obliga a izar la bandera propia: con la de España sola el uso es conforme. -/
+example : UsoConforme .edificioPublicoDeLaComunidad ⟨true, false⟩ := by decide
+/-- La bandera propia sola sustituye a la de España y no es conforme. -/
 example : ¬ UsoConforme .edificioPublicoDeLaComunidad ⟨false, true⟩ := by decide
-example : UsoConforme .actoOficialDeLaComunidad ⟨true, false⟩ := by decide
-example : UsoConforme .actoOficialDeLaComunidad ⟨false, false⟩ := by decide
-/-- Fuera de los edificios y actos oficiales el precepto no prohíbe izar la bandera propia sola. -/
+/-- Tampoco basta con no izar ninguna en el edificio público de la Comunidad. -/
+example : ¬ UsoConforme .edificioPublicoDeLaComunidad ⟨false, false⟩ := by decide
+example : UsoConforme .actoOficialDeLaComunidad ⟨true, true⟩ := by decide
+example : ¬ UsoConforme .actoOficialDeLaComunidad ⟨false, true⟩ := by decide
+/-- Fuera de los edificios y actos oficiales el precepto no impone nada: allí no hay regla que
+incumplir, se ice la propia sola o no se ice ninguna. -/
 example : UsoConforme .otroLugar ⟨false, true⟩ := by decide
+example : UsoConforme .otroLugar ⟨false, false⟩ := by decide
 
 /-- En un edificio público o en un acto oficial de la Comunidad la bandera propia no puede sustituir
 a la de España ([CE 4.2]). -/
-theorem la_bandera_propia_no_sustituye (u : UsoDeBanderas)
-    (h : ¬ UsoConforme .edificioPublicoDeLaComunidad u) :
-    u.propiaDeLaComunidad = true ∧ u.deEspana = false := by
-  cases hp : u.propiaDeLaComunidad <;> cases he : u.deEspana <;> simp_all [UsoConforme]
+theorem la_bandera_propia_no_sustituye (l : Lugar) (u : UsoDeBanderas)
+    (hl : l ≠ .otroLugar) (h : SustituyeALaDeEspana u) : ¬ UsoConforme l u := by
+  cases l <;> simp_all [UsoConforme, SustituyeALaDeEspana]
+
+/-- En esos mismos lugares, el uso no conforme es siempre el que omite la bandera de España: o se iza
+la propia en su lugar, o no se iza ninguna ([CE 4.2]). -/
+theorem sin_bandera_de_espana_no_hay_uso_conforme (u : UsoDeBanderas)
+    (h : ¬ UsoConforme .edificioPublicoDeLaComunidad u) : u.deEspana = false := by
+  cases hp : u.propiaDeLaComunidad <;> cases he : u.deEspana <;>
+    simp_all [UsoConforme, SustituyeALaDeEspana]
+
+/-- Con la bandera de España izada el uso es conforme en los dos lugares que el precepto nombra,
+ondule o no la propia: el art. 4.2 no obliga a izar la bandera de la Comunidad ([CE 4.2]). -/
+theorem con_la_de_espana_basta (l : Lugar) (u : UsoDeBanderas)
+    (hl : l ≠ .otroLugar) (h : u.deEspana = true) : UsoConforme l u := by
+  cases l <;> simp_all [UsoConforme, SustituyeALaDeEspana]
 
 /-! ## Artículo 5. La capital -/
 
@@ -466,7 +571,18 @@ inductive Asociacion where
   deriving Repr, DecidableEq
 
 /-- [CE 6] [CE 7] Las tres clases de asociación a las que los arts. 6 y 7 imponen estructura y
-funcionamiento democráticos. La asociación común del art. 22 no está sujeta a esa exigencia. -/
+funcionamiento democráticos. La asociación común del art. 22 no está sujeta a esa exigencia.
+
+Fricción: el art. 7 impone democracia interna a las asociaciones empresariales, pero el Tribunal
+Constitucional sitúa su derecho en el art. 22 (SSTC 4/1983, 52/1992 y 75/1992) y no en la libertad
+sindical del art. 28.1; los sindicatos tienen en el 28.1 un derecho fundamental con amparo que el
+art. 7 no da, porque está en el Título preliminar.
+Caso: un sindicato impugna en amparo una intromisión en su libertad sindical (arts. 28.1 y 53.2);
+una asociación empresarial con la misma intromisión no tiene amparo por el art. 7 y acude al 22.
+Fuente: Sinopsis del art. 7 (https://constitucion.congreso.es/detalle-articulo?numero=7), que cita
+las SSTC 4/1983, 52/1992 y 75/1992 y dice que el art. 7 «no goza de una garantía constitucionalmente
+establecida, salvo la que se refiere a la utilización del procedimiento agravado previsto para su
+reforma». -/
 def SujetaADemocraciaInterna : Asociacion → Prop
   | .partidoPolitico | .sindicato | .asociacionEmpresarial => True
   | .asociacionComun => False
@@ -490,51 +606,65 @@ Constitución y a la ley: fuera de ese respeto no hay libertad que amparar. -/
 def ActividadAmparada (a : DatosAsociacion) : Prop :=
   a.respetaConstitucion = true ∧ a.respetaLey = true
 
-/-- [CE 6] [CE 7] Su estructura interna y funcionamiento deberán ser democráticos: la exigencia
-alcanza a partidos, sindicatos y asociaciones empresariales, y no a la asociación común. -/
-def ExigenciaDeDemocraciaInterna (a : DatosAsociacion) : Prop :=
-  SujetaADemocraciaInterna a.tipo ∧ a.estructuraDemocratica = true
+/-- [CE 6] [CE 7] Cumple la exigencia de democracia interna quien está sujeto a ella y tiene una
+estructura y un funcionamiento democráticos. La exigencia no alcanza a la asociación común del
+art. 22 ([CE 22]), que por eso no puede incumplirla.
+Interpretación: «exigible» y «cumplido» son cosas distintas; el incumplimiento solo se imputa a
+quien está sujeto a la exigencia.
+Caso: una asociación de vecinos sin asamblea no incumple el art. 6 —no le es exigible—, mientras que
+un sindicato con la misma estructura sí incumple el art. 7.
+Fuente: Sinopsis del art. 22 (https://constitucion.congreso.es/detalle-articulo?numero=22): «Sólo
+los artículos 6, 7, 36 y 52 CE imponen» la democracia interna; LO 1/2002 (BOE-A-2002-5852),
+art. 2.5, la impone a las asociaciones comunes por ley; LO 6/2002 (BOE-A-2002-12756), art. 10.2.b;
+LOLS (BOE-A-1985-16660), art. 4.2.c. -/
+def CumpleLaDemocraciaInterna (a : DatosAsociacion) : Prop :=
+  SujetaADemocraciaInterna a.tipo → a.estructuraDemocratica = true
 
 instance (a : DatosAsociacion) : Decidable (ActividadAmparada a) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-instance (a : DatosAsociacion) : Decidable (ExigenciaDeDemocraciaInterna a) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (a : DatosAsociacion) : Decidable (CumpleLaDemocraciaInterna a) :=
+  inferInstanceAs (Decidable (_ → _))
 
 /-- Un partido en regla con las dos exigencias del art. 6. -/
 def partidoEnRegla : DatosAsociacion := ⟨.partidoPolitico, true, true, true⟩
 
 example : ActividadAmparada partidoEnRegla := by decide
-example : ExigenciaDeDemocraciaInterna partidoEnRegla := by decide
+example : CumpleLaDemocraciaInterna partidoEnRegla := by decide
 example : ¬ ActividadAmparada (⟨.partidoPolitico, true, false, true⟩ : DatosAsociacion) := by decide
-example : ¬ ExigenciaDeDemocraciaInterna (⟨.sindicato, true, true, false⟩ : DatosAsociacion) := by
+example : ¬ CumpleLaDemocraciaInterna (⟨.sindicato, true, true, false⟩ : DatosAsociacion) := by
   decide
-/-- La asociación común del art. 22 no está sujeta a la exigencia del art. 6. -/
-example : ¬ ExigenciaDeDemocraciaInterna (⟨.asociacionComun, true, true, true⟩ : DatosAsociacion) := by
+/-- La asociación común del art. 22 no está sujeta a la exigencia del art. 6: no puede
+incumplirla aunque su estructura no sea democrática. -/
+example : CumpleLaDemocraciaInterna (⟨.asociacionComun, true, true, false⟩ : DatosAsociacion) := by
   decide
 
 /-- Un partido no democrático por dentro está fuera del art. 6 aunque respete la ley; y uno
 democrático por dentro pero que no respeta la ley incumple el otro mandato: las dos exigencias son
 independientes. -/
 theorem las_dos_exigencias_son_independientes :
-    ¬ ExigenciaDeDemocraciaInterna (⟨.partidoPolitico, true, true, false⟩ : DatosAsociacion) ∧
+    ¬ CumpleLaDemocraciaInterna (⟨.partidoPolitico, true, true, false⟩ : DatosAsociacion) ∧
       ¬ ActividadAmparada (⟨.partidoPolitico, false, true, true⟩ : DatosAsociacion) := by
   decide
 
-/-- Los arts. 6 y 7 no distinguen entre partidos, sindicatos y asociaciones empresariales: entre las
-tres clases sujetas a la exigencia, la democracia interna depende solo de cómo sea la asociación. -/
-theorem el_tipo_no_cambia_la_exigencia (t1 t2 : Asociacion) (democratica : Bool)
-    (h1 : SujetaADemocraciaInterna t1) (h2 : SujetaADemocraciaInterna t2) :
-    ExigenciaDeDemocraciaInterna ⟨t1, true, true, democratica⟩ ↔
-      ExigenciaDeDemocraciaInterna ⟨t2, true, true, democratica⟩ := by
-  cases t1 <;> cases t2 <;> cases democratica <;>
-    simp_all [ExigenciaDeDemocraciaInterna, SujetaADemocraciaInterna]
+/-- Los arts. 6 y 7 sujetan a la exigencia a los tres tipos y solo a ellos: la asociación común del
+art. 22 queda fuera. -/
+theorem los_tres_tipos_estan_sujetos (t : Asociacion) (h : t ≠ .asociacionComun) :
+    SujetaADemocraciaInterna t := by
+  cases t <;> first | decide | exact absurd rfl h
 
-/-- La asociación común del art. 22 no está sujeta a la exigencia de democracia interna de los
-arts. 6 y 7, por democrática que sea su estructura. -/
-theorem la_asociacion_comun_no_esta_sujeta :
-    ¬ ExigenciaDeDemocraciaInterna (⟨.asociacionComun, true, true, true⟩ : DatosAsociacion) := by
-  decide
+/-- Solo puede incumplir la exigencia quien está sujeto a ella. -/
+theorem incumplir_exige_estar_sujeto (a : DatosAsociacion)
+    (h : ¬ CumpleLaDemocraciaInterna a) : SujetaADemocraciaInterna a.tipo := by
+  by_cases hs : SujetaADemocraciaInterna a.tipo
+  · exact hs
+  · exact absurd (by simp [CumpleLaDemocraciaInterna, hs]) h
+
+/-- La asociación común del art. 22 no incumple la exigencia de los arts. 6 y 7, sea democrática o
+no. -/
+theorem la_asociacion_comun_no_incumple (democratica : Bool) :
+    CumpleLaDemocraciaInterna ⟨.asociacionComun, true, true, democratica⟩ := by
+  cases democratica <;> decide
 
 /-! ## Artículo 8. Las Fuerzas Armadas -/
 

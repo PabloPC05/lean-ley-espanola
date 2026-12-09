@@ -19,19 +19,19 @@ Cómo se ha contrastado:
 
 | Veredicto | Entradas |
 |---|---|
-| CONFIRMADA | 25 |
-| ZANJADA POR LEY | 8 |
-| CONTRADICHA | 4 |
+| CONFIRMADA | 33 |
+| ZANJADA POR LEY | 10 |
+| CONTRADICHA | 0 |
 | OPINABLE | 8 |
-| SIN FUENTE | 7 |
+| SIN FUENTE | 1 |
 | Total | 52 |
 
-CONTRADICHA (hay que corregir el código):
+CONTRADICHA (0: las cuatro, corregidas en el código):
 
-- `[CE 132.3] [CE 82] [CE 129.1]` módulo TituloVII: excluye el decreto-ley de la reserva de los arts. 133.1 y 133.3, y la Sinopsis del art. 133 dice que la reserva es relativa y no lo excluye.
-- `EsLeyEstatal` (TituloVII:86): mismo defecto.
-- `alcanceDelEstadoSobre148` (TituloVIII:1313): atribuye al Estado la materia entera donde la propia letra del art. 148.1 ya la limita a lo autonómico (obras de interés de la Comunidad en su territorio, ferrocarriles y carreteras íntegramente autonómicos, aprovechamientos hidráulicos de interés de la Comunidad...).
-- `alcance149` (TituloVIII:1233): asigna «bases» a las letras 11.ª, 16.ª y 17.ª enteras; según el texto y la tipología de la Sinopsis, sistema monetario, sanidad exterior y productos farmacéuticos no son bases.
+- `[CE 132.3] [CE 82] [CE 129.1]` módulo TituloVII: se modela ahora con `SatisfaceLaReservaTributaria`, relativa para los arts. 133.1 y 133.3 (commit a1bc262).
+- `EsLeyEstatal` (TituloVII:86): separado de `SatisfaceLaReservaTributaria` (commit a1bc262).
+- `alcanceDelEstadoSobre148` (TituloVIII:1313): recibe el dato `alcanzaLoEstatal` y no atribuye al Estado lo que la letra del art. 148.1 deja a la Comunidad (commit 0ccf595).
+- `alcance149` (TituloVIII:1233): las letras 11.ª, 16.ª y 17.ª se parten en sub-materias (commit 0ccf595).
 
 ZANJADA POR LEY (la ley de desarrollo fija la cuestión; hay que modelarla así):
 
@@ -76,16 +76,18 @@ funciones.
 - Acción en el código: nada. Opcional: anotar el límite de la STC 227/1988 (según la Sinopsis).
 
 ### [CE 132.3] [CE 82] [CE 129.1] `(módulo)` (LeyEspanola/CE/TituloVII.lean:8) — Interpretación
-- Veredicto: CONTRADICHA (en lo que afecta a los arts. 133.1 y 133.3; para el 132.3 y el 129.1 no hay contradicción)
+- Veredicto: CONFIRMADA (corregida en el código).
+- Corregido en el código: módulo del Título VII (`LeyEspanola/CE/TituloVII.lean`), commit a1bc262: la reserva de los arts. 133.1 y 133.3 se modela como relativa con `SatisfaceLaReservaTributaria` (admite el decreto-ley y el decreto legislativo si `respetaLosLimites`), el art. 132.3 sigue con `EsLeyEstatal` y el art. 129.1 como estaba.
 - Fuente: Sinopsis art. 133 (https://constitucion.congreso.es/detalle-articulo?numero=133): la reserva de ley tributaria es de «carácter relativo», por lo que el decreto-ley no queda excluido sin más; su uso lo limita el art. 86.1 (el «deber general de contribuir» del art. 31.1), con las SSTC 189/2005 y 104/2015; el decreto legislativo cabe si la ley de bases «delimite con precisión» la delegación (art. 82.4). Para el 132.3, la Sinopsis del art. 132 dice que la ley estatal es la LPAP y que las Comunidades tienen leyes propias de patrimonio (el del Estado lo regula el Estado); sobre el decreto-ley no dice nada. Para el 129.1 (Sinopsis art. 129) cita una norma estatal (art. 69 de la Ley General de la Seguridad Social) y la STC 39/1986: las formas de participación quedan remitidas «a la normativa legal y a la norma que la crea», sin exigir que la ley sea estatal.
 - Caso: un real decreto-ley establece una exención en un tributo estatal sin tocar los elementos esenciales del impuesto (art. 133.3: «en virtud de ley»). El modelo lo declara no conforme (no es `EsLeyEstatal`); según la Sinopsis puede caber si no afecta al deber de contribuir del art. 31.1.
-- Acción en el código: para el 132.3 y el 133.1 (ley autonómica excluida) nada. Para los arts. 133.1 y 133.3 no excluir el decreto-ley en bloque: modelar la reserva como relativa (admitir `decretoLey` cuando no afecte a los elementos esenciales del tributo, como dato) o, como mínimo, no presentar `el_decreto_ley_no_es_ley_de_reserva` como regla del art. 133. Mantener el art. 129.1 como está.
+- Acción en el código: hecha (a1bc262). Para el 132.3 y el 133.1 (ley autonómica excluida) nada; para los arts. 133.1 y 133.3 la reserva se modela como relativa (`SatisfaceLaReservaTributaria`), `el_decreto_ley_no_es_ley_de_reserva` desaparece y el art. 129.1 queda como está.
 
 ### [CE 132.3] [CE 133.1] [CE 133.3] `EsLeyEstatal` (LeyEspanola/CE/TituloVII.lean:86) — Interpretación
-- Veredicto: CONTRADICHA (en la exclusión del decreto-ley para 133.1 y 133.3)
+- Veredicto: CONFIRMADA (corregida en el código).
+- Corregido en el código: `EsLeyEstatal` y `SatisfaceLaReservaTributaria` (`LeyEspanola/CE/TituloVII.lean` y `LeyEspanola/Nucleo/Fuentes.lean`), commit a1bc262: quedan separadas la reserva del art. 132.3 (solo ley formal del Estado) y la de los arts. 133.1 y 133.3 (relativa, con el límite del art. 86.1 y el art. 82.4).
 - Fuente: Sinopsis art. 133 (misma que arriba): la reserva de ley tributaria es relativa y el decreto-ley «no es excluido» sin más, con el límite del art. 86.1 (SSTC 189/2005, 104/2015). Sobre el Estatuto como ley orgánica estatal no hay nada en las Sinopsis consultadas.
 - Caso: un decreto legislativo con ley de bases precisa que fija un beneficio fiscal: el modelo lo aparta a `TieneRangoDeLey` y la Sinopsis lo admite; un real decreto-ley que prorroga una bonificación existente (sin crear el tributo ni cambiar sus elementos esenciales): el modelo dice que no, la Sinopsis permite que sí.
-- Acción en el código: igual que la entrada anterior. Partir `EsLeyEstatal` en dos nociones: la reserva del 132.3 (solo ley formal del Estado) y la de los 133.1 y 133.3 (relativa: ley o norma con rango de ley que respete el art. 86.1 y el 82.4).
+- Acción en el código: hecha (a1bc262): `EsLeyEstatal` (art. 132.3, solo ley formal del Estado) y `SatisfaceLaReservaTributaria` (arts. 133.1 y 133.3, relativa: ley o norma con rango de ley que respete el art. 86.1 y el 82.4).
 
 ### [CE 134.3] [CE 161.2] `(módulo)` (LeyEspanola/CE/TituloVII.lean:8) — Interpretación
 - Veredicto: OPINABLE (el parámetro es la solución correcta; el rango «89 a 92 días» no tiene fuente)
@@ -106,16 +108,18 @@ funciones.
 - Acción en el código: nada. Opcional: anotar que 4 décimas es la cifra de la LO 2/2012 según la Sinopsis.
 
 ### [CE 135.2] `(módulo)` (LeyEspanola/CE/TituloVII.lean:8) — Interpretación
-- Veredicto: SIN FUENTE (para «no se identifica con el déficit estructural cero»)
-- Fuente: la Constitución no define «equilibrio presupuestario» y la Sinopsis del art. 135 no lo define (solo recoge el plazo de 2020). La definición de la ley de desarrollo (LO 2/2012) no está en `fuentes/es/`.
+- Veredicto: ZANJADA POR LEY (LO 2/2012, art. 11.4, ya en `fuentes/es`).
+- Fuente: la Constitución no define «equilibrio presupuestario» y la Sinopsis del art. 135 no lo define (solo recoge el plazo de 2020). La definición de la ley de desarrollo (LO 2/2012) está ya en `fuentes/es/BOE-A-2012-5730.md`.
+- Fuente en el código: «LO 2/2012, de Estabilidad Presupuestaria y Sostenibilidad Financiera, art. 11.4 (fuentes/es/BOE-A-2012-5730.md): Las Corporaciones Locales deberán mantener una posición de equilibrio o superávit presupuestario; es distinto del déficit estructural del art. 11.2, que es la medida de las demás Administraciones. Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que remite a esa ley» (docstring del módulo, `LeyEspanola/CE/TituloVII.lean:8`).
 - Caso: un Ayuntamiento cierra el ejercicio con superávit del 2 %: si «equilibrio» significa igualdad exacta no cumple; si significa «equilibrio o superávit» sí. El booleano que recibe el modelo lo decide la ley de desarrollo.
-- Acción en el código: nada en el modelo (tratarlo como dato es lo prudente). Traer la LO 2/2012 a `fuentes/es/` para poder pasarlo a ZANJADA POR LEY y citar su artículo.
+- Acción en el código: hecha (f784f2f): la LO 2/2012 está ya en `fuentes/es/BOE-A-2012-5730.md` y el docstring del módulo cita su art. 11.4 para el equilibrio local.
 
 ### [CE 135.2] `SituacionPresupuestaria.Conforme` (LeyEspanola/CE/TituloVII.lean:850) — Interpretación
-- Veredicto: SIN FUENTE (la parte del «margen solo exigible si lo ha fijado una ley orgánica» es literal del 135.2; la del equilibrio local, sin fuente; la de 2020, confirmada)
+- Veredicto: ZANJADA POR LEY (el equilibrio local, por la LO 2/2012, art. 11.4).
 - Fuente: CE 135.2 («Una ley orgánica fijará el déficit estructural máximo permitido») y su nota sobre 2020. Sobre el equilibrio local, ver la entrada anterior.
+- Fuente en el código: «CE 135.2 y la nota del texto consolidado sobre 2020; LO 2/2012, art. 11.4 (fuentes/es/BOE-A-2012-5730.md); Sinopsis del art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135)» (docstring de `SituacionPresupuestaria.Conforme`, `LeyEspanola/CE/TituloVII.lean`). El margen de la Unión Europea rige por sí solo (`cabeEnElMargenEuropeo`) y el máximo de la ley orgánica se comprueba aparte (`cabeEnElMaximoDeLaLeyOrganica`).
 - Caso: aún no hay ley orgánica que fije el máximo y la UE fija 3 décimas: según el texto, el límite de la UE rige igualmente («los márgenes establecidos, en su caso, por la Unión Europea»); el modelo exige además `FijaElDeficitMaximo = leyOrganica` y declara no conforme un déficit de 2 décimas.
-- Acción en el código: separar en `Conforme` el límite de la UE (que se aplica directamente, sin necesidad de ley orgánica) del máximo de la ley orgánica (que exige que esa ley exista).
+- Acción en el código: hecha (a1bc262): `Conforme` separa `cabeEnElMargenEuropeo` (se aplica por sí solo) de `cabeEnElMaximoDeLaLeyOrganica` (exige que la ley orgánica exista).
 
 ### [CE 135.3] `(módulo)` (LeyEspanola/CE/TituloVII.lean:8) — Interpretación
 - Veredicto: CONFIRMADA (por el texto; la Sinopsis no trata la cuestión)
@@ -147,17 +151,19 @@ funciones.
 - Caso: el derecho civil foral de Navarra, distinto del Código Civil, no vulnera el 139.1; que un derecho fundamental se reconozca en Madrid y se niegue en Cádiz sí lo vulneraría.
 - Acción en el código: nada.
 
-### [CE 141.1] [CE 141.3] `agrupar_municipios_no_es_alterar_limites` (LeyEspanola/CE/TituloVIII.lean:367) — Interpretación
-- Veredicto: SIN FUENTE (apoyo solo indirecto)
+### [CE 141.1] [CE 141.3] `AgrupacionDeMunicipios.Conforme` (LeyEspanola/CE/TituloVIII.lean; antes `agrupar_municipios_no_es_alterar_limites`) — Interpretación
+- Veredicto: CONFIRMADA (el docstring cita ya la Sinopsis del art. 141 y el art. 152.3).
 - Fuente: Sinopsis art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141): explica la ley orgánica del 141.1 por ser la provincia circunscripción electoral (con riesgo de «gerrymandering»); no comenta el 141.3. Solo recoge que el art. 3.2 de la Ley de Bases de Régimen Local reconoce otras agrupaciones (comarcas, áreas metropolitanas, mancomunidades), sin vincularlas a ley orgánica; esa ley no está en `fuentes/es/`.
+- Fuente en el código: «Sinopsis del art. 141 (https://constitucion.congreso.es/detalle-articulo?numero=141), que explica la ley orgánica del apartado 1 por ser la provincia circunscripción electoral; CE 152.3, que solo permite agrupar municipios limítrofes para crear circunscripciones propias. La Sinopsis no comenta el régimen de creación del apartado 3: la lectura de que el apartado 3 no cubre la alteración es del modelo, por la relación entre los dos apartados» (docstring de `AgrupacionDeMunicipios.Conforme`, `LeyEspanola/CE/TituloVIII.lean`).
 - Caso: una mancomunidad de municipios no necesita ley orgánica; mover el límite entre dos provincias, sí.
-- Acción en el código: nada. Si se quiere respaldo directo, buscar otra fuente admitida o dejar la `Interpretación:` con su `Caso:` y sin `Fuente:`.
+- Acción en el código: hecha: el docstring de `AgrupacionDeMunicipios.Conforme` lleva su `Interpretación:`, su `Caso:` y una `Fuente:` con la Sinopsis del art. 141 y el art. 152.3, y advierte de que la Sinopsis no comenta el régimen del apartado 3.
 
 ### [CE 142] `HaciendaLocal.NutridaFundamentalmente` (LeyEspanola/CE/TituloVIII.lean:428) — Interpretación
-- Veredicto: SIN FUENTE
+- Veredicto: CONFIRMADA (el docstring cita ya la Sinopsis del art. 142 y el TRLRHL en `fuentes/es`).
 - Fuente: Sinopsis art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142): «fundamentalmente» solo aparece en una cita de la STC 126/2019 («fundamentalmente, mediante tributos propios») y la página no da ningún umbral porcentual; la STC 48/2004 se cita sobre suficiencia sin cifra.
+- Fuente en el código: «Sinopsis del art. 142 (https://constitucion.congreso.es/detalle-articulo?numero=142), que no da ningún umbral porcentual y cita fundamentalmente, mediante tributos propios (STC 126/2019); el TRLRHL (fuentes/es/BOE-A-2004-4214.md) tampoco» (docstring de `HaciendaLocal.NutridaFundamentalmente`, `LeyEspanola/CE/TituloVIII.lean`). El umbral sigue siendo parámetro y la lectura `>` frente a `≥`, el criterio `bastaAlcanzarElUmbral`.
 - Caso: un Ayuntamiento cuyos tributos propios y participaciones son justo el 50 % de sus ingresos: con umbral 1/2 y «superar» no se nutre fundamentalmente; con «alcanzar» sí.
-- Acción en el código: mantener el umbral como parámetro. Documentar que `>` frente a `≥` no tiene fuente; o bien convertirlo en criterio (`umbralEstricto`) o absorberlo en el parámetro.
+- Acción en el código: hecha: el umbral sigue como parámetro, la lectura `>` frente a `≥` es el criterio `Criterios.bastaAlcanzarElUmbral` y el docstring documenta que la cifra no está en la Sinopsis ni en el TRLRHL.
 
 ### [CE 143.2] [CE 151.2] `(módulo)` (LeyEspanola/CE/TituloVIII.lean:8) — Simplificación
 - Veredicto: OPINABLE (parámetro correcto; el cómputo de meses no está fijado)
@@ -166,8 +172,9 @@ funciones.
 - Acción en el código: mantener el parámetro y documentar la lectura de fecha a fecha como lectura por defecto, sin fuente directa.
 
 ### [CE 143.3] `PuedeReiterarse` (LeyEspanola/CE/TituloVIII.lean:669) — Interpretación
-- Veredicto: SIN FUENTE
+- Veredicto: SIN FUENTE (sigue sin fuente admitida en el repositorio).
 - Fuente: Sinopsis art. 143: «no podría reiterarse hasta transcurridos cinco años»; el comentario no precisa desde cuándo se cuentan. La DT4.2 remite a «el plazo mínimo que establece el artículo 143».
+- Nota: el docstring de `PuedeReiterarse` decide ahora el *dies a quo* (el fracaso de la iniciativa, o el día siguiente al vencimiento de los seis meses si fracasa por caducidad) y que el quinto aniversario queda dentro de la espera, y para el cómputo cita «CE 143.3; art. 30.4 de la Ley 39/2015; art. 5.1 CC». Ni la Ley 39/2015 ni el Código Civil están en `fuentes/es/`, así que la regla del `>` no se puede comprobar con lo que hay en el repositorio.
 - Caso: la iniciativa fracasa porque al vencer los seis meses (15 de julio de 2026) no hay dos tercios de los municipios: ¿se puede reiterar el 15 de julio de 2031 o cinco años después del primer acuerdo de enero de 2026? El modelo recibe los años ya contados y no decide el origen.
 - Acción en el código: documentar cuál es el hecho que inicia el cómputo (el modelo lo deja al llamante) y valorar un criterio. «Pasados cinco años» (`≥ 5`) no tiene más respaldo que el texto.
 
@@ -178,16 +185,19 @@ funciones.
 - Acción en el código: nada.
 
 ### [CE 146] `AsambleaDelEstatuto.BienCompuesta` (LeyEspanola/CE/TituloVIII.lean:904) — Interpretación
-- Veredicto: SIN FUENTE
+- Veredicto: CONFIRMADA (el docstring cita ya la Sinopsis del art. 146 y la STC 89/1984).
 - Fuente: Sinopsis art. 146 (https://constitucion.congreso.es/detalle-articulo?numero=146): la asamblea está «integrada por los miembros de las Diputaciones provinciales u órganos interinsulares ... y por los diputados y senadores elegidos en ellas»; no dice si han de estar presentes las dos representaciones. El «y» del texto es conjuntivo.
+- Fuente en el código: «CE 146: la asamblea está compuesta por los miembros de la Diputación u órgano interinsular de las provincias afectadas y por los Diputados y Senadores elegidos en ellas, con una y conjuntiva que hace de las dos representaciones componentes de la asamblea; Sinopsis del art. 146 (https://constitucion.congreso.es/detalle-articulo?numero=146), que la reproduce … y cita la STC 89/1984. Ni la Sinopsis ni la STC la formulan expresamente como regla de composición mínima: es el sentido literal del y» (docstring de `AsambleaDelEstatuto.BienCompuesta`, `LeyEspanola/CE/TituloVIII.lean`).
 - Caso: una asamblea con 10 miembros de Diputaciones y ningún diputado ni senador: el modelo la rechaza; una lectura menos exigente la aceptaría.
-- Acción en el código: dejar la `Interpretación:` con su `Caso:`; el caso límite es de poco peso.
+- Acción en el código: hecha (f784f2f): la `Interpretación:` conserva su `Caso:` y lleva `Fuente:` con el texto del art. 146, la Sinopsis y la STC 89/1984, advirtiendo de que solo el sentido literal de la «y» sostiene la regla.
 
 ### [CE 148.1] [CE 149.1] [CE 149.3] `alcanceDelEstadoSobre148` (LeyEspanola/CE/TituloVIII.lean:1313) — Interpretación
-- Veredicto: CONTRADICHA (en las materias cuyo art. 148.1 ya delimita lo autonómico)
+- Veredicto: CONFIRMADA (corregida en el código).
+- Corregido en el código: `alcanceDelEstadoSobre148` (`LeyEspanola/CE/TituloVIII.lean`), commit 0ccf595: recibe el dato `alcanzaLoEstatal` y devuelve `none` para las obras públicas, los ferrocarriles y las carreteras, los puertos deportivos, los aprovechamientos hidráulicos, la pesca y la caza, los museos y el patrimonio monumental y la vigilancia de edificios cuando la materia no alcanza lo estatal. La autovía íntegramente gallega ya no tiene título estatal.
+- Nota: el dato es uno solo para todas las letras del art. 148.1 y no distingue el supuesto de cada una (el interés general o más de una Comunidad del 149.1.24.ª, el itinerario del 149.1.21.ª, las aguas del 149.1.22.ª, la pesca marítima del 149.1.19.ª y la titularidad estatal del 149.1.28.ª); es una simplificación del módulo, no una contradicción.
 - Fuente: CE 148.1.4.ª («obras públicas de interés de la Comunidad Autónoma en su propio territorio») frente a CE 149.1.24.ª («de interés general o cuya realización afecte a más de una Comunidad»); 148.1.5.ª frente a 149.1.21.ª («que transcurran por el territorio de más de una Comunidad»); 148.1.10.ª frente a 149.1.22.ª («cuando las aguas discurran por más de una Comunidad»). Sinopsis art. 148 (https://constitucion.congreso.es/detalle-articulo?numero=148): es necesaria «una lectura sistemática» de los arts. 148 y 149, y pone el ejemplo de las obras públicas del 149.1.24.ª.
-- Caso: una autovía íntegramente dentro de Galicia (148.1.5.ª): el Estado no tiene título sobre ella. El modelo devuelve `some .exclusivaPlena`, con lo que `exclusivaDeLaComunidad` da `false` y `prevaleceLaNormaEstatal` da `true`: el resultado contradice el 148.1.5.ª. El docstring dice que el límite territorial es un dato de cada caso, pero `titular` no recibe ese dato.
-- Acción en el código: para `obrasPublicas`, `ferrocarrilesYCable`, `puertosDeportivos`, `aprovechamientosHidraulicos` y también `pescaYCaza` (149.1.19.ª solo habla de pesca marítima), `museosYBibliotecas`/`patrimonioMonumental` (149.1.28.ª: titularidad estatal / defensa contra la exportación) y `vigilanciaDeEdificios` (149.1.29.ª), añadir al `Reparto` un dato «alcanza lo estatal» (interés general o más de una Comunidad) y devolver `none` cuando no. Si no, devolver `none` para esas materias y tratar lo estatal como dato.
+- Caso: una autovía íntegramente dentro de Galicia (148.1.5.ª): el Estado no tiene título sobre ella. El modelo devolvía `some .exclusivaPlena`, con lo que `exclusivaDeLaComunidad` daba `false` y `prevaleceLaNormaEstatal` daba `true`; ahora `titular` recibe el dato y devuelve `none` cuando la carretera no sale de la Comunidad, y solo se titula estatal la que transcurre por más de una (149.1.21.ª).
+- Acción en el código: hecha (0ccf595): el `Reparto` lleva el dato `alcanzaLoEstatal` y `alcanceDelEstadoSobre148` devuelve `none` cuando falta, para `obrasPublicas`, `ferrocarrilesYCable`, `puertosDeportivos`, `aprovechamientosHidraulicos`, `pescaYCaza`, `museosYBibliotecas`/`patrimonioMonumental` y `vigilanciaDeEdificios`.
 
 ### [CE 149.1] `(módulo)` (LeyEspanola/CE/TituloVIII.lean:8) — Simplificación
 - Veredicto: CONFIRMADA
@@ -202,10 +212,11 @@ funciones.
 - Acción en el código: por la regla 3 de `CLAUDE.md` lo que zanja doctrina asentada del TC se modela y se cita, no se deja como criterio: quitar el campo y fijar la lectura `true`. Sustituir las citas por STC 37/1981 FJ 2 y STC 247/2007 FJ 13 (según la Sinopsis del art. 139); verificar o quitar las otras dos.
 
 ### [CE 149.1] `alcance149` (LeyEspanola/CE/TituloVIII.lean:1233) — Interpretación
-- Veredicto: CONTRADICHA
+- Veredicto: CONFIRMADA (corregida en el código).
+- Corregido en el código: `alcance149` (`LeyEspanola/CE/TituloVIII.lean`), commit 0ccf595: las letras que el texto divide en funciones se parten en sub-materias (11.ª sistema monetario y bases de crédito, banca y seguros; 16.ª sanidad exterior, bases y coordinación general de la sanidad y productos farmacéuticos; 17.ª legislación básica y régimen económico de la Seguridad Social), y el `materias149DeBases` queda corregido (doce bases, ocho de legislación estatal con ejecución autonómica y dos de solo función ejecutiva).
 - Fuente: Sinopsis art. 149: las materias en que la Constitución «únicamente mencionan la materia» son exclusivas totales; «ap. 16, 17 y 25» aparecen como mezcla de bases y una función ejecutiva específica; el 11 no se menciona. Texto: 149.1.11.ª «Sistema monetario: divisas, cambio y convertibilidad; bases de la ordenación de crédito, banca y seguros»; 16.ª «Sanidad exterior. Bases y coordinación general de la sanidad. Legislación sobre productos farmacéuticos»; 17.ª «Legislación básica y régimen económico de la Seguridad Social, sin perjuicio de la ejecución de sus servicios por las Comunidades Autónomas».
-- Caso: una Comunidad pretende dictar normas sobre convertibilidad de divisas (11.ª). Con «bases» el modelo le deja desarrollo y ejecución si su Estatuto lo asume; según el texto es materia exclusiva del Estado y no le deja nada. Igual con la sanidad exterior y con la legislación de productos farmacéuticos (legislación completa del Estado, con ejecución autonómica).
-- Acción en el código: no asignar un único alcance a estas tres letras. Partirlas en sub-materias: `sistemaMonetario` (exclusivaPlena), bases de crédito/banca/seguros (bases), `sanidadExterior` (exclusivaPlena), bases de sanidad (bases), productos farmacéuticos (legislación estatal con ejecución autonómica), legislación básica de Seguridad Social (bases) y régimen económico de la Seguridad Social (dejar como dato o criterio: la Sinopsis lo mete en la mezcla y no dice más). Corregir el conteo `materias149DeBases`.
+- Caso: una Comunidad pretende dictar normas sobre convertibilidad de divisas (11.ª). Antes el modelo le dejaba desarrollo y ejecución si su Estatuto lo asumía; ahora el sistema monetario es `exclusivaPlena` y no le deja nada, y lo mismo la sanidad exterior; en las bases de crédito, banca y seguros y en las de la sanidad, en cambio, desarrolla y ejecuta.
+- Acción en el código: hecha (0ccf595): `sistemaMonetario` y `sanidadExterior` son `exclusivaPlena`, los productos farmacéuticos y el régimen económico de la Seguridad Social son legislación estatal con ejecución autonómica, y el conteo `materias149DeBases` queda en doce.
 
 ### [CE 159.1] `(módulo)` (LeyEspanola/CE/TituloIX.lean:8) — Interpretación
 - Veredicto: ZANJADA POR LEY (para el CGPJ; para el Gobierno es correcto)
@@ -310,10 +321,11 @@ funciones.
 - Acción en el código: mantener el criterio con su `Caso:`. No hay respaldo para ninguna lectura; anotar que el art. 10 de la LO 9/1983 mide el plazo desde la comunicación.
 
 ### [sin cita] `Criterios.arrestoSustitutorioProhibido` (LeyEspanola/CE/TituloI/Capitulo2.lean:140) — Criterio (art. 25.3)
-- Veredicto: SIN FUENTE
+- Veredicto: CONFIRMADA (el docstring cita ya la Sinopsis del art. 25 y la STC 19/1988).
 - Fuente: Sinopsis art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25): «prohíbe a la Administración civil imponer sanciones que directa o subsidiariamente impliquen privación de libertad»; no habla de multas ni de arresto sustitutorio. El texto («subsidiariamente») apunta a la lectura `true`.
+- Fuente en el código: «Sinopsis del art. 25 (https://constitucion.congreso.es/detalle-articulo?numero=25), que recoge la prohibición de las sanciones que directa o subsidiariamente impliquen privación de libertad; STC 19/1988, de 16 de febrero (https://www.boe.es/buscar/doc.php?id=BOE-T-1988-5133), sobre el arresto sustitutorio penal por impago de multa, que no es una sanción de la Administración civil» (docstring de `Criterios.arrestoSustitutorioProhibido`, `LeyEspanola/CE/TituloI/Capitulo2.lean`).
 - Caso: una multa administrativa que, si no se paga, se convierte en arresto: con `true` está prohibida; con `false` solo lo estaría la sanción que acuerda directamente la privación de libertad.
-- Acción en el código: mantener el criterio; el respaldo es solo el sentido literal de «subsidiariamente».
+- Acción en el código: hecha: el criterio se mantiene y su docstring cita ya la Sinopsis del art. 25 y la STC 19/1988.
 
 ### [sin cita] `Criterios.madreAntesQueElPadre` (LeyEspanola/CE/TituloII.lean:63) — Criterio (art. 59.1)
 - Veredicto: OPINABLE

@@ -26,7 +26,7 @@ No formalizado:
 - [CE 39.4] no formalizado: remite en bloque a los acuerdos internacionales que velan por los derechos
   del niño, cuyo contenido no fija la Constitución.
 - [CE 40.1] no formalizado: manda promover condiciones favorables al progreso social y económico, una
-  distribución de la renta más equitativa y una política de pleno empleo, sin criterio comprobable.
+  distribución de la renta más equitativa y una política de pleno empleo, sin criterio comprobable; ninguna cifra de renta ni de empleo, ni órgano que las mida (el art. 40.2 sí fija conductas y se formaliza).
 - [CE 42] no formalizado: manda al Estado velar por los derechos de los trabajadores españoles en el
   extranjero y orientar su política hacia el retorno, sin regla concreta.
 - [CE 43.1] no formalizado: reconoce el derecho a la protección de la salud, pero no fija su contenido
@@ -83,7 +83,12 @@ Interpretaciones:
   que la ley establezca» y «la ley regulará» se tratan como la misma remisión a la ley.
   Caso: «la ley posibilitará» la investigación de la paternidad (art. 39.2): si fuera una remisión más
   débil que «la ley regulará», bastaría con no impedirla, y el modelo la trata igual que las demás.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: Sinopsis del art. 39 (https://constitucion.congreso.es/detalle-articulo?numero=39): el
+  precepto contiene un mandato dirigido al legislador, que ha de «posibilitar» la investigación de la
+  paternidad, y los principios del Capítulo tercero, «aunque sometidos al régimen del artículo 53.3 CE,
+  no carecen de eficacia jurídica». Por eso exigir una ley que la haga posible es lo que el texto
+  pide; la Sinopsis no distingue entre las fórmulas, y la única diferencia que cabría hacer —cuánta
+  eficacia tiene la remisión— la recoge `Criterios.losPrincipiosImponenObligaciones`, no la fórmula.
 * Cuatro apartados se formalizan solo en parte. El art. 39.2, solo en su remisión a la ley: la
   protección integral de hijos y madres y la igualdad con independencia de la filiación son
   proclamación, salvo el trato peyorativo por el origen de la filiación, que se contrasta con el motivo
@@ -146,10 +151,23 @@ structure Criterios where
   deriving Repr, DecidableEq
 
 /-- [CE 39.2] La igualdad de los hijos con independencia de su filiación se contrasta con el motivo
-«nacimiento» del art. 14: el trato peyorativo fundado en el origen de la filiación es discriminación
-del art. 14, no un mandato sin regla. -/
+«nacimiento» del art. 14: el trato peyorativo fundado en el origen de la filiación es una distinción
+por una categoría sospechosa, sujeta al escrutinio reforzado como cualquier otra, y sin justificación
+objetiva ni proporcionalidad es discriminación del art. 14, no un mandato sin regla.
+Caso: una norma que reserva la pensión de orfandad a los hijos nacidos dentro del matrimonio no es
+conforme: la diferencia se apoya en el origen de la filiación, que es categoría sospechosa, y no
+consta justificación objetiva; la misma norma con un fin legítimo y una medida proporcionada sí
+pasaría el juicio del art. 14.
+Fuente: STC 200/2001, de 4 de octubre, FJ 4 (https://www.boe.es/buscar/doc.php?id=BOE-T-2001-20621),
+que exige justificación objetiva y razonable a toda diferencia de trato, y Sinopsis del art. 14
+(https://constitucion.congreso.es/detalle-articulo?numero=14), que califica de categorías sospechosas
+los motivos del precepto. -/
 theorem la_filiacion_es_el_motivo_nacimiento :
-    ¬ LeyEspanola.CE.TituloI.Capitulo2.Motivo.admiteTratoDistinto .nacimiento := by decide
+    ¬ LeyEspanola.CE.TituloI.Capitulo2.TratoDistinto.conforme
+        { motivo := .nacimiento } ∧
+      LeyEspanola.CE.TituloI.Capitulo2.TratoDistinto.conforme
+        { motivo := .nacimiento, justificacionObjetiva := true } := by
+  decide
 
 /-! ## Materias que el Capítulo remite a la ley -/
 
@@ -302,14 +320,35 @@ theorem asistencia_igual_dentro_y_fuera (menor legal : Bool) :
     Hijo.ExigeAsistencia { menorDeEdad := menor, casoLegal := legal, nacidoEnMatrimonio := false } := by
   cases menor <;> cases legal <;> simp [Hijo.ExigeAsistencia]
 
-/-! ## Descanso laboral (art. 40.2) -/
+/-! ## Descanso laboral (art. 40.2)
 
-/-- [CE 40.2] Política de descanso: el texto lo garantiza mediante la limitación de la jornada
-laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados. -/
+El apartado 2 del art. 40 tiene tres mandatos: fomentar una política que garantice la formación y
+readaptación profesionales, velar por la seguridad e higiene en el trabajo y garantizar el descanso
+necesario. Se formaliza solo el tercero, que es el que el precepto configura con medios concretos: la
+limitación de la jornada laboral, las vacaciones periódicas retribuidas y la promoción de centros
+adecuados. -/
+
+/-- [CE 40.2] Política de descanso: el texto la garantiza mediante la limitación de la jornada
+laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados, que son los tres
+medios que el precepto enumera.
+Simplificación: de los tres mandatos del art. 40.2 solo se formaliza el descanso. La formación y
+readaptación profesionales y la seguridad e higiene en el trabajo se quedan fuera del modelo: el
+precepto las enuncia como objetivos («fomentarán una política que garantice», «velarán por») sin
+plazo, órgano ni dato que comprobar, mientras que el descanso llega con los tres medios dichos, que
+se pueden contrastar uno a uno.
+Caso: una ley que fija la jornada máxima y las vacaciones retribuidas pero no promueve ningún centro
+adecuado —una instalación de descanso, de ocio o de deporte— no cumple el art. 40.2 en el modelo; una
+ley que no menciona la prevención de riesgos laborales sí lo cumple, porque la seguridad e higiene no
+se comprueba.
+Fuente: texto del art. 40.2 y Sinopsis del art. 40
+(https://constitucion.congreso.es/detalle-articulo?numero=40), que describe el apartado como tres
+ámbitos de intervención —formación y readaptación profesional, seguridad e higiene en el trabajo y
+garantía del descanso mediante la limitación de la jornada laboral y las vacaciones—. -/
 structure PoliticaDeDescanso where
   jornadaLimitada : Bool
   vacacionesRetribuidas : Bool
-  /-- ¿Se promueven centros adecuados para el descanso? -/
+  /-- ¿Se promueve la existencia de centros adecuados? Es el tercer medio que nombra el precepto, sin
+  más concreción: el modelo no fija qué instalaciones cuentan. -/
   centrosAdecuados : Bool
   deriving Repr, DecidableEq
 
@@ -326,7 +365,7 @@ def descansoConforme : PoliticaDeDescanso where
   vacacionesRetribuidas := true
   centrosAdecuados := true
 
-/-- Con jornada limitada y vacaciones retribuidas se cumple el art. 40.2. -/
+/-- Con jornada limitada, vacaciones retribuidas y centros adecuados se cumple el art. 40.2. -/
 example : descansoConforme.Conforme := by decide
 
 /-- Limitar la jornada sin vacaciones retribuidas no cumple el art. 40.2. -/

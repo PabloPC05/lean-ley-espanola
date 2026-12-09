@@ -6,10 +6,14 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 
 ## Estado de la Constitución
 
-- Los 425 apartados citados: 382 formalizados y 43 marcados «no formalizado» con su motivo.
-- Unos 900 teoremas y 2.600 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
-- 25 criterios interpretativos parametrizados (las lecturas que el texto no zanja) y 254 decisiones
-  interpretativas, todas con caso y fuente, reunidas en [`auditoria/CE.md`](auditoria/CE.md).
+- Los 425 apartados citados: 389 formalizados y 36 marcados «no formalizado» con su motivo.
+- 1.026 teoremas y 2.980 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
+- 26 criterios interpretativos parametrizados (las lecturas que el texto no zanja) y 425 notas
+  interpretativas —todas con un caso concreto y una fuente verificable—, con 7 lagunas y 8
+  fricciones, reunidas en [`auditoria/CE.md`](auditoria/CE.md).
+- Las votaciones reales de los tests (mociones de censura, investiduras, art. 155) citan el Diario
+  de Sesiones; las remisiones entre títulos son dependencias reales salvo 2 que crearían un ciclo
+  de imports (`-- ENLACE`, con el motivo).
 - Módulos de integración entre títulos (`CE/Integracion.lean`), procedimientos de extremo a extremo
   (`CE/Flujos.lean`), registro tipado de remisiones a normas externas (`CE/Remisiones.lean`) y
   tests adversariales independientes (`Pruebas/`).
@@ -17,9 +21,11 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 ## Cómo se garantiza
 
 1. **Kernel de Lean:** cada regla es `def` + `Decidable` + `theorem`/`example`.
-2. **Scripts:** `scripts/comprobar.sh` compila, rechaza atajos, mide la cobertura por apartado,
-   valida el registro de remisiones contra el texto y compara las huellas del texto con el manifiesto
-   (`fuentes/manifiesto/`) para detectar reformas sin revisar.
+2. **Scripts:** `scripts/comprobar.sh` compila, cuenta los avisos, rechaza atajos, mide la cobertura
+   por apartado, valida el registro de remisiones contra el texto, comprueba que
+   [`auditoria/CE.md`](auditoria/CE.md) está al día, pasa los tests de los scripts (`scripts/tests/`)
+   y compara las huellas del texto con el manifiesto (`fuentes/manifiesto/`) para detectar reformas
+   sin revisar.
 3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`), contraste de cada
    interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`), y
    contraste jurídico artículo a artículo con la IA de Legálitas ([`revision/contraste-legalitas.md`](revision/contraste-legalitas.md)).
@@ -31,6 +37,21 @@ Textos de [legalize-es](https://github.com/legalize-dev/legalize-es) fijados a u
 Reglamentos del Congreso y del Senado…).
 
 Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
+
+## Explorador web
+
+Un explorador estático (texto oficial, reglas que lo citan, notas interpretativas, lagunas,
+procedimientos y grafo de módulos) generado desde el repositorio:
+
+```
+python3 scripts/web.py && python3 -m http.server -d web
+```
+
+Las fuentes del front end están en `web-src/`; `web/` es salida generada (ignorada por git). Todas
+las URLs son relativas, así que se sirve desde cualquier subruta. Se publica en el portfolio con
+`scripts/publicar_en_portfolio.sh <ruta-al-portfolio>`, que lo copia a
+`public/lean-ley-espanola/explorador/`. Usa los colores y tipografías de ppardocotos.com (fuentes
+locales en `web-src/fonts/`, licencia OFL).
 
 ## Licencia
 

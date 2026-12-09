@@ -5,6 +5,7 @@ import LeyEspanola.Nucleo.Excepcion
 import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Derechos
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloV
 
 /-!
 # Título I. Capítulo quinto. Suspensión de los derechos y libertades (art. 55)
@@ -23,7 +24,9 @@ Simplificaciones:
 * El art. 55.1 remite a los estados del art. 116 y a sus «términos previstos en la Constitución».
   Se toma la declaración del estado como dato de `Coyuntura` y no se formaliza aquí quién la acuerda
   ni con qué mayoría: eso está en el art. 116 (Título V), al que se enlaza en
-  `suspendidoEnCoyuntura`.
+  `suspendibleEnCoyuntura`. Tampoco se formaliza el contenido de la autorización parlamentaria, del
+  que depende qué derechos se suspenden de hecho ([CE 116.3]): por eso el modelo dice que un derecho
+  es suspendible, no que esté suspendido.
   Caso: declarado el estado de alarma, los derechos del art. 55.1 no pueden suspenderse; en excepción
   o en sitio, sí.
   Fuente: LO 4/1981, arts. 13 y 32.1 (fuentes/es/BOE-A-1981-12774.md), y Sinopsis del art. 55
@@ -212,30 +215,59 @@ theorem no_suspendibles_ni_en_sitio :
     suspendibleEn .sitio { articulo := 16, apartado := some 1 } = false := by
   decide
 
-/-- [CE 55.1] La suspensión exige que se haya acordado la declaración del estado de excepción o de
-sitio «en los términos previstos en la Constitución»: sin estado declarado no cede ningún derecho.
--- ENLACE: CE art. 116 (TituloV) -/
-def suspendidoEnCoyuntura (c : Coyuntura) (d : Derecho) : Bool :=
+/-- [CE 55.1] [CE 116.3] Los derechos del art. 55.1 no quedan suspendidos por la sola declaración del
+estado: lo único que el modelo sabe, declarado el estado de excepción o de sitio, es que esos derechos
+pueden suspenderse. La suspensión efectiva depende del contenido de la autorización y de la
+proclamación: el art. 116.3 exige que la autorización y proclamación del estado de excepción
+determinen expresamente sus efectos, y la LO 4/1981 concreta que la solicitud del Gobierno mencione
+los derechos cuya suspensión se pide (art. 13.2.a), que el decreto se acote al contenido autorizado
+por el Congreso (art. 14) y que las potestades sobre el domicilio y sobre las comunicaciones solo se
+ejerzan «cuando la autorización del Congreso comprenda la suspensión» de los arts. 18.2 y 18.3 (arts.
+17.1 y 18.1).
+Interpretación: por eso la función dice `suspendible` y no «suspendido». Sin el contenido de la
+autorización, el modelo no puede afirmar que un derecho esté suspendido, solo que puede serlo; quien
+quiera el dato efectivo ha de añadir los derechos que el Congreso autorizó.
+Caso: declarado el estado de excepción con una autorización que no comprende el art. 18.3, la
+intervención de comunicaciones del art. 18.1 de la LO 4/1981 no procede, aunque el modelo diga que el
+18.3 es suspendible en esa coyuntura.
+Fuente: CE 116.3; LO 4/1981, arts. 13.2.a, 14, 17.1 y 18.1 (fuentes/es/BOE-A-1981-12774.md);
+Sinopsis del art. 55 (https://constitucion.congreso.es/detalle-articulo?numero=55).
+La declaración del estado y la determinación de sus efectos son las del art. 116.3, que formaliza
+`TituloV.Excepcion`; ver `la_excepcion_conforme_determina_los_efectos_suspendibles`. -/
+def suspendibleEnCoyuntura (c : Coyuntura) (d : Derecho) : Bool :=
   match c.estado with
   | some .excepcion => suspendibleEn .excepcion d
   | some .sitio => suspendibleEn .sitio d
   | _ => false
 
+/-- [CE 55.1] [CE 116.3] Una declaración de excepción conforme al art. 116.3
+(`TituloV.Excepcion.Conforme`) determina expresamente sus efectos, y es sobre ese estado sobre el que
+el modelo dice qué derechos pueden suspenderse: el domicilio (18.2) sí, y la detención del art. 17.3
+no, que solo cede en estado de sitio. -/
+theorem la_excepcion_conforme_determina_los_efectos_suspendibles (e : TituloV.Excepcion)
+    (h : e.Conforme) :
+    e.efectosDeterminados = true ∧
+      suspendibleEnCoyuntura { estado := some .excepcion } { articulo := 18, apartado := some 2 } =
+        true ∧
+      suspendibleEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
+        false :=
+  ⟨h.2.2.1, by decide, by decide⟩
+
 /-- Sin estado declarado no hay suspensión de derechos. -/
 theorem sin_estado_no_hay_suspension (c : Coyuntura) (h : c.estado = none) (d : Derecho) :
-    suspendidoEnCoyuntura c d = false := by
-  simp [suspendidoEnCoyuntura, h]
+    suspendibleEnCoyuntura c d = false := by
+  simp [suspendibleEnCoyuntura, h]
 
 /-- En una coyuntura normal el domicilio sigue siendo inviolable. -/
-example : suspendidoEnCoyuntura Coyuntura.normal { articulo := 18, apartado := some 2 } = false :=
+example : suspendibleEnCoyuntura Coyuntura.normal { articulo := 18, apartado := some 2 } = false :=
   by decide
 
-/-- Declarado el estado de sitio, el art. 17.3 queda suspendido. -/
-example : suspendidoEnCoyuntura { estado := some .sitio } { articulo := 17, apartado := some 3 } =
+/-- Declarado el estado de sitio, el art. 17.3 puede suspenderse. -/
+example : suspendibleEnCoyuntura { estado := some .sitio } { articulo := 17, apartado := some 3 } =
     true := by decide
 
 /-- Declarado el estado de excepción, el art. 17.3 no. -/
-example : suspendidoEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
+example : suspendibleEnCoyuntura { estado := some .excepcion } { articulo := 17, apartado := some 3 } =
     false := by decide
 
 /-! ## Alcance de la suspensión: lo que habilita la ley de desarrollo (art. 55.1)

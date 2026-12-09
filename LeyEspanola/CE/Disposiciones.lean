@@ -6,6 +6,8 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Listas
 import LeyEspanola.Nucleo.TribunalConstitucional
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloI.Capitulo1
+import LeyEspanola.CE.TituloIV
 
 /-!
 # Disposiciones adicionales, transitorias, derogatoria y final
@@ -89,23 +91,23 @@ structure SituacionForal where
   /-- ¿Está amparada por los derechos forales en el ámbito del Derecho privado? -/
   amparadaPorElFuero : Bool := false
   /-- ¿La declaración de mayoría de edad del art. 12 la modifica o la extingue? -/
-  laAlcanzaLaReglaDelArt12 : Bool := false
+  afectadaPorArt12 : Bool := false
   deriving Repr
 
 /-- [CE DA2] ¿Queda la situación perjudicada por la declaración de mayoría de edad del art. 12? -/
 def SituacionForal.AfectadaPorElArt12 (s : SituacionForal) : Prop :=
-  s.laAlcanzaLaReglaDelArt12 = true
+  s.afectadaPorArt12 = true
 
 instance (s : SituacionForal) : Decidable s.AfectadaPorElArt12 :=
   inferInstanceAs (Decidable (_ = true))
 
 /-- [CE DA2] La declaración de mayoría de edad del art. 12 no perjudica las situaciones amparadas por
 los derechos forales en el ámbito del Derecho privado: si la situación está amparada por el fuero, la
-regla general no la alcanza.
-
--- ENLACE: CE art. 12 (TituloI.Capitulo1) -/
+regla general no la alcanza. La declaración de mayoría de edad del art. 12 es
+`TituloI.Capitulo1.MayorDeEdad` (los dieciocho años de `Nucleo.Personas`); el modelo recibe solo si la
+situación la alcanza (`afectadaPorArt12`), porque lo que el fuero ampara es un dato de la situación. -/
 def SituacionForal.Conforme (s : SituacionForal) : Prop :=
-  s.amparadaPorElFuero = true → s.laAlcanzaLaReglaDelArt12 = false
+  s.amparadaPorElFuero = true → s.afectadaPorArt12 = false
 
 instance (s : SituacionForal) : Decidable s.Conforme :=
   inferInstanceAs (Decidable (_ → _))
@@ -117,8 +119,16 @@ example : ¬ (⟨true, true⟩ : SituacionForal).Conforme := by decide
 
 /-- El fuero desplaza a la regla general del art. 12: la situación amparada no queda afectada. -/
 theorem el_fuero_prevalece_sobre_el_art_12 (s : SituacionForal)
-    (h : s.amparadaPorElFuero = true) (h2 : s.laAlcanzaLaReglaDelArt12 = true) : ¬ s.Conforme := by
+    (h : s.amparadaPorElFuero = true) (h2 : s.afectadaPorArt12 = true) : ¬ s.Conforme := by
   simp [SituacionForal.Conforme, h, h2]
+
+/-- [CE DA2] [CE 12] La regla general que el fuero desplaza es la mayoría de edad a los dieciocho años
+(`TituloI.Capitulo1.MayorDeEdad`): a los diecisiete no se es mayor de edad por el art. 12, y una
+situación amparada por el fuero que la regla no alcanza es conforme con la DA2. -/
+theorem la_regla_del_art_12_es_la_de_los_dieciocho_anios :
+    TituloI.Capitulo1.MayorDeEdad 18 ∧ ¬ TituloI.Capitulo1.MayorDeEdad 17 ∧
+      (⟨true, false⟩ : SituacionForal).Conforme := by
+  decide
 
 /-- Quién informa el proyecto de modificación del régimen económico y fiscal de Canarias. -/
 inductive InformanteDelREF where
@@ -136,27 +146,63 @@ structure ModificacionDelREF where
   informePrevio : Bool
   /-- Quién lo emite. -/
   informante : InformanteDelREF
+  /-- ¿Están ya constituidos los órganos que establece el Estatuto de la Comunidad? -/
+  comunidadConstituida : Bool
   deriving Repr
 
+/-- [CE DA3] [CE DT7] ¿Vale el informe de este órgano? La DA3 nombra a la Comunidad Autónoma y «en su
+caso» al órgano provisional autonómico: el provisional solo puede informar mientras la Comunidad no
+está constituida, porque la DT7.a lo considera disuelto «una vez constituidos los órganos que
+establezcan los Estatutos de Autonomía».
+Interpretación: «en su caso» es la alternativa en el tiempo de la DT7.a, no una opción libre del
+informante: constituida la Comunidad, el informe que la DA3 pide es el suyo y el del órgano
+provisional ya no vale.
+Caso: una modificación del REF informada en 1981 por la Junta preautonómica de Canarias cumple la DA3;
+la misma modificación, informada en 1985 por ese órgano provisional y no por el Parlamento de Canarias,
+no la cumple.
+Fuente: CE DT7.a (`python3 -I scripts/norma.py articulo DT7`); STC 35/1984, de 13 de marzo, que
+declara inconstitucional el Real Decreto-ley 1/1983 por derogar la exacción sobre el precio de la
+gasolina en Canarias sin el previo informe que esta disposición exige: el trámite es preceptivo y su
+omisión vicia la norma. -/
+def InformanteAdmisible (comunidadConstituida : Bool) : InformanteDelREF → Prop
+  | .comunidadAutonoma => comunidadConstituida = true
+  | .organoProvisionalAutonomico => comunidadConstituida = false
+  | .otro => False
+
+instance (b : Bool) (i : InformanteDelREF) : Decidable (InformanteAdmisible b i) := by
+  cases i <;> dsimp [InformanteAdmisible] <;> infer_instance
+
 /-- [CE DA3] La modificación del régimen económico y fiscal del archipiélago canario requiere informe
-previo de la Comunidad Autónoma o, en su caso, del órgano provisional autonómico. -/
+previo del órgano que representa a la Comunidad en ese momento: el de la Comunidad Autónoma o, antes de
+constituirse, el del órgano provisional autonómico. -/
 def ModificacionDelREF.Conforme (m : ModificacionDelREF) : Prop :=
-  m.informePrevio = true ∧ m.informante ≠ .otro
+  m.informePrevio = true ∧ InformanteAdmisible m.comunidadConstituida m.informante
 
 instance (m : ModificacionDelREF) : Decidable m.Conforme := by
   unfold ModificacionDelREF.Conforme
   infer_instance
 
-example : (⟨true, .comunidadAutonoma⟩ : ModificacionDelREF).Conforme := by decide
-example : (⟨true, .organoProvisionalAutonomico⟩ : ModificacionDelREF).Conforme := by decide
-example : ¬ (⟨true, .otro⟩ : ModificacionDelREF).Conforme := by decide
-example : ¬ (⟨false, .comunidadAutonoma⟩ : ModificacionDelREF).Conforme := by decide
+example : (⟨true, .comunidadAutonoma, true⟩ : ModificacionDelREF).Conforme := by decide
+example : (⟨true, .organoProvisionalAutonomico, false⟩ : ModificacionDelREF).Conforme := by decide
+/-- Constituida la Comunidad, el informe del órgano provisional ya no vale. -/
+example : ¬ (⟨true, .organoProvisionalAutonomico, true⟩ : ModificacionDelREF).Conforme := by decide
+/-- Antes de constituirse, el informe que corresponde es el del órgano provisional. -/
+example : ¬ (⟨true, .comunidadAutonoma, false⟩ : ModificacionDelREF).Conforme := by decide
+example : ¬ (⟨true, .otro, true⟩ : ModificacionDelREF).Conforme := by decide
+example : ¬ (⟨false, .comunidadAutonoma, true⟩ : ModificacionDelREF).Conforme := by decide
 
-/-- El informe de la DA3 ha de ser previo y de la propia Comunidad: no vale el informe de otro
-órgano. -/
-theorem el_informe_ha_de_ser_previo_y_autonomico (m : ModificacionDelREF)
+/-- El informe de la DA3 ha de ser previo y del órgano que corresponde al momento: el de la Comunidad
+si ya está constituida, el provisional si todavía no. -/
+theorem el_informe_ha_de_ser_previo_y_del_organo_que_corresponde (m : ModificacionDelREF)
     (h : m.informePrevio = false) : ¬ m.Conforme := by
   simp [ModificacionDelREF.Conforme, h]
+
+/-- Constituida la Comunidad, el informe del órgano provisional preautonómico ya no sirve: la DT7.a lo
+tiene por disuelto y la DA3 pide entonces el de la Comunidad ([CE DA3], [CE DT7]). -/
+theorem el_organo_provisional_ya_no_informa (m : ModificacionDelREF)
+    (h : m.comunidadConstituida = true) (hi : m.informante = .organoProvisionalAutonomico) :
+    ¬ m.Conforme := by
+  simp [ModificacionDelREF.Conforme, InformanteAdmisible, h, hi]
 
 /-- Audiencias Territoriales en una Comunidad Autónoma. -/
 structure AudienciasTerritoriales where
@@ -449,6 +495,8 @@ theorem ceuta_y_melilla_exigen_ley_organica (c : ConstitucionCeutaYMelilla)
 structure ProyectoDeEstatuto where
   /-- Orden de entrada en la Comisión. -/
   ordenDeEntrada : Nat
+  /-- Día en que el proyecto entra en la Comisión. -/
+  entrada : Dia
   /-- Día en que la Comisión termina el estudio del proyecto. -/
   finDelEstudio : Dia
   deriving Repr
@@ -475,16 +523,30 @@ def enLaCola : List ProyectoDeEstatuto → Nat → Option ProyectoDeEstatuto
 Comisión termina el estudio del proyecto o proyectos de que sucesivamente haya conocido: con varios
 proyectos pendientes, el plazo de cada uno no corre mientras la Comisión está ocupada con el
 anterior, y por eso arranca el día en que termina el estudio del que le precede en la cola. Para el
-primero, ese día es el fin de su propio estudio.
+primero no hay proyecto anterior cuyo estudio haya terminado: el plazo arranca el día en que el
+proyecto entra en la Comisión, que es cuando la Comisión empieza a conocer de él.
 
 La cola se da ordenada por `ordenDeEntrada`, como exige el propio precepto. -/
 def inicioDelPlazoDeDosMeses (cola : List ProyectoDeEstatuto) (i : Nat) : Option Dia :=
-  (enLaCola cola (i - 1)).map (fun p => p.finDelEstudio)
+  match i, cola with
+  | 0, p :: _ => some p.entrada
+  | 0, [] => none
+  | n + 1, _ => (enLaCola cola n).map (fun p => p.finDelEstudio)
 
-/-- [CE DT6] El plazo del primer proyecto de la cola empieza al terminar su propio estudio. -/
-theorem el_plazo_del_primero_empieza_con_su_propio_estudio (a b : ProyectoDeEstatuto) :
-    inicioDelPlazoDeDosMeses [a, b] 0 = some a.finDelEstudio := by
+/-- [CE DT6] El plazo del primer proyecto de la cola empieza el día en que entra en la Comisión. -/
+theorem el_plazo_del_primero_empieza_con_su_entrada (a b : ProyectoDeEstatuto) :
+    inicioDelPlazoDeDosMeses [a, b] 0 = some a.entrada := by
   rfl
+
+/-- [CE DT6] El plazo del primer proyecto no empieza el día en que la Comisión termina su estudio, sino
+el de su entrada: el dictamen es el final del plazo del art. 151.2.2º, no su inicio, y lo que la DT6
+traslada al dictamen del anterior es el inicio del proyecto siguiente ([CE 151.2]). -/
+theorem el_plazo_del_primero_no_empieza_con_su_estudio (a : ProyectoDeEstatuto)
+    (h : a.entrada < a.finDelEstudio) :
+    inicioDelPlazoDeDosMeses [a] 0 ≠ some a.finDelEstudio := by
+  intro hc
+  have h2 : a.entrada = a.finDelEstudio := by simpa [inicioDelPlazoDeDosMeses] using hc
+  exact absurd h2 (Nat.ne_of_lt h)
 
 /-- [CE DT6] Con dos proyectos pendientes, el plazo del segundo empieza cuando la Comisión termina el
 estudio del primero: dictaminar por orden de entrada retrasa el cómputo del siguiente. -/
@@ -508,13 +570,13 @@ theorem sin_proyecto_no_hay_inicio_de_plazo (n : Nat) :
   cases n <;> rfl
 
 /-- [CE DT6] El dictamen sigue el orden de entrada. -/
-example : DictaminadosPorOrdenDeEntrada [⟨1, 10⟩, ⟨2, 20⟩, ⟨3, 30⟩] := by decide
-example : ¬ DictaminadosPorOrdenDeEntrada [⟨2, 20⟩, ⟨1, 10⟩] := by decide
+example : DictaminadosPorOrdenDeEntrada [⟨1, 10, 20⟩, ⟨2, 12, 30⟩, ⟨3, 14, 40⟩] := by decide
+example : ¬ DictaminadosPorOrdenDeEntrada [⟨2, 12, 30⟩, ⟨1, 10, 20⟩] := by decide
 
 /-- El dictamen sigue el orden de entrada: si un proyecto entró antes, se dictamina antes, aunque su
 estudio termine después. -/
 theorem el_orden_de_dictamen_no_es_el_del_estudio :
-    DictaminadosPorOrdenDeEntrada [⟨1, 90⟩, ⟨2, 20⟩] := by decide
+    DictaminadosPorOrdenDeEntrada [⟨1, 10, 90⟩, ⟨2, 12, 20⟩] := by decide
 
 /-- Organismo provisional autonómico. -/
 structure OrganismoProvisional where
@@ -661,18 +723,30 @@ example : ¬ (⟨31, some .disolverSegunElArt115⟩ : PeriodoDelArt99).OpcionVal
 theorem pasados_treinta_dias_no_hay_facultad :
     ¬ (⟨31, some .disolverSegunElArt115⟩ : PeriodoDelArt99).PuedeOptar := by decide
 
-/-- La facultad de optar no depende de que la opción se haya ejercido: exigirlo confundiría la
-facultad con su ejercicio ([CE DT8.2]). -/
-theorem la_facultad_no_exige_haber_optado (p : PeriodoDelArt99) (h : p.PuedeOptar) :
-    p.PuedeOptar := h
+/-- Suceso del art. 101.1 que corresponde a cada opción de la DT8.2: dimitir es la dimisión del
+Presidente y disolver por el art. 115 es la disolución de las Cámaras, que no hace cesar al Gobierno
+([CE 101.1]). -/
+def OpcionDelPresidente.suceso : OpcionDelPresidente → TituloIV.Suceso
+  | .disolverSegunElArt115 => .disolucionDeLasCamaras
+  | .dimitirYAplicarElArt99 => .dimisionDelPresidente
 
-/-- Ejercida la opción de dimitir, el Presidente queda en la situación del art. 101.2 ([CE DT8.2]).
--- ENLACE: CE art. 101.2 (TituloIV.Gobierno) -/
+/-- ¿Deja la opción al Gobierno en funciones mientras no toma posesión el nuevo, según el art. 101.2
+(`TituloIV.situacionDelGobierno`)? -/
+def OpcionDelPresidente.DejaEnFunciones (o : OpcionDelPresidente) : Prop :=
+  TituloIV.situacionDelGobierno o.suceso false = .enFunciones
+
+instance (o : OpcionDelPresidente) : Decidable o.DejaEnFunciones :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- Ejercida la opción de dimitir dentro del período, el Presidente queda en la situación del art.
+101.2, la del Gobierno cesante en funciones ([CE DT8.2]): `TituloIV.situacionDelGobierno` da esa
+situación a la dimisión y no a la disolución del art. 115. -/
 def PeriodoDelArt99.TrasLaDimision (p : PeriodoDelArt99) : Prop :=
-  p.opcion = some .dimitirYAplicarElArt99 ∧ p.EnElPeriodo
+  (match p.opcion with | some o => o.DejaEnFunciones | none => False) ∧ p.EnElPeriodo
 
-instance (p : PeriodoDelArt99) : Decidable p.TrasLaDimision :=
-  inferInstanceAs (Decidable (_ ∧ _))
+instance (p : PeriodoDelArt99) : Decidable p.TrasLaDimision := by
+  unfold PeriodoDelArt99.TrasLaDimision
+  cases p.opcion <;> simp only [] <;> infer_instance
 
 example : (⟨10, some .dimitirYAplicarElArt99⟩ : PeriodoDelArt99).TrasLaDimision := by decide
 example : ¬ (⟨10, some .disolverSegunElArt115⟩ : PeriodoDelArt99).TrasLaDimision := by decide
@@ -682,11 +756,25 @@ example : ¬ (⟨31, some .dimitirYAplicarElArt99⟩ : PeriodoDelArt99).TrasLaDi
 ([CE DT8.2]). -/
 theorem solo_la_dimision_lleva_al_101_2 (p : PeriodoDelArt99)
     (h : p.opcion = some .disolverSegunElArt115) : ¬ p.TrasLaDimision := by
-  simp [PeriodoDelArt99.TrasLaDimision, h]
+  simp [PeriodoDelArt99.TrasLaDimision, h, OpcionDelPresidente.DejaEnFunciones,
+    OpcionDelPresidente.suceso, TituloIV.situacionDelGobierno, TituloIV.Suceso.ProvocaCese]
+
+/-- Agotado el período de treinta días no queda ni facultad de optar, ni opción válida, ni dimisión que
+lleve al art. 101.2: la DT8.2 habilita solo durante ese período ([CE DT8.2]). -/
+theorem fuera_del_periodo_no_hay_opcion_ni_dimision (p : PeriodoDelArt99)
+    (h : diasDelPeriodoDelArt99 < p.diasDesdeLaPromulgacion) :
+    ¬ p.PuedeOptar ∧ ¬ p.OpcionValida ∧ ¬ p.TrasLaDimision := by
+  have hp : ¬ p.diasDesdeLaPromulgacion ≤ diasDelPeriodoDelArt99 := Nat.not_le.mpr h
+  refine ⟨hp, ?_, ?_⟩
+  · rintro ⟨h1, _⟩
+    exact hp h1
+  · rintro ⟨_, h1⟩
+    exact hp h1
 
 /-- Materias electorales a que se refiere la DT8.3. -/
 inductive MateriaElectoral where
-  /-- Inelegibilidades e incompatibilidades: se aplica directamente el art. 70.1.b), inciso segundo. -/
+  /-- Inelegibilidades e incompatibilidades: se aplica directamente el art. 70.1.b), que la DT8.3 llama
+  «inciso segundo» (ver la `Fricción` de `SeAplicaLaConstitucion`). -/
   | inelegibilidadesEIncompatibilidades
   /-- La edad para el voto: se aplica directamente la Constitución. -/
   | edadParaElVoto
@@ -696,14 +784,36 @@ inductive MateriaElectoral where
   | restantes
   deriving Repr, DecidableEq
 
-/-- [CE DT8.3] Las tres excepciones a la aplicación de las normas anteriores: inelegibilidades e
-incompatibilidades, edad para el voto y art. 69.3. -/
-def SeAplicaLaConstitucion : MateriaElectoral → Prop
-  | .restantes => False
-  | _ => True
+/-- [CE DT8.3] En el supuesto de la disposición —disolución de acuerdo con el art. 115 y arts. 68 y 69
+sin desarrollar legalmente—, las tres materias de excepción se rigen directamente por la Constitución y
+no por la norma vigente con anterioridad. Fuera de ese supuesto la excepción no se aplica, porque la
+disposición no desplaza norma alguna.
 
-instance : DecidablePred SeAplicaLaConstitucion := fun m => by
-  cases m <;> simp only [SeAplicaLaConstitucion] <;> infer_instance
+Fricción: la DT8.3 remite al «inciso segundo de la letra b) del apartado 1 del artículo 70», y esa letra
+b) es en el texto consolidado una sola frase («A los altos cargos de la Administración del Estado que
+determine la ley, con la excepción de los miembros del Gobierno»): no hay un inciso segundo al que
+remitir, de modo que el modelo registra la excepción como la materia entera de inelegibilidades e
+incompatibilidades del art. 70.1.
+Caso: la letra b) contiene dos mandatos —la ley determina qué altos cargos son inelegibles y los
+miembros del Gobierno quedan exceptuados— y la remisión al segundo no encaja en la redacción publicada
+del precepto.
+Fuente: textos de la DT8.3 y del art. 70.1.b consolidado
+(`python3 -I scripts/norma.py articulo 70 DT8`).
+Simplificación: la remisión se registra como «la Constitución se aplica directamente», sin distinguir si
+lo que desplaza es el inciso del art. 70.1.b, la edad para el voto del art. 12 o la regla del art. 69.3.
+Caso: si los arts. 68 y 69 no están desarrollados y las Cortes se disuelven por el art. 115, el número
+de Diputados por provincia lo sigue fijando la norma anterior, mientras que las causas de
+inelegibilidad se leen ya en el art. 70.
+Fuente: Sinopsis del art. 70 (https://constitucion.congreso.es/detalle-articulo?numero=70), que
+enumera las causas de inelegibilidad e incompatibilidad del apartado 1. -/
+def SeAplicaLaConstitucion (conDisolucionDel115 desarrolladosLosArts68Y69 : Bool)
+    (m : MateriaElectoral) : Prop :=
+  conDisolucionDel115 = true ∧ desarrolladosLosArts68Y69 = false ∧ m ≠ .restantes
+
+instance (conDisolucionDel115 desarrolladosLosArts68Y69 : Bool) (m : MateriaElectoral) :
+    Decidable (SeAplicaLaConstitucion conDisolucionDel115 desarrolladosLosArts68Y69 m) := by
+  unfold SeAplicaLaConstitucion
+  infer_instance
 
 /-- [CE DT8.3] En caso de disolución, de acuerdo con el art. 115, y si no se hubiera desarrollado
 legalmente lo previsto en los arts. 68 y 69, se aplican las normas vigentes con anterioridad, salvo
@@ -723,20 +833,35 @@ example : ¬ SeAplicanLasNormasAnteriores true true .restantes := by decide
 /-- Sin la disolución del art. 115 no se aplica la regla de la DT8.3. -/
 example : ¬ SeAplicanLasNormasAnteriores false false .restantes := by decide
 
-/-- Las tres excepciones de la DT8.3 se aplican siempre, se hayan desarrollado o no los arts. 68
-y 69 y haya o no disolución. -/
-theorem las_excepciones_se_aplican_siempre (disolucion desarrollados : Bool) :
-    ¬ SeAplicanLasNormasAnteriores disolucion desarrollados .inelegibilidadesEIncompatibilidades ∧
-      ¬ SeAplicanLasNormasAnteriores disolucion desarrollados .edadParaElVoto ∧
-        ¬ SeAplicanLasNormasAnteriores disolucion desarrollados .composicionDelSenado := by
-  cases disolucion <;> cases desarrollados <;> decide
+/-- En el supuesto de la disposición las tres excepciones se rigen por la Constitución. -/
+example : SeAplicaLaConstitucion true false .inelegibilidadesEIncompatibilidades := by decide
+example : SeAplicaLaConstitucion true false .edadParaElVoto := by decide
+example : SeAplicaLaConstitucion true false .composicionDelSenado := by decide
+example : ¬ SeAplicaLaConstitucion true false .restantes := by decide
+/-- Fuera del supuesto —sin disolución del art. 115 o con los arts. 68 y 69 desarrollados— la excepción
+no se aplica. -/
+example : ¬ SeAplicaLaConstitucion false false .edadParaElVoto := by decide
+example : ¬ SeAplicaLaConstitucion true true .edadParaElVoto := by decide
 
-/-- En las tres materias de excepción rige directamente la Constitución, aunque se apliquen las
-normas anteriores ([CE DT8.3]). -/
-theorem en_las_excepciones_rige_la_constitucion (_disolucion _desarrollados : Bool) :
-    SeAplicaLaConstitucion .inelegibilidadesEIncompatibilidades ∧
-      SeAplicaLaConstitucion .edadParaElVoto ∧ SeAplicaLaConstitucion .composicionDelSenado := by
-  exact ⟨trivial, trivial, trivial⟩
+/-- En el supuesto de la DT8.3 cada materia se rige por una sola norma: las tres de excepción, por la
+Constitución; las demás, por la vigente con anterioridad. Las dos reglas no se solapan ni dejan materia
+sin norma ([CE DT8.3]). -/
+theorem en_el_supuesto_cada_materia_tiene_una_sola_norma (disolucion desarrollados : Bool)
+    (m : MateriaElectoral) (hd : disolucion = true) (hd2 : desarrollados = false) :
+    (SeAplicaLaConstitucion disolucion desarrollados m ∧
+        ¬ SeAplicanLasNormasAnteriores disolucion desarrollados m) ∨
+      (SeAplicanLasNormasAnteriores disolucion desarrollados m ∧
+        ¬ SeAplicaLaConstitucion disolucion desarrollados m) := by
+  cases m <;> simp_all [SeAplicaLaConstitucion, SeAplicanLasNormasAnteriores]
+
+/-- Sin la disolución del art. 115, o con los arts. 68 y 69 ya desarrollados legalmente, la DT8.3 no
+desplaza ninguna norma: no hay excepción que aplicar aunque el texto la enumere ([CE DT8.3]). -/
+theorem fuera_del_supuesto_no_hay_excepcion (disolucion desarrollados : Bool)
+    (h : disolucion = false ∨ desarrollados = true) (m : MateriaElectoral) :
+    ¬ SeAplicanLasNormasAnteriores disolucion desarrollados m ∧
+      ¬ SeAplicaLaConstitucion disolucion desarrollados m := by
+  rcases h with h | h <;> cases m <;>
+    simp_all [SeAplicaLaConstitucion, SeAplicanLasNormasAnteriores]
 
 /-- Grupos de la misma procedencia electiva a efectos del sorteo de la DT9. -/
 inductive GrupoTC where
@@ -938,27 +1063,51 @@ inductive LeyForalDerogada where
   | ley1876
   deriving Repr, DecidableEq
 
+/-- Una de las dos leyes forales del apartado 2, con el dato que el precepto pone a la derogación: si
+conservaba alguna vigencia. -/
+structure LeyForal where
+  /-- Cuál de las dos leyes es. -/
+  cual : LeyForalDerogada
+  /-- ¿Conservaba alguna vigencia? Es la condición que el precepto escribe: «en tanto en cuanto pudiera
+  conservar alguna vigencia». -/
+  conservabaVigencia : Bool
+  deriving Repr, DecidableEq
+
 /-- [CE DD.2] Las leyes de 25 de octubre de 1839 y de 21 de julio de 1876 se consideran definitivamente
 derogadas «en tanto en cuanto pudiera conservar alguna vigencia», en lo que pudiera afectar a las
 provincias de Álava, Guipúzcoa y Vizcaya.
 
-El precepto no se pronuncia sobre otros territorios, ni sobre la vigencia de esas leyes fuera de
-ellos: el modelo no les atribuye ni vigencia ni derogación. -/
-def DerogadaEnElTerritorio (_ : LeyForalDerogada) (_ : TerritorioForal) : Prop := True
+Interpretación: la cláusula «en tanto en cuanto pudiera conservar alguna vigencia» es condición de la
+derogación y no una fórmula de estilo: si la ley no conservaba vigencia, el apartado 2 no deroga nada
+—no hay nada que derogar—, y si la conservaba, la derogación es definitiva y alcanza por igual a las tres
+provincias, sin graduación por territorio.
+Caso: una ley de 1876 que en 1978 ya no conservaba vigencia en ninguna de las tres provincias no es
+alcanzada por este apartado; si conservaba alguna, queda derogada en Álava, en Guipúzcoa y en Vizcaya
+a la vez, y no provincia a provincia.
+Fuente: texto del apartado 2 (`python3 -I scripts/norma.py articulo DD`), que condiciona la derogación a
+que la ley «pudiera conservar alguna vigencia» y nombra las tres provincias en una sola frase. -/
+def DerogadaEnElTerritorio (l : LeyForal) (_ : TerritorioForal) : Prop :=
+  l.conservabaVigencia = true
 
-instance (l : LeyForalDerogada) (t : TerritorioForal) : Decidable (DerogadaEnElTerritorio l t) :=
-  inferInstanceAs (Decidable True)
+instance (l : LeyForal) (t : TerritorioForal) : Decidable (DerogadaEnElTerritorio l t) :=
+  inferInstanceAs (Decidable (_ = true))
 
-example : DerogadaEnElTerritorio .ley1839 .alava := by decide
-example : DerogadaEnElTerritorio .ley1876 .vizcaya := by decide
+example : DerogadaEnElTerritorio ⟨.ley1839, true⟩ .alava := by decide
+example : DerogadaEnElTerritorio ⟨.ley1876, true⟩ .vizcaya := by decide
+/-- Sin vigencia que conservar no hay nada que derogar. -/
+example : ¬ DerogadaEnElTerritorio ⟨.ley1876, false⟩ .guipuzcoa := by decide
 
-/-- [CE DD.2] La derogación alcanza a las dos leyes y a los tres territorios históricos. -/
-theorem la_derogatoria_foral_alcanza_a_las_dos_leyes_y_los_tres_territorios :
-    DerogadaEnElTerritorio .ley1839 .alava ∧ DerogadaEnElTerritorio .ley1839 .guipuzcoa ∧
-      DerogadaEnElTerritorio .ley1839 .vizcaya ∧ DerogadaEnElTerritorio .ley1876 .alava ∧
-        DerogadaEnElTerritorio .ley1876 .guipuzcoa ∧
-          DerogadaEnElTerritorio .ley1876 .vizcaya := by
-  decide
+/-- Sin vigencia que conservar, el apartado 2 no deroga la ley foral en ningún territorio: la cláusula
+«en tanto en cuanto pudiera conservar alguna vigencia» es condición de la derogación ([CE DD.2]). -/
+theorem sin_vigencia_no_hay_nada_que_derogar (l : LeyForal) (t : TerritorioForal)
+    (h : l.conservabaVigencia = false) : ¬ DerogadaEnElTerritorio l t := by
+  simp [DerogadaEnElTerritorio, h]
+
+/-- Si la ley conservaba vigencia, la derogación alcanza por igual a las tres provincias: el apartado 2
+no distingue entre Álava, Guipúzcoa y Vizcaya ([CE DD.2]). -/
+theorem la_derogatoria_foral_alcanza_a_los_tres_territorios (l : LeyForal)
+    (h : l.conservabaVigencia = true) : ∀ t : TerritorioForal, DerogadaEnElTerritorio l t :=
+  fun _ => h
 
 /-- Una disposición anterior a la Constitución. -/
 structure DisposicionAnterior where

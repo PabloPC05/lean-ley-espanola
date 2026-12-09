@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Las rutas son relativas: sin barra final se resolverían contra la carpeta padre. */
+if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador · Lean Ley Española</title>
+<meta name="description" content="Explorador de la formalización en Lean 4 de la Constitución Española: texto oficial, reglas formalizadas, interpretaciones, lagunas y procedimientos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap ancho">
+    <div class="top-row">
+      <a class="back" href="../../es/projects/lean-ley-espanola">← Proyecto</a>
+      <a class="brand" href="#inicio">Explorador de la Constitución formalizada</a>
+    </div>
+    <nav aria-label="Secciones" class="nav">
+      <a href="#inicio" data-nav="inicio">Mapa</a>
+      <a href="#listas" data-nav="listas">Lagunas y criterios</a>
+      <a href="#flujos" data-nav="flujos">Procedimientos</a>
+      <a href="#modulos" data-nav="modulos">Módulos</a>
+      <form id="buscador" role="search" class="search">
+        <label class="sr" for="q">Buscar por artículo o por texto</label>
+        <input id="q" type="search" placeholder="Buscar: 87, «veto», «Senado»…" autocomplete="off">
+      </form>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"><p class="muted">Cargando…</p></main>
+<footer class="wrap foot">
+  <p id="pie"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

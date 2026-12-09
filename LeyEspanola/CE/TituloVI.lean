@@ -88,36 +88,78 @@ Interpretaciones:
   (https://constitucion.congreso.es/detalle-articulo?numero=86), que resume la STC 60/1986, FJ 2: el
   decreto-ley no puede tocar los «elementos estructurales esenciales» de las instituciones básicas,
   pero sí sus aspectos accidentales.
-* En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el
+* [CE 127.2] En el art. 127.2, «la ley» es la ley orgánica del poder judicial: el art. 122.1 le reserva el
   estatuto jurídico de los Jueces y Magistrados y el art. 122.2, el régimen de incompatibilidades de
   los miembros del Consejo. Tampoco vale aquí la ley autonómica: la organización judicial es
   competencia exclusiva del Estado (`TituloVIII.alcance149`, art. 149.1.5.ª). La identificación con la
-  LOPJ se apoya en esos dos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una afirmación
-  expresa de la Sinopsis. El modelo solo la aplica a los miembros del poder judicial: los Fiscales
-  tienen su régimen de incompatibilidades en el EOMF (art. 57), al que remite el art. 127.1.
+  LOPJ se apoya en esos dos apartados y en la práctica (LOPJ, arts. 389 a 397); la Sinopsis sitúa la
+  concreción del régimen en la LOPJ «cumpliendo el mandato de la Constitución», pero no lo deduce del
+  art. 122.1 ni trata el rango. El modelo solo la aplica a los miembros del poder judicial: los Fiscales
+  tienen su régimen de incompatibilidades en el EOMF (art. 57), que desarrolla el estatuto del art. 124.3.
   Caso: una ley autonómica que permitiera a los Jueces destinados en su territorio ser asesores de la
   Comunidad no vale; tampoco un decreto-ley ni una ley ordinaria estatal.
   Fuente: CE 122.1 y 122.2; Sinopsis del art. 127
   (https://constitucion.congreso.es/detalle-articulo?numero=127): las incompatibilidades judiciales
   están en los arts. 389-397 de la LOPJ y las de los Fiscales en el art. 57 del EOMF, y el comentario
   no identifica la ley del art. 127.2 con el art. 122.1 ni menciona leyes autonómicas.
-* En el art. 125, la «forma» y los concretos procesos penales en que cabe el Jurado quedan a la ley
-  (se registran como datos); se formaliza el límite de que el Jurado solo alcanza a lo penal.
-  Caso: una ley que creara un Jurado para pleitos civiles sería contraria al art. 125; una que lo
-  creara para homicidios, válida. La acción popular en un proceso civil no la impide el texto, que no
-  la limita al orden penal, aunque la Sinopsis la sitúe en lo penal.
+* En el art. 125 se formalizan tres reglas: el Jurado solo cabe en procesos penales —los de la
+  jurisdicción militar también lo son (art. 117.5)—; su forma y los procesos en que cabe los
+  determina una norma con rango de ley («que la ley determine»), de modo que no basta un reglamento;
+  y solo son Tribunales consuetudinarios y tradicionales los que la ley reconoce expresamente, que
+  han de ejercer funciones jurisdiccionales y no arbitrales.
+  Caso: un reglamento que creara un Jurado para juzgar homicidios no vale, y una ley que lo creara
+  para pleitos civiles tampoco; una ley que lo extendiera a un delito castrense no chocaría con el
+  art. 125, y el Consulado de la Lonja de Valencia no es Tribunal consuetudinario aunque se presente
+  como tal.
+  Fuente: CE 125; Sinopsis del art. 125
+  (https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado es una institución penal
+  («en la forma y con respecto a aquellos procesos penales que la ley determine») y la desarrolla la
+  LO 5/1995; el art. 125 «constituye una excepción al principio de unidad jurisdiccional del artículo
+  117 CE, por lo que su interpretación debe ser estricta y vinculada a los supuestos expresamente
+  reconocidos por la ley», y el ATC 5/1986 negó ese carácter al Consulado de la Lonja por tener
+  «funciones arbitrales y no jurisdiccionales». LOPJ 19.2 a 19.6 (fuentes/es/BOE-A-1985-12666.md).
+  Lo castrense es penal: el preámbulo de la LO 4/1987 (BOE-A-1987-16791) funda «la tradicional
+  composición mixta de los Tribunales castrenses de técnicos en derecho y profesionales de las Armas»
+  en que «tiene también su respaldo constitucional en la Institución del Jurado», y la LO 5/1995 fija
+  la competencia del Jurado en su art. 1.1 y 1.3 —«institución para la participación de los ciudadanos
+  en la Administración de Justicia», con el juicio «solo en el ámbito de la Audiencia Provincial» y en
+  los Tribunales del aforamiento—, de modo que la exclusión del proceso penal militar es decisión del
+  legislador, no del art. 125.
+* En el art. 125 la acción popular la ejercen los ciudadanos: la ley la reserva a los españoles
+  (LOPJ 19.1) y la STC 53/1983 extiende «ciudadanos españoles» a las personas jurídicas. Fuera de lo
+  penal el ordenamiento no la reconoce en sentido estricto —hay legitimación por intereses legítimos
+  colectivos (art. 7.3 LOPJ, art. 19 LJCA)— y su exclusión en el procedimiento penal militar no
+  vulnera el art. 125 (STC 64/1999).
+  Caso: un ciudadano francés no puede ejercer la acción popular por un delito cometido en España, y
+  una asociación española sí; el modelo no admite al extranjero.
   Fuente: Sinopsis del art. 125
-  (https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado es una institución penal,
-  la desarrolla la LO 5/1995 y la acción popular se configura por ley (SSTC 67/2011 y 34/2018).
-* En el art. 126, las funciones de averiguación del delito y descubrimiento y aseguramiento del
-  delincuente se oponen a «otras funciones» policiales; solo las primeras quedan bajo la
-  dependencia de Jueces, Tribunales y Ministerio Fiscal.
-  Caso: una patrulla que corta el tráfico por seguridad ciudadana actúa bajo el Gobierno; la misma
-  patrulla que detiene al sospechoso por orden del juez de instrucción actúa bajo el juez.
+  (https://constitucion.congreso.es/detalle-articulo?numero=125): «Están legitimados para concurrir
+  como acción popular todos los ciudadanos españoles ... Queda excluida la acción popular para los
+  ciudadanos extranjeros, que solo podrán comparecer en el proceso cuando sean parte ofendida por el
+  delito»; la STC 53/1983 entiende la expresión «ciudadanos españoles» referida «tanto a personas
+  físicas como a personas jurídicas»; la STC 64/1999, de 26 de abril (BOE-T-1999-12200), desestimó el
+  amparo de una asociación a la que un Tribunal Militar Territorial había denegado intervenir como
+  acusación popular en un procedimiento penal militar: la exclusión legal de la acción popular en ese
+  ámbito no vulnera el art. 125. LOPJ 19.1 y LECrim 101 y 270.
+* En el art. 126 se formaliza la dependencia: en las funciones de averiguación del delito y
+  descubrimiento y aseguramiento del delincuente solo pueden dirigir la actuación policial los
+  Jueces, los Tribunales y el Ministerio Fiscal, y no el Gobierno; las demás funciones policiales no
+  son de policía judicial y el precepto no las regula (su dependencia es la del art. 104.1). La
+  cláusula «en los términos que la ley establezca» se refiere a la dependencia y a las funciones del
+  precepto, no a las demás: la organización de las unidades y el régimen jurídico de sus miembros los
+  fija una norma con rango de ley (LOPJ 548.2).
+  Caso: el Ministro del Interior no puede ordenar a una unidad de policía judicial que deje de
+  averiguar un delito; puede aprobar por reglamento el uniforme de esas unidades, pero no su
+  organización ni los medios de selección y régimen de sus miembros, que exigen ley.
   Fuente: Sinopsis del art. 126
-  (https://constitucion.congreso.es/detalle-articulo?numero=126): la policía judicial depende
-  «orgánicamente» del Ministerio del Interior y funcionalmente de jueces y fiscales, y no forma parte
-  del Poder Judicial (LOFCS, arts. 29-36).
+  (https://constitucion.congreso.es/detalle-articulo?numero=126): el precepto busca «garantizar la
+  dependencia funcional directa de la policía judicial de los órganos jurisdiccionales, así como de
+  la Fiscalía del Estado ... y, por ende, la independencia de cualquier otro poder, singularmente del
+  Ejecutivo»; la policía judicial «no forma parte del Poder Judicial» y es «una institución
+  administrativa, dependiente orgánicamente -que no funcionalmente- del Ministerio del Interior»; y la
+  referencia constitucional «se limita a marcar su dependencia orgánica y funcional, remitiendo para
+  el detalle de todos estos aspectos a la ley». LOPJ 547, 548.1 y 548.2 y 550.1
+  (fuentes/es/BOE-A-1985-12666.md); LOFCS 29 a 36 (BOE-A-1986-6859).
 
 Simplificaciones:
 * «Asegurar la total independencia» (art. 127.2) se reduce a un dato booleano: la Constitución no
@@ -125,7 +167,13 @@ Simplificaciones:
   Caso: una ley orgánica que permitiera a los Jueces dar clase remunerada sin límite: con el booleano
   `aseguraLaIndependencia := true` el modelo la da por válida, y no hay manera de contrastarlo con los
   datos.
-  Fuente: no encontrada en las fuentes admitidas.
+  Es una simplificación de modelado: lo que asegura la independencia es el régimen de la LOPJ (arts.
+  389 y ss., fuentes/es/BOE-A-1985-12666.md), que no cabe reproducir entero, y el modelo recibe como
+  dato si la ley orgánica de que se trate lo cumple.
+  Fuente: Sinopsis del art. 127 (https://constitucion.congreso.es/detalle-articulo?numero=127), que
+  sitúa el régimen de incompatibilidades en la LOPJ; LOPJ, art. 389 («El cargo de Juez o Magistrado es
+  incompatible [...] 5.º Con todo empleo, cargo o profesión retribuida, salvo la docencia o
+  investigación jurídica»), que es el contenido concreto de esa garantía.
 * El art. 122.3 exige que los ocho vocales de las Cámaras sean «de reconocida competencia» y que los
   doce sean «de todas las categorías judiciales». Ninguna de las dos cosas es un dato comprobable con
   los que el precepto maneja: la primera no se modela, y la segunda se modela como «es Juez o
@@ -154,7 +202,7 @@ Simplificaciones:
 No formalizado:
 - [CE 117.5] no formalizado: el principio de unidad jurisdiccional, base de la organización y funcionamiento de los Tribunales, no fija por sí solo una regla sobre datos; se formaliza la segunda frase, el ámbito de la jurisdicción militar.
 - [CE 120.2] no formalizado: manda que el procedimiento sea «predominantemente oral», sin fijar una regla comprobable; su concreción corresponde a las leyes de procedimiento.
-- [CE 124.1] no formalizado: enumera la misión y los fines del Ministerio Fiscal y su modo de actuación (de oficio o a petición de los interesados) sin fijar una regla comprobable.
+- [CE 124.1] no formalizado: enumera la misión y los fines del Ministerio Fiscal y su modo de actuación (de oficio o a petición de los interesados) sin fijar una regla comprobable: son fines y un modo de actuación sin sujeto, plazo ni condición; las reglas del Ministerio Fiscal con dato (órganos, principios, nombramiento del Fiscal General) están en los apartados 2 a 4.
 -/
 
 namespace LeyEspanola.CE.TituloVI
@@ -410,14 +458,23 @@ example : ¬ TribunalProhibido .militar := by decide
 structure ResolucionJudicial where
   /-- ¿Es firme? -/
   firme : Bool := false
-  /-- ¿La ley ordena su ejecución provisional aunque no sea firme? -/
+  /-- ¿Es ejecutable de acuerdo con las leyes aunque no haya ganado firmeza (p. ej. ejecución
+  provisional, medidas cautelares o autos ejecutivos)? -/
   ejecutablePorLey : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 118] Es obligado cumplir las sentencias y demás resoluciones firmes de los Jueces y Tribunales,
-y también las no firmes cuando la ley ordena su ejecución. El precepto declara obligatoria la
-resolución firme y no afirma que las demás no deban cumplirse: el modelo recoge la ejecución
-provisional como dato en vez de negar el deber. -/
+y también las no firmes cuando las leyes disponen su ejecución.
+
+Interpretación: el precepto declara obligatoria la resolución firme y no afirma que las demás no
+deban cumplirse; el modelo recoge la ejecutabilidad legal en los términos literales del art. 17.2
+LOPJ («hayan ganado firmeza o sean ejecutables de acuerdo con las leyes»).
+Simplificación: no se modela el sujeto pasivo del deber, que alcanza a todas las personas y entidades
+públicas y privadas (LOPJ art. 17.1).
+Caso: una sentencia de primera instancia apelada cuya ejecución provisional acuerda el juez conforme
+a la LEC es de obligado cumplimiento; un auto no firme sin habilitación legal de ejecución, no.
+Fuente: CE 118; LOPJ, arts. 17.1 y 17.2 (fuentes/es/BOE-A-1985-12666.md); Sinopsis del art. 118
+(https://constitucion.congreso.es/detalle-articulo?numero=118). -/
 def DebeCumplirse (r : ResolucionJudicial) : Prop :=
   r.firme = true ∨ r.ejecutablePorLey = true
 
@@ -462,7 +519,18 @@ theorem resolucion_no_firme_ejecutable_tambien_obliga (r : ResolucionJudicial)
 /-! ## Justicia gratuita (art. 119) -/
 
 /-- [CE 119] La justicia es gratuita cuando lo disponga la ley y, en todo caso, respecto de quienes
-acrediten insuficiencia de recursos para litigar. -/
+acrediten insuficiencia de recursos para litigar.
+
+Interpretación: el art. 119 distingue un ámbito potestativo para el legislador y un núcleo
+indisponible («en todo caso») para quienes acrediten insuficiencia de recursos; el modelo recibe
+la acreditación como dato booleano (`insuficienciaAcreditada`) sin formalizar el procedimiento de
+reconocimiento (Ley 1/1996 de asistencia jurídica gratuita).
+Caso: un trabajador que acredita insuficiencia de recursos tiene derecho a justicia gratuita aunque
+no exista previsión legal especial para su tipo de litigio; las víctimas de violencia de género la
+tienen porque lo dispone la ley aunque superen el umbral económico.
+Fuente: CE 119; Ley 1/1996, de asistencia jurídica gratuita; Sinopsis del art. 119
+(https://constitucion.congreso.es/detalle-articulo?numero=119): dos supuestos, uno potestativo y
+otro imperativo que constituye un núcleo de indisponibilidad para el legislador. -/
 def JusticiaGratuita (loDisponeLaLey insuficienciaAcreditada : Bool) : Prop :=
   loDisponeLaLey = true ∨ insuficienciaAcreditada = true
 
@@ -488,7 +556,15 @@ structure ActuacionJudicial where
   deriving Repr, DecidableEq
 
 /-- [CE 120.1] Las actuaciones judiciales serán públicas, con las excepciones que prevean las leyes
-de procedimiento. -/
+de procedimiento.
+
+Simplificación: la existencia y validez constitucional de la excepción legal (`excepcionLegalDePublicidad`)
+se reciben como dato booleano; el modelo no verifica la habilitación legal concreta ni la
+proporcionalidad de la resolución motivada que restringe la publicidad.
+Caso: una vista penal celebrada a puerta cerrada al amparo de la LECrim para proteger a un menor no
+infringe el art. 120.1; una restricción acordada sin cobertura en ley procesal, sí.
+Fuente: CE 120.1; LOPJ, art. 232.1 y 232.2 (fuentes/es/BOE-A-1985-12666.md); SSTC 176/1988 y
+195/2005; Sinopsis del art. 120 (https://constitucion.congreso.es/detalle-articulo?numero=120). -/
 def ActuacionJudicial.Publica (a : ActuacionJudicial) : Prop :=
   a.excepcionLegalDePublicidad = false
 
@@ -499,59 +575,103 @@ instance (a : ActuacionJudicial) : Decidable a.Publica :=
 structure Sentencia where
   /-- ¿Está motivada? -/
   motivada : Bool := false
-  /-- ¿Se ha pronunciado en audiencia pública? -/
-  enAudienciaPublica : Bool := false
+  /-- ¿Cumple la publicidad constitucional (pronunciamiento en audiencia pública o publicación en los
+  términos de la LOPJ art. 266.1)? -/
+  publica : Bool := false
+  /-- ¿Existe restricción legal motivada de su acceso o publicidad (LOPJ arts. 232.3 y 266.1)? -/
+  excepcionLegalDePublicidad : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 120.3] Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública. -/
-def Sentencia.Valida (s : Sentencia) : Prop :=
-  s.motivada = true ∧ s.enAudienciaPublica = true
+/-- [CE 120.3] Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública.
 
-instance (s : Sentencia) : Decidable s.Valida := inferInstanceAs (Decidable (_ ∧ _))
+Interpretación: la motivación es inexcusable en todo caso; la exigencia de «audiencia pública» se
+entiende cumplida tanto por lectura oral como por la publicación y depósito público previstos en la
+LOPJ (art. 266.1), admitiendo las limitaciones motivadas previstas en las leyes (LOPJ art. 232.3).
+Caso: una sentencia civil depositada en la oficina judicial y publicada telemáticamente conforme a
+la LOPJ es válida aunque no se lea en voz alta; una sentencia sin motivación no es válida en ningún
+caso.
+Fuente: CE 120.3; LOPJ, arts. 232.3 y 266.1 (fuentes/es/BOE-A-1985-12666.md); Sinopsis del art. 120
+(https://constitucion.congreso.es/detalle-articulo?numero=120). -/
+def Sentencia.Valida (s : Sentencia) : Prop :=
+  s.motivada = true ∧ (s.publica = true ∨ s.excepcionLegalDePublicidad = true)
+
+instance (s : Sentencia) : Decidable s.Valida := inferInstanceAs (Decidable (_ ∧ (_ ∨ _)))
 
 example : (⟨false⟩ : ActuacionJudicial).Publica := by decide
 example : ¬ (⟨true⟩ : ActuacionJudicial).Publica := by decide
-example : Sentencia.Valida ⟨true, true⟩ := by decide
-example : ¬ Sentencia.Valida ⟨true, false⟩ := by decide
+example : Sentencia.Valida { motivada := true, publica := true } := by decide
+example : Sentencia.Valida { motivada := true, excepcionLegalDePublicidad := true } := by decide
+example : ¬ Sentencia.Valida { motivada := true, publica := false } := by decide
 
-/-- Una sentencia sin motivar no es la que ordena el art. 120.3, aunque se lea en audiencia
-pública. -/
+/-- Una sentencia sin motivar no es la que ordena el art. 120.3, aunque sea pública. -/
 theorem sentencia_sin_motivar_no_vale (s : Sentencia) (h : s.motivada = false) : ¬ s.Valida := by
   simp [Sentencia.Valida, h]
 
 /-! ## Indemnización por error judicial (art. 121) -/
 
-/-- [CE 121] Causas de indemnización que concurren en un daño concreto. -/
+/-- [CE 121] Causas de indemnización y exclusiones legales que concurren en un daño concreto. -/
 structure Dano where
   /-- El daño es consecuencia de un error judicial. -/
   errorJudicial : Bool := false
   /-- El daño es consecuencia del funcionamiento anormal de la Administración de Justicia. -/
   funcionamientoAnormal : Bool := false
+  /-- ¿Media fuerza mayor (LOPJ art. 292.1)? -/
+  fuerzaMayor : Bool := false
+  /-- ¿Se debe el daño a conducta dolosa o culposa del perjudicado (LOPJ art. 295)? -/
+  culpaDelPerjudicado : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 121] Los daños causados por error judicial y los que sean consecuencia del funcionamiento
-anormal de la Administración de Justicia dan derecho a una indemnización a cargo del Estado. Basta
-cualquiera de las dos causas; la cuantía y el procedimiento quedan a la ley. -/
+anormal de la Administración de Justicia dan derecho a una indemnización a cargo del Estado,
+conforme a la ley.
+
+Interpretación: el derecho nace «conforme a la ley» (LOPJ arts. 292 a 297): basta cualquiera de las
+dos causas (error judicial o funcionamiento anormal), siempre que no concurra fuerza mayor (art.
+292.1) ni dolo o culpa del perjudicado (art. 295). Quedan como simplificación el carácter efectivo,
+evaluable económicamente e individualizado del daño (art. 292.2), la cuantía y el procedimiento.
+Caso: un daño causado por dilaciones indebidas (funcionamiento anormal) sin fuerza mayor ni culpa
+del perjudicado da derecho a indemnización; un error judicial provocado por conducta dolosa del
+propio litigante (art. 295) o un daño debido a fuerza mayor (art. 292.1), no.
+Fuente: CE 121; LOPJ, arts. 292.1, 292.2 y 295 (fuentes/es/BOE-A-1985-12666.md); Sinopsis del art.
+121 (https://constitucion.congreso.es/detalle-articulo?numero=121) y STC 8/2017. -/
 def Dano.derechoAIndemnizacion (d : Dano) : Prop :=
-  d.errorJudicial = true ∨ d.funcionamientoAnormal = true
+  (d.errorJudicial = true ∨ d.funcionamientoAnormal = true) ∧
+    d.fuerzaMayor = false ∧ d.culpaDelPerjudicado = false
 
 instance (d : Dano) : Decidable d.derechoAIndemnizacion :=
-  inferInstanceAs (Decidable (_ ∨ _))
+  inferInstanceAs (Decidable ((_ ∨ _) ∧ _ ∧ _))
 
-example : Dano.derechoAIndemnizacion ⟨true, false⟩ := by decide
-example : Dano.derechoAIndemnizacion ⟨false, true⟩ := by decide
-example : Dano.derechoAIndemnizacion ⟨true, true⟩ := by decide
-example : ¬ Dano.derechoAIndemnizacion ⟨false, false⟩ := by decide
+example : Dano.derechoAIndemnizacion { errorJudicial := true } := by decide
+example : Dano.derechoAIndemnizacion { funcionamientoAnormal := true } := by decide
+example : Dano.derechoAIndemnizacion { errorJudicial := true, funcionamientoAnormal := true } := by
+  decide
+example : ¬ Dano.derechoAIndemnizacion {} := by decide
+example : ¬ Dano.derechoAIndemnizacion { errorJudicial := true, fuerzaMayor := true } := by decide
+example : ¬ Dano.derechoAIndemnizacion
+    { funcionamientoAnormal := true, culpaDelPerjudicado := true } := by decide
 
-/-- El error judicial da derecho a indemnización sin necesidad de acreditar un funcionamiento anormal
-([CE 121]). -/
-theorem error_judicial_indemnizable (d : Dano) (h : d.errorJudicial = true) :
-    d.derechoAIndemnizacion := Or.inl h
+/-- El error judicial da derecho a indemnización sin necesidad de acreditar un funcionamiento anormal,
+siempre que no medie fuerza mayor ni dolo o culpa del perjudicado ([CE 121]). -/
+theorem error_judicial_indemnizable (d : Dano) (h : d.errorJudicial = true)
+    (hfm : d.fuerzaMayor = false) (hc : d.culpaDelPerjudicado = false) :
+    d.derechoAIndemnizacion := ⟨Or.inl h, hfm, hc⟩
 
 /-- Y el funcionamiento anormal de la Administración de Justicia da derecho a indemnización sin error
-judicial ([CE 121]). -/
-theorem funcionamiento_anormal_indemnizable (d : Dano) (h : d.funcionamientoAnormal = true) :
-    d.derechoAIndemnizacion := Or.inr h
+judicial, salvo fuerza mayor o culpa del perjudicado ([CE 121]). -/
+theorem funcionamiento_anormal_indemnizable (d : Dano) (h : d.funcionamientoAnormal = true)
+    (hfm : d.fuerzaMayor = false) (hc : d.culpaDelPerjudicado = false) :
+    d.derechoAIndemnizacion := ⟨Or.inr h, hfm, hc⟩
+
+/-- La fuerza mayor excluye el derecho a indemnización (LOPJ art. 292.1) ([CE 121]). -/
+theorem fuerza_mayor_excluye_indemnizacion (d : Dano) (h : d.fuerzaMayor = true) :
+    ¬ d.derechoAIndemnizacion := by
+  simp [Dano.derechoAIndemnizacion, h]
+
+/-- La conducta dolosa o culposa del perjudicado excluye la indemnización (LOPJ art. 295)
+([CE 121]). -/
+theorem culpa_del_perjudicado_excluye_indemnizacion (d : Dano) (h : d.culpaDelPerjudicado = true) :
+    ¬ d.derechoAIndemnizacion := by
+  simp [Dano.derechoAIndemnizacion, h]
 
 /-- Fuera de las dos causas del art. 121 no hay derecho a indemnización por esta vía ([CE 121]). -/
 theorem sin_causa_no_hay_indemnizacion (d : Dano) (he : d.errorJudicial = false)
@@ -896,15 +1016,23 @@ inductive Materia where
 
 /-- [CE 123.1] El Tribunal Supremo es el órgano jurisdiccional superior en todos los órdenes, salvo
 lo dispuesto en materia de garantías constitucionales. Interpretación: el apartado no dice a qué órgano
-corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, que es a quien el art.
-161.1 reserva el enjuiciamiento de las normas con rango de ley (161.1.a) y el recurso de amparo
-(161.1.b), y que la LOTC define como «intérprete supremo de la Constitución» (art. 1.1).
+corresponde esa excepción; el modelo la atribuye al Tribunal Constitucional, a quien el art. 161
+atribuye el enjuiciamiento de las normas con rango de ley (161.1.a), el recurso de amparo (161.1.b),
+los conflictos de competencia (161.1.c) y la impugnación de disposiciones autonómicas (161.2), y que la
+LOTC define como «intérprete supremo de la Constitución» (art. 1.1). El modelo no decide la
+enumeración: basta con que la materia sea de garantías constitucionales para que el superior sea el
+Constitucional. El TC no forma parte del poder judicial (art. 117.1), de modo que su superioridad es
+funcional —el último pronunciamiento es suyo— y no jerárquica dentro de la carrera judicial.
 Caso: un recurso de amparo por violación del art. 24 contra una sentencia del Tribunal Supremo lo
 resuelve el Tribunal Constitucional; un recurso de casación civil, el Supremo.
-Fuente: LOTC, art. 1.1 y CE 161.1; Sinopsis del art. 123
+Fuente: LOTC, art. 1.1; CE 161.1 y 161.2; CE 164.1, que da «plenos efectos frente a todos» a las
+sentencias que no se limiten a la estimación subjetiva de un derecho. Sinopsis del art. 123
 (https://constitucion.congreso.es/detalle-articulo?numero=123): atribuye la materia excluida al
-Tribunal Constitucional, «órgano supremo» en derechos fundamentales (SSTC 16/1981 y 144/1988; STC
-7/1994 para el conflicto con el Supremo). -/
+Tribunal Constitucional (SSTC 16/1981 y 144/1988). STC 7/1994: amparo contra una sentencia del
+Tribunal Supremo sobre investigación de la paternidad; ilustra que el Constitucional anula lo resuelto
+por el Supremo, no una relación jerárquica entre ambos. El art. 152.1 lo dice al revés —«sin perjuicio
+de lo dispuesto en el artículo 123»— y esa cara se formaliza en
+`TituloVIII.instanciasAgotadasEnElTerritorio`. -/
 def organoSuperior : Materia → Organo
   | .garantiasConstitucionales => .tribunalConstitucional
   | .orden _ => .tribunalSupremo
@@ -918,7 +1046,15 @@ inductive AmbitoDeJurisdiccion where
   deriving Repr, DecidableEq
 
 /-- [CE 123.1] El Tribunal Supremo tiene «jurisdicción en toda España»: el apartado no lo limita a una
-demarcación. -/
+demarcación.
+Simplificación: no se modela la articulación con los Tribunales Superiores de Justicia de las
+Comunidades Autónomas (art. 152.1, párrafos 1.º y 3.º), que se formaliza en
+`TituloVIII.instanciasAgotadasEnElTerritorio`.
+Caso: una ley que restringiera la jurisdicción del Tribunal Supremo a una sola Comunidad Autónoma
+incumple el art. 123.1; el agotamiento de las instancias procesales ante el TSJ autonómico sin
+perjuicio de la jurisdicción del Supremo (art. 152.1), no.
+Fuente: CE 123.1 y 152.1 (párrafos 1.º y 3.º); Sinopsis del art. 123
+(https://constitucion.congreso.es/detalle-articulo?numero=123). -/
 def tribunalSupremoConJurisdiccionEn : AmbitoDeJurisdiccion → Prop
   | .todaEspana => True
   | .demarcacionDeterminada => False
@@ -948,9 +1084,9 @@ Tribunal Constitucional ([CE 123.1]). -/
 theorem en_garantias_constitucionales_manda_el_constitucional :
     organoSuperior .garantiasConstitucionales ≠ .tribunalSupremo := by decide
 
-/-- [CE 123.1] [CE 161.1.a] La excepción del art. 123.1 coincide con lo que el art. 161.1.a atribuye
-al Tribunal Constitucional: el enjuiciamiento de las normas con rango de ley, no el de los
-reglamentos. -/
+/-- [CE 123.1] [CE 161.1.a] El enjuiciamiento de las normas con rango de ley cae del lado del
+Tribunal Constitucional, no del Supremo: la excepción del art. 123.1 se solapa con el art. 161.1.a,
+que alcanza a la ley orgánica y no al reglamento. -/
 theorem el_constitucional_enjuicia_las_normas_con_rango_de_ley :
     organoSuperior .garantiasConstitucionales = .tribunalConstitucional ∧
       TituloIX.ObjetoDelRecursoDeInconstitucionalidad .leyOrganica ∧
@@ -966,7 +1102,17 @@ structure NombramientoPresidenteTS where
   deriving Repr, DecidableEq
 
 /-- [CE 123.2] El Presidente del Tribunal Supremo será nombrado por el Rey, a propuesta del Consejo
-General del Poder Judicial, en la forma que determine la ley. -/
+General del Poder Judicial, en la forma que determine la ley.
+Simplificación: la Constitución no fija la mayoría de elección; la pone la ley (art. 586.3 LOPJ, tres
+quintos del Pleno) y el modelo no la comprueba. Tampoco se modela que el nombramiento sea un Real
+Decreto refrendado por el Presidente del Gobierno (art. 586.4 LOPJ), que es lo que hace del acto del
+Rey un acto debido (art. 64 CE), ni que el Presidente del Tribunal Supremo lo sea también del Consejo
+General del Poder Judicial (art. 585 LOPJ), ni que su mandato coincida con el del Consejo y sea
+prorrogable una sola vez (arts. 587.1 y 587.2 LOPJ).
+Caso: una propuesta del CGPJ aprobada por mayoría simple incumple el art. 586.3 LOPJ pero no el
+art. 123.2 CE; el modelo solo comprueba que propone el CGPJ y nombra el Rey.
+Fuente: CE 123.2 y 64; LOPJ, arts. 585, 586.2 a 586.4, 587.1 y 587.2
+(fuentes/es/BOE-A-1985-12666.md). -/
 def NombramientoPresidenteTS.Valido (n : NombramientoPresidenteTS) : Prop :=
   n.propone = .consejoGeneralPoderJudicial ∧ n.nombra = .rey
 
@@ -1136,37 +1282,180 @@ inductive InstrumentoDeParticipacion where
 /-- Clases de proceso. -/
 inductive ClaseDeProceso where
   | penal
+  /-- El proceso penal de la jurisdicción militar (art. 117.5). -/
+  | penalMilitar
   | civil
   | contenciosoAdministrativo
   | social
   deriving Repr, DecidableEq
 
+/-- [CE 125] Los procesos penales: el del art. 117.1 y el de la jurisdicción militar del art. 117.5,
+que también es penal. -/
+def ClaseDeProceso.esPenal : ClaseDeProceso → Prop
+  | .penal => True
+  | .penalMilitar => True
+  | _ => False
+
+instance : DecidablePred ClaseDeProceso.esPenal := fun c => by
+  cases c <;> simp only [ClaseDeProceso.esPenal] <;> infer_instance
+
 /-- Una forma concreta de participación en un proceso. -/
 structure Participacion where
   instrumento : InstrumentoDeParticipacion
   proceso : ClaseDeProceso := .penal
+  /-- Norma que determina la forma y los procesos del Jurado ([CE 125]: «que la ley determine»). -/
+  norma : TipoNorma := .leyOrganica
   deriving Repr, DecidableEq
 
 /-- [CE 125] Los ciudadanos podrán ejercer la acción popular y participar en la Administración de
 Justicia mediante la institución del Jurado, en la forma y con respecto a aquellos procesos penales
-que la ley determine, así como en los Tribunales consuetudinarios y tradicionales. Se formaliza
-solo el límite: el Jurado cabe en procesos penales; la forma y los procesos concretos quedan a la
-ley (datos). -/
+que la ley determine, así como en los Tribunales consuetudinarios y tradicionales. El Jurado solo
+cabe en procesos penales y su forma y procesos los determina una norma con rango de ley.
+
+Interpretación: «aquellos procesos penales que la ley determine» no reserva el Jurado a la
+jurisdicción ordinaria: el proceso penal militar también es penal (art. 117.5), de modo que el art.
+125 no lo excluye y la exclusión, si la ley la establece, es una decisión del legislador. Es lo que
+comprueba `esPenal`.
+Caso: una ley que extendiera el Jurado al enjuiciamiento de un delito castrense cumpliría el art.
+125; una que lo estableciera para un pleito civil, no.
+Fuente: Sinopsis del art. 125
+(https://constitucion.congreso.es/detalle-articulo?numero=125): el Jurado se define por los
+«procesos penales que la ley determine», sin excluir los castrenses; el preámbulo de la LO 4/1987
+(BOE-A-1987-16791) funda «la tradicional composición mixta de los Tribunales castrenses de técnicos
+en derecho y profesionales de las Armas» en que «tiene también su respaldo constitucional en la
+Institución del Jurado»; la LO 5/1995 (BOE-A-1995-12095) fija la competencia del Jurado en su art. 1.1
+y 1.3. -/
 def Participacion.Admisible (p : Participacion) : Prop :=
-  p.instrumento ≠ .jurado ∨ p.proceso = .penal
+  p.instrumento ≠ .jurado ∨ (p.proceso.esPenal ∧ p.norma.satisfaceReservaDeLey = true)
 
-instance (p : Participacion) : Decidable p.Admisible := inferInstanceAs (Decidable (_ ∨ _))
+instance (p : Participacion) : Decidable p.Admisible := inferInstanceAs (Decidable (_ ∨ (_ ∧ _)))
 
-example : Participacion.Admisible ⟨.jurado, .penal⟩ := by decide
-example : ¬ Participacion.Admisible ⟨.jurado, .civil⟩ := by decide
-example : Participacion.Admisible ⟨.accionPopular, .civil⟩ := by decide
+example : Participacion.Admisible ⟨.jurado, .penal, .leyOrganica⟩ := by decide
+example : Participacion.Admisible ⟨.jurado, .penalMilitar, .leyOrganica⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .civil, .leyOrganica⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .contenciosoAdministrativo, .leyOrganica⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .penal, .reglamento⟩ := by decide
+example : ¬ Participacion.Admisible ⟨.jurado, .penalMilitar, .reglamento⟩ := by decide
+example : Participacion.Admisible ⟨.accionPopular, .penalMilitar, .leyOrganica⟩ := by decide
+example : Participacion.Admisible ⟨.accionPopular, .civil, .leyOrganica⟩ := by decide
+example : Participacion.Admisible ⟨.tribunalConsuetudinarioTradicional, .civil, .leyOrganica⟩ := by
+  decide
 
-/-- El Jurado no alcanza a los procesos civiles ([CE 125]). -/
+/-- El Jurado no alcanza a los procesos civiles ni a los de los demás órdenes no penales ([CE 125]). -/
 theorem jurado_solo_en_procesos_penales (p : Participacion) (hi : p.instrumento = .jurado)
-    (hp : p.proceso ≠ .penal) : ¬ p.Admisible := by
-  rintro (h | h)
+    (hp : ¬ p.proceso.esPenal) : ¬ p.Admisible := by
+  rintro (h | ⟨h, _⟩)
   · exact h hi
   · exact hp h
+
+/-- El Jurado cabe en el proceso penal militar, que es penal: la exclusión no viene del art. 125 sino
+de la ley que regula su forma y sus procesos ([CE 125]). -/
+theorem el_jurado_cabe_en_el_proceso_penal_militar :
+    Participacion.Admisible ⟨.jurado, .penalMilitar, .leyOrganica⟩ := by decide
+
+/-- La forma del Jurado y los procesos en que cabe los determina una norma con rango de ley; un
+reglamento no basta ([CE 125]). -/
+theorem la_forma_y_los_procesos_del_jurado_los_fija_la_ley (p : Participacion)
+    (hi : p.instrumento = .jurado) (hn : p.norma.satisfaceReservaDeLey = false) : ¬ p.Admisible := by
+  rintro (h | ⟨_, h⟩)
+  · exact h hi
+  · rw [hn] at h
+    exact Bool.noConfusion h
+
+/-- Los Tribunales consuetudinarios y tradicionales que la ley reconoce ([CE 125]). -/
+inductive TribunalConsuetudinario where
+  /-- LOPJ 19.3. -/
+  | aguasDeLaVegaDeValencia
+  /-- LOPJ 19.4, añadido por la LO 13/1999. -/
+  | consejoDeHombresBuenosDeMurcia
+  /-- LOPJ 19.5, añadido por la LO 10/2021. -/
+  | juzgadoPrivativoDeAguasDeOrihuela
+  /-- LOPJ 19.6, añadido por la LO 10/2021. -/
+  | comunerDelRolletDeGracia
+  /-- Cualquier otra institución que se pretenda consuetudinaria. -/
+  | otro
+  deriving Repr, DecidableEq
+
+/-- [CE 125] Solo es Tribunal consuetudinario y tradicional el que la ley reconoce expresamente: los
+cuatro de la LOPJ 19.3 a 19.6 están dentro y cualquier otra institución queda fuera.
+Interpretación: el art. 125 es una excepción a la unidad jurisdiccional del art. 117 y se interpreta
+estrictamente, de modo que el reconocimiento ha de ser legal y expreso.
+Caso: el Consulado de la Lonja de Valencia, que se presenta como institución tradicional, no entra en
+el art. 125.
+Fuente: Sinopsis del art. 125
+(https://constitucion.congreso.es/detalle-articulo?numero=125): el art. 125 «constituye una excepción
+al principio de unidad jurisdiccional del artículo 117 CE, por lo que su interpretación debe ser
+estricta y vinculada a los supuestos expresamente reconocidos por la ley»; el ATC 5/1986 negó ese
+carácter al Consulado de la Lonja porque «no se trata de una institución consuetudinaria, sino
+regulada por normas escritas y con funciones arbitrales y no jurisdiccionales»; la STC 56/1990
+descarta a los Juzgados de paz, integrados en el Poder Judicial. LOPJ 19.3 a 19.6
+(fuentes/es/BOE-A-1985-12666.md). -/
+def TribunalConsuetudinario.Reconocido : TribunalConsuetudinario → Prop
+  | .otro => False
+  | _ => True
+
+instance : DecidablePred TribunalConsuetudinario.Reconocido := fun t => by
+  cases t <;> simp only [TribunalConsuetudinario.Reconocido] <;> infer_instance
+
+/-- [CE 125] Un Tribunal consuetudinario y tradicional ha de estar reconocido por la ley y ejercer
+funciones jurisdiccionales, no arbitrales.
+Caso: el Consulado de la Lonja no es Tribunal del art. 125, y tampoco lo sería un tribunal de aguas
+reconocido por ley cuyas decisiones fueran laudos.
+Fuente: Sinopsis del art. 125 (ATC 5/1986; STC 56/1990, que excluye a los Juzgados de paz por formar
+parte del Poder Judicial). -/
+def TribunalConsuetudinario.Amparado (t : TribunalConsuetudinario)
+    (ejerceJurisdiccion : Bool) : Prop :=
+  t.Reconocido ∧ ejerceJurisdiccion = true
+
+instance (t : TribunalConsuetudinario) (j : Bool) : Decidable (t.Amparado j) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+example : TribunalConsuetudinario.Amparado .aguasDeLaVegaDeValencia true := by decide
+example : TribunalConsuetudinario.Amparado .comunerDelRolletDeGracia true := by decide
+example : ¬ TribunalConsuetudinario.Amparado .otro true := by decide
+example : ¬ TribunalConsuetudinario.Amparado .aguasDeLaVegaDeValencia false := by decide
+
+theorem una_institucion_no_reconocida_por_ley_no_es_tribunal_consuetudinario :
+    ¬ TribunalConsuetudinario.Amparado .otro true := by decide
+
+theorem un_tribunal_arbitral_no_es_consuetudinario :
+    ¬ TribunalConsuetudinario.Amparado .aguasDeLaVegaDeValencia false := by decide
+
+/-- Quién ejerce la acción popular ([CE 125]). -/
+inductive SujetoDeParticipacion where
+  /-- Ciudadano español, persona física. -/
+  | espaniolFisica
+  /-- Persona jurídica española, a la que la STC 53/1983 extiende «ciudadanos españoles». -/
+  | espaniolaJuridica
+  /-- Persona extranjera. -/
+  | extranjero
+  deriving Repr, DecidableEq
+
+/-- [CE 125] La acción popular la ejercen los ciudadanos: la ley la reserva a los españoles, personas
+físicas o jurídicas, y excluye a los extranjeros, que solo comparecen como ofendidos.
+Interpretación: el texto dice «los ciudadanos» sin distinguir nacionalidad; se sigue la lectura de la
+ley y del Tribunal Constitucional.
+Caso: un ciudadano francés no puede ejercer la acción popular por un delito cometido en España; una
+asociación española, sí.
+Fuente: Sinopsis del art. 125
+(https://constitucion.congreso.es/detalle-articulo?numero=125): «Están legitimados para concurrir
+como acción popular todos los ciudadanos españoles ... Queda excluida la acción popular para los
+ciudadanos extranjeros, que solo podrán comparecer en el proceso cuando sean parte ofendida por el
+delito»; según la STC 53/1983 la expresión «ciudadanos españoles» «debe ser entendida referida tanto
+a personas físicas como a personas jurídicas». LOPJ 19.1 y LECrim 101 y 270. -/
+def PuedeEjercerAccionPopular : SujetoDeParticipacion → Prop
+  | .extranjero => False
+  | _ => True
+
+instance : DecidablePred PuedeEjercerAccionPopular := fun s => by
+  cases s <;> simp only [PuedeEjercerAccionPopular] <;> infer_instance
+
+example : PuedeEjercerAccionPopular .espaniolFisica := by decide
+example : PuedeEjercerAccionPopular .espaniolaJuridica := by decide
+example : ¬ PuedeEjercerAccionPopular .extranjero := by decide
+
+theorem el_extranjero_no_ejerce_la_accion_popular :
+    ¬ PuedeEjercerAccionPopular .extranjero := by decide
 
 /-! ## Policía judicial (art. 126) -/
 
@@ -1179,9 +1468,9 @@ inductive FuncionPolicial where
   | otrasFunciones
   deriving Repr, DecidableEq
 
-/-- [CE 126] La policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal
-en sus funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente; las
-demás funciones quedan «en los términos que la ley establezca». -/
+/-- [CE 126] En las funciones de averiguación del delito y descubrimiento y aseguramiento del
+delincuente la policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal:
+solo estos órganos pueden dirigirla; las demás funciones no son de policía judicial. -/
 def PoliciaJudicial : FuncionPolicial → Prop
   | .otrasFunciones => False
   | _ => True
@@ -1192,12 +1481,94 @@ instance : DecidablePred PoliciaJudicial := fun f => by
 example : PoliciaJudicial .averiguacionDelDelito := by decide
 example : ¬ PoliciaJudicial .otrasFunciones := by decide
 
-/-- La dependencia judicial de la policía alcanza a la averiguación, el descubrimiento y el
-aseguramiento del delincuente, no a cualquier otra función policial ([CE 126]). -/
-theorem la_policia_judicial_depende_en_sus_funciones :
-    PoliciaJudicial .descubrimientoDelDelincuente ∧ PoliciaJudicial .aseguramientoDelDelincuente ∧
-      ¬ PoliciaJudicial .otrasFunciones := by
-  decide
+/-- Quién puede dirigir las funciones de policía judicial del art. 126: los Jueces, los Tribunales y
+el Ministerio Fiscal. -/
+def DirigeEnFuncionesDePoliciaJudicial : SujetoJurisdiccional → Prop
+  | .juezOMagistrado | .juzgado | .tribunal | .fiscal => True
+  | _ => False
+
+instance : DecidablePred DirigeEnFuncionesDePoliciaJudicial := fun s => by
+  cases s <;> simp only [DirigeEnFuncionesDePoliciaJudicial] <;> infer_instance
+
+example : DirigeEnFuncionesDePoliciaJudicial .juezOMagistrado := by decide
+example : DirigeEnFuncionesDePoliciaJudicial .fiscal := by decide
+example : ¬ DirigeEnFuncionesDePoliciaJudicial .gobierno := by decide
+example : ¬ DirigeEnFuncionesDePoliciaJudicial .particular := by decide
+
+/-- Una actuación policial concreta: qué función se ejerce y quién la dirige. -/
+structure ActuacionPolicial where
+  funcion : FuncionPolicial
+  director : SujetoJurisdiccional
+  deriving Repr, DecidableEq
+
+/-- [CE 126] La policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal en
+sus funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente: en ellas
+solo esos órganos dirigen. Las demás funciones no son de policía judicial y el precepto no las
+regula; su dependencia es la del Gobierno ([CE 104.1]).
+Simplificación: el modelo no separa la dependencia funcional (Jueces, Tribunales y Fiscal) de la
+orgánica (Gobierno, art. 104.1); comprueba quién dirige en cada función y deja las demás sin regla.
+Caso: el Ministro del Interior no puede ordenar a una unidad de policía judicial que archive la
+averiguación de un delito; la misma unidad que corta el tráfico por seguridad ciudadana no ejerce una
+función del art. 126 y el modelo no decide sobre ella.
+Fuente: Sinopsis del art. 126
+(https://constitucion.congreso.es/detalle-articulo?numero=126): el precepto busca «garantizar la
+dependencia funcional directa de la policía judicial de los órganos jurisdiccionales, así como de la
+Fiscalía del Estado ... y, por ende, la independencia de cualquier otro poder, singularmente del
+Ejecutivo»; la policía judicial «no forma parte del Poder Judicial» y es «una institución
+administrativa, dependiente orgánicamente -que no funcionalmente- del Ministerio del Interior». LOPJ
+547, 548.1 y 550.1 (fuentes/es/BOE-A-1985-12666.md). -/
+def ActuacionPolicial.Conforme (a : ActuacionPolicial) : Prop :=
+  match a.funcion with
+  | .otrasFunciones => True
+  | _ => DirigeEnFuncionesDePoliciaJudicial a.director
+
+instance (a : ActuacionPolicial) : Decidable a.Conforme := by
+  unfold ActuacionPolicial.Conforme
+  split <;> infer_instance
+
+example : ActuacionPolicial.Conforme ⟨.averiguacionDelDelito, .juezOMagistrado⟩ := by decide
+example : ActuacionPolicial.Conforme ⟨.descubrimientoDelDelincuente, .fiscal⟩ := by decide
+example : ¬ ActuacionPolicial.Conforme ⟨.aseguramientoDelDelincuente, .gobierno⟩ := by decide
+example : ¬ ActuacionPolicial.Conforme ⟨.averiguacionDelDelito, .particular⟩ := by decide
+example : ActuacionPolicial.Conforme ⟨.otrasFunciones, .gobierno⟩ := by decide
+
+/-- El Gobierno no dirige la averiguación del delito: esa función depende de los Jueces, de los
+Tribunales y del Ministerio Fiscal ([CE 126]). -/
+theorem el_gobierno_no_dirige_la_averiguacion_del_delito :
+    ¬ ActuacionPolicial.Conforme ⟨.averiguacionDelDelito, .gobierno⟩ := by decide
+
+/-- Un particular tampoco: la dependencia es de órganos públicos ([CE 126]). -/
+theorem el_particular_no_dirige_la_policia_judicial :
+    ¬ ActuacionPolicial.Conforme ⟨.descubrimientoDelDelincuente, .particular⟩ := by decide
+
+/-- En las tres funciones del precepto la dependencia es de los Jueces, de los Tribunales o del
+Ministerio Fiscal ([CE 126]). -/
+theorem la_policia_judicial_depende_de_jueces_tribunales_y_fiscal (d : SujetoJurisdiccional)
+    (h : DirigeEnFuncionesDePoliciaJudicial d) :
+    ActuacionPolicial.Conforme ⟨.averiguacionDelDelito, d⟩ ∧
+      ActuacionPolicial.Conforme ⟨.descubrimientoDelDelincuente, d⟩ ∧
+        ActuacionPolicial.Conforme ⟨.aseguramientoDelDelincuente, d⟩ := by
+  cases d <;> simp_all [ActuacionPolicial.Conforme, DirigeEnFuncionesDePoliciaJudicial]
+
+/-- [CE 126] «En los términos que la ley establezca»: la organización de las unidades de policía
+judicial y el régimen jurídico de sus miembros los fija una norma con rango de ley, no un reglamento.
+Caso: un real decreto que fijara los medios de selección de los miembros de las unidades de policía
+judicial no vale; una ley, sí.
+Fuente: CE 126; LOPJ 548.2 (fuentes/es/BOE-A-1985-12666.md): «Por ley se fijará la organización de
+estas unidades y los medios de selección y régimen jurídico de sus miembros»; Sinopsis del art. 126,
+que lee la cláusula como remisión «para el detalle de todos estos aspectos». -/
+def ReservaOrganizacionPoliciaJudicial (t : TipoNorma) : Prop := t.satisfaceReservaDeLey = true
+
+instance (t : TipoNorma) : Decidable (ReservaOrganizacionPoliciaJudicial t) :=
+  inferInstanceAs (Decidable (_ = _))
+
+example : ReservaOrganizacionPoliciaJudicial .leyOrganica := by decide
+example : ReservaOrganizacionPoliciaJudicial .leyOrdinaria := by decide
+example : ¬ ReservaOrganizacionPoliciaJudicial .reglamento := by decide
+
+/-- La organización de la policía judicial no se fija por reglamento ([CE 126]). -/
+theorem la_organizacion_de_la_policia_judicial_la_fija_la_ley :
+    ¬ ReservaOrganizacionPoliciaJudicial .reglamento := by decide
 
 /-! ## Incompatibilidades (art. 127) -/
 
@@ -1279,11 +1650,12 @@ structure RegimenDeIncompatibilidades where
 judicial, que deberá asegurar la total independencia de los mismos. Interpretación: «ley» es la ley
 orgánica del poder judicial, la misma a la que el art. 122.1 reserva el estatuto jurídico de los
 Jueces y Magistrados y el art. 122.2 el régimen de incompatibilidades de los miembros del Consejo; la
-identificación se apoya en esos apartados y en la práctica (LOPJ, arts. 389 a 397), no en una
-afirmación expresa de la Sinopsis. No vale la ley autonómica: la organización judicial es competencia
+identificación se apoya en esos apartados y en la práctica (LOPJ, arts. 389 a 397); la Sinopsis sitúa
+la concreción del régimen en la LOPJ «cumpliendo el mandato de la Constitución», pero no lo deduce del
+art. 122.1 ni trata el rango. No vale la ley autonómica: la organización judicial es competencia
 exclusiva del Estado (`TituloVIII.alcance149`, [CE 149.1.5.ª]). El modelo solo alcanza a los miembros
-del poder judicial: los Fiscales, a los que se refiere el art. 127.1, tienen su régimen en el EOMF
-(art. 57).
+del poder judicial: los Fiscales tienen su régimen de incompatibilidades en el EOMF (art. 57), que
+desarrolla el estatuto del art. 124.3.
 Caso: una ley orgánica que permitiera a los Jueces destinados en una Comunidad ser asesores de su
 gobierno no vale, y tampoco una ley autonómica o un decreto-ley que lo permitieran.
 Fuente: CE 122.1 y 122.2; Sinopsis del art. 127

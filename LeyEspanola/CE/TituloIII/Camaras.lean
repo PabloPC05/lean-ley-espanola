@@ -6,6 +6,11 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Quorum
 import LeyEspanola.Nucleo.Sufragio
 import LeyEspanola.CE.Estructura
+import LeyEspanola.CE.TituloII
+import LeyEspanola.CE.TituloIII.Leyes
+import LeyEspanola.CE.TituloIII.Tratados
+import LeyEspanola.CE.TituloV
+import LeyEspanola.CE.TituloVIII
 
 /-!
 # Título III. Capítulo primero. De las Cámaras (arts. 66-80)
@@ -16,7 +21,8 @@ Se formaliza:
 * el estatuto de los Diputados y Senadores: incompatibilidades ([CE 67.1]), ausencia de mandato
   imperativo ([CE 67.2]), reuniones sin convocatoria ([CE 67.3]), causas de inelegibilidad
   ([CE 70.1]), control judicial de las actas ([CE 70.2]), inviolabilidad por opiniones
-  ([CE 71.1]), inmunidad ([CE 71.2]), tribunal competente ([CE 71.3]) y asignación ([CE 71.4]);
+  ([CE 71.1]), inmunidad ([CE 71.2]), tribunal competente y alcance temporal del fuero
+  ([CE 71.3]) y asignación ([CE 71.4]);
 * la composición del Congreso ([CE 68.1], [CE 68.2], [CE 68.3]), el cuerpo electoral
   ([CE 68.5]) y el calendario electoral ([CE 68.6]);
 * la composición del Senado: provincias ([CE 69.2]), islas ([CE 69.3]), Ceuta y Melilla
@@ -77,7 +83,12 @@ Simplificaciones:
   Salas no existen en `Nucleo/Organos.lean`.
   Caso: una causa contra un Senador seguida ante la Sala de lo Civil del Tribunal Supremo no se
   distingue de la de la Sala de lo Penal.
-  Fuente: no encontrada en las fuentes admitidas.
+  Fuente: LOPJ art. 57.1.2.º (BOE-A-1985-12666): de «la instrucción y enjuiciamiento de las causas
+  contra ... Diputados y Senadores» conoce la «Sala de lo Penal del Tribunal Supremo», mientras que
+  el art. 56.2.º del mismo texto reserva a la Sala de lo Civil las demandas de responsabilidad civil
+  por hechos realizados en el ejercicio del cargo; Sinopsis del art. 71
+  (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.1: el mandato del art. 71.3
+  «se encuentra desarrollado por el art. 57 LOPJ en concordancia con el texto superior».
 * [CE 76.1] Los asuntos que pueden someterse a una comisión de investigación o a un orden del día se
   representan por números (`Nat`), porque la Constitución no los limita materialmente.
   Caso: una Comisión de investigación sobre cualquier asunto de interés público es conforme; el
@@ -155,8 +166,8 @@ theorem las_cortes_tienen_dos_camaras : camarasDeLasCortes.length = 2 := by deci
 theorem toda_camara_es_de_las_cortes (c : Camara) : esCamaraDeLasCortes c := by
   cases c <;> decide
 
-/-- [CE 66.2] Competencias de las Cortes Generales. `otra` recoge «las demás competencias que les
-atribuya la Constitución», que no se enumeran aquí. -/
+/-- [CE 66.2] Competencias de las Cortes Generales: las tres que enumera el apartado y, en `otra`,
+las demás que la Constitución les atribuya, que no son todas las que el texto reparte. -/
 inductive Competencia where
   /-- [CE 66.2] Potestad legislativa del Estado. -/
   | potestadLegislativa
@@ -164,19 +175,71 @@ inductive Competencia where
   | presupuestos
   /-- [CE 66.2] Control de la acción del Gobierno. -/
   | controlDelGobierno
-  /-- [CE 66.2] Las demás competencias que atribuya la Constitución. -/
+  /-- [CE 66.2] Una de las demás competencias que la Constitución atribuya a las Cortes Generales;
+  solo cuenta como suya si su artículo está en `articulosQueAtribuyenCompetenciaALasCortes`. -/
   | otra (a : Articulo)
   deriving Repr, DecidableEq
 
-/-- [CE 66.2] ¿Ejerce el órgano `o` la competencia `c`? Las cuatro competencias del art. 66.2 son
-de las Cortes Generales: ni el Rey ni el Gobierno las ejercen por sí mismos. -/
-def EjerceCompetencia (o : Organo) (_ : Competencia) : Prop := o = .cortesGenerales
+/-- [CE 66.2] Artículos que atribuyen expresamente una competencia a las Cortes Generales, además
+de las tres del apartado: los cinco del Título II que el art. 74.1 manda ejercer en sesión conjunta
+(57, 59, 60, 61 y 63), los tres que el art. 74.2 llama «decisiones de las Cortes Generales» (94.1,
+145.2 y 158.2) y los del art. 150 que se las atribuyen (150.1 y 150.3).
+Simplificación: la lista es por artículo y no por apartado, porque `Articulo` es el número del
+artículo, de modo que un artículo con apartados de destinatario distinto entra o sale entero.
+Caso: el art. 57 entra por su apartado 3 —la provisión de la sucesión— y con él su apartado 5, que
+manda resolver las abdicaciones por ley orgánica y por tanto es materia legislativa; el art. 97 no
+entra, y por eso la dirección de la política interior y exterior no es competencia de las Cortes.
+Fuente: CE art. 74.1 («competencias no legislativas que el Título II atribuye expresamente a las
+Cortes Generales»), art. 74.2 («las decisiones de las Cortes Generales previstas en los artículos
+94, 1, 145, 2 y 158, 2»), art. 150.1 («Las Cortes Generales ... podrán atribuir») y art. 150.3
+(«corresponde a las Cortes Generales ... la apreciación de esta necesidad»); Sinopsis del art. 74
+(https://constitucion.congreso.es/detalle-articulo?numero=74), que enumera las competencias de la
+Corona que se deciden en sesión conjunta. -/
+def articulosQueAtribuyenCompetenciaALasCortes : List Articulo :=
+  [57, 59, 60, 61, 63, 94, 145, 150, 158]
 
-instance (o : Organo) (c : Competencia) : Decidable (EjerceCompetencia o c) :=
-  inferInstanceAs (Decidable (_ = _))
+/-- [CE 66.2] ¿Ejerce el órgano `o` la competencia `c`? Las tres competencias del apartado y las
+«demás» que la Constitución atribuye a las Cortes Generales las ejercen ellas, no el Rey ni el
+Gobierno. La lista de `otra` es cerrada: un artículo que atribuye la función a otro órgano no es
+una competencia de las Cortes.
+Interpretación: el art. 66.2 no hace a las Cortes titulares de cualquier competencia que el texto
+reparte, sino de las que les atribuye expresamente; las demás son de otros órganos.
+Caso: si las Cortes asumieran la dirección de la política exterior, no estarían ejerciendo una
+competencia del art. 66.2, y el modelo lo dice con `¬ EjerceCompetencia .cortesGenerales
+(.otra 97)`, porque el art. 97 atribuye esa dirección al Gobierno.
+Fuente: CE arts. 66.2 y 97 («El Gobierno dirige la política interior y exterior, la Administración
+civil y militar y la defensa del Estado»); STC 76/1983, de 5 de agosto: hay «límites
+constitucionales de las funciones normativas de las Cortes Generales», que no alcanzan a las
+funciones que el texto atribuye a otros órganos. -/
+def EjerceCompetencia (o : Organo) : Competencia → Prop
+  | .potestadLegislativa => o = .cortesGenerales
+  | .presupuestos => o = .cortesGenerales
+  | .controlDelGobierno => o = .cortesGenerales
+  | .otra a => o = .cortesGenerales ∧ a ∈ articulosQueAtribuyenCompetenciaALasCortes
 
-theorem las_cortes_ejercen_sus_competencias (c : Competencia) :
-    EjerceCompetencia .cortesGenerales c := rfl
+instance (o : Organo) (c : Competencia) : Decidable (EjerceCompetencia o c) := by
+  cases c <;> simp only [EjerceCompetencia] <;> infer_instance
+
+/-- [CE 66.2] Las tres competencias que enumera el art. 66.2 las ejercen las Cortes Generales. -/
+theorem las_cortes_ejercen_las_competencias_del_apartado_2 :
+    EjerceCompetencia .cortesGenerales .potestadLegislativa ∧
+      EjerceCompetencia .cortesGenerales .presupuestos ∧
+      EjerceCompetencia .cortesGenerales .controlDelGobierno :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- [CE 66.2] De las «demás competencias» solo son de las Cortes las que la Constitución les
+atribuye en esos artículos: el 94.1, por ejemplo, les encomienda autorizar los tratados. -/
+theorem las_demas_competencias_exigen_atribucion_constitucional (a : Articulo)
+    (h : a ∈ articulosQueAtribuyenCompetenciaALasCortes) :
+    EjerceCompetencia .cortesGenerales (.otra a) := ⟨rfl, h⟩
+
+example : EjerceCompetencia .cortesGenerales (.otra 94) := by decide
+example : ¬ EjerceCompetencia .gobierno (.otra 94) := by decide
+
+/-- [CE 66.2] [CE 97] El art. 97 atribuye al Gobierno la dirección de la política interior y
+exterior: no es una de las demás competencias de las Cortes Generales. -/
+theorem el_97_no_es_competencia_de_las_cortes :
+    ¬ EjerceCompetencia .cortesGenerales (.otra 97) := by decide
 
 /-- La potestad legislativa del Estado no la ejerce el Gobierno: el art. 66.2 se la atribuye a las
 Cortes Generales, y el art. 82.1 solo le permite dictar normas con rango de ley por delegación. -/
@@ -191,19 +254,31 @@ mismo. -/
 theorem el_gobierno_no_se_controla_a_si_mismo :
     ¬ EjerceCompetencia .gobierno .controlDelGobierno := by decide
 
-/-- [CE 66.3] ¿Es el órgano inviolable? El art. 66.3 lo dice de las Cortes Generales, y de nadie
-más. La inviolabilidad de los miembros por sus opiniones es la del art. 71.1. -/
-def Inviolable : Organo → Prop
+/-- [CE 66.3] Inviolabilidad de las Cortes Generales como órgano: el apartado solo la afirma de
+ellas. No es la única inviolabilidad que reconoce la Constitución ni la niega en nadie: la persona
+del Rey es inviolable por el [CE 56.3] y los miembros de las Cámaras lo son por sus opiniones
+([CE 71.1]), con un alcance distinto del de este apartado.
+Caso: se pregunta si el Rey queda cubierto por el art. 66.3; no queda, porque su inviolabilidad es
+la del art. 56.3, que es personal y alcanza también su actuación privada, mientras que el art. 66.3
+protege a las Cámaras como órgano.
+Fuente: CE arts. 66.3 y 56.3; SSTC 98/2019, de 17 de julio, FJ 3.c, y 111/2019, de 3 de octubre,
+FJ 5.b: la inviolabilidad del Rey es absoluta, se extiende a su actuación privada o personal y
+tiene efectos jurídicos permanentes, de modo que no se confunde con la de las Cámaras. -/
+def InviolableArt66 : Organo → Prop
   | .cortesGenerales => True
   | _ => False
 
-instance : DecidablePred Inviolable := fun o => by
-  cases o <;> simp only [Inviolable] <;> infer_instance
+instance : DecidablePred InviolableArt66 := fun o => by
+  cases o <;> simp only [InviolableArt66] <;> infer_instance
 
-theorem las_cortes_son_inviolables : Inviolable .cortesGenerales := by decide
+theorem las_cortes_son_inviolables : InviolableArt66 .cortesGenerales := by decide
 
 /-- La inviolabilidad del art. 66.3 la tienen las Cortes Generales como órgano, no el Gobierno. -/
-theorem el_gobierno_no_es_inviolable : ¬ Inviolable .gobierno := by decide
+theorem el_gobierno_no_es_inviolable : ¬ InviolableArt66 .gobierno := by decide
+
+/-- El predicado del art. 66.3 no alcanza al Rey: la suya es la inviolabilidad del art. 56.3, y
+este teorema no la niega, porque el art. 66.3 solo habla de las Cortes Generales. -/
+theorem el_rey_no_entra_en_el_66_3 : ¬ InviolableArt66 .rey := by decide
 
 /-! ## Los miembros de las Cámaras: incompatibilidades (art. 67) -/
 
@@ -371,7 +446,7 @@ structure RepartoCongreso where
 def RepartoCongreso.RespetaMinimo (r : RepartoCongreso) : Bool :=
   r.provincias.all fun p => r.minimaInicial ≤ p.2
 
-/-- Proporcionalidad entre el apoyo y los puestos, en sus dos condiciones mínimas: quien tiene más
+/-- [CE 68.2] [CE 78.1] Proporcionalidad entre el apoyo y los puestos, en sus dos condiciones mínimas: quien tiene más
 apoyo no puede quedarse con menos puestos que quien tiene menos —monotonía— y dos grupos con el mismo
 apoyo no pueden diferir en más de un puesto.
 
@@ -800,6 +875,39 @@ example : CalendarioElectoral.ConformeALaLeyElectoral 20
 example : ¬ CalendarioElectoral.ConformeALaLeyElectoral 20
     { finMandato := 20, elecciones := 70, convocatoria := 94 } := by decide
 
+/-- [CE 68.4] [CE 68.6] Calendario electoral que sigue a la disolución de la Cámara: el mandato termina
+«el día de la disolución» —el del decreto, que el art. 99.5 o el art. 115 dictan desde el Título V— y
+desde ahí corren los treinta a sesenta días de las elecciones.
+
+Interpretación: el día de la disolución es el del decreto que la acuerda, y la terminación del mandato
+coincide con él sin más demora.
+Caso: decreto de disolución el día 60 y elecciones el 105: el mandato termina el 60 y los cuarenta y
+cinco días están dentro del marco; con elecciones el 125 serían sesenta y cinco y no cabrían.
+Fuente: CE art. 68.4 («El mandato de los Diputados y Senadores termina cuatro años después de su
+elección o el día de la disolución de la Cámara») y art. 68.6. -/
+def CalendarioElectoral.trasLaDisolucion (diaDisolucion elecciones convocatoria : Dia) :
+    CalendarioElectoral :=
+  { finMandato := diaDisolucion, elecciones := elecciones, convocatoria := convocatoria }
+
+example : (CalendarioElectoral.trasLaDisolucion 60 105 125).EleccionesEnPlazo := by decide
+example : ¬ (CalendarioElectoral.trasLaDisolucion 60 125 145).EleccionesEnPlazo := by decide
+
+/-- [CE 68.4] [CE 68.6] El mandato del calendario que sigue a una disolución termina el día de esta, y
+las elecciones están en plazo exactamente cuando caen entre treinta y sesenta días después de ella. -/
+theorem el_mandato_termina_el_dia_de_la_disolucion (d e c : Dia) :
+    (CalendarioElectoral.trasLaDisolucion d e c).finMandato = d ∧
+      ((CalendarioElectoral.trasLaDisolucion d e c).EleccionesEnPlazo ↔ d + 30 ≤ e ∧ e ≤ d + 60) :=
+  ⟨rfl, Iff.rfl⟩
+
+/-- [CE 68.4] [CE 68.6] Convocadas las elecciones el día de la disolución con el plazo de la ley
+electoral (el 54.º posterior), caen dentro del marco constitucional: 54 está entre 30 y 60. -/
+theorem la_ley_electoral_cabe_en_el_marco_tras_la_disolucion (d c : Dia) :
+    (CalendarioElectoral.trasLaDisolucion d (d + 54) c).EleccionesEnPlazo ∧
+      CalendarioElectoral.ConformeALaLeyElectoral d (CalendarioElectoral.trasLaDisolucion d (d + 54) c) := by
+  refine ⟨?_, rfl⟩
+  simp only [CalendarioElectoral.EleccionesEnPlazo, CalendarioElectoral.trasLaDisolucion]
+  constructor <;> simp only [Dia] <;> omega
+
 /-! ## El Senado (art. 69) -/
 
 /-- [CE 69.3] Islas mayores: eligen tres Senadores cada una. -/
@@ -1127,7 +1235,20 @@ structure Actuacion where
   deriving Repr, DecidableEq
 
 /-- [CE 71.1] Inviolabilidad: no se puede perseguir a un miembro de las Cámaras por las opiniones
-manifestadas en el ejercicio de sus funciones. -/
+manifestadas en el ejercicio de sus funciones.
+Interpretación: el texto constitucional no dice hasta cuándo dura la inviolabilidad, y el modelo
+toma la lectura de los Reglamentos y de la doctrina del Congreso: es perpetua, de modo que cubre
+también al ex Diputado o Senador y no necesita el mandato como dato. Queda fuera la inviolabilidad
+de los parlamentarios autonómicos, que depende de su Estatuto.
+Caso: ocho años después de dejar el escaño se querella contra un ex Diputado por unas palabras que
+dijo desde la tribuna; el modelo las tiene por no perseguibles, igual que si siguiera en el cargo.
+Fuente: RC art. 10 («gozarán de inviolabilidad, aun después de haber cesado en su mandato, por las
+opiniones manifestadas en el ejercicio de sus funciones»); RS art. 21 («aun después de haber cesado
+en su mandato, de inviolabilidad por las opiniones manifestadas en actos parlamentarios y por los
+votos emitidos en el ejercicio de su cargo»); Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), II.2.4: «La imposibilidad de
+perseguir a quienes están protegidos por la inviolabilidad es perpetua. Ni durante ni después de su
+mandato cabe acción alguna que violente esta prerrogativa». -/
 def Actuacion.Perseguible (a : Actuacion) : Prop :=
   (a.esOpinion && a.enEjercicioDeSusFunciones) = false
 
@@ -1166,7 +1287,21 @@ structure Inmunidad where
 
 /-- [CE 71.2] Durante el mandato, dos reglas independientes: la detención solo cabe por flagrante
 delito —el «sólo» del texto no lo levanta la Cámara— y la inculpación o el procesamiento exigen la
-previa autorización de la Cámara respectiva. -/
+previa autorización de la Cámara respectiva.
+Interpretación: la inmunidad es una garantía procesal penal y solo juega en el orden penal, de modo
+que el modelo la hace operar únicamente sobre las medidas penales —detención e inculpación o
+procesamiento—; una demanda civil contra un Diputado o Senador no pide suplicatorio ni la Cámara
+puede impedirla.
+Caso: una demanda civil por intromisión en el honor contra una Diputada se tramita ante el juez
+civil sin autorización del Congreso; si lo que se pretende es procesarla penalmente, sin la
+autorización de la Cámara no hay causa conforme.
+Fuente: CE 71.2 («detenidos», «inculpados ni procesados»); RC art. 11 y RS art. 22.1, que ciñen la
+prerrogativa a la detención y al «procesamiento o resolución judicial equivalente»; LOPJ art.
+56.2.º (BOE-A-1985-12666), que residencia en la Sala de lo Civil las demandas de responsabilidad
+civil por hechos del cargo sin exigir autorización de la Cámara; Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), III.3, que invoca la STC 9/1990:
+«Queda así cerrada de manera definitiva cualquier posibilidad de extender la inmunidad más allá del
+ámbito penal». -/
 def Inmunidad.Conforme (i : Inmunidad) : Prop :=
   i.enPeriodoDeMandato = false ∨
     (i.medida = .detencion ∧ i.flagranteDelito = true) ∨
@@ -1203,7 +1338,26 @@ theorem fuera_del_mandato_no_hay_inmunidad (i : Inmunidad) (h : i.enPeriodoDeMan
   simp [Inmunidad.Conforme, h]
 
 /-- [CE 71.3] En las causas contra Diputados y Senadores es competente la Sala de lo Penal del
-Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`. -/
+Tribunal Supremo. La Sala no se modela: se usa `Organo.tribunalSupremo`.
+Interpretación: el fuero dura mientras se mantiene la condición de Diputado o Senador, salvo que el
+juicio oral se hubiera abierto antes del cese, porque entonces la competencia ya está fijada y no
+decae. `tribunalCompetente` da la Sala que tiene el fuero en las causas contra los miembros de cada
+Cámara y `Aforado` dice si la causa entra en ese fuero: un ex parlamentario cuya causa no llegó a
+juicio oral responde ante el juez ordinario.
+Caso: un Senador deja el escaño en julio y en octubre se dicta el auto de apertura del juicio oral;
+la causa sigue en la Sala de lo Penal. Si la causa no hubiera llegado a juicio oral antes del cese,
+seguiría en el juzgado de instrucción.
+Fuente: CE 71.3 («En las causas contra Diputados y Senadores»); LOPJ art. 57.1.2.º
+(BOE-A-1985-12666): la Sala de lo Penal del Tribunal Supremo conoce «de la instrucción y
+enjuiciamiento de las causas contra ... Diputados y Senadores»; Sinopsis del art. 71
+(https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3: «el fuero sólo entra en juego
+mientras se mantiene la condición de diputado o senador ... si éste está conociendo de una causa
+contra diputado o senador que pierde el mandato, la causa será remitida al órgano jurisdiccional que
+resulte competente en función de la nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala
+Segunda del Tribunal Supremo de 2 de diciembre de 2014: «en las causas con aforados la resolución
+judicial que acuerda la apertura del juicio oral constituye el momento en el que queda
+definitivamente fijada la competencia del Tribunal de enjuiciamiento, aunque con posterioridad a
+dicha fecha se haya perdido la condición de aforado»; ATS de 19 de febrero de 2020, que lo aplica. -/
 def tribunalCompetente (_ : Camara) : Organo := .tribunalSupremo
 
 theorem causas_de_los_miembros_van_al_supremo :
@@ -1211,6 +1365,60 @@ theorem causas_de_los_miembros_van_al_supremo :
       tribunalCompetente .senado = .tribunalSupremo := by decide
 
 example : tribunalCompetente .senado ≠ .tribunalConstitucional := by decide
+
+/-- [CE 71.3] Situación de quien puede estar aforado ante la Sala de lo Penal: si es hoy Diputado o
+Senador y si el juicio oral se abrió antes de perder el escaño. -/
+structure Fuero where
+  /-- ¿Es Diputado o Senador cuando se resuelve la competencia? -/
+  esParlamentario : Bool := true
+  /-- ¿Se dictó el auto de apertura del juicio oral antes del cese? -/
+  juicioOralAbierto : Bool := false
+  deriving Repr, DecidableEq
+
+/-- [CE 71.3] ¿Entra la causa en el fuero de la Sala de lo Penal? Sí mientras se mantiene la
+condición de Diputado o Senador y también, aunque se haya perdido, si el juicio oral ya se había
+abierto al perderla; no cuando ni se es parlamentario ni la causa había llegado a juicio oral.
+Interpretación: la regla de la condición actual es la literal del precepto y la de la Sinopsis; la
+del juicio oral es la que fijó el Tribunal Supremo para que la competencia no se pierda por el cese
+posterior a la apertura del juicio oral.
+Caso: un Diputado al que se abre juicio oral en febrero renuncia al acta en marzo: sigue aforado. Si
+en febrero no hubiera más que diligencias previas, el cese de marzo deja la causa en el juzgado
+ordinario.
+Fuente: Sinopsis del art. 71 (https://constitucion.congreso.es/detalle-articulo?numero=71), IV.3:
+si se sigue una causa «contra persona que accede a dicha condición, el Juzgado o Tribunal que está
+conociendo de la misma, debe inhibirse a favor del Tribunal Supremo», y si el aforado «pierde el
+mandato, la causa será remitida al órgano jurisdiccional que resulte competente en función de la
+nueva situación»; Acuerdo del Pleno no jurisdiccional de la Sala Segunda del Tribunal Supremo de
+2 de diciembre de 2014; ATS de 19 de febrero de 2020. -/
+def Aforado (f : Fuero) : Prop :=
+  f.esParlamentario = true ∨ f.juicioOralAbierto = true
+
+instance (f : Fuero) : Decidable (Aforado f) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+example : Aforado {} := by decide
+example : Aforado { esParlamentario := false, juicioOralAbierto := true } := by decide
+example : ¬ Aforado { esParlamentario := false } := by decide
+
+/-- [CE 71.3] Sin juicio oral abierto, el cese deja fuera del fuero: por lo que se haga después de
+perder el acta responde el juez ordinario, no la Sala de lo Penal. -/
+theorem sin_juicio_oral_el_cese_quita_el_fuero (f : Fuero) (hc : f.esParlamentario = false)
+    (hj : f.juicioOralAbierto = false) : ¬ Aforado f := by
+  simp [Aforado, hc, hj]
+
+/-- [CE 71.3] El auto de apertura del juicio oral fija la competencia: perder el escaño después no
+devuelve la causa al juez ordinario. -/
+theorem el_juicio_oral_fija_el_fuero (f : Fuero) (h : f.juicioOralAbierto = true) : Aforado f :=
+  Or.inr h
+
+/-- [CE 71.1] [CE 71.2] [CE 71.3] El cese en el mandato, si no había juicio oral abierto, deja sin
+fuero y sin inmunidad al ex parlamentario, pero no levanta la inviolabilidad por lo que dijo en el
+cargo. -/
+theorem el_cese_no_levanta_la_inviolabilidad :
+    ¬ Aforado { esParlamentario := false } ∧
+      Inmunidad.Conforme { enPeriodoDeMandato := false } ∧
+      ¬ ({ esOpinion := true, enEjercicioDeSusFunciones := true } : Actuacion).Perseguible := by
+  decide
 
 /-- [CE 71.4] La asignación de los Diputados y Senadores la fija la Cámara respectiva. -/
 def organoQueFijaLaAsignacion (c : Camara) : Organo := .camara c
@@ -1437,26 +1645,68 @@ theorem no_hay_sesion_extraordinaria_con_el_orden_agotado :
 /-- [CE 74.2] Materias en que las Cámaras deciden por separado y, si discrepan, actúa una Comisión
 Mixta. Las dos últimas están en el Título VIII y se citan por remisión. -/
 inductive MateriaDeAcuerdo where
-  /-- [CE 94.1] Autorización previa de las Cortes para obligarse por determinados tratados.
-  -- ENLACE: CE art. 94 (TituloIII.Tratados) -/
+  /-- [CE 94.1] Autorización previa de las Cortes para obligarse por determinados tratados. -/
   | tratados
-  /-- [CE 145.2] Autorización de los acuerdos de cooperación entre Comunidades Autónomas.
-  -- ENLACE: CE art. 145 (TituloVIII) -/
+  /-- [CE 145.2] Autorización de los acuerdos de cooperación entre Comunidades Autónomas. -/
   | acuerdosDeCooperacion
-  /-- [CE 158.2] Distribución de los recursos del Fondo de Compensación.
-  -- ENLACE: CE art. 158 (TituloVIII) -/
+  /-- [CE 158.2] Distribución de los recursos del Fondo de Compensación. -/
   | fondoDeCompensacion
   deriving Repr, DecidableEq
 
-/-- [CE 74.1] Asuntos que pueden someterse a las Cortes Generales. `corona` recoge las
-competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales
-(arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2): para que el asunto sea de los del apartado, el artículo
-ha de estar en el Título II. -/
+/-- [CE 74.1] Competencias no legislativas del Título II que la Constitución atribuye
+expresamente a las Cortes Generales: son las que se ejercen en sesión conjunta, y solo ellas. La
+lista es cerrada: quedan fuera el art. 57.5 —las abdicaciones, renuncias y dudas de sucesión se
+resuelven por ley orgánica, que es materia legislativa— y el art. 65, que no encomienda nada a las
+Cortes.
+Caso: la abdicación de 2014 se hizo por ley orgánica (LO 3/2014), no en sesión conjunta, mientras
+que la proclamación del Rey y su juramento ante las Cortes sí se celebraron en sesión conjunta.
+Fuente: Sinopsis del art. 74 (https://constitucion.congreso.es/detalle-articulo?numero=74), que
+enumera los supuestos —arts. 57.3, 57.4, 59.2, 59.3, 60.1, 61.1, 61.2 (Príncipe heredero y
+Regente) y 63.3— y añade que, al excluir el art. 74.1 las competencias legislativas, «queda fuera
+de su ámbito la ley orgánica prevista en el art. 57.5 CE»; CE art. 57.5 («se resolverán por una ley
+orgánica»). -/
+inductive CompetenciaDeLaCorona where
+  /-- [CE 57.3] Provisión de la sucesión en la Corona, extinguidas todas las líneas llamadas en
+  Derecho. -/
+  | sucesionEnLaCorona
+  /-- [CE 57.4] Prohibición del matrimonio de quien tiene derecho a la sucesión en el trono. -/
+  | prohibicionDeMatrimonio
+  /-- [CE 59.2] Reconocimiento de la inhabilitación del Rey para ejercer su autoridad. -/
+  | inhabilitacionDelRey
+  /-- [CE 59.3] Nombramiento de la Regencia cuando no hay persona a quien corresponda. -/
+  | nombramientoDeLaRegencia
+  /-- [CE 60.1] Nombramiento del tutor del Rey menor. -/
+  | nombramientoDeTutor
+  /-- [CE 61.1] Proclamación del Rey y juramento ante las Cortes Generales. -/
+  | juramentoDelRey
+  /-- [CE 61.2] Juramento del Príncipe heredero al alcanzar la mayoría de edad. -/
+  | juramentoDelPrincipeHeredero
+  /-- [CE 61.2] Juramento del Regente o Regentes al hacerse cargo de sus funciones. -/
+  | juramentoDelRegente
+  /-- [CE 63.3] Autorización previa para que el Rey declare la guerra y haga la paz. -/
+  | declaracionDeGuerraYPaz
+  deriving Repr, DecidableEq
+
+/-- [CE 74.1] Artículo del Título II en que está cada competencia que se decide en sesión
+conjunta. -/
+def articuloDeLaCompetencia : CompetenciaDeLaCorona → Articulo
+  | .sucesionEnLaCorona => 57
+  | .prohibicionDeMatrimonio => 57
+  | .inhabilitacionDelRey => 59
+  | .nombramientoDeLaRegencia => 59
+  | .nombramientoDeTutor => 60
+  | .juramentoDelRey => 61
+  | .juramentoDelPrincipeHeredero => 61
+  | .juramentoDelRegente => 61
+  | .declaracionDeGuerraYPaz => 63
+
+/-- [CE 74.1] Asuntos que pueden someterse a las Cortes Generales. `corona` recoge las competencias
+no legislativas del Título II atribuidas a las Cortes Generales, que son las de
+`CompetenciaDeLaCorona`. -/
 inductive AsuntoCortes where
-  /-- [CE 74.1] Competencia no legislativa del Título II: provisión de la sucesión, Regencia,
-  tutor del Rey y juramentos ante las Cortes.
-  -- ENLACE: CE arts. 57.3, 59.2, 59.3, 60.1, 61.1 y 61.2 (TituloII) -/
-  | corona (a : Articulo)
+  /-- [CE 74.1] Competencia no legislativa del Título II: sucesión, Regencia, tutor del Rey,
+  juramentos y declaración de guerra o paz. -/
+  | corona (c : CompetenciaDeLaCorona)
   /-- [CE 74.1] Asunto legislativo: no va a sesión conjunta. -/
   | legislativo
   /-- [CE 74.2] Decisión de los arts. 94.1, 145.2 y 158.2: mayoría de cada Cámara, no sesión
@@ -1465,19 +1715,31 @@ inductive AsuntoCortes where
   deriving Repr, DecidableEq
 
 /-- [CE 74.1] Las Cámaras se reúnen en sesión conjunta para las competencias no legislativas que
-el Título II atribuye expresamente a las Cortes Generales. Un artículo de otro título no abre la
-sesión conjunta, aunque sea una competencia de las Cortes. -/
+el Título II atribuye expresamente a las Cortes Generales, que son las de la lista cerrada
+`CompetenciaDeLaCorona`: ni el resto del Título II ni un artículo de otro título abren la sesión
+conjunta. -/
 def requiereSesionConjunta : AsuntoCortes → Bool
-  | .corona a => a.enTitulo .ii
+  | .corona _ => true
   | .legislativo => false
   | .acuerdoEntreCamaras _ => false
 
-example : requiereSesionConjunta (.corona 61) := by decide
+example : requiereSesionConjunta (.corona .juramentoDelPrincipeHeredero) := by decide
+example : requiereSesionConjunta (.corona .declaracionDeGuerraYPaz) := by decide
 example : ¬ requiereSesionConjunta .legislativo := by decide
-/-- El art. 1 no está en el Título II: no hay sesión conjunta para decidir sobre él. -/
-example : ¬ requiereSesionConjunta (.corona 1) := by decide
-/-- El art. 149 tampoco. -/
-example : ¬ requiereSesionConjunta (.corona 149) := by decide
+/-- Las decisiones del apartado 2 van por separado, no en sesión conjunta. -/
+example : ¬ requiereSesionConjunta (.acuerdoEntreCamaras .tratados) := by decide
+
+/-- [CE 74.1] Toda competencia de la lista está en el Título II: la sesión conjunta no alcanza a
+competencias de otros títulos. -/
+theorem la_sesion_conjunta_solo_alcanza_al_titulo_ii (c : CompetenciaDeLaCorona) :
+    (articuloDeLaCompetencia c).enTitulo .ii = true := by
+  cases c <;> decide
+
+/-- [CE 74.1] El art. 65 no está en la lista: nada de la Casa del Rey se decide en sesión
+conjunta. -/
+theorem la_casa_del_rey_no_va_a_sesion_conjunta (c : CompetenciaDeLaCorona) :
+    articuloDeLaCompetencia c ≠ 65 := by
+  cases c <;> decide
 
 /-- Los asuntos legislativos no se deciden en sesión conjunta: cada Cámara los vota por
 separado. -/
@@ -1491,11 +1753,11 @@ theorem las_materias_del_apartado_2_no_van_a_sesion_conjunta (m : MateriaDeAcuer
   cases m <;> decide
 
 /-- En sesión conjunta las Cámaras ejercen solo competencias no legislativas del Título II: lo que
-no es del Título II no puede decidirse así. -/
+no es una competencia de la Corona no puede decidirse así. -/
 theorem sesion_conjunta_es_no_legislativa (a : AsuntoCortes)
-    (h : requiereSesionConjunta a = true) : ∃ art, a = .corona art ∧ art.enTitulo .ii = true := by
+    (h : requiereSesionConjunta a = true) : ∃ c, a = .corona c := by
   cases a with
-  | corona art => exact ⟨art, rfl, h⟩
+  | corona c => exact ⟨c, rfl⟩
   | legislativo => simp [requiereSesionConjunta] at h
   | acuerdoEntreCamaras m => cases m <;> simp [requiereSesionConjunta] at h
 
@@ -1511,6 +1773,85 @@ theorem inicia_el_congreso_los_tratados : camaraQueInicia .tratados = .congreso 
 /-- Los acuerdos entre Comunidades Autónomas se tramitan iniciando por el Senado. -/
 theorem inicia_el_senado_la_cooperacion :
     camaraQueInicia .acuerdosDeCooperacion = .senado := by decide
+
+/-! ### Las decisiones del art. 74 frente a las definiciones de los otros títulos
+
+Las competencias de `CompetenciaDeLaCorona` y las materias de `MateriaDeAcuerdo` se definen aquí por
+el art. 74; las reglas de fondo de cada una viven en su título y se importan. Estos teoremas
+comprueban que el modelo de este módulo y el del título correspondiente hablan de lo mismo. -/
+
+/-- [CE 74.2] [CE 94.1] Un tratado político exige autorización previa de las Cortes
+(`TituloIII.Tratados.Tratado.RequiereAutorizacionPrevia`), y esa autorización se decide con
+iniciativa del Congreso y por separado en cada Cámara, no en sesión conjunta. -/
+theorem el_tratado_que_exige_autorizacion_va_por_el_74_2 (t : TituloIII.Tratados.Tratado)
+    (c : TituloIII.Tratados.Criterios) (h : t.politico = true) :
+    t.RequiereAutorizacionPrevia c ∧ requiereSesionConjunta (.acuerdoEntreCamaras .tratados) = false ∧
+      camaraQueInicia .tratados = .congreso :=
+  ⟨Or.inl h, rfl, rfl⟩
+
+/-- [CE 74.2] [CE 145.2] Los acuerdos de cooperación entre Comunidades necesitan siempre
+autorización de las Cortes (`TituloVIII.Convenio.NecesitaAutorizacionDeLasCortes`), que se tramita
+iniciando por el Senado y no en sesión conjunta. -/
+theorem el_acuerdo_de_cooperacion_va_por_el_74_2 (previsto comunicado : Bool) :
+    (TituloVIII.Convenio.mk .acuerdoDeCooperacion previsto comunicado).NecesitaAutorizacionDeLasCortes ∧
+      requiereSesionConjunta (.acuerdoEntreCamaras .acuerdosDeCooperacion) = false ∧
+        camaraQueInicia .acuerdosDeCooperacion = .senado :=
+  ⟨TituloVIII.el_acuerdo_de_cooperacion_siempre_necesita_autorizacion previsto, rfl, rfl⟩
+
+/-- [CE 74.2] [CE 158.2] El Fondo de Compensación conforme al art. 158.2 lo distribuyen las Cortes
+Generales (`TituloVIII.FondoDeCompensacion.Conforme`); la distribución se decide por separado en cada
+Cámara, iniciando por el Senado. -/
+theorem el_fondo_de_compensacion_va_por_el_74_2 (f : TituloVIII.FondoDeCompensacion)
+    (h : f.Conforme) :
+    f.distribuidor = .cortesGenerales ∧
+      requiereSesionConjunta (.acuerdoEntreCamaras .fondoDeCompensacion) = false ∧
+        camaraQueInicia .fondoDeCompensacion = .senado :=
+  ⟨TituloVIII.el_fondo_lo_distribuyen_las_cortes f h, rfl, rfl⟩
+
+/-- [CE 74.1] [CE 57.3] [CE 57.4] [CE 59.2] [CE 59.3] Las competencias de las Cortes sobre la
+sucesión y la Regencia son las que el Título II formaliza: proveer la sucesión extinguidas las líneas
+(`TituloII.via`), prohibir con el Rey el matrimonio del llamado (`TituloII.ExcluidoPorMatrimonio`),
+reconocer la inhabilitación del Rey (`TituloII.regentePorInhabilitacion`) y nombrar la Regencia
+(`TituloII.RegenciaPorLasCortes.Conforme`); todas se ejercen en sesión conjunta. -/
+theorem la_sucesion_y_la_regencia_de_las_cortes_van_en_sesion_conjunta :
+    TituloII.via [] = .cortesGenerales ∧
+      requiereSesionConjunta (.corona .sucesionEnLaCorona) = true ∧
+      ¬ TituloII.ExcluidoPorMatrimonio ⟨true, false, true⟩ ∧
+      TituloII.ExcluidoPorMatrimonio ⟨true, true, true⟩ ∧
+      requiereSesionConjunta (.corona .prohibicionDeMatrimonio) = true ∧
+      (∀ (h padre madre : Option TituloII.Persona) (l : List TituloII.Descendiente)
+        (c : TituloII.Criterios),
+        TituloII.regentePorInhabilitacion false h padre madre l c = none) ∧
+      requiereSesionConjunta (.corona .inhabilitacionDelRey) = true ∧
+      (∀ r : TituloII.RegenciaPorLasCortes, r.Conforme → r.nombradaPorLasCortes = true) ∧
+      requiereSesionConjunta (.corona .nombramientoDeLaRegencia) = true :=
+  ⟨by decide, rfl, by decide, by decide, rfl,
+    fun h padre madre l c => TituloII.sin_las_cortes_no_hay_regencia h padre madre l c, rfl,
+    fun _ h => h.2.1, rfl⟩
+
+/-- [CE 74.1] [CE 61.1] [CE 61.2] [CE 63.3] El juramento ante las Cortes y la autorización de la
+guerra y la paz son las del Título II: el Rey jura ante las Cortes (`TituloII.MomentoDelJuramento`) y
+el art. 62 remite la guerra y la paz a la autorización previa de las Cortes (`TituloII.RequisitoDe`);
+ambos van en sesión conjunta. -/
+theorem el_juramento_y_la_guerra_van_en_sesion_conjunta :
+    ¬ TituloII.MomentoDelJuramento .rey 40 false ∧ TituloII.MomentoDelJuramento .rey 40 true ∧
+      requiereSesionConjunta (.corona .juramentoDelRey) = true ∧
+      requiereSesionConjunta (.corona .juramentoDelPrincipeHeredero) = true ∧
+      requiereSesionConjunta (.corona .juramentoDelRegente) = true ∧
+      TituloII.RequisitoDe .declararLaGuerra = .previaAutorizacionDeLasCortes ∧
+      TituloII.RequisitoDe .hacerLaPaz = .previaAutorizacionDeLasCortes ∧
+      requiereSesionConjunta (.corona .declaracionDeGuerraYPaz) = true :=
+  ⟨by decide, by decide, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- [CE 74.1] [CE 60.1] Nombrar tutor al Rey menor es de las Cortes Generales en defecto de tutor
+testamentario y de progenitor viudo (`TituloII.tutor` con `porLasCortes`), y se decide en sesión
+conjunta. -/
+theorem el_tutor_de_las_cortes_va_en_sesion_conjunta :
+    TituloII.tutor { porLasCortes := some TituloII.elAbuelo } = some TituloII.elAbuelo.persona ∧
+      TituloII.tutor { testamentario := some TituloII.elAbuelo, porLasCortes := some TituloII.laMinistra } =
+        some TituloII.elAbuelo.persona ∧
+      requiereSesionConjunta (.corona .nombramientoDeTutor) = true := by
+  decide
 
 /-- [CE 74.2] Tramitación de una decisión de las del apartado 2 del art. 74. Hay dos votaciones
 sucesivas de las Cámaras —el texto inicial y el que presenta la Comisión Mixta— y, si ninguna
@@ -1920,21 +2261,42 @@ theorem el_gobierno_debe_explicarse (t : TramitacionPeticion) (hr : t.remitidaAl
 
 /-- [CE 78.1] Diputación Permanente de cada Cámara: mínimo de veintiún miembros que representan a
 los grupos parlamentarios en proporción a su importancia numérica. `repartoPorGrupos` es una lista
-de pares (importancia numérica del grupo, puestos que se le asignan). -/
+de pares (importancia numérica del grupo, puestos que se le asignan).
+
+Interpretación: `miembros` cuenta exclusivamente a los representantes de los grupos parlamentarios y
+deja fuera al Presidente de la Cámara, que preside por derecho propio.
+Caso: una Diputación Permanente con 21 representantes de grupos más el Presidente aparte cumple el
+mínimo; computar al Presidente dentro de los 21 dejaría solo 20 representantes de grupos y alteraría
+la proporcionalidad.
+Fuente: RC art. 56.1; RS art. 45.1; Sinopsis del art. 78
+(https://constitucion.congreso.es/detalle-articulo?numero=78): en el Congreso y en el Senado el
+número de miembros fijado no incluye al Presidente de la Cámara. -/
 structure DiputacionPermanente where
   camara : Camara := .congreso
   miembros : Nat := 21
   repartoPorGrupos : List (Nat × Nat) := []
   deriving Repr
 
+/-- [CE 78.2] Presidencia de una Diputación Permanente: corresponde al Presidente de la Cámara
+respectiva, distinto del órgano Cámara en sí.
+
+Interpretación: el modelo distingue al Presidente de la Cámara del órgano Cámara, tal como dice el
+texto y confirman los Reglamentos.
+Caso: la Diputación Permanente del Senado la preside el Presidente del Senado, no el Pleno ni el
+Presidente del Congreso.
+Fuente: CE 78.2; RC art. 56.1 («presidida por la Presidenta o el Presidente del Congreso»); RS art.
+45.1 («presidida por el Presidente del Senado»); Sinopsis del art. 78 (los Presidentes «presiden
+dicho órgano por derecho propio»). -/
+inductive Presidencia where
+  | presidenteDe (c : Camara)
+  deriving Repr, DecidableEq
+
 /-- [CE 78.2] La Diputación Permanente está presidida por el Presidente de la Cámara respectiva. -/
-def presideLaDiputacion (c : Camara) : Organo := .camara c
+def presideLaDiputacion (c : Camara) : Presidencia := .presidenteDe c
 
-theorem la_diputacion_la_preside_su_camara (c : Camara) : presideLaDiputacion c = .camara c := rfl
-
-/-- La Diputación Permanente no la preside el Gobierno ni el Presidente de la otra Cámara. -/
-theorem el_gobierno_no_preside_la_diputacion :
-    presideLaDiputacion .senado ≠ .gobierno := by decide
+/-- La Diputación Permanente del Senado no la preside el Presidente del Congreso ([CE 78.2]). -/
+theorem el_presidente_del_congreso_no_preside_la_diputacion_del_senado :
+    presideLaDiputacion .senado ≠ .presidenteDe .congreso := by decide
 
 /-- [CE 78.1] La Diputación Permanente tiene al menos veintiún miembros y reparte sus puestos entre
 los grupos en proporción a su importancia numérica: los puestos asignados han de ser exactamente los
@@ -1996,22 +2358,40 @@ inductive MotivoSuplencia where
 
 /-- [CE 78.2] Funciones de la Diputación Permanente. -/
 inductive FuncionDiputacion where
-  /-- [CE 73.2] Pedir sesión extraordinaria. -/
+  /-- [CE 73.2] Pedir sesión extraordinaria fuera del período de sesiones. -/
   | pedirSesionExtraordinaria
   /-- [CE 78.2] Asumir las facultades de la Cámara disuelta o con mandato expirado, de acuerdo con
-  los arts. 86 y 116. -- ENLACE: CE art. 86 (TituloIII.Leyes) y art. 116 (TituloV) -/
+  los arts. 86 y 116 (corresponden a la Diputación Permanente del Congreso). Su regla se comprueba contra `TituloV.titularCompetencias` (art. 116.5) y
+  `TituloIII.Leyes.DecretoLey` (art. 86.2) más abajo. -/
   | asumirFacultades (motivo : MotivoSuplencia)
+  /-- [CE 78.2] Tramitar por la Diputación Permanente del Senado un decreto-ley ya convalidado como
+  proyecto de ley por el procedimiento de urgencia, si el Congreso así lo acordó (art. 86.3; RS art.
+  48.2.b). -/
+  | tramitarDecretoLeyConvalidado (motivo : MotivoSuplencia)
   /-- [CE 78.2] Velar por los poderes de la Cámara cuando ésta no está reunida. -/
   | velarPorLosPoderes
   deriving Repr, DecidableEq
 
 /-- [CE 78.2] Estado de la Cámara a efectos de la suplencia por la Diputación Permanente. -/
 structure EstadoCamara where
+  /-- Cámara a la que pertenece la Diputación Permanente. -/
+  camara : Camara := .congreso
   disuelta : Bool := false
   mandatoExpirado : Bool := false
   /-- ¿Está reunida la Cámara? -/
   reunida : Bool := false
+  /-- ¿Se encuentra fuera de período ordinario de sesiones? -/
+  fueraDePeriodoDeSesiones : Bool := false
   deriving Repr, DecidableEq
+
+/-- [CE 78.2] ¿Se da efectivamente en `e` el motivo de suplencia `m` invocado? -/
+def MotivoSuplencia.CorrespondeA (m : MotivoSuplencia) (e : EstadoCamara) : Prop :=
+  match m with
+  | .camaraDisuelta => e.disuelta = true
+  | .mandatoExpirado => e.mandatoExpirado = true
+
+instance (m : MotivoSuplencia) (e : EstadoCamara) : Decidable (m.CorrespondeA e) := by
+  cases m <;> simp only [MotivoSuplencia.CorrespondeA] <;> infer_instance
 
 /-- [CE 78.2] La Diputación Permanente asume las facultades de la Cámara solo si ésta ha sido
 disuelta o su mandato ha expirado. -/
@@ -2022,12 +2402,25 @@ instance (e : EstadoCamara) : Decidable e.HabilitaSuplencia :=
   inferInstanceAs (Decidable (_ ∨ _))
 
 /-- [CE 78.2] ¿Puede la Diputación Permanente ejercer la función `f` en el estado `e`? Pedir
-sesión extraordinaria siempre; asumir facultades solo con la Cámara disuelta o expirada; velar por
-los poderes solo cuando la Cámara no está reunida. -/
+sesión extraordinaria solo fuera del período de sesiones; asumir las facultades de los arts. 86 y
+116 solo la del Congreso cuando concurre el motivo invocado; tramitar un decreto-ley ya convalidado
+solo la del Senado cuando concurre el motivo; velar por los poderes cuando la Cámara no está reunida.
+
+Interpretación: la función del art. 73.2 no opera durante el período ordinario de sesiones, y las
+facultades de convalidación de decretos-leyes (art. 86.2) y estados excepcionales (art. 116)
+corresponden en exclusiva a la Diputación Permanente del Congreso; la del Senado solo puede tramitar
+decretos-leyes ya convalidados si el Congreso acordó tramitarlos como proyectos de ley por el
+procedimiento de urgencia.
+Caso: en marzo, con la Cámara en período ordinario, la Diputación Permanente no puede pedir sesión
+extraordinaria; en agosto, sí. La Diputación Permanente del Senado no puede convalidar un
+decreto-ley ni autorizar el estado de excepción.
+Fuente: RC arts. 57.1.º a) y b) y 57.2.º; RS art. 48.2.a) y b) (reforma de 12 de noviembre de 2025,
+BOE-A-2025-23055); Sinopsis del art. 78. -/
 def FuncionDiputacion.PuedeEjercerla (f : FuncionDiputacion) (e : EstadoCamara) : Prop :=
   match f with
-  | .pedirSesionExtraordinaria => True
-  | .asumirFacultades _ => e.HabilitaSuplencia
+  | .pedirSesionExtraordinaria => e.fueraDePeriodoDeSesiones = true
+  | .asumirFacultades m => e.camara = .congreso ∧ m.CorrespondeA e
+  | .tramitarDecretoLeyConvalidado m => e.camara = .senado ∧ m.CorrespondeA e
   | .velarPorLosPoderes => e.reunida = false
 
 instance (f : FuncionDiputacion) (e : EstadoCamara) : Decidable (f.PuedeEjercerla e) := by
@@ -2035,20 +2428,69 @@ instance (f : FuncionDiputacion) (e : EstadoCamara) : Decidable (f.PuedeEjercerl
 
 example : FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) { disuelta := true } :=
   by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta)
+    { camara := .senado, disuelta := true } := by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta)
+    { mandatoExpirado := true } := by decide
+example : FuncionDiputacion.PuedeEjercerla (.tramitarDecretoLeyConvalidado .camaraDisuelta)
+    { camara := .senado, disuelta := true } := by decide
 example : ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .mandatoExpirado) {} := by decide
 example : FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes {} := by decide
 example : ¬ FuncionDiputacion.PuedeEjercerla .velarPorLosPoderes { reunida := true } := by decide
-example : FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria {} := by decide
+example : FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria
+    { fueraDePeriodoDeSesiones := true } := by decide
+example : ¬ FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria {} := by decide
 
 /-- [CE 78.2] Con la Cámara en pleno funcionamiento (ni disuelta ni expirada), la Diputación
 Permanente no puede asumir sus facultades. -/
-theorem sin_disolver_o_expirar_no_hay_suplencia (e : EstadoCamara) (hd : e.disuelta = false)
-    (hm : e.mandatoExpirado = false) :
-    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades .camaraDisuelta) e := by
-  simp [FuncionDiputacion.PuedeEjercerla, EstadoCamara.HabilitaSuplencia, hd, hm]
+theorem sin_disolver_o_expirar_no_hay_suplencia (e : EstadoCamara) (m : MotivoSuplencia)
+    (hd : e.disuelta = false) (hm : e.mandatoExpirado = false) :
+    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades m) e := by
+  cases m <;> simp [FuncionDiputacion.PuedeEjercerla, MotivoSuplencia.CorrespondeA, hd, hm]
+
+/-- [CE 78.2] La Diputación Permanente del Senado no puede asumir las facultades de los arts. 86.2
+y 116, que corresponden en exclusiva al Congreso. -/
+theorem el_senado_no_asume_facultades_del_86_y_116 (e : EstadoCamara) (m : MotivoSuplencia)
+    (hs : e.camara = .senado) :
+    ¬ FuncionDiputacion.PuedeEjercerla (.asumirFacultades m) e := by
+  simp [FuncionDiputacion.PuedeEjercerla, hs]
+
+/-- [CE 78.2] [CE 116.5] Cuando el art. 116.5 atribuye a la Diputación Permanente las competencias
+del Congreso (`TituloV.titularCompetencias`), la Cámara está disuelta o con el mandato expirado: el
+mismo requisito que este módulo exige a `asumirFacultades`. -/
+theorem la_asuncion_del_116_5_habilita_la_suplencia (e : EstadoCamara) (s : Bool)
+    (h : TituloV.titularCompetencias e.disuelta e.mandatoExpirado s = .diputacionPermanente) :
+    e.HabilitaSuplencia := by
+  unfold EstadoCamara.HabilitaSuplencia
+  cases hd : e.disuelta <;> cases hm : e.mandatoExpirado <;> cases s <;>
+    simp_all [TituloV.titularCompetencias]
+
+/-- [CE 78.2] [CE 86.2] La convalidación de un decreto-ley por la Diputación Permanente del Congreso
+no suple la convocatoria que el art. 86.2 exige al Congreso no reunido
+(`TituloIII.Leyes.DecretoLey.SometidoAlCongreso`): sin Congreso reunido, el sometimiento depende de
+que se le haya convocado al efecto. -/
+theorem sin_congreso_reunido_el_sometimiento_es_la_convocatoria (d : TituloIII.Leyes.DecretoLey)
+    (h : d.congresoReunido = false) :
+    d.SometidoAlCongreso ↔ d.congresoConvocadoAlEfecto = true := by
+  simp [TituloIII.Leyes.DecretoLey.SometidoAlCongreso, h]
+
+/-- [CE 78.2] En período ordinario de sesiones la Diputación Permanente no puede pedir sesión
+extraordinaria. -/
+theorem en_periodo_ordinario_no_cabe_pedir_sesion_extraordinaria (e : EstadoCamara)
+    (h : e.fueraDePeriodoDeSesiones = false) :
+    ¬ FuncionDiputacion.PuedeEjercerla .pedirSesionExtraordinaria e := by
+  simp [FuncionDiputacion.PuedeEjercerla, h]
 
 /-- [CE 78.3] ¿Sigue la Diputación Permanente en funciones? Expirado el mandato o disuelta la
-Cámara, sigue mientras no se hayan constituido las nuevas Cortes Generales. -/
+Cámara, sigue mientras no se hayan constituido las nuevas Cortes Generales.
+
+Simplificación: se modela la continuidad del órgano hasta la constitución de las nuevas Cortes, pero
+no la prórroga individual de la condición y prerrogativas de los parlamentarios que integran la
+Diputación Permanente.
+Caso: un Diputado miembro de la Diputación Permanente saliente conserva su condición y sus
+prerrogativas parlamentarias tras la disolución hasta la constitución de las nuevas Cortes; el modelo
+no representa ese estatuto individual.
+Fuente: RC art. 22.3; RS art. 46; STC 76/1989. -/
 def sigueEnFunciones (e : EstadoCamara) (nuevasCortesConstituidas : Bool) : Prop :=
   e.HabilitaSuplencia ∧ nuevasCortesConstituidas = false
 
@@ -2071,34 +2513,50 @@ theorem la_diputacion_cesa_con_las_nuevas_cortes (e : EstadoCamara) :
     ¬ sigueEnFunciones e true := by
   simp [sigueEnFunciones]
 
-/-- Con la Cámara en pleno funcionamiento no hay Diputación Permanente en funciones, aunque las
-nuevas Cortes no estén constituidas. -/
-theorem con_la_camara_en_funciones_no_hay_diputacion_activa :
+/-- Con la Cámara en pleno funcionamiento la Diputación Permanente existe en latencia, pero no está
+en el régimen de continuidad en funciones del art. 78.3, aunque las nuevas Cortes no estén
+constituidas. -/
+theorem con_la_camara_en_funciones_la_diputacion_no_esta_en_funciones :
     ¬ sigueEnFunciones {} false := by decide
 
 /-- [CE 78.4] Reunida la Cámara, la Diputación Permanente da cuenta de los asuntos tratados y de
 sus decisiones. -/
 structure InformeDiputacion where
   camaraReunida : Bool := true
+  /-- ¿Hubo asuntos tratados o decisiones adoptadas por la Diputación Permanente? -/
+  hayAsuntosTratados : Bool := true
   /-- ¿Ha dado cuenta de los asuntos y decisiones? -/
   daCuenta : Bool := false
   deriving Repr, DecidableEq
 
-/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente ha de dar cuenta. -/
+/-- [CE 78.4] Reunida la Cámara, la Diputación Permanente ha de dar cuenta si hubo asuntos tratados
+o decisiones adoptadas.
+
+Interpretación: se sigue la lectura literal del art. 78.4 («reunida la Cámara») acotada a que haya
+asuntos tratados; el RC art. 59 la circunscribe además a la constitución tras elecciones generales,
+mientras que la práctica del Senado incluye la lectura del informe en la Junta Preparatoria.
+Caso: una Cámara reunida en marzo tras un receso sin asuntos tratados por la Diputación Permanente no
+exige informe; si la Diputación adoptó decisiones durante el receso o la disolución, sí ha de dar
+cuenta.
+Fuente: CE 78.4; RC art. 59; Sinopsis del art. 78
+(https://constitucion.congreso.es/detalle-articulo?numero=78). -/
 def InformeDiputacion.Conforme (i : InformeDiputacion) : Prop :=
-  i.camaraReunida = true → i.daCuenta = true
+  i.camaraReunida = true → i.hayAsuntosTratados = true → i.daCuenta = true
 
 instance (i : InformeDiputacion) : Decidable i.Conforme :=
-  inferInstanceAs (Decidable (_ → _))
+  inferInstanceAs (Decidable (_ → _ → _))
 
 example : InformeDiputacion.Conforme { camaraReunida := true, daCuenta := true } := by decide
 example : ¬ InformeDiputacion.Conforme { camaraReunida := true } := by decide
+example : InformeDiputacion.Conforme { camaraReunida := true, hayAsuntosTratados := false } := by
+  decide
 example : InformeDiputacion.Conforme { camaraReunida := false } := by decide
 
-/-- [CE 78.4] La Cámara reunida sin informe de la Diputación Permanente incumple el art. 78.4. -/
+/-- [CE 78.4] La Cámara reunida sin informe de la Diputación Permanente cuando hubo asuntos tratados
+incumple el art. 78.4. -/
 theorem la_camara_reunida_exige_informe (i : InformeDiputacion) (hr : i.camaraReunida = true)
-    (hd : i.daCuenta = false) : ¬ i.Conforme := by
-  simp [InformeDiputacion.Conforme, hr, hd]
+    (ha : i.hayAsuntosTratados = true) (hd : i.daCuenta = false) : ¬ i.Conforme := by
+  simp [InformeDiputacion.Conforme, hr, ha, hd]
 
 /-! ## Quórum y mayorías (art. 79)
 
@@ -2120,11 +2578,11 @@ example : ¬ mayoriaDeLosPresentes
     { miembros := 350, aFavor := 90, enContra := 0, abstenciones := 100 }
     { abstencionesCuentanEnContra := true } := by decide
 
-/-- [CE 79.2] En una votación sin abstenciones y coherente las dos lecturas coinciden: más de la
-mitad de los presentes es exactamente más votos a favor que en contra. La coherencia es la condición
-de posibilidad que `Mayoria.Alcanza` exige; sin ella no hay mayoría que comparar. -/
+/-- [CE 79.2] En una votación sin abstenciones las dos lecturas coinciden: más de la mitad de los
+presentes es exactamente más votos a favor que en contra. La coherencia no hace falta suponerla, porque
+las dos lecturas la exigen. -/
 theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterios)
-    (hc : v.Coherente) (h : v.abstenciones = 0) :
+    (h : v.abstenciones = 0) :
     mayoriaDeLosPresentes v c ↔ Mayoria.simple.Alcanza v := by
   cases c with
   | mk b _ =>
@@ -2133,8 +2591,8 @@ theorem las_lecturas_solo_difieren_con_abstenciones (v : Votacion) (c : Criterio
     · simp only [mayoriaDeLosPresentes, Mayoria.deLosPresentes, Votacion.presentes,
         Mayoria.Alcanza, h, Nat.add_zero]
       constructor
-      · intro h2; exact ⟨hc, by omega⟩
-      · intro h2; omega
+      · intro h2; exact ⟨h2.1, by omega⟩
+      · intro h2; exact ⟨h2.1, by omega⟩
 
 /-- Más de la mitad de los miembros de la Cámara implica quórum: quien tiene mayoría absoluta en
 una votación coherente siempre puede adoptar acuerdos. -/

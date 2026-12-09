@@ -57,39 +57,18 @@ que la variante se obtenga con `{ … with … }` de un solo campo.
 Los plazos se cuentan con `calendarioDeLosFlujos`, que se declara en este módulo y no en el núcleo:
 día 0 es lunes, sábados y domingos no son hábiles (los mismos que `Calendario.conFinesDeSemana`) y
 los meses van de fecha a fecha. Donde el módulo del paso no recibe un `Calendario` sino el número de
-días ya computado (`IntervencionSenado.dias`, `dosMeses`, `SolicitudReferendum.dias`), el flujo le
-pasa el número que ese calendario produce, y lo dice en cada caso.
+días ya computado (`IntervencionSenado.dias`, `dosMeses`), el flujo le pasa el número que ese
+calendario produce, y lo dice en cada caso. `SolicitudReferendum.dias` es también un número ya
+computado, pero de días hábiles y con los sábados por hábiles: el flujo lo cuenta con
+`calendarioDel167_3.habilesEntre`, que es el cómputo del Reglamento del Senado (arts. 157 y 69.2).
 
 ## Desajustes del modelo y lagunas encontrados
 
-Desajuste del modelo: la declaración del Tribunal Constitucional del [CE 95.2] y el dato «contiene
-estipulaciones contrarias a la Constitución» del [CE 95.1] son campos independientes en
-`TituloIII.Tratados`: nada obliga a que `Requerimiento.declaracion` y
-`Tratado.contrarioALaConstitucion` digan lo mismo, de modo que un tratado declarado contrario por el
-Tribunal podría prestar su consentimiento si el dato se deja en `false`. Este módulo lo ata con
-`EscenarioTratado.DeclaracionCoherente`; la comprobación debería vivir en el módulo del título.
-Caso: el Tribunal declara que hay contradicción (`declaracion := some true`) y el tratado lleva
-`contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo la comprobación de
-coherencia del flujo lo detiene.
-Fuente: texto de los arts. 95.1 y 95.2, que hacen de la declaración del Tribunal el presupuesto de la
-celebración.
-
-Desajuste del modelo: la disolución del [CE 99.5] y el calendario electoral del [CE 68.6] no están
-conectados en ningún módulo. `TituloIII.Camaras.CalendarioElectoral` cuenta los treinta a sesenta días
-desde `finMandato` y el [CE 68.4] hace terminar el mandato «el día de la disolución de la Cámara»,
-pero no hay ninguna función que lleve del decreto de disolución de `TituloV` a `finMandato`; el flujo
-lo fija a mano en `EscenarioInvestidura.elecciones`, con `finMandato := diaDisolucion`.
-Caso: disolución decretada el día 60 y elecciones el día 105: el flujo comprueba los cuarenta y cinco
-días del art. 68.6, pero lo que hace de «fin del mandato» es un dato del escenario y no el resultado
-del art. 99.5.
-Fuente: texto de los arts. 68.4, 68.6 y 99.5.
-
-Desajuste del modelo: `TituloX.HayReferendumOrdinario` es un existencial sobre una lista y su módulo no
-le da instancia `Decidable`, de modo que el paso del [CE 167.3] no se puede comprobar con `decide` sin
-declararla. La instancia se declara abajo, marcada como propuesta para `TituloX`.
-Caso: con `[⟨.congreso, 35, 350, 15⟩]` como lista de solicitudes, la comprobación del referéndum exige
-la instancia que el título no trae.
-Fuente: `LeyEspanola/CE/TituloX.lean`, `HayReferendumOrdinario`, sin instancia `Decidable`.
+Desajustes resueltos en los módulos de origen: la declaración del Tribunal del [CE 95.2] llega ahora a
+`TituloIII.Tratados.Consentimiento` (campo `declaracionDelTribunal`, que `Admisible` lee), la
+disolución del [CE 99.5] se lleva al calendario del [CE 68.6] con
+`TituloIII.Camaras.CalendarioElectoral.trasLaDisolucion` y los días hasta que el Congreso se pronuncia
+sobre las enmiendas del [CE 90.2] son el campo `IntervencionSenado.diasDesdeLasEnmiendas`.
 
 Fricción: el [CE 90.2] levanta el veto del Senado por mayoría simple transcurridos dos meses,
 cualquiera que sea la clase de ley, mientras que el [CE 81.2] exige la mayoría absoluta del Congreso en
@@ -104,12 +83,18 @@ Fuente: CE arts. 81.2 y 90.2; Reglamento del Congreso, art. 132.1.ª; Sinopsis d
 
 Laguna: el [CE 91] manda al Rey sancionar «en el plazo de quince días» las leyes aprobadas por las
 Cortes, pero no dice qué ocurre si el plazo pasa sin sanción ni si esos quince días son naturales o
-hábiles. El modelo solo comprueba `Sancion.dias ≤ 15` y no puede decir que la ley deje de serlo, porque
-el texto no lo dice.
-Caso: sanción el día vigésimo desde la aprobación por las Cortes: `Sancion.Valida` es falso y, sin
-embargo, el texto no priva de eficacia a la ley sancionada tarde.
-Fuente: texto del art. 91 y Reglamento del Congreso, art. 90.1, que cuenta en días hábiles solo «los
-plazos señalados por días en este Reglamento».
+hábiles. El modelo separa la sanción hecha —`Sancion.Hecha`, los tres actos que el precepto pide del
+Rey— del plazo en que ha de hacerse, y hace de la sanción hecha, y no del plazo, la condición de
+`LeyPublicada`: el plazo es un mandato dirigido al Rey, que además responde de su cumplimiento ante las
+Cámaras, y no una condición de validez de la ley. El flujo, en cambio, sí exige que el escenario cumpla
+el plazo, porque su tarea es comprobar el encadenamiento de todos los pasos; lo que no puede es deducir
+de ahí que la ley sancionada tarde no sea ley.
+Caso: sanción el día vigésimo desde la aprobación por las Cortes: el escenario deja de ser conforme
+—incumple el art. 91— y, sin embargo, `LeyPublicada` sigue siendo verdadero, porque la sanción tardía
+está hecha y el texto no la priva de eficacia.
+Fuente: texto del art. 91; CE arts. 56.3 y 64.1 (los actos del Rey van refrendados y la responsabilidad
+es de quien los refrenda, no del plazo); Reglamento del Congreso, art. 90.1, que cuenta en días hábiles
+solo «los plazos señalados por días en este Reglamento».
 
 Laguna: el [CE 116.5] prohíbe disolver el Congreso mientras esté declarado un estado del art. 116, pero
 no dice qué pasa si la disolución ya está decretada —y las elecciones convocadas— cuando el estado se
@@ -120,14 +105,17 @@ Caso: decreto de disolución el día 5 con elecciones el día 50 y estado de exc
 adelante.
 Fuente: texto del art. 116.5, que no distingue la disolución decretada de la que se pretende decretar.
 
-Interpretación: los quince días del [CE 167.3] se cuentan en días naturales, porque
-`SolicitudReferendum.dias` es un dato y no recibe `Calendario`; el Reglamento del Congreso cuenta en
-días hábiles los plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no
-es uno de ellos.
-Caso: reforma aprobada el día 4 —viernes— y solicitud de referéndum el día 20: son dieciséis días
-naturales y el modelo la tiene por extemporánea; contados en días hábiles serían doce y cabría.
-Fuente: CE art. 167.3 y Reglamento del Congreso, art. 90.1; Sinopsis del art. 167
-(https://constitucion.congreso.es/detalle-articulo?numero=167), que no fija el cómputo.
+Interpretación: los quince días del [CE 167.3] son hábiles, contados desde el día siguiente al de la
+aprobación y con los sábados como hábiles. El Reglamento del Congreso cuenta en días hábiles solo los
+plazos «señalados por días en este Reglamento» (art. 90.1) y el de la Constitución no es uno de ellos,
+pero el del Senado —que es el que desarrolla la solicitud de referéndum— computa en hábiles todos los
+días salvo previsión en contra y tiene por tales los sábados (art. 69.2, con el art. 157 para el plazo
+del 167.3).
+Caso: la reforma del art. 49 se aprobó por el Senado el 25 de enero de 2024 y el plazo se cerró el 12
+de febrero —quince días hábiles— y no el 9 de febrero, que es lo que darían quince días naturales.
+Fuente: Reglamento del Senado, arts. 157 y 69.2; Sinopsis del art. 167
+(https://constitucion.congreso.es/detalle-articulo?numero=167), que data el cierre de los plazos del
+167.3 el 19 de agosto de 1992, el 12 de febrero de 2024 y el 12 de mayo de 2026.
 
 Simplificación: los dos meses de `calendarioDeLosFlujos` son sesenta días, salvo contados desde el 1 de
 enero —día 0—, que son cincuenta y nueve, para que el cómputo de fecha a fecha no sea siempre el mismo
@@ -168,21 +156,25 @@ julio (día 181). -/
 example : calendarioDeLosFlujos.masMeses 0 2 = 59 ∧ calendarioDeLosFlujos.masMeses 181 2 = 241 := by
   decide
 
-/-- [CE 90.2] Día en que las Cortes aprueban definitivamente el texto que sale del Senado: el del
-acuerdo del Senado si no hubo veto y el de la ratificación del Congreso si lo hubo. Es el día desde el
-que el [CE 91] cuenta los quince días de la sanción. -/
+/-- [CE 90.2] Día en que las Cortes aprueban definitivamente el texto que sale del Senado, desde el que
+el [CE 91] cuenta los quince días de la sanción: es `IntervencionSenado.diaDeAprobacionPorLasCortes`, del
+módulo del título, que ya trae los días del veto y los del pronunciamiento sobre las enmiendas. -/
 def diaDeAprobacionPorLasCortes (i : TituloIII.Leyes.IntervencionSenado) : Dia :=
-  if i.acuerdo = .veto then i.dias + i.diasDesdeElVeto else i.dias
+  i.diaDeAprobacionPorLasCortes
 
 /-- [CE 91] La sanción que sigue al paso por el Senado: los días del art. 91 se cuentan desde la
 aprobación por las Cortes, que es el resultado del paso anterior.
 Simplificación: los tres actos del art. 91 —sancionar, promulgar y ordenar la publicación— se dan por
-hechos, porque lo que el flujo comprueba es el plazo y el encadenamiento; el escenario pone el día de
-la sanción y la resta da los días transcurridos.
+hechos, porque lo que el flujo comprueba es el plazo y el encadenamiento; el escenario pone el día de la
+sanción y la resta da los días transcurridos. Y el viaje del texto aprobado hasta el Rey no se modela:
+el art. 91 cuenta desde que el Rey lo recibe y el flujo supone que lo recibe el mismo día en que las
+Cortes lo aprueban, de modo que la sanción del día 16 de un texto que tardó un día en llegar sería
+conforme en la realidad y no aquí.
 Caso: texto aprobado por las Cortes el día 60 y sancionado el 70: diez días, dentro de los quince.
-Fuente: texto del art. 91. -/
-def sancionDesde (i : TituloIII.Leyes.IntervencionSenado) (diaSancion : Dia) :
-    TituloIII.Leyes.Sancion :=
+Fuente: texto del art. 91; Sinopsis del art. 91
+(https://constitucion.congreso.es/detalle-articulo?numero=91), que cuenta el plazo desde la recepción
+del texto por el Rey. -/
+def sancionDesde (i : TituloIII.Leyes.IntervencionSenado) (diaSancion : Dia) : TituloIII.Leyes.Sancion :=
   { dias := diaSancion - diaDeAprobacionPorLasCortes i
     sancionada := true
     promulgada := true
@@ -246,7 +238,7 @@ structure EscenarioLeyOrdinaria where
   /-- [CE 89.1] El Reglamento de la Cámara por el que se tramita. -/
   reglamento : TituloIII.Leyes.Reglamento := {}
   /-- [CE 89.2] La proposición, cuando la iniciativa no es del Gobierno. -/
-  proposicion : TituloIII.Leyes.ProposicionDeLey := ⟨.congreso, .congreso⟩
+  proposicion : TituloIII.Leyes.ProposicionDeLey := ⟨.congreso, .congreso, false⟩
   /-- [CE 90.1] [CE 90.2] Lo que el Senado hace con el texto recibido. -/
   senado : TituloIII.Leyes.IntervencionSenado
   /-- [CE 90.2] Los dos meses del Senado, ya computados en días de este calendario. -/
@@ -259,7 +251,8 @@ namespace EscenarioLeyOrdinaria
 
 /-- [CE 90.2] El día en que las Cortes aprueban el texto definitivo, que alimenta el plazo del
 art. 91. -/
-def diaAprobacion (e : EscenarioLeyOrdinaria) : Dia := diaDeAprobacionPorLasCortes e.senado
+def diaAprobacion (e : EscenarioLeyOrdinaria) : Dia :=
+  diaDeAprobacionPorLasCortes e.senado
 
 /-- [CE 91] La sanción de ese texto, con los días contados desde la aprobación por las Cortes. -/
 def sancion (e : EscenarioLeyOrdinaria) : TituloIII.Leyes.Sancion :=
@@ -310,6 +303,16 @@ de los quince del art. 91. -/
 example : ¬ ({ leyOrdinariaDelGobierno with diaSancion := 90 } : EscenarioLeyOrdinaria).Conforme := by
   decide
 
+/-- [CE 91] La sanción tardía no deshace la ley: el mismo escenario, que no cumple el plazo de los quince
+días, tiene la sanción hecha y la ley publicada, porque lo que publica la ley es `Sancion.Hecha` y no
+`Sancion.EnPlazo`. -/
+example :
+    ({ leyOrdinariaDelGobierno with diaSancion := 90 } : EscenarioLeyOrdinaria).sancion.Hecha ∧
+      TituloIII.Leyes.LeyPublicada
+        ({ leyOrdinariaDelGobierno with diaSancion := 90 } : EscenarioLeyOrdinaria).senado
+        ({ leyOrdinariaDelGobierno with diaSancion := 90 } : EscenarioLeyOrdinaria).sancion 61 := by
+  decide
+
 /-- [CE 90.2] Variante con un solo fallo: el Congreso ratifica el texto inicial con 170 votos a favor y
 165 en contra —mayoría simple— el día 20 desde la interposición del veto, cuando todavía no han pasado
 dos meses. La mayoría simple solo levanta el veto pasado ese plazo, así que el veto sigue en pie y el
@@ -338,20 +341,22 @@ example :
   decide
 
 /-- [CE 88] [CE 90.2] [CE 91] Un escenario conforme publica la ley del art. 91: la conjunción de los
-pasos no deja ninguna vía en la que la ley se publique sin haber pasado por el Senado. -/
+pasos no deja ninguna vía en la que la ley se publique sin haber pasado por el Senado. Lo que hace la
+ley es la sanción hecha —sancionar, promulgar y ordenar la publicación— y no el plazo: el `Conforme`
+del flujo comprueba además los quince días, pero `LeyPublicada` se cumple con `Sancion.Hecha`. -/
 theorem el_escenario_publica_la_ley (e : EscenarioLeyOrdinaria) (h : e.Conforme) :
     TituloIII.Leyes.LeyPublicada e.senado e.sancion e.dosMeses := by
   obtain ⟨-, -, -, -, hsenado, -, hsancion⟩ := h
-  exact ⟨hsenado, hsancion⟩
+  exact ⟨hsenado, hsancion.1⟩
 
 /-- [CE 89.1] [CE 89.2] Variante con un solo fallo en la tramitación: el Senado toma en consideración la
 proposición y el Reglamento pretende tramitarla en el propio Senado. El art. 89.2 la manda al Congreso y
 el flujo se corta antes del paso por el Senado del art. 90. -/
 example :
     ¬ ({ leyOrdinariaDelGobierno with
-          proposicion := ⟨.senado, .senado⟩ } : EscenarioLeyOrdinaria).proposicion.SeRemiteAlCongreso ∧
+          proposicion := ⟨.senado, .senado, false⟩ } : EscenarioLeyOrdinaria).proposicion.SeRemiteAlCongreso ∧
       ¬ ({ leyOrdinariaDelGobierno with
-            proposicion := ⟨.senado, .senado⟩ } : EscenarioLeyOrdinaria).Conforme := by
+            proposicion := ⟨.senado, .senado, false⟩ } : EscenarioLeyOrdinaria).Conforme := by
   decide
 
 /-- [CE 89.1] Un Reglamento que, con la excusa de la prioridad de los proyectos de ley, cerrara la
@@ -362,10 +367,10 @@ example :
         EscenarioLeyOrdinaria).Conforme := by
   decide
 
-/-- [CE 91] Sin sanción válida no hay ley publicada, aunque el escenario tenga todos los demás pasos: la
-comprobación del art. 91 no se puede sustituir por la del art. 90. -/
+/-- [CE 91] Sin sanción hecha no hay ley publicada, aunque el escenario tenga todos los demás pasos: la
+comprobación del art. 91 no se puede sustituir por la del art. 90, y el plazo no entra en ella. -/
 theorem sin_la_sancion_no_hay_ley (e : EscenarioLeyOrdinaria)
-    (h : ¬ e.sancion.Valida) : ¬ TituloIII.Leyes.LeyPublicada e.senado e.sancion e.dosMeses :=
+    (h : ¬ e.sancion.Hecha) : ¬ TituloIII.Leyes.LeyPublicada e.senado e.sancion e.dosMeses :=
   TituloIII.Leyes.sin_sancion_no_hay_ley e.senado e.sancion e.dosMeses h
 
 /-! ## Flujo 2. Ley orgánica: [CE 81] con el mismo recorrido del [CE 90] -/
@@ -430,7 +435,8 @@ def Conforme (e : EscenarioLeyOrganica) : Prop :=
   e.iniciativa.Conforme ∧ e.materia.ReservadaALeyOrganica ∧ e.proyecto.Conforme ∧
     TituloIII.Leyes.AprobadaLeyOrganica ⟨e.votacionFinal, e.sobreElConjunto⟩ ∧
       SuperaComoOrganica e.votacionFinal e.senado e.dosMeses ∧
-        diaDeAprobacionPorLasCortes e.senadoConLaVotacion ≤ e.diaSancion ∧ e.sancion.Valida
+        diaDeAprobacionPorLasCortes e.senadoConLaVotacion ≤ e.diaSancion ∧
+          e.sancion.Valida
 
 instance (e : EscenarioLeyOrganica) : Decidable e.Conforme := by
   unfold Conforme
@@ -596,15 +602,19 @@ theorem el_decreto_ley_vedado_no_se_convalida (d : TituloIII.Leyes.DecretoLey)
 
 /-! ## Flujo 4. Reforma constitucional: [CE 166], [CE 169], [CE 167] y [CE 168] -/
 
-/-- [CE 167.3] Instancia que falta en `TituloX`: sin ella, el referéndum del procedimiento ordinario no
-se puede comprobar con `decide`. Es una propuesta para ese módulo, que este fichero no toca.
-Caso: `HayReferendumOrdinario [⟨.congreso, 35, 350, 15⟩]` se decide aquí y no con la instancia del
-título, que no existe.
-Fuente: `LeyEspanola/CE/TituloX.lean`. -/
-instance (solicitudes : List TituloX.SolicitudReferendum) :
-    Decidable (TituloX.HayReferendumOrdinario solicitudes) := by
-  unfold TituloX.HayReferendumOrdinario
-  infer_instance
+/-- Calendario con que se cuenta el plazo del [CE 167.3]: los sábados son hábiles y los domingos no, que
+es el cómputo del Reglamento del Senado —los plazos por días se cuentan en hábiles salvo previsión en
+contra y los sábados son hábiles (arts. 69.2 y 157)— y el que el modelo del art. 167.3 adopta para las
+dos Cámaras. Los meses van de fecha a fecha como en `calendarioDeLosFlujos`.
+Simplificación: el calendario no tiene festivos, de modo que un festivo en medio retrasaría el cierre
+del plazo un día y aquí no se ve; los quince días se cuentan desde el día siguiente a la aprobación,
+como todos los plazos por días.
+Caso: aprobación el día 100 —lunes— y solicitud el 119 —también lunes—: diecinueve días de fecha a fecha
+pero dieciséis hábiles, porque los domingos 104, 111 y 118 no cuentan; el sábado 117 sí cuenta.
+Fuente: Reglamento del Senado, arts. 69.2 y 157; CE art. 167.3. -/
+def calendarioDel167_3 : Calendario where
+  habil d := d % 7 ≠ 6
+  masMeses := calendarioDeLosFlujos.masMeses
 
 /-- Escenario de una reforma constitucional por el procedimiento ordinario: la coyuntura, el sujeto que
 la inicia, los artículos que revisa, la votación final de cada Cámara y las dos fechas del referéndum
@@ -618,9 +628,11 @@ structure EscenarioReformaOrdinaria where
   propuesta : TituloX.Propuesta
   /-- [CE 167.1] [CE 167.2] Votación final de cada Cámara sobre el mismo texto. -/
   votacion : TituloX.VotacionCortes
-  /-- [CE 167.3] Día de la aprobación por las Cortes. -/
+  /-- [CE 167.3] Día de la aprobación por las Cortes: desde el día siguiente corren los quince días
+  hábiles del plazo para pedir el referéndum. -/
   diaAprobacion : Dia
-  /-- [CE 167.3] Día de la solicitud de referéndum. -/
+  /-- [CE 167.3] Día de la solicitud de referéndum: los días hábiles que lo separan de la aprobación
+  son el `dias` que recibe `SolicitudReferendum`. -/
   diaSolicitud : Dia
   /-- [CE 167.3] Diputados que la solicitan. -/
   solicitantesCongreso : Nat
@@ -630,23 +642,25 @@ structure EscenarioReformaOrdinaria where
 
 namespace EscenarioReformaOrdinaria
 
-/-- [CE 167.3] Las dos solicitudes posibles, del Congreso y del Senado, con los días que han pasado desde
-la aprobación: el plazo del art. 167.3 se mide con esas dos fechas.
-Simplificación: los días salen de la resta de los dos días del escenario, que trunca en cero, de modo que
-una solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el escenario pone siempre la
-solicitud después de la aprobación.
-Caso: solicitud el día 116 con aprobación el 100: dieciséis días, fuera del plazo; con aprobación el 120,
-la resta daría cero y la solicitud pasaría.
-Fuente: texto del art. 167.3. -/
+/-- [CE 167.3] Las dos solicitudes posibles, del Congreso y del Senado, con los días hábiles que han
+pasado desde la aprobación: el plazo del art. 167.3 se mide con esas dos fechas y el calendario del
+precepto, que tiene los sábados por hábiles.
+Simplificación: el cómputo salta solo los domingos, porque el calendario no tiene festivos, y trunca en
+cero, de modo que una solicitud anterior a la aprobación contaría cero días y pasaría el plazo; el
+escenario pone siempre la solicitud después de la aprobación.
+Caso: aprobación el día 100 y solicitud el 110: nueve días hábiles —el domingo 104 no cuenta—, dentro de
+los quince; la del 119 son dieciséis —los domingos 104, 111 y 118 no cuentan— y queda fuera.
+Fuente: CE art. 167.3; Reglamento del Senado, arts. 157 y 69.2, que computan el plazo del 167.3 en días
+hábiles y tienen por hábiles los sábados. -/
 def solicitudes (e : EscenarioReformaOrdinaria) : List TituloX.SolicitudReferendum :=
   [ { camara := .congreso
       solicitantes := e.solicitantesCongreso
       miembros := 350
-      dias := e.diaSolicitud - e.diaAprobacion },
+      dias := calendarioDel167_3.habilesEntre e.diaAprobacion e.diaSolicitud },
     { camara := .senado
       solicitantes := e.solicitantesSenado
       miembros := 265
-      dias := e.diaSolicitud - e.diaAprobacion } ]
+      dias := calendarioDel167_3.habilesEntre e.diaAprobacion e.diaSolicitud } ]
 
 /-- [CE 166] [CE 167.1] [CE 167.2] [CE 169] La reforma queda aprobada si puede iniciarse en esa
 coyuntura, el procedimiento que le corresponde es el ordinario del art. 167 y las Cámaras la aprueban
@@ -660,7 +674,7 @@ instance (e : EscenarioReformaOrdinaria) : Decidable e.Aprobada := by
   infer_instance
 
 /-- [CE 167.3] El escenario es conforme si la reforma queda aprobada y alguien pide el referéndum en los
-quince días siguientes. -/
+quince días hábiles siguientes. -/
 def Conforme (e : EscenarioReformaOrdinaria) : Prop :=
   e.Aprobada ∧ TituloX.HayReferendumOrdinario e.solicitudes
 
@@ -672,7 +686,7 @@ end EscenarioReformaOrdinaria
 
 /-- [CE 166] [CE 167.1] [CE 167.3] La reforma del art. 49 por el procedimiento ordinario —no está en las
 partes protegidas del art. 168.1—: tres quintos de cada Cámara (240 de 350 y 160 de 265), y treinta y
-cinco diputados piden el referéndum diez días después de la aprobación. -/
+cinco diputados piden el referéndum el día 110, nueve días hábiles después de la aprobación. -/
 def reformaDel49 : EscenarioReformaOrdinaria where
   coyuntura := Coyuntura.normal
   sujeto := .gobierno
@@ -687,11 +701,22 @@ def reformaDel49 : EscenarioReformaOrdinaria where
 
 example : reformaDel49.Conforme := by decide
 
-/-- [CE 167.3] Variante con un solo fallo: la solicitud llega el día 116, dieciséis días después de la
-aprobación. La reforma está aprobada, pero el referéndum ya no es obligatorio y el flujo se corta en el
-último paso. -/
+/-- [CE 167.3] El sábado cuenta en el plazo del art. 167.3: del lunes 100 al sábado 117 hay quince días
+hábiles con el calendario del precepto y doce si se dejan fuera los sábados, y del 100 al lunes 119,
+dieciséis y trece. El 119 la solicitud está fuera de plazo con el cómputo del Reglamento y dentro con el
+de los días de oficina. -/
+example :
+    calendarioDel167_3.habilesEntre 100 117 = 15 ∧
+      calendarioDeLosFlujos.habilesEntre 100 117 = 12 ∧
+        calendarioDel167_3.habilesEntre 100 119 = 16 ∧
+          calendarioDeLosFlujos.habilesEntre 100 119 = 13 := by
+  decide
+
+/-- [CE 167.3] Variante con un solo fallo: la solicitud llega el día 119, dieciséis días hábiles después
+de la aprobación. La reforma está aprobada, pero el referéndum ya no es obligatorio y el flujo se corta
+en el último paso. -/
 def reformaConSolicitudExtemporanea : EscenarioReformaOrdinaria :=
-  { reformaDel49 with diaSolicitud := 116 }
+  { reformaDel49 with diaSolicitud := 119 }
 
 /-- [CE 167.3] Los quince días son un plazo y no una formalidad: pasados, la solicitud no vale y no hay
 referéndum. -/
@@ -820,16 +845,14 @@ el dato sale de `Proceso.ProcedeDisolucion` y no de un indicador suelto. -/
 def contexto (e : EscenarioInvestidura) : TituloV.Contexto :=
   TituloV.Contexto.porAgotamiento {} e.proceso calendarioDeLosFlujos e.hoy
 
-/-- [CE 68.6] El calendario electoral que sigue a la disolución: el mandato termina el día de la
-disolución ([CE 68.4]) y desde ahí se cuentan los treinta a sesenta días de las elecciones.
-Interpretación: la disolución anticipada hace terminar el mandato el día del decreto, que es lo que dice
-el art. 68.4; los módulos no traen la función que lleva del decreto al calendario, así que el flujo fija
-`finMandato` con el día de la disolución.
+/-- [CE 68.4] [CE 68.6] El calendario electoral que sigue a la disolución: el mandato termina el día de la
+disolución ([CE 68.4]) y desde ahí se cuentan los treinta a sesenta días de las elecciones. Es
+`CalendarioElectoral.trasLaDisolucion` del módulo del título, aplicado al día del decreto.
 Caso: decreto de disolución el día 60 y elecciones el 105: cuarenta y cinco días, dentro del plazo; con
 el día 125 serían sesenta y cinco y no cabrían.
 Fuente: CE arts. 68.4 y 68.6. -/
 def elecciones (e : EscenarioInvestidura) : TituloIII.Camaras.CalendarioElectoral :=
-  { finMandato := e.diaDisolucion, elecciones := e.diaElecciones, convocatoria := e.diaConvocatoria }
+  TituloIII.Camaras.CalendarioElectoral.trasLaDisolucion e.diaDisolucion e.diaElecciones e.diaConvocatoria
 
 /-- [CE 99.1] [CE 99.4] [CE 99.5] [CE 115.1] [CE 115.3] El escenario es conforme si las propuestas se
 suceden en la forma del art. 99.4, el plazo de dos meses se agota sin investidura, la disolución que
@@ -953,15 +976,17 @@ structure EscenarioCensura where
 
 namespace EscenarioCensura
 
-/-- [CE 113.1] [CE 113.2] [CE 113.3] La fase en que queda el procedimiento tras votar: la que produce
-`transicion` con las comprobaciones de la décima parte y del plazo de cinco días. -/
+/-- [CE 113.1] [CE 113.2] [CE 113.3] [CE 113.4] La fase en que queda el procedimiento tras votar: la que
+produce `transicion` con las comprobaciones de la décima parte, de la admisibilidad —ninguna moción
+rechazada en el mismo período de sesiones con los mismos firmantes, que el escenario no tiene— y del
+plazo de cinco días. -/
 def fase (e : EscenarioCensura) : Option TituloV.Fase :=
-  TituloV.transicion calendarioDeLosFlujos e.primera e.mocion .presentada
+  TituloV.transicion calendarioDeLosFlujos e.primera [] e.mocion .presentada
     (.votar e.diaVotacion e.votos)
 
 /-- [CE 114.2] El nombramiento que produce la votación: el candidato de la moción si se adopta. -/
 def nombramiento (e : EscenarioCensura) : Option TituloV.Nombramiento :=
-  TituloV.nombramientoTrasVotar calendarioDeLosFlujos e.primera e.mocion e.diaVotacion e.votos
+  TituloV.nombramientoTrasVotar calendarioDeLosFlujos e.primera [] e.mocion e.diaVotacion e.votos
 
 /-- [CE 115.2] ¿Está la moción en trámite —presentada y todavía sin votar—? Es el dato que el art. 115.2
 usa para impedir la disolución. -/
@@ -1095,7 +1120,7 @@ def congreso (e : EscenarioExcepcion) : TituloV.CongresoBajoEstado :=
 derecho queda efectivamente suspendido con ella y el Congreso sigue en las condiciones del art. 116.5. -/
 def Conforme (e : EscenarioExcepcion) : Prop :=
   e.declaracion.Conforme ∧
-    TituloI.Capitulo5.suspendidoEnCoyuntura e.coyuntura e.derecho = true ∧ e.congreso.Conforme
+    TituloI.Capitulo5.suspendibleEnCoyuntura e.coyuntura e.derecho = true ∧ e.congreso.Conforme
 
 instance (e : EscenarioExcepcion) : Decidable e.Conforme := by
   unfold Conforme
@@ -1130,7 +1155,7 @@ art. 24.1: la lista del art. 55.1 es cerrada. -/
 example :
     excepcionSinDerechoSuspendible.declaracion.Conforme ∧
       excepcionSinDerechoSuspendible.congreso.Conforme ∧
-        TituloI.Capitulo5.suspendidoEnCoyuntura excepcionSinDerechoSuspendible.coyuntura
+        TituloI.Capitulo5.suspendibleEnCoyuntura excepcionSinDerechoSuspendible.coyuntura
             excepcionSinDerechoSuspendible.derecho =
           false ∧
           ¬ excepcionSinDerechoSuspendible.Conforme := by
@@ -1139,7 +1164,7 @@ example :
 /-- [CE 55.1] La excepción del art. 17.3 vale solo para el estado de excepción: en el mismo estado de
 excepción que suspende el domicilio, la información al detenido no cede. -/
 example :
-    TituloI.Capitulo5.suspendidoEnCoyuntura estadoDeExcepcion.coyuntura
+    TituloI.Capitulo5.suspendibleEnCoyuntura estadoDeExcepcion.coyuntura
         { articulo := 17, apartado := some 3 } =
       false := by
   decide
@@ -1197,33 +1222,29 @@ def consentimiento (e : EscenarioTratado) : TituloIII.Tratados.Consentimiento :=
   { tratado := e.tratado
     autorizadoPorLasCortes := e.autorizadoPorLasCortes
     camarasInformadas := e.camarasInformadas
-    revisionPreviaHecha := e.revisionPreviaHecha }
+    revisionPreviaHecha := e.revisionPreviaHecha
+    declaracionDelTribunal := e.requerimiento.declaracion }
 
-/-- [CE 95.1] [CE 95.2] El resultado del requerimiento y el dato del tratado han de decir lo mismo:
-ninguna de las dos estructuras del título lo comprueba, porque son campos independientes.
-Desajuste del modelo: `Requerimiento.declaracion` y `Tratado.contrarioALaConstitucion` no están
-conectados en `TituloIII.Tratados`, de modo que un tratado que el Tribunal declara contrario podría
-prestar su consentimiento con el dato en `false`. Esta comprobación debería estar en el módulo del título;
-aquí se declara para que el flujo no pase por alto la contradicción.
-Caso: el Tribunal declara la contradicción (`declaracion := some true`) y el tratado lleva
-`contrarioALaConstitucion := false`: `Consentimiento.Admisible` es verdadero y solo esta comprobación lo
-detiene.
-Fuente: texto de los arts. 95.1 y 95.2. -/
+/-- [CE 95.1] [CE 95.2] El resultado del requerimiento y el dato del tratado dicen lo mismo: es
+`Consentimiento.DeclaracionCoherente` del módulo del título, que además hace que `Admisible` exija la
+revisión previa si el Tribunal declaró la contradicción. -/
 def DeclaracionCoherente (e : EscenarioTratado) : Prop :=
-  e.requerimiento.declaracion = none ∨
-    e.requerimiento.declaracion = some e.tratado.contrarioALaConstitucion
+  e.consentimiento.DeclaracionCoherente
 
 instance (e : EscenarioTratado) : Decidable e.DeclaracionCoherente := by
   unfold DeclaracionCoherente
   infer_instance
 
-/-- [CE 94.1] [CE 95.1] [CE 95.2] [CE 96.1] El escenario es conforme si el requerimiento lo plantea
-quien puede, lo que declara el Tribunal cuadra con el tratado, el consentimiento es admisible —con la
-revisión previa hecha si el tratado contradice la Constitución— y conforme al art. 94, y el tratado forma
-parte del ordenamiento interno por estar válidamente celebrado y publicado. -/
+/-- [CE 94.1] [CE 94.2] [CE 95.1] [CE 95.2] [CE 96.1] El escenario es conforme si el requerimiento lo
+plantea quien puede, lo que declara el Tribunal cuadra con el tratado, el consentimiento es admisible
+—con la revisión previa hecha si el tratado contradice la Constitución— y conforme al art. 94.1, las
+Cámaras quedan informadas cuando el tratado solo exige información ([CE 94.2]) y el tratado forma parte
+del ordenamiento interno por estar válidamente celebrado y publicado. La información es un paso propio y
+no una condición del consentimiento: son dos predicados distintos y el flujo comprueba los dos. -/
 def Conforme (e : EscenarioTratado) : Prop :=
   e.requerimiento.Admisible ∧ e.DeclaracionCoherente ∧ e.consentimiento.Admisible ∧
-    e.consentimiento.Conforme ∧ e.tratado.ParteDelOrdenamientoInterno
+    e.consentimiento.Conforme ∧ e.consentimiento.InformacionCumplida ∧
+      e.tratado.ParteDelOrdenamientoInterno
 
 instance (e : EscenarioTratado) : Decidable e.Conforme := by
   unfold Conforme
@@ -1261,27 +1282,40 @@ example :
           ¬ tratadoContrarioSinRevision.Conforme := by
   decide
 
-/-- [CE 95.1] [CE 95.2] El desajuste del modelo, en un solo enunciado: el mismo tratado obtiene el mismo
-veredicto de `Consentimiento.Admisible` tanto si el Tribunal declara la contradicción como si no, porque
-esa definición no mira la declaración; solo la comprobación de coherencia del flujo distingue los dos
-casos. -/
-theorem la_declaracion_del_tribunal_no_llega_al_consentimiento :
-    (tratadoContrarioSinRevision.consentimiento.Admisible ↔
-        ({ tratadoContrarioSinRevision with
-            requerimiento := { requirente := .gobierno, declaracion := some false } } :
-            EscenarioTratado).consentimiento.Admisible) ∧
-      tratadoContrarioSinRevision.DeclaracionCoherente ∧
-        ¬ ({ tratadoContrarioSinRevision with
-              requerimiento := { requirente := .gobierno, declaracion := some false } } :
-              EscenarioTratado).DeclaracionCoherente := by
+/-- [CE 95.1] [CE 95.2] Tratado que el Tribunal declara contrario a la Constitución aunque el dato del
+tratado diga que no lo es, sin revisión previa. -/
+def tratadoDeclaradoContrarioSinRevision : EscenarioTratado :=
+  { tratado := { politico := true, articulos := [24], valido := true, publicado := true }
+    requerimiento := { requirente := .gobierno, declaracion := some true }
+    autorizadoPorLasCortes := true }
+
+/-- [CE 95.1] [CE 95.2] La declaración del Tribunal llega al consentimiento: con la declaración de
+contradicción y sin revisión previa el consentimiento no es admisible aunque el dato del tratado diga lo
+contrario, y el flujo se corta ahí; con la declaración contraria (`some false`) el mismo tratado sí lo es.
+La incoherencia entre la declaración y el dato se detecta además por separado. -/
+theorem la_declaracion_del_tribunal_llega_al_consentimiento :
+    ¬ tratadoDeclaradoContrarioSinRevision.consentimiento.Admisible ∧
+      ({ tratadoDeclaradoContrarioSinRevision with
+          requerimiento := { requirente := .gobierno, declaracion := some false } } :
+          EscenarioTratado).consentimiento.Admisible ∧
+        ¬ tratadoDeclaradoContrarioSinRevision.DeclaracionCoherente ∧
+          ¬ tratadoDeclaradoContrarioSinRevision.Conforme := by
   decide
 
-/-- [CE 94.2] De los tratados que no exigen autorización previa basta informar a las Cámaras: sin
-información no hay consentimiento. -/
+/-- [CE 94.2] Tratado que no exige autorización previa —no es político ni militar, no afecta a derechos
+del Título I, no obliga financieramente ni modifica ley alguna— y del que solo consta el requerimiento al
+Tribunal: de su conclusión no se informó a las Cámaras. -/
+def tratadoSinInformarALasCamaras : EscenarioTratado where
+  tratado := { articulos := [149], valido := true, publicado := true }
+  requerimiento := { requirente := .camara .senado, declaracion := some false }
+
+/-- [CE 94.2] De los tratados que no exigen autorización previa basta informar a las Cámaras, y son dos
+cosas distintas: el consentimiento es conforme —no había autorización que pedir— y lo que falta es la
+información del apartado 2, de modo que el flujo se corta en ese paso y no en el consentimiento. -/
 example :
-    ¬ ({ tratado := { articulos := [149], valido := true, publicado := true }
-         requerimiento := { requirente := .camara .senado, declaracion := some false } } :
-        EscenarioTratado).Conforme := by
+    tratadoSinInformarALasCamaras.consentimiento.Conforme ∧
+      ¬ tratadoSinInformarALasCamaras.consentimiento.InformacionCumplida ∧
+        ¬ tratadoSinInformarALasCamaras.Conforme := by
   decide
 
 /-- [CE 96.1] Un tratado válidamente celebrado que aún no se ha publicado no forma parte del ordenamiento
@@ -1289,7 +1323,7 @@ interno: el último paso del flujo no se puede adelantar. -/
 theorem sin_publicacion_no_se_incorpora (e : EscenarioTratado)
     (h : e.tratado.publicado = false) : ¬ e.Conforme := by
   intro hc
-  exact TituloIII.Tratados.sin_publicacion_no_hay_derecho_interno e.tratado h hc.2.2.2.2
+  exact TituloIII.Tratados.sin_publicacion_no_hay_derecho_interno e.tratado h hc.2.2.2.2.2
 
 /-! ## Flujo 9. Acceso a la autonomía: [CE 143.2] → [CE 146] → [CE 81.1] -/
 
@@ -1423,16 +1457,12 @@ theorem el_estatuto_necesita_ley_organica :
 
 /-! ## Propuestas a los módulos de origen
 
-Los flujos han encontrado tres cosas que no caben en este fichero y que sus módulos deberían tener.
-Ninguna se ha escrito allí: este módulo no edita los demás.
-
-* `TituloX`: instancia `Decidable` para `HayReferendumOrdinario`, declarada aquí porque el paso del
-  [CE 167.3] no se puede comprobar sin ella.
-* `TituloIII.Tratados`: una comprobación que ate `Requerimiento.declaracion` del [CE 95.2] con
-  `Tratado.contrarioALaConstitucion` del [CE 95.1]; aquí se llama
-  `EscenarioTratado.DeclaracionCoherente`.
-* `TituloV` y `TituloIII.Camaras`: la función que lleva del decreto de disolución del [CE 99.5] al
-  `finMandato` de `CalendarioElectoral` del [CE 68.6], que hoy el escenario fija a mano.
+Los flujos encontraron tres desajustes entre módulos, ya resueltos en los módulos de origen y que aquí
+se usan tal cual: `IntervencionSenado.diasDesdeLasEnmiendas` y `diaDeAprobacionPorLasCortes`
+(`TituloIII.Leyes`), `Consentimiento.declaracionDelTribunal` y `Consentimiento.DeclaracionCoherente`
+(`TituloIII.Tratados`) y `CalendarioElectoral.trasLaDisolucion` (`TituloIII.Camaras`). Queda sin
+conectar que el `Disolucion` de `TituloV` no lleva el día del decreto: el escenario lo aporta
+(`diaDisolucion`) y la función del título lo toma como dato.
 -/
 
 end LeyEspanola.CE.Flujos

@@ -41,13 +41,14 @@ def naturales : Calendario where
 def habilesEntre (cal : Calendario) (a b : Dia) : Nat :=
   ((List.range (b - a)).filter (fun i => cal.habil (a + 1 + i))).length
 
-/-- `d` cae dentro de los `n` días hábiles siguientes a `a`: es posterior a `a` y entre `a` y `d`
-no hay más de `n` días hábiles. -/
+/-- `d` cae dentro de los `n` días hábiles siguientes a `a`: es posterior a `a`, entre `a` y `d`
+no hay más de `n` días hábiles y, si `d` es inhábil, aún no se han consumido los `n` días hábiles
+(RS art. 69.2; Ley 39/2015, art. 30.5: un día inhábil posterior al vencimiento queda fuera de plazo). -/
 def DentroDeHabiles (cal : Calendario) (a d : Dia) (n : Nat) : Prop :=
-  a < d ∧ cal.habilesEntre a d ≤ n
+  a < d ∧ cal.habilesEntre a d ≤ n ∧ (cal.habil d = true ∨ cal.habilesEntre a d < n)
 
 instance (cal : Calendario) (a d : Dia) (n : Nat) : Decidable (cal.DentroDeHabiles a d n) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ (_ ∨ _)))
 
 /-- Entre `a` y `d` han transcurrido al menos `n` días hábiles (plazos mínimos: «no podrá ser
 votada hasta que transcurran cinco días»). -/
@@ -76,6 +77,8 @@ theorem habilesEntre_naturales (a b : Dia) : naturales.habilesEntre a b = b - a 
 theorem dentroDeHabiles_naturales (a d n : Nat) :
     naturales.DentroDeHabiles a d n ↔ a < d ∧ d ≤ a + n := by
   simp only [DentroDeHabiles, habilesEntre_naturales]
+  have hh : naturales.habil d = true := rfl
+  simp only [hh, true_or, and_true]
   constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by omega⟩
 
 /-- Un calendario de ejemplo con fines de semana: los días 5 y 6 de cada semana no son hábiles
@@ -87,9 +90,12 @@ def conFinesDeSemana : Calendario where
 -- Presentación un viernes (día 4): los dos días hábiles siguientes son el lunes 7 y el martes 8.
 example : conFinesDeSemana.DentroDeHabiles 4 8 2 := by decide
 example : ¬ conFinesDeSemana.DentroDeHabiles 4 9 2 := by decide
+-- Presentación un miércoles (día 2): vence el viernes 4; el sábado 5 (inhábil) ya queda fuera.
+example : conFinesDeSemana.DentroDeHabiles 2 4 2 := by decide
+example : ¬ conFinesDeSemana.DentroDeHabiles 2 5 2 := by decide
 -- En días naturales, el martes ya queda fuera.
 example : ¬ naturales.DentroDeHabiles 4 8 2 := by decide
--- Cinco días hábiles desde el viernes 4 se cumplen el jueves 11, no el miércoles 10.
+-- Cinco días hábiles desde el viernes 4 se cumplen el viernes 11, no el jueves 10.
 example : conFinesDeSemana.TranscurridosHabiles 4 11 5 := by decide
 example : ¬ conFinesDeSemana.TranscurridosHabiles 4 10 5 := by decide
 

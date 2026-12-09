@@ -69,7 +69,22 @@ structure Criterios where
 
 /-- [CE 166] La iniciativa de reforma constitucional se ejerce en los términos de los apartados 1
 y 2 del art. 87: Gobierno, Congreso, Senado y Asambleas de las Comunidades Autónomas. Queda fuera
-la iniciativa popular del art. 87.3. -/
+la iniciativa popular del art. 87.3.
+
+Interpretación: la exclusión de la iniciativa popular es absoluta. No cede por número de firmas ni
+por materia, porque el art. 166 remite a los apartados 1 y 2 del art. 87 y no al 3, y la iniciativa
+popular solo se ejerce por esa vía. La exigencia reglamentaria de que la proposición de reforma vaya
+suscrita por dos grupos parlamentarios o por una quinta parte de los diputados es una condición de
+procedimiento que el Reglamento pone a un sujeto que la Constitución ya legitima: queda fuera del
+texto constitucional y el modelo no la comprueba.
+Caso: quinientas mil firmas acreditadas —el umbral del art. 87.3— abren una proposición de ley
+ordinaria y no una de reforma, que el modelo rechaza (`popular_no_puede_iniciar`); y una proposición
+de reforma suscrita por un solo diputado cuenta aquí como iniciativa del Congreso, aunque el RCD
+146.1 no la admita a trámite.
+Fuente: Sinopsis del art. 166 (https://constitucion.congreso.es/detalle-articulo?numero=166), que
+excluye «de manera indubitada» el vehículo de la iniciativa popular y cita el RCD 146.1: dos grupos
+parlamentarios o una quinta parte de los diputados, frente al grupo y los quince diputados que bastan
+en la proposición de ley. -/
 def PuedeIniciar : SujetoIniciativa → Prop
   | .popular => False
   | _ => True
@@ -81,7 +96,19 @@ theorem popular_no_puede_iniciar : ¬ PuedeIniciar .popular := by decide
 
 /-! ## Límite temporal -/
 
-/-- [CE 169] No puede iniciarse la reforma en tiempo de guerra ni bajo un estado del art. 116. -/
+/-- [CE 169] No puede iniciarse la reforma en tiempo de guerra ni bajo un estado del art. 116.
+
+Interpretación: el límite veda solo la iniciativa, no la tramitación de una reforma ya iniciada. Una
+proposición presentada antes de la declaración de la guerra o del estado sigue su curso, y el modelo
+no tiene ningún predicado posterior que la detenga; el límite es además total en cuanto a los sujetos
+y a los dos procedimientos, porque la iniciativa es común ([CE 166]).
+Caso: una proposición de reforma presentada el 1 de marzo y un estado de excepción declarado el día 10
+sigue tramitándose hasta el final, mientras que la misma proposición presentada el día 12 no puede
+iniciarse (`¬ PuedeIniciarseEn { estado := some .excepcion }`).
+Fuente: Sinopsis del art. 169 (https://constitucion.congreso.es/detalle-articulo?numero=169): «el
+límite sólo cabe en la iniciativa, no en la tramitación», y la limitación es «total y absoluta»
+respecto de los dos procedimientos y de todos los titulares; la Ley Orgánica 4/1981 guarda silencio
+sobre este particular. -/
 def PuedeIniciarseEn (c : Coyuntura) : Prop :=
   c.guerra = false ∧ c.estado = none
 
@@ -200,7 +227,9 @@ structure SolicitudReferendum where
   solicitantes : Nat
   /-- Miembros de derecho de esa Cámara. -/
   miembros : Nat
-  /-- Días transcurridos desde la aprobación por las Cortes. -/
+  /-- [CE 167.3] Días hábiles transcurridos desde la aprobación por las Cortes, contados desde el día
+  siguiente y con los sábados como hábiles (RS arts. 157 y 69.2). Es un dato ya computado: la
+  estructura no recibe un `Calendario`. -/
   dias : Nat
   deriving Repr
 
@@ -212,7 +241,21 @@ electoral con miembros, y una Cámara sin ninguno no puede pedir nada; sin esa c
 solicitantes sobre cero miembros pedirían el referéndum.
 Caso: 35 firmas de 350 diputados piden el referéndum; 0 firmas de una Cámara de 0 miembros, no.
 Fuente: CE 167.3 («una décima parte de los miembros de cualquiera de las Cámaras»); la misma
-condición de existencia del órgano que `Mayoria.Alcanza` ([CE 167.1]) exige en `Nucleo/Votacion`. -/
+condición de existencia del órgano que `Mayoria.Alcanza` ([CE 167.1]) exige en `Nucleo/Votacion`.
+
+Interpretación: los quince días del art. 167.3 son hábiles, no naturales, y se cuentan desde el día
+siguiente a la aprobación, con los sábados como hábiles. El texto no dice cuáles son, y el
+Reglamento del Congreso solo computa en hábiles los plazos «señalados por días en este Reglamento»
+(art. 90.1); pero la solicitud del Senado la desarrolla el RS 157 y el RS 69.2 computa en hábiles
+todos los días salvo previsión en contra, teniendo por tales los sábados. El modelo adopta ese
+cómputo para las dos Cámaras, porque el plazo del 167.3 es uno solo.
+Caso: la reforma del art. 49 se aprobó por el Senado el 25 de enero de 2024 y el plazo del 167.3 se
+cerró el 12 de febrero —quince días hábiles—, no el 9 de febrero, que es lo que darían quince días
+naturales; en el modelo, `dias = 15` vale (`⟨.congreso, 35, 350, 15⟩`) y `dias = 16` no
+(`⟨.senado, 100, 265, 16⟩`).
+Fuente: Reglamento del Senado, arts. 157 y 69.2; Sinopsis del art. 167
+(https://constitucion.congreso.es/detalle-articulo?numero=167), que data el cierre de los plazos del
+167.3 el 19 de agosto de 1992, el 12 de febrero de 2024 y el 12 de mayo de 2026. -/
 def SolicitudReferendum.Valida (s : SolicitudReferendum) : Prop :=
   0 < s.miembros ∧ 10 * s.solicitantes ≥ s.miembros ∧ s.dias ≤ 15
 

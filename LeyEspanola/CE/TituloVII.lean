@@ -6,6 +6,7 @@ import LeyEspanola.Nucleo.Tiempo
 import LeyEspanola.Nucleo.Fuentes
 import LeyEspanola.CE.Estructura
 import LeyEspanola.CE.TituloVIII
+import LeyEspanola.CE.TituloVI
 
 /-!
 # Título VII. Economía y Hacienda (arts. 128-136)
@@ -83,11 +84,16 @@ Interpretaciones:
   art. 135 (https://constitucion.congreso.es/detalle-articulo?numero=135), que recoge el 0,4 % del PIB
   de la LO 2/2012 y el límite de la Unión Europea si es inferior.
 * El art. 135.2 exige a las Entidades Locales «equilibrio presupuestario», concepto que la
-  Constitución no define: se modela como un dato booleano que fija la ley de desarrollo, y no se
-  identifica con el déficit estructural cero.
-  Caso: un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio si la ley
-  de desarrollo lo lee como «equilibrio o superávit», y no lo cumple si lo lee como igualdad exacta.
-  Fuente: no encontrada en las fuentes admitidas.
+  Constitución no define: la ley de desarrollo lo precisa como «equilibrio o superávit» y no lo
+  identifica con el déficit estructural cero; se modela como un dato booleano que verifica esa ley.
+  Caso: un Ayuntamiento que cierra el ejercicio con superávit del 2 % cumple el equilibrio, porque la
+  ley admite el superávit; uno con déficit presupuestario no lo cumple.
+  Fuente: LO 2/2012, de Estabilidad Presupuestaria y Sostenibilidad Financiera, art. 11.4
+  (fuentes/es/BOE-A-2012-5730.md): «Las Corporaciones Locales deberán mantener una posición de
+  equilibrio o superávit presupuestario»; es distinto del déficit estructural del art. 11.2
+  («definido como déficit ajustado del ciclo, neto de medidas excepcionales y temporales»), que es la
+  medida de las demás Administraciones. Sinopsis del art. 135
+  (https://constitucion.congreso.es/detalle-articulo?numero=135), que remite a esa ley.
 * El art. 135.1 sujeta a todas las Administraciones Públicas, pero el 135.2 solo pone límites
   numéricos al Estado, a las Comunidades Autónomas y a las Entidades Locales; la Seguridad Social
   queda sujeta al principio de estabilidad sin límite cifrado en el texto.
@@ -852,10 +858,12 @@ example : vigencia false = .prorrogadosLosAnteriores := by decide
 theorem sin_presupuestos_nuevos_rigen_los_anteriores :
     vigencia false = .prorrogadosLosAnteriores := by decide
 
-/-- Nunca hay un ejercicio sin presupuestos: o los nuevos o los prorrogados ([CE 134.4]). -/
-theorem nunca_hay_ejercicio_sin_presupuestos (aprobada : Bool) :
-    vigencia aprobada = .nuevos ∨ vigencia aprobada = .prorrogadosLosAnteriores := by
-  cases aprobada <;> decide
+/-- Los Presupuestos anteriores se prorrogan solo si la Ley de Presupuestos no se aprueba antes del
+primer día del ejercicio: si hay presupuestos nuevos, no hay prórroga ([CE 134.4]). -/
+theorem prorrogados_solo_si_no_hay_presupuestos_nuevos (aprobadaAntesDelPrimerDia : Bool) :
+    vigencia aprobadaAntesDelPrimerDia = .prorrogadosLosAnteriores ↔
+      aprobadaAntesDelPrimerDia = false := by
+  cases aprobadaAntesDelPrimerDia <;> decide
 
 /-- Clases de iniciativa parlamentaria sobre el gasto y los ingresos. -/
 inductive ClaseDeIniciativa where
@@ -876,6 +884,9 @@ structure Iniciativa where
   aumentaCreditos : Bool := false
   /-- ¿Supone disminución de los ingresos presupuestarios? -/
   disminuyeIngresos : Bool := false
+  /-- ¿Recae el efecto sobre los créditos y los ingresos del Presupuesto en vigor, y no sobre los de
+  un ejercicio posterior? -/
+  afectaAlPresupuestoEnVigor : Bool := true
   /-- ¿Ha dado su conformidad el Gobierno? -/
   conformidadDelGobierno : Bool := false
   /-- ¿Recae sobre créditos ya presupuestados, y no sobre gasto nuevo que los Presupuestos no
@@ -887,6 +898,7 @@ structure Iniciativa where
 
 /-- [CE 134.6] Toda proposición o enmienda que suponga aumento de los créditos o disminución de los
 ingresos presupuestarios requiere la conformidad del Gobierno para su tramitación.
+
 Interpretación: la exigencia mira a los créditos ya presupuestados —aumentarlos o mermar los ingresos
 que los financian—, no al gasto nuevo que la iniciativa crea al margen de ellos; y la conformidad
 tiene por término una disconformidad motivada del Gobierno, de modo que una negativa sin razones no
@@ -898,28 +910,51 @@ disconformidad del Gobierno no está motivada.
 Fuente: CE 134.6; STC 34/2018 (BOE-A-2018-6826) y SSTC 223/2006 y 242/2006, sobre el alcance de la
 conformidad del Gobierno y de la disconformidad motivada en las iniciativas con efectos
 presupuestarios. El texto no enumera los supuestos ni fija la forma de la motivación, que entra como
-dato. -/
+dato.
+
+Interpretación: los «créditos» y los «ingresos presupuestarios» son los del Presupuesto en vigor: la
+conformidad del Gobierno no se exige cuando la iniciativa no afecta al ejercicio en curso, aunque su
+efecto económico en ejercicios posteriores sea cierto. Es el campo `afectaAlPresupuestoEnVigor`.
+Caso: una enmienda que sube la dotación de un programa con cargo al Presupuesto ya aprobado necesita
+la conformidad del Gobierno; otra que encomienda ese mismo gasto a los Presupuestos del ejercicio
+siguiente, aún sin aprobar, no.
+Fuente: STC 135/2025, FJ 3.c y 4.c (BOE-A-2025-14588): el Pleno levanta un veto que no se refería al
+Presupuesto en vigor sino al eventual impacto sobre los objetivos plurianuales de estabilidad
+presupuestaria; STC 167/2023, FJ 10.c (BOE-A-2023-25988): es indebida la aceptación del veto
+gubernamental a una iniciativa que no afectaba al Presupuesto en vigor; STC 34/2018, FJ 7.b, sobre la
+conexión exigible con los ingresos y gastos públicos. -/
 def Iniciativa.RequiereConformidadDelGobierno (i : Iniciativa) : Prop :=
   i.clase ≠ .proyectoDeLey ∧ i.recaeEnCreditosPresupuestados = true ∧
-    (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
+    i.afectaAlPresupuestoEnVigor = true ∧
+      (i.aumentaCreditos = true ∨ i.disminuyeIngresos = true)
 
 instance (i : Iniciativa) : Decidable i.RequiereConformidadDelGobierno :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Un proyecto de ley del Gobierno que aumenta el gasto. -/
-def proyectoDeLeyDelGobierno : Iniciativa := ⟨.proyectoDeLey, true, true, false, false, true, true⟩
+def proyectoDeLeyDelGobierno : Iniciativa :=
+  ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩
 
 example :
-    (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    (⟨.enmienda, true, true, false, true, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example :
-    ¬ (⟨.enmienda, true, false, false, false, true, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    ¬ (⟨.enmienda, true, false, false, true, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 example : ¬ proyectoDeLeyDelGobierno.RequiereConformidadDelGobierno := by decide
 /-- Una enmienda que crea gasto nuevo sin crédito presupuestado no requiere la conformidad del
 Gobierno ([CE 134.6]). -/
 example :
-    ¬ (⟨.enmienda, true, true, false, false, false, true⟩ : Iniciativa).RequiereConformidadDelGobierno := by
+    ¬ (⟨.enmienda, true, true, false, true, false, false, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
+  decide
+/-- Una enmienda que aumenta el gasto de un ejercicio posterior, no del Presupuesto en vigor, no
+requiere la conformidad del Gobierno ([CE 134.6]). -/
+example :
+    ¬ (⟨.enmienda, true, true, false, false, false, true, true⟩ :
+      Iniciativa).RequiereConformidadDelGobierno := by
   decide
 
 /-- [CE 134.6] Una iniciativa es tramitable si, cuando requiere conformidad del Gobierno, la tiene o
@@ -947,44 +982,57 @@ instance (i : Iniciativa) : Decidable i.HabilitadaPorEl1345 := by
 
 example : proyectoDeLeyDelGobierno.HabilitadaPorEl1345 := by decide
 example :
-    ¬ (⟨.enmienda, true, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.enmienda, true, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 example :
-    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, false, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 /-- Un proyecto del Gobierno que no aumenta el gasto ni disminuye los ingresos no es de los del
 art. 134.5. -/
 example :
-    ¬ (⟨.proyectoDeLey, true, false, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, true, false, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 
-example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, true, true⟩ := by decide
-example : ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
-example : Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
-example : Iniciativa.Tramitable ⟨.enmienda, true, false, false, false, true, true⟩ := by decide
+example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, true, true, true⟩ := by decide
+example :
+    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, true⟩ := by
+  decide
+example :
+    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩ := by
+  decide
+example :
+    Iniciativa.Tramitable ⟨.enmienda, true, false, false, true, false, true, true⟩ := by
+  decide
 /-- Sin conformidad del Gobierno, la disconformidad no motivada no impide tramitar la iniciativa
 ([CE 134.6]). -/
-example : Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, false⟩ := by decide
+example :
+    Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, false⟩ := by
+  decide
 
 /-- Una enmienda que aumenta el gasto sin la conformidad del Gobierno, y con la disconformidad de
 éste motivada, no se puede tramitar ([CE 134.6]). -/
 theorem enmienda_que_aumenta_el_gasto_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, false, true, true⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.enmienda, true, true, false, true, false, true, true⟩ := by decide
 
 /-- Una proposición de ley que disminuye los ingresos tampoco, sin conformidad del Gobierno y con su
 disconformidad motivada ([CE 134.6]). -/
 theorem proposicion_que_disminuye_ingresos_sin_conformidad_no_se_tramita :
-    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, false, true, true⟩ := by decide
+    ¬ Iniciativa.Tramitable ⟨.proposicionDeLey, true, false, true, true, false, true, true⟩ := by
+  decide
 
 /-- El proyecto de ley del Gobierno no necesita conformidad de sí mismo: la exigencia del art.
 134.6 alcanza a proposiciones y enmiendas ([CE 134.6]). -/
 theorem el_proyecto_del_gobierno_no_necesita_conformidad :
-    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, false, true, true⟩ := by decide
+    Iniciativa.Tramitable ⟨.proyectoDeLey, true, true, false, true, false, true, true⟩ := by decide
 
 /-- Sin los Presupuestos aprobados no se da el supuesto del art. 134.5: la facultad de presentar
 proyectos que aumenten el gasto del mismo ejercicio presupone que se hayan aprobado ([CE 134.5]). -/
 theorem sin_presupuestos_aprobados_no_hay_facultad_del_134_5 :
-    ¬ (⟨.proyectoDeLey, false, true, false, false, true, true⟩ : Iniciativa).HabilitadaPorEl1345 := by
+    ¬ (⟨.proyectoDeLey, false, true, false, true, false, true, true⟩ :
+      Iniciativa).HabilitadaPorEl1345 := by
   decide
 
 /-- Una ley de presupuestos y sus efectos sobre los tributos. -/
@@ -1064,8 +1112,8 @@ structure SituacionPresupuestaria where
   margenDeLaUnionEuropea : Option Nat := none
   /-- Norma que ha fijado el déficit estructural máximo permitido. -/
   normaQueFijaElDeficit : TipoNorma := .leyOrganica
-  /-- ¿Presenta la Entidad Local equilibrio presupuestario, en el sentido que fije la ley de
-  desarrollo? -/
+  /-- ¿Presenta la Entidad Local equilibrio presupuestario, en el sentido de la ley de desarrollo
+  (LO 2/2012, art. 11.4: «posición de equilibrio o superávit presupuestario»)? -/
   equilibrioPresupuestario : Bool := false
   deriving Repr, DecidableEq
 
@@ -1118,11 +1166,12 @@ bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.
 El margen de la Unión Europea se aplica por sí solo; el máximo de la ley orgánica, cuando lo hay, se
 suma a él. El «equilibrio presupuestario» de las Entidades Locales no se identifica con el déficit
 estructural nulo —la Constitución no lo define— y se registra como dato que fija la ley de
-desarrollo. El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de
+desarrollo: «equilibrio o superávit presupuestario» (LO 2/2012, art. 11.4). El apartado 2 rige desde 2020 según la disposición adicional única.3 de la reforma de
 2011.
 Caso: sin ley orgánica que fije el máximo, un déficit de 2 décimas con un margen europeo de 3 es
 conforme; uno de 4 con ese mismo margen no lo es.
-Fuente: CE 135.2 y la nota del texto consolidado sobre 2020; Sinopsis del art. 135
+Fuente: CE 135.2 y la nota del texto consolidado sobre 2020; LO 2/2012, art. 11.4
+(fuentes/es/BOE-A-2012-5730.md); Sinopsis del art. 135
 (https://constitucion.congreso.es/detalle-articulo?numero=135). -/
 def SituacionPresupuestaria.Conforme (s : SituacionPresupuestaria) : Prop :=
   ((s.administracion = .estado ∨ s.administracion = .comunidadAutonoma) →
@@ -1580,7 +1629,13 @@ theorem la_comunidad_aplica_la_estabilidad_dentro_de_los_limites :
 /-! ## Tribunal de Cuentas (art. 136) -/
 
 /-- [CE 136.1] El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas y de la
-gestión económica del Estado, así como del sector público. -/
+gestión económica del Estado, así como del sector público.
+
+Interpretación: «supremo» atribuye la fiscalización superior, no la exclusividad; los entes de
+control externo autonómicos no están en el tipo `Organo` y el módulo no los enjuicia.
+Caso: la Cámara de Cuentas de una Comunidad Autónoma fiscaliza su sector público autonómico sin
+infringir el art. 136.1; leído como «único», el modelo la declararía incompatible.
+Fuente: Sinopsis del art. 136, apartado 6 (STC 187/1988 y STC 18/1991, art. 153.d CE). -/
 def EsElSupremoFiscalizador : Organo → Prop
   | .tribunalCuentas => True
   | _ => False
@@ -1590,7 +1645,7 @@ instance : DecidablePred EsElSupremoFiscalizador := fun o => by
 
 /-- [CE 136.1] El Tribunal de Cuentas dependerá directamente de las Cortes Generales. -/
 def DependeDeLasCortes : Organo → Prop
-  | .cortesGenerales => True
+  | .tribunalCuentas => True
   | _ => False
 
 instance : DecidablePred DependeDeLasCortes := fun o => by
@@ -1600,12 +1655,17 @@ instance : DecidablePred DependeDeLasCortes := fun o => by
 structure ExamenDeLaCuentaGeneral where
   /-- ¿Lo ejerce el Tribunal de Cuentas? -/
   loEjerceElTribunal : Bool := false
-  /-- ¿Lo ejerce por delegación de las Cortes Generales, y no como competencia propia? -/
+  /-- ¿Lo ejerce por delegación de las Cortes Generales? -/
   porDelegacionDeLasCortes : Bool := false
   deriving Repr, DecidableEq
 
 /-- [CE 136.1] El Tribunal de Cuentas ejerce por delegación de las Cortes Generales el examen y
-comprobación de la Cuenta General del Estado: no es una competencia propia del Tribunal. -/
+comprobación de la Cuenta General del Estado: no la ejerce desligada de las Cortes.
+
+Interpretación: la delegación es la fórmula literal de vinculación institucional, no una
+delegación revocable: la función es del Tribunal y las Cortes no pueden avocarla.
+Caso: unas Cortes que acordaran asumir directamente el examen no lo convierten en conforme.
+Fuente: Sinopsis del art. 136, apartados 1 y 5; art. 1.2 LO 2/1982 (LOTCu). -/
 def ExamenDeLaCuentaGeneral.Conforme (e : ExamenDeLaCuentaGeneral) : Prop :=
   e.loEjerceElTribunal = true ∧ e.porDelegacionDeLasCortes = true
 
@@ -1614,20 +1674,20 @@ instance (e : ExamenDeLaCuentaGeneral) : Decidable e.Conforme :=
 
 example : EsElSupremoFiscalizador .tribunalCuentas := by decide
 example : ¬ EsElSupremoFiscalizador .tribunalConstitucional := by decide
-example : DependeDeLasCortes .cortesGenerales := by decide
+example : DependeDeLasCortes .tribunalCuentas := by decide
 example : ¬ DependeDeLasCortes .gobierno := by decide
 example : (⟨true, true⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
-/-- Un Tribunal que examinara la Cuenta General como competencia propia no cumple el art. 136.1. -/
+/-- Un examen de la Cuenta General desligado de la delegación de las Cortes no cumple el 136.1. -/
 example : ¬ (⟨true, false⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
 example : ¬ (⟨false, true⟩ : ExamenDeLaCuentaGeneral).Conforme := by decide
 
-/-- El Tribunal de Cuentas depende de las Cortes y no del Gobierno ([CE 136.1]). -/
-theorem el_tribunal_de_cuentas_no_depende_del_gobierno :
-    DependeDeLasCortes .cortesGenerales ∧ ¬ DependeDeLasCortes .gobierno := by
+/-- El Tribunal de Cuentas depende directamente de las Cortes y el Gobierno no ([CE 136.1]). -/
+theorem el_tribunal_de_cuentas_depende_de_las_cortes_y_no_del_gobierno :
+    DependeDeLasCortes .tribunalCuentas ∧ ¬ DependeDeLasCortes .gobierno := by
   decide
 
-/-- La Cuenta General no la examina el Tribunal por competencia propia: obra por delegación de las
-Cortes ([CE 136.1]). -/
+/-- El examen de la Cuenta General requiere ejercer la función por delegación de las Cortes
+([CE 136.1]). -/
 theorem el_examen_de_la_cuenta_general_es_por_delegacion (e : ExamenDeLaCuentaGeneral)
     (h : e.porDelegacionDeLasCortes = false) : ¬ e.Conforme := by
   simp [ExamenDeLaCuentaGeneral.Conforme, h]
@@ -1653,6 +1713,8 @@ example : ¬ RendicionDeCuentas.Valida ⟨true, false⟩ := by decide
 
 /-- Informe anual del Tribunal de Cuentas. -/
 structure InformeAnual where
+  /-- Plazo con que se remite: el texto lo fija anual. -/
+  periodicidad : Plazo := ⟨1, .anios⟩
   /-- Órgano al que se remite. -/
   destinatario : Organo := .cortesGenerales
   /-- ¿Hay, a juicio del Tribunal, infracciones o responsabilidades en que se hubiere incurrido? -/
@@ -1665,13 +1727,17 @@ structure InformeAnual where
 Cortes Generales un informe anual en el que, cuando proceda, comunicará las infracciones o
 responsabilidades en que, a su juicio, se hubiere incurrido. -/
 def InformeAnual.Valido (i : InformeAnual) : Prop :=
-  i.destinatario = .cortesGenerales ∧ (i.hayInfracciones = true → i.comunicaInfracciones = true)
+  i.periodicidad.EsAnual ∧
+    i.destinatario = .cortesGenerales ∧
+      (i.hayInfracciones = true → i.comunicaInfracciones = true)
 
 instance (i : InformeAnual) : Decidable i.Valido :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 example : InformeAnual.Valido { comunicaInfracciones := false } := by decide
 example : ¬ InformeAnual.Valido { destinatario := .gobierno } := by decide
+/-- Un informe con periodicidad bienal no cumple el carácter anual del art. 136.2. -/
+example : ¬ InformeAnual.Valido { periodicidad := ⟨2, .anios⟩ } := by decide
 /-- Un informe que aprecia infracciones y no las comunica no cumple el art. 136.2. -/
 example : ¬ InformeAnual.Valido { hayInfracciones := true, comunicaInfracciones := false } := by
   decide
@@ -1687,12 +1753,6 @@ theorem las_infracciones_se_comunican (i : InformeAnual) (h : i.hayInfracciones 
     (h2 : i.comunicaInfracciones = false) : ¬ i.Valido := by
   simp [InformeAnual.Valido, h, h2]
 
-/-- Sujetos con las garantías del art. 136.3. -/
-inductive SujetoConGarantias where
-  | juez
-  | miembroDelTribunalDeCuentas
-  deriving Repr, DecidableEq
-
 /-- Garantías de independencia, inamovilidad y régimen de incompatibilidades. -/
 structure Garantias where
   independencia : Bool
@@ -1700,16 +1760,25 @@ structure Garantias where
   incompatibilidades : Bool
   deriving Repr, DecidableEq
 
-/-- Garantías de los Jueces. Se reciben como dato: las fija el Título VI, no este precepto.
-
--- ENLACE: CE arts. 117.1 y 127.2 (TituloVI) -/
+/-- Garantías de los Jueces: independencia, inamovilidad y régimen de incompatibilidades. Las fija el
+Título VI, no este precepto: la inamovilidad es la del art. 117.2 (`TituloVI.MedidaJudicial.Admisible`),
+y la independencia y las incompatibilidades, las del régimen del art. 127.2
+(`TituloVI.RegimenDeIncompatibilidades.Valido`). El Título VI las formaliza como reglas y no como un
+conjunto de marcas, así que aquí se toman las tres como reconocidas a los Jueces y los teoremas
+`garantiasDeLosJueces_son_las_del_titulo_vi` comprueban que cada una tiene su regla en ese título. -/
 def garantiasDeLosJueces : Garantias := ⟨true, true, true⟩
 
-/-- [CE 136.3] Las garantías del miembro del Tribunal de Cuentas son, por definición, las del Juez:
-el precepto no permite configurarlas aparte. -/
-def garantiasDe : SujetoConGarantias → Garantias
-  | .juez => garantiasDeLosJueces
-  | .miembroDelTribunalDeCuentas => garantiasDeLosJueces
+/-- [CE 136.3] [CE 117.2] [CE 127.2] Las tres garantías que este módulo atribuye a los Jueces están
+respaldadas por el Título VI: la inamovilidad por la que ninguna medida sobre un Juez vale sin causa y
+garantías legales, y la independencia y las incompatibilidades por un régimen de incompatibilidades
+válido, que ha de establecer la ley orgánica y asegurar la independencia. -/
+theorem garantiasDeLosJueces_son_las_del_titulo_vi :
+    garantiasDeLosJueces = ⟨true, true, true⟩ ∧
+      (∀ m : TituloVI.MedidaJudicial, m.causaPrevistaEnLey = false → ¬ m.Admisible) ∧
+      TituloVI.RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, true⟩ ∧
+      ¬ TituloVI.RegimenDeIncompatibilidades.Valido ⟨.leyOrganica, false⟩ :=
+  ⟨rfl, TituloVI.ninguna_medida_sin_causa_legal, by decide,
+    TituloVI.regimen_que_no_asegura_la_independencia_no_vale⟩
 
 /-- ¿Cubre el régimen `a` todas las garantías que reconoce el régimen `b`? -/
 def Garantias.Cubre (a b : Garantias) : Prop :=
@@ -1720,37 +1789,79 @@ def Garantias.Cubre (a b : Garantias) : Prop :=
 instance (a b : Garantias) : Decidable (a.Cubre b) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-example : (garantiasDe .miembroDelTribunalDeCuentas).independencia = true := by decide
-example : (garantiasDe .juez).inamovilidad = true := by decide
-example : (garantiasDe .miembroDelTribunalDeCuentas).Cubre (garantiasDe .juez) := by decide
-/-- Un miembro del Tribunal de Cuentas sin la independencia de los Jueces no cumple el art. 136.3. -/
-example : ¬ ((⟨false, true, true⟩ : Garantias).Cubre (garantiasDe .juez)) := by decide
+/-- Régimen de garantías de los miembros del Tribunal de Cuentas. -/
+structure GarantiasDeLosMiembros where
+  garantias : Garantias := ⟨true, true, true⟩
+  deriving Repr, DecidableEq
 
-/-- Los miembros del Tribunal de Cuentas tienen exactamente las garantías de los Jueces: no hay un
-régimen propio con menos independencia, inamovilidad o incompatibilidades ([CE 136.3]). -/
-theorem los_miembros_del_tribunal_de_cuentas_como_los_jueces :
-    garantiasDe .miembroDelTribunalDeCuentas = garantiasDe .juez := by
-  decide
+/-- [CE 136.3] Los miembros del Tribunal de Cuentas gozarán de la misma independencia e
+inamovilidad y estarán sometidos a las mismas incompatibilidades que los Jueces.
 
-/-- Cualquier régimen de garantías que cubra el de los Jueces cubre también el del miembro del
-Tribunal de Cuentas ([CE 136.3]). -/
-theorem las_garantias_del_tribunal_de_cuentas_siguen_a_las_del_juez (g : Garantias) :
-    g.Cubre (garantiasDe .miembroDelTribunalDeCuentas) ↔ g.Cubre garantiasDeLosJueces := by
-  rw [show garantiasDe .miembroDelTribunalDeCuentas = garantiasDeLosJueces from rfl]
+Interpretación: «las mismas» opera como suelo de garantías, no como identidad cerrada: caben
+incompatibilidades adicionales, pero nunca menos independencia, inamovilidad o
+incompatibilidades que los Jueces.
+Caso: una ley orgánica que añadiera una incompatibilidad adicional a los Consejeros cumple; una
+que permitiera al Consejero ser consejero de una sociedad participada por el Estado, no.
+Fuente: Sinopsis del art. 136, apartado 2 (art. 33.1 LO 2/1982, LOTCu, remite a la LOPJ en
+incompatibilidades). -/
+def GarantiasDeLosMiembros.Conforme (m : GarantiasDeLosMiembros) : Prop :=
+  m.garantias.Cubre garantiasDeLosJueces
+
+instance (m : GarantiasDeLosMiembros) : Decidable m.Conforme :=
+  inferInstanceAs (Decidable (Garantias.Cubre _ _))
+
+example : (GarantiasDeLosMiembros.mk ⟨true, true, true⟩).Conforme := by decide
+/-- Un miembro del Tribunal de Cuentas sin la independencia de los Jueces no cumple el 136.3. -/
+example : ¬ (GarantiasDeLosMiembros.mk ⟨false, true, true⟩).Conforme := by decide
+example : ¬ (GarantiasDeLosMiembros.mk ⟨true, false, true⟩).Conforme := by decide
+example : ¬ (GarantiasDeLosMiembros.mk ⟨true, true, false⟩).Conforme := by decide
+
+/-- Sin la independencia de los Jueces el régimen de los miembros del Tribunal de Cuentas no
+cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_independencia_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.independencia = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Sin la inamovilidad de los Jueces el régimen no cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_inamovilidad_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.inamovilidad = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Sin el régimen de incompatibilidades de los Jueces no se cumple el art. 136.3 ([CE 136.3]). -/
+theorem sin_incompatibilidades_no_hay_conformidad (m : GarantiasDeLosMiembros)
+    (h : m.garantias.incompatibilidades = false) : ¬ m.Conforme := by
+  simp [GarantiasDeLosMiembros.Conforme, Garantias.Cubre, garantiasDeLosJueces, h]
+
+/-- Regulación del Tribunal de Cuentas. -/
+structure RegulacionDelTribunal where
+  /-- Tipo de norma que regula el Tribunal de Cuentas. -/
+  norma : TipoNorma := .leyOrganica
+  /-- ¿Regula su composición? -/
+  composicion : Bool := true
+  /-- ¿Regula su organización? -/
+  organizacion : Bool := true
+  /-- ¿Regula sus funciones? -/
+  funciones : Bool := true
+  deriving Repr, DecidableEq
 
 /-- [CE 136.4] Una ley orgánica regulará la composición, organización y funciones del Tribunal de
 Cuentas. -/
-def RegulaTribunalDeCuentas (t : TipoNorma) : Prop := t = .leyOrganica
+def RegulacionDelTribunal.Conforme (r : RegulacionDelTribunal) : Prop :=
+  r.norma = .leyOrganica ∧
+    r.composicion = true ∧ r.organizacion = true ∧ r.funciones = true
 
-instance (t : TipoNorma) : Decidable (RegulaTribunalDeCuentas t) :=
-  inferInstanceAs (Decidable (_ = _))
+instance (r : RegulacionDelTribunal) : Decidable r.Conforme :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
 
-example : RegulaTribunalDeCuentas .leyOrganica := by decide
-example : ¬ RegulaTribunalDeCuentas .leyOrdinaria := by decide
+example : RegulacionDelTribunal.Conforme {} := by decide
+example : ¬ RegulacionDelTribunal.Conforme { norma := .leyOrdinaria } := by decide
+example : ¬ RegulacionDelTribunal.Conforme { funciones := false } := by decide
 
-/-- La ley del Tribunal de Cuentas es orgánica ([CE 136.4]). -/
-theorem el_tribunal_de_cuentas_se_regula_por_ley_organica :
-    ¬ RegulaTribunalDeCuentas .leyOrdinaria := by decide
+/-- La composición, organización y funciones del Tribunal de Cuentas requieren ley orgánica
+([CE 136.4]). -/
+theorem el_tribunal_de_cuentas_se_regula_por_ley_organica (r : RegulacionDelTribunal)
+    (h : r.norma ≠ .leyOrganica) : ¬ r.Conforme := by
+  simp [RegulacionDelTribunal.Conforme, h]
 
 /-! ## Propuestas para el núcleo
 
