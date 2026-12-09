@@ -117,16 +117,25 @@ Interpretaciones:
   efectos desde el 1 de enero de 2027; BOE-A-2026-3810, de 17 de febrero, con efectos desde el 1 de
   enero de 2026).
 * Los regímenes transitorios de la DT 15.ª y de la DT 18.ª remiten a la redacción vigente a 31 de
-  diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado no reproduce. Los
-  porcentajes, bases máximas y coeficientes de esa redacción se reciben como parámetros
-  (`ParametrosAlquiler2014`, `ParametrosVivienda2012`): la estructura del régimen transitorio —a
-  quién alcanza y con qué incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin
-  tocar las definiciones.
+  diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado de `fuentes/` no reproduce.
+  Las dos redacciones se han comprobado en las versiones del BOE consolidadas por fecha, y sus
+  porcentajes, bases máximas y coeficientes se reciben como parámetros (`ParametrosAlquiler2014`,
+  `ParametrosVivienda2012`): la estructura del régimen transitorio —a quién alcanza y con qué
+  incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin tocar las definiciones.
   Caso: la base máxima de la deducción por alquiler llega a cero justo en la base imponible de
   24.107,20 €, que es el límite subjetivo de la deducción en la redacción a la que remite la DT 15.ª.
-  Fuente: LIRPF DT 15.ª.2 (remisión a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de
-  diciembre de 2014) y DT 18.ª.2 (remisión a los arts. 67.1, 68.1, 70.1, 77.1 y 78 en su redacción
-  en vigor a 31 de diciembre de 2012), BOE-A-2006-20764.
+  Fuente: LIRPF DT 15.ª.2, que remite a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de
+  diciembre de 2014: el art. 68.7 de la versión consolidada publicada el 17 de octubre de 2014
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20141017&tn=1), la última con el apartado
+  en vigor y sin cambios desde el 28 de septiembre de 2013
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20130928&tn=1), dice «el 10,05 por ciento»,
+  «24.107,20 euros», «9.040 euros» y «1,4125», y el reparto al 50 por ciento entre las dos cuotas está
+  en los arts. 67.1.b) y 77.1.a) de esa misma versión. DT 18.ª.2, que remite a los arts. 67.1, 68.1,
+  70.1, 77.1 y 78: los arts. 68.1.1.º (el 7,5 por ciento estatal y los 9.040 euros de base máxima) y
+  78.2.a) (el 7,5 por ciento autonómico) de la versión publicada el 31 de octubre de 2012
+  (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20121031&tn=1), la última en vigor el 31 de
+  diciembre de 2012: la supresión del art. 68.1 por la Ley 16/2012, de 27 de diciembre, tiene efectos
+  desde el 1 de enero de 2013.
 
 Fricción:
 * La deducción por alquiler de la vivienda habitual del art. 68.6, vigente desde 2026, se resta
@@ -2639,7 +2648,17 @@ theorem deduccionAutoconsumo_incompatible (i : InstalacionAutoconsumo)
 /-! ## DT 15.ª. Régimen transitorio de la deducción por alquiler de la vivienda habitual -/
 
 /-- Parámetros de la redacción a 31 de diciembre de 2014 del art. 68.7, a la que remite la DT 15.ª.2.
-El texto consolidado no reproduce esa redacción, de modo que sus cifras se reciben como parámetros. -/
+El texto consolidado no reproduce esa redacción, de modo que sus cifras se reciben como parámetros.
+Fuente: art. 68.7 de la versión consolidada publicada el 17 de octubre de 2014
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20141017&tn=1), idéntica a la de 28 de
+septiembre de 2013 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20130928&tn=1):
+«Los contribuyentes cuya base imponible sea inferior a 24.107,20 euros anuales podrán deducirse el
+10,05 por ciento ... a) cuando la base imponible sea igual o inferior a 17.707,20 euros anuales: 9.040
+euros anuales, b) cuando la base imponible esté comprendida entre 17.707,20 y 24.107,20 euros
+anuales: 9.040 euros menos el resultado de multiplicar por 1,4125 la diferencia entre la base
+imponible y 17.707,20 euros anuales». El 50 por ciento de reparto está en el art. 67.1.b) de esa
+misma versión: «El 50 por ciento del importe total de las deducciones previstas en los apartados 2,
+3, 4, 5, 6 y 7 del artículo 68 de esta Ley». -/
 structure ParametrosAlquiler2014 where
   /-- [LIRPF DT15.2, art. 68.7 en la redacción a 31-12-2014] Límite de base imponible: 24.107,20 €. -/
   limiteBaseImponible : Centimos := eurosC 24107 20
@@ -2746,16 +2765,27 @@ theorem alquilerTransitorio_contrato (a : AlquilerTransitorio)
 
 /-! ## DT 18.ª. Régimen transitorio de la deducción por inversión en vivienda habitual -/
 
-/-- Parámetros de la redacción a 31 de diciembre de 2012 de los arts. 68.1 y 77.1, a la que remite la
-DT 18.ª.2: base máxima de 9.040 € y un 15 % repartido al 50 % entre las dos cuotas. -/
+/-- Parámetros de la redacción a 31 de diciembre de 2012 de los arts. 68.1 y 78, a la que remite la
+DT 18.ª.2: base máxima de 9.040 € y un 15 % repartido al 50 % entre las dos cuotas.
+El art. 77.1 que cita la disposición es el que resta el tramo autonómico de la cuota íntegra
+autonómica; el porcentaje que lo fija está en el art. 78.2.a), y el art. 78.1 lo deja en manos de la
+Comunidad Autónoma, que es por lo que se recibe como parámetro.
+Fuente: arts. 68.1.1.º, 77.1.a), 78.1 y 78.2.a) de la versión consolidada publicada el 31 de octubre
+de 2012 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20121031&tn=1), la última en vigor el
+31 de diciembre de 2012: «Los contribuyentes podrán deducirse el 7,5 por ciento ... La base máxima de
+esta deducción será de 9.040 euros anuales» (68.1.1.º) y, para el tramo autonómico, «si la Comunidad
+Autónoma no hubiese aprobado los porcentajes ... serán de aplicación los siguientes: a) Con carácter
+general el 7,5 por ciento» (78.2.a). La supresión del art. 68.1 por la Ley 16/2012, de 27 de
+diciembre, tiene efectos desde el 1 de enero de 2013, de modo que la redacción del 31 de diciembre de
+2012 es la anterior. -/
 structure ParametrosVivienda2012 where
   /-- [LIRPF DT18.2, art. 68.1 en la redacción a 31-12-2012] Base máxima de la deducción: 9.040 €. -/
   baseMaxima : Centimos := euros 9040
   /-- [LIRPF DT18.2, art. 68.1 en la redacción a 31-12-2012] Porcentaje que minoraba la cuota íntegra
   estatal: 7,5 %. -/
   porcentajeEstatal : PuntosBasicos := 750
-  /-- [LIRPF DT18.2, art. 77.1 en la redacción a 31-12-2012] Porcentaje que minoraba la cuota íntegra
-  autonómica: 7,5 %. -/
+  /-- [LIRPF DT18.2, art. 78.2.a) en la redacción a 31-12-2012] Porcentaje que minoraba la cuota
+  íntegra autonómica: 7,5 %, salvo que la Comunidad Autónoma hubiera aprobado otro (art. 78.1). -/
   porcentajeAutonomico : PuntosBasicos := 750
   deriving Repr, DecidableEq
 

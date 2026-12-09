@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 223 (54 criterios, 75 interpretaciones, 78 simplificaciones, 4 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 224 (54 criterios, 75 interpretaciones, 79 simplificaciones, 4 dudas, 5 lagunas, 7 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -70,7 +70,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 223; con fuente verificable: 223; sin ella: 0.
+- Decisiones interpretativas en el código: 224; con fuente verificable: 224; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
@@ -237,7 +237,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 7] · `Criterios.ventanaDeLaDT22IncluyeElUltimoDia`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:134`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:149`
 - **Bifurcación:** DT 22.ª.1: los despidos comprendidos son los producidos «desde la entrada en vigor del Real Decreto-ley 3/2012 ... y hasta el día de la entrada en vigor de la Ley, de medidas urgentes para la reforma del mercado laboral». `false` = el último día queda fuera del régimen, porque desde esa fecha rige ya la Ley 3/2012 (lectura adoptada); `true` = el día de la entrada en vigor se incluye. Caso: un despido comunicado el mismo día de la entrada en vigor de la Ley 3/2012 con reconocimiento de improcedencia: con `false` queda fuera de la DT 22.ª.1 y solo cabe el art. 7.e); con `true`, se le aplica la exención de la DT 22.ª.1. Fuente: BOE-A-2006-20764, DT 22.ª, apartado 1, y nota de la disposición final 11.2 de la Ley 3/2012, de 6 de julio, que lo añade «con efectos desde el 12 de febrero de 2012».
 - **Lectura por defecto:** `false`
 - **Caso:** un despido comunicado el mismo día de la entrada en vigor de la Ley 3/2012 con reconocimiento de improcedencia: con `false` queda fuera de la DT 22.ª.1 y solo cabe el art. 7.e); con `true`, se le aplica la exención de la DT 22.ª.1.
@@ -549,12 +549,19 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 17
 
-#### Interpretación · [LIRPF 17] · `(módulo)`
+#### Simplificación · [LIRPF 17] [LIRPF 17.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:3`
-- **Decisión:** La DT 12.ª remite a «la reducción prevista en el artículo 17 del texto refundido ... vigente a 31 de diciembre de 2006» sin reproducir su cuantía ni sus requisitos. El porcentaje se recibe como parámetro (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la reducción se aplica solo a las prestaciones percibidas en forma de capital.
+- **Decisión:** La reducción del art. 17 del texto refundido de 2004 exigía además «que hayan transcurrido más de dos años desde la primera aportación»; el módulo no recibe la fecha de la primera aportación y aplica la reducción a toda prestación en forma de capital que entre en el régimen transitorio.
+- **Caso:** una prestación en forma de capital por una contingencia de 2005 con primera aportación de 2004 se reduce en el 40 por ciento, igual que si la aportación fuera de 2006.
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004 (BOE-A-2004-4347), transcrito en la primera entrada de `Interpretaciones`, y LIRPF DT 12.ª.1 y DT 12.ª.2, que remiten a él «en su caso».
+
+#### Interpretación · [LIRPF 17] [LIRPF 17.2] [LIRPF 16.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:3`
+- **Decisión:** La DT 12.ª remite a «la reducción prevista en el artículo 17 del texto refundido ... vigente a 31 de diciembre de 2006» sin reproducir su cuantía ni sus requisitos: el 40 por ciento y la exigencia de percibir la prestación en forma de capital están en el art. 17.2.b) de ese texto refundido, que no está en `fuentes/` y se ha comprobado en el BOE. El porcentaje se recibe como parámetro (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la reducción se aplica solo a las prestaciones percibidas en forma de capital.
 - **Caso:** 100.000 € de prestación en forma de capital correspondientes a aportaciones de 2005 se reducen en 40.000 €; percibidos como renta vitalicia, la reducción es cero aunque la contingencia sea de 2005.
-- **Fuente:** BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», en relación con la DT 12.ª, apartados 1 y 2, y su inciso «en su caso».
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004, de 5 de marzo (BOE-A-2004-4347, https://www.boe.es/buscar/act.php?id=BOE-A-2004-4347&tn=1): «El 40 por ciento de reducción en el caso de las prestaciones establecidas en el artículo 16.2.a) de esta ley, excluidas las previstas en el apartado 5.o, que se perciban en forma de capital, siempre que hayan transcurrido más de dos años desde la primera aportación»; y BOE-A-2006-20764, exposición de motivos IV («se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único»), en relación con la DT 12.ª, apartados 1 y 2, y su inciso «en su caso».
 
 
 ### Artículo 18
@@ -1287,12 +1294,12 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 67
 
-#### Interpretación · [LIRPF 67.1] · `(módulo)`
+#### Interpretación · [LIRPF 67.1] [LIRPF 68.7] [LIRPF 68.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:3`
-- **Decisión:** Los regímenes transitorios de la DT 15.ª y de la DT 18.ª remiten a la redacción vigente a 31 de diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado no reproduce. Los porcentajes, bases máximas y coeficientes de esa redacción se reciben como parámetros (`ParametrosAlquiler2014`, `ParametrosVivienda2012`): la estructura del régimen transitorio —a quién alcanza y con qué incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin tocar las definiciones.
+- **Decisión:** Los regímenes transitorios de la DT 15.ª y de la DT 18.ª remiten a la redacción vigente a 31 de diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado de `fuentes/` no reproduce. Las dos redacciones se han comprobado en las versiones del BOE consolidadas por fecha, y sus porcentajes, bases máximas y coeficientes se reciben como parámetros (`ParametrosAlquiler2014`, `ParametrosVivienda2012`): la estructura del régimen transitorio —a quién alcanza y con qué incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin tocar las definiciones.
 - **Caso:** la base máxima de la deducción por alquiler llega a cero justo en la base imponible de 24.107,20 €, que es el límite subjetivo de la deducción en la redacción a la que remite la DT 15.ª.
-- **Fuente:** LIRPF DT 15.ª.2 (remisión a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de diciembre de 2014) y DT 18.ª.2 (remisión a los arts. 67.1, 68.1, 70.1, 77.1 y 78 en su redacción en vigor a 31 de diciembre de 2012), BOE-A-2006-20764.
+- **Fuente:** LIRPF DT 15.ª.2, que remite a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de diciembre de 2014: el art. 68.7 de la versión consolidada publicada el 17 de octubre de 2014 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20141017&tn=1), la última con el apartado en vigor y sin cambios desde el 28 de septiembre de 2013 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20130928&tn=1), dice «el 10,05 por ciento», «24.107,20 euros», «9.040 euros» y «1,4125», y el reparto al 50 por ciento entre las dos cuotas está en los arts. 67.1.b) y 77.1.a) de esa misma versión. DT 18.ª.2, que remite a los arts. 67.1, 68.1, 70.1, 77.1 y 78: los arts. 68.1.1.º (el 7,5 por ciento estatal y los 9.040 euros de base máxima) y 78.2.a) (el 7,5 por ciento autonómico) de la versión publicada el 31 de octubre de 2012 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20121031&tn=1), la última en vigor el 31 de diciembre de 2012: la supresión del art. 68.1 por la Ley 16/2012, de 27 de diciembre, tiene efectos desde el 1 de enero de 2013.
 
 
 ### Artículo 68
@@ -1306,7 +1313,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 68.1] · `def deduccionNuevaEmpresa`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:424`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:433`
 - **Decisión:** la ventana de suscripción y la permanencia se comprueban como condiciones en el momento de la deducción; no se modela la pérdida posterior del beneficio si el contribuyente transmite antes del plazo, que el texto no acompaña de una regla de reintegro con intereses.
 - **Caso:** quien suscribe en 2026 y vende en 2028 —dos años— no alcanza la permanencia de más de tres años y no cumple la condición, sin que el precepto fije una regularización.
 - **Fuente:** LIRPF art. 68.1.3.º.a) (BOE-A-2006-20764).
@@ -1330,7 +1337,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 69.1] [LIRPF 68] [LIRPF 68.3] [LIRPF 68.5] · `Criterios.limiteBaseConjunto`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:149`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:158`
 - **Bifurcación:** Art. 69.1: ¿el 10 % de la base liquidable limita conjuntamente el conjunto de las bases de los apartados 3 y 5 del art. 68 o cada una por separado? `false` = por separado, porque el texto dice «para cada una de ellas» (lectura adoptada); `true` = conjuntamente. Caso: base liquidable de 30.000 €, con base de donativos (art. 68.3) de 4.000 € y base de Patrimonio Histórico (art. 68.5) de 4.000 €. Con `false` cada base se reduce a 3.000 € y se computan 6.000 €; con `true` el conjunto se reduce a 3.000 €. Fuente: LIRPF art. 69.1 (BOE-A-2006-20764): «no podrá exceder para cada una de ellas del 10 por ciento de la base liquidable del contribuyente».
 - **Lectura por defecto:** `false`
 - **Caso:** base liquidable de 30.000 €, con base de donativos (art. 68.3) de 4.000 € y base de Patrimonio Histórico (art. 68.5) de 4.000 €. Con `false` cada base se reduce a 3.000 € y se computan 6.000 €; con `true` el conjunto se reduce a 3.000 €.
@@ -1416,7 +1423,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 81.1] · `Criterios.treintaDiasSoloSiAltaPosterior`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:168`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:177`
 - **Bifurcación:** Art. 81.1: «o que en dicho momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados». `true` = los 30 días solo se exigen cuando el alta es posterior al nacimiento, porque «en este último caso» se refiere a «en cualquier momento posterior» (lectura adoptada); `false` = se exigen siempre que el título sea el alta, porque se refiere al alta con su período mínimo. Caso: alta coetánea al nacimiento con 20 días cotizados y sin prestación por desempleo: con `true` la deducción es de 1.200 €; con `false`, de 0 €. Fuente: LIRPF art. 81.1 (BOE-A-2006-20764): «que en el momento del nacimiento del menor perciban prestaciones contributivas o asistenciales del sistema de protección de desempleo, o que en dicho momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados».
 - **Lectura por defecto:** `true`
 - **Caso:** alta coetánea al nacimiento con 20 días cotizados y sin prestación por desempleo: con `true` la deducción es de 1.200 €; con `false`, de 0 €.
@@ -1732,7 +1739,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · — · `Criterios.redondeoDa48AlEstado`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:158`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:167`
 - **Bifurcación:** DA 48.ª.1.4.º: «el resto minorará la cuota íntegra estatal y autonómica por partes iguales». `true` = el céntimo impar de la división por dos se imputa a la cuota estatal (lectura adoptada); `false` = a la autonómica. La disposición no fija el redondeo. Caso: resto de 5 céntimos: con `true` se minoran 3 céntimos la cuota estatal y 2 la autonómica; con `false`, al contrario. Fuente: LIRPF DA 48.ª.1.4.º (BOE-A-2006-20764): «se minorará la cuota íntegra estatal del Impuesto en la proporción que representen las cuotas del Impuesto sobre la Renta de no Residentes respecto de la cuantía total ... y el resto minorará la cuota íntegra estatal y autonómica por partes iguales».
 - **Lectura por defecto:** `true`
 - **Caso:** resto de 5 céntimos: con `true` se minoran 3 céntimos la cuota estatal y 2 la autonómica; con `false`, al contrario.
@@ -1768,7 +1775,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · — · `Criterios.sumaExactaDeCuatrocientosMilSeReduceEntera`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:120`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:135`
 - **Bifurcación:** DT 9.ª.1, regla 1.ª: la letra c) exige que la suma del valor de transmisión y de la cuantía de la letra b) sea «inferior a 400.000 euros» y la letra d) que sea «superior»; el caso de una suma exactamente igual a 400.000 euros no está previsto. `true` = se aplica la letra c) y la parte anterior a 2006 se reduce entera, porque no hay exceso sobre el límite (lectura adoptada); `false` = no se practica reducción alguna, porque ninguna de las dos letras lo autoriza. Caso: una ganancia anterior al 20 de enero de 2006 de 100.000 € de un inmueble con 15 años de permanencia a 31-12-1996, un valor de transmisión de 300.000 € y 100.000 € ya consumidos en transmisiones desde 2015 (suma exacta de 400.000 €): con `true` la parte queda no sujeta y no se integra nada; con `false` se integra la totalidad de los 100.000 €. Fuente: BOE-A-2006-20764, DT 9.ª, regla 1.ª, letras c) («cuando sea inferior a 400.000 euros la suma del valor de transmisión del elemento patrimonial y la cuantía a que se refiere la letra b) anterior») y d) («cuando sea superior a 400.000 euros la suma ... pero el resultado de lo dispuesto en la letra b) anterior sea inferior a 400.000 euros»).
 - **Lectura por defecto:** `true`
 - **Caso:** una ganancia anterior al 20 de enero de 2006 de 100.000 € de un inmueble con 15 años de permanencia a 31-12-1996, un valor de transmisión de 300.000 € y 100.000 € ya consumidos en transmisiones desde 2015 (suma exacta de 400.000 €): con `true` la parte queda no sujeta y no se integra nada; con `false` se integra la totalidad de los 100.000 €.
@@ -1893,7 +1900,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DA50.3] · `def baseDa50EdificioAplicable`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2090`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2099`
 - **Decisión:** el límite de 5.000 € es anual y el de 15.000 € es el tope acumulado de la deducción por la obra, de modo que el margen de cada ejercicio es lo que reste hasta 15.000 €; el texto no reparte ese tope entre ejercicios.
 - **Caso:** 4.000 € de base del ejercicio y 3.000 € de arrastre solo permiten deducir 5.000 € ese año; si en los ejercicios anteriores ya se dedujeron 14.000 €, ese año solo caben 1.000 €.
 - **Fuente:** LIRPF DA 50.ª.3 (BOE-A-2006-20764): «Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros».
@@ -1903,7 +1910,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF DA58.1] · `def deduccionVehiculo`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2294`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2303`
 - **Decisión:** la función calcula la deducción de una adquisición; el límite de «una única compra» del precepto —con la opción, para esa misma compra, entre las letras a) y b)— se comprueba fuera.
 - **Caso:** dos vehículos adquiridos en el mismo período: la función devuelve la deducción de cada uno y el límite de una sola compra debe aplicarse al conjunto.
 - **Fuente:** LIRPF DA 58.ª.1, último inciso del primer párrafo (BOE-A-2006-20764).
@@ -1931,17 +1938,17 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DT12.1] · `def porcentajeDelRegimenAnterior`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1351`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1366`
 - **Decisión:** la DT 12.ª no reproduce la cuantía ni los requisitos de la reducción del art. 17: remite a ellos. El porcentaje se recibe como parámetro (`porcentaje`) en `reduccionDelArt17` y este valor es el del régimen anterior; la exigencia de percibir la prestación en forma de capital se apoya en el mismo pasaje, que la refiere a «las retiradas del sistema del capital acumulado en forma de pago único».
 - **Caso:** 100.000 € percibidos en forma de capital de una prestación con aportaciones de 2005 se reducen en 40.000 €; los mismos 100.000 € percibidos como renta vitalicia no admiten reducción alguna.
-- **Fuente:** BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», y DT 12.ª, apartados 1 y 2 («podrán aplicar el régimen financiero y, en su caso, aplicar la reducción»).
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004 (BOE-A-2004-4347): «El 40 por ciento de reducción en el caso de las prestaciones establecidas en el artículo 16.2.a) de esta ley, excluidas las previstas en el apartado 5.o, que se perciban en forma de capital»; BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», y DT 12.ª, apartados 1 y 2 («podrán aplicar el régimen financiero y, en su caso, aplicar la reducción»).
 
 
 ### Disposición DT18
 
 #### Interpretación · [LIRPF DT18.1] · `?`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2771`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2801`
 - **Decisión:** el art. 68.1.2.ª en la redacción a 31-12-2012 es la regla de las cuentas vivienda.
 - **Caso:** quien abrió una cuenta vivienda en 2010, depositó cantidades hasta 2012 y no practicó la deducción antes de 2013 accede al régimen transitorio; sin esa excepción quedaría fuera.
 - **Fuente:** LIRPF DT 18.ª.1, último párrafo, y DT 18.ª.4 (BOE-A-2006-20764), que regula la regularización de las cantidades depositadas en cuentas vivienda y presupone esa correspondencia.
@@ -1951,7 +1958,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DT22.1] · `def entradaEnVigorDelRDL3de2012`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1509`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1527`
 - **Decisión:** la disposición no escribe la fecha de entrada en vigor del Real Decreto-ley, sino que remite a ella; se toma el 12 de febrero de 2012, que es el que el propio texto consolidado declara como fecha de efectos de la norma que introdujo este apartado, y el día de la publicación del Real Decreto-ley (11 de febrero de 2012) más uno, conforme a su propia disposición final.
 - **Caso:** un despido comunicado el 11 de febrero de 2012 queda fuera del apartado 1 y otro el 12 de febrero de 2012 queda dentro.
 - **Fuente:** BOE-A-2006-20764, DT 22.ª, apartado 1 («desde la entrada en vigor del Real Decreto-ley 3/2012, de 10 de febrero»), y nota de la disposición final 11.2 de la Ley 3/2012, de 6 de julio, que lo añade «con efectos desde el 12 de febrero de 2012» (BOE-A-2012-9110); Real Decreto-ley 3/2012, de 10 de febrero (BOE-A-2012-2466), disposición final quinta.
