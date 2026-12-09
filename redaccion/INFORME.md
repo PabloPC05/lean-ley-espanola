@@ -9,9 +9,9 @@ estructura real del texto y tria los 97 casos en que la promesa no se cumple a p
 
 El método es el del trabajo de Lexifina con el *Title 26* del código fiscal de EE. UU.: la mayor
 parte de las remisiones resuelven, unas pocas no resuelven porque la redacción cambió y el texto
-no se actualizó, y distinguir unas de otras exige leer el contexto. El resultado son **seis
-errores**, cada uno con un teorema de Lean que lo certifica, **ocho dudosos** que no se pueden
-cerrar con el texto en la mano y 83 candidatos que no son errores.
+no se actualizó, y distinguir unas de otras exige leer el contexto. El resultado son **siete
+errores**, cada uno con un teorema de Lean que lo certifica, **cinco dudosos** que no se pueden
+cerrar con el texto en la mano y 85 candidatos que no son errores.
 
 ## Método
 
@@ -98,7 +98,7 @@ python3 -I scripts/redaccion.py lean --check  # falla si los módulos no están 
 | norma | candidatos | `error` | `dudoso` | `intencionado` | `falso_positivo` |
 |---|---|---|---|---|---|
 | CE | 0 | 0 | 0 | 0 | 0 |
-| LOTC | 3 | 3 | 0 | 0 | 0 |
+| LOTC | 3 | 2 | 0 | 1 | 0 |
 | LOFCA | 0 | 0 | 0 | 0 | 0 |
 | LODP | 0 | 0 | 0 | 0 | 0 |
 | LOAES | 0 | 0 | 0 | 0 | 0 |
@@ -106,21 +106,21 @@ python3 -I scripts/redaccion.py lean --check  # falla si los módulos no están 
 | EOMF | 2 | 1 | 1 | 0 | 0 |
 | LORD | 0 | 0 | 0 | 0 | 0 |
 | LOREG | 2 | 0 | 0 | 1 | 1 |
-| LOPJ | 15 | 0 | 4 | 1 | 10 |
+| LOPJ | 15 | 3 | 1 | 1 | 10 |
 | RS | 1 | 1 | 0 | 0 | 0 |
 | LG | 0 | 0 | 0 | 0 | 0 |
 | TRLHL | 11 | 0 | 0 | 0 | 11 |
 | LODN | 1 | 0 | 0 | 0 | 1 |
-| LIRPF | 28 | 1 | 0 | 5 | 22 |
+| LIRPF | 28 | 0 | 0 | 6 | 22 |
 | RIRPF | 29 | 0 | 3 | 4 | 22 |
 | LOEPSF | 0 | 0 | 0 | 0 | 0 |
 | LRJSP | 3 | 0 | 0 | 0 | 3 |
-| **total** | **97** | **6** | **8** | **11** | **72** |
+| **total** | **97** | **7** | **5** | **13** | **72** |
 
 La Constitución sale con cero candidatos: sus remisiones internas resuelven todas, incluido el
 artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeración que él mismo fija.
 
-## Los seis errores
+## Los siete errores
 
 ### 1. LOTC 73.1 remite al artículo 59.3, que no existe
 
@@ -146,16 +146,7 @@ artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeraci
 - **Certificado**: `LeyEspanola.Redaccion.LOTC.art_46_1_a_destino_derogado`, con
   `estadoArt45 : Estado := .derogado` y la proposición `¬ Estado.aplicable estadoArt45`.
 
-### 3. LOTC 50.1.a exige que la demanda cumpla «los artículos 41 a 46 y 49», y el 45 está vacío
-
-- **Texto**: «Que la demanda cumpla con lo dispuesto en los artículos 41 a 46 y 49.»
-- **Por qué es un error**: el tramo 41-46 salta por el artículo 45, derogado por la Ley Orgánica
-  8/1984 desde hace cuarenta años. Es el mismo defecto que el anterior, en el requisito de
-  admisibilidad: el demandante no puede cumplir un precepto que no dice nada.
-- **Certificado**: `LeyEspanola.Redaccion.LOTC.art_50_1_a_destino_derogado`, sobre el mismo
-  `estadoArt45`.
-
-### 4. EOMF 20.1.b remite al artículo 87 ter.2 de la LOPJ, suprimido
+### 3. EOMF 20.1.b remite al artículo 87 ter.2 de la LOPJ, suprimido
 
 - **Texto**: «Intervenir, por delegación del Fiscal General del Estado, en los procesos civiles
   comprendidos en el artículo 87 ter.2 de la Ley Orgánica del Poder Judicial.»
@@ -168,7 +159,7 @@ artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeraci
   estadoLOPJArt87ter`. Es el único error cuya norma citada no es la que lo contiene, y por eso el
   dato lleva la sigla delante.
 
-### 5. RS 160.2.e remite al artículo 20.2 de su propio Reglamento, suprimido
+### 4. RS 160.2.e remite al artículo 20.2 de su propio Reglamento, suprimido
 
 - **Texto**: «Las que supongan una solicitud de informe que deba presentarse conforme al artículo
   20.2 de este Reglamento.»
@@ -178,18 +169,38 @@ artículo 135, que se remite a sí mismo tras la reforma de 2011 con la numeraci
 - **Certificado**: `LeyEspanola.Redaccion.RS.art_160_2_e_destino_suprimido`, con
   `estadoArt20Apartado2 : Estado := .suprimido`.
 
-### 6. LIRPF DA29.2 remite a «los apartados 2, 3, 4, 5, 6 y 7» del artículo 68, que tiene seis
+### 5. LOPJ 349.2 remite al artículo 118.2 y 3, derogado
 
-- **Texto**: «El importe de esta deducción se restará de la cuota íntegra estatal después de las
-  deducciones previstas en los apartados 2, 3, 4, 5, 6 y 7 del artículo 68 de esta ley.»
-- **Por qué es un error**: el artículo 68 tiene hoy seis apartados. El 68.7 era la deducción por
-  alquiler de la vivienda habitual, que suprimió, con efectos de 1 de enero de 2015, el artículo
-  1.44 a 48 de la Ley 26/2014 (el BOE lo anota al pie del artículo). La remisión al 68.7 ya no
-  puede cumplirse; el 68.6 que hay hoy es otro precepto, añadido después.
-- **Certificado**: `LeyEspanola.Redaccion.LIRPF.DA29_2_apartado_inexistente`, con
-  `apartadosArt68 : List Nat := [1, 2, 3, 4, 5, 6]` y la proposición `(7 : Nat) ∉ apartadosArt68`.
+- **Texto**: «… éste quedará adscrito a disposición del Presidente del Tribunal Superior de
+  Justicia, en los términos establecidos en el artículo 118.2 y 3.»
+- **Por qué es un error**: los artículos 107 a 148 de la LOPJ (título II del libro II, el
+  Consejo General del Poder Judicial) están `**(Derogados)**` desde el 4 de diciembre de 2013 por
+  la disposición derogatoria de la Ley Orgánica 4/2013 (BOE-A-2013-7061). Esa ley trasladó el
+  Consejo a un libro VIII nuevo (arts. 558 a 642) para no duplicar numeraciones y no da ninguna
+  regla para leer las remisiones a la numeración antigua: sus únicas reglas de remisión (DT 6.ª
+  y 7.ª) son para la Comisión de Calificación y los instructores disciplinarios. Comprobado en el
+  texto de la ley en el BOE.
+- **Certificado**: `LeyEspanola.Redaccion.LOPJ.art_349_2_destino_derogado`, con
+  `estadoArts107a148 : Estado := .derogado` (el texto consolidado publica los 107 a 148 como
+  un solo encabezado).
 
-## Los ocho dudosos
+### 6. LOPJ 424.2 remite a los artículos 142 y 143, derogados
+
+- **Texto**: «… el interesado podrá interponer recurso de alzada ante el Pleno del Consejo General
+  del Poder Judicial, en los términos establecidos en los artículos 142 y 143 de esta ley.»
+- **Por qué es un error**: el mismo bloque derogado por la LO 4/2013, sin regla de
+  correspondencia.
+- **Certificado**: `LeyEspanola.Redaccion.LOPJ.art_424_2_destino_derogado`.
+
+### 7. LOPJ DA1.2 remite a la potestad reglamentaria del artículo 110, derogado
+
+- **Texto**: «… salvo cuando la competencia para ello corresponda al Consejo General del Poder
+  Judicial a tenor de lo que dispone el artículo 110.»
+- **Por qué es un error**: el mismo bloque derogado por la LO 4/2013, sin regla de
+  correspondencia.
+- **Certificado**: `LeyEspanola.Redaccion.LOPJ.DA1_2_destino_derogado`.
+
+## Los cinco dudosos
 
 No se pudieron cerrar con el texto en la mano. Se quedan como están, con el motivo escrito, porque
 un `error` que resulta ser intencionado es peor que un dudoso.
@@ -197,27 +208,27 @@ un `error` que resulta ser intencionado es peor que un dudoso.
 | ubicación | remisión | por qué no se cierra |
 |---|---|---|
 | EOMF 20 | comillas «» | el apartado 4 acaba en un `»` sin ningún `«` que lo abra; el texto del BOE no trae la apertura, pero no se puede saber si el cierre huérfano está en el BOE o lo añadió la conversión a Markdown |
-| LOPJ 349.2 | artículo 118.2 | el 118 cae en el título II de la LOPJ, que el BOE marca como `**(Derogados)**` por la LO 4/2013; no se puede verificar si la derogación alcanzó a ese precepto con ese contenido |
-| LOPJ 424.2 | artículos 142 y 143 | ídem: los dos caen en el título II marcado como derogado por la LO 4/2013 |
-| LOPJ DA1.2 | artículo 110 | ídem: el 110 cae en el título II |
 | LOPJ 468bis | apartados `[1, 1, 2, 3]` | el artículo tiene dos apartados numerados «1.»; parece una renumeración pendiente, pero también podría ser una segunda serie deliberada, y no aparece la reforma que lo explique |
 | RIRPF 50 | artículos 51.8 y 53.4 | en la LIRPF vigente el 51 tiene siete apartados; no se puede verificar si el 51.8 existió y se renumeró |
 | RIRPF 60bis | apartados `[1, 2, 3, 5, 6]` | falta el 4: puede ser una supresión no renumerada o un salto deliberado |
 | RIRPF 72.2 | artículo 20.3 de la LIRPF | la LIRPF vigente no numera apartados en el artículo 20; puede ser una remisión a la redacción anterior |
 
-El caso de la LOPJ es el más molesto: el título II entero figura como derogado por la LO 4/2013,
-pero el texto consolidado sigue publicando sus artículos y las citas de otros títulos siguen
-apuntando a ellos. Sin el BOE consolidado reforma a reforma no se puede decir si cada cita quedó sin
-actualizar o si la derogación tuvo el alcance que sugiere el rótulo.
+Tres candidatos de la LOPJ (349.2, 424.2 y DA1.2) estaban aquí en la primera pasada y se
+cerraron como errores al comprobar en el BOE que la LO 4/2013 no trae regla de correspondencia
+para los artículos 107 a 148 que deroga.
 
-## Los once intencionados
+## Los trece intencionados
 
 Son remisiones que en el texto vigente no resuelven y que están bien así: disposiciones
 transitorias que conservan la redacción anterior (LIRPF DT6, DT16, DT24, DT25.4, DT27; RIRPF DT9,
 DT10, DT14, DT16), una disposición adicional de la LOREG que describe «las causas de
 inelegibilidad establecidas por resolución judicial… ahora suprimidas», y la disposición transitoria
 octava de la LOPJ, que sigue contando el plazo «a que se refiere el apartado 3 del artículo 357» con
-la redacción de 1985 porque es derecho transitorio. Es exactamente lo que la instrucción del encargo
+la redacción de 1985 porque es derecho transitorio. Dos más salieron de la lista de errores en la revisión: el tramo «artículos 41 a 46 y 49» del
+LOTC 50.1.a se redactó con la LO 6/2007, cuando el 45 llevaba veintitrés años derogado, y un tramo
+que atraviesa un precepto vacío no dice nada falso; y la LIRPF DA29.2 regula una deducción por
+obras pagadas en 2011 y 2012, con la redacción del RDL 5/2011, cuando el 68.7 existía: es una regla
+de periodos pasados, como las transitorias. Es exactamente lo que la instrucción del encargo
 señalaba como «lo que no es un error».
 
 ## Los 72 falsos positivos

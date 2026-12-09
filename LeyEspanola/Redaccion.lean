@@ -5,19 +5,19 @@
 
 import LeyEspanola.Redaccion.LOTC
 import LeyEspanola.Redaccion.EOMF
+import LeyEspanola.Redaccion.LOPJ
 import LeyEspanola.Redaccion.RS
-import LeyEspanola.Redaccion.LIRPF
 
 /-!
-Errores de redacción de las normas de `fuentes/es/`: 6 certificados, uno por cada veredicto
+Errores de redacción de las normas de `fuentes/es/`: 7 certificados, uno por cada veredicto
 `error` del triage de `redaccion/hallazgos.tsv`.
 
 Importa un módulo por norma con errores:
 
-- `LOTC`: 3 — la Ley Orgánica 2/1979, del Tribunal Constitucional.
+- `LOTC`: 2 — la Ley Orgánica 2/1979, del Tribunal Constitucional.
 - `EOMF`: 1 — la Ley 50/1981, del Estatuto Orgánico del Ministerio Fiscal.
+- `LOPJ`: 3 — la Ley Orgánica 6/1985, del Poder Judicial.
 - `RS`: 1 — el Reglamento del Senado.
-- `LIRPF`: 1 — la Ley 35/2006, del IRPF.
 
 Cada módulo lleva los datos del precepto citado —apartados, letras o estado— y un teorema
 comprobado con `decide`. El método, el recuento por norma y veredicto y la explicación de cada

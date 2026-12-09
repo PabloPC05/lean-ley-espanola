@@ -8,7 +8,7 @@ import LeyEspanola.Redaccion.Vocabulario
 /-!
 Errores de redacción en la Ley Orgánica 2/1979, del Tribunal Constitucional.
 
-Los 3 errores que el triage de `redaccion/hallazgos.tsv` marca como `error` en esta norma, con
+Los 2 errores que el triage de `redaccion/hallazgos.tsv` marca como `error` en esta norma, con
 su certificado. Cada error apunta a un precepto —o a un apartado, o a una letra— del texto
 vigente: aquí va como dato finito, leído de `fuentes/es/` al generar, y el teorema lo comprueba
 con `decide`. El método y los veredictos están en `redaccion/INFORME.md`; el generador es
@@ -43,20 +43,6 @@ Orgánica 8/1984 desde hace cuarenta años, sin disposición transitoria que lo 
 a) del 46.1 queda apuntando a un artículo vacío.
 -/
 theorem art_46_1_a_destino_derogado :
-    ¬ Estado.aplicable estadoArt45 := by decide
-
-/-! ## 50.1.a → LOTC 45 -/
-
-/--
-Ubicación: `LOTC 50.1.a`.
-
-Remisión: «artículos 41 a 46 y 49» → LOTC 45.
-
-Veredicto: `error`. Exige que la demanda cumpla «lo dispuesto en los artículos 41 a 46 y 49», y
-el artículo 45 está **(Derogado)** por la Ley Orgánica 8/1984: el tramo 41-46 salta por un
-precepto sin contenido.
--/
-theorem art_50_1_a_destino_derogado :
     ¬ Estado.aplicable estadoArt45 := by decide
 
 /-! ## 73.1 → LOTC 59.3 -/

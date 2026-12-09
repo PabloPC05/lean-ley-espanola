@@ -1502,6 +1502,12 @@ def _certificado(fila: dict[str, str], corpus: dict[str, dict[str, Precepto]],
             dato = _Dato(f"estado{sigla}Art{precepto.clave}Apartado{apartado}", "estado",
                          f"Estado {donde}{_contra(_etiqueta(norma, precepto.clave))}. El texto vigente de "
                          f"`{fichero}` dice `{_limpio(texto)[:60]}`.", estado)
+        elif precepto.rango_hasta:
+            # «Artículos 107 a 148.» es un solo encabezado: el dato es el del bloque entero.
+            dato = _Dato(f"estado{sigla}Arts{precepto.clave}a{precepto.rango_hasta}", "estado",
+                         f"Estado de los artículos {precepto.clave} a {precepto.rango_hasta} "
+                         f"{_de(norma.nombre)}, un solo encabezado en el texto. El texto vigente de "
+                         f"`{fichero}` dice `{_limpio(texto)[:60]}`.", estado)
         else:
             dato = _Dato(f"estado{sigla}Art{precepto.clave}", "estado",
                          f"Estado {_contra(_etiqueta(norma, precepto.clave))}. El texto vigente de "
