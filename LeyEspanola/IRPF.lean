@@ -18,6 +18,7 @@ import LeyEspanola.IRPF.RegimenesInternacionales
 import LeyEspanola.IRPF.PagosACuenta
 import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
+import LeyEspanola.IRPF.Remisiones
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
@@ -46,4 +47,6 @@ Comprende los 20 módulos temáticos bajo `LeyEspanola/IRPF/`:
 * `PagosACuenta`: arts. 99–101.
 * `Gestion`: arts. 86–108 (regímenes especiales, obligación de declarar, autoliquidación, devolución, sanciones y jurisdicción).
 * `RegimenesTransitorios`: DT 2.ª, DT 9.ª, DT 12.ª y DT 22.ª.
+* `Remisiones`: las 340 citas de la ley a normas externas, con su clase (remisión o simple mención) y su
+  motivo, generadas desde `fuentes/remisiones/IRPF.tsv`.
 -/

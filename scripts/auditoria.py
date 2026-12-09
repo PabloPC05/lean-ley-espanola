@@ -393,29 +393,48 @@ def nivel_interpretativo(notas: list[Nota], ley: norma.Ley) -> list[str]:
 
 
 def seccion_remisiones(ley: norma.Ley) -> list[str]:
-    """Mapa de remisiones a normas externas (de `fuentes/remisiones/<LEY>.tsv`)."""
+    """Mapa de remisiones a normas externas (de `fuentes/remisiones/<LEY>.tsv`).
+
+    El registro de la Constitución tiene cinco columnas; el del IRPF añade `clase`, que separa la
+    remisión de la simple mención. Las columnas se localizan por la cabecera para no depender del
+    orden.
+    """
     ruta = RAIZ / "fuentes/remisiones" / f"{ley.clave}.tsv"
     if not ruta.exists():
         return [f"Sin registro todavía (`fuentes/remisiones/{ley.clave}.tsv`)."]
-    filas = [l.split("\t") for l in ruta.read_text(encoding="utf-8").splitlines()
-             if l.strip() and not l.startswith(("#", "apartado\t"))]
+    lineas = ruta.read_text(encoding="utf-8").splitlines()
+    cabecera = next((l.split("\t") for l in lineas if l.startswith("apartado\t")),
+                    ["apartado", "tipo", "fragmento", "norma_vigente", "nota"])
+    col = {nombre: i for i, nombre in enumerate(cabecera)}
+    filas = [l.split("\t") for l in lineas if l.strip() and not l.startswith(("#", "apartado\t"))]
     por_tipo: dict[str, int] = {}
+    por_clase: dict[str, int] = {}
     por_norma: dict[str, list[str]] = {}
     for f in filas:
-        f += [""] * (5 - len(f))
-        por_tipo[f[1]] = por_tipo.get(f[1], 0) + 1
-        if f[3].strip():
-            por_norma.setdefault(f[3].strip(), []).append(f"[{ley.sigla} {f[0]}]")
+        f += [""] * (len(cabecera) - len(f))
+        por_tipo[f[col["tipo"]]] = por_tipo.get(f[col["tipo"]], 0) + 1
+        if "clase" in col:
+            por_clase[f[col["clase"]]] = por_clase.get(f[col["clase"]], 0) + 1
+        if f[col["norma_vigente"]].strip():
+            por_norma.setdefault(f[col["norma_vigente"]].strip(), []).append(f"[{ley.sigla} {f[0]}]")
     tipado = {"CE": "tipado en `LeyEspanola/CE/Remisiones.lean`, con el mapa por tipo fijado por teoremas",
-              "IRPF": "sin registro tipado en Lean todavía"}[ley.clave]
-    out = [f"{len(filas)} remisiones (registro revisado en `fuentes/remisiones/{ley.clave}.tsv`, "
-           f"{tipado}): "
-           + ", ".join(f"{k} {v}" for k, v in sorted(por_tipo.items(), key=lambda x: -x[1])) + ".", "",
-           "| Norma vigente que las desarrolla | Apartados |", "|---|---|"]
+              "IRPF": "tipado en `LeyEspanola/IRPF/Remisiones.lean`, con la clase y el motivo de cada "
+                      "mención fijados por teoremas"}[ley.clave]
+    if por_clase:
+        cab = (f"{len(filas)} citas externas —" + ", ".join(
+            f"{por_clase.get(k, 0)} {k}" for k in ("remision", "mencion"))
+            + f" (registro revisado en `fuentes/remisiones/{ley.clave}.tsv`, {tipado}): "
+            + ", ".join(f"{k} {v}" for k, v in sorted(por_tipo.items(), key=lambda x: -x[1])) + ".")
+    else:
+        cab = (f"{len(filas)} remisiones (registro revisado en `fuentes/remisiones/{ley.clave}.tsv`, "
+               f"{tipado}): "
+               + ", ".join(f"{k} {v}" for k, v in sorted(por_tipo.items(), key=lambda x: -x[1])) + ".")
+    out = [cab, "", "| Norma vigente que las desarrolla | Apartados |", "|---|---|"]
     for norma_id, citas in sorted(por_norma.items(), key=lambda x: -len(x[1])):
         t = re.search(r'^title: "(.*)"', (RAIZ / "fuentes/es" / f"{norma_id}.md").read_text(encoding="utf-8"), re.M)
         out.append(f"| {t.group(1) if t else norma_id} ({norma_id}) | {' '.join(dict.fromkeys(citas))} |")
     return out
+
 
 # Lo que cambia de una ley a otra en la cabecera del informe (la Constitución, literal de siempre).
 TITULO = {"CE": "# Auditoría jurídica de la formalización de la Constitución",

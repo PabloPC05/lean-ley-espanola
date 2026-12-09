@@ -83,8 +83,9 @@ for l in "${leyes[@]}"; do
     python3 -I scripts/remisiones.py lean --check \
       && echo "coherente" || { echo "el registro no casa con el texto o CE/Remisiones.lean no está regenerado"; fallo=1; }
   else
-    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto)"
-    python3 -I scripts/remisiones.py validar --ley "$l" || fallo=1
+    echo "== [$l] Registro de remisiones externas (fuentes/remisiones/$l.tsv contra el texto y $l/Remisiones.lean)"
+    python3 -I scripts/remisiones.py lean --check --ley "$l" \
+      && echo "coherente" || { echo "el registro no casa con el texto o $l/Remisiones.lean no está regenerado"; fallo=1; }
   fi
 
   echo "== [$l] Auditoría sincronizada con los docstrings (auditoria/$l.md)"
