@@ -100,6 +100,10 @@ def modulos_de(ley: norma.Ley) -> list[Path]:
 
     ajenos = {f for otra in norma.LEYES.values() if otra.clave != ley.clave for f in todos
               if rel(f).startswith(otra.modulo) or rel(f) in norma.PRUEBAS[otra.clave]}
+    # Los certificados de errores de redacción tampoco: cubren las dieciocho normas de
+    # `fuentes/es/` y no citan apartados como `[CE …]`, así que no son la formalización de
+    # ninguna de las dos leyes y no se cuentan en el informe de ninguna.
+    ajenos |= {f for f in todos if rel(f).startswith("LeyEspanola/Redaccion")}
     if ley.clave == "CE":
         return [f for f in todos if f not in ajenos]
     return [f for f in todos if propio(f)]

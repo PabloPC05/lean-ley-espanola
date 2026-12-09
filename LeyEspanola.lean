@@ -37,3 +37,4 @@ import LeyEspanola.Pruebas.AdversarialesB
 import LeyEspanola.Pruebas.AdversarialesA
 import LeyEspanola.IRPF
 import LeyEspanola.Pruebas.AdversarialesIRPF
+import LeyEspanola.Redaccion

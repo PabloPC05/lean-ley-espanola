@@ -29,6 +29,10 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 3. **Revisión interpretativa:** revisiones de fidelidad (`revision/`), contraste de cada
    interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`), y
    contraste jurídico artículo a artículo con la IA de Legálitas ([`revision/contraste-legalitas.md`](revision/contraste-legalitas.md)).
+4. **Errores de redacción:** `scripts/redaccion.py` resuelve las 3.437 remisiones internas de las
+   dieciocho normas de `fuentes/es/` contra su estructura real; los siete errores que encuentra están
+   triados y certificados con un teorema en `LeyEspanola/Redaccion/`
+   ([`redaccion/INFORME.md`](redaccion/INFORME.md)).
 
 ## Fuentes
 
