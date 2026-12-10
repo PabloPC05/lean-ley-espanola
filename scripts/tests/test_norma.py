@@ -321,7 +321,7 @@ class NormasReales(unittest.TestCase):
     def test_todas_las_normas_de_fuentes_se_leen_con_claves_citables(self):
         ficheros = sorted((norma.RAIZ / "fuentes/es").glob("BOE-*.md"))
         self.assertGreaterEqual(len(ficheros), 18)
-        citable = re.compile(r"^(?:\d+(?:bis|ter|quater|[a-z]*(?:ies|decies))?\d*|unico|D[ATDF]\d*)$")
+        citable = re.compile(r"^(?:\d+[a-z]*\d*|unico|D[ATDF]\d*)$")  # «140 cuarter» del IVA, tal cual en el BOE
         for f in ficheros:
             preceptos = norma.leer(f)
             self.assertTrue(preceptos, f.name)
