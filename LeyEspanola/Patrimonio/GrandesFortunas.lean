@@ -90,9 +90,10 @@ No formalizado:
 Simplificaciones:
 * Los importes van en céntimos y los porcentajes truncados al céntimo inferior, como en
   `LeyEspanola.Patrimonio.Tipos`, mientras la tabla del BOE publica cuotas redondeadas.
-  Caso: el 1,7 % de 2.347.998,03 € es 39.915,9665 €; el modelo trunca a 39.915,96 € si recalcula el tramo
+  Caso: el 1,7 % de 2.347.998,03 € es 39.915,96651 €; el modelo trunca a 39.915,96 € si recalcula el tramo
   desde cero, mientras la tabla publica 39.915,97 €, y `cuotaAcumuladaTramo2_esRedondeo` comprueba que la
-  cuota acumulada de la tabla es el redondeo al céntimo de esa cuota exacta.
+  cuota acumulada de la tabla es el redondeo al céntimo de esa cuota exacta. La coherencia de la tabla
+  (`tarifaCoherente`) se comprueba con ese mismo redondeo, no con el truncamiento.
   Fuente: [ITSGF 3.Once] (BOE-A-2022-22684), columna «Cuota – Euros» de la tarifa; el truncamiento no altera
   ningún tramo, umbral ni porcentaje del texto.
 * La cuota a ingresar se resta en céntimos con truncamiento a cero, de modo que nunca resulta negativa y no
@@ -827,28 +828,133 @@ precepto. -/
 def cuotaIntegra (baseLiquidableDelSujeto : Centimos) : Centimos :=
   aplicarTarifa tarifa baseLiquidableDelSujeto
 
-/-- Coherencia de una tarifa: la cuota acumulada que declara cada tramo es la que resulta de aplicarla hasta
-la base en la que el tramo arranca. -/
-def tarifaCoherente (tramos : List Tramo) : Bool :=
-  tramos.all (fun t => aplicarTarifa tramos t.hasta == t.cuotaAcumulada)
-
-/-- [ITSGF 3.Once] Las cuotas acumuladas de la tabla son coherentes: 0 €, 39.915,97 € y 152.223,93 € son las
-que resultan de aplicar la escala hasta la base en la que arranca cada tramo, sin cifra transcrita de más. -/
-theorem tarifa_coherente : tarifaCoherente tarifa = true := by decide
-
-/-- Redondeo al céntimo más próximo: `exacto` es la cuota exacta en diezmilésimas de céntimo (importe por
-tipo en puntos básicos) y `declarado` la cuota en céntimos. -/
+/-- Redondeo al céntimo más próximo: `exacto` es la cuota exacta en diezmilésimas de céntimo (importe en
+céntimos por tipo en puntos básicos) y `declarado` la cuota en céntimos. La tolerancia es de medio céntimo, de
+modo que en un empate exacto admite los dos céntimos vecinos; la tabla del art. 3.Once no tiene ninguno. -/
 def esRedondeoAlCentimo (exacto : Nat) (declarado : Centimos) : Bool :=
   decide (exacto + 5000 ≥ declarado * 10000 ∧ declarado * 10000 + 5000 ≥ exacto)
 
+/-- Coherencia de una tarifa: el primer tramo arranca en 0 € con cuota 0, las bases de arranque crecen
+estrictamente, las cuotas acumuladas no decrecen y cada cuota acumulada es la del tramo anterior más el
+redondeo al céntimo del tipo de ese tramo anterior aplicado a la base que cubre; una lista vacía es coherente
+por vacuidad. El tipo del último tramo no entra en la comprobación —no hay tramo posterior del que deducir una
+cuota— y lo fija `tiposDeLaTarifa_valores`.
+
+Que las cuotas acumuladas no decrezcan no lo escribe el art. 3.Once: lo exige el modelo porque la diferencia se
+resta en `Nat`, donde truncaría a cero y una tabla cuya cuota bajase pasaría por coherente si su tipo fuese el
+0 %. El texto no puede producir esa tabla —sus tipos son el 0 %, el 1,7 %, el 2,1 % y el 3,5 %—, de modo que la
+condición no cambia la comprobación de la tarifa oficial.
+
+No basta con comprobar que `aplicarTarifa tramos t.hasta = t.cuotaAcumulada` en cada tramo `t`: en su base de
+arranque la tarifa elige ese mismo tramo con exceso cero y devuelve su propia cuota acumulada
+(`aplicarTarifa_ultimo`), de modo que esa comprobación sale `true` en cualquier tramo suelto, declare la cuota
+que declare (`comprobacionPorAplicacion_noDistingue`), y no distingue la tarifa del precepto de la mal transcrita
+ni de la que tiene la columna de cuotas a cero (`comprobacionPorAplicacion_aceptaLaTarifaMalTranscrita`,
+`comprobacionPorAplicacion_aceptaLaTablaSinCuotas`).
+
+Simplificación: cada incremento se compara con el redondeo al céntimo más próximo del cálculo exacto, y no
+con el truncamiento de `aplicarPuntosBasicos`, porque la tabla del BOE publica cuotas redondeadas.
+Caso: del segundo al tercer tramo la cuota sube 39.915,97 €, redondeo de 2.347.998,03 € × 1,7 % =
+39.915,96651 €; con truncamiento el modelo esperaría 39.915,96 € y rechazaría la tabla oficial.
+Fuente: [ITSGF 3.Once] (BOE-A-2022-22684), columna «Cuota – Euros» de la tarifa, cuyas cifras son el
+redondeo al céntimo de los productos exactos. No la funda el art. 11 de la Ley 46/1998, de 17 de diciembre,
+sobre introducción del euro (BOE-A-1998-29216): su apartado primero solo manda redondear al céntimo más
+próximo después de una conversión a la unidad euro y su apartado segundo prohíbe que un redondeo intermedio
+altere el importe a liquidar como saldo final. -/
+def tarifaCoherente (tramos : List Tramo) : Bool :=
+  (match tramos with
+   | [] => true
+   | t :: _ => t.hasta == 0 && t.cuotaAcumulada == 0) &&
+    (tramos.zip (tramos.drop 1)).all fun (t, tSig) =>
+      decide (t.hasta < tSig.hasta) && decide (t.cuotaAcumulada ≤ tSig.cuotaAcumulada) &&
+        esRedondeoAlCentimo ((tSig.hasta - t.hasta) * t.tipoRestoPB)
+          (tSig.cuotaAcumulada - t.cuotaAcumulada)
+
+/-- [ITSGF 3.Once] Las cuotas acumuladas de la tabla son coherentes: 39.915,97 € y 152.223,93 € son las que
+resultan de acumular, tramo a tramo y redondeando al céntimo, el tipo de cada tramo sobre la base que cubre, y
+los dos primeros tramos arrancan en 0 € con cuota 0. -/
+theorem tarifa_coherente : tarifaCoherente tarifa = true := by decide
+
+/-- La tarifa con la cuota acumulada del tercer tramo mal transcrita (39.915 € en lugar de 39.915,97 €). -/
+def tarifaMalTranscrita : List Tramo :=
+  [ ⟨0, 0, 0⟩
+  , ⟨euros 3000000, 0, 170⟩
+  , ⟨eurosC 5347998 03, euros 39915, 210⟩
+  , ⟨eurosC 10695996 06, eurosC 152223 93, 350⟩
+  ]
+
+/-- [ITSGF 3.Once] Los 97 céntimos que faltan en la tercera cuota rompen la coherencia: el incremento que
+declara la tabla no es el redondeo del 1,7 % de la anchura del segundo tramo. -/
+example : tarifaCoherente tarifaMalTranscrita = false := by decide
+
+/-- [ITSGF 3.Once] Un tipo mal transcrito también la rompe: con el 1,6 % en el segundo tramo, la cuota
+acumulada del tercero ya no es el redondeo del 1,6 % de la anchura de ese segundo tramo. -/
+example : tarifaCoherente
+    [⟨0, 0, 0⟩, ⟨euros 3000000, 0, 160⟩, ⟨eurosC 5347998 03, eurosC 39915 97, 210⟩,
+      ⟨eurosC 10695996 06, eurosC 152223 93, 350⟩] = false := by decide
+
+/-- La tarifa del precepto con la columna «Cuota – Euros» borrada: las cuatro cuotas acumuladas a cero. -/
+def tarifaSinCuotas : List Tramo :=
+  [ ⟨0, 0, 0⟩
+  , ⟨euros 3000000, 0, 170⟩
+  , ⟨eurosC 5347998 03, 0, 210⟩
+  , ⟨eurosC 10695996 06, 0, 350⟩
+  ]
+
+/-- [ITSGF 3.Once] La tabla sin cuotas no es coherente: la comprobación no se conforma con cualquier lista de
+bases crecientes. -/
+example : tarifaCoherente tarifaSinCuotas = false := by decide
+
+/-- [ITSGF 3.Once] Dos tramos bien transcritos sí son coherentes: el 0 % hasta los 3.000.000 € del primer
+tramo y, a partir de ellos, el 1,7 % del exceso, con la cuota acumulada del segundo tramo a cero. -/
+example : tarifaCoherente [⟨0, 0, 0⟩, ⟨euros 3000000, 0, 170⟩] = true := by decide
+
+/-- Una tabla que no arranca en 0 € no es coherente aunque encadene sus cuotas. -/
+example : tarifaCoherente
+    [⟨euros 3000000, 0, 170⟩, ⟨eurosC 5347998 03, eurosC 39915 97, 210⟩] = false := by decide
+
+/-- Tampoco lo es una con las bases de arranque desordenadas: los dos primeros tramos encadenan bien y el
+único defecto es que 2.000.000 € no supera a 3.000.000 €. -/
+example : tarifaCoherente
+    [⟨0, 0, 0⟩, ⟨euros 3000000, 0, 0⟩, ⟨euros 2000000, 0, 170⟩] = false := by decide
+
+/-- La comprobación que `tarifaCoherente` sustituye: aplicar la tarifa hasta la base en la que arranca cada
+tramo y compararla con la cuota acumulada que declara. Se conserva solo para dejar probado que no distingue
+una tabla de otra. -/
+def comprobacionPorAplicacion (tramos : List Tramo) : Bool :=
+  tramos.all (fun t => aplicarTarifa tramos t.hasta == t.cuotaAcumulada)
+
+/-- La comprobación por aplicación sale `true` en cualquier tramo suelto, declare la cuota que declare: en su
+propia base de arranque la tarifa devuelve esa cuota más su tipo aplicado a un exceso nulo. -/
+theorem comprobacionPorAplicacion_noDistingue (t : Tramo) :
+    comprobacionPorAplicacion [t] = true := by
+  simp only [comprobacionPorAplicacion, List.all_cons, List.all_nil, Bool.and_true, aplicarTarifa,
+    aplicarTarifa.aux]
+  rw [ite_eq_left (Nat.le_refl t.hasta)]
+  simp [aplicarPuntosBasicos]
+
+/-- La comprobación por aplicación acepta igual la tarifa del precepto y la que tiene la tercera cuota mal
+transcrita: no distingue una tabla de otra. -/
+theorem comprobacionPorAplicacion_aceptaLaTarifaMalTranscrita :
+    comprobacionPorAplicacion tarifa = true ∧
+      comprobacionPorAplicacion tarifaMalTranscrita = true := by
+  decide
+
+/-- La comprobación por aplicación acepta la tarifa con la columna de cuotas borrada, que `tarifaCoherente`
+rechaza: sin ella, una tabla con todas las cuotas a cero pasaría por buena. -/
+theorem comprobacionPorAplicacion_aceptaLaTablaSinCuotas :
+    comprobacionPorAplicacion tarifaSinCuotas = true ∧
+      tarifaCoherente tarifaSinCuotas = false := by
+  decide
+
 /-- [ITSGF 3.Once] La cuota acumulada del segundo tramo, 39.915,97 €, es el redondeo al céntimo de
-2.347.998,03 € × 1,7 % = 39.915,9665 €. -/
+2.347.998,03 € × 1,7 % = 39.915,96651 €. -/
 theorem cuotaAcumuladaTramo2_esRedondeo :
     esRedondeoAlCentimo ((eurosC 5347998 03 - euros 3000000) * 170) (eurosC 39915 97) = true := by
   decide
 
 /-- [ITSGF 3.Once] La cuota acumulada del tercer tramo, 152.223,93 €, es la del segundo más el redondeo al
-céntimo de 5.347.998,03 € × 2,1 % = 112.307,9586 €, es decir, 39.915,97 € + 112.307,96 €. -/
+céntimo de 5.347.998,03 € × 2,1 % = 112.307,95863 €, es decir, 39.915,97 € + 112.307,96 €. -/
 theorem cuotaAcumuladaTramo3_esRedondeo :
     esRedondeoAlCentimo ((eurosC 10695996 06 - eurosC 5347998 03) * 210)
       (eurosC 152223 93 - eurosC 39915 97) = true := by
