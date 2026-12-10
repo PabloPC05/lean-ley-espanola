@@ -140,6 +140,9 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
 LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (22 módulos); cita `[LIRPF …]`
+LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (22 módulos: los 20 de la ley y las
+  Remisiones.lean, registro de remisiones a normas externas, y Disposiciones.lean, adicionales, transitorias,
+  derogatorias y finales); cita `[LIRPF …]`
 auditoria/               informes generados: CE.md (Constitución) e IRPF.md (Ley del IRPF)
 LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
 ```

@@ -85,18 +85,33 @@ Simplificaciones:
   Fuente: BOE-A-2006-20764, DT 22.ª, apartado 2: «cuarenta y cinco días de salario, por año de
   servicio, prorrateándose por meses los periodos de tiempo inferiores a un año hasta un máximo de
   cuarenta y dos mensualidades».
+* La reducción del art. 17 del texto refundido de 2004 exigía además «que hayan transcurrido más de
+  dos años desde la primera aportación»; el módulo no recibe la fecha de la primera aportación y
+  aplica la reducción a toda prestación en forma de capital que entre en el régimen transitorio.
+  Caso: una prestación en forma de capital por una contingencia de 2005 con primera aportación de 2004
+  se reduce en el 40 por ciento, igual que si la aportación fuera de 2006.
+  Fuente: art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004
+  (BOE-A-2004-4347), transcrito en la primera entrada de `Interpretaciones`, y LIRPF DT 12.ª.1 y
+  DT 12.ª.2, que remiten a él «en su caso».
 
 Interpretaciones:
 * La DT 12.ª remite a «la reducción prevista en el artículo 17 del texto refundido ... vigente a 31 de
-  diciembre de 2006» sin reproducir su cuantía ni sus requisitos. El porcentaje se recibe como
-  parámetro (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la
-  reducción se aplica solo a las prestaciones percibidas en forma de capital.
+  diciembre de 2006» sin reproducir su cuantía ni sus requisitos: el 40 por ciento y la exigencia de
+  percibir la prestación en forma de capital están en el art. 17.2.b) de ese texto refundido, que no
+  está en `fuentes/` y se ha comprobado en el BOE. El porcentaje se recibe como parámetro
+  (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la reducción se aplica solo a
+  las prestaciones percibidas en forma de capital.
   Caso: 100.000 € de prestación en forma de capital correspondientes a aportaciones de 2005 se reducen
   en 40.000 €; percibidos como renta vitalicia, la reducción es cero aunque la contingencia sea de
   2005.
-  Fuente: BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento
-  anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único»,
-  en relación con la DT 12.ª, apartados 1 y 2, y su inciso «en su caso».
+  Fuente: art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004, de 5 de
+  marzo (BOE-A-2004-4347, https://www.boe.es/buscar/act.php?id=BOE-A-2004-4347&tn=1): «El 40 por ciento
+  de reducción en el caso de las prestaciones establecidas en el artículo 16.2.a) de esta ley,
+  excluidas las previstas en el apartado 5.o, que se perciban en forma de capital, siempre que hayan
+  transcurrido más de dos años desde la primera aportación»; y BOE-A-2006-20764, exposición de motivos
+  IV («se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema
+  del capital acumulado en forma de pago único»), en relación con la DT 12.ª, apartados 1 y 2, y su
+  inciso «en su caso».
 
 No formalizado:
 * [LIRPF DT9.1.1.a] no formalizado en su párrafo sobre los derechos de suscripción en cuanto al
@@ -1357,7 +1372,10 @@ del régimen anterior; la exigencia de percibir la prestación en forma de capit
 pasaje, que la refiere a «las retiradas del sistema del capital acumulado en forma de pago único».
 Caso: 100.000 € percibidos en forma de capital de una prestación con aportaciones de 2005 se reducen en
 40.000 €; los mismos 100.000 € percibidos como renta vitalicia no admiten reducción alguna.
-Fuente: BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento
+Fuente: art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004
+(BOE-A-2004-4347): «El 40 por ciento de reducción en el caso de las prestaciones establecidas en el
+artículo 16.2.a) de esta ley, excluidas las previstas en el apartado 5.o, que se perciban en forma de
+capital»; BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento
 anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», y
 DT 12.ª, apartados 1 y 2 («podrán aplicar el régimen financiero y, en su caso, aplicar la reducción»). -/
 def porcentajeDelRegimenAnterior : PuntosBasicos := 4000

@@ -904,9 +904,12 @@ def redaccionAplicable (fecha : Fecha) : RedaccionDel23punto2 :=
 
 /-- [LIRPF DT38.1] Redacción vigente a 31 de diciembre de 2021 del art. 23.2: el 60 por ciento del
 rendimiento neto positivo del arrendamiento de vivienda.
-Fuente: Ley 35/2006, texto original publicado en el BOE de 29 de noviembre de 2006
-(https://www.boe.es/eli/es/l/2006/11/28/35), art. 23.2: «el rendimiento neto positivo ... se reducirá en
-un 60 por ciento». -/
+Fuente: art. 23.2 de la versión consolidada publicada el 29 de diciembre de 2021
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20211229&tn=1), la última en vigor ese día:
+«el rendimiento neto positivo ... se reducirá en un 60 por ciento». El porcentaje lo puso el art. 3.2
+de la Ley 11/2021, de 9 de julio (BOE-A-2021-11473), y no es el del texto original de 2006, que decía
+«se reducirá en un 50 por ciento»
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20061129&tn=1). -/
 def reduccionDel2021 : PuntosBasicos := 6000
 
 /-- [LIRPF DT38.2] Redacción vigente a 31 de diciembre de 2025 del art. 23.2: 90 por ciento con rebaja de
@@ -915,7 +918,13 @@ arrendatario de 18 a 35 años en zona tensionada o para la Administración Públ
 lucrativos que destine la vivienda al alquiler social o a personas vulnerables, 60 por ciento con
 actuación de rehabilitación y 50 por ciento en los restantes casos.
 Fuente: disposición final 2.1 de la Ley 12/2023, de 24 de mayo (BOE-A-2023-12203), que dio al art. 23.2
-la redacción vigente a 31 de diciembre de 2025 y a la que remite el apartado 2 de la DT 38.ª. -/
+la redacción vigente a 31 de diciembre de 2025 y a la que remite el apartado 2 de la DT 38.ª; el art.
+23.2 de la versión consolidada publicada el 24 de diciembre de 2025
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251224&tn=1) sigue diciendo, letra a), «En un
+90 por ciento cuando ... la renta inicial se hubiera rebajado en más de un 5 por ciento», letra b), «En
+un 70 por ciento», letra c), «En un 60 por ciento cuando ... la vivienda hubiera sido objeto de una
+actuación de rehabilitación ... finalizada en los dos años anteriores» y letra d), «En un 50 por ciento,
+en cualquier otro caso». -/
 def reduccionDel2025 (d : ArrendamientoDeVivienda) : PuntosBasicos :=
   if d.nuevoContratoDelMismoArrendador && rebajaMayorQueElCincoPorCiento d &&
       d.zonaDeMercadoResidencialTensionado then 9000
@@ -1339,16 +1348,29 @@ abbrev AnioDeRevisionCatastral := Option Nat
 
 /-- [LIRPF 85.1, redacción vigente hasta el 31 de diciembre de 2026] El 1,1 por ciento se aplica cuando
 los valores catastrales se han revisado, modificado o determinado por un procedimiento de valoración
-colectiva de carácter general en el período impositivo o en los diez anteriores. -/
+colectiva de carácter general en el período impositivo o en los diez anteriores.
+Fuente: art. 85.1 de la versión consolidada publicada el 24 de diciembre de 2025
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251224&tn=1), en la redacción que le dio el
+art. 1.57 de la Ley 26/2014 y que sustituye la escala por un tipo único con efectos desde el 1 de
+enero de 2027 (art. 6.3.2 del Real Decreto-ley 29/2026, de 6 de octubre, según la nota de
+consolidación del art. 85.1). -/
 def revisadoEnElPeriodoOLosDiezAnteriores (revision : AnioDeRevisionCatastral) (anio : Nat) : Bool :=
   match revision with
   | none => false
   | some r => decide (r ≤ anio) && decide (anio - r ≤ 10)
 
-/-- [LIRPF DA55] Para los períodos impositivos 2023 a 2026 el porcentaje del 1,1 por ciento alcanza a los
-inmuebles de municipios cuyos valores catastrales se revisaron, modificaron o determinaron por un
-procedimiento de valoración colectiva de carácter general con entrada en vigor a partir del 1 de enero
-de 2012. -/
+/-- [LIRPF DA55] El porcentaje del 1,1 por ciento alcanza a los inmuebles de municipios cuyos valores
+catastrales se revisaron, modificaron o determinaron por un procedimiento de valoración colectiva de
+carácter general con entrada en vigor a partir del 1 de enero de 2012: en los períodos impositivos
+2023, 2024 y 2025 por la redacción de la Ley 31/2022, y desde 2026 por la del Real Decreto-ley
+29/2026, que suprime el límite de ejercicios. Como el tipo único del art. 85.1 solo rige hasta 2026,
+la unión de las dos redacciones alcanza 2023 a 2026.
+Fuente: DA 55.ª de la versión consolidada publicada el 24 de diciembre de 2025
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251224&tn=1): «Disposición adicional
+quincuagésima quinta. Imputación de rentas inmobiliarias durante los períodos impositivos 2023, 2024 y
+2025 ... siempre que hubieran entrado en vigor a partir de 1 de enero de 2012», y su nota de
+consolidación, que la modifica con efectos desde el 1 de enero de 2026 por el art. 6.1 del Real
+Decreto-ley 29/2026 (BOE-A-2026-20823). -/
 def aplicaLaDisposicionAdicional55 (revision : AnioDeRevisionCatastral) (anio : Nat) : Bool :=
   match revision with
   | none => false
@@ -1356,7 +1378,13 @@ def aplicaLaDisposicionAdicional55 (revision : AnioDeRevisionCatastral) (anio : 
 
 /-- [LIRPF 85.1, redacción vigente hasta el 31 de diciembre de 2026] Tipo único de imputación: el 1,1
 por ciento con revisión catastral en el período o en los diez anteriores y, por la DA 55.ª, para 2023 a
-2026; el 2 por ciento en los restantes casos. -/
+2026; el 2 por ciento en los restantes casos.
+Fuente: art. 85.1 de la versión consolidada publicada el 24 de diciembre de 2025
+(https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251224&tn=1): «tendrá la
+consideración de renta imputada la cantidad que resulte de aplicar el 2 por ciento al valor catastral»
+y «en el caso de inmuebles localizados en municipios en los que los valores catastrales hayan sido
+revisados, modificados o determinados mediante un procedimiento de valoración colectiva de carácter
+general ... el porcentaje será el 1,1 por ciento». -/
 def tipoUnicoDeImputacion (revision : AnioDeRevisionCatastral) (anio : Nat) : PuntosBasicos :=
   if revisadoEnElPeriodoOLosDiezAnteriores revision anio ||
       aplicaLaDisposicionAdicional55 revision anio then 110

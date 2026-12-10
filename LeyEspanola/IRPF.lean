@@ -20,6 +20,7 @@ import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
 import LeyEspanola.IRPF.Remisiones
 import LeyEspanola.IRPF.Liquidacion
+import LeyEspanola.IRPF.Disposiciones
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
@@ -52,4 +53,7 @@ Comprende los 22 módulos temáticos bajo `LeyEspanola/IRPF/`:
   ley a normas externas (el reglamento del impuesto, la Ley General Tributaria, los textos
   refundidos, la Ley de Presupuestos, los convenios de doble imposición y el Derecho de la Unión).
 * `Liquidacion`: la liquidación completa encadenada de extremo a extremo (arts. 15, 17 a 26, 33, 35, 47 a 50, 51 a 61, 62, 63, 66, 67, 68, 73, 74, 76, 77 y 79), con seis escenarios comprobados y las fricciones y lagunas que aparecen al encadenar los demás módulos.
+* `Disposiciones`: las disposiciones adicionales, transitorias, derogatorias y finales con regla vigente
+  (DA 2.ª, 4.ª, 5.ª, 6.ª, 7.ª, 15.ª, 17.ª, 18.ª, 20.ª, 23.ª, 37.ª, 54.ª, 59.ª y 60.ª; DT 1.ª, 3.ª, 5.ª y
+  8.ª; DD 1.ª y 2.ª; DF 7.ª y 8.ª) y la lista razonada de las que no la tienen.
 -/

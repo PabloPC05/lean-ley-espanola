@@ -18,6 +18,18 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
   (`CE/Flujos.lean`), registro tipado de remisiones a normas externas (`CE/Remisiones.lean`) y
   tests adversariales independientes (`Pruebas/`).
 
+## Estado del IRPF
+
+- Los 641 apartados de la Ley 35/2006, del IRPF: 297 formalizados y 344 marcados «no formalizado» con
+  su motivo, con las disposiciones adicionales, transitorias, derogatorias y finales dentro de la
+  cuenta.
+- 1.456 teoremas y 2.944 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
+- 224 notas interpretativas —54 criterios, 75 interpretaciones, 79 simplificaciones, 4 dudas, 5
+  lagunas y 7 fricciones, todas con un caso concreto y una fuente—, reunidas en
+  [`auditoria/IRPF.md`](auditoria/IRPF.md).
+- Registro tipado de las 340 remisiones a normas externas en `IRPF/Remisiones.lean`, que separa las
+  270 remisiones de las 70 menciones y da el motivo de cada mención.
+
 ## Cómo se garantiza
 
 1. **Kernel de Lean:** cada regla es `def` + `Decidable` + `theorem`/`example`.
@@ -30,7 +42,7 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
    interpretación con las Sinopsis del Congreso y las leyes de desarrollo (`fuentes/contraste/`), y
    contraste jurídico artículo a artículo con la IA de Legálitas ([`revision/contraste-legalitas.md`](revision/contraste-legalitas.md)).
 4. **Errores de redacción:** `scripts/redaccion.py` resuelve las 3.437 remisiones internas de las
-   dieciocho normas de `fuentes/es/` contra su estructura real; los siete errores que encuentra están
+   dieciocho normas de `fuentes/es/` contra su estructura real; los ocho errores que encuentra están
    triados y certificados con un teorema en `LeyEspanola/Redaccion/`
    ([`redaccion/INFORME.md`](redaccion/INFORME.md)).
 
