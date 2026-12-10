@@ -4,7 +4,7 @@ Hoja de ruta para llevar la formalización en Lean 4 de la Ley 35/2006 del IRPF 
 
 ## Punto de partida
 
-- **LIRPF completa en Lean 4:** 20 módulos en [`LeyEspanola/IRPF/`](LeyEspanola/IRPF.lean), aritmética exacta en céntimos y puntos básicos (`Tipos.lean`), 1.416 teoremas y 2.853 casos comprobados por el kernel.
+- **LIRPF completa en Lean 4:** 28 módulos en [`LeyEspanola/IRPF/`](LeyEspanola/IRPF.lean), aritmética exacta en céntimos y puntos básicos (`Tipos.lean`). Las cifras globales del repositorio (272 módulos, teoremas y casos) están en [`PLAN.md`](PLAN.md).
 - **Mapa de zonas grises:** 54 `Criterios` interpretativos parametrizados, 5 lagunas y 7 fricciones documentadas con caso concreto y fuente en [`auditoria/IRPF.md`](auditoria/IRPF.md).
 - **Fuentes y seguimiento del BOE:** texto consolidado de la LIRPF (`fuentes/es/BOE-A-2006-20764.md`), del Reglamento del IRPF —RD 439/2007— (`fuentes/es/BOE-A-2007-6820.md`) y detección automática de reformas mediante `scripts/norma.py desfase`.
 
@@ -12,9 +12,10 @@ Hoja de ruta para llevar la formalización en Lean 4 de la Ley 35/2006 del IRPF 
 
 ## Fase 1 — Motor de liquidación de extremo a extremo (cimientos)
 
-Conectar los 20 módulos temáticos actuales en un motor ejecutable único que sirva de base común para todas las herramientas posteriores.
+Conectar los módulos temáticos del IRPF en un motor ejecutable único que sirva de base común para todas las herramientas posteriores.
+Estado a 10-12-2026: el orquestador ya existe en Lean (`LeyEspanola/IRPF/Liquidacion.lean`, con `Liquidacion.liquidacion`, y `LiquidacionAutonomo.lean`), y hay un contrato JSON de la liquidación (`LeyEspanola/API/ContratosJSON.lean`, agregado por `LeyEspanola/API.lean`). Faltan el ejecutable `irpf-cli`, la API REST y los servidores MCP.
 
-- [ ] **Orquestador `Declaracion → Liquidacion` (`LeyEspanola/IRPF/Liquidacion.lean`):** encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.
+- [x] **Orquestador `Declaracion → Liquidacion` (`LeyEspanola/IRPF/Liquidacion.lean`):** encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.
 - [ ] **Trazabilidad de cálculo por precepto:** devolver junto con cada importe intermedio la lista de artículos aplicados (`[LIRPF …]`) y los `Criterios` interpretativos que han intervenido en esa liquidación.
 - [ ] **CLI y API JSON en Lean 4 (`irpf-cli`):** ejecutable nativo que reciba una declaración y un conjunto de `Criterios` en JSON y devuelva la liquidación exacta, el árbol de explicación y los avisos aplicables.
 - [ ] **API REST + Servidor MCP (diseño 0-PII):**

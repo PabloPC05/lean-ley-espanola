@@ -9649,11 +9649,11 @@
       {
         "numero": 1,
         "titulo": "Motor de liquidación de extremo a extremo (cimientos)",
-        "descripcion": "Conectar los 20 módulos temáticos actuales en un motor ejecutable único que sirva de base común para todas las herramientas posteriores.",
+        "descripcion": "Conectar los módulos temáticos del IRPF en un motor ejecutable único que sirva de base común para todas las herramientas posteriores. Estado a 10-12-2026: el orquestador ya existe en Lean (`LeyEspanola/IRPF/Liquidacion.lean`, con `Liquidacion.liquidacion`, y `LiquidacionAutonomo.lean`), y hay un contrato JSON de la liquidación (`LeyEspanola/API/ContratosJSON.lean`, agregado por `LeyEspanola/API.lean`). Faltan el ejecutable `irpf-cli`, la API REST y los servidores MCP.",
         "items": [
           {
             "texto": "**Orquestador `Declaracion → Liquidacion` (`LeyEspanola/IRPF/Liquidacion.lean`):** encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.",
-            "hecho": false,
+            "hecho": true,
             "subitems": []
           },
           {
@@ -9699,9 +9699,9 @@
           }
         ],
         "total": 8,
-        "completados": 0,
-        "porcentaje": 0,
-        "estado": "proxima"
+        "completados": 1,
+        "porcentaje": 12,
+        "estado": "en_curso"
       },
       {
         "numero": 2,
@@ -10164,8 +10164,8 @@
     "total_fases": 7,
     "fases_completadas": 0,
     "total_hitos": 67,
-    "completados_hitos": 0,
-    "porcentaje": 0,
+    "completados_hitos": 1,
+    "porcentaje": 1,
     "fase_actual": 1
   }
 }

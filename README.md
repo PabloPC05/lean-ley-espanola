@@ -20,7 +20,7 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
 
 ## Estado del IRPF
 
-- Los 641 apartados de la Ley 35/2006, del IRPF: 297 formalizados y 344 marcados «no formalizado» con
+- Los 641 apartados de la Ley 35/2006, del IRPF: 290 formalizados y 351 marcados «no formalizado» con
   su motivo, con las disposiciones adicionales, transitorias, derogatorias y finales dentro de la
   cuenta.
 - 1.456 teoremas y 2.944 casos comprobados por el kernel, sin `sorry`, `axiom` ni `native_decide`.
@@ -29,6 +29,25 @@ Formalización de la legislación española en Lean 4, empezando por la Constitu
   [`auditoria/IRPF.md`](auditoria/IRPF.md).
 - Registro tipado de las 340 remisiones a normas externas en `IRPF/Remisiones.lean`, que separa las
   270 remisiones de las 70 menciones y da el motivo de cada mención.
+
+## Estado del bloque tributario y de Hacienda
+
+- Además de la Constitución y el IRPF, el repositorio cubre la LGT, el IS, el IVA, el IRNR, el ISD, el
+  IP, el ITPAJD, los IIEE, las Haciendas Locales, la financiación autonómica, el Concierto y el
+  Convenio, la presupuestaria, las subvenciones y otros tributos, y una capa territorial autonómica y
+  foral. En total, 272 módulos.
+- Por artículos citados, la cobertura del bloque tributario y de Hacienda es de 2.852/3.909 (73 %).
+  El detalle por norma y lo que queda (backlog maestro de ~1.780 tareas pendientes) están en
+  [`PLAN.md`](PLAN.md).
+- Hay 2 módulos huérfanos, fuera de `lake build`: `Pruebas.ValidacionExternaIRPF` (la línea 546
+  pone 5550 donde debería poner 6700) y `CE.Conceptos.Ciudadano`.
+
+## Pipeline de fichas (en piloto)
+
+En la rama `pipeline-piloto` hay una cadena que extrae con DeepSeek las deducciones autonómicas del
+IRPF como fichas JSON y genera el Lean, con un segundo modelo revisor, tests ciegos y mutación
+(`pipeline/README.md` en esa rama). Está probada con Illes Balears y Galicia, y Asturias está preparada. Las
+versiones hechas a mano son las oficiales: el pipeline solo se adopta si las reproduce.
 
 ## Cómo se garantiza
 

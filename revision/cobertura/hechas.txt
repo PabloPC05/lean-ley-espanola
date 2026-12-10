@@ -1,5 +1,5 @@
 # Tareas del backlog maestro ya hechas (una por línea). Ver PLAN.md, «Cómo se mantiene».
-# Tandas 1 y 2 de luffy (10-12-2026).
+# Tandas 1 y 2 del 10-12-2026.
 a1-001
 a5-000
 a5-001

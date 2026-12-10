@@ -1,5 +1,8 @@
 # Primer build completo en luffy (2026-12-09)
 
+> **Informe histórico.** `luffy` se descartó el 10-12-2026: todo el trabajo pendiente se hace en
+> dev-machine.
+
 Base: commit «espejo de dev-machine 2026-12-09 23:33» (rama `irpf`, `3a42c13`, más su trabajo sin
 commitear). Lean 4.36.0, arm64, MacBook Air M5 (10 núcleos, 24 GB).
 

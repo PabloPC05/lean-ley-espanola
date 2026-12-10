@@ -426,7 +426,7 @@ section.sec{padding:3.6rem 0;border-bottom:1px solid var(--rule)}
         </p>
         <div class="hero-ctas">
           <a class="btn primary" href="#grafo">Explorar grafo (271 módulos)</a>
-          <a class="btn" href="#roadmap">Hoja de ruta (0/67)</a>
+          <a class="btn" href="#roadmap">Hoja de ruta (1/67)</a>
           <a class="btn" href="explorador/">Abrir explorador CE →</a>
         </div>
       </div>
@@ -604,7 +604,7 @@ section.sec{padding:3.6rem 0;border-bottom:1px solid var(--rule)}
         <article class="now-card active">
           <div class="now-top"><span class="mono muted">EN FOCO</span><span class="pill blue">Siguiente hito</span></div>
           <h3>Fase 1: Motor de liquidación de extremo a extremo (cimientos)</h3>
-          <p>Roadmap de producto IRPF: 0/67 hitos (0&nbsp;%) en 7 fases.</p>
+          <p>Roadmap de producto IRPF: 1/67 hitos (1&nbsp;%) en 7 fases.</p>
         </article>
       </div>
 
@@ -703,31 +703,31 @@ section.sec{padding:3.6rem 0;border-bottom:1px solid var(--rule)}
       <div class="rm-summary">
         <div>
           <p class="kicker mono" style="margin-bottom:.15rem">Progreso global</p>
-          <strong>0 de 67 hitos completados (0&nbsp;%)</strong>
+          <strong>1 de 67 hitos completados (1&nbsp;%)</strong>
           <span class="muted"> · 0/7 fases cerradas</span>
         </div>
         <div class="rm-bar">
           <div class="bar-track" aria-label="Progreso global del roadmap">
-            <div class="bar-fill blue" style="width:0%"></div>
+            <div class="bar-fill blue" style="width:1%"></div>
           </div>
         </div>
       </div>
 
       <div class="fases">
-      <details class="fase fase-proxima" open>
+      <details class="fase fase-en_curso" open>
         <summary>
           <span class="fase-num mono">FASE 01</span>
           <span class="fase-title">Motor de liquidación de extremo a extremo (cimientos)</span>
           <span class="fase-right">
-            <span class="fase-count mono">0/8</span>
-            <span class="pill blue">Siguiente fase</span>
+            <span class="fase-count mono">1/8</span>
+            <span class="pill blue">En curso</span>
           </span>
         </summary>
         <div class="fase-body">
-          <p class="fase-desc">Conectar los 20 módulos temáticos actuales en un motor ejecutable único que sirva de base común para todas las herramientas posteriores.</p>
-          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <p class="fase-desc">Conectar los módulos temáticos del IRPF en un motor ejecutable único que sirva de base común para todas las herramientas posteriores. Estado a 10-12-2026: el orquestador ya existe en Lean (<code>LeyEspanola/IRPF/Liquidacion.lean</code>, con <code>Liquidacion.liquidacion</code>, y <code>LiquidacionAutonomo.lean</code>), y hay un contrato JSON de la liquidación (<code>LeyEspanola/API/ContratosJSON.lean</code>, agregado por <code>LeyEspanola/API.lean</code>). Faltan el ejecutable <code>irpf-cli</code>, la API REST y los servidores MCP.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:12%"></div></div>
           <ul class="checks">
-            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Orquestador <code>Declaracion → Liquidacion</code> (<code>LeyEspanola/IRPF/Liquidacion.lean</code>):</strong> encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Trazabilidad de cálculo por precepto:</strong> devolver junto con cada importe intermedio la lista de artículos aplicados (<code>[LIRPF …]</code>) y los <code>Criterios</code> interpretativos que han intervenido en esa liquidación.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>CLI y API JSON en Lean 4 (<code>irpf-cli</code>):</strong> ejecutable nativo que reciba una declaración y un conjunto de <code>Criterios</code> en JSON y devuelva la liquidación exacta, el árbol de explicación y los avisos aplicables.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>API REST + Servidor MCP (diseño 0-PII):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servicio HTTP/JSON sin datos identificativos (sin nombre, DNI ni IBAN; solo cifras, año de nacimiento, CCAA y situación familiar) para simulaciones online, integraciones B2B2C y gestión de cuotas/API keys.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servidor <strong>MCP remoto</strong> (Streamable HTTP + OAuth/API key) para conectar directamente desde ChatGPT, Claude, Gemini o agentes corporativos sin instalar nada, y <strong>MCP local</strong> (<code>stdio</code>) para trabajar con datos reales offline.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Herramientas expuestas: <code>simular_irpf</code>, <code>sensibilidad_criterios</code>, <code>comparar_escenarios</code>, <code>verificar_obligacion_declarar</code> y <code>leer_articulo</code>.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Tests de integración de extremo a extremo:</strong> perfiles completos (asalariado, autónomo, pensionista, familia con descendientes, inversor, impatriado) comprobados por el kernel.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Integración del IRPF en el explorador web:</strong> añadir los módulos, la auditoría y las trazas de la LIRPF a <code>scripts/web.py</code> y <code>web-src/</code>.</span></div></li>
+            <li class="done"><span class="mark" aria-hidden="true">✓</span><div class="chk-body"><span><strong>Orquestador <code>Declaracion → Liquidacion</code> (<code>LeyEspanola/IRPF/Liquidacion.lean</code>):</strong> encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Trazabilidad de cálculo por precepto:</strong> devolver junto con cada importe intermedio la lista de artículos aplicados (<code>[LIRPF …]</code>) y los <code>Criterios</code> interpretativos que han intervenido en esa liquidación.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>CLI y API JSON en Lean 4 (<code>irpf-cli</code>):</strong> ejecutable nativo que reciba una declaración y un conjunto de <code>Criterios</code> en JSON y devuelva la liquidación exacta, el árbol de explicación y los avisos aplicables.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>API REST + Servidor MCP (diseño 0-PII):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servicio HTTP/JSON sin datos identificativos (sin nombre, DNI ni IBAN; solo cifras, año de nacimiento, CCAA y situación familiar) para simulaciones online, integraciones B2B2C y gestión de cuotas/API keys.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servidor <strong>MCP remoto</strong> (Streamable HTTP + OAuth/API key) para conectar directamente desde ChatGPT, Claude, Gemini o agentes corporativos sin instalar nada, y <strong>MCP local</strong> (<code>stdio</code>) para trabajar con datos reales offline.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Herramientas expuestas: <code>simular_irpf</code>, <code>sensibilidad_criterios</code>, <code>comparar_escenarios</code>, <code>verificar_obligacion_declarar</code> y <code>leer_articulo</code>.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Tests de integración de extremo a extremo:</strong> perfiles completos (asalariado, autónomo, pensionista, familia con descendientes, inversor, impatriado) comprobados por el kernel.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Integración del IRPF en el explorador web:</strong> añadir los módulos, la auditoría y las trazas de la LIRPF a <code>scripts/web.py</code> y <code>web-src/</code>.</span></div></li>
           </ul>
         </div>
       </details>

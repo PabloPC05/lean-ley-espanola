@@ -17,9 +17,14 @@ pendiente se hace en dev-machine.
 | Modelos de la AEAT | Casillas del Modelo 100, 303 y 130; verificación del borrador; contratos JSON |
 | Errores de redacción del BOE | 7 errores certificados en Lean (`LeyEspanola/Redaccion/`) |
 | Inventario de lo que falta | Backlog de 1.795 tareas atómicas en `revision/cobertura/backlog-maestro.json` |
+| Pipeline de fichas (rama `pipeline-piloto`) | Piloto de extracción automática de las deducciones autonómicas del IRPF con DeepSeek y un segundo modelo revisor, mistral-large-4: probado con Illes Balears y Galicia, Asturias preparada sin ejecutar. **No adoptado**: las versiones hechas a mano son las oficiales y el pipeline solo entra en `main` si las reproduce |
 
-En cifras: 271 módulos, 16.287 teoremas y 33.111 casos comprobados por el kernel, sin `sorry`,
-`axiom` ni `native_decide`. `lake build` y `scripts/comprobar.sh` en verde.
+En cifras: 272 módulos, 16.287 teoremas y 33.111 casos comprobados por el kernel, sin `sorry`,
+`axiom` ni `native_decide`. `lake build` y `scripts/comprobar.sh` en verde, pero hay 2 módulos
+huérfanos que ningún agregador importa y que por eso no se compilan: `Pruebas.ValidacionExternaIRPF`
+(en la línea 546 pone 5550 donde debería poner 6700, así que no compilaría) y
+`CE.Conceptos.Ciudadano`. Hay un check de módulos huérfanos para `comprobar.sh` en una rama sin
+fusionar (`efe6294`).
 
 ### Cobertura por artículos de las normas tributarias y de Hacienda
 
@@ -92,6 +97,39 @@ Fuera del bloque tributario:
   `estatuto-trabajadores`, sin cablear). Borrador sin compilar (7 módulos, 11.000 líneas).
 - **Aplicaciones del IRPF:** fases de [`ROADMAP.md`](ROADMAP.md).
 
+## Decisiones de Pablo (10-12-2026)
+
+- **Versión oficial de las deducciones autonómicas:** la hecha a mano. El pipeline se adopta solo si
+  funciona bien, es decir, si reproduce la versión a mano (Galicia 172/172 casos ciegos sin
+  discrepancias). Mientras tanto no entra en `main`, y las dos versiones tienen que funcionar.
+- **Refactor estructural aprobado:** una capa común `Comun/` para `Centimos`, `PuntosBasicos` y
+  `Fecha` (hoy definidos muchas veces), corregir las dependencias invertidas y deduplicar los
+  artículos modelados varias veces. Se hace cuando no haya agentes tocando el repositorio, porque
+  cambia casi todos los ficheros.
+- **`luffy` descartado:** sus reservas de tareas se quitaron (commit `d4714a8`) y `s3` y `s5` se
+  hacen en dev-machine.
+- **Estatuto de los Trabajadores aparcado:** la rama `estatuto-trabajadores` se conserva.
+- **Candado `flock`** en `pipeline/ejecutar.sh` (commit `18621dd` de la rama `pipeline-piloto`),
+  para que dos agentes no ejecuten el pipeline a la vez.
+
+## Orden de lo pendiente
+
+1. Subir `pipeline-piloto` a GitHub para ponerla a salvo (solo existe en dev-machine). No fusionarla
+   en `main` hasta que reproduzca la versión a mano.
+2. Decidir si se terminan o se descartan los 3 ficheros sin commit del worktree
+   `agent-afb2a6014699346b5` (`IRPF/CuotaYEscalas`, `Patrimonio/GrandesFortunas`,
+   `Territorial/Alava/Tipos`), arreglos de auditoría que se quedaron a medias.
+3. Fusionar el check de módulos huérfanos (`efe6294`) y cablear o retirar los 2 huérfanos.
+4. Corregir `Pruebas/ValidacionExternaIRPF.lean:546` (5550 → 6700) e importarlo para que se compile.
+5. Limpiar los 3 stashes viejos y las ramas ya integradas, y subir `main` (lleva commits sin subir).
+6. Cerrar Galicia en el pipeline: resolver las 6 discrepancias de ficha y los 2 mutantes sin detectar,
+   y ampliar la plantilla `FichaDeduccion.lean` (deducciones repartidas en varios ejercicios, base
+   máxima con arrastre, variantes que se eligen en vez de sumarse). Revisar en lote los avisos y las
+   dudas, y repetir con Baleares, que usa la versión antigua.
+7. Asturias con el pipeline, y después el resto de comunidades de régimen común.
+8. Refactor estructural (`Comun/`), cuando el repositorio esté quieto.
+9. La siguiente flota sobre el backlog maestro (~1.780 tareas), en el orden de la tabla de arriba.
+
 ## Gantt
 
 Hecho y pendiente, con 13 agentes en paralelo, todos en dev-machine. Un día es una
@@ -123,6 +161,7 @@ gantt
     section Territorial (3 agentes, dev)
     a1-a8: IRPF autonómico (225)                       :aut, 2026-12-11, 6d
     f1-f4: IRPF foral (187)                            :for, after aut, 5d
+    Pipeline de fichas: Galicia 172/172, Asturias y resto de CCAA :pipe, 2026-12-11, 3d
 
     section Cedidos (3 agentes, dev)
     s3: ISD, ITPAJD e IP (444)                         :s3, 2026-12-11, 10d

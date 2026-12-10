@@ -1,7 +1,9 @@
 # Reglas para formalizar la ley española en Lean
 
-Este repositorio formaliza normas españolas en Lean 4 (sin Mathlib). Empezamos por la
-Constitución (CE). Estas reglas valen para personas y agentes.
+Este repositorio formaliza normas españolas en Lean 4 (sin Mathlib). Empezó por la
+Constitución (CE) y hoy abarca también el IRPF y buena parte del bloque tributario y de Hacienda.
+Estas reglas valen para personas y agentes. El estado, lo que queda y cómo se reparte el trabajo
+están en [`PLAN.md`](PLAN.md).
 
 ## Qué significa «formalizar» aquí
 
@@ -33,7 +35,7 @@ su estilo: docstring de módulo con lo formalizado y las simplificaciones, una s
   busca atajos prohibidos y dice qué apartados de tu rango faltan por citar. Con el módulo de otra
   ley comprueba esa ley (`--ley IRPF` la fuerza); sin argumentos, todas las registradas en
   `scripts/norma.py` (la lista sale de `scripts/norma.py leyes`, no de una lista escrita a mano).
-- `lake build` compila todo (las dos leyes).
+- `lake build` compila todo el repositorio.
 - `scripts/norma.py desfase` — compara el texto actual de `fuentes/` con el manifiesto de huellas
   (`fuentes/manifiesto/<BOE-id>.tsv`, uno por ley) y lista los apartados reformados y las
   declaraciones que los citan. Tras revisarlas: `scripts/norma.py manifiesto --aceptar 69.3`
@@ -139,10 +141,32 @@ LeyEspanola/Nucleo/      vocabulario común a varios títulos, un módulo por te
   Calendario.lean        días hábiles y meses de fecha a fecha (RC art. 90): `Calendario`, `DentroDeHabiles`, `TranscurridosHabiles`, `DentroDeMeses`
   Listas.lean            utilidades de listas
 LeyEspanola/CE/          la Constitución, un módulo por título o capítulo
-LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (22 módulos); cita `[LIRPF …]`
-LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (22 módulos: los 20 de la ley y las
-  Remisiones.lean, registro de remisiones a normas externas, y Disposiciones.lean, adicionales, transitorias,
-  derogatorias y finales); cita `[LIRPF …]`
+LeyEspanola/IRPF/        la Ley 35/2006, del IRPF, un módulo por bloque (28 módulos: los de la ley, la
+  liquidación de extremo a extremo, el Reglamento, Remisiones.lean, registro de remisiones a normas
+  externas, y Disposiciones.lean, adicionales, transitorias, derogatorias y finales); cita `[LIRPF …]`
+LeyEspanola/<área>/      el resto del bloque tributario y de Hacienda, un directorio por área, con su
+                         agregador LeyEspanola/<área>.lean: AEAT, Autonomos, FinanciacionCCAA,
+                         HaciendasLocales, ImpuestosEspeciales, Internacional, IRNR, IS, ISD, ITPAJD,
+                         IVA, LGT, OtrosTributos, Patrimonio, Presupuestaria, Subvenciones
+LeyEspanola/Territorial/ la capa autonómica y foral (IRPF, ISD, IP e ITPAJD); Territorial/Alava/ el foral
+LeyEspanola/API.lean     contratos de intercambio (LeyEspanola/API/ContratosJSON.lean: contrato JSON de la liquidación)
+LeyEspanola/Redaccion/   errores de redacción del BOE certificados en Lean; redaccion/ el informe
 auditoria/               informes generados: CE.md (Constitución) e IRPF.md (Ley del IRPF)
 LeyEspanola/Pruebas/     tests adversariales independientes de la formalización
+revision/                revisiones, decisiones pendientes y backlog de cobertura (revision/cobertura/)
+landing/, web-src/       landing estática y explorador web del proyecto
+PLAN.md                  memoria maestra: qué está hecho, qué queda, Gantt y reglas de paralelización
+ROADMAP.md               hoja de ruta de aplicaciones del IRPF
 ```
+
+## Dónde y cómo se trabaja
+
+- **Una sola máquina:** todo el trabajo pendiente se hace en dev-machine (desde el 10-12-2026 ya no se
+  usa `luffy`, y sus reservas de tareas se quitaron).
+- **Agentes:** el trabajo se hace con agentes DeepSeek lanzados desde hilos de T3 Code. Las tareas se
+  parten en piezas lo más pequeñas posible («atomizadas»), y cada agente toca solo sus ficheros.
+- **Un solo dueño por fichero compartido:** ver [`PLAN.md`](PLAN.md), «Cómo se paraleliza».
+- **Pipeline de fichas** (rama `pipeline-piloto`, en piloto): extrae las deducciones autonómicas del
+  IRPF como fichas JSON y genera el Lean. `pipeline/ejecutar.sh` lleva un candado `flock`, global por
+  worktree, para que dos agentes no lo ejecuten a la vez. Las versiones hechas a mano de las
+  deducciones son las oficiales; el pipeline solo se adopta si las reproduce.

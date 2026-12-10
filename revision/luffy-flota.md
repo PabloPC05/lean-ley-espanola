@@ -1,12 +1,16 @@
 # Estado de la flota en `luffy` (MacBook Air M5)
 
+> **Informe histórico.** `luffy` se descartó el 10-12-2026: todo el trabajo pendiente se hace en
+> dev-machine y la lista de tareas que tenía reservadas se eliminó. Se conserva como registro de las
+> tandas 1 y 2 del 10-12-2026.
+
 Rama de trabajo: `luffy` (repo `~/Developer/lean-ley-espanola`).
 Agentes ejecutados: Mistral Vibe (`vibe` 3.2.1) con modelo `deepseek-v4-1-flash-1017`, máximo 3 en paralelo (`4` núcleos de rendimiento `hw.perflevel0.physicalcpu` − 1), con cerrojo compartido `/usr/bin/lockf -k /tmp/lake.lock` (compatible con `compilar-en-luffy`).
 Auditoría en dos fases: cada tarea terminada ha pasado por un segundo agente DeepSeek independiente que la ha contrastado contra el texto oficial de 2025 (API del BOE / `fuentes/es/`) y la ha corregido antes de pasar a commit.
 
 ## Reserva
 
-- [RESERVADAS-luffy.md](cobertura/RESERVADAS-luffy.md): **1.157 tareas** reservadas (bloques `a1-a8`, `f1-f4`, `s3`, `s5` + `s5_reta_*`), sincronizada en `dev-machine`.
+- **1.157 tareas** reservadas entonces para esta máquina (bloques `a1-a8`, `f1-f4`, `s3`, `s5` + `s5_reta_*`). Esa reserva ya no existe: las tareas pendientes están en el backlog maestro (`revision/cobertura/backlog-maestro.json`) y se hacen en dev-machine.
 
 ## Tanda 1 (completada, auditada y en verde)
 
@@ -26,7 +30,6 @@ Build completo tras cablear los nuevos módulos en `LeyEspanola/Territorial.lean
 - `LeyEspanola/Territorial/MinimosIRPFGalicia.lean` (`a6-002`): Galicia art. 3.Tres y art. 4 bis.3 y .4 (mínimos propios por ascendientes y discapacidad).
 - `LeyEspanola/Territorial/MinimosIRPFMadrid.lean` (`a6-003`): Madrid arts. 2 ter y 2 quáter (mínimos propios por ascendientes y discapacidad).
 - `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean` (`a1-001`): Andalucía art. 2 y DA 1.ª (concepto autonómico de vivienda habitual y base máxima de 9.040 €).
-- `revision/cobertura/RESERVADAS-luffy.md`: lista de tareas reservadas por `luffy`.
 - `revision/luffy-flota.md`: este informe de entrega para fusión en `dev-machine`.
 
 ### Ficheros modificados
@@ -49,7 +52,7 @@ Build completo tras cablear los 3 nuevos módulos en `LeyEspanola/Territorial.le
 - `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean` (`a5-004`): Cataluña art. 613-1 (tramo autonómico del régimen transitorio de vivienda habitual: 7,5 %, 9 % y 15 % para obras de adecuación con base máxima propia de 12.080 € según art. 68.1.4.º LIRPF a 31-12-2012).
 - `LeyEspanola/Territorial/Alava/Tipos.lean` (`f4-002`): Álava NF 33/2013 arts. 73, 75.1, 76.1, 77.1 y 77.2 (escala general de 8 tramos, escala del ahorro de 5 tramos de 2025 con 6.625,00 € a 30.000 €, minoraciones de 1.583 € y 200 € y reducción conjunta de 4.800 €; añade `escalaContinua` porque `CuotaYEscalas.escalaCoherente` es vacua).
 
-## Pendiente (reservado en `RESERVADAS-luffy.md`)
+## Pendiente (de la reserva de entonces)
 
-- Quedan 1.143 tareas reservadas en `a1-a8`, `f1-f4`, `s3`, `s5` listas para las siguientes tandas.
+- Quedaban 1.143 tareas reservadas en `a1-a8`, `f1-f4`, `s3`, `s5` para las siguientes tandas; hoy están en el backlog maestro y se hacen en dev-machine.
 - Sigue sin cablear `LeyEspanola/Territorial/IRPFAutonomicoNorte.lean` por el fallo preexistente documentado en `revision/luffy-build.md` (`minimoPorEdadEnAsturias`, línea 626).
