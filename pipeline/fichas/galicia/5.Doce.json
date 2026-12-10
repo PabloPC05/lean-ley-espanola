@@ -3,10 +3,9 @@
   "deducciones": [
     {
       "id": "donacionesInvestigacionDesarrollo",
-      "nombre": "Donaciones para investigación, desarrollo científico e innovación tecnológica",
+      "nombre": "Donaciones para investigación y desarrollo científico e innovación tecnológica",
       "apartados": [
-        "5.Doce.1",
-        "5.Doce.2"
+        "5.Doce.1"
       ],
       "encaja": true,
       "motivo_no_encaja": null,
@@ -32,12 +31,13 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El donativo debe ser monetario, no en especie.",
-        "El donativo debe hacerse a centros de investigación adscritos a universidades gallegas.",
-        "También puede hacerse a centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia que tengan por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.",
-        "También puede hacerse a entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, siempre que tengan la consideración de organismo de investigación y difusión de conocimientos conforme al artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014.",
-        "La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad.",
-        "Las entidades beneficiarias deben enviar a la Agencia Tributaria de Galicia, dentro de los primeros veinte días de cada año, una relación de las personas físicas que efectuaron donativos durante el año anterior, con indicación de las cantidades donadas por cada una de estas personas."
+        "El donativo debe ser monetario; los donativos en especie no dan derecho a la deducción.",
+        "El donativo debe hacerse a favor de centros de investigación adscritos a universidades gallegas.",
+        "También son beneficiarios los centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia.",
+        "En ambos casos, el centro beneficiario debe tener por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.",
+        "También son beneficiarias las entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.",
+        "En el caso de entidades acogidas a la Ley 49/2002, deben tener la consideración de organismo de investigación y difusión de conocimientos con arreglo al artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014.",
+        "La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad."
       ],
       "evidencias": [
         {
@@ -51,28 +51,21 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si el 25 % se aplica sobre el total de donativos del ejercicio sumando varias entidades beneficiarias o donativo a donativo.",
-          "caso": "Un contribuyente dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: no se aclara si la base es 2.000 euros o si cada donativo se computa por separado a efectos del límite del 10 % de la cuota."
-        },
-        {
-          "texto": "El texto no fija dónde se computa el límite del 10 % de la cuota íntegra autonómica cuando concurren otras deducciones autonómicas con tope de cuota.",
-          "caso": "Un contribuyente con cuota íntegra autonómica de 3.000 euros y varias deducciones con límite porcentual de cuota: el resultado del tope del 10 % depende de la cuota sobre la que se calcule."
+          "texto": "El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todos los donativos del ejercicio o a cada donativo por separado.",
+          "caso": "Contribuyente que dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: cambia el resultado según se aplique un único límite del 10 % al total o uno por cada donativo."
         }
       ],
       "criterios": []
     }
   ],
-  "apartados_no_formalizados": [],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Doce.2",
+      "motivo": "Solo impone la justificación documental de los presupuestos de hecho y requisitos y una obligación de información de las entidades beneficiarias a la Agencia Tributaria de Galicia; no contiene ninguna regla de cuantía ni de límite comprobable."
+    }
+  ],
   "disparadores_no_aplicables": [],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 1500, cuotaIntegraAutonomica := euros 5000 } = euros 375 := by decide",
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 1500, cuotaIntegraAutonomica := euros 3000 } = euros 300 := by decide",
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 400, cuotaIntegraAutonomica := euros 1000 } = euros 100 := by decide",
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := eurosConCentimos 400 4, cuotaIntegraAutonomica := euros 1000 } = euros 100 := by decide",
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 20000, requisitos := false } = euros 0 := by decide",
-    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 6000, cuotaIntegraAutonomica := euros 40000, conjunta := true } = euros 1500 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -83,6 +76,14 @@
       "observaciones_guia": []
     }
   ],
+  "casos_ciegos": [
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 1500, cuotaIntegraAutonomica := euros 5000 } = euros 375 := by decide",
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 1500, cuotaIntegraAutonomica := euros 3000 } = euros 300 := by decide",
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 400, cuotaIntegraAutonomica := euros 1000 } = euros 100 := by decide",
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := eurosConCentimos 400 4, cuotaIntegraAutonomica := euros 1000 } = euros 100 := by decide",
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 20000, requisitos := false } = euros 0 := by decide",
+    "example : donacionesInvestigacionDesarrollo.importe { gasto := euros 6000, cuotaIntegraAutonomica := euros 40000, conjunta := true } = euros 1500 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html"
@@ -90,41 +91,23 @@
     "guia_fechas": {
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html": "2026-12-10"
     },
-    "discrepancias": [
-      {
-        "ficha": "donacionesInvestigacionDesarrollo",
-        "que": "La ficha incorpora como requisito que las entidades beneficiarias remitan a la Agencia Tributaria de Galicia, en los primeros veinte días de cada año, la relación de personas físicas donantes del año anterior; la guía suprime ese deber y reduce la condición a la justificación documental de los presupuestos de hecho y requisitos.",
-        "cita_guia": "La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad.",
-        "la_ley_apoya": "ficha",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html",
-        "fecha": "2026-12-10"
-      }
-    ],
+    "discrepancias": [],
     "ejemplos": [],
-    "rechazados": [
-      {
-        "criterio": {
-          "ficha": "donacionesInvestigacionDesarrollo",
-          "criterio": "topeDelDiezPorCientoSobreLaDeduccionNoSobreLaBase",
-          "pregunta": "La ley dice «el 25 %, hasta el límite del 10 % de dicha cuota» sin precisar si ese 10 % limita el importe de la deducción o la base de donativos computable.",
-          "lectura_guia": "El 10 % de la cuota íntegra autonómica topa el importe de la deducción ya calculada al 25 %, no la base de donativos.",
-          "lectura_otra": "El 10 % de la cuota íntegra autonómica topa la base de donativos computable, de modo que la deducción sería el 25 % de ese importe topado.",
-          "cambios_para_guia": {},
-          "cambios_para_otra": {
-            "cuantia.base_maxima": "10 % de la cuota íntegra autonómica",
-            "cuantia.tope_cuota_porcentaje": null
-          },
-          "caso": "Donativo de 10.000 € y cuota íntegra autonómica de 20.000 €: con la lectura de la guía la deducción es 2.500 € pero queda topada en 2.000 € (10 % de 20.000), luego 2.000 €; con la otra lectura la base se topa en 2.000 € y la deducción sería de 500 €.",
-          "cita_guia": "Límite máximo: el importe de la deducción no podrá superar el 10 por 100 de la cuota íntegra autonómica del IRPF."
-        },
-        "motivo": "cambios ilegibles: Invalid literal for Fraction: '10 % de la cuota íntegra autonómica'"
-      }
+    "rechazados": []
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `donacionesInvestigacionDesarrollo`: La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos."
+    ],
+    "objeciones_tras": [
+      "- Ficha `donacionesInvestigacionDesarrollo`: El array 'condiciones' está vacío, pero el art. 5.Doce.2 impone requisitos sustantivos y procedimentales inexcusables: donativos exclusivamente monetarios, destinatarios tasados (centros adscritos a universidades gallegas, centros promovidos/participados por la Comunidad Autónoma con objeto de fomento de I+D+i, y entidades Ley 49/2002 que sean organismos de investigación según el art. 2.83 del Reglamento (UE) 651/2014), justificación documental adecuada y suficiente, y envío por la entidad beneficiaria a la Agencia Tributaria de Galicia, en los primeros veinte días de cada año, de la relación de donantes del año anterior. Sin registrar estas condiciones, la ficha permitiría aplicar la deducción a donativos en especie o a entidades no habilitadas."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
-      "el Manual AEAT contradice la ley según el contraste"
+      "el Manual AEAT contradice la ley según el contraste",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -132,19 +115,19 @@
       {
         "ficha": "donacionesInvestigacionDesarrollo",
         "severidad": "alta",
-        "motivo": "La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos."
+        "motivo": "El array 'condiciones' está vacío, pero el art. 5.Doce.2 impone requisitos sustantivos y procedimentales inexcusables: donativos exclusivamente monetarios, destinatarios tasados (centros adscritos a universidades gallegas, centros promovidos/participados por la Comunidad Autónoma con objeto de fomento de I+D+i, y entidades Ley 49/2002 que sean organismos de investigación según el art. 2.83 del Reglamento (UE) 651/2014), justificación documental adecuada y suficiente, y envío por la entidad beneficiaria a la Agencia Tributaria de Galicia, en los primeros veinte días de cada año, de la relación de donantes del año anterior. Sin registrar estas condiciones, la ficha permitiría aplicar la deducción a donativos en especie o a entidades no habilitadas."
       },
       {
         "ficha": "donacionesInvestigacionDesarrollo",
         "severidad": "media",
-        "motivo": "Omite la condición del apartado 2: justificación documental adecuada y suficiente, y la obligación de la entidad beneficiaria de remitir a la Agencia Tributaria de Galicia, dentro de los veinte primeros días de cada año, la relación de donantes y cantidades del año anterior."
+        "motivo": "La cuantía no restringe la base a 'donativos monetarios': el 25 % solo grava entregas dinerarias, y la ficha no lo expresa en ningún campo, lo que puede inducir a computar donaciones en especie si el motor no lo controla por otro lado."
       }
     ],
     "criterios_revisados": []
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (alta): La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos.",
-    "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (media): Omite la condición del apartado 2: justificación documental adecuada y suficiente, y la obligación de la entidad beneficiaria de remitir a la Agencia Tributaria de Galicia, dentro de los veinte primeros días de cada año, la relación de donantes y cantidades del año anterior."
+    "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (alta): El array 'condiciones' está vacío, pero el art. 5.Doce.2 impone requisitos sustantivos y procedimentales inexcusables: donativos exclusivamente monetarios, destinatarios tasados (centros adscritos a universidades gallegas, centros promovidos/participados por la Comunidad Autónoma con objeto de fomento de I+D+i, y entidades Ley 49/2002 que sean organismos de investigación según el art. 2.83 del Reglamento (UE) 651/2014), justificación documental adecuada y suficiente, y envío por la entidad beneficiaria a la Agencia Tributaria de Galicia, en los primeros veinte días de cada año, de la relación de donantes del año anterior. Sin registrar estas condiciones, la ficha permitiría aplicar la deducción a donativos en especie o a entidades no habilitadas.",
+    "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (media): La cuantía no restringe la base a 'donativos monetarios': el 25 % solo grava entregas dinerarias, y la ficha no lo expresa en ningún campo, lo que puede inducir a computar donaciones en especie si el motor no lo controla por otro lado."
   ],
   "validacion": [],
   "schema_version": "1.1.0",

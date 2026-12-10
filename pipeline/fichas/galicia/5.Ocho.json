@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "nuevasTecnologiasHogares",
-      "nombre": "Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+      "nombre": "Nuevas tecnologías en los hogares gallegos",
       "apartados": [
         "5.Ocho"
       ],
@@ -14,9 +14,10 @@
         "porcentaje": 30,
         "base_maxima": null,
         "tope_individual": 100,
-        "tope_conjunta": 100,
+        "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": null
+        "unidad": null,
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
@@ -30,13 +31,14 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente debe acceder a internet mediante la contratación de líneas de alta velocidad.",
-        "La deducción solo puede aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+        "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
         "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
-        "La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "La línea contratada no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
         "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
-        "No se aplica cuando el contribuyente mantenga al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
-        "El límite máximo se aplica al conjunto de todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente; por tanto, el tope es global y no se multiplica por cada línea contratada."
+        "No se aplica cuando se contrata la conexión a una línea de alta velocidad y el contribuyente mantiene, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión o a varios que se mantengan simultáneamente.",
+        "La base de la deducción son las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales."
       ],
       "evidencias": [
         {
@@ -45,57 +47,25 @@
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "con un límite máximo de 100 euros y según los requisitos siguientes"
-        },
-        {
-          "campo": "cuantia.tope_conjunta",
-          "literal": "con un límite máximo de 100 euros y según los requisitos siguientes"
+          "literal": "con un límite máximo de 100 euros"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto fija un único límite de 100 euros sobre las cantidades satisfechas en el ejercicio y no aclara si en tributación conjunta cada cónyuge titular de su propia línea puede aplicar el límite completo.",
-          "caso": "Matrimonio en tributación conjunta, cada cónyuge titular de una línea contratada en el mismo ejercicio, 800 euros de gasto: la deducción sería 100 euros en total si el tope es único por unidad familiar y 200 euros si cada titular aplica su propio límite."
+          "texto": "El texto no dice cómo se aplica la deducción cuando varias personas satisfacen las cantidades de un mismo contrato, ni si el límite de 100 euros es único por contrato o por contribuyente: la deducción recae sobre las cantidades satisfechas por cada contribuyente y no autoriza a uno solo a aplicarla sobre el total pagado por todos.",
+          "caso": "Dos contribuyentes que satisfacen a medias 400 euros de cuota de alta y cuotas mensuales: uno de ellos no puede deducir el 30 % de los 400 euros con el tope de 100 euros, porque eso duplicaría la deducción agregada por encima del 30 % realmente satisfecho."
         },
         {
-          "texto": "El texto no dice si la deducción se prorratea entre varios contribuyentes con derecho a ella cuando la línea y las cuotas constan satisfechas por más de uno.",
-          "caso": "Dos personas no casadas que declaran individualmente y comparten la titularidad de la única línea, con 600 euros satisfechos: no se sabe si cada una deduce 90 euros (reparto del gasto) o si una sola aplica el 30 % sobre 600 euros hasta 100 euros."
+          "texto": "El texto no aclara el tratamiento de la parte del año posterior a la firma del contrato cuando la conexión se suscribe a lo largo del ejercicio.",
+          "caso": "Contrato firmado en noviembre: el texto no indica si la deducción se limita a las cuotas mensuales satisfechas desde la firma o si alcanza a todo el ejercicio."
         }
       ],
-      "criterios": [
-        {
-          "duda": 1,
-          "cambia_resultado": true,
-          "criterio": "prorrateoEntreCotitulares",
-          "pregunta": "Cómo se reparte la deducción cuando la línea y las cuotas las satisfacen varios contribuyentes con derecho a ella en declaraciones individuales.",
-          "lectura_adoptada": "No se prorratea: quien aplica la deducción toma el 30 % de las cantidades satisfechas, con el tope de 100 euros sobre el total.",
-          "lectura_alternativa": "La deducción se prorratea entre los cotitulares en proporción a lo que cada uno satisface, aplicando cada uno el 30 % y su propio tope de 100 euros sobre su parte.",
-          "cambios": {
-            "se_prorratea": true
-          },
-          "caso": "Dos personas no casadas, declaración individual cada una, comparten la titularidad de la única línea y pagan 600 euros: con la ficha una sola deduce 100 euros (30 % de 600 = 180, topado en 100); prorrateando por mitades cada una deduce 90 euros y el total es 180 euros."
-        }
-      ]
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
-  "disparadores_no_aplicables": [
-    {
-      "disparador": "incompatibilidad",
-      "motivo": "El apartado c) excluye la deducción cuando hay cambio de compañía o se mantienen otras líneas de ejercicios anteriores, pero no declara la incompatibilidad con otra deducción de la norma; por eso no se rellena incompatible_con."
-    },
-    {
-      "disparador": "lineas simultaneas",
-      "motivo": "La letra d) menciona varios contratos mantenidos simultáneamente solo para aclarar que el tope de 100 euros es único y global, no para crear un cómputo por unidad; por eso tope_por_unidad queda en null."
-    }
-  ],
+  "disparadores_no_aplicables": [],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : nuevasTecnologiasHogares.importe { gasto := euros 120, baseImponible := euros 28000 } = euros 36 := by decide",
-    "example : nuevasTecnologiasHogares.importe { gasto := euros 333, baseImponible := euros 31000 } = eurosConCentimos 99 90 := by decide",
-    "example : nuevasTecnologiasHogares.importe { gasto := eurosConCentimos 333 40, baseImponible := euros 52000, conjunta := true } = euros 100 := by decide",
-    "example : nuevasTecnologiasHogares.importe { gasto := euros 500, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -142,6 +112,12 @@
       "observaciones_guia": []
     }
   ],
+  "casos_ciegos": [
+    "example : nuevasTecnologiasHogares.importe { gasto := euros 120, baseImponible := euros 28000 } = euros 36 := by decide",
+    "example : nuevasTecnologiasHogares.importe { gasto := euros 333, baseImponible := euros 31000 } = eurosConCentimos 99 90 := by decide",
+    "example : nuevasTecnologiasHogares.importe { gasto := eurosConCentimos 333 40, baseImponible := euros 52000, conjunta := true } = euros 100 := by decide",
+    "example : nuevasTecnologiasHogares.importe { gasto := euros 500, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html"
@@ -149,91 +125,88 @@
     "guia_fechas": {
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html": "2026-12-10"
     },
-    "discrepancias": [],
+    "discrepancias": [
+      {
+        "ficha": "nuevasTecnologiasHogares",
+        "que": "La ficha deja el tope conjunto sin fijar (tope_conjunta: null), mientras que la guía fija el límite máximo en 100 euros tanto en tributación individual como en conjunta, sin duplicarlo por declarar dos cónyuges.",
+        "cita_guia": "El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html",
+        "fecha": "2026-12-10"
+      }
+    ],
     "ejemplos": [
       {
         "ficha": "nuevasTecnologiasHogares",
         "datos": {
-          "gasto": 400,
+          "gasto": 500,
           "conjunta": true,
           "compartida": true,
-          "cotitulares": true,
-          "requisitos": true
+          "cotitulares": 1
         },
-        "importe": 100,
-        "cita_guia": "si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción",
+        "importe": 50,
+        "cita_guia": "con independencia de que el contrato esté a nombre de uno solo de ellos.",
         "obtenido": 100.0,
-        "estado": "coincide",
+        "estado": "DISCREPA",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nuevasTecnologiasHogares.importe { gasto := euros 400, conjunta := true, compartida := true } = euros 100 := by decide"
+        "lean": "example : nuevasTecnologiasHogares.importe { gasto := euros 500, conjunta := true, compartida := true } = euros 100 := by decide"
+      },
+      {
+        "ficha": "nuevasTecnologiasHogares",
+        "datos": {
+          "gasto": 1000,
+          "compartida": true,
+          "cotitulares": 2
+        },
+        "importe": 200,
+        "cita_guia": "No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción.",
+        "obtenido": 100.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html",
+        "fecha": "2026-12-10",
+        "lean": "example : nuevasTecnologiasHogares.importe { gasto := euros 1000, cotitulares := 2, compartida := true } = euros 100 := by decide"
       }
     ],
     "rechazados": [
       {
-        "discrepancia": {
-          "ficha": "nuevasTecnologiasHogares",
-          "que": "La ficha pone un tope de 100 euros por contribuyente y sin prorrateo (se_prorratea: false), mientras que la guía rebaja a 50 euros lo que puede deducir cada cónyuge en gananciales y declara obligatorio el prorrateo aunque el contrato esté a nombre de uno solo; el texto legal solo fija 100 euros de límite máximo, sin regla de reparto entre cónyuges.",
-          "cita_guia": "Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos. En estos casos, el prorrateo tiene carácter obligatorio, de forma que uno solo de los cónyuges no puede aplicar la totalidad de la deducción a la que tienen derecho ambos cónyuges de forma conjunta.",
-          "la_ley_apoya": "ficha"
-        },
-        "motivo": "cita no literal"
-      },
-      {
-        "ejemplo": {
-          "ficha": "nuevasTecnologiasHogares",
-          "datos": {
-            "gasto": 400,
-            "conjunta": true,
-            "compartida": true,
-            "cotitulares": false,
-            "requisitos": true
-          },
-          "importe": 50,
-          "cita_guia": "el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos"
-        },
-        "motivo": "ficha o cita no válidas"
-      },
-      {
         "criterio": {
           "ficha": "nuevasTecnologiasHogares",
           "criterio": "prorrateoGananciales",
-          "pregunta": "En régimen de gananciales, el tope de 100 euros, ¿se aplica íntegro a cada cónyuge o se reparte entre ambos cuando el contrato está a nombre de uno solo?",
-          "lectura_guia": "Se reparte y el prorrateo es obligatorio: cada cónyuge deduce como máximo 50 euros si el contrato está a nombre de uno solo, y solo recupera los 100 euros íntegros cuando cada uno es titular de su propia línea.",
-          "lectura_otra": "El tope es por contribuyente y sobre las cantidades por él satisfechas, de modo que el cónyuge titular aplica hasta 100 euros sin prorrateo, como hoy recoge la ficha.",
+          "pregunta": "La ley fija un límite de 100 euros sin decir cómo se reparte entre los cónyuges cuando el matrimonio es en gananciales y el contrato de la línea está a nombre de uno solo de ellos.",
+          "lectura_guia": "El prorrateo es obligatorio: cada cónyuge deduce como máximo 50 euros aunque el contrato esté a nombre de uno solo, y solo si cada uno es titular de su propia línea puede cada uno aplicar los 100 euros completos.",
+          "lectura_otra": "El cónyuge titular del contrato, o quien satisface el gasto, aplica íntegro el límite de 100 euros y el otro cónyuge no deduce nada.",
           "cambios_para_guia": {
             "se_prorratea": true,
-            "cuantia.tope_individual": 50
+            "cuantia.tope_individual": 50,
+            "cuantia.tope_conjunta": 100
           },
-          "cambios_para_otra": {},
-          "caso": "Matrimonio en gananciales, contrato a nombre de uno solo, 400 euros de cuota de alta y mensualidades: la guía admite 50 euros a cada cónyuge (100 en total) y la otra lectura 100 euros al cónyuge titular.",
-          "cita_guia": "No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción."
+          "cambios_para_otra": {
+            "se_prorratea": false,
+            "cuantia.tope_individual": 100
+          },
+          "caso": "Contrato de 500 euros a nombre de un solo cónyuge en sociedad de gananciales: el 30% son 150 euros; con la guía el tope de 100 se reparte en 50 euros para cada cónyuge, con la otra lectura el titular deduce 100 euros y el otro 0.",
+          "cita_guia": "con independencia de que el contrato esté a nombre de uno solo de ellos."
         },
         "motivo": "cifras fuera de la ley: [('cuantia.tope_individual', 50)]"
-      },
-      {
-        "criterio": {
-          "ficha": "nuevasTecnologiasHogares",
-          "criterio": "justificacionDocumental",
-          "pregunta": "La ley enumera los requisitos materiales pero no dice cómo se acreditan: ¿basta cumplirlos o se exige además prueba documental del presupuesto de hecho?",
-          "lectura_guia": "La deducción se condiciona a la justificación documental adecuada del presupuesto de hecho y de los requisitos, de modo que sin soporte documental no se practica.",
-          "lectura_otra": "No hay requisito formal añadido: acreditado el acceso mediante línea de alta velocidad y el pago, la deducción se aplica sin exigencia documental específica.",
-          "cambios_para_guia": {
-            "requisitos": "añadir que la práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos"
-          },
-          "cambios_para_otra": {},
-          "caso": "Contribuyente que contrata la línea en 2025 y satisface 400 euros pero no conserva facturas: la guía le niega los 100 euros de deducción y la otra lectura se los reconoce.",
-          "cita_guia": "La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la misma."
-        },
-        "motivo": "no cambia el importe"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `nuevasTecnologiasHogares`: La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado."
+    ],
+    "objeciones_tras": [
+      "- Ficha `nuevasTecnologiasHogares`: tope_conjunta figura como null, pero la guía AEAT fija expresamente el límite máximo de 100 euros tanto en tributación individual como en conjunta; dejarlo a null puede suponer aplicar la deducción sin tope en conjunta.",
+      "- Ficha `nuevasTecnologiasHogares`: se_prorratea: false contradice la guía AEAT, que impone prorrateo obligatorio (50 euros por cónyuge, con independencia del titular del contrato) en matrimonios en régimen de sociedad legal de gananciales, salvo que cada cónyuge sea titular de su propia línea."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
       "el bloque llegó a segunda ronda de re-extracción del árbitro",
-      "Criterios sin fuente AEAT: nuevasTecnologiasHogares.prorrateoEntreCotitulares"
+      "Criterios sin fuente AEAT: nuevasTecnologiasHogares.prorrateoEntreCotitulares",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -241,26 +214,32 @@
       {
         "ficha": "nuevasTecnologiasHogares",
         "severidad": "alta",
-        "motivo": "La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado."
+        "motivo": "tope_conjunta figura como null, pero la guía AEAT fija expresamente el límite máximo de 100 euros tanto en tributación individual como en conjunta; dejarlo a null puede suponer aplicar la deducción sin tope en conjunta."
+      },
+      {
+        "ficha": "nuevasTecnologiasHogares",
+        "severidad": "alta",
+        "motivo": "se_prorratea: false contradice la guía AEAT, que impone prorrateo obligatorio (50 euros por cónyuge, con independencia del titular del contrato) en matrimonios en régimen de sociedad legal de gananciales, salvo que cada cónyuge sea titular de su propia línea."
       },
       {
         "ficha": "nuevasTecnologiasHogares",
         "severidad": "media",
-        "motivo": "La ficha omite la única regla de prorrateo que sí está resuelta por la guía AEAT: en matrimonios en régimen de gananciales el tope es de 50 € por cónyuge con prorrateo obligatorio, salvo que cada cónyuge sea titular de su propia línea."
+        "motivo": "condiciones vacío: faltan los requisitos sustantivos de las letras a) (solo el ejercicio de suscripción del contrato), b) (uso exclusivo del hogar y no vinculado a actividad empresarial o profesional), c) (no cambio de operador desde contrato de otro ejercicio ni otras líneas vigentes de ejercicios anteriores) y d) (el tope del 30% se aplica sobre todas las cantidades del ejercicio, uno o varios contratos simultáneos)."
       }
     ],
     "criterios_revisados": [
       {
         "ficha": "nuevasTecnologiasHogares",
         "criterio": "prorrateoEntreCotitulares",
-        "valido": false,
-        "nota": "No es una ambigüedad abierta: fuera de gananciales no hay prorrateo, pero cada contribuyente deduce únicamente el 30% de lo que él satisface con su tope de 100 €; la guía AEAT solo impone prorrateo en gananciales, así que la lectura adoptada (no prorratear y tomar el total satisfecho por todos) es incorrecta."
+        "valido": true,
+        "nota": "No es una ambigüedad abierta ni un criterio sin fuente: la guía AEAT resuelve que en gananciales el prorrateo es obligatorio (50/50) salvo línea propia por cónyuge, por lo que debe atribuirse fuente AEAT y la ficha debe reflejar tope_conjunta = 100 y prorrateo en gananciales en lugar de se_prorratea: false."
       }
     ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (alta): La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado.",
-    "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (media): La ficha omite la única regla de prorrateo que sí está resuelta por la guía AEAT: en matrimonios en régimen de gananciales el tope es de 50 € por cónyuge con prorrateo obligatorio, salvo que cada cónyuge sea titular de su propia línea.",
+    "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (alta): tope_conjunta figura como null, pero la guía AEAT fija expresamente el límite máximo de 100 euros tanto en tributación individual como en conjunta; dejarlo a null puede suponer aplicar la deducción sin tope en conjunta.",
+    "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (alta): se_prorratea: false contradice la guía AEAT, que impone prorrateo obligatorio (50 euros por cónyuge, con independencia del titular del contrato) en matrimonios en régimen de sociedad legal de gananciales, salvo que cada cónyuge sea titular de su propia línea.",
+    "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (media): condiciones vacío: faltan los requisitos sustantivos de las letras a) (solo el ejercicio de suscripción del contrato), b) (uso exclusivo del hogar y no vinculado a actividad empresarial o profesional), c) (no cambio de operador desde contrato de otro ejercicio ni otras líneas vigentes de ejercicios anteriores) y d) (el tope del 30% se aplica sobre todas las cantidades del ejercicio, uno o varios contratos simultáneos).",
     "Criterio(s) sin fuente AEAT verificable: nuevasTecnologiasHogares.prorrateoEntreCotitulares"
   ],
   "validacion": [],

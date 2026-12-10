@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "discapacidadMayores65AyudaTercerasPersonas",
-      "nombre": "Discapacitados de 65 años o más que precisan ayuda de terceras personas",
+      "nombre": "Discapacidad de mayores de 65 años con ayuda de terceras personas",
       "apartados": [
         "5.Seis"
       ],
@@ -56,15 +56,16 @@
       ],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente debe precisar ayuda de terceras personas.",
-        "Debe acreditarse la necesidad de la ayuda de terceras personas.",
-        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
-        "Las cantidades deducidas son las satisfechas a los terceros que prestan la ayuda."
+        "El contribuyente precisa ayuda de terceras personas.",
+        "Se acredita la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no es usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "Las cantidades se han satisfecho a terceros, no a entidades residenciales públicas o concertadas.",
+        "La edad y el grado de discapacidad son los del propio contribuyente que deduce."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros"
+          "literal": "el 10 % de las cantidades satisfechas a los terceros"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -72,7 +73,7 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual"
+          "literal": "no exceda de 22.000 euros en tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
@@ -80,48 +81,42 @@
         },
         {
           "campo": "condiciones[0][0].valor",
-          "literal": "Los contribuyentes de edad igual o superior a sesenta y cinco años"
+          "literal": "de edad igual o superior a sesenta y cinco años"
         },
         {
           "campo": "condiciones[1][0].valor",
-          "literal": "afectados por un grado de discapacidad igual o superior al 65 %"
+          "literal": "un grado de discapacidad igual o superior al 65 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no precisa qué gastos o servicios cuentan como ayuda de terceras personas ni exige que sea continuada.",
-          "caso": "Quien paga 3.000 euros a una asistencia puntual y 4.000 a servicio doméstico: el texto no aclara si ambos importes suman para el 10 %."
+          "texto": "El texto no dice si la deducción se prorratea por días o meses cuando el contribuyente alcanza los sesenta y cinco años o el grado de discapacidad del 65 % durante el periodo impositivo.",
+          "caso": "Contribuyente que cumple 65 años en diciembre: el texto no aclara si deduce el 10 % de todo el año o solo la parte proporcional."
         },
         {
-          "texto": "El texto no dice cómo se acredita el grado de discapacidad ni la necesidad de la ayuda.",
-          "caso": "Un contribuyente con certificado de discapacidad del 65 % pero sin informe sobre la ayuda: el texto no resuelve si basta el certificado."
+          "texto": "El texto exige «precisar ayuda de terceras personas» pero no fija cómo se acredita ni qué grado de dependencia equivale.",
+          "caso": "Contribuyente con gran invalidez reconocida que no aporta certificado de dependencia: el texto no permite decidir si cumple el requisito."
         }
       ],
-      "criterios": []
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "prorrateoPorCumplimientoParcial",
+          "pregunta": "El texto no dice si la deducción se prorratea cuando la edad de sesenta y cinco años o el grado del 65 % se alcanzan durante el periodo impositivo.",
+          "lectura_adoptada": "La ficha no prorratea: cumplido el requisito en algún momento del año, se deduce el 10 % de las cantidades satisfechas con el tope de 600 euros.",
+          "lectura_alternativa": "La deducción se prorratea por el tiempo del año en que concurren la edad y el grado exigidos, reduciendo proporcionalmente el 10 % y el tope de 600 euros.",
+          "cambios": {
+            "se_prorratea": true
+          },
+          "caso": "Quien cumple 65 años en diciembre y pagó 6.000 euros de ayuda: la ficha deduce 600 euros (10 %, con el tope), y con prorrateo solo del mes de diciembre deduciría 50 euros (600 × 1/12)."
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [],
-  "disparadores_no_aplicables": [
-    {
-      "disparador": "familia_numerosa",
-      "motivo": "el artículo no menciona familia numerosa ni incrementa por ello el límite de renta"
-    },
-    {
-      "disparador": "prorrateo",
-      "motivo": "el texto no ordena repartir la deducción entre varios contribuyentes"
-    },
-    {
-      "disparador": "ejercicios_siguientes",
-      "motivo": "no se prevé arrastre de cantidades no deducidas a ejercicios posteriores"
-    }
-  ],
+  "disparadores_no_aplicables": [],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 3000, baseImponible := euros 22000 } = euros 300 := by decide",
-    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 74, gradoDiscapacidad := 80, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 70, gradoDiscapacidad := 90, gasto := euros 7000, baseImponible := euros 31000, conjunta := true } = euros 600 := by decide",
-    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 90, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -131,6 +126,12 @@
       "veredictos": [],
       "observaciones_guia": []
     }
+  ],
+  "casos_ciegos": [
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 3000, baseImponible := euros 22000 } = euros 300 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 74, gradoDiscapacidad := 80, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 70, gradoDiscapacidad := 90, gasto := euros 7000, baseImponible := euros 31000, conjunta := true } = euros 600 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 90, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide"
   ],
   "contraste": {
     "guia": [
@@ -142,7 +143,7 @@
     "discrepancias": [
       {
         "ficha": "discapacidadMayores65AyudaTercerasPersonas",
-        "que": "La ficha exige un grado de discapacidad acreditado igual o superior al 65 % como condición cerrada, mientras que la guía considera acreditado ese grado, aunque no se alcance, en los casos de incapacidad declarada judicialmente, dependencia severa y gran dependencia, ampliando así el colectivo.",
+        "que": "La ficha exige como condición cerrada un grado de discapacidad numérico igual o superior al 65 %, mientras que la guía considera acreditado ese mismo umbral cuando la incapacidad es declarada judicialmente, aunque no alcance dicho grado, y en los casos de dependencia severa o gran dependencia.",
         "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.",
         "la_ley_apoya": "ficha",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html",
@@ -150,9 +151,9 @@
       },
       {
         "ficha": "discapacidadMayores65AyudaTercerasPersonas",
-        "que": "La ficha fija el umbral de grado en el 65 % para todos los contribuyentes, mientras que la guía declara acreditado un grado del 33 % a los pensionistas de incapacidad permanente total, absoluta o gran invalidez y a los pensionistas de clases pasivas con pensión por incapacidad permanente para el servicio o inutilidad.",
-        "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
-        "la_ley_apoya": "ficha",
+        "que": "La ficha añade como requisito que las cantidades se satisfagan a terceros y no a entidades residenciales públicas o concertadas, restricción que la guía no recoge: la guía solo exige que el contribuyente no sea usuario de esas residencias, sin limitar a quién se paga.",
+        "cita_guia": "Que el contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "la_ley_apoya": "guia",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html",
         "fecha": "2026-12-10"
       }
@@ -162,15 +163,56 @@
       {
         "criterio": {
           "ficha": "discapacidadMayores65AyudaTercerasPersonas",
-          "criterio": "topeEnConjuntaPorContribuyente",
-          "pregunta": "La ley fija un límite máximo de 600 euros sin decir si en tributación conjunta ese tope es único para la declaración o se aplica a cada cónyuge que cumpla los requisitos.",
-          "lectura_guia": "El tope de 600 euros se aplica a cada contribuyente que acredite los requisitos, de modo que un matrimonio en conjunta con los dos cónyuges en el supuesto puede deducir hasta 1.200 euros.",
-          "lectura_otra": "El tope de 600 euros es único por declaración, con independencia del número de cónyuges que cumplan los requisitos.",
+          "criterio": "acreditacionEquivalenteDelGrado",
+          "pregunta": "La ley exige un grado de discapacidad igual o superior al 65 % pero no dice cómo se acredita ni si otras situaciones legalmente reconocidas valen como ese grado.",
+          "lectura_guia": "El 65 % se tiene por acreditado también con la incapacidad declarada judicialmente (curatela representativa tras la Ley 8/2021) y con la dependencia severa o la gran dependencia reconocidas por el órgano competente.",
+          "lectura_otra": "El 65 % exige certificado o resolución que fije numéricamente ese grado, sin que las situaciones equivalentes puedan sustituirlo.",
+          "cambios_para_guia": {
+            "condiciones": [
+              [
+                {
+                  "dato": "edad",
+                  "comparacion": "desde",
+                  "valor": 65
+                }
+              ],
+              [
+                {
+                  "dato": "grado_discapacidad",
+                  "comparacion": "desde",
+                  "valor": 65
+                },
+                {
+                  "dato": "acreditacion_equivalente",
+                  "comparacion": "en",
+                  "valor": [
+                    "incapacidad_judicial",
+                    "dependencia_severa",
+                    "gran_dependencia"
+                  ]
+                }
+              ]
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Persona de 70 años con incapacidad declarada judicialmente y grado reconocido del 45 % que paga 5.000 euros a una cuidadora: la guía da 500 euros y la otra lectura 0 euros.",
+          "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia."
+        },
+        "motivo": "cambios ilegibles: dato desconocido 'acreditacion_equivalente'"
+      },
+      {
+        "criterio": {
+          "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+          "criterio": "topeUnicoPorDeclaracion",
+          "pregunta": "La ley fija un límite máximo de 600 euros sin precisar si en tributación conjunta es un tope único por declaración o un tope por cada contribuyente que cumple los requisitos.",
+          "lectura_guia": "El límite es único para la deducción, es decir, 600 euros por declaración aunque en conjunta sean dos los contribuyentes con derecho.",
+          "lectura_otra": "El límite opera por contribuyente, de modo que en conjunta cada cónyuge con derecho aplica su propio tope de 600 euros.",
           "cambios_para_guia": {},
           "cambios_para_otra": {
-            "cuantia.tope_conjunta": 600
+            "cuantia.tope_por_unidad": 600,
+            "cuantia.unidad": "contribuyente"
           },
-          "caso": "Matrimonio en tributación conjunta, ambos de 70 años y con grado de discapacidad del 70 %, cada uno satisface 8.000 euros al asistente: con la guía el 10 % son 800 euros por cónyuge y, con el tope individual, deducen 600 + 600 = 1.200 euros; con la otra lectura la deducción se queda en 600 euros.",
+          "caso": "Matrimonio en declaración conjunta, ambos de 67 años y grado del 70 %, que satisface 5.000 euros cada uno a una cuidadora: con tope único por declaración la guía da 600 euros; con tope por contribuyente salen 1.000 euros.",
           "cita_guia": "El límite máximo de la deducción es de 600 euros."
         },
         "motivo": "no cambia el importe"
@@ -178,45 +220,79 @@
       {
         "criterio": {
           "ficha": "discapacidadMayores65AyudaTercerasPersonas",
-          "criterio": "minimosDescontadosDelLimiteDeRenta",
-          "pregunta": "La ley resta del límite de renta «los mínimos personal y familiar a efectos del IRPF» sin precisar si se descuenta el importe íntegro de los mínimos de la declaración o solo el mínimo personal del contribuyente.",
-          "lectura_guia": "Se descuenta el importe íntegro de los mínimos personal y familiar de la declaración, es decir la suma de las casillas [0435] y [0460] menos la casilla [0520].",
-          "lectura_otra": "Se descuenta únicamente el mínimo personal del contribuyente que aplica la deducción, sin añadir los mínimos por descendientes, discapacidad o dependencia.",
+          "criterio": "pensionistasIncapacidadPermanenteNoAlcanzan65",
+          "pregunta": "La ley exige un grado igual o superior al 65 % sin aclarar si la presunción de discapacidad del 33 % de los pensionistas por incapacidad permanente sirve para alcanzar ese umbral en esta deducción.",
+          "lectura_guia": "Esa presunción acredita un grado del 33 %, no del 65 %, por lo que el pensionista por incapacidad permanente total, absoluta o gran invalidez no alcanza el umbral salvo que acredite además el 65 % por certificado, incapacidad judicial o dependencia severa o gran dependencia.",
+          "lectura_otra": "La presunción del artículo 3.Tres se lee como acreditación plena de discapacidad y permite aplicar la deducción a cualquier pensionista por incapacidad permanente, sin exigir el 65 %.",
           "cambios_para_guia": {},
           "cambios_para_otra": {
-            "limite_renta.magnitud": "base imponible total menos el mínimo personal del contribuyente"
+            "condiciones": [
+              [
+                {
+                  "dato": "edad",
+                  "comparacion": "desde",
+                  "valor": 65
+                }
+              ],
+              [
+                {
+                  "dato": "grado_discapacidad",
+                  "comparacion": "desde",
+                  "valor": 33
+                },
+                {
+                  "dato": "pensionista_incapacidad_permanente",
+                  "comparacion": "igual",
+                  "valor": true
+                }
+              ]
+            ]
           },
-          "caso": "Contribuyente de 68 años con grado del 70 % que paga 7.000 euros de ayuda, base imponible total de 28.000 euros y mínimos personal y familiar de 6.000 euros: con la guía la magnitud es 22.000 euros, está en el umbral y deduce 600 euros (10 % de 7.000 con el tope); descontando solo el mínimo personal de 5.550 euros la magnitud sería 22.450 euros y la deducción sería 0 euros.",
-          "cita_guia": "Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no exceda de:"
+          "caso": "Pensionista de 70 años con incapacidad permanente total y grado reconocido del 33 % que paga 4.000 euros a una asistente: la guía da 0 euros (no llega al 65 %) y la otra lectura 400 euros.",
+          "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad."
         },
-        "motivo": "no cambia el importe"
+        "motivo": "cambios ilegibles: dato desconocido 'pensionista_incapacidad_permanente'"
       }
     ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `discapacidadMayores65AyudaTercerasPersonas`: La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios."
+    ],
+    "objeciones_tras": []
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
-      "el Manual AEAT contradice la ley según el contraste"
+      "el Manual AEAT contradice la ley según el contraste",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
     "objeciones": [
       {
         "ficha": "discapacidadMayores65AyudaTercerasPersonas",
-        "severidad": "alta",
-        "motivo": "La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios."
+        "severidad": "media",
+        "motivo": "La ficha omite dos requisitos legales sustantivos: la acreditación de la necesidad de ayuda de terceras personas (art. 5.Seis.b) y la exclusión de usuarios de residencias públicas o concertadas de Galicia (art. 5.Seis.c)."
       },
       {
         "ficha": "discapacidadMayores65AyudaTercerasPersonas",
         "severidad": "media",
-        "motivo": "El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+        "motivo": "El límite de 600 euros es un tope general del artículo 5.Seis sin distinción de modalidad de tributación; la ficha lo asigna solo como tope_individual y deja tope_conjunta en null sin respaldo en el texto."
       }
     ],
-    "criterios_revisados": []
+    "criterios_revisados": [
+      {
+        "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+        "criterio": "prorrateoPorCumplimientoParcial",
+        "valido": true,
+        "nota": "El silencio de la ley sobre prorrateo temporal no habilita a prorratear: ni el artículo 5.Seis ni el manual AEAT contemplan esa mecánica, por lo que la lectura por defecto (deducción íntegra si se cumplen edad y grado en el periodo) es la correcta. Por otra parte, no se aprecia contradicción real entre manual y ley: las aclaraciones del manual sobre acreditación del grado de discapacidad provienen del art. 3.Tres y no alteran cuantía (10 %), tope (600 €) ni umbrales (22.000/31.000 €), que coinciden exactamente."
+      }
+    ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (alta): La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios.",
-    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (media): El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (media): La ficha omite dos requisitos legales sustantivos: la acreditación de la necesidad de ayuda de terceras personas (art. 5.Seis.b) y la exclusión de usuarios de residencias públicas o concertadas de Galicia (art. 5.Seis.c).",
+    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (media): El límite de 600 euros es un tope general del artículo 5.Seis sin distinción de modalidad de tributación; la ficha lo asigna solo como tope_individual y deja tope_conjunta en null sin respaldo en el texto."
   ],
   "validacion": [],
   "schema_version": "1.1.0",

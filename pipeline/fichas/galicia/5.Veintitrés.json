@@ -18,7 +18,8 @@
         "por_unidad": 500,
         "importe_base": null,
         "tope": null,
-        "unidad": "vivienda vacía radicada en Galicia que se destina al arrendamiento de vivienda por primera vez, ponderada por el porcentaje de participación en la propiedad del inmueble"
+        "unidad": "cada bien inmueble radicado en Galicia que se pone en arrendamiento de vivienda en el período impositivo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": true,
@@ -32,16 +33,14 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía.",
-        "La vivienda debe estar radicada en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
-        "El bien inmueble debe llevar vacío durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento; se entiende vacío el inmueble que no esté habitado, arrendado, en uso, ni afecto a actividades económicas.",
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía que pone en arrendamiento.",
+        "El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento de vivienda; se entiende vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.",
         "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
         "El arrendatario no puede ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.",
-        "El contribuyente solo puede ser propietario o usufructuario de un máximo de tres viviendas que puedan destinarse al arrendamiento, con independencia de dónde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
-        "El contrato de arrendamiento debe tener una duración efectiva de al menos tres años.",
-        "Si el contrato dura menos de tres años, no se pierde el derecho siempre que el inmueble pase a situación de expectativa de alquiler y vuelva a arrendarse dentro de los seis meses siguientes a la finalización del contrato anterior y la suma de los períodos de duración de ambos contratos sea igual o superior a tres años.",
-        "El importe de la deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble.",
-        "El exceso no deducido por insuficiencia de cuota íntegra autonómica solo puede aplicarse en los cuatro ejercicios siguientes si la vivienda continúa arrendada durante ese período con los mismos requisitos del apartado 3, excepto el de haber estado vacía durante al menos un año antes de la formalización del contrato."
+        "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "No se pierde el derecho a la deducción aunque el contrato dure menos de tres años si el inmueble pasa a situación de expectativa de alquiler y vuelve a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro de los seis meses siguientes a la finalización del anterior y la suma de los períodos de duración de ambos contratos es igual o superior a tres años.",
+        "Para aplicar en ejercicios siguientes la cantidad no deducida, la vivienda debe continuar arrendada durante ese período con los mismos requisitos del apartado 3, a excepción de haber estado vacía un año antes."
       ],
       "evidencias": [
         {
@@ -55,22 +54,34 @@
       ],
       "dudas": [
         {
-          "texto": "El apartado 2 ordena prorratear la deducción en función del porcentaje de participación en la propiedad del inmueble, pero el apartado 1 admite como beneficiarios también a los usufructuarios, y el texto no aclara cómo se prorratea cuando la titularidad no es plena ni coincide con la propiedad.",
-          "caso": "Contribuyente que es usufructuario vitalicio del 100 % de la vivienda, siendo la nuda propiedad de un tercero: el texto no permite decidir si deduce los 500 euros íntegros o solo una parte proporcional a su derecho."
+          "texto": "El apartado 2 ordena prorratear el importe «en función del porcentaje de participación en la propiedad del inmueble», pero el apartado 1 admite como beneficiarios tanto a propietarios como a usufructuarios y el texto no precisa cómo se calcula ese porcentaje cuando el derecho del contribuyente es un usufructo y no una cuota de propiedad.",
+          "caso": "Un contribuyente usufructuario de una vivienda vacía sin cuota de propiedad: si el prorrateo se hace solo sobre la propiedad el resultado es 0 euros y la deducción no se aplica a quien el apartado 1 declara beneficiario; si se hace sobre el porcentaje de usufructo, deduce los 500 euros."
         }
       ],
-      "criterios": [
+      "criterios": [],
+      "criterios_rechazados": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "prorrateoSoloEntreCoproprietarios",
-          "pregunta": "El texto no dice si el prorrateo del apartado 2 se mide sobre la cuota de propiedad, que el usufructuario no tiene, o solo sirve para repartir la deducción entre varios titulares, de modo que un usufructuario único del inmueble no prorratea nada.",
-          "lectura_adoptada": "El importe de 500 euros se pondera siempre por el porcentaje de participación en la propiedad del inmueble, también cuando el beneficiario es usufructuario.",
-          "lectura_alternativa": "El prorrateo del apartado 2 solo opera cuando la titularidad está repartida entre varios contribuyentes, y quien es titular único del uso de la vivienda, aunque sea en usufructo, deduce los 500 euros íntegros.",
+          "criterio": "prorrateoBaseCuotaDePropiedad",
+          "pregunta": "El texto no aclara si el «porcentaje de participación en la propiedad» que sirve de base al prorrateo es la cuota de propiedad o el porcentaje del derecho que el contribuyente ostenta cuando es usufructuario.",
+          "lectura_adoptada": "El prorrateo se calcula sobre el porcentaje del derecho del contribuyente sobre el inmueble, de modo que el usufructuario sin cuota de propiedad deduce los 500 euros íntegros por vivienda.",
+          "lectura_alternativa": "El prorrateo se calcula únicamente sobre la cuota de propiedad, de modo que el usufructuario sin cuota de propiedad tiene un porcentaje del 0 por ciento y no deduce nada, pese a figurar entre los beneficiarios del apartado 1.",
           "cambios": {
-            "se_prorratea": false
+            "requisitos": [
+              "El contribuyente debe ser propietario o usufructuario de la vivienda vacía que pone en arrendamiento.",
+              "El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+              "El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento de vivienda; se entiende vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.",
+              "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+              "El arrendatario no puede ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.",
+              "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+              "El importe de 500 euros se prorratea exclusivamente en función del porcentaje de participación en la propiedad del inmueble, de forma que quien solo ostenta un usufructo sin cuota de propiedad no resulta beneficiario de cantidad alguna.",
+              "No se pierde el derecho a la deducción aunque el contrato dure menos de tres años si el inmueble pasa a situación de expectativa de alquiler y vuelve a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro de los seis meses siguientes a la finalización del anterior y la suma de los períodos de duración de ambos contratos es igual o superior a tres años.",
+              "Para aplicar en ejercicios siguientes la cantidad no deducida, la vivienda debe continuar arrendada durante ese período con los mismos requisitos del apartado 3, a excepción de haber estado vacía un año antes."
+            ]
           },
-          "caso": "Usufructuario vitalicio del 100 % de una vivienda vacía en Galicia, con la nuda propiedad en manos de un tercero, que la arrienda por 650 euros al mes: como su participación en la propiedad es nula, con la ficha prorratea y deduce 0 euros, mientras que con la lectura alternativa deduce los 500 euros completos."
+          "caso": "Un usufructuario vitalicio sin cuota de propiedad arrienda por 650 euros al mes una vivienda vacía en Vigo: con la lectura de la ficha deduce 500 euros; si el prorrateo se hace solo sobre la propiedad, su porcentaje es 0 y la deducción queda en 0 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
@@ -78,17 +89,19 @@
   "apartados_no_formalizados": [],
   "disparadores_no_aplicables": [
     {
-      "disparador": "límite de cuota íntegra autonómica",
-      "motivo": "el apartado 5 solo impide que la deducción genere cuota autonómica negativa y regula el arrastre del exceso, sin fijar un porcentaje de la cuota íntegra autonómica, por lo que no hay cifra que llevar a cuantia.tope_cuota_porcentaje"
+      "disparador": "habitantes_municipio",
+      "motivo": "el texto solo exige que el inmueble esté radicado en Galicia, sin fijar umbral de habitantes ni de tamaño de municipio"
+    },
+    {
+      "disparador": "limite_cuota_liquida_no_negativa",
+      "motivo": "el apartado 5 prohíbe que la deducción genere cuota autonómica negativa, regla que se aplica al integrar todas las deducciones; de ese apartado aquí solo se recoge el arrastre de cuatro ejercicios, y no se fija ningún límite de renta ni límite conjunto"
+    },
+    {
+      "disparador": "prorrateo_por_dias_o_meses",
+      "motivo": "el prorrateo previsto es por el porcentaje de participación en el inmueble, no por fracciones temporales del período impositivo, que el texto no contempla"
     }
   ],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : arrendamientoViviendasVacias.importe {} = euros 500 := by decide",
-    "example : arrendamientoViviendasVacias.importe { requisitos := false } = euros 0 := by decide",
-    "example : arrendamientoViviendasVacias.importe { unidades := 2 } = euros 1000 := by decide",
-    "example : arrendamientoViviendasVacias.importe { conjunta := true } = euros 500 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -124,6 +137,12 @@
       ]
     }
   ],
+  "casos_ciegos": [
+    "example : arrendamientoViviendasVacias.importe {} = euros 500 := by decide",
+    "example : arrendamientoViviendasVacias.importe { requisitos := false } = euros 0 := by decide",
+    "example : arrendamientoViviendasVacias.importe { unidades := 2 } = euros 1000 := by decide",
+    "example : arrendamientoViviendasVacias.importe { conjunta := true } = euros 500 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html"
@@ -134,180 +153,50 @@
     "discrepancias": [
       {
         "ficha": "arrendamientoViviendasVacias",
-        "que": "La ficha prorratea los 500 euros sólo por el porcentaje de participación en la propiedad del inmueble, mientras que la guía extiende el prorrateo al porcentaje de participación en la plena propiedad o en el usufructo, de modo que un usufructuario con el 100 % del usufructo deduce 500 euros y con el 50 % deduce 250 euros.",
-        "cita_guia": "El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.",
-        "la_ley_apoya": "las_dos",
+        "que": "La ficha no exige que el contrato tenga una duración efectiva mínima de tres años (solo recoge la excepción del apartado 4 para contratos más cortos), mientras que la guía lo eleva a requisito autónomo del que depende el derecho.",
+        "cita_guia": "El contrato de arrendamiento deberá tener una duración efectiva de al menos tres años.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "arrendamientoViviendasVacias",
+        "que": "La ficha fija reparto_ejercicios en 1 (sin arrastre de la cantidad no deducida), mientras que la guía permite deducir lo no aplicado en los cuatro ejercicios siguientes.",
+        "cita_guia": "podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese período con los mismos requisitos citados con anterioridad, a excepción del relativo a que deberán haber estado vacíos durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "arrendamientoViviendasVacias",
+        "que": "La ficha deja cuantia.tope_cuota_porcentaje en null y no incorpora en condiciones ni en requisitos el límite de que la deducción no genere cuota autonómica negativa, límite que la guía sí impone.",
+        "cita_guia": "La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.",
+        "la_ley_apoya": "guia",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
         "fecha": "2026-12-10"
       }
     ],
-    "ejemplos": [
-      {
-        "ficha": "arrendamientoViviendasVacias",
-        "datos": {
-          "unidades": 1,
-          "requisitos": "inmueble radicado en Galicia, vacío al menos un año antes del contrato, alquiler no superior a 700 euros mensuales, arrendatario no cónyuge ni pariente hasta tercer grado, máximo tres viviendas"
-        },
-        "importe": 500,
-        "cita_guia": "500 euros por cada uno de los bienes inmuebles destinados al arrendamiento de vivienda.",
-        "obtenido": 500.0,
-        "estado": "coincide",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
-        "fecha": "2026-12-10",
-        "lean": "example : arrendamientoViviendasVacias.importe {} = euros 500 := by decide"
-      },
-      {
-        "ficha": "arrendamientoViviendasVacias",
-        "datos": {
-          "unidades": 2,
-          "requisitos": "dos viviendas vacías en Galicia puestas en arrendamiento en el mismo período impositivo, con todos los requisitos del apartado 3"
-        },
-        "importe": 1000,
-        "cita_guia": "500 euros por cada uno de los bienes inmuebles destinados al arrendamiento de vivienda.",
-        "obtenido": 1000.0,
-        "estado": "coincide",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
-        "fecha": "2026-12-10",
-        "lean": "example : arrendamientoViviendasVacias.importe { unidades := 2 } = euros 1000 := by decide"
-      },
-      {
-        "ficha": "arrendamientoViviendasVacias",
-        "datos": {
-          "unidades": 1,
-          "cotitulares": 2,
-          "compartida": true,
-          "requisitos": "vivienda vacía en Galicia arrendada con todos los requisitos, con el contribuyente titular del 50 % de la plena propiedad"
-        },
-        "importe": 250,
-        "cita_guia": "El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.",
-        "obtenido": 250.0,
-        "estado": "coincide",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html",
-        "fecha": "2026-12-10",
-        "lean": "example : arrendamientoViviendasVacias.importe { cotitulares := 2, compartida := true } = euros 250 := by decide"
-      }
-    ],
+    "ejemplos": [],
     "rechazados": [
       {
         "criterio": {
           "ficha": "arrendamientoViviendasVacias",
-          "criterio": "computoAnioVacio",
-          "pregunta": "¿El año de vacancia se computa de fecha a fecha o por ejercicios completos, y debe transcurrir íntegramente bajo la titularidad del contribuyente?",
-          "lectura_guia": "Se computa de fecha a fecha desde la formalización, aunque parte del año caiga en el ejercicio anterior y aunque el contribuyente sólo fuera titular de la vivienda durante una parte del período.",
-          "lectura_otra": "Se exige el año completo de vacancia dentro del propio período impositivo anterior y desde que el contribuyente es propietario.",
+          "criterio": "rentaInicialFrenteAActualizaciones",
+          "pregunta": "La ley topa el precio en 700 euros mensuales sin decir si el tope se comprueba con la renta pactada al firmar o con la renta ya actualizada en cada ejercicio.",
+          "lectura_guia": "Solo cuenta la renta mensual pactada inicialmente en el contrato, sin las actualizaciones anuales previstas en sus cláusulas.",
+          "lectura_otra": "El tope de 700 euros se comprueba en cada período con la renta vigente, de modo que una subida anual puede hacer perder la deducción.",
           "cambios_para_guia": {},
           "cambios_para_otra": {
             "condiciones": [
-              "Exigir que el año de vacancia transcurra íntegramente dentro del período de titularidad del contribuyente y por ejercicios completos, sin cómputo de fecha a fecha"
+              {
+                "tipo": "limite_precio_mensual",
+                "importe": 700,
+                "base": "renta_vigente_en_el_ejercicio",
+                "incluye_actualizaciones": true
+              }
             ]
           },
-          "caso": "Vivienda comprada el 1 de julio de 2024 y arrendada el 1 de septiembre de 2025: con la guía se deducen 500 euros; exigiendo el año desde la adquisición, la deducción sería de 0 euros.",
-          "cita_guia": "El plazo mínimo de un año en el que el inmueble debe estar vacío se computará de fecha a fecha, sin perjuicio de que durante una parte del periodo impositivo anterior el inmueble no haya tenido la consideración de vivienda vacía."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "arrendamientoViviendasVacias",
-          "criterio": "momentoAplicacion",
-          "pregunta": "¿La deducción se aplica en el ejercicio en que se formaliza el contrato o en el ejercicio en que el arrendamiento empieza a surtir efectos?",
-          "lectura_guia": "Se aplica en el período impositivo en que se formaliza el contrato de arrendamiento, sin esperar a la primera renta.",
-          "lectura_otra": "Se aplica en el período impositivo en que la vivienda queda efectivamente arrendada, con la primera renta devengada.",
-          "cambios_para_guia": {
-            "condiciones": [
-              "La deducción se aplica en el período impositivo en que se formaliza el contrato de arrendamiento, con independencia de cuándo se devengue la primera renta"
-            ]
-          },
-          "cambios_para_otra": {
-            "condiciones": [
-              "La deducción se aplica en el período impositivo en que se devenga la primera renta del arrendamiento"
-            ]
-          },
-          "caso": "Contrato firmado el 20 de diciembre de 2024 con efectos del 1 de febrero de 2025: con la guía se deducen 500 euros en 2024; con la otra lectura, 500 euros en 2025.",
-          "cita_guia": "Debe entenderse que la deducción resulta aplicable en el período impositivo en el que se formalice el contrato de arrendamiento."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "arrendamientoViviendasVacias",
-          "criterio": "duracionPorProrrogas",
-          "pregunta": "¿Basta con que las prórrogas anuales obligatorias lleven la duración efectiva a tres años cuando el plazo inicial pactado es inferior o indeterminado?",
-          "lectura_guia": "Sí: el requisito se entiende cumplido si con el sistema de prórrogas anuales obligatorias se alcanzan tres años de duración.",
-          "lectura_otra": "No: se exige que el plazo inicial pactado en el contrato sea de al menos tres años.",
-          "cambios_para_guia": {},
-          "cambios_para_otra": {
-            "condiciones": [
-              "Exigir que el plazo inicial pactado en el contrato sea de al menos tres años, sin computar las prórrogas anuales obligatorias"
-            ]
-          },
-          "caso": "Contrato de un año prorrogado anualmente hasta alcanzar tres años: con la guía se deducen 500 euros; exigiendo plazo inicial de tres años, la deducción sería de 0 euros.",
-          "cita_guia": "Se entiende cumplido este requisito cuando la duración inicial establecida en el contrato de arrendamiento hubiera sido por un plazo inferior al plazo mínimo de duración de tres años (o no se hubiera estipulado plazo de duración o este fuese indeterminado) y con el sistema de prórrogas anuales obligatorias se alcance el mínimo de tres años de duración."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "arrendamientoViviendasVacias",
-          "criterio": "computoConjuntaPorContribuyente",
-          "pregunta": "En tributación conjunta, ¿el máximo de tres viviendas se computa por declaración o por cada cónyuge?",
-          "lectura_guia": "Por contribuyente: cada cónyuge tiene su propio límite de tres viviendas aunque declaren conjuntamente.",
-          "lectura_otra": "Por declaración: la unidad familiar no puede superar tres viviendas en conjunto.",
-          "cambios_para_guia": {
-            "condiciones": [
-              "En tributación conjunta el límite de tres viviendas se computa por cada contribuyente y no por declaración"
-            ]
-          },
-          "cambios_para_otra": {
-            "condiciones": [
-              "En tributación conjunta el límite de tres viviendas se computa sobre el total de viviendas de la unidad familiar"
-            ]
-          },
-          "caso": "Matrimonio en declaración conjunta con dos viviendas arrendables cada uno: con la guía ninguno supera el límite y deducen 500 + 500 = 1.000 euros; computando por declaración (cuatro viviendas) la deducción sería de 0 euros.",
-          "cita_guia": "En tributación conjunta el cómputo del número máximo de viviendas debe realizarse por contribuyente."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "arrendamientoViviendasVacias",
-          "criterio": "computoViviendasPorcentaje",
-          "pregunta": "¿El límite de tres viviendas cuenta toda vivienda en la que el contribuyente tenga cualquier participación o se pondera por su porcentaje de titularidad?",
-          "lectura_guia": "Cuenta toda vivienda que tenga la condición de tal con independencia del porcentaje de participación del contribuyente propietario o usufructuario.",
-          "lectura_otra": "Se computan las viviendas ponderadas por el porcentaje de participación, de modo que dos viviendas al 50 % computan como una.",
-          "cambios_para_guia": {
-            "condiciones": [
-              "Computar toda vivienda en la que el contribuyente tenga cualquier porcentaje de propiedad o usufructo, sin ponderar por su cuota"
-            ]
-          },
-          "cambios_para_otra": {
-            "condiciones": [
-              "Computar las viviendas ponderadas por el porcentaje de participación del contribuyente en cada inmueble"
-            ]
-          },
-          "caso": "Contribuyente con seis viviendas al 50 %: con la guía computa seis, supera el límite y deduce 0 euros; ponderando computaría tres y deduciría 250 euros por una vivienda puesta en arrendamiento.",
-          "cita_guia": "Se atenderá a que el inmueble tenga la condición de vivienda y con independencia del porcentaje de participación del contribuyente propietario o usufructuario."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "arrendamientoViviendasVacias",
-          "criterio": "precioActualizaciones",
-          "pregunta": "¿El tope de 700 euros mensuales se mide sobre la renta pactada inicialmente o sobre la renta vigente ya actualizada?",
-          "lectura_guia": "Se mide sobre la renta mensual pactada inicialmente, sin tener en cuenta las actualizaciones anuales del contrato.",
-          "lectura_otra": "Se mide sobre la renta mensual vigente en el período impositivo, incluida la actualización anual.",
-          "cambios_para_guia": {
-            "condiciones": [
-              "El límite de 700 euros se refiere a la renta mensual pactada inicialmente en el contrato, sin computar las actualizaciones anuales"
-            ]
-          },
-          "cambios_para_otra": {
-            "condiciones": [
-              "El límite de 700 euros se refiere a la renta mensual vigente en el período impositivo, incluida la actualización anual"
-            ]
-          },
-          "caso": "Renta inicial de 690 euros actualizada un 4 % hasta 717,60 euros: con la guía se deducen 500 euros; con la otra lectura, 0 euros.",
+          "caso": "Alquiler firmado en 2025 a 690 euros mensuales y actualizado en 2026 a 710 euros: con la guía se mantiene el derecho y deduce 500 euros; con la otra lectura la vivienda deja de cumplir el requisito en 2026 y deduce 0 euros.",
           "cita_guia": "El precio mensual del alquiler hace referencia a la renta mensual pactada inicialmente en el contrato entre el contribuyente y el inquilino, sin tener en cuenta las actualizaciones anuales previstas en las cláusulas del mismo."
         },
         "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
@@ -315,54 +204,169 @@
       {
         "criterio": {
           "ficha": "arrendamientoViviendasVacias",
-          "criterio": "prelacionEnLaCuotaAutonomica",
-          "pregunta": "¿En qué momento de la liquidación se aplica la deducción cuando la cuota íntegra autonómica es insuficiente?",
-          "lectura_guia": "Se aplica una vez practicadas la parte autonómica de las deducciones estatales y el resto de deducciones autonómicas del ejercicio.",
-          "lectura_otra": "Se aplica antes que el resto de deducciones autonómicas, en el orden en que figuren en la declaración.",
+          "criterio": "duracionEfectivaConProrrogasObligatorias",
+          "pregunta": "La ley condiciona el mantenimiento del derecho a una duración de tres años pero no aclara si las prórrogas anuales obligatorias cuentan como duración del contrato.",
+          "lectura_guia": "Sí cuentan: basta con que, partiendo de un plazo inicial inferior a tres años, sin plazo o indeterminado, las prórrogas anuales obligatorias alcancen los tres años.",
+          "lectura_otra": "Solo cuenta el plazo pactado inicialmente, de forma que un contrato de un año prorrogado no cumple el requisito de duración.",
           "cambios_para_guia": {
             "condiciones": [
-              "La deducción se aplica una vez practicadas la parte autonómica de las deducciones estatales y el resto de deducciones autonómicas del ejercicio"
+              {
+                "tipo": "duracion_minima_arrendamiento",
+                "anios": 3,
+                "computa_prorrogas_obligatorias": true
+              }
             ]
           },
           "cambios_para_otra": {
             "condiciones": [
-              "La deducción se aplica antes que el resto de deducciones autonómicas del ejercicio"
+              {
+                "tipo": "duracion_minima_arrendamiento",
+                "anios": 3,
+                "computa_prorrogas_obligatorias": false
+              }
             ]
           },
-          "caso": "Cuota íntegra autonómica de 600 euros con otras deducciones autonómicas de 400 euros y esta deducción de 500 euros: con la guía se aplican primero los 400 y sólo 200 de esta deducción (quedan 300 pendientes); aplicándola antes, se deducen los 500 íntegros y quedan 300 euros de las otras deducciones sin aplicar.",
-          "cita_guia": "Dicha aplicación tendrá lugar, siempre que exista cuota íntegra autonómica suficiente, una vez practicadas la parte autonómica de las deducciones estatales y el resto de las deducciones autonómicas del ejercicio."
+          "caso": "Contrato de 1 de septiembre de 2025 con plazo inicial de un año y prórrogas anuales obligatorias hasta 2028: con la guía el requisito se cumple y deduce 500 euros; con la otra lectura el plazo pactado es de un año y deduce 0 euros.",
+          "cita_guia": "Se entiende cumplido este requisito cuando la duración inicial establecida en el contrato de arrendamiento hubiera sido por un plazo inferior al plazo mínimo de duración de tres años (o no se hubiera estipulado plazo de duración o este fuese indeterminado) y con el sistema de prórrogas anuales obligatorias se alcance el mínimo de tres años de duración."
         },
         "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
       },
       {
         "criterio": {
           "ficha": "arrendamientoViviendasVacias",
-          "criterio": "concurrenciaAdecuacionInmuebleVacio",
-          "pregunta": "¿En qué orden se aplican esta deducción y la deducción por gastos de adecuación de un inmueble vacío cuando concurren en el mismo ejercicio?",
-          "lectura_guia": "Se aplica en primer lugar la de importe inferior y a continuación la otra hasta agotar la cuota íntegra autonómica.",
-          "lectura_otra": "Se aplican en el orden que elija el contribuyente, sin regla de menor importe primero.",
+          "criterio": "computoLimiteTresViviendasEnConjunta",
+          "pregunta": "La ley limita a tres las viviendas del «contribuyente» sin precisar cómo se cuenta en tributación conjunta ni si el cómputo atiende al porcentaje de participación en cada inmueble.",
+          "lectura_guia": "El cómputo se hace por contribuyente, también en declaración conjunta, atendiendo solo a que el inmueble tenga la condición de vivienda y con independencia del porcentaje de participación.",
+          "lectura_otra": "El límite de tres se aplica a la unidad familiar en la declaración conjunta y cada inmueble se computa en proporción a la cuota de propiedad del contribuyente.",
           "cambios_para_guia": {
             "condiciones": [
-              "Si concurre con la deducción por gastos derivados de la adecuación de un inmueble vacío, se aplica primero la de menor importe y después la otra hasta agotar la cuota íntegra autonómica"
+              {
+                "tipo": "limite_viviendas_arrendables",
+                "maximo": 3,
+                "computo": "por_contribuyente",
+                "pondera_por_cuota": false
+              }
             ]
           },
           "cambios_para_otra": {
             "condiciones": [
-              "Si concurre con la deducción por gastos derivados de la adecuación de un inmueble vacío, se aplica en el orden elegido por el contribuyente"
+              {
+                "tipo": "limite_viviendas_arrendables",
+                "maximo": 3,
+                "computo": "por_unidad_familiar",
+                "pondera_por_cuota": true
+              }
             ]
           },
-          "caso": "Cuota íntegra autonómica de 600 euros, deducción por adecuación de 400 euros y por arrendamiento de 500 euros: con la guía se aplican 400 + 200 y quedan 300 euros pendientes de la deducción por arrendamiento; eligiendo el orden, se aplican 500 + 100 y los 300 euros pendientes son de la deducción por adecuación.",
+          "caso": "Matrimonio en declaración conjunta en el que cada cónyuge es titular del 100 % de dos viviendas y cada uno pone una en arrendamiento en el ejercicio: con la guía cada contribuyente computa dos viviendas y la deducción es de 1000 euros (2 x 500); con la otra lectura la unidad familiar computa cuatro viviendas y la deducción es de 0 euros.",
+          "cita_guia": "En tributación conjunta el cómputo del número máximo de viviendas debe realizarse por contribuyente."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "arrendamientoViviendasVacias",
+          "criterio": "ordenDeAplicacionConLaDeduccionPorAdecuacion",
+          "pregunta": "La ley no regula en qué orden se aplican esta deducción y la deducción por gastos de adecuación de un inmueble vacío cuando ambas concurren en el mismo ejercicio con cuota insuficiente.",
+          "lectura_guia": "Se aplica primero la deducción de importe inferior y a continuación la restante, hasta alcanzar el total de la cuota íntegra autonómica.",
+          "lectura_otra": "Se aplica primero la deducción por arrendamiento de viviendas vacías, por ser la específica del arrendamiento, y la de adecuación solo con la cuota que quede.",
+          "cambios_para_guia": {
+            "condiciones": [
+              {
+                "tipo": "orden_aplicacion_deducciones",
+                "regla": "primero_la_de_menor_importe"
+              }
+            ]
+          },
+          "cambios_para_otra": {
+            "condiciones": [
+              {
+                "tipo": "orden_aplicacion_deducciones",
+                "regla": "primero_arrendamiento_viviendas_vacias"
+              }
+            ]
+          },
+          "caso": "Cuota íntegra autonómica disponible de 300 euros, con 500 euros por arrendamiento de viviendas vacías y 200 euros por adecuación del inmueble vacío: en ambos casos se deducen 300 euros, pero con la guía el saldo pendiente es de 400 euros (todo de arrendamiento) y con la otra lectura es de 200 euros (todo de arrendamiento, con la de adecuación sin aplicar).",
           "cita_guia": "En caso de que el contribuyente tenga derecho, en el mismo período impositivo, a la presente deducción y a la deducción \"Por gastos derivados de la adecuación de un inmuble vacío con destino al arrendamiento como vivienda\", se aplicará en primer lugar aquella cuyo importe sea inferior y a continuación la restante hasta alcanzar el total de la cuota íntegra autonómica."
         },
         "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "arrendamientoViviendasVacias",
+          "criterio": "periodoImpositivoDeAplicacion",
+          "pregunta": "La ley sitúa la deducción en el primer período en que se «ponga en arrendamiento» la vivienda sin aclarar si eso es la firma del contrato o el inicio efectivo del arrendamiento.",
+          "lectura_guia": "Cuenta el período impositivo en el que se formaliza el contrato de arrendamiento.",
+          "lectura_otra": "Cuenta el período en que el arrendamiento despliega efectos, con la entrega de la vivienda y el primer devengo de renta, que puede ser el siguiente.",
+          "cambios_para_guia": {
+            "condiciones": [
+              {
+                "tipo": "periodo_de_aplicacion",
+                "regla": "formalizacion_del_contrato"
+              }
+            ]
+          },
+          "cambios_para_otra": {
+            "condiciones": [
+              {
+                "tipo": "periodo_de_aplicacion",
+                "regla": "inicio_efectivo_del_arrendamiento"
+              }
+            ]
+          },
+          "caso": "Contrato firmado el 20 de diciembre de 2025 con entrega de llaves y primer devengo el 1 de febrero de 2026: con la guía la deducción de 500 euros se aplica en 2025; con la otra lectura se traslada a 2026, con 500 euros en ese ejercicio y 0 euros en 2025.",
+          "cita_guia": "Debe entenderse que la deducción resulta aplicable en el período impositivo en el que se formalice el contrato de arrendamiento."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "arrendamientoViviendasVacias",
+          "criterio": "computoDelAnioVacioDesdeLaAdquisicion",
+          "pregunta": "La ley exige que el inmueble lleve vacío «por lo menos un año anterior» a la formalización sin decir si ese año debe caer entero en el período impositivo anterior ni si se cuenta desde que el contribuyente adquirió el inmueble.",
+          "lectura_guia": "El año se computa de fecha a fecha hacia atrás desde la formalización, aunque parte de él caiga en el ejercicio anterior sin tener la consideración de vivienda vacía, y no se exige haber estado vacío un año desde la adquisición.",
+          "lectura_otra": "El año de desocupación debe transcurrir íntegro dentro del período impositivo anterior y computarse desde que el contribuyente adquirió el inmueble.",
+          "cambios_para_guia": {
+            "condiciones": [
+              {
+                "tipo": "periodo_vacio_exigido",
+                "meses": 12,
+                "computo": "fecha_a_fecha",
+                "desde_adquisicion": false
+              }
+            ]
+          },
+          "cambios_para_otra": {
+            "condiciones": [
+              {
+                "tipo": "periodo_vacio_exigido",
+                "meses": 12,
+                "computo": "ejercicio_anterior_completo",
+                "desde_adquisicion": true
+              }
+            ]
+          },
+          "caso": "Vivienda adquirida el 1 de marzo de 2025 que el transmitente tenía desocupada desde el 1 de enero de 2024 y que se arrienda el 1 de septiembre de 2025: con la guía hay un año completo de desocupación y deduce 500 euros; con la otra lectura solo han transcurrido seis meses desde la adquisición y deduce 0 euros.",
+          "cita_guia": "Lo que se exige es que el inmueble haya estado vacío el plazo indicado y no que haya estado vacío al menos un año desde que el contribuyente sea propietario del mismo."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `arrendamientoViviendasVacias`: La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios."
+    ],
+    "objeciones_tras": [
+      "- Ficha `arrendamientoViviendasVacias`: El array condiciones está vacío, pero el apartado 3 de la norma exige: inmueble vacío al menos un año previo (no habitado, arrendado, en uso ni afecto a actividad económica), precio mensual de alquiler incluidos anexos ≤ 700 €, arrendatario no cónyuge ni pariente hasta tercer grado inclusive, y máximo de tres viviendas arrendables (excluidos garajes/trasteros y sin contar la habitual); el apartado 4 añade la duración mínima de tres años con la regla de expectativa de alquiler en seis meses y suma de períodos ≥ 3 años."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
       "el bloque llegó a segunda ronda de re-extracción del árbitro",
-      "Criterios sin fuente AEAT: arrendamientoViviendasVacias.prorrateoSoloEntreCoproprietarios"
+      "Criterios sin fuente AEAT: arrendamientoViviendasVacias.prorrateoSoloEntreCoproprietarios",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -370,17 +374,17 @@
       {
         "ficha": "arrendamientoViviendasVacias",
         "severidad": "alta",
-        "motivo": "La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios."
+        "motivo": "El array condiciones está vacío, pero el apartado 3 de la norma exige: inmueble vacío al menos un año previo (no habitado, arrendado, en uso ni afecto a actividad económica), precio mensual de alquiler incluidos anexos ≤ 700 €, arrendatario no cónyuge ni pariente hasta tercer grado inclusive, y máximo de tres viviendas arrendables (excluidos garajes/trasteros y sin contar la habitual); el apartado 4 añade la duración mínima de tres años con la regla de expectativa de alquiler en seis meses y suma de períodos ≥ 3 años."
       },
       {
         "ficha": "arrendamientoViviendasVacias",
         "severidad": "media",
-        "motivo": "La ficha declara condiciones vacías y omite los requisitos del apartado 3: vivienda vacía al menos un año antes del contrato, precio mensual máximo de 700 € (incluidos anejos), arrendatario que no sea cónyuge ni pariente hasta tercer grado inclusive, y tope de tres viviendas arrendables por contribuyente (excluidos garajes, trasteros y vivienda habitual), además de la regla del apartado 4 sobre duración mínima de tres años."
+        "motivo": "La unidad de cuantía omite el filtro esencial de que el bien inmueble se destine al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994 (apartados 1 y 3 de la norma), que la guía AEAT reitera expresamente."
       },
       {
         "ficha": "arrendamientoViviendasVacias",
         "severidad": "media",
-        "motivo": "incompatible_con está vacío aunque la guía AEAT establece un orden de aplicación entre esta deducción y la deducción gallega por gastos de adecuación de un inmueble vacío con destino al arrendamiento (se aplica primero la de importe inferior)."
+        "motivo": "No se recoge la regla de prelación de la guía AEAT respecto a la deducción por gastos de adecuación de un inmueble vacío (se aplica primero la de menor importe) ni las precisiones de que el año de vacío se computa de fecha a fecha, que la renta mensual es la pactada inicialmente sin actualizaciones, que el cómputo de las tres viviendas en tributación conjunta se hace por contribuyente y que se atiende a la condición de vivienda con independencia del porcentaje de participación."
       }
     ],
     "criterios_revisados": [
@@ -388,14 +392,14 @@
         "ficha": "arrendamientoViviendasVacias",
         "criterio": "prorrateoSoloEntreCoproprietarios",
         "valido": false,
-        "nota": "La ambigüedad es real en el texto legal (el apartado 2 solo menciona la propiedad, en tensión con el apartado 1 que incluye a usufructuarios), pero no es un criterio sin fuente AEAT: la guía resuelve que el prorrateo se hace por el porcentaje de participación en la plena propiedad o en el usufructo; la lectura por defecto de la ficha (y su cambio a se_prorratea=false) es incorrecta, y la lectura alternativa tampoco es exacta, porque un usufructuario parcial prorratea por su porcentaje de usufructo (p. ej., 60 % → 300 €), no deduce siempre los 500 € íntegros."
+        "nota": "No es una ambigüedad real de la ley: el apartado 2 prorratea 'en función del porcentaje de participación en la propiedad del inmueble' y la guía AEAT precisa que se atiende a la plena propiedad o al usufructo, por lo que el prorrateo no queda restringido a copropietarios ni excluye al usufructuario; la lectura por defecto (prorrateo por porcentaje de participación en propiedad o usufructo) es la correcta."
       }
     ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (alta): La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios.",
-    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): La ficha declara condiciones vacías y omite los requisitos del apartado 3: vivienda vacía al menos un año antes del contrato, precio mensual máximo de 700 € (incluidos anejos), arrendatario que no sea cónyuge ni pariente hasta tercer grado inclusive, y tope de tres viviendas arrendables por contribuyente (excluidos garajes, trasteros y vivienda habitual), además de la regla del apartado 4 sobre duración mínima de tres años.",
-    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): incompatible_con está vacío aunque la guía AEAT establece un orden de aplicación entre esta deducción y la deducción gallega por gastos de adecuación de un inmueble vacío con destino al arrendamiento (se aplica primero la de importe inferior).",
+    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (alta): El array condiciones está vacío, pero el apartado 3 de la norma exige: inmueble vacío al menos un año previo (no habitado, arrendado, en uso ni afecto a actividad económica), precio mensual de alquiler incluidos anexos ≤ 700 €, arrendatario no cónyuge ni pariente hasta tercer grado inclusive, y máximo de tres viviendas arrendables (excluidos garajes/trasteros y sin contar la habitual); el apartado 4 añade la duración mínima de tres años con la regla de expectativa de alquiler en seis meses y suma de períodos ≥ 3 años.",
+    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): La unidad de cuantía omite el filtro esencial de que el bien inmueble se destine al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994 (apartados 1 y 3 de la norma), que la guía AEAT reitera expresamente.",
+    "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): No se recoge la regla de prelación de la guía AEAT respecto a la deducción por gastos de adecuación de un inmueble vacío (se aplica primero la de menor importe) ni las precisiones de que el año de vacío se computa de fecha a fecha, que la renta mensual es la pactada inicialmente sin actualizaciones, que el cómputo de las tres viviendas en tributación conjunta se hace por contribuyente y que se atiende a la condición de vivienda con independencia del porcentaje de participación.",
     "Criterio(s) sin fuente AEAT verificable: arrendamientoViviendasVacias.prorrateoSoloEntreCoproprietarios"
   ],
   "validacion": [],

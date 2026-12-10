@@ -14,7 +14,7 @@
         "por_unidad": 300,
         "importe_base": null,
         "tope": null,
-        "unidad": "menor en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+        "unidad": "menor en régimen de acogimiento familiar (simple, permanente, provisional, preadoptivo, administrativo o judicial) formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
@@ -22,84 +22,55 @@
       "ejercicios": null,
       "grupo_exclusion": null,
       "variante_de": null,
-      "incompatible_con": [],
+      "incompatible_con": [
+        "deduccionPorAdopcion"
+      ],
       "arrastre_ejercicios": null,
       "base_maxima_por_unidad": null,
       "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El menor debe estar en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
-        "El acogimiento debe ser de alguna de las modalidades que el texto cita: simple, permanente, provisional o preadoptivo, administrativo o judicial.",
-        "No da lugar a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
-        "El acogimiento debe ser de un menor; el dato del menor acogido es el que cuenta, no la edad del contribuyente.",
-        "En el acogimiento por matrimonios o por las parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales en la declaración de cada uno de ellos solo si optan por la declaración individual."
+        "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+        "No da derecho a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+        "En el acogimiento de menores por matrimonios o por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, si optan por la declaración individual, el importe de la deducción se prorratea por partes iguales en la declaración de cada uno de ellos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo"
+          "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto cierra la lista de modalidades con los nombres de 2011 (simple, permanente, provisional, preadoptivo, administrativo o judicial) y no dice si quedan incluidas otras modalidades de acogimiento familiar no citadas, como el acogimiento de urgencia.",
-          "caso": "Menor en acogimiento familiar de urgencia: atendiendo solo a la lista literal del texto no habría deducción, mientras que si se entiende que la norma se remite a las modalidades de acogimiento familiar vigentes la deducción sería de 300 euros."
+          "texto": "El texto no identifica el apartado ni el identificador de la deducción por adopción con la que es incompatible",
+          "caso": "Acogimiento preadoptivo que se convierte en adopción durante el período: la ficha excluye la deducción por acogimiento, pero la referencia a la deducción por adopción queda sin número de apartado y no se puede casar automáticamente con su ficha."
         },
         {
-          "texto": "El texto solo regula el prorrateo cuando los cónyuges o miembros de la pareja de hecho optan por la declaración individual y no fija qué importe se aplica si tributan conjuntamente.",
-          "caso": "Matrimonio con un menor acogido que presenta declaración conjunta: el texto no aclara si la deducción es de 300 euros una sola vez en la conjunta o si se mantiene el reparto."
+          "texto": "El texto no fija la parte proporcional cuando el acogimiento no abarca todo el período impositivo",
+          "caso": "Acogimiento formalizado en noviembre: no se sabe si los 300 euros se reducen por meses o se aplican íntegros."
+        },
+        {
+          "texto": "El texto no aclara cómo se prorratea en tributación conjunta cuando solo uno de los cónyuges es el acogedor formalizante",
+          "caso": "Matrimonio que declara conjuntamente y solo uno figura en la formalización del acogimiento: el prorrateo previsto se refiere a la declaración individual."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "modalidadesDeAcogimientoNoCitadas",
-          "pregunta": "El texto no dice si la enumeración de modalidades (simple, permanente, provisional, preadoptivo, administrativo o judicial) es cerrada o si se remite a todas las modalidades de acogimiento familiar vigentes, como el acogimiento de urgencia.",
-          "lectura_adoptada": "La lista del precepto es cerrada, de modo que el acogimiento familiar de urgencia, no citado, no genera deducción (0 euros).",
-          "lectura_alternativa": "La lista se remite a las modalidades de acogimiento familiar vigentes, de modo que el acogimiento de urgencia también genera los 300 euros.",
-          "cambios": {
-            "condiciones": [
-              {
-                "tipo": "modalidad_acogimiento",
-                "incluye": [
-                  "simple",
-                  "permanente",
-                  "provisional",
-                  "preadoptivo",
-                  "administrativo",
-                  "judicial",
-                  "urgencia"
-                ]
-              }
-            ]
-          },
-          "caso": "Un menor en acogimiento familiar de urgencia formalizado por la Xunta: con la lectura de la ficha la deducción es 0 euros; si se entiende que la norma remite a las modalidades vigentes, la deducción es de 300 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "disparadores_no_aplicables": [
     {
-      "disparador": "menor_de_edad",
-      "motivo": "«menor» se refiere a la persona acogida, no a un umbral de edad del contribuyente ni a una cifra que comparar; no hay dato de edad que comprobar."
+      "disparador": "tributacion_conjunta",
+      "motivo": "el texto solo menciona la declaración individual para prorratear la deducción entre los acogedores y no fija un importe ni un límite distinto en conjunta"
     },
     {
-      "disparador": "tributacion_conjunta",
-      "motivo": "el texto menciona la declaración individual solo a efectos del prorrateo y no fija un importe ni un tope distinto para la tributación conjunta."
+      "disparador": "prorrateo",
+      "motivo": "el prorrateo se recoge en se_prorratea y en requisitos; no se refiere a la parte proporcional por días o meses del período, que el texto no regula"
     }
   ],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : acogimiento.importe {} = euros 300 := by decide",
-    "example : acogimiento.importe { unidades := 2, conjunta := true } = euros 600 := by decide",
-    "example : acogimiento.importe { unidades := 2, compartida := true } = euros 300 := by decide",
-    "example : acogimiento.importe { requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -120,6 +91,12 @@
       "observaciones_guia": []
     }
   ],
+  "casos_ciegos": [
+    "example : acogimiento.importe {} = euros 300 := by decide",
+    "example : acogimiento.importe { unidades := 2, conjunta := true } = euros 600 := by decide",
+    "example : acogimiento.importe { unidades := 2, compartida := true } = euros 300 := by decide",
+    "example : acogimiento.importe { requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html"
@@ -130,43 +107,104 @@
     "discrepancias": [
       {
         "ficha": "acogimiento",
-        "que": "La ficha exige que el prorrateo entre los miembros de una pareja de hecho se produzca solo si optan por la declaración individual, mientras que la guía lo establece sin esa condición para las parejas de hecho y la reserva únicamente para los matrimonios.",
-        "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.",
+        "que": "La ficha cierra las modalidades a las seis denominaciones del precepto («simple, permanente, provisional o preadoptivo, administrativo o judicial»), mientras que la guía considera incluido cualquier acogimiento familiar del artículo 173 bis del Código Civil, añadiendo el acogimiento de urgencia, y asimila «simple» a temporal y «preadoptivo» a delegación de guarda para la convivencia preadoptiva.",
+        "cita_guia": "Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.",
         "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "acogimiento",
+        "que": "La ficha prorratea al 50 por ciento tanto en matrimonios como en parejas de hecho solo «si optan por la declaración individual», mientras que la guía reserva esa condición para los matrimonios y prorratea siempre, por partes iguales, entre los miembros de la pareja de hecho.",
+        "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.",
+        "la_ley_apoya": "las_dos",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html",
         "fecha": "2026-12-10"
       }
     ],
-    "ejemplos": [],
+    "ejemplos": [
+      {
+        "ficha": "acogimiento",
+        "datos": {
+          "unidades": 1
+        },
+        "importe": 300,
+        "cita_guia": "300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "obtenido": 300.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html",
+        "fecha": "2026-12-10",
+        "lean": "example : acogimiento.importe {} = euros 300 := by decide"
+      },
+      {
+        "ficha": "acogimiento",
+        "datos": {
+          "unidades": 1,
+          "conjunta": false,
+          "compartida": true
+        },
+        "importe": 150,
+        "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.",
+        "obtenido": 150.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html",
+        "fecha": "2026-12-10",
+        "lean": "example : acogimiento.importe { compartida := true } = euros 150 := by decide"
+      }
+    ],
     "rechazados": [
       {
         "criterio": {
           "ficha": "acogimiento",
-          "criterio": "modalidadesAcogimientoCubiertas",
-          "pregunta": "La ley enumera unas modalidades (simple, permanente, provisional o preadoptivo, administrativo o judicial) que ya no coinciden con las del Código Civil tras la Ley 26/2015, y no aclara si la lista es cerrada o si se remite a las modalidades vigentes de acogimiento familiar.",
-          "lectura_guia": "La lista es abierta: la deducción alcanza cualquier modalidad de acogimiento familiar del artículo 173 bis del Código Civil (incluido el acogimiento de urgencia) y la delegación de guarda para la convivencia preadoptiva del artículo 176 bis.",
-          "lectura_otra": "La lista es cerrada y solo comprende las modalidades que el precepto nombra, de modo que un acogimiento de urgencia no da derecho a la deducción.",
+          "criterio": "ambitoModalidades",
+          "pregunta": "La ley enumera modalidades con nomenclatura anterior a la Ley 26/2015 y no aclara si la lista es cerrada o si remite a las modalidades vigentes del Código Civil, entre ellas el acogimiento de urgencia.",
+          "lectura_guia": "La deducción alcanza a cualquier modalidad de acogimiento familiar del artículo 173 bis del Código Civil (urgencia, temporal y permanente) y a la delegación de guarda para la convivencia preadoptiva del artículo 176 bis.",
+          "lectura_otra": "La lista de seis denominaciones del precepto es cerrada, de modo que el acogimiento de urgencia no da derecho a la deducción.",
           "cambios_para_guia": {
-            "condiciones": [
-              "Modalidad: cualquiera de las de acogimiento familiar del artículo 173 bis del Código Civil (urgencia, temporal, permanente) o delegación de guarda para la convivencia preadoptiva del artículo 176 bis"
-            ]
+            "cuantia.unidad": "menor en régimen de acogimiento familiar en cualquiera de las modalidades del artículo 173 bis del Código Civil (urgencia, temporal o permanente) o en delegación de guarda para la convivencia preadoptiva del artículo 176 bis, formalizado por el órgano competente en materia de menores de la Xunta de Galicia"
           },
-          "cambios_para_otra": {
-            "condiciones": [
-              "Modalidad: solo las enumeradas en el texto del precepto (simple, permanente, provisional o preadoptivo, administrativo o judicial), excluido el acogimiento de urgencia"
-            ]
-          },
-          "caso": "Acogimiento familiar de urgencia de un menor formalizado por la Xunta: la guía da 300 euros de deducción; la lectura cerrada de la ley da 0 euros.",
+          "cambios_para_otra": {},
+          "caso": "Un menor en acogimiento familiar de urgencia acordado por la Xunta: la guía da 300 euros de deducción; la lectura de lista cerrada da 0 euros.",
           "cita_guia": "Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil."
         },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "acogimiento",
+          "criterio": "prorrateoParejasDeHecho",
+          "pregunta": "La condición «si optan por la declaración individual» cierra el párrafo y puede entenderse referida solo a los matrimonios o también a las parejas de hecho, por lo que la ley no aclara si el prorrateo entre miembros de la pareja exige esa opción.",
+          "lectura_guia": "El prorrateo por partes iguales entre los miembros de la pareja de hecho se aplica sin exigir que opten por la declaración individual.",
+          "lectura_otra": "La condición alcanza también a las parejas de hecho, de modo que sin opción por declaración individual no hay prorrateo y la deducción no se reparte.",
+          "cambios_para_guia": {
+            "requisitos": [
+              "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+              "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+              "No da derecho a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+              "En el acogimiento de menores por matrimonios, el importe de la deducción se prorratea por partes iguales en la declaración de cada uno de ellos si optan por la declaración individual; en el acogimiento por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales entre sus miembros sin exigir opción por declaración individual."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Un menor acogido por una pareja de hecho que declara cada miembro por separado sin acogerse expresamente a esa opción: según la guía cada uno deduce 150 euros; según la lectura de que la condición alcanza a la pareja, 0 euros en cada declaración.",
+          "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros."
+        },
+        "motivo": "no cambia el importe"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `acogimiento`: El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+    ],
+    "objeciones_tras": [
+      "- Ficha `acogimiento`: La incompatibilidad global con deduccionPorAdopcion no está en la ley: el art. 5.Cuatro solo excluye el acogimiento preadoptivo cuando la adopción se produce durante el mismo período impositivo y, en ese supuesto, admite expresamente la deducción por adopción ('sin perjuicio de la aplicación, en su caso, de la deducción por adopción')."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
-      "el Manual AEAT contradice la ley según el contraste"
+      "el Manual AEAT contradice la ley según el contraste",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -174,13 +212,25 @@
       {
         "ficha": "acogimiento",
         "severidad": "alta",
-        "motivo": "El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+        "motivo": "La incompatibilidad global con deduccionPorAdopcion no está en la ley: el art. 5.Cuatro solo excluye el acogimiento preadoptivo cuando la adopción se produce durante el mismo período impositivo y, en ese supuesto, admite expresamente la deducción por adopción ('sin perjuicio de la aplicación, en su caso, de la deducción por adopción')."
+      },
+      {
+        "ficha": "acogimiento",
+        "severidad": "media",
+        "motivo": "se_prorratea=true omite la condición legal: el prorrateo por partes iguales solo procede en matrimonios o parejas de hecho (disposición adicional tercera de la Ley 2/2006) que opten por declaración individual."
+      },
+      {
+        "ficha": "acogimiento",
+        "severidad": "media",
+        "motivo": "condiciones=[] omite la única exclusión prevista en el texto oficial: no procede la deducción en el acogimiento preadoptivo cuando se produce la adopción de la menor o del menor durante el período impositivo."
       }
     ],
     "criterios_revisados": []
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `acogimiento` (alta): El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+    "[2º modelo mistral-large-4] `acogimiento` (alta): La incompatibilidad global con deduccionPorAdopcion no está en la ley: el art. 5.Cuatro solo excluye el acogimiento preadoptivo cuando la adopción se produce durante el mismo período impositivo y, en ese supuesto, admite expresamente la deducción por adopción ('sin perjuicio de la aplicación, en su caso, de la deducción por adopción').",
+    "[2º modelo mistral-large-4] `acogimiento` (media): se_prorratea=true omite la condición legal: el prorrateo por partes iguales solo procede en matrimonios o parejas de hecho (disposición adicional tercera de la Ley 2/2006) que opten por declaración individual.",
+    "[2º modelo mistral-large-4] `acogimiento` (media): condiciones=[] omite la única exclusión prevista en el texto oficial: no procede la deducción en el acogimiento preadoptivo cuando se produce la adopción de la menor o del menor durante el período impositivo."
   ],
   "validacion": [],
   "schema_version": "1.1.0",

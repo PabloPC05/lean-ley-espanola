@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "nacimientoOAdopcionHijosRentaAlta",
-      "nombre": "Deducción por nacimiento o adopción de hijos, renta alta",
+      "nombre": "Nacimiento o adopción de hijos con renta superior a 22.000 euros",
       "apartados": [
         "5.Dos.1",
         "5.Dos.3",
@@ -16,7 +16,8 @@
         "por_unidad": 300,
         "importe_base": null,
         "tope": null,
-        "unidad": "hijo nacido o adoptado en el periodo impositivo, en parto no múltiple, que convive con el contribuyente en la fecha de devengo"
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -31,7 +32,7 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": "nacimientoOAdopcionHijosRentaAlta",
+      "grupo_exclusion": "nacimientoAdopcionImportePeriodoNacimientoRentaAlta",
       "variante_de": null,
       "incompatible_con": [],
       "arrastre_ejercicios": null,
@@ -61,141 +62,49 @@
         }
       ],
       "requisitos": [
-        "El hijo nace o es adoptado en el periodo impositivo.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto.",
-        "La base imponible total menos los mínimos personal y familiar es igual o superior a 22.000,01 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado, no el del contribuyente.",
+        "El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "a) 300 euros"
+          "literal": "a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros."
         },
         {
           "campo": "limite_renta.desde",
           "literal": "sea mayor o igual de 22.000,01 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
+          "literal": "en municipios de menos de 5.000 habitantes"
         },
         {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "La cuantía se incrementará en un 20 %"
         },
         {
           "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[1].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los residentes en municipios resultantes de procedimientos de fusión o incorporación, colectivo que no se puede comprobar con el dato habitantes_municipio",
-          "caso": "un contribuyente con base imponible total menos mínimos de 25.000 euros, un hijo nacido y residencia en un municipio fusionado de 40.000 habitantes tendría 360 euros según el texto y el kernel le aplicaría 300"
-        },
-        {
-          "texto": "el texto no fija la fecha a la que debe referirse el grado de discapacidad ni el modo de acreditarlo",
-          "caso": "un hijo con certificado de discapacidad del 35 % emitido en enero del año siguiente al devengo: el texto no aclara si la duplicación se aplica en ese ejercicio"
-        },
-        {
-          "texto": "el reparto entre progenitores se ordena solo si el hijo convive con ambos, sin regla para la convivencia parcial",
-          "caso": "hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: el texto no fija el criterio de reparto"
+          "texto": "El apartado 3 ordena el reparto por partes iguales solo «cuando los hijos convivan con ambos progenitores» y los apartados 1 y 2 exigen convivencia en la fecha de devengo; el texto no dice qué ocurre cuando la convivencia con ambos existió durante el período pero no en la fecha de devengo.",
+          "caso": "Progenitores separados con un hijo nacido en el período: convivió con ambos parte del año pero en la fecha de devengo solo convive con la madre; repartir al 50 % daría 150 euros a cada uno, cuando la lectura correcta es 300 euros para la madre y 0 para el padre."
         }
       ],
-      "criterios": [
-        {
-          "criterio": "acumulacionIncrementoYDuplicacion",
-          "pregunta": "La ley no dice si el 20 % por residir en municipio pequeño y la duplicación por discapacidad del apartado 4 se acumulan sobre la misma cuantía o si una absorbe a la otra.",
-          "lectura_adoptada": "Se acumulan: la guía incrementa primero las cuantías un 20 % y después las duplica, de modo que 300 euros pasan a 720 euros. (la de la AEAT)",
-          "lectura_alternativa": "La duplicación se aplica sobre la cuantía legal sin el incremento del 20 %, porque el apartado 4 duplica «las cuantías fijadas por esta deducción», de modo que el importe es de 600 euros.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100,
-                "aplica_sobre": "cuantia_base_sin_incrementos"
-              }
-            ]
-          },
-          "caso": "Hijo con discapacidad del 33 % en municipio de 3.000 habitantes, base imponible total menos mínimos de 25.000 euros: 720 euros con la guía (300 x 2 x 1,2) y 600 euros con la otra lectura.",
-          "fuente": "AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
-          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
-          "fuente_fecha": "2026-12-10"
-        },
-        {
-          "duda": 2,
-          "cambia_resultado": true,
-          "criterio": "repartoEnConvivenciaParcial",
-          "pregunta": "El texto ordena el reparto por partes iguales solo cuando los hijos conviven con ambos progenitores y no dice qué ocurre si la convivencia con ambos cesa antes del devengo.",
-          "lectura_adoptada": "Basta que el hijo haya convivido con ambos progenitores para repartir la deducción al 50 % entre los dos.",
-          "lectura_alternativa": "El reparto presupone la convivencia con ambos progenitores en la fecha de devengo, por lo que si solo convive con uno, ese progenitor deduce el importe íntegro.",
-          "cambios": {
-            "se_prorratea": false
-          },
-          "caso": "Un hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: con la ficha la madre deduce 150 euros (la mitad de 300) y con la otra lectura 300."
-        }
-      ],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "residentesEnMunicipiosFusionados",
-          "pregunta": "El texto no dice si el 20 % de los municipios resultantes de fusión o incorporación exige además tener menos de 5.000 habitantes.",
-          "lectura_adoptada": "El 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, de modo que un municipio fusionado de 40.000 habitantes no lo percibe.",
-          "lectura_alternativa": "El 20 % se aplica también, sin umbral de población, a quien reside en un municipio resultante de una fusión o incorporación.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "es_verdadero",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Un contribuyente con 25.000 euros de base imponible menos mínimos, un hijo nacido y domicilio en un municipio de 40.000 habitantes nacido de una fusión: según el texto son 360 euros (300 más el 20 %), con la ficha 300.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosPartoMultipleRentaAlta",
-      "nombre": "Deducción por nacimiento o adopción de hijos en parto múltiple, renta alta",
+      "id": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+      "nombre": "Nacimiento o adopción de hijos con renta superior a 22.000 euros y parto múltiple",
       "apartados": [
         "5.Dos.1",
         "5.Dos.3",
@@ -208,7 +117,8 @@
         "por_unidad": 360,
         "importe_base": null,
         "tope": null,
-        "unidad": "hijo nacido o adoptado en un parto múltiple en el periodo impositivo que convive con el contribuyente en la fecha de devengo"
+        "unidad": "hijo nacido en un parto múltiple o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -223,7 +133,7 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": "nacimientoOAdopcionHijosRentaAlta",
+      "grupo_exclusion": "nacimientoAdopcionImportePeriodoNacimientoRentaAlta",
       "variante_de": "nacimientoOAdopcionHijosRentaAlta",
       "incompatible_con": [],
       "arrastre_ejercicios": null,
@@ -253,129 +163,49 @@
         }
       ],
       "requisitos": [
-        "El hijo nace o es adoptado en un parto múltiple en el periodo impositivo.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto.",
-        "La base imponible total menos los mínimos personal y familiar es igual o superior a 22.000,01 euros.",
-        "La cuantía se aplica por cada hijo del parto múltiple.",
-        "Si los hijos conviven con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "El parto debe ser múltiple, o el hijo debe haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo"
+          "literal": "En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo."
         },
         {
           "campo": "limite_renta.desde",
           "literal": "sea mayor o igual de 22.000,01 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
+          "literal": "en municipios de menos de 5.000 habitantes"
         },
         {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "La cuantía se incrementará en un 20 %"
         },
         {
           "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[1].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "parto múltiple con base imponible total menos mínimos de 25.000 euros y residencia en un municipio fusionado de 30.000 habitantes: el texto da 360 x 1,20 por hijo y el kernel daría 360 por hijo"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "uno de los gemelos con grado reconocido del 33 % en el año siguiente al devengo: no se sabe si la duplicación opera en este ejercicio"
+          "texto": "El texto menciona el parto múltiple solo en la letra a) del apartado 1 y no aclara si el importe de 360 euros sustituye o se suma al de 300 euros por cada hijo.",
+          "caso": "Nacimiento de gemelos con base imponible total menos mínimos de 25.000 euros: deducir 720 euros si los 360 sustituyen a los 300, frente a 1.320 euros si se suman."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "incrementoMunicipiosFusionados",
-          "pregunta": "El texto extiende el incremento del 20 % a los municipios resultantes de fusión o incorporación sin fijar umbral de población, y la ficha solo lo activa por debajo de 5.000 habitantes.",
-          "lectura_adoptada": "El 20 % se aplica únicamente a residentes en municipios de menos de 5.000 habitantes, de modo que un municipio fusionado de 30.000 habitantes no lo percibe.",
-          "lectura_alternativa": "El 20 % se aplica también, con independencia de su población, a los municipios resultantes de procedimientos de fusión o incorporación, extremo que no se puede contrastar con el dato habitantes_municipio.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "municipio_menos_5000_habitantes_o_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "es",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Parto de gemelos, base imponible total menos mínimos de 25.000 euros y residencia en un municipio de 30.000 habitantes creado por fusión: la ficha da 360 euros por hijo (720 en total) y el texto da 432 euros por hijo (864 en total).",
-          "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 1,
-          "cambia_resultado": true,
-          "criterio": "fechaReconocimientoGradoDiscapacidad",
-          "pregunta": "El texto exige que el hijo tenga reconocido un grado igual o superior al 33 % pero no dice en qué fecha debe estar reconocido ni cómo se acredita.",
-          "lectura_adoptada": "La duplicación exige el grado reconocido en la fecha de devengo, de modo que un reconocimiento posterior no duplica la cuantía de este ejercicio.",
-          "lectura_alternativa": "Basta con que el grado del 33 % esté reconocido en cualquier momento posterior al devengo, incluso en el año siguiente, y entonces la cuantía se duplica igualmente.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  },
-                  {
-                    "dato": "grado_discapacidad_reconocido_despues_del_devengo",
-                    "comparacion": "es",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Uno de los gemelos obtiene el certificado del 33 % en el año siguiente al del nacimiento: si se exige el grado en la fecha de devengo ese hijo vale 360 euros (432 con el incremento por municipio pequeño); si vale el reconocimiento posterior, se duplica y vale 720 euros (864 con el incremento).",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del primer hijo, renta baja",
+      "id": "nacimientoOAdopcionHijosRentaBaja",
+      "nombre": "Nacimiento o adopción de hijos con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.1",
         "5.Dos.3",
@@ -388,7 +218,8 @@
         "por_unidad": 360,
         "importe_base": null,
         "tope": null,
-        "unidad": "primer hijo nacido o adoptado en el periodo impositivo que convive con el contribuyente en la fecha de devengo"
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -403,7 +234,7 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
+      "grupo_exclusion": "nacimientoAdopcionImportePeriodoNacimientoRentaBaja",
       "variante_de": null,
       "incompatible_con": [],
       "arrastre_ejercicios": null,
@@ -433,100 +264,63 @@
         }
       ],
       "requisitos": [
-        "El hijo nace o es adoptado en el periodo impositivo.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto.",
-        "Se trata del primer hijo, es decir, no es el segundo ni el tercero o siguientes.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "La cuantía de 360 euros es la del primer hijo; si se trata del segundo o del tercer hijo o siguientes se aplican las fichas específicas.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "b) 360 euros"
+          "literal": "b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
+          "literal": "en municipios de menos de 5.000 habitantes"
         },
         {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "La cuantía se incrementará en un 20 %"
         },
         {
           "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[1].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "primer hijo con base imponible total menos mínimos de 18.000 euros y residencia en un municipio fusionado de 50.000 habitantes: 432 euros según el texto, 360 según el kernel"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "hijo con grado del 40 % reconocido con efectos desde el 1 de enero del año siguiente: no se sabe si este ejercicio se duplica"
+          "texto": "El texto no aclara cómo se cuenta el orden del hijo cuando nacen varios en el mismo período ni si el orden se refiere a los hijos del contribuyente o a los hijos que conviven con él.",
+          "caso": "Nacimiento del primer hijo de la contribuyente, que ya convive con un hijo de su pareja: 360 euros si el orden cuenta los hijos del contribuyente y 1.200 si cuenta los hijos que conviven con él."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
+      "criterios": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "municipiosResultantesDeFusionOIncorporacion",
-          "pregunta": "El texto extiende el 20 % a los municipios resultantes de procedimientos de fusión o incorporación sin exigirles el umbral de 5.000 habitantes, y ese colectivo no se deduce del dato de población.",
-          "lectura_adoptada": "El 20 % solo se aplica cuando el municipio de residencia tiene menos de 5.000 habitantes, único supuesto contrastable con el dato habitantes_municipio.",
-          "lectura_alternativa": "El 20 % se aplica también, cualquiera que sea su población, a los contribuyentes residentes en municipios resultantes de un procedimiento de fusión o incorporación.",
+          "criterio": "computoDelOrdenDelHijo",
+          "pregunta": "El texto no dice si el orden del hijo (segundo, tercero o siguientes) se cuenta solo entre los hijos del contribuyente o entre todos los hijos que conviven con él, ni cómo se ordenan varios nacidos en el mismo período.",
+          "lectura_adoptada": "360 euros: el orden se cuenta solo entre los hijos del propio contribuyente, de modo que el nacido ahora es su primer hijo y segundo y tercero se remiten a fichas específicas.",
+          "lectura_alternativa": "1.200 euros: el orden se cuenta entre todos los hijos que conviven con el contribuyente en la fecha de devengo, incluidos los que no son suyos, de modo que el nacido ahora es el segundo hijo.",
           "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
+            "cuantia.por_unidad": 1200
           },
-          "caso": "Primer hijo con base imponible total menos mínimos de 18.000 euros y residencia en un municipio fusionado de 50.000 habitantes: 360 + 20 % = 432 euros según el texto; 360 euros con la ficha, que descarta el incremento porque el municipio supera los 5.000 habitantes.",
-          "rechazo": "los cambios no dejan una ficha legible"
+          "caso": "Nace el primer hijo de la contribuyente y en el hogar ya convive un hijo de su pareja: si el orden cuenta solo los hijos de la contribuyente, deduce 360 euros; si cuenta los hijos que conviven con ella, la misma situación da 1.200 euros."
         }
       ]
     },
     {
-      "id": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del segundo hijo, renta baja",
+      "id": "nacimientoOAdopcionSegundoHijoRentaBaja",
+      "nombre": "Nacimiento o adopción del segundo hijo con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.1",
         "5.Dos.3",
@@ -539,7 +333,8 @@
         "por_unidad": 1200,
         "importe_base": null,
         "tope": null,
-        "unidad": "segundo hijo nacido o adoptado en el periodo impositivo que convive con el contribuyente en la fecha de devengo"
+        "unidad": "hijo nacido o adoptado en el período impositivo que sea el segundo hijo y conviva con el contribuyente en la fecha de devengo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -554,8 +349,8 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
-      "variante_de": null,
+      "grupo_exclusion": "nacimientoAdopcionImportePeriodoNacimientoRentaBaja",
+      "variante_de": "nacimientoOAdopcionHijosRentaBaja",
       "incompatible_con": [],
       "arrastre_ejercicios": null,
       "base_maxima_por_unidad": null,
@@ -584,143 +379,50 @@
         }
       ],
       "requisitos": [
-        "El hijo nace o es adoptado en el periodo impositivo.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto.",
-        "Se trata del segundo hijo por orden de nacimiento o adopción del contribuyente.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo nacido o adoptado debe ser el segundo hijo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "1.200 euros si se trata del segundo hijo"
+          "literal": "será de 1.200 euros si se trata del segundo hijo"
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
+          "literal": "en municipios de menos de 5.000 habitantes"
         },
         {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "La cuantía se incrementará en un 20 %"
         },
         {
           "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[1].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "segundo hijo con base imponible total menos mínimos de 20.000 euros y residencia en un municipio fusionado de 45.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel"
-        },
-        {
-          "texto": "el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad (solo menor, hasta, desde o mayor) y exigen que la cifra figure en cifras en la evidencia",
-          "caso": "contribuyente con tres hijos nacidos en ejercicios distintos que en 2025 nace el segundo: el dato hijos = 3 cumpliría la ficha del tercer hijo y no la del segundo"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "segundo hijo con grado del 33 % acreditado en el año posterior al devengo"
+          "texto": "El texto no aclara si la cuantía de 1.200 euros se aplica solo al hijo nacido en el período o a todos los hijos del mismo orden.",
+          "caso": "Contribuyente con dos hijos, el segundo nacido en el período: 1.200 euros si se aplica al hijo nacido y 360 euros más 1.200 si se aplica a cada hijo según su orden."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "incrementoMunicipioFusionadoOIncorporado",
-          "pregunta": "El texto no aclara si el 20 % alcanza a los municipios resultantes de procedimientos de fusión o incorporación con independencia de su población.",
-          "lectura_adoptada": "El incremento del 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, que es el único supuesto comprobable con el dato habitantes_municipio.",
-          "lectura_alternativa": "El texto extiende el 20 % también a los municipios resultantes de procedimientos de fusión o incorporación, sin umbral de habitantes.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Segundo hijo con base imponible total menos mínimos de 20.000 euros y residencia en un municipio fusionado de 45.000 habitantes: 1.440 euros según el texto (1.200 más el 20 %) y 1.200 según el kernel, que solo mira el umbral de habitantes.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 2,
-          "cambia_resultado": true,
-          "criterio": "fechaReconocimientoGradoDiscapacidad",
-          "pregunta": "El texto exige que el hijo nacido o adoptado tenga reconocido un grado de discapacidad del 33 % o superior pero no fija en qué momento debe estarlo ni cómo se acredita.",
-          "lectura_adoptada": "Basta con que el grado del 33 % esté reconocido en cualquier momento para duplicar la cuantía, aunque el reconocimiento sea posterior a la fecha de devengo.",
-          "lectura_alternativa": "El grado debe estar ya reconocido en la fecha de devengo del impuesto para duplicar la cuantía; el reconocimiento posterior no duplica.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  },
-                  {
-                    "dato": "fecha_reconocimiento_grado_discapacidad",
-                    "comparacion": "hasta",
-                    "valor": "fecha_de_devengo"
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Segundo hijo con base imponible total menos mínimos de 20.000 euros y grado del 33 % reconocido en 2026, con devengo en 2025: 1.200 euros si se exige el grado en la fecha de devengo y 2.400 si basta el reconocimiento posterior.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del tercer hijo o siguientes, renta baja",
+      "id": "nacimientoOAdopcionTercerHijoRentaBaja",
+      "nombre": "Nacimiento o adopción del tercer hijo o siguientes con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.1",
         "5.Dos.3",
@@ -733,7 +435,8 @@
         "por_unidad": 2400,
         "importe_base": null,
         "tope": null,
-        "unidad": "tercer hijo o hijo siguiente nacido o adoptado en el periodo impositivo que convive con el contribuyente en la fecha de devengo"
+        "unidad": "hijo nacido o adoptado en el período impositivo que sea el tercero o siguiente y conviva con el contribuyente en la fecha de devengo",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -748,8 +451,8 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
-      "variante_de": null,
+      "grupo_exclusion": "nacimientoAdopcionImportePeriodoNacimientoRentaBaja",
+      "variante_de": "nacimientoOAdopcionHijosRentaBaja",
       "incompatible_con": [],
       "arrastre_ejercicios": null,
       "base_maxima_por_unidad": null,
@@ -778,103 +481,52 @@
         }
       ],
       "requisitos": [
-        "El hijo nace o es adoptado en el periodo impositivo.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto.",
-        "Se trata del tercer hijo o de un hijo posterior por orden de nacimiento o adopción.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo nacido o adoptado debe ser el tercer hijo o un hijo posterior.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "2.400 si se trata del tercer hijo o siguientes"
+          "literal": "de 2.400 si se trata del tercer hijo o siguientes"
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
+          "literal": "en municipios de menos de 5.000 habitantes"
         },
         {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "La cuantía se incrementará en un 20 %"
         },
         {
           "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[1].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "tercer hijo con base imponible total menos mínimos de 15.000 euros y residencia en un municipio fusionado de 60.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "tercer hijo con grado del 33 % reconocido con efectos económicos desde el ejercicio siguiente"
+          "texto": "El texto no aclara si la expresión «tercer hijo o siguientes» da 2.400 euros por cada hijo desde el tercero o solo por el hijo nacido en el período.",
+          "caso": "Nacimiento del tercer hijo con dos hermanos previos: 2.400 euros si solo se aplica al nacido y 7.200 si la cuantía se aplica a los tres hijos."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "incrementoMunicipiosFusionados",
-          "pregunta": "Si el 20 % del apartado 1 alcanza también a los municipios resultantes de fusión o incorporación aunque tengan más de 5.000 habitantes, circunstancia que el dato habitantes_municipio no puede comprobar.",
-          "lectura_adoptada": "El 20 % solo se aplica cuando el municipio de residencia tiene menos de 5.000 habitantes, porque la ficha únicamente mira habitantes_municipio.",
-          "lectura_alternativa": "El 20 % se aplica además, con independencia de su población, a los municipios resultantes de procedimientos de fusión o incorporación, de modo que el incremento se dispara con un dato propio de esa condición.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Tercer hijo con base imponible total menos mínimos de 15.000 euros y residencia en un municipio fusionado de 60.000 habitantes: según el texto la cuantía es 2.880 euros (2.400 más el 20 %), mientras que con la ficha son 2.400 euros porque no alcanza el umbral de 5.000 habitantes.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
-      "nombre": "Deducción por nacimiento o adopción de hijos en los dos ejercicios siguientes, renta alta",
+      "id": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "nombre": "Nacimiento o adopción de hijos en los dos períodos siguientes con renta entre 22.000,01 y 31.000 euros",
       "apartados": [
         "5.Dos.2",
-        "5.Dos.1",
         "5.Dos.3",
         "5.Dos.4"
       ],
@@ -885,7 +537,8 @@
         "por_unidad": 300,
         "importe_base": null,
         "tope": null,
-        "unidad": "hijo nacido o adoptado en un parto no múltiple que convive con el contribuyente en la fecha de devengo de cada uno de los dos periodos impositivos siguientes al del nacimiento o adopción"
+        "unidad": "hijo nacido o adoptado en el período de referencia que conviva con el contribuyente en la fecha de devengo de cada período",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -900,7 +553,7 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": "nacimientoOAdopcionHijosEjerciciosSiguientes",
+      "grupo_exclusion": "nacimientoAdopcionImporteDosEjerciciosSiguientesRentaMedia",
       "variante_de": null,
       "incompatible_con": [],
       "arrastre_ejercicios": null,
@@ -908,16 +561,6 @@
       "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [
-        {
-          "si": [
-            {
-              "dato": "habitantes_municipio",
-              "comparacion": "menor_que",
-              "valor": 5000
-            }
-          ],
-          "aumento_porcentaje": 20
-        },
         {
           "si": [
             {
@@ -930,16 +573,16 @@
         }
       ],
       "requisitos": [
-        "El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.",
-        "La base imponible total menos los mínimos personal y familiar está entre 22.000,01 y 31.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "a) 300 euros"
+          "literal": "a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros."
         },
         {
           "campo": "limite_renta.individual",
@@ -947,61 +590,57 @@
         },
         {
           "campo": "limite_renta.desde",
-          "literal": "comprendida entre 22.000,01 y 31.000 euros"
-        },
-        {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
+          "literal": "esté comprendida entre 22.000,01 y 31.000 euros"
         },
         {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
-        },
-        {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
-        },
-        {
-          "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "segundo ejercicio siguiente con base imponible total menos mínimos de 31.000 euros, un hijo y residencia en un municipio fusionado de 30.000 habitantes: 360 euros según el texto, 300 según el kernel"
-        },
-        {
-          "texto": "el apartado 2 no repite el incremento por parto múltiple del apartado 1, por lo que no se sabe si los 360 euros por hijo del parto múltiple se mantienen en los dos ejercicios siguientes",
-          "caso": "gemelos nacidos en 2024: en 2025 y 2026 el texto fija 300 euros por hijo en renta alta y la ficha no aplica los 360"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "hijo con grado del 33 % reconocido en el segundo ejercicio siguiente"
+          "texto": "El texto no aclara si el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes, fijado en el apartado 1, se extiende a las cuantías del apartado 2.",
+          "caso": "Segundo período tras el nacimiento, residente en municipio de 3.000 habitantes: 300 euros si el incremento no se extiende y 360 si se extiende."
         }
       ],
       "criterios": [
         {
-          "criterio": "incrementoMunicipioEjerciciosSiguientes",
-          "pregunta": "La ley sitúa el incremento del 20 % dentro del apartado 1 (periodo del nacimiento) y no dice si alcanza también a las cuantías del apartado 2 para los dos ejercicios siguientes.",
-          "lectura_adoptada": "El 20 % se aplica también en los dos ejercicios siguientes, porque la guía lo enuncia sobre «las cuantías anteriores» después de las dos tablas de importes. (la de la AEAT)",
-          "lectura_alternativa": "El 20 % solo se aplica en el periodo impositivo del nacimiento o adopción, porque la ley lo encierra en el apartado 1 y el apartado 2 fija sus propias cuantías y límites.",
+          "criterio": "topeRentaEjerciciosSiguientes",
+          "pregunta": "El apartado 2.a) exige que la base imponible menos mínimos «esté comprendida entre 22.000,01 y 31.000 euros», pero no dice qué ocurre por encima de 31.000 euros.",
+          "lectura_adoptada": "Por encima de 31.000 euros la deducción es de 0 euros, fila que la segunda tabla recoge expresamente. (la de la AEAT)",
+          "lectura_alternativa": "No hay tope superior: quien supera 31.000 euros sigue deduciendo 300 euros, porque ese apartado no fija límite máximo.",
           "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
+            "limite_renta": {
+              "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+              "individual": null,
+              "conjunta": null,
+              "incluye_umbral": true,
+              "incremento_porcentaje": null,
+              "incrementos": [],
+              "porcentaje_si_supera": null,
+              "desde": 22000.01,
+              "desde_incluido": true
+            }
           },
-          "caso": "Hijo nacido en 2024, municipio de 3.000 habitantes; en 2025 la base imponible total menos mínimos es de 25.000 euros: 360 euros con la guía (300 + 20 %) y 300 euros con la otra lectura.",
-          "fuente": "AEAT, Manual práctico de Renta 2025, «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
+          "caso": "Hijo nacido en 2023 y base imponible menos mínimos de 32.000 euros en 2025: 0 euros con la guía, 300 euros si se prescinde del tope.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «Más de 31.000 euros | 0 euros» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+          "fuente_fecha": "2026-12-10"
+        },
+        {
+          "criterio": "duplicacionDiscapacidadEnEjerciciosSiguientes",
+          "pregunta": "El apartado 4 no precisa si la duplicación por discapacidad del hijo nacido o adoptado alcanza a las cuantías del apartado 2.",
+          "lectura_adoptada": "Sí alcanza: la guía duplica «las cuantías fijadas para esta deducción en los puntos anteriores», en plural, y lo dice después de exponer las dos tablas. (la de la AEAT)",
+          "lectura_alternativa": "Solo alcanza al período del nacimiento o adopción, por simetría con el incremento del 20 % del apartado 1, que se agota en ese período.",
+          "cambios": {
+            "incrementos": []
+          },
+          "caso": "Hijo nacido en 2024 con grado de discapacidad del 33 % y base imponible menos mínimos de 25.000 euros en 2025: 600 euros con la guía, 300 euros si la duplicación no pasa al apartado 2.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
           "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
           "fuente_fecha": "2026-12-10"
         }
@@ -1010,22 +649,12 @@
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "municipiosResultantesDeFusionOIncorporacion",
-          "pregunta": "¿El incremento del 20 % alcanza a los residentes en municipios resultantes de procedimientos de fusión o incorporación aunque superen los 5.000 habitantes?",
-          "lectura_adoptada": "el 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, porque es el único supuesto que la ficha puede comprobar con el dato de población",
-          "lectura_alternativa": "el 20 % se aplica también a cualquier municipio resultante de una fusión o incorporación, cualquiera que sea su número de habitantes",
+          "criterio": "extensionIncrementoMunicipioAPeriodosSiguientes",
+          "pregunta": "¿El incremento del 20 % por residir en municipios de menos de 5.000 habitantes, que el apartado 1 fija al final de ese apartado, alcanza también a las cuantías del apartado 2 para los dos períodos siguientes?",
+          "lectura_adoptada": "El incremento del 20 % queda dentro del apartado 1 y solo afecta a la cuantía del período de nacimiento o adopción, porque el apartado 2 fija sus cuantías y límites de renta sin reiterarlo.",
+          "lectura_alternativa": "El incremento del 20 % es una regla general de la deducción y se suma igualmente a las cuantías de 300, 360, 1.200 y 2.400 euros del apartado 2 en los dos períodos siguientes.",
           "cambios": {
             "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "residencia_en_municipio_menor_de_5000_habitantes_o_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "es",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
               {
                 "si": [
                   {
@@ -1035,20 +664,29 @@
                   }
                 ],
                 "aumento_porcentaje": 100
+              },
+              {
+                "si": [
+                  {
+                    "dato": "habitantes_municipio",
+                    "comparacion": "menor_que",
+                    "valor": 5000
+                  }
+                ],
+                "aumento_porcentaje": 20
               }
             ]
           },
-          "caso": "Segundo ejercicio siguiente al nacimiento, un hijo y base imponible total menos mínimos de 31.000 euros: si la familia vive en un municipio fusionado de 30.000 habitantes, el texto da 300 + 20 % = 360 euros, mientras que la ficha, que no puede detectar la fusión con el dato de habitantes, da 300 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
+          "caso": "Segundo período tras el nacimiento, hijo que convive con el contribuyente, municipio de 3.000 habitantes y base imponible menos mínimos de 25.000 euros: con la lectura de la ficha deduce 300 euros; si el incremento se extiende a ese período, deduce 360 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     },
     {
-      "id": "nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del primer hijo en los dos ejercicios siguientes, renta baja",
+      "id": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
+      "nombre": "Nacimiento o adopción de hijos en los dos períodos siguientes con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.2",
-        "5.Dos.1",
         "5.Dos.3",
         "5.Dos.4"
       ],
@@ -1059,7 +697,8 @@
         "por_unidad": 360,
         "importe_base": null,
         "tope": null,
-        "unidad": "primer hijo nacido o adoptado que convive con el contribuyente en la fecha de devengo de cada uno de los dos periodos impositivos siguientes al del nacimiento o adopción"
+        "unidad": "hijo nacido o adoptado en el período de referencia que conviva con el contribuyente en la fecha de devengo de cada período",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -1074,7 +713,7 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
+      "grupo_exclusion": "nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja",
       "variante_de": null,
       "incompatible_con": [],
       "arrastre_ejercicios": null,
@@ -1082,16 +721,6 @@
       "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [
-        {
-          "si": [
-            {
-              "dato": "habitantes_municipio",
-              "comparacion": "menor_que",
-              "valor": 5000
-            }
-          ],
-          "aumento_porcentaje": 20
-        },
         {
           "si": [
             {
@@ -1104,137 +733,44 @@
         }
       ],
       "requisitos": [
-        "El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.",
-        "Se trata del primer hijo, es decir, no es el segundo ni el tercero o siguientes.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "La cuantía de 360 euros es la del primer hijo; si se trata del segundo o del tercer hijo o siguientes se aplican las fichas específicas.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "b) 360 euros"
+          "literal": "b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
-        },
-        {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
-        },
-        {
-          "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "primer ejercicio siguiente con base imponible total menos mínimos de 19.000 euros y residencia en un municipio fusionado de 25.000 habitantes: 432 euros según el texto, 360 según el kernel"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "hijo con grado del 45 % reconocido en el año posterior al devengo"
+          "texto": "El texto no aclara si las cuantías del apartado 2 se aplican a cada uno de los dos períodos con el límite de renta de cada período o si el límite se fija una sola vez en el período del nacimiento.",
+          "caso": "Base imponible total menos mínimos de 25.000 euros en el período del nacimiento y de 20.000 en el siguiente: 300 euros en el primero y 360 en el segundo si cada período tiene su límite; nada en el segundo si el límite se congela en el período inicial."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "incrementoEnMunicipiosFusionadosSinUmbralDeHabitantes",
-          "pregunta": "El texto extiende el 20 % a los municipios «resultantes de procedimientos de la fusión o incorporación» sin decir si ese colectivo es adicional al de menos de 5.000 habitantes o si debe cumplir también ese umbral de población.",
-          "lectura_adoptada": "El incremento del 20 % exige residir en un municipio de menos de 5.000 habitantes, de modo que el colectivo de municipios fusionados solo lo percibe si además baja de 5.000 habitantes.",
-          "lectura_alternativa": "El incremento del 20 % alcanza a cualquier municipio resultante de un procedimiento de fusión o incorporación, con independencia de su número de habitantes.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "es",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Primer ejercicio siguiente al nacimiento, base imponible total menos mínimos de 19.000 euros y residencia en un municipio fusionado de 25.000 habitantes: 432 euros si el incremento alcanza a los municipios fusionados sin umbral de habitantes, 360 euros si se exige residir en uno de menos de 5.000 habitantes.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 1,
-          "cambia_resultado": true,
-          "criterio": "fechaDeReferenciaDelGradoDeDiscapacidad",
-          "pregunta": "El texto no fija en qué momento debe estar reconocido el grado de discapacidad del 33 % o superior, pues solo exige la fecha de devengo para la convivencia del hijo.",
-          "lectura_adoptada": "El grado debe estar reconocido en la fecha de devengo del impuesto, ya que es la fecha que el precepto usa para el resto de condiciones del mismo periodo.",
-          "lectura_alternativa": "Basta con que el grado esté reconocido en cualquier momento, incluso en un año posterior al devengo, al no imponer el texto fecha alguna para el grado.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad_en_cualquier_momento",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Hijo con grado de discapacidad del 45 % reconocido en el año siguiente al devengo, con base imponible total menos mínimos de 19.000 euros: 720 euros si se admite el grado reconocido después del devengo, 360 euros si el grado debe estar reconocido en la fecha de devengo.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del segundo hijo en los dos ejercicios siguientes, renta baja",
+      "id": "nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo",
+      "nombre": "Nacimiento o adopción del segundo hijo en los dos períodos siguientes con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.2",
-        "5.Dos.1",
         "5.Dos.3",
         "5.Dos.4"
       ],
@@ -1245,7 +781,8 @@
         "por_unidad": 1200,
         "importe_base": null,
         "tope": null,
-        "unidad": "segundo hijo nacido o adoptado que convive con el contribuyente en la fecha de devengo de cada uno de los dos periodos impositivos siguientes al del nacimiento o adopción"
+        "unidad": "hijo nacido o adoptado en el período de referencia que sea el segundo hijo y conviva con el contribuyente en la fecha de devengo de cada período",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -1260,24 +797,14 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
-      "variante_de": null,
+      "grupo_exclusion": "nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja",
+      "variante_de": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
       "incompatible_con": [],
       "arrastre_ejercicios": null,
       "base_maxima_por_unidad": null,
       "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [
-        {
-          "si": [
-            {
-              "dato": "habitantes_municipio",
-              "comparacion": "menor_que",
-              "valor": 5000
-            }
-          ],
-          "aumento_porcentaje": 20
-        },
         {
           "si": [
             {
@@ -1290,146 +817,44 @@
         }
       ],
       "requisitos": [
-        "El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.",
-        "Se trata del segundo hijo por orden de nacimiento o adopción del contribuyente.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.",
+        "El hijo nacido o adoptado debe ser el segundo hijo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "1.200 euros si se trata del segundo hijo"
+          "literal": "será de 1.200 euros si se trata del segundo hijo"
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
-        },
-        {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
-        },
-        {
-          "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "segundo hijo en el primer ejercicio siguiente con base imponible total menos mínimos de 21.000 euros y residencia en un municipio fusionado de 35.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel"
-        },
-        {
-          "texto": "el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad ni una cifra que no figure en cifras en la evidencia",
-          "caso": "familias con tres hijos donde el nacido en el ejercicio es el segundo: el dato hijos = 3 haría cumplir la ficha del tercer hijo"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "segundo hijo con grado del 33 % acreditado en el segundo ejercicio siguiente"
+          "texto": "El texto no aclara si el orden del hijo que determina la cuantía se fija en el período del nacimiento y se mantiene en los dos períodos siguientes o se recalcula en cada período.",
+          "caso": "Nace el segundo hijo y en el período siguiente nace un tercero: 1.200 euros por el segundo si el orden se congela y 2.400 si se recalcula en cada período."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "incrementoVeintePorCientoTambienEnMunicipiosFusionados",
-          "pregunta": "el texto extiende el 20 % a los municipios resultantes de fusión o incorporación sin fijarles umbral de población, y la ficha solo mira habitantes_municipio < 5.000",
-          "lectura_adoptada": "el incremento del 20 % exige residir en un municipio de menos de 5.000 habitantes, sea cual sea su origen",
-          "lectura_alternativa": "el incremento del 20 % alcanza también a los residentes en municipios resultantes de procedimientos de fusión o incorporación, cualquiera que sea su número de habitantes",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Segundo hijo en el primer ejercicio siguiente, base imponible total menos mínimos de 21.000 euros y residencia en un municipio fusionado de 35.000 habitantes: el texto da 1.200 euros más el 20 % de incremento, 1.440 euros; la ficha, que solo mira los habitantes, se queda en 1.200 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 2,
-          "cambia_resultado": true,
-          "criterio": "fechaDeReferenciaDelGradoDeDiscapacidad",
-          "pregunta": "el texto no dice en qué momento debe estar reconocido el grado del 33 % que duplica la cuantía durante los dos ejercicios siguientes",
-          "lectura_adoptada": "el 100 % se aplica en cada uno de los dos ejercicios siguientes en que el hijo tenga reconocido el grado igual o superior al 33 % en la fecha de devengo, aunque el reconocimiento llegue en el segundo ejercicio siguiente",
-          "lectura_alternativa": "el 100 % solo se aplica si el grado igual o superior al 33 % constaba ya reconocido en el período impositivo del nacimiento o adopción, y en los ejercicios siguientes solo se mantiene esa duplicación",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  },
-                  {
-                    "dato": "grado_discapacidad_reconocido_en_el_periodo_de_nacimiento_o_adopcion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Segundo hijo nacido en 2023: en 2024 no hay grado reconocido y la deducción es 1.200 euros; en 2025 se le reconoce el 33 % antes del devengo. Con la ficha, el segundo ejercicio son 1.200 más el 100 %, 2.400 euros; si se exige que el grado constara ya en el período del nacimiento, ese ejercicio se queda en 1.200 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
-      "id": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
-      "nombre": "Deducción por nacimiento o adopción del tercer hijo o siguientes en los dos ejercicios siguientes, renta baja",
+      "id": "nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo",
+      "nombre": "Nacimiento o adopción del tercer hijo o siguientes en los dos períodos siguientes con renta igual o inferior a 22.000 euros",
       "apartados": [
         "5.Dos.2",
-        "5.Dos.1",
         "5.Dos.3",
         "5.Dos.4"
       ],
@@ -1440,7 +865,8 @@
         "por_unidad": 2400,
         "importe_base": null,
         "tope": null,
-        "unidad": "tercer hijo o hijo siguiente nacido o adoptado que convive con el contribuyente en la fecha de devengo de cada uno de los dos periodos impositivos siguientes al del nacimiento o adopción"
+        "unidad": "hijo nacido o adoptado en el período de referencia que sea el tercero o siguiente y conviva con el contribuyente en la fecha de devengo de cada período",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": {
         "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
@@ -1455,24 +881,14 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
-      "grupo_exclusion": null,
-      "variante_de": null,
+      "grupo_exclusion": "nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja",
+      "variante_de": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
       "incompatible_con": [],
       "arrastre_ejercicios": null,
       "base_maxima_por_unidad": null,
       "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [
-        {
-          "si": [
-            {
-              "dato": "habitantes_municipio",
-              "comparacion": "menor_que",
-              "valor": 5000
-            }
-          ],
-          "aumento_porcentaje": 20
-        },
         {
           "si": [
             {
@@ -1485,183 +901,56 @@
         }
       ],
       "requisitos": [
-        "El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.",
-        "El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.",
-        "Se trata del tercer hijo o de un hijo posterior por orden de nacimiento o adopción.",
-        "La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.",
-        "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
-        "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado."
+        "La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.",
+        "El hijo nacido o adoptado debe ser el tercer hijo o un hijo posterior.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.",
+        "El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.",
+        "El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.",
+        "El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "2.400 si se trata del tercer hijo o siguientes"
+          "literal": "de 2.400 si se trata del tercer hijo o siguientes"
         },
         {
           "campo": "limite_renta.individual",
           "literal": "sea menor o igual a 22.000 euros"
         },
         {
-          "campo": "incrementos[0].aumento_porcentaje",
-          "literal": "se incrementará en un 20 %"
-        },
-        {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "residentes en municipios de menos de 5.000 habitantes"
-        },
-        {
-          "campo": "incrementos[1].aumento_porcentaje",
-          "literal": "se duplicarán"
-        },
-        {
-          "campo": "incrementos[1].si[0].valor",
           "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "incrementos[0].aumento_porcentaje",
+          "literal": "Las cuantías fijadas por esta deducción se duplicarán"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio",
-          "caso": "tercer hijo en el segundo ejercicio siguiente con base imponible total menos mínimos de 12.000 euros y residencia en un municipio fusionado de 70.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel"
-        },
-        {
-          "texto": "el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad",
-          "caso": "tercer hijo con grado del 60 % reconocido durante el segundo ejercicio siguiente"
+          "texto": "El texto no aclara si la expresión «tercer hijo o siguientes» da 2.400 euros por cada hijo desde el tercero o solo por el hijo nacido en el período de referencia.",
+          "caso": "Tercer hijo nacido en 2023: en 2025, con tres hijos, 2.400 euros si solo se computa el hijo nacido y 7.200 si se computan los tres."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "municipiosFusionadosSinLimiteDeHabitantes",
-          "pregunta": "El texto extiende el 20 % a los municipios resultantes de fusión o incorporación sin fijarles umbral de población, y ese colectivo no se puede identificar con el dato de habitantes del municipio.",
-          "lectura_adoptada": "El 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, de modo que un municipio fusionado de 70.000 habitantes no incrementa la cuantía.",
-          "lectura_alternativa": "El 20 % se aplica también a cualquier municipio resultante de un procedimiento de fusión o incorporación, con independencia de sus habitantes.",
-          "cambios": {
-            "incrementos": [
-              {
-                "si": [
-                  {
-                    "dato": "habitantes_municipio",
-                    "comparacion": "menor_que",
-                    "valor": 5000
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "municipio_resultante_de_fusion_o_incorporacion",
-                    "comparacion": "igual",
-                    "valor": true
-                  }
-                ],
-                "aumento_porcentaje": 20
-              },
-              {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "aumento_porcentaje": 100
-              }
-            ]
-          },
-          "caso": "Tercer hijo en el segundo ejercicio siguiente, base imponible total menos mínimos de 12.000 euros y residencia en un municipio fusionado de 70.000 habitantes: con la lectura alternativa la deducción es de 2.880 euros (2.400 más el 20 %); con la ficha, 2.400 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 1,
-          "cambia_resultado": true,
-          "criterio": "fechaDeReferenciaDelGradoDeDiscapacidad",
-          "pregunta": "El texto no fija en qué momento ha de estar reconocido el grado de discapacidad del hijo para duplicar la cuantía en cada uno de los dos ejercicios siguientes.",
-          "lectura_adoptada": "Basta con que el grado del 33 % o superior esté reconocido en la fecha de devengo del ejercicio cuya declaración se presenta, por lo que el grado reconocido durante el segundo ejercicio siguiente duplica esa anualidad.",
-          "lectura_alternativa": "El grado debe estar ya reconocido en el momento del nacimiento o adopción, de modo que un reconocimiento posterior no duplica la cuantía de los ejercicios siguientes.",
-          "cambios": {
-            "condiciones": [
-              {
-                "dato": "grado_discapacidad_reconocido_en_el_momento_del_nacimiento_o_adopcion",
-                "comparacion": "igual",
-                "valor": true
-              }
-            ]
-          },
-          "caso": "Tercer hijo con grado del 60 % reconocido durante el segundo ejercicio siguiente, base imponible total menos mínimos de 12.000 euros: con la lectura adoptada la deducción de ese ejercicio es de 4.800 euros (2.400 duplicados); con la alternativa, 2.400 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "disparadores_no_aplicables": [
     {
       "disparador": "tributacion_conjunta",
-      "motivo": "el texto no fija cuantías ni límites de renta distintos para la tributación conjunta; el reparto del apartado 3 es entre progenitores y no una regla de la conjunta"
+      "motivo": "El apartado 3 regula la declaración de cada progenitor cuando el hijo convive con ambos, pero el texto no fija ninguna cuantía ni límite de renta distinto para la tributación conjunta."
     },
     {
-      "disparador": "prorrateo",
-      "motivo": "el reparto por partes iguales entre progenitores se recoge en se_prorratea; el texto no prevé prorrateo por días o meses del periodo impositivo"
+      "disparador": "habitantes_municipio",
+      "motivo": "El incremento del 20 % se extiende a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede comprobar con el número de habitantes y queda como requisito."
     },
     {
       "disparador": "arrastre_plurianual",
-      "motivo": "la mención a los «dos períodos impositivos siguientes» del apartado 2 no es un arrastre del exceso no deducido por insuficiencia de cuota ni un reparto de la deducción calculada, sino una deducción propia de cada uno de esos dos ejercicios con su cuantía y su límite de renta; por eso arrastre_ejercicios y reparto_ejercicios quedan en null (1) y se formaliza en las fichas del apartado 2"
-    },
-    {
-      "disparador": "ejercicios_siguientes",
-      "motivo": "la extensión a los dos periodos impositivos siguientes crea una deducción nueva en cada uno de esos ejercicios, no un reparto de la deducción ni un arrastre del exceso de cuota; se formaliza en las fichas del apartado 2"
-    },
-    {
-      "disparador": "discapacidad",
-      "motivo": "el grado de discapacidad del 33 % se recoge como incremento del 100 % de la cuantía; el texto no lo usa como condición de acceso ni fija su acreditación"
-    },
-    {
-      "disparador": "familia_numerosa",
-      "motivo": "el texto de este artículo no menciona la familia numerosa ni eleva por ella el límite de renta"
+      "motivo": "Los «dos períodos impositivos siguientes» del apartado 2 no son un arrastre del exceso no deducido por insuficiencia de cuota ni un reparto de la deducción calculada entre ejercicios: son una extensión del derecho con cuantías y límites de renta propios de cada período, que se formalizan como fichas autónomas con los apartados 5.Dos.2 y 5.Dos.3; por eso arrastre_ejercicios queda en null y reparto_ejercicios en 1 en todas las fichas."
     }
   ],
   "reparaciones": 1,
-  "casos_ciegos": [
-    "example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 32, hijos := 1, habitantesMunicipio := 5000, baseImponible := eurosConCentimos 22000 1, conjunta := true } = euros 300 := by decide",
-    "example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, baseImponible := euros 22000 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 3000, baseImponible := euros 25000, compartida := true } = euros 360 := by decide",
-    "example : nacimientoOAdopcionHijosRentaAlta.importe { baseImponible := euros 25000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1, unidades := 2, conjunta := true } = euros 720 := by decide",
-    "example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 3, habitantesMunicipio := 4999, baseImponible := eurosConCentimos 22000 2, unidades := 3, compartida := true } = euros 648 := by decide",
-    "example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 50000, unidades := 4 } = euros 1728 := by decide",
-    "example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 1, baseImponible := euros 30000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 22000, conjunta := true } = euros 360 := by decide",
-    "example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 2000, baseImponible := euros 15000, compartida := true } = euros 432 := by decide",
-    "example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 18000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 22000, conjunta := true } = euros 1200 := by decide",
-    "example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gradoDiscapacidad := 40, hijos := 2, habitantesMunicipio := 4500, baseImponible := euros 18000, compartida := true } = euros 1440 := by decide",
-    "example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 3, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 22000, conjunta := true } = euros 2400 := by decide",
-    "example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 10000, compartida := true } = euros 2880 := by decide",
-    "example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 12000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, habitantesMunicipio := 3000, baseImponible := eurosConCentimos 22000 1, compartida := true } = euros 180 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 31000, conjunta := true } = euros 300 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := eurosConCentimos 31000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 25000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 22000, conjunta := true } = euros 360 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 2000, baseImponible := euros 12000, compartida := true } = euros 432 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 22000, conjunta := true } = euros 1200 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gradoDiscapacidad := 40, hijos := 2, habitantesMunicipio := 4999, baseImponible := euros 15000, compartida := true } = euros 1440 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 1, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 22000, conjunta := true } = euros 2400 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 3, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 9000, compartida := true } = euros 2880 := by decide",
-    "example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 12000, unidades := 0, requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -1742,6 +1031,12 @@
       ]
     }
   ],
+  "casos_ciegos": [
+    "example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 32, hijos := 1, habitantesMunicipio := 5000, baseImponible := eurosConCentimos 22000 1, conjunta := true } = euros 300 := by decide",
+    "example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, baseImponible := euros 22000 } = euros 0 := by decide",
+    "example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 3000, baseImponible := euros 25000, compartida := true } = euros 360 := by decide",
+    "example : nacimientoOAdopcionHijosRentaAlta.importe { baseImponible := euros 25000, unidades := 0, requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html"
@@ -1751,9 +1046,9 @@
     },
     "discrepancias": [
       {
-        "ficha": "nacimientoOAdopcionHijosRentaAlta",
-        "que": "La ficha concede el incremento del 20 % solo a los residentes en municipios de menos de 5.000 habitantes, mientras que la guía lo extiende también a los municipios resultantes de procedimientos de fusión o incorporación con independencia de su población (el defecto se repite en las nueve fichas, que solo miran «habitantes_municipio < 5000»).",
-        "cita_guia": "Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.",
+        "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+        "que": "La ficha concede los 360 euros también cuando el hijo es simplemente adoptado (su unidad habla de «hijo nacido en un parto múltiple o adoptado» y su primer requisito admite el parto múltiple «o» la adopción), mientras que la guía reserva los 360 euros por hijo al parto múltiple y mantiene los 300 euros para el hijo adoptado con renta alta.",
+        "cita_guia": "360 euros por hijo en caso de parto múltiple",
         "la_ley_apoya": "guia",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10"
@@ -1764,9 +1059,8 @@
         "ficha": "nacimientoOAdopcionHijosRentaAlta",
         "datos": {
           "base_imponible": 25000,
-          "unidades": 1,
           "hijos": 1,
-          "conjunta": false
+          "habitantes_municipio": 20000
         },
         "importe": 300,
         "cita_guia": "300 euros por hijo",
@@ -1774,31 +1068,57 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, baseImponible := euros 25000 } = euros 300 := by decide"
+        "lean": "example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, habitantesMunicipio := 20000, baseImponible := euros 25000 } = euros 300 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosPartoMultipleRentaAlta",
+        "ficha": "nacimientoOAdopcionHijosRentaAlta",
         "datos": {
           "base_imponible": 25000,
-          "unidades": 1,
-          "hijos": 2,
-          "conjunta": false
+          "hijos": 1,
+          "habitantes_municipio": 3000
         },
         "importe": 360,
-        "cita_guia": "360 euros por hijo en caso de parto múltiple",
+        "cita_guia": "Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.",
         "obtenido": 360.0,
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 2, baseImponible := euros 25000 } = euros 360 := by decide"
+        "lean": "example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, habitantesMunicipio := 3000, baseImponible := euros 25000 } = euros 360 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
+        "ficha": "nacimientoOAdopcionHijosRentaAlta",
         "datos": {
-          "base_imponible": 20000,
-          "unidades": 1,
+          "base_imponible": 25000,
           "hijos": 1,
-          "conjunta": false
+          "grado_discapacidad": 33
+        },
+        "importe": 600,
+        "cita_guia": "Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 por 100.",
+        "obtenido": 600.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+        "fecha": "2026-12-10",
+        "lean": "example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, hijos := 1, baseImponible := euros 25000 } = euros 600 := by decide"
+      },
+      {
+        "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+        "datos": {
+          "base_imponible": 25000,
+          "hijos": 2
+        },
+        "importe": 720,
+        "cita_guia": "360 euros por hijo en caso de parto múltiple",
+        "obtenido": 360.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+        "fecha": "2026-12-10",
+        "lean": "example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { hijos := 2, baseImponible := euros 25000 } = euros 360 := by decide"
+      },
+      {
+        "ficha": "nacimientoOAdopcionHijosRentaBaja",
+        "datos": {
+          "base_imponible": 18000,
+          "hijos": 1
         },
         "importe": 360,
         "cita_guia": "360 euros el 1er hijo",
@@ -1806,15 +1126,13 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 20000 } = euros 360 := by decide"
+        "lean": "example : nacimientoOAdopcionHijosRentaBaja.importe { hijos := 1, baseImponible := euros 18000 } = euros 360 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
+        "ficha": "nacimientoOAdopcionSegundoHijoRentaBaja",
         "datos": {
-          "base_imponible": 20000,
-          "unidades": 1,
-          "hijos": 2,
-          "conjunta": false
+          "base_imponible": 18000,
+          "hijos": 2
         },
         "importe": 1200,
         "cita_guia": "1.200 euros el 2do hijo",
@@ -1822,15 +1140,13 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 20000 } = euros 1200 := by decide"
+        "lean": "example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 18000 } = euros 1200 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
+        "ficha": "nacimientoOAdopcionTercerHijoRentaBaja",
         "datos": {
-          "base_imponible": 20000,
-          "unidades": 1,
-          "hijos": 3,
-          "conjunta": false
+          "base_imponible": 18000,
+          "hijos": 3
         },
         "importe": 2400,
         "cita_guia": "2.400 euros el 3er hijo y ss.",
@@ -1838,15 +1154,13 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 20000 } = euros 2400 := by decide"
+        "lean": "example : nacimientoOAdopcionTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 18000 } = euros 2400 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
         "datos": {
-          "base_imponible": 25000,
-          "unidades": 1,
-          "hijos": 1,
-          "conjunta": false
+          "base_imponible": 28000,
+          "hijos": 1
         },
         "importe": 300,
         "cita_guia": "Entre 22.000,01 y 31.000 euros | 300 euros por hijo",
@@ -1854,15 +1168,13 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 25000 } = euros 300 := by decide"
+        "lean": "example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { hijos := 1, baseImponible := euros 28000 } = euros 300 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
         "datos": {
-          "base_imponible": 35000,
-          "unidades": 1,
-          "hijos": 1,
-          "conjunta": false
+          "base_imponible": 32000,
+          "hijos": 1
         },
         "importe": 0,
         "cita_guia": "Más de 31.000 euros | 0 euros",
@@ -1870,15 +1182,27 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 35000 } = euros 0 := by decide"
+        "lean": "example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { hijos := 1, baseImponible := euros 32000 } = euros 0 := by decide"
       },
       {
-        "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
         "datos": {
-          "base_imponible": 20000,
-          "unidades": 1,
-          "hijos": 2,
-          "conjunta": false
+          "base_imponible": 18000,
+          "hijos": 1
+        },
+        "importe": 360,
+        "cita_guia": "360 euros el 1er hijo",
+        "obtenido": 360.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+        "fecha": "2026-12-10",
+        "lean": "example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { hijos := 1, baseImponible := euros 18000 } = euros 360 := by decide"
+      },
+      {
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo",
+        "datos": {
+          "base_imponible": 18000,
+          "hijos": 2
         },
         "importe": 1200,
         "cita_guia": "1.200 euros el 2do hijo",
@@ -1886,130 +1210,146 @@
         "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
         "fecha": "2026-12-10",
-        "lean": "example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 20000 } = euros 1200 := by decide"
+        "lean": "example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { hijos := 2, baseImponible := euros 18000 } = euros 1200 := by decide"
+      },
+      {
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo",
+        "datos": {
+          "base_imponible": 18000,
+          "hijos": 3
+        },
+        "importe": 2400,
+        "cita_guia": "2.400 euros el 3er hijo y ss.",
+        "obtenido": 2400.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+        "fecha": "2026-12-10",
+        "lean": "example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { hijos := 3, baseImponible := euros 18000 } = euros 2400 := by decide"
       }
     ],
     "rechazados": [
       {
         "criterio": {
-          "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
-          "criterio": "partoMultipleEjerciciosSiguientes",
-          "pregunta": "La ley prevé los 360 euros por hijo en parto múltiple solo en la letra a) del apartado 1 y no aclara si esa cuantía se mantiene en los dos ejercicios siguientes del apartado 2.",
-          "lectura_guia": "En los dos ejercicios siguientes se abonan 300 euros por hijo sin cuantía especial por parto múltiple, porque la tabla de esos ejercicios no tiene fila de parto múltiple.",
-          "lectura_otra": "El hijo de parto múltiple cobra 360 euros también en los dos ejercicios siguientes, porque el apartado 1 a) fija esa cuantía por hijo y el apartado 2 no la deroga.",
+          "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
+          "criterio": "incrementoMunicipiosEnEjerciciosSiguientes",
+          "pregunta": "La ley coloca el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes en el apartado 1 y no lo reitera en el apartado 2: ¿alcanza también a los dos períodos impositivos siguientes, es decir, a las cuatro fichas de ese apartado?",
+          "lectura_guia": "Solo se aplica en el período del nacimiento o adopción: la guía lo enuncia una sola vez, tras la primera tabla, y no lo repite al regular los dos ejercicios siguientes.",
+          "lectura_otra": "Se aplica igualmente en los dos ejercicios siguientes, porque el incremento se formula sobre «la deducción» y no sobre un período concreto.",
           "cambios_para_guia": {},
           "cambios_para_otra": {
-            "condiciones": [
+            "incrementos": [
               {
                 "si": [
                   {
-                    "dato": "parto_multiple",
-                    "comparacion": "igual",
-                    "valor": true
+                    "dato": "habitantes_municipio",
+                    "comparacion": "menor_que",
+                    "valor": 5000
                   }
                 ],
-                "cuantia_por_unidad": 360
-              }
-            ]
-          },
-          "caso": "Gemelo nacido en 2024; en 2025 la base imponible total menos mínimos es de 25.000 euros: 300 euros con la guía y 360 euros con la otra lectura.",
-          "cita_guia": "300 euros por hijo"
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
-          "criterio": "partoMultipleRentaBaja",
-          "pregunta": "La ley fija los 360 euros por hijo de parto múltiple únicamente en la letra a) (rentas de 22.000,01 euros o más) y no dice qué cuantía corresponde a cada hijo de un parto múltiple cuando la renta es de 22.000 euros o menos.",
-          "lectura_guia": "Con rentas de 22.000 euros o menos se aplican las cuantías por orden de los hijos (360 el primero, 1.200 el segundo, 2.400 el tercero y siguientes), sin cuantía especial por parto múltiple.",
-          "lectura_otra": "Cada hijo de parto múltiple percibe 360 euros también con rentas de 22.000 euros o menos, porque el 360 del parto múltiple opera como cuantía mínima por hijo.",
-          "cambios_para_guia": {},
-          "cambios_para_otra": {
-            "condiciones": [
+                "aumento_porcentaje": 20
+              },
               {
                 "si": [
                   {
-                    "dato": "parto_multiple",
-                    "comparacion": "igual",
-                    "valor": true
+                    "dato": "grado_discapacidad",
+                    "comparacion": "desde",
+                    "valor": 33
                   }
                 ],
-                "cuantia_por_unidad": 360
+                "aumento_porcentaje": 100
               }
             ]
           },
-          "caso": "Gemelos con base imponible total menos mínimos de 20.000 euros: 1.560 euros con la guía (360 por el primer hijo + 1.200 por el segundo) y 720 euros con la otra lectura (360 + 360).",
-          "cita_guia": "360 euros el 1er hijo"
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
-          "criterio": "ordenDelHijo",
-          "pregunta": "La ley habla del «segundo hijo» y del «tercer hijo o siguientes» sin decir entre qué hijos se cuenta el orden ni cómo se cuenta en declaración conjunta.",
-          "lectura_guia": "El orden se determina con los mismos criterios que el mínimo por descendientes, idénticos en declaración conjunta e individual, contando todos los hijos que conviven con el contribuyente.",
-          "lectura_otra": "El orden se cuenta solo entre los hijos nacidos o adoptados en el propio periodo impositivo, de modo que el primer hijo nacido en el año se considera primero.",
-          "cambios_para_guia": {
-            "cuantia.unidad": "segundo hijo por orden de nacimiento o adopción, contando todos los hijos que conviven con el contribuyente con los mismos criterios que el mínimo por descendientes, igual en declaración individual y conjunta"
-          },
-          "cambios_para_otra": {
-            "cuantia.unidad": "segundo hijo nacido o adoptado en el periodo impositivo, contando solo los hijos nacidos o adoptados en ese mismo periodo"
-          },
-          "caso": "Nace en 2025 el segundo hijo, con base imponible total menos mínimos de 20.000 euros: 1.200 euros con la guía y 360 euros con la otra lectura.",
-          "cita_guia": "Para determinar el número de orden de los hijos, tanto en declaración conjunta como individual se tendrán en cuenta los mismos criterios que para la aplicación del mínimo por descendientes."
+          "caso": "Hijo nacido en 2024, residentes en un municipio de 3.000 habitantes y base imponible menos mínimos de 20.000 euros en 2025: 360 euros si el 20 % solo alcanza al año del nacimiento, 432 euros si alcanza también a los dos siguientes.",
+          "cita_guia": "Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación."
         },
         "motivo": "no cambia el importe"
       },
       {
         "criterio": {
-          "ficha": "nacimientoOAdopcionHijosRentaAlta",
-          "criterio": "acreditacionGradoDiscapacidad",
-          "pregunta": "La ley exige un grado de discapacidad igual o superior al 33 % del hijo, pero no dice cómo se acredita ni si valen situaciones equivalentes sin grado reconocido.",
-          "lectura_guia": "Basta resolución del órgano competente en servicios sociales o estar en los supuestos del art. 3.Tres: pensión de incapacidad permanente total, absoluta o gran invalidez, y 65 % en incapacitación judicial, dependencia severa o gran dependencia, referido todo a la fecha de devengo.",
-          "lectura_otra": "Solo duplica la cuantía el grado reconocido expresamente mediante resolución del órgano competente en materia de servicios sociales, sin equiparaciones por pensiones ni por dependencia.",
+          "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+          "criterio": "partoMultipleSustituyeCuantiaBase",
+          "pregunta": "¿Los 360 euros del parto múltiple sustituyen a los 300 euros o se suman a ellos, teniendo en cuenta que la formalización los ha separado en dos fichas con el mismo supuesto de hecho y el mismo límite de renta?",
+          "lectura_guia": "Sustituyen: la guía presenta 300 euros por hijo y 360 euros por hijo como dos importes alternativos de la misma tabla, uno para cada supuesto.",
+          "lectura_otra": "Se acumulan: la ficha general aporta 300 euros y la de parto múltiple otros 360, es decir, 660 euros por hijo.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.por_unidad": 660
+          },
+          "caso": "Parto de mellizos con base imponible menos mínimos de 25.000 euros: 720 euros (360 × 2) con la lectura de la guía, 1.320 euros (660 × 2) si se acumulan las dos fichas.",
+          "cita_guia": "360 euros por hijo en caso de parto múltiple"
+        },
+        "motivo": "cifras fuera de la ley: [('cuantia.por_unidad', 660)]"
+      },
+      {
+        "criterio": {
+          "ficha": "nacimientoOAdopcionSegundoHijoRentaBaja",
+          "criterio": "computoOrdenHijos",
+          "pregunta": "La ley no dice con qué hijos se cuenta el número de orden (solo los nacidos en el período, todos los que conviven, los de ambos progenitores) ni si el criterio cambia en declaración conjunta.",
+          "lectura_guia": "Se aplican los mismos criterios que para el mínimo por descendientes, idénticos en declaración individual y conjunta.",
+          "lectura_otra": "Solo cuentan los hijos nacidos o adoptados en el propio período impositivo.",
           "cambios_para_guia": {
             "condiciones": [
               {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "acreditacion": "resolucion_servicios_sociales_o_supuestos_art_3_tres",
-                "fecha_referencia": "devengo"
+                "dato": "hijos",
+                "criterio": "mismo_que_minimo_por_descendientes"
               }
             ]
           },
           "cambios_para_otra": {
             "condiciones": [
               {
-                "si": [
-                  {
-                    "dato": "grado_discapacidad",
-                    "comparacion": "desde",
-                    "valor": 33
-                  }
-                ],
-                "acreditacion": "resolucion_expresa_servicios_sociales"
+                "dato": "hijos",
+                "criterio": "solo_hijos_nacidos_o_adoptados_en_el_periodo"
               }
             ]
           },
-          "caso": "Pensionista de incapacidad permanente total sin resolución de grado, base imponible total menos mínimos de 25.000 euros: 600 euros con la guía (300 duplicado) y 300 euros con la otra lectura.",
-          "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad."
+          "caso": "Matrimonio con un hijo de 2019 y un hijo nacido en 2025, base imponible menos mínimos de 20.000 euros: 1.200 euros si el nacido en 2025 es el segundo hijo según el mínimo por descendientes, 360 euros si solo se cuentan los nacidos en el período.",
+          "cita_guia": "Para determinar el número de orden de los hijos, tanto en declaración conjunta como individual se tendrán en cuenta los mismos criterios que para la aplicación del mínimo por descendientes."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "nacimientoOAdopcionHijosRentaAlta",
+          "criterio": "acreditacionDiscapacidad",
+          "pregunta": "La ley exige que el hijo tenga «reconocido» un grado de discapacidad igual o superior al 33 %, pero no dice con qué documento se acredita, en qué fecha debe estar reconocido ni si equivalen otros reconocimientos.",
+          "lectura_guia": "Debe estar reconocido a la fecha de devengo mediante resolución del órgano competente en servicios sociales, y se tiene por acreditado el 33 % en los pensionistas de incapacidad permanente total, absoluta o gran invalidez y en los de clases pasivas, y el 65 % en la incapacidad declarada judicialmente y en la dependencia severa y gran dependencia.",
+          "lectura_otra": "Basta con que el dato del grado conste en la declaración, sin exigir resolución ni fijar la fecha de devengo como momento de acreditación.",
+          "cambios_para_guia": {
+            "condiciones": [
+              {
+                "dato": "grado_discapacidad",
+                "comparacion": "desde",
+                "valor": 33,
+                "acreditacion": "resolucion_organo_servicios_sociales_a_fecha_devengo"
+              }
+            ]
+          },
+          "cambios_para_otra": {
+            "condiciones": []
+          },
+          "caso": "Perceptor de una pensión de incapacidad permanente absoluta, sin resolución de grado, con un hijo nacido en 2025 y base imponible menos mínimos de 25.000 euros: 600 euros si se sigue la guía, 300 euros si solo se admite la resolución de grado.",
+          "cita_guia": "El grado de discapacidad deberá estar referido a la fecha de devengo del impuesto (normalmente, el 31 de diciembre) y reconocido mediante resolución expedida por el órgano competente en materia de servicios sociales."
         },
         "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `nacimientoOAdopcionHijosRentaAlta`: El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €."
+    ],
+    "objeciones_tras": [
+      "- Ficha `nacimientoOAdopcionHijosRentaAlta`: se_prorratea=true se marca sin condición, pero el apartado 3 solo ordena el reparto por mitad cuando el hijo convive con ambos progenitores; sin esa condición (convivencia con ambos progenitores en el período de nacimiento o en cada uno de los dos siguientes) se minoraría indebidamente la deducción cuando el hijo convive con un solo progenitor. Afecta a las ocho fichas del bloque."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
       "el bloque llegó a segunda ronda de re-extracción del árbitro",
-      "Criterios sin fuente AEAT: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial"
+      "Criterios sin fuente AEAT: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -2017,38 +1357,44 @@
       {
         "ficha": "nacimientoOAdopcionHijosRentaAlta",
         "severidad": "alta",
-        "motivo": "El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €."
+        "motivo": "se_prorratea=true se marca sin condición, pero el apartado 3 solo ordena el reparto por mitad cuando el hijo convive con ambos progenitores; sin esa condición (convivencia con ambos progenitores en el período de nacimiento o en cada uno de los dos siguientes) se minoraría indebidamente la deducción cuando el hijo convive con un solo progenitor. Afecta a las ocho fichas del bloque."
       },
       {
-        "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+        "ficha": "nacimientoOAdopcionHijosRentaAlta",
         "severidad": "media",
-        "motivo": "La ficha incluye el incremento del 20 % por municipio de menos de 5.000 habitantes en los dos ejercicios siguientes, pero el texto legal lo encierra en el apartado 1 (período de nacimiento) y la guía lo enuncia una sola vez, tras la primera tabla («las cuantías anteriores»), no tras las dos; la cita de la ficha («después de las dos tablas de importes») no se corresponde con el texto de la guía. Lo mismo ocurre en las tres fichas de ejercicios siguientes de renta baja, que arrastran el mismo incremento sin criterio ni fuente."
+        "motivo": "El incremento del 20% solo recoge municipios de menos de 5.000 habitantes y omite los municipios resultantes de procedimientos de fusión o incorporación, que el apartado 1 de la ley también incluye como acreedores del incremento."
+      },
+      {
+        "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+        "severidad": "media",
+        "motivo": "La unidad de la ficha admite hijos adoptados, pero la ley prevé los 360 euros en renta alta únicamente 'en caso de parto múltiple' (nacimientos); extenderlo a adopciones es una ampliación no prevista en el texto."
       }
     ],
     "criterios_revisados": [
       {
-        "ficha": "nacimientoOAdopcionHijosRentaAlta",
-        "criterio": "acumulacionIncrementoYDuplicacion",
+        "ficha": "nacimientoOAdopcionHijosRentaBaja",
+        "criterio": "computoDelOrdenDelHijo",
         "valido": true,
-        "nota": "Ambigüedad real (si el 20 % y la duplicación se acumulan sobre la misma base); la lectura adoptada (300 × 1,2 × 2 = 720 €) es la que sigue la guía de la AEAT, que incrementa primero y duplica después."
+        "nota": "Es una ambigüedad real del texto legal, pero la guía AEAT la resuelve expresamente: el orden se determina con los mismos criterios que el mínimo por descendientes, que solo alcanza a los descendientes del propio contribuyente; la lectura adoptada (360 euros, no 1.200) es la correcta."
       },
       {
-        "ficha": "nacimientoOAdopcionHijosRentaAlta",
-        "criterio": "repartoEnConvivenciaParcial",
-        "valido": false,
-        "nota": "No es una ambigüedad que permita la lectura adoptada: el requisito de convivencia en la fecha de devengo de los apartados 1 y 2 ya resuelve que solo quien convive con el hijo en devengo puede deducir, de modo que el reparto por mitad del apartado 3 solo procede cuando ambos progenitores reúnen ese requisito en devengo; la lectura por defecto (se_prorratea incondicional) es incorrecta y el planteamiento binario (siempre prorratear vs. nunca) está mal formulado."
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+        "criterio": "topeRentaEjerciciosSiguientes",
+        "valido": true,
+        "nota": "La guía AEAT fija expresamente 'Más de 31.000 euros: 0 euros', de modo que el tope superior existe y la lectura adoptada es correcta."
       },
       {
-        "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
-        "criterio": "incrementoMunicipioEjerciciosSiguientes",
-        "valido": false,
-        "nota": "La ambigüedad existe (el 20 % está redactado dentro del apartado 1), pero la fuente AEAT citada no avala la lectura adoptada: en la guía el incremento aparece después de la primera tabla, no de las dos, y la segunda sección no lo repite; la lectura más fiel al texto legal es que el 20 % solo aplica en el período de nacimiento o adopción."
+        "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+        "criterio": "duplicacionDiscapacidadEnEjerciciosSiguientes",
+        "valido": true,
+        "nota": "La guía duplica 'las cuantías fijadas para esta deducción en los puntos anteriores' en plural, tras exponer ambas tablas, por lo que la duplicación alcanza al apartado 2; la lectura adoptada es correcta."
       }
     ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosRentaAlta` (alta): El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €.",
-    "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta` (media): La ficha incluye el incremento del 20 % por municipio de menos de 5.000 habitantes en los dos ejercicios siguientes, pero el texto legal lo encierra en el apartado 1 (período de nacimiento) y la guía lo enuncia una sola vez, tras la primera tabla («las cuantías anteriores»), no tras las dos; la cita de la ficha («después de las dos tablas de importes») no se corresponde con el texto de la guía. Lo mismo ocurre en las tres fichas de ejercicios siguientes de renta baja, que arrastran el mismo incremento sin criterio ni fuente.",
+    "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosRentaAlta` (alta): se_prorratea=true se marca sin condición, pero el apartado 3 solo ordena el reparto por mitad cuando el hijo convive con ambos progenitores; sin esa condición (convivencia con ambos progenitores en el período de nacimiento o en cada uno de los dos siguientes) se minoraría indebidamente la deducción cuando el hijo convive con un solo progenitor. Afecta a las ocho fichas del bloque.",
+    "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosRentaAlta` (media): El incremento del 20% solo recoge municipios de menos de 5.000 habitantes y omite los municipios resultantes de procedimientos de fusión o incorporación, que el apartado 1 de la ley también incluye como acreedores del incremento.",
+    "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosRentaAltaPartoMultiple` (media): La unidad de la ficha admite hijos adoptados, pero la ley prevé los 360 euros en renta alta únicamente 'en caso de parto múltiple' (nacimientos); extenderlo a adopciones es una ampliación no prevista en el texto.",
     "Criterio(s) sin fuente AEAT verificable: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial"
   ],
   "validacion": [],

@@ -8,7 +8,7 @@ coincide con la de la ficha. Los generan `pipeline/ciclo.py` y `pipeline/generar
 discrepancias no están aquí: se adjudicaron y corrigieron, o están en el informe de revisión.
 Los ejemplos numéricos oficiales del Manual de la AEAT están compilados directamente en
 `LeyEspanola.Territorial.Fichas.Galicia`.
-163 casos.
+131 casos.
 -/
 
 namespace LeyEspanola.Pruebas.Fichas.Galicia
@@ -26,70 +26,6 @@ example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, baseImponible 
 example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 3000, baseImponible := euros 25000, compartida := true } = euros 360 := by decide
 -- [Galicia 5.Dos]
 example : nacimientoOAdopcionHijosRentaAlta.importe { baseImponible := euros 25000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1, unidades := 2, conjunta := true } = euros 720 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 3, habitantesMunicipio := 4999, baseImponible := eurosConCentimos 22000 2, unidades := 3, compartida := true } = euros 648 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 50000, unidades := 4 } = euros 1728 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 1, baseImponible := euros 30000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 22000, conjunta := true } = euros 360 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 2000, baseImponible := euros 15000, compartida := true } = euros 432 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 18000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 22000, conjunta := true } = euros 1200 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gradoDiscapacidad := 40, hijos := 2, habitantesMunicipio := 4500, baseImponible := euros 18000, compartida := true } = euros 1440 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 3, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 22000, conjunta := true } = euros 2400 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 10000, compartida := true } = euros 2880 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 12000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, habitantesMunicipio := 3000, baseImponible := eurosConCentimos 22000 1, compartida := true } = euros 180 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 31000, conjunta := true } = euros 300 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := eurosConCentimos 31000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 25000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 22000, conjunta := true } = euros 360 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 1, habitantesMunicipio := 2000, baseImponible := euros 12000, compartida := true } = euros 432 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 22000, conjunta := true } = euros 1200 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gradoDiscapacidad := 40, hijos := 2, habitantesMunicipio := 4999, baseImponible := euros 15000, compartida := true } = euros 1440 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 1, baseImponible := euros 15000, unidades := 0, requisitos := false } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 22000, conjunta := true } = euros 2400 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 3, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, hijos := 4, habitantesMunicipio := 1000, baseImponible := euros 9000, compartida := true } = euros 2880 := by decide
--- [Galicia 5.Dos]
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { hijos := 2, baseImponible := euros 12000, unidades := 0, requisitos := false } = euros 0 := by decide
 -- [Galicia 5.Tres]
 example : familiaConDosDescendientes.importe { hijos := 2 } = euros 250 := by decide
 -- [Galicia 5.Tres]

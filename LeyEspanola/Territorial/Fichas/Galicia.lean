@@ -13,9 +13,9 @@ Este módulo lo escribe `pipeline/generar.py` a partir de las fichas versionadas
 en «No formalizado»). No se edita a mano: se corrige la ficha y se regenera con `pipeline/regenerar.py`
 sin volver a llamar a ningún modelo.
 
-Formalizado: 41 deducciones, cada una como `Ficha` de
-`LeyEspanola.Territorial.FichaDeduccion`, con 371 casos comprobados por el kernel
-(23 de ellos ejemplos numéricos oficiales del Manual práctico de la AEAT).
+Formalizado: 42 deducciones, cada una como `Ficha` de
+`LeyEspanola.Territorial.FichaDeduccion`, con 362 casos comprobados por el kernel
+(30 de ellos ejemplos numéricos oficiales del Manual práctico de la AEAT).
 
 Simplificaciones: las de `LeyEspanola.Territorial.FichaDeduccion` (los requisitos que no son cifras se
 dan por acreditados con `Situacion.requisitos`; cada ficha los enumera).
@@ -24,13 +24,14 @@ Fuente: [Ley22/2009 46.1.c)].
 
 Pendientes de formalización a mano (no caben en la plantilla; ver
 `pipeline/informes/galicia-manual.md`):
-* [Galicia 5.Nueve] `inversionEntidadesInnovadorasArt5Nueve`: La cuantía de esta variante es la del apartado 1 más un incremento del 15 % adicional del apartado 2, es decir un 45 % que el texto no formula en ningún momento como cifra única: la regla 1 no permite sumar dos porcentajes con topes distintos ni usar `incrementos`, porque la circunstancia que lo activa (pyme innovadora, iniciativa de empleo de base tecnológica o sociedad participada por universidades u organismos de investigación) no es ninguno de los datos comprobables (edad, grado de discapacidad, hijos, habitantes del municipio, familia numerosa o monoparental) y el incremento es en puntos porcentuales, no un aumento relativo. Se recoge el 30 % y el límite de 9.000 euros, sin formalizar el 15 % adicional.
+* ninguna.
 
 No formalizado:
 - [Galicia 5.Tres.4] no formalizado: es una cláusula de incompatibilidad entre las deducciones del apartado, sin cuantía ni límite propios; se refleja en grupo_exclusion, en incompatible_con y en los requisitos de cada ficha.
-- [Galicia 5.Nueve.3] no formalizado: el texto de esta unidad no contiene un apartado 3.
-- [Galicia 5.Nueve.4] no formalizado: el texto de esta unidad no contiene un apartado 4.
+- [Galicia 5.Nueve.3] no formalizado: El texto facilitado de la unidad termina en el apartado 2; el apartado 3 no aparece, por lo que no hay regla comprobable que formalizar.
+- [Galicia 5.Nueve.4] no formalizado: El texto facilitado de la unidad termina en el apartado 2; el apartado 4 no aparece, por lo que no hay regla comprobable que formalizar.
 - [Galicia 5.Once.3] no formalizado: Solo establece la pérdida del beneficio fiscal por incumplimiento de los requisitos, sin contener una regla de cuantía, base o límite comprobable.
+- [Galicia 5.Doce.2] no formalizado: Solo impone la justificación documental de los presupuestos de hecho y requisitos y una obligación de información de las entidades beneficiarias a la Agencia Tributaria de Galicia; no contiene ninguna regla de cuantía ni de límite comprobable.
 - [Galicia 5.Diecisiete] no formalizado: El apartado está suprimido: el texto oficial solo dice «Diecisiete. (Suprimido)», sin hecho imponible, cuantía, límite de renta ni condiciones, por lo que no hay regla comprobable que formalizar.
 - [Galicia 5.Veinte.2] no formalizado: Solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones administrativas y coste global superior al 25 % del precio de adquisición o del valor de mercado, descontando el suelo) y declara la incompatibilidad con los números trece y dieciocho; no fija cuantía ni límite de renta, por lo que sus exigencias se recogen como requisitos de las dos fichas, sin regla de cálculo propia.
 -/
@@ -43,38 +44,42 @@ open LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA (eurosConCentimos)
 
 /-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. Las propone el contraste con el Manual de la AEAT o el árbitro del pipeline a partir de las dudas de cada ficha, y se aceptan solo si la lectura alternativa usa cifras del texto y cambia el importe. -/
 structure Criterios where
-  /-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosRentaAlta`: La ley no dice si el 20 % por residir en municipio pequeño y la duplicación por discapacidad del apartado 4 se acumulan sobre la misma cuantía o si una absorbe a la otra. `true` = Se acumulan: la guía incrementa primero las cuantías un 20 % y después las duplica, de modo que 300 euros pasan a 720 euros. (la de la AEAT) (adoptada por defecto); `false` = La duplicación se aplica sobre la cuantía legal sin el incremento del 20 %, porque el apartado 4 duplica «las cuantías fijadas por esta deducción», de modo que el importe es de 600 euros.
-  Caso: Hijo con discapacidad del 33 % en municipio de 3.000 habitantes, base imponible total menos mínimos de 25.000 euros: 720 euros con la guía (300 x 2 x 1,2) y 600 euros con la otra lectura.
-  Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10). -/
-  acumulacionIncrementoYDuplicacion : Bool := true
-  /-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosRentaAlta`: El texto ordena el reparto por partes iguales solo cuando los hijos conviven con ambos progenitores y no dice qué ocurre si la convivencia con ambos cesa antes del devengo. `true` = Basta que el hijo haya convivido con ambos progenitores para repartir la deducción al 50 % entre los dos. (adoptada por defecto); `false` = El reparto presupone la convivencia con ambos progenitores en la fecha de devengo, por lo que si solo convive con uno, ese progenitor deduce el importe íntegro.
-  Caso: Un hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: con la ficha la madre deduce 150 euros (la mitad de 300) y con la otra lectura 300.
+  /-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosRentaBaja`: El texto no dice si el orden del hijo (segundo, tercero o siguientes) se cuenta solo entre los hijos del contribuyente o entre todos los hijos que conviven con él, ni cómo se ordenan varios nacidos en el mismo período. `true` = 360 euros: el orden se cuenta solo entre los hijos del propio contribuyente, de modo que el nacido ahora es su primer hijo y segundo y tercero se remiten a fichas específicas. (adoptada por defecto); `false` = 1.200 euros: el orden se cuenta entre todos los hijos que conviven con el contribuyente en la fecha de devengo, incluidos los que no son suyos, de modo que el nacido ahora es el segundo hijo.
+  Caso: Nace el primer hijo de la contribuyente y en el hogar ya convive un hijo de su pareja: si el orden cuenta solo los hijos de la contribuyente, deduce 360 euros; si cuenta los hijos que conviven con ella, la misma situación da 1.200 euros.
   Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-  repartoEnConvivenciaParcial : Bool := true
-  /-- [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta`: La ley sitúa el incremento del 20 % dentro del apartado 1 (periodo del nacimiento) y no dice si alcanza también a las cuantías del apartado 2 para los dos ejercicios siguientes. `true` = El 20 % se aplica también en los dos ejercicios siguientes, porque la guía lo enuncia sobre «las cuantías anteriores» después de las dos tablas de importes. (la de la AEAT) (adoptada por defecto); `false` = El 20 % solo se aplica en el periodo impositivo del nacimiento o adopción, porque la ley lo encierra en el apartado 1 y el apartado 2 fija sus propias cuantías y límites.
-  Caso: Hijo nacido en 2024, municipio de 3.000 habitantes; en 2025 la base imponible total menos mínimos es de 25.000 euros: 360 euros con la guía (300 + 20 %) y 300 euros con la otra lectura.
-  Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10). -/
-  incrementoMunicipioEjerciciosSiguientes : Bool := true
+  computoDelOrdenDelHijo : Bool := true
+  /-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia`: El apartado 2.a) exige que la base imponible menos mínimos «esté comprendida entre 22.000,01 y 31.000 euros», pero no dice qué ocurre por encima de 31.000 euros. `true` = Por encima de 31.000 euros la deducción es de 0 euros, fila que la segunda tabla recoge expresamente. (la de la AEAT) (adoptada por defecto); `false` = No hay tope superior: quien supera 31.000 euros sigue deduciendo 300 euros, porque ese apartado no fija límite máximo.
+  Caso: Hijo nacido en 2023 y base imponible menos mínimos de 32.000 euros en 2025: 0 euros con la guía, 300 euros si se prescinde del tope.
+  Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Más de 31.000 euros | 0 euros» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10). -/
+  topeRentaEjerciciosSiguientes : Bool := true
+  /-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia`: El apartado 4 no precisa si la duplicación por discapacidad del hijo nacido o adoptado alcanza a las cuantías del apartado 2. `true` = Sí alcanza: la guía duplica «las cuantías fijadas para esta deducción en los puntos anteriores», en plural, y lo dice después de exponer las dos tablas. (la de la AEAT) (adoptada por defecto); `false` = Solo alcanza al período del nacimiento o adopción, por simetría con el incremento del 20 % del apartado 1, que se agota en ese período.
+  Caso: Hijo nacido en 2024 con grado de discapacidad del 33 % y base imponible menos mínimos de 25.000 euros en 2025: 600 euros con la guía, 300 euros si la duplicación no pasa al apartado 2.
+  Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10). -/
+  duplicacionDiscapacidadEnEjerciciosSiguientes : Bool := true
   /-- [Galicia 5.Tres.2] [Galicia 5.Tres.3] `familiaNumerosaRestoCasos`: El «incremento adicional» de 250 euros por hijo del resto de casos, ¿se suma a una cuantía inicial de 250 o de 400 euros o es la única cuantía del supuesto, calculada por cada hijo? `true` = Es la única cuantía del supuesto: 250 euros por cada hijo, o 500 con discapacidad, sin cuantía base previa. (la de la AEAT) (adoptada por defecto); `false` = Hay una cuantía base de 250 euros a la que se añade el incremento de 250 por cada hijo.
   Caso: Familia numerosa con tres hijos y sin discapacidad: la guía da 750 euros (250 por 3); la otra lectura da 1.000 euros (250 de base más 250 por 3).
   Fuente: [Galicia 5.Tres.2] [Galicia 5.Tres.3]; AEAT, Manual práctico de Renta 2025, «Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html, consultado el 2026-12-10). -/
   incrementoPorHijoSinCuantiaBase : Bool := true
-  /-- [Galicia 5.Cinco] `cuidadoHijosMenoresDosOMasHijos`: La ley eleva el tope a 600 euros «si tienen dos o más hijos» sin decir si esos hijos son solo los de tres o menos años o todos los hijos, incluidos los mayores. `true` = Solo computan los hijos de tres o menos años a la fecha de devengo, tanto para generar el derecho como para el tope incrementado. (la de la AEAT) (adoptada por defecto); `false` = Computan todos los hijos, de cualquier edad, de modo que basta un hijo de 2 años y otro de 8 para elevar el tope a 600 euros.
-  Caso: Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450).
-  Fuente: [Galicia 5.Cinco]; AEAT, Manual práctico de Renta 2025, «600 euros si se tienen dos o más hijos de 3 o menos años de edad.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10). -/
-  hijosComputablesTopeSeiscientos : Bool := true
-  /-- [Galicia 5.Siete] `alquilerViviendaHabitual`: El texto no aclara si los 300 euros por contrato de arrendamiento limitan la deducción de cada arrendatario por separado o la suma de las deducciones de todos los que tienen derecho sobre el mismo contrato. `true` = El límite de 300 euros es un tope individual de cada arrendatario con derecho a la deducción, y el prorrateo por partes iguales solo reparte entre los cotitulares el importe de la deducción. (adoptada por defecto); `false` = El importe total de la deducción de todos los arrendatarios con derecho sobre el mismo contrato no puede exceder de 300 euros, y esa cifra única se prorratea por partes iguales entre ellos.
-  Caso: Dos arrendatarios del mismo piso, cada uno con su contrato y 3.000 euros de alquiler pagados en el año: con la ficha cada uno deduce 300 euros y la suma es 600 euros; con el tope único por contrato la deducción total es 300 euros y cada uno deduce 150 euros.
-  Fuente: [Galicia 5.Siete]. -/
-  limiteUnicoPorContratoProrrateado : Bool := true
-  /-- [Galicia 5.Ocho] `nuevasTecnologiasHogares`: Cómo se reparte la deducción cuando la línea y las cuotas las satisfacen varios contribuyentes con derecho a ella en declaraciones individuales. `true` = No se prorratea: quien aplica la deducción toma el 30 % de las cantidades satisfechas, con el tope de 100 euros sobre el total. (adoptada por defecto); `false` = La deducción se prorratea entre los cotitulares en proporción a lo que cada uno satisface, aplicando cada uno el 30 % y su propio tope de 100 euros sobre su parte.
-  Caso: Dos personas no casadas, declaración individual cada una, comparten la titularidad de la única línea y pagan 600 euros: con la ficha una sola deduce 100 euros (30 % de 600 = 180, topado en 100); prorrateando por mitades cada una deduce 90 euros y el total es 180 euros.
-  Fuente: [Galicia 5.Ocho]. -/
-  prorrateoEntreCotitulares : Bool := true
-  /-- [Galicia 5.Diez.2] `inversionEntidadesInnovadoras`: el texto no dice si los 35.000 euros del número 2 son solo el tope de la deducción adicional del 15 % —que se añade a la del número 1 con su límite conjunto de 20.000— o si son el tope de la deducción total por los dos porcentajes, sustituyendo ese límite conjunto. `true` = los 35.000 euros limitan únicamente la deducción adicional del 15 %, que se suma a la del número 1 (30 % con límite conjunto de 20.000), de modo que el máximo conjuntamente alcanzable es 55.000 euros. (adoptada por defecto); `false` = los 35.000 euros son el límite de la deducción total resultante de aplicar el 30 % y el 15 % a la misma inversión, sin añadir además el límite conjunto de 20.000 euros del número 1.
-  Caso: Con 300.000 euros invertidos en una pyme innovadora: según la ficha, el 30 % se queda en el límite conjunto de 20.000 euros y el 15 % adicional en su tope de 35.000, así que la deducción total es de 55.000 euros; si los 35.000 fueran el tope de la deducción total, serían solo 35.000 euros.
-  Fuente: [Galicia 5.Diez.2]. -/
-  topeDelIncrementoSumaOSustituyeLimiteConjunto : Bool := true
+  /-- [Galicia 5.Cinco] `cuidadoHijosMenores`: No se aclara si el límite de 600 euros por «dos o más hijos» cuenta solo los hijos de tres o menos años o todos los hijos del contribuyente. `true` = El 600 solo procede cuando hay dos o más hijos de tres o menos años, de modo que con un solo hijo en esa edad el tope es de 400 euros. (adoptada por defecto); `false` = El 600 procede siempre que el contribuyente tenga dos o más hijos, sea cual sea la edad de estos, aunque solo uno esté en el tramo de 0-3 años.
+  Caso: Con un hijo de 2 años y otro de 7 años y 2.000 euros de gasto, el 30 % son 600 euros: con la lectura de la ficha la deducción queda en 400 euros y con la alternativa en 600 euros.
+  Fuente: [Galicia 5.Cinco]. -/
+  computoDeTodosLosHijosParaElLimiteDe600 : Bool := true
+  /-- [Galicia 5.Cinco] `cuidadoHijosMenoresDosOMasHijos`: La ley eleva el límite a 600 euros «si tienen dos o más hijos» sin precisar si esos hijos han de tener tres o menos años, así que queda abierto si basta con dos hijos de cualquier edad o solo computan los de tres o menos. `true` = Solo computan los hijos de tres o menos años a la fecha de devengo, porque esa edad se exige tanto para generar el derecho como para el cómputo del límite incrementado. (la de la AEAT) (adoptada por defecto); `false` = El límite de 600 euros se alcanza con dos o más hijos de cualquier edad, ya que el requisito de edad del apartado a) solo se refiere al hijo cuyo cuidado genera el gasto.
+  Caso: Matrimonio con dos hijos de 2 y 5 años que paga 1.500 euros de guardería por el pequeño: con la guía el tope es de 400 euros, porque solo el hijo de 2 años computa (30 % de 1.500 = 450, limitado a 400 euros); contando los dos hijos el tope sería de 600 euros y la deducción 450 euros.
+  Fuente: [Galicia 5.Cinco]; AEAT, Manual práctico de Renta 2025, «Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10). -/
+  computoHijosParaLimiteIncrementado : Bool := true
+  /-- [Galicia 5.Seis] `discapacidadMayores65AyudaTercerasPersonas`: El texto no dice si la deducción se prorratea cuando la edad de sesenta y cinco años o el grado del 65 % se alcanzan durante el periodo impositivo. `true` = La ficha no prorratea: cumplido el requisito en algún momento del año, se deduce el 10 % de las cantidades satisfechas con el tope de 600 euros. (adoptada por defecto); `false` = La deducción se prorratea por el tiempo del año en que concurren la edad y el grado exigidos, reduciendo proporcionalmente el 10 % y el tope de 600 euros.
+  Caso: Quien cumple 65 años en diciembre y pagó 6.000 euros de ayuda: la ficha deduce 600 euros (10 %, con el tope), y con prorrateo solo del mes de diciembre deduciría 50 euros (600 × 1/12).
+  Fuente: [Galicia 5.Seis]. -/
+  prorrateoPorCumplimientoParcial : Bool := true
+  /-- [Galicia 5.Siete] `alquilerViviendaHabitual`: En régimen de gananciales con el contrato a nombre de un solo cónyuge, ¿tiene derecho el otro cónyuge a la mitad de la deducción o todo el importe va al arrendatario firmante? `true` = Los dos cónyuges tienen derecho por partes iguales, aunque el contrato esté solo a nombre de uno de ellos. (la de la AEAT) (adoptada por defecto); `false` = Solo es titular del derecho quien figura como arrendatario, de modo que el límite íntegro de 300 euros se aplica en su declaración.
+  Caso: Matrimonio en gananciales, contrato a nombre del marido, 3.000 euros de alquiler: con la guía 150 euros en cada declaración; con la otra lectura 300 euros en la del marido y 0 en la de la mujer.
+  Fuente: [Galicia 5.Siete]; AEAT, Manual práctico de Renta 2025, «Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10). -/
+  prorrateoEnGananciales : Bool := true
+  /-- [Galicia 5.Siete] `alquilerViviendaHabitualDosOMasHijosMenores`: ¿La modalidad del 20 % con límite de 600 euros exige también que la edad del contribuyente sea igual o inferior a 35 años, o el tener dos o más hijos menores sustituye a ese requisito? `true` = Sí: la guía incluye la edad entre los requisitos generales de la deducción, sin excepción para la modalidad de dos o más hijos. (la de la AEAT) (adoptada por defecto); `false` = No: el supuesto «si tiene dos o más hijos menores de edad» configura una modalidad autónoma en la que no se exige límite de edad.
+  Caso: Contribuyente de 40 años con dos hijos menores que paga 4.000 euros de alquiler: con la guía deduce 0 euros; con la otra lectura deduce 600 euros (20 % de 4.000, tope 600).
+  Fuente: [Galicia 5.Siete]; AEAT, Manual práctico de Renta 2025, «Que la edad del contribuyente sea igual o inferior a 35 años en la fecha de devengo del impuesto (normalmente, el 31 de diciembre).» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10). -/
+  edadExigibleEnModalidadAgravada : Bool := true
   /-- [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4] `inversionEmpresasEnExpansionMab`: La ley fija un límite de 4.000 euros y prorratea la deducción en el ejercicio de la inversión y los tres siguientes, pero no aclara si ese límite recae sobre la deducción total calculada o sobre el importe deducible en cada uno de los cuatro ejercicios. `true` = El límite de 4.000 euros recae sobre la deducción total calculada (el 15 % de lo invertido) y solo después esa deducción total así calculada se prorratea por partes iguales, de modo que el máximo deducible queda en 1.000 euros por ejercicio. (la de la AEAT) (adoptada por defecto); `false` = El límite de 4.000 euros se aplica al importe deducible de cada ejercicio, de modo que la deducción total calculada puede llegar a 16.000 euros repartidos en los cuatro ejercicios.
   Caso: Con una inversión de 40.000 euros la deducción calculada al 15 % es de 6.000 euros: siguiendo la guía el tope de 4.000 euros se aplica al total y se deducen 1.000 euros cada año (4.000 euros en los cuatro ejercicios); con la otra lectura se deducen 1.500 euros cada año (6.000 euros en total), porque 1.500 euros no alcanza el tope anual de 4.000 euros.
   Fuente: [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4]; AEAT, Manual práctico de Renta 2025, «El límite máximo de la deducción es de 4.000 euros. La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la i» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html, consultado el 2026-12-10). -/
@@ -91,18 +96,10 @@ structure Criterios where
   Caso: Con 100.000 euros invertidos, la ficha deduce el 15 % (15.000) limitado a 9.000 euros; con la otra lectura la base se topa en 9.000 euros y la deducción queda en 1.350 euros.
   Fuente: [Galicia 5.Catorce]. -/
   limiteRecaeSobreLaDeduccion : Bool := true
-  /-- [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: La ley dice «límite conjunto de 20.000 euros» sin precisar si el tope se comparte entre los miembros de la unidad familiar o se aplica a cada contribuyente. `true` = El tope es único para toda la unidad familiar, con independencia de cuántos miembros hayan invertido. (la de la AEAT) (adoptada por defecto); `false` = El tope es de 20.000 euros por declarante, de modo que dos cónyuges que tributan separadamente pueden deducir hasta 40.000 euros entre ambos.
-  Caso: Matrimonio en separación de bienes en el que cada cónyuge aporta 60.000 euros a una sociedad de fomento forestal: el 20 % son 12.000 euros por cabeza (24.000 en total); con la guía la unidad familiar deduce 20.000 euros, con la otra lectura 24.000 euros.
-  Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10). -/
-  topeUnidadFamiliarVsPorDeclarante : Bool := true
-  /-- [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: La ley no aclara si el límite conjunto de 20.000 euros acota la cuota que se deduce o la base de la inversión sobre la que se aplica el 20 %. `true` = Los 20.000 euros son el límite máximo de la deducción, de modo que la inversión puede llegar a 100.000 euros. (la de la AEAT) (adoptada por defecto); `false` = Los 20.000 euros acotan las cantidades invertidas con derecho a deducción, de modo que la cuota deducible máxima sería el 20 % de 20.000, es decir 4.000 euros.
-  Caso: Aportación de 150.000 euros a una cooperativa agraria: el 20 % son 30.000 euros; con la guía la deducción queda en 20.000 euros, con la otra lectura la base se recorta a 20.000 euros y la deducible es 4.000 euros.
+  /-- [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: La ley dice «límite conjunto de 20.000 euros» sin aclarar si ese límite se comparte por toda la unidad familiar o si cada contribuyente que invierte dispone de sus propios 20.000 euros. `true` = Hay un único límite de 20.000 euros por unidad familiar, con independencia de cuántos miembros satisfagan las cantidades invertidas. (la de la AEAT) (adoptada por defecto); `false` = El límite conjunto es el de cada contribuyente que realiza la inversión, de modo que dos cónyuges que invierten pueden deducir hasta 20.000 euros cada uno.
+  Caso: Matrimonio en declaración conjunta: el marido invierte 150.000 euros y la mujer 100.000 euros en una cooperativa agraria (20 % = 30.000 y 20.000 euros). Según la guía la deducción conjunta se corta en 20.000 euros; según la otra lectura serían 20.000 + 20.000 = 40.000 euros.
   Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10). -/
-  topeConjuntoLimitaLaDeduccion : Bool := true
-  /-- [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: El texto califica el límite de 20.000 euros de «conjunto» sin decir si se comparte entre todos los contribuyentes que invierten en la misma operación o si cada uno tiene el suyo. `true` = Los 20.000 euros son un tope único compartido por todos los contribuyentes que invierten, de modo que la unidad familiar en su conjunto no deduce más de 20.000 euros. (adoptada por defecto); `false` = «Conjunto» se refiere solo a la suma de las modalidades de inversión de las letras a), b) y c) de cada contribuyente, y cada contribuyente tiene su propio límite de 20.000 euros en su cuota íntegra autonómica.
-  Caso: Dos hermanos no casados entre sí invierten 200.000 euros cada uno en la ampliación de capital de la misma cooperativa agraria y el 20 % son 40.000 euros por cabeza: con la ficha deducen 20.000 euros entre los dos; con la lectura alternativa cada uno deduce 20.000, es decir 40.000 euros en total.
-  Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]. -/
-  limiteConjuntoPorContribuyente : Bool := true
+  alcanceLimiteConjuntoUnidadFamiliar : Bool := true
   /-- [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5] `obrasMejoraEficienciaEnergetica`: ¿La base del 15 % es todo lo efectivamente satisfecho por el contribuyente o solo la parte proporcional a su porcentaje de titularidad en el inmueble? `true` = La base no puede exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido, además del límite de 9.000 €. (la de la AEAT) (adoptada por defecto); `false` = La base es la totalidad de las cantidades efectivamente satisfechas por el contribuyente, con el único límite de 9.000 € por sujeto pasivo, porque la ley solo prorratea expresamente en la letra b).
   Caso: Dos cotitulares al 50 % de una vivienda invierten 12.000 € en las obras: con la guía cada uno deduce el 15 % de 6.000 € = 900 €; con la otra lectura cada uno deduce el 15 % de 9.000 € = 1.350 €.
   Fuente: [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5]; AEAT, Manual práctico de Renta 2025, «La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin q» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10). -/
@@ -119,91 +116,55 @@ structure Criterios where
   Caso: Una vivienda en aldea modelo se usa como residencia habitual seis meses y de forma esporádica los otros seis, con 8.000 euros satisfechos en el año. Con la lectura de la ficha la base queda en 4.500 euros y la deducción es 675 euros; con la otra lectura la base es 8.000 euros y la deducción 1.200 euros.
   Fuente: [Galicia 5.Veinte.1]. -/
   limiteViviendaHabitualParteDelPeriodo : Bool := true
-  /-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] `adecuacionInmuebleVacioAlquiler`: La ley fija las bases de 9.000 y 3.000 euros por vivienda pero no dice si se reparten entre varios titulares o si cada uno aplica el tope completo. `true` = Los topes son únicos por vivienda y se prorratean entre los titulares en función del importe pagado por cada uno. (la de la AEAT) (adoptada por defecto); `false` = El tope se aplica íntegro a cada titular sobre su parte de gasto, sin prorrateo del límite.
-  Caso: Dos titulares al 50 % que pagan 3.000 euros cada uno (6.000 euros de obras): la guía da 225 euros a cada uno (base de 1.500 euros), 450 euros en total, y la otra lectura 450 euros a cada uno, 900 euros en total.
-  Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]; AEAT, Manual práctico de Renta 2025, «Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html, consultado el 2026-12-10). -/
-  prorrateoEntreTitulares : Bool := true
-  /-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] `adecuacionInmuebleVacioAlquiler`: El texto fija la base máxima «por vivienda», pero no dice si ese límite se reparte entre los cotitulares que pagan las obras o si cada uno aplica el límite entero a lo que él ha pagado. `true` = El límite de 3.000 euros anuales (y 9.000 en total) es de la vivienda y se prorratea entre los titulares según su participación, de modo que entre todos no se supera. (adoptada por defecto); `false` = El límite es «por vivienda» en el sentido de que cada contribuyente lo aplica íntegro a las cantidades que él ha satisfecho, sin dividirlo entre cotitulares.
-  Caso: Dos hermanos titulares al 50 % que pagan 12.000 euros de obras: con prorrateo cada uno deduce 15 % de 1.500 = 225 euros (450 entre los dos); sin prorrateo cada uno deduce 15 % de 3.000 = 450 euros (900 entre los dos).
-  Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]. -/
-  adecuacionInmuebleVacioAlquilerProrrateoEntreCotitulares : Bool := true
-  /-- [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5] `arrendamientoViviendasVacias`: El texto no dice si el prorrateo del apartado 2 se mide sobre la cuota de propiedad, que el usufructuario no tiene, o solo sirve para repartir la deducción entre varios titulares, de modo que un usufructuario único del inmueble no prorratea nada. `true` = El importe de 500 euros se pondera siempre por el porcentaje de participación en la propiedad del inmueble, también cuando el beneficiario es usufructuario. (adoptada por defecto); `false` = El prorrateo del apartado 2 solo opera cuando la titularidad está repartida entre varios contribuyentes, y quien es titular único del uso de la vivienda, aunque sea en usufructo, deduce los 500 euros íntegros.
-  Caso: Usufructuario vitalicio del 100 % de una vivienda vacía en Galicia, con la nuda propiedad en manos de un tercero, que la arrienda por 650 euros al mes: como su participación en la propiedad es nula, con la ficha prorratea y deduce 0 euros, mientras que con la lectura alternativa deduce los 500 euros completos.
-  Fuente: [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5]. -/
-  prorrateoSoloEntreCoproprietarios : Bool := true
   /-- [Galicia 5.Veinticuatro] `ayudasEsclerosisLateralAmiotrofica`: La ley no aclara si la deducción se aplica de una vez por el importe total de la ayuda o solo por la parte que cada año se integra en la base imponible general. `true` = La deducción se aplica en cada periodo por el importe de la ayuda que en ese mismo periodo se integra en la base imponible general, de modo que una ayuda imputada en varios ejercicios se deduce año a año. (la de la AEAT) (adoptada por defecto); `false` = La deducción se aplica íntegra en el ejercicio en que se recibe la ayuda, aplicando los tipos medios al importe total aunque la integración se reparta en ejercicios posteriores.
   Caso: Subvención de 30.000 € imputada por mitad en dos ejercicios con un tipo medio del 20 %: la guía deduce 3.000 € en cada ejercicio (20 % de los 15.000 € integrados ese año); la otra lectura deduce 6.000 € en el primer ejercicio (20 % de los 30.000 €) y nada en el segundo.
   Fuente: [Galicia 5.Veinticuatro]; AEAT, Manual práctico de Renta 2025, «La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a una subvención o cualqui» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html, consultado el 2026-12-10). -/
   ejercicioDeLaDeduccion : Bool := true
-  /-- [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6] `librosDeTextoYMaterialEscolar`: La ley remite al prorrateo estatal sin aclarar si lo que se reparte entre los contribuyentes con derecho es solo el límite de 105 euros por descendiente o la deducción entera. `true` = Solo se prorratea el límite de 105 euros por un mismo descendiente, de modo que cada contribuyente deduce el 15 % de los gastos que él mismo satisfizo aplicando su parte del tope. (la de la AEAT) (adoptada por defecto); `false` = No se prorratea el tope: cada progenitor deduce el 15 % de lo que pagó aplicando íntegro el límite de 105 euros por el mismo descendiente.
-  Caso: Custodia compartida y un descendiente: el padre paga 700 euros de libros y la madre otros 700; con la guía cada uno topa en 52,50 euros (mitad de 105), frente a 105 euros cada uno en la otra lectura.
-  Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6]; AEAT, Manual práctico de Renta 2025, «El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfecho» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html, consultado el 2026-12-10). -/
-  prorrateoDelTopePorDescendiente : Bool := true
+  /-- [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6] `librosDeTextoYMaterialEscolar`: El apartado 3 remite a las reglas de prorrateo estatales sin decir si el reparto entre contribuyentes con derecho es por partes iguales o si la ficha puede no repartir. `true` = La remisión al prorrateo estatal no ordena expresamente el reparto por partes iguales, por lo que la ficha no reparte y cada contribuyente con derecho aplica el 15 % con el tope de 105 euros por descendiente. (adoptada por defecto); `false` = La remisión del apartado 3 obliga a aplicar el prorrateo estatal por partes iguales entre los contribuyentes con derecho, de modo que cada uno deduce sobre su mitad del gasto.
+  Caso: Dos progenitores con derecho por el mismo hijo y 140 euros de gasto: con prorrateo cada uno deduce 10,5 euros (15 % de 70), 21 euros en total; sin prorrateo cada uno deduce 21 euros y la unidad acaba restando 42 euros por el mismo gasto.
+  Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6]. -/
+  prorrateoPorPartesIguales : Bool := true
   /-- [Galicia 5.Veintiséis] `talidomida`: La ley no dice qué ocurre con la ayuda integrada en la base general de un ejercicio ya autoliquidado sin aplicar la deducción, ni si puede recuperarse en la declaración de un ejercicio posterior. `true` = La deducción se aplica a las ayudas integradas en las bases imponibles generales de 2023 y sucesivos y, para 2023 y 2024, solo se recupera instando la rectificación de la autoliquidación, con la deducción en la casilla [1038] del Anexo B.5. (la de la AEAT) (adoptada por defecto); `false` = La ayuda no deducida en 2023 o 2024 se deduce en la declaración del ejercicio en que el contribuyente la advierte, acumulándose a la del ejercicio corriente.
   Caso: Ayuda de 12.000 € integrada en la base general de 2023 sin deducir y ayuda de 4.000 € integrada en 2025: la guía exige rectificar 2023 (12.000 €, casilla [1038]) y deducir solo los 4.000 € de 2025; la otra lectura permite deducir en 2025 los 16.000 € acumulados.
   Fuente: [Galicia 5.Veintiséis]; AEAT, Manual práctico de Renta 2025, «La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesi» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html, consultado el 2026-12-10). -/
   ayudasDeEjerciciosAnterioresNoDeducidas : Bool := true
 
-/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción de hijos, renta alta.
+/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción de hijos con renta superior a 22.000 euros.
 
-Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoOAdopcionHijosRentaAlta`.
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImportePeriodoNacimientoRentaAlta`.
 
 Incrementos de la cuantía:
 * +20 % si habitantes municipio menor que 5000
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nace o es adoptado en el periodo impositivo.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto.
-* La base imponible total menos los mínimos personal y familiar es igual o superior a 22.000,01 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
+* El hijo debe haber nacido o haber sido adoptado en el período impositivo.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado, no el del contribuyente.
+* El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «a) 300 euros»
+* `cuantia.por_unidad`: «a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros.»
 * `limite_renta.desde`: «sea mayor o igual de 22.000,01 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
+* `incrementos[0].si[0].valor`: «en municipios de menos de 5.000 habitantes»
+* `incrementos[0].aumento_porcentaje`: «La cuantía se incrementará en un 20 %»
 * `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[1].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (3).
 Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
 
-Duda: el texto extiende el incremento del 20 % a los residentes en municipios resultantes de procedimientos de fusión o incorporación, colectivo que no se puede comprobar con el dato habitantes_municipio
-Caso: un contribuyente con base imponible total menos mínimos de 25.000 euros, un hijo nacido y residencia en un municipio fusionado de 40.000 habitantes tendría 360 euros según el texto y el kernel le aplicaría 300
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha a la que debe referirse el grado de discapacidad ni el modo de acreditarlo
-Caso: un hijo con certificado de discapacidad del 35 % emitido en enero del año siguiente al devengo: el texto no aclara si la duplicación se aplica en ese ejercicio
+Duda: El apartado 3 ordena el reparto por partes iguales solo «cuando los hijos convivan con ambos progenitores» y los apartados 1 y 2 exigen convivencia en la fecha de devengo; el texto no dice qué ocurre cuando la convivencia con ambos existió durante el período pero no en la fecha de devengo.
+Caso: Progenitores separados con un hijo nacido en el período: convivió con ambos parte del año pero en la fecha de devengo solo convive con la madre; repartir al 50 % daría 150 euros a cada uno, cuando la lectura correcta es 300 euros para la madre y 0 para el padre.
 Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosRentaAlta (c : Criterios := {}) : Ficha :=
-  match c.acumulacionIncrementoYDuplicacion, c.repartoEnConvivenciaParcial with
-  | true, true =>
-    { cuantia := .fija (euros 300) none
-      limite := { desde := some (eurosConCentimos 22000 1) }
-      seProrratea := true
-      incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-        { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-  | true, false =>
-    { cuantia := .fija (euros 300) none
-      limite := { desde := some (eurosConCentimos 22000 1) }
-      incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-        { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-  | false, true =>
-    { cuantia := .fija (euros 300) none
-      limite := { desde := some (eurosConCentimos 22000 1) }
-      seProrratea := true
-      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-  | false, false =>
-    { cuantia := .fija (euros 300) none
-      limite := { desde := some (eurosConCentimos 22000 1) }
-      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+def nacimientoOAdopcionHijosRentaAlta : Ficha :=
+  { cuantia := .fija (euros 300) none
+    limite := { desde := some (eurosConCentimos 22000 1) }
+    seProrratea := true
+    incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
+      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : (nacimientoOAdopcionHijosRentaAlta { acumulacionIncrementoYDuplicacion := false }).importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosRentaAlta.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : (nacimientoOAdopcionHijosRentaAlta { repartoEnConvivenciaParcial := false }).importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 300 := by decide
-example : nacimientoOAdopcionHijosRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
 example : nacimientoOAdopcionHijosRentaAlta.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
 example : nacimientoOAdopcionHijosRentaAlta.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
 example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 600 := by decide
@@ -216,450 +177,418 @@ example : nacimientoOAdopcionHijosRentaAlta.importe { gasto := euros 1000, baseI
 example : nacimientoOAdopcionHijosRentaAlta.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : nacimientoOAdopcionHijosRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
 -- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «300 euros por hijo»
-example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, baseImponible := euros 25000 } = euros 300 := by decide
+example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, habitantesMunicipio := 20000, baseImponible := euros 25000 } = euros 300 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitan»
+example : nacimientoOAdopcionHijosRentaAlta.importe { hijos := 1, habitantesMunicipio := 3000, baseImponible := euros 25000 } = euros 360 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig»
+example : nacimientoOAdopcionHijosRentaAlta.importe { gradoDiscapacidad := 33, hijos := 1, baseImponible := euros 25000 } = euros 600 := by decide
 
-/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción de hijos en parto múltiple, renta alta.
+/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción de hijos con renta superior a 22.000 euros y parto múltiple.
 
-Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoOAdopcionHijosRentaAlta`.
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImportePeriodoNacimientoRentaAlta`.
 
 Incrementos de la cuantía:
 * +20 % si habitantes municipio menor que 5000
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nace o es adoptado en un parto múltiple en el periodo impositivo.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto.
-* La base imponible total menos los mínimos personal y familiar es igual o superior a 22.000,01 euros.
-* La cuantía se aplica por cada hijo del parto múltiple.
-* Si los hijos conviven con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
+* El parto debe ser múltiple, o el hijo debe haber sido adoptado en el período impositivo.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo»
+* `cuantia.por_unidad`: «En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo.»
 * `limite_renta.desde`: «sea mayor o igual de 22.000,01 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
+* `incrementos[0].si[0].valor`: «en municipios de menos de 5.000 habitantes»
+* `incrementos[0].aumento_porcentaje`: «La cuantía se incrementará en un 20 %»
 * `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[1].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: parto múltiple con base imponible total menos mínimos de 25.000 euros y residencia en un municipio fusionado de 30.000 habitantes: el texto da 360 x 1,20 por hijo y el kernel daría 360 por hijo
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: uno de los gemelos con grado reconocido del 33 % en el año siguiente al devengo: no se sabe si la duplicación opera en este ejercicio
+Duda: El texto menciona el parto múltiple solo en la letra a) del apartado 1 y no aclara si el importe de 360 euros sustituye o se suma al de 300 euros por cada hijo.
+Caso: Nacimiento de gemelos con base imponible total menos mínimos de 25.000 euros: deducir 720 euros si los 360 sustituyen a los 300, frente a 1.320 euros si se suman.
 Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosPartoMultipleRentaAlta : Ficha :=
+def nacimientoOAdopcionHijosRentaAltaPartoMultiple : Ficha :=
   { cuantia := .fija (euros 360) none
     limite := { desde := some (eurosConCentimos 22000 1) }
     seProrratea := true
     incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
       { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «360 euros por hijo en caso de parto múltiple»
-example : nacimientoOAdopcionHijosPartoMultipleRentaAlta.importe { hijos := 2, baseImponible := euros 25000 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionHijosRentaAltaPartoMultiple.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
 
-/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del primer hijo, renta baja.
+/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción de hijos con renta igual o inferior a 22.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImportePeriodoNacimientoRentaBaja`.
 
 Incrementos de la cuantía:
 * +20 % si habitantes municipio menor que 5000
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nace o es adoptado en el periodo impositivo.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto.
-* Se trata del primer hijo, es decir, no es el segundo ni el tercero o siguientes.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
+* El hijo debe haber nacido o haber sido adoptado en el período impositivo.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* La cuantía de 360 euros es la del primer hijo; si se trata del segundo o del tercer hijo o siguientes se aplican las fichas específicas.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «b) 360 euros»
+* `cuantia.por_unidad`: «b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros.»
 * `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
+* `incrementos[0].si[0].valor`: «en municipios de menos de 5.000 habitantes»
+* `incrementos[0].aumento_porcentaje`: «La cuantía se incrementará en un 20 %»
 * `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[1].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
 Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: primer hijo con base imponible total menos mínimos de 18.000 euros y residencia en un municipio fusionado de 50.000 habitantes: 432 euros según el texto, 360 según el kernel
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: hijo con grado del 40 % reconocido con efectos desde el 1 de enero del año siguiente: no se sabe si este ejercicio se duplica
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosPrimerHijoRentaBaja : Ficha :=
-  { cuantia := .fija (euros 360) none
-    limite := { individual := some (euros 22000) }
-    seProrratea := true
-    incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «360 euros el 1er hijo»
-example : nacimientoOAdopcionHijosPrimerHijoRentaBaja.importe { hijos := 1, baseImponible := euros 20000 } = euros 360 := by decide
-
-/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del segundo hijo, renta baja.
-
-Incrementos de la cuantía:
-* +20 % si habitantes municipio menor que 5000
-* +100 % si grado discapacidad al menos 33
-
-Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nace o es adoptado en el periodo impositivo.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto.
-* Se trata del segundo hijo por orden de nacimiento o adopción del contribuyente.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
-
-Cifras y su texto literal:
-* `cuantia.por_unidad`: «1.200 euros si se trata del segundo hijo»
-* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
-* `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: segundo hijo con base imponible total menos mínimos de 20.000 euros y residencia en un municipio fusionado de 45.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad (solo menor, hasta, desde o mayor) y exigen que la cifra figure en cifras en la evidencia
-Caso: contribuyente con tres hijos nacidos en ejercicios distintos que en 2025 nace el segundo: el dato hijos = 3 cumpliría la ficha del tercer hijo y no la del segundo
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: segundo hijo con grado del 33 % acreditado en el año posterior al devengo
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosSegundoHijoRentaBaja : Ficha :=
-  { cuantia := .fija (euros 1200) none
-    limite := { individual := some (euros 22000) }
-    seProrratea := true
-    incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1440 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 3600 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 600 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «1.200 euros el 2do hijo»
-example : nacimientoOAdopcionHijosSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 20000 } = euros 1200 := by decide
-
-/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del tercer hijo o siguientes, renta baja.
-
-Incrementos de la cuantía:
-* +20 % si habitantes municipio menor que 5000
-* +100 % si grado discapacidad al menos 33
-
-Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nace o es adoptado en el periodo impositivo.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto.
-* Se trata del tercer hijo o de un hijo posterior por orden de nacimiento o adopción.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
-
-Cifras y su texto literal:
-* `cuantia.por_unidad`: «2.400 si se trata del tercer hijo o siguientes»
-* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
-* `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: tercer hijo con base imponible total menos mínimos de 15.000 euros y residencia en un municipio fusionado de 60.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: tercer hijo con grado del 33 % reconocido con efectos económicos desde el ejercicio siguiente
-Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosTercerHijoRentaBaja : Ficha :=
-  { cuantia := .fija (euros 2400) none
-    limite := { individual := some (euros 22000) }
-    seProrratea := true
-    incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2880 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 4800 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4800 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 7200 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 1200 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «2.400 euros el 3er hijo y ss.»
-example : nacimientoOAdopcionHijosTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 20000 } = euros 2400 := by decide
-
-/-- [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción de hijos en los dos ejercicios siguientes, renta alta.
-
-Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoOAdopcionHijosEjerciciosSiguientes`.
-
-Incrementos de la cuantía:
-* +20 % si habitantes municipio menor que 5000
-* +100 % si grado discapacidad al menos 33
-
-Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.
-* La base imponible total menos los mínimos personal y familiar está entre 22.000,01 y 31.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
-
-Cifras y su texto literal:
-* `cuantia.por_unidad`: «a) 300 euros»
-* `limite_renta.individual`: «esté comprendida entre 22.000,01 y 31.000 euros»
-* `limite_renta.desde`: «comprendida entre 22.000,01 y 31.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
-* `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (2).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: segundo ejercicio siguiente con base imponible total menos mínimos de 31.000 euros, un hijo y residencia en un municipio fusionado de 30.000 habitantes: 360 euros según el texto, 300 según el kernel
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el apartado 2 no repite el incremento por parto múltiple del apartado 1, por lo que no se sabe si los 360 euros por hijo del parto múltiple se mantienen en los dos ejercicios siguientes
-Caso: gemelos nacidos en 2024: en 2025 y 2026 el texto fija 300 euros por hijo en renta alta y la ficha no aplica los 360
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: hijo con grado del 33 % reconocido en el segundo ejercicio siguiente
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta (c : Criterios := {}) : Ficha :=
-  match c.incrementoMunicipioEjerciciosSiguientes with
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10). -/
+def nacimientoOAdopcionHijosRentaBaja (c : Criterios := {}) : Ficha :=
+  match c.computoDelOrdenDelHijo with
   | true =>
-    { cuantia := .fija (euros 300) none
-      limite := { individual := some (euros 31000), desde := some (eurosConCentimos 22000 1) }
+    { cuantia := .fija (euros 360) none
+      limite := { individual := some (euros 22000) }
       seProrratea := true
       incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
         { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
   | false =>
-    { cuantia := .fija (euros 300) none
-      limite := { individual := some (euros 31000), desde := some (eurosConCentimos 22000 1) }
+    { cuantia := .fija (euros 1200) none
+      limite := { individual := some (euros 22000) }
       seProrratea := true
-      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+      incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
+        { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : (nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta { incrementoMunicipioEjerciciosSiguientes := false }).importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 600 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 900 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := euros 31000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Entre 22.000,01 y 31.000 euros | 300 euros por hijo»
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 25000 } = euros 300 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Más de 31.000 euros | 0 euros»
-example : nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta.importe { hijos := 1, baseImponible := euros 35000 } = euros 0 := by decide
+example : (nacimientoOAdopcionHijosRentaBaja { computoDelOrdenDelHijo := false }).importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1440 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionHijosRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «360 euros el 1er hijo»
+example : nacimientoOAdopcionHijosRentaBaja.importe { hijos := 1, baseImponible := euros 18000 } = euros 360 := by decide
 
-/-- [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del primer hijo en los dos ejercicios siguientes, renta baja.
+/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción del segundo hijo con renta igual o inferior a 22.000 euros.
 
-Incrementos de la cuantía:
-* +20 % si habitantes municipio menor que 5000
-* +100 % si grado discapacidad al menos 33
-
-Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.
-* Se trata del primer hijo, es decir, no es el segundo ni el tercero o siguientes.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
-
-Cifras y su texto literal:
-* `cuantia.por_unidad`: «b) 360 euros»
-* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
-* `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: primer ejercicio siguiente con base imponible total menos mínimos de 19.000 euros y residencia en un municipio fusionado de 25.000 habitantes: 432 euros según el texto, 360 según el kernel
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: hijo con grado del 45 % reconocido en el año posterior al devengo
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja : Ficha :=
-  { cuantia := .fija (euros 360) none
-    limite := { individual := some (euros 22000) }
-    seProrratea := true
-    incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
-      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
-
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 432 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
-
-/-- [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del segundo hijo en los dos ejercicios siguientes, renta baja.
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImportePeriodoNacimientoRentaBaja`.
 
 Incrementos de la cuantía:
 * +20 % si habitantes municipio menor que 5000
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.
-* Se trata del segundo hijo por orden de nacimiento o adopción del contribuyente.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
+* El hijo debe haber nacido o haber sido adoptado en el período impositivo.
+* El hijo nacido o adoptado debe ser el segundo hijo.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «1.200 euros si se trata del segundo hijo»
+* `cuantia.por_unidad`: «será de 1.200 euros si se trata del segundo hijo»
 * `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
+* `incrementos[0].si[0].valor`: «en municipios de menos de 5.000 habitantes»
+* `incrementos[0].aumento_porcentaje`: «La cuantía se incrementará en un 20 %»
 * `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[1].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
 Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
 Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
 
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: segundo hijo en el primer ejercicio siguiente con base imponible total menos mínimos de 21.000 euros y residencia en un municipio fusionado de 35.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad ni una cifra que no figure en cifras en la evidencia
-Caso: familias con tres hijos donde el nacido en el ejercicio es el segundo: el dato hijos = 3 haría cumplir la ficha del tercer hijo
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
-
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: segundo hijo con grado del 33 % acreditado en el segundo ejercicio siguiente
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja : Ficha :=
+Duda: El texto no aclara si la cuantía de 1.200 euros se aplica solo al hijo nacido en el período o a todos los hijos del mismo orden.
+Caso: Contribuyente con dos hijos, el segundo nacido en el período: 1.200 euros si se aplica al hijo nacido y 360 euros más 1.200 si se aplica a cada hijo según su orden.
+Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionSegundoHijoRentaBaja : Ficha :=
   { cuantia := .fija (euros 1200) none
     limite := { individual := some (euros 22000) }
     seProrratea := true
     incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
       { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1440 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 3600 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 600 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1440 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 3600 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 600 := by decide
 -- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «1.200 euros el 2do hijo»
-example : nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 20000 } = euros 1200 := by decide
+example : nacimientoOAdopcionSegundoHijoRentaBaja.importe { hijos := 2, baseImponible := euros 18000 } = euros 1200 := by decide
 
-/-- [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Deducción por nacimiento o adopción del tercer hijo o siguientes en los dos ejercicios siguientes, renta baja.
+/-- [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción del tercer hijo o siguientes con renta igual o inferior a 22.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImportePeriodoNacimientoRentaBaja`.
 
 Incrementos de la cuantía:
 * +20 % si habitantes municipio menor que 5000
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El hijo nació o fue adoptado en uno de los dos periodos impositivos anteriores.
-* El hijo convive con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos periodos.
-* Se trata del tercer hijo o de un hijo posterior por orden de nacimiento o adopción.
-* La base imponible total menos los mínimos personal y familiar es igual o inferior a 22.000 euros.
-* Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.
-* El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado.
+* El hijo debe haber nacido o haber sido adoptado en el período impositivo.
+* El hijo nacido o adoptado debe ser el tercer hijo o un hijo posterior.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El incremento del 20 % alcanza también a los municipios resultantes de procedimientos de fusión o incorporación, supuesto que no se puede expresar con el número de habitantes.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «2.400 si se trata del tercer hijo o siguientes»
+* `cuantia.por_unidad`: «de 2.400 si se trata del tercer hijo o siguientes»
 * `limite_renta.individual`: «sea menor o igual a 22.000 euros»
-* `incrementos[0].aumento_porcentaje`: «se incrementará en un 20 %»
-* `incrementos[0].si[0].valor`: «residentes en municipios de menos de 5.000 habitantes»
-* `incrementos[1].aumento_porcentaje`: «se duplicarán»
+* `incrementos[0].si[0].valor`: «en municipios de menos de 5.000 habitantes»
+* `incrementos[0].aumento_porcentaje`: «La cuantía se incrementará en un 20 %»
 * `incrementos[1].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[1].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
-Duda: el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
-Caso: tercer hijo en el segundo ejercicio siguiente con base imponible total menos mínimos de 12.000 euros y residencia en un municipio fusionado de 70.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
 
-Duda: el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
-Caso: tercer hijo con grado del 60 % reconocido durante el segundo ejercicio siguiente
-Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
-def nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja : Ficha :=
+Duda: El texto no aclara si la expresión «tercer hijo o siguientes» da 2.400 euros por cada hijo desde el tercero o solo por el hijo nacido en el período.
+Caso: Nacimiento del tercer hijo con dos hermanos previos: 2.400 euros si solo se aplica al nacido y 7.200 si la cuantía se aplica a los tres hijos.
+Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionTercerHijoRentaBaja : Ficha :=
   { cuantia := .fija (euros 2400) none
     limite := { individual := some (euros 22000) }
     seProrratea := true
     incrementos := [{ si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }], porcentajePB := 12000 },
       { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2880 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 4800 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4800 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 7200 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 1200 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { habitantesMunicipio := 4999, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2880 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { habitantesMunicipio := 5000, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 4800 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4800 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 7200 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 1200 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «2.400 euros el 3er hijo y ss.»
+example : nacimientoOAdopcionTercerHijoRentaBaja.importe { hijos := 3, baseImponible := euros 18000 } = euros 2400 := by decide
+
+/-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción de hijos en los dos períodos siguientes con renta entre 22.000,01 y 31.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImporteDosEjerciciosSiguientesRentaMedia`.
+
+Incrementos de la cuantía:
+* +100 % si grado discapacidad al menos 33
+
+Requisitos que se dan por acreditados en `Situacion.requisitos`:
+* La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes.
+
+Cifras y su texto literal:
+* `cuantia.por_unidad`: «a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros.»
+* `limite_renta.individual`: «esté comprendida entre 22.000,01 y 31.000 euros»
+* `limite_renta.desde`: «esté comprendida entre 22.000,01 y 31.000 euros»
+* `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
+
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (2).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes, fijado en el apartado 1, se extiende a las cuantías del apartado 2.
+Caso: Segundo período tras el nacimiento, residente en municipio de 3.000 habitantes: 300 euros si el incremento no se extiende y 360 si se extiende.
+Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia (c : Criterios := {}) : Ficha :=
+  match c.topeRentaEjerciciosSiguientes, c.duplicacionDiscapacidadEnEjerciciosSiguientes with
+  | true, true =>
+    { cuantia := .fija (euros 300) none
+      limite := { individual := some (euros 31000), desde := some (eurosConCentimos 22000 1) }
+      seProrratea := true
+      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+  | true, false =>
+    { cuantia := .fija (euros 300) none
+      limite := { individual := some (euros 31000), desde := some (eurosConCentimos 22000 1) }
+      seProrratea := true }
+  | false, true =>
+    { cuantia := .fija (euros 300) none
+      limite := { desde := some (eurosConCentimos 22000 1) }
+      seProrratea := true
+      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+  | false, false =>
+    { cuantia := .fija (euros 300) none
+      limite := { desde := some (eurosConCentimos 22000 1) }
+      seProrratea := true }
+
+example : (nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia { topeRentaEjerciciosSiguientes := false }).importe { gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : (nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia { duplicacionDiscapacidadEnEjerciciosSiguientes := false }).importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 600 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 600 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 900 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := euros 31000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 2, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Entre 22.000,01 y 31.000 euros | 300 euros por hijo»
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { hijos := 1, baseImponible := euros 28000 } = euros 300 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «Más de 31.000 euros | 0 euros»
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia.importe { hijos := 1, baseImponible := euros 32000 } = euros 0 := by decide
+
+/-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción de hijos en los dos períodos siguientes con renta igual o inferior a 22.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja`.
+
+Incrementos de la cuantía:
+* +100 % si grado discapacidad al menos 33
+
+Requisitos que se dan por acreditados en `Situacion.requisitos`:
+* La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* La cuantía de 360 euros es la del primer hijo; si se trata del segundo o del tercer hijo o siguientes se aplican las fichas específicas.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes.
+
+Cifras y su texto literal:
+* `cuantia.por_unidad`: «b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros.»
+* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
+* `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
+
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si las cuantías del apartado 2 se aplican a cada uno de los dos períodos con el límite de renta de cada período o si el límite se fija una sola vez en el período del nacimiento.
+Caso: Base imponible total menos mínimos de 25.000 euros en el período del nacimiento y de 20.000 en el siguiente: 300 euros en el primero y 360 en el segundo si cada período tiene su límite; nada en el segundo si el límite se congela en el período inicial.
+Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja : Ficha :=
+  { cuantia := .fija (euros 360) none
+    limite := { individual := some (euros 22000) }
+    seProrratea := true
+    incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 720 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1080 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 360 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 180 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «360 euros el 1er hijo»
+example : nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja.importe { hijos := 1, baseImponible := euros 18000 } = euros 360 := by decide
+
+/-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción del segundo hijo en los dos períodos siguientes con renta igual o inferior a 22.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja`.
+
+Incrementos de la cuantía:
+* +100 % si grado discapacidad al menos 33
+
+Requisitos que se dan por acreditados en `Situacion.requisitos`:
+* La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.
+* El hijo nacido o adoptado debe ser el segundo hijo.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes.
+
+Cifras y su texto literal:
+* `cuantia.por_unidad`: «será de 1.200 euros si se trata del segundo hijo»
+* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
+* `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
+
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si el orden del hijo que determina la cuantía se fija en el período del nacimiento y se mantiene en los dos períodos siguientes o se recalcula en cada período.
+Caso: Nace el segundo hijo y en el período siguiente nace un tercero: 1.200 euros por el segundo si el orden se congela y 2.400 si se recalcula en cada período.
+Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo : Ficha :=
+  { cuantia := .fija (euros 1200) none
+    limite := { individual := some (euros 22000) }
+    seProrratea := true
+    incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 3600 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 1200 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 600 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «1.200 euros el 2do hijo»
+example : nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo.importe { hijos := 2, baseImponible := euros 18000 } = euros 1200 := by decide
+
+/-- [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4] Nacimiento o adopción del tercer hijo o siguientes en los dos períodos siguientes con renta igual o inferior a 22.000 euros.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja`.
+
+Incrementos de la cuantía:
+* +100 % si grado discapacidad al menos 33
+
+Requisitos que se dan por acreditados en `Situacion.requisitos`:
+* La deducción se extiende a cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, con las cuantías y límites de renta de cada período; los importes de esta ficha son los de un ejercicio.
+* El hijo nacido o adoptado debe ser el tercer hijo o un hijo posterior.
+* El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos dos períodos.
+* El reparto por partes iguales entre progenitores solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo del impuesto; si en esa fecha solo convive con uno de ellos, ese progenitor deduce la cuantía íntegra y el otro no deduce nada.
+* El grado de discapacidad del 33 % o superior es el del hijo nacido o adoptado.
+* El texto del apartado 2 no reitera el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes.
+
+Cifras y su texto literal:
+* `cuantia.por_unidad`: «de 2.400 si se trata del tercer hijo o siguientes»
+* `limite_renta.individual`: «sea menor o igual a 22.000 euros»
+* `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
+
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si la expresión «tercer hijo o siguientes» da 2.400 euros por cada hijo desde el tercero o solo por el hijo nacido en el período de referencia.
+Caso: Tercer hijo nacido en 2023: en 2025, con tres hijos, 2.400 euros si solo se computa el hijo nacido y 7.200 si se computan los tres.
+Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.3] [Galicia 5.Dos.4]. -/
+def nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo : Ficha :=
+  { cuantia := .fija (euros 2400) none
+    limite := { individual := some (euros 22000) }
+    seProrratea := true
+    incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 4800 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4800 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 7200 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 2400 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 1200 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10): «2.400 euros el 3er hijo y ss.»
+example : nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo.importe { hijos := 3, baseImponible := euros 18000 } = euros 2400 := by decide
 
 /-- [Galicia 5.Tres.1] [Galicia 5.Tres.3] Familias con dos descendientes.
 
@@ -855,22 +784,30 @@ example : familiaNumerosaRestoCasos.importe { familiaNumerosa := true, gasto := 
 
 /-- [Galicia 5.Cuatro] Deducción por acogimiento.
 
+Integración en la cuota autonómica: incompatible con `deduccionPorAdopcion`.
+
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El menor debe estar en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
-* El acogimiento debe ser de alguna de las modalidades que el texto cita: simple, permanente, provisional o preadoptivo, administrativo o judicial.
-* No da lugar a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.
-* El acogimiento debe ser de un menor; el dato del menor acogido es el que cuenta, no la edad del contribuyente.
-* En el acogimiento por matrimonios o por las parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales en la declaración de cada uno de ellos solo si optan por la declaración individual.
+* El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.
+* El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
+* No da derecho a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.
+* En el acogimiento de menores por matrimonios o por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, si optan por la declaración individual, el importe de la deducción se prorratea por partes iguales en la declaración de cada uno de ellos.
 
 Cifras y su texto literal:
-* `cuantia.por_unidad`: «la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo»
+* `cuantia.por_unidad`: «la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial»
 
-Duda: El texto cierra la lista de modalidades con los nombres de 2011 (simple, permanente, provisional, preadoptivo, administrativo o judicial) y no dice si quedan incluidas otras modalidades de acogimiento familiar no citadas, como el acogimiento de urgencia.
-Caso: Menor en acogimiento familiar de urgencia: atendiendo solo a la lista literal del texto no habría deducción, mientras que si se entiende que la norma se remite a las modalidades de acogimiento familiar vigentes la deducción sería de 300 euros.
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (2).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html (consultado el 2026-12-10).
+
+Duda: El texto no identifica el apartado ni el identificador de la deducción por adopción con la que es incompatible
+Caso: Acogimiento preadoptivo que se convierte en adopción durante el período: la ficha excluye la deducción por acogimiento, pero la referencia a la deducción por adopción queda sin número de apartado y no se puede casar automáticamente con su ficha.
 Fuente: [Galicia 5.Cuatro].
 
-Duda: El texto solo regula el prorrateo cuando los cónyuges o miembros de la pareja de hecho optan por la declaración individual y no fija qué importe se aplica si tributan conjuntamente.
-Caso: Matrimonio con un menor acogido que presenta declaración conjunta: el texto no aclara si la deducción es de 300 euros una sola vez en la conjunta o si se mantiene el reparto.
+Duda: El texto no fija la parte proporcional cuando el acogimiento no abarca todo el período impositivo
+Caso: Acogimiento formalizado en noviembre: no se sabe si los 300 euros se reducen por meses o se aplican íntegros.
+Fuente: [Galicia 5.Cuatro].
+
+Duda: El texto no aclara cómo se prorratea en tributación conjunta cuando solo uno de los cónyuges es el acogedor formalizante
+Caso: Matrimonio que declara conjuntamente y solo uno figura en la formalización del acogimiento: el prorrateo previsto se refiere a la declaración individual.
 Fuente: [Galicia 5.Cuatro]. -/
 def acogimiento : Ficha :=
   { cuantia := .fija (euros 300) none
@@ -881,8 +818,12 @@ example : acogimiento.importe { gasto := euros 1000000, baseImponible := euros 2
 example : acogimiento.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : acogimiento.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 900 := by decide
 example : acogimiento.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html, consultado el 2026-12-10): «300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.»
+example : acogimiento.importe {} = euros 300 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html, consultado el 2026-12-10): «Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia»
+example : acogimiento.importe { compartida := true } = euros 150 := by decide
 
-/-- [Galicia 5.Cinco] Deducción por cuidado de hijos menores.
+/-- [Galicia 5.Cinco] Cuidado de hijos menores (con un hijo).
 
 Integración en la cuota autonómica: grupo de exclusión mutua `cuidadoHijosMenores`.
 
@@ -890,10 +831,12 @@ Condiciones del colectivo que comprueba el kernel (todas las líneas; en cada l�
 * edad como mucho 3
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.
-* La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.
-* Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
-* Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General).
+* Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.
+* El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.
+* Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+* Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.
+* La edad de tres años o menos es la del hijo y se refiere a la fecha de devengo del impuesto.
+* Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período»
@@ -902,15 +845,24 @@ Cifras y su texto literal:
 * `limite_renta.conjunta`: «o 31.000 euros en tributación conjunta»
 * `condiciones[0][0].valor`: «los hijos tengan tres o menos años de edad»
 
-Duda: el texto no precisa si el prorrateo entre varios contribuyentes con derecho se hace antes o después de aplicar el límite máximo de 400 euros
-Caso: dos progenitores con derecho y 2.000 euros de gasto: ¿200 euros cada uno (se reparte el tope) o 400 euros cada uno (tope aplicado a cada uno)?
+Duda: El texto no dice si el gasto se limita a la parte proporcional del periodo en que concurren los requisitos ni cómo se prorratea entre los contribuyentes con derecho.
+Caso: Dos progenitores con derecho sobre los mismos descendientes y 1.000 euros de gasto: el prorrateo por partes iguales daría 150 euros a cada uno.
 Fuente: [Galicia 5.Cinco]. -/
-def cuidadoHijosMenores : Ficha :=
-  { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 400) }
-    limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
-    seProrratea := true
-    condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 3 }]] }
+def cuidadoHijosMenores (c : Criterios := {}) : Ficha :=
+  match c.computoDeTodosLosHijosParaElLimiteDe600 with
+  | true =>
+    { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 400) }
+      limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
+      seProrratea := true
+      condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 3 }]] }
+  | false =>
+    { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 600) }
+      limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
+      seProrratea := true
+      condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 3 }]] }
 
+example : (cuidadoHijosMenores { computoDeTodosLosHijosParaElLimiteDe600 := false }).importe { edad := 3, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
+example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 400 := by decide
 example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
 example : cuidadoHijosMenores.importe { edad := 4, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 400 := by decide
@@ -921,20 +873,21 @@ example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000, baseImpo
 example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 0 := by decide
 example : cuidadoHijosMenores.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
 
-/-- [Galicia 5.Cinco] Deducción por cuidado de hijos menores con dos o más hijos.
+/-- [Galicia 5.Cinco] Cuidado de hijos menores (dos o más hijos).
 
 Integración en la cuota autonómica: grupo de exclusión mutua `cuidadoHijosMenores`.
 
 Condiciones del colectivo que comprueba el kernel (todas las líneas; en cada línea basta una):
 * edad como mucho 3
-* hijos al menos 2 o edad como mucho 3
+* hijos al menos 2
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.
-* La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.
-* El tope de 600 euros exige que los dos o más hijos computados tengan tres o menos años de edad en la fecha de devengo del impuesto.
-* Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
-* Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General).
+* Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.
+* El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.
+* Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+* Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.
+* El número de hijos que cuenta es el de hijos con derecho a la deducción (de tres o menos años a la fecha de devengo), y deben ser dos o más.
+* Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período»
@@ -942,75 +895,87 @@ Cifras y su texto literal:
 * `limite_renta.individual`: «no exceda 22.000 euros en tributación individual»
 * `limite_renta.conjunta`: «o 31.000 euros en tributación conjunta»
 * `condiciones[0][0].valor`: «los hijos tengan tres o menos años de edad»
-* `condiciones[1][0].valor`: «600 euros si tienen dos o más hijos»
-* `condiciones[1][1].valor`: «empleada del hogar o en escuelas infantiles de 0-3 años podrán deducir de la cuota íntegra autonómica el 30 % de las»
+* `condiciones[1][0].valor`: «y 600 euros si tienen dos o más hijos»
 
-Duda: el texto no aclara si el tope de 600 euros se aplica al conjunto de la deducción o por cada hijo de tres o menos años
-Caso: dos hijos de 2 años y 2.000 euros de gasto: ¿600 euros o 1.200 euros de deducción?
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si los «dos o más hijos» son los de tres o menos años o todos los hijos del contribuyente.
+Caso: Un hijo de 2 años y otro de 7: si solo cuentan los de 0-3 años, el tope es 400 euros; si cuentan todos, 600 euros.
+Fuente: [Galicia 5.Cinco].
+
+Duda: El texto no dice cómo se prorratea el importe entre los contribuyentes con derecho sobre los mismos descendientes.
+Caso: Dos progenitores con derecho y 2.000 euros de gasto: 300 euros cada uno si se reparte por partes iguales.
 Fuente: [Galicia 5.Cinco]. -/
 def cuidadoHijosMenoresDosOMasHijos (c : Criterios := {}) : Ficha :=
-  match c.hijosComputablesTopeSeiscientos with
+  match c.computoHijosParaLimiteIncrementado with
   | true =>
     { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 600) }
       limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
       seProrratea := true
       condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 3 }],
-        [{ dato := .hijos, comparacion := .desde, valor := 2 }, { dato := .edad, comparacion := .hasta, valor := 3 }]] }
+        [{ dato := .hijos, comparacion := .desde, valor := 2 }]] }
   | false =>
     { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 600) }
       limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
       seProrratea := true
-      condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 3 }],
-        [{ dato := .hijos, comparacion := .desde, valor := 2 }]] }
+      condiciones := [[{ dato := .hijos, comparacion := .desde, valor := 2 }]] }
 
-example : (cuidadoHijosMenoresDosOMasHijos { hijosComputablesTopeSeiscientos := false }).importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 4, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : (cuidadoHijosMenoresDosOMasHijos { computoHijosParaLimiteIncrementado := false }).importe { edad := 4, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
 example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 4, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 4, hijos := 1, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 1, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 31000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 300 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 0 := by decide
-example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 4, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 1, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 300 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := euros 31000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 300 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 0 := by decide
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 3, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10): «600 euros si se tienen dos o más hijos de 3 o menos años de edad.»
+example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 2, hijos := 2, gasto := euros 2000, baseImponible := euros 20000 } = euros 600 := by decide
 
-/-- [Galicia 5.Seis] Discapacitados de 65 años o más que precisan ayuda de terceras personas.
+/-- [Galicia 5.Seis] Discapacidad de mayores de 65 años con ayuda de terceras personas.
 
 Condiciones del colectivo que comprueba el kernel (todas las líneas; en cada línea basta una):
 * edad al menos 65
 * grado discapacidad al menos 65
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El contribuyente debe precisar ayuda de terceras personas.
-* Debe acreditarse la necesidad de la ayuda de terceras personas.
-* El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
-* Las cantidades deducidas son las satisfechas a los terceros que prestan la ayuda.
+* El contribuyente precisa ayuda de terceras personas.
+* Se acredita la necesidad de la ayuda de terceras personas.
+* El contribuyente no es usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+* Las cantidades se han satisfecho a terceros, no a entidades residenciales públicas o concertadas.
+* La edad y el grado de discapacidad son los del propio contribuyente que deduce.
 
 Cifras y su texto literal:
-* `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros»
+* `cuantia.porcentaje`: «el 10 % de las cantidades satisfechas a los terceros»
 * `cuantia.tope_individual`: «con un límite máximo de 600 euros»
-* `limite_renta.individual`: «La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual»
+* `limite_renta.individual`: «no exceda de 22.000 euros en tributación individual»
 * `limite_renta.conjunta`: «o de 31.000 euros en tributación conjunta»
-* `condiciones[0][0].valor`: «Los contribuyentes de edad igual o superior a sesenta y cinco años»
-* `condiciones[1][0].valor`: «afectados por un grado de discapacidad igual o superior al 65 %»
+* `condiciones[0][0].valor`: «de edad igual o superior a sesenta y cinco años»
+* `condiciones[1][0].valor`: «un grado de discapacidad igual o superior al 65 %»
 
-Duda: El texto no precisa qué gastos o servicios cuentan como ayuda de terceras personas ni exige que sea continuada.
-Caso: Quien paga 3.000 euros a una asistencia puntual y 4.000 a servicio doméstico: el texto no aclara si ambos importes suman para el 10 %.
-Fuente: [Galicia 5.Seis].
-
-Duda: El texto no dice cómo se acredita el grado de discapacidad ni la necesidad de la ayuda.
-Caso: Un contribuyente con certificado de discapacidad del 65 % pero sin informe sobre la ayuda: el texto no resuelve si basta el certificado.
+Duda: El texto exige «precisar ayuda de terceras personas» pero no fija cómo se acredita ni qué grado de dependencia equivale.
+Caso: Contribuyente con gran invalidez reconocida que no aporta certificado de dependencia: el texto no permite decidir si cumple el requisito.
 Fuente: [Galicia 5.Seis]. -/
-def discapacidadMayores65AyudaTercerasPersonas : Ficha :=
-  { cuantia := .porcentual { porcentajePB := 1000, topeIndividual := some (euros 600) }
-    limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
-    condiciones := [[{ dato := .edad, comparacion := .desde, valor := 65 }],
-      [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 65 }]] }
+def discapacidadMayores65AyudaTercerasPersonas (c : Criterios := {}) : Ficha :=
+  match c.prorrateoPorCumplimientoParcial with
+  | true =>
+    { cuantia := .porcentual { porcentajePB := 1000, topeIndividual := some (euros 600) }
+      limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
+      condiciones := [[{ dato := .edad, comparacion := .desde, valor := 65 }],
+        [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 65 }]] }
+  | false =>
+    { cuantia := .porcentual { porcentajePB := 1000, topeIndividual := some (euros 600) }
+      limite := { individual := some (euros 22000), conjunta := some (euros 31000) }
+      seProrratea := true
+      condiciones := [[{ dato := .edad, comparacion := .desde, valor := 65 }],
+        [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 65 }]] }
 
+example : (discapacidadMayores65AyudaTercerasPersonas { prorrateoPorCumplimientoParcial := false }).importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 50 := by decide
+example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
 example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 100 := by decide
 example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 64, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
@@ -1022,7 +987,7 @@ example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, grado
 example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := eurosConCentimos 31000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 0 := by decide
 example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
 
-/-- [Galicia 5.Siete] Deducción por alquiler de vivienda habitual.
+/-- [Galicia 5.Siete] Alquiler de vivienda habitual.
 
 Integración en la cuota autonómica: grupo de exclusión mutua `alquilerViviendaHabitual`.
 
@@ -1033,29 +998,35 @@ Incrementos de la cuantía:
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El contribuyente debe ser arrendatario de la vivienda en la que tenga su vivienda habitual.
-* La edad se refiere al contribuyente y se mide en la fecha de devengo del impuesto.
+* La vivienda arrendada es la vivienda habitual del contribuyente.
+* La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.
+* El contribuyente constituyó el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.
+* La edad se mide en la fecha de devengo del impuesto.
 * En caso de tributación conjunta, el requisito de edad debe cumplirlo al menos uno de los cónyuges o, en su caso, el padre o la madre.
-* La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.
-* Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.
-* El grado de discapacidad que duplica las cuantías es el del arrendatario.
+* La discapacidad del incremento es la del arrendatario (contribuyente), no la de otro miembro de la unidad familiar.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrá deducir de la cuota íntegra autonómica el 10 %»
-* `cuantia.tope_individual`: «con un límite de 300 euros por contrato de arrendamiento»
+* `cuantia.tope_por_unidad`: «con un límite de 300 euros por contrato de arrendamiento»
 * `limite_renta.individual`: «no sea superior a 22.000 euros»
-* `condiciones[0][0].valor`: «sea igual o inferior a 35 años»
-* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
+* `condiciones[0][0].valor`: «Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años.»
 * `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-* `reparto_ejercicios`: «se prorrateará por partes iguales en la declaración de cada uno de ellos»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
-Duda: El texto fija el límite «por contrato de arrendamiento» sin aclarar si un contrato que abarca varios períodos impositivos permite aplicar 300 euros en cada uno o solo una vez por contrato.
-Caso: Arrendatario con un contrato de 2023 con prórroga en 2024: ¿aplica 300 euros en cada declaración anual o 300 euros por todo el contrato?
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (3).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html (consultado el 2026-12-10).
+
+Duda: El texto dice que se prorratea el importe total «sin exceder el límite establecido por contrato de arrendamiento», lo que sugiere que el límite se aplica antes del prorrateo, pero no aclara si el 10 % se calcula sobre el total de la renta pagada o sobre la parte de cada cotitular.
+Caso: Renta anual de 6.000 euros pagada por dos arrendatarios con derecho: ¿el 10 % se calcula sobre 6.000 (600, limitado a 300, y 150 para cada uno) o sobre los 3.000 imputables a cada uno (300 y 150 para cada uno)?
+Fuente: [Galicia 5.Siete].
+
+Duda: No se precisa si la duplicación por discapacidad alcanza también al límite por contrato o solo al porcentaje.
+Caso: Arrendatario con discapacidad del 33 % y 5.000 euros de alquiler: ¿el tope por contrato pasa a 600 euros o se mantiene en 300 euros aplicando el 20 % sobre la base?
 Fuente: [Galicia 5.Siete]. -/
 def alquilerViviendaHabitual (c : Criterios := {}) : Ficha :=
-  match c.limiteUnicoPorContratoProrrateado with
+  match c.prorrateoEnGananciales with
   | true =>
-    { cuantia := .porcentual { porcentajePB := 1000, topeIndividual := some (euros 300) }
+    { cuantia := .porcentual { porcentajePB := 1000, topePorUnidad := some (euros 300) }
       limite := { individual := some (euros 22000) }
       seProrratea := true
       condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 35 }]]
@@ -1063,23 +1034,29 @@ def alquilerViviendaHabitual (c : Criterios := {}) : Ficha :=
   | false =>
     { cuantia := .porcentual { porcentajePB := 1000, topePorUnidad := some (euros 300) }
       limite := { individual := some (euros 22000) }
-      seProrratea := true
       condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 35 }]]
       incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
-example : (alquilerViviendaHabitual { limiteUnicoPorContratoProrrateado := false }).importe { edad := 35, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
-example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 300 := by decide
+example : (alquilerViviendaHabitual { prorrateoEnGananciales := false }).importe { edad := 35, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
+example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 50 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 100 := by decide
 example : alquilerViviendaHabitual.importe { edad := 36, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gradoDiscapacidad := 33, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gradoDiscapacidad := 32, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 100 := by decide
-example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 300 := by decide
+example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 900 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 100 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 50 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10): «Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta.»
+example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 4000, baseImponible := euros 18000 } = euros 300 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10): «El 10 por 100 de las cantidades satisfechas durante el período impositivo en concepto de alquiler de la vivienda habitual.»
+example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 2000, baseImponible := euros 15000 } = euros 200 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10): «Las cuantías fijadas para esta deducción se duplicarán en caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 por 100.»
+example : alquilerViviendaHabitual.importe { edad := 30, gradoDiscapacidad := 40, gasto := euros 1000, baseImponible := euros 15000 } = euros 200 := by decide
 
-/-- [Galicia 5.Siete] Deducción por alquiler de vivienda habitual con dos o más hijos menores de edad.
+/-- [Galicia 5.Siete] Alquiler de vivienda habitual con dos o más hijos menores de edad.
 
 Integración en la cuota autonómica: grupo de exclusión mutua `alquilerViviendaHabitual`.
 
@@ -1091,114 +1068,120 @@ Incrementos de la cuantía:
 * +100 % si grado discapacidad al menos 33
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Se mantienen todos los requisitos de la deducción general: ser arrendatario de la vivienda habitual, contrato posterior al 1 de enero de 2003 y constitución del depósito de la fianza o copia compulsada de la denuncia ante el Instituto Gallego de la Vivienda y Suelo.
-* El contribuyente debe tener dos o más hijos y todos los hijos contados deben ser menores de edad; el dato «hijos» cuenta únicamente los hijos menores de edad del contribuyente.
-* La edad se refiere al contribuyente y se mide en la fecha de devengo del impuesto.
+* El contribuyente tiene dos o más hijos menores de edad.
+* La vivienda arrendada es la vivienda habitual del contribuyente.
+* La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.
+* El contribuyente constituyó el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.
+* La edad se mide en la fecha de devengo del impuesto.
 * En caso de tributación conjunta, el requisito de edad debe cumplirlo al menos uno de los cónyuges o, en su caso, el padre o la madre.
-* El grado de discapacidad que duplica las cuantías es el del arrendatario.
+* La discapacidad del incremento es la del arrendatario (contribuyente), no la de otro miembro de la unidad familiar.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «que será del 20 % con un límite de 600 euros si tiene dos o más hijos menores de edad»
-* `cuantia.tope_individual`: «con un límite de 600 euros si tiene dos o más hijos menores de edad»
+* `cuantia.tope_por_unidad`: «un límite de 600 euros si tiene dos o más hijos menores de edad»
 * `limite_renta.individual`: «no sea superior a 22.000 euros»
-* `condiciones[0][0].valor`: «sea igual o inferior a 35 años»
+* `condiciones[0][0].valor`: «Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años.»
 * `condiciones[1][0].valor`: «si tiene dos o más hijos menores de edad»
-* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 * `incrementos[0].si[0].valor`: «un grado de discapacidad igual o superior al 33 %»
-* `reparto_ejercicios`: «se prorrateará por partes iguales en la declaración de cada uno de ellos»
+* `incrementos[0].aumento_porcentaje`: «Las cuantías fijadas por esta deducción se duplicarán»
 
-Duda: El texto eleva la cuantía con «dos o más hijos menores de edad», pero el dato estructurado «hijos» no distingue la edad de los hijos, por lo que la comprobación de que sean menores de edad queda como requisito no comprobable por el kernel.
-Caso: Arrendatario de 30 años con dos hijos de 25 y 27 años: la condición hijos ≥ 2 se cumple en la ficha, pero no debería dar derecho al 20 %.
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html (consultado el 2026-12-10).
+
+Duda: El texto no aclara si el límite por contrato de 600 euros se aplica antes o después del prorrateo entre cotitulares.
+Caso: Renta anual de 5.000 euros con dos hijos menores y dos arrendatarios con derecho: ¿750 euros a cada uno (20 % de 5.000 = 1.000, limitado a 600, prorrateado) o 300 euros a cada uno (20 % de 2.500, prorrateado del total ya limitado)?
 Fuente: [Galicia 5.Siete].
 
-Duda: El texto no aclara si los hijos deben convivir con el arrendatario ni si deben depender de él, ni si se computan los hijos de ambos cónyuges en tributación conjunta.
-Caso: Contribuyente de 33 años con dos hijos menores que no conviven con él: el texto no permite decidir si eleva el porcentaje al 20 %.
-Fuente: [Galicia 5.Siete].
-
-Duda: El límite «por contrato de arrendamiento» no se aclara respecto de contratos que abarcan varios períodos impositivos.
-Caso: Contrato plurianual con prórroga: ¿600 euros por cada declaración anual o 600 euros por todo el contrato?
+Duda: No se precisa si la duplicación por discapacidad se aplica simultáneamente a la variante con dos o más hijos menores de edad.
+Caso: Arrendatario con dos hijos menores y discapacidad del 33 %, con 4.000 euros de alquiler: ¿el 40 % con tope de 1.200 euros o el 20 % con tope de 600 euros duplicado solo en el porcentaje?
 Fuente: [Galicia 5.Siete]. -/
-def alquilerViviendaHabitualDosOMasHijosMenores : Ficha :=
-  { cuantia := .porcentual { porcentajePB := 2000, topeIndividual := some (euros 600) }
-    limite := { individual := some (euros 22000) }
-    seProrratea := true
-    condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 35 }],
-      [{ dato := .hijos, comparacion := .desde, valor := 2 }]]
-    incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+def alquilerViviendaHabitualDosOMasHijosMenores (c : Criterios := {}) : Ficha :=
+  match c.edadExigibleEnModalidadAgravada with
+  | true =>
+    { cuantia := .porcentual { porcentajePB := 2000, topePorUnidad := some (euros 600) }
+      limite := { individual := some (euros 22000) }
+      seProrratea := true
+      condiciones := [[{ dato := .edad, comparacion := .hasta, valor := 35 }],
+        [{ dato := .hijos, comparacion := .desde, valor := 2 }]]
+      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
+  | false =>
+    { cuantia := .porcentual { porcentajePB := 2000, topePorUnidad := some (euros 600) }
+      limite := { individual := some (euros 22000) }
+      seProrratea := true
+      condiciones := [[{ dato := .hijos, comparacion := .desde, valor := 2 }]]
+      incrementos := [{ si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }], porcentajePB := 20000 }] }
 
+example : (alquilerViviendaHabitualDosOMasHijosMenores { edadExigibleEnModalidadAgravada := false }).importe { edad := 36, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
+example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 36, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 36, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 1, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, gradoDiscapacidad := 33, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 400 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, gradoDiscapacidad := 32, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
-example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 600 := by decide
+example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 1200 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1800 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000, baseImponible := euros 22000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000, baseImponible := eurosConCentimos 22000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
 example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 1000, baseImponible := euros 11000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html, consultado el 2026-12-10): «Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por »
+example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 32, hijos := 2, gasto := euros 5000, baseImponible := euros 20000 } = euros 600 := by decide
 
-/-- [Galicia 5.Ocho] Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos.
+/-- [Galicia 5.Ocho] Nuevas tecnologías en los hogares gallegos.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El contribuyente debe acceder a internet mediante la contratación de líneas de alta velocidad.
-* La deducción solo puede aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.
+* El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.
+* La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.
 * La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.
-* La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.
+* La línea contratada no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.
 * No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.
-* No se aplica cuando el contribuyente mantenga al mismo tiempo otras líneas contratadas en ejercicios anteriores.
-* El límite máximo se aplica al conjunto de todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente; por tanto, el tope es global y no se multiplica por cada línea contratada.
+* No se aplica cuando se contrata la conexión a una línea de alta velocidad y el contribuyente mantiene, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.
+* El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión o a varios que se mantengan simultáneamente.
+* La base de la deducción son las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales»
-* `cuantia.tope_individual`: «con un límite máximo de 100 euros y según los requisitos siguientes»
-* `cuantia.tope_conjunta`: «con un límite máximo de 100 euros y según los requisitos siguientes»
+* `cuantia.tope_individual`: «con un límite máximo de 100 euros»
 
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html (consultado el 2026-12-10).
+Duda: El texto no dice cómo se aplica la deducción cuando varias personas satisfacen las cantidades de un mismo contrato, ni si el límite de 100 euros es único por contrato o por contribuyente: la deducción recae sobre las cantidades satisfechas por cada contribuyente y no autoriza a uno solo a aplicarla sobre el total pagado por todos.
+Caso: Dos contribuyentes que satisfacen a medias 400 euros de cuota de alta y cuotas mensuales: uno de ellos no puede deducir el 30 % de los 400 euros con el tope de 100 euros, porque eso duplicaría la deducción agregada por encima del 30 % realmente satisfecho.
+Fuente: [Galicia 5.Ocho].
 
-Duda: El texto fija un único límite de 100 euros sobre las cantidades satisfechas en el ejercicio y no aclara si en tributación conjunta cada cónyuge titular de su propia línea puede aplicar el límite completo.
-Caso: Matrimonio en tributación conjunta, cada cónyuge titular de una línea contratada en el mismo ejercicio, 800 euros de gasto: la deducción sería 100 euros en total si el tope es único por unidad familiar y 200 euros si cada titular aplica su propio límite.
+Duda: El texto no aclara el tratamiento de la parte del año posterior a la firma del contrato cuando la conexión se suscribe a lo largo del ejercicio.
+Caso: Contrato firmado en noviembre: el texto no indica si la deducción se limita a las cuotas mensuales satisfechas desde la firma o si alcanza a todo el ejercicio.
 Fuente: [Galicia 5.Ocho]. -/
-def nuevasTecnologiasHogares (c : Criterios := {}) : Ficha :=
-  match c.prorrateoEntreCotitulares with
-  | true =>
-    { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 100), topeConjunto := some (euros 100) } }
-  | false =>
-    { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 100), topeConjunto := some (euros 100) }
-      seProrratea := true }
+def nuevasTecnologiasHogares : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 100) } }
 
-example : (nuevasTecnologiasHogares { prorrateoEntreCotitulares := false }).importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 50 := by decide
-example : nuevasTecnologiasHogares.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
 example : nuevasTecnologiasHogares.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 100 := by decide
 example : nuevasTecnologiasHogares.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 100 := by decide
 example : nuevasTecnologiasHogares.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
-example : nuevasTecnologiasHogares.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, conjunta := true } = euros 100 := by decide
 example : nuevasTecnologiasHogares.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 100 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html, consultado el 2026-12-10): «si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción»
-example : nuevasTecnologiasHogares.importe { gasto := euros 400, conjunta := true, compartida := true } = euros 100 := by decide
 
 /-- [Galicia 5.Nueve.1] Inversión en acciones o participaciones de entidades nuevas o de reciente creación.
 
 Integración en la cuota autonómica: grupo de exclusión mutua `inversionEntidadesNuevas`.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* La inversión se realiza como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.
-* La participación del contribuyente, computada junto con las del cónyuge o personas unidas por razón de parentesco en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social de la sociedad objeto de la inversión o de sus derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.
-* El límite máximo de participación en el capital social no se aplica en el caso de sociedades laborales o cooperativas compuestas únicamente por dos personas socias, mientras se mantenga esta circunstancia.
-* La entidad en la que se materializa la inversión debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.
-* La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no ha de tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con el artículo 4.8.º Dos.a) de la Ley 19/1991.
-* La entidad debe contar, como mínimo, con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.
-* En caso de ampliación de capital, la sociedad mercantil debe haber sido constituida en los tres años anteriores a la fecha de la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse al menos en una persona en los veinticuatro meses siguientes a la fecha del inicio del periodo impositivo del impuesto sobre sociedades en que se realizó la ampliación, manteniéndose el incremento durante otros veinticuatro meses.
-* Para el cálculo de la plantilla media total de la empresa y de su incremento se toman las personas empleadas en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa.
-* Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.
+* La inversión debe realizarse en sociedades anónimas, limitadas, sociedades laborales o cooperativas, como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.
+* La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral hasta el tercer grado, debe situarse dentro de los límites mínimo y máximo de participación en el capital social o en los derechos de voto y mantenerse así durante los tres años siguientes a la constitución o ampliación; el límite máximo no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.
+* La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.
+* La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.
+* La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.
+* Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse y mantenerse conforme al apartado 1.b).4.
+* Las operaciones deben formalizarse en escritura pública, con especificación de la identidad de los inversores y del importe de la inversión respectiva.
 * Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «el 30 % de las cantidades invertidas durante el ejercicio»
-* `cuantia.tope_individual`: «podrán deducir en la cuota íntegra autonómica, y con límite de 6.000 euros»
+* `cuantia.tope_individual`: «con límite de 6.000 euros»
 
-Duda: El texto no aclara si el límite de 6.000 euros opera sobre el importe de la deducción o sobre la base invertida; se ha entendido que limita la deducción, porque se intercala entre la cuota íntegra y el porcentaje.
-Caso: Inversión de 30.000 euros: como límite de la deducción da 6.000 euros; si limitara la base, daría 9.000 euros (30 % de 30.000).
+Duda: El texto no aclara si el límite de 6.000 euros es por ejercicio, por sociedad o por conjunto de inversiones del ejercicio.
+Caso: Contribuyente que invierte 30.000 euros en dos sociedades nuevas distintas: con tope por ejercicio deduce 6.000; con tope por sociedad, 12.000.
+Fuente: [Galicia 5.Nueve.1].
+
+Duda: El texto no dice si la deducción se prorratea cuando la participación se adquiere en varios ejercicios o se mantiene solo parte del año.
+Caso: Inversión formalizada en diciembre: no se indica si procede la parte proporcional por días.
 Fuente: [Galicia 5.Nueve.1]. -/
 def inversionEntidadesNuevas : Ficha :=
   { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 6000) } }
@@ -1208,32 +1191,66 @@ example : inversionEntidadesNuevas.importe { gasto := euros 1000000, baseImponib
 example : inversionEntidadesNuevas.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : inversionEntidadesNuevas.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 300 := by decide
 
-/-- [Galicia 5.Diez.1] Inversión en entidades nuevas o de reciente creación y préstamo o garantía a las mismas.
+/-- [Galicia 5.Nueve.1] [Galicia 5.Nueve.2] Inversión en entidades nuevas o de reciente creación: incremento adicional para PYME innovadora, IEBT o participada por universidades.
+
+Integración en la cuota autonómica: grupo de exclusión mutua `inversionEntidadesNuevas`.
+
+Requisitos que se dan por acreditados en `Situacion.requisitos`:
+* Deben cumplirse todos los requisitos del apartado 1 de la deducción.
+* La sociedad debe acreditar ser pequeña y mediana empresa innovadora de acuerdo con la Orden ECC/1087/2015, de 5 de junio, o
+* La sociedad debe acreditar ser sociedad promotora de un proyecto empresarial con calificación como iniciativa de empleo de base tecnológica (IEBT) conforme al Decreto 56/2007, de 15 de marzo, e inscrita en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica, o
+* La sociedad debe estar participada por universidades u organismos de investigación.
+* Basta que concurra una de las circunstancias anteriores; esta ficha recoge únicamente el incremento adicional del 15 % con su límite propio, que se suma al 30 % de la ficha general, y el contribuyente no aplica dos veces la deducción.
+
+Cifras y su texto literal:
+* `cuantia.porcentaje`: «podrá incrementarse en un 15 % adicional, con límite de 9.000 euros»
+* `cuantia.tope_individual`: «podrá incrementarse en un 15 % adicional, con límite de 9.000 euros»
+
+Duda: El texto no aclara si el límite de 9.000 euros es el tope del incremento adicional o el tope conjunto de la deducción incrementada; por eso aquí se formaliza como límite propio del incremento.
+Caso: Inversión de 30.000 euros en una PYME innovadora: si el tope de 9.000 es el del incremento, el total puede llegar a 15.000 (6.000 + 9.000); si es el tope único de la deducción incrementada, el total es 9.000.
+Fuente: [Galicia 5.Nueve.1] [Galicia 5.Nueve.2].
+
+Duda: El texto no aclara si las tres circunstancias del apartado 2 son alternativas entre sí y si su concurrencia multiplica el incremento.
+Caso: Sociedad PYME innovadora participada además por una universidad: no se dice si el incremento sigue siendo un 15 % adicional o se duplica.
+Fuente: [Galicia 5.Nueve.1] [Galicia 5.Nueve.2]. -/
+def inversionEntidadesNuevasIncrementada : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 1500, topeIndividual := some (euros 9000) } }
+
+example : inversionEntidadesNuevasIncrementada.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 150 := by decide
+example : inversionEntidadesNuevasIncrementada.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 9000 := by decide
+example : inversionEntidadesNuevasIncrementada.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
+example : inversionEntidadesNuevasIncrementada.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
+
+/-- [Galicia 5.Diez.1] Inversión en acciones o participaciones de entidades nuevas o de reciente creación y su financiación.
 
 Integración en la cuota autonómica: grupo de exclusión mutua `inversionEntidadesNuevas`; incompatible con `5.Nueve`, `5.Once`.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* La participación del contribuyente, computada junto con la del cónyuge o parientes en línea directa o colateral hasta el tercer grado, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.
-* En caso de préstamo o garantía no se exige participación en el capital, pero si existe no puede ser superior al 40 %, con los mismos límites temporales.
-* El importe prestado o garantizado por el contribuyente debe ser superior al 1 % del patrimonio neto de la sociedad.
-* El límite máximo de participación no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.
-* El préstamo debe otorgarse o la garantía constituirse en el ejercicio en que se constituye la sociedad o se amplía el capital.
+* La base de la deducción son las cantidades invertidas, prestadas o garantizadas personalmente por el contribuyente durante el ejercicio, y en préstamos o garantías la operación debe otorgarse en el ejercicio en que se constituye la sociedad o se amplía su capital.
+* La participación del contribuyente, computada junto con la del cónyuge o de las personas unidas por parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.
+* En caso de préstamo o garantía no se exige participación en el capital, pero si existe no puede superar el 40 % con los mismos límites temporales, y el importe prestado o garantizado por el contribuyente tiene que ser superior al 1 % del patrimonio neto de la sociedad.
+* El límite máximo de participación en el capital no se aplica en sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esta circunstancia.
 * La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.
-* La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.
-* La entidad debe contar como mínimo con una persona ocupada con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con duración mínima de un año y formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo sociedades laborales y cooperativas.
-* Si la inversión se realiza mediante ampliación de capital o el préstamo o garantía se realiza en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y, durante los veinticuatro meses siguientes a la fecha de inicio del periodo impositivo del Impuesto sobre Sociedades en que se realizó la ampliación, su plantilla media con residencia habitual en Galicia debe haberse incrementado al menos en una persona respecto a la plantilla media de los doce meses anteriores, manteniéndose dicho incremento durante otros doce meses, salvo sociedades laborales y cooperativas.
-* El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad durante diez años, salvo sociedades laborales y cooperativas.
-* Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los contribuyentes que aplican la deducción y el importe de la operación.
-* Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un mínimo de tres años siguientes a la constitución o ampliación; los préstamos deben tener plazo superior a cinco años sin amortizar más del 20 % anual del principal prestado; las garantías deben extenderse a toda la vigencia de la operación garantizada, no inferior a cinco años.
-* El límite de 20.000 euros es único y conjunto para la inversión y para el préstamo o garantía, no un límite separado para cada modalidad.
-* La deducción es incompatible, para las mismas inversiones, con las deducciones de los números 9 y 11 de este artículo.
+* La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario conforme al artículo 4.8.ºDos.a) de la Ley 19/1991.
+* La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con duración mínima de un año y formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo sociedades laborales o cooperativas.
+* En ampliaciones de capital, o en préstamos o garantías realizados en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y, durante los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades en que se realizó la ampliación, incrementar su plantilla media con residencia habitual en Galicia en al menos una persona respecto a los doce meses anteriores, manteniendo el incremento otros doce meses, salvo sociedades laborales o cooperativas.
+* Para calcular la plantilla media y su incremento se toman las personas empleadas según la legislación laboral, ponderando la jornada contratada respecto de la jornada completa.
+* El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección, ni mantener relación laboral con la entidad, durante diez años, salvo en sociedades laborales o cooperativas.
+* Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación respectiva.
+* Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.
+* Los préstamos deben referirse a operaciones de financiación con plazo superior a cinco años y no pueden amortizar una cantidad superior al 20 % anual del importe del principal prestado.
+* Las garantías deben extenderse a todo el tiempo de vigencia de la operación garantizada, con un mínimo de cinco años.
 
 Cifras y su texto literal:
-* `cuantia.porcentaje`: «El 30 % de las cantidades invertidas durante el ejercicio»
-* `cuantia.tope_individual`: «con límite conjunto de 20.000 euros»
+* `cuantia.porcentaje`: «El 30 % de las cantidades invertidas durante el ejercicio en la adquisición de capital social»
+* `cuantia.tope_individual`: «podrán deducir en la cuota íntegra autonómica, y con límite conjunto de 20.000 euros»
 
-Duda: el texto no aclara si el límite de 35.000 euros del número 2 se acumula al límite conjunto de 20.000 euros del número 1 o si lo sustituye
-Caso: con 200.000 euros invertidos en una pyme innovadora, la deducción sería 55.000 euros si los límites se acumulan y 35.000 euros si el de 35.000 sustituye al de 20.000
+Duda: El texto no aclara si el límite conjunto de 20.000 euros es por ejercicio y por contribuyente o por declaración, ni cómo se reparte entre cónyuges que invierten.
+Caso: Matrimonio en tributación individual en el que ambos cónyuges invierten 50.000 euros cada uno: si el límite es por contribuyente el máximo es 15.000 euros para cada uno (30 % de 50.000, con tope de 20.000); si es por declaración, 20.000 en total.
+Fuente: [Galicia 5.Diez.1].
+
+Duda: El texto no precisa sobre qué importe se aplica el 30 % en las garantías, si sobre el importe garantizado o sobre el importe del préstamo dispuesto.
+Caso: Contribuyente que garantiza personalmente un préstamo de 100.000 euros del que solo se dispone 40.000: la base es 100.000 o 40.000, con 30.000 o 12.000 euros de deducción antes del tope.
 Fuente: [Galicia 5.Diez.1]. -/
 def inversionEntidadesNuevasRecienteCreacion : Ficha :=
   { cuantia := .porcentual { porcentajePB := 3000, topeIndividual := some (euros 20000) } }
@@ -1243,34 +1260,26 @@ example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 1000
 example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 300 := by decide
 
-/-- [Galicia 5.Diez.2] Incremento adicional del 15 % por inversión en entidades innovadoras, de base tecnológica o participadas por universidades.
+/-- [Galicia 5.Diez.2] Inversión en entidades nuevas o de reciente creación innovadoras, IEBT o participadas por universidades u organismos de investigación.
 
 Integración en la cuota autonómica: grupo de exclusión mutua `inversionEntidadesNuevas`; incompatible con `5.Nueve`, `5.Once`.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Deben cumplirse todos los requisitos del número 1 de este artículo.
-* El porcentaje de esta ficha es adicional al del número 1, de modo que la deducción total por la misma inversión es la suma de ambos porcentajes, sin que el texto permita aplicar uno solo de ellos.
-* La sociedad anónima, limitada, laboral o cooperativa debe acreditar ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio, con inscripción en el Registro de la Pequeña y Mediana Empresa Innovadora.
-* O bien la sociedad debe acreditar ser promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, inscrito en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica.
-* O bien la sociedad debe estar participada por universidades u organismos de investigación.
-* Basta con que concurra una de las tres circunstancias anteriores y se trate de adquisición de acciones o participaciones por constitución o ampliación de capital.
+* Deben cumplirse todos los requisitos del número 1 del artículo 5.Diez para las mismas inversiones.
+* La inversión debe ser adquisición de acciones o participaciones sociales por acuerdos de constitución o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales o cooperativas.
+* La entidad debe acreditar ser pequeña y mediana empresa innovadora de acuerdo con la Orden ECC/1087/2015, de 5 de junio, o bien acreditar ser sociedad promotora de un proyecto empresarial con calificación de iniciativa de empleo de base tecnológica inscrita en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica conforme al Decreto 56/2007, de 15 de marzo, o bien estar participada por universidades u organismos de investigación.
+* El 15 % de este número es un incremento adicional del 30 % del número 1 sobre la misma inversión, de modo que el porcentaje total aplicable es el 45 %, y el límite de 35.000 euros es el máximo de la deducción resultante de la suma, no un tope que se acumule al de 20.000 euros del número 1.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán incrementarse en un 15 % adicional»
 * `cuantia.tope_individual`: «con límite de 35.000 euros»
 
-Duda: el texto no especifica si el incremento del 15 % adicional se aplica a las cantidades prestadas o garantizadas o solo a las invertidas en capital, pues las tres circunstancias del número 2 se refieren a la adquisición de acciones o participaciones
-Caso: un préstamo de 100.000 euros a una pyme innovadora: la deducción sería 45.000 euros si el incremento alcanza al préstamo y 30.000 euros si solo alcanza a la adquisición de capital
+Duda: El número 2 no escribe el porcentaje total ni aclara si el límite de 35.000 euros sustituye o se suma al límite conjunto de 20.000 euros del número 1; aquí se lee como límite único de la deducción incrementada, conforme al criterio de la guía de la AEAT.
+Caso: Inversión de 150.000 euros en una PYME innovadora: con el 45 % y tope único de 35.000 euros la deducción es 35.000 euros; si el 15 % con tope de 35.000 se acumulara al 30 % con tope de 20.000, saldrían 55.000 euros.
 Fuente: [Galicia 5.Diez.2]. -/
-def inversionEntidadesInnovadoras (c : Criterios := {}) : Ficha :=
-  match c.topeDelIncrementoSumaOSustituyeLimiteConjunto with
-  | true =>
-    { cuantia := .porcentual { porcentajePB := 1500, topeIndividual := some (euros 35000) } }
-  | false =>
-    { cuantia := .porcentual { porcentajePB := 1500, topeConjunto := some (euros 35000) } }
+def inversionEntidadesInnovadoras : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 1500, topeIndividual := some (euros 35000) } }
 
-example : (inversionEntidadesInnovadoras { topeDelIncrementoSumaOSustituyeLimiteConjunto := false }).importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 150000 := by decide
-example : inversionEntidadesInnovadoras.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 35000 := by decide
 example : inversionEntidadesInnovadoras.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 150 := by decide
 example : inversionEntidadesInnovadoras.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 35000 := by decide
 example : inversionEntidadesInnovadoras.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
@@ -1320,27 +1329,24 @@ example : inversionEmpresasEnExpansionMab.importe { gasto := euros 1000000, base
 example : inversionEmpresasEnExpansionMab.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : inversionEmpresasEnExpansionMab.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = eurosConCentimos 18 75 := by decide
 
-/-- [Galicia 5.Doce.1] [Galicia 5.Doce.2] Donaciones para investigación, desarrollo científico e innovación tecnológica.
+/-- [Galicia 5.Doce.1] Donaciones para investigación y desarrollo científico e innovación tecnológica.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El donativo debe ser monetario, no en especie.
-* El donativo debe hacerse a centros de investigación adscritos a universidades gallegas.
-* También puede hacerse a centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia que tengan por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.
-* También puede hacerse a entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, siempre que tengan la consideración de organismo de investigación y difusión de conocimientos conforme al artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014.
+* El donativo debe ser monetario; los donativos en especie no dan derecho a la deducción.
+* El donativo debe hacerse a favor de centros de investigación adscritos a universidades gallegas.
+* También son beneficiarios los centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia.
+* En ambos casos, el centro beneficiario debe tener por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.
+* También son beneficiarias las entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.
+* En el caso de entidades acogidas a la Ley 49/2002, deben tener la consideración de organismo de investigación y difusión de conocimientos con arreglo al artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014.
 * La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad.
-* Las entidades beneficiarias deben enviar a la Agencia Tributaria de Galicia, dentro de los primeros veinte días de cada año, una relación de las personas físicas que efectuaron donativos durante el año anterior, con indicación de las cantidades donadas por cada una de estas personas.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica del impuesto el 25 %»
 * `cuantia.tope_cuota_porcentaje`: «hasta el límite del 10 % de dicha cuota»
 
-Duda: El texto no dice si el 25 % se aplica sobre el total de donativos del ejercicio sumando varias entidades beneficiarias o donativo a donativo.
-Caso: Un contribuyente dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: no se aclara si la base es 2.000 euros o si cada donativo se computa por separado a efectos del límite del 10 % de la cuota.
-Fuente: [Galicia 5.Doce.1] [Galicia 5.Doce.2].
-
-Duda: El texto no fija dónde se computa el límite del 10 % de la cuota íntegra autonómica cuando concurren otras deducciones autonómicas con tope de cuota.
-Caso: Un contribuyente con cuota íntegra autonómica de 3.000 euros y varias deducciones con límite porcentual de cuota: el resultado del tope del 10 % depende de la cuota sobre la que se calcule.
-Fuente: [Galicia 5.Doce.1] [Galicia 5.Doce.2]. -/
+Duda: El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todos los donativos del ejercicio o a cada donativo por separado.
+Caso: Contribuyente que dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: cambia el resultado según se aplique un único límite del 10 % al total o uno por cada donativo.
+Fuente: [Galicia 5.Doce.1]. -/
 def donacionesInvestigacionDesarrollo : Ficha :=
   { cuantia := .porcentual { porcentajePB := 2500 }
     topeCuota := some 1000 }
@@ -1427,49 +1433,33 @@ example : rehabilitacionCentrosHistoricos.importe { gasto := euros 1000, baseImp
 Integración en la cuota autonómica: incompatible con `5.Nueve`, `5.Diez`, `5.Once`.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* La inversión debe consistir en la adquisición de capital social por constitución de sociedades o ampliación de capital, o cualquier aportación a reservas, en sociedades de fomento forestal reguladas en la Ley 7/2012 de montes de Galicia u otro tipo de sociedades de gestión conjunta.
-* La inversión puede consistir también en la adquisición de capital social o aportación a reservas en entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra que tengan por objeto exclusivo actividades agrarias.
-* La inversión puede consistir en la adquisición de capital social o aportación a reservas en entidades que tengan por objeto la movilización o recuperación de las tierras agrarias de Galicia al amparo de los instrumentos de la Ley 11/2021 de recuperación de la tierra agraria de Galicia.
-* También dan derecho a la deducción los préstamos realizados a favor de las entidades citadas y las garantías que el contribuyente constituya personalmente a favor de estas entidades.
-* También dan derecho a la deducción las aportaciones que los socios capitalistas realicen a cuentas en participación constituidas para el desarrollo de actividades agrarias en las que el partícipe gestor sea alguna de las entidades citadas.
+* Las cantidades deben destinarse en el ejercicio a alguna de las inversiones de las letras a), b) y c): capital social o aportaciones a reservas de sociedades de fomento forestal y de gestión conjunta, entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra con objeto exclusivo agrario y entidades de movilización o recuperación de tierras agrarias; préstamos y garantías personales a favor de esas entidades; y aportaciones de socios capitalistas a cuentas en participación cuyo partícipe gestor sea una de esas entidades.
 * Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.
-* Las inversiones deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de cinco años, computado desde el día siguiente a la fecha de formalización en escritura pública.
-* En las operaciones de financiación el plazo de vencimiento debe ser igual o superior a cinco años, sin que se pueda amortizar más del 20 % anual del importe del principal.
-* Durante ese mismo plazo de cinco años deben mantenerse las garantías constituidas.
-* El contribuyente puede formar parte del consejo de administración de la sociedad en que materializó la inversión, pero no puede llevar a cabo funciones ejecutivas ni de dirección durante diez años, ni mantener una relación laboral con la entidad objeto de la inversión durante ese mismo plazo, excepto en sociedades laborales o sociedades cooperativas.
-* El límite de 20.000 euros es un límite conjunto de la deducción, con independencia del número de miembros de la unidad familiar que hayan realizado las inversiones.
+* Las inversiones deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cinco años, computado desde el día siguiente a la formalización en escritura pública.
+* En las operaciones de financiación, el plazo de vencimiento debe ser igual o superior a cinco años y no se puede amortizar más del 20 % anual del importe del principal.
+* Durante esos cinco años deben mantenerse las garantías constituidas.
+* El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección, ni mantener relación laboral con la entidad, durante diez años, salvo en sociedades laborales o sociedades cooperativas.
 
 Cifras y su texto literal:
-* `cuantia.porcentaje`: «el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes que destinen en el ejercicio»
-* `cuantia.tope_conjunta`: «con un límite conjunto de 20.000 euros»
+* `cuantia.porcentaje`: «el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes»
+* `cuantia.tope_individual`: «con un límite conjunto de 20.000 euros»
+* `cuantia.tope_conjunta`: «íntegra autonómica, y con un límite conjunto de 20.000 euros, el 20 % de las cantidades o, en caso de aportaciones no dinerarias,»
 
-Duda: El texto no indica el efecto de incumplir el plazo de mantenimiento de cinco años ni de amortizar más del 20 % anual en las operaciones de financiación.
-Caso: Un contribuyente que amortiza el 30 % del principal en el segundo año: el texto no dice si debe regularizar la deducción practicada ni en qué ejercicio.
+Duda: El texto no aclara a qué se refiere el «límite conjunto» ni a quién se imputa: si es un tope único del ejercicio que se reparte entre todas las inversiones de las letras a), b) y c), o si se aplica a cada contribuyente o a cada unidad familiar con derecho.
+Caso: Un contribuyente que aporta 60.000 euros en capital social y 60.000 euros en préstamos a la misma entidad: si el tope es conjunto para todas las inversiones, deduce 20.000 euros; si fuera por operación, la cifra cambiaría. Y dos hermanos de unidades familiares distintas que invierten en la misma ampliación de capital: con la lectura por unidad familiar cada uno deduce hasta 20.000 euros; con un tope único compartido entre todos los partícipes de la operación, solo 20.000 euros entre ambos.
+Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2].
+
+Duda: No se fija base máxima de deducción ni tope expresado en porcentaje de la cuota íntegra autonómica; el único límite cuantitativo es el importe conjunto.
+Caso: Una aportación de 150.000 euros con cuota íntegra autonómica de 5.000 euros: la deducción resultante (20 % = 30.000 euros) queda en 20.000 euros por el tope, y la parte no aplicada depende de la cuota líquida, extremo que el texto no regula.
 Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]. -/
 def inversionEmpresasActividadesAgrarias (c : Criterios := {}) : Ficha :=
-  match c.topeUnidadFamiliarVsPorDeclarante, c.topeConjuntoLimitaLaDeduccion, c.limiteConjuntoPorContribuyente with
-  | true, true, true =>
+  match c.alcanceLimiteConjuntoUnidadFamiliar with
+  | true =>
     { cuantia := .porcentual { porcentajePB := 2000, topeConjunto := some (euros 20000) } }
-  | true, true, false =>
+  | false =>
     { cuantia := .porcentual { porcentajePB := 2000, topeIndividual := some (euros 20000) } }
-  | true, false, true =>
-    { cuantia := .porcentual { porcentajePB := 2000, baseMaxima := some (euros 20000) } }
-  | true, false, false =>
-    { cuantia := .porcentual { porcentajePB := 2000, baseMaxima := some (euros 20000), topeIndividual := some (euros 20000) } }
-  | false, true, true =>
-    { cuantia := .porcentual { porcentajePB := 2000, topeIndividual := some (euros 20000) } }
-  | false, true, false =>
-    { cuantia := .porcentual { porcentajePB := 2000, topeIndividual := some (euros 20000) } }
-  | false, false, true =>
-    { cuantia := .porcentual { porcentajePB := 2000, baseMaxima := some (euros 20000), topeIndividual := some (euros 20000) } }
-  | false, false, false =>
-    { cuantia := .porcentual { porcentajePB := 2000, baseMaxima := some (euros 20000), topeIndividual := some (euros 20000) } }
 
-example : (inversionEmpresasActividadesAgrarias { topeUnidadFamiliarVsPorDeclarante := false }).importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 20000 := by decide
-example : inversionEmpresasActividadesAgrarias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 200000 := by decide
-example : (inversionEmpresasActividadesAgrarias { topeConjuntoLimitaLaDeduccion := false }).importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4000 := by decide
-example : inversionEmpresasActividadesAgrarias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 200000 := by decide
-example : (inversionEmpresasActividadesAgrarias { limiteConjuntoPorContribuyente := false }).importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 20000 := by decide
+example : (inversionEmpresasActividadesAgrarias { alcanceLimiteConjuntoUnidadFamiliar := false }).importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 20000 := by decide
 example : inversionEmpresasActividadesAgrarias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 200000 := by decide
 example : inversionEmpresasActividadesAgrarias.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 200 := by decide
 example : inversionEmpresasActividadesAgrarias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 200000 := by decide
@@ -1738,59 +1728,49 @@ example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 1010
 example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 20100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 4000 := by decide
 example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 30100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 6000 := by decide
 
-/-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] Adecuación de inmueble vacío para arrendarlo como vivienda.
+/-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] Adecuación de inmueble vacío para arrendamiento como vivienda.
 
-Integración en la cuota autonómica: arrastre de exceso en los 4 ejercicios siguientes.
+Integración en la cuota autonómica: arrastre de exceso en los 2 ejercicios siguientes.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El inmueble debe estar radicado en Galicia.
-* El arrendamiento debe ser el de vivienda previsto en el artículo 2 de la Ley 29/1994, de arrendamientos urbanos.
-* El inmueble debe haber estado vacío durante al menos un año anterior al inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.
-* Las obras deben concluir en el plazo máximo de dos años, acreditándose la fecha de finalización con la factura expedida por las obras.
-* El inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.
-* El valor del bien inmueble no puede superar los 250.000 euros, tomándose el valor de referencia catastral y, si no existe o no puede certificarse, el valor de mercado.
+* El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+* El bien inmueble debe haber estado vacío durante al menos un año anterior al inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.
+* Las obras deben concluir en el plazo máximo de dos años, acreditándose la fecha de finalización con la fecha de la factura expedida por las obras.
+* El bien inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.
+* El valor del bien inmueble no puede superar 250.000 euros, tomándose el valor de referencia catastral y, si no existe o no puede certificarse, el valor de mercado.
 * La persona arrendataria no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.
-* El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una.
-* El contribuyente debe ser propietario de un máximo de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.
-* Las cantidades deben estar justificadas con factura conforme al Reglamento aprobado por el Real decreto 1619/2012 y la factura debe conservarse durante el plazo de prescripción.
-* La deducción se aplica en el periodo impositivo en que se constituya el arrendamiento.
-* La duración del arrendamiento debe alcanzar tres años; si es inferior no se pierde el derecho cuando la vivienda pase a situación de expectativa de alquiler y sea objeto de un nuevo contrato de arrendamiento de vivienda en el plazo máximo de seis meses desde la finalización del anterior, sumando ambos contratos tres años o más.
-* Las cantidades satisfechas no deducidas por exceder la base máxima anual pueden deducirse con el mismo límite en los dos ejercicios siguientes.
-* La cantidad no deducida por insuficiencia de cuota íntegra autonómica puede deducirse en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese periodo con los requisitos del apartado 4, excepto el del párrafo a).
+* El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una de ellas.
+* El contribuyente puede ser propietario de un máximo de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.
+* Las cantidades deben estar justificadas con factura que cumpla el Reglamento de obligaciones de facturación aprobado por el Real decreto 1619/2012, y la factura debe conservarse durante el plazo de prescripción.
+* No se pierde el derecho a la deducción si el arrendamiento dura menos de tres años, siempre que la vivienda pase a situación de expectativa de alquiler y se formalice un nuevo contrato en el plazo máximo de seis meses desde la finalización del anterior, sumando ambos periodos al menos tres años.
+* Los gastos deben ser obras de reparación y conservación y demás gastos necesarios para que el inmueble esté en condiciones de ser arrendado, incluidos el certificado de eficiencia energética y la formalización del contrato, satisfechos en el periodo impositivo en que se constituya el arrendamiento.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «el 15 % de las cantidades satisfechas por las obras de reparación y conservación»
 * `cuantia.base_maxima`: «La base máxima de esta deducción ascenderá a 9.000 euros por vivienda»
-* `base_maxima_por_unidad`: «La base máxima anual de esta deducción será de 3.000 euros por vivienda, tanto en tributación individual como en tributación conjunta.»
-* `arrastre_ejercicios`: «podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento»
+* `base_maxima_por_unidad`: «La base máxima anual de esta deducción será de 3.000 euros por vivienda»
+* `arrastre_ejercicios`: «Las cantidades satisfechas no deducidas por exceder la base este máximo podrán deducirse con el mismo límite en los dos ejercicios siguientes»
+* `reparto_ejercicios`: «en el periodo impositivo en que se constituya el arrendamiento»
 
-Duda: El texto da dos plazos de arrastre distintos: dos ejercicios para el exceso de base y cuatro para el exceso por cuota íntegra autonómica insuficiente.
-Caso: Contribuyente con 5.000 euros de gasto facturado y cuota suficiente: no se aclara si los 2.000 euros que exceden de 3.000 se arrastran a dos o a cuatro ejercicios.
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html (consultado el 2026-12-10).
+
+Duda: El texto no dice cómo se reparte la base máxima por vivienda entre varios titulares que satisfacen las obras.
+Caso: Dos copropietarios que pagan 9.000 euros de obras: la ficha no aclara si cada uno deduce sobre 4.500 euros o si uno solo aplica los 9.000 euros.
 Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
 
-Duda: El texto no fija expresamente en el apartado 4 una duración mínima del contrato, que solo aparece de forma indirecta en el apartado 6.
-Caso: Contrato de dos años que no se renueva ni vuelve a arrendarse en seis meses: el texto no dice si se pierde la deducción ya aplicada.
-Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]. -/
-def adecuacionInmuebleVacioAlquiler (c : Criterios := {}) : Ficha :=
-  match c.prorrateoEntreTitulares, c.adecuacionInmuebleVacioAlquilerProrrateoEntreCotitulares with
-  | true, true =>
-    { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
-      seProrratea := true
-      baseMaximaPorUnidad := some (euros 3000) }
-  | true, false =>
-    { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
-      baseMaximaPorUnidad := some (euros 3000) }
-  | false, true =>
-    { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
-      baseMaximaPorUnidad := some (euros 3000) }
-  | false, false =>
-    { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
-      baseMaximaPorUnidad := some (euros 3000) }
+Duda: El apartado 3 permite arrastrar dos ejercicios el exceso de base anual y el apartado 7 permite arrastrar cuatro el exceso por insuficiencia de cuota autonómica, sin aclarar cómo conviven ambos plazos.
+Caso: Exceso de 1.000 euros sobre la base anual y cuota autonómica insuficiente: la ficha solo recoge el arrastre de dos ejercicios.
+Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
 
-example : (adecuacionInmuebleVacioAlquiler { prorrateoEntreTitulares := false }).importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
-example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 75 := by decide
-example : (adecuacionInmuebleVacioAlquiler { adecuacionInmuebleVacioAlquilerProrrateoEntreCotitulares := false }).importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
-example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 75 := by decide
+Duda: El texto no aclara si los 9.000 euros de base máxima se agotan con las obras de un año o se refieren al conjunto de obras de la vivienda.
+Caso: Obras de 5.000 euros en un año y 6.000 euros en el siguiente: no se sabe si la base del segundo año queda limitada a 4.000 euros por la base máxima total.
+Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]. -/
+def adecuacionInmuebleVacioAlquiler : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
+    seProrratea := true
+    baseMaximaPorUnidad := some (euros 3000) }
+
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 150 := by decide
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 900 := by decide
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
@@ -1798,87 +1778,79 @@ example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 1000, baseImp
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 3100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 450 := by decide
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 6100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 900 := by decide
 example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 9100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1350 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html, consultado el 2026-12-10): «La base máxima anual de la deducción ascenderá a 3.000 euros por vivienda, tanto en tributación individual como en tributación conjunta.»
+example : adecuacionInmuebleVacioAlquiler.importe { gasto := euros 3000, baseImponible := euros 45000 } = euros 450 := by decide
 
-/-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.5] Adecuación de inmuebles vacíos para alquiler: dos o tres viviendas.
+/-- [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.5] Adecuación de varias viviendas vacías para arrendamiento (dos o tres viviendas).
 
 Integración en la cuota autonómica: grupo de exclusión mutua `adecuacionInmuebleVacioAlquiler`; arrastre de exceso en los 4 ejercicios siguientes.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Deben convivir en el tiempo las deducciones por adecuación de dos o de tres viviendas para arrendamiento.
-* Cada vivienda debe cumplir los requisitos del apartado 4 y las cantidades deben estar justificadas con factura.
-* La base máxima se mantiene en 9.000 euros por vivienda; solo se eleva a 6.000 euros la base máxima total anual del conjunto.
-* Las cantidades satisfechas no deducidas por exceder la base máxima total anual de 6.000 euros pueden deducirse con el mismo límite en los cuatro ejercicios siguientes.
-* La aplicación de la deducción se realiza con cuota íntegra autonómica suficiente, sin generar cuota autonómica negativa.
+* La deducción se aplica a cada vivienda con la base máxima de 9.000 euros por vivienda del apartado 2.
+* Cuando convivan en el tiempo dos o tres viviendas acogidas a esta deducción, la base máxima total anual a la que se aplica el porcentaje se eleva a 6.000 euros.
+* Se aplican los mismos requisitos del apartado 4 y la regla del apartado 6 sobre arrendamientos de duración inferior a tres años.
+* Los gastos deben ser obras de reparación y conservación y demás gastos necesarios, incluidos el certificado de eficiencia energética y la formalización del contrato, satisfechos en el periodo impositivo en que se constituya cada arrendamiento.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «el 15 % de las cantidades satisfechas por las obras de reparación y conservación»
 * `cuantia.base_maxima`: «La base máxima de esta deducción ascenderá a 9.000 euros por vivienda»
-* `base_maxima_por_unidad`: «se elevará hasta 6.000 euros la base máxima total anual»
-* `arrastre_ejercicios`: «se podrán deducir con el mismo límite en los cuatro ejercicios siguientes»
+* `arrastre_ejercicios`: «las cantidades satisfechas no deducidas por exceder este importe se podrán deducir con el mismo límite en los cuatro ejercicios siguientes»
 
-Duda: El texto no dice si la base máxima total anual de 6.000 euros se reparte entre las viviendas ni cómo se prorratea entre varios titulares.
-Caso: Tres viviendas alquiladas con 4.000 euros de gasto en cada una: no se aclara cómo se imputan los 6.000 euros de base máxima total entre las viviendas y sus titulares.
-Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.5].
+Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
+Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html (consultado el 2026-12-10).
 
-Duda: El texto no aclara si el límite anual de 3.000 euros por vivienda sigue operando junto al total de 6.000 euros.
-Caso: Dos viviendas con 5.000 euros de gasto cada una en el mismo ejercicio: el texto no resuelve si caben 6.000 euros (3.000 por vivienda) o más.
-Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.5]. -/
+Duda: La base máxima total anual de 6.000 euros del apartado 5 no tiene campo propio en la ficha: convive con la base máxima de 9.000 euros por vivienda, que el texto no eleva.
+Caso: Tres viviendas con 9.000 euros de obras cada una: la base anual aplicable es 6.000 euros, pero la ficha solo refleja 9.000 euros por vivienda.
+Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.5].
+
+Duda: El texto no aclara si el límite conjunto de 6.000 euros anuales sustituye la base máxima anual de 3.000 euros por vivienda del apartado 3 o si cada vivienda conserva además ese límite.
+Caso: Dos viviendas con 2.000 euros de obras cada una: con el límite conjunto caben 4.000 euros, y con el límite de 3.000 por vivienda también, pero con tres viviendas de 2.500 euros el resultado difiere según el criterio.
+Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.5].
+
+Duda: El texto no precisa qué ocurre si en el mismo año conviven dos viviendas y en el siguiente tres, ni cómo se recalcula el límite anual.
+Caso: Dos viviendas en 2024 y tres en 2025: la ficha no determina si el límite de 6.000 euros se aplica igual en ambos ejercicios.
+Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.5]. -/
 def adecuacionInmuebleVacioAlquilerVariasViviendas : Ficha :=
   { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 9000) }
-    seProrratea := true
-    baseMaximaPorUnidad := some (euros 6000) }
+    seProrratea := true }
 
 example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 150 := by decide
 example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 1350 := by decide
 example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 75 := by decide
-example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 6100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 900 := by decide
-example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 12100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 1350 := by decide
-example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 18100, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1350 := by decide
+-- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html, consultado el 2026-12-10): «En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros»
+example : adecuacionInmuebleVacioAlquilerVariasViviendas.importe { gasto := euros 6000, unidades := 3 } = euros 900 := by decide
 
 /-- [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5] Deducción por el arrendamiento de viviendas vacías.
 
 Integración en la cuota autonómica: arrastre de exceso en los 4 ejercicios siguientes.
 
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* El contribuyente debe ser propietario o usufructuario de la vivienda vacía.
-* La vivienda debe estar radicada en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
-* El bien inmueble debe llevar vacío durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento; se entiende vacío el inmueble que no esté habitado, arrendado, en uso, ni afecto a actividades económicas.
+* El contribuyente debe ser propietario o usufructuario de la vivienda vacía que pone en arrendamiento.
+* El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+* El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento de vivienda; se entiende vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.
 * El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.
 * El arrendatario no puede ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.
-* El contribuyente solo puede ser propietario o usufructuario de un máximo de tres viviendas que puedan destinarse al arrendamiento, con independencia de dónde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.
-* El contrato de arrendamiento debe tener una duración efectiva de al menos tres años.
-* Si el contrato dura menos de tres años, no se pierde el derecho siempre que el inmueble pase a situación de expectativa de alquiler y vuelva a arrendarse dentro de los seis meses siguientes a la finalización del contrato anterior y la suma de los períodos de duración de ambos contratos sea igual o superior a tres años.
-* El importe de la deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble.
-* El exceso no deducido por insuficiencia de cuota íntegra autonómica solo puede aplicarse en los cuatro ejercicios siguientes si la vivienda continúa arrendada durante ese período con los mismos requisitos del apartado 3, excepto el de haber estado vacía durante al menos un año antes de la formalización del contrato.
+* El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.
+* No se pierde el derecho a la deducción aunque el contrato dure menos de tres años si el inmueble pasa a situación de expectativa de alquiler y vuelve a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro de los seis meses siguientes a la finalización del anterior y la suma de los períodos de duración de ambos contratos es igual o superior a tres años.
+* Para aplicar en ejercicios siguientes la cantidad no deducida, la vivienda debe continuar arrendada durante ese período con los mismos requisitos del apartado 3, a excepción de haber estado vacía un año antes.
 
 Cifras y su texto literal:
 * `cuantia.por_unidad`: «podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda»
 * `arrastre_ejercicios`: «podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento»
 
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (3).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html (consultado el 2026-12-10). -/
-def arrendamientoViviendasVacias (c : Criterios := {}) : Ficha :=
-  match c.prorrateoSoloEntreCoproprietarios with
-  | true =>
-    { cuantia := .fija (euros 500) none
-      seProrratea := true }
-  | false =>
-    { cuantia := .fija (euros 500) none }
+Duda: El apartado 2 ordena prorratear el importe «en función del porcentaje de participación en la propiedad del inmueble», pero el apartado 1 admite como beneficiarios tanto a propietarios como a usufructuarios y el texto no precisa cómo se calcula ese porcentaje cuando el derecho del contribuyente es un usufructo y no una cuota de propiedad.
+Caso: Un contribuyente usufructuario de una vivienda vacía sin cuota de propiedad: si el prorrateo se hace solo sobre la propiedad el resultado es 0 euros y la deducción no se aplica a quien el apartado 1 declara beneficiario; si se hace sobre el porcentaje de usufructo, deduce los 500 euros.
+Fuente: [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5]. -/
+def arrendamientoViviendasVacias : Ficha :=
+  { cuantia := .fija (euros 500) none
+    seProrratea := true }
 
-example : (arrendamientoViviendasVacias { prorrateoSoloEntreCoproprietarios := false }).importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 500 := by decide
-example : arrendamientoViviendasVacias.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 250 := by decide
 example : arrendamientoViviendasVacias.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 500 := by decide
 example : arrendamientoViviendasVacias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 1000 := by decide
 example : arrendamientoViviendasVacias.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : arrendamientoViviendasVacias.importe { gasto := euros 1000000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 1500 := by decide
 example : arrendamientoViviendasVacias.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 250 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html, consultado el 2026-12-10): «500 euros por cada uno de los bienes inmuebles destinados al arrendamiento de vivienda.»
-example : arrendamientoViviendasVacias.importe {} = euros 500 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html, consultado el 2026-12-10): «500 euros por cada uno de los bienes inmuebles destinados al arrendamiento de vivienda.»
-example : arrendamientoViviendasVacias.importe { unidades := 2 } = euros 1000 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html, consultado el 2026-12-10): «El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.»
-example : arrendamientoViviendasVacias.importe { cotitulares := 2, compartida := true } = euros 250 := by decide
 
 /-- [Galicia 5.Veinticuatro] Ayudas y subvenciones a personas con diagnóstico de ELA o sus fenotipos.
 
@@ -1911,61 +1883,49 @@ example : ayudasEsclerosisLateralAmiotrofica.importe { gasto := euros 1000, base
 
 /-- [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6] Adquisición de libros de texto y material escolar.
 
+Integración en la cuota autonómica: incompatible con `5.Veinticinco.5`.
+
 Requisitos que se dan por acreditados en `Situacion.requisitos`:
-* Los libros de texto deben ser editados para educación primaria, educación secundaria obligatoria o educación especial, y el material escolar debe destinarse a esos mismos niveles educativos.
+* Los libros de texto han de estar editados para educación primaria, educación secundaria obligatoria o educación especial, y el material escolar ha de corresponder a dichos niveles educativos.
 * Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.
-* Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.
-* Se entiende por material escolar el conjunto de medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar, tales como cuadernos, lápices o bolígrafos, así como la ropa y el calzado deportivo para la materia de educación física.
-* Las categorías o los elementos de material escolar y los límites aplicables se concretan mediante orden de la persona titular de la consejería competente en materia de hacienda.
-* La renta per cápita de la unidad familiar se calcula dividiendo la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables.
-* Computan por dos los miembros de la unidad familiar que acrediten una discapacidad igual o superior al 33 %, la percepción de una pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas.
-* La acreditación del gasto se realiza mediante factura detallada de los bienes adquiridos y justificantes del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pagos electrónicos instantáneos autorizadas en España.
-* En ningún caso dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
-* La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra la adquisición de libros de texto y material escolar y se refiera al mismo curso escolar.
-* Las personas beneficiarias de la participación en el fondo solidario de libros de texto y de la percepción de ayudas para libros de texto y material escolar de la consejería competente en materia de educación no pueden aplicar la deducción por los gastos del mismo curso escolar.
-* En caso de que más de un contribuyente tenga derecho a la deducción, se aplican las reglas de prorrateo, convivencia y demás límites previstos en la normativa estatal del impuesto sobre la renta de las personas físicas.
+* Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes de la normativa estatal, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.
+* El gasto debe justificarse con factura detallada de los bienes adquiridos y con justificantes del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pago electrónicos instantáneos autorizadas en España.
+* No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+* No haber percibido en el periodo impositivo becas o ayudas públicas que cubran la adquisición de esos libros de texto y material escolar referidas al mismo curso escolar, en particular la participación en el fondo solidario de libros de texto y las ayudas para su adquisición de la consejería competente en materia de educación.
+* Si más de un contribuyente tiene derecho a la deducción, se aplican las reglas de prorrateo, convivencia y demás límites de la normativa estatal del impuesto sobre la renta de las personas físicas.
+* Los miembros de la unidad familiar que acrediten discapacidad igual o superior al 33 % o pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas, computan por dos a efectos del número de miembros computables de la renta per cápita.
 
 Cifras y su texto literal:
 * `cuantia.porcentaje`: «podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el periodo impositivo»
 * `cuantia.tope_por_unidad`: «La deducción tendrá como límite 105 euros por descendiente matriculado.»
 * `limite_renta.individual`: «se exigirá que la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros»
-* `requisitos.grado_discapacidad`: «computarán por dos los miembros que acrediten una discapacidad igual o superior al 33 %»
 
-Ejemplos numéricos oficiales del Manual práctico de Renta 2025 de la AEAT compilados a continuación (1).
-Fuente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html (consultado el 2026-12-10).
-
-Duda: El apartado 1 remite a una orden de la consejería competente en materia de hacienda la concreción de las categorías o elementos de material escolar y de los límites aplicables, de modo que el texto legal no fija ningún tope al gasto en material escolar; la guía de la Comunidad establece un límite máximo del gasto total en material escolar de 300 euros por periodo impositivo y de 150 euros para la categoría de material escolar deportivo.
-Caso: Un contribuyente con un descendiente que gasta 400 euros en material escolar: aplicando la guía solo deduce el 15 % de 300 euros (45 euros, por debajo del límite de 105 por descendiente); aplicando solo el texto legal no hay tope de gasto y la deducción sería el 15 % de 400 euros (60 euros).
+Duda: El apartado 5 declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar, pero no con otra deducción de esta norma: la referencia en incompatible_con apunta al propio apartado 5 y el sistema debe cruzar la percepción de la beca o ayuda como dato externo.
+Caso: Beneficiario del fondo solidario de libros de texto del mismo curso: sin ese cruce se practicaría una deducción indebida de hasta 105 euros por descendiente.
 Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6].
 
-Duda: El texto define el material escolar por su función con un «tales como» abierto y no excluye partidas concretas; la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo.
-Caso: Una tableta o un ordenador portátil adquirido para el descendiente: conforme a la guía no es material escolar deducible; conforme al texto legal encaja en los «medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar».
-Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6].
-
-Duda: El apartado 3 remite el prorrateo y la convivencia a la normativa estatal sin ordenar aquí un reparto por partes iguales ni fijar el criterio de imputación.
-Caso: Dos progenitores con derecho a la deducción por el mismo descendiente y un gasto de 700 euros: el texto no resuelve si cada uno deduce la mitad del tope (52,50 euros) o si uno puede aplicar los 105 euros íntegros.
+Duda: El texto no fija límite de renta distinto para tributación conjunta ni aclara si la renta per cápita se calcula igual en conjunta.
+Caso: Unidad familiar de dos progenitores que tributan conjuntamente con dos hijos: el número de miembros computables y la renta de la unidad del ejercicio anterior determinan si se supera el umbral de 30.000 euros, y la ficha aplica el mismo umbral sin distinguir.
 Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6]. -/
 def librosDeTextoYMaterialEscolar (c : Criterios := {}) : Ficha :=
-  match c.prorrateoDelTopePorDescendiente with
+  match c.prorrateoPorPartesIguales with
   | true =>
+    { cuantia := .porcentual { porcentajePB := 1500, topePorUnidad := some (euros 105) }
+      limite := { individual := some (euros 30000) } }
+  | false =>
     { cuantia := .porcentual { porcentajePB := 1500, topePorUnidad := some (euros 105) }
       limite := { individual := some (euros 30000) }
       seProrratea := true }
-  | false =>
-    { cuantia := .porcentual { porcentajePB := 1500, topePorUnidad := some (euros 105) }
-      limite := { individual := some (euros 30000) } }
 
-example : (librosDeTextoYMaterialEscolar { prorrateoDelTopePorDescendiente := false }).importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 105 := by decide
-example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = eurosConCentimos 52 50 := by decide
+example : (librosDeTextoYMaterialEscolar { prorrateoPorPartesIguales := false }).importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = eurosConCentimos 52 50 := by decide
+example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 105 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 105 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, unidades := 2, tipoMedioPB := 1500 } = euros 210 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, unidades := 3, tipoMedioPB := 1500 } = euros 315 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 30000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 105 := by decide
 example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := eurosConCentimos 30000 1, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500 } = euros 0 := by decide
-example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = eurosConCentimos 52 50 := by decide
--- Ejemplo oficial AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html, consultado el 2026-12-10): «Se establece un límite máximo de la deducción de 105 euros por cada descendiente matriculado.»
-example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000 } = euros 105 := by decide
+example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000, baseImponible := euros 15000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 105 := by decide
 
 /-- [Galicia 5.Veintiséis] Ayudas a personas afectadas por la talidomida.
 
@@ -1996,8 +1956,14 @@ example : talidomida.importe { gasto := euros 1000000, baseImponible := euros 20
 example : talidomida.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide
 example : talidomida.importe { gasto := euros 1000, baseImponible := euros 20000, cuotaIntegraAutonomica := euros 5000, tipoMedioPB := 1500, compartida := true } = euros 150 := by decide
 
-/-- Variantes excluyentes del grupo `nacimientoOAdopcionHijosRentaAlta`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
-def nacimientoOAdopcionHijosRentaAltaVariantes : List Ficha := [nacimientoOAdopcionHijosRentaAlta, nacimientoOAdopcionHijosPartoMultipleRentaAlta]
+/-- Variantes excluyentes del grupo `nacimientoAdopcionImportePeriodoNacimientoRentaAlta`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
+def nacimientoAdopcionImportePeriodoNacimientoRentaAltaVariantes : List Ficha := [nacimientoOAdopcionHijosRentaAlta, nacimientoOAdopcionHijosRentaAltaPartoMultiple]
+
+/-- Variantes excluyentes del grupo `nacimientoAdopcionImportePeriodoNacimientoRentaBaja`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
+def nacimientoAdopcionImportePeriodoNacimientoRentaBajaVariantes : List Ficha := [nacimientoOAdopcionHijosRentaBaja, nacimientoOAdopcionSegundoHijoRentaBaja, nacimientoOAdopcionTercerHijoRentaBaja]
+
+/-- Variantes excluyentes del grupo `nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBaja`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
+def nacimientoAdopcionImporteDosEjerciciosSiguientesRentaBajaVariantes : List Ficha := [nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja, nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo, nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo]
 
 /-- Variantes excluyentes del grupo `familiasNumerosas`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
 def familiasNumerosasVariantes : List Ficha := [familiaNumerosaHastaDosHijos, familiaNumerosaEspecialHastaDosHijos, familiaNumerosaRestoCasos]
@@ -2009,7 +1975,7 @@ def cuidadoHijosMenoresVariantes : List Ficha := [cuidadoHijosMenores, cuidadoHi
 def alquilerViviendaHabitualVariantes : List Ficha := [alquilerViviendaHabitual, alquilerViviendaHabitualDosOMasHijosMenores]
 
 /-- Variantes excluyentes del grupo `inversionEntidadesNuevas`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
-def inversionEntidadesNuevasVariantes : List Ficha := [inversionEntidadesNuevas, inversionEntidadesNuevasRecienteCreacion, inversionEntidadesInnovadoras]
+def inversionEntidadesNuevasVariantes : List Ficha := [inversionEntidadesNuevas, inversionEntidadesNuevasIncrementada, inversionEntidadesNuevasRecienteCreacion, inversionEntidadesInnovadoras]
 
 /-- Variantes excluyentes del grupo `aldeasModeloVivienda`: el contribuyente aplica una sola, la más favorable (`mejorDe`). -/
 def aldeasModeloViviendaVariantes : List Ficha := [aldeasModeloViviendaHabitual, aldeasModeloOtrasViviendas]

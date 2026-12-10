@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "inversionEntidadesNuevasRecienteCreacion",
-      "nombre": "Inversión en entidades nuevas o de reciente creación y préstamo o garantía a las mismas",
+      "nombre": "Inversión en acciones o participaciones de entidades nuevas o de reciente creación y su financiación",
       "apartados": [
         "5.Diez.1"
       ],
@@ -16,7 +16,7 @@
         "tope_individual": 20000,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": "euros invertidos en la adquisición de capital social, prestados o garantizados en el ejercicio, con un único límite conjunto para todas estas modalidades",
+        "unidad": null,
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
@@ -34,63 +34,46 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La participación del contribuyente, computada junto con la del cónyuge o parientes en línea directa o colateral hasta el tercer grado, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
-        "En caso de préstamo o garantía no se exige participación en el capital, pero si existe no puede ser superior al 40 %, con los mismos límites temporales.",
-        "El importe prestado o garantizado por el contribuyente debe ser superior al 1 % del patrimonio neto de la sociedad.",
-        "El límite máximo de participación no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
-        "El préstamo debe otorgarse o la garantía constituirse en el ejercicio en que se constituye la sociedad o se amplía el capital.",
+        "La base de la deducción son las cantidades invertidas, prestadas o garantizadas personalmente por el contribuyente durante el ejercicio, y en préstamos o garantías la operación debe otorgarse en el ejercicio en que se constituye la sociedad o se amplía su capital.",
+        "La participación del contribuyente, computada junto con la del cónyuge o de las personas unidas por parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "En caso de préstamo o garantía no se exige participación en el capital, pero si existe no puede superar el 40 % con los mismos límites temporales, y el importe prestado o garantizado por el contribuyente tiene que ser superior al 1 % del patrimonio neto de la sociedad.",
+        "El límite máximo de participación en el capital no se aplica en sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esta circunstancia.",
         "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
-        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
-        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con duración mínima de un año y formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo sociedades laborales y cooperativas.",
-        "Si la inversión se realiza mediante ampliación de capital o el préstamo o garantía se realiza en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y, durante los veinticuatro meses siguientes a la fecha de inicio del periodo impositivo del Impuesto sobre Sociedades en que se realizó la ampliación, su plantilla media con residencia habitual en Galicia debe haberse incrementado al menos en una persona respecto a la plantilla media de los doce meses anteriores, manteniéndose dicho incremento durante otros doce meses, salvo sociedades laborales y cooperativas.",
-        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad durante diez años, salvo sociedades laborales y cooperativas.",
-        "Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los contribuyentes que aplican la deducción y el importe de la operación.",
-        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un mínimo de tres años siguientes a la constitución o ampliación; los préstamos deben tener plazo superior a cinco años sin amortizar más del 20 % anual del principal prestado; las garantías deben extenderse a toda la vigencia de la operación garantizada, no inferior a cinco años.",
-        "El límite de 20.000 euros es único y conjunto para la inversión y para el préstamo o garantía, no un límite separado para cada modalidad.",
-        "La deducción es incompatible, para las mismas inversiones, con las deducciones de los números 9 y 11 de este artículo."
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario conforme al artículo 4.8.ºDos.a) de la Ley 19/1991.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con duración mínima de un año y formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo sociedades laborales o cooperativas.",
+        "En ampliaciones de capital, o en préstamos o garantías realizados en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y, durante los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades en que se realizó la ampliación, incrementar su plantilla media con residencia habitual en Galicia en al menos una persona respecto a los doce meses anteriores, manteniendo el incremento otros doce meses, salvo sociedades laborales o cooperativas.",
+        "Para calcular la plantilla media y su incremento se toman las personas empleadas según la legislación laboral, ponderando la jornada contratada respecto de la jornada completa.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección, ni mantener relación laboral con la entidad, durante diez años, salvo en sociedades laborales o cooperativas.",
+        "Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.",
+        "Los préstamos deben referirse a operaciones de financiación con plazo superior a cinco años y no pueden amortizar una cantidad superior al 20 % anual del importe del principal prestado.",
+        "Las garantías deben extenderse a todo el tiempo de vigencia de la operación garantizada, con un mínimo de cinco años."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "El 30 % de las cantidades invertidas durante el ejercicio"
+          "literal": "El 30 % de las cantidades invertidas durante el ejercicio en la adquisición de capital social"
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "con límite conjunto de 20.000 euros"
+          "literal": "podrán deducir en la cuota íntegra autonómica, y con límite conjunto de 20.000 euros"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto no aclara si el límite de 35.000 euros del número 2 se acumula al límite conjunto de 20.000 euros del número 1 o si lo sustituye",
-          "caso": "con 200.000 euros invertidos en una pyme innovadora, la deducción sería 55.000 euros si los límites se acumulan y 35.000 euros si el de 35.000 sustituye al de 20.000"
+          "texto": "El texto no aclara si el límite conjunto de 20.000 euros es por ejercicio y por contribuyente o por declaración, ni cómo se reparte entre cónyuges que invierten.",
+          "caso": "Matrimonio en tributación individual en el que ambos cónyuges invierten 50.000 euros cada uno: si el límite es por contribuyente el máximo es 15.000 euros para cada uno (30 % de 50.000, con tope de 20.000); si es por declaración, 20.000 en total."
+        },
+        {
+          "texto": "El texto no precisa sobre qué importe se aplica el 30 % en las garantías, si sobre el importe garantizado o sobre el importe del préstamo dispuesto.",
+          "caso": "Contribuyente que garantiza personalmente un préstamo de 100.000 euros del que solo se dispone 40.000: la base es 100.000 o 40.000, con 30.000 o 12.000 euros de deducción antes del tope."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "limiteIncrementoSeAcumulaO Sustituye",
-          "pregunta": "No se aclara si el límite de 35.000 euros del número 2 se suma al límite conjunto de 20.000 euros del número 1 o lo reemplaza cuando se aplica el incremento del 15 % adicional.",
-          "lectura_adoptada": "El límite de 35.000 euros es el tope total de la deducción cuando se aplica el incremento del 15 %, de modo que sustituye al límite conjunto de 20.000 euros.",
-          "lectura_alternativa": "El incremento del 15 % lleva su propio límite de 35.000 euros que se acumula al límite conjunto de 20.000 euros del número 1, sin sustituirlo.",
-          "cambios": {
-            "cuantia.tope_individual": 20000,
-            "incrementos": [
-              {
-                "porcentaje": 15,
-                "tope_individual": 35000
-              }
-            ]
-          },
-          "caso": "Con 200.000 euros invertidos en una pyme innovadora, el 45 % (30 % + 15 %) son 90.000 euros: si los límites se acumulan, la deducción queda en 55.000 euros (20.000 + 35.000); si el de 35.000 euros sustituye al de 20.000, queda en 35.000 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
-        }
-      ]
+      "criterios": []
     },
     {
       "id": "inversionEntidadesInnovadoras",
-      "nombre": "Incremento adicional del 15 % por inversión en entidades innovadoras, de base tecnológica o participadas por universidades",
+      "nombre": "Inversión en entidades nuevas o de reciente creación innovadoras, IEBT o participadas por universidades u organismos de investigación",
       "apartados": [
         "5.Diez.2"
       ],
@@ -103,7 +86,7 @@
         "tope_individual": 35000,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": "euros invertidos en la constitución o ampliación de capital de la entidad que cumple las circunstancias del número 2, sobre los que se aplica este porcentaje adicional al del número 1",
+        "unidad": null,
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
@@ -121,12 +104,10 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "Deben cumplirse todos los requisitos del número 1 de este artículo.",
-        "El porcentaje de esta ficha es adicional al del número 1, de modo que la deducción total por la misma inversión es la suma de ambos porcentajes, sin que el texto permita aplicar uno solo de ellos.",
-        "La sociedad anónima, limitada, laboral o cooperativa debe acreditar ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio, con inscripción en el Registro de la Pequeña y Mediana Empresa Innovadora.",
-        "O bien la sociedad debe acreditar ser promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, inscrito en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica.",
-        "O bien la sociedad debe estar participada por universidades u organismos de investigación.",
-        "Basta con que concurra una de las tres circunstancias anteriores y se trate de adquisición de acciones o participaciones por constitución o ampliación de capital."
+        "Deben cumplirse todos los requisitos del número 1 del artículo 5.Diez para las mismas inversiones.",
+        "La inversión debe ser adquisición de acciones o participaciones sociales por acuerdos de constitución o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales o cooperativas.",
+        "La entidad debe acreditar ser pequeña y mediana empresa innovadora de acuerdo con la Orden ECC/1087/2015, de 5 de junio, o bien acreditar ser sociedad promotora de un proyecto empresarial con calificación de iniciativa de empleo de base tecnológica inscrita en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica conforme al Decreto 56/2007, de 15 de marzo, o bien estar participada por universidades u organismos de investigación.",
+        "El 15 % de este número es un incremento adicional del 30 % del número 1 sobre la misma inversión, de modo que el porcentaje total aplicable es el 45 %, y el límite de 35.000 euros es el máximo de la deducción resultante de la suma, no un tope que se acumule al de 20.000 euros del número 1."
       ],
       "evidencias": [
         {
@@ -140,27 +121,31 @@
       ],
       "dudas": [
         {
-          "texto": "el texto no dice si el límite de 35.000 euros de este número 2 se suma al límite conjunto de 20.000 euros del número 1 ni si los 35.000 euros son límite de la deducción o base máxima de la misma",
-          "caso": "con 200.000 euros invertidos en una pyme innovadora, la deducción total sería de 55.000 euros si el 45 % resultante se limita con la suma de los dos topes, 35.000 euros si el tope de este número sustituye al del número 1, y 15.750 euros si los 35.000 euros se tratan como base máxima del 45 %"
-        },
-        {
-          "texto": "el texto no especifica si el incremento del 15 % adicional se aplica a las cantidades prestadas o garantizadas o solo a las invertidas en capital, pues las tres circunstancias del número 2 se refieren a la adquisición de acciones o participaciones",
-          "caso": "un préstamo de 100.000 euros a una pyme innovadora: la deducción sería 45.000 euros si el incremento alcanza al préstamo y 30.000 euros si solo alcanza a la adquisición de capital"
+          "texto": "El número 2 no escribe el porcentaje total ni aclara si el límite de 35.000 euros sustituye o se suma al límite conjunto de 20.000 euros del número 1; aquí se lee como límite único de la deducción incrementada, conforme al criterio de la guía de la AEAT.",
+          "caso": "Inversión de 150.000 euros en una PYME innovadora: con el 45 % y tope único de 35.000 euros la deducción es 35.000 euros; si el 15 % con tope de 35.000 se acumulara al 30 % con tope de 20.000, saldrían 55.000 euros."
         }
       ],
-      "criterios": [
+      "criterios": [],
+      "criterios_rechazados": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "topeDelIncrementoSumaOSustituyeLimiteConjunto",
-          "pregunta": "el texto no dice si los 35.000 euros del número 2 son solo el tope de la deducción adicional del 15 % —que se añade a la del número 1 con su límite conjunto de 20.000— o si son el tope de la deducción total por los dos porcentajes, sustituyendo ese límite conjunto.",
-          "lectura_adoptada": "los 35.000 euros limitan únicamente la deducción adicional del 15 %, que se suma a la del número 1 (30 % con límite conjunto de 20.000), de modo que el máximo conjuntamente alcanzable es 55.000 euros.",
-          "lectura_alternativa": "los 35.000 euros son el límite de la deducción total resultante de aplicar el 30 % y el 15 % a la misma inversión, sin añadir además el límite conjunto de 20.000 euros del número 1.",
+          "criterio": "topeUnicoDelIncremento",
+          "pregunta": "El número 2 no aclara si el límite de 35.000 euros es el tope único de la deducción incrementada o solo del 15 % adicional, ni si el límite conjunto de 20.000 euros del número 1 sigue operando sobre la parte del 30 %.",
+          "lectura_adoptada": "El 35.000 euros es el tope único de la deducción incrementada (45 % sobre la inversión) y sustituye al límite conjunto de 20.000 euros del número 1.",
+          "lectura_alternativa": "El 15 % adicional lleva su propio tope de 35.000 euros y se acumula a la deducción del 30 %, que conserva el límite conjunto de 20.000 euros del número 1, hasta un máximo de 55.000 euros.",
           "cambios": {
-            "cuantia.tope_conjunta": 35000,
-            "cuantia.tope_individual": null
+            "cuantia.porcentaje": 30,
+            "cuantia.tope_individual": 20000,
+            "incrementos": [
+              {
+                "porcentaje": 15,
+                "tope_individual": 35000
+              }
+            ]
           },
-          "caso": "Con 300.000 euros invertidos en una pyme innovadora: según la ficha, el 30 % se queda en el límite conjunto de 20.000 euros y el 15 % adicional en su tope de 35.000, así que la deducción total es de 55.000 euros; si los 35.000 fueran el tope de la deducción total, serían solo 35.000 euros."
+          "caso": "Con 150.000 euros invertidos, la ficha da 35.000 euros (el 45 % son 67.500 y se topan a 35.000). Con la otra lectura salen 20.000 euros por el 30 % (45.000 topados a 20.000) más 22.500 euros por el 15 % (22.500, por debajo de su tope de 35.000), es decir, 42.500 euros. Los 55.000 euros que cita la duda solo se alcanzan con una base muy superior, porque el 15 % aplicado a 150.000 no llega a su tope.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
@@ -168,33 +153,24 @@
   "apartados_no_formalizados": [],
   "disparadores_no_aplicables": [
     {
-      "disparador": "limite_conjunto",
-      "motivo": "el «límite conjunto» de 20.000 euros es común a la inversión y al préstamo o garantía del mismo número, no un tope distinto para tributación individual y conjunta"
+      "disparador": "límite conjunto",
+      "motivo": "el límite de 20.000 euros del número 1 es conjunto para las letras a) y b) del mismo número, no un límite distinto para tributación conjunta: se recoge en cuantia.tope_individual y tope_conjunta queda en null"
     },
     {
-      "disparador": "tributacion_conjunta",
-      "motivo": "el artículo no distingue entre tributación individual y conjunta ni duplica ningún tope en conjunta"
+      "disparador": "tributación conjunta",
+      "motivo": "el texto no fija ningún límite ni cuantía distinta para la tributación conjunta en esta deducción"
     },
     {
-      "disparador": "ejercicios_siguientes",
-      "motivo": "los plazos de tres, cinco y diez años son requisitos de mantenimiento de la participación, del préstamo o de la garantía, no un arrastre de deducciones no aplicadas por insuficiencia de cuota"
+      "disparador": "incompatibilidad",
+      "motivo": "la incompatibilidad con los números 9 y 11 se refiere a las mismas inversiones y se recoge en incompatible_con, sin afectar al cálculo"
     },
     {
-      "disparador": "familia_numerosa",
-      "motivo": "el artículo no contiene ninguna regla para familias numerosas ni para municipios con umbral de habitantes"
+      "disparador": "ejercicios siguientes",
+      "motivo": "los tres años de mantenimiento de la participación y de la actividad de la entidad y los plazos de cinco años de préstamos y garantías son requisitos de la inversión, no un arrastre de deducciones no aplicadas por insuficiencia de cuota"
     }
   ],
+  "disparadores_no_aplicables_por_apartado": [],
   "reparaciones": 1,
-  "casos_ciegos": [
-    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 20000 } = euros 6000 := by decide",
-    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 67000 } = euros 20000 := by decide",
-    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 55000, requisitos := false } = euros 0 := by decide",
-    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 40000, conjunta := true } = euros 12000 := by decide",
-    "example : inversionEntidadesInnovadoras.importe { gasto := euros 20000 } = euros 3000 := by decide",
-    "example : inversionEntidadesInnovadoras.importe { gasto := euros 60000, conjunta := true } = euros 9000 := by decide",
-    "example : inversionEntidadesInnovadoras.importe { gasto := euros 240000 } = euros 35000 := by decide",
-    "example : inversionEntidadesInnovadoras.importe { gasto := euros 50000, requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -231,6 +207,16 @@
       ]
     }
   ],
+  "casos_ciegos": [
+    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 20000 } = euros 6000 := by decide",
+    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 67000 } = euros 20000 := by decide",
+    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 55000, requisitos := false } = euros 0 := by decide",
+    "example : inversionEntidadesNuevasRecienteCreacion.importe { gasto := euros 40000, conjunta := true } = euros 12000 := by decide",
+    "example : inversionEntidadesInnovadoras.importe { gasto := euros 20000 } = euros 3000 := by decide",
+    "example : inversionEntidadesInnovadoras.importe { gasto := euros 60000, conjunta := true } = euros 9000 := by decide",
+    "example : inversionEntidadesInnovadoras.importe { gasto := euros 240000 } = euros 35000 := by decide",
+    "example : inversionEntidadesInnovadoras.importe { gasto := euros 50000, requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html"
@@ -240,10 +226,18 @@
     },
     "discrepancias": [
       {
-        "ficha": "inversionEntidadesNuevasRecienteCreacion",
-        "que": "La ficha declara la deducción incompatible solo con las deducciones de los números 9 y 11 del artículo, mientras la guía la declara incompatible con cuatro deducciones nominadas e incluye en esa lista la propia deducción por entidades nuevas o de reciente creación, que es esta misma.",
-        "cita_guia": "La presente deducción resulta incompatible, para las mismas inver­siones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en acciones de entidades que cotizan en el segmento de em­presas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
-        "la_ley_apoya": "ficha",
+        "ficha": "inversionEntidadesInnovadoras",
+        "que": "La ficha fija el tipo de la deducción en el 15 % (el incremento del número 2), mientras que la guía fija el porcentaje aplicable en el 45 % (30 % del número 1 más 15 % adicional) sobre la misma inversión.",
+        "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.",
+        "la_ley_apoya": "las_dos",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "inversionEntidadesInnovadoras",
+        "que": "La ficha dice que los 35.000 euros son el máximo de la deducción resultante de la suma y que no se acumulan al tope de 20.000 euros del número 1, mientras que la guía dice que el límite de 35.000 euros es independiente del límite general de 20.000 euros.",
+        "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros",
+        "la_ley_apoya": "guia",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html",
         "fecha": "2026-12-10"
       }
@@ -252,13 +246,10 @@
       {
         "ficha": "inversionEntidadesInnovadoras",
         "datos": {
-          "gasto": 100000,
-          "requisitos": [
-            "sociedad anónima, limitada, laboral o cooperativa que acredita ser pequeña y mediana empresa innovadora (Orden ECC/1087/2015)"
-          ]
+          "gasto": 100000
         },
-        "importe": 35000,
-        "cita_guia": "El límite máximo de la deducción en estos casos es de 35.000 euros.",
+        "importe": 45000,
+        "cita_guia": "el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)",
         "obtenido": 15000.0,
         "estado": "DISCREPA",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html",
@@ -270,66 +261,70 @@
       {
         "criterio": {
           "ficha": "inversionEntidadesInnovadoras",
-          "criterio": "topeDelIncrementoIndependienteDelGeneral",
-          "pregunta": "La ley dice que la deducción del número 1 se incrementa en un 15 % adicional «con límite de 35.000 euros», sin aclarar si ese límite es el máximo de la deducción ya incrementada o un tope propio del incremento que convive con el de 20.000 euros.",
-          "lectura_guia": "El límite de 35.000 euros es el máximo de la deducción cuando concurre alguna circunstancia del número 2 y es independiente del límite general de 20.000 euros, de modo que no se suman.",
-          "lectura_otra": "El incremento del 15 % lleva su propio tope de 35.000 euros, que se acumula al tope de 20.000 euros de la deducción general del número 1.",
-          "cambios_para_guia": {
-            "cuantia.tope_individual": 35000,
-            "condiciones": [
-              "El límite de 35.000 euros es el máximo de la deducción cuando concurre alguna circunstancia del número 2 y no se acumula al límite general de 20.000 euros del número 1"
-            ]
-          },
-          "cambios_para_otra": {
-            "condiciones": [
-              "El límite de 35.000 euros del incremento del 15 % se acumula al límite general de 20.000 euros del número 1"
-            ]
-          },
-          "caso": "Inversión de 200.000 euros en una sociedad con sello PYME innovadora: la guía permite 35.000 euros (el 45 % serían 90.000, rebajados al tope); la otra lectura daría 20.000 euros por el número 1 (30 % topado) más 30.000 euros del 15 %, es decir 50.000 euros.",
-          "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
-        },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
-      },
-      {
-        "criterio": {
-          "ficha": "inversionEntidadesInnovadoras",
-          "criterio": "quincePuntosDePorcentajeOSobreLaDeduccion",
-          "pregunta": "«Incrementarse en un 15 % adicional» admite leerse como quince puntos más de porcentaje sobre la cantidad invertida o como un aumento del 15 % sobre la deducción ya calculada del número 1.",
-          "lectura_guia": "Se suman los porcentajes y se aplican a la cantidad invertida: 30 por 100 más 15 por 100, esto es, el 45 por 100 de la inversión.",
-          "lectura_otra": "El 15 % se aplica sobre la deducción del 30 por 100 ya calculada, no sobre la cantidad invertida.",
+          "criterio": "incrementoSoloEnAdquisicionesDeCapital",
+          "pregunta": "El número 2 dice que se incrementan «las deducciones reguladas en el número anterior», en plural, pero las tres circunstancias que enumera solo hablan de adquisición de acciones o participaciones, sin aclarar si el 15 % alcanza al 30 % de los préstamos y garantías del número 1.b).",
+          "lectura_guia": "El 15 % adicional se aplica únicamente a la inversión en capital y nunca a las cantidades prestadas o garantizadas.",
+          "lectura_otra": "El 15 % alcanza también al 30 % de los préstamos y garantías, porque el número 2 se refiere a todas las deducciones del número anterior.",
           "cambios_para_guia": {},
           "cambios_para_otra": {
             "incrementos": [
               {
-                "tipo": "porcentaje_sobre_deduccion",
                 "porcentaje": 15,
-                "base": "deduccion_del_numero_1"
+                "aplica_a": [
+                  "capital",
+                  "prestamos",
+                  "garantias"
+                ]
               }
             ]
           },
-          "caso": "Inversión de 10.000 euros en una sociedad innovadora: la guía deduce 4.500 euros (45 % de 10.000); la otra lectura deduce 3.450 euros (3.000 euros del 30 % más el 15 % de esos 3.000).",
-          "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+          "caso": "Un contribuyente presta 60.000 euros a una sociedad que acredita ser pyme innovadora: con la guía deduce 18.000 euros (solo el 30 % del préstamo) y con la otra lectura 27.000 euros (45 %).",
+          "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
         },
-        "motivo": "cambios ilegibles: 'aumento_porcentaje'"
+        "motivo": "ficha o cita no válidas"
       },
       {
         "criterio": {
           "ficha": "inversionEntidadesInnovadoras",
-          "criterio": "alcanceDelIncrementoAPrestamosYGarantias",
-          "pregunta": "La ley dice que se incrementan «las deducciones reguladas en el número anterior», que incluyen el 30 % de las cantidades prestadas o garantizadas, pero las tres circunstancias del número 2 solo hablan de adquisición de acciones o participaciones, sin aclarar si el 15 % llega también a préstamos y garantías.",
-          "lectura_guia": "La guía enumera el incremento únicamente para la adquisición de acciones o participaciones por constitución o ampliación de capital y no lo extiende a las cantidades prestadas ni garantizadas, que se quedan en el 30 por 100.",
-          "lectura_otra": "Al decir la ley que se incrementan «las deducciones» del número anterior, el 15 % se aplicaría también al 30 % de las cantidades prestadas o garantizadas cuando la entidad cumpla alguna de las circunstancias del número 2.",
-          "cambios_para_guia": {},
-          "cambios_para_otra": {
-            "condiciones": [
-              "El porcentaje adicional del 15 % se aplica también a las cantidades prestadas o garantizadas del número 1.b) cuando la entidad cumpla alguna de las circunstancias del número 2"
+          "criterio": "limiteIncrementoIndependiente",
+          "pregunta": "La ley dice que la deducción «podrá incrementarse en un 15 % adicional, con límite de 35.000 euros» sin aclarar si ese límite grava solo el incremento o toda la deducción ya incrementada.",
+          "lectura_guia": "El límite de 35.000 euros grava solo el incremento y es independiente del límite general de 20.000 euros, de modo que la deducción puede llegar a 55.000 euros.",
+          "lectura_otra": "El límite de 35.000 euros es el máximo de la deducción total ya incrementada y absorbe el límite de 20.000 euros.",
+          "cambios_para_guia": {
+            "cuantia.porcentaje": 45,
+            "incrementos": [
+              {
+                "porcentaje": 15,
+                "tope": 35000,
+                "acumula_limite_general": true
+              }
             ]
           },
-          "caso": "Préstamo de 50.000 euros a una sociedad con sello PYME innovadora: la guía deduce 15.000 euros (30 %); la otra lectura deduce 22.500 euros (30 % más el 15 % adicional).",
-          "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cum­plir los requisitos establecidos para la deducción en general, se dé una de las siguientes cir­cunstancias:"
+          "cambios_para_otra": {
+            "cuantia.porcentaje": 15,
+            "incrementos": [
+              {
+                "porcentaje": 15,
+                "tope": 35000,
+                "acumula_limite_general": false
+              }
+            ]
+          },
+          "caso": "Inversión de 200.000 euros en una empresa innovadora: con la guía la deducción es de 50.000 euros (20.000 del 30 % con el límite general más 30.000 del 15 %) y con la otra lectura queda en 35.000 euros.",
+          "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros"
         },
-        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+        "motivo": "cambios ilegibles: 'aumento_porcentaje'"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `inversionEntidadesNuevasRecienteCreacion`: La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años).",
+      "- Ficha `inversionEntidadesInnovadoras`: La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta."
+    ],
+    "objeciones_tras": [
+      "- Ficha `inversionEntidadesNuevasRecienteCreacion`: El art. 5.Diez.1 fija un 'límite conjunto de 20.000 euros' sobre la cuota íntegra autonómica (conjunto de operaciones de inversión, préstamo y garantía, y de la unidad familiar en declaración conjunta); asignarlo a tope_individual permite duplicar el límite por contribuyente.",
+      "- Ficha `inversionEntidadesInnovadoras`: El art. 5.Diez.2 regula un incremento del 15 % adicional (45 % total) 'con límite de 35.000 euros' que sustituye al límite general de 20.000 €, no que se suma a él; modelarlo como deducción independiente del 15 % con tope propio de 35.000 € permite alcanzar 20.000 + 35.000 = 55.000 €, contradiciendo la ley y la guía AEAT ('el límite de 35.000 euros... es independiente del límite general de 20.000 euros')."
     ]
   },
   "control_segundo_modelo": {
@@ -337,7 +332,8 @@
     "motivos_disparo": [
       "el bloque llegó a segunda ronda de re-extracción del árbitro",
       "Criterios sin fuente AEAT: inversionEntidadesInnovadoras.topeDelIncrementoSumaOSustituyeLimiteConjunto",
-      "el Manual AEAT contradice la ley según el contraste"
+      "el Manual AEAT contradice la ley según el contraste",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -345,12 +341,27 @@
       {
         "ficha": "inversionEntidadesNuevasRecienteCreacion",
         "severidad": "alta",
-        "motivo": "La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años)."
+        "motivo": "El art. 5.Diez.1 fija un 'límite conjunto de 20.000 euros' sobre la cuota íntegra autonómica (conjunto de operaciones de inversión, préstamo y garantía, y de la unidad familiar en declaración conjunta); asignarlo a tope_individual permite duplicar el límite por contribuyente."
+      },
+      {
+        "ficha": "inversionEntidadesNuevasRecienteCreacion",
+        "severidad": "media",
+        "motivo": "La ficha omite los requisitos sustanciales del art. 5.Diez.1: participación entre el 1 % y el 40 %, domicilio social y fiscal en Galicia, actividad económica (no gestión de patrimonio), un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, prohibición de funciones ejecutivas/dirección y de relación laboral durante 10 años, escritura pública, mantenimiento de participaciones 3 años, préstamos con plazo >5 años y amortización máxima del 20 % anual, y garantías de al menos 5 años."
       },
       {
         "ficha": "inversionEntidadesInnovadoras",
         "severidad": "alta",
-        "motivo": "La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta."
+        "motivo": "El art. 5.Diez.2 regula un incremento del 15 % adicional (45 % total) 'con límite de 35.000 euros' que sustituye al límite general de 20.000 €, no que se suma a él; modelarlo como deducción independiente del 15 % con tope propio de 35.000 € permite alcanzar 20.000 + 35.000 = 55.000 €, contradiciendo la ley y la guía AEAT ('el límite de 35.000 euros... es independiente del límite general de 20.000 euros')."
+      },
+      {
+        "ficha": "inversionEntidadesInnovadoras",
+        "severidad": "media",
+        "motivo": "El incremento del art. 5.Diez.2 solo alcanza a la adquisición de acciones o participaciones (letras a, b y c), no a préstamos ni garantías de la letra b) del art. 5.Diez.1; la ficha no delimita este ámbito de aplicación."
+      },
+      {
+        "ficha": "inversionEntidadesInnovadoras",
+        "severidad": "media",
+        "motivo": "El tope de 35.000 € se registra como tope_individual, pero la ley lo configura como límite conjunto de la deducción incrementada sobre la cuota íntegra autonómica, no como tope por contribuyente."
       }
     ],
     "criterios_revisados": [
@@ -358,13 +369,16 @@
         "ficha": "inversionEntidadesInnovadoras",
         "criterio": "topeDelIncrementoSumaOSustituyeLimiteConjunto",
         "valido": true,
-        "nota": "La ambigüedad es real en la ley ('con límite de 35.000 euros' admite ambas lecturas) y el texto legal no la cierra, pero la guía AEAT la resuelve: el límite de 35.000 es el de la deducción total (45 %) en estos casos, independiente del de 20.000; por tanto la lectura por defecto de la ficha (suma, 55.000) es incorrecta y debería adoptarse la alternativa."
+        "nota": "La ambigüedad es real en el texto legal ('con límite de 35.000 euros' sin precisar si es adicional al de 20.000), pero la guía AEAT la resuelve expresamente: el 45 % (30 % + 15 %) se calcula con un límite de 35.000 € independiente del límite general de 20.000 €, es decir, el tope de 35.000 € sustituye al de 20.000 € y no se acumulan."
       }
     ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `inversionEntidadesNuevasRecienteCreacion` (alta): La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años).",
-    "[2º modelo mistral-large-4] `inversionEntidadesInnovadoras` (alta): La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta.",
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevasRecienteCreacion` (alta): El art. 5.Diez.1 fija un 'límite conjunto de 20.000 euros' sobre la cuota íntegra autonómica (conjunto de operaciones de inversión, préstamo y garantía, y de la unidad familiar en declaración conjunta); asignarlo a tope_individual permite duplicar el límite por contribuyente.",
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevasRecienteCreacion` (media): La ficha omite los requisitos sustanciales del art. 5.Diez.1: participación entre el 1 % y el 40 %, domicilio social y fiscal en Galicia, actividad económica (no gestión de patrimonio), un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, prohibición de funciones ejecutivas/dirección y de relación laboral durante 10 años, escritura pública, mantenimiento de participaciones 3 años, préstamos con plazo >5 años y amortización máxima del 20 % anual, y garantías de al menos 5 años.",
+    "[2º modelo mistral-large-4] `inversionEntidadesInnovadoras` (alta): El art. 5.Diez.2 regula un incremento del 15 % adicional (45 % total) 'con límite de 35.000 euros' que sustituye al límite general de 20.000 €, no que se suma a él; modelarlo como deducción independiente del 15 % con tope propio de 35.000 € permite alcanzar 20.000 + 35.000 = 55.000 €, contradiciendo la ley y la guía AEAT ('el límite de 35.000 euros... es independiente del límite general de 20.000 euros').",
+    "[2º modelo mistral-large-4] `inversionEntidadesInnovadoras` (media): El incremento del art. 5.Diez.2 solo alcanza a la adquisición de acciones o participaciones (letras a, b y c), no a préstamos ni garantías de la letra b) del art. 5.Diez.1; la ficha no delimita este ámbito de aplicación.",
+    "[2º modelo mistral-large-4] `inversionEntidadesInnovadoras` (media): El tope de 35.000 € se registra como tope_individual, pero la ley lo configura como límite conjunto de la deducción incrementada sobre la cuota íntegra autonómica, no como tope por contribuyente.",
     "Criterio(s) sin fuente AEAT verificable: inversionEntidadesInnovadoras.topeDelIncrementoSumaOSustituyeLimiteConjunto"
   ],
   "validacion": [],

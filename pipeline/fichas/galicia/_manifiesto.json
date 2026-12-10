@@ -93,8 +93,8 @@
     },
     "5.Nueve": {
       "sha256_boe_unidad": "2e45834374ad13a20770b316cf341f05a5174acdbabc36001333811e169097a9",
-      "encajan": 1,
-      "manual": 1,
+      "encajan": 2,
+      "manual": 0,
       "alertas_lexicas": 0,
       "alertas_vigencia_2025": 0,
       "prioridad_alta": true
@@ -167,7 +167,7 @@
       "sha256_boe_unidad": "9174cf1129618203d340823c130ae9969f64eafe760059edf9e3f618c0e2f055",
       "encajan": 1,
       "manual": 0,
-      "alertas_lexicas": 0,
+      "alertas_lexicas": 1,
       "alertas_vigencia_2025": 0,
       "prioridad_alta": true
     },

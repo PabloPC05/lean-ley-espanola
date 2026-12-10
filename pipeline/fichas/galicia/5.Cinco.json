@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "cuidadoHijosMenores",
-      "nombre": "Deducción por cuidado de hijos menores",
+      "nombre": "Cuidado de hijos menores (con un hijo)",
       "apartados": [
         "5.Cinco"
       ],
@@ -20,7 +20,7 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
         "individual": 22000,
         "conjunta": 31000,
         "incluye_umbral": true,
@@ -49,10 +49,12 @@
       ],
       "incrementos": [],
       "requisitos": [
-        "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
-        "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
-        "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
-        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+        "Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.",
+        "El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.",
+        "La edad de tres años o menos es la del hijo y se refiere a la fecha de devengo del impuesto.",
+        "Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos."
       ],
       "evidencias": [
         {
@@ -78,15 +80,32 @@
       ],
       "dudas": [
         {
-          "texto": "el texto no precisa si el prorrateo entre varios contribuyentes con derecho se hace antes o después de aplicar el límite máximo de 400 euros",
-          "caso": "dos progenitores con derecho y 2.000 euros de gasto: ¿200 euros cada uno (se reparte el tope) o 400 euros cada uno (tope aplicado a cada uno)?"
+          "texto": "El texto no aclara si los 600 euros por «dos o más hijos» cuentan solo los hijos de tres o menos años o todos los hijos.",
+          "caso": "Contribuyente con un hijo de 2 años y otro de 7 años: con 400 euros de tope la deducción máxima es 400; si se cuentan todos los hijos, sería 600."
+        },
+        {
+          "texto": "El texto no dice si el gasto se limita a la parte proporcional del periodo en que concurren los requisitos ni cómo se prorratea entre los contribuyentes con derecho.",
+          "caso": "Dos progenitores con derecho sobre los mismos descendientes y 1.000 euros de gasto: el prorrateo por partes iguales daría 150 euros a cada uno."
         }
       ],
-      "criterios": []
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "computoDeTodosLosHijosParaElLimiteDe600",
+          "pregunta": "No se aclara si el límite de 600 euros por «dos o más hijos» cuenta solo los hijos de tres o menos años o todos los hijos del contribuyente.",
+          "lectura_adoptada": "El 600 solo procede cuando hay dos o más hijos de tres o menos años, de modo que con un solo hijo en esa edad el tope es de 400 euros.",
+          "lectura_alternativa": "El 600 procede siempre que el contribuyente tenga dos o más hijos, sea cual sea la edad de estos, aunque solo uno esté en el tramo de 0-3 años.",
+          "cambios": {
+            "cuantia.tope_individual": 600
+          },
+          "caso": "Con un hijo de 2 años y otro de 7 años y 2.000 euros de gasto, el 30 % son 600 euros: con la lectura de la ficha la deducción queda en 400 euros y con la alternativa en 600 euros."
+        }
+      ]
     },
     {
       "id": "cuidadoHijosMenoresDosOMasHijos",
-      "nombre": "Deducción por cuidado de hijos menores con dos o más hijos",
+      "nombre": "Cuidado de hijos menores (dos o más hijos)",
       "apartados": [
         "5.Cinco"
       ],
@@ -103,7 +122,7 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
         "individual": 22000,
         "conjunta": 31000,
         "incluye_umbral": true,
@@ -134,21 +153,17 @@
             "dato": "hijos",
             "comparacion": "desde",
             "valor": 2
-          },
-          {
-            "dato": "edad",
-            "comparacion": "hasta",
-            "valor": 3
           }
         ]
       ],
       "incrementos": [],
       "requisitos": [
-        "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
-        "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
-        "El tope de 600 euros exige que los dos o más hijos computados tengan tres o menos años de edad en la fecha de devengo del impuesto.",
-        "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
-        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+        "Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.",
+        "El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.",
+        "El número de hijos que cuenta es el de hijos con derecho a la deducción (de tres o menos años a la fecha de devengo), y deben ser dos o más.",
+        "Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos."
       ],
       "evidencias": [
         {
@@ -173,34 +188,27 @@
         },
         {
           "campo": "condiciones[1][0].valor",
-          "literal": "600 euros si tienen dos o más hijos"
-        },
-        {
-          "campo": "condiciones[1][1].valor",
-          "literal": "empleada del hogar o en escuelas infantiles de 0-3 años podrán deducir de la cuota íntegra autonómica el 30 % de las"
+          "literal": "y 600 euros si tienen dos o más hijos"
         }
       ],
       "dudas": [
         {
-          "texto": "el texto no aclara si el tope de 600 euros se aplica al conjunto de la deducción o por cada hijo de tres o menos años",
-          "caso": "dos hijos de 2 años y 2.000 euros de gasto: ¿600 euros o 1.200 euros de deducción?"
+          "texto": "El texto no aclara si los «dos o más hijos» son los de tres o menos años o todos los hijos del contribuyente.",
+          "caso": "Un hijo de 2 años y otro de 7: si solo cuentan los de 0-3 años, el tope es 400 euros; si cuentan todos, 600 euros."
+        },
+        {
+          "texto": "El texto no dice cómo se prorratea el importe entre los contribuyentes con derecho sobre los mismos descendientes.",
+          "caso": "Dos progenitores con derecho y 2.000 euros de gasto: 300 euros cada uno si se reparte por partes iguales."
         }
       ],
       "criterios": [
         {
-          "criterio": "hijosComputablesTopeSeiscientos",
-          "pregunta": "La ley eleva el tope a 600 euros «si tienen dos o más hijos» sin decir si esos hijos son solo los de tres o menos años o todos los hijos, incluidos los mayores.",
-          "lectura_adoptada": "Solo computan los hijos de tres o menos años a la fecha de devengo, tanto para generar el derecho como para el tope incrementado. (la de la AEAT)",
-          "lectura_alternativa": "Computan todos los hijos, de cualquier edad, de modo que basta un hijo de 2 años y otro de 8 para elevar el tope a 600 euros.",
+          "criterio": "computoHijosParaLimiteIncrementado",
+          "pregunta": "La ley eleva el límite a 600 euros «si tienen dos o más hijos» sin precisar si esos hijos han de tener tres o menos años, así que queda abierto si basta con dos hijos de cualquier edad o solo computan los de tres o menos.",
+          "lectura_adoptada": "Solo computan los hijos de tres o menos años a la fecha de devengo, porque esa edad se exige tanto para generar el derecho como para el cómputo del límite incrementado. (la de la AEAT)",
+          "lectura_alternativa": "El límite de 600 euros se alcanza con dos o más hijos de cualquier edad, ya que el requisito de edad del apartado a) solo se refiere al hijo cuyo cuidado genera el gasto.",
           "cambios": {
             "condiciones": [
-              [
-                {
-                  "dato": "edad",
-                  "comparacion": "hasta",
-                  "valor": 3
-                }
-              ],
               [
                 {
                   "dato": "hijos",
@@ -210,10 +218,26 @@
               ]
             ]
           },
-          "caso": "Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450).",
-          "fuente": "AEAT, Manual práctico de Renta 2025, «600 euros si se tienen dos o más hijos de 3 o menos años de edad.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10)",
+          "caso": "Matrimonio con dos hijos de 2 y 5 años que paga 1.500 euros de guardería por el pequeño: con la guía el tope es de 400 euros, porque solo el hijo de 2 años computa (30 % de 1.500 = 450, limitado a 400 euros); contando los dos hijos el tope sería de 600 euros y la deducción 450 euros.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10)",
           "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html",
           "fuente_fecha": "2026-12-10"
+        }
+      ],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "computoDeHijosParaElTope",
+          "pregunta": "El texto no aclara si los «dos o más hijos» que elevan el límite a 600 euros son los hijos con derecho a la deducción (tres o menos años) o todos los hijos del contribuyente.",
+          "lectura_adoptada": "Solo cuentan los hijos con derecho a la deducción, es decir, los de tres o menos años a la fecha de devengo, por lo que el tope es de 400 euros cuando solo uno de ellos cumple esa edad.",
+          "lectura_alternativa": "Cuentan todos los hijos del contribuyente, sea cual sea su edad, de modo que basta tener dos hijos para que el tope sea de 600 euros aunque solo uno tenga tres o menos años.",
+          "cambios": {
+            "cuantia.tope_por_unidad": null,
+            "cuantia.tope_individual": 600
+          },
+          "caso": "Con un hijo de 2 años y otro de 7 y 2.000 euros de gasto, la lectura adoptada limita la deducción a 400 euros (el 30 % son 600, pero solo hay un hijo con derecho y el tope es 400); la alternativa, al contar los dos hijos, aplica el tope de 600 euros y la deducción sería 600 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
@@ -221,21 +245,19 @@
   "apartados_no_formalizados": [],
   "disparadores_no_aplicables": [
     {
-      "disparador": "prorrateo",
-      "motivo": "el prorrateo se formaliza con se_prorratea, pero el texto no indica si el tope se reparte antes o después"
+      "disparador": "tributacion_conjunta",
+      "motivo": "el texto fija límites de renta distintos para individual (22.000) y conjunta (31.000), ya recogidos en limite_renta.individual y limite_renta.conjunta"
     },
     {
-      "disparador": "tributación conjunta",
-      "motivo": "los 31.000 euros de conjunta son un límite de renta distinto del individual, ya recogido en limite_renta.conjunta; no hay tope de deducción distinto para conjunta"
+      "disparador": "prorrateo",
+      "motivo": "el prorrateo entre contribuyentes con derecho sobre los mismos descendientes ya se recoge en se_prorratea, sin cifras adicionales"
+    },
+    {
+      "disparador": "menor_de_edad",
+      "motivo": "la referencia a «hijos menores» y a «tres o menos años» ya se recoge en condiciones (edad hasta 3) y en requisitos"
     }
   ],
   "reparaciones": 0,
-  "casos_ciegos": [
-    "example : cuidadoHijosMenores.importe { gasto := euros 2000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : cuidadoHijosMenores.importe { gasto := euros 1500, baseImponible := euros 19000, requisitos := false } = euros 0 := by decide",
-    "example : cuidadoHijosMenoresDosOMasHijos.importe { hijos := 2, gasto := euros 2500, baseImponible := eurosConCentimos 31000 1, conjunta := true } = euros 0 := by decide",
-    "example : cuidadoHijosMenoresDosOMasHijos.importe { hijos := 2, gasto := euros 2000, baseImponible := euros 18000, requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -375,6 +397,12 @@
       ]
     }
   ],
+  "casos_ciegos": [
+    "example : cuidadoHijosMenores.importe { gasto := euros 2000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : cuidadoHijosMenores.importe { gasto := euros 1500, baseImponible := euros 19000, requisitos := false } = euros 0 := by decide",
+    "example : cuidadoHijosMenoresDosOMasHijos.importe { hijos := 2, gasto := euros 2500, baseImponible := eurosConCentimos 31000 1, conjunta := true } = euros 0 := by decide",
+    "example : cuidadoHijosMenoresDosOMasHijos.importe { hijos := 2, gasto := euros 2000, baseImponible := euros 18000, requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html"
@@ -382,53 +410,90 @@
     "guia_fechas": {
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html": "2026-12-10"
     },
-    "discrepancias": [
+    "discrepancias": [],
+    "ejemplos": [
       {
         "ficha": "cuidadoHijosMenoresDosOMasHijos",
-        "que": "La ficha eleva el tope a 600 euros con dos o más hijos sin filtrar la edad de los hijos computados (solo exige edad hasta 3 en una condición general), mientras la guía exige que esos dos o más hijos tengan los tres o menos años para hacer cómputo.",
-        "cita_guia": "Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).",
-        "la_ley_apoya": "las_dos",
+        "datos": {
+          "gasto": 2000,
+          "unidades": 1,
+          "conjunta": false,
+          "edad": 2,
+          "hijos": 2,
+          "base_imponible": 20000,
+          "requisitos": true
+        },
+        "importe": 600,
+        "cita_guia": "600 euros si se tienen dos o más hijos de 3 o menos años de edad.",
+        "obtenido": 600.0,
+        "estado": "coincide",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html",
-        "fecha": "2026-12-10"
-      },
-      {
-        "ficha": "cuidadoHijosMenores",
-        "que": "La ficha se formaliza como deducción autónoma de 400 euros que no excluye a quien tiene dos o más hijos de 3 o menos años, de modo que podría acumularse a los 600 de la otra ficha (hasta 1.000 euros), mientras la guía fija un único límite máximo alternativo por declarante, 400 o 600.",
-        "cita_guia": "El límite máximo de la deducción es de:",
-        "la_ley_apoya": "guia",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html",
-        "fecha": "2026-12-10"
+        "fecha": "2026-12-10",
+        "lean": "example : cuidadoHijosMenoresDosOMasHijos.importe { edad := 2, hijos := 2, gasto := euros 2000, baseImponible := euros 20000 } = euros 600 := by decide"
       }
     ],
-    "ejemplos": [],
     "rechazados": [
+      {
+        "ejemplo": {
+          "ficha": "cuidadoHijosMenores",
+          "datos": {
+            "gasto": 2000,
+            "unidades": 1,
+            "conjunta": false,
+            "edad": 2,
+            "hijos": 1,
+            "base_imponible": 20000,
+            "requisitos": true
+          },
+          "importe": 400,
+          "cita_guia": "El límite máximo de la deducción es de: 400 euros."
+        },
+        "motivo": "ficha o cita no válidas"
+      },
       {
         "criterio": {
           "ficha": "cuidadoHijosMenores",
-          "criterio": "regimenDelEmpleadoDelHogar",
-          "pregunta": "La ley exige que la persona empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», sin nombrar el régimen concreto ni aclarar si vale cualquier alta.",
-          "lectura_guia": "Debe estar de alta en el Sistema Especial para Empleados del Hogar del Régimen General; otra alta distinta no da derecho a la deducción.",
-          "lectura_otra": "Basta cualquier alta en la Seguridad Social de quien presta el cuidado, incluida la de una empleada contratada en el Régimen General ordinario o como autónoma.",
-          "cambios_para_guia": {},
-          "cambios_para_otra": {
-            "requisitos": [
-              "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
-              "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
-              "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
-              "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en cualquier régimen de la Seguridad Social por el que cotice por su actividad."
+          "criterio": "alternatividadTope400Tope600",
+          "pregunta": "La ley fija 400 euros «y 600 euros si tienen dos o más hijos» sin decir si el tope de 400 euros sigue aplicándose a quien tiene dos o más hijos de tres o menos años (caso que describen a la vez la ficha de un hijo y la de dos o más) o si son topes alternativos.",
+          "lectura_guia": "Son topes alternativos según el número de hijos de tres o menos años: 400 euros cuando no se tienen dos o más, y 600 euros cuando se tienen, sin que ambos importes puedan sumarse.",
+          "lectura_otra": "El tope de 400 euros es el general y el de 600 un incremento adicional por tener dos o más hijos, de modo que una misma unidad con dos hijos de tres o menos años podría aplicar los dos importes.",
+          "cambios_para_guia": {
+            "condiciones": [
+              [
+                {
+                  "dato": "edad",
+                  "comparacion": "hasta",
+                  "valor": 3
+                },
+                {
+                  "dato": "hijos",
+                  "comparacion": "hasta",
+                  "valor": 1
+                }
+              ]
             ]
           },
-          "caso": "Gastos de 1.000 euros de una empleada dada de alta en el Régimen General ordinario, no en el Sistema Especial: la guía da 0 euros; la otra lectura da 300 euros (30 % de 1.000, bajo el tope de 400).",
-          "cita_guia": "Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social."
+          "cambios_para_otra": {},
+          "caso": "Familia con dos hijos de 2 y 3 años que satisface 2.000 euros de guardería: con la guía la deducción es de 600 euros (30 % de 2.000 = 600, tope de 600 euros); si los dos topes se acumularan serían 1.000 euros (400 + 600).",
+          "cita_guia": "El límite máximo de la deducción es de: 400 euros. 600 euros si se tienen dos o más hijos de 3 o menos años de edad."
         },
-        "motivo": "no cambia el importe"
+        "motivo": "ficha o cita no válidas"
       }
+    ]
+  },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `cuidadoHijosMenoresDosOMasHijos`: La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3."
+    ],
+    "objeciones_tras": [
+      "- Ficha `cuidadoHijosMenoresDosOMasHijos`: La condición 'hijos ≥ 2' no está cualificada por la edad: con un hijo de 2 años y otro de 7 años la ficha aplicaría el tope de 600 euros, lectura que tanto el art. 5.Cinco (requisito a) como la guía AEAT excluyen ('dos o más hijos de 3 o menos años'). Debe exigirse 'dos o más hijos de tres o menos años' como un único requisito compuesto."
     ]
   },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
-      "el bloque llegó a segunda ronda de re-extracción del árbitro"
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
@@ -436,26 +501,38 @@
       {
         "ficha": "cuidadoHijosMenoresDosOMasHijos",
         "severidad": "alta",
-        "motivo": "La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3."
+        "motivo": "La condición 'hijos ≥ 2' no está cualificada por la edad: con un hijo de 2 años y otro de 7 años la ficha aplicaría el tope de 600 euros, lectura que tanto el art. 5.Cinco (requisito a) como la guía AEAT excluyen ('dos o más hijos de 3 o menos años'). Debe exigirse 'dos o más hijos de tres o menos años' como un único requisito compuesto."
       },
       {
         "ficha": "cuidadoHijosMenores",
         "severidad": "media",
-        "motivo": "Ninguna de las dos fichas recoge los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar), que también condicionan el derecho a la deducción; solo consta el requisito de edad y el prorrateo."
+        "motivo": "La ficha no recoge los requisitos b) y c) de la ley (actividad por cuenta propia o ajena de ambos padres y alta en Seguridad Social del empleado del hogar), que son condiciones de generación del derecho; ídem en la ficha de dos o más hijos."
+      },
+      {
+        "ficha": "cuidadoHijosMenoresDosOMasHijos",
+        "severidad": "media",
+        "motivo": "La condición 'edad ≤ 3' aparece en una rama separada de 'hijos ≥ 2'; si el motor evalúa las sublistas en disyunción, se admitiría la ficha sin ningún hijo de 0-3 años. Conviene unir ambas en una única conjunción."
       }
     ],
     "criterios_revisados": [
       {
-        "ficha": "cuidadoHijosMenoresDosOMasHijos",
-        "criterio": "hijosComputablesTopeSeiscientos",
+        "ficha": "cuidadoHijosMenores",
+        "criterio": "computoDeTodosLosHijosParaElLimiteDe600",
         "valido": true,
-        "nota": "Es una ambigüedad real del texto legal («dos o más hijos» sin cualificar la edad), pero la guía AEAT la resuelve expresamente: solo computan los hijos de 3 o menos años para el tope de 600 €, tanto para generar el derecho como para el cómputo incrementado; la lectura adoptada es la correcta."
+        "nota": "Es una ambigüedad real del texto ('600 euros si tienen dos o más hijos' sin cualificar la edad), ya resuelta por la guía AEAT a favor de la lectura adoptada; solo se echa en falta que el criterio no citara esa fuente."
+      },
+      {
+        "ficha": "cuidadoHijosMenoresDosOMasHijos",
+        "criterio": "computoHijosParaLimiteIncrementado",
+        "valido": true,
+        "nota": "La AEAT aclara expresamente que los hijos han de tener tres o menos años tanto para generar el derecho como para el cómputo del límite incrementado de 600; la lectura adoptada es la correcta y está bien fundamentada."
       }
     ]
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `cuidadoHijosMenoresDosOMasHijos` (alta): La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3.",
-    "[2º modelo mistral-large-4] `cuidadoHijosMenores` (media): Ninguna de las dos fichas recoge los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar), que también condicionan el derecho a la deducción; solo consta el requisito de edad y el prorrateo."
+    "[2º modelo mistral-large-4] `cuidadoHijosMenoresDosOMasHijos` (alta): La condición 'hijos ≥ 2' no está cualificada por la edad: con un hijo de 2 años y otro de 7 años la ficha aplicaría el tope de 600 euros, lectura que tanto el art. 5.Cinco (requisito a) como la guía AEAT excluyen ('dos o más hijos de 3 o menos años'). Debe exigirse 'dos o más hijos de tres o menos años' como un único requisito compuesto.",
+    "[2º modelo mistral-large-4] `cuidadoHijosMenores` (media): La ficha no recoge los requisitos b) y c) de la ley (actividad por cuenta propia o ajena de ambos padres y alta en Seguridad Social del empleado del hogar), que son condiciones de generación del derecho; ídem en la ficha de dos o más hijos.",
+    "[2º modelo mistral-large-4] `cuidadoHijosMenoresDosOMasHijos` (media): La condición 'edad ≤ 3' aparece en una rama separada de 'hijos ≥ 2'; si el motor evalúa las sublistas en disyunción, se admitiría la ficha sin ningún hijo de 0-3 años. Conviene unir ambas en una única conjunción."
   ],
   "validacion": [],
   "schema_version": "1.1.0",

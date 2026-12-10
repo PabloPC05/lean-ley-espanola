@@ -421,6 +421,21 @@
       }
     ]
   },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `obrasMejoraEficienciaEnergetica`: El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true).",
+      "- Ficha `obrasMejoraEficienciaEnergetica`: se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley.",
+      "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €."
+    ],
+    "objeciones_tras": [
+      "- Ficha `obrasMejoraEficienciaEnergetica`: El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true).",
+      "- Ficha `obrasMejoraEficienciaEnergetica`: se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley.",
+      "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €."
+    ],
+    "descartada": [
+      "G2 5.Dieciocho/obrasMejoraEficienciaEnergeticaCertificadoHonorarios: `cuantia.porcentaje`=100 NO aparece en el texto de esta unidad"
+    ]
+  },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [

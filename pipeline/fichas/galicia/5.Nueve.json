@@ -31,15 +31,13 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La inversión se realiza como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
-        "La participación del contribuyente, computada junto con las del cónyuge o personas unidas por razón de parentesco en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social de la sociedad objeto de la inversión o de sus derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
-        "El límite máximo de participación en el capital social no se aplica en el caso de sociedades laborales o cooperativas compuestas únicamente por dos personas socias, mientras se mantenga esta circunstancia.",
-        "La entidad en la que se materializa la inversión debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
-        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no ha de tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con el artículo 4.8.º Dos.a) de la Ley 19/1991.",
-        "La entidad debe contar, como mínimo, con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.",
-        "En caso de ampliación de capital, la sociedad mercantil debe haber sido constituida en los tres años anteriores a la fecha de la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse al menos en una persona en los veinticuatro meses siguientes a la fecha del inicio del periodo impositivo del impuesto sobre sociedades en que se realizó la ampliación, manteniéndose el incremento durante otros veinticuatro meses.",
-        "Para el cálculo de la plantilla media total de la empresa y de su incremento se toman las personas empleadas en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa.",
-        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "La inversión debe realizarse en sociedades anónimas, limitadas, sociedades laborales o cooperativas, como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral hasta el tercer grado, debe situarse dentro de los límites mínimo y máximo de participación en el capital social o en los derechos de voto y mantenerse así durante los tres años siguientes a la constitución o ampliación; el límite máximo no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.",
+        "Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse y mantenerse conforme al apartado 1.b).4.",
+        "Las operaciones deben formalizarse en escritura pública, con especificación de la identidad de los inversores y del importe de la inversión respectiva.",
         "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación."
       ],
       "evidencias": [
@@ -49,29 +47,33 @@
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "podrán deducir en la cuota íntegra autonómica, y con límite de 6.000 euros"
+          "literal": "con límite de 6.000 euros"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 6.000 euros opera sobre el importe de la deducción o sobre la base invertida; se ha entendido que limita la deducción, porque se intercala entre la cuota íntegra y el porcentaje.",
-          "caso": "Inversión de 30.000 euros: como límite de la deducción da 6.000 euros; si limitara la base, daría 9.000 euros (30 % de 30.000)."
+          "texto": "El texto no aclara si el límite de 6.000 euros es por ejercicio, por sociedad o por conjunto de inversiones del ejercicio.",
+          "caso": "Contribuyente que invierte 30.000 euros en dos sociedades nuevas distintas: con tope por ejercicio deduce 6.000; con tope por sociedad, 12.000."
+        },
+        {
+          "texto": "El texto no dice si la deducción se prorratea cuando la participación se adquiere en varios ejercicios o se mantiene solo parte del año.",
+          "caso": "Inversión formalizada en diciembre: no se indica si procede la parte proporcional por días."
         }
       ],
       "criterios": []
     },
     {
-      "id": "inversionEntidadesInnovadorasArt5Nueve",
-      "nombre": "Inversión en entidades innovadoras, iniciativas de empleo de base tecnológica o participadas por universidades u organismos de investigación",
+      "id": "inversionEntidadesNuevasIncrementada",
+      "nombre": "Inversión en entidades nuevas o de reciente creación: incremento adicional para PYME innovadora, IEBT o participada por universidades",
       "apartados": [
         "5.Nueve.1",
         "5.Nueve.2"
       ],
-      "encaja": false,
-      "motivo_no_encaja": "La cuantía de esta variante es la del apartado 1 más un incremento del 15 % adicional del apartado 2, es decir un 45 % que el texto no formula en ningún momento como cifra única: la regla 1 no permite sumar dos porcentajes con topes distintos ni usar `incrementos`, porque la circunstancia que lo activa (pyme innovadora, iniciativa de empleo de base tecnológica o sociedad participada por universidades u organismos de investigación) no es ninguno de los datos comprobables (edad, grado de discapacidad, hijos, habitantes del municipio, familia numerosa o monoparental) y el incremento es en puntos porcentuales, no un aumento relativo. Se recoge el 30 % y el límite de 9.000 euros, sin formalizar el 15 % adicional.",
+      "encaja": true,
+      "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "porcentual",
-        "porcentaje": 30,
+        "porcentaje": 15,
         "base_maxima": null,
         "tope_individual": 9000,
         "tope_conjunta": null,
@@ -91,19 +93,16 @@
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "Deben cumplirse todos los requisitos del número 1 del artículo.",
-        "La inversión se realiza como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
-        "Alternativamente, ha de darse una de estas circunstancias: que la entidad acredite ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio; que acredite ser sociedad promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, con inscripción en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica; o que la sociedad esté participada por universidades u organismos de investigación.",
-        "El porcentaje aplicable es el 30 % del apartado 1 incrementado en un 15 % adicional por el apartado 2 (45 % en total), extremo que la ficha no formaliza en `cuantia.porcentaje` por las razones expuestas en `motivo_no_encaja`.",
-        "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
-        "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión respectiva.",
-        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.",
-        "Para el cálculo de la plantilla media total de la empresa y de su incremento se toman las personas empleadas en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa."
+        "Deben cumplirse todos los requisitos del apartado 1 de la deducción.",
+        "La sociedad debe acreditar ser pequeña y mediana empresa innovadora de acuerdo con la Orden ECC/1087/2015, de 5 de junio, o",
+        "La sociedad debe acreditar ser sociedad promotora de un proyecto empresarial con calificación como iniciativa de empleo de base tecnológica (IEBT) conforme al Decreto 56/2007, de 15 de marzo, e inscrita en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica, o",
+        "La sociedad debe estar participada por universidades u organismos de investigación.",
+        "Basta que concurra una de las circunstancias anteriores; esta ficha recoge únicamente el incremento adicional del 15 % con su límite propio, que se suma al 30 % de la ficha general, y el contribuyente no aplica dos veces la deducción."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 30 % de las cantidades invertidas durante el ejercicio"
+          "literal": "podrá incrementarse en un 15 % adicional, con límite de 9.000 euros"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -112,56 +111,61 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si el límite de 9.000 euros del apartado 2 sustituye al de 6.000 euros del apartado 1 o se acumula a él; se ha tomado como límite único de la deducción incrementada, pero el porcentaje total del 45 % (30 % + 15 %) no aparece formulado como tal en el texto.",
-          "caso": "Inversión de 25.000 euros en una pyme innovadora: con límite único la deducción queda en 9.000 euros; si los límites fueran acumulables, 15.000 euros."
+          "texto": "El texto no aclara si el límite de 9.000 euros es el tope del incremento adicional o el tope conjunto de la deducción incrementada; por eso aquí se formaliza como límite propio del incremento.",
+          "caso": "Inversión de 30.000 euros en una PYME innovadora: si el tope de 9.000 es el del incremento, el total puede llegar a 15.000 (6.000 + 9.000); si es el tope único de la deducción incrementada, el total es 9.000."
         },
         {
-          "texto": "No se fija porcentaje ni importe mínimo de participación de las universidades u organismos de investigación en la sociedad para entender que está «participada» por ellos.",
-          "caso": "Sociedad con una participación del 1 % de una universidad: el texto no permite decidir si da derecho al 45 %."
+          "texto": "El texto no aclara si las tres circunstancias del apartado 2 son alternativas entre sí y si su concurrencia multiplica el incremento.",
+          "caso": "Sociedad PYME innovadora participada además por una universidad: no se dice si el incremento sigue siendo un 15 % adicional o se duplica."
         }
       ],
-      "criterios": []
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "limitePropioDelIncrementoFrenteALimiteConjunto",
+          "pregunta": "El texto no aclara si los 9.000 euros limitan solo el 15 % adicional o la deducción ya incrementada en su conjunto.",
+          "lectura_adoptada": "Los 9.000 euros son el límite propio del incremento adicional, que se suma al 30 % con su límite de 6.000 euros.",
+          "lectura_alternativa": "Los 9.000 euros son el límite único de la deducción incrementada, de modo que el 15 % adicional solo puede elevar el total hasta 9.000 euros, es decir, 3.000 más que el tope de 6.000.",
+          "cambios": {
+            "cuantia.tope_individual": 3000
+          },
+          "caso": "Inversión de 30.000 euros en una PYME innovadora: el 30 % son 9.000 euros, que quedan en 6.000 por el límite, y el 15 % son 4.500; con la lectura de la ficha el total es 10.500 euros, y con la alternativa el total baja a 9.000 euros.",
+          "rechazo": "cifras que no están en el texto: [('cuantia.tope_individual', 3000)]"
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [
     {
       "apartado": "5.Nueve.3",
-      "motivo": "el texto de esta unidad no contiene un apartado 3"
+      "motivo": "El texto facilitado de la unidad termina en el apartado 2; el apartado 3 no aparece, por lo que no hay regla comprobable que formalizar."
     },
     {
       "apartado": "5.Nueve.4",
-      "motivo": "el texto de esta unidad no contiene un apartado 4"
+      "motivo": "El texto facilitado de la unidad termina en el apartado 2; el apartado 4 no aparece, por lo que no hay regla comprobable que formalizar."
     }
   ],
   "disparadores_no_aplicables": [
     {
-      "disparador": "incompatibilidad",
-      "motivo": "el texto no declara la deducción incompatible con otras deducciones de la norma; solo el apartado 2 incrementa la del apartado 1 para el mismo gasto"
-    },
-    {
-      "disparador": "ejercicios siguientes",
-      "motivo": "los «tres años siguientes» y los plazos de veinticuatro meses se refieren al mantenimiento de la participación, del domicilio, de la actividad y del empleo, no al arrastre de la deducción a ejercicios futuros"
-    },
-    {
-      "disparador": "habitantes/municipio",
-      "motivo": "se exige domicilio social y fiscal en Galicia, sin umbral de habitantes ni de tamaño del municipio"
-    },
-    {
-      "disparador": "tributación conjunta",
-      "motivo": "el texto no distingue límites ni cuantías entre tributación individual y conjunta"
+      "disparador": "arrastre_ejercicios",
+      "motivo": "Los «tres años siguientes» y los veinticuatro meses que cita el precepto son plazos de mantenimiento de la participación, del domicilio, de la actividad y de la plantilla, no la aplicación en ejercicios posteriores de excesos no deducidos por insuficiencia de cuota."
     },
     {
       "disparador": "prorrateo",
-      "motivo": "el texto no ordena repartir la deducción entre varios contribuyentes con derecho"
+      "motivo": "La referencia a la jornada contratada en relación con la jornada completa sirve para calcular la plantilla media de la empresa, no para repartir la deducción entre contribuyentes o por días."
+    },
+    {
+      "disparador": "familia_numerosa",
+      "motivo": "El precepto no menciona familia numerosa; la referencia a «personas unidas por razón de parentesco» solo sirve para computar el porcentaje de participación en el capital, sin crear condición de colectivo ni umbral."
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no distingue límites ni cuantías entre tributación individual y conjunta, por lo que no procede rellenar tope_conjunta."
     }
   ],
   "reparaciones": 1,
-  "casos_ciegos": [
-    "example : inversionEntidadesNuevas.importe { gasto := euros 20000 } = euros 6000 := by decide",
-    "example : inversionEntidadesNuevas.importe { gasto := eurosConCentimos 20000 1 } = euros 6000 := by decide",
-    "example : inversionEntidadesNuevas.importe { gasto := euros 25000 } = euros 6000 := by decide",
-    "example : inversionEntidadesNuevas.importe { gasto := euros 15000, requisitos := false } = euros 0 := by decide"
-  ],
   "ciclo": [
     {
       "ronda": 0,
@@ -199,6 +203,12 @@
       ]
     }
   ],
+  "casos_ciegos": [
+    "example : inversionEntidadesNuevas.importe { gasto := euros 20000 } = euros 6000 := by decide",
+    "example : inversionEntidadesNuevas.importe { gasto := eurosConCentimos 20000 1 } = euros 6000 := by decide",
+    "example : inversionEntidadesNuevas.importe { gasto := euros 25000 } = euros 6000 := by decide",
+    "example : inversionEntidadesNuevas.importe { gasto := euros 15000, requisitos := false } = euros 0 := by decide"
+  ],
   "contraste": {
     "guia": [
       "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html"
@@ -208,83 +218,50 @@
     },
     "discrepancias": [
       {
-        "ficha": "inversionEntidadesNuevas",
-        "que": "La ficha solo recoge el 30 % con tope de 6.000 euros y deja «incrementos» vacío, mientras que la guía añade un incremento del 15 por 100 adicional, con límite de 9.000 euros, para pymes innovadoras, iniciativas de empleo de base tecnológica y sociedades participadas por universidades u organismos de investigación.",
-        "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cum­plir los requisitos establecidos para la deducción en general, se dé una de las siguientes cir­cunstancias:",
-        "la_ley_apoya": "guia",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html",
-        "fecha": "2026-12-10"
-      },
-      {
-        "ficha": "inversionEntidadesNuevas",
-        "que": "La ficha exige que la plantilla media con residencia habitual en Galicia crezca al menos una persona en los veinticuatro meses siguientes al inicio del periodo impositivo del Impuesto sobre Sociedades, pero omite la magnitud con la que se compara —la plantilla media en Galicia de los doce meses anteriores—, que sí figura en la ley y que la guía reproduce.",
-        "cita_guia": "durante los veinticuatro meses siguientes a la fecha del inicio del período impositivo del Impuesto sobre Sociedades en el que se realizase la ampliación de su plantilla media con residencia habitual en Galicia se hubiera incrementado, al menos, en una persona con respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores, y que dicho incremento se mantenga durante un período adicio­nal de otros veinticuatro meses.",
-        "la_ley_apoya": "guia",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html",
-        "fecha": "2026-12-10"
-      }
-    ],
-    "ejemplos": [
-      {
-        "ficha": "inversionEntidadesNuevas",
-        "datos": {
-          "gasto": 25000,
-          "requisitos": []
-        },
-        "importe": 6000,
-        "cita_guia": "El límite máximo de la deducción es de 6.000 euros.",
-        "obtenido": 0.0,
-        "estado": "DISCREPA",
-        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html",
-        "fecha": "2026-12-10",
-        "lean": "example : inversionEntidadesNuevas.importe { gasto := euros 25000, requisitos := false } = euros 0 := by decide"
-      },
-      {
-        "ficha": "inversionEntidadesNuevas",
-        "datos": {
-          "gasto": 25000,
-          "requisitos": [
-            "pyme_innovadora_o_iebt_o_participada_por_universidad"
-          ]
-        },
-        "importe": 9000,
+        "ficha": "inversionEntidadesNuevasIncrementada",
+        "que": "La ficha trata el incremento como un 15 % con tope propio de 9.000 € que se suma al 30 % con tope de 6.000 € (hasta 15.000 € en total), mientras la guía aplica un 45 % único sobre la inversión con un tope global de 9.000 € para esos casos.",
         "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros.",
-        "obtenido": 6000.0,
-        "estado": "DISCREPA",
+        "la_ley_apoya": "ficha",
         "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html",
-        "fecha": "2026-12-10",
-        "lean": "example : inversionEntidadesNuevas.importe { gasto := euros 25000 } = euros 6000 := by decide"
+        "fecha": "2026-12-10"
       }
     ],
+    "ejemplos": [],
     "rechazados": [
       {
-        "criterio": {
+        "discrepancia": {
           "ficha": "inversionEntidadesNuevas",
-          "criterio": "limiteNueveMilAbsorbeTopeGeneral",
-          "pregunta": "El apartado 2 fija un límite de 9.000 euros sin aclarar si ese tope sustituye al de 6.000 euros del apartado 1 o si se suma a él como límite propio del incremento.",
-          "lectura_guia": "El tope de 9.000 euros es el máximo de la deducción total cuando concurre alguna circunstancia del apartado 2, de modo que absorbe el límite general de 6.000 euros.",
-          "lectura_otra": "El tope de 9.000 euros limita solo el incremento del 15 %, que se añade a la deducción del 30 % ya topada en 6.000 euros, con un máximo conjunto de 15.000 euros.",
+          "que": "La ficha deja el umbral en abstracto («dentro de los límites mínimo y máximo de participación»), mientras la guía lo cifra en no más del 40 % ni menos del 1 % del capital o de los derechos de voto, computado con el cónyuge y parientes hasta el tercer grado.",
+          "cita_guia": "La participación del contribuyente, computada junto con las del cónyuge o personas unidas por razón de parentesco, en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 por 100 ni inferior al 1 por 100 del capital social de la sociedad objeto de la inversión o de sus derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+          "la_ley_apoya": "guia"
+        },
+        "motivo": "cita no literal"
+      },
+      {
+        "criterio": {
+          "ficha": "inversionEntidadesNuevasIncrementada",
+          "criterio": "alcanceDelTopeDe9000",
+          "pregunta": "La ley dice que la deducción «podrá incrementarse en un 15 % adicional, con límite de 9.000 euros» sin aclarar si ese tope grava solo el incremento (que se acumula al de 6.000) o el conjunto de la deducción incrementada.",
+          "lectura_guia": "El 9.000 € es el tope único de la deducción incrementada, calculada como 45 % de la inversión, de modo que el máximo por contribuyente son 9.000 € y no 15.000 €.",
+          "lectura_otra": "El 9.000 € es el tope propio del 15 % adicional, que se suma al 30 % con tope de 6.000 €, permitiendo hasta 15.000 € por contribuyente.",
           "cambios_para_guia": {
-            "incrementos": [
-              {
-                "tipo": "porcentual",
-                "porcentaje": 15,
-                "tope_individual": 9000,
-                "sustituye_tope_general": true
-              }
-            ]
+            "cuantia.porcentaje": 45,
+            "cuantia.tope_individual": 9000,
+            "incrementos": []
           },
           "cambios_para_otra": {
+            "cuantia.porcentaje": 30,
+            "cuantia.tope_individual": 6000,
             "incrementos": [
               {
                 "tipo": "porcentual",
                 "porcentaje": 15,
-                "tope_individual": 9000,
-                "sustituye_tope_general": false
+                "tope": 9000,
+                "base": "cantidades invertidas"
               }
             ]
           },
-          "caso": "Inversión de 25.000 euros en una pyme innovadora: con la guía la deducción es 9.000 euros (45 por 100 de 25.000 = 11.250, topado en 9.000); con la otra lectura son 9.750 euros (30 por 100 = 7.500 topado en 6.000, más 15 por 100 = 3.750 dentro de su tope de 9.000).",
+          "caso": "Con 30.000 € invertidos en una PYME innovadora, la guía da 45 % × 30.000 = 13.500 €, limitado a 9.000 €; la otra lectura da 30 % × 30.000 = 9.000 € (tope 6.000 → 6.000 €) más 15 % × 30.000 = 4.500 €, es decir, 10.500 €.",
           "cita_guia": "El límite máximo de la deducción en estos casos es de 9.000 euros."
         },
         "motivo": "cambios ilegibles: 'aumento_porcentaje'"
@@ -292,91 +269,71 @@
       {
         "criterio": {
           "ficha": "inversionEntidadesNuevas",
-          "criterio": "baseDelQuinceAdicional",
-          "pregunta": "El apartado 2 dice que «la deducción regulada en el número 1 podrá incrementarse en un 15 % adicional», sin precisar si ese 15 % se aplica sobre las cantidades invertidas o sobre el importe de la deducción del 30 %.",
-          "lectura_guia": "El 15 % son puntos porcentuales sobre la base de la inversión, de modo que el porcentaje aplicable pasa a ser del 45 por 100 de lo invertido.",
-          "lectura_otra": "El incremento es un 15 % sobre el importe de la deducción del 30 %, es decir, 4,5 puntos más, con un porcentaje efectivo del 34,5 por 100 de lo invertido.",
+          "criterio": "incompatibilidadConOtrasDeducciones",
+          "pregunta": "La ley no dice si la deducción puede convivir, sobre la misma inversión, con otras deducciones autonómicas gallegas.",
+          "lectura_guia": "Es incompatible, para las mismas inversiones, con las cuatro deducciones que enumera: entidades nuevas y su financiación, empresas del segmento de expansión del MAB, empresas con actividades agrarias y proyectos de especial interés público, social o económico.",
+          "lectura_otra": "Es compatible y acumulable, porque la ley no establece incompatibilidad expresa y cada deducción responde a un hecho distinto.",
           "cambios_para_guia": {
-            "incrementos": [
-              {
-                "tipo": "porcentual",
-                "porcentaje": 15,
-                "base": "cantidades_invertidas"
-              }
+            "condiciones": [
+              "Incompatible, para las mismas inversiones, con las deducciones autonómicas por inversión en entidades nuevas o de reciente creación y su financiación, por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista, por inversión en empresas que desarrollen actividades agrarias y por inversión en entidades que realicen proyectos declarados de especial interés público, social o económico."
             ]
           },
           "cambios_para_otra": {
-            "incrementos": [
-              {
-                "tipo": "porcentual",
-                "porcentaje": 15,
-                "base": "importe_de_la_deduccion"
-              }
-            ]
+            "condiciones": []
           },
-          "caso": "Inversión de 20.000 euros en una sociedad participada por una universidad: con la guía la deducción es 9.000 euros (45 por 100 de 20.000 = 9.000, dentro del tope); con la otra lectura son 6.900 euros (30 por 100 = 6.000, más su 15 % = 900).",
-          "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros."
-        },
-        "motivo": "cambios ilegibles: 'aumento_porcentaje'"
-      },
-      {
-        "criterio": {
-          "ficha": "inversionEntidadesNuevas",
-          "criterio": "incompatibilidadConOtrasDeduccionesPorInversion",
-          "pregunta": "La ley no dice si una misma inversión puede deducirse simultáneamente por esta deducción y por las demás deducciones autonómicas gallegas por inversión.",
-          "lectura_guia": "La deducción es incompatible, para las mismas inversiones, con las otras cuatro deducciones autonómicas por inversión, de modo que solo se aplica una de ellas.",
-          "lectura_otra": "Al no establecer la ley incompatibilidad expresa, las deducciones son acumulables cuando cada una tenga su propio hecho imponible y sus propios requisitos.",
-          "cambios_para_guia": {
-            "condiciones": [
-              {
-                "tipo": "incompatible_con",
-                "deducciones": [
-                  "inversionEntidadesNuevasYSuFinanciacion",
-                  "inversionEntidadesSegmentoEmpresasEnExpansionMab",
-                  "inversionEmpresasActividadesAgrarias",
-                  "inversionProyectosEspecialInteresPublicoSocialOEconomico"
-                ]
-              }
-            ]
-          },
-          "cambios_para_otra": {},
-          "caso": "Inversión de 10.000 euros en una sociedad que también encaja en la deducción gallega por inversión en entidades nuevas y su financiación: con la guía se deducen 3.000 euros por esta vía y 0 euros por la otra; con la otra lectura se deducen 3.000 euros por esta y además la cuantía que corresponda por la otra.",
-          "cita_guia": "La presente deducción resulta incompatible, para las mismas inver­siones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación\", \"Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\"."
+          "caso": "Con 20.000 € invertidos en una sociedad nueva que además cotiza en el segmento de empresas en expansión, la guía obliga a elegir una sola vía (30 % × 20.000 = 6.000 €) y no permite sumar la deducción del MAB; la otra lectura acumularía ambas deducciones sobre la misma inversión.",
+          "cita_guia": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista"
         },
         "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
       }
     ]
   },
+  "ronda_segundo_modelo": {
+    "objeciones_previas": [
+      "- Ficha `inversionEntidadesNuevas`: Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000."
+    ],
+    "objeciones_tras": [
+      "- Ficha `inversionEntidadesNuevasIncrementada`: El 15 % adicional no es una deducción acumulable con tope propio de 9.000 €: eleva la deducción al 45 % (30 % + 15 %) con límite total de 9.000 €, que la guía AEAT declara independiente del límite de 6.000 € (sustituye, no se suma). Modelarla como ficha separada con tope_individual 9.000 permite computar hasta 15.000 € (6.000 + 9.000), contrario al texto oficial y a la guía.",
+      "- Ficha `inversionEntidadesNuevas`: incompatible_con está vacío, pero la guía AEAT declara expresamente la incompatibilidad, para las mismas inversiones, con otras cuatro deducciones autonómicas (entidades nuevas y su financiación, entidades del segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público, social o económico)."
+    ]
+  },
   "control_segundo_modelo": {
     "modelo": "mistral-large-4",
     "motivos_disparo": [
-      "el bloque llegó a segunda ronda de re-extracción del árbitro"
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "ronda extra tras objeciones graves del segundo modelo"
     ],
     "estado": "revisado",
     "conforme": false,
     "objeciones": [
       {
+        "ficha": "inversionEntidadesNuevasIncrementada",
+        "severidad": "alta",
+        "motivo": "El 15 % adicional no es una deducción acumulable con tope propio de 9.000 €: eleva la deducción al 45 % (30 % + 15 %) con límite total de 9.000 €, que la guía AEAT declara independiente del límite de 6.000 € (sustituye, no se suma). Modelarla como ficha separada con tope_individual 9.000 permite computar hasta 15.000 € (6.000 + 9.000), contrario al texto oficial y a la guía."
+      },
+      {
         "ficha": "inversionEntidadesNuevas",
         "severidad": "alta",
-        "motivo": "Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000."
+        "motivo": "incompatible_con está vacío, pero la guía AEAT declara expresamente la incompatibilidad, para las mismas inversiones, con otras cuatro deducciones autonómicas (entidades nuevas y su financiación, entidades del segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público, social o económico)."
       },
       {
         "ficha": "inversionEntidadesNuevas",
         "severidad": "media",
-        "motivo": "El campo 'condiciones' está vacío pese a que la ley impone requisitos sustantivos: participación entre el 1 % y el 40 % (con exención del máximo en laborales/cooperativas de dos socios), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa en Galicia, formalización en escritura pública, mantenimiento de las participaciones 3 años e incremento de plantilla en ampliaciones de capital."
+        "motivo": "condiciones vacío pese a requisitos sustantivos del número 1: participación entre el 1 % y el 40 % del capital o derechos de voto (umbral no recogido en ningún campo), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa con residencia en Galicia, escritura pública, mantenimiento de las participaciones 3 años y, en ampliaciones de capital, constitución en los 3 años previos e incremento de plantilla media en Galicia."
       },
       {
-        "ficha": "inversionEntidadesNuevas",
+        "ficha": "inversionEntidadesNuevasIncrementada",
         "severidad": "media",
-        "motivo": "El campo 'incompatible_con' está vacío; según la guía AEAT la deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas (financiación de entidades nuevas, segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público)."
+        "motivo": "condiciones vacío; deberían recogerse las tres circunstancias habilitantes del número 2 (sello de PYME innovadora según Orden ECC/1087/2015, calificación como IEBT según Decreto 56/2007, participación de universidades u organismos de investigación) además de todos los requisitos del número 1, que la ley exige acumulativamente."
       }
     ],
     "criterios_revisados": []
   },
   "prioridad_alta": [
-    "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (alta): Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000.",
-    "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (media): El campo 'condiciones' está vacío pese a que la ley impone requisitos sustantivos: participación entre el 1 % y el 40 % (con exención del máximo en laborales/cooperativas de dos socios), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa en Galicia, formalización en escritura pública, mantenimiento de las participaciones 3 años e incremento de plantilla en ampliaciones de capital.",
-    "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (media): El campo 'incompatible_con' está vacío; según la guía AEAT la deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas (financiación de entidades nuevas, segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público)."
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevasIncrementada` (alta): El 15 % adicional no es una deducción acumulable con tope propio de 9.000 €: eleva la deducción al 45 % (30 % + 15 %) con límite total de 9.000 €, que la guía AEAT declara independiente del límite de 6.000 € (sustituye, no se suma). Modelarla como ficha separada con tope_individual 9.000 permite computar hasta 15.000 € (6.000 + 9.000), contrario al texto oficial y a la guía.",
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (alta): incompatible_con está vacío, pero la guía AEAT declara expresamente la incompatibilidad, para las mismas inversiones, con otras cuatro deducciones autonómicas (entidades nuevas y su financiación, entidades del segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público, social o económico).",
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (media): condiciones vacío pese a requisitos sustantivos del número 1: participación entre el 1 % y el 40 % del capital o derechos de voto (umbral no recogido en ningún campo), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa con residencia en Galicia, escritura pública, mantenimiento de las participaciones 3 años y, en ampliaciones de capital, constitución en los 3 años previos e incremento de plantilla media en Galicia.",
+    "[2º modelo mistral-large-4] `inversionEntidadesNuevasIncrementada` (media): condiciones vacío; deberían recogerse las tres circunstancias habilitantes del número 2 (sello de PYME innovadora según Orden ECC/1087/2015, calificación como IEBT según Decreto 56/2007, participación de universidades u organismos de investigación) además de todos los requisitos del número 1, que la ley exige acumulativamente."
   ],
   "validacion": [],
   "schema_version": "1.1.0",
