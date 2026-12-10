@@ -41,21 +41,29 @@ Textos de [legalize-es](https://github.com/legalize-dev/legalize-es) fijados a u
 Reglamentos del Congreso y del Senado…).
 
 Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
+Hoja de ruta de aplicaciones del IRPF: [`ROADMAP.md`](ROADMAP.md).
 
-## Explorador web
+## Landing y explorador web
 
-Un explorador estático (texto oficial, reglas que lo citan, notas interpretativas, lagunas,
-procedimientos y grafo de módulos) generado desde el repositorio:
+El proyecto genera dos salidas estáticas (ambas con URLs relativas y con los colores y tipografías
+de ppardocotos.com, fuentes locales en `web-src/fonts/`, licencia OFL):
+
+- **Landing del proyecto (`landing/`):** resumen del estado actual de la Constitución, la Ley del
+  IRPF, los errores de redacción del BOE y el progreso en vivo de [`ROADMAP.md`](ROADMAP.md). Se
+  regenera con `python3 scripts/landing.py` y se comprueba automáticamente en cada `push` con
+  `python3 scripts/landing.py --check` (`scripts/comprobar.sh`, `scripts/tests/test_landing.py` y
+  `.github/workflows/landing.yml`).
+- **Explorador interactivo (`web/`, ignorado por git):** texto oficial, reglas que lo citan, notas
+  interpretativas, lagunas, procedimientos y grafo de módulos:
 
 ```
+python3 scripts/landing.py && python3 -m http.server -d landing
 python3 scripts/web.py && python3 -m http.server -d web
 ```
 
-Las fuentes del front end están en `web-src/`; `web/` es salida generada (ignorada por git). Todas
-las URLs son relativas, así que se sirve desde cualquier subruta. Se publica en el portfolio con
-`scripts/publicar_en_portfolio.sh <ruta-al-portfolio>`, que lo copia a
-`public/lean-ley-espanola/explorador/`. Usa los colores y tipografías de ppardocotos.com (fuentes
-locales en `web-src/fonts/`, licencia OFL).
+Ambas salidas se publican en el portfolio como salidas del post con
+`scripts/publicar_en_portfolio.sh <ruta-al-portfolio>`, que copia la landing a
+`public/lean-ley-espanola/` y el explorador a `public/lean-ley-espanola/explorador/`.
 
 ## Licencia
 

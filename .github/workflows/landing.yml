@@ -1,0 +1,27 @@
+name: Landing al día
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: landing-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  landing:
+    name: Comprobar landing sincronizada
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Comprobar que landing/ refleja el estado actual del repositorio
+        run: python3 -I scripts/landing.py --check
+
+      - name: Ejecutar tests de la landing
+        run: python3 -m unittest scripts/tests/test_landing.py -v
