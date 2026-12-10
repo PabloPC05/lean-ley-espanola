@@ -7,7 +7,9 @@ modelo en cierre y trazabilidad (schema_version + hashes SHA-256):
   3 adjudicar cada discrepancia + contrastar con el Manual práctico de la AEAT (N-a-M)
   4 tras como mucho 2 rondas, triar dudas → `Criterios`, contrastar AEAT y, si el bloque pasó por
     segunda ronda del árbitro o genera un `Criterio` sin fuente verificable de la AEAT, pasarlo por
-    un segundo modelo distinto a DeepSeek (`MODELO_SECUNDARIO`) o marcarlo como prioridad alta.
+    un segundo modelo distinto a DeepSeek (`MODELO_SECUNDARIO`) o marcarlo como prioridad alta. Si ese
+    segundo modelo objeta algo grave, se hace UNA ronda de corrección guiada por esas objeciones
+    (re-extracción + `triar` + `contrastar` + nuevo control) antes de fijar `prioridad_alta`.
 
   python3 pipeline/ciclo.py balears [art ...]      (sin artículos: todos los de NORMAS[...]["articulos"])
 """
@@ -187,6 +189,73 @@ def revisar_segundo_modelo(clave: str, art: dict, motivos: list[str]) -> dict:
         }
 
 
+def objeciones_graves(ctrl: dict | None) -> list[str]:
+    """Las objeciones de severidad «alta» del control del segundo modelo, con el formato que espera el
+    extractor (`- Ficha \\`id\\`: motivo`)."""
+    if not ctrl:
+        return []
+    return [f"- Ficha `{o.get('ficha', '*')}`: {o.get('motivo', '')}"
+            for o in (ctrl.get("objeciones") or []) if o.get("severidad") == "alta"]
+
+
+def depurar_casos_ciegos(art: dict) -> None:
+    """Deja en `casos_ciegos` solo los ejemplos que siguen cuadrando con el estado final de cada ficha (por
+    si `contrastar` adoptó un criterio de la AEAT o una re-extracción cambió el importe)."""
+    from modelo import de_json as _de_json, lean_cent_val as _lean_cent_val
+    from mutar import situacion_de_lean as _sit_de_lean
+    fichas_final = {d["id"]: _de_json(d) for d in art["deducciones"] if d.get("encaja")}
+    ciegos_ok = []
+    for linea in art.get("casos_ciegos") or []:
+        did = linea.split(" ")[2].split(".")[0]
+        f_fin = fichas_final.get(did)
+        if f_fin is None:
+            continue
+        try:
+            s_c = _sit_de_lean(linea)
+            esp_str = linea.split(" = ", 1)[1].split(" := by decide", 1)[0].strip()
+            if _lean_cent_val(f_fin.importe(s_c)) == esp_str:
+                ciegos_ok.append(linea)
+            else:
+                art.setdefault("contraste", {}).setdefault("rechazados", []).append({
+                    "caso_ciego_invalidado_por_criterio": linea,
+                    "nuevo_importe": f_fin.importe(s_c) / 100,
+                })
+        except Exception:
+            continue
+    art["casos_ciegos"] = ciegos_ok
+
+
+def ronda_correccion_segundo_modelo(clave: str, art: dict, ctrl: dict,
+                                    motivos: list[str]) -> tuple[dict, dict]:
+    """Una sola ronda de corrección guiada por las objeciones graves del segundo modelo: re-extrae con
+    esas objeciones como observaciones, vuelve a triar y contrastar, y repite el control de cierre para
+    saber si quedan objeciones. La re-extracción solo se adopta si pasa la validación determinista: una
+    ficha inventada para contentar al segundo modelo (una cifra que el BOE no dice) no sustituye a la
+    anterior, y las objeciones siguen en `prioridad_alta`."""
+    graves = objeciones_graves(ctrl)
+    if not graves:
+        return art, ctrl
+    art2 = extraer(clave, art["articulo"], observaciones="\n".join(graves))
+    for k in ("ciclo", "casos_ciegos"):
+        if k not in art2 and k in art:
+            art2[k] = art[k]
+    triar(clave, art2)
+    contrastar(clave, art2)
+    fallos = validar_articulo(clave, art2, set())
+    if fallos:
+        print(f"  {art['articulo']}: ronda extra descartada, la re-extracción no pasa la validación "
+              f"({len(fallos)} fallos: {fallos[0]})", file=sys.stderr)
+        art["ronda_segundo_modelo"] = {"objeciones_previas": graves, "objeciones_tras": graves,
+                                       "descartada": fallos}
+        return art, ctrl
+    depurar_casos_ciegos(art2)
+    ctrl2 = revisar_segundo_modelo(
+        clave, art2, motivos + ["ronda extra tras objeciones graves del segundo modelo"])
+    art2["ronda_segundo_modelo"] = {"objeciones_previas": graves,
+                                    "objeciones_tras": objeciones_graves(ctrl2)}
+    return art2, ctrl2
+
+
 def sellar_trazabilidad(clave: str, art: dict) -> None:
     """Añade versión de esquema, corte de vigencia 2025, hashes SHA-256 y alertas deterministas."""
     n = NORMAS[clave]
@@ -274,28 +343,7 @@ def ciclo_articulo(clave: str, articulo: str, rondas: int = 2) -> dict:
     contrastar(clave, art)
     # Revalida `casos_ciegos` frente al estado final de cada ficha (por si `contrastar` adoptó un
     # criterio de la AEAT que cambia el importe respecto a la lectura inicial de los tests ciegos).
-    from modelo import de_json as _de_json, lean_cent_val as _lean_cent_val
-    from mutar import situacion_de_lean as _sit_de_lean
-    fichas_final = {d["id"]: _de_json(d) for d in art["deducciones"] if d.get("encaja")}
-    ciegos_ok = []
-    for linea in art.get("casos_ciegos") or []:
-        did = linea.split(" ")[2].split(".")[0]
-        f_fin = fichas_final.get(did)
-        if f_fin is None:
-            continue
-        try:
-            s_c = _sit_de_lean(linea)
-            esp_str = linea.split(" = ", 1)[1].split(" := by decide", 1)[0].strip()
-            if _lean_cent_val(f_fin.importe(s_c)) == esp_str:
-                ciegos_ok.append(linea)
-            else:
-                art["contraste"].setdefault("rechazados", []).append({
-                    "caso_ciego_invalidado_por_criterio": linea,
-                    "nuevo_importe": f_fin.importe(s_c) / 100,
-                })
-        except Exception:
-            continue
-    art["casos_ciegos"] = ciegos_ok
+    depurar_casos_ciegos(art)
 
     # Control de modelo único en cierre (segunda ronda del árbitro o Criterios sin fuente AEAT)
     motivos_2m: list[str] = []
@@ -319,6 +367,7 @@ def ciclo_articulo(clave: str, articulo: str, rondas: int = 2) -> dict:
     prioridad_alta: list[str] = []
     if motivos_2m:
         ctrl = revisar_segundo_modelo(clave, art, motivos_2m)
+        art, ctrl = ronda_correccion_segundo_modelo(clave, art, ctrl, motivos_2m)
         art["control_segundo_modelo"] = ctrl
         if not ctrl.get("conforme") or ctrl.get("objeciones"):
             for obj in ctrl.get("objeciones") or []:
