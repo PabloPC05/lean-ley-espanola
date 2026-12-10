@@ -1,0 +1,145 @@
+{
+  "articulo": "5.Siete",
+  "deducciones": [
+    {
+      "id": "alquilerViviendaHabitual",
+      "nombre": "Alquiler de vivienda habitual",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 300,
+        "unidad": "contrato de arrendamiento de la vivienda habitual",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "hasta", "valor": 35}
+        ]
+      ],
+      "incrementos": [
+        {
+          "si": [
+            {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}
+          ],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El contribuyente satisface cantidades en concepto de alquiler de su vivienda habitual.",
+        "La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.",
+        "Se ha constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o se posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+        "El grado de discapacidad que duplica la cuantía es el reconocido al arrendatario.",
+        "En caso de tributación conjunta, el requisito de la edad lo cumple al menos uno de los cónyuges o, en su caso, el padre o la madre."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 10 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 300 euros por contrato de arrendamiento"},
+        {"campo": "limite_renta.individual", "literal": "no sea superior a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "sea igual o inferior a 35 años"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la duplicación por discapacidad se aplica al porcentaje, al límite por contrato o a ambos.",
+          "caso": "Arrendatario con grado de discapacidad del 33 % y sin hijos: ¿deduce el 20 % con límite de 600 euros, o el 10 % con límite de 600 euros, o el 20 % con límite de 300 euros?"
+        },
+        {
+          "texto": "No se precisa si el prorrateo por partes iguales entre dos contribuyentes con derecho opera sobre el límite por contrato duplicado ni en qué fecha se mide la edad.",
+          "caso": "Dos arrendatarios con derecho, uno de ellos con discapacidad del 33 %: no se sabe si cada uno deduce la mitad del límite de 600 o del de 1.200 euros."
+        }
+      ]
+    },
+    {
+      "id": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "nombre": "Alquiler de vivienda habitual con dos o más hijos menores de edad",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 600,
+        "unidad": "contrato de arrendamiento de la vivienda habitual",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "hasta", "valor": 35}
+        ],
+        [
+          {"dato": "hijos", "comparacion": "desde", "valor": 2}
+        ]
+      ],
+      "incrementos": [
+        {
+          "si": [
+            {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}
+          ],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El contribuyente satisface cantidades en concepto de alquiler de su vivienda habitual.",
+        "Los dos o más hijos computados son menores de edad.",
+        "La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.",
+        "Se ha constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o se posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+        "El grado de discapacidad que duplica la cuantía es el reconocido al arrendatario.",
+        "En caso de tributación conjunta, el requisito de la edad lo cumple al menos uno de los cónyuges o, en su caso, el padre o la madre."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "que será del 20 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 600 euros si tiene dos o más hijos menores de edad"},
+        {"campo": "limite_renta.individual", "literal": "no sea superior a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "sea igual o inferior a 35 años"},
+        {"campo": "condiciones[1][0].valor", "literal": "si tiene dos o más hijos menores de edad"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la duplicación por discapacidad se aplica al porcentaje, al límite por contrato o a ambos.",
+          "caso": "Arrendatario con dos hijos menores y grado de discapacidad del 33 %: ¿deduce el 40 % con límite de 1.200 euros, o el 20 % con límite de 1.200 euros?"
+        },
+        {
+          "texto": "No se fija la fecha a la que deben ser menores de edad los hijos ni si el prorrateo entre dos contribuyentes con derecho se hace sobre el límite por contrato duplicado.",
+          "caso": "Un hijo cumple 18 años el 30 de diciembre del período impositivo: no se sabe si computa como menor de edad."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

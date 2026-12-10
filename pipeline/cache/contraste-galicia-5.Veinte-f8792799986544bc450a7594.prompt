@@ -1,0 +1,169 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "aldeasModeloViviendaHabitual",
+  "nombre": "Adquisición o rehabilitación de vivienda habitual en aldeas modelo",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": 9000,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "Las viviendas deben situarse en terrenos que se integren en proyectos de aldeas modelo, de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+   "Las viviendas deben estar destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.",
+   "Se aplica este límite de base cuando la construcción está destinada a constituir la vivienda habitual de los contribuyentes.",
+   "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados.",
+   "En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento."
+  ]
+ },
+ {
+  "id": "aldeasModeloOtrasViviendas",
+  "nombre": "Adquisición o rehabilitación de viviendas no destinadas a vivienda habitual en aldeas modelo",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": 4500,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "Las viviendas deben situarse en terrenos que se integren en proyectos de aldeas modelo, de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+   "Las viviendas deben estar destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.",
+   "Se aplica este límite de base cuando la construcción no está destinada a constituir la vivienda habitual de los contribuyentes.",
+   "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados.",
+   "En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Veinte):
+<<<
+Veinte. Deducción por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas, siempre que:
+
+a) Las viviendas se sitúen en terrenos que se integren en proyectos de aldeas modelo, de conformidad con lo previsto en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+b) Las viviendas estén destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.
+
+La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes. En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales.
+
+La base de la deducción estará constituida por las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente, y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados. En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminorarán en las cantidades obtenidas por la aplicación del citado instrumento.
+
+2\. A los efectos de la presente deducción, tendrán la consideración de obras de rehabilitación aquellas que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al inicio de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+Esta deducción resultará incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo 
+Normativa: Art. 5.Veinte Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía de la deducción
+
+El 15 por 100 de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+La deducción solo se puede aplicar por las cantidades satisfechas en el ejercicio:
+
+En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.
+
+En el caso de rehabilitación de vivienda, por obras de rehabilitación iniciadas a partir del 1 de enero de 2021.
+
+Que las viviendas se sitúen en terrenos que se integren en proyectos de aldeas modelo, de conformidad con lo previsto en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+Que las viviendas estén destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.
+
+A los efectos de la deducción, tienen la consideración de obras de rehabilitación aquellas que cumplan los siguientes requisitos:
+
+Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al inicio de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio).
+
+Base de la deducción y base máxima de la deducción:
+
+Base de la deducción
+
+La base de la deducción estará constituida por las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente, y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados. En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se minorarán en las cantidades obtenidas por la aplicación del citado instrumento.
+
+Base máxima de la deducción
+
+Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta.
+
+En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta.
+
+Incompatibilidad
+
+Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”.
+>>>

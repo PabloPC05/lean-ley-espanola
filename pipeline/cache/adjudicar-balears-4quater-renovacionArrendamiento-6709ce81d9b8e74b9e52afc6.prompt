@@ -1,0 +1,95 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una), 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); los `incrementos` cuya condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "renovacionArrendamiento",
+ "nombre": "Renovación o nuevo arrendamiento sin incremento de renta",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 50,
+  "base_maxima": null,
+  "tope_individual": 2000,
+  "tope_conjunta": null,
+  "tope_por_unidad": 800,
+  "unidad": "vivienda arrendada, con un máximo anual o la parte proporcional al periodo impositivo",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total del contribuyente",
+  "individual": 52800,
+  "conjunta": 84480,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Se trata de una renovación temporal de arrendamientos de viviendas o de un nuevo arrendamiento que se produce antes del transcurso de seis meses desde la finalización del anterior.",
+  "La renta exigible al arrendatario no se incrementa, o se incrementa como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento de la disposición adicional undécima de la Ley 29/1994, de 24 de noviembre, respecto de la renta exigible en el contrato de arrendamiento anterior.",
+  "Las viviendas están situadas en las Illes Balears.",
+  "La duración inicial del contrato de arrendamiento con un mismo arrendatario es igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
+  "Se ha constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de 24 de noviembre, a favor del Instituto Balear de la Vivienda.",
+  "El contribuyente declara el rendimiento del arrendamiento como rendimientos del capital inmobiliario en el IRPF.",
+  "La deducción se aplica por una sola vez.",
+  "La deducción es compatible con la del apartado 1 e incompatible con la del apartado 2.",
+  "Se arrienda la totalidad de la vivienda en un único contrato.",
+  "El contribuyente conserva a disposición de la administración tributaria los contratos, las facturas o los documentos equivalentes que justifican los gastos."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 2000, "unidades": 3, "base_imponible": 40000}
+
+La ficha da 1000.0 € y el asesor esperaba 2000.0 € («Tres viviendas: 800 × 3 = 2.400, pero el tope por contribuyente es 2.000.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 4quater:
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 75 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros que cubran total o parcialmente el impago de las rentas a que el contribuyente tenga derecho por razón del arrendamiento a terceros de uno o varios inmuebles situados en las Illes Balears destinados a vivienda, con un máximo de 440 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que la duración inicial del contrato de arrendamiento de la vivienda con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador reguladas en el artículo 9 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+
+b) Que se haya constituido el depósito de la fianza a que hace referencia el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que el contribuyente declare en el impuesto sobre la renta de las personas físicas el rendimiento derivado de las rentas del arrendamiento de la vivienda como rendimientos del capital inmobiliario.
+
+2\. Asimismo, se establece una deducción en la cuota íntegra autonómica, compatible con la deducción regulada en el apartado anterior y aplicable por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos de esta deducción, por la cuantía correspondiente al 50 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros de daños, de gastos de conservación y reparación y, si procede, del resto de gastos inherentes a la comunidad de propietarios, de gastos tributarios, de gastos vinculados a la formalización de los contratos de arrendamiento y de gastos para obtener certificados de eficiencia energética relacionados con las viviendas arrendadas, con un máximo de 1.500 euros, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado anterior, así como los siguientes requisitos adicionales:
+
+a) Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.
+
+b) Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.
+
+c) Que los gastos se satisfagan en el mismo periodo impositivo.
+
+El límite máximo de 1.500 euros a que se refiere el primer párrafo de este apartado se tiene que incrementar hasta los 1.800 euros para los contribuyentes que, cumpliendo todos los requisitos aplicables a esta deducción, arrienden la vivienda a la Administración de la comunidad autónoma de las Illes Balears o a un ente integrante del sector público instrumental de esta administración para su subarrendamiento a los beneficiarios correspondientes en el marco de los programas de Alquiler Seguro u otros específicos aprobados al efecto por la comunidad autónoma.
+
+3\. Por otro lado, con carácter compatible con la deducción del apartado 1 e incompatible con la deducción del apartado 2, se establece una deducción en la cuota íntegra autonómica, aplicable por una sola vez, equivalente al 50 % del rendimiento neto, con un máximo anual de 800 euros o la parte proporcional correspondiente al periodo impositivo por vivienda y de 2.000 euros por contribuyente, en los casos de renovación temporal de arrendamientos de viviendas, o de nuevos arrendamientos que se produzcan antes del transcurso de seis meses desde la finalización del anterior, en los que la renta exigible al arrendatario no se incremente, o se incremente como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento a que se refiere la disposición adicional undécima de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, respecto de la renta exigible en el contrato de arrendamiento anterior, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado 1.
+
+4\. En cualquier caso, la aplicación de las deducciones a que se refieren los tres apartados anteriores exige el arrendamiento de la totalidad de la vivienda en un único contrato y que la base imponible total del contribuyente no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual, así como la justificación documental, mediante los contratos, las facturas o los documentos equivalentes correspondientes en cada caso, que se deberán que mantener a disposición de la administración tributaria.
+
+> <small>Se modifica el apartado 3 y se añade el 4 por la disposición final 67.3 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica por la disposición final 11.1 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se modifica por la disposición final 4.8 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se añade por la disposición final 2.4 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

@@ -1,0 +1,16 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "donacionesInvestigacionDesarrollo",
+      "severidad": "alta",
+      "motivo": "La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos."
+    },
+    {
+      "ficha": "donacionesInvestigacionDesarrollo",
+      "severidad": "media",
+      "motivo": "Omite la condición del apartado 2: justificación documental adecuada y suficiente, y la obligación de la entidad beneficiaria de remitir a la Agencia Tributaria de Galicia, dentro de los veinte primeros días de cada año, la relación de donantes y cantidades del año anterior."
+    }
+  ],
+  "criterios_revisados": []
+}

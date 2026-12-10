@@ -1,0 +1,50 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "gastosInmuebleOcupadoIlegalmente",
+      "datos": {
+        "gasto": 2500,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 30000
+      },
+      "importe_esperado": 500,
+      "razonamiento": "40% de 2.500 = 1.000 €, pero el límite máximo de la deducción es 500 €, así que se queda en 500; la base de 30.000 € está por debajo de 33.000 €."
+    },
+    {
+      "deduccion": "gastosInmuebleOcupadoIlegalmente",
+      "datos": {
+        "gasto": 1250,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000
+      },
+      "importe_esperado": 500,
+      "razonamiento": "40% de 1.250 = 500 €, justo en el tope; la base de 33.000 € no supera el límite de 33.000 € en tributación individual, así que la deducción es válida y da 500 €."
+    },
+    {
+      "deduccion": "gastosInmuebleOcupadoIlegalmente",
+      "datos": {
+        "gasto": 1000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Aunque 40% de 1.000 = 400 € estaría dentro del tope, la base imponible de 33.000,01 € supera en un céntimo los 33.000 € de tributación individual, así que no se puede aplicar la deducción."
+    },
+    {
+      "deduccion": "gastosInmuebleOcupadoIlegalmente",
+      "datos": {
+        "gasto": 750,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 52800
+      },
+      "importe_esperado": 300,
+      "razonamiento": "En tributación conjunta el límite es 52.800 € y la base es justo 52.800 € (no lo supera), así que aplica: 40% de 750 = 300 €, inferior al tope de 500 €."
+    }
+  ]
+}
+```

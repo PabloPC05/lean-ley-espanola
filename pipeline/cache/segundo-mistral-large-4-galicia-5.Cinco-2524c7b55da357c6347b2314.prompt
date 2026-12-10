@@ -1,0 +1,197 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el bloque llegó a segunda ronda de re-extracción del árbitro
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "cuidadoHijosMenores",
+  "nombre": "Deducción por cuidado de hijos menores",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 400,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "hasta",
+     "valor": 3
+    }
+   ]
+  ],
+  "incrementos": [],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "cuidadoHijosMenoresDosOMasHijos",
+  "nombre": "Deducción por cuidado de hijos menores con dos o más hijos",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 600,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "hasta",
+     "valor": 3
+    }
+   ],
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "desde",
+     "valor": 2
+    },
+    {
+     "dato": "edad",
+     "comparacion": "hasta",
+     "valor": 3
+    }
+   ]
+  ],
+  "incrementos": [],
+  "criterios": [
+   {
+    "criterio": "hijosComputablesTopeSeiscientos",
+    "pregunta": "La ley eleva el tope a 600 euros «si tienen dos o más hijos» sin decir si esos hijos son solo los de tres o menos años o todos los hijos, incluidos los mayores.",
+    "lectura_adoptada": "Solo computan los hijos de tres o menos años a la fecha de devengo, tanto para generar el derecho como para el tope incrementado. (la de la AEAT)",
+    "lectura_alternativa": "Computan todos los hijos, de cualquier edad, de modo que basta un hijo de 2 años y otro de 8 para elevar el tope a 600 euros.",
+    "cambios": {
+     "condiciones": [
+      [
+       {
+        "dato": "edad",
+        "comparacion": "hasta",
+        "valor": 3
+       }
+      ],
+      [
+       {
+        "dato": "hijos",
+        "comparacion": "desde",
+        "valor": 2
+       }
+      ]
+     ]
+    },
+    "caso": "Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450).",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «600 euros si se tienen dos o más hijos de 3 o menos años de edad.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html",
+    "fuente_fecha": "2026-12-10"
+   }
+  ],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Cinco):
+<<<
+Cinco. Deducción por cuidado de hijos menores.
+
+Los contribuyentes que por motivos de trabajo, por cuenta propia o ajena, tengan que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período, con el límite máximo de 400 euros, y 600 euros si tienen dos o más hijos, siempre que concurran los siguientes requisitos:
+
+a) Que en la fecha de devengo del impuesto los hijos tengan tres o menos años de edad.
+
+b) Que ambos padres realicen una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+
+c) Que, en el caso de que la deducción sea aplicable por gastos de una persona empleada del hogar, esta esté dada de alta en el régimen correspondiente de la Seguridad Social.
+
+d) Que la base imponible total menos los mínimos personal y familiar para efectos del IRPF no exceda 22.000 euros en tributación individual o 31.000 euros en tributación conjunta.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de esa deducción con respecto a los mismos descendientes, su importe será prorrateado entre ellos.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por cuidado de hijos menores
+Normativa: Art. 5.Cinco Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 30 por 100 de las cantidades satisfechas en el período por los contribuyentes que, por motivos de trabajo, por cuenta propia o ajena, tengan que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.
+
+El límite máximo de la deducción es de:
+
+- 400 euros.
+
+- 600 euros si se tienen dos o más hijos de 3 o menos años de edad.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).
+
+Que ambos padres realicen una actividad por cuenta propia o ajena, por la cual estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+
+Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.
+
+Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no sobrepase los siguientes importes:
+
+- 22.000 euros en tributación individual.
+
+- 31.000 euros en tributación conjunta.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de esta deducción, por cumplir los requisitos anteriores, su importe se prorrateará entre ellos.
+>>>

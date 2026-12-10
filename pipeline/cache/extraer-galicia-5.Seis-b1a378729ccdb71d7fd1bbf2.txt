@@ -1,0 +1,70 @@
+{
+  "articulo": "5.Seis",
+  "deducciones": [
+    {
+      "id": "discapacidadMayores65AyudaTercerasPersonas",
+      "nombre": "Discapacitados de 65 años o más que precisan ayuda de terceras personas",
+      "apartados": ["5.Seis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "desde", "valor": 65}],
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe precisar ayuda de terceras personas.",
+        "Debe acreditarse la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "Las cantidades deducidas son las satisfechas a los terceros que prestan la ayuda."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 600 euros"},
+        {"campo": "limite_renta.individual", "literal": "La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o de 31.000 euros en tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "Los contribuyentes de edad igual o superior a sesenta y cinco años"},
+        {"campo": "condiciones[1][0].valor", "literal": "afectados por un grado de discapacidad igual o superior al 65 %"}
+      ],
+      "dudas": [
+        {"texto": "El texto no precisa qué gastos o servicios cuentan como ayuda de terceras personas ni exige que sea continuada.", "caso": "Quien paga 3.000 euros a una asistencia puntual y 4.000 a servicio doméstico: el texto no aclara si ambos importes suman para el 10 %."},
+        {"texto": "El texto no dice cómo se acredita el grado de discapacidad ni la necesidad de la ayuda.", "caso": "Un contribuyente con certificado de discapacidad del 65 % pero sin informe sobre la ayuda: el texto no resuelve si basta el certificado."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "familia_numerosa", "motivo": "el artículo no menciona familia numerosa ni incrementa por ello el límite de renta"},
+    {"disparador": "prorrateo", "motivo": "el texto no ordena repartir la deducción entre varios contribuyentes"},
+    {"disparador": "ejercicios_siguientes", "motivo": "no se prevé arrastre de cantidades no deducidas a ejercicios posteriores"}
+  ]
+}

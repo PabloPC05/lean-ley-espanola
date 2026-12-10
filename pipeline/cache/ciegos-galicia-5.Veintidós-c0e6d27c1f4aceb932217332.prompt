@@ -1,0 +1,73 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- adecuacionInmuebleVacioParaArrendamiento: Adecuación de inmueble vacío para arrendamiento como vivienda. Una unidad es: vivienda arrendada con derecho a deducción (base máxima anual por vivienda, igual en individual y en conjunta). Colectivo o condiciones: El inmueble debe estar radicado en Galicia y el arrendamiento debe ser el de vivienda previsto en el artículo 2 de la Ley 29/1994, de arrendamientos urbanos.; El inmueble debe haber estado vacío al menos un año antes del inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.; Las obras deben concluir en un plazo máximo de dos años, fecha que se acredita con la fecha de la factura expedida por las obras.; El inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.; El valor del inmueble no puede superar 250.000 euros, tomando el valor de referencia catastral en la fecha de devengo del periodo impositivo en que finalicen las obras o, si no existe o no puede certificarse, el valor de mercado.; La persona arrendataria no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.; El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una de ellas.; El contribuyente debe ser propietario de un máximo de tres viviendas que puedan destinarse al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.; Las cantidades deben estar justificadas con factura que cumpla todas las condiciones del Reglamento de obligaciones de facturación aprobado por el Real decreto 1619/2012, y la factura recibida debe conservarse durante el plazo de prescripción.; La base máxima es de 9.000 euros por vivienda y, anualmente, de 3.000 euros por vivienda tanto en individual como en conjunta; el exceso sobre el máximo anual se deduce con el mismo límite en los dos ejercicios siguientes.; Cuando convivan en el tiempo las deducciones de dos o de las tres viviendas, la base máxima total anual se eleva a 6.000 euros y el exceso se deduce con el mismo límite en los cuatro ejercicios siguientes; los 9.000 euros son un límite por vivienda y no se multiplican por el número de viviendas.; No se pierde el derecho aunque el arrendamiento dure menos de tres años si la vivienda queda en expectativa de alquiler y vuelve a arrendarse en un plazo máximo de seis meses desde la finalización del contrato anterior, sumando ambos contratos tres años o más.; Las cantidades no deducidas por insuficiencia de cuota se pueden deducir en los cuatro ejercicios siguientes, siempre que la vivienda continúe arrendada con los requisitos del apartado 4 salvo el de haber estado vacía el año anterior.; La deducción se aplica en el periodo impositivo en que se constituya el arrendamiento.
+
+Texto oficial del artículo 5.Veintidós (Galicia):
+<<<
+Veintidós. Deducción por gastos derivados de la adecuación de un inmueble vacío con destino al arrendamiento como vivienda.
+
+1\. Los contribuyentes podrán deducir de la cuota autonómica el 15 % de las cantidades satisfechas por las obras de reparación y conservación, así como cualquier otro gasto necesario para que un inmueble radicado en Galicia se encuentre en condiciones de ser arrendado como vivienda, incluidas la obtención del certificado de eficiencia energética y la formalización del contrato de arrendamiento, en el periodo impositivo en que se constituya el arrendamiento. La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.
+
+2\. La base máxima de esta deducción ascenderá a 9.000 euros por vivienda y estará constituida por las cantidades justificadas con factura, que deberá cumplir todas las condiciones establecidas en el Reglamento por el que se regulan las obligaciones de facturación aprobado por el Real decreto 1619/2012, de 30 de noviembre. La factura recibida por el contribuyente deberá conservarse durante el plazo de prescripción.
+
+3\. La base máxima anual de esta deducción será de 3.000 euros por vivienda, tanto en tributación individual como en tributación conjunta. Las cantidades satisfechas no deducidas por exceder la base este máximo podrán deducirse con el mismo límite en los dos ejercicios siguientes.
+
+4\. La deducción solo resultará aplicable para los inmuebles en que se constituya el arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, y quedará sujeta al cumplimiento de los siguientes requisitos:
+
+a) El bien inmueble deberá llevar vacío durante, por lo menos, un año anterior al inicio de las obras. A estos efectos, se entenderá que un inmueble se encuentra vacío cuando no esté habitado, arrendado, en uso, ni afecto a actividades económicas.
+
+b) Las obras deberán concluir en el plazo máximo de dos años. La fecha de finalización se acreditará mediante la fecha de la factura expedida por las obras.
+
+c) El bien inmueble deberá estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.
+
+d) El valor del bien inmueble no podrá superar los 250.000 euros. A estos efectos, se tomará como valor del bien inmueble el valor de referencia previsto en la normativa reguladora del catastro inmobiliario, en la fecha de devengo del impuesto en el periodo impositivo en que finalicen las obras. En caso de que no exista el valor de referencia o cuando este no pueda ser certificado por la Dirección General del Catastro, se tomará como valor el valor de mercado.
+
+e) La persona arrendataria de la vivienda no podrá ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.
+
+f) El contribuyente deberá declarar el número de identificación fiscal de la persona o personas prestadoras de los servicios y el importe total satisfecho a cada una de ellas.
+
+g) Que el contribuyente sea propietario de un máximo de tres viviendas, con independencia de donde estén estas radicadas, que puedan ser destinadas al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.
+
+5\. En caso de que convivan en el tiempo la deducción regulada en este artículo para dos o para las tres viviendas, a los efectos del límite señalado en el apartado 3, se elevará hasta 6.000 euros la base máxima total anual, y las cantidades satisfechas no deducidas por exceder este importe se podrán deducir con el mismo límite en los cuatro ejercicios siguientes.
+
+6\. No se perderá el derecho a la deducción en caso de que la duración del arrendamiento sea inferior a tres años, siempre que la vivienda pase a estar en situación de expectativa de alquiler y vuelva a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro del plazo máximo de seis meses desde la finalización del anterior contrato, y que la suma de los períodos de duración de ambos contratos de arrendamiento sea igual o superior a tres años.
+
+7\. La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa. Si, a consecuencia de ello, el contribuyente no pudiera aplicar la deducción en su totalidad, podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese período con los mismos requisitos del apartado 4, a excepción del recogido en el párrafo a).
+>>>

@@ -1,0 +1,28 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionAccionesProyectosInteresPublico",
+      "que": "La ficha deja `condiciones` vacía y no recoge ninguna regla de incompatibilidad, mientras que la guía la declara expresamente y enumera las cuatro deducciones autonómicas gallegas por inversión en capital con las que choca.",
+      "cita_guia": "Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionAccionesProyectosInteresPublico",
+      "criterio": "baseMaximaEnTributacionConjunta",
+      "pregunta": "La ley topa la base en 10.000 euros «para cada entidad», pero no aclara si ese límite es por declaración o por cada cónyuge inversor, ni qué pasa al tributar conjuntamente.",
+      "lectura_guia": "El límite de 10.000 euros por entidad es idéntico en tributación individual y en conjunta, de modo que declarar juntos no duplica la base máxima.",
+      "lectura_otra": "El límite se aplica a cada contribuyente inversor, de modo que dos cónyuges que invierten en la misma entidad pueden sumar 20.000 euros de base en declaración conjunta.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 20000
+      },
+      "caso": "Matrimonio en declaración conjunta: cada cónyuge invierte 10.000 euros en la ampliación de capital de la misma entidad. Con la guía la base se queda en 10.000 euros y la deducción es 2.000 euros; con la otra lectura la base sería 20.000 euros y la deducción 4.000 euros.",
+      "cita_guia": "La base máxima citada será similar en tributación individual y en tributación conjunta."
+    }
+  ],
+  "ejemplos": []
+}
+```

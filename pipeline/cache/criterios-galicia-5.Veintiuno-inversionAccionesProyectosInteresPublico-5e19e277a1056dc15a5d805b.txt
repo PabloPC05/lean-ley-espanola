@@ -1,0 +1,38 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": false,
+      "criterio": "incompatibilidadConOtrasDeduccionesDelArticulo",
+      "pregunta": "El texto no identifica cuáles son las «otras deducciones previstas en este artículo» con las que esta es incompatible por la misma inversión en capital.",
+      "lectura_adoptada": "La incompatibilidad no toca el cálculo de esta deducción: el 20 % sobre la base sigue siendo el mismo y la exclusión recae sobre la otra deducción, que es la que esta ficha no calcula.",
+      "lectura_alternativa": "Si se aplicara la otra deducción del artículo por la misma inversión, esta quedaría en 0 euros, pero el texto no dice cuál de las dos debe descartarse.",
+      "cambios": {},
+      "caso": "Con 10.000 euros invertidos en la entidad A esta deducción son 2.000 euros; el texto no aclara si al aplicar además otra deducción del artículo por la misma inversión se pierden esos 2.000 o los de la otra, decisión que no altera el importe que aquí se calcula."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "topeUnicoPorEntidadSinArrastreDelExceso",
+      "pregunta": "El texto no dice expresamente si el exceso de inversión sobre los 10.000 euros por entidad se pierde en el ejercicio en que se produce o puede deducirse después.",
+      "lectura_adoptada": "Los 10.000 euros son un tope único por entidad que se agota con lo invertido en cada ejercicio y el exceso no se traslada, porque la deducción es del 20 % de las cantidades invertidas «durante el ejercicio».",
+      "lectura_alternativa": "Un tope de 10.000 euros renovable cada ejercicio, o el arrastre del exceso a ejercicios siguientes, quedan excluidos por la propia cláusula «con independencia de que la inversión se realice en uno o en varios periodos impositivos».",
+      "cambios": {},
+      "caso": "6.000 euros en la entidad A en 2024 y otros 6.000 en 2025 dan 1.200 euros de deducción en 2024 y 800 en 2025 (2.000 en total, sobre base de 10.000); los 2.000 euros de exceso no generan deducción en 2026."
+    },
+    {
+      "duda": 2,
+      "cambia_resultado": true,
+      "criterio": "baseComputableIncluyePrimaDeAsuncion",
+      "pregunta": "El texto no precisa si las «cantidades invertidas» comprenden solo el valor nominal de las acciones o participaciones o también la prima de asunción satisfecha en la ampliación.",
+      "lectura_adoptada": "La cantidad invertida es todo lo desembolsado por las participaciones, prima incluida: 11.000 euros, que quedan en la base máxima de 10.000, dan 2.000 euros de deducción.",
+      "lectura_alternativa": "La cantidad invertida sería solo el capital suscrito, es decir el valor nominal de 8.000 euros, sin la prima de asunción, y la deducción 1.600 euros.",
+      "cambios": {
+        "base_computable.incluye_prima_de_asuncion": false
+      },
+      "caso": "Suscripción de participaciones por 8.000 euros de valor nominal más 3.000 de prima: si la base es todo el desembolso son 11.000 euros, se aplica el máximo de 10.000 y la deducción es 2.000 euros; si solo cuenta el nominal son 8.000 euros y la deducción es 1.600 euros."
+    }
+  ]
+}
+```

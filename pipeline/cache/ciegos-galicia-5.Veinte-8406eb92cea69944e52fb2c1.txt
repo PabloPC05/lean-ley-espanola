@@ -1,0 +1,11 @@
+{"casos": [
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 6500.00, "unidades": 1}, "importe_esperado": 975.00, "razonamiento": "Base 6.500 € < 9.000 €, sin tope: 6.500 × 15 % = 975"},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 9000.00, "unidades": 1, "conjunta": true}, "importe_esperado": 1350.00, "razonamiento": "Base justo en el límite (9.000 €), que es único por declaración y no se duplica en conjunta: 9.000 × 15 % = 1.350"},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 9000.01, "unidades": 1}, "importe_esperado": 1350.00, "razonamiento": "Un céntimo por encima del tope: base limitada a 9.000 € → 9.000 × 15 % = 1.350 (los 0,01 € quedan fuera)"},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 7500.00, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Vivienda en aldea modelo pero de uso esporádico, no habitual: no es el colectivo de esta ficha (iría a la de viviendas no habituales) → 0"},
+
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 3600.00, "unidades": 1, "conjunta": true}, "importe_esperado": 540.00, "razonamiento": "Vivienda esporádica, base 3.600 € < 4.500 € (tope único también en conjunta): 3.600 × 15 % = 540"},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 4500.00, "unidades": 1}, "importe_esperado": 675.00, "razonamiento": "Base justo en el tope de 4.500 € para vivienda no habitual: 4.500 × 15 % = 675"},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 4500.01, "unidades": 1}, "importe_esperado": 675.00, "razonamiento": "Un céntimo por encima del tope: base limitada a 4.500 € → 4.500 × 15 % = 675"},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 3000.00, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La vivienda es residencia habitual del contribuyente: no pertenece al colectivo de esta ficha (le corresponde la de vivienda habitual, con tope 9.000 €) → 0"}
+]}

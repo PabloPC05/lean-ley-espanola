@@ -1,0 +1,103 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "que": "La ficha exige como condición cerrada un grado de discapacidad numérico igual o superior al 65 %, mientras que la guía considera acreditado ese mismo umbral cuando la incapacidad es declarada judicialmente, aunque no alcance dicho grado, y en los casos de dependencia severa o gran dependencia.",
+      "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "que": "La ficha añade como requisito que las cantidades se satisfagan a terceros y no a entidades residenciales públicas o concertadas, restricción que la guía no recoge: la guía solo exige que el contribuyente no sea usuario de esas residencias, sin limitar a quién se paga.",
+      "cita_guia": "Que el contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "acreditacionEquivalenteDelGrado",
+      "pregunta": "La ley exige un grado de discapacidad igual o superior al 65 % pero no dice cómo se acredita ni si otras situaciones legalmente reconocidas valen como ese grado.",
+      "lectura_guia": "El 65 % se tiene por acreditado también con la incapacidad declarada judicialmente (curatela representativa tras la Ley 8/2021) y con la dependencia severa o la gran dependencia reconocidas por el órgano competente.",
+      "lectura_otra": "El 65 % exige certificado o resolución que fije numéricamente ese grado, sin que las situaciones equivalentes puedan sustituirlo.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [
+            {
+              "dato": "edad",
+              "comparacion": "desde",
+              "valor": 65
+            }
+          ],
+          [
+            {
+              "dato": "grado_discapacidad",
+              "comparacion": "desde",
+              "valor": 65
+            },
+            {
+              "dato": "acreditacion_equivalente",
+              "comparacion": "en",
+              "valor": [
+                "incapacidad_judicial",
+                "dependencia_severa",
+                "gran_dependencia"
+              ]
+            }
+          ]
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Persona de 70 años con incapacidad declarada judicialmente y grado reconocido del 45 % que paga 5.000 euros a una cuidadora: la guía da 500 euros y la otra lectura 0 euros.",
+      "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia."
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "topeUnicoPorDeclaracion",
+      "pregunta": "La ley fija un límite máximo de 600 euros sin precisar si en tributación conjunta es un tope único por declaración o un tope por cada contribuyente que cumple los requisitos.",
+      "lectura_guia": "El límite es único para la deducción, es decir, 600 euros por declaración aunque en conjunta sean dos los contribuyentes con derecho.",
+      "lectura_otra": "El límite opera por contribuyente, de modo que en conjunta cada cónyuge con derecho aplica su propio tope de 600 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_por_unidad": 600,
+        "cuantia.unidad": "contribuyente"
+      },
+      "caso": "Matrimonio en declaración conjunta, ambos de 67 años y grado del 70 %, que satisface 5.000 euros cada uno a una cuidadora: con tope único por declaración la guía da 600 euros; con tope por contribuyente salen 1.000 euros.",
+      "cita_guia": "El límite máximo de la deducción es de 600 euros."
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "pensionistasIncapacidadPermanenteNoAlcanzan65",
+      "pregunta": "La ley exige un grado igual o superior al 65 % sin aclarar si la presunción de discapacidad del 33 % de los pensionistas por incapacidad permanente sirve para alcanzar ese umbral en esta deducción.",
+      "lectura_guia": "Esa presunción acredita un grado del 33 %, no del 65 %, por lo que el pensionista por incapacidad permanente total, absoluta o gran invalidez no alcanza el umbral salvo que acredite además el 65 % por certificado, incapacidad judicial o dependencia severa o gran dependencia.",
+      "lectura_otra": "La presunción del artículo 3.Tres se lee como acreditación plena de discapacidad y permite aplicar la deducción a cualquier pensionista por incapacidad permanente, sin exigir el 65 %.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          [
+            {
+              "dato": "edad",
+              "comparacion": "desde",
+              "valor": 65
+            }
+          ],
+          [
+            {
+              "dato": "grado_discapacidad",
+              "comparacion": "desde",
+              "valor": 33
+            },
+            {
+              "dato": "pensionista_incapacidad_permanente",
+              "comparacion": "igual",
+              "valor": true
+            }
+          ]
+        ]
+      },
+      "caso": "Pensionista de 70 años con incapacidad permanente total y grado reconocido del 33 % que paga 4.000 euros a una asistente: la guía da 0 euros (no llega al 65 %) y la otra lectura 400 euros.",
+      "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad."
+    }
+  ],
+  "ejemplos": []
+}

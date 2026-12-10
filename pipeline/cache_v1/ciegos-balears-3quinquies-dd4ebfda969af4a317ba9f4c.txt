@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "subvencionesGuerraOrienteMedio",
+      "datos": { "gasto": 1200, "tipo_medio": 15.5, "conjunta": true },
+      "importe_esperado": 186,
+      "razonamiento": "1.200 × 15,5 % = 186,00; la tributación conjunta no multiplica ni divide nada (no hay cuantía por unidad ni límite de renta)."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedio",
+      "datos": { "gasto": 6000, "tipo_medio": 9.75, "base_imponible": 300000 },
+      "importe_esperado": 585,
+      "razonamiento": "6.000 × 9,75 % = 585,00; el artículo no fija tope de deducción ni umbral de base imponible, así que una renta de 300.000 no recorta nada."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedio",
+      "datos": { "gasto": 2500, "tipo_medio": 12.5, "requisitos": false },
+      "importe_esperado": 0,
+      "razonamiento": "Ayuda no otorgada por la CAIB ni destinada a la guerra de 2026: incumple los requisitos subjetivos y objetivos, deducción 0 pese a integrar 2.500 en base."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedio",
+      "datos": { "gasto": 2000, "tipo_medio": 20, "compartida": true },
+      "importe_esperado": 200,
+      "razonamiento": "Dos contribuyentes integran 1.000 cada uno: 1.000 × 20 % = 200,00 por declarante (total 400, el tipo medio actúa sobre la parte de cada uno)."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": { "gasto": 9000, "tipo_medio": 15.5 },
+      "importe_esperado": 1395,
+      "razonamiento": "Subvención 12.000 sobre 60.000 de ingresos íntegros = 20 %; 20 % del rendimiento neto reducido de 45.000 = 9.000, y 9.000 × 15,5 % = 1.395,00."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": { "gasto": 1300, "tipo_medio": 9.75, "conjunta": true },
+      "importe_esperado": 126.75,
+      "razonamiento": "1.300 × 9,75 % = 126,75; la conjunta no altera la parte proporcional del rendimiento neto reducido imputable a la ayuda."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": { "gasto": 4000, "tipo_medio": 18, "requisitos": false },
+      "importe_esperado": 0,
+      "razonamiento": "Subvención de otra finalidad (no guerra de Oriente Medio) aunque esté en actividades económicas: falta el requisito objetivo, deducción 0 sobre los 4.000 proporcionales."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": { "gasto": 8000, "tipo_medio": 11.5, "compartida": true, "base_imponible": 95000 },
+      "importe_esperado": 460,
+      "razonamiento": "Actividad al 50 %: 4.000 de parte proporcional para cada declarante; 4.000 × 11,5 % = 460,00 cada uno (920 en total), sin tope ni límite de renta."
+    }
+  ]
+}
+```

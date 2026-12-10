@@ -1,0 +1,11 @@
+```json
+{"dudas": [{"duda": 0, "cambia_resultado": false,
+  "criterio": "limiteUnicoSobreLaDeduccionDelPeriodo",
+  "pregunta": "Si el tope del 10 % de la cuota íntegra autonómica recae sobre el conjunto de la deducción del periodo impositivo o sobre cada donación o entidad donataria por separado.",
+  "lectura_adoptada": "El 10 % se aplica una sola vez al importe total de la deducción del periodo, es decir, al 15 % de la suma de todas las donaciones, sea cual sea el número de entidades beneficiarias.",
+  "lectura_alternativa": null,
+  "cambios": {},
+  "caso": null}]}
+```
+
+El texto no deja hueco a la lectura por donación: el apartado 1 configura *una* deducción («se establece una deducción del 15 %… hasta el límite del 10 % de la cuota íntegra autonómica»), y el límite se predica de esa deducción única, no de cada donativo ni de cada entidad del listado. El listado de letras a)–d) solo identifica beneficiarias, sin individualizar bases ni límites, y el apartado 2 se limita a la acreditación documental. En el caso planteado (dos donaciones del 8 % de la cuota cada una) la deducción queda en el 10 % de la cuota, no en el 15 % de ambas.

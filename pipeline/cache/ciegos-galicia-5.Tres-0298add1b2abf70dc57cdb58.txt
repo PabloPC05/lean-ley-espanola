@@ -1,0 +1,16 @@
+{"casos": [
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1}, "importe_esperado": 250, "razonamiento": "Un contribuyente con dos descendientes que generan mínimo por descendientes: 250 euros fijos."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1, "compartida": true}, "importe_esperado": 125, "razonamiento": "Dos progenitores con derecho sobre los mismos dos descendientes: 250 / 2 = 125 por partes iguales (art. 5.Tres.3)."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 250000, "cuota_integra_autonomica": 120}, "importe_esperado": 250, "razonamiento": "Declaración conjunta de la unidad familiar: un solo contribuyente, sin prorrateo; no hay límite de renta ni de cuota, así que los 250 euros no se recortan."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Solo hay un descendiente que genere mínimo por descendientes (el segundo está emancipado con rentas): no se cumple el requisito, deducción 0."},
+
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1}, "importe_esperado": 250, "razonamiento": "Título de familia numerosa de hasta dos hijos sin categoría especial: 250 euros (letra a)."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "compartida": true}, "importe_esperado": 125, "razonamiento": "Ambos progenitores poseen el título respecto de los mismos hijos: 250 / 2 = 125 por partes iguales."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 180000, "cuota_integra_autonomica": 90}, "importe_esperado": 250, "razonamiento": "Conjunta: un único contribuyente, la deducción no se divide; es un importe fijo sin límite de renta ni de cuota."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "El título es de categoría especial: la letra a lo excluye expresamente (le corresponde la deducción de 400), aquí 0."},
+
+  {"deduccion": "familiaNumerosaCategoriaEspecial", "datos": {"unidades": 1}, "importe_esperado": 400, "razonamiento": "Familia numerosa de hasta dos hijos con título de categoría especial: 400 euros en lugar de 250."},
+  {"deduccion": "familiaNumerosaCategoriaEspecial", "datos": {"unidades": 1, "compartida": true}, "importe_esperado": 200, "razonamiento": "Dos progenitores con derecho sobre los mismos hijos: 400 / 2 = 200 por partes iguales."},
+  {"deduccion": "familiaNumerosaCategoriaEspecial", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 240000, "cuota_integra_autonomica": 60}, "importe_esperado": 400, "razonamiento": "Conjunta con cuota autonómica pequeña: 400 euros íntegros, la norma no limita por renta ni por porcentaje de cuota."},
+  {"deduccion": "familiaNumerosaCategoriaEspecial", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Título de familia numerosa ordinario de dos hijos, sin categoría especial: no encaja en este supuesto, deducción 0."}
+]}

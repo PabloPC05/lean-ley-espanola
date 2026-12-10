@@ -1,0 +1,51 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.00,
+        "cuota_integra_autonomica": 5000.00
+      },
+      "importe_esperado": 1800.00,
+      "razonamiento": "BI 33.000,00 € está justo en el umbral individual (≤ 33.000), 1 descendente × 1.800 = 1.800 € y no supera el 50 % de la cuota íntegra autonómica (2.500 €), luego la deducción es 1.800 €."
+    },
+    {
+      "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "cuota_integra_autonomica": 5000.00
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "BI 33.000,01 € supera en un céntimo el límite de 33.000 € de tributación individual (apartado 3.b), por lo que la deducción no es aplicable y el importe es 0 €."
+    },
+    {
+      "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "datos": {
+        "unidades": 3,
+        "conjunta": true,
+        "base_imponible": 52800.00,
+        "cuota_integra_autonomica": 2000.00
+      },
+      "importe_esperado": 1000.00,
+      "razonamiento": "Conjunta con BI 52.800,00 € justo en el umbral (≤ 52.800); 3 descendientes × 1.800 = 5.400 €, pero el tope del 50 % de la cuota íntegra autonómica (50 % × 2.000 = 1.000 €) prevalece, luego 1.000 €."
+    },
+    {
+      "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 25000.00,
+        "cuota_integra_autonomica": 3000.00,
+        "compartida": true
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "El descendiente convive con dos ascendientes que tributan individualmente, así que la deducción se prorratea por partes iguales: 1.800 / 2 = 900 € para cada progenitor, y 900 € no supera el 50 % de su cuota íntegra autonómica (1.500 €)."
+    }
+  ]
+}
+```

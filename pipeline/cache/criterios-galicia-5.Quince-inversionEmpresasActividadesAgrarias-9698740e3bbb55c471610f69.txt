@@ -1,0 +1,29 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "titularidadDelLimiteConjunto",
+      "pregunta": "El texto fija un «límite conjunto de 20.000 euros» sin decir si es conjunto por contribuyente, por declaración o por unidad familiar.",
+      "lectura_adoptada": "El tope de 20.000 euros es individual de cada contribuyente, con tope_conjunta nulo (ficha actual).",
+      "lectura_alternativa": "El tope de 20.000 euros es conjunto de la declaración o unidad familiar, de modo que se agota con la suma de las deducciones de todos los contribuyentes que invierten.",
+      "cambios": {
+        "cuantia.tope_individual": null,
+        "cuantia.tope_conjunta": 20000
+      },
+      "caso": "Dos personas aportan 200.000 euros cada una en la misma escritura: con la ficha cada una deduce 20.000 euros (40.000 en total); con la lectura alternativa solo caben 20.000 euros entre las dos."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "baseEsLaAportacionPropia",
+      "pregunta": "El texto no regula el reparto de la deducción entre los varios contribuyentes que firman la misma operación.",
+      "lectura_adoptada": "No se prorratea: cada contribuyente aplica el 20 % sobre las cantidades que él mismo destina, y la escritura solo debe identificar a cada uno y el importe respectivo.",
+      "lectura_alternativa": "Cabría pensar en un 20 % calculado sobre el importe global de la operación y repartido después entre los contribuyentes identificados en la escritura.",
+      "cambios": {},
+      "caso": "Tres socios aportan 100.000, 50.000 y 50.000 euros en la misma ampliación: el texto ya dice que se deduce el 20 % de «las cantidades que destinen» cada uno, así que las cifras son 20.000, 10.000 y 10.000 euros y no hay base textual para calcular el 20 % sobre los 200.000 euros de la operación; la identificación en escritura es un requisito formal, no una regla de reparto."
+    }
+  ]
+}
+```

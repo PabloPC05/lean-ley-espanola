@@ -1,0 +1,57 @@
+{
+  "articulo": "5.Trece",
+  "deducciones": [
+    {
+      "id": "instalacionesClimatizacionAcsRenovables",
+      "nombre": "Inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables en la vivienda habitual",
+      "apartados": ["5.Trece.1", "5.Trece.2", "5.Trece.3", "5.Trece.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 5,
+        "base_maxima": null,
+        "tope_individual": 280,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La instalación debe realizarse en la vivienda habitual del contribuyente.",
+        "La instalación debe emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+        "La instalación debe destinarse exclusivamente al autoconsumo.",
+        "Los sistemas deben instalarse en edificaciones dedicadas a vivienda.",
+        "En edificios en régimen de propiedad horizontal, cada propietario aplica la deducción individualmente por el porcentaje que le corresponda en la comunidad de propietarios.",
+        "La base es la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
+        "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito a instaladores habilitados.",
+        "Las entregas de dinero de curso legal no dan derecho a la deducción.",
+        "La instalación debe estar registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), conforme al Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007.",
+        "Debe constar la aportación a través de la OVI del presupuesto, de la factura o facturas del instalador, de los justificantes de pago y, si la inversión la hace una comunidad de propietarios, del certificado de las aportaciones de cada comunero.",
+        "La documentación debe aportarse antes de que expire el plazo de presentación de la autoliquidación del período impositivo en que se sufragó la instalación.",
+        "La documentación la aporta el sujeto pasivo en vivienda unifamiliar y el representante legal de la comunidad o persona autorizada en propiedad horizontal.",
+        "Debe constar en la declaración tributaria la referencia al código de la instalación proporcionado por la OVI en el certificado de registro."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "y con un límite de 280 euros por sujeto pasivo"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija el tope «por sujeto pasivo» sin aclarar si en tributación conjunta cada cónyuge tiene su propio límite de 280 euros.",
+          "caso": "Matrimonio en declaración conjunta que instala el sistema en la vivienda habitual: el tope de la deducción es 280 euros o 560 euros."
+        },
+        {
+          "texto": "El texto limita la base a las cantidades satisfechas «en el ejercicio» sin decir si el límite de 280 euros se aplica una sola vez por instalación o puede reiterarse en ejercicios sucesivos.",
+          "caso": "Instalación pagada en dos plazos, uno en 2024 y otro en 2025, por importe de 10.000 euros cada uno: si el tope se reitera, la deducción de 2025 es 280 euros; si no, se agota el límite en 2024."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

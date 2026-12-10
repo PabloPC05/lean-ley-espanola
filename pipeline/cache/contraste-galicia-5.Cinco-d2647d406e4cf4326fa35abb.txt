@@ -1,0 +1,88 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "cuidadoHijosMenores",
+      "que": "La ficha exige solo que la empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», mientras que la guía concreta que ese régimen es el Sistema Especial para Empleados del Hogar del Régimen General.",
+      "cita_guia": "Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.",
+      "la_ley_apoya": "las_dos"
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "que": "La ficha exige solo que la empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», mientras que la guía concreta que ese régimen es el Sistema Especial para Empleados del Hogar del Régimen General.",
+      "cita_guia": "Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.",
+      "la_ley_apoya": "las_dos"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "hijosComputablesTope600",
+      "pregunta": "La ley concede 600 euros «si tienen dos o más hijos», pero no aclara si en esa cuenta entran todos los hijos o solo los de tres o menos años.",
+      "lectura_guia": "El tope de 600 exige dos o más hijos de 3 o menos años: la edad se pide tanto para generar el derecho como para hacer cómputo de la deducción incrementada.",
+      "lectura_otra": "Basta con dos o más hijos de cualquier edad, siempre que al menos uno de ellos tenga 3 años o menos y sea el cuidado.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [
+            { "dato": "hijos", "comparacion": "desde", "valor": 2 },
+            { "dato": "edad", "comparacion": "hasta", "valor": 3 }
+          ]
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          [
+            { "dato": "edad", "comparacion": "hasta", "valor": 3 }
+          ],
+          [
+            { "dato": "hijos", "comparacion": "desde", "valor": 2 }
+          ]
+        ]
+      },
+      "caso": "Dos hijos de 2 y 10 años con 1.500 euros satisfechos: con la guía solo computa un hijo de 3 o menos años y el tope es 400 euros (importe 400,00), con la otra lectura computan los dos hijos y el tope es 600 euros (importe 450,00, el 30 % de 1.500).",
+      "cita_guia": "Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre)."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "tope600UnicoYNoPorHijo",
+      "pregunta": "La ley dice «con el límite máximo de 400 euros, y 600 euros si tienen dos o más hijos», sin precisar si esos 600 euros son un tope único de la deducción o una cuantía por cada hijo.",
+      "lectura_guia": "Los 600 euros son un tope único de la deducción, no se multiplican por el número de hijos.",
+      "lectura_otra": "Los 600 euros operan por cada hijo, de modo que con dos hijos el tope sería de 1.200 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.unidad": "hijo",
+        "cuantia.tope_por_unidad": 600,
+        "cuantia.tope_individual": null
+      },
+      "caso": "Dos hijos de 2 años con 4.000 euros de gasto en escuela infantil: con la guía el 30 % son 1.200 euros y el tope único deja la deducción en 600,00 euros; con la otra lectura el tope de 600 por hijo daría 1.200,00 euros.",
+      "cita_guia": "El límite máximo de la deducción es de:"
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "cuidadoHijosMenores",
+      "datos": {
+        "gasto": 1500,
+        "hijos": 1,
+        "edad": 2,
+        "conjunta": false,
+        "base_imponible": 20000,
+        "requisitos": true
+      },
+      "importe": 400.0,
+      "cita_guia": "El límite máximo de la deducción es de:"
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "datos": {
+        "gasto": 2400,
+        "hijos": 2,
+        "edad": 2,
+        "conjunta": false,
+        "base_imponible": 25000,
+        "requisitos": true
+      },
+      "importe": 600.0,
+      "cita_guia": "600 euros si se tienen dos o más hijos de 3 o menos años de edad."
+    }
+  ]
+}

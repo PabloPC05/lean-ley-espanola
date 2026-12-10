@@ -1,0 +1,140 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "La ficha no recoge el incremento del 15 % adicional del apartado 2 (PYMES innovadoras, IEBT o participadas por universidades ni organismos de investigación): deja `incrementos` vacío y un único tope de 6.000 euros, mientras la guía aplica un 45 % con un límite de 9.000 euros en esos casos.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "La ficha deja el requisito de participación sin cifras («dentro de los límites mínimo y máximo de participación»), mientras la guía fija el umbral en el 1 % mínimo y el 40 % máximo del capital o de los derechos de voto.",
+      "cita_guia": "no puede ser superior al 40 por 100 ni inferior al 1 por 100 del capital social de la sociedad objeto de la inversión o de sus derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "En la ampliación de capital la ficha remite circularmente al «apartado 1.b).4» sin fijar la magnitud del incremento de plantilla, mientras la guía exige que la plantilla media con residencia habitual en Galicia se incremente al menos en una persona.",
+      "cita_guia": "se hubiera incrementado, al menos, en una persona con respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "criterio": "limiteIncrementoIndependiente",
+      "pregunta": "El apartado 2 dice «incrementarse en un 15 % adicional, con límite de 9.000 euros», sin aclarar si esos 9.000 euros son el tope único de la deducción incrementada o un tope adicional que se suma al general de 6.000 euros.",
+      "lectura_guia": "Los 9.000 euros son el tope de la deducción ya incrementada y son independientes del límite general de 6.000, que no se acumula.",
+      "lectura_otra": "Los 9.000 euros topan solo el tramo adicional del 15 %, que se suma al tramo general topado en 6.000, hasta un máximo de 15.000 euros.",
+      "cambios_para_guia": {
+        "cuantia.tope_individual": 6000,
+        "incrementos": [
+          {
+            "tipo": "porcentual",
+            "porcentaje": 15,
+            "tope_individual": 9000,
+            "caracter": "tope_unico_de_la_deduccion_incrementada"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "cuantia.tope_individual": 6000,
+        "incrementos": [
+          {
+            "tipo": "porcentual",
+            "porcentaje": 15,
+            "tope_individual": 9000,
+            "caracter": "tope_adicional_acumulable_al_general"
+          }
+        ]
+      },
+      "caso": "Inversión de 30.000 euros en una pyme innovadora: con la guía, 45 % = 13.500 euros topados en 9.000 euros; con la otra lectura, 6.000 euros (30 % topado) más 4.500 euros (15 % de 30.000, por debajo del tope de 9.000) = 10.500 euros.",
+      "cita_guia": "el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "criterio": "baseDelQuinceAdicional",
+      "pregunta": "La ley dice que «la deducción podrá incrementarse en un 15 % adicional», sin precisar si ese 15 % se aplica sobre las cantidades invertidas o sobre la deducción del 30 % ya calculada.",
+      "lectura_guia": "El 15 % se aplica sobre las cantidades invertidas, de modo que el porcentaje total de deducción es el 45 % de la base.",
+      "lectura_otra": "El 15 % incrementa la deducción ya obtenida, de modo que el resultado es el 34,5 % de la base (30 % más el 15 % de ese 30 %).",
+      "cambios_para_guia": {
+        "incrementos": [
+          {
+            "tipo": "porcentual",
+            "porcentaje": 15,
+            "base": "cantidades_invertidas",
+            "porcentaje_total": 45
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "tipo": "porcentual_sobre_deduccion",
+            "porcentaje": 15,
+            "base": "deduccion_general",
+            "porcentaje_total": 34.5
+          }
+        ]
+      },
+      "caso": "Inversión de 20.000 euros en una empresa de base tecnológica: con la guía, 45 % = 9.000 euros; con la otra lectura, 6.000 euros más el 15 % de 6.000 = 6.900 euros.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)",
+      "cita_guia_alternativa": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "criterio": "acumulacionDeCircunstancias",
+      "pregunta": "La ley exige que «se diese una de las siguientes circunstancias», sin decir si cuando concurren dos o tres en la misma sociedad el 15 % se aplica una sola vez o una vez por cada circunstancia.",
+      "lectura_guia": "El incremento es único: aunque concurran varias circunstancias, el porcentaje sigue siendo el 45 % y el tope 9.000 euros.",
+      "lectura_otra": "El incremento es tantas veces como circunstancias concurran, acumulándose un 15 % por cada una hasta el 60 % (o el 75 %).",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "tipo": "porcentual",
+            "porcentaje": 15,
+            "tope_individual": 9000,
+            "acumulable_por_circunstancia": true,
+            "maximo_circunstancias": 3
+          }
+        ]
+      },
+      "caso": "Inversión de 10.000 euros en una sociedad que es a la vez pyme innovadora y está participada por una universidad: con la guía, 45 % = 4.500 euros; con la otra lectura, 30 % + 15 % + 15 % = 60 % = 6.000 euros.",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "datos": {
+        "gasto": 25000,
+        "requisitos": true,
+        "conjunta": false
+      },
+      "importe": 6000,
+      "cita_guia": "El límite máximo de la deducción es de 6.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "datos": {
+        "gasto": 20000,
+        "requisitos": true,
+        "conjunta": false
+      },
+      "importe": 9000,
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)"
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "datos": {
+        "gasto": 40000,
+        "requisitos": true,
+        "conjunta": false
+      },
+      "importe": 9000,
+      "cita_guia": "El límite máximo de la deducción en estos casos es de 9.000 euros."
+    }
+  ]
+}
+```

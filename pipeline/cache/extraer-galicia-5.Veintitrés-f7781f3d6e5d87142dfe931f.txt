@@ -1,0 +1,55 @@
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3", "5.Veintitrés.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "tope": null,
+        "unidad": "vivienda vacía radicada en Galicia que se destina al arrendamiento de vivienda en el período impositivo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda.",
+        "El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "La deducción se aplica en el primer período impositivo en que se pone la vivienda en arrendamiento.",
+        "El inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento.",
+        "Se entiende que el inmueble está vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+        "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables a arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "No se pierde el derecho a la deducción si el contrato dura menos de tres años, siempre que el inmueble pase a situación de expectativa de alquiler y vuelva a arrendarse dentro de los seis meses siguientes a la finalización del anterior contrato y que la suma de los períodos de ambos contratos sea igual o superior a tres años.",
+        "El importe de la deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto prorratea el importe según el porcentaje de participación en la propiedad, no por partes iguales entre los contribuyentes con derecho, de modo que la ficha no lo recoge como prorrateo en el sentido del kernel.",
+          "caso": "Vivienda en copropiedad al 50 % entre dos contribuyentes que la arriendan: no aclara si cada uno deduce 250 euros o si ambos deducen los 500 euros íntegros."
+        },
+        {
+          "texto": "No se precisa si la deducción se aplica una sola vez por inmueble o puede repetirse cada vez que la vivienda vuelve a estar vacía y se arrienda de nuevo.",
+          "caso": "Un inmueble arrendado en 2022, desocupado en 2024 y vuelto a arrendar en 2025: el texto no dice si en 2025 cabe otra deducción de 500 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Veintitrés.5",
+      "motivo": "Regula que la deducción no puede generar cuota autonómica negativa y la compensación de la cantidad no deducida en los cuatro ejercicios siguientes; es el límite general de la cuota líquida y el orden de aplicación entre deducciones, y su importe depende de la cuota del contribuyente, no de una base o magnitud de renta."
+    }
+  ]
+}

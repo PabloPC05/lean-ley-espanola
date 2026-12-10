@@ -1,0 +1,50 @@
+{
+  "articulo": "5quinquies",
+  "deducciones": [
+    {
+      "id": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+      "nombre": "Donaciones a entidades sin ánimo de lucro del tercer sector",
+      "apartados": ["5quinquies.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": 165,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La donación ha de ser dineraria y realizarse durante el periodo impositivo.",
+        "La entidad beneficiaria ha de ser una entidad sin ánimo de lucro de las previstas en la Ley 3/2018, de 29 de mayo, del tercer sector de acción social.",
+        "La entidad beneficiaria ha de estar inscrita en el registro correspondiente de la Consejería de Asuntos Sociales y Deportes.",
+        "La entidad beneficiaria ha de cumplir además los requisitos de los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, o estar parcialmente exenta del impuesto sobre sociedades de acuerdo con el artículo 9.3 de la Ley 27/2014, de 27 de noviembre.",
+        "La efectividad de la donación se ha de acreditar mediante certificado expedido por la entidad beneficiaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 25 %"},
+        {"campo": "cuantia.base_maxima", "literal": "aplicable sobre una base máxima de 165 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la base máxima de 165 euros opera por cada entidad donataria o como límite global de todas las donaciones del periodo impositivo.",
+          "caso": "Donaciones dinerarias de 165 euros a cada una de dos entidades que cumplen los requisitos: si la base máxima es global la deducción es de 41,25 euros; si es por entidad, de 82,50 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5quinquies.2",
+      "motivo": "Solo impone la forma de acreditar la donación (certificado de la entidad beneficiaria); no contiene cuantía, base, tope ni límite de renta que se pueda formalizar como regla de cálculo."
+    }
+  ]
+}

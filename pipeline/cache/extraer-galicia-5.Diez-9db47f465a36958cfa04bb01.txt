@@ -1,0 +1,133 @@
+{
+  "articulo": "5.Diez",
+  "deducciones": [
+    {
+      "id": "inversionCapitalEntidadesNuevas",
+      "nombre": "Inversión en capital de entidades nuevas o de reciente creación",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión se materializa mediante acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales o cooperativas.",
+        "La participación del contribuyente, computada junto con la del cónyuge o de las personas unidas por razón de parentesco en línea directa o colateral, se mantiene entre el mínimo y el máximo de capital social o de derechos de voto que fija el apartado, en todo momento y durante el plazo posterior de mantenimiento.",
+        "La entidad tiene su domicilio social y fiscal en Galicia y lo mantiene durante el plazo posterior a la constitución o ampliación.",
+        "La entidad desempeña una actividad económica durante el plazo posterior a la constitución o ampliación y no tiene por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad cuenta como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia.",
+        "El contrato de esa persona tiene la duración mínima exigida y se formaliza dentro del plazo posterior a la constitución o ampliación, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+        "Si la inversión se realiza mediante ampliación de capital, la sociedad se constituyó dentro del plazo previo exigido y su plantilla media con residencia habitual en Galicia se incrementó en la cuantía exigida respecto de la de los meses anteriores, manteniéndose el incremento durante el periodo adicional, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no lleva a cabo funciones ejecutivas ni de dirección ni mantiene una relación laboral con la entidad durante el plazo fijado, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+        "La operación se formaliza en escritura pública en la que se especifica la identidad de los contribuyentes que aplican la deducción y el importe de la operación.",
+        "Las participaciones adquiridas se mantienen en el patrimonio del contribuyente durante el periodo mínimo exigido.",
+        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones previstas en los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 30 % de las cantidades invertidas durante el ejercicio en la adquisición de capital social"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El límite de 20.000 euros es conjunto para las cantidades invertidas en capital y para las prestadas o garantizadas, pero el texto no dice cómo se reparte entre ambas deducciones.",
+          "caso": "Un contribuyente invierte 100.000 euros en capital y presta otros 100.000: la suma de las dos deducciones daría 60.000 euros, pero solo caben 20.000 en total entre las dos."
+        }
+      ]
+    },
+    {
+      "id": "prestamosYGarantiasEntidadesNuevas",
+      "nombre": "Préstamos y garantías a entidades nuevas o de reciente creación",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción se aplica sobre las cantidades prestadas durante el ejercicio y sobre las cantidades garantizadas personalmente por el contribuyente a las mismas entidades.",
+        "El préstamo se otorga o la garantía se constituye en el mismo ejercicio en el que se procede a la constitución de la sociedad o a la ampliación de capital de la misma.",
+        "El importe prestado o garantizado por el contribuyente supera el porcentaje mínimo del patrimonio neto de la sociedad que fija el apartado.",
+        "Si el contribuyente tiene participación en el capital, esta no supera el máximo que fija el apartado, con los mismos límites temporales.",
+        "La entidad tiene su domicilio social y fiscal en Galicia y lo mantiene durante el plazo posterior a la constitución o ampliación.",
+        "La entidad desempeña una actividad económica durante el plazo posterior a la constitución o ampliación y no tiene por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad cuenta como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia.",
+        "Si el préstamo o la garantía se realiza en el ejercicio de una ampliación de capital, la sociedad se constituyó dentro del plazo previo exigido y su plantilla media con residencia habitual en Galicia se incrementó en la cuantía exigida, manteniéndose el incremento durante el periodo adicional, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración, pero no lleva a cabo funciones ejecutivas ni de dirección ni mantiene relación laboral con la entidad durante el plazo fijado, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+        "La operación se formaliza en escritura pública en la que se especifica la identidad de los contribuyentes que aplican la deducción y el importe de la operación.",
+        "El préstamo tiene un plazo superior al mínimo exigido y no se amortiza por encima del porcentaje anual máximo del principal prestado.",
+        "La garantía se extiende a todo el tiempo de vigencia de la operación garantizada, con la duración mínima exigida.",
+        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones previstas en los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá deducirse el 30 % de las cantidades prestadas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El límite de 20.000 euros es conjunto para las dos modalidades del apartado, y el texto no aclara si las cantidades garantizadas se computan por el importe garantizado o por el riesgo efectivo asumido.",
+          "caso": "Un contribuyente garantiza personalmente un préstamo de 200.000 euros del que la sociedad solo ha dispuesto de 50.000: según se compute el importe garantizado o el dispuesto, la base de la deducción pasa de 60.000 a 15.000 euros."
+        }
+      ]
+    },
+    {
+      "id": "incrementoPorEmpresasInnovadorasYParticipadas",
+      "nombre": "Incremento adicional para pymes innovadoras, iniciativas de base tecnológica y sociedades participadas por universidades u organismos de investigación",
+      "apartados": ["5.Diez.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 35000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Se cumplen, además, todos los requisitos del número anterior.",
+        "Se da alguna de estas circunstancias: que la sociedad acredite ser pequeña o mediana empresa innovadora conforme a la Orden ECC/1087/2015; que acredite ser sociedad promotora de un proyecto empresarial con calificación como iniciativa de empleo de base tecnológica inscrita en el registro administrativo correspondiente; o que la sociedad esté participada por universidades u organismos de investigación.",
+        "Las circunstancias de los apartados a) y b) del número anterior solo se refieren a la adquisición de acciones o participaciones como consecuencia de acuerdos de constitución o de ampliación de capital."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán incrementarse en un 15 % adicional, con límite de 35.000 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 35.000 euros, cuando"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto dice que la deducción se incrementa «en un 15 % adicional» sin precisar si son puntos porcentuales sobre el porcentaje del número anterior o un incremento relativo de la deducción.",
+          "caso": "Con una inversión de 10.000 euros, quince puntos porcentuales añadirían 1.500 euros de deducción, mientras que un 15 % sobre el 30 % añadiría 450 euros."
+        },
+        {
+          "texto": "No se aclara si el límite de 35.000 euros de la deducción incrementada sustituye al límite conjunto de 20.000 euros del número anterior o se suma a él.",
+          "caso": "Un contribuyente con 200.000 euros invertidos en una pyme innovadora: si el tope incrementado absorbe el general, deduce 35.000 euros; si no, la cifra cambia."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

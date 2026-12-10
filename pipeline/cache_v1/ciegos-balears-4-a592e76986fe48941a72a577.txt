@@ -1,0 +1,102 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "librosTextoGeneral",
+      "datos": { "gasto": 180, "unidades": 1, "base_imponible": 28000 },
+      "importe_esperado": 180.0,
+      "razonamiento": "100% de 180 = 180, por debajo del tope 220 por hijo; base 28.000 < 33.000 individual, deducción íntegra 180."
+    },
+    {
+      "deduccion": "librosTextoGeneral",
+      "datos": { "gasto": 500, "unidades": 2, "base_imponible": 33000 },
+      "importe_esperado": 440.0,
+      "razonamiento": "Dos hijos: tope 2×220 = 440; el gasto 500 lo supera, luego 440; base justo en el umbral 33.000 (no lo supera) y no se pierde nada."
+    },
+    {
+      "deduccion": "librosTextoGeneral",
+      "datos": { "gasto": 700, "unidades": 4, "conjunta": true, "base_imponible": 52800 },
+      "importe_esperado": 700.0,
+      "razonamiento": "Cuatro hijos: tope 4×220 = 880 > gasto 700, luego 700; base conjunta 52.800 justo en el límite, admisible."
+    },
+    {
+      "deduccion": "librosTextoGeneral",
+      "datos": { "gasto": 300, "unidades": 2, "base_imponible": 33000.01 },
+      "importe_esperado": 0.0,
+      "razonamiento": "Base individual 33.000,01 supera en un céntimo el umbral de 33.000: la deducción (300, ya bajo el tope de 440) se pierde por completo."
+    },
+    {
+      "deduccion": "librosTextoColectivosLimiteElevado",
+      "datos": { "gasto": 400, "unidades": 1, "base_imponible": 25000, "requisitos": true },
+      "importe_esperado": 350.0,
+      "razonamiento": "Menor de 30 años: tope elevado 350 por hijo; 100% de 400 = 400 pero queda limitado a 350."
+    },
+    {
+      "deduccion": "librosTextoColectivosLimiteElevado",
+      "datos": { "gasto": 1200, "unidades": 3, "base_imponible": 33000, "requisitos": true },
+      "importe_esperado": 1050.0,
+      "razonamiento": "Autónomo con 183 días o más: tope 3×350 = 1.050 < gasto 1.200, luego 1.050; base 33.000 exacta, no supera."
+    },
+    {
+      "deduccion": "librosTextoColectivosLimiteElevado",
+      "datos": { "gasto": 600, "unidades": 1, "base_imponible": 30000, "compartida": true, "requisitos": true },
+      "importe_esperado": 175.0,
+      "razonamiento": "Un hijo con tope 350: deducción total min(600, 350) = 350; tributación individual de ambos padres, prorrateo por partes iguales = 175 en cada declaración."
+    },
+    {
+      "deduccion": "librosTextoColectivosLimiteElevado",
+      "datos": { "gasto": 400, "unidades": 1, "base_imponible": 25000, "requisitos": false },
+      "importe_esperado": 0.0,
+      "razonamiento": "No es menor de 30, ni discapacitado, ni familia numerosa/monoparental, ni autónomo 183 días: no aplica el tope de 350 y esta deducción da 0 (le correspondería la general, con tope 220)."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaOMonoparental",
+      "datos": { "gasto": 300, "unidades": 2, "base_imponible": 39000 },
+      "importe_esperado": 300.0,
+      "razonamiento": "Familia numerosa: límite individual 33.000 + 20% = 39.600; base 39.000 no lo supera y gasto 300 < tope 2×350 = 700, luego 300."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaOMonoparental",
+      "datos": { "gasto": 800, "unidades": 2, "base_imponible": 39600 },
+      "importe_esperado": 700.0,
+      "razonamiento": "Base justo en 39.600 (límite incrementado, admisible); gasto 800 supera el tope 2×350 = 700, luego 700."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaOMonoparental",
+      "datos": { "gasto": 400, "unidades": 1, "base_imponible": 39600.01 },
+      "importe_esperado": 0.0,
+      "razonamiento": "Base 39.600,01 excede en un céntimo el límite incrementado en 20%: deducción nula pese a cumplir el colectivo y tener gasto de 400 con tope 350."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaOMonoparental",
+      "datos": { "gasto": 800, "unidades": 2, "conjunta": true, "base_imponible": 63360 },
+      "importe_esperado": 700.0,
+      "razonamiento": "Tributación conjunta: límite 52.800 + 20% = 63.360, base exacta admisible; tope 2×350 = 700 < gasto 800, luego 700."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaCategoriaEspecial",
+      "datos": { "gasto": 400, "unidades": 1, "base_imponible": 42900 },
+      "importe_esperado": 350.0,
+      "razonamiento": "Categoría especial: límite individual 33.000 + 30% = 42.900, base exacta admisible; tope 350 por hijo limita los 400 de gasto a 350."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaCategoriaEspecial",
+      "datos": { "gasto": 400, "unidades": 1, "base_imponible": 42900.01 },
+      "importe_esperado": 0.0,
+      "razonamiento": "Base 42.900,01 supera en un céntimo el límite incrementado en 30% para individual: deducción 0."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaCategoriaEspecial",
+      "datos": { "gasto": 700, "unidades": 3, "conjunta": true, "base_imponible": 68640 },
+      "importe_esperado": 700.0,
+      "razonamiento": "Conjunta: 52.800 + 30% = 68.640, base exacta admisible; tope 3×350 = 1.050 > gasto 700, luego 700."
+    },
+    {
+      "deduccion": "librosTextoFamiliaNumerosaCategoriaEspecial",
+      "datos": { "gasto": 900, "unidades": 1, "base_imponible": 30000, "compartida": true },
+      "importe_esperado": 175.0,
+      "razonamiento": "Un hijo, tope 350: deducción total min(900, 350) = 350; dos padres en tributación individual, prorrateo por partes iguales = 175 cada uno."
+    }
+  ]
+}
+```

@@ -1,0 +1,20 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": true,
+   "criterio": "acumulacionDeLasDosDeduccionesDelArticulo",
+   "pregunta": "El texto no aclara si las cuantías donadas que ya se benefician del 25 % con tope de 1.200 euros pueden acogerse además al 15 % con tope de 660 euros del apartado 1.",
+   "lectura_adoptada": "Solo se aplica la deducción del 25 % con tope de 1.200 euros; el 15 % con su tope de 660 euros no se acumula sobre las mismas cuantías.",
+   "lectura_alternativa": "Las mismas cuantías soportan las dos deducciones del artículo, el 25 % con tope de 1.200 euros y, además, el 15 % con tope de 660 euros.",
+   "cambios": {"incrementos": [{"tipo": "porcentual", "porcentaje": 15, "base_maxima": null, "tope_individual": 660, "tope_conjunta": null, "tope_por_unidad": null, "unidad": null, "tope_cuota_porcentaje": null}]},
+   "caso": "Donación de 8.000 euros a la Administración autonómica para un proyecto propio: con la ficha, el 25 % son 2.000 euros y topa en 1.200 euros; si se acumulara el 15 %, se sumarían otros 1.200 euros con tope de 660 euros y la deducción total sería 1.860 euros."},
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "prorrateoDelTopeMaximoPorDias",
+   "pregunta": "El texto mantiene las condiciones del apartado 2, pero no dice si el prorrateo por días de la cesión de uso o del comodato inferior a un año rebaja también el tope de 1.200 euros.",
+   "lectura_adoptada": "El máximo de 1.200 euros es por ejercicio y se aplica íntegro aunque la cesión o el comodato dure menos de un año; el prorrateo solo afecta a la cuantía (se_prorratea sigue en false).",
+   "lectura_alternativa": "El prorrateo por días alcanza a la deducción entera, incluido su máximo, de modo que el tope aplicable es la parte de 1.200 euros proporcional al periodo anual (se_prorratea pasa a true).",
+   "cambios": {"se_prorratea": true},
+   "caso": "Comodato de seis meses valorado en 12.000 euros anuales: con el tope íntegro, el 25 % de los 6.000 euros prorrateados son 1.500 euros y la deducción queda en 1.200 euros; si el tope también se prorratea a la mitad de 1.200, queda en 600 euros."}
+]}
+```

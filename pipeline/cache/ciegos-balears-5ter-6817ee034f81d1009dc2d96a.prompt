@@ -1,0 +1,47 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- mecenazgoDeportivo: Donaciones, cesiones de uso o comodato y convenios de colaboración en mecenazgo deportivo. Una unidad es: no aplica (usa 1). Colectivo o condiciones: La donación, la cesión de uso o el contrato de comodato, o el convenio de colaboración deben efectuarse de acuerdo con la Ley 6/2015, de 30 de marzo, de mecenazgo deportivo.; Solo se deduce el 15 % de las cuantías en que se valoren las donaciones, las cesiones de uso o los comodatos y de las cuantías satisfechas en virtud de convenios de colaboración.; Si la cesión de uso o el comodato dura menos de un año, la deducción se prorratea en función del número de días del período anual.; Si la duración del comodato o cesión de uso supera un año, la deducción no puede aplicarse a más de tres ejercicios.
+
+Texto oficial del artículo 5ter (Illes Balears):
+<<<
+1\. Se establece una deducción del 15% de las cuantías en que se valoren las donaciones, las cesiones de uso o los contratos de comodato, y de las cuantías satisfechas en virtud de convenios de colaboración efectuados de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, por la que se regula el mecenazgo deportivo y se establecen medidas tributarias.
+
+2\. El límite de la deducción aplicable es de 660 euros por ejercicio. En caso de que la cesión de uso o el contrato de comodato tenga una duración inferior a un año, esta deducción se prorrateará en función del número de días del período anual. Si la duración es superior a un año, la deducción no se puede aplicar a más de tres ejercicios.
+
+3\. La aplicación de esta deducción exige que la base imponible total del contribuyente no exceda de la cuantía de 33.000 euros en el caso de tributación individual y de 52.800 euros en el caso de tributación conjunta.
+
+> <small>Se modifican los apartados 2 y 3 por la disposición final 4.11 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.8 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 1.1 de la Ley 6/2015, de 30 de marzo. Ref. BOE-A-2015-4791.</small>
+>>>

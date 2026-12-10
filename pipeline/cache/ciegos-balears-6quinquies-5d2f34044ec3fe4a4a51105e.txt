@@ -1,0 +1,20 @@
+```json
+{"casos": [
+  {"deduccion": "gastosAscendientesMayoresDe65ODiscapacidad",
+   "datos": {"gasto": 5000, "unidades": 1, "base_imponible": 33000, "edad": 72},
+   "importe_esperado": 660.0,
+   "razonamiento": "Base 33.000 = umbral individual exacto (no lo supera): 5.000 x 40 % = 2.000, tope 660 por unidad -> 660; si el ascendiente es común, el art. 3 permite a cada contribuyente aplicarla íntegra, no se prorratea."},
+  {"deduccion": "gastosAscendientesMayoresDe65ODiscapacidad",
+   "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 33000.01, "edad": 70},
+   "importe_esperado": 0.0,
+   "razonamiento": "Un céntimo por encima del límite (33.000,01 > 33.000): sin derecho, aunque el gasto y la edad cumplan -> 0."},
+  {"deduccion": "gastosAscendientesMayoresDe65ODiscapacidad",
+   "datos": {"gasto": 4000, "unidades": 2, "conjunta": true, "base_imponible": 52800, "edad": 68},
+   "importe_esperado": 1320.0,
+   "razonamiento": "Conjunta con base 52.800 justo en el umbral: 4.000 / 2 unidades = 2.000 por ascendiente; 40 % = 800, tope 660 cada uno -> 660 x 2 = 1.320."},
+  {"deduccion": "gastosAscendientesMayoresDe65ODiscapacidad",
+   "datos": {"gasto": 2500, "unidades": 1, "base_imponible": 20000, "edad": 45, "grado_discapacidad": 0, "requisitos": false},
+   "importe_esperado": 0.0,
+   "razonamiento": "Contribuyente de 45 años sin discapacidad y sin ascendientes a cargo que generen mínimo del art. 59: no pertenece al colectivo (requisito no cifrado incumplido) -> 0."}
+]}
+```

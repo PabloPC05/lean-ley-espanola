@@ -1,0 +1,53 @@
+```json
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "gastosNuevasTecnologiasHogares",
+      "nombre": "Gastos de conexión a internet de alta velocidad en el hogar",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 100,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+        "La deducción se aplica únicamente en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "Las cantidades deducibles son la cuota de alta y las cuotas mensuales satisfechas.",
+        "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+        "No se aplica cuando se contrata la conexión a una línea de alta velocidad y el contribuyente mantiene, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 100 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un límite de 100 euros por todas las cantidades satisfechas en el ejercicio, pero no aclara si ese límite es por contribuyente o por cada declaración cuando varias personas presentan declaración por el mismo hogar.",
+          "caso": "Dos contribuyentes que conviven y que contratan y pagan la misma línea de alta velocidad: el texto no permite decidir si cada uno deduce hasta 100 euros o si el hogar solo deduce 100 euros en total."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

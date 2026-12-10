@@ -1,0 +1,142 @@
+{
+  "articulo": "6bis",
+  "deducciones": [
+    {
+      "id": "gastosDescendientesMenoresSeisAnios",
+      "nombre": "Gastos en servicios a descendientes menores de seis años",
+      "apartados": ["6bis.1", "6bis.2", "6bis.3", "6bis.4", "6bis.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}], "aumento_porcentaje": 20},
+          {"si": [{"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El descendiente o acogido debe ser menor de seis años; la edad no es un filtro aparte, va implícita en el tipo de gasto.",
+        "El gasto debe consistir en estancias de niños y niñas de cero a tres años en escuelas infantiles o guarderías, en servicio de custodia, comedor o actividades extraescolares de niños y niñas de tres a seis años en centros educativos, o en la contratación laboral de una persona para cuidar del menor.",
+        "El contribuyente debe desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.",
+        "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el supuesto de contratación de una persona empleada, esta debe estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.",
+        "El límite máximo de la deducción se prorratea por la suma del número de días en que los descendientes o acogidos hayan sido menores de seis años durante el año natural, y también si han nacido, han sido adoptados o acogidos a lo largo del año.",
+        "La deducción se prorratea por partes iguales entre los contribuyentes con derecho que opten por la declaración individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 40 %"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 5 solo ordena el prorrateo del límite por días cuando TODOS los descendientes o acogidos dejan de ser menores de seis años; no dice qué ocurre si solo alguno de ellos cruza esa edad dentro del año.",
+          "caso": "Dos descendientes: uno cumple seis años en marzo y otro sigue siendo menor de seis todo el año; con 2.000 euros de gasto, el texto no permite saber si el prorrateo por días opera sobre la parte del mayor."
+        },
+        {
+          "texto": "No se aclara si el límite de 660 euros es único por contribuyente o por cada descendiente o acogido.",
+          "caso": "Un contribuyente con dos hijos menores de seis años y 2.000 euros de gasto por cada uno: la ficha aplica un solo tope de 660 euros, pero el texto no lo dice expresamente."
+        }
+      ]
+    },
+    {
+      "id": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "nombre": "Gastos en servicios a descendientes menores de seis años, cuantía incrementada para determinados colectivos",
+      "apartados": ["6bis.6", "6bis.1", "6bis.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}], "aumento_porcentaje": 20},
+          {"si": [{"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "menor_que", "valor": 36},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
+          {"dato": "familia_numerosa"},
+          {"dato": "familia_numerosa_especial"},
+          {"dato": "monoparental"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad menor de 36 años y el grado de discapacidad igual o superior al 33 % son los del contribuyente.",
+        "Se debe tener derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o ser el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad.",
+        "La familia numerosa se entiende en los términos del artículo 6 de la Ley 8/2018, de 13 de julio, y la familia monoparental en los del artículo 7.7 de la misma ley.",
+        "En el caso de trabajador autónomo, debe estar de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social un mínimo de 183 días a lo largo del periodo impositivo.",
+        "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo, y tener en cuenta lo establecido en los apartados 3, 4 y 5.",
+        "El descendiente o acogido debe ser menor de seis años; la edad no es un filtro aparte, va implícita en el tipo de gasto.",
+        "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "condiciones[0][0].valor", "literal": "Cuando el contribuyente sea menor de 36 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "tenga reconocido un grado de discapacidad igual o superior al 33 %"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 6 dice que se aplica «sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5», pero no aclara si el 50 % con máximo de 900 euros sustituye al 40 % con máximo de 660 euros o se acumula a él.",
+          "caso": "Contribuyente menor de 36 años con 2.000 euros de gasto: la ficha calcula 50 % x 2.000 = 1.000, limitado a 900, pero el texto no descarta que además proceda la deducción del 40 % con su tope de 660 euros."
+        },
+        {
+          "texto": "El supuesto de familia numerosa de categoría especial se recoge en la misma lista de alternativas que la familia numerosa, porque la categoría especial lo es de familia numerosa; el texto no dice si esa asimilación opera también a efectos de la condición de acceso.",
+          "caso": "Familia numerosa de categoría especial con base imponible de 42.900 euros: la ficha la admite como colectivo y aplica el incremento del 30 % del límite, sin que el texto lo regule expresamente."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

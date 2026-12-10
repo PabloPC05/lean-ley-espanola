@@ -1,0 +1,74 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "gastosEsclerosisLateralAmiotrofica",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 100,
+  "base_maxima": null,
+  "tope_individual": 3500,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 52800,
+  "conjunta": 84480,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Los gastos deben ser satisfechos durante el ejercicio y derivar de la esclerosis lateral amiotrófica del contribuyente o de sus descendientes o ascendientes a cargo.",
+  "Solo cuentan los descendientes y ascendientes del contribuyente que den derecho a aplicar el mínimo por descendientes o por ascendientes de los artículos 58 y 59 de la Ley 35/2006.",
+  "Los gastos se justifican mediante las facturas o los documentos equivalentes correspondientes, que se mantendrán a disposición de la administración tributaria."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el límite de 3.500 euros es un máximo único por declaración o se aplica por cada persona afectada por la ELA. Caso: Matrimonio en tributación conjunta con dos hijos a cargo afectados por ELA y 6.000 euros de gastos: no se sabe si la deducción es 3.500 euros o 7.000 euros.
+1. No se indica si la deducción se reparte entre los contribuyentes con derecho cuando los gastos de un mismo descendiente los satisfacen ambos progenitores con declaraciones separadas. Caso: Padres separados que satisfacen a medias los gastos de ELA de un hijo: con 44.000 euros de base imponible total cada uno, el texto no dice si cada uno deduce 1.750 euros o si uno deduce los 3.500 euros completos.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (6sexties):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al cien por cien de los gastos satisfechos durante el ejercicio derivados de la esclerosis lateral amiotrófica del contribuyente, o de los descendientes o de los ascendientes del contribuyente a cargo de este, con un límite máximo de 3.500 euros.
+
+A estos efectos, solo se pueden tener en cuenta los descendientes y los ascendientes del contribuyente que den derecho a aplicar el mínimo por descendientes o por ascendientes que regulan los artículos 58 y 59 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+2\. En todo caso, la aplicación de esta deducción exige que la base imponible total no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual.
+
+3\. Los gastos que dan derecho a la deducción se justificarán mediante las facturas o los documentos equivalentes correspondientes, que se mantendrán a disposición de la administración tributaria.
+
+4\. No se integran en la base de esta deducción las primas de seguros de salud ni el resto de gastos que no lleven causa de la esclerosis lateral amiotrófica.
+
+Sin perjuicio de lo anterior, esta deducción es compatible con la deducción regulada en el artículo 6 quinquies de este texto refundido respecto de determinados gastos relativos a personas mayores de 65 años o a personas con discapacidad.
+
+> <small>Se añade por la disposición final 11.4 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+>>>

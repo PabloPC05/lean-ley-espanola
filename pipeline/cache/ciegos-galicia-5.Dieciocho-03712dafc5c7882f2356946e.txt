@@ -1,0 +1,23 @@
+```json
+{"casos": [
+  {"deduccion": "obrasMejoraEficienciaEnergetica",
+   "datos": {"gasto": 12500, "unidades": 1, "conjunta": false, "requisitos": true},
+   "importe_esperado": 1350.00,
+   "razonamiento": "15% de 12.500 = 1.875, pero la base tiene tope de 9.000 por sujeto pasivo: 9.000 x 15% = 1.350,00 (sin honorarios ni tasas en el gasto)"},
+
+  {"deduccion": "obrasMejoraEficienciaEnergetica",
+   "datos": {"gasto": 8400, "unidades": 1, "conjunta": true, "requisitos": true},
+   "importe_esperado": 1260.00,
+   "razonamiento": "Gasto por debajo del tope: 8.400 x 15% = 1.260,00; la tributación conjunta no altera el porcentaje ni el tope"}
+
+  ,{"deduccion": "obrasMejoraEficienciaEnergetica",
+   "datos": {"gasto": 9000.01, "unidades": 1, "conjunta": false, "requisitos": true},
+   "importe_esperado": 1350.00,
+   "razonamiento": "Un céntimo por encima del límite: la base se topa en 9.000 (no 9.000,01) y el tope es por sujeto pasivo, así que su aportación como comunero no se reparte: 9.000 x 15% = 1.350,00"}
+
+  ,{"deduccion": "obrasMejoraEficienciaEnergetica",
+   "datos": {"gasto": 7000, "unidades": 1, "conjunta": false, "requisitos": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "Incumple requisito: obras pagadas en efectivo y sin certificado inscrito en el registro, luego no dan derecho a deducir: 0,00"}
+]}
+```

@@ -1,0 +1,89 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el bloque llegó a segunda ronda de re-extracción del árbitro; Criterios sin fuente AEAT: nuevasTecnologiasHogares.prorrateoEntreCotitulares; ronda extra tras objeciones graves del segundo modelo
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "nuevasTecnologiasHogares",
+  "nombre": "Nuevas tecnologías en los hogares gallegos",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 100,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Ocho):
+<<<
+Ocho. Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos.
+
+Los contribuyentes que durante el ejercicio accedan a internet mediante la contratación de líneas de alta velocidad podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales, con un límite máximo de 100 euros y según los requisitos siguientes:
+
+a) Solo podrá aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.
+
+b) La línea de alta velocidad contratada estará destinada al uso exclusivo del hogar y no estará vinculada al ejercicio de cualquier actividad empresarial o profesional.
+
+c) No resultará de aplicación si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio. Tampoco resultará de aplicación cuando se contrate la conexión a una línea de alta velocidad y el contribuyente mantenga, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.
+
+d) El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos
+Normativa: Art. 5.Ocho Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 30 por 100 de las cantidades satisfechas durante el ejercicio en concepto de cuota de alta y cuotas mensuales para el acceso a Internet mediante contratación de líneas de alta velocidad.
+
+El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.
+
+Este límite máximo debe aplicarse respecto a todas las cantidades satisfechas durante el ejer­cicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultá­neamente.
+
+Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máxi­mo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos. En estos casos, el prorrateo tiene carácter obligato­rio, de forma que uno solo de los cónyuges no puede aplicar la totalidad de la deducción a la que tienen derecho ambos cónyuges de forma conjunta. No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+La deducción únicamente podrá aplicarse en el ejercicio en que se celebre el contrato de conexión a las líneas de alta velocidad.
+
+La línea de alta velocidad contratada deberá estar destinada a uso exclusivo del hogar y no podrá estar vinculada al ejercicio de cualquier actividad empresarial o profesional.
+
+No resultará aplicable la deducción si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se ha rea­lizado en otro ejercicio. Tampoco resultará de aplicación cuando se contrate la conexión a una línea de alta velocidad y el contribuyente mantenga, simultáneamente, otras líneas contratadas en ejercicios anteriores.
+
+La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la misma.
+>>>

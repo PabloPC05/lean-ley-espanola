@@ -1,0 +1,41 @@
+{"casos": [
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 900, "razonamiento": "Base individual 33.000 no supera el umbral (33.000): 900 x 1 = 900."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera el umbral en un céntimo: no hay derecho, 0."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Conjunta con base 52.800,01 > 52.800: no hay derecho, 0."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 31500, "compartida": true}, "importe_esperado": 450, "razonamiento": "Dos progenitores con derecho sin conjunta: 900 / 2 = 450 para cada uno."},
+
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 1200, "razonamiento": "Base justo en el umbral individual (33.000): 1.200 x 1 = 1.200."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 1200, "razonamiento": "Conjunta en el umbral 52.800: la suma de las mitades de ambos cónyuges es la deducción íntegra, 1.200."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Conjunta con base un céntimo por encima de 52.800: 0."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 28000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Se adopta al hijo del cónyuge: supuesto excluido del apartado 8, 0."},
+
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 1500, "razonamiento": "Base 33.000 = umbral, no lo supera: 1.500 x 1 = 1.500."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera el umbral individual: 0."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 20500, "compartida": true}, "importe_esperado": 750, "razonamiento": "Dos contribuyentes con derecho, declaraciones individuales: 1.500 / 2 = 750."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 1500, "razonamiento": "Conjunta en el umbral 52.800: 1.500 íntegros."},
+
+{"deduccion": "adopcionCuartoHijoYSiguientes", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 1800, "razonamiento": "Cuarto hijo, base en el umbral individual: 1.800 x 1 = 1.800."},
+{"deduccion": "adopcionCuartoHijoYSiguientes", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52000}, "importe_esperado": 3600, "razonamiento": "Dos adopciones (cuarto y quinto hijo) en conjunta con base 52.000: 1.800 x 2 = 3.600."},
+{"deduccion": "adopcionCuartoHijoYSiguientes", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base un céntimo por encima de 33.000: 0."},
+{"deduccion": "adopcionCuartoHijoYSiguientes", "datos": {"unidades": 2, "conjunta": false, "base_imponible": 30000, "compartida": true}, "importe_esperado": 1800, "razonamiento": "Dos adopciones entre dos contribuyentes con derecho: (1.800 x 2) / 2 = 1.800 para cada uno."},
+
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600}, "importe_esperado": 900, "razonamiento": "Umbral incrementado 20%: 33.000 x 1,2 = 39.600; base igual al umbral, 900."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600.01}, "importe_esperado": 0, "razonamiento": "Base 39.600,01 supera el umbral incrementado: 0."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesPrimerHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360}, "importe_esperado": 900, "razonamiento": "Conjunta: 52.800 x 1,2 = 63.360, base igual al umbral, 900."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 38000, "compartida": true}, "importe_esperado": 450, "razonamiento": "Familia monoparental (aquí solo un progenitor con derecho no hay reparto; dos con derecho): 900 / 2 = 450."},
+
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360}, "importe_esperado": 1200, "razonamiento": "Conjunta en el umbral incrementado 63.360: 1.200 x 1 = 1.200."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360.01}, "importe_esperado": 0, "razonamiento": "Conjunta con base un céntimo por encima de 63.360: 0."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600}, "importe_esperado": 1200, "razonamiento": "Individual en el umbral incrementado 39.600: 1.200 x 1 = 1.200."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 25000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "No acredita familia numerosa ni monoparental del art. 7.7 de la Ley 8/2018: 0."},
+
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600}, "importe_esperado": 1500, "razonamiento": "Base igual al umbral incrementado 39.600: 1.500 x 1 = 1.500."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600.01}, "importe_esperado": 0, "razonamiento": "Un céntimo por encima de 39.600: 0."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 30000, "compartida": true}, "importe_esperado": 750, "razonamiento": "Dos contribuyentes con derecho, individuales: 1.500 / 2 = 750."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesTercerHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360}, "importe_esperado": 1500, "razonamiento": "Conjunta en el umbral 63.360: 1.500 íntegros."},
+
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesCuartoHijoYSiguientes", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360}, "importe_esperado": 1800, "razonamiento": "Conjunta en el umbral incrementado: 1.800 x 1 = 1.800."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesCuartoHijoYSiguientes", "datos": {"unidades": 2, "conjunta": false, "base_imponible": 39000}, "importe_esperado": 3600, "razonamiento": "Dos adopciones (cuarto y quinto) con base 39.000 dentro del umbral: 1.800 x 2 = 3.600."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesCuartoHijoYSiguientes", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360.01}, "importe_esperado": 0, "razonamiento": "Base un céntimo por encima de 63.360: 0."},
+{"deduccion": "adopcionFamiliasNumerosasOMonoparentalesCuartoHijoYSiguientes", "datos": {"unidades": 2, "conjunta": false, "base_imponible": 35000, "compartida": true}, "importe_esperado": 1800, "razonamiento": "Dos adopciones repartidas entre dos contribuyentes con derecho: (1.800 x 2) / 2 = 1.800."}
+]}

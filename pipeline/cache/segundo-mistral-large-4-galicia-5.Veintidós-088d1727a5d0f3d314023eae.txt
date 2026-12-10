@@ -1,0 +1,44 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "alta",
+      "motivo": "reparto_ejercicios figura como 1, pero el apartado 3 de la ley permite deducir el exceso de la base anual en los dos ejercicios siguientes; debe ser 2 (el arrastre de 4 solo es el del apartado 7 por cuota negativa)."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "alta",
+      "motivo": "Ambos criterios codifican cambios.se_prorratea=false, lo que invierte la lectura adoptada y contradice la propia fuente AEAT citada en prorrateoEntreTitulares («la base máxima y la base máxima anual se prorratearán en función del importe pagado por cada titular»); el cambio debe ser se_prorratea=true o eliminarse."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "alta",
+      "motivo": "condiciones e incrementos van vacíos y omiten requisitos esenciales del apartado 4: vacío ≥1 año, obras ≤2 años, arrendamiento ≤6 meses, valor del inmueble ≤250.000 € (umbral no modelado), arrendatario no pariente hasta 3.º grado, declaración de NIF de prestadores, máximo 3 viviendas, y la duración mínima de 3 años del contrato."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "alta",
+      "motivo": "La ficha fija base_maxima 9.000 € para el conjunto de 2-3 viviendas y 6.000 € como base 'por unidad', pero el apartado 5 solo eleva a 6.000 € la base máxima ANUAL total; la base máxima sigue siendo 9.000 € por vivienda (hasta 18.000/27.000 € en total), so pena de infravalorar la deducción."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "alta",
+      "motivo": "reparto_ejercicios figura como 1, pero el apartado 5 prevé cuatro ejercicios siguientes para el exceso de la base máxima total anual de 6.000 €; debe ser 4."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "criterio": "prorrateoEntreTitulares",
+      "valido": true,
+      "nota": "Ambigüedad real del texto legal ('por vivienda' no aclara el prorrateo entre cotitulares), ya resuelta expresamente por la AEAT en el 'Importante' citado; la lectura adoptada (prorrateo según importe pagado por cada titular) es la correcta, pero el cambio registrado (se_prorratea=false) la contradice y debe corregirse a true."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "criterio": "prorrateoEntreCotitulares",
+      "valido": true,
+      "nota": "Es la misma ambigüedad que prorrateoEntreTitulares, ya resuelta por la guía AEAT ('se prorratearán en función del importe pagado por cada uno de los titulares'); la lectura por defecto (prorrateo) es correcta, pero al no citar esa fuente y llevar cambios.se_prorratea=false resulta redundante ypeligroso: debe adoptar la fuente AEAT y fijar se_prorratea=true."
+    }
+  ]
+}

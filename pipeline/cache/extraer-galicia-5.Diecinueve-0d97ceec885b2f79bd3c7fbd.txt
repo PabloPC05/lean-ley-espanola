@@ -1,0 +1,44 @@
+{
+  "articulo": "5.Diecinueve",
+  "deducciones": [
+    {
+      "id": "subvencionesDeportistasAltoNivel",
+      "nombre": "Deducción por ayudas y subvenciones recibidas por deportistas de alto nivel",
+      "apartados": ["5.Diecinueve.1", "5.Diecinueve.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La subvención o ayuda pública debe proceder de la Administración general de la Comunidad Autónoma de Galicia o de las restantes entidades del sector público autonómico.",
+        "La subvención o ayuda debe haberse obtenido para el desarrollo de la actividad deportiva.",
+        "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general.",
+        "La actividad deportiva no puede generar rendimientos de actividades económicas.",
+        "El contribuyente debe tener reconocida la condición de deportista de alto nivel según resolución del órgano superior de la Administración general de la Comunidad Autónoma con competencias en materia de deporte."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no concreta qué tipos medios de gravamen deben aplicarse (estatal, autonómico o ambos) ni cómo se determina el importe de la subvención o ayuda en la base liquidable.",
+          "caso": "Una subvención de 10.000 euros integrada en la base imponible general con base liquidable distinta puede dar una deducción distinta según se aplique el tipo medio autonómico, el estatal o la media de ambos, y según se tome el importe íntegro de la subvención o su parte proporcional en la base liquidable."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": []
+}

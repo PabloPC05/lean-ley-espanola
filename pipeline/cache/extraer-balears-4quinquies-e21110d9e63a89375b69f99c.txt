@@ -1,0 +1,53 @@
+{
+  "articulo": "4quinquies",
+  "deducciones": [
+    {
+      "id": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "nombre": "Alquiler de vivienda por traslado temporal de isla de residencia",
+      "apartados": ["4quinquies.1", "4quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 440,
+        "unidad": "cada contribuyente con derecho de la unidad familiar que traslada temporalmente su residencia a otra isla del archipiélago balear, aplicando el 15 % y el tope de 440 euros a los gastos de alquiler propios de ese contribuyente, sin agregar los gastos de los demás",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Que se trate del arrendamiento de un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por él.",
+        "Que el arrendamiento se deba al traslado temporal de la isla de residencia del contribuyente a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena.",
+        "Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda conforme al artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos.",
+        "Que el contribuyente identifique al arrendador en la autoliquidación del impuesto.",
+        "Que el contribuyente pueda justificar documentalmente el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles.",
+        "Que el traslado temporal no supere la duración máxima prevista por el artículo.",
+        "En tributación conjunta, la deducción se aplica a cada contribuyente que traslade su residencia en los términos del apartado 1, de modo que el gasto base y el tope de 440 euros se computan por contribuyente y los importes resultantes se suman."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un máximo de 440 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara cómo se reparte el gasto cuando el alquiler se paga con cargo a fondos comunes y solo uno de los cónyuges traslada su residencia.",
+          "caso": "Matrimonio en gananciales con 4.000 euros de alquiler pagados de fondos comunes y solo un cónyuge trasladado: ¿deduce 440 euros él solo o 220 euros por atribuirse la mitad del gasto?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

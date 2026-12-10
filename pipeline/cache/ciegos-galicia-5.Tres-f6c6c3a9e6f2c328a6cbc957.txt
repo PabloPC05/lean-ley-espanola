@@ -1,0 +1,178 @@
+{
+  "casos": [
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1
+      },
+      "importe_esperado": 250.0,
+      "razonamiento": "Dos descendientes con derecho al mínimo: 250 euros una sola vez."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 3,
+        "unidades": 1,
+        "conjunta": true
+      },
+      "importe_esperado": 250.0,
+      "razonamiento": "Tres descendientes siguen generando una única deducción de 250 euros; la tributación conjunta no la multiplica."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "grado_discapacidad": 65
+      },
+      "importe_esperado": 500.0,
+      "razonamiento": "Dos descendientes y discapacidad del 65 %: 250 x 2 = 500."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 1,
+        "unidades": 1
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Un solo descendiente: no alcanza los dos exigidos, 0."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 250.0,
+      "razonamiento": "Título general con dos hijos: 250 euros."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "grado_discapacidad": 65
+      },
+      "importe_esperado": 500.0,
+      "razonamiento": "Título general, dos hijos y discapacidad del 65 %: 250 x 2 = 500."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "grado_discapacidad": 64,
+        "conjunta": true
+      },
+      "importe_esperado": 250.0,
+      "razonamiento": "Discapacidad del 64 %, por debajo del 65 %: no duplica; 250."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "requisitos": false
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Tiene título de categoría especial, excluido de esta deducción general: 0."
+    },
+    {
+      "deduccion": "familiaNumerosaEspecialHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true
+      },
+      "importe_esperado": 400.0,
+      "razonamiento": "Título especial con dos hijos: 400 euros."
+    },
+    {
+      "deduccion": "familiaNumerosaEspecialHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "grado_discapacidad": 65
+      },
+      "importe_esperado": 800.0,
+      "razonamiento": "Título especial, dos hijos y discapacidad del 65 %: 400 x 2 = 800."
+    },
+    {
+      "deduccion": "familiaNumerosaEspecialHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "grado_discapacidad": 64,
+        "conjunta": true
+      },
+      "importe_esperado": 400.0,
+      "razonamiento": "Discapacidad del 64 %, por debajo del 65 %: no duplica; 400."
+    },
+    {
+      "deduccion": "familiaNumerosaEspecialHastaDosHijos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 1,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": false,
+        "requisitos": false
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Título general, no especial: no procede esta deducción; 0."
+    },
+    {
+      "deduccion": "familiaNumerosaRestoDeCasos",
+      "datos": {
+        "hijos": 3,
+        "unidades": 3,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 1000.0,
+      "razonamiento": "Resto con tres hijos: 250 base + 250 x 3 = 1.000."
+    },
+    {
+      "deduccion": "familiaNumerosaRestoDeCasos",
+      "datos": {
+        "hijos": 3,
+        "unidades": 3,
+        "familia_numerosa": true,
+        "grado_discapacidad": 65,
+        "conjunta": true
+      },
+      "importe_esperado": 2000.0,
+      "razonamiento": "Tres hijos y discapacidad del 65 %: (250 + 250 x 3) x 2 = 2.000; la conjunta no altera la fórmula."
+    },
+    {
+      "deduccion": "familiaNumerosaRestoDeCasos",
+      "datos": {
+        "hijos": 3,
+        "unidades": 3,
+        "familia_numerosa": true,
+        "compartida": true
+      },
+      "importe_esperado": 500.0,
+      "razonamiento": "Tres hijos: 250 + 250 x 3 = 1.000; repartido entre dos progenitores, 500."
+    },
+    {
+      "deduccion": "familiaNumerosaRestoDeCasos",
+      "datos": {
+        "hijos": 2,
+        "unidades": 2,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Dos hijos: corresponde la letra a), no el resto; 0 por esta deducción."
+    }
+  ]
+}

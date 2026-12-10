@@ -1,0 +1,113 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "6quater",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["6quater.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "6quater.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+   - "tipo_medio": la deducción es el resultado de aplicar el tipo medio (o «mediano») de gravamen a un importe (una ayuda, una subvención). Campos: tope (o null).
+   En cualquier tipo, si la deducción tiene un límite en porcentaje de la cuota íntegra autonómica («hasta el límite del 15 % de la cuota íntegra autonómica»), pon ese porcentaje en `tope_cuota_porcentaje`.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta» y también cuando el texto dice quién NO tiene derecho con «superior a» o «exceda de» (quien está justo en la cifra sí tiene derecho); false para «inferior a», «menos de», «no alcance» y para «no tendrán derecho quienes igualen o superen». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta. El incremento va SOLO en la ficha del colectivo al que se aplica (familias numerosas, monoparentales…), que es una ficha aparte; la ficha general lleva `incremento_porcentaje: null`. Si quien supera el límite no pierde la deducción sino que conserva una parte («tendrán derecho a aplicar el 50 % de la deducción»), pon ese porcentaje en `porcentaje_si_supera`.
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+5 bis. Topes en tributación conjunta: si el texto dice que en conjunta el máximo es «por cada contribuyente» que cumple los requisitos (o «por ejercicio y por contribuyente»), pon ese importe SOLO en `tope_por_unidad`, con `unidad: "contribuyente de la unidad familiar que cumple los requisitos"`, y deja `tope_individual` y `tope_conjunta` en null (con una sola unidad el tope es el mismo). Si da otra cifra para la conjunta, usa `tope_conjunta`. Escribe en `unidad` qué cuenta como unidad con una frase precisa (por ejemplo «hijo nacido en el periodo de ese número de orden»), porque otros la leerán sin ver el texto.
+5 ter. `ejercicios`: si el texto limita la deducción a ciertos ejercicios («durante el ejercicio fiscal de 2022», «para los periodos impositivos 2024 y 2025»), la lista de años (con su evidencia, campo "ejercicios"); si no, null.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra, escrita como en el texto (en cifras o en letra: «cien por cien»). Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante y describe en `requisitos` qué colectivo es.
+8. No incluyas en la ficha el límite general de que la cuota líquida no puede ser negativa ni el orden de aplicación entre deducciones: se aplican al integrar todas. Si la cuantía se prorratea por días o meses del periodo («la parte proporcional»), escríbelo en `dudas` y en `requisitos`.
+9. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: depende de dos magnitudes de renta a la vez, es una diferencia entre dos importes, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+10. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "6quater.1", "6quater.2", "6quater.3", "6quater.4", "6quater.5", "6quater.6", "6quater.7", "6quater.8", "6quater.9". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+11. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Illes Balears. Norma: Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 6quater:
+
+<<<
+1\. Por cada adopción en el periodo impositivo de un hijo o una hija que dé derecho a la aplicación del mínimo por descendientes previsto en el artículo 58 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y de modificación parcial de leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio, los contribuyentes podrán deducir de la cuota íntegra autonómica las siguientes cantidades:
+
+a) Por el primer hijo o hija: 900 euros.
+
+b) Por el segundo hijo o hija: 1.200 euros.
+
+c) Por el tercer hijo o hija: 1.500 euros.
+
+d) Por el cuarto hijo o hija y siguientes: 1.800 euros.
+
+La aplicación de estas deducciones no puede dar como resultado una cuota líquida negativa, sin perjuicio de lo que prevén los apartados 6 y 9 de este artículo.
+
+2\. A efectos de determinar el derecho a esta deducción y el número de orden del hijo adoptado, se tendrán en cuenta los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendentes mencionado en el apartado anterior en la fecha de devengo del impuesto, y se computarán tanto los hijos naturales como los adoptivos.
+
+3\. Cuando concurran dos contribuyentes con derecho a la deducción y no opten por la tributación conjunta, el importe se prorrateará entre estos a partes iguales.
+
+4\. De acuerdo con el apartado anterior, en caso de que el número de hijos de cada contribuyente dé lugar a la aplicación de un importe diferente, cada uno se aplicará la mitad de la deducción que les corresponda en función del número de hijos preexistente.
+
+Si se da esta circunstancia y la declaración es conjunta, la deducción será la suma de la que correspondería a cada uno si la declaración fuera individual.
+
+5\. La aplicación de esta deducción exigirá que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el caso de tributación conjunta.
+
+No obstante, en el caso de las familias numerosas, o de las familias monoparentales previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %.
+
+6\. En caso de que esta deducción concurra con otras deducciones autonómicas, esta se aplicará en primer lugar.
+
+Si hay insuficiencia de cuota, de manera que no se pueda aplicar esta deducción en la cuantía total, el contribuyente puede solicitar a la consejería competente en materia de hacienda, en los términos que se fijen mediante una orden de la persona titular de la citada consejería, el abono del importe que no se haya podido deducir, que tiene la consideración de renta a los efectos de lo que dispone el apartado 9.
+
+7\. La deducción solo se aplicará en el periodo impositivo en que se haya inscrito la adopción en el Registro Civil.
+
+8\. Esta deducción no es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.
+
+Asimismo, esta deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.
+
+9\. La renta imputable al contribuyente que pueda resultar de lo que prevé el apartado 6 de este artículo tiene la consideración de prestación pública por adopción a los efectos del artículo 7.h) de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas.
+
+> <small>Se modifica el apartado 1 por la disposición final 67.12 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifican los apartados 1, 4, 6, 8 y 9 por la disposición final 2.6 a 9 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se añade por el art. 8 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+>>>

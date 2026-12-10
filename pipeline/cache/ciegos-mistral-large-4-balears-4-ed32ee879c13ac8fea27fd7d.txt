@@ -1,0 +1,106 @@
+He leído el artículo 4 de la norma balear. Claves que aplico: 100% del gasto por hijo con tope de 220 € (o 350 € en el apartado 4); el límite de renta es "no supere", así que justo en el umbral entra y un céntimo por encima queda fuera; los límites de renta reforzados son 33.000×1,20 = 39.600 € (individual) / 52.800×1,20 = 63.360 € (conjunta) para numerosas/monoparentales, y 33.000×1,30 = 42.900 € / 52.800×1,30 = 68.640 € para categoría especial; con tributación individual y ambos padres conviviendo, la deducción por hijo se prorratea por partes iguales.
+
+```json
+{
+  "casos": [
+    {
+      "deduccion": "gastosLibrosTexto",
+      "datos": { "gasto": 250, "unidades": 1, "conjunta": false, "base_imponible": 30000 },
+      "importe_esperado": 220,
+      "razonamiento": "Gasto 250 supera el tope de 220 €/hijo (art. 4.1): se deduce el máximo, 220 €."
+    },
+    {
+      "deduccion": "gastosLibrosTexto",
+      "datos": { "gasto": 400, "unidades": 2, "conjunta": false, "base_imponible": 33000 },
+      "importe_esperado": 400,
+      "razonamiento": "Base 33.000 no supera el límite individual (art. 4.3); 200 €/hijo < 220: se deducen los 400 € íntegramente."
+    },
+    {
+      "deduccion": "gastosLibrosTexto",
+      "datos": { "gasto": 500, "unidades": 1, "conjunta": true, "base_imponible": 52800 },
+      "importe_esperado": 220,
+      "razonamiento": "Base conjunta 52.800 está justo en el umbral (no lo supera); el tope de 220 €/hijo recorta el gasto de 500 a 220 €."
+    },
+    {
+      "deduccion": "gastosLibrosTexto",
+      "datos": { "gasto": 150, "unidades": 1, "conjunta": false, "base_imponible": 25000, "compartida": true },
+      "importe_esperado": 110,
+      "razonamiento": "Ambos padres tributan por separado (art. 4.2): la deducción por el hijo (min(300, 220) = 220 €) se prorratea por mitad y este contribuyente declara 150 €, así que se deduce su parte tope, 110 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoLimiteReforzado",
+      "datos": { "gasto": 400, "unidades": 1, "conjunta": false, "base_imponible": 33000 },
+      "importe_esperado": 350,
+      "razonamiento": "Menor de 30 años (art. 4.4): tope reforzado 350 €/hijo; base 33.000 justo en el límite, no lo supera: 350 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoLimiteReforzado",
+      "datos": { "gasto": 800, "unidades": 2, "conjunta": false, "base_imponible": 32999.99 },
+      "importe_esperado": 700,
+      "razonamiento": "Trabajador autónomo dado de alta 183 días: 400 €/hijo supera el tope reforzado de 350; con 2 hijos el máximo es 2 × 350 = 700 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoLimiteReforzado",
+      "datos": { "gasto": 200, "unidades": 1, "conjunta": true, "base_imponible": 52800 },
+      "importe_esperado": 200,
+      "razonamiento": "Discapacidad ≥ 33 %: límite de renta conjunto 52.800 no superado; el gasto (200) está por debajo del tope de 350: se deducen 200 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoLimiteReforzado",
+      "datos": { "gasto": 600, "unidades": 2, "conjunta": false, "base_imponible": 33000.01 },
+      "importe_esperado": 0,
+      "razonamiento": "Aunque proceda el límite reforzado de 350 €/hijo, la base imponible 33.000,01 supera en un céntimo el límite de 33.000 € (art. 4.3): la deducción no procede."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+      "datos": { "gasto": 500, "unidades": 1, "conjunta": false, "base_imponible": 39600 },
+      "importe_esperado": 350,
+      "razonamiento": "Familia numerosa: límite de renta individual incrementado un 20% (33.000 × 1,20 = 39.600); 39.600 no lo supera; tope reforzado 350 €/hijo sobre gasto de 500: 350 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+      "datos": { "gasto": 300, "unidades": 1, "conjunta": false, "base_imponible": 39600.01 },
+      "importe_esperado": 0,
+      "razonamiento": "Familia monoparental: el límite de renta sube a 39.600 €, pero 39.600,01 lo supera en un céntimo: la deducción queda excluida pese a tener derecho al límite reforzado."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+      "datos": { "gasto": 600, "unidades": 2, "conjunta": true, "base_imponible": 63360 },
+      "importe_esperado": 600,
+      "razonamiento": "Numerosa en conjunta: límite 52.800 × 1,20 = 63.360 €, justo en el umbral y no superado; 300 €/hijo < 350: se deducen los 600 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+      "datos": { "gasto": 1200, "unidades": 3, "conjunta": false, "base_imponible": 35000 },
+      "importe_esperado": 1050,
+      "razonamiento": "Tres hijos con tope reforzado de 350 € cada uno (máx. 1.050 €); el gasto de 1.200 € se recorta al tope: 1.050 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+      "datos": { "gasto": 350, "unidades": 1, "conjunta": false, "base_imponible": 42900 },
+      "importe_esperado": 350,
+      "razonamiento": "Categoría especial: límite individual 33.000 × 1,30 = 42.900 €, justo en el umbral (no superado); gasto igual al tope reforzado: 350 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+      "datos": { "gasto": 400, "unidades": 1, "conjunta": false, "base_imponible": 42900.01 },
+      "importe_esperado": 0,
+      "razonamiento": "Categoría especial con base 42.900,01 €: supera en un céntimo el límite incrementado del 30% (42.900 €): deducción no procede."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+      "datos": { "gasto": 800, "unidades": 2, "conjunta": true, "base_imponible": 68640 },
+      "importe_esperado": 700,
+      "razonamiento": "Conjunta categoría especial: límite 52.800 × 1,30 = 68.640 €, no superado; 2 hijos × 350 € = 700 € de tope sobre un gasto de 800: 700 €."
+    },
+    {
+      "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+      "datos": { "gasto": 200, "unidades": 1, "conjunta": false, "base_imponible": 40000, "compartida": true },
+      "importe_esperado": 175,
+      "razonamiento": "Dos padres de familia numerosa de categoría especial tributan por separado (art. 4.2): la deducción por el hijo (min(400, 350) = 350 €) se prorratea por mitad; este contribuyente declara 200 €, por lo que se deduce 175 €."
+    }
+  ]
+}
+```
+
+Notas sobre los supuestos usados: en todos los casos asumo que se cumplen los requisitos no numéricos (hijos que cursan los estudios indicado y dan derecho al mínimo por descendientes del art. 58, y justificación documental), salvo que el propio límite de renta los excluya. En los casos `compartida`, el otro progenitor también cumple el límite de renta y declara la otra mitad.

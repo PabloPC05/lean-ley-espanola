@@ -1,0 +1,173 @@
+```json
+{
+  "articulo": "3bis",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendaHabitual",
+      "nombre": "Arrendamiento de vivienda habitual en Illes Balears (menores de 36 y mayores de 65 años)",
+      "apartados": ["3bis.1", "3bis.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 530,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Ser arrendatario de una vivienda habitual situada en el territorio de las Illes Balears.",
+        "Tener menos de treinta y seis años o, siendo mayor de sesenta y cinco años, no ejercer ninguna actividad laboral o profesional.",
+        "Que se trate de la vivienda habitual del contribuyente, ocupada efectivamente por él, y que la duración del contrato de arrendamiento sea igual o superior a un año.",
+        "Que, durante al menos la mitad del periodo impositivo, ni el contribuyente ni los miembros de su unidad familiar sean titulares del pleno dominio o de un derecho real de uso o disfrute de otra vivienda próxima a la arrendada, salvo que esté ubicada fuera de las Illes Balears o en otra isla, o que genere rendimientos del capital inmobiliario para ellos en el mismo periodo impositivo.",
+        "Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 530 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "En tributación conjunta el texto limita el beneficio a los miembros que cumplan las condiciones y por las cuantías efectivamente satisfechas por estos, pero no aclara si el máximo anual se aplica una sola vez por declaración o a cada miembro que cumpla los requisitos.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges son arrendatarios menores de 36 años y han pagado 4.000 euros cada uno: con un tope único la deducción sería de 530 euros; con tope por miembro, de 1.060 euros."
+        }
+      ]
+    },
+    {
+      "id": "arrendamientoViviendaHabitualColectivos",
+      "nombre": "Arrendamiento de vivienda habitual para menores de 30, personas con discapacidad, familias numerosas o monoparentales y autónomos",
+      "apartados": ["3bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": 650,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Que el contribuyente sea menor de treinta años.",
+        "Alternativamente, que tenga reconocido un grado de discapacidad, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, integre una familia numerosa o una familia monoparental de las previstas en la Ley 8/2018, o sea trabajador autónomo dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social durante un mínimo de días del periodo impositivo.",
+        "Que se cumplan los requisitos establecidos en el apartado 1 del artículo, relativos a la vivienda habitual arrendada, a la ausencia de otra vivienda próxima y a no tener derecho a deducción por inversión en vivienda habitual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 650 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
+      "nombre": "Arrendamiento de vivienda habitual con límites de renta incrementados para familias numerosas y monoparentales",
+      "apartados": ["3bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": 650,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Que el contribuyente sea arrendatario de su vivienda habitual en las Illes Balears en las condiciones del apartado 1 del artículo.",
+        "Que el contribuyente integre una familia numerosa en los términos de la Ley 8/2018 o una familia monoparental de las previstas en el artículo 7.7 de esa ley.",
+        "Que la base imponible total no supere los límites del apartado 2 incrementados en el porcentaje previsto para este colectivo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 650 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a que se refiere el apartado 2 de este artículo se incrementarán en un 20 %"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
+      "nombre": "Arrendamiento de vivienda habitual con límites de renta incrementados para familias numerosas de categoría especial",
+      "apartados": ["3bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": 650,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 30,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Que el contribuyente sea arrendatario de su vivienda habitual en las Illes Balears en las condiciones del apartado 1 del artículo.",
+        "Que el contribuyente integre una familia numerosa de categoría especial en los términos de la Ley 8/2018.",
+        "Que la base imponible total no supere los límites del apartado 2 incrementados en el porcentaje previsto para este colectivo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 650 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, en un 30 %"}
+      ],
+      "dudas": []
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

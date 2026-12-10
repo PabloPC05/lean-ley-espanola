@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "talidomida", "datos": {"gasto": 18000, "unidades": 1, "tipo_medio": 15.5}, "importe_esperado": 2790.00, "razonamiento": "18000 × 15,5 % = 2790,00"},
+{"deduccion": "talidomida", "datos": {"gasto": 9250.5, "unidades": 1, "base_imponible": 60000, "conjunta": false, "tipo_medio": 22.35}, "importe_esperado": 2067.49, "razonamiento": "9250,50 × 22,35 % = 2067,48675 → 2067,49 (sin tope ni umbral de renta)"},
+{"deduccion": "talidomida", "datos": {"gasto": 24000, "unidades": 1, "base_imponible": 48000, "conjunta": true, "tipo_medio": 29.85}, "importe_esperado": 7164.00, "razonamiento": "declaración conjunta: 24000 × 29,85 % = 7164,00"},
+{"deduccion": "talidomida", "datos": {"gasto": 12000, "unidades": 1, "requisitos": false, "tipo_medio": 18}, "importe_esperado": 0.00, "razonamiento": "no se integra la ayuda en la base imponible general (no afectado por talidomida 1950-1985): 0"}
+]}

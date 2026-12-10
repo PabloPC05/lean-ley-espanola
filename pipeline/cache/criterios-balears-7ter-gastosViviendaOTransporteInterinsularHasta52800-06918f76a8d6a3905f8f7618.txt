@@ -1,0 +1,28 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": true,
+   "criterio": "ajusteDelTopePorIslaDeDestino",
+   "pregunta": "El apartado 5 manda subir un 30 % el tope para el destino efectivo en Formentera y bajarlo un 30 % para Mallorca, pero la ficha no recoge ese ajuste y aplica el tope base sin corregir.",
+   "lectura_adoptada": "Se aplica el tope del apartado 3 sin ajustar (1.000 euros), porque la isla de destino no es un dato de la ficha.",
+   "lectura_alternativa": "Se aplica el tope del apartado 3 corregido en un 30 % según la isla de destino efectivo: 1.300 euros en Formentera y 700 euros en Mallorca.",
+   "cambios": {"incrementos": [{"tipo": "porcentaje_sobre_tope", "porcentaje": 30, "condicion": "destino efectivo en la isla de Formentera"}, {"tipo": "porcentaje_sobre_tope", "porcentaje": -30, "condicion": "destino efectivo en la isla de Mallorca"}]},
+   "caso": "Guardia Civil con destino efectivo en Formentera y base imponible total de 50.000 euros: la ficha concede un tope de 1.000 euros; el texto, 1.300 euros (1.000 más su 30 %)."},
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "tramoInferiorDeLaBaseImponible",
+   "pregunta": "El segundo párrafo del apartado 3 no fija suelo, así que una base de 30.000 euros cumple a la vez el tramo de 2.000 euros (hasta 33.000) y el de 1.000 euros (hasta 52.800).",
+   "lectura_adoptada": "Se toma como único tramo el segundo párrafo (hasta 52.800 euros individuales y 84.480 conjuntos) con tope de 1.000 euros, de modo que con 30.000 euros el tope es 1.000.",
+   "lectura_alternativa": "El primer párrafo prevalece como tramo propio: hasta 33.000 euros individuales y 52.800 conjuntos el tope es 2.000 euros, y solo por encima rige el de 1.000.",
+   "cambios": {"cuantia.tope_individual": 2000, "limite_renta.individual": 33000, "limite_renta.conjunta": 52800},
+   "caso": "Contribuyente individual con base imponible total de 30.000 euros: la ficha le da 1.000 euros de tope; la lectura del primer párrafo, 2.000 euros."},
+  {"duda": 2,
+   "cambia_resultado": false,
+   "criterio": "topeConjuntoPorUnidadFamiliar",
+   "pregunta": "El texto no dice si en tributación conjunta el tope de 1.000 euros es uno por declaración o uno por cada contribuyente con derecho a la deducción.",
+   "lectura_adoptada": "El tope es único para la unidad familiar, porque el propio apartado 3 lo fija en función de la base imponible total de la tributación conjunta.",
+   "lectura_alternativa": "No hay lectura alternativa que el texto sostenga: el apartado 3 enuncia un solo límite máximo de la deducción y no lo multiplica por el número de contribuyentes con derecho.",
+   "cambios": {},
+   "caso": "Matrimonio en tributación conjunta, ambos con complemento de difícil cobertura y base imponible total de 50.000 euros: la ficha aplica 1.000 euros de tope; nada en el texto autoriza duplicarlo hasta 2.000."}
+]}
+```

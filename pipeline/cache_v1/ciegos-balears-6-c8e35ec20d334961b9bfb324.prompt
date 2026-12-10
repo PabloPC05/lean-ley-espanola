@@ -1,0 +1,48 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso se describe con estos datos (los que no uses déjalos fuera):
+- "gasto": euros de gasto, inversión, donación o ayuda que da derecho a la deducción (o el importe al
+  que se aplica el tipo medio).
+- "unidades": número de hijos, personas o unidades por las que se multiplica la cuantía o el tope
+  (1 si no aplica).
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true si hay dos contribuyentes con derecho a la misma deducción que se la reparten.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica.
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- discapacidadFisicaOSensorialGrado33a65: Deducción por discapacidad física o sensorial del 33 % al 64 %. Colectivo o condiciones: Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.; Tener la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 33 % e inferior al 65 %.; En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción.
+- discapacidadFisicaOSensorialGrado65OMas: Deducción por discapacidad física o sensorial del 65 % o más. Colectivo o condiciones: Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.; Tener la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 65 %.; En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción.
+- discapacidadPsiquicaGrado33OMas: Deducción por discapacidad psíquica del 33 % o más. Colectivo o condiciones: Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.; Tener la consideración legal de persona con discapacidad psíquica de grado igual o superior al 33 %.; En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción.
+
+Texto oficial del artículo 6 (Illes Balears):
+<<<
+1\. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía:
+
+a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros.
+
+b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros.
+
+c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros.
+
+2\. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes que regula el artículo 58 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y de modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio, cada uno tiene derecho a aplicarse íntegramente la deducción.
+
+3\. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta.
+
+> <small>Se modifican los apartados 1 y 3 por la disposición final 4.13 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.9 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.6 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+> <small>Se modifica el apartado 2.c) por la disposición final 2.11 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

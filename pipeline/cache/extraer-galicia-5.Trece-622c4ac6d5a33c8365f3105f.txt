@@ -1,0 +1,78 @@
+{
+  "articulo": "5.Trece",
+  "deducciones": [
+    {
+      "id": "instalacionesClimatizacionRenovables",
+      "nombre": "Inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables en la vivienda habitual",
+      "apartados": ["5.Trece.1", "5.Trece.2", "5.Trece.3", "5.Trece.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 5,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 280,
+        "unidad": "sujeto pasivo que cumple los requisitos de la deducción; en tributación conjunta el límite se aplica a cada contribuyente que cumpla los requisitos",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La instalación se realiza en la vivienda habitual del contribuyente.",
+        "Los sistemas de climatización y/o agua caliente sanitaria emplean fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+        "La instalación está destinada exclusivamente al autoconsumo.",
+        "La base son las cantidades efectivamente satisfechas por la totalidad de la instalación (sistema de generación, sistema de emisión térmica y sistema de captación).",
+        "El pago se realiza mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, a instaladores habilitados; no da derecho la deducción si se paga mediante entregas de dinero de curso legal.",
+        "La instalación está registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI) según el Reglamento de instalaciones térmicas aprobado por Real decreto 1027/2007, con remisión de un código de verificación al titular o empresa que la registró.",
+        "Antes de que expire el plazo de presentación de la autoliquidación del período impositivo en que se sufragó la instalación se aporta a través de la OVI el presupuesto analizado, la factura o facturas del instalador habilitado, los justificantes de pago de la totalidad del coste y, si la inversión la realiza una comunidad de propietarios, un certificado de su representante legal con las aportaciones de cada comunero.",
+        "En edificios en régimen de propiedad horizontal, la documentación la aporta el representante legal de la comunidad o persona autorizada; en vivienda unifamiliar, el propio sujeto pasivo.",
+        "Debe constar en la declaración tributaria del sujeto pasivo la referencia al código de la instalación proporcionado por la OVI en el certificado de registro.",
+        "En edificios de viviendas en propiedad horizontal de nueva construcción o con sustitución de equipos de generación térmica por otros renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 280 euros por sujeto pasivo"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija el límite «por sujeto pasivo» sin precisar cómo se aplica en tributación conjunta; la ficha lo trata como límite por cada contribuyente que cumple los requisitos, criterio que no se deduce del literal de la norma.",
+          "caso": "Matrimonio en declaración conjunta, ambos titulares y pagadores de una instalación de 12.000 euros: con el criterio de la ficha la deducción alcanza 560 euros (280 por cada uno); si el límite se entendiera por declaración, serían 280 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no menciona la declaración conjunta ni fija un límite distinto para ella; el límite de 280 euros se anota por sujeto pasivo que cumple los requisitos"
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "El reparto «en el porcentaje que le corresponda en la comunidad de propietarios» no reparte la deducción entre contribuyentes con derecho, sino que fija la base de cada propietario según su cuota"
+    },
+    {
+      "disparador": "medios_de_pago_factura",
+      "motivo": "Los medios de pago y la factura del instalador habilitado son requisitos de la deducción, no una regla de cálculo de la cuantía"
+    },
+    {
+      "disparador": "habitantes_municipio",
+      "motivo": "No hay ningún umbral de habitantes ni referencia al municipio de residencia"
+    },
+    {
+      "disparador": "familia_numerosa_monoparental_discapacidad",
+      "motivo": "El texto no menciona familia numerosa, monoparental ni discapacidad, ni para condiciones ni para límites de renta"
+    }
+  ]
+}

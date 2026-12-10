@@ -1,0 +1,198 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "primerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true },
+      "importe_esperado": 900,
+      "razonamiento": "30.000 ≤ 52.800 (individual): 100% de 900 = 900."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 84480, "requisitos": true },
+      "importe_esperado": 900,
+      "razonamiento": "84.480 no supera el límite conjunto: 100% de 900 = 900."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 52800.01, "requisitos": true },
+      "importe_esperado": 450,
+      "razonamiento": "52.800,01 > 52.800: 50% de 900 = 450."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 40000, "requisitos": true, "compartida": true },
+      "importe_esperado": 450,
+      "razonamiento": "Dos progenitores sin tributación conjunta (apartado 4): 50% de 900 = 450."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true },
+      "importe_esperado": 1200,
+      "razonamiento": "52.800 no supera el umbral individual (es el límite exacto): 1200."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 84480.01, "requisitos": true },
+      "importe_esperado": 600,
+      "razonamiento": "84.480,01 > 84.480 (conjunta): 50% de 1200 = 600."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 20000, "requisitos": true, "compartida": true },
+      "importe_esperado": 600,
+      "razonamiento": "Reparto por partes iguales entre dos progenitores: 50% de 1200 = 600."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 10000, "requisitos": false },
+      "importe_esperado": 0,
+      "razonamiento": "Incompatible con ayudas públicas de Illes Balears por nacimiento (apartado 8): 0."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 50000, "requisitos": true },
+      "importe_esperado": 1500,
+      "razonamiento": "50.000 ≤ 84.480 (conjunta): 100% de 1500 = 1500."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 52800.01, "requisitos": true },
+      "importe_esperado": 750,
+      "razonamiento": "Supera 52.800 individual: 50% de 1500 = 750."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 45000, "requisitos": true, "compartida": true },
+      "importe_esperado": 750,
+      "razonamiento": "Dos progenitores, reparto al 50%: 50% de 1500 = 750."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true },
+      "importe_esperado": 1500,
+      "razonamiento": "Umbral individual exacto (no se supera): 1500."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": { "unidades": 2, "conjunta": false, "base_imponible": 40000, "requisitos": true },
+      "importe_esperado": 3600,
+      "razonamiento": "2 hijos de orden cuarto o posterior × 1800 = 3600; renta dentro del límite."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 84480, "requisitos": true },
+      "importe_esperado": 1800,
+      "razonamiento": "84.480 exacto (límite conjunto): 1 × 1800 = 1800."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": { "unidades": 3, "conjunta": false, "base_imponible": 52800.01, "requisitos": true },
+      "importe_esperado": 2700,
+      "razonamiento": "3 × 1800 = 5400; al superar 52.800 aplica el 50%: 2700."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true, "compartida": true },
+      "importe_esperado": 900,
+      "razonamiento": "Reparto entre dos progenitores: 50% de 1800 = 900."
+    },
+    {
+      "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360, "requisitos": true },
+      "importe_esperado": 900,
+      "razonamiento": "Límite incrementado 20%: 52.800 × 1,2 = 63.360, no se supera: 900."
+    },
+    {
+      "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360.01, "requisitos": true },
+      "importe_esperado": 450,
+      "razonamiento": "63.360,01 > 63.360 (límite +20%): 50% de 900 = 450."
+    },
+    {
+      "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 101376, "requisitos": true },
+      "importe_esperado": 900,
+      "razonamiento": "84.480 × 1,2 = 101.376 exacto (límite conjunto +20%): 900."
+    },
+    {
+      "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 50000, "requisitos": true, "compartida": true },
+      "importe_esperado": 450,
+      "razonamiento": "Dos progenitores sin conjunta: 50% de 900 = 450."
+    },
+    {
+      "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 60000, "requisitos": true },
+      "importe_esperado": 1200,
+      "razonamiento": "60.000 ≤ 63.360 (límite +20% individual): 1200."
+    },
+    {
+      "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 101376.01, "requisitos": true },
+      "importe_esperado": 600,
+      "razonamiento": "101.376,01 > 101.376 (límite conjunto +20%): 50% de 1200 = 600."
+    },
+    {
+      "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360.01, "requisitos": true },
+      "importe_esperado": 600,
+      "razonamiento": "Supera el límite incrementado individual: 50% de 1200 = 600."
+    },
+    {
+      "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 20000, "requisitos": false },
+      "importe_esperado": 0,
+      "razonamiento": "Percibe ayudas públicas baleares por nacimiento (apartado 8): deducción incompatible, 0."
+    },
+    {
+      "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 100000, "requisitos": true },
+      "importe_esperado": 1500,
+      "razonamiento": "100.000 ≤ 101.376 (conjunta +20%): 1500."
+    },
+    {
+      "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360, "requisitos": true },
+      "importe_esperado": 1500,
+      "razonamiento": "63.360 exacto (límite individual +20%): 1500."
+    },
+    {
+      "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360.01, "requisitos": true },
+      "importe_esperado": 750,
+      "razonamiento": "63.360,01 > 63.360: 50% de 1500 = 750."
+    },
+    {
+      "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 55000, "requisitos": true, "compartida": true },
+      "importe_esperado": 750,
+      "razonamiento": "Reparto al 50% entre dos progenitores: 50% de 1500 = 750."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 2, "conjunta": false, "base_imponible": 63360, "requisitos": true },
+      "importe_esperado": 3600,
+      "razonamiento": "2 × 1800 = 3600; 63.360 es el umbral +20% exacto: 100%."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": true, "base_imponible": 101376.01, "requisitos": true },
+      "importe_esperado": 900,
+      "razonamiento": "101.376,01 > 101.376: 50% de 1800 = 900."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 3, "conjunta": false, "base_imponible": 50000, "requisitos": true },
+      "importe_esperado": 5400,
+      "razonamiento": "3 hijos de orden ≥4 × 1800 = 5400; 50.000 ≤ 63.360: 100%."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+      "datos": { "unidades": 1, "conjunta": false, "base_imponible": 63360.01, "requisitos": true, "compartida": true },
+      "importe_esperado": 450,
+      "razonamiento": "Acumulación de reducciones: 50% por superar la renta (900) y 50% por reparto entre dos progenitores = 450."
+    }
+  ]
+}
+```

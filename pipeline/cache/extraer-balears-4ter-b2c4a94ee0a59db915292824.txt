@@ -1,0 +1,54 @@
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "estudiosSuperioresFueraDeLaIsla",
+      "nombre": "Estudios superiores fuera de la isla de residencia habitual",
+      "apartados": ["4ter.1", "4ter.2", "4ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendiente económicamente dependiente que cursa estudios superiores fuera de la isla de residencia habitual del contribuyente",
+        "tope_cuota_porcentaje": 50
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total del contribuyente",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El descendiente debe depender económicamente del contribuyente.",
+        "El descendiente debe cursar los estudios fuera de la isla del archipiélago balear en que se encuentre la residencia habitual del contribuyente.",
+        "Los estudios deben ser universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro considerado educación superior por la legislación orgánica estatal en materia de educación.",
+        "Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "La deducción se aplica a la declaración del ejercicio en el que se empieza el curso académico.",
+        "Las rentas obtenidas durante el ejercicio por el descendiente que genera el derecho no pueden superar 8.000 euros; el dato de rentas es el del descendiente, no el del contribuyente.",
+        "El prorrateo por partes iguales solo se aplica si los descendientes conviven con dos o más ascendientes y estos tributan de manera individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Se establece una deducción de 1.800 euros por cada descendente"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "con el límite del 50 % de la cuota íntegra autonómica"},
+        {"campo": "limite_renta.individual", "literal": "sea superior a 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "a 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto solo regula el prorrateo cuando los descendientes conviven con dos o más ascendientes que tributan de manera individual y no dice qué ocurre si los ascendientes tributan de forma mixta (uno individual y otro en conjunta).", "caso": "Dos ascendientes con residencias habituales en islas distintas, uno tributa individual y otro en conjunta con el descendiente: el texto no aclara si la deducción se reparte o se aplica íntegra en la conjunta."},
+        {"texto": "El umbral de 8.000 euros de rentas del descendiente no tiene cabida en las magnitudes de renta del contribuyente ni en los datos del kernel, por lo que queda solo como requisito.", "caso": "Descendiente con 8.500 euros de rentas y base imponible del contribuyente de 30.000 euros: la deducción no procede, pero la ficha no puede comprobarlo automáticamente."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

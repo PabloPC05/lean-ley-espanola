@@ -1,0 +1,24 @@
+```json
+{"casos": [
+  {"deduccion": "gastosNuevasTecnologiasHogares",
+   "datos": {"gasto": 300, "unidades": 1},
+   "importe_esperado": 90.0,
+   "razonamiento": "Alta y cuotas del año de suscripción: 30% x 300 = 90, por debajo del tope de 100."},
+  {"deduccion": "gastosNuevasTecnologiasHogares",
+   "datos": {"gasto": 400, "unidades": 1},
+   "importe_esperado": 100.0,
+   "razonamiento": "30% x 400 = 120, recortado al límite máximo de 100 euros."},
+  {"deduccion": "gastosNuevasTecnologiasHogares",
+   "datos": {"gasto": 333.34, "unidades": 1},
+   "importe_esperado": 100.0,
+   "razonamiento": "30% x 333,34 = 100,002; justo en el umbral del tope, la deducción no puede pasar de 100."},
+  {"deduccion": "gastosNuevasTecnologiasHogares",
+   "datos": {"gasto": 500, "unidades": 1, "conjunta": true},
+   "importe_esperado": 100.0,
+   "razonamiento": "Dos contratos nuevos en el mismo ejercicio y declaración conjunta: 30% x 500 = 150, pero la regla d) fija un único límite de 100 sobre todas las cantidades del ejercicio."},
+  {"deduccion": "gastosNuevasTecnologiasHogares",
+   "datos": {"gasto": 240, "unidades": 1, "requisitos": false},
+   "importe_esperado": 0.0,
+   "razonamiento": "No pertenece al colectivo: solo cambia de compañía manteniendo la línea antigua, supuesto excluido por la letra c); no hay deducción pese a pagar 240 euros."}
+]}
+```

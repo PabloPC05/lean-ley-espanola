@@ -1,0 +1,91 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "seguroImpagoRentasArrendamiento",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 75,
+  "base_maxima": null,
+  "tope_individual": 440,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total del contribuyente",
+  "individual": 52800,
+  "conjunta": 84480,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El inmueble arrendado está situado en las Illes Balears y destinado a vivienda.",
+  "La duración inicial del contrato de arrendamiento con un mismo arrendatario es igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
+  "Se ha constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
+  "El contribuyente declara el rendimiento del arrendamiento como rendimiento del capital inmobiliario en el IRPF.",
+  "Se arrienda la totalidad de la vivienda en un único contrato.",
+  "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no dice si el máximo de 440 euros es por vivienda arrendada, por contrato o por contribuyente. Caso: Contribuyente con tres viviendas arrendadas y 800 euros de primas por cada una: el tope de la deducción es 440 euros en total o 1.320 euros sumando cada vivienda.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (4quater):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 75 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros que cubran total o parcialmente el impago de las rentas a que el contribuyente tenga derecho por razón del arrendamiento a terceros de uno o varios inmuebles situados en las Illes Balears destinados a vivienda, con un máximo de 440 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que la duración inicial del contrato de arrendamiento de la vivienda con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador reguladas en el artículo 9 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+
+b) Que se haya constituido el depósito de la fianza a que hace referencia el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que el contribuyente declare en el impuesto sobre la renta de las personas físicas el rendimiento derivado de las rentas del arrendamiento de la vivienda como rendimientos del capital inmobiliario.
+
+2\. Asimismo, se establece una deducción en la cuota íntegra autonómica, compatible con la deducción regulada en el apartado anterior y aplicable por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos de esta deducción, por la cuantía correspondiente al 50 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros de daños, de gastos de conservación y reparación y, si procede, del resto de gastos inherentes a la comunidad de propietarios, de gastos tributarios, de gastos vinculados a la formalización de los contratos de arrendamiento y de gastos para obtener certificados de eficiencia energética relacionados con las viviendas arrendadas, con un máximo de 1.500 euros, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado anterior, así como los siguientes requisitos adicionales:
+
+a) Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.
+
+b) Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.
+
+c) Que los gastos se satisfagan en el mismo periodo impositivo.
+
+El límite máximo de 1.500 euros a que se refiere el primer párrafo de este apartado se tiene que incrementar hasta los 1.800 euros para los contribuyentes que, cumpliendo todos los requisitos aplicables a esta deducción, arrienden la vivienda a la Administración de la comunidad autónoma de las Illes Balears o a un ente integrante del sector público instrumental de esta administración para su subarrendamiento a los beneficiarios correspondientes en el marco de los programas de Alquiler Seguro u otros específicos aprobados al efecto por la comunidad autónoma.
+
+3\. Por otro lado, con carácter compatible con la deducción del apartado 1 e incompatible con la deducción del apartado 2, se establece una deducción en la cuota íntegra autonómica, aplicable por una sola vez, equivalente al 50 % del rendimiento neto, con un máximo anual de 800 euros o la parte proporcional correspondiente al periodo impositivo por vivienda y de 2.000 euros por contribuyente, en los casos de renovación temporal de arrendamientos de viviendas, o de nuevos arrendamientos que se produzcan antes del transcurso de seis meses desde la finalización del anterior, en los que la renta exigible al arrendatario no se incremente, o se incremente como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento a que se refiere la disposición adicional undécima de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, respecto de la renta exigible en el contrato de arrendamiento anterior, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado 1.
+
+4\. En cualquier caso, la aplicación de las deducciones a que se refieren los tres apartados anteriores exige el arrendamiento de la totalidad de la vivienda en un único contrato y que la base imponible total del contribuyente no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual, así como la justificación documental, mediante los contratos, las facturas o los documentos equivalentes correspondientes en cada caso, que se deberán que mantener a disposición de la administración tributaria.
+
+> <small>Se modifica el apartado 3 y se añade el 4 por la disposición final 67.3 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica por la disposición final 11.1 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se modifica por la disposición final 4.8 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se añade por la disposición final 2.4 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

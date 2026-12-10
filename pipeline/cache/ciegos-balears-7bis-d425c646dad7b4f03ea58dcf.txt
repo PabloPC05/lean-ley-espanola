@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "altaCensoEmpresarios", "datos": {"unidades": 1, "base_imponible": 33000}, "importe_esperado": 1000, "razonamiento": "1 alta × 1.000 €; base 33.000 € no supera el límite individual (33.000), luego 1.000 €."},
+  {"deduccion": "altaCensoEmpresarios", "datos": {"unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "1 alta, pero base 33.000,01 € supera en un céntimo el límite individual de 33.000 €: deducción 0."},
+  {"deduccion": "altaCensoEmpresarios", "datos": {"conjunta": true, "unidades": 2, "base_imponible": 52800}, "importe_esperado": 2000, "razonamiento": "Conjunta con 2 miembros que generan el derecho: la deducción se aplica íntegra por cada uno (2 × 1.000 = 2.000), no se reparte; base 52.800 € = límite conjunto, admisible."},
+  {"deduccion": "altaCensoEmpresarios", "datos": {"conjunta": true, "unidades": 2, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Conjunta con 2 altas, pero base 52.800,01 € supera en un céntimo el límite conjunto de 52.800 €: 0."}
+]}

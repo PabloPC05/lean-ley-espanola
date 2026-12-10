@@ -1,0 +1,53 @@
+```json
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Estudios superiores fuera de la isla de residencia",
+      "apartados": ["4ter.1", "4ter.2", "4ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendiente que depende económicamente del contribuyente y cursa fuera de la isla de su residencia habitual estudios de educación superior",
+        "tope_cuota_porcentaje": 50
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El descendiente debe depender económicamente del contribuyente.",
+        "El descendiente debe cursar estudios fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.",
+        "Los estudios deben ser universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior u otros que la legislación orgánica estatal en materia de educación considere educación superior.",
+        "El descendiente debe dar derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "El descendiente no puede obtener durante el ejercicio rentas superiores a 8.000 euros.",
+        "La deducción se aplica en la declaración del ejercicio en el que se empieza el curso académico.",
+        "El prorrateo entre ascendientes que tributan individualmente divide solo la cuantía de la deducción, no el límite del 50 % de la cuota íntegra autonómica, que se calcula sobre la cuota íntegra completa del contribuyente y se compara después con la cuantía prorrateada."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Se establece una deducción de 1.800 euros por cada descendente"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "con el límite del 50 % de la cuota íntegra autonómica"},
+        {"campo": "limite_renta.individual", "literal": "sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta"},
+        {"campo": "limite_renta.conjunta", "literal": "sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite del 50 % se aplica sobre la cuota íntegra autonómica de la declaración conjunta o sobre la parte imputable a cada cónyuge.",
+          "caso": "Matrimonio en tributación conjunta con cuota íntegra autonómica de 6.000 euros y dos descendientes con derecho: si el tope se calcula sobre la cuota conjunta la deducción es 3.600 euros, limitada a 3.000; si se calcula por contribuyente el resultado cambia."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

@@ -1,0 +1,85 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "4quinquies",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["4quinquies.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": true,
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "4quinquies.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta»; false para «inferior a», «menos de», «no alcance». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta.
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra. Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante y describe en `requisitos` qué colectivo es.
+8. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: la deducción se reduce a la mitad si se supera un umbral, depende de dos magnitudes de renta a la vez, se calcula sobre la cuota, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+9. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "4quinquies.1", "4quinquies.2". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+10. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Illes Balears. Norma: Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 4quinquies:
+
+<<<
+1\. Se establece una deducción del 15 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de renta de alquiler de vivienda por razón del traslado temporal de su isla de residencia a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena, con un máximo de 440 euros anuales, siempre y cuando se cumplan los siguientes requisitos:
+
+a) Que se trate del arrendamiento de un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por este.
+
+b) Que se haya constituido el depósito de la fianza a la que se refiere el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que la base imponible total del contribuyente no supere la cuantía de 33.000 euros en el caso de tributación individual y de 52.800 en el caso de tributación conjunta.
+
+d) Que el contribuyente identifique al arrendador en la autoliquidación del impuesto.
+
+e) Que el contribuyente pueda justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles para la deducción.
+
+f) Que el traslado temporal no supere los tres años de duración.
+
+2\. En caso de tributación conjunta, la deducción será aplicable a cada uno de los contribuyentes que trasladen su residencia en los términos establecidos en el apartado anterior.
+
+> <small>Se modifica el apartado 1 por la disposición final 4.9 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra c) del apartado 1 por la disposición final 2.6 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.5 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

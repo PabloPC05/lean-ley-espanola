@@ -1,0 +1,50 @@
+```json
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Descendientes que cursan estudios superiores fuera de la isla de residencia",
+      "apartados": ["4ter.1", "4ter.2", "4ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendiente que dependa económicamente del contribuyente y curse estudios superiores fuera de la isla del archipiélago balear en que esté su residencia habitual",
+        "tope_cuota_porcentaje": 50
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El descendiente depende económicamente del contribuyente.",
+        "El descendiente cursa estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio considerado educación superior por la legislación orgánica estatal en materia de educación.",
+        "Los estudios se cursan fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.",
+        "La deducción se aplica en la declaración del ejercicio en el que se empieza el curso académico.",
+        "Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "El descendiente que genera el derecho no puede obtener durante el ejercicio rentas superiores a 8.000 euros."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "una deducción de 1.800 euros por cada descendente que dependa económicamente del contribuyente"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "con el límite del 50 % de la cuota íntegra autonómica"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o a 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite del 50 % de la cuota íntegra autonómica opera sobre el total de la deducción o sobre la deducción de cada descendiente.", "caso": "Dos descendientes que cursan estudios fuera de la isla y cuota íntegra autonómica de 5.000 euros: si el límite es global la deducción queda en 2.500 euros; si es por descendiente, en 3.600 euros."},
+        {"texto": "El texto no dice si la deducción se reduce cuando el curso se inicia a mitad del periodo impositivo o los estudios no abarcan todo el año.", "caso": "Descendiente que empieza el curso en enero de 2024: el texto no permite saber si procede la deducción íntegra de 1.800 euros en 2024 o la parte proporcional."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

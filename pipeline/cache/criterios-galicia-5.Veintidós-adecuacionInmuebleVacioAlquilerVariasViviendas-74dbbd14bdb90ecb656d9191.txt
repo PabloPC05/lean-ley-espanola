@@ -1,0 +1,23 @@
+{"dudas": [
+  {"duda": 0, "cambia_resultado": true,
+   "criterio": "topeConjuntoAnualVariasViviendas",
+   "pregunta": "El texto fija en el apartado 5 una base máxima total anual de 6.000 euros cuando conviven dos o tres viviendas, pero no dice cómo encaja con la base de 9.000 euros por vivienda del apartado 2, que no eleva, y la ficha se queda solo con los 9.000.",
+   "lectura_adoptada": "La ficha aplica 9.000 euros de base por cada vivienda acogida, sin tope total anual conjunto.",
+   "lectura_alternativa": "Cuando convivan en el tiempo dos o tres viviendas, la base anual total a la que se aplica el 15 % es de 6.000 euros, manteniéndose los 9.000 euros por vivienda solo como base del apartado 2.",
+   "cambios": {"cuantia.tope_conjunta": 6000},
+   "caso": "Tres viviendas con 9.000 euros de obras cada una: con la ficha la base sería 27.000 euros y la deducción 4.050 euros; con el tope total anual de 6.000 euros la base es 6.000 y la deducción 900 euros."},
+  {"duda": 1, "cambia_resultado": false,
+   "criterio": "topeConjuntoSustituyeLimitePorVivienda",
+   "pregunta": "El texto dice que, para dos o tres viviendas, el límite del apartado 3 «se eleva» a 6.000 euros de base máxima total anual, sin aclarar con letra expresa si el límite de 3.000 euros por vivienda se suma aparte.",
+   "lectura_adoptada": "El tope conjunto de 6.000 euros anuales sustituye al límite de 3.000 euros por vivienda del apartado 3 cuando conviven dos o tres viviendas.",
+   "lectura_alternativa": "Cada vivienda conservaría además su límite anual de 3.000 euros, sumado al tope conjunto de 6.000 euros.",
+   "cambios": {},
+   "caso": "Tres viviendas con 2.500 euros de obras cada una: la suma por vivienda daría 7.500 euros, pero el tope conjunto de 6.000 euros recorta igual en las dos lecturas, de modo que la base es 6.000 euros y la deducción 900 euros en ambos casos; el límite de 3.000 por vivienda nunca llega a apretar por debajo del tope conjunto."},
+  {"duda": 2, "cambia_resultado": false,
+   "criterio": "topeConjuntoAnualPorEjercicio",
+   "pregunta": "El texto no detalla cómo se recalcula el tope conjunto cuando el número de viviendas acogidas cambia de un ejercicio a otro.",
+   "lectura_adoptada": "El tope de 6.000 euros es anual y se aplica en cada ejercicio en que convivan dos o tres viviendas, con independencia del ejercicio anterior.",
+   "lectura_alternativa": "El tope se fijaría una sola vez según el número de viviendas del primer ejercicio y se mantendría igual en los ejercicios siguientes.",
+   "cambios": {},
+   "caso": "Dos viviendas en 2024 y tres en 2025: como la base máxima es «total anual» y la elevación a 6.000 euros ya opera con dos viviendas, la base es 6.000 euros en 2024 y 6.000 en 2025 (900 euros de deducción cada año) en las dos lecturas."}
+]}

@@ -1,0 +1,44 @@
+{
+  "articulo": "5.Veinticuatro",
+  "deducciones": [
+    {
+      "id": "ayudasEsclerosisLateralAmiotrofica",
+      "nombre": "Ayudas y subvenciones por esclerosis lateral amiotrófica",
+      "apartados": ["5.Veinticuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe tener diagnóstico de esclerosis lateral amiotrófica o alguno de sus fenotipos.",
+        "La subvención o ayuda pública debe estar destinada a personas con ese diagnóstico o con sus fenotipos.",
+        "El importe de la subvención o ayuda debe integrarse en la base imponible general."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.tipo_medio",
+          "literal": "aplicar los tipos medios de gravamen al importe de la subvención o ayuda pública en la base liquidable"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si los «tipos medios de gravamen» son solo los autonómicos o también los estatales, ni a qué base liquidable se refiere.",
+          "caso": "Una subvención de 6.000 euros integrada en la base imponible general: aplicar el tipo medio autonómico, o el estatal más el autonómico, da una deducción distinta."
+        },
+        {
+          "texto": "El texto no define qué fenotipos de la esclerosis lateral amiotrófica quedan incluidos ni exige acreditación del diagnóstico.",
+          "caso": "Un contribuyente con un fenotipo no tipificado como ELA: la ficha no permite decidir si tiene derecho."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

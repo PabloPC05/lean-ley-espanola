@@ -1,0 +1,1 @@
+{"veredicto": "caso", "motivo": "El artículo 5.Dieciocho.1.b fija un «límite único de 150 €» prorrateado solo en función del porcentaje de titularidad de la vivienda, no un límite por vivienda: el número de viviendas objeto de obra y la tributación conjunta no multiplican la deducción. El asesor inventó un 150 € por vivienda que el texto no recoge.", "correccion": ""}

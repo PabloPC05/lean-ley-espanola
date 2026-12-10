@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 500, "unidades": 1, "base_imponible": 30000}, "importe_esperado": 75, "razonamiento": "Renta per cápita 30.000 = límite (igual o inferior, cumple); 15% de 500 = 75, por debajo del tope de 105 por descendiente."},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 500, "unidades": 1, "base_imponible": 30000.01}, "importe_esperado": 0, "razonamiento": "Renta per cápita 30.000,01 supera el límite por un céntimo, no hay derecho: 0."},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 1500, "unidades": 2, "conjunta": true, "base_imponible": 25000}, "importe_esperado": 210, "razonamiento": "15% de 1.500 = 225, pero el tope es 105 × 2 descendientes = 210, que es lo que se deduce."},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 600, "unidades": 1, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Descendiente matriculado en centro no sostenido con fondos públicos (fuera del colectivo): 15% de 600 = 90 pero no procede, 0."}
+]}

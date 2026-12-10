@@ -1,0 +1,40 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "severidad": "alta",
+      "motivo": "La ficha contiene dos criterios con lecturas adoptadas mutuamente excluyentes sobre el cómputo de hijos para el tope de 600 euros; 'hijosQueCuentanParaElTopeDeSexta' adopta que bastan dos hijos de cualquier edad, lo que contradice la guía AEAT ('600 euros si se tienen dos o más hijos de 3 o menos años', 'tanto para generar el derecho como para hacer cómputo para la deducción incrementada')."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "severidad": "alta",
+      "motivo": "El criterio 'hijosQueCuentanParaElTopeDeSexta' propone como alternativa cambios (tope_individual 400, tope_por_unidad 600) que no se corresponden con ningún tope previsto en la ley: los únicos límites son 400 euros y 600 euros, sin tope por unidad familiar, por lo que el modelo de cuantía resultante es jurídicamente inexistente."
+    },
+    {
+      "ficha": "cuidadoHijosMenores",
+      "severidad": "media",
+      "motivo": "Ninguna de las dos fichas recoge en 'condiciones' los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar) ni el colectivo subjetivo (motivos de trabajo por cuenta propia o ajena y cuidado por empleado del hogar o escuela infantil de 0-3 años), que la ley exige como requisitos de acceso a la deducción."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "cuidadoHijosMenores",
+      "criterio": "limiteSeiscientosIncluyeHijosMayoresDeTresAnios",
+      "valido": true,
+      "nota": "Es una ambigüedad real del art. 5.Cinco ('600 euros si tienen dos o más hijos' sin matizar la edad), y la lectura adoptada (solo computan los hijos de tres o menos años, tope 400) es la correcta porque la guía AEAT lo resuelve expresamente a favor de esa lectura."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "computoDeHijosParaElTopeDe600",
+      "valido": true,
+      "nota": "La ambigüedad es real en la ley, pero ya está resuelta por la guía AEAT citada en el propio criterio: solo los hijos de 3 o menos años a la fecha de devengo generan el derecho y computan para la deducción incrementada de 600 euros; la lectura adoptada es la correcta."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "hijosQueCuentanParaElTopeDeSexta",
+      "valido": false,
+      "nota": "La duda está bien planteada como ambigüedad del texto legal, pero la lectura adoptada (cuentan todos los hijos de cualquier edad) es incorrecta: la guía AEAT zanja que el cómputo para los 600 euros exige dos o más hijos de 3 o menos años, y además el criterio contradice al otro criterio de la misma ficha, que adopta la lectura contraria con fuente AEAT."
+    }
+  ]
+}

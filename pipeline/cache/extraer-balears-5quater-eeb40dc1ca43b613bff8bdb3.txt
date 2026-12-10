@@ -1,0 +1,49 @@
+```json
+{
+  "articulo": "5quater",
+  "deducciones": [
+    {
+      "id": "donacionesFomentoLenguaCatalana",
+      "nombre": "Donaciones para el fomento de la lengua catalana",
+      "apartados": ["5quater.1", "5quater.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Las donaciones deben ser dinerarias y realizarse durante el periodo impositivo.",
+        "La entidad donataria debe tener por objeto el fomento de la lengua catalana y estar incluida en alguno de los tipos de entidad enumerados en el apartado 1.",
+        "La efectividad de cada donación en el periodo impositivo debe acreditarse con un certificado de la entidad donataria.",
+        "En el caso de las entidades sin finalidad lucrativa de la letra c) del apartado 1, se exige además una resolución de la consejería competente en materia de política lingüística que declare que la entidad donataria verifica los requisitos de esa letra."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 %"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de la cuota íntegra autonómica"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto exige, para las entidades sin finalidad lucrativa de la letra c), que el fin exclusivo o principal que persigan «sea en el territorio» el fomento de la lengua catalana, sin aclarar si «en el territorio» califica la actividad de fomento o la sede de la entidad.",
+          "caso": "Una fundación con domicilio en Madrid que destina íntegramente su actividad a promover el catalán en Mallorca: según se lea la expresión, la donación da derecho a la deducción o no."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5quater.3",
+      "motivo": "Solo establece una regla de incompatibilidad con la deducción del artículo 5 bis, sin cuantía ni límite propio que formalizar; se resuelve al integrar las deducciones."
+    }
+  ]
+}
+```

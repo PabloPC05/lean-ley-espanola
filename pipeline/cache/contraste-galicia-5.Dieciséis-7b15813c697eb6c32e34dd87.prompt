@@ -1,0 +1,87 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "subvencionesIncendiosForestales",
+  "nombre": "Subvenciones y ayudas por incendios forestales",
+  "cuantia": {
+   "tipo": "tipo_medio",
+   "tope": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+   "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+   "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
+   "Los daños deben derivar de los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Dieciséis):
+<<<
+Dieciséis. Deducción por las subvenciones y/o ayudas obtenidas como consecuencia de los daños causados por los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025.
+
+Cuando el contribuyente integre en la base imponible general el importe correspondiente a una subvención o cualquier otra ayuda pública obtenida de la Administración general de la Comunidad Autónoma de Galicia de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales producidos en Galicia durante el verano y el otoño de 2025, podrá aplicarse una deducción en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas.
+
+El importe de dicha deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención en la base liquidable.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/subvenciones-ayudas-obtenidas-x-danos-forestales.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/subvenciones-ayudas-obtenidas-x-danos-forestales.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por las subvenciones y/o ayudas obtenidas como consecuencia de los daños causados por los incendios forestales que provocaron la activación del PEIFOGA en Situación 2 ocurridos en Galicia en 2025
+Normativa: Art. 5.Dieciséis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y requisitos para la aplicación de la deducción
+
+El importe de esta deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención o ayuda que se integre en la base liquidable.
+
+La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del período el importe correspondiente a una subvención o cualquier otra ayuda pública obtenida de la Administración general de la Comunidad Autónoma de Galicia, de las incluidas en el Decreto 76/2025, de 29 de agosto de 2025, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales producidos en Galicia durante el verano y el otoño de 2025.
+>>>

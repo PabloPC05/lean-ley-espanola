@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "mecenazgoDeportivo",
+      "datos": {
+        "gasto": 10000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 30000,
+        "requisitos": true
+      },
+      "importe_esperado": 660.00,
+      "razonamiento": "15% de 10.000 = 1.500 €, pero el límite del apartado 2 es 660 €, y la base imponible (30.000) no excede 33.000 en individual, así que la deducción es min(1.500, 660) = 660 €."
+    },
+    {
+      "deduccion": "mecenazgoDeportivo",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000,
+        "requisitos": true
+      },
+      "importe_esperado": 300.00,
+      "razonamiento": "Base imponible exactamente 33.000 €: no excede el límite de tributación individual, así que procede; 15% de 2.000 = 300 €, inferior al tope de 660 €."
+    },
+    {
+      "deduccion": "mecenazgoDeportivo",
+      "datos": {
+        "gasto": 5000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "La base imponible (33.000,01 €) excede en un céntimo el límite de 33.000 € del apartado 3 en tributación individual, por lo que la deducción no procede aunque el 15% de 5.000 (750 €) estuviera dentro del tope."
+    },
+    {
+      "deduccion": "mecenazgoDeportivo",
+      "datos": {
+        "gasto": 5000,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 52800,
+        "requisitos": true
+      },
+      "importe_esperado": 660.00,
+      "razonamiento": "En tributación conjunta el límite de renta es 52.800 € y la base es justo esa cifra (no la excede); 15% de 5.000 = 750 €, pero el tope del apartado 2 es 660 €, así que la deducción es 660 €."
+    }
+  ]
+}
+```

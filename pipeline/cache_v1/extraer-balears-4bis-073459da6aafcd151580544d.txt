@@ -1,0 +1,55 @@
+{
+  "articulo": "4bis",
+  "deducciones": [
+    {
+      "id": "aprendizajeExtraescolarIdiomasExtranjeros",
+      "nombre": "Gastos en el aprendizaje extraescolar de idiomas extranjeros",
+      "apartados": ["4bis.1", "4bis.2", "4bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El gasto debe corresponder al aprendizaje extraescolar de idiomas extranjeros.",
+        "Los hijos deben cursar los estudios a que se refiere el artículo 4 de este texto.",
+        "Solo se tienen en cuenta los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "La aplicación de la deducción exige justificación documental mediante facturas o documentos equivalentes.",
+        "Los justificantes deben mantenerse a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 % de los importes destinados a dicho aprendizaje"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite de 110 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 110 euros por hijo opera sobre la deducción de cada progenitor o sobre el total del gasto del hijo cuando hay prorrateo.",
+          "caso": "Un hijo con 2.000 euros de gasto y dos padres en tributación individual: 300 euros de deducción (15 %) superan el tope; no se resuelve si cada padre aplica su parte con el tope de 110 euros o si el tope se reparte."
+        },
+        {
+          "texto": "El texto no aclara si la «base imponible total» se refiere a la base general, a la del ahorro o a la suma de ambas.",
+          "caso": "Contribuyente con base general de 30.000 euros y base del ahorro de 5.000 euros: según la lectura, supera o no el umbral de 33.000 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,71 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "donacionesFomentoLenguaCatalana",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": 10
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Las donaciones deben ser dinerarias y realizarse durante el periodo impositivo.",
+  "La entidad donataria debe tener por objeto el fomento de la lengua catalana y ser una de las entidades relacionadas en el apartado 1.",
+  "La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.",
+  "Si la entidad donataria es de las previstas en la letra c), la consejería competente en materia de política lingüística debe declarar, mediante resolución, que la entidad verifica los requisitos de esa letra.",
+  "La deducción es incompatible con la deducción regulada en el artículo 5 bis del mismo texto refundido."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todas las donaciones del periodo impositivo o a cada donación o entidad donataria por separado. Caso: Contribuyente que dona a dos entidades distintas del apartado 1 cantidades que suponen, cada una, un 8 % de su cuota íntegra autonómica: según se aplique el límite al conjunto, la deducción se recorta al 10 %; si se aplica a cada donación, se deduce el 15 % de ambas.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5quater):
+<<<
+1\. Se establece una deducción del 15 % de las donaciones dinerarias que se realicen durante el periodo impositivo, hasta el límite del 10 % de la cuota íntegra autonómica, a entidades que tengan por objeto el fomento de la lengua catalana, a favor de cualquiera de las siguientes entidades:
+
+a) La Administración de la comunidad autónoma de las Illes Balears o las entidades instrumentales que dependen de ella cuya finalidad esencial sea el fomento de la lengua catalana.
+
+b) La Universidad de las Illes Balears, los centros de investigación y los centros superiores de enseñanzas artísticas de la comunidad autónoma de las Illes Balears.
+
+c) Las entidades sin finalidad lucrativa a las que se refieren los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo, siempre que el fin exclusivo o principal que persigan sea en el territorio el fomento de la lengua catalana, y estén inscritas en el Registro de Fundaciones de la Administración de la comunidad autónoma de las Illes Balears.
+
+d) Las entidades parcialmente exentas del impuesto sobre sociedades a que se refiere el artículo 9.3 de la Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades.
+
+2\. La efectividad de dichas donaciones en cada periodo impositivo se deberá acreditar mediante un certificado de la entidad donataria.
+
+Asimismo, en los casos de la letra c) del apartado anterior, la aplicación de la deducción exige que la consejería competente en materia de política lingüística declare, mediante una resolución, que la entidad donataria verifica los requisitos establecidos en la citada letra c).
+
+3\. Esta deducción es incompatible con la deducción regulada en el artículo 5 bis del presente texto refundido.
+
+> <small>Se añade la letra d) al apartado 1 por la disposición final 3.2 de la Ley 18/2016, de 29 de diciembre. Ref. BOE-A-2017-558.</small>
+> <small>Se añade por la disposición final 2.5 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+>>>

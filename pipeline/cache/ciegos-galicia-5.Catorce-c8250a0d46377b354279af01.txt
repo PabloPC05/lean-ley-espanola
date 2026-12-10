@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "rehabilitacionBienesInmueblesCentrosHistoricos", "datos": {"gasto": 12000, "unidades": 1, "conjunta": false, "requisitos": true}, "importe_esperado": 1800.00, "razonamiento": "15 % de 12.000 = 1.800; no llega al tope de 9.000, se deduce el importe íntegro."},
+  {"deduccion": "rehabilitacionBienesInmueblesCentrosHistoricos", "datos": {"gasto": 60000, "unidades": 1, "conjunta": true, "requisitos": true}, "importe_esperado": 9000.00, "razonamiento": "15 % de 60.000 = 9.000, exactamente el límite máximo; en conjunta la deducción es única para la unidad familiar."},
+  {"deduccion": "rehabilitacionBienesInmueblesCentrosHistoricos", "datos": {"gasto": 60000.10, "unidades": 1, "conjunta": false, "requisitos": true}, "importe_esperado": 9000.00, "razonamiento": "15 % de 60.000,10 = 9.000,015, que supera el tope; se recorta a 9.000."},
+  {"deduccion": "rehabilitacionBienesInmueblesCentrosHistoricos", "datos": {"gasto": 80000, "unidades": 1, "conjunta": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "15 % de 80.000 serían 12.000 (tope 9.000), pero falta un requisito no cifrado (inmueble fuera de centro histórico delimitado por orden o sin permisos), luego la deducción es 0."}
+]}

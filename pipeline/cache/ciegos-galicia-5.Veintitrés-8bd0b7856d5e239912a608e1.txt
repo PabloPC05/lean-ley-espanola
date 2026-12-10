@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "requisitos": true}, "importe_esperado": 500.00, "razonamiento": "1 vivienda vacía en Galicia (vacía >1 año, alquiler 650 €/mes, inquilino sin parentesco, 2 viviendas alquilables en propiedad, 100% del dominio) puesta en arrendamiento en el primer período impositivo: 500 × 1 = 500."},
+  {"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 2, "requisitos": true}, "importe_esperado": 1000.00, "razonamiento": "Dos viviendas puestas en arrendamiento el mismo ejercicio con alquiler de 700,00 €/mes exactos (justo en el tope, no lo supera) y 2 viviendas alquilables más la habitual (≤3): 500 × 2 = 1.000."},
+  {"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "No pertenece al colectivo: es arrendatario de la vivienda, no propietario ni usufructuario, luego no hay cuota de propiedad sobre la que aplicar los 500 €: 0."},
+  {"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "conjunta": true, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Alquiler de 700,01 €/mes, un céntimo por encima del límite de la letra b); la tributación conjunta no altera el importe ni el requisito: 0."}
+]}
+```

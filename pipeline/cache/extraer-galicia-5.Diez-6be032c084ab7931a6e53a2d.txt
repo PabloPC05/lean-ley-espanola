@@ -1,0 +1,138 @@
+{
+  "articulo": "5.Diez",
+  "deducciones": [
+    {
+      "id": "inversionEntidadesNuevasRecienteCreacion",
+      "nombre": "Inversión en entidades nuevas o de reciente creación",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["5.Nueve", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La participación del contribuyente, computada junto con la del cónyuge o parientes hasta el tercer grado, debe situarse entre el 1 % y el 40 % del capital social o de los derechos de voto y mantenerse durante los tres años siguientes a la constitución o ampliación.",
+        "En préstamos o garantías no se exige participación en el capital, pero si existe no puede superar el 40 %, y el importe prestado o garantizado debe superar el 1 % del patrimonio neto de la sociedad.",
+        "El límite máximo de participación no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
+        "La entidad debe tener su domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante esos tres años y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar al menos con una persona ocupada con contrato laboral a jornada completa, alta en el régimen general y residencia habitual en Galicia, con duración mínima de un año y formalización dentro de los dos años siguientes, salvo sociedades laborales o cooperativas.",
+        "En caso de ampliación de capital o de préstamo o garantía en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores y su plantilla media en Galicia debe incrementarse al menos en una persona en los veinticuatro meses siguientes, manteniéndose el incremento otros doce meses, salvo sociedades laborales o cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas o de dirección ni mantener relación laboral con la entidad durante diez años, salvo sociedades laborales o cooperativas.",
+        "Las operaciones deben formalizarse en escritura pública, con identidad de los contribuyentes y el importe de la operación.",
+        "Las participaciones deben mantenerse en el patrimonio del contribuyente durante un mínimo de tres años; los préstamos deben tener plazo superior a cinco años y no amortizar más del 20 % anual del principal; las garantías deben cubrir toda la vigencia, no inferior a cinco años.",
+        "El límite de 20.000 euros es conjunto para las cantidades invertidas y para las prestadas o garantizadas.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones de los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "El 30 % de las cantidades invertidas durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con límite conjunto de 20.000 euros"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 20.000 euros es por contribuyente o por unidad familiar cuando se tributa conjuntamente.",
+          "caso": "Un matrimonio en tributación conjunta realiza inversiones por 80.000 euros; no se sabe si el tope es 20.000 o 40.000 euros."
+        },
+        {
+          "texto": "El texto no prevé expresamente el arrastre del exceso no deducido por insuficiencia de cuota o por el límite de 20.000 euros.",
+          "caso": "La inversión genera una deducción de 30.000 euros y la cuota íntegra autonómica solo permite aplicar 20.000; no se sabe si los 10.000 restantes pueden aplicarse en ejercicios posteriores."
+        }
+      ]
+    },
+    {
+      "id": "incrementoInversionEntidadesInnovadoras",
+      "nombre": "Incremento por inversión en entidades innovadoras",
+      "apartados": ["5.Diez.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 35000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": "inversionEntidadesNuevasRecienteCreacion",
+      "incompatible_con": ["5.Nueve", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Deben cumplirse todos los requisitos del número 1 de este artículo.",
+        "La sociedad debe acreditar ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015.",
+        "Alternativamente, la sociedad debe acreditar ser sociedad promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007.",
+        "Alternativamente, la sociedad debe estar participada por universidades u organismos de investigación.",
+        "Basta con que concurra una de las tres circunstancias anteriores.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones de los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "podrán incrementarse en un 15 % adicional"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con límite de 35.000 euros"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el 15 % adicional se suma al 30 % hasta un 45 % total o si el límite de 35.000 euros es el límite del incremento o del conjunto de la deducción.",
+          "caso": "Una inversión de 100.000 euros en una PYME innovadora podría generar una deducción de 45.000 euros con límite de 35.000, o bien 30.000 euros más 15.000 euros con límites separados."
+        },
+        {
+          "texto": "El texto no concreta el momento en que debe acreditarse la condición de PYME innovadora, IEBT o sociedad participada por universidades u organismos de investigación.",
+          "caso": "La sociedad obtiene el sello de PYME innovadora después de realizada la inversión; no se sabe si la deducción incrementada es aplicable."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "límite conjunto",
+      "motivo": "el «límite conjunto de 20.000 euros» es el tope agregado de las letras a) y b) del número 1, no un límite distinto para tributación conjunta"
+    },
+    {
+      "disparador": "ejercicios siguientes",
+      "motivo": "los «tres años siguientes» y los «veinticuatro meses siguientes» son periodos de mantenimiento de requisitos, no un arrastre de deducciones no aplicadas"
+    },
+    {
+      "disparador": "ejercicios",
+      "motivo": "«durante el ejercicio» se refiere al periodo impositivo en que se realiza la inversión, sin limitar la deducción a años concretos"
+    }
+  ]
+}

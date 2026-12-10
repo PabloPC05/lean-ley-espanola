@@ -1,0 +1,55 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso se describe con estos datos (los que no uses déjalos fuera):
+- "gasto": euros de gasto, inversión, donación o ayuda que da derecho a la deducción (o el importe al
+  que se aplica el tipo medio).
+- "unidades": número de hijos, personas o unidades por las que se multiplica la cuantía o el tope
+  (1 si no aplica).
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true si hay dos contribuyentes con derecho a la misma deducción que se la reparten.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica.
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- alquilerViviendaHabitual: Deducción por arrendamiento de vivienda habitual (régimen general). Colectivo o condiciones: Ser arrendatario de una vivienda habitual en el territorio de las Illes Balears.; Ser menor de treinta y seis años, o mayor de sesenta y cinco años sin ejercer ninguna actividad laboral o profesional.; Que se trate del arrendamiento de la vivienda habitual del contribuyente, ocupada efectivamente por este.; Que la duración del contrato de arrendamiento sea igual o superior a un año.; Que durante al menos la mitad del periodo impositivo ni el contribuyente ni ningún miembro de su unidad familiar sea titular del pleno dominio o de un derecho real de uso o disfrute de otra vivienda distante a menos de 70 quilómetros de la arrendada, salvo que esté ubicada fuera de las Illes Balears o en otra isla, o que genere rendimientos del capital inmobiliario en el mismo periodo.; Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.; En tributación conjunta, solo pueden aplicar la deducción los miembros de la unidad familiar que cumplan las condiciones, por el importe de las cuantías efectivamente satisfechas por ellos.
+- alquilerViviendaHabitualColectivosVulnerables: Deducción por arrendamiento de vivienda habitual (menores de treinta años, discapacidad, familia numerosa o monoparental y autónomos). Colectivo o condiciones: Ser arrendatario de una vivienda habitual en el territorio de las Illes Balears y cumplir los requisitos del apartado 1 del artículo.; Ser menor de treinta años, o tener reconocido un grado de discapacidad igual o superior al 33 %, o tener derecho al mínimo por discapacidad de ascendientes o descendientes en el IRPF, o ser el padre, la madre o los padres que convivan con los hijos sometidos a patria potestad y que integren una familia numerosa, o una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, o ser trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia durante un mínimo de 183 días del periodo impositivo.
+- alquilerViviendaHabitualFamiliaNumerosaOMonoparental: Deducción por arrendamiento de vivienda habitual con límite de renta incrementado (familia numerosa o monoparental). Colectivo o condiciones: Ser arrendatario de una vivienda habitual en el territorio de las Illes Balears y cumplir los requisitos del apartado 1 del artículo.; Integrar una familia numerosa en los términos del artículo 6 de la Ley 8/2018, o una familia monoparental de las previstas en el artículo 7.7 de la citada ley.; Cumplir alguna de las condiciones subjetivas del apartado 3 (menor de treinta años, discapacidad, mínimo por discapacidad, familia numerosa o monoparental, o trabajador autónomo con alta mínima de 183 días).
+- alquilerViviendaHabitualFamiliaNumerosaCategoriaEspecial: Deducción por arrendamiento de vivienda habitual con límite de renta incrementado (familia numerosa de categoría especial). Colectivo o condiciones: Ser arrendatario de una vivienda habitual en el territorio de las Illes Balears y cumplir los requisitos del apartado 1 del artículo.; Integrar una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018.; Cumplir alguna de las condiciones subjetivas del apartado 3 (menor de treinta años, discapacidad, mínimo por discapacidad, familia numerosa, o trabajador autónomo con alta mínima de 183 días).
+
+Texto oficial del artículo 3bis (Illes Balears):
+<<<
+1\. Los contribuyentes menores de treinta y seis años, y también los mayores de sesenta y cinco años que no ejerzan ninguna actividad laboral o profesional, que sean arrendatarios de una vivienda habitual en el territorio de las Illes Balears pueden deducir, de la cuota íntegra autonómica, el 15 % de los importes satisfechos en el periodo impositivo, con un máximo de 530 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que se trate del arrendamiento de la vivienda habitual del contribuyente, ocupada efectivamente por este, y que la duración del contrato de arrendamiento sea igual o superior a un año.
+
+b) Que, durante al menos la mitad del periodo impositivo, ni el contribuyente ni ninguno de los miembros de su unidad familiar sean titulares, del pleno dominio o de un derecho real de uso o disfrute, de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada, excepto en los casos en que la otra vivienda esté ubicada fuera de las Illes Balears o en otra isla, o genere, por el contribuyente o el resto de miembros de su unidad familiar, rendimientos del capital inmobiliario durante el mismo periodo impositivo.
+
+c) Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.
+
+2\. La aplicación de esta deducción exige que la base imponible total del contribuyente no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el de tributación individual. En caso de tributación conjunta, solo se pueden beneficiar de esta deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones establecidas en el apartado anterior y por el importe de las cuantías efectivamente satisfechas por estos.
+
+3\. Cuando el contribuyente sea menor de treinta años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendentes en el impuesto sobre la renta de las personas físicas, o sea el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, o una familia monoparental de las previstas en el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda durante un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo, con un máximo de 650 euros anuales, siempre que se cumplan los requisitos establecidos en el apartado 1 de este artículo, con los límites de renta a que se refiere el apartado 2 anterior.
+
+Además, en el supuesto de familias numerosas o monoparentales de las previstas en el artículo 7.7 de la citada Ley 8/2018, los límites de renta a que se refiere el apartado 2 de este artículo se incrementarán en un 20 % y, en el caso particular de familias numerosas de categoría especial, en un 30 %.
+
+> <small>Se modifica el apartado 3 por la disposición final 67.1 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.1 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se modifica por el art. 2 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.2 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 2 por la disposición final 2.2 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.1 y 2 de la Ley 5/2021, de 28 de diciembre. Ref. BOE-A-2022-807</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+> <small>Se añade por la disposición final 3.1 de la Ley 18/2016, de 29 de diciembre. Ref. BOE-A-2017-558.</small>
+>>>

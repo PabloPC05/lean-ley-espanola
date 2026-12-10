@@ -1,0 +1,16 @@
+{"casos": [
+  {"deduccion": "minusvaliaFisicaSensorial33a65", "datos": {"unidades": 1, "base_imponible": 33000.00}, "importe_esperado": 88, "razonamiento": "1 unidad × 88 €; base 33.000,00 € = límite individual, no lo supera, se aplica entera"},
+  {"deduccion": "minusvaliaFisicaSensorial33a65", "datos": {"unidades": 2, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "base individual supera en 1 céntimo los 33.000 € → deducción 0 € aunque 2 × 88 = 176"},
+  {"deduccion": "minusvaliaFisicaSensorial33a65", "datos": {"unidades": 3, "conjunta": true, "base_imponible": 52800.00}, "importe_esperado": 264, "razonamiento": "unidad familiar con 3 miembros discapacitados: 3 × 88 = 264; base conjunta 52.800,00 = límite, cabe"},
+  {"deduccion": "minusvaliaFisicaSensorial33a65", "datos": {"unidades": 1, "base_imponible": 25000, "compartida": false}, "importe_esperado": 88, "razonamiento": "matrimonio en individual con mínimo por descendientes e hijo con minusvalía del 40 %: cada cónyuge aplica íntegros 88 €, no se divide"},
+
+  {"deduccion": "minusvaliaFisicaSensorial65", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800.00}, "importe_esperado": 330, "razonamiento": "contribuyente (70 %) y cónyuge (67 %) en conjunta: 2 × 165 = 330; base 52.800,00 = límite, cabe"},
+  {"deduccion": "minusvaliaFisicaSensorial65", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "base conjunta supera en 1 céntimo los 52.800 € → deducción 0 € pese a 2 unidades"},
+  {"deduccion": "minusvaliaFisicaSensorial65", "datos": {"unidades": 3, "base_imponible": 32999.99}, "importe_esperado": 495, "razonamiento": "individual justo por debajo del umbral con 3 unidades: 3 × 165 = 495"},
+  {"deduccion": "minusvaliaFisicaSensorial65", "datos": {"unidades": 1, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "grado ≥ 65 % pero no acredita residencia en Illes Balears / consideración legal de persona con discapacidad → 0 €"},
+
+  {"deduccion": "minusvaliaPsiquica33", "datos": {"unidades": 1, "base_imponible": 33000.00}, "importe_esperado": 165, "razonamiento": "1 unidad × 165 €; base 33.000,00 = límite individual, no lo supera"},
+  {"deduccion": "minusvaliaPsiquica33", "datos": {"unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "base individual excede el límite en 1 céntimo → 0 €"},
+  {"deduccion": "minusvaliaPsiquica33", "datos": {"unidades": 4, "conjunta": true, "base_imponible": 52800.00}, "importe_esperado": 660, "razonamiento": "unidad familiar con 4 miembros con minusvalía psíquica ≥ 33 %: 4 × 165 = 660; base 52.800,00 = límite, cabe"},
+  {"deduccion": "minusvaliaPsiquica33", "datos": {"unidades": 2, "base_imponible": 30000, "compartida": false}, "importe_esperado": 330, "razonamiento": "matrimonio en individual con mínimo por descendientes y dos hijos con minusvalía psíquica del 45 %: cada cónyuge aplica íntegros 2 × 165 = 330, sin reparto"}
+]}

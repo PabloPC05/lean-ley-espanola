@@ -1,0 +1,40 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "alta",
+      "motivo": "El tope de 300 € se modeló como tope_individual, pero el art. 5.Siete fija un 'límite de 300 euros por contrato de arrendamiento' sobre el importe total de la deducción, que luego se prorratea entre los cotitulares; la guía AEAT lo confirma ('el importe total de la misma, sin exceder del límite establecido por contrato de arrendamiento, se prorrateará por partes iguales')."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "Faltan las condiciones legales b) fecha del contrato posterior al 1 de enero de 2003 y c) depósito de la fianza en el Instituto Gallego de la Vivienda y el Suelo o copia compulsada de la denuncia, ambas exigidas por el propio artículo."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "alta",
+      "motivo": "Mismo error de tope: los 600 € son el límite por contrato de arrendamiento sobre el importe total (posteriormente prorrateado), no un tope individual de 600 € por arrendatario."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "Omitidas las mismas condiciones b) y c) (fecha del contrato posterior al 1-1-2003 y fianza depositada en el IGVS o denuncia compulsada)."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "El requisito legal es 'dos o más hijos menores de edad'; la ficha lo modela como 'hijos >= 2' sin reflejar expresamente la minoría de edad."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "limiteUnicoPorContratoProrrateado",
+      "valido": false,
+      "nota": "No es una ambigüedad real: el propio art. 5.Siete resuelve que 'el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento, se prorrateará por partes iguales en la declaración de cada uno de ellos', y la guía AEAT lo reitera; por tanto la lectura por defecto adoptada (tope individual de 300 € por arrendatario) es incorrecta y debe invertirse: tope único de 300 € por contrato prorrateado entre los cotitulares."
+    }
+  ]
+}
+```

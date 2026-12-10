@@ -1,0 +1,44 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "arrendamientoViviendasVacias",
+      "datos": {
+        "unidades": 1,
+        "requisitos": true
+      },
+      "importe_esperado": 500,
+      "razonamiento": "Propietario único de una vivienda vacía en Galicia durante más de un año, arrendada a un tercero por 700,00 euros justo el tope del art. 5.Veintitrés.3.b: 500 x 1 vivienda = 500."
+    },
+    {
+      "deduccion": "arrendamientoViviendasVacias",
+      "datos": {
+        "unidades": 1,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Misma situación, pero el alquiler pactado es 700,01 euros, un céntimo por encima del límite mensual: no hay deducción (el tope es un requisito, no un prorrateo)."
+    },
+    {
+      "deduccion": "arrendamientoViviendasVacias",
+      "datos": {
+        "unidades": 3,
+        "conjunta": true,
+        "requisitos": true
+      },
+      "importe_esperado": 1500,
+      "razonamiento": "Matrimonio en tributación conjunta titular (100% entre ambos) de tres viviendas vacías que pone en alquiler con todos los requisitos: 500 x 3 = 1.500, sin recorte porque la unidad familiar integra la titularidad completa."
+    },
+    {
+      "deduccion": "arrendamientoViviendasVacias",
+      "datos": {
+        "unidades": 1,
+        "compartida": true,
+        "requisitos": true
+      },
+      "importe_esperado": 250,
+      "razonamiento": "Vivienda vacía en indiviso al 50% entre dos contribuyentes que declaran por separado: el art. 5.Veintitrés.2 prorratea por cuota de propiedad, 500 x 50% = 250 para cada uno."
+    }
+  ]
+}
+```

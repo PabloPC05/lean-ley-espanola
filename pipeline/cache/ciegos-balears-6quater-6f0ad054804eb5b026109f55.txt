@@ -1,0 +1,21 @@
+{"casos": [
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 25000}, "importe_esperado": 900, "razonamiento": "Primer hijo adoptado en el periodo, base 25.000 ≤ 33.000: 900 euros íntegros."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 900, "razonamiento": "Base exactamente en el umbral de 33.000 (la norma dice «no supere»): 900 euros."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Un céntimo por encima del límite de 33.000 sin familia numerosa ni monoparental: no hay deducción."},
+{"deduccion": "adopcionPrimerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Adopción del hijo de la pareja de hecho (apartado 8): excluida aunque sea el primer hijo y la renta esté muy por debajo."},
+
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 1200, "razonamiento": "Segundo hijo adoptado, conjunta con base justo en 52.800: se mantiene la deducción de 1.200 euros."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Conjunta con base un céntimo por encima de 52.800 y sin incremento del 20 %: deducción cero."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000, "compartida": true}, "importe_esperado": 600, "razonamiento": "Dos progenitores con derecho y sin conjunta: 1.200 prorrateados a partes iguales = 600 para uno."},
+{"deduccion": "adopcionSegundoHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01, "familia_numerosa": true}, "importe_esperado": 1200, "razonamiento": "Supera 33.000 pero el límite sube un 20 % a 39.600 por familia numerosa: 1.200 euros."},
+
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600, "familia_numerosa": true}, "importe_esperado": 1500, "razonamiento": "Tercer hijo adoptado; base exactamente en el límite incrementado 33.000 × 1,2 = 39.600: 1.500 euros."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600.01, "familia_numerosa": true}, "importe_esperado": 0, "razonamiento": "Un céntimo por encima de 39.600 ya con el incremento del 20 % aplicado: no procede."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": true, "base_imponible": 63360, "familia_numerosa": true}, "importe_esperado": 1500, "razonamiento": "Conjunta con familia numerosa: límite 52.800 × 1,2 = 63.360, justo en el umbral: 1.500 euros."},
+{"deduccion": "adopcionTercerHijo", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Adopción no inscrita en el Registro Civil en el periodo o sin mínimo por descendientes: sin deducción pese a la renta baja."},
+
+{"deduccion": "adopcionCuartoHijoSiguientes", "datos": {"unidades": 2, "conjunta": false, "base_imponible": 30000}, "importe_esperado": 3600, "razonamiento": "Dos hermanos adoptados de golpe que ocupan el 4.º y 5.º lugar: 2 × 1.800 = 3.600 euros."},
+{"deduccion": "adopcionCuartoHijoSiguientes", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Cuarto hijo adoptado pero base un céntimo por encima de 33.000 sin colectivo que incremente el límite: 0."},
+{"deduccion": "adopcionCuartoHijoSiguientes", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 39600, "monoparental": true}, "importe_esperado": 1800, "razonamiento": "Familia monoparental del art. 7.7: límite 39.600 y base justo en él: 1.800 euros por el cuarto hijo."},
+{"deduccion": "adopcionCuartoHijoSiguientes", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 31680, "compartida": true}, "importe_esperado": 900, "razonamiento": "Dos contribuyentes con derecho, declaraciones individuales: mitad de 1.800 = 900 euros cada uno."}
+]}

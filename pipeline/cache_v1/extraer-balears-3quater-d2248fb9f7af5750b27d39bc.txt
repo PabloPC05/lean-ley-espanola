@@ -1,0 +1,55 @@
+{
+  "articulo": "3quater",
+  "deducciones": [
+    {
+      "id": "interesesPrestamosHipotecariosVariables",
+      "nombre": "Deducción por el incremento de los intereses de préstamos hipotecarios variables para vivienda habitual",
+      "apartados": ["3quater.1", "3quater.3", "3quater.4"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía no es un porcentaje ni un importe fijo ni una escala, sino la diferencia entre los intereses abonados en 2026 y los abonados en 2025, con un límite de 400 euros por contribuyente: depende de dos importes de gasto efectivamente satisfechos que el texto no acota en forma de base de deducción, por lo que no se puede expresar con las reglas 1 y 3. Solo se formalizan el tope de 400 euros y el límite de renta.",
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": null,
+        "tope": 400,
+        "unidad": "contribuyente"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "La deducción se aplica únicamente en el ejercicio fiscal de 2026.",
+        "El préstamo o crédito debe tener garantía hipotecaria y tipo de interés variable.",
+        "El préstamo o crédito debe haberse suscrito para financiar la adquisición de vivienda.",
+        "El inmueble para cuya adquisición se constituyó la hipoteca debe ser la vivienda habitual del contribuyente.",
+        "El incremento del coste debe justificarse mediante un certificado bancario, que debe mantenerse a disposición de la administración tributaria.",
+        "La deducción debe justificarse documentalmente mediante las facturas o los documentos equivalentes correspondientes, que deben mantenerse a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.tope", "literal": "con el límite máximo de 400 euros por contribuyente"},
+        {"campo": "limite_renta.individual", "literal": "33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija el tope «por contribuyente», pero no aclara si ese tope se multiplica por el número de contribuyentes con derecho cuando la vivienda habitual es de ambos cónyuges y estos tributan conjuntamente, pese a establecer un límite de renta específico para la tributación conjunta.",
+          "caso": "Matrimonio con vivienda habitual en común que tributa conjuntamente, con un incremento de intereses de 1.000 euros: la deducción sería de 400 euros si el tope es uno solo por declaración y de 800 euros si se aplica 400 euros a cada cónyuge."
+        },
+        {
+          "texto": "El texto exige comparar con los intereses abonados en 2025 pero no resuelve qué ocurre si el préstamo no existía o no devengó intereses en 2025.",
+          "caso": "Préstamo hipotecario variable suscrito en 2026 para adquirir la vivienda habitual, con 500 euros de intereses abonados en 2026 y ninguno en 2025: según se interprete la diferencia como 500 - 0 o se exija haber soportado intereses en 2025, la deducción sería de 400 euros o de cero."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "3quater.2",
+      "motivo": "Es una regla de incompatibilidad con la deducción estatal por inversión en vivienda habitual de la disposición transitoria decimoctava de la Ley 35/2006: remite a otra norma y no fija cuantía ni umbral comprobable con el texto de este artículo."
+    }
+  ]
+}

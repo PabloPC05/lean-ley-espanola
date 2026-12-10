@@ -1,0 +1,27 @@
+```json
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "umbralSuperiorIncluido",
+    "pregunta": "El apartado 2.a dice que la renta debe estar «comprendida entre 22.000,01 y 31.000 euros» y no aclara si el extremo superior del intervalo queda dentro o fuera.",
+    "lectura_adoptada": "El intervalo es cerrado por arriba: con 31.000 euros exactos se cumplen los dos extremos y la deducción es de 300 euros.",
+    "lectura_alternativa": "El intervalo es abierto por arriba: con 31.000 euros exactos se supera el límite y no hay deducción.",
+    "cambios": {"limite_renta.incluye_umbral": false},
+    "caso": "Base imponible total menos mínimos de 31.000 euros justos: con la ficha el contribuyente deduce 300 euros; con el intervalo abierto deduciría 0 euros."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": true,
+    "criterio": "incremento20SoloAnioNacimiento",
+    "pregunta": "El incremento del 20 % por residir en municipios de menos de 5.000 habitantes se enuncia dentro del apartado 1 y el apartado 2, que regula los dos años siguientes, no lo repite.",
+    "lectura_adoptada": "El silencio del apartado 2 excluye el incremento: en los dos períodos siguientes la cuantía es de 300 euros sin aumento, y el 20 % solo opera en el año del nacimiento o adopción, que la ficha no calcula.",
+    "lectura_alternativa": "El incremento del 20 % es un recargo general que acompaña a las cuantías de la deducción y también se aplica en los dos períodos siguientes, de modo que la cuantía pasa a 360 euros.",
+    "cambios": {"incrementos": [
+      {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100},
+      {"si": [{"dato": "habitantes_municipio", "comparacion": "menos_de", "valor": 5000}], "aumento_porcentaje": 20}
+    ]},
+    "caso": "Residente en un municipio de 3.000 habitantes en el segundo período impositivo, sin discapacidad: con la ficha deduce 300 euros; si el 20 % se mantiene, deduce 360 euros."
+  }
+]}
+```

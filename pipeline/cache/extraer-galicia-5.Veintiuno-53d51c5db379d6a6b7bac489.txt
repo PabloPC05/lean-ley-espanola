@@ -1,0 +1,55 @@
+{
+  "articulo": "5.Veintiuno",
+  "deducciones": [
+    {
+      "id": "inversionAccionesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
+      "apartados": ["5.Veintiuno"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "entidad beneficiaria de la inversión, con independencia del número de periodos impositivos en que se realice la inversión",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": 10000,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las acciones o participaciones sociales deben adquirirse a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La entidad debe tener por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico a los que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre.",
+        "Las cantidades deben invertirse durante el ejercicio.",
+        "La base máxima de 10.000 euros se aplica para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.",
+        "La deducción es incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "base_maxima_por_unidad", "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos"}
+      ],
+      "dudas": [
+        {"texto": "El texto declara la incompatibilidad con «cualquier otra prevista en este artículo» por la misma inversión en capital, pero no identifica qué deducciones son.", "caso": "Un contribuyente que aplica esta deducción y otra deducción del mismo artículo por la misma inversión en capital no puede saber, solo con este texto, cuál debe descartar."},
+        {"texto": "El texto no aclara cómo se computa el límite de 10.000 euros por entidad cuando la inversión se reparte entre varios periodos impositivos, ni si el exceso de un ejercicio puede trasladarse a otro.", "caso": "Inversión de 6.000 euros en la entidad A en 2024 y otros 6.000 en 2025: el texto solo permite deducir 10.000 en total, pero no dice si los 2.000 sobrantes se pierden en 2025 o quedan para 2026."},
+        {"texto": "No se precisa qué integra la «cantidad invertida» (por ejemplo, si incluye la prima de asunción de las participaciones).", "caso": "Suscripción de participaciones por 8.000 euros de valor nominal más 3.000 de prima: según se compute una u otra cifra, la base puede o no superar el máximo por entidad."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "incompatibilidad", "motivo": "el texto no enumera las deducciones concretas con las que es incompatible, solo remite a «cualquier otra prevista en este artículo», por lo que la regla se recoge en requisitos y dudas y no en incompatible_con"},
+    {"disparador": "ejercicios siguientes", "motivo": "la referencia a «uno o varios periodos impositivos» solo extiende el límite de base por entidad, sin prever arrastre de deducciones no aplicadas por insuficiencia de cuota"},
+    {"disparador": "tributación conjunta", "motivo": "el texto fija el límite por entidad sin distinguir entre tributación individual y conjunta"}
+  ]
+}

@@ -1,0 +1,7 @@
+```json
+{
+  "discrepancias": [],
+  "criterios": [],
+  "ejemplos": []
+}
+```

@@ -1,0 +1,23 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "severidad": "alta",
+      "motivo": "Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "severidad": "media",
+      "motivo": "El campo 'condiciones' está vacío pese a que la ley impone requisitos sustantivos: participación entre el 1 % y el 40 % (con exención del máximo en laborales/cooperativas de dos socios), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa en Galicia, formalización en escritura pública, mantenimiento de las participaciones 3 años e incremento de plantilla en ampliaciones de capital."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "severidad": "media",
+      "motivo": "El campo 'incompatible_con' está vacío; según la guía AEAT la deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas (financiación de entidades nuevas, segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público)."
+    }
+  ],
+  "criterios_revisados": []
+}
+```

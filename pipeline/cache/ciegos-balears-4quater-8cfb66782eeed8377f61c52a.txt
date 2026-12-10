@@ -1,0 +1,21 @@
+{"casos": [
+{"deduccion": "seguroImpagoRentasArrendamiento", "datos": {"gasto": 400, "unidades": 1, "base_imponible": 30000}, "importe_esperado": 300, "razonamiento": "75% de 400 = 300, por debajo del tope de 440 y base 30.000 < 52.800."},
+{"deduccion": "seguroImpagoRentasArrendamiento", "datos": {"gasto": 700, "unidades": 1, "base_imponible": 45000}, "importe_esperado": 440, "razonamiento": "75% de 700 = 525, topado en el máximo anual de 440."},
+{"deduccion": "seguroImpagoRentasArrendamiento", "datos": {"gasto": 400, "unidades": 1, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Base 52.800,01 supera en un céntimo el límite individual de 52.800: no hay deducción."},
+{"deduccion": "seguroImpagoRentasArrendamiento", "datos": {"gasto": 500, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 375, "razonamiento": "75% de 500 = 375, base conjunta 84.480 justo en el límite (no lo supera)."},
+
+{"deduccion": "seguroDanosConservacionViviendaArrendada", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 45000}, "importe_esperado": 1000, "razonamiento": "50% de 2.000 = 1.000, sin alcanzar el tope de 1.500."},
+{"deduccion": "seguroDanosConservacionViviendaArrendada", "datos": {"gasto": 3600, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 1500, "razonamiento": "50% de 3.600 = 1.800, topado en 1.500; base individual exactamente 52.800 (permitida)."},
+{"deduccion": "seguroDanosConservacionViviendaArrendada", "datos": {"gasto": 4000, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 1500, "razonamiento": "50% de 4.000 = 2.000, topado en 1.500; base conjunta 84.480 justo en el límite."},
+{"deduccion": "seguroDanosConservacionViviendaArrendada", "datos": {"gasto": 4000, "unidades": 1, "conjunta": true, "base_imponible": 84480.01}, "importe_esperado": 0, "razonamiento": "Base conjunta 84.480,01 supera el límite de 84.480: deducción nula."},
+
+{"deduccion": "seguroDanosConservacionArrendamientoAdministracion", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 1500, "razonamiento": "50% de 3.000 = 1.500, dentro del tope reforzado de 1.800 por arrendar a la Administración."},
+{"deduccion": "seguroDanosConservacionArrendamientoAdministracion", "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 45000}, "importe_esperado": 1800, "razonamiento": "50% de 4.000 = 2.000, topado en 1.800 (no en 1.500, por arrendamiento a la Administración)."},
+{"deduccion": "seguroDanosConservacionArrendamientoAdministracion", "datos": {"gasto": 3600, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 1800, "razonamiento": "50% de 3.600 = 1.800 exacto en el tope; base individual justo en 52.800."},
+{"deduccion": "seguroDanosConservacionArrendamientoAdministracion", "datos": {"gasto": 3600, "unidades": 1, "conjunta": true, "base_imponible": 84481}, "importe_esperado": 0, "razonamiento": "Base conjunta 84.481 supera el límite de 84.480: no se aplica la deducción."},
+
+{"deduccion": "renovacionArrendamientoVivienda", "datos": {"gasto": 1000, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 500, "razonamiento": "50% de 1.000 = 500, bajo el tope de 800 por vivienda; base conjunta en el límite."},
+{"deduccion": "renovacionArrendamientoVivienda", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 800, "razonamiento": "50% de 2.000 = 1.000, topado en 800 por vivienda; base individual justo en 52.800."},
+{"deduccion": "renovacionArrendamientoVivienda", "datos": {"gasto": 4000, "unidades": 2, "base_imponible": 45000}, "importe_esperado": 1600, "razonamiento": "Dos viviendas con rendimiento neto 2.000 cada una: 1.000 → 800 por vivienda = 1.600, sin llegar al tope de 2.000 por contribuyente."},
+{"deduccion": "renovacionArrendamientoVivienda", "datos": {"gasto": 9000, "unidades": 3, "base_imponible": 45000}, "importe_esperado": 2000, "razonamiento": "Tres viviendas con 3.000 cada una: 1.500 → 800 por vivienda = 2.400, recortado al máximo de 2.000 por contribuyente."}
+]}

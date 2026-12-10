@@ -1,0 +1,30 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "ayudaTalidomida",
+      "datos": { "gasto": 12000, "unidades": 1, "tipo_medio": 15.5 },
+      "importe_esperado": 1860.00,
+      "razonamiento": "12.000 € de ayuda integrada en la base imponible general × 15,5% de tipo medio = 1.860,00 €; el artículo no tiene tope de gasto ni límite de renta."
+    },
+    {
+      "deduccion": "ayudaTalidomida",
+      "datos": { "gasto": 100, "unidades": 1, "tipo_medio": 5 },
+      "importe_esperado": 5.00,
+      "razonamiento": "100 € × 5% = 5,00 €; importe mínimo, sin umbral mínimo de gasto en la norma."
+    },
+    {
+      "deduccion": "ayudaTalidomida",
+      "datos": { "gasto": 50000, "unidades": 1, "tipo_medio": 21.5 },
+      "importe_esperado": 10750.00,
+      "razonamiento": "50.000 € × 21,5% = 10.750,00 €; gasto muy superior a cualquier cifra habitual y aun así no hay tope: la deducción es proporcional al importe de la ayuda."
+    },
+    {
+      "deduccion": "ayudaTalidomida",
+      "datos": { "gasto": 10000, "unidades": 1, "tipo_medio": 20, "requisitos": false },
+      "importe_esperado": 0.00,
+      "razonamiento": "La ayuda percibida no es la destinada a los afectados por la talidomida en España en el periodo 1950-1985, así que no se integra con derecho a deducción: 0 € aunque exista tipo medio y gasto."
+    }
+  ]
+}
+```

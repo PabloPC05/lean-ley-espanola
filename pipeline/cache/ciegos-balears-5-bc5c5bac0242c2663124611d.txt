@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "donacionesInvestigacionDesarrolloInnovacion", "datos": {"gasto": 1000, "cuota_integra_autonomica": 30000}, "importe_esperado": 250.0, "razonamiento": "25% de 1.000 = 250; límite 15% de 30.000 = 4.500, no opera, deducción 250"},
+{"deduccion": "donacionesInvestigacionDesarrolloInnovacion", "datos": {"gasto": 40000, "cuota_integra_autonomica": 20000}, "importe_esperado": 3000.0, "razonamiento": "25% de 40.000 = 10.000, pero el tope es 15% de 20.000 = 3.000, deducción 3.000"},
+{"deduccion": "donacionesInvestigacionDesarrolloInnovacion", "datos": {"gasto": 600.04, "cuota_integra_autonomica": 1000}, "importe_esperado": 150.0, "razonamiento": "25% de 600,04 = 150,01, un céntimo por encima del tope 15% de 1.000 = 150,00; con gasto 600,00 daría justo 150,00, deducción 150"},
+{"deduccion": "donacionesInvestigacionDesarrolloInnovacion", "datos": {"gasto": 8000, "cuota_integra_autonomica": 25000, "requisitos": false}, "importe_esperado": 0.0, "razonamiento": "donación a entidad no prevista en las letras a) a d) o sin certificado acreditativo: no hay derecho, aunque 25% de 8.000 = 2.000 y el tope sea 3.750, deducción 0"}
+]}

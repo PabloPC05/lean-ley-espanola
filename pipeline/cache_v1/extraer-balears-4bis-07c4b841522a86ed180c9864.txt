@@ -1,0 +1,50 @@
+{
+  "articulo": "4bis",
+  "deducciones": [
+    {
+      "id": "aprendizajeExtraescolarIdiomas",
+      "nombre": "Gastos en aprendizaje extraescolar de idiomas extranjeros",
+      "apartados": ["4bis.1", "4bis.2", "4bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El gasto debe destinarse al aprendizaje extraescolar de idiomas extranjeros de los hijos.",
+        "Los hijos deben cursar los estudios a los que se remite el artículo 4 de la norma.",
+        "Solo se tienen en cuenta los hijos que den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "La deducción debe justificarse documentalmente mediante facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 % de los importes destinados a dicho aprendizaje"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite de 110 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {
+          "texto": "El prorrateo por partes iguales solo se prevé para el caso de hijos que convivan con ambos padres y estos opten por tributación individual; el texto no dice qué ocurre cuando el hijo convive con un solo progenitor o cuando solo uno de los padres tiene derecho a la deducción.",
+          "caso": "Padres separados, el hijo convive exclusivamente con la madre y el padre no aplica el mínimo por descendientes: el texto no aclara si la madre deduce el 100 % de los 110 euros o si la deducción se reparte igualmente entre ambos."
+        },
+        {
+          "texto": "El texto remite al artículo 4 para delimitar los estudios que dan derecho y no concreta el alcance del «aprendizaje extraescolar».",
+          "caso": "Clases de inglés en una academia fuera del horario escolar pero sin validez académica: el texto no permite decidir si están incluidas o no."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

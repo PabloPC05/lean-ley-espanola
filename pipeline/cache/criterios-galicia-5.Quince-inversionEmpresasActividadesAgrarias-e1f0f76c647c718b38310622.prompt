@@ -1,0 +1,82 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "inversionEmpresasActividadesAgrarias",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 20,
+  "base_maxima": null,
+  "tope_individual": 20000,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "base_maxima_por_unidad": null,
+ "reparto_ejercicios": 1,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Las cantidades deben destinarse en el ejercicio a alguna de las inversiones de las letras a), b) y c): capital social o aportaciones a reservas de sociedades de fomento forestal y de gestión conjunta, entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra con objeto exclusivo agrario y entidades de movilización o recuperación de tierras agrarias; préstamos y garantías personales a favor de esas entidades; y aportaciones de socios capitalistas a cuentas en participación cuyo partícipe gestor sea una de esas entidades.",
+  "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.",
+  "Las inversiones deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cinco años, computado desde el día siguiente a la formalización en escritura pública.",
+  "En las operaciones de financiación, el plazo de vencimiento debe ser igual o superior a cinco años y no se puede amortizar más del 20 % anual del importe del principal.",
+  "Durante esos cinco años deben mantenerse las garantías constituidas.",
+  "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección, ni mantener relación laboral con la entidad, durante diez años, salvo en sociedades laborales o sociedades cooperativas."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara a qué se refiere el «límite conjunto» ni a quién se imputa: si es un tope único del ejercicio que se reparte entre todas las inversiones de las letras a), b) y c), o si se aplica a cada contribuyente o a cada unidad familiar con derecho. Caso: Un contribuyente que aporta 60.000 euros en capital social y 60.000 euros en préstamos a la misma entidad: si el tope es conjunto para todas las inversiones, deduce 20.000 euros; si fuera por operación, la cifra cambiaría. Y dos hermanos de unidades familiares distintas que invierten en la misma ampliación de capital: con la lectura por unidad familiar cada uno deduce hasta 20.000 euros; con un tope único compartido entre todos los partícipes de la operación, solo 20.000 euros entre ambos.
+1. No se fija base máxima de deducción ni tope expresado en porcentaje de la cuota íntegra autonómica; el único límite cuantitativo es el importe conjunto. Caso: Una aportación de 150.000 euros con cuota íntegra autonómica de 5.000 euros: la deducción resultante (20 % = 30.000 euros) queda en 20.000 euros por el tope, y la parte no aplicada depende de la cuota líquida, extremo que el texto no regula.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Quince):
+<<<
+Quince. Deducción por inversión en empresas que desarrollen actividades agrarias.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes que destinen en el ejercicio a las siguientes inversiones:
+
+a) Adquisición de capital social a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital, así como cualquier aportación a reservas en:
+
+1.º Sociedades de fomento forestal reguladas en la Ley 7/2012, de 28 de junio, de montes de Galicia, y otro tipo de sociedades de gestión conjunta.
+
+2.º Entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra que tengan por objeto exclusivo actividades agrarias.
+
+3.º Entidades que tengan por objeto la movilización o recuperación de las tierras agrarias de Galicia al amparo de los instrumentos previstos en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+b) Préstamos realizados a favor de las mismas entidades citadas en la letra a) anterior, así como garantías que el contribuyente constituya personalmente a favor de estas entidades.
+
+c) Aportaciones que los socios capitalistas realicen a cuentas en participación constituidas para el desarrollo de actividades agrarias y en las que el partícipe gestor sea alguna de las entidades citadas en la letra a) anterior.
+
+2\. Para tener derecho a estas deducciones deberán cumplirse los siguientes requisitos:
+
+a) Las operaciones a las que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual debe especificarse la identidad de los contribuyentes que pretendan aplicar esta deducción y el importe de la operación respectiva.
+
+b) Las inversiones realizadas deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cinco años, computado a partir del día siguiente a la fecha en que se formalice la operación en escritura pública. En caso de operaciones de financiación, el plazo de vencimiento deberá ser superior o igual a cinco años, sin que se pueda amortizar una cantidad superior al 20 % anual del importe de la principal. Durante ese mismo plazo de cinco años deben mantenerse las garantías constituidas.
+
+c) El contribuyente puede formar parte del consejo de administración de la sociedad en que materializó la inversión, pero en ningún caso puede llevar a cabo funciones ejecutivas ni de dirección durante un plazo de diez años, ni puede mantener una relación laboral con la entidad objeto de la inversión durante ese mismo plazo, excepto en el caso de sociedades laborales o sociedades cooperativas.
+
+Esta deducción es incompatible con las recogidas en los números nueve, diez y once de este artículo.
+>>>

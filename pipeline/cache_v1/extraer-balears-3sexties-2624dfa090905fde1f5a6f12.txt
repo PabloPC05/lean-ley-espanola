@@ -1,0 +1,35 @@
+{
+  "articulo": "3sexties",
+  "deducciones": [
+    {
+      "id": "talidomida",
+      "nombre": "Deducción por integración de la ayuda pública a afectados por la talidomida",
+      "apartados": ["3sexties"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía no es un porcentaje fijo sobre un gasto ni un importe fijo: es el resultado de aplicar el «tipo medio de gravamen» al importe de la ayuda pública, es decir, se calcula sobre la cuota y con un tipo que el precepto no fija, por lo que no cabe en los tipos de cuantía previstos.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del impuesto el importe de la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción se aplica a partir del ejercicio fiscal de 2023 y se aplica en la cuota íntegra autonómica."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no dice qué «tipo medio de gravamen» debe usarse (el general, el autonómico o una combinación) ni sobre qué base liquidable se calcula.",
+          "caso": "Un contribuyente con ayuda de 30.000 euros y un tipo medio general distinto del autonómico obtiene una deducción diferente según cuál de los dos tipos se aplique al importe integrado."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,23 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "severidad": "alta",
+      "motivo": "La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años)."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "severidad": "alta",
+      "motivo": "La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "topeDelIncrementoSumaOSustituyeLimiteConjunto",
+      "valido": true,
+      "nota": "La ambigüedad es real en la ley ('con límite de 35.000 euros' admite ambas lecturas) y el texto legal no la cierra, pero la guía AEAT la resuelve: el límite de 35.000 es el de la deducción total (45 %) en estos casos, independiente del de 20.000; por tanto la lectura por defecto de la ficha (suma, 55.000) es incorrecta y debería adoptarse la alternativa."
+    }
+  ]
+}

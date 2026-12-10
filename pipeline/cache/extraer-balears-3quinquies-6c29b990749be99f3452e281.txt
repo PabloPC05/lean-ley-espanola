@@ -1,0 +1,47 @@
+{
+  "articulo": "3quinquies",
+  "deducciones": [
+    {
+      "id": "subvencionesGuerraOrienteMedio",
+      "nombre": "Subvenciones por el impacto de la guerra en Oriente Medio",
+      "apartados": ["3quinquies.1", "3quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": [2026],
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe de la subvención o ayuda.",
+        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio durante el año 2026.",
+        "La deducción se aplica sobre el importe de la subvención o ayuda integrado en la base liquidable autonómica.",
+        "Si la subvención o ayuda forma parte de los rendimientos de actividades económicas, la base es la parte proporcional del rendimiento neto reducido que corresponda a la ayuda o subvención respecto del total de ingresos íntegros."
+      ],
+      "evidencias": [
+        {"campo": "ejercicios", "literal": "paliar el impacto provocado por la guerra en Oriente Medio durante el año 2026"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la base es el importe íntegro de la subvención o solo la parte efectivamente integrada en la base liquidable autonómica, ni si esa base puede superar el importe de la ayuda.",
+          "caso": "Subvención de 2.000 euros de la que solo 1.500 se integran en la base liquidable autonómica: no se sabe si el tipo medio se aplica sobre 2.000 o sobre 1.500."
+        },
+        {
+          "texto": "El año 2026 aparece ligado en el texto a la finalidad de las subvenciones, no al periodo impositivo en que se aplica la deducción, de modo que podría admitir ayudas percibidas en un ejercicio distinto de 2026.",
+          "caso": "Ayuda concedida en 2026 por daños de ese año pero cobrada e integrada en la base imponible de 2027: no queda claro si la deducción es aplicable en 2027."
+        },
+        {
+          "texto": "En el caso de actividades económicas, el texto no precisa si la «parte proporcional» se calcula por cada ayuda o sobre el conjunto de ayudas del ejercicio.",
+          "caso": "Dos subvenciones con ingresos íntegros distintos en el mismo ejercicio: el prorrateo conjunto y el individual dan importes de deducción diferentes."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

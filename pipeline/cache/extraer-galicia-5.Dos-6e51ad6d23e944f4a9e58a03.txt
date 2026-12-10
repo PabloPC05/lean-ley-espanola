@@ -1,0 +1,526 @@
+```json
+{
+  "articulo": "5.Dos",
+  "deducciones": [
+    {
+      "id": "nacimientoHijoBaseSuperior22000",
+      "nombre": "Nacimiento o adopción de hijo con base imponible superior a 22.000 euros",
+      "apartados": ["5.Dos.1", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo del impuesto",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [
+        {
+          "si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Para el incremento del 20 % hay que residir en un municipio de menos de 5.000 habitantes o en un municipio resultante de un procedimiento de fusión o incorporación.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "a) 300 euros"},
+        {"campo": "limite_renta.desde", "literal": "sea mayor o igual de 22.000,01 euros"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[1].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[1].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "nacimientoPartoMultipleBaseSuperior22000",
+      "nombre": "Nacimiento o adopción en parto múltiple con base imponible superior a 22.000 euros",
+      "apartados": ["5.Dos.1", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en un mismo parto o adopción múltiple en el período impositivo que conviva con el contribuyente en la fecha de devengo del impuesto",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": "nacimientoHijoBaseSuperior22000",
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [
+        {
+          "si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "Debe tratarse de un parto o una adopción múltiple: dos o más hijos nacidos o adoptados en el mismo período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Para el incremento del 20 % hay que residir en un municipio de menos de 5.000 habitantes o en un municipio resultante de un procedimiento de fusión o incorporación.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo"},
+        {"campo": "limite_renta.desde", "literal": "sea mayor o igual de 22.000,01 euros"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[1].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[1].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "La variante de 360 euros depende del parto múltiple, un dato que no está entre los que se pueden expresar como condición (solo el número de hijos); el texto tampoco aclara si el parto múltiple excluye la cuantía de 300 euros.",
+          "caso": "Familia con un tercer hijo nacido en un parto único y base imponible de 25.000 euros: si se mirara solo el número de hijos se aplicaría la variante de 360 euros en lugar de 300."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoPrimerHijoBaseHasta22000",
+      "nombre": "Nacimiento o adopción de hijo con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.1", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo del impuesto, cuando no sea el segundo ni el tercero o siguientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [
+        {
+          "si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Para el incremento del 20 % hay que residir en un municipio de menos de 5.000 habitantes o en un municipio resultante de un procedimiento de fusión o incorporación.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "b) 360 euros"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[1].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[1].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si las cuantías de 360, 1.200 y 2.400 euros son alternativas para un mismo hijo según el número de orden o si se suman por cada hijo nacido en el período, ni si «segundo hijo» cuenta solo los nacidos en el período o todos los hijos de la familia; por eso esta ficha no lleva condición de número de hijos.",
+          "caso": "Familia con dos hijos nacidos en el mismo período impositivo y base imponible de 20.000 euros: cabe leer 360 + 1.200 = 1.560 euros o solo 1.200 euros."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoSegundoHijoBaseHasta22000",
+      "nombre": "Nacimiento o adopción del segundo hijo con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.1", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo del impuesto y que sea el segundo hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "hijos", "comparacion": "desde", "valor": 2}],
+        [{"dato": "hijos", "comparacion": "hasta", "valor": 2}]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Para el incremento del 20 % hay que residir en un municipio de menos de 5.000 habitantes o en un municipio resultante de un procedimiento de fusión o incorporación.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "si se trata del segundo hijo"},
+        {"campo": "condiciones[1][0].valor", "literal": "si se trata del segundo hijo"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[1].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[1].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "nacimientoTercerHijoBaseHasta22000",
+      "nombre": "Nacimiento o adopción del tercer hijo o siguientes con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.1", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 2400,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo del impuesto y que sea el tercer hijo o un hijo posterior",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "hijos", "comparacion": "desde", "valor": 3}]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Para el incremento del 20 % hay que residir en un municipio de menos de 5.000 habitantes o en un municipio resultante de un procedimiento de fusión o incorporación.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "de 2.400 si se trata del tercer hijo o siguientes"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "si se trata del tercer hijo"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "en municipios de menos de 5.000 habitantes"},
+        {"campo": "incrementos[1].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[1].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si «tercer hijo o siguientes» cuenta los hijos nacidos en el período o todos los hijos de la familia, ni si la cuantía se aplica por cada hijo desde el tercero.",
+          "caso": "Familia con un cuarto hijo nacido en el período y base imponible de 20.000 euros: el texto permite 2.400 euros por ese hijo o una sola cuantía de 2.400 euros para todos los hijos de ese orden."
+        }
+      ]
+    },
+    {
+      "id": "periodoSiguienteHijoBaseEntre22000Y31000",
+      "nombre": "Nacimiento o adopción de hijo en los dos períodos siguientes con base imponible entre 22.000,01 y 31.000 euros",
+      "apartados": ["5.Dos.2", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado que conviva con el contribuyente en la fecha de devengo de cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 31000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "La deducción se aplica en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "a) 300 euros"},
+        {"campo": "limite_renta.individual", "literal": "esté comprendida entre 22.000,01 y 31.000 euros"},
+        {"campo": "limite_renta.desde", "literal": "esté comprendida entre 22.000,01 y 31.000 euros"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El incremento del 20 % por residir en municipios de menos de 5.000 habitantes se regula al final del apartado 1 y el texto no dice si alcanza a las cuantías de los dos períodos impositivos siguientes.",
+          "caso": "Contribuyente de un municipio de 4.000 habitantes en el primer período siguiente al nacimiento: 300 euros o 360 euros."
+        }
+      ]
+    },
+    {
+      "id": "periodoSiguientePrimerHijoBaseHasta22000",
+      "nombre": "Primer hijo en los dos períodos siguientes con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.2", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado que conviva con el contribuyente en la fecha de devengo de cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción, cuando no sea el segundo ni el tercero o siguientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "La deducción se aplica en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "b) 360 euros"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El incremento del 20 % por residir en municipios de menos de 5.000 habitantes se regula al final del apartado 1 y el texto no dice si alcanza a las cuantías de los dos períodos impositivos siguientes.",
+          "caso": "Contribuyente de un municipio de 4.000 habitantes en el primer período siguiente al nacimiento: 360 euros o 432 euros."
+        }
+      ]
+    },
+    {
+      "id": "periodoSiguienteSegundoHijoBaseHasta22000",
+      "nombre": "Segundo hijo en los dos períodos siguientes con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.2", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado que conviva con el contribuyente en la fecha de devengo de cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción y que sea el segundo hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "hijos", "comparacion": "desde", "valor": 2}],
+        [{"dato": "hijos", "comparacion": "hasta", "valor": 2}]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "La deducción se aplica en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "si se trata del segundo hijo"},
+        {"campo": "condiciones[1][0].valor", "literal": "si se trata del segundo hijo"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "periodoSiguienteTercerHijoBaseHasta22000",
+      "nombre": "Tercer hijo o siguientes en los dos períodos siguientes con base imponible hasta 22.000 euros",
+      "apartados": ["5.Dos.2", "5.Dos.3", "5.Dos.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 2400,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado que conviva con el contribuyente en la fecha de devengo de cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción y que sea el tercer hijo o un hijo posterior",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "hijos", "comparacion": "desde", "valor": 3}]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "La deducción se aplica en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "La discapacidad del 33 % o superior que duplica la cuantía es la del hijo nacido o adoptado."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "de 2.400 si se trata del tercer hijo o siguientes"},
+        {"campo": "limite_renta.individual", "literal": "sea menor o igual a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "si se trata del tercer hijo"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": []
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

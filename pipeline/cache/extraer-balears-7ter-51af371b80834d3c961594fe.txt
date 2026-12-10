@@ -1,0 +1,100 @@
+{
+  "articulo": "7ter",
+  "deducciones": [
+    {
+      "id": "viviendaTransporteDificilCobertura",
+      "nombre": "Vivienda o transporte interinsular para personal con complemento de difícil cobertura",
+      "apartados": ["7ter.1", "7ter.3", "7ter.4"],
+      "encaja": false,
+      "motivo_no_encaja": "El tope de la deducción no es un único importe: son 2.000 euros si la base imponible total no supera 33.000 euros (individual) o 52.800 euros (conjunta) y 1.000 euros si no supera 52.800 euros (individual) o 84.480 euros (conjunta). El tope depende de un segundo umbral de renta que la ficha solo puede recoger con un umbral y un importe, así que se rellena el primer escalón y no se inventa el segundo.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Percibir el complemento de difícil o de muy difícil cobertura previsto en la legislación aplicable al sector público de la Administración de la comunidad autónoma de las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo.",
+        "Satisfacer durante el ejercicio gastos de adquisición, construcción o alquiler de la vivienda en las Illes Balears, o de transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción, solo son deducibles los intereses inherentes a préstamos con garantía hipotecaria de la vivienda construida o adquirida."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija una base máxima de gasto ni aclara si el 40 % se aplica al conjunto de los gastos de vivienda y de transporte o solo a una de las dos partidas.",
+          "caso": "Contribuyente con 9.000 euros de alquiler y 1.200 euros de vuelos interinsulares: el texto no permite saber si la base de la deducción es 10.200 euros o únicamente una de las dos partidas."
+        },
+        {
+          "texto": "El texto exige percibir el complemento todo el periodo o más de la mitad, pero no dice si la deducción se reduce en la parte proporcional cuando el complemento se percibe solo una parte del periodo impositivo.",
+          "caso": "Complemento percibido del 1 de enero al 31 de julio de un año natural: el texto no aclara si la deducción es íntegra o proporcional a esos meses."
+        }
+      ]
+    },
+    {
+      "id": "viviendaTransportePoliciaGuardiaCivil",
+      "nombre": "Vivienda o transporte interinsular para Policía Nacional y Guardia Civil destinados en las Illes Balears",
+      "apartados": ["7ter.2", "7ter.3", "7ter.5"],
+      "encaja": false,
+      "motivo_no_encaja": "El tope no se puede expresar con un importe único: además del escalón de base imponible (2.000 euros hasta 33.000/52.800 euros y 1.000 euros hasta 52.800/84.480 euros), los límites máximos se reducen un 30 % con destino efectivo en Mallorca y se incrementan un 30 % con destino en Formentera, y se prorratean por días cuando hay destino en varias islas. La ficha recoge el tope base de 2.000 euros y no calcula los ajustes por isla.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Ocupar un puesto de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo.",
+        "Destinar los gastos satisfechos en el ejercicio a la adquisición, construcción o alquiler de la vivienda en las Illes Balears o al transporte aéreo o marítimo interinsular."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice cómo se combina el prorrateo por días de destino en distintas islas con el escalón de base imponible, ni sobre qué importe se aplica el ajuste del 30 %.",
+          "caso": "Guardia civil destinado 90 días en Mallorca y 275 días en Menorca, con base imponible total de 45.000 euros: no se sabe si parte de 1.000 euros ni qué parte del tope se reduce por los días en Mallorca."
+        },
+        {
+          "texto": "El texto no aclara si, con destino en Mallorca y Formentera en el mismo periodo impositivo, se promedian por días los límites ya reducido e incrementado o si primero se prorratea el límite base y después se aplica el 30 %.",
+          "caso": "Destino 120 días en Mallorca y 245 días en Formentera: el resultado difiere según se prorrateen 1.400 y 2.600 euros o se aplique el 30 % al tope prorrateado."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

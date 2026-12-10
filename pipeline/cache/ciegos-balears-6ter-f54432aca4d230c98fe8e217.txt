@@ -1,0 +1,43 @@
+```json
+{"casos": [
+{"deduccion": "nacimientoPrimerHijo", "datos": {"unidades": 1, "base_imponible": 52800.00, "conjunta": false}, "importe_esperado": 900.00, "razonamiento": "Base 52.800,00 = límite individual, no lo supera: 900 € íntegros."},
+{"deduccion": "nacimientoPrimerHijo", "datos": {"unidades": 1, "base_imponible": 52800.01, "conjunta": false}, "importe_esperado": 450.00, "razonamiento": "52.800,01 supera el límite por un céntimo: 50 % de 900 = 450."},
+{"deduccion": "nacimientoPrimerHijo", "datos": {"unidades": 1, "base_imponible": 35000.00, "conjunta": false, "compartida": true}, "importe_esperado": 450.00, "razonamiento": "Dos progenitores con derecho sin conjunta: 900 × 50 % = 450 para cada uno."},
+{"deduccion": "nacimientoPrimerHijo", "datos": {"unidades": 1, "base_imponible": 84480.00, "conjunta": true}, "importe_esperado": 900.00, "razonamiento": "Conjunta con base 84.480,00 = límite conjunto: 900 € íntegros (no hay reparto al 50 %)."},
+
+{"deduccion": "nacimientoSegundoHijo", "datos": {"unidades": 1, "base_imponible": 52800.01, "conjunta": false}, "importe_esperado": 600.00, "razonamiento": "Supera el límite individual: 50 % de 1.200 = 600."},
+{"deduccion": "nacimientoSegundoHijo", "datos": {"unidades": 1, "base_imponible": 84480.01, "conjunta": true}, "importe_esperado": 600.00, "razonamiento": "Conjunta que supera 84.480 por un céntimo: 50 % de 1.200 = 600."},
+{"deduccion": "nacimientoSegundoHijo", "datos": {"unidades": 1, "base_imponible": 40000.00, "conjunta": false, "compartida": true}, "importe_esperado": 600.00, "razonamiento": "Dos progenitores con derecho, no conjunta: 1.200 × 50 % = 600."},
+{"deduccion": "nacimientoSegundoHijo", "datos": {"unidades": 1, "base_imponible": 30000.00, "conjunta": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Percibe una ayuda autonómica por nacimiento: deducción incompatible, 0."},
+
+{"deduccion": "nacimientoTercerHijo", "datos": {"unidades": 1, "base_imponible": 52800.00, "conjunta": false}, "importe_esperado": 1500.00, "razonamiento": "Base justo en el límite individual: 1.500 € íntegros."},
+{"deduccion": "nacimientoTercerHijo", "datos": {"unidades": 1, "base_imponible": 70000.00, "conjunta": false, "compartida": true}, "importe_esperado": 375.00, "razonamiento": "Supera el límite (50 %) y hay reparto entre dos (50 %): 1.500 × 0,5 × 0,5 = 375."},
+{"deduccion": "nacimientoTercerHijo", "datos": {"unidades": 1, "base_imponible": 84480.00, "conjunta": true}, "importe_esperado": 1500.00, "razonamiento": "Conjunta en el límite de 84.480,00: 1.500 € íntegros."},
+{"deduccion": "nacimientoTercerHijo", "datos": {"unidades": 1, "base_imponible": 100000.00, "conjunta": false}, "importe_esperado": 750.00, "razonamiento": "Un solo progenitor con derecho, base 100.000 > 52.800: 50 % de 1.500 = 750."},
+
+{"deduccion": "nacimientoCuartoHijoSiguientes", "datos": {"unidades": 1, "base_imponible": 52800.00, "conjunta": false}, "importe_esperado": 1800.00, "razonamiento": "Cuarto hijo, base en el límite individual: 1.800 €."},
+{"deduccion": "nacimientoCuartoHijoSiguientes", "datos": {"unidades": 2, "base_imponible": 52800.01, "conjunta": false}, "importe_esperado": 1800.00, "razonamiento": "Dos nacimientos que ocupan 4.º y 5.º lugar, base un céntimo por encima: 2 × (1.800 × 50 %) = 1.800."},
+{"deduccion": "nacimientoCuartoHijoSiguientes", "datos": {"unidades": 1, "base_imponible": 84480.01, "conjunta": true}, "importe_esperado": 900.00, "razonamiento": "Conjunta que supera 84.480: 50 % de 1.800 = 900."},
+{"deduccion": "nacimientoCuartoHijoSiguientes", "datos": {"unidades": 1, "base_imponible": 45000.00, "conjunta": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "No fue residente fiscal en Illes Balears el ejercicio anterior: 0."},
+
+{"deduccion": "nacimientoPrimerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.00, "conjunta": false}, "importe_esperado": 900.00, "razonamiento": "Límite individual incrementado 20 % = 63.360; justo en el límite: 900 €."},
+{"deduccion": "nacimientoPrimerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.01, "conjunta": false}, "importe_esperado": 450.00, "razonamiento": "Supera 63.360,00 por un céntimo: 50 % de 900 = 450."},
+{"deduccion": "nacimientoPrimerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 101376.00, "conjunta": true}, "importe_esperado": 900.00, "razonamiento": "Conjunta en el límite incrementado 101.376,00 (84.480 × 1,2): 900 €."},
+{"deduccion": "nacimientoPrimerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 30000.00, "conjunta": false, "compartida": true}, "importe_esperado": 450.00, "razonamiento": "Dos progenitores con derecho sin conjunta: 900 × 50 % = 450."},
+
+{"deduccion": "nacimientoSegundoHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 55000.00, "conjunta": false}, "importe_esperado": 1200.00, "razonamiento": "55.000 supera los 52.800 generales pero no los 63.360 de familia numerosa: 1.200 € íntegros."},
+{"deduccion": "nacimientoSegundoHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.01, "conjunta": false}, "importe_esperado": 600.00, "razonamiento": "Un céntimo por encima de 63.360: 50 % de 1.200 = 600."},
+{"deduccion": "nacimientoSegundoHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 101376.01, "conjunta": true}, "importe_esperado": 600.00, "razonamiento": "Conjunta que supera 101.376,00: 50 % de 1.200 = 600."},
+{"deduccion": "nacimientoSegundoHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 20000.00, "conjunta": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La unidad familiar no es numerosa ni monoparental: falta el requisito, 0."},
+
+{"deduccion": "nacimientoTercerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 52900.00, "conjunta": false}, "importe_esperado": 1500.00, "razonamiento": "52.900 > 52.800 pero < 63.360 (límite incrementado): 1.500 € íntegros."},
+{"deduccion": "nacimientoTercerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.01, "conjunta": false}, "importe_esperado": 750.00, "razonamiento": "Supera el límite incrementado: 50 % de 1.500 = 750."},
+{"deduccion": "nacimientoTercerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 90000.00, "conjunta": true}, "importe_esperado": 1500.00, "razonamiento": "90.000 > 84.480 pero < 101.376 (límite conjunto incrementado): 1.500 € íntegros."},
+{"deduccion": "nacimientoTercerHijoFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 70000.00, "conjunta": false, "compartida": true}, "importe_esperado": 375.00, "razonamiento": "Supera el límite (50 %) y dos progenitores se reparten (50 %): 1.500 × 0,25 = 375."},
+
+{"deduccion": "nacimientoCuartoHijoSiguientesFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.00, "conjunta": false}, "importe_esperado": 1800.00, "razonamiento": "Cuarto hijo, base justo en 63.360 (límite incrementado): 1.800 €."},
+{"deduccion": "nacimientoCuartoHijoSiguientesFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 63360.01, "conjunta": false}, "importe_esperado": 900.00, "razonamiento": "Un céntimo por encima de 63.360: 50 % de 1.800 = 900."},
+{"deduccion": "nacimientoCuartoHijoSiguientesFamiliasNumerosasMonoparentales", "datos": {"unidades": 1, "base_imponible": 101376.01, "conjunta": true}, "importe_esperado": 900.00, "razonamiento": "Conjunta que supera 101.376,00: 50 % de 1.800 = 900."},
+{"deduccion": "nacimientoCuartoHijoSiguientesFamiliasNumerosasMonoparentales", "datos": {"unidades": 2, "base_imponible": 63360.00, "conjunta": false}, "importe_esperado": 3600.00, "razonamiento": "Dos nacimientos que ocupan 4.º y 5.º lugar, base en el límite: 2 × 1.800 = 3.600."}
+]}
+```

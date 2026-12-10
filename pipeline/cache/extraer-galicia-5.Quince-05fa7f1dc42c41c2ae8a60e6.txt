@@ -1,0 +1,56 @@
+{
+  "articulo": "5.Quince",
+  "deducciones": [
+    {
+      "id": "inversionEmpresasActividadesAgrarias",
+      "nombre": "Inversión en empresas que desarrollan actividades agrarias",
+      "apartados": ["5.Quince.1", "5.Quince.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["5.Nueve", "5.Diez", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las cantidades deben destinarse en el ejercicio a alguna de las inversiones de las letras a), b) y c): capital social o aportaciones a reservas de sociedades de fomento forestal y de gestión conjunta, entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra con objeto exclusivo agrario y entidades de movilización o recuperación de tierras agrarias; préstamos y garantías personales a favor de esas entidades; y aportaciones de socios capitalistas a cuentas en participación cuyo partícipe gestor sea una de esas entidades.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.",
+        "Las inversiones deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cinco años, computado desde el día siguiente a la formalización en escritura pública.",
+        "En las operaciones de financiación, el plazo de vencimiento debe ser igual o superior a cinco años y no se puede amortizar más del 20 % anual del importe del principal.",
+        "Durante esos cinco años deben mantenerse las garantías constituidas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección, ni mantener relación laboral con la entidad, durante diez años, salvo en sociedades laborales o sociedades cooperativas."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara a qué se refiere el «límite conjunto» ni a quién se imputa: si es un tope único del ejercicio que se reparte entre todas las inversiones de las letras a), b) y c), o si se aplica a cada contribuyente o a cada unidad familiar con derecho.", "caso": "Un contribuyente que aporta 60.000 euros en capital social y 60.000 euros en préstamos a la misma entidad: si el tope es conjunto para todas las inversiones, deduce 20.000 euros; si fuera por operación, la cifra cambiaría. Y dos hermanos de unidades familiares distintas que invierten en la misma ampliación de capital: con la lectura por unidad familiar cada uno deduce hasta 20.000 euros; con un tope único compartido entre todos los partícipes de la operación, solo 20.000 euros entre ambos."},
+        {"texto": "No se fija base máxima de deducción ni tope expresado en porcentaje de la cuota íntegra autonómica; el único límite cuantitativo es el importe conjunto.", "caso": "Una aportación de 150.000 euros con cuota íntegra autonómica de 5.000 euros: la deducción resultante (20 % = 30.000 euros) queda en 20.000 euros por el tope, y la parte no aplicada depende de la cuota líquida, extremo que el texto no regula."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "El texto fija un único importe máximo de 20.000 euros, calificado de «conjunto», sin dar una cifra distinta para la tributación conjunta ni por contribuyente de la unidad familiar, por lo que no procede crear un tope de conjunta ni un tope por unidad diferenciado."},
+    {"disparador": "incompatibilidad", "motivo": "La incompatibilidad con los números nueve, diez y once sí se estructura en incompatible_con, pero los apartados citables de esta unidad son solo 5.Quince.1 y 5.Quince.2, de modo que las referencias quedan fuera de los apartados formalizados y no generan ficha propia."},
+    {"disparador": "ejercicios siguientes", "motivo": "Los plazos de cinco y diez años se refieren al mantenimiento de la inversión, de las garantías y al vencimiento de la financiación, y a la prohibición de funciones ejecutivas; no son arrastre de la deducción no aplicada ni reparto de la deducción entre ejercicios."},
+    {"disparador": "habitantes/municipio", "motivo": "La referencia a Galicia es territorial (tierras y entidades agrarias gallegas) y no incorpora umbral de habitantes ni magnitud municipal."}
+  ]
+}

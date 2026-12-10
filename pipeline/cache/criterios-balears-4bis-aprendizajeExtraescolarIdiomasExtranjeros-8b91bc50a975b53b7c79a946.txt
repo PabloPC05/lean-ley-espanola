@@ -1,0 +1,29 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "prorrateoDelTopePorHijoEntreLosPadres",
+      "pregunta": "El texto no dice si el prorrateo por partes iguales reduce también el tope de 110 euros por hijo o solo la base de gastos.",
+      "lectura_adoptada": "El prorrateo alcanza a la deducción ya limitada, de modo que los 110 euros por hijo se reparten entre los padres y cada uno aplica como máximo 55 euros por hijo.",
+      "lectura_alternativa": "El prorrateo solo reparte los importes destinados al aprendizaje, mientras que el tope de 110 euros por hijo se aplica íntegro en cada declaración.",
+      "cambios": {
+        "se_prorratea": false,
+        "cuantia.tope_por_unidad": 110
+      },
+      "caso": "Matrimonio con dos hijos que tributa individualmente y gasta 2.000 euros por hijo: prorrateando el tope, cada cónyuge deduce 110 euros (55 por hijo); con el tope íntegro en cada declaración, cada cónyuge deduce 220 euros (110 por hijo)."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "limitePorHijoNoPorDeclaracion",
+      "pregunta": "El texto no dice expresamente si el tope de 110 euros se multiplica por el número de hijos en tributación conjunta.",
+      "lectura_adoptada": "El límite es de 110 euros por hijo, también en tributación conjunta, de modo que tres hijos permiten hasta 330 euros.",
+      "lectura_alternativa": null,
+      "cambios": {},
+      "caso": "Declaración conjunta con tres hijos y 2.000 euros de gasto por hijo: la ficha topa en 330 euros (110 por cada hijo). La lectura de 110 euros en total no es sostenible, porque el precepto dice «por hijo» sin excepción para la tributación conjunta."
+    }
+  ]
+}
+```

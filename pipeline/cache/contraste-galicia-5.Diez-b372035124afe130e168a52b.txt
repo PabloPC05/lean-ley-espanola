@@ -1,0 +1,115 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha fija el tope en cuantia.tope_individual = 20.000 euros y deja tope_conjunta vacío, como si cada modalidad tuviera su propio tope, mientras que la guía habla de un límite conjunto de 20.000 euros para la inversión y para el préstamo o garantía.",
+      "cita_guia": "Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, las siguientes cantidades:",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "prestamoGarantiaEntidadesNuevas",
+      "que": "La ficha vuelve a poner 20.000 euros como tope_individual propio y tope_conjunta null, de forma que sumada a la ficha de inversión permitiría 40.000 euros, cuando la guía y la ley fijan un único límite conjunto de 20.000 euros para las dos modalidades del mismo número.",
+      "cita_guia": "Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, las siguientes cantidades:",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha se queda en el 30 % con tope de 20.000 euros y deja incrementos vacío, mientras que la guía aplica un 45 % con un límite de 35.000 euros cuando la sociedad es pyme innovadora, iniciativa de empleo de base tecnológica o está participada por universidades u organismos de investigación.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "prestamoGarantiaEntidadesNuevas",
+      "que": "La ficha no exige, para el préstamo o garantía otorgado en el ejercicio de una ampliación de capital, que la sociedad se hubiera constituido en los tres años anteriores a la ampliación ni que incremente su plantilla media en Galicia, requisito que la guía extiende expresamente a esta modalidad.",
+      "cita_guia": "el préstamo o garantía se hubiese realizado en el ejercicio de una ampliación, la sociedad mercantil debió haber sido constituida en los tres años anteriores a la fecha de esta ampliación",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "prestamoGarantiaEntidadesNuevas",
+      "que": "La ficha exige una persona ocupada con contrato de duración mínima de un año pero omite el plazo para formalizarlo, que la guía sitúa dentro de los dos años siguientes a la constitución o ampliación.",
+      "cita_guia": "El contrato tendrá una duración mínima de un año y deberá formalizarse dentro de los dos años siguientes a la constitución o ampliación, salvo en el caso de sociedades laborales o sociedades cooperativas.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha pide incrementar la plantilla media en al menos una persona respecto de los doce meses anteriores y mantenerla otro periodo de doce meses, pero no fija la ventana de veinticuatro meses siguientes al inicio del periodo impositivo del Impuesto sobre Sociedades en que se hizo la ampliación.",
+      "cita_guia": "durante los veinticuatro meses siguientes a la fecha del inicio del período impositivo del Impuesto sobre Sociedades en el que se realizó la ampliación, su plantilla media con residencia habitual en Galicia debió haberse incrementado, al menos, en una persona respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "limiteIncrementoIndependiente",
+      "pregunta": "La ley dice que la deducción puede incrementarse «en un 15 % adicional, con límite de 35.000 euros», sin aclarar si ese límite sustituye al general de 20.000 o se suma a él.",
+      "lectura_guia": "El límite de 35.000 euros del incremento es independiente del general, de modo que en el mismo ejercicio caben 20.000 euros por la deducción general más 35.000 por el incremento, 55.000 en total.",
+      "lectura_otra": "El límite de 35.000 euros absorbe el general cuando concurre la circunstancia, con un tope único de 35.000 euros por ejercicio y contribuyente.",
+      "cambios_para_guia": {
+        "incrementos": "[{tipo: 'porcentual', porcentaje: 15, tope_individual: 35000, independiente_del_general: true}]"
+      },
+      "cambios_para_otra": {
+        "incrementos": "[{tipo: 'porcentual', porcentaje: 15, tope_individual: 35000, independiente_del_general: false}]",
+        "cuantia.tope_individual": 35000
+      },
+      "caso": "Inversión de 200.000 euros en una pyme innovadora: el 45 % son 90.000 euros, que con la lectura de la guía quedan en 20.000 + 35.000 = 55.000 euros y con la otra lectura en 35.000 euros.",
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "incrementoEnPuntosSobreLaBase",
+      "pregunta": "La ley dice que la deducción «podrá incrementarse en un 15 % adicional», sin precisar si es un 15 % más sobre la cuota deducible o quince puntos más sobre la base.",
+      "lectura_guia": "Son quince puntos porcentuales sobre la base: el tipo aplicable pasa del 30 % al 45 %.",
+      "lectura_otra": "Es un 15 % más sobre la deducción ya calculada, esto es, un 30 % incrementado en su 15 %, que no da 45 % de la base sino un tipo efectivo inferior.",
+      "cambios_para_guia": {
+        "incrementos": "[{tipo: 'porcentual', porcentaje: 15, base_del_incremento: 'la base de la inversión (30 % + 15 % = 45 %)'}]"
+      },
+      "cambios_para_otra": {
+        "incrementos": "[{tipo: 'porcentual', porcentaje: 15, base_del_incremento: 'la cuota deducible del 30 %, no la base de la inversión'}]"
+      },
+      "caso": "Inversión de 100.000 euros en una IEBT: con la guía la deducción es el 45 % = 45.000 euros, y con la otra lectura el 30 % = 30.000 euros más su 15 % = 34.500 euros.",
+      "cita_guia": "el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)"
+    },
+    {
+      "ficha": "prestamoGarantiaEntidadesNuevas",
+      "criterio": "incrementoSoloEnCapital",
+      "pregunta": "El apartado 2 se refiere a «las deducciones reguladas en el número anterior» en plural, pero las tres circunstancias que lo activan se refieren solo a la adquisición de acciones o participaciones, así que la ley no aclara si el 15 % alcanza a préstamos y garantías.",
+      "lectura_guia": "El incremento solo juega en la inversión en capital: la guía atribuye el 45 % a «las inversiones» que cumplen las circunstancias y no lo menciona al describir préstamos y garantías.",
+      "lectura_otra": "El incremento alcanza también a la base de los préstamos y garantías, porque el apartado 2 dice que se incrementan todas las deducciones del apartado 1.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": "[{tipo: 'porcentual', porcentaje: 15, tope_individual: 35000}]"
+      },
+      "caso": "Préstamo de 100.000 euros a una pyme innovadora: con la guía la deducción es el 30 % = 30.000 euros con el tope conjunto de 20.000 euros, y con la otra lectura el 45 % = 45.000 euros con tope de 35.000 euros.",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "datos": {
+        "gasto": 100000,
+        "requisitos": true
+      },
+      "importe": 20000,
+      "cita_guia": "Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, las siguientes cantidades:"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "datos": {
+        "gasto": 200000,
+        "requisitos": true
+      },
+      "importe": 55000,
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+    },
+    {
+      "ficha": "prestamoGarantiaEntidadesNuevas",
+      "datos": {
+        "gasto": 100000,
+        "requisitos": true
+      },
+      "importe": 20000,
+      "cita_guia": "se podrá deducir el 30 por 100 de las cantidades prestadas durante el ejercicio, así como de las cantidades garantizadas personalmente por el contribuyente"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "que": "La ficha agrupa la edad de 35 años o menos y los dos o más hijos como dos alternativas de las que basta cumplir una, mientras la guía mantiene el requisito de edad como condición general y solo eleva el porcentaje al 20 % cuando además hay dos o más hijos menores, de modo que un arrendatario de 40 años con dos hijos menores obtiene 600 euros con la ficha y 0 euros con la guía.",
+      "cita_guia": "Que la edad del contribuyente sea igual o inferior a 35 años en la fecha de devengo del impuesto (normalmente, el 31 de diciembre). En caso de tributación conjunta, deberá cumplir este requisito al menos uno de los cónyuges o, en su caso, el padre o la madre.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "que": "La ficha exige que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 % para duplicar la cuantía, mientras la guía da por acreditado ese grado, sin certificado de grado, a los pensionistas de incapacidad permanente total, absoluta o gran invalidez y a determinados supuestos de dependencia.",
+      "cita_guia": "se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "baseImponibleGeneralYAhorro",
+      "pregunta": "La ley habla de «la base imponible del período» en singular y no aclara, con la base general y la del ahorro ya separadas, si el umbral de 22.000 euros se mide sobre una sola de ellas o sobre su suma.",
+      "lectura_guia": "Se mide sobre la suma de las bases imponibles general y del ahorro, casillas 0435 y 0460, y el límite es único tanto en individual como en conjunta.",
+      "lectura_otra": "Se mide solo sobre la base imponible general, de modo que las rentas del ahorro no hacen perder la deducción.",
+      "cambios_para_guia": {
+        "limite_renta.magnitud": "suma de las bases imponibles general y del ahorro (casillas 0435 y 0460), antes de la aplicación de las reducciones por mínimo personal o familiar"
+      },
+      "cambios_para_otra": {
+        "limite_renta.magnitud": "base imponible general del período, antes de la aplicación de las reducciones por mínimo personal o familiar"
+      },
+      "caso": "Alquiler de 3.000 euros con base general de 20.000 euros y base del ahorro de 5.000 euros: con la guía la suma (25.000 euros) supera el umbral y la deducción es 0 euros; con la otra lectura la base general (20.000 euros) no lo supera y la deducción es 300 euros.",
+      "cita_guia": "Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere el importe de 22.000 euros, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "prorrateoGanancialesContratoAUnTitular",
+      "pregunta": "La ley solo prorratea «cuando dos contribuyentes tengan derecho» a la deducción y no aclara si el cónyuge no arrendatario tiene derecho cuando el contrato está a nombre de uno solo y el matrimonio es de gananciales.",
+      "lectura_guia": "En gananciales la deducción corresponde por partes iguales a los dos cónyuges aunque el contrato esté solo a nombre de uno de ellos.",
+      "lectura_otra": "Solo deduce quien es titular del contrato de arrendamiento; el cónyuge no titular carece de derecho y no hay prorrateo.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "se_prorratea": false
+      },
+      "caso": "Matrimonio en gananciales con contrato a nombre de uno y alquiler de 3.000 euros: con la guía cada cónyuge resta 150 euros (300 euros en total); con la otra lectura el titular resta 300 euros y el otro cónyuge 0 euros.",
+      "cita_guia": "Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno de ellos."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "duplicacionDiscapacidadAlcanzaTope",
+      "pregunta": "La ley dice que «las cuantías fijadas por esta deducción se duplicarán» sin precisar si la duplicación alcanza también al límite de 300 euros por contrato o solo al porcentaje del 10 %.",
+      "lectura_guia": "Se duplican las dos cuantías: el porcentaje pasa al 20 % y el límite máximo a 600 euros por contrato y año.",
+      "lectura_otra": "Solo se duplica el porcentaje y el tope sigue siendo de 300 euros por contrato, por lo que la duplicación apenas cambia el resultado.",
+      "cambios_para_guia": {
+        "incrementos[0].aumento_tope_porcentaje": 100
+      },
+      "cambios_para_otra": {},
+      "caso": "Alquiler de 5.000 euros con grado de discapacidad del 40 %: con la guía el 20 % son 1.000 euros y el tope duplicado deja la deducción en 600 euros; con la otra lectura el tope sigue en 300 euros.",
+      "cita_guia": "Las cuantías fijadas para esta deducción se duplicarán en caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 por 100."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "topeUnicoEnConjunta",
+      "pregunta": "La ley fija el límite de 300 euros «por contrato de arrendamiento» sin decir si en tributación conjunta se aplica una sola vez o una por cada contribuyente con derecho.",
+      "lectura_guia": "Hay un único límite de 300 euros por contrato y año, idéntico en tributación individual y en conjunta.",
+      "lectura_otra": "El límite opera por contribuyente con derecho, de modo que una declaración conjunta de dos arrendatarios alcanza 600 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 600
+      },
+      "caso": "Matrimonio que declara conjuntamente con un alquiler de 3.000 euros: con la guía la deducción es de 300 euros una sola vez; con la otra lectura, de 600 euros.",
+      "cita_guia": "Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "plazoDepositoFianza",
+      "pregunta": "La ley exige haber constituido el depósito de la fianza pero no fija hasta qué momento puede hacerse sin perder la deducción.",
+      "lectura_guia": "El depósito o la denuncia deben haberse producido antes de presentar la autoliquidación o de que termine el plazo voluntario de presentación.",
+      "lectura_otra": "Basta con que el depósito exista cuando se compruebe la deducción, aunque se haya constituido después de presentar la autoliquidación.",
+      "cambios_para_guia": {
+        "requisitos[2]": "Se constituyó el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o se posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora, antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+      },
+      "cambios_para_otra": {},
+      "caso": "Arrendatario de 30 años con alquiler de 3.000 euros que deposita la fianza en el Instituto Gallego de la Vivienda y Suelo tres meses después de presentar la autoliquidación: con la guía la deducción es 0 euros; con la otra lectura, 300 euros.",
+      "cita_guia": "El contribuyente deberá acreditar, si es objeto de comprobación, que la fianza fue depositada o la denuncia fue presentada antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "criterio": "hijosMenoresDeEdad",
+      "pregunta": "La ley exige dos o más hijos menores de edad, pero el dato estructurado «hijos» de la ficha cuenta todos los hijos, y la ley no precisa el momento en que se mide la minoría de edad.",
+      "lectura_guia": "Solo cuentan los hijos menores de edad: con dos o más de ellos el porcentaje sube al 20 % y el límite a 600 euros.",
+      "lectura_otra": "Se computan todos los hijos con independencia de su edad, de modo que dos hijos mayores de edad también elevan el porcentaje y el límite.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [
+            {
+              "dato": "edad",
+              "comparacion": "hasta",
+              "valor": 35
+            }
+          ],
+          [
+            {
+              "dato": "hijos_menores",
+              "comparacion": "desde",
+              "valor": 2
+            }
+          ]
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Arrendatario de 30 años con dos hijos de 20 y 22 años y alquiler de 3.000 euros: con la guía se queda en el 10 % y resta 300 euros; con la otra lectura aplica el 20 % y resta 600 euros.",
+      "cita_guia": "Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "criterio": "topeUnicoEnConjunta",
+      "pregunta": "La ley eleva el límite a 600 euros «si tiene dos o más hijos menores» sin aclarar si en tributación conjunta ese tope se aplica una sola vez o una por cada progenitor con derecho.",
+      "lectura_guia": "El tope de 600 euros es único por contrato y año, igual en tributación individual y en conjunta.",
+      "lectura_otra": "El tope se aplica a cada contribuyente con derecho, de modo que en conjunta llega a 1.200 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 1200
+      },
+      "caso": "Matrimonio con dos hijos menores que declara conjuntamente con un alquiler de 5.000 euros: con la guía el 20 % son 1.000 euros y el tope deja la deducción en 600 euros; con la otra lectura, en 1.200 euros.",
+      "cita_guia": "Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta."
+    }
+  ],
+  "ejemplos": []
+}

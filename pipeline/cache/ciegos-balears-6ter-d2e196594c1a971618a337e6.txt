@@ -1,0 +1,21 @@
+{"casos": [
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 52800, "hijos": 1, "unidades": 1}, "importe_esperado": 900, "razonamiento": "BI 52.800 = límite individual exacto y no lo supera (apdo. 3.b): 900 íntegros."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 52800.01, "hijos": 1, "unidades": 1}, "importe_esperado": 450, "razonamiento": "Un céntimo por encima de 52.800: último párrafo del apdo. 3 → 50 % de 900 = 450."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 38000, "hijos": 1, "unidades": 1, "conjunta": false, "compartida": true}, "importe_esperado": 450, "razonamiento": "Dos progenitores con derecho que no tributan conjuntamente (apdo. 4): 50 % de 900 = 450 para cada uno."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 32000, "hijos": 1, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "No fue residente fiscal en Illes Balears el ejercicio anterior al nacimiento (apdo. 3.a): no hay deducción."},
+
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 63360, "hijos": 2, "unidades": 1, "familia_numerosa": true}, "importe_esperado": 1200, "razonamiento": "Familia numerosa: límite individual 52.800 × 1,2 = 63.360; BI justo en el límite → 1.200 íntegros (sin el incremento habría sido 600)."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 63360.01, "hijos": 2, "unidades": 1, "familia_numerosa": true}, "importe_esperado": 600, "razonamiento": "Un céntimo por encima de 63.360 → 50 % de 1.200 = 600."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 40000, "hijos": 2, "unidades": 1, "conjunta": false, "compartida": true}, "importe_esperado": 600, "razonamiento": "Dos progenitores con derecho sin conjunta: 50 % de 1.200 = 600 cada uno."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 35000, "hijos": 1, "unidades": 0}, "importe_esperado": 0, "razonamiento": "El nacido es el primer hijo, no el segundo: no existe unidad de segundo hijo → 0."},
+
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 84480, "hijos": 3, "unidades": 1, "conjunta": true}, "importe_esperado": 1500, "razonamiento": "Límite conjunto 84.480 justo, no superado → 1.500 íntegros."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 84480.01, "hijos": 3, "unidades": 1, "conjunta": true}, "importe_esperado": 750, "razonamiento": "Supera en un céntimo el límite conjunto → 50 % de 1.500 = 750."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 50000, "hijos": 3, "unidades": 1, "conjunta": false, "compartida": true}, "importe_esperado": 750, "razonamiento": "Dos progenitores con derecho, declaraciones individuales: 50 % de 1.500 = 750 cada uno."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 55000, "hijos": 3, "unidades": 1, "conjunta": true}, "importe_esperado": 1200, "razonamiento": "Conjunta con distinto número de hijos preexistentes (apdo. 5): el padre suma 2 previos → 3.º = 1.500 (mitad 750); la madre ninguno → 1.º = 900 (mitad 450); conjunta = 750 + 450 = 1.200."},
+
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 60000, "hijos": 5, "unidades": 2, "familia_numerosa": true}, "importe_esperado": 3600, "razonamiento": "Gemelos que ocupan el 4.º y el 5.º lugar: 2 × 1.800; BI 60.000 < 63.360 (límite +20 % de familia numerosa) → íntegro."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 52800.01, "hijos": 4, "unidades": 1}, "importe_esperado": 900, "razonamiento": "Un nacido de 4.º orden; BI supera en un céntimo 52.800 → 50 % de 1.800 = 900."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 90000, "hijos": 4, "unidades": 1, "conjunta": true, "monoparental": true}, "importe_esperado": 1800, "razonamiento": "Monoparental: límite conjunto 84.480 × 1,2 = 101.376 y BI 90.000 no lo supera; un solo progenitor, sin reparto → 1.800 íntegros."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 45000, "hijos": 3, "unidades": 0}, "importe_esperado": 0, "razonamiento": "El nacido es el tercer hijo: ninguna unidad en el tramo de cuarto y siguientes → 0."}
+]}

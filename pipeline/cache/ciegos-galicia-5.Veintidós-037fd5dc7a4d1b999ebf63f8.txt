@@ -1,0 +1,80 @@
+{
+  "casos": [
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquiler",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "15% de la base anual máxima de 3.000 euros = 450 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquiler",
+      "datos": {
+        "gasto": 3000.01,
+        "unidades": 1
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "El céntimo que excede de 3.000 no amplía la base anual; 15% de 3.000 = 450 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquiler",
+      "datos": {
+        "gasto": 5500,
+        "unidades": 1,
+        "conjunta": true
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "En tributación conjunta el límite sigue siendo 3.000 por vivienda; 15% de 3.000 = 450 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquiler",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "El contribuyente es arrendatario y no propietario del inmueble; incumple el requisito y no deduce."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "datos": {
+        "gasto": 6000,
+        "unidades": 1
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Conjunto de dos viviendas: base total anual máxima 6.000; 15% = 900 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "datos": {
+        "gasto": 6000.01,
+        "unidades": 1
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "El exceso de 0,01 sobre 6.000 no aumenta la base; 15% de 6.000 = 900 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "datos": {
+        "gasto": 9000,
+        "unidades": 1,
+        "conjunta": true
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Conjunto de tres viviendas y tributación conjunta: el límite total anual es 6.000, no 9.000; 15% = 900 euros."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Solo hay una vivienda, no un conjunto de dos o tres con gastos coincidentes; no procede esta deducción."
+    }
+  ]
+}

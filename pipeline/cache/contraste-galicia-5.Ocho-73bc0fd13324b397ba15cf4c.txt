@@ -1,0 +1,76 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "que": "La ficha no fija tope para tributación conjunta (tope_conjunta: null) mientras que la guía mantiene expresamente los 100 euros también en conjunta, sin duplicarlos.",
+      "cita_guia": "El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "criterio": "prorrateoGananciales",
+      "pregunta": "La ley fija un tope único de 100 euros pero no dice cómo se reparte entre los cónyuges cuando declaran conjuntamente en gananciales y el contrato está a nombre de uno solo.",
+      "lectura_guia": "En gananciales el máximo por cónyuge es de 50 euros y el prorrateo es obligatorio aunque el contrato figure solo a nombre de uno de ellos.",
+      "lectura_otra": "El tope de 100 euros es único por declaración y lo aplica íntegro el cónyuge titular del contrato, sin prorrateo entre los cónyuges.",
+      "cambios_para_guia": {
+        "se_prorratea": true,
+        "cuantia.tope_por_unidad": 50,
+        "cuantia.unidad": "conyuge"
+      },
+      "cambios_para_otra": {},
+      "caso": "Matrimonio en gananciales, contrato a nombre de uno solo, 400 euros satisfechos: con la guía cada cónyuge deduce 50 euros (100 euros entre los dos); con la ficha el titular deduce los 100 euros completos.",
+      "cita_guia": "Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos."
+    },
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "criterio": "justificacionDocumental",
+      "pregunta": "La ley enumera los requisitos materiales pero no exige ninguna prueba concreta ni dice qué documento acredita la cuota de alta y el uso exclusivo del hogar.",
+      "lectura_guia": "La deducción exige justificación documental adecuada del presupuesto de hecho y de todos los requisitos, de modo que sin esa prueba no se aplica aunque se cumplan materialmente.",
+      "lectura_otra": "Basta con poder acreditar el gasto por cualquier medio admitido en derecho, sin un requisito documental autónomo añadido a las letras a) a d) de la ley.",
+      "cambios_para_guia": {
+        "requisitos.8": "Justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la deducción."
+      },
+      "cambios_para_otra": {},
+      "caso": "Cuota de alta y mensualidades por 400 euros (30 % = 120 euros): con factura del operador se deducen los 100 euros del tope; sin documento que acredite el alta y el uso exclusivo del hogar, la deducción queda en 0 euros aunque el resto de requisitos se cumpla.",
+      "cita_guia": "La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la misma."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 400,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe": 100,
+      "cita_guia": "El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 400,
+        "conjunta": true,
+        "compartida": true,
+        "requisitos": true
+      },
+      "importe": 50,
+      "cita_guia": "Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos."
+    },
+    {
+      "ficha": "gastosNuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 200,
+        "conjunta": true,
+        "compartida": true,
+        "requisitos": true
+      },
+      "importe": 60,
+      "cita_guia": "No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción."
+    }
+  ]
+}
+```

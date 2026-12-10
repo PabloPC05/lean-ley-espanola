@@ -1,0 +1,71 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "donacionesMecenazgoDeportivo",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 660,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total del contribuyente",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Las donaciones, cesiones de uso o comodatos deben efectuarse de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, por la que se regula el mecenazgo deportivo.",
+  "La deducción se calcula sobre las cuantías en que se valoren las donaciones, las cesiones de uso o los contratos de comodato, y sobre las cuantías satisfechas en virtud de convenios de colaboración.",
+  "Si la cesión de uso o el contrato de comodato dura menos de un año, la deducción se prorratea en función del número de días del periodo anual (parte proporcional).",
+  "Si la cesión de uso o el contrato de comodato dura más de un año, la deducción no puede aplicarse a más de tres ejercicios."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el prorrateo por días se calcula sobre el año natural, sobre el periodo impositivo del contribuyente o sobre los 365 días, ni si el límite de 660 euros se reduce en la misma proporción. Caso: Comodato de 100 días de duración con cuantía valorada de 10.000 euros: no se sabe si la deducción es 15 % de 10.000 × 100/365 y si el tope aplicable son 660 euros o 660 × 100/365.
+1. El texto no dice cómo se reparte la deducción entre los ejercicios cuando la cesión de uso o comodato dura más de un año y se limita a tres ejercicios. Caso: Comodato de cinco años de duración: no se sabe si la cuantía se imputa íntegra al primer ejercicio, se divide por años ni cómo interactúa con el tope de 660 euros de cada ejercicio.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5ter):
+<<<
+1\. Se establece una deducción del 15% de las cuantías en que se valoren las donaciones, las cesiones de uso o los contratos de comodato, y de las cuantías satisfechas en virtud de convenios de colaboración efectuados de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, por la que se regula el mecenazgo deportivo y se establecen medidas tributarias.
+
+2\. El límite de la deducción aplicable es de 660 euros por ejercicio. En caso de que la cesión de uso o el contrato de comodato tenga una duración inferior a un año, esta deducción se prorrateará en función del número de días del período anual. Si la duración es superior a un año, la deducción no se puede aplicar a más de tres ejercicios.
+
+3\. La aplicación de esta deducción exige que la base imponible total del contribuyente no exceda de la cuantía de 33.000 euros en el caso de tributación individual y de 52.800 euros en el caso de tributación conjunta.
+
+> <small>Se modifican los apartados 2 y 3 por la disposición final 4.11 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.8 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 1.1 de la Ley 6/2015, de 30 de marzo. Ref. BOE-A-2015-4791.</small>
+>>>

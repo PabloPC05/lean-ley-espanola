@@ -1,0 +1,12 @@
+{"casos": [
+{"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeaModelo", "datos": {"gasto": 6000, "requisitos": true}, "importe_esperado": 900, "razonamiento": "15% de 6000 = 900, por debajo del tope de base 9000"},
+{"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeaModelo", "datos": {"gasto": 9000, "requisitos": true}, "importe_esperado": 1350, "razonamiento": "base justo en el límite 9000: 15% de 9000 = 1350"},
+{"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeaModelo", "datos": {"gasto": 9000.01, "requisitos": true}, "importe_esperado": 1350, "razonamiento": "un céntimo por encima del límite: base se limita a 9000, 15% = 1350 (el céntimo no deduce)"},
+{"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeaModelo", "datos": {"gasto": 25000, "conjunta": true, "requisitos": true}, "importe_esperado": 1350, "razonamiento": "tributación conjunta y gasto muy superior al tope: base 9000, 15% = 1350, sin reparto por no ordenarlo el texto"},
+{"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeaModelo", "datos": {"gasto": 7000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "vivienda no integrada en aldea modelo (ni residencia habitual): falta el requisito del 5.Veinte.1.a) y b), deducción 0"},
+{"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo", "datos": {"gasto": 3000, "requisitos": true}, "importe_esperado": 450, "razonamiento": "15% de 3000 = 450, por debajo del tope de base 4500 para vivienda no habitual"},
+{"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo", "datos": {"gasto": 4500, "requisitos": true}, "importe_esperado": 675, "razonamiento": "base justo en el límite 4500: 15% de 4500 = 675"},
+{"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo", "datos": {"gasto": 4500.01, "requisitos": true}, "importe_esperado": 675, "razonamiento": "un céntimo por encima del límite: base se limita a 4500, 15% = 675"},
+{"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo", "datos": {"gasto": 12000, "conjunta": true, "requisitos": true}, "importe_esperado": 675, "razonamiento": "gasto muy superior al tope en conjunta: base 4500, 15% = 675"},
+{"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo", "datos": {"gasto": 4000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "vivienda adquirida fuera de terrenos de aldea modelo y no destinada a residencia del contribuyente, ni habitual ni esporádica: deducción 0"}
+]}

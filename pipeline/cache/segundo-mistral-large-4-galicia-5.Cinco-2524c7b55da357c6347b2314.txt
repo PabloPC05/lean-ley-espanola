@@ -1,0 +1,25 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "severidad": "alta",
+      "motivo": "La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3."
+    },
+    {
+      "ficha": "cuidadoHijosMenores",
+      "severidad": "media",
+      "motivo": "Ninguna de las dos fichas recoge los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar), que también condicionan el derecho a la deducción; solo consta el requisito de edad y el prorrateo."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "hijosComputablesTopeSeiscientos",
+      "valido": true,
+      "nota": "Es una ambigüedad real del texto legal («dos o más hijos» sin cualificar la edad), pero la guía AEAT la resuelve expresamente: solo computan los hijos de 3 o menos años para el tope de 600 €, tanto para generar el derecho como para el cómputo incrementado; la lectura adoptada es la correcta."
+    }
+  ]
+}
+```

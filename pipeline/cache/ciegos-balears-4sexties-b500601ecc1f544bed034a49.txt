@@ -1,0 +1,20 @@
+```json
+{"casos": [
+  {"deduccion": "gastosInmuebleOcupadoIlegalmente",
+   "datos": {"gasto": 1500, "unidades": 1, "conjunta": false, "base_imponible": 33000, "requisitos": true},
+   "importe_esperado": 500,
+   "razonamiento": "Base 33.000 = límite exacto de tributación individual, luego aplica; 40% de 1.500 = 600, recortado al tope de 500."},
+  {"deduccion": "gastosInmuebleOcupadoIlegalmente",
+   "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 33000.01, "requisitos": true},
+   "importe_esperado": 0,
+   "razonamiento": "Un céntimo por encima de 33.000 en individual: incumple el requisito de base imponible y no hay deducción pese a 800 euros de 40%."},
+  {"deduccion": "gastosInmuebleOcupadoIlegalmente",
+   "datos": {"gasto": 1000, "unidades": 1, "conjunta": true, "base_imponible": 52800, "requisitos": true},
+   "importe_esperado": 400,
+   "razonamiento": "Conjunta con base 52.800 = límite exacto, luego aplica; 40% de 1.000 = 400, por debajo del tope de 500."},
+  {"deduccion": "gastosInmuebleOcupadoIlegalmente",
+   "datos": {"gasto": 1800, "unidades": 1, "conjunta": true, "base_imponible": 30000, "requisitos": false},
+   "importe_esperado": 0,
+   "razonamiento": "Base por debajo de 52.800, pero el contribuyente no es propietario del inmueble ocupado (no pertenece al colectivo): 0 euros."}
+]}
+```

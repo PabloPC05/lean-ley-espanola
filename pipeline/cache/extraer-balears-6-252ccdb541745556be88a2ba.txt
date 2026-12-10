@@ -1,0 +1,118 @@
+{
+  "articulo": "6",
+  "deducciones": [
+    {
+      "id": "discapacidadFisicaSensorial33a65",
+      "nombre": "Discapacidad física o sensorial del 33 % al 65 %",
+      "apartados": ["6.1", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 88,
+        "tope": null,
+        "unidad": "contribuyente, o miembro de la unidad familiar residente en las Illes Balears, con la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 33 % e inferior al 65 %"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad física o sensorial.",
+        "Debe ser residente en las Illes Balears.",
+        "La suma de la base imponible total del contribuyente no debe superar el umbral de renta."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si la deducción se prorratea cuando la residencia en las Illes Balears o el reconocimiento del grado de discapacidad no cubren todo el periodo.", "caso": "Persona que obtiene el certificado de discapacidad en julio: el texto no aclara si deduce 88 euros completos o la mitad."}
+      ]
+    },
+    {
+      "id": "discapacidadFisicaSensorial65",
+      "nombre": "Discapacidad física o sensorial del 65 % o más",
+      "apartados": ["6.1", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "contribuyente, o miembro de la unidad familiar residente en las Illes Balears, con la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 65 %"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad física o sensorial.",
+        "El grado reconocido debe ser igual o superior al 65 %.",
+        "Debe ser residente en las Illes Balears.",
+        "La suma de la base imponible total del contribuyente no debe superar el umbral de renta."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si la deducción se prorratea cuando la residencia en las Illes Balears o el reconocimiento del grado de discapacidad no cubren todo el periodo.", "caso": "Persona que traslada su residencia a las Illes Balears en octubre: el texto no aclara si deduce 165 euros completos o la parte proporcional."}
+      ]
+    },
+    {
+      "id": "discapacidadPsiquica33",
+      "nombre": "Discapacidad psíquica del 33 % o más",
+      "apartados": ["6.1", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "contribuyente, o miembro de la unidad familiar residente en las Illes Balears, con la consideración legal de persona con discapacidad psíquica de grado igual o superior al 33 %"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad psíquica.",
+        "El grado reconocido debe ser igual o superior al 33 %.",
+        "Debe ser residente en las Illes Balears.",
+        "La suma de la base imponible total del contribuyente no debe superar el umbral de renta."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía psíquica de grado igual o superior al 33 %: 165 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si la deducción se prorratea cuando la residencia en las Illes Balears o el reconocimiento del grado de discapacidad no cubren todo el periodo.", "caso": "Persona con certificado de dependencia emitido en diciembre: el texto no aclara si deduce 165 euros completos o la parte proporcional."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6.2",
+      "motivo": "Solo regula el reparto entre cónyuges en tributación individual (cada uno aplica íntegramente la deducción cuando tiene derecho al mínimo por descendientes); no fija cuantía ni límite de renta comprobable, y se refleja en se_prorratea: false."
+    }
+  ]
+}

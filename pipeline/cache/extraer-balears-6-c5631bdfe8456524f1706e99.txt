@@ -1,0 +1,159 @@
+{
+  "articulo": "6",
+  "deducciones": [
+    {
+      "id": "discapacidadFisicaOSensorial33a65",
+      "nombre": "Deducción por discapacidad física o sensorial del 33 % al 64 %",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 88,
+        "tope": null,
+        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 33 % e inferior al 65 %",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "suma de la base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+        [{"dato": "grado_discapacidad", "comparacion": "menor_que", "valor": 65}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La discapacidad del contribuyente o del miembro de la unidad familiar debe ser física o sensorial.",
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos.",
+        "En caso de tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "igual o superior al 33 % e inferior al 65 %: 88 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "Minusvalía física o sensorial de grado igual o superior al 33 %"},
+        {"campo": "condiciones[1][0].valor", "literal": "e inferior al 65 %"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si las deducciones de las letras a), b) y c) son acumulables entre sí cuando la misma persona tiene varios tipos o grados de discapacidad.",
+          "caso": "Persona con minusvalía física del 40 % y minusvalía psíquica del 40 %: no se sabe si deduce 88 + 165 euros o solo una de las dos cantidades."
+        },
+        {
+          "texto": "El apartado 2 solo resuelve la aplicación íntegra por cada cónyuge cuando hay derecho al mínimo por descendientes, pero no dice quién aplica la deducción cuando el miembro con discapacidad es un ascendiente u otro miembro de la unidad familiar.",
+          "caso": "Abuelo con discapacidad del 70 % que convive con el contribuyente y tributa este de forma individual: el texto no aclara si la deducción corresponde al contribuyente, al abuelo o a ambos."
+        }
+      ]
+    },
+    {
+      "id": "discapacidadFisicaOSensorialDesde65",
+      "nombre": "Deducción por discapacidad física o sensorial del 65 % o superior",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 65 %",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "suma de la base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La discapacidad del contribuyente o del miembro de la unidad familiar debe ser física o sensorial.",
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos.",
+        "En caso de tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "igual o superior al 65 %: 165 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "Minusvalía física o sensorial de grado igual o superior al 65 %"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si esta deducción es acumulable con la de la letra c) cuando la misma persona tiene además una minusvalía psíquica.",
+          "caso": "Persona con minusvalía física del 70 % y psíquica del 40 %: no se sabe si deduce 165 + 165 euros o solo 165 euros."
+        }
+      ]
+    },
+    {
+      "id": "discapacidadPsiquicaDesde33",
+      "nombre": "Deducción por discapacidad psíquica del 33 % o superior",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con la consideración legal de persona con discapacidad psíquica de grado igual o superior al 33 %",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "suma de la base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La discapacidad del contribuyente o del miembro de la unidad familiar debe ser psíquica.",
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos.",
+        "En caso de tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía psíquica de grado igual o superior al 33 %: 165 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "Minusvalía psíquica de grado igual o superior al 33 %"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si esta deducción es acumulable con la de la letra a) cuando la misma persona tiene además una minusvalía física o sensorial.",
+          "caso": "Persona con minusvalía psíquica del 40 % y física del 40 %: no se sabe si deduce 165 + 88 euros o solo 165 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

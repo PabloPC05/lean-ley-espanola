@@ -1,0 +1,22 @@
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": false,
+    "criterio": "limiteAnualPorContrato",
+    "pregunta": "El texto no dice si los 300 euros por contrato de arrendamiento se agotan una sola vez en la vida del contrato o si se aplican en cada declaración anual.",
+    "lectura_adoptada": "El límite de 300 euros opera en cada período impositivo, porque la deducción se calcula sobre las cantidades satisfechas durante el período y el contrato es solo la unidad de referencia del tope.",
+    "lectura_alternativa": "El límite de 300 euros se agotaría en el contrato completo, de modo que un contrato prorrogado solo permitiría 300 euros en total entre todos sus años.",
+    "cambios": {},
+    "caso": "Contrato firmado en 2023 y prorrogado en 2024, con 4.000 euros de alquiler cada año: la ficha deduce 300 euros en la declaración de 2023 y otros 300 en la de 2024 (600 en total). Llegar a 300 euros en total exigiría leer el límite como un tope de por vida que el texto no establece, ya que la deducción se anuda a lo satisfecho durante el período impositivo."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": true,
+    "criterio": "limiteUnicoPorContratoProrrateado",
+    "pregunta": "El texto no aclara si los 300 euros por contrato de arrendamiento limitan la deducción de cada arrendatario por separado o la suma de las deducciones de todos los que tienen derecho sobre el mismo contrato.",
+    "lectura_adoptada": "El límite de 300 euros es un tope individual de cada arrendatario con derecho a la deducción, y el prorrateo por partes iguales solo reparte entre los cotitulares el importe de la deducción.",
+    "lectura_alternativa": "El importe total de la deducción de todos los arrendatarios con derecho sobre el mismo contrato no puede exceder de 300 euros, y esa cifra única se prorratea por partes iguales entre ellos.",
+    "cambios": {"cuantia.tope_por_unidad": 300, "cuantia.tope_individual": null},
+    "caso": "Dos arrendatarios del mismo piso, cada uno con su contrato y 3.000 euros de alquiler pagados en el año: con la ficha cada uno deduce 300 euros y la suma es 600 euros; con el tope único por contrato la deducción total es 300 euros y cada uno deduce 150 euros."
+  }
+]}

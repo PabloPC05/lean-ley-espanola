@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "aprendizajeExtraescolarIdiomas", "datos": {"gasto": 500, "unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 75, "razonamiento": "Base 33.000 = umbral individual, no lo supera: 15% x 500 = 75, por debajo del tope de 110 por hijo."},
+  {"deduccion": "aprendizajeExtraescolarIdiomas", "datos": {"gasto": 500, "unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera el límite de 33.000 en tributación individual: deducción 0."},
+  {"deduccion": "aprendizajeExtraescolarIdiomas", "datos": {"gasto": 3000, "unidades": 3, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 330, "razonamiento": "Conjunta con base 52.800 (justo el umbral, aplica): 15% x 3.000 = 450, pero el tope es 110 x 3 hijos = 330."},
+  {"deduccion": "aprendizajeExtraescolarIdiomas", "datos": {"gasto": 1000, "unidades": 2, "conjunta": false, "base_imponible": 30000, "compartida": true}, "importe_esperado": 75, "razonamiento": "Individual con base 30.000: 15% x 1.000 = 150, sin alcanzar 110 x 2 = 220; prorrateo por partes iguales entre los dos padres: 150 / 2 = 75."}
+]}

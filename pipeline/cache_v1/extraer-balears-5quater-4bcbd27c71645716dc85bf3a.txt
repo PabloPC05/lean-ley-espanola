@@ -1,0 +1,50 @@
+{
+  "articulo": "5quater",
+  "deducciones": [
+    {
+      "id": "donacionesFomentoLenguaCatalana",
+      "nombre": "Donaciones para el fomento de la lengua catalana",
+      "apartados": ["5quater.1", "5quater.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La donación debe ser dineraria y realizarse durante el periodo impositivo.",
+        "La entidad donataria debe tener por objeto el fomento de la lengua catalana y pertenecer a alguna de las categorías enumeradas en el apartado 1.",
+        "Pueden ser donatarias la Administración de la comunidad autónoma o sus entidades instrumentales dependientes cuya finalidad esencial sea el fomento de la lengua catalana.",
+        "Pueden ser donatarias la Universidad de las Illes Balears, los centros de investigación y los centros superiores de enseñanzas artísticas de la comunidad autónoma.",
+        "En el caso de las entidades sin finalidad lucrativa del artículo 2 y 3 de la Ley 49/2002, deben perseguir como fin exclusivo o principal el fomento de la lengua catalana en el territorio y estar inscritas en el Registro de Fundaciones de la Administración de la comunidad autónoma.",
+        "En el caso de las entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014, deben pertenecer a esa categoría.",
+        "La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.",
+        "En el caso de las entidades sin finalidad lucrativa, se exige además una resolución de la consejería competente en materia de política lingüística que declare que la entidad donataria verifica los requisitos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 15 % de las donaciones dinerarias"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de la cuota íntegra autonómica"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se computa por entidad donataria o por el conjunto de las donaciones del periodo impositivo.",
+          "caso": "Dos donaciones de 1.000 euros a la misma entidad y otra de 1.000 euros a una entidad distinta: según se compute por entidad o por el total, el importe deducible cambia cuando el 10 % de la cuota queda por debajo de la suma de las donaciones."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5quater.3",
+      "motivo": "Solo establece una incompatibilidad con la deducción del artículo 5 bis, sin cuantía ni límite de renta que se pueda expresar con las reglas de la ficha."
+    }
+  ]
+}

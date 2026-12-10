@@ -1,0 +1,57 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "subvencionesGuerraOrienteMedio",
+ "cuantia": {
+  "tipo": "tipo_medio",
+  "tope": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+  "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio.",
+  "La subvención o ayuda debe corresponder al año 2026.",
+  "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general del IRPF.",
+  "Si la subvención forma parte de los rendimientos de actividades económicas, la deducción se calcula sobre la parte proporcional del rendimiento neto reducido que corresponda a la ayuda o subvención respecto del total de ingresos íntegros.",
+  "La deducción se aplica sobre el tipo medio de gravamen autonómico, no sobre el tipo medio estatal."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si la deducción se aplica en el ejercicio en que se concede la ayuda o en el ejercicio en que su importe se integra en la base imponible. Caso: Ayuda concedida en diciembre de 2026 e integrada en la base imponible general de la declaración de 2027: el texto no permite decidir en cuál de los dos ejercicios se deduce.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (3quinquies):
+<<<
+1\. Los contribuyentes que integren en la base imponible general del impuesto sobre la renta de las personas físicas el importe correspondiente a subvenciones o ayudas otorgadas por la Comunidad Autónoma de las Illes Balears que tengan por objeto paliar el impacto provocado por la guerra en Oriente Medio durante el año 2026 pueden aplicar una deducción en la cuota íntegra autonómica del impuesto.
+
+El importe de la deducción a que se refiere el párrafo anterior será el resultado de aplicar el tipo medio de gravamen autonómico sobre el importe de la subvención o ayuda integrado en la base liquidable autonómica.
+
+2\. Las subvenciones o ayudas a que se refiere este artículo pueden formar parte de los rendimientos de actividades económicas del contribuyente. En este caso, el importe de la deducción será el resultado de aplicar el tipo medio de gravamen autonómico sobre la parte proporcional del rendimiento neto reducido que corresponda a la ayuda o subvención respecto del total de ingresos íntegros.
+
+> <small>Se modifica por la disposición final 1.2 del Decreto-ley 1/2026, de 1 de abril. Ref. BOE-A-2026-9525</small>
+> <small>Se añade por la disposición final 4.4 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+>>>

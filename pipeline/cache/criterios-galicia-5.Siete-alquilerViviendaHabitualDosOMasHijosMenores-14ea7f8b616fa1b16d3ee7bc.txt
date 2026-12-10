@@ -1,0 +1,28 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "hijosMenoresNoCodificadosEnElDato",
+   "pregunta": "El texto exige que los hijos sean menores de edad, pero el dato «hijos» de la ficha no guarda la edad de cada hijo.",
+   "lectura_adoptada": "El dato «hijos» cuenta los hijos del contribuyente sin filtrar por edad y el requisito de minoría de edad queda como comprobación manual.",
+   "lectura_alternativa": null,
+   "cambios": {},
+   "caso": "Arrendatario de 30 años con dos hijos de 25 y 27 años: la ficha le da 600 euros (20 %), pero el texto solo permite 300 euros (10 %). No es una lectura alternativa del texto, que dice «menores de edad» sin ambigüedad: es un defecto de codificación del dato, que no admite otra cifra por vía interpretativa."},
+
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "convivenciaODependenciaDeLosHijos",
+   "pregunta": "El texto no dice si los hijos deben convivir con el arrendatario o depender de él para elevar el porcentaje.",
+   "lectura_adoptada": "Basta tener dos o más hijos menores de edad, sin exigir convivencia ni dependencia económica.",
+   "lectura_alternativa": "Solo se computan los hijos menores de edad que conviven con el arrendatario y dependen de él.",
+   "cambios": {"condiciones": [[{"dato": "edad", "comparacion": "hasta", "valor": 35}], [{"dato": "hijos_menores_convivientes", "comparacion": "desde", "valor": 2}]]},
+   "caso": "Contribuyente de 33 años con dos hijos menores que no viven con él y 3.000 euros de alquiler: con la lectura de la ficha deduce 600 euros (20 %); si se exige convivencia, se queda en 300 euros (10 %)."},
+
+  {"duda": 2,
+   "cambia_resultado": false,
+   "criterio": "limitePorContratoEnCadaPeriodoImpositivo",
+   "pregunta": "El texto dice «por contrato de arrendamiento» sin aclarar si el límite se agota en un año o dura toda la vida del contrato.",
+   "lectura_adoptada": "Los 600 euros son un tope anual por contrato, aplicable en cada declaración mientras dure el arrendamiento.",
+   "lectura_alternativa": null,
+   "cambios": {},
+   "caso": "Contrato plurianual con 4.000 euros de alquiler anual: la ficha limita a 600 euros cada declaración (1.800 euros en tres años). La lectura de un tope único para todo el contrato no es razonable, porque la deducción se calcula sobre «las cantidades que hubiese satisfecho durante el período impositivo» y cada período se liquida aparte; «por contrato» solo sirve para repartir el tope entre varios arrendatarios, que es lo que ya recoge se_prorratea."}
+]}

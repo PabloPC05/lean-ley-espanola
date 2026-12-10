@@ -1,0 +1,109 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "acogimiento",
+  "nombre": "Deducción por acogimiento",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 300,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "menor en régimen de acogimiento familiar (simple, permanente, provisional, preadoptivo, administrativo o judicial) formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+   "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+   "No da derecho a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+   "En el acogimiento de menores por matrimonios o por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, si optan por la declaración individual, el importe de la deducción se prorratea por partes iguales en la declaración de cada uno de ellos."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Cuatro):
+<<<
+Cuatro. Deducción por acogimiento.
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial, formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
+
+No dará lugar a esta deducción el supuesto de acogimiento familiar preadoptivo cuando se produzca la adopción de la menor o del menor durante el período impositivo, sin perjuicio de la aplicación, en su caso, de la deducción por adopción.
+
+En el caso de acogimiento de menores por matrimonios o por las parejas de hecho a que se refiere la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos, si optan por la declaración individual.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por acogimiento de menores
+Normativa: Art. 5.Cuatro Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía de la deducción
+
+300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.
+
+Precisión: téngase en cuenta que la Ley 26/2015, de 28 de julio, por la que se modifica el sistema de protección a la infancia y a la adolescencia (BOE de 29 de julio) modificó, con efectos desde 18 de agosto de 2015, el artículo 173 bis del Código Civil regulando las siguientes modalidades de acogimiento familiar: de urgencia, temporal y permanente. Asimismo, la citada ley añadió un nuevo artículo 176 bis regulando la delegación de guarda para la convivencia preadoptiva.
+
+Por otra parte, la disposición adicional segunda de dicha Ley 26/2015, establece que "Todas las referencias que en las leyes y demás disposiciones se realizasen al acogimiento preadoptivo deberán entenderse hechas a la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil. Las que se realizasen al acogimiento simple deberán entenderse hechas al acogimiento familiar temporal previsto en el artículo 173 bis del Código Civil; y cuando lo fueran a las Entidades colaboradoras de adopción internacional se entenderán hechas a los organismos acreditados para la adopción internacional".
+
+Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+No dará lugar a esta deducción el supuesto de acogimiento familiar preadoptivo, cuando la adopción de la menor o del menor se produzca durante el período impositivo, sin perjuicio de la aplicación, en su caso, de la deducción "Por nacimiento o adopción de hijos".
+
+Téngase en cuenta que el acogimiento familiar preadoptivo es actualmente la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.
+
+El acogimiento deberá estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
+
+En el caso de acogimiento de menores por matrimonios, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos, si optan por la declaración individual.
+
+Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.
+>>>

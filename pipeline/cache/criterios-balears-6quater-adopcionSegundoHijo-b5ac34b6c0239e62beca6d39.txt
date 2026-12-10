@@ -1,0 +1,7 @@
+{"dudas": [{"duda": 0, "cambia_resultado": false,
+  "criterio": "incrementoLimiteAlcanzaATodasLasFamiliasNumerosas",
+  "pregunta": "Si el incremento del 20 por ciento de los límites de renta alcanza también a la familia numerosa de categoría especial, extremo que el texto no distingue.",
+  "lectura_adoptada": "La expresión «familias numerosas» del apartado 5 comprende las dos categorías legales, general y especial, de modo que el límite conjunto se eleva a 63.360 euros y la deducción es de 1.200 euros.",
+  "lectura_alternativa": "El incremento solo alcanzaría a la categoría general y la especial se quedaría con el límite sin incrementar de 52.800 euros, con lo que la deducción sería 0.",
+  "cambios": {},
+  "caso": "Base imponible total conjunta de 63.360 euros con título de familia numerosa especial: con el incremento el límite es justo 63.360 y la deducción 1.200 euros; si se excluyera la categoría especial el límite sería 52.800 y la deducción 0. La ficha ya aplica el incremento a la categoría especial porque el apartado 5 dice «familias numerosas» sin limitar la categoría, y solo remite al artículo 7.7 de la Ley 8/2018 para las monoparentales; no hay apoyo textual para la segunda lectura, así que el importe no cambia."}]}

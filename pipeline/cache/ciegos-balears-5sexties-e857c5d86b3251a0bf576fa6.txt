@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "donacionesUcrania", "datos": {"gasto": 200, "unidades": 1}, "importe_esperado": 100.00, "razonamiento": "200 × 50% = 100, por debajo del límite de 150"},
+  {"deduccion": "donacionesUcrania", "datos": {"gasto": 300, "conjunta": true}, "importe_esperado": 150.00, "razonamiento": "300 × 50% = 150, justo en el tope; la conjunta no duplica el límite"},
+  {"deduccion": "donacionesUcrania", "datos": {"gasto": 300.02}, "importe_esperado": 150.00, "razonamiento": "300,02 × 50% = 150,01, recortado al límite de 150"},
+  {"deduccion": "donacionesUcrania", "datos": {"gasto": 1200, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "sin certificado de la entidad receptora no hay deducción, aunque 1200 × 50% = 600 supere el tope"}
+]}
+```

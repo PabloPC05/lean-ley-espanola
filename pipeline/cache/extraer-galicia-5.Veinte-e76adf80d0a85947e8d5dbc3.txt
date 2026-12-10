@@ -1,0 +1,115 @@
+{
+  "articulo": "5.Veinte",
+  "deducciones": [
+    {
+      "id": "aldeasModeloViviendaHabitual",
+      "nombre": "Adquisición o rehabilitación de vivienda habitual en aldeas modelo",
+      "apartados": ["5.Veinte.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": "aldeasModeloVivienda",
+      "variante_de": null,
+      "incompatible_con": ["5.Trece", "5.Dieciocho"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las viviendas deben situarse en terrenos que se integren en proyectos de aldeas modelo, de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "Las viviendas deben estar destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.",
+        "Se aplica este límite de base cuando la construcción está destinada a constituir la vivienda habitual de los contribuyentes.",
+        "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados.",
+        "En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes."}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 9.000 euros se aplica solo a las construcciones destinadas a vivienda habitual o también a la rehabilitación de la vivienda habitual, ya que el requisito b) admite el uso esporádico.",
+          "caso": "Contribuyente que rehabilita la que será su vivienda habitual con 7.000 euros satisfechos: con el límite de 9.000 la base es 7.000 y la deducción 1.050 euros; con el de 4.500 la base es 4.500 y la deducción 675 euros."
+        }
+      ]
+    },
+    {
+      "id": "aldeasModeloOtrasViviendas",
+      "nombre": "Adquisición o rehabilitación de viviendas no destinadas a vivienda habitual en aldeas modelo",
+      "apartados": ["5.Veinte.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 4500,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": "aldeasModeloVivienda",
+      "variante_de": "aldeasModeloViviendaHabitual",
+      "incompatible_con": ["5.Trece", "5.Dieciocho"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las viviendas deben situarse en terrenos que se integren en proyectos de aldeas modelo, de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "Las viviendas deben estar destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.",
+        "Se aplica este límite de base cuando la construcción no está destinada a constituir la vivienda habitual de los contribuyentes.",
+        "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados.",
+        "En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales."}
+      ],
+      "dudas": [
+        {
+          "texto": "No se especifica si la base de 4.500 euros es por vivienda o por contribuyente cuando varias personas adquieren o rehabilitan la misma vivienda.",
+          "caso": "Dos contribuyentes que adquieren al 50 % una vivienda no habitual en un aldea modelo pagando 12.000 euros: si el límite es por vivienda cada uno deduce sobre 2.250 euros (337,50 euros); si es por contribuyente, sobre 4.500 euros (675 euros)."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Veinte.2",
+      "motivo": "Solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones administrativas, reconstrucción con consolidación de estructuras, fachadas o cubiertas y coste global superior al 25 % del precio de adquisición o del valor de mercado, con descuento de la parte proporcional del suelo). Es una definición del hecho que da derecho, no una regla de cuantía ni de límite de renta expresable en la ficha."
+    }
+  ],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "prorrateo",
+      "motivo": "El prorrateo que menciona el artículo (apartado 2) sirve para calcular el valor del suelo descontable al comprobar el 25 % de las obras de rehabilitación, no para repartir la deducción entre contribuyentes ni por días o meses: se_prorratea queda en false."
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no distingue límites ni topes entre tributación individual y conjunta, así que no hay regla que estructurar."
+    },
+    {
+      "disparador": "familia numerosa / monoparental / discapacidad / habitantes / edad",
+      "motivo": "El texto no menciona ninguno de estos conceptos, por lo que las condiciones quedan vacías."
+    }
+  ]
+}

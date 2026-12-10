@@ -1,0 +1,38 @@
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "residentesEnMunicipiosFusionados",
+    "pregunta": "El texto no dice si el 20 % de los municipios resultantes de fusión o incorporación exige además tener menos de 5.000 habitantes.",
+    "lectura_adoptada": "El 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, de modo que un municipio fusionado de 40.000 habitantes no lo percibe.",
+    "lectura_alternativa": "El 20 % se aplica también, sin umbral de población, a quien reside en un municipio resultante de una fusión o incorporación.",
+    "cambios": {
+      "incrementos": [
+        {"si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}], "aumento_porcentaje": 20},
+        {"si": [{"dato": "municipio_resultante_de_fusion_o_incorporacion", "comparacion": "es_verdadero", "valor": true}], "aumento_porcentaje": 20},
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100}
+      ]
+    },
+    "caso": "Un contribuyente con 25.000 euros de base imponible menos mínimos, un hijo nacido y domicilio en un municipio de 40.000 habitantes nacido de una fusión: según el texto son 360 euros (300 más el 20 %), con la ficha 300."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": false,
+    "criterio": "fechaDeAcreditacionDeLaDiscapacidad",
+    "pregunta": "El texto no fija a qué fecha debe referirse el grado de discapacidad ni cómo se acredita.",
+    "lectura_adoptada": "La duplicación se aplica cuando el hijo tiene reconocido un grado igual o superior al 33 %, sin que la ficha dependa de la fecha ni del medio de prueba.",
+    "lectura_alternativa": "La duplicación exige que el grado esté reconocido y acreditado documentalmente en la fecha de devengo, con el certificado como medio de prueba.",
+    "cambios": {},
+    "caso": "Un hijo con certificado del 35 % expedido en enero del año siguiente al devengo: la ficha duplica igual (600 euros frente a 300), porque lo que el texto no resuelve aquí es la prueba del grado, no la regla de cuantía."
+  },
+  {
+    "duda": 2,
+    "cambia_resultado": true,
+    "criterio": "repartoEnConvivenciaParcial",
+    "pregunta": "El texto ordena el reparto por partes iguales solo cuando los hijos conviven con ambos progenitores y no dice qué ocurre si la convivencia con ambos cesa antes del devengo.",
+    "lectura_adoptada": "Basta que el hijo haya convivido con ambos progenitores para repartir la deducción al 50 % entre los dos.",
+    "lectura_alternativa": "El reparto presupone la convivencia con ambos progenitores en la fecha de devengo, por lo que si solo convive con uno, ese progenitor deduce el importe íntegro.",
+    "cambios": {"se_prorratea": false},
+    "caso": "Un hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: con la ficha la madre deduce 150 euros (la mitad de 300) y con la otra lectura 300."
+  }
+]}

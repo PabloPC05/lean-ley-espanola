@@ -1,0 +1,35 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "alta",
+      "motivo": "El array condiciones está vacío, pero el apartado 3 de la norma impone requisitos sustanciales (inmueble vacío al menos un año, renta mensual ≤ 700 €, arrendatario no cónyuge ni pariente hasta 3.º grado, máximo 3 viviendas) y el apartado 4 regula la no pérdida con contratos < 3 años; ninguno aparece en la ficha."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "alta",
+      "motivo": "La lectura adoptada del criterio prorrateoDelUsufructo contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad O en el usufructo: un usufructuario al 100% deduce los 500 € íntegros, no 0 €."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "La unidad de cuantía omite que la deducción solo procede en el primer período impositivo en que se formaliza el arrendamiento (apartado 1 y guía AEAT), dato que la guía precisa expresamente."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "No se recoge el límite del apartado 5 (la deducción no puede dar cuota autonómica negativa) aunque sí el arrastre de 4 ejercicios; tope y tope_cuota_porcentaje quedan en null sin reflejar esa restricción."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "prorrateoDelUsufructo",
+      "valido": false,
+      "nota": "No es una ambigüedad real: la guía AEAT resuelve que el prorrateo se hace por el porcentaje de participación en la plena propiedad o en el usufructo, así que un usufructuario al 100% deduce 500 € íntegros; la lectura adoptada (0 €) es incorrecta y el cambio se_prorratea:false es inconsistente con el apartado 2 de la ley."
+    }
+  ]
+}
+```

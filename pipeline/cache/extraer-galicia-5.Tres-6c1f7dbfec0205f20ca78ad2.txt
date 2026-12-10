@@ -1,0 +1,170 @@
+{
+  "articulo": "5.Tres",
+  "deducciones": [
+    {
+      "id": "familiasConDosDescendientes",
+      "nombre": "Deducción por dos descendientes",
+      "apartados": ["5.Tres.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "por_unidad": 250,
+        "tope": null,
+        "unidad": "contribuyente que tenga dos descendientes con derecho al mínimo por descendientes (la deducción se aplica una sola vez, no por descendiente)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "hijos", "comparacion": "desde", "valor": 2}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "Los dos descendientes deben generar a favor del contribuyente el derecho a aplicar el mínimo por descendientes en la fecha de devengo del impuesto.",
+        "El grado de discapacidad igual o superior al 65 % puede ser el del contribuyente o el de cualquiera de los descendientes que dan derecho a la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrá deducir de la cuota íntegra autonómica la cantidad de 250 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "tenga dos descendientes"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "tenga un grado de discapacidad igual o superior al 65 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "la deducción anterior se duplicará"}
+      ],
+      "dudas": [
+        {"texto": "El texto dice «dos descendientes» y no aclara si con tres o más descendientes se mantiene esta deducción de 250 euros o si solo se aplica la del apartado 2.", "caso": "Contribuyente con tres descendientes que generan mínimo por descendientes y sin título de familia numerosa: o deduce 250 euros o no tiene derecho a esta deducción."}
+      ]
+    },
+    {
+      "id": "familiaNumerosaHastaDosHijos",
+      "nombre": "Familia numerosa de hasta dos hijos",
+      "apartados": ["5.Tres.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "por_unidad": 250,
+        "tope": null,
+        "unidad": "unidad familiar con título de familia numerosa de hasta dos hijos/as",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "familia_numerosa"}, {"dato": "hijos", "comparacion": "hasta", "valor": 2}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "El contribuyente debe poseer el título de familia numerosa en la fecha de devengo del impuesto.",
+        "No debe disfrutarse del título de familia numerosa de categoría especial; en ese caso la deducción es de 400 euros.",
+        "El grado de discapacidad igual o superior al 65 % puede ser el del contribuyente o el de cualquiera de los descendientes que dan derecho a la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "en caso de que se trate de familias de hasta dos hijos/as, 250 euros"},
+        {"campo": "condiciones[0][1].valor", "literal": "familias de hasta dos hijos/as"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "tenga un grado de discapacidad igual o superior al 65 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "las deducciones anteriores se duplicarán"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "familiaNumerosaEspecialHastaDosHijos",
+      "nombre": "Familia numerosa especial de hasta dos hijos",
+      "apartados": ["5.Tres.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "por_unidad": 400,
+        "tope": null,
+        "unidad": "unidad familiar con título de familia numerosa de categoría especial de hasta dos hijos/as",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "familia_numerosa_especial"}, {"dato": "hijos", "comparacion": "hasta", "valor": 2}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "El contribuyente debe poseer en la fecha de devengo del impuesto el título de familia numerosa de categoría especial.",
+        "El grado de discapacidad igual o superior al 65 % puede ser el del contribuyente o el de cualquiera de los descendientes que dan derecho a la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "salvo que disfruten del título de categoría especial, en cuyo caso será de 400 euros"},
+        {"campo": "condiciones[0][1].valor", "literal": "familias de hasta dos hijos/as"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "tenga un grado de discapacidad igual o superior al 65 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "las deducciones anteriores se duplicarán"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "familiaNumerosaRestoCasos",
+      "nombre": "Familia numerosa con más de dos hijos",
+      "apartados": ["5.Tres.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "por_unidad": 250,
+        "tope": null,
+        "unidad": "hijo/a de la familia numerosa en los supuestos distintos de las familias de hasta dos hijos/as",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "familia_numerosa"}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "El contribuyente debe poseer el título de familia numerosa en la fecha de devengo del impuesto.",
+        "Solo se aplica en los supuestos distintos de las familias numerosas de hasta dos hijos/as, es decir, con tres o más hijos/as.",
+        "El grado de discapacidad igual o superior al 65 % puede ser el del contribuyente o el de cualquiera de los descendientes que dan derecho a la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "la deducción se incrementará en 250 euros adicionales por cada hijo/a"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "tenga un grado de discapacidad igual o superior al 65 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "las deducciones anteriores se duplicarán"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si los 250 euros adicionales por hijo/a se suman a los 250 euros previstos para las familias de hasta dos hijos/as o si los sustituyen, ni fija en cifras el número de hijos/as del «resto de los casos».", "caso": "Familia numerosa con tres hijos/as: la deducción sería de 750 euros si se aplican 250 euros por hijo/a, o de 1.000 euros si se parte de los 250 euros y se añaden 250 por cada hijo/a."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Tres.3", "motivo": "Solo ordena el prorrateo por partes iguales entre los contribuyentes con derecho sobre los mismos descendientes; no fija cuantía propia y se recoge en se_prorratea de cada ficha."},
+    {"apartado": "5.Tres.4", "motivo": "Declara la incompatibilidad entre las deducciones del apartado sin fijar cuantía ni condición comprobable con datos del contribuyente."}
+  ]
+}

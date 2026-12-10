@@ -1,0 +1,20 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "baseAgregadaDeTodosLosDonativosDelEjercicio",
+   "pregunta": "Si el 25 % se aplica sobre la suma de todos los donativos del ejercicio o donativo a donativo con un límite del 10 % por cada uno.",
+   "lectura_adoptada": "El 25 % se aplica sobre el conjunto de los donativos monetarios del ejercicio a cualquiera de las entidades beneficiarias, con un único límite del 10 % de la cuota íntegra autonómica.",
+   "lectura_alternativa": "El texto dice «de los donativos» en plural y fija un solo porcentaje y un solo límite referido a «dicha cuota», sin cupo por donativo ni por entidad, de modo que no hay una segunda lectura que altere la cifra: sumar o trocear los donativos da el mismo 25 %.",
+   "cambios": {},
+   "caso": "Con cuota íntegra autonómica de 3.000 euros, quien dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002 obtiene 25 % de 2.000 = 500 euros, con el tope de 300 euros; el resultado es 300 euros tanto sumando los donativos (500 limitado a 300) como calculando cada uno por separado (250 + 250 = 500, ambos por debajo de 300)."},
+  {"duda": 1,
+   "cambia_resultado": false,
+   "criterio": "limiteSobreCuotaIntegraAutonomicaSinReparto",
+   "pregunta": "Sobre qué magnitud se calcula el 10 % cuando concurren otras deducciones autonómicas con tope de cuota.",
+   "lectura_adoptada": "El límite es el 10 % de la cuota íntegra autonómica, magnitud previa a la aplicación de las deducciones, sin que el texto prevea un reparto de un cupo común entre varias deducciones.",
+   "lectura_alternativa": "El precepto identifica expresamente la base del límite («dicha cuota», es decir, la cuota íntegra autonómica del impuesto) y no regula la concurrencia con otras deducciones, por lo que no ofrece una lectura alternativa que cambie el importe de esta deducción; el posible solapamiento se resuelve en la norma propia de cada deducción.",
+   "cambios": {},
+   "caso": "Con cuota íntegra autonómica de 3.000 euros, esta deducción se limita a 300 euros con independencia de las demás deducciones que se apliquen: la única cifra que el texto permite es el 10 % de esos 3.000 euros, y no el 10 % de una cuota ya minorada."}
+]}
+```

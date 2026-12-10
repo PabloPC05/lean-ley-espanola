@@ -1,0 +1,31 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "severidad": "media",
+      "motivo": "La guía AEAT fija expresamente que en tributación conjunta el límite máximo de la deducción es de 9.000 euros 'con independencia del número de miembros de la unidad familiar', pero la ficha deja tope_conjunta en null, lo que podría interpretarse como tope por declarante."
+    },
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "severidad": "media",
+      "motivo": "La ficha omite requisitos sustantivos de la ley con umbral cuantitativo: la exigencia de permisos administrativos, el objeto principal de reconstrucción y el umbral del 25 % del coste de rehabilitación sobre el valor del inmueble excluida la parte del suelo (condiciones: []); la guía AEAT además limita la deducción a inmuebles propiedad del contribuyente, extremo que tampoco recoge la ficha."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "criterio": "atribucionTitularidadCotitulares",
+      "valido": true,
+      "nota": "Es un vacío real de la ley, que no regula el reparto entre cónyuges o cotitulares, y la lectura adoptada coincide literalmente con la guía AEAT: atribución a quien paga pero con la base limitada al porcentaje de titularidad (caso de 4.500 € correcto)."
+    },
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "criterio": "limiteRecaeSobreLaDeduccion",
+      "valido": true,
+      "nota": "La ambigüedad es real en el texto aislado ('el 15 % de las cantidades invertidas... con un límite de 9.000 euros'), pero la lectura adoptada es la correcta y está resuelta expresamente por la guía AEAT ('El límite máximo de la deducción es de 9.000 euros'), de modo que el manual no contradice la ley sino que la aclara; la lectura alternativa (tope sobre la base, 1.350 €) es inviable por la sistemática del IRPF, donde esa fórmula limita siempre la deducción, y este criterio podría incorporar la fuente AEAT."
+    }
+  ]
+}
+```

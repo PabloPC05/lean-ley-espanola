@@ -1,0 +1,54 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- altaCensoEmpresariosProfesionalesRetenedores: Alta inicial en el Censo de Empresarios, Profesionales y Retenedores. Una unidad es: contribuyente que causa alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores y genera el derecho en el periodo; en tributación conjunta, cada miembro de la unidad familiar que genere el derecho en el mismo periodo impositivo la aplica íntegramente. Colectivo o condiciones: Causar alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores previsto en el Real decreto 1065/2007, de 27 de julio.; La actividad se debe desarrollar principalmente en el territorio de la comunidad autónoma de las Illes Balears.; El contribuyente se debe mantener en el censo durante al menos un año desde el alta.; La deducción se practica en el periodo impositivo en que se produzca el alta en el citado censo.
+
+Texto oficial del artículo 7bis (Illes Balears):
+<<<
+Los contribuyentes que causen alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores, previsto en el Real decreto 1065/2007, de 27 de julio, por el que se aprueba el Reglamento General de las actuaciones y los procedimientos de gestión e inspección tributaria y de desarrollo de las normas comunes de los procedimientos de aplicación de los tributos, podrán aplicar una deducción en la cuota íntegra del impuesto sobre la renta de las personas físicas de 1.000 euros.
+
+La deducción se practicará en el período impositivo en que se produzca el alta en el citado censo y serán requisitos necesarios para su aplicación que la actividad se desarrolle principalmente en el territorio de la comunidad autónoma de las Illes Balears y que el contribuyente se mantenga en este censo durante al menos un año desde el alta.
+
+En caso de tributación conjunta, la deducción mencionada en el párrafo anterior se aplicará íntegramente por cada uno de los miembros de la unidad familiar que, en su caso, generen el derecho en el mismo periodo impositivo.
+
+Para poder aplicarse esta deducción, la base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+> <small>Se añaden dos nuevos párrafos por la disposición final 11.5 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.11 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>

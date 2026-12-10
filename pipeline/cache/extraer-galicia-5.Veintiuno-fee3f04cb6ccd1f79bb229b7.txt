@@ -1,0 +1,47 @@
+{
+  "articulo": "5.Veintiuno",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEntidadesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades que realizan proyectos de especial interés público, social o económico",
+      "apartados": ["5.Veintiuno"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 10000,
+        "unidad": "entidad en la que se invierte (base máxima de 10.000 euros por cada entidad, con independencia de que la inversión se realice en uno o varios periodos impositivos)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La entidad participada tiene por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
+        "El proyecto debe ser uno de los declarados de especial interés público, social o económico a que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
+        "La inversión debe realizarse durante el ejercicio.",
+        "La deducción resulta incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto dice que la base máxima de 10.000 euros opera «con independencia de que la inversión se realice en uno o en varios periodos impositivos», pero no aclara cómo se reparte ese límite entre ejercicios cuando se invierte en la misma entidad en varios años.",
+          "caso": "Inversión de 8.000 euros en una entidad en un ejercicio y otros 8.000 euros en la misma entidad al año siguiente: el texto no dice si la base del segundo año queda limitada a los 2.000 euros restantes ni cómo se acredita el consumo del límite."
+        },
+        {
+          "texto": "El texto remite a los artículos 17 y 20 de la Ley 2/2024 para identificar los proyectos, sin enumerarlos ni decir en qué momento debe existir la declaración.",
+          "caso": "Si la declaración de especial interés se publica después del cierre del ejercicio en que se realizó la inversión, el texto no resuelve si esa inversión ya es deducible en ese ejercicio."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

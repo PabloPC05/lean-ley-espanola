@@ -1,0 +1,41 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "alta",
+      "motivo": "La ficha fija se_prorratea: false y el criterio prorrateoBasePorTitularidad adopta la lectura 'sin prorratear por titularidad', pero la guía AEAT establece expresamente que la base 'sin que pueda exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido'. Además el propio criterio incluye cambios.se_prorratea: true, contradiciendo su lectura_adoptada."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "condiciones está vacío: omite requisitos legales vinculantes del art. 5.Dieciocho (pago solo por tarjeta, transferencia, cheque nominativo o ingreso en cuenta, nunca en metálico; presentación antes del plazo de certificado inscrito, informe técnico, facturas y justificantes; número de inscripción del certificado en la declaración; requisitos de las obras de los apartados 1.a) y 1.b))."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "El tope de 150 € de la letra b) se modeliza como tope_por_unidad con unidad: null en la ficha y como tope_individual: 150 en el criterio 1, lo que no encaja con la lectura adoptada de 'límite por certificado e inscripción': con dos certificados el mismo contribuyente puede superar los 150 € y en un edificio con comuneros el tope individual es inferior tras el prorrateo."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "incompatible_con apunta a '5.Dieciocho.5', que es la propia cláusula de incompatibilidad de este artículo y no la deducción incompatible (instalaciones de climatización/ACS con energías renovables en vivienda habitual). La guía AEAT añade además, sobre las mismas cantidades, incompatibilidad con la deducción por 'proyectos de aldeas modelo', que la ficha no recoge."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "criterio": "honorariosLimitePorCertificado",
+      "valido": true,
+      "nota": "Ambigüedad real: la ley dice 'límite único de 150 €' sin concretar si es por certificado, por vivienda o por contribuyente; la guía AEAT lo resuelve a favor de 150 € por certificado e inscripción independiente, por lo que la lectura adoptada es correcta, aunque su traducción a tope_individual: 150 es inconsistente con ella."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "criterio": "prorrateoBasePorTitularidad",
+      "valido": false,
+      "nota": "La ambigüedad es real ('cantidades totales invertidas' en 1.a) frente a 'cantidades efectivamente satisfechas' en el número 2), pero la guía AEAT la zanja: la base no puede exceder del porcentaje de titularidad aplicado al importe total, es decir, sí se prorratea; la lectura adoptada 'sin prorratear' es incorrecta y contradice el propio cambio se_prorratea: true del criterio."
+    }
+  ]
+}
+```

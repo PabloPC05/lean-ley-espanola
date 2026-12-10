@@ -1,0 +1,71 @@
+{
+  "articulo": "5.Quince",
+  "deducciones": [
+    {
+      "id": "inversionEmpresasActividadesAgrarias",
+      "nombre": "Inversión en empresas que desarrollan actividades agrarias",
+      "apartados": ["5.Quince.1", "5.Quince.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": 20000,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["5.Nueve", "5.Diez", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión debe consistir en la adquisición de capital social por constitución de sociedades o ampliación de capital, o cualquier aportación a reservas, en sociedades de fomento forestal reguladas en la Ley 7/2012 de montes de Galicia u otro tipo de sociedades de gestión conjunta.",
+        "La inversión puede consistir también en la adquisición de capital social o aportación a reservas en entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra que tengan por objeto exclusivo actividades agrarias.",
+        "La inversión puede consistir en la adquisición de capital social o aportación a reservas en entidades que tengan por objeto la movilización o recuperación de las tierras agrarias de Galicia al amparo de los instrumentos de la Ley 11/2021 de recuperación de la tierra agraria de Galicia.",
+        "También dan derecho a la deducción los préstamos realizados a favor de las entidades citadas y las garantías que el contribuyente constituya personalmente a favor de estas entidades.",
+        "También dan derecho a la deducción las aportaciones que los socios capitalistas realicen a cuentas en participación constituidas para el desarrollo de actividades agrarias en las que el partícipe gestor sea alguna de las entidades citadas.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.",
+        "Las inversiones deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de cinco años, computado desde el día siguiente a la fecha de formalización en escritura pública.",
+        "En las operaciones de financiación el plazo de vencimiento debe ser igual o superior a cinco años, sin que se pueda amortizar más del 20 % anual del importe del principal.",
+        "Durante ese mismo plazo de cinco años deben mantenerse las garantías constituidas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad en que materializó la inversión, pero no puede llevar a cabo funciones ejecutivas ni de dirección durante diez años, ni mantener una relación laboral con la entidad objeto de la inversión durante ese mismo plazo, excepto en sociedades laborales o sociedades cooperativas.",
+        "El límite de 20.000 euros es un límite conjunto de la deducción, con independencia del número de miembros de la unidad familiar que hayan realizado las inversiones."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes que destinen en el ejercicio"},
+        {"campo": "cuantia.tope_conjunta", "literal": "con un límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto califica los 20.000 euros de «límite conjunto», pero no aclara si en tributación individual cada contribuyente tiene su propio límite de 20.000 euros o si el límite único se comparte entre todos los contribuyentes que inviertan en la misma operación.",
+          "caso": "Dos hermanos no casados entre sí que invierten 200.000 euros cada uno en la ampliación de capital de la misma cooperativa agraria: según la lectura, deducirían 20.000 euros cada uno (40.000 en total) o solo 20.000 euros entre los dos."
+        },
+        {
+          "texto": "El texto no indica el efecto de incumplir el plazo de mantenimiento de cinco años ni de amortizar más del 20 % anual en las operaciones de financiación.",
+          "caso": "Un contribuyente que amortiza el 30 % del principal en el segundo año: el texto no dice si debe regularizar la deducción practicada ni en qué ejercicio."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "la remisión a los números nueve, diez y once se recoge en incompatible_con; no afecta al cálculo de la cuantía."
+    },
+    {
+      "disparador": "menor/mayor de edad",
+      "motivo": "los plazos de cinco y diez años son periodos de mantenimiento de la inversión, no edades del contribuyente ni de ningún descendiente."
+    }
+  ]
+}

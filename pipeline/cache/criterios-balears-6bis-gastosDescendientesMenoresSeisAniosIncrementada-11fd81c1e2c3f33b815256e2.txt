@@ -1,0 +1,19 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "apartadoSeisSustituyeNoAcumula",
+   "pregunta": "Si el 50 % con tope de 900 euros del apartado 6 sustituye al 40 % con tope de 660 euros del apartado 1 o se acumula a él.",
+   "lectura_adoptada": "El apartado 6 fija el porcentaje y el tope aplicables al colectivo que describe, sobre la misma y única deducción del artículo, sin sumar otra del 40 %.",
+   "lectura_alternativa": "Serían dos deducciones sobre el mismo gasto: la del 40 % con tope de 660 euros del apartado 1 más la del 50 % con tope de 900 euros del apartado 6.",
+   "cambios": {},
+   "caso": "Contribuyente menor de 36 años con 2.000 euros de gasto: la ficha da 50 % de 2.000 = 1.000, limitado a 900, y cobra 900 euros. Acumular daría 660 + 900 = 1.560 euros, pero el apartado 6 solo reenvía a los apartados 1 y 2 para los requisitos (servicios y edad del menor, rendimientos, límite de base y forma de pago) y añade expresamente los apartados 3, 4 y 5; el 40 % y su tope del apartado 1 no se recuperan como deducción aparte, y el mismo gasto no puede deducirse dos veces."},
+  {"duda": 1,
+   "cambia_resultado": false,
+   "criterio": "categoriaEspecialEsFamiliaNumerosa",
+   "pregunta": "Si la familia numerosa de categoría especial accede a la deducción como familia numerosa o si esa categoría solo sirve para elevar el límite de renta.",
+   "lectura_adoptada": "Accede como familia numerosa, porque el precepto remite al artículo 6 de la Ley 8/2018 y luego habla de «el caso particular de familias numerosas de categoría especial», y su límite de renta sube un 30 %.",
+   "lectura_alternativa": "La categoría especial no sería un colectivo de acceso y solo operaría como incremento del límite, de modo que quien no fuera familia numerosa de categoría general no tendría deducción.",
+   "cambios": {},
+   "caso": "Familia numerosa de categoría especial con base imponible total de 42.900 euros: con el 30 % el límite individual es 33.000 x 1,30 = 42.900 y la base no lo supera, así que la ficha admite la deducción y paga 900 euros por 2.000 euros de gasto (50 %, con el tope de 900). Si se negara el acceso por no ser «familia numerosa» a secas, serían 0 euros; pero el texto mismo nombra a las familias numerosas de categoría especial y remite al artículo 6, que las incluye, y el «caso particular» del 30 % sustituye al 20 %, no se le suma."}
+]}
+

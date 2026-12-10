@@ -1,0 +1,117 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "adopcionPrimerHijo",
+ "cuantia": {
+  "tipo": "fija",
+  "por_unidad": 900,
+  "tope": null,
+  "unidad": "hijo adoptado en el periodo impositivo que da derecho al mínimo por descendientes y ocupa el primer lugar en el cómputo de hijos",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [],
+ "incrementos": [
+  {
+   "si": [
+    {
+     "dato": "familia_numerosa"
+    },
+    {
+     "dato": "familia_numerosa_especial"
+    },
+    {
+     "dato": "monoparental"
+    }
+   ],
+   "aumento_porcentaje": 20
+  }
+ ],
+ "requisitos": [
+  "La adopción debe producirse en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+  "El hijo o la hija adoptado debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+  "Para determinar el número de orden se computan tanto los hijos naturales como los adoptivos.",
+  "La deducción solo se aplica en el periodo impositivo en que se inscribe la adopción en el Registro Civil.",
+  "No es aplicable en el caso de adopción del hijo del cónyuge o de la pareja de hecho.",
+  "Es incompatible con la percepción de ayudas y prestaciones públicas por causa de nacimiento concedidas por la comunidad autónoma de las Illes Balears.",
+  "El incremento del límite de renta exige ser familia numerosa o familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.",
+  "Si dos contribuyentes tienen derecho y no optan por la tributación conjunta, el importe se prorratea entre ellos a partes iguales."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto dice «familias numerosas» sin distinguir categoría, por lo que no aclara si el incremento del límite alcanza a la familia numerosa de categoría especial Caso: Base imponible total de 33.000,01 euros con título de familia numerosa especial: con el incremento la deducción es 900 euros; sin él, 0.
+1. El texto no aclara si la adopción de dos o más hermanos en el mismo periodo impositivo genera una deducción por cada uno o una sola por la adopción Caso: Adopción de dos hermanos en el mismo periodo impositivo: 900 + 1.200 = 2.100 euros si se aplica una cantidad por cada hijo, frente a 900 euros si solo se computa la primera adopción.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (6quater):
+<<<
+1\. Por cada adopción en el periodo impositivo de un hijo o una hija que dé derecho a la aplicación del mínimo por descendientes previsto en el artículo 58 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y de modificación parcial de leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio, los contribuyentes podrán deducir de la cuota íntegra autonómica las siguientes cantidades:
+
+a) Por el primer hijo o hija: 900 euros.
+
+b) Por el segundo hijo o hija: 1.200 euros.
+
+c) Por el tercer hijo o hija: 1.500 euros.
+
+d) Por el cuarto hijo o hija y siguientes: 1.800 euros.
+
+La aplicación de estas deducciones no puede dar como resultado una cuota líquida negativa, sin perjuicio de lo que prevén los apartados 6 y 9 de este artículo.
+
+2\. A efectos de determinar el derecho a esta deducción y el número de orden del hijo adoptado, se tendrán en cuenta los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendentes mencionado en el apartado anterior en la fecha de devengo del impuesto, y se computarán tanto los hijos naturales como los adoptivos.
+
+3\. Cuando concurran dos contribuyentes con derecho a la deducción y no opten por la tributación conjunta, el importe se prorrateará entre estos a partes iguales.
+
+4\. De acuerdo con el apartado anterior, en caso de que el número de hijos de cada contribuyente dé lugar a la aplicación de un importe diferente, cada uno se aplicará la mitad de la deducción que les corresponda en función del número de hijos preexistente.
+
+Si se da esta circunstancia y la declaración es conjunta, la deducción será la suma de la que correspondería a cada uno si la declaración fuera individual.
+
+5\. La aplicación de esta deducción exigirá que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el caso de tributación conjunta.
+
+No obstante, en el caso de las familias numerosas, o de las familias monoparentales previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %.
+
+6\. En caso de que esta deducción concurra con otras deducciones autonómicas, esta se aplicará en primer lugar.
+
+Si hay insuficiencia de cuota, de manera que no se pueda aplicar esta deducción en la cuantía total, el contribuyente puede solicitar a la consejería competente en materia de hacienda, en los términos que se fijen mediante una orden de la persona titular de la citada consejería, el abono del importe que no se haya podido deducir, que tiene la consideración de renta a los efectos de lo que dispone el apartado 9.
+
+7\. La deducción solo se aplicará en el periodo impositivo en que se haya inscrito la adopción en el Registro Civil.
+
+8\. Esta deducción no es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.
+
+Asimismo, esta deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.
+
+9\. La renta imputable al contribuyente que pueda resultar de lo que prevé el apartado 6 de este artículo tiene la consideración de prestación pública por adopción a los efectos del artículo 7.h) de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas.
+
+> <small>Se modifica el apartado 1 por la disposición final 67.12 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifican los apartados 1, 4, 6, 8 y 9 por la disposición final 2.6 a 9 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se añade por el art. 8 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+>>>

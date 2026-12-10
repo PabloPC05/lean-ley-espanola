@@ -1,0 +1,62 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- alquilerViviendaHabitual: Alquiler de vivienda habitual. Una unidad es: contrato de arrendamiento de la vivienda habitual. Colectivo o condiciones: La vivienda arrendada debe ser la vivienda habitual del contribuyente.; El alquiler debe haberse satisfecho durante el período impositivo.; La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.; Debe haberse constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.; En caso de tributación conjunta, el requisito de edad debe cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.; La edad se refiere a la del contribuyente en la fecha de devengo del impuesto.; La discapacidad que duplica la cuantía es la del arrendatario y debe estar reconocida.
+- alquilerViviendaHabitualDosOMasHijosMenores: Alquiler de vivienda habitual con dos o más hijos menores de edad. Una unidad es: contrato de arrendamiento de la vivienda habitual. Colectivo o condiciones: Los hijos contados para el número mínimo deben ser menores de edad.; La vivienda arrendada debe ser la vivienda habitual del contribuyente.; El alquiler debe haberse satisfecho durante el período impositivo.; La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.; Debe haberse constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.; En caso de tributación conjunta, el requisito de edad debe cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.; La edad se refiere a la del contribuyente en la fecha de devengo del impuesto.; La discapacidad que duplica la cuantía es la del arrendatario y debe estar reconocida.
+
+Texto oficial del artículo 5.Siete (Galicia):
+<<<
+Siete. Deducción por alquiler de vivienda habitual.
+
+El contribuyente podrá deducir de la cuota íntegra autonómica el 10 %, con un límite de 300 euros por contrato de arrendamiento, que será del 20 % con un límite de 600 euros si tiene dos o más hijos menores de edad, de las cantidades que hubiese satisfecho durante el período impositivo en concepto de alquiler de su vivienda habitual, con la condición de que concurran los siguientes requisitos:
+
+a) Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años.
+
+b) Que la fecha del contrato de arrendamiento sea posterior al 1 de enero de 2003.
+
+c) Que hubiese constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o bien se posea copia compulsada de la denuncia presentada ante dicho organismo por no entregarle dicho justificante la persona arrendadora.
+
+d) Que la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros.
+
+Las cuantías fijadas por esta deducción se duplicarán en el caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 %.
+
+Cuando, cumpliendo estos requisitos, dos contribuyentes tengan derecho a la aplicación de esta deducción, el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento, se prorrateará por partes iguales en la declaración de cada uno de ellos.
+
+En caso de tributación conjunta, el requisito de la edad deberá de cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.
+>>>

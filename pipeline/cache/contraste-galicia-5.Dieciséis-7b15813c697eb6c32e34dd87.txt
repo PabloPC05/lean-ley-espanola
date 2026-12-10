@@ -1,0 +1,40 @@
+```json
+{
+  "discrepancias": [],
+  "criterios": [
+    {
+      "ficha": "subvencionesIncendiosForestales",
+      "criterio": "baseSobreImporteIntegrado",
+      "pregunta": "La ley dice que se aplican los tipos medios al «importe de la subvención en la base liquidable», pero no aclara si la base del cálculo es el importe íntegro de la subvención o solo la parte que efectivamente queda integrada en la base liquidable.",
+      "lectura_guia": "La base es únicamente el importe de la subvención que se integre en la base liquidable, de modo que si una parte no llega a integrarse no genera deducción.",
+      "lectura_otra": "La base es el importe íntegro de la subvención percibida, con independencia de la porción que finalmente quede integrada en la base liquidable.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          "Aplicar el tipo medio de gravamen al importe íntegro de la subvención percibida, aunque solo una parte quede integrada en la base liquidable."
+        ]
+      },
+      "caso": "Subvención de 10.000 euros de la que solo 6.000 quedan integrados en la base liquidable general, con un tipo medio de gravamen del 20 %: según la guía la deducción es de 1.200 euros (20 % de 6.000) y según la otra lectura de 2.000 euros (20 % de 10.000).",
+      "cita_guia": "El importe de esta deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención o ayuda que se integre en la base liquidable."
+    },
+    {
+      "ficha": "subvencionesIncendiosForestales",
+      "criterio": "peifogaComoRequisito",
+      "pregunta": "La ley sitúa la activación del Peifoga en situación 2 solo en el enunciado del artículo, mientras que el párrafo dispositivo condiciona la deducción a que la ayuda esté incluida en el Decreto 76/2025, sin exigir expresamente acreditar la activación del Peifoga.",
+      "lectura_guia": "El requisito operativo es que la subvención esté incluida en el Decreto 76/2025 por daños de los incendios de Galicia de 2025; la mención al Peifoga en situación 2 es contexto del supuesto y no una condición autónoma que el contribuyente deba acreditar.",
+      "lectura_otra": "Es un requisito adicional e independiente que los daños deriven de los incendios que provocaron la activación del Peifoga en situación 2, además de la inclusión de la ayuda en el Decreto 76/2025.",
+      "cambios_para_guia": {
+        "requisitos": [
+          "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+          "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+          "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Ayuda de 10.000 euros incluida en el Decreto 76/2025 por daños de un incendio de agosto de 2025 en el que el Peifoga se activó en situación 1, con tipo medio del 20 %: según la guía la deducción es de 2.000 euros y según la otra lectura de 0 euros.",
+      "cita_guia": "La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del período el importe correspondiente a una subvención o cualquier otra ayuda pública obtenida de la Administración general de la Comunidad Autónoma de Galicia, de las incluidas en el Decreto 76/2025, de 29 de agosto de 2025, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales producidos en Galicia durante el verano y el otoño de 2025."
+    }
+  ],
+  "ejemplos": []
+}
+```

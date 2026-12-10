@@ -1,0 +1,12 @@
+{"casos": [
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 50000, "unidades": 1}, "importe_esperado": 15000, "razonamiento": "30 % de 50.000 = 15.000, por debajo del límite conjunto de 20.000."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 66666.66, "unidades": 1}, "importe_esperado": 19999.998, "razonamiento": "30 % de 66.666,66 = 19.999,998; justo un céntimo por debajo del tope, no se recorta."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 70000, "unidades": 1}, "importe_esperado": 20000, "razonamiento": "30 % de 70.000 = 21.000 (50.000 invertidos + 20.000 prestados, ambos del mismo número) y el límite conjunto es 20.000."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 40000, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "El inversor mantiene relación laboral con la entidad (o esta gestiona patrimonio mobiliario): incumple requisito no cifrado, no hay deducción."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 30000, "unidades": 1, "conjunta": true}, "importe_esperado": 9000, "razonamiento": "Tributación conjunta: 30 % de 30.000 = 9.000; la conjunta no altera el tipo ni el tope."},
+  {"deduccion": "prestamoGarantiaEntidadesNuevas", "datos": {"gasto": 40000, "unidades": 1}, "importe_esperado": 12000, "razonamiento": "30 % de 40.000 prestados = 12.000, bajo el límite de 20.000."},
+  {"deduccion": "prestamoGarantiaEntidadesNuevas", "datos": {"gasto": 66666.67, "unidades": 1}, "importe_esperado": 20000, "razonamiento": "30 % de 66.666,67 = 20.000,001: un céntimo por encima del umbral, se limita a 20.000."},
+  {"deduccion": "prestamoGarantiaEntidadesNuevas", "datos": {"gasto": 100000, "unidades": 1}, "importe_esperado": 20000, "razonamiento": "30 % de 100.000 = 30.000, tope conjunto de 20.000."},
+  {"deduccion": "prestamoGarantiaEntidadesNuevas", "datos": {"gasto": 25000, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Préstamo a tres años o amortizable más del 20 % anual (o garante con funciones de dirección): no cumple, importe 0."},
+  {"deduccion": "prestamoGarantiaEntidadesNuevas", "datos": {"gasto": 20000, "unidades": 1, "conjunta": true}, "importe_esperado": 6000, "razonamiento": "Conjunta: 30 % de 20.000 garantizados = 6.000, sin reparto por partes iguales porque el texto no lo ordena."}
+]}

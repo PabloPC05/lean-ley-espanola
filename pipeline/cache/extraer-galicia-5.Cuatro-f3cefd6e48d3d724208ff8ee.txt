@@ -1,0 +1,64 @@
+```json
+{
+  "articulo": "5.Cuatro",
+  "deducciones": [
+    {
+      "id": "acogimiento",
+      "nombre": "Deducción por acogimiento",
+      "apartados": ["5.Cuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "menor en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El menor debe estar en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+        "El acogimiento debe ser de alguna de las modalidades que el texto cita: simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "No da lugar a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+        "El acogimiento debe ser de un menor; el dato del menor acogido es el que cuenta, no la edad del contribuyente.",
+        "En el acogimiento por matrimonios o por las parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales en la declaración de cada uno de ellos solo si optan por la declaración individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto cierra la lista de modalidades con los nombres de 2011 (simple, permanente, provisional, preadoptivo, administrativo o judicial) y no dice si quedan incluidas otras modalidades de acogimiento familiar no citadas, como el acogimiento de urgencia.",
+          "caso": "Menor en acogimiento familiar de urgencia: atendiendo solo a la lista literal del texto no habría deducción, mientras que si se entiende que la norma se remite a las modalidades de acogimiento familiar vigentes la deducción sería de 300 euros."
+        },
+        {
+          "texto": "El texto solo regula el prorrateo cuando los cónyuges o miembros de la pareja de hecho optan por la declaración individual y no fija qué importe se aplica si tributan conjuntamente.",
+          "caso": "Matrimonio con un menor acogido que presenta declaración conjunta: el texto no aclara si la deducción es de 300 euros una sola vez en la conjunta o si se mantiene el reparto."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "menor_de_edad",
+      "motivo": "«menor» se refiere a la persona acogida, no a un umbral de edad del contribuyente ni a una cifra que comparar; no hay dato de edad que comprobar."
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "el texto menciona la declaración individual solo a efectos del prorrateo y no fija un importe ni un tope distinto para la tributación conjunta."
+    }
+  ]
+}
+```

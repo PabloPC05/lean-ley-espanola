@@ -1,0 +1,43 @@
+```json
+{"casos": [
+  {"deduccion": "arrendamientoViviendaHabitual",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 33000, "edad": 30},
+   "importe_esperado": 450,
+   "razonamiento": "15% x 3.000 = 450 (bajo el tope de 530) y base 33.000 = umbral individual exacto, que no se supera."},
+
+  {"deduccion": "arrendamientoViviendaHabitual",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 33000.01, "edad": 30},
+   "importe_esperado": 0,
+   "razonamiento": "Base 33.000,01 supera en un céntimo el límite individual de 33.000 (ap. 2): 15% x 3.000 queda en 0."},
+
+  {"deduccion": "arrendamientoViviendaHabitual",
+   "datos": {"gasto": 4500, "unidades": 1, "conjunta": true, "base_imponible": 52800, "edad": 30},
+   "importe_esperado": 530,
+   "razonamiento": "Conjunta con base 52.800 = umbral exacto; 15% x 4.500 = 675, limitado al máximo anual de 530."},
+
+  {"deduccion": "arrendamientoViviendaHabitual",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 20000, "edad": 40},
+   "importe_esperado": 0,
+   "razonamiento": "40 años: no es menor de 36 ni mayor de 65 sin actividad, así que no pertenece al colectivo del ap. 1 pese a cumplir base y gasto."},
+
+  {"deduccion": "arrendamientoViviendaHabitualColectivosEspecificos",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 33000, "edad": 40, "grado_discapacidad": 40},
+   "importe_esperado": 600,
+   "razonamiento": "Discapacidad del 40% (>=33%): 20% x 3.000 = 600, bajo el tope de 650; base 33.000 justo en el límite, sin incremento porque no es familia numerosa ni monoparental."},
+
+  {"deduccion": "arrendamientoViviendaHabitualColectivosEspecificos",
+   "datos": {"gasto": 3500, "unidades": 1, "base_imponible": 33000.01, "grado_discapacidad": 33},
+   "importe_esperado": 0,
+   "razonamiento": "Con el grado mínimo del 33%, base 33.000,01 supera en un céntimo el límite de 33.000: los 20% x 3.500 = 700 no son deducibles."},
+
+  {"deduccion": "arrendamientoViviendaHabitualColectivosEspecificos",
+   "datos": {"gasto": 4000, "unidades": 1, "conjunta": true, "base_imponible": 68640, "hijos": 5, "familia_numerosa": true, "familia_numerosa_especial": true},
+   "importe_esperado": 650,
+   "razonamiento": "Familia numerosa especial: límite conjunto 52.800 x 1,30 = 68.640 (justo en el umbral); 20% x 4.000 = 800, recortado al máximo de 650."},
+
+  {"deduccion": "arrendamientoViviendaHabitualColectivosEspecificos",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 20000, "edad": 40},
+   "importe_esperado": 0,
+   "razonamiento": "40 años, sin discapacidad reconocida, sin familia numerosa ni monoparental y no autónomo: no encaja en ningún colectivo del ap. 3, luego no aplica el 20%."}
+]}
+```

@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "mecenazgoDeportivo", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 300.0, "razonamiento": "15% x 2.000 = 300; base 33.000 justo en el umbral individual (no lo excede) y 300 < 660."},
+  {"deduccion": "mecenazgoDeportivo", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0.0, "razonamiento": "base 33.000,01 supera en un céntimo el umbral de 33.000 en individual: no se aplica."},
+  {"deduccion": "mecenazgoDeportivo", "datos": {"gasto": 10000, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 660.0, "razonamiento": "15% x 10.000 = 1.500, topado a 660; base conjunta 52.800 justo en el umbral, no lo excede."},
+  {"deduccion": "mecenazgoDeportivo", "datos": {"gasto": 5000, "unidades": 1, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0.0, "razonamiento": "donación/cesión no formalizada conforme a la Ley 6/2015: incumple requisito, 0 (aunque el 15% x 5.000 = 750 quedaría topado a 660)."}
+]}

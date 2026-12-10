@@ -1,0 +1,56 @@
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "deduccionPorEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Deducción por descendientes que cursan estudios superiores fuera de la isla de residencia habitual",
+      "apartados": ["4ter.1", "4ter.2", "4ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendiente"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El descendiente debe depender económicamente del contribuyente.",
+        "El descendiente debe cursar estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio considerado educación superior según la legislación orgánica estatal en materia de educación.",
+        "Los estudios deben cursarse fuera de la isla del archipiélago balear en que se encuentre la residencia habitual del contribuyente.",
+        "Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "El descendiente que genera el derecho no puede obtener durante el ejercicio rentas superiores a 8.000 euros.",
+        "La deducción resultante no puede exceder del 50 % de la cuota íntegra autonómica."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Se establece una deducción de 1.800 euros por cada descendente"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "sea superior a 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "a 52.800 en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto prorratea la deducción por partes iguales cuando hay dos o más ascendientes que tributan de forma individual, pero no aclara qué ocurre si solo uno de ellos tiene derecho a aplicarla.",
+          "caso": "Dos progenitores separados: el de renta de 30.000 euros aplica la deducción; el otro, con base imponible de 35.000 euros, incurre en la exclusión del apartado 3.b. El texto no dice si el primero deduce 1.800 euros completos o su mitad (900)."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

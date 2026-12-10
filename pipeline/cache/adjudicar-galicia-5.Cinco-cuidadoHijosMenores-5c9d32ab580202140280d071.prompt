@@ -1,0 +1,91 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una) o la renta
+mínima `desde`, 0; se limita el gasto por `base_maxima_por_unidad * unidades` si existe; se calcula
+la cuantía (porcentaje del gasto con base máxima y topes, o fija `importe_base + por_unidad * unidades`
+con tope, o escala por renta, o tipo medio sobre el importe); se aplican los `incrementos` cuya
+condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta
+(subido por el primer `limite_renta.incrementos` cuya condición se cumpla), 0 (o `porcentaje_si_supera`);
+si `se_prorratea`, se reparte por partes iguales entre `cotitulares` (o por mitad si `compartida`);
+finalmente se divide entre `reparto_ejercicios` (por defecto 1).
+
+FICHA:
+{
+ "id": "cuidadoHijosMenores",
+ "nombre": "Deducción por cuidado de hijos menores",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 30,
+  "base_maxima": null,
+  "tope_individual": 400,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+  "individual": 22000,
+  "conjunta": 31000,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "base_maxima_por_unidad": null,
+ "reparto_ejercicios": 1,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "hasta",
+    "valor": 3
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
+  "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
+  "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+  "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 1800, "unidades": 1, "base_imponible": 21500, "compartida": true}
+
+La ficha da 0.0 € y el asesor esperaba 200 € («30% de 1.800 = 540, con el tope de 400; hay dos progenitores con derecho sobre los mismos hijos, así que se prorratea: 400 / 2 = 200 para cada uno.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope, `importe_base`,
+  `base_maxima_por_unidad`, `reparto_ejercicios` o un incremento mal puesto, o una regla del texto que
+  la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 5.Cinco:
+<<<
+Cinco. Deducción por cuidado de hijos menores.
+
+Los contribuyentes que por motivos de trabajo, por cuenta propia o ajena, tengan que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período, con el límite máximo de 400 euros, y 600 euros si tienen dos o más hijos, siempre que concurran los siguientes requisitos:
+
+a) Que en la fecha de devengo del impuesto los hijos tengan tres o menos años de edad.
+
+b) Que ambos padres realicen una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+
+c) Que, en el caso de que la deducción sea aplicable por gastos de una persona empleada del hogar, esta esté dada de alta en el régimen correspondiente de la Seguridad Social.
+
+d) Que la base imponible total menos los mínimos personal y familiar para efectos del IRPF no exceda 22.000 euros en tributación individual o 31.000 euros en tributación conjunta.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de esa deducción con respecto a los mismos descendientes, su importe será prorrateado entre ellos.
+>>>

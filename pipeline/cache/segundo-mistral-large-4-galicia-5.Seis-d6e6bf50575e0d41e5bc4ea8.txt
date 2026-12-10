@@ -1,0 +1,16 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "severidad": "alta",
+      "motivo": "La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios."
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "severidad": "media",
+      "motivo": "El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+    }
+  ],
+  "criterios_revisados": []
+}

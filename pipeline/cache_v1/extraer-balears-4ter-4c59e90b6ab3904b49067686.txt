@@ -1,0 +1,69 @@
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "deduccionEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Deducción por descendientes que cursan estudios superiores fuera de la isla de residencia",
+      "apartados": ["4ter.1", "4ter.2", "4ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendiente",
+        "tope_cuota_porcentaje": 50
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": false,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El descendiente debe depender económicamente del contribuyente.",
+        "El descendiente debe cursar estudios fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.",
+        "Los estudios deben ser universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro considerado educación superior por la legislación orgánica estatal en materia de educación.",
+        "El descendiente debe dar derecho al mínimo por descendientes regulado en el artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "El descendiente que genera el derecho no debe obtener durante el ejercicio rentas superiores a 8.000 euros."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Se establece una deducción de 1.800 euros por cada descendente que dependa económicamente del contribuyente"
+        },
+        {
+          "campo": "cuantia.tope_cuota_porcentaje",
+          "literal": "con el límite del 50 % de la cuota íntegra autonómica"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el límite del 50 % de la cuota íntegra autonómica opera sobre el importe total de la deducción o separadamente respecto de cada descendiente.",
+          "caso": "Contribuyente con tres descendientes y cuota íntegra autonómica de 4.000 euros: 3 x 1.800 = 5.400 euros; con límite global el resultado es 2.000 euros, con límite por descendiente y cuota repartida el resultado puede diferir."
+        },
+        {
+          "texto": "No se precisa qué ocurre cuando el descendiente cursa el curso académico solo parcialmente fuera de la isla de residencia habitual del contribuyente.",
+          "caso": "Descendiente que cursa el primer cuatrimestre en la isla de residencia y el segundo fuera de ella: el texto no dice si procede la deducción completa, ninguna o una parte."
+        },
+        {
+          "texto": "No se resuelve si la dependencia económica exige convivencia con el contribuyente ni cómo se combina con los supuestos de prorrateo del apartado 2.",
+          "caso": "Descendiente que convive con dos ascendientes que tributan de manera individual y depende económicamente de ambos: no se indica si la deducción se aplica íntegra y prorrateada al 50 % aunque uno de ellos no cumpla el resto de requisitos."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

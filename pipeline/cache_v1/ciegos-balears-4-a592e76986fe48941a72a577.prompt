@@ -1,0 +1,51 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso se describe con estos datos (los que no uses déjalos fuera):
+- "gasto": euros de gasto, inversión, donación o ayuda que da derecho a la deducción (o el importe al
+  que se aplica el tipo medio).
+- "unidades": número de hijos, personas o unidades por las que se multiplica la cuantía o el tope
+  (1 si no aplica).
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true si hay dos contribuyentes con derecho a la misma deducción que se la reparten.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica.
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- librosTextoGeneral: Gastos en libros de texto. Colectivo o condiciones: El gasto debe corresponder a libros de texto editados para el desarrollo y la aplicación de los currículos del segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o los ciclos formativos de formación profesional específica.; Solo se tienen en cuenta los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; El gasto debe justificarse documentalmente con las facturas o los documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.; Cuando los hijos convivan con ambos padres y estos opten por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno.
+- librosTextoColectivosLimiteElevado: Gastos en libros de texto con límite elevado para determinados colectivos. Colectivo o condiciones: El contribuyente debe ser menor de 30 años, tener reconocido un grado de discapacidad igual o superior al 33%, tener derecho al mínimo por discapacidad de ascendientes o descendientes en el IRPF, ser padre o madre que conviva con los hijos sometidos a patria potestad e integre una familia numerosa del artículo 6 de la Ley 8/2018, o una familia monoparental del artículo 7.7 de la misma ley, o ser trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social del que proceda un mínimo de 183 días a lo largo del periodo impositivo.; El gasto debe corresponder a libros de texto editados para el desarrollo y la aplicación de los currículos del segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o los ciclos formativos de formación profesional específica.; Solo se tienen en cuenta los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; El gasto debe justificarse documentalmente con las facturas o los documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.; Cuando los hijos convivan con ambos padres y estos opten por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno.
+- librosTextoFamiliaNumerosaOMonoparental: Gastos en libros de texto para familias numerosas o monoparentales. Colectivo o condiciones: El contribuyente debe ser padre o madre que conviva con los hijos sometidos a patria potestad e integre una familia numerosa en los términos del artículo 6 de la Ley 8/2018, o una familia monoparental de las previstas en el artículo 7.7 de la misma ley.; El gasto debe corresponder a libros de texto editados para el desarrollo y la aplicación de los currículos del segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o los ciclos formativos de formación profesional específica.; Solo se tienen en cuenta los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; El gasto debe justificarse documentalmente con las facturas o los documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.; Cuando los hijos convivan con ambos padres y estos opten por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno.
+- librosTextoFamiliaNumerosaCategoriaEspecial: Gastos en libros de texto para familias numerosas de categoría especial. Colectivo o condiciones: El contribuyente debe ser padre o madre que conviva con los hijos sometidos a patria potestad e integre una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018.; El gasto debe corresponder a libros de texto editados para el desarrollo y la aplicación de los currículos del segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o los ciclos formativos de formación profesional específica.; Solo se tienen en cuenta los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; El gasto debe justificarse documentalmente con las facturas o los documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.; Cuando los hijos convivan con ambos padres y estos opten por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno.
+
+Texto oficial del artículo 4 (Illes Balears):
+<<<
+1\. Por el concepto de gastos en libros de texto editados para el desarrollo y la aplicación de los currículos correspondientes al segundo ciclo de educación infantil, a la educación primaria, a la educación secundaria obligatoria, al bachillerato y a los ciclos formativos de formación profesional específica, se deducirá el 100% de los importes destinados a estos gastos por cada hijo que curse estos estudios, hasta el límite máximo de 220 euros por hijo.
+
+2\. A efectos de la aplicación de esta deducción, sólo podrán tenerse en cuenta los hijos que, a su vez, den derecho al mínimo por descendientes regulados en el artículo 58 de la Ley 35/2006.
+
+Si los hijos conviven con ambos padres y éstos optan por la tributación individual, la deducción se prorrateará por partes iguales en la declaración de cada uno.
+
+3\. En cualquier caso, la aplicación de esta deducción exige que la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual, así como la justificación documental, mediante las facturas o los documentos equivalentes correspondientes, los cuales deben mantenerse a disposición de la administración tributaria.
+
+4\. Cuando el contribuyente sea menor de 30 años, tenga reconocido un grado de discapacidad igual o superior al 33%, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, o una familia monoparental de las previstas en el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo.
+
+Además, en el supuesto de familias numerosas o monoparentales de las previstas en el artículo 7.7 de la citada Ley 8/2018, los límites de renta a que se refiere el apartado 3 de este artículo se incrementarán en un 20% y, en el caso particular de familias numerosas de categoría especial, en un 30%.
+
+> <small>Se modifica el apartado 4 por la disposición final 2.2 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se añade el apartado 4 por el art. 4 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.5 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 1 por la disposición final 17 del Decreto-ley 6/2022, de 13 de junio. Ref. BOE-A-2022-13798#df-17</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.3 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.6 a 8 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

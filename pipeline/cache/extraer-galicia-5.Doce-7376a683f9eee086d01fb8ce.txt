@@ -1,0 +1,51 @@
+{
+  "articulo": "5.Doce",
+  "deducciones": [
+    {
+      "id": "donacionesInvestigacionDesarrolloInnovacion",
+      "nombre": "Donaciones para investigación, desarrollo e innovación tecnológica",
+      "apartados": ["5.Doce.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El donativo debe ser monetario, no en especie.",
+        "El donativo debe hacerse a favor de centros de investigación adscritos a universidades gallegas.",
+        "También cabe el donativo a centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia cuyo objeto sea el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.",
+        "También cabe el donativo a entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, siempre que tengan la consideración de organismo de investigación y difusión de conocimientos conforme al artículo 2.83 del Reglamento (UE) n.º 651/2014.",
+        "La deducción se aplica sobre la cuota íntegra autonómica del impuesto.",
+        "La aplicación de la deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica del impuesto el 25 %"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de dicha cuota"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija en qué momento debe concurrir la condición del centro o de la entidad beneficiaria (adscripción a universidad gallega, promoción o participación por la Comunidad Autónoma, o consideración de organismo de investigación y difusión de conocimientos), ni si basta con que se cumpla al hacer el donativo.",
+          "caso": "Donativo hecho en diciembre a un centro cuya adscripción a una universidad gallega se formaliza en enero del año siguiente: el texto no permite saber si la deducción procede en el ejercicio del donativo."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Doce.2",
+      "motivo": "Solo impone el deber de justificación documental al contribuyente y una obligación de información a las entidades beneficiarias ante la Agencia Tributaria de Galicia; no contiene cifras ni una regla de cuantía o de límite comprobable."
+    }
+  ]
+}

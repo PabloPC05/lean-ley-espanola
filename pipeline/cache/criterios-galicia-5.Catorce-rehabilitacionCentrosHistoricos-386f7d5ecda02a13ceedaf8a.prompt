@@ -1,0 +1,66 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "rehabilitacionCentrosHistoricos",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 9000,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El inmueble rehabilitado debe estar situado en un centro histórico delimitado mediante orden.",
+  "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
+  "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+  "El coste global de las operaciones de rehabilitación debe exceder del 25 % del precio de adquisición, si esta se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o, en otro caso, del valor de mercado del inmueble en el momento de dicho inicio.",
+  "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si el valor del suelo no se conoce, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
+  "Debe acreditarse documentalmente la pertenencia del bien al centro histórico conforme a la justificación que establezca la orden que delimite los centros históricos."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto limita la deducción a las cantidades invertidas en el ejercicio, pero no precisa cómo se imputa una obra que se ejecuta y paga a lo largo de varios ejercicios. Caso: Rehabilitación iniciada en 2024 y terminada en 2025, con pagos de 6.000 euros cada año: el texto no dice si se deduce el 15 % de 6.000 en cada ejercicio o si debe esperarse a la finalización de la obra para computar el total.
+1. La delimitación de los centros históricos se remite a una orden, de modo que el texto no permite comprobar por sí solo si el inmueble está incluido. Caso: Inmueble situado en el casco antiguo de un municipio cuya orden delimitadora no lo incluye: con el solo texto del artículo la deducción parecería aplicable y, sin embargo, no lo sería.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Catorce):
+<<<
+Catorce. Deducción por rehabilitación de bienes inmuebles situados en centros históricos.
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos que mediante orden se determinen, con un límite de 9.000 euros.
+
+A estos efectos, se considerarán rehabilitación las obras que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % ciento del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al comienzo de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+En la orden que delimite los centros históricos se establecerá la justificación documental necesaria que acredite la pertenencia del bien a dicho centro.
+>>>

@@ -1,0 +1,33 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "inversionEmpresasEnExpansionMab",
+   "que": "La ficha marca se_prorratea=false (deducción íntegra en el ejercicio de la inversión, pese a declarar reparto_ejercicios=4), mientras la guía reparte por partes iguales la deducción total entre el ejercicio de la inversión y los tres siguientes.",
+   "cita_guia": "La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la inversión y en los tres ejercicios siguientes.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "inversionEmpresasEnExpansionMab",
+   "que": "La ficha no recoge ninguna incompatibilidad, mientras la guía declara la deducción incompatible, para las mismas inversiones, con cuatro deducciones autonómicas nombradas; la ley también la declara incompatible, aunque por remisión a los apartados 9 y 10.",
+   "cita_guia": "La presente deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
+   "la_ley_apoya": "guia"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "inversionEmpresasEnExpansionMab",
+   "criterio": "topeSobreCuotaOBase",
+   "pregunta": "La ley pone «un límite de 4.000 euros» junto al 15 % de las cantidades invertidas sin aclarar si el tope recorta la deducción o la inversión computable.",
+   "lectura_guia": "El tope opera sobre la deducción: 4.000 euros de cuota deducible como máximo, que tras el prorrateo son 1.000 euros por ejercicio.",
+   "lectura_otra": "El tope recorta la base: sólo se computan 4.000 euros de inversión, de modo que la deducción máxima sería de 600 euros (150 euros por ejercicio).",
+   "cambios_para_guia": {},
+   "cambios_para_otra": {
+    "cuantia.tope_individual": null,
+    "cuantia.base_maxima": 4000
+   },
+   "caso": "Inversión de 40.000 euros: según la guía la deducción es el 15 % de 40.000 = 6.000 euros, limitada a 4.000 euros y prorrateada en 1.000 euros por ejercicio; según la otra lectura la base se limita a 4.000 euros y la deducción es de 600 euros, 150 euros por ejercicio.",
+   "cita_guia": "El límite máximo de la deducción es de 4.000 euros."
+  }
+ ],
+ "ejemplos": []
+}

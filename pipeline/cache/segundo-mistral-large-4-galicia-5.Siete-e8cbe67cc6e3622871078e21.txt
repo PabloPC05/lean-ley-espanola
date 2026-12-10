@@ -1,0 +1,48 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "alta",
+      "motivo": "La duplicación por discapacidad (grado >= 33 %) debe alcanzar también al límite por contrato (de 300 a 600 euros): 'las cuantías fijadas' en plural comprende porcentaje y tope, y la guía AEAT no limita la duplicación solo al porcentaje."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "alta",
+      "motivo": "Con dos o más hijos menores y discapacidad >= 33 %, al duplicarse las cuantías el tipo sería del 40 % y el tope de 1.200 euros; la ficha solo eleva el porcentaje y mantiene el tope en 600 euros."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "Faltan los requisitos de que el contrato sea posterior al 1-1-2003 y de depósito de la fanza en el Instituto Gallego de Vivienda y Suelo (o copia compulsada de la denuncia)."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "Faltan los mismos requisitos: contrato posterior al 1-1-2003 y fianza depositada o denuncia presentada ante el Instituto Gallego de Vivienda y Suelo."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "El umbral de 22.000 euros aplica también en tributación conjunta (la ley no distingue y la guía AEAT lo confirma) y equivale a la suma de las bases imponibles general y del ahorro (casillas 0435 y 0460); la ficha deja limite_renta.conjunta en null."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "El umbral de 22.000 euros debe aplicarse igualmente en tributación conjunta; la ficha lo deja en null."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "No se modela la regla de tributación conjunta para el requisito de edad: basta con que al menos uno de los cónyuges o el padre/madre tenga 35 años o menos."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "duplicacionDeLaDiscapacidadAlcanzaAlTope",
+      "valido": true,
+      "nota": "Es una ambigüedad real ('cuantías' no precisa su alcance), pero la lectura por defecto es incorrecta: el plural 'cuantías fijadas por esta deducción' comprende el porcentaje y el límite, por lo que el tope por contrato se duplica a 600 euros."
+    }
+  ]
+}

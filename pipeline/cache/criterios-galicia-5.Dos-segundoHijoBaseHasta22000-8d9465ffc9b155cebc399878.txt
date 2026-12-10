@@ -1,0 +1,9 @@
+```json
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "ordenDelHijoEntreLosDelContribuyente",
+  "pregunta": "El texto no dice si el ordinal del hijo se cuenta solo entre los hijos del contribuyente o entre todos los hijos que conviven en la unidad familiar.",
+  "lectura_adoptada": "El ordinal se cuenta solo entre los hijos del contribuyente, de modo que el hijo propio más el nacido hacen que este sea el segundo hijo (1.200 euros).",
+  "lectura_alternativa": "El ordinal se cuenta entre todos los hijos que conviven en la unidad familiar, incluido el que adoptó el cónyuge de una relación anterior, de modo que el nacido es el tercer hijo (2.400 euros).",
+  "cambios": {"cuantia.por_unidad": 2400},
+  "caso": "Contribuyente con un hijo propio y otro que adoptó su cónyuge de una relación anterior: el hijo nacido da 1.200 euros, 600 en cada declaración si convive con ambos progenitores, contando solo los hijos del contribuyente; y 2.400 euros, 1.200 en cada una, si se cuenta también el hijo del cónyuge."}]}
+```

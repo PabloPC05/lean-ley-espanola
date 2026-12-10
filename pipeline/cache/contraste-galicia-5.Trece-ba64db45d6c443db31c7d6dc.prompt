@@ -1,0 +1,155 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "instalacionesClimatizacionRenovables",
+  "nombre": "Inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables en la vivienda habitual",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 5,
+   "base_maxima": null,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": 280,
+   "unidad": "sujeto pasivo que cumple los requisitos (en tributación conjunta, cada contribuyente de la unidad familiar que cumpla los requisitos)",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "La instalación debe realizarse en la vivienda habitual del contribuyente.",
+   "Los sistemas instalados deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+   "La base son las cantidades efectivamente satisfechas por la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
+   "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito, a instaladores habilitados que realicen la instalación; no da derecho la deducción lo satisfecho en dinero de curso legal.",
+   "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007.",
+   "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que se sufragó la instalación debe aportarse por la OVI el presupuesto analizado, la factura o facturas del instalador habilitado y los justificantes de pago por la totalidad del coste.",
+   "Si la inversión la efectúa una comunidad de propietarios, debe aportarse un certificado de su representante legal con las aportaciones económicas de cada comunero.",
+   "En edificios en régimen de propiedad horizontal, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios.",
+   "En vivienda unifamiliar la documentación la aporta el sujeto pasivo; en edificios en propiedad horizontal, el representante legal de la comunidad o persona autorizada.",
+   "Debe constar en la declaración tributaria del sujeto pasivo la referencia al código de la instalación proporcionado por la OVI en el certificado de registro."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Trece):
+<<<
+Trece. Deducción por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio por la instalación en la vivienda habitual de sistemas de climatización y/o agua caliente sanitaria en las edificaciones que empleen fuentes de energía renovables, y con un límite de 280 euros por sujeto pasivo.
+
+Se entiende por energías renovables aquellas a las que se refiere el artículo 2 de la Directiva 2009/28/CE del Parlamento Europeo y del Consejo, de 23 de abril de 2009, relativa al fomento del uso de energía procedente de fuentes renovables y por la que se modifican y se derogan las directivas 2001/77/CE y 2003/30/CE.
+
+En caso de edificios de viviendas en régimen de propiedad horizontal que sean de nueva construcción o en los que se proceda a la sustitución de los equipos de generación térmica por otros que empleen energías renovables, esta deducción podrá aplicarla cada uno de los propietarios individualmente en el porcentaje que le corresponda en la comunidad de propietarios.
+
+2\. La base de esta deducción estará constituida por las cantidades efectivamente satisfechas en la totalidad de la instalación, esto es, sistema de generación, sistema de emisión térmica y sistema de captación, mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito, a los instaladores habilitados que realicen la instalación. En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+
+3\. Solo se podrá practicar la deducción si se cumplen los siguientes requisitos:
+
+a) La instalación debe estar debidamente registrada por el instalador, que debe estar habilitado para el efecto, en la Oficina Virtual de Industria (OVI), según lo establecido en el Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007, de 20 de julio. Se le remitirá al titular o empresa que registró la instalación un código de verificación de esta.
+
+b) Posteriormente, y siempre antes de que expire el plazo para presentar la autoliquidación correspondiente al período impositivo en el que se sufragó la instalación, será necesario aportar a través de la OVI la siguiente documentación:
+
+– El presupuesto analizado de la instalación.
+
+– La factura o facturas emitida/s por el instalador habilitado.
+
+– Lo/s justificante/s de pago por la totalidad del coste de la instalación.
+
+– En el caso de efectuarse la inversión por una comunidad de propietarios, deberá aportarse un certificado, emitido por su representante legal, de las aportaciones económicas correspondientes a cada comunero.
+
+En caso de que la instalación se realice en una vivienda unifamiliar, esta documentación será aportada por el sujeto pasivo. Si se tratase de edificios en régimen de propiedad horizontal, será aportada por el representante legal de la comunidad de propietarios o por persona autorizada para el efecto.
+
+4\. Para poder practicarse esta deducción debe constar en la declaración tributaria del sujeto pasivo la referencia al código de la instalación proporcionado por la OVI en el certificado de registro de la instalación.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-instalaciones-climatizacion-y_o-agua-sanitaria.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-instalaciones-climatizacion-y_o-agua-sanitaria.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo
+Normativa: Art. 5.Trece Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 5 por 100 de las cantidades satisfechas en el ejercicio por la instalación en la vivienda habitual de sistemas de climatización y/o agua caliente sanitaria en las edificaciones que empleen fuentes de energía renovable.
+
+El límite máximo de la deducción es de 280 euros por contribuyente.
+
+En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.
+
+Base de deducción
+
+La base de esta deducción estará constituida por las cantidades efectivamente satisfechas en la totalidad de la instalación, esto es, sistema de generación, sistema de emisión térmica y sistema de captación, mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito, a los instaladores habilitados que realicen la instalación.
+
+En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Solo se podrá practicar la deducción si se cumplen los siguientes requisitos:
+
+La instalación debe estar debidamente registrada por el instalador, que debe estar ha­bilitado para el efecto, en la Oficina Virtual de Industria (OVI). Se le remitirá al titular o empresa que registró la instalación un código de verificación de esta.
+
+Posteriormente, y siempre antes de que expire el plazo para presentar la autoliquidación correspondiente al período impositivo en el que se sufragó la instalación, será necesario aportar a través de la OVI la siguiente documentación:
+
+- El presupuesto analizado de la instalación.
+
+- La factura o facturas emitida/s por el instalador habilitado.
+
+- El/los justificante/s de pago por la totalidad del coste de la instalación.
+
+- En el caso de efectuarse la inversión por una comunidad de propietarios, deberá apor­tarse un certificado, emitido por su representante legal, de las aportaciones económicas correspondientes a cada comunero.
+
+Se entiende por energías renovables aquellas a las que se refiere el artículo 2 de la Directiva 2009/28/CE del Parlamento Europeo y del Consejo, de 23 de abril de 2009, relativa al fomento del uso de energía procedente de fuentes renovables y por la que se modifican y se derogan las directivas 2001/77/CE y 2003/30/CE.
+
+En caso de edificios de viviendas en régimen de propiedad horizontal que sean de nueva construcción o en los que se proceda a la sustitución de los equipos de generación térmica por otros que empleen energías renovables, esta deducción podrá aplicarla cada uno de los propietarios individualmente en el porcentaje que le corresponda en la comunidad de propietarios.
+
+Incompatibilidad
+
+Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas "Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares" y "Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo".
+
+Importante: los contribuyentes con derecho a la deducción deberán hacer constar el Código de Instalación facilitado por la Oficina Virtual de Industria en la casilla [1033] de la declaración.
+>>>

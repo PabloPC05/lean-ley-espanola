@@ -1,0 +1,151 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "6ter",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["6ter.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "menor_que", "valor": 30},
+         {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
+         {"dato": "familia_numerosa"}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}],
+         "aumento_porcentaje": 20}
+      ],
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "6ter.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+   - "tipo_medio": la deducción es el resultado de aplicar el tipo medio (o «mediano») de gravamen a un importe (una ayuda, una subvención). Campos: tope (o null).
+   En cualquier tipo, si la deducción tiene un límite en porcentaje de la cuota íntegra autonómica («hasta el límite del 15 % de la cuota íntegra autonómica»), pon ese porcentaje en `tope_cuota_porcentaje`.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta» y también cuando el texto dice quién NO tiene derecho con «superior a» o «exceda de» (quien está justo en la cifra sí tiene derecho); false para «inferior a», «menos de», «no alcance» y para «no tendrán derecho quienes igualen o superen». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta. El incremento va SOLO en la ficha del colectivo al que se aplica (familias numerosas, monoparentales…), que es una ficha aparte; la ficha general lleva `incremento_porcentaje: null`. Si quien supera el límite no pierde la deducción sino que conserva una parte («tendrán derecho a aplicar el 50 % de la deducción»), pon ese porcentaje en `porcentaje_si_supera`. Si la cuantía cambia por tramos de renta («300 euros si la base es mayor o igual de 22.000,01; 360 euros si es menor o igual a 22.000»), haz una ficha por tramo: el límite superior del tramo va en `individual` (y `conjunta` si es distinto) y el inferior en `desde`, con `desde_incluido` true para «mayor o igual» y false para «superior a». `magnitud` dice con precisión qué renta se compara (por ejemplo «base imponible total menos los mínimos personal y familiar»).
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+4 bis. `condiciones`: las condiciones del colectivo que se pueden expresar con estos datos, que el kernel comprobará: "edad" (años de la persona que la norma mira), "grado_discapacidad" (%), "hijos" (número que la norma cuenta), "habitantes_municipio", y los títulos "familia_numerosa", "familia_numerosa_especial" y "monoparental" (sin comparación ni valor). `comparacion` es "menor_que" («menor de 30 años», «inferior a»), "hasta» («hasta 35 años», «no superior»), "desde" («igual o superior al 33 %», «a partir de», «mayores de 65 años cumplidos» solo si el texto dice «cumplidos» o «igual o mayor») o "mayor_que" («mayor de 65 años», «superior a»). Es una lista de grupos: se cumplen todos los grupos, y dentro de cada grupo basta con una condición («menor de 30 años, o con discapacidad igual o superior al 33 %, o familia numerosa» es UN grupo de tres). Cada `valor` lleva su evidencia (campo "condiciones[0][1].valor"). Lo que no se pueda expresar así va a `requisitos`. Di en `requisitos` de quién es el dato cuando no sea el contribuyente (por ejemplo «la discapacidad es la del hijo»).
+4 ter. `incrementos`: cuando la cuantía de la deducción se incrementa si se cumple una condición de las del punto anterior («se incrementará en un 20 % para los residentes en municipios de menos de 5.000 habitantes», «se duplicará cuando el hijo tenga un grado de discapacidad igual o superior al 33 %»): `aumento_porcentaje` es 20 para «un 20 %», 100 para «se duplicará». Se aplican en el orden de la lista. Si el incremento depende de algo que no es uno de esos datos, la ficha no encaja.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+5 bis. Topes en tributación conjunta: si el texto dice que en conjunta el máximo es «por cada contribuyente» que cumple los requisitos (o «por ejercicio y por contribuyente»), pon ese importe SOLO en `tope_por_unidad`, con `unidad: "contribuyente de la unidad familiar que cumple los requisitos"`, y deja `tope_individual` y `tope_conjunta` en null (con una sola unidad el tope es el mismo). Si da otra cifra para la conjunta, usa `tope_conjunta`. Escribe en `unidad` qué cuenta como unidad con una frase precisa (por ejemplo «hijo nacido en el periodo de ese número de orden»), porque otros la leerán sin ver el texto.
+5 ter. `ejercicios`: si el texto limita la deducción a ciertos ejercicios («durante el ejercicio fiscal de 2022», «para los periodos impositivos 2024 y 2025»), la lista de años (con su evidencia, campo "ejercicios"); si no, null.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra, escrita como en el texto (en cifras o en letra: «cien por cien»). Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante, pon en `condiciones` el colectivo de cada una (la general también lleva sus condiciones, por ejemplo «menor de 36 años o mayor de 65») y describe en `requisitos` lo que no quepa en condiciones.
+8. No incluyas en la ficha el límite general de que la cuota líquida no puede ser negativa ni el orden de aplicación entre deducciones: se aplican al integrar todas. Si la cuantía se prorratea por días o meses del periodo («la parte proporcional»), escríbelo en `dudas` y en `requisitos`.
+9. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: depende de dos magnitudes de renta a la vez, es una diferencia entre dos importes, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+10. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.5", "6ter.6", "6ter.7", "6ter.8", "6ter.9". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+11. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Illes Balears. Norma: Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 6ter:
+
+<<<
+1\. Por cada nacimiento de un hijo o una hija en el periodo impositivo que dé derecho a la aplicación del mínimo por descendientes previsto en el artículo 58 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y de modificación parcial de leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio, los contribuyentes podrán deducir de la cuota íntegra autonómica las siguientes cantidades:
+
+a) Por el primer hijo o hija: 900 euros.
+
+b) Por el segundo hijo o hija: 1.200 euros.
+
+c) Por el tercer hijo o hija: 1.500 euros.
+
+d) Por el cuarto hijo o hija y siguientes: 1.800 euros.
+
+La aplicación de estas deducciones no puede dar como resultado una cuota líquida negativa, sin perjuicio de lo que prevén los apartados 6, 7 y 9 de este artículo.
+
+2\. A efectos de determinar el derecho a esta deducción y el número de orden del hijo nacido, se tendrán en cuenta los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendientes mencionado en el apartado anterior en la fecha de devengo del impuesto, y se computarán tanto los hijos naturales como los adoptivos.
+
+3\. La aplicación de esta deducción requiere que se verifiquen los siguientes requisitos:
+
+a) Que el contribuyente haya sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.
+
+b) Que la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual y de 84.480 euros en el de tributación conjunta.
+
+Sin embargo, en el caso de familias numerosas, o de las familias monoparentales previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %.
+
+Asimismo, los contribuyentes que superen los límites de renta mencionados en esta letra b) tendrán derecho a aplicar el 50 % de la deducción correspondiente.
+
+4\. Cuando concurran dos progenitores con derecho ambos o solo uno de ellos a la deducción, y no opten por la tributación conjunta entre ellos, el importe de la deducción que corresponda a cada uno de los que tienen derecho a la deducción será del 50% de este importe.
+
+5\. De acuerdo con el apartado anterior, en caso de que el número de hijos de cada progenitor dé lugar a la aplicación de un importe diferente, cada uno se aplicará la mitad de la deducción que le corresponda en función del número de hijos preexistente.
+
+Si se verifica la circunstancia prevista en el párrafo anterior de este apartado y la declaración es conjunta, la deducción será la suma de la que correspondería a cada progenitor si la declaración fuera individual.
+
+6\. Los contribuyentes con derecho a la aplicación de esta deducción pueden solicitar a la consejería competente en materia de hacienda, en los términos que se establezcan mediante una orden de la persona titular de dicha consejería, el abono anticipado de esta deducción, que será, en su caso, objeto de regularización en el momento de presentar la declaración del impuesto.
+
+El eventual exceso del importe del pago anticipado respecto del límite a la deducción que prevé el último párrafo del apartado 1 tiene la consideración de renta a los efectos de lo que dispone el apartado 9, ambos de este artículo.
+
+7\. En el caso de que esta deducción concurra con otras deducciones autonómicas, esta se aplicará en primer lugar.
+
+Si hay insuficiencia de cuota, de manera que no se pueda aplicar esta deducción en la cuantía total, el contribuyente puede solicitar a la consejería competente en materia de hacienda, en los términos que se fijen mediante una orden de la persona titular de la citada consejería, el abono del importe que no se haya podido deducir, que tiene la consideración de renta a los efectos de lo que dispone el apartado 9 de este artículo.
+
+8\. Esta deducción será incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.
+
+9\. La renta imputable al contribuyente que pueda resultar de lo que prevén los apartados 6 y 7 de este artículo tiene la consideración de prestación pública por nacimiento a los efectos del artículo 7.h) de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas.
+
+> <small>Se modifica el apartado 1 por la disposición final 67.11 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifican los apartados 4 y 5 por la disposición final 2.4 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se modifica la letra b) del apartado 3 por la disposición final 11.2 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se modifican los apartados 1, 5 a 7 y 9 por la disposición final 2.3 a 5 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se modifica por el art. 7 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se añade por la disposición final 2.11 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+>>>
+
+
+Un árbitro que comparó tu ficha anterior con casos calculados a mano ha visto estos errores.
+Tenlos en cuenta al hacer la ficha de nuevo:
+
+- Ficha `segundoHijo`: El apartado 3 incrementa un 20 % los límites de renta (52.800 / 84.480) para familias numerosas y monoparentales del art. 7.7 de la Ley 8/2018, de modo que en monoparental el umbral es 63.360 €; como la base imponible es exactamente 63.360, no lo «supera» y no procede el 50 %, sino los 1.200 € íntegros. La ficha omite ese incremento y por eso aplica el 50 % sobre 1.200. Corrección: limite_renta.incremento_porcentaje: 20 (aplicable cuando el contribuyente sea familia numerosa o monoparental del art. 7.7 de la Ley 8/2018), manteniendo porcentaje_si_supera: 50 y includes_umbral en true: 52.800/84.480 pasan a 63.360/101.376 y solo se reduce al 50 % si se superan esos importes.
+- Ficha `tercerHijoFamiliaNumerosaOMonoparental`: El artículo 3 solo usa la condición de familia numerosa (o monoparental del art. 7.7 de la Ley 8/2018) para elevar un 20 % los límites de renta, no como requisito de la deducción; la ficha la mete en `condiciones`, de modo que anula la deducción cuando el dato no llega como `familia_numerosa` exacto (aquí llega como familia numerosa de categoría especial, que es familia numerosa). Con el umbral inclusivo, 84.480 × 1,20 = 101.376 y una base imponible de 101.376 no lo supera, así que corresponde el 100 % de 1.500 € (y en conjunta no se prorratea, art. 5, párrafo 2). Corrección: Quitar de `condiciones` el grupo [{familia_numerosa},{monoparental}]: no es requisito, solo activa `limite_renta.incremento_porcentaje` (20 %) y el dato debe considerar la familia numerosa de categoría especial como familia numerosa. Dejar el resto igual: límite conjunto 84.480 incrementado al 20 % = 101.376, `incluye_umbral: true`, `porcentaje_si_supera: 50`, cuantía fija 1.500 € por el tercer hijo y `se_prorratea` solo cuando no haya tributación conjunta entre los progenitores.
+- Ficha `primerHijo`: La condición de familia numerosa o monoparental no es un requisito de la deducción: el apartado 3 solo la usa para elevar un 20 % los límites de renta, y superar esos límites da derecho al 50 % de la deducción, no a cero. Con base imponible total de 52.800,01 € en individual se supera el límite y procede 450 € (50 % de 900). Corrección: Vaciar `condiciones` (dejarla en []) y, si se quiere modelar el incremento, tratarlo como condición del `limite_renta` (el +20 % solo para familia numerosa o monoparental del art. 7.7 de la Ley 8/2018), nunca como requisito de acceso a la deducción; mantener `limite_renta.individual` = 52.800, `porcentaje_si_supera` = 50 y `por_unidad`/`tope_por_unidad` = 900.
+- Ficha `primerHijo`: El artículo 6ter.3 solo exige residencia en Illes Balears el ejercicio anterior y que la base imponible total no supere 52.800 € (individual) o 84.480 € (conjunta); ser familia numerosa o monoparental únicamente incrementa esos límites un 20 %, no es un requisito para deducir. La ficha ha convertido ese supuesto de incremento en una `condiciones` de colectivo, por lo que anula la deducción de quien no es familia numerosa ni monoparental. Corrección: Vaciar `condiciones` a [] (dejar solo los `requisitos`), y mantener el 20 % únicamente como incremento condicionado de los límites de renta, no como condición de acceso. Con base imponible = 84.480 € en tributación conjunta e `incluye_umbral: true`, no se supera el límite y corresponde la deducción íntegra de 900 €, sin prorrateo (hay tributación conjunta, apartado 4 inaplicable).
+- Ficha `segundoHijo`: El artículo 6ter.3 exige solo dos requisitos (residencia en Illes Balears el ejercicio anterior y base imponible total no superior a 52.800 € individual), y la letra b) dice «no supere», por lo que 52.800 € exactos sí entran; ser familia numerosa o monoparental únicamente eleva un 20 % ese límite, no condiciona el derecho a la deducción. La ficha mete esa circunstancia en `condiciones`, y por eso devuelve 0 en lugar de los 1.200 € del segundo hijo. Corrección: Vaciar `condiciones` (dejarla sin grupos, o con la sola comprobación de residencia y límite de renta ya recogida en `requisitos`/`limite_renta`): la familia numerosa o monoparental del artículo 7.7 de la Ley 8/2018 no es requisito de la deducción, sino condición únicamente del incremento del 20 % del límite de renta, que ya está en `limite_renta.incremento_porcentaje`. Mantener `limite_renta` como está: `individual` 52.800, `conjunta` 84.480, `incluye_umbral` true («no supere») y `porcentaje_si_supera` 50.
+- Ficha `segundoHijo`: El texto solo exige familia numerosa o monoparental para incrementar un 20 % los límites de renta, no como requisito de la deducción; con base imponible 52.800,01 (un céntimo por encima del umbral individual de 52.800, que sí está incluido) procede el 50 % de 1.200 = 600 euros, no 0. Corrección: Dejar `condiciones` vacío ([]) en lugar de exigir familia_numerosa o monoparental, y convertir esa circunstancia en la condición del incremento del 20 % de los umbrales de renta (52.800 → 63.360 individual y 84.480 → 101.376 conjunta), que ya recoge `limite_renta.incremento_porcentaje`; los demás campos (umbral incluido, `porcentaje_si_supera`: 50, 1.200 por unidad) son correctos.
+- Ficha `tercerHijo`: El artículo 3.b) fija el límite en 52.800 euros y solo exige que la base imponible «no supere» ese importe, por lo que 52.800 entra (la ficha acierta con `incluye_umbral: true`); en cambio la ficha convierte en requisito del colectivo lo que el texto usa únicamente para elevar un 20 % los límites de renta (familias numerosas o monoparentales del art. 7.7 de la Ley 8/2018), de modo que anula la deducción de 1.500 euros del tercer hijo. Además el `porcentaje_si_supera: 50` del art. 3 solo opera si se rebasa el límite, no aquí. Corrección: Vaciar `condiciones` (dejarlo en []) y convertir «familia_numerosa»/«monoparental» en un incremento aplicable solo a `limite_renta`: +20 % sobre 52.800 y 84.480 (63.360 individual / 101.376 conjunta), nunca como condición de la deducción; con tercer hijo y base imponible 52.800 la cuantía es 1.500 euros (prorrateable al 50 % solo si concurren dos progenitores con derecho y no hay tributación conjunta).
+- Ficha `tercerHijo`: El texto solo exige familia numerosa o monoparental para incrementar un 20 % los límites de renta (que pasarían a 63.360/101.376 €), no para tener derecho a la deducción; quien supera el límite aplica el 50 % de la deducción (apartado 3, párrafo final). Al meter esa circunstancia en `condiciones` y aplicar el 20 % como si fuera general, la ficha anula el derecho de quien no es familia numerosa y, con 52.800,01 € de base, da 0 en vez de 750 €. Corrección: Vaciar `condiciones` (dejar `[]`), poner `limite_renta.incremento_porcentaje` a null y trasladar el 20 % a `incrementos` con condición `familia_numerosa` o `monoparental`, de modo que el límite individual siga siendo 52.800 € (con `incluye_umbral`: true y `porcentaje_si_supera`: 50).
+- Ficha `cuartoHijoYSiguientes`: El texto solo exige residencia en Illes Balears el ejercicio anterior y que la base imponible total «no supere» 52.800 €, cosa que aquí se cumple al coincidir exactamente; ser familia numerosa o monoparental no es requisito de la deducción, únicamente eleva un 20 % los límites de renta. La ficha convierte esa circunstancia en condición de acceso y por eso devuelve 0 en lugar de los 1.800 € íntegros (el 50 % solo procede si se superan los límites). Corrección: Dejar `condiciones: []` (la deducción no depende de familia numerosa ni monoparental) y mover `familia_numerosa`/`monoparental` a la condición que activa el `incremento_porcentaje: 20` de `limite_renta`, que pasa a ser un incremento condicionado y no un requisito; mantener `incluye_umbral: true` (el texto dice «no supere»), `por_unidad: 1800` y `porcentaje_si_supera: 50`.
+- Ficha `cuartoHijoYSiguientes`: El apartado 3 no exige ser familia numerosa ni monoparental para deducir: esos supuestos solo elevan un 20 % los límites de renta, y quien los supera conserva el 50 % de la deducción. Al meterlos como `condiciones` obligatorias, la ficha anula una deducción de 1.800 € que con base 52.800,01 € vale 900 €. Corrección: Vaciar `condiciones` (dejarlo en []) y trasladar «familia numerosa / monoparental del art. 7.7 de la Ley 8/2018» a `incrementos` (o a `limite_renta`) como regla que solo eleva los umbrales un 20 % (63.360 / 101.376), no como requisito de la deducción; el resto queda igual: `porcentaje_si_supera` 50 sobre 1.800 = 900 €.
+- Ficha `cuartoHijoYSiguientes`: El apartado 3 no exige ser familia numerosa ni monoparental para deducir: esa circunstancia solo sirve para incrementar un 20 % los límites de renta (63.360 / 101.376). Al meterla como condición del colectivo, la ficha devuelve 0 cuando el caso no la acredita, aunque con base imponible de 52.800 euros (dentro del umbral individual, que el texto admite en el límite: «no supere») corresponde la deducción y, sin tributación conjunta, el 50 % del apartado 4: 1.800 × 50 % = 900 euros. Corrección: Vaciar `condiciones` (dejarlo como [] y mantener solo los `requisitos` del apartado 3), y trasladar «familia numerosa o monoparental del art. 7.7 de la Ley 8/2018» a un incremento condicionado del límite de renta: `incremento_porcentaje: 20` solo si se acredita esa circunstancia (límites 63.360 individual / 101.376 conjunta), sin que su ausencia anule la deducción. `limite_renta` (52.800 / 84.480 con `incluye_umbral: true` y `porcentaje_si_supera: 50`), `por_unidad: 1800` y `se_prorratea: true` están correctos.

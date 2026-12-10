@@ -1,0 +1,10 @@
+{
+  "articulo": "5.Diecisiete",
+  "deducciones": [],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Diecisiete",
+      "motivo": "El apartado aparece íntegramente suprimido («Diecisiete. (Suprimido)»), sin texto normativo que fije colectivo, cuantía ni límite de renta; no existe regla comprobable que formalizar."
+    }
+  ]
+}

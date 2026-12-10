@@ -1,0 +1,125 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "rehabilitacionCentrosHistoricos",
+  "nombre": "Rehabilitación de bienes inmuebles en centros históricos",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": null,
+   "tope_individual": 9000,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "El inmueble debe estar situado en un centro histórico de los que se determinen mediante orden.",
+   "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
+   "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+   "El coste global de las operaciones de rehabilitación debe exceder del 25 % ciento del precio de adquisición, si esta se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o, en otro caso, del valor de mercado del inmueble en el momento de dicho inicio.",
+   "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si no se conoce su valor, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
+   "Debe acreditarse documentalmente la pertenencia del bien al centro histórico, con la justificación que establezca la orden que delimite los centros históricos."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Catorce):
+<<<
+Catorce. Deducción por rehabilitación de bienes inmuebles situados en centros históricos.
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos que mediante orden se determinen, con un límite de 9.000 euros.
+
+A estos efectos, se considerarán rehabilitación las obras que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % ciento del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al comienzo de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+En la orden que delimite los centros históricos se establecerá la justificación documental necesaria que acredite la pertenencia del bien a dicho centro.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por rehabilitación de bienes inmuebles situados en centros históricos
+Normativa: Art. 5.Catorce Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 15 por 100 de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles que sean propiedad del contribuyente situados en los centros históricos.
+
+Estos centros históricos son los señalados en el anexo de la Orden de 1 de marzo de 2018, por la que se determinan los centros históricos a efectos de las deducciones previstas en los números 14 del artículo 5, y 6 y 7 del artículo 13 ter, del texto refundido de las dis­posiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por el Decreto legislativo 1/2011, de 28 de julio (DOG del 13).
+
+El límite máximo de la deducción es de 9.000 euros.
+
+En tributación conjunta, el límite máximo de la deducción es de 9.000 euros, con independen­cia del número de miembros de la unidad familiar que tengan derecho a aplicar la deducción.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Se considerarán rehabilitación las obras que cumplan los siguientes requisitos: 
+
+Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+Que tengan por objeto principal la reconstrucción del inmueble mediante la consoli­dación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 por 100 del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al comienzo de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio.
+
+A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo.
+
+Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de ad­quisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+La pertenencia del bien inmueble a un centro histórico se acreditará, de acuerdo con lo establecido por el artículo único. 2 de la Orden de 1 de marzo de 2018 (DOG del 13), mediante certificado emitido por el ayuntamiento correspondiente de que el bien inmueble se encuentra situado dentro de la delimitación fijada en el anexo de la citada Orden de 1 de marzo de 2018.
+
+Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deducción sobre un importe superior al resultante de aplicar a las cantidades totales invertidas el porcentaje que el contribuyente tenga en la titularidad del inmueble.
+
+Ámbito temporal de aplicación de la deducción
+
+La deducción se aplicará en la declaración correspondiente al ejercicio en el que se paguen las obras.
+>>>

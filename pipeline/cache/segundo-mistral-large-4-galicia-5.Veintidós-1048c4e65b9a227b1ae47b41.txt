@@ -1,0 +1,33 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "alta",
+      "motivo": "La ficha deja condiciones vacía pese a que el apartado 4 (a-g) condiciona la deducción a requisitos sustantivos: vacío ≥1 año, obras ≤2 años, arrendamiento ≤6 meses, valor ≤250.000 €, arrendatario no familiar hasta 3.º grado, declaración del NIF de los prestadores y máximo de 3 viviendas; la guía añade la duración mínima de 3 años del contrato."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "media",
+      "motivo": "arrastre_ejercicios=2 solo recoge el exceso sobre la base anual del apartado 3; el apartado 7 prevé 4 ejercicios siguientes para los saldos no aplicados por insuficiencia de cuota autonómica, que la ficha no distingue."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "alta",
+      "motivo": "No recoge la elevación de la base máxima total anual a 6.000 € del apartado 5 cuando conviven la deducción de 2 o 3 viviendas (base_maxima_por_unidad figura como null), aunque sí recoge correctamente el arrastre de 4 ejercicios de ese mismo apartado."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "alta",
+      "motivo": "Mismos requisitos omitidos que en la ficha de vivienda única: condiciones vacía pese a que el apartado 4 (a-g) exige el cumplimiento de requisitos específicos para cada inmueble."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "criterio": "prorrateoEntreCotitulares",
+      "valido": true,
+      "nota": "No es una ambigüedad real sin resolver: aunque el articulado guarda silencio, la guía AEAT lo aclara expresamente (la base máxima y la base máxima anual se prorratean en función del importe pagado por cada titular, y en comunidad de propietarios se imputa al titular a cuyo nombre esté la factura salvo prueba de pago con cargo a comuneros o gananciales), por lo que la lectura por defecto (se_prorratea=true, proporcional al pago) es correcta."
+    }
+  ]
+}

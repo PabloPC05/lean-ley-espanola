@@ -1,0 +1,45 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "que": "La ficha exige un grado de discapacidad acreditado igual o superior al 65 % como condición cerrada, mientras que la guía considera acreditado ese grado, aunque no se alcance, en los casos de incapacidad declarada judicialmente, dependencia severa y gran dependencia, ampliando así el colectivo.",
+      "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "que": "La ficha fija el umbral de grado en el 65 % para todos los contribuyentes, mientras que la guía declara acreditado un grado del 33 % a los pensionistas de incapacidad permanente total, absoluta o gran invalidez y a los pensionistas de clases pasivas con pensión por incapacidad permanente para el servicio o inutilidad.",
+      "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "topeEnConjuntaPorContribuyente",
+      "pregunta": "La ley fija un límite máximo de 600 euros sin decir si en tributación conjunta ese tope es único para la declaración o se aplica a cada cónyuge que cumpla los requisitos.",
+      "lectura_guia": "El tope de 600 euros se aplica a cada contribuyente que acredite los requisitos, de modo que un matrimonio en conjunta con los dos cónyuges en el supuesto puede deducir hasta 1.200 euros.",
+      "lectura_otra": "El tope de 600 euros es único por declaración, con independencia del número de cónyuges que cumplan los requisitos.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 600
+      },
+      "caso": "Matrimonio en tributación conjunta, ambos de 70 años y con grado de discapacidad del 70 %, cada uno satisface 8.000 euros al asistente: con la guía el 10 % son 800 euros por cónyuge y, con el tope individual, deducen 600 + 600 = 1.200 euros; con la otra lectura la deducción se queda en 600 euros.",
+      "cita_guia": "El límite máximo de la deducción es de 600 euros."
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "minimosDescontadosDelLimiteDeRenta",
+      "pregunta": "La ley resta del límite de renta «los mínimos personal y familiar a efectos del IRPF» sin precisar si se descuenta el importe íntegro de los mínimos de la declaración o solo el mínimo personal del contribuyente.",
+      "lectura_guia": "Se descuenta el importe íntegro de los mínimos personal y familiar de la declaración, es decir la suma de las casillas [0435] y [0460] menos la casilla [0520].",
+      "lectura_otra": "Se descuenta únicamente el mínimo personal del contribuyente que aplica la deducción, sin añadir los mínimos por descendientes, discapacidad o dependencia.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "limite_renta.magnitud": "base imponible total menos el mínimo personal del contribuyente"
+      },
+      "caso": "Contribuyente de 68 años con grado del 70 % que paga 7.000 euros de ayuda, base imponible total de 28.000 euros y mínimos personal y familiar de 6.000 euros: con la guía la magnitud es 22.000 euros, está en el umbral y deduce 600 euros (10 % de 7.000 con el tope); descontando solo el mínimo personal de 5.550 euros la magnitud sería 22.450 euros y la deducción sería 0 euros.",
+      "cita_guia": "Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no exceda de:"
+    }
+  ],
+  "ejemplos": []
+}

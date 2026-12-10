@@ -1,0 +1,57 @@
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3", "5.Veintitrés.4", "5.Veintitrés.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "vivienda vacía radicada en Galicia que se pone en arrendamiento de vivienda en el primer período impositivo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": 4,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía.",
+        "La vivienda debe estar radicada en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+        "El contribuyente no puede ser propietario o usufructuario de más de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.",
+        "El arrendamiento debe alcanzar una duración efectiva de al menos tres años: si el contrato dura menos, no se pierde el derecho cuando el inmueble pasa a estar en expectativa de alquiler y se vuelve a arrendar dentro de los seis meses siguientes a la finalización del contrato anterior, siempre que la suma de la duración de ambos contratos sea igual o superior a tres años.",
+        "El importe de la deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento"},
+        {"campo": "se_prorratea", "literal": "El importe de la deducción se prorrateará en función del porcentaje de participación en la propiedad del inmueble."},
+        {"campo": "requisitos", "literal": "la suma de los períodos de duración de ambos contratos de arrendamiento sea igual o superior a tres años"}
+      ],
+      "dudas": [
+        {"texto": "El apartado 2 ordena prorratear el importe en función del porcentaje de participación en la propiedad, pero no aclara si ese reparto es entre cotitulares del inmueble o por partes iguales entre los contribuyentes con derecho a la deducción.", "caso": "Dos hermanos copropietarios al 50 % de una vivienda vacía que se arrienda: ¿deduce cada uno 250 euros, o cada uno los 500 euros íntegros?"},
+        {"texto": "El texto no precisa si la deducción se reduce cuando el arrendamiento no abarca todo el período impositivo.", "caso": "Vivienda arrendada por primera vez el 1 de diciembre: ¿se deducen 500 euros íntegros o la parte proporcional a los días del período?"},
+        {"texto": "El apartado 4 no dice qué ocurre si el primer contrato dura menos de tres años y no llega a formalizarse un nuevo contrato dentro de los seis meses siguientes.", "caso": "Contrato de un año que finaliza y la vivienda sigue vacía nueve meses antes de un nuevo contrato: ¿se pierde la deducción ya aplicada en el primer período impositivo?"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "prorrateo", "motivo": "el prorrateo del apartado 2 se formaliza en se_prorratea, pero opera sobre el porcentaje de participación en la propiedad y no sobre una división por partes iguales entre contribuyentes, por lo que no genera un campo estructurado adicional"},
+    {"disparador": "ejercicios siguientes", "motivo": "el apartado 5 regula el arrastre del exceso no deducido por insuficiencia de cuota (recogido en arrastre_ejercicios), no un reparto de la deducción calculada entre varios ejercicios; reparto_ejercicios queda en 1"}
+  ]
+}

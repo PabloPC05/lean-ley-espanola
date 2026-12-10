@@ -1,0 +1,39 @@
+{
+  "articulo": "5sexties",
+  "deducciones": [
+    {
+      "id": "donacionesUcrania",
+      "nombre": "Donaciones para paliar los efectos de la invasión de Ucrania",
+      "apartados": ["5sexties.1", "5sexties.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La donación debe efectuarse durante el ejercicio fiscal de 2022.",
+        "La entidad receptora debe ser una de las previstas en la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo.",
+        "Los bienes o cuantías dinerarias donados deben destinarse a actividades y programas para paliar los efectos sobre las personas generados por la invasión de Ucrania por parte del ejército ruso.",
+        "La efectividad de la donación se acredita mediante el certificado expedido por la entidad receptora de la donación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "deducción del 50% del valor de los bienes o cuantías dinerarias"},
+        {"campo": "cuantia.tope_individual", "literal": "con el límite de 150 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 150 euros opera por cada donación o sobre el conjunto de las donaciones del contribuyente en el ejercicio.", "caso": "Dos donaciones de 400 euros cada una a entidades distintas: la deducción sería de 400 euros (50 % de 800, con tope por donación de 150 cada una = 300) o de 150 euros si el tope es anual y global."},
+        {"texto": "El texto no fija cómo se valora la donación cuando es en bienes distintos del dinero, ni si el límite de 150 euros es por contribuyente o por declaración en tributación conjunta.", "caso": "Matrimonio en tributación conjunta que dona 600 euros: no se sabe si el tope aplicable es 150 euros o 300 euros."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

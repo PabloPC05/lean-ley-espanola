@@ -1,0 +1,30 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "alta",
+      "motivo": "La ficha deja `incompatible_con` vacío pese al art. 5.Veinticinco.5, que declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar (en particular el fondo solidario de libros y las ayudas de la consejería de educación); sin modelarla se aprobarían deducciones indebidas."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "La ficha deja `condiciones` vacío pese a los arts. 2 y 6: solo descendientes que den derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y acreditación mediante factura detallada con pago no en efectivo (tarjeta, transferencia, cheque nominativo, ingreso en cuenta o plataformas de pagos instantáneos autorizadas en España)."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "El manual AEAT admite excepcionalmente en 2025 las entregas de dinero en curso legal, en contradicción con el art. 6 de la ley («en ningún caso»); la ficha guarda silencio (fiel al texto legal), pero antes del cierre debería documentarse la norma transitoria que habilita esa excepción."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoDelTopePorDescendiente",
+      "valido": true,
+      "nota": "Ambigüedad real: el art. 3 remite a las reglas estatales de prorrateo sin precisar si recaen sobre el tope de 105 € o sobre la deducción entera; la lectura adoptada (solo se prorratea el límite por descendiente, pues la deducción se calcula sobre los gastos satisfechos por cada contribuyente) es la que sostiene expresamente la guía AEAT y la coherente con la remisión estatal, por lo que es correcta como lectura por defecto."
+    }
+  ]
+}
+```

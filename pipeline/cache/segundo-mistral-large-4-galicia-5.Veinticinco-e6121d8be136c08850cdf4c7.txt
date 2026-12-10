@@ -1,0 +1,31 @@
+```json
+{
+  "conforme": true,
+  "objeciones": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "El campo 'condiciones' está vacío pese a que el nº 2 exige que el descendiente dé derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y el nº 6 exige factura detallada y pago mediante medios distintos de la entrega de dinero en curso legal."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "El criterio 'prorrateoSoloDelLimite' declara cambios {se_prorratea: true}, lo que contradice su propia lectura adoptada (solo se prorratea el límite de 105 €) y la ficha (se_prorratea: false); si el pipeline aplicara ese cambio, la ficha dejaría de ser conforme con la guía AEAT."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoSoloDelLimite",
+      "valido": true,
+      "nota": "Es una ambigüedad real del nº 3 (remite a las reglas estatales sin detallar su alcance) y la lectura adoptada con fuente AEAT es la correcta: el prorrateo alcanza solo al límite de 105 € por descendiente, pues cada contribuyente deduce el 15 % de los gastos que efectivamente satisfizo; solo el campo 'cambios' resulta inconsistente con esa lectura."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoPorPartesIguales",
+      "valido": false,
+      "nota": "No es una ambigüedad real: el nº 1 vincula la deducción a las cantidades satisfechas por cada contribuyente y la guía AEAT limita el prorrateo al tope de 105 €, de modo que el caso planteado (dos progenitores deduciendo 21 € cada uno sobre los mismos 140 €) es inviable y no cabe duplicación de la deducción."
+    }
+  ]
+}
+```

@@ -1,0 +1,44 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "familiaConDosDescendientes",
+      "severidad": "alta",
+      "motivo": "La condición 'hijos hasta 2' (exigir exactamente dos descendientes) no figura en el art. 5.Tres.1, que solo dice 'tenga dos descendientes'; el punto 4 (incompatibilidad entre deducciones) no impone la exclusividad, por lo que un contribuyente con tres o más descendientes sin título de familia numerosa quedaría injustamente excluido de los 250 €."
+    },
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "severidad": "alta",
+      "motivo": "El art. 5.Tres.2.b dice 'la deducción se incrementará en 250 euros adicionales por cada hijo/a': 'incrementar' y 'adicionales' presuponen una cuantía previa sobre la que se suma (los 250 € del apartado), por lo que en el resto de casos procede 250 + 250×n (p. ej. 1.000 € con tres hijos, 2.000 € con discapacidad), no solo 250×n (750 €) como recoge la ficha."
+    },
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "severidad": "media",
+      "motivo": "Falta la condición 'más de dos hijos/as' (hijos desde 3) que define el 'resto de los casos' del art. 5.Tres.2.b; sin ella la ficha solapa con las de hasta dos hijos y una familia numerosa de dos hijos podría computar ambas vías (250 € + 250×2), pese al punto 4."
+    },
+    {
+      "ficha": "familiaNumerosaHastaDosHijos",
+      "severidad": "media",
+      "motivo": "El art. 5.Tres.4 declara incompatibles entre sí todas las deducciones del apartado; la ficha solo declara incompatible_con '5.Tres.1', quedando sin recoger la incompatibilidad mutua entre las propias variantes del apartado 2 (hasta dos hijos, categoría especial y resto de casos)."
+    },
+    {
+      "ficha": "familiaNumerosaEspecialHastaDosHijos",
+      "severidad": "media",
+      "motivo": "Igual que la anterior: incompatible_con solo recoge '5.Tres.1' y omite la incompatibilidad mutua con las demás deducciones del apartado 5.Tres exigida por el punto 4."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "familiaConDosDescendientes",
+      "criterio": "dosExactosOAlMenosDos",
+      "valido": true,
+      "nota": "Es una ambigüedad real ('tenga dos descendientes' no dice 'únicamente dos'), pero la lectura adoptada (solo dos exactos, atribuida a la AEAT) no se deriva del texto ni de la guía —esta solo dice 'pensada para familias con dos hijos'—; la lectura por defecto correcta es 'desde 2' sin tope superior, pues el propio art. 5.Tres.4 ya impide la doble deducción con la de familia numerosa."
+    },
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "criterio": "incrementoPorHijoSinCuantiaBase",
+      "valido": true,
+      "nota": "Ambigüedad real: 'se incrementará en 250 euros adicionales por cada hijo/a' no aclara la base, pero el verbo 'incrementar' y el adjetivo 'adicionales' apuntan a sumar sobre los 250 € del apartado (250 + 250×n); la lectura adoptada (AEAT: 250×n sin base) es, cuando menos, discutible y, en lectura literal, contraria al texto."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "gastosLibrosTextoFamiliaNumerosaEspecial",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 100,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": 350,
+  "unidad": "hijo que curse los estudios que dan derecho a la deducción",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": 30,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [
+  [
+   {
+    "dato": "familia_numerosa_especial"
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad.",
+  "La familia debe ser numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias.",
+  "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+  "Solo cuentan los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+  "El gasto debe justificarse con facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+  "Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el 30 % de las familias numerosas de categoría especial sustituye al 20 % o se acumula a él cuando la familia es además monoparental. Caso: Familia numerosa de categoría especial y monoparental con base imponible total individual de 45.000 euros: solo con el 30 % el límite es 42.900 euros y no tiene derecho; si se acumulan el 20 % y el 30 % el límite sería 49.500 euros y sí tendría derecho.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (4):
+<<<
+1\. Por el concepto de gastos en libros de texto editados para el desarrollo y la aplicación de los currículos correspondientes al segundo ciclo de educación infantil, a la educación primaria, a la educación secundaria obligatoria, al bachillerato y a los ciclos formativos de formación profesional específica, se deducirá el 100% de los importes destinados a estos gastos por cada hijo que curse estos estudios, hasta el límite máximo de 220 euros por hijo.
+
+2\. A efectos de la aplicación de esta deducción, sólo podrán tenerse en cuenta los hijos que, a su vez, den derecho al mínimo por descendientes regulados en el artículo 58 de la Ley 35/2006.
+
+Si los hijos conviven con ambos padres y éstos optan por la tributación individual, la deducción se prorrateará por partes iguales en la declaración de cada uno.
+
+3\. En cualquier caso, la aplicación de esta deducción exige que la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual, así como la justificación documental, mediante las facturas o los documentos equivalentes correspondientes, los cuales deben mantenerse a disposición de la administración tributaria.
+
+4\. Cuando el contribuyente sea menor de 30 años, tenga reconocido un grado de discapacidad igual o superior al 33%, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, o una familia monoparental de las previstas en el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo.
+
+Además, en el supuesto de familias numerosas o monoparentales de las previstas en el artículo 7.7 de la citada Ley 8/2018, los límites de renta a que se refiere el apartado 3 de este artículo se incrementarán en un 20% y, en el caso particular de familias numerosas de categoría especial, en un 30%.
+
+> <small>Se modifica el apartado 4 por la disposición final 2.2 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se añade el apartado 4 por el art. 4 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.5 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 1 por la disposición final 17 del Decreto-ley 6/2022, de 13 de junio. Ref. BOE-A-2022-13798#df-17</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.3 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.6 a 8 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

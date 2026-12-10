@@ -1,0 +1,85 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el Manual AEAT contradice la ley según el contraste
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "acogimiento",
+  "nombre": "Deducción por acogimiento",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 300,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "menor en régimen de acogimiento familiar formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Cuatro):
+<<<
+Cuatro. Deducción por acogimiento.
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial, formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
+
+No dará lugar a esta deducción el supuesto de acogimiento familiar preadoptivo cuando se produzca la adopción de la menor o del menor durante el período impositivo, sin perjuicio de la aplicación, en su caso, de la deducción por adopción.
+
+En el caso de acogimiento de menores por matrimonios o por las parejas de hecho a que se refiere la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos, si optan por la declaración individual.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/acogimiento-menores.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por acogimiento de menores
+Normativa: Art. 5.Cuatro Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía de la deducción
+
+300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.
+
+Precisión: téngase en cuenta que la Ley 26/2015, de 28 de julio, por la que se modifica el sistema de protección a la infancia y a la adolescencia (BOE de 29 de julio) modificó, con efectos desde 18 de agosto de 2015, el artículo 173 bis del Código Civil regulando las siguientes modalidades de acogimiento familiar: de urgencia, temporal y permanente. Asimismo, la citada ley añadió un nuevo artículo 176 bis regulando la delegación de guarda para la convivencia preadoptiva.
+
+Por otra parte, la disposición adicional segunda de dicha Ley 26/2015, establece que "Todas las referencias que en las leyes y demás disposiciones se realizasen al acogimiento preadoptivo deberán entenderse hechas a la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil. Las que se realizasen al acogimiento simple deberán entenderse hechas al acogimiento familiar temporal previsto en el artículo 173 bis del Código Civil; y cuando lo fueran a las Entidades colaboradoras de adopción internacional se entenderán hechas a los organismos acreditados para la adopción internacional".
+
+Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+No dará lugar a esta deducción el supuesto de acogimiento familiar preadoptivo, cuando la adopción de la menor o del menor se produzca durante el período impositivo, sin perjuicio de la aplicación, en su caso, de la deducción "Por nacimiento o adopción de hijos".
+
+Téngase en cuenta que el acogimiento familiar preadoptivo es actualmente la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.
+
+El acogimiento deberá estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.
+
+En el caso de acogimiento de menores por matrimonios, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos, si optan por la declaración individual.
+
+Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.
+>>>

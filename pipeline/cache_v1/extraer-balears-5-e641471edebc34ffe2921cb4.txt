@@ -1,0 +1,42 @@
+{
+  "articulo": "5",
+  "deducciones": [
+    {
+      "id": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+      "nombre": "Donaciones para investigación, desarrollo científico o tecnológico e innovación",
+      "apartados": ["5.1"],
+      "encaja": false,
+      "motivo_no_encaja": "El porcentaje de deducción (25 %) sí se formaliza, pero el límite se fija sobre la cuota íntegra autonómica («hasta el límite del 15% de la cuota íntegra autonómica»), es decir, se calcula sobre la cuota: no es una base máxima de deducción, ni un tope en euros, ni un porcentaje de gasto, así que no encaja en ninguno de los tipos de cuantía y el 15 % queda sin formalizar.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La donación debe ser dineraria.",
+        "La donación debe realizarse durante el periodo impositivo.",
+        "La donación debe destinarse a financiar la investigación, el desarrollo científico o tecnológico o la innovación.",
+        "La entidad donataria puede ser la Administración de la comunidad autónoma de las Illes Balears o las entidades instrumentales que dependen de la misma cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico o la innovación.",
+        "La entidad donataria puede ser la Universidad de las Illes Balears.",
+        "La entidad donataria puede ser una entidad sin finalidad lucrativa de las referidas en los artículos 2 y 3 de la Ley 49/2002, siempre que su fin exclusivo o principal sea la investigación, el desarrollo científico o tecnológico o la innovación en el territorio de las Illes Balears y esté inscrita en el Registro Único de Fundaciones de las Illes Balears.",
+        "La entidad donataria puede ser una entidad parcialmente exenta del impuesto sobre sociedades a que se refiere el artículo 9.3 de la Ley 27/2014."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 25% de las donaciones dinerarias que se realicen durante el periodo impositivo"}
+      ],
+      "dudas": []
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.2",
+      "motivo": "Solo regula la acreditación de la donación mediante certificado de la entidad donataria y, para las entidades de la letra c), la exigencia de una resolución de la consejería competente que declare que la entidad verifica los requisitos: son condiciones de justificación y de control administrativo, sin cifra ni regla de cuantía comprobable."
+    }
+  ]
+}

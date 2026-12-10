@@ -1,0 +1,125 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "que": "La ficha fija la base máxima de 9.000 € por sujeto pasivo sin minorarla por la cuota de titularidad (se_prorratea: false), mientras que la guía exige además que la base no exceda del porcentaje de titularidad aplicado al importe total invertido.",
+   "cita_guia": "La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin que pueda exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido.",
+   "la_ley_apoya": "ficha"
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+   "que": "La ficha deja se_prorratea en false (y su requisito dice lo contrario), mientras que la guía configura los 150 € como límite único por certificado e inscripción que se reparte entre todos los comuneros según su porcentaje de titularidad.",
+   "cita_guia": "El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "que": "La ficha no recoge incompatibilidad alguna (condiciones vacía), mientras que la guía declara la deducción incompatible, sobre las mismas cantidades, con la de climatización y/o ACS renovables y además con la deducción por adquisición y rehabilitación de viviendas en aldeas modelo, que el precepto no menciona.",
+   "cita_guia": "Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas",
+   "la_ley_apoya": "ficha"
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "que": "La ficha no limita el colectivo: solo exige que la obra se haga en vivienda de uso residencial y que la documentación la aporte «el sujeto pasivo», mientras que la guía reserva la deducción al titular del pleno dominio o al nudo propietario y excluye expresamente al usufructuario y al arrendatario.",
+   "cita_guia": "La deducción solo es aplicable por el titular del pleno dominio o por el nudo propietario del inmueble que satisfaga el importe de las obras, no pudiendo aplicarla el usufructuario del inmueble ni el arrendatario, aunque satisfagan la totalidad o una parte del importe de las obras.",
+   "la_ley_apoya": "ficha"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+   "criterio": "limitePorCertificadoOPorVivienda",
+   "pregunta": "La ley dice «límite único de 150 €» sin precisar si en un edificio con un solo certificado hay un límite para todo el edificio o uno por cada vivienda o comunero.",
+   "lectura_guia": "El límite es único por certificado e inscripción: en un edificio con un certificado son 150 € a repartir entre los comuneros, y solo cuando hay certificados e inscripciones independientes (dos viviendas separadas) cada uno tiene sus propios 150 €.",
+   "lectura_otra": "El límite es de 150 € por vivienda y contribuyente, de modo que cada comunero de un edificio con un único certificado dispone de sus propios 150 € para los honorarios que haya satisfecho.",
+   "cambios_para_guia": {},
+   "cambios_para_otra": {
+    "cuantia.tope_por_unidad": 150,
+    "cuantia.unidad": "vivienda",
+    "se_prorratea": false
+   },
+   "caso": "Edificio de cuatro comuneros al 25 % con un único certificado e inscripción y 400 € de honorarios: la guía da 37,50 € a cada uno (150 € en total); la otra lectura, 100 € a cada uno (400 € en total).",
+   "cita_guia": "si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas."
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "criterio": "imputacionAlTitularDeLaFactura",
+   "pregunta": "La ley exige facturas y justificantes de pago, pero no dice a quién se imputa la inversión cuando la factura está a nombre de uno solo de los copropietarios o de los cónyuges.",
+   "lectura_guia": "Solo deduce quien es destinatario de la factura, salvo en propiedad horizontal; en comunidad de bienes o gananciales se imputa al titular de la factura salvo que se pruebe que se pagó con cargo a la renta común.",
+   "lectura_otra": "Deduce cualquier cotitular que acredite haber satisfecho la obra, en proporción a lo pagado, aunque la factura esté a nombre de otro.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "Solo puede deducir la persona a cuyo favor se expidan las facturas de las obras, salvo en edificios en régimen de propiedad horizontal; en comunidad de bienes o sociedad legal de gananciales se imputa a aquel a cuyo nombre esté la factura salvo prueba de pago con cargo a la renta común."
+    ]
+   },
+   "cambios_para_otra": {},
+   "caso": "Dos hermanos cotitulares al 50 % con una inversión de 18.000 € y factura a nombre de uno solo: la guía permite 1.350 € (15 % de 9.000 €) al titular de la factura y 0 € al otro; la otra lectura, 1.350 € a cada uno.",
+   "cita_guia": "La justificación de las cantidades satisfechas por el contribuyente ha de realizarse mediante las facturas correspondientes a las obras realizadas y solo podrá aplicar la deducción la persona en cuyo favor se expidan, salvo en el caso de edificios en régimen de propiedad horizontal."
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "criterio": "conceptoDeViviendaYAlquilerComoActividadEconomica",
+   "pregunta": "La ley habla de inmuebles «de uso residencial vivienda» sin decir si comprende la segunda residencia, la vivienda alquilada o la desocupada, ni si excluye el alquiler que tributa como actividad económica.",
+   "lectura_guia": "Vale cualquier edificación destinada a residencia de personas físicas (habitual, segunda residencia, alquilada o incluso desocupada) y quedan fuera los despachos profesionales y los inmuebles afectos a una actividad económica, incluido el alquiler cuyas rentas tributen como actividad económica.",
+   "lectura_otra": "Basta el carácter residencial del inmueble: también deduciría el propietario que explota el alquiler como actividad económica o que tiene el inmueble afecto a una actividad.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "La vivienda debe estar destinada a la residencia de personas físicas; quedan fuera los despachos profesionales y los inmuebles afectos a una actividad económica, incluido el alquiler cuyas rentas tributen como actividad económica."
+    ]
+   },
+   "cambios_para_otra": {},
+   "caso": "Piso alquilado cuyas rentas tributan como actividad económica, con obras de 6.000 €: la guía da 0 €; la otra lectura, 900 € (15 % de 6.000 €).",
+   "cita_guia": "pudiendo ser vivienda habitual, segunda residencia, estar alquilado para cualquiera de dichos fines salvo que las rentas percibidas por dicho alquiler tributen como actividad económica, e incluso estar desocupada pese a tener esa finalidad, quedando por tanto fuera del ámbito objetivo de la misma, los despachos profesionales o los inmuebles para el ejercicio de una actividad económica."
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "criterio": "alcanceDeLaIncompatibilidad",
+   "pregunta": "La ley declara la deducción «incompatible» con la de climatización y/o ACS renovables sin precisar si la incompatibilidad es total o solo sobre las cantidades que coinciden.",
+   "lectura_guia": "La incompatibilidad se limita a las mismas cantidades invertidas, de modo que ambas deducciones pueden coexistir sobre inversiones distintas, y se extiende además a la deducción por adquisición y rehabilitación de viviendas en aldeas modelo.",
+   "lectura_otra": "Incompatibilidad absoluta: quien aplique la deducción por climatización y/o ACS renovables no puede practicar en ese ejercicio la de eficiencia energética.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "Incompatible, sobre las mismas cantidades invertidas, con la deducción por instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables para autoconsumo y con la de adquisición y rehabilitación de viviendas en aldeas modelo."
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "Incompatible en todo caso con la deducción por instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables destinadas al autoconsumo."
+    ]
+   },
+   "caso": "Aislamiento de 6.000 € y placas de ACS de 4.000 € en el mismo ejercicio: la guía permite 900 € por esta deducción (15 % de 6.000 €) y además la de renovables sobre 4.000 €; la otra lectura obliga a elegir entre los 900 € y la deducción por renovables.",
+   "cita_guia": "Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas"
+  }
+ ],
+ "ejemplos": [
+  {
+   "ficha": "obrasMejoraEficienciaEnergetica",
+   "datos": {
+    "gasto": 12000
+   },
+   "importe": 1350,
+   "cita_guia": "El 15 por 100 de las cantidades totales invertidas, con una base máxima de la deducción de 9.000 euros por contribuyente."
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+   "datos": {
+    "gasto": 400,
+    "unidades": 1,
+    "compartida": true,
+    "cotitulares": 4
+   },
+   "importe": 150,
+   "cita_guia": "si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas."
+  },
+  {
+   "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+   "datos": {
+    "gasto": 400,
+    "unidades": 2,
+    "compartida": false
+   },
+   "importe": 300,
+   "cita_guia": "si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspondiente Registro, cada uno tendrá su propio límite de 150 euros."
+  }
+ ]
+}

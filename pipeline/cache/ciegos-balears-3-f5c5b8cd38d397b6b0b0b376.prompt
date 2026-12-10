@@ -1,0 +1,70 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- inversionesMejoraCalidadSostenibilidadVivienda: Inversiones en mejora de la calidad y sostenibilidad de la vivienda. Una unidad es: no aplica (usa 1). Colectivo o condiciones: Las inversiones deben realizarse en un inmueble situado en las Illes Balears.; El inmueble debe constituir o vaya a constituir la vivienda habitual del contribuyente o de un arrendatario que tenga suscrito con el contribuyente un contrato de alquiler sometido a la legislación de arrendamientos urbanos.; Las inversiones deben ser de instalación de equipos de generación o que permitan utilizar energías renovables que reduzcan el consumo de energía convencional térmica o eléctrica del edificio, o de mejora de las instalaciones de suministro e instalación de mecanismos que favorezcan el ahorro de agua, redes de saneamiento separativas y sistemas de reutilización de aguas grises y pluviales o de reducción del volumen de vertido al alcantarillado.; La inversión debe mejorar como mínimo en un nivel la calificación de la eficiencia energética de la vivienda habitual.; Deben registrarse los certificados de eficiencia energética de la vivienda conforme al Real decreto 235/2013, antes y después de realizar las inversiones.; La base de la deducción es el importe realmente satisfecho por el contribuyente para realizar las inversiones.; Si el contribuyente es el arrendador de la vivienda, la duración del contrato de arrendamiento con un mismo arrendatario debe ser igual o superior a un año.; Si el contribuyente es el arrendador, debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 a favor del Instituto Balear de la Vivienda.; Si el contribuyente es el arrendador, debe declarar el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.; Si el contribuyente es el arrendador, no debe repercutir en el arrendatario el coste de las inversiones.
+
+Texto oficial del artículo 3 (Illes Balears):
+<<<
+1\. Se establece una deducción del 50% del importe de las inversiones que mejoren la calidad y la sostenibilidad de las viviendas, que se hagan en el inmueble, situado en las Illes Balears, que constituya o vaya a constituir la vivienda habitual del contribuyente o de un arrendatario en virtud de un contrato de alquiler suscrito con el contribuyente sometido a la legislación de arrendamientos urbanos. A este efecto, se entiende que mejoran la calidad y la sostenibilidad de las viviendas las siguientes inversiones:
+
+a) La instalación de equipos de generación o que permitan utilizar energías renovables como la energía solar, la biomasa o la geotermia que reduzcan el consumo de energía convencional térmica o eléctrica del edificio. Incluirá la instalación de cualquier tecnología, sistema o equipo de energía renovable, como instalaciones de generación solar fotovoltaica para autoconsumo, paneles solares térmicos, a fin de contribuir a la producción de agua caliente sanitaria demandada por las viviendas, o la producción de agua caliente para las instalaciones de climatización.
+
+b) Las de mejora de las instalaciones de suministro e instalación de mecanismos que favorezcan el ahorro de agua, así como la implantación de redes de saneamiento separativas en el edificio y otros sistemas que favorezcan la reutilización de las aguas grises y pluviales en el mismo edificio o en la parcela o que reduzcan el volumen de vertido al sistema público de alcantarillado.
+
+2\. La base de la deducción por inversiones en la vivienda corresponderá al importe realmente satisfecho por el contribuyente para realizar las inversiones a que se refiere el apartado anterior, con un límite máximo de 10.000 euros por periodo impositivo.
+
+3\. En todo caso, para la aplicación de la deducción se mejorará como mínimo en un nivel la calificación de la eficiencia energética de la vivienda habitual. A tal efecto, se requerirá el registro de los certificados de eficiencia energética de la vivienda conforme a lo dispuesto en el Real decreto 235/2013, de 5 de abril, por el que se aprueba el procedimiento básico para la certificación energética de los edificios, antes y después de realizar las inversiones.
+
+4\. Para poder aplicar esta deducción, la base imponible total del contribuyente no podrá superar el importe de 33.000 euros en el caso de tributación individual, ni el importe de 52.800 euros en el caso de tributación conjunta.
+
+Asimismo, cuando, de acuerdo con lo previsto en el apartado 1 anterior, el contribuyente sea el arrendador de la vivienda, la aplicación de la deducción requiere que se cumplan los siguientes requisitos:
+
+a) Que la duración del contrato de arrendamiento de la vivienda con un mismo arrendatario sea igual o superior a un año.
+
+b) Que se haya constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que el contribuyente declare en el impuesto sobre la renta de las personas físicas el rendimiento derivado de las rentas del arrendamiento de la vivienda como rendimientos del capital inmobiliario.
+
+d) Que el contribuyente no repercuta en el arrendatario el coste de las inversiones citadas en el apartado 1 anterior.
+
+> <small>Se modifica el apartado 4 por la disposición final 2.1 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.1 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+> <small>Se modifica el apartado 1 por la disposición final 2.2 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+> <small>Se modifica por la disposición final 2.5 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

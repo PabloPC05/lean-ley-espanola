@@ -1,0 +1,41 @@
+{
+  "articulo": "5.Veintiuno",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEntidadesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
+      "apartados": ["5.Veintiuno"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": 10000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "entidad cuya base máxima de inversión se agota, con independencia de que la inversión se realice en uno o varios periodos impositivos",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión se materializa en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La entidad tiene por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
+        "Los proyectos son los previstos en los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
+        "La inversión se realiza durante el ejercicio respecto del que se practica la deducción.",
+        "La deducción es incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas"},
+        {"campo": "cuantia.base_maxima", "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad"}
+      ],
+      "dudas": [
+        {"texto": "No se dice si la declaración del proyecto como de especial interés público, social o económico debe estar vigente en el momento de la inversión o basta con que exista en el periodo en que se aplica la deducción.", "caso": "Sociedad que obtiene la declaración de especial interés en 2026 e inversión realizada en 2025: no se sabe si la deducción es aplicable en 2025."},
+        {"texto": "No se concreta cómo se resuelve la incompatibilidad cuando la inversión solo coincide en parte con la que da derecho a otra deducción del artículo.", "caso": "Una ampliación de capital parcialmente destinada al proyecto declarado: el texto no dice si se pierde toda la deducción o solo la parte coincidente."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

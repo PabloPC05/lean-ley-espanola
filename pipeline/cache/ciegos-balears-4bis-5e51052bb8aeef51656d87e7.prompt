@@ -1,0 +1,55 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- aprendizajeExtraescolarIdiomas: Gastos en aprendizaje extraescolar de idiomas extranjeros. Una unidad es: hijo que cursa los estudios del artículo 4 y da derecho al mínimo por descendientes. Colectivo o condiciones: El gasto debe destinarse al aprendizaje extraescolar de idiomas extranjeros.; Los hijos deben cursar los estudios a que se refiere el artículo 4 de esta norma.; Solo se tienen en cuenta los hijos que den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; Se exige justificación documental mediante las facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.; El prorrateo por partes iguales solo procede cuando los hijos conviven con ambos padres y estos optan por la tributación individual.
+
+Texto oficial del artículo 4bis (Illes Balears):
+<<<
+1\. Por el concepto de gastos en el aprendizaje extraescolar de idiomas extranjeros por los hijos que cursen los estudios a que se refiere el artículo 4 anterior, se deducirá el 15 % de los importes destinados a dicho aprendizaje, con el límite de 110 euros por hijo.
+
+2\. A efectos de la aplicación de esta deducción, solo se podrán tener en cuenta los hijos que, a su vez, den derecho al mínimo por descendientes regulado en el artículo 58 de la Ley 35/2006.
+
+Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos.
+
+3\. En cualquier caso, la aplicación de esta deducción exige que la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual, así como la justificación documental, mediante las facturas o los documentos equivalentes correspondientes, los cuales deben mantenerse a disposición de la administración tributaria.
+
+> <small>Se modifican los apartados 1 y 3 por la disposición final 4.6 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.4 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.9 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

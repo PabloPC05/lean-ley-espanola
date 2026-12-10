@@ -1,0 +1,54 @@
+{
+  "articulo": "7bis",
+  "deducciones": [
+    {
+      "id": "altaCensoEmpresarios",
+      "nombre": "Deducción por alta inicial en el Censo de Empresarios, Profesionales y Retenedores",
+      "apartados": ["7bis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1000,
+        "tope": null,
+        "unidad": "contribuyente"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe causar alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores del Real decreto 1065/2007.",
+        "La actividad debe desarrollarse principalmente en el territorio de la comunidad autónoma de las Illes Balears.",
+        "El contribuyente debe mantenerse en el censo durante al menos un año desde el alta.",
+        "La deducción se practica en el período impositivo en que se produce el alta en el censo.",
+        "En tributación conjunta, la deducción se aplica íntegramente por cada miembro de la unidad familiar que genere el derecho en el mismo período impositivo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "podrán aplicar una deducción en la cuota íntegra del impuesto sobre la renta de las personas físicas de 1.000 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "la base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "y de 52.800 euros en el de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el requisito de «alta por primera vez» se refiere a la primera alta de la historia del contribuyente en el censo o solo a la primera alta tras un período sin actividad.",
+          "caso": "Contribuyente que causó alta en el censo en 2015, cesó en 2018 y vuelve a darse de alta en 2024: según se lea, tendría o no derecho a la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

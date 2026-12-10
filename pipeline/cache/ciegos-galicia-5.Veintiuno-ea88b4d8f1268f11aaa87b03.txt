@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "inversionAccionesProyectosInteresPublico", "datos": {"gasto": 6000, "unidades": 1, "base_imponible": 45000}, "importe_esperado": 1200, "razonamiento": "20 % de 6.000 = 1.200; base 6.000 < 10.000, sin recorte."},
+  {"deduccion": "inversionAccionesProyectosInteresPublico", "datos": {"gasto": 10000, "unidades": 1, "base_imponible": 320000}, "importe_esperado": 2000, "razonamiento": "20 % de 10.000 = 2.000; base justo en el tope por entidad y la deducción no tiene límite de renta."},
+  {"deduccion": "inversionAccionesProyectosInteresPublico", "datos": {"gasto": 25000, "unidades": 1, "base_imponible": 60000}, "importe_esperado": 2000, "razonamiento": "Base limitada a 10.000 por entidad: 20 % de 10.000 = 2.000, los 15.000 exceso no deducen."},
+  {"deduccion": "inversionAccionesProyectosInteresPublico", "datos": {"gasto": 8000, "unidades": 1, "base_imponible": 50000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "La entidad no tiene por objeto social exclusivo el proyecto de interés público: falta el requisito, deducción 0."}
+]}

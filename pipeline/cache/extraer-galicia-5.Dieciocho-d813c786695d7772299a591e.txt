@@ -1,0 +1,80 @@
+{
+  "articulo": "5.Dieciocho",
+  "deducciones": [
+    {
+      "id": "obrasMejoraEficienciaEnergetica",
+      "nombre": "Obras de mejora de eficiencia energética en viviendas",
+      "apartados": ["5.Dieciocho.1", "5.Dieciocho.2", "5.Dieciocho.3", "5.Dieciocho.4", "5.Dieciocho.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La obra de mejora de eficiencia energética debe finalizar en el ejercicio en que se practica la deducción.",
+        "Las obras deben disponer de los permisos, autorizaciones o títulos habilitantes correspondientes.",
+        "Las obras deben mejorar el comportamiento energético reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas o incorporando equipos que utilicen fuentes de energía renovable.",
+        "Las obras deben tener por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.",
+        "Las cantidades deben satisfacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que finalice la obra debe presentarse, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, el certificado de eficiencia energética inscrito, el informe firmado por un técnico competente, la totalidad de las facturas y los justificantes de pago.",
+        "En edificios en régimen de propiedad horizontal la documentación la aporta el representante legal de la comunidad de propietarios, adjuntando certificado de las aportaciones económicas de cada comunero.",
+        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo.",
+        "Debe constar en la declaración tributaria el número de inscripción del certificado de eficiencia energética posterior a la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
+        "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 15 % de las cantidades totales invertidas."},
+        {"campo": "cuantia.base_maxima", "literal": "La base de la deducción tendrá como límite 9.000 € por sujeto pasivo."}
+      ],
+      "dudas": [
+        {"texto": "El texto fija el límite de la base en 9.000 € «por sujeto pasivo», pero no aclara cómo opera en tributación conjunta ni si el límite se duplica por cada titular.", "caso": "Matrimonio que declara conjuntamente e invierte 18.000 € en la obra: ¿la base máxima es 9.000 € o 18.000 €?"},
+        {"texto": "El texto no dice si la deducción del 15 % se reparte entre los cotitulares del inmueble; solo impone el prorrateo para el límite de los honorarios.", "caso": "Vivienda al 50 % entre dos hermanos que invierten 10.000 €: ¿cada uno deduce el 15 % de 5.000 € o uno solo aplica el 15 % de 9.000 €?"}
+      ]
+    },
+    {
+      "id": "honorariosYtasasCertificadoEficienciaEnergetica",
+      "nombre": "Honorarios y tasas del certificado de eficiencia energética",
+      "apartados": ["5.Dieciocho.1"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía es el coste efectivo de los honorarios y de las tasas (importe satisfecho), no un porcentaje, un importe fijo por unidad, una escala ni un tipo medio; el texto solo fija el tope de 150 €. Solo se formaliza el tope.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción comprende el coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble.",
+        "La deducción comprende las tasas relacionadas con la inscripción del certificado en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
+        "La obra de mejora de eficiencia energética debe finalizar en el ejercicio en que se practica la deducción.",
+        "Debe presentarse, antes de que expire el plazo de autoliquidación, el certificado de eficiencia energética inscrito, el informe del técnico competente, las facturas y los justificantes de pago a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.tope_individual", "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda"}
+      ],
+      "dudas": [
+        {"texto": "El prorrateo se ordena en función del porcentaje de titularidad, no por partes iguales, y el texto no dice cómo se calcula ni si se redondea.", "caso": "Dos titulares al 50 % con 200 € de honorarios y tasas: ¿75 € cada uno, con la parte que excede de 150 € perdida, o 150 € uno solo?"},
+        {"texto": "El texto no aclara si el límite de 150 € es por vivienda, por certificado o por ejercicio, ni si se comparte entre todos los comuneros de un edificio en propiedad horizontal.", "caso": "Comunidad de propietarios de 20 viviendas con certificado único: ¿150 € en total o 150 € por cada comunero?"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

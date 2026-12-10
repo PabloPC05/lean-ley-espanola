@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "gastosEsclerosisLateralAmiotrofica", "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 52800}, "importe_esperado": 2000.00, "razonamiento": "Individual con base imponible exactamente en el umbral 52.800 (no lo supera): 100% x 2.000 = 2.000, por debajo del tope de 3.500."},
+{"deduccion": "gastosEsclerosisLateralAmiotrofica", "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Individual con base 52.800,01: supera en un céntimo el límite de 52.800, no se cumple el requisito del apartado 2 y la deducción es 0."},
+{"deduccion": "gastosEsclerosisLateralAmiotrofica", "datos": {"gasto": 5000, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 3500.00, "razonamiento": "Conjunta con base justo en 84.480 (dentro del límite): 100% x 5.000 = 5.000, pero topa en 3.500."},
+{"deduccion": "gastosEsclerosisLateralAmiotrofica", "datos": {"gasto": 3500.01, "unidades": 1, "conjunta": false, "base_imponible": 52799.99}, "importe_esperado": 3500.00, "razonamiento": "Individual un céntimo por debajo del umbral, con gasto un céntimo por encima del tope: 100% x 3.500,01 = 3.500,01 pero se limita a 3.500."}
+]}

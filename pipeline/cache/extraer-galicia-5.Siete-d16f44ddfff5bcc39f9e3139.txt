@@ -1,0 +1,147 @@
+{
+  "articulo": "5.Siete",
+  "deducciones": [
+    {
+      "id": "alquilerViviendaHabitual",
+      "nombre": "Deducción por alquiler de vivienda habitual",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 300,
+        "unidad": "contrato de arrendamiento de la vivienda habitual (el límite se aplica al total de la deducción del contrato, antes del prorrateo entre contribuyentes)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "hasta", "valor": 35}
+        ]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El alquiler debe ser el de la vivienda habitual del contribuyente.",
+        "La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.",
+        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.",
+        "La edad es la del contribuyente en la fecha de devengo del impuesto; en caso de tributación conjunta basta con que la cumpla uno de los cónyuges o, en su caso, el padre o la madre.",
+        "El grado de discapacidad que duplica la cuantía es el del arrendatario."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 10 %, con un límite de 300 euros por contrato de arrendamiento"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 300 euros por contrato de arrendamiento"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años."},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán en el caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el límite de 300 euros por contrato también se duplica, porque el texto dice que se duplican «las cuantías fijadas por esta deducción».",
+          "caso": "Arrendatario con grado de discapacidad del 33 % que paga 4.000 euros de alquiler: si el límite se duplica, deduce 600 euros; si solo se duplica el porcentaje y el tope sigue en 300, deduce 400 euros."
+        },
+        {
+          "texto": "El texto exige que dos contribuyentes «cumpliendo estos requisitos» tengan derecho y prorratea el importe total, pero no resuelve qué ocurre si solo uno de los dos cumple los requisitos.",
+          "caso": "Pareja en la que un cónyuge tiene 34 años y el otro 40, con vivienda en alquiler: el texto no dice si el de 40 años puede aplicar la mitad de la deducción."
+        }
+      ]
+    },
+    {
+      "id": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "nombre": "Deducción por alquiler de vivienda habitual con dos o más hijos menores de edad",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 600,
+        "unidad": "contrato de arrendamiento de la vivienda habitual (el límite se aplica al total de la deducción del contrato, antes del prorrateo entre contribuyentes)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "variante_de": "alquilerViviendaHabitual",
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "hasta", "valor": 35}
+        ],
+        [
+          {"dato": "hijos", "comparacion": "desde", "valor": 2}
+        ]
+      ],
+      "incrementos": [
+        {
+          "si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}],
+          "aumento_porcentaje": 100
+        }
+      ],
+      "requisitos": [
+        "El alquiler debe ser el de la vivienda habitual del contribuyente.",
+        "Los dos o más hijos contados deben ser menores de edad.",
+        "La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.",
+        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.",
+        "La edad es la del contribuyente en la fecha de devengo del impuesto; en caso de tributación conjunta basta con que la cumpla uno de los cónyuges o, en su caso, el padre o la madre.",
+        "El grado de discapacidad que duplica la cuantía es el del arrendatario."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "que será del 20 % con un límite de 600 euros si tiene dos o más hijos menores de edad"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 600 euros si tiene dos o más hijos menores de edad"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años."},
+        {"campo": "condiciones[0][1].valor", "literal": "si tiene dos o más hijos menores de edad"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán en el caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se precisa en qué momento deben ser menores de edad los hijos (devengo del impuesto, todo el período impositivo o la fecha del contrato).",
+          "caso": "Contribuyente cuyo segundo hijo cumple 18 años en marzo del período impositivo: el texto no dice si cuenta como hijo menor de edad a efectos de aplicar el 20 %."
+        },
+        {
+          "texto": "No se aclara si el límite de 600 euros por contrato también se duplica, porque el texto dice que se duplican «las cuantías fijadas por esta deducción».",
+          "caso": "Arrendatario con dos hijos menores y grado de discapacidad del 33 % que paga 5.000 euros de alquiler: si el límite se duplica, deduce 1.200 euros; si no, 1.000 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,20 @@
+```json
+{"casos": [
+  {"deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+   "datos": {"gasto": 3000.01, "unidades": 1},
+   "importe_esperado": 450.00,
+   "razonamiento": "15% de min(3.000,01; base máxima anual 3.000 por vivienda) = 15% x 3.000 = 450,00; el céntimo que excede el tope no deducible este año queda para los dos siguientes."},
+  {"deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+   "datos": {"gasto": 10500, "unidades": 3},
+   "importe_esperado": 900.00,
+   "razonamiento": "Tres viviendas con la deducción conviviendo en el tiempo: el apartado 5 eleva la base máxima total anual solo hasta 6.000 (no 9.000), luego 15% x 6.000 = 900,00 y los 4.500 restantes pasan a los cuatro ejercicios siguientes."},
+  {"deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+   "datos": {"gasto": 6000, "unidades": 2, "conjunta": true},
+   "importe_esperado": 900.00,
+   "razonamiento": "Dos viviendas, base máxima total anual 6.000 (igual en individual y en conjunta), gasto justo en el umbral: 15% x 6.000 = 900,00 sin duplicar por tributación conjunta."},
+  {"deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+   "datos": {"gasto": 5000, "unidades": 1, "requisitos": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "El inmueble tiene valor de referencia 260.000 euros (supera el límite de 250.000 del apartado 4.d), de modo que no se cumple un requisito y la deducción no es aplicable aunque las obras estén facturadas."}
+]}
+```

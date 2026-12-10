@@ -1,0 +1,58 @@
+{
+  "articulo": "5.Seis",
+  "deducciones": [
+    {
+      "id": "discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas",
+      "nombre": "Deducción por sujetos pasivos discapacitados de edad igual o superior a sesenta y cinco años que precisen ayuda de terceras personas",
+      "apartados": ["5.Seis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe tener una edad igual o superior a sesenta y cinco años.",
+        "El contribuyente debe estar afectado por un grado de discapacidad igual o superior al 65 %.",
+        "El contribuyente debe precisar ayuda de terceras personas.",
+        "Debe acreditarse la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 600 euros"},
+        {"campo": "limite_renta.individual", "literal": "no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta"},
+        {"campo": "limite_renta.conjunta", "literal": "no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite máximo de 600 euros es por contribuyente o por unidad familiar en tributación conjunta.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges cumplen los requisitos y satisfacen cantidades a terceros: el resultado es una deducción de 600 euros o de hasta 1.200 euros."
+        },
+        {
+          "texto": "El texto no indica si las cantidades satisfechas a los terceros deben corresponder al periodo impositivo completo o prorratearse por días o meses.",
+          "caso": "Contribuyente que cumple los requisitos y empieza a precisar la ayuda en septiembre: no se sabe si la base de deducción es el gasto anual o solo la parte proporcional."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

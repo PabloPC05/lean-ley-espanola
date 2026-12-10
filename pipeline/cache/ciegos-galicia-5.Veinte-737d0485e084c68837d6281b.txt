@@ -1,0 +1,11 @@
+{"casos": [
+  {"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeasModelo", "datos": {"gasto": 9000, "unidades": 1}, "importe_esperado": 1350.00, "razonamiento": "Vivienda habitual en aldea modelo: base = 9.000 justo en el tope, 15 % x 9.000 = 1.350,00."},
+  {"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeasModelo", "datos": {"gasto": 9000.01, "unidades": 1}, "importe_esperado": 1350.00, "razonamiento": "Un céntimo por encima del tope: la base se limita a 9.000, 15 % x 9.000 = 1.350,00 (el céntimo no deducible)."},
+  {"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeasModelo", "datos": {"gasto": 6000, "unidades": 1, "conjunta": true}, "importe_esperado": 900.00, "razonamiento": "6.000 satisfechos por la unidad familiar en conjunta, por debajo del tope de 9.000 (que no se duplica): 15 % x 6.000 = 900,00."},
+  {"deduccion": "adquisicionRehabilitacionViviendaHabitualAldeasModelo", "datos": {"gasto": 8000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La vivienda no se sitúa en terrenos integrados en un proyecto de aldea modelo (letra a), luego no hay deducción pese al gasto: 0,00."},
+
+  {"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeasModelo", "datos": {"gasto": 4500, "unidades": 1}, "importe_esperado": 675.00, "razonamiento": "Vivienda esporádica en aldea modelo: base = 4.500 justo en el tope, 15 % x 4.500 = 675,00."},
+  {"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeasModelo", "datos": {"gasto": 4500.01, "unidades": 1}, "importe_esperado": 675.00, "razonamiento": "Un céntimo por encima del tope: base limitada a 4.500, 15 % x 4.500 = 675,00."},
+  {"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeasModelo", "datos": {"gasto": 3000, "unidades": 1, "conjunta": true}, "importe_esperado": 450.00, "razonamiento": "3.000 satisfechos en conjunta por la vivienda no habitual, bajo el tope de 4.500: 15 % x 3.000 = 450,00."},
+  {"deduccion": "adquisicionRehabilitacionViviendaNoHabitualAldeasModelo", "datos": {"gasto": 8000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La vivienda es la residencia habitual del contribuyente y no de uso esporádico, así que no encaja en esta deducción: 0,00."}
+]}

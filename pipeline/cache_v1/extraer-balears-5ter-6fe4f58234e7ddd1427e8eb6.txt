@@ -1,0 +1,52 @@
+{
+  "articulo": "5ter",
+  "deducciones": [
+    {
+      "id": "donacionesMecenazgoDeportivo",
+      "nombre": "Donaciones, cesiones de uso o comodatos y convenios de mecenazgo deportivo",
+      "apartados": ["5ter.1", "5ter.2", "5ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Las donaciones, cesiones de uso o contratos de comodato deben efectuarse de acuerdo con la Ley 6/2015, de 30 de marzo, de mecenazgo deportivo.",
+        "Las cuantías satisfechas deben derivar de convenios de colaboración celebrados al amparo de la Ley 6/2015, de 30 de marzo.",
+        "La cesión de uso o el contrato de comodato con duración superior a un año no puede aplicar la deducción en más de tres ejercicios.",
+        "La base imponible total del contribuyente no debe exceder el umbral de renta fijado en el apartado 3."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15% de las cuantías en que se valoren las donaciones"},
+        {"campo": "cuantia.tope_individual", "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."},
+        {"campo": "limite_renta.individual", "literal": "no exceda de la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto ordena prorratear la deducción por días cuando la cesión de uso o el comodato dura menos de un año, pero no aclara si ese prorrateo alcanza también al límite de 660 euros por ejercicio.",
+          "caso": "Comodato de 100 días valorado en 8.000 euros: si solo se prorratea la base, la deducción sería 15 % de (8.000 × 100/365) = 328,77; si se prorratea también el límite, el tope sería 660 × 100/365 = 180,82, con resultado distinto."
+        },
+        {
+          "texto": "No se fija el criterio de valoración de las cesiones de uso o comodatos («cuantías en que se valoren»).",
+          "caso": "Un local cedido gratuitamente durante un año sin contraprestación: el texto no dice si se valora por la renta de mercado, por el valor catastral o por otro criterio, y el importe de la deducción cambia según cuál se aplique."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

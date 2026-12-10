@@ -1,0 +1,51 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "que": "La ficha no exige ninguna fecha (sus requisitos y condiciones no contemplan el momento de la adquisición o del inicio de obras), mientras que la guía solo admite la deducción por viviendas adquiridas y obras de rehabilitación iniciadas a partir del 1 de enero de 2021, requisito temporal que el texto del artículo 5.Veinte no contiene.",
+      "cita_guia": "En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "que": "La ficha deja vacío el campo condiciones y no recoge incompatibilidad alguna, mientras que la guía (igual que la ley, que remite a los números trece y dieciocho) la declara incompatible para las mismas inversiones con las deducciones por climatización y agua caliente sanitaria con energías renovables y por obras de mejora de eficiencia energética.",
+      "cita_guia": "Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "que": "La ficha no recoge el umbral que define las obras de rehabilitación (coste global superior al 25 % del precio de adquisición o del valor de mercado, descontando el suelo), que la guía reproduce y sin el cual la ficha admitiría como rehabilitación cualquier obra.",
+      "cita_guia": "Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "topeConjuntaNoSeDuplicaViviendaHabitual",
+      "pregunta": "La ley fija una base máxima de 9.000 euros anuales sin decir si en tributación conjunta cada cónyuge dispone de su propio límite o si el límite es único para la unidad familiar.",
+      "lectura_guia": "El límite de 9.000 euros es único y opera igual en tributación individual y en conjunta, sin duplicarse por declarar conjuntamente.",
+      "lectura_otra": "En tributación conjunta el límite se aplica a cada cónyuge que satisface cantidades, hasta 9.000 euros por declarante y 18.000 euros para la unidad familiar.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 18000
+      },
+      "caso": "Matrimonio en declaración conjunta que satisface 14.000 euros en la adquisición de su vivienda habitual en una aldea modelo: según la guía la base se corta en 9.000 euros y la deducción es 1.350 euros; con un límite por cónyuge la base sería 14.000 euros y la deducción 2.100 euros.",
+      "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "topeConjuntaNoSeDuplicaOtrasViviendas",
+      "pregunta": "La ley fija una base máxima de 4.500 euros anuales cuando la vivienda no es habitual, sin precisar si ese límite se multiplica en tributación conjunta.",
+      "lectura_guia": "El límite de 4.500 euros se aplica por igual en individual y en conjunta, de modo que la unidad familiar no acumula dos límites.",
+      "lectura_otra": "Cada cónyuge que satisface cantidades tiene derecho a su propio límite de 4.500 euros, de modo que en conjunta la base podría llegar a 9.000 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 9000
+      },
+      "caso": "Matrimonio en declaración conjunta que satisface 6.000 euros en la adquisición de una vivienda no destinada a residencia habitual en una aldea modelo: según la guía la base se corta en 4.500 euros y la deducción es 675 euros; con dos límites de 4.500 euros la base sería 6.000 euros y la deducción 900 euros.",
+      "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta."
+    }
+  ],
+  "ejemplos": []
+}

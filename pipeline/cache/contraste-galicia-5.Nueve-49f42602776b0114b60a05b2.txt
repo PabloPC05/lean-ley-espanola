@@ -1,0 +1,64 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "La ficha deja el umbral en abstracto («dentro de los límites mínimo y máximo de participación»), mientras la guía lo cifra en no más del 40 % ni menos del 1 % del capital o de los derechos de voto, computado con el cónyuge y parientes hasta el tercer grado.",
+      "cita_guia": "La participación del contribuyente, computada junto con las del cónyuge o personas unidas por razón de parentesco, en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 por 100 ni inferior al 1 por 100 del capital social de la sociedad objeto de la inversión o de sus derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasIncrementada",
+      "que": "La ficha trata el incremento como un 15 % con tope propio de 9.000 € que se suma al 30 % con tope de 6.000 € (hasta 15.000 € en total), mientras la guía aplica un 45 % único sobre la inversión con un tope global de 9.000 € para esos casos.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesNuevasIncrementada",
+      "criterio": "alcanceDelTopeDe9000",
+      "pregunta": "La ley dice que la deducción «podrá incrementarse en un 15 % adicional, con límite de 9.000 euros» sin aclarar si ese tope grava solo el incremento (que se acumula al de 6.000) o el conjunto de la deducción incrementada.",
+      "lectura_guia": "El 9.000 € es el tope único de la deducción incrementada, calculada como 45 % de la inversión, de modo que el máximo por contribuyente son 9.000 € y no 15.000 €.",
+      "lectura_otra": "El 9.000 € es el tope propio del 15 % adicional, que se suma al 30 % con tope de 6.000 €, permitiendo hasta 15.000 € por contribuyente.",
+      "cambios_para_guia": {
+        "cuantia.porcentaje": 45,
+        "cuantia.tope_individual": 9000,
+        "incrementos": []
+      },
+      "cambios_para_otra": {
+        "cuantia.porcentaje": 30,
+        "cuantia.tope_individual": 6000,
+        "incrementos": [
+          {
+            "tipo": "porcentual",
+            "porcentaje": 15,
+            "tope": 9000,
+            "base": "cantidades invertidas"
+          }
+        ]
+      },
+      "caso": "Con 30.000 € invertidos en una PYME innovadora, la guía da 45 % × 30.000 = 13.500 €, limitado a 9.000 €; la otra lectura da 30 % × 30.000 = 9.000 € (tope 6.000 → 6.000 €) más 15 % × 30.000 = 4.500 €, es decir, 10.500 €.",
+      "cita_guia": "El límite máximo de la deducción en estos casos es de 9.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "criterio": "incompatibilidadConOtrasDeducciones",
+      "pregunta": "La ley no dice si la deducción puede convivir, sobre la misma inversión, con otras deducciones autonómicas gallegas.",
+      "lectura_guia": "Es incompatible, para las mismas inversiones, con las cuatro deducciones que enumera: entidades nuevas y su financiación, empresas del segmento de expansión del MAB, empresas con actividades agrarias y proyectos de especial interés público, social o económico.",
+      "lectura_otra": "Es compatible y acumulable, porque la ley no establece incompatibilidad expresa y cada deducción responde a un hecho distinto.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Incompatible, para las mismas inversiones, con las deducciones autonómicas por inversión en entidades nuevas o de reciente creación y su financiación, por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista, por inversión en empresas que desarrollen actividades agrarias y por inversión en entidades que realicen proyectos declarados de especial interés público, social o económico."
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": []
+      },
+      "caso": "Con 20.000 € invertidos en una sociedad nueva que además cotiza en el segmento de empresas en expansión, la guía obliga a elegir una sola vía (30 % × 20.000 = 6.000 €) y no permite sumar la deducción del MAB; la otra lectura acumularía ambas deducciones sobre la misma inversión.",
+      "cita_guia": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista"
+    }
+  ],
+  "ejemplos": []
+}
+```

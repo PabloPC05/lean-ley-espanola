@@ -1,0 +1,97 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "6bis",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["6bis.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": true,
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "6bis.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta»; false para «inferior a», «menos de», «no alcance». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta.
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra. Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante y describe en `requisitos` qué colectivo es.
+8. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: la deducción se reduce a la mitad si se supera un umbral, depende de dos magnitudes de renta a la vez, se calcula sobre la cuota, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+9. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "6bis.1", "6bis.2", "6bis.3", "6bis.4", "6bis.5", "6bis.6". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+10. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Illes Balears. Norma: Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 6bis:
+
+<<<
+1\. Se establece una deducción del 40 %, con un límite de 660 euros, del importe anual satisfecho por los gastos derivados de la prestación de los siguientes servicios a descendientes o acogidos menores de seis años:
+
+a) Estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.
+
+b) Servicio de custodia, servicio de comedor y actividades extraescolares de niños y niñas de tres a seis años en centros educativos.
+
+c) Contratación laboral de una persona para cuidar del menor.
+
+2\. Para poder aplicar esta deducción se tienen que cumplir los requisitos siguientes:
+
+a) Que los contribuyentes desarrollen actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.
+
+b) Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+c) Que el pago de los gastos que dan derecho a la deducción se haga mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+3\. En el supuesto de deducción de los gastos de la contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.
+
+4\. Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.
+
+5\. Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, el límite máximo de la deducción se tiene que prorratear por la suma del número de días en qué los descendientes o acogidos hayan sido menores de seis años durante el año natural. También se tiene que prorratear de la misma forma el límite máximo de la deducción si los descendientes han nacido o han sido adoptados a lo largo del año, o si los menores han sido acogidos a lo largo del año.
+
+6\. Cuando el contribuyente sea menor de 36 años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, madre o padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 13 de julio, de apoyo a las familias, o una familia monoparental de las que prevé el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que corresponda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se puede deducir el 50 % de los importes satisfechos en el periodo impositivo, con un máximo de 900 euros anuales, siempre que se cumplan los requisitos establecidos en los apartados 1 y 2 de este artículo, y sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5 anteriores.
+
+Sin embargo, en el supuesto de familias numerosas o monoparentales, los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %, y, en el caso particular de familias numerosas de categoría especial, un 30 %.
+
+> <small>Se modifica el apartado 6 por la disposición final 3 de la Ley 3/2025, de 4 de julio. Ref. BOE-A-2025-15047#df-3</small>
+> <small>Se añade por el art. 6 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica el apartado 1 por la disposición final 4.14 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 2 por la disposición final 2.10 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

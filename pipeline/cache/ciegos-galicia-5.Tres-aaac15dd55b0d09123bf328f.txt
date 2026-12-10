@@ -1,0 +1,137 @@
+{
+  "casos": [
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "conjunta": true
+      },
+      "importe_esperado": 250,
+      "razonamiento": "Dos descendientes con derecho a mínimo por descendientes; en tributación conjunta se aplica una sola vez: 250 €."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 65
+      },
+      "importe_esperado": 500,
+      "razonamiento": "Dos descendientes y discapacidad igual o superior al 65 %: 250 × 2 = 500 €."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 1
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Solo hay un descendiente: no se cumple el requisito de dos descendientes; 0 €."
+    },
+    {
+      "deduccion": "familiasConDosDescendientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 64,
+        "compartida": true
+      },
+      "importe_esperado": 125,
+      "razonamiento": "Dos descendientes, discapacidad del 64 % que no duplica y dos contribuyentes con derecho: 250 / 2 = 125 €."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "conjunta": true,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 250,
+      "razonamiento": "Título de familia numerosa de hasta dos hijos, sin categoría especial ni discapacidad: 250 €."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 65,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 500,
+      "razonamiento": "Título de hasta dos hijos y discapacidad igual o superior al 65 %: 250 × 2 = 500 €."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "unidades": 1,
+        "hijos": 3,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 0,
+      "razonamiento": "El título es de tres hijos, no de hasta dos hijos: no encaja en esta deducción; 0 €."
+    },
+    {
+      "deduccion": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 64,
+        "compartida": true,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 125,
+      "razonamiento": "Título de hasta dos hijos, discapacidad del 64 % que no duplica y dos contribuyentes con derecho: 250 / 2 = 125 €."
+    },
+    {
+      "deduccion": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "conjunta": true,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true
+      },
+      "importe_esperado": 400,
+      "razonamiento": "Título de categoría especial de hasta dos hijos, sin discapacidad: 400 €."
+    },
+    {
+      "deduccion": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 65,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true
+      },
+      "importe_esperado": 800,
+      "razonamiento": "Categoría especial de hasta dos hijos y discapacidad igual o superior al 65 %: 400 × 2 = 800 €."
+    },
+    {
+      "deduccion": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": false,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "El título es ordinario, no de categoría especial: no pertenece al colectivo; 0 €."
+    },
+    {
+      "deduccion": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "grado_discapacidad": 64,
+        "compartida": true,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true
+      },
+      "importe_esperado": 200,
+      "razonamiento": "Categoría especial de hasta dos hijos, discapacidad del 64 % que no duplica y dos contribuyentes con derecho: 400 / 2 = 200 €."
+    }
+  ]
+}

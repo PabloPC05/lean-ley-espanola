@@ -1,0 +1,26 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": false,
+      "criterio": "costeSoportadoConTopeNoCuantiaFija",
+      "pregunta": "si el «límite único de 150 €» convierte la deducción en una cuantía fija de 150 € o solo acota el coste soportado.",
+      "lectura_adoptada": "se deduce el 100 % del coste de honorarios y tasas, sin que la deducción pueda exceder de 150 €.",
+      "lectura_alternativa": "se deduce siempre 150 €, con independencia del coste pagado.",
+      "cambios": {},
+      "caso": "Con honorarios y tasas de 80 €, la ficha deduce 80 €; la lectura de cuantía fija daría 150 €, es decir, más de lo efectivamente pagado, por lo que el texto no la admite."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "prorrateoDelLimiteSobreCosteImputable",
+      "pregunta": "si el prorrateo por titularidad alcanza solo al límite de 150 € dejando como base el coste íntegro de la comunidad.",
+      "lectura_adoptada": "la base es el coste imputable al comunero (60 €) y el límite prorrateado (45 €) lo acota.",
+      "lectura_alternativa": "la base es el coste íntegro de la comunidad (200 €) y únicamente el límite de 150 € se prorratea.",
+      "cambios": {},
+      "caso": "Comunero al 30 % con honorarios de 200 €: ambas lecturas dan 45 € (el límite prorrateado es el que muerde); solo divergirían con honorarios de 100 €, donde la alternativa daría 45 € frente a los 30 € realmente pagados, resultado que el texto no respalda."
+    }
+  ]
+}
+```

@@ -1,0 +1,191 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "cuidadoHijosMenores",
+  "nombre": "Deducción por cuidado de hijos menores",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 400,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "hasta",
+     "valor": 3
+    }
+   ]
+  ],
+  "incrementos": [],
+  "requisitos": [
+   "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
+   "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
+   "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+   "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+  ]
+ },
+ {
+  "id": "cuidadoHijosMenoresDosOMasHijos",
+  "nombre": "Deducción por cuidado de hijos menores con dos o más hijos",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 600,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "hasta",
+     "valor": 3
+    }
+   ],
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "desde",
+     "valor": 2
+    }
+   ]
+  ],
+  "incrementos": [],
+  "requisitos": [
+   "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
+   "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
+   "El tope de 600 euros exige que los dos o más hijos computados tengan tres o menos años de edad en la fecha de devengo del impuesto.",
+   "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+   "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Cinco):
+<<<
+Cinco. Deducción por cuidado de hijos menores.
+
+Los contribuyentes que por motivos de trabajo, por cuenta propia o ajena, tengan que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período, con el límite máximo de 400 euros, y 600 euros si tienen dos o más hijos, siempre que concurran los siguientes requisitos:
+
+a) Que en la fecha de devengo del impuesto los hijos tengan tres o menos años de edad.
+
+b) Que ambos padres realicen una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+
+c) Que, en el caso de que la deducción sea aplicable por gastos de una persona empleada del hogar, esta esté dada de alta en el régimen correspondiente de la Seguridad Social.
+
+d) Que la base imponible total menos los mínimos personal y familiar para efectos del IRPF no exceda 22.000 euros en tributación individual o 31.000 euros en tributación conjunta.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de esa deducción con respecto a los mismos descendientes, su importe será prorrateado entre ellos.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por cuidado de hijos menores
+Normativa: Art. 5.Cinco Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 30 por 100 de las cantidades satisfechas en el período por los contribuyentes que, por motivos de trabajo, por cuenta propia o ajena, tengan que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.
+
+El límite máximo de la deducción es de:
+
+- 400 euros.
+
+- 600 euros si se tienen dos o más hijos de 3 o menos años de edad.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).
+
+Que ambos padres realicen una actividad por cuenta propia o ajena, por la cual estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.
+
+Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.
+
+Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no sobrepase los siguientes importes:
+
+- 22.000 euros en tributación individual.
+
+- 31.000 euros en tributación conjunta.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de esta deducción, por cumplir los requisitos anteriores, su importe se prorrateará entre ellos.
+>>>

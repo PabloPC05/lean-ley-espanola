@@ -1,0 +1,56 @@
+```json
+{
+  "discrepancias": [],
+  "criterios": [
+    {
+      "ficha": "discapacidadMayores65AyudaTerceros",
+      "criterio": "acreditacionGradoDiscapacidad65",
+      "pregunta": "El artículo exige estar afectado por un grado de discapacidad igual o superior al 65 % sin decir cómo se acredita: ¿solo vale el certificado de ese grado o también cuentan la incapacidad declarada judicialmente, la dependencia severa, la gran dependencia y la curatela representativa aunque no lleguen al 65 %?",
+      "lectura_guia": "Se tiene por acreditado el 65 % con la incapacidad declarada judicialmente aunque el grado sea menor, con la dependencia severa y la gran dependencia reconocidas por el órgano competente del artículo 28 de la Ley 39/2006 y con las resoluciones de curatela representativa dictadas tras la Ley 8/2021.",
+      "lectura_otra": "Solo se aplica la deducción con un grado de discapacidad reconocido igual o superior al 65 %, y las situaciones asimiladas no suplen ese grado porque el precepto lo exige como condición de afectación, no de prueba.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [
+            {
+              "dato": "edad",
+              "comparacion": "desde",
+              "valor": 65
+            }
+          ],
+          [
+            {
+              "dato": "grado_discapacidad",
+              "comparacion": "desde",
+              "valor": 65
+            },
+            {
+              "dato": "incapacidad_judicial_declarada",
+              "comparacion": "igual",
+              "valor": true
+            },
+            {
+              "dato": "dependencia_severa",
+              "comparacion": "igual",
+              "valor": true
+            },
+            {
+              "dato": "gran_dependencia",
+              "comparacion": "igual",
+              "valor": true
+            },
+            {
+              "dato": "curatela_representativa",
+              "comparacion": "igual",
+              "valor": true
+            }
+          ]
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Persona de 68 años con incapacidad declarada judicialmente y grado reconocido del 45 % que satisface 8.000 euros a una tercera persona: la guía permite 600 euros (10 % de 8.000 = 800, rebajado al tope de 600); la ficha, que exige un grado de al menos el 65 %, da 0 euros.",
+      "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia."
+    }
+  ],
+  "ejemplos": []
+}
+```

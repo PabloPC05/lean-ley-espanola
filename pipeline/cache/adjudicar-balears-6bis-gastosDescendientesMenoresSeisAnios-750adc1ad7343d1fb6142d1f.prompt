@@ -1,0 +1,128 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una), 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); los `incrementos` cuya condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta (subido por el primer
+`limite_renta.incrementos` cuya condición se cumpla), 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "gastosDescendientesMenoresSeisAnios",
+ "nombre": "Gastos de guardería, custodia, comedor, actividades extraescolares y cuidador de menores de seis años",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 40,
+  "base_maxima": null,
+  "tope_individual": 660,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "familia_numerosa_especial"
+     }
+    ],
+    "aumento_porcentaje": 30
+   },
+   {
+    "si": [
+     {
+      "dato": "familia_numerosa"
+     },
+     {
+      "dato": "monoparental"
+     }
+    ],
+    "aumento_porcentaje": 20
+   }
+  ],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "menor_que",
+    "valor": 6
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "La edad la tiene que cumplir el descendiente o acogido: la deducción se refiere a descendientes o acogidos menores de seis años.",
+  "Los gastos tienen que derivar de estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.",
+  "Los gastos tienen que derivar del servicio de custodia, del servicio de comedor o de actividades extraescolares de niños y niñas de tres a seis años en centros educativos.",
+  "También se incluye la contratación laboral de una persona para cuidar del menor.",
+  "Los contribuyentes tienen que desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.",
+  "El pago de los gastos tiene que hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+  "En el supuesto de gastos de contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.",
+  "Cuando dos contribuyentes tengan derecho a la deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.",
+  "El límite máximo de la deducción se tiene que prorratear por la suma del número de días en que los descendientes o acogidos hayan sido menores de seis años durante el año natural, también si han nacido, han sido adoptados o han sido acogidos a lo largo del año."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 1600.0, "unidades": 1, "base_imponible": 30000.0, "compartida": true}
+
+La ficha da 0.0 € y el asesor esperaba 320.0 € («40% x 1.600 = 640 (< 660) y dos contribuyentes con derecho en individual: 640 / 2 = 320 para cada uno.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 6bis:
+<<<
+1\. Se establece una deducción del 40 %, con un límite de 660 euros, del importe anual satisfecho por los gastos derivados de la prestación de los siguientes servicios a descendientes o acogidos menores de seis años:
+
+a) Estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.
+
+b) Servicio de custodia, servicio de comedor y actividades extraescolares de niños y niñas de tres a seis años en centros educativos.
+
+c) Contratación laboral de una persona para cuidar del menor.
+
+2\. Para poder aplicar esta deducción se tienen que cumplir los requisitos siguientes:
+
+a) Que los contribuyentes desarrollen actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.
+
+b) Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+c) Que el pago de los gastos que dan derecho a la deducción se haga mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+3\. En el supuesto de deducción de los gastos de la contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.
+
+4\. Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.
+
+5\. Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, el límite máximo de la deducción se tiene que prorratear por la suma del número de días en qué los descendientes o acogidos hayan sido menores de seis años durante el año natural. También se tiene que prorratear de la misma forma el límite máximo de la deducción si los descendientes han nacido o han sido adoptados a lo largo del año, o si los menores han sido acogidos a lo largo del año.
+
+6\. Cuando el contribuyente sea menor de 36 años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, madre o padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 13 de julio, de apoyo a las familias, o una familia monoparental de las que prevé el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que corresponda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se puede deducir el 50 % de los importes satisfechos en el periodo impositivo, con un máximo de 900 euros anuales, siempre que se cumplan los requisitos establecidos en los apartados 1 y 2 de este artículo, y sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5 anteriores.
+
+Sin embargo, en el supuesto de familias numerosas o monoparentales, los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %, y, en el caso particular de familias numerosas de categoría especial, un 30 %.
+
+> <small>Se modifica el apartado 6 por la disposición final 3 de la Ley 3/2025, de 4 de julio. Ref. BOE-A-2025-15047#df-3</small>
+> <small>Se añade por el art. 6 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica el apartado 1 por la disposición final 4.14 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 2 por la disposición final 2.10 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

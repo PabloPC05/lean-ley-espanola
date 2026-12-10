@@ -1,0 +1,21 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "acogimiento",
+      "severidad": "alta",
+      "motivo": "La incompatibilidad global con deduccionPorAdopcion no está en la ley: el art. 5.Cuatro solo excluye el acogimiento preadoptivo cuando la adopción se produce durante el mismo período impositivo y, en ese supuesto, admite expresamente la deducción por adopción ('sin perjuicio de la aplicación, en su caso, de la deducción por adopción')."
+    },
+    {
+      "ficha": "acogimiento",
+      "severidad": "media",
+      "motivo": "se_prorratea=true omite la condición legal: el prorrateo por partes iguales solo procede en matrimonios o parejas de hecho (disposición adicional tercera de la Ley 2/2006) que opten por declaración individual."
+    },
+    {
+      "ficha": "acogimiento",
+      "severidad": "media",
+      "motivo": "condiciones=[] omite la única exclusión prevista en el texto oficial: no procede la deducción en el acogimiento preadoptivo cuando se produce la adopción de la menor o del menor durante el período impositivo."
+    }
+  ],
+  "criterios_revisados": []
+}

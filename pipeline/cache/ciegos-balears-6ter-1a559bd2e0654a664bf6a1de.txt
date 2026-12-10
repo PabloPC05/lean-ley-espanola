@@ -1,0 +1,172 @@
+{
+  "casos": [
+    {
+      "deduccion": "primerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 1,
+        "base_imponible": 63360,
+        "monoparental": true
+      },
+      "importe_esperado": 900,
+      "razonamiento": "Familia monoparental: límite incrementado a 63.360 euros y base justo en el umbral; deducción íntegra de 900 euros."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 1,
+        "base_imponible": 52800.01
+      },
+      "importe_esperado": 450,
+      "razonamiento": "Base un céntimo por encima de 52.800 euros en individual: 50 % de 900 = 450 euros."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 1,
+        "base_imponible": 84480,
+        "conjunta": true
+      },
+      "importe_esperado": 900,
+      "razonamiento": "Declaración conjunta con base justo en 84.480 euros: deducción íntegra de 900 euros."
+    },
+    {
+      "deduccion": "primerHijo",
+      "datos": {
+        "hijos": 1,
+        "base_imponible": 40000,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "No fue residente en Illes Balears el ejercicio anterior al nacimiento: no procede."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "base_imponible": 52800
+      },
+      "importe_esperado": 1200,
+      "razonamiento": "Segundo hijo y base justo en 52.800 euros individual: 1.200 euros."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "base_imponible": 52800.01
+      },
+      "importe_esperado": 600,
+      "razonamiento": "Base un céntimo por encima del límite individual: 50 % de 1.200 = 600 euros."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 2,
+        "base_imponible": 101376,
+        "conjunta": true,
+        "familia_numerosa": true
+      },
+      "importe_esperado": 1200,
+      "razonamiento": "Familia numerosa en conjunta: límite 101.376 euros y base justo en el umbral; 1.200 euros."
+    },
+    {
+      "deduccion": "segundoHijo",
+      "datos": {
+        "hijos": 2,
+        "base_imponible": 30000,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "El hijo nació en un ejercicio anterior, sin nacimiento en el periodo: no procede."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 3,
+        "base_imponible": 52800
+      },
+      "importe_esperado": 1500,
+      "razonamiento": "Tercer hijo y base justo en 52.800 euros individual: 1.500 euros."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 3,
+        "base_imponible": 52800.01
+      },
+      "importe_esperado": 750,
+      "razonamiento": "Base un céntimo por encima del límite individual: 50 % de 1.500 = 750 euros."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": {
+        "unidades": 1,
+        "hijos": 3,
+        "base_imponible": 101376.01,
+        "conjunta": true,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true
+      },
+      "importe_esperado": 750,
+      "razonamiento": "Familia numerosa especial en conjunta: límite 101.376 euros superado en un céntimo; 50 % de 1.500 = 750 euros."
+    },
+    {
+      "deduccion": "tercerHijo",
+      "datos": {
+        "hijos": 3,
+        "base_imponible": 50000,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Percibe una ayuda autonómica por nacimiento, incompatible con la deducción: no procede."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 4,
+        "base_imponible": 52800
+      },
+      "importe_esperado": 1800,
+      "razonamiento": "Cuarto hijo y base justo en 52.800 euros individual: 1.800 euros."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 4,
+        "base_imponible": 52800.01
+      },
+      "importe_esperado": 900,
+      "razonamiento": "Base un céntimo por encima del límite individual: 50 % de 1.800 = 900 euros."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": {
+        "unidades": 1,
+        "hijos": 4,
+        "base_imponible": 52800,
+        "compartida": true
+      },
+      "importe_esperado": 900,
+      "razonamiento": "Dos progenitores con derecho no optan por conjunta: cada uno aplica 50 % de 1.800 = 900 euros."
+    },
+    {
+      "deduccion": "cuartoHijoYSiguientes",
+      "datos": {
+        "hijos": 3,
+        "base_imponible": 45000,
+        "requisitos": false
+      },
+      "importe_esperado": 0,
+      "razonamiento": "Solo tiene tres hijos; no hay nacimiento de cuarto hijo: no procede."
+    }
+  ]
+}

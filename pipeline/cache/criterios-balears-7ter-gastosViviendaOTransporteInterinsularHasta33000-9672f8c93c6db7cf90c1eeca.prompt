@@ -1,0 +1,81 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "gastosViviendaOTransporteInterinsularHasta33000",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 40,
+  "base_maxima": null,
+  "tope_individual": 2000,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": null
+ },
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe percibir el complemento de difícil o de muy difícil cobertura, según la legislación aplicable en el sector público de la Administración de la comunidad autónoma de las Illes Balears, durante todo el periodo impositivo o más de la mitad de este periodo.",
+  "También tienen derecho los contribuyentes que ocupen puestos de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo, que se entienden como de difícil cobertura.",
+  "Los gastos deducibles son los satisfechos en el ejercicio por adquisición o construcción o alquiler de la vivienda en las Illes Balears o por transporte aéreo o marítimo interinsular.",
+  "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+  "En el supuesto de adquisición o construcción solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida.",
+  "Si en un mismo periodo impositivo el destino es en diferentes islas, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla (la parte proporcional del periodo)."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El apartado 5 reduce un 30 % los límites máximos para el destino efectivo en Mallorca y los incrementa un 30 % para el de Formentera, pero la isla de destino no es un dato que la ficha pueda comprobar; la cuantía recogida es la del límite sin ajustar. Caso: Personal de la Guardia Civil con destino en Mallorca y base imponible total de 30.000 euros: el texto da un tope de 1.400 euros y la ficha, 2.000.
+1. El texto no dice que el segundo tramo del apartado 3 exija superar los 33.000 euros de base imponible individual (52.800 en conjunta); los dos umbrales se solapan y no se fija el límite inferior del segundo tramo. Caso: Contribuyente individual con base imponible total de 30.000 euros: cumple literalmente los dos párrafos del apartado 3 y el texto no aclara si el tope es de 2.000 o de 1.000 euros.
+2. No se aclara si en tributación conjunta el límite máximo de 2.000 euros es por unidad familiar o por cada contribuyente con derecho a la deducción. Caso: Matrimonio en tributación conjunta, ambos con complemento de difícil cobertura: el texto no permite decidir entre 2.000 y 4.000 euros de tope.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (7ter):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 % de los gastos satisfechos durante el ejercicio en concepto de adquisición o construcción o alquiler de la vivienda en las Illes Balears o del transporte aéreo o marítimo interinsular de los contribuyentes que, de acuerdo con la legislación vigente aplicable en el ámbito del sector público de la Administración de la comunidad autónoma de las Illes Balears, perciban el complemento de difícil o de muy difícil cobertura durante todo el periodo impositivo o más de la mitad de este periodo.
+
+2\. Esta deducción es aplicable también a los contribuyentes que ocupen puestos de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo, que se entenderán a estos efectos como de difícil cobertura.
+
+3\. Cuando la base imponible total del contribuyente no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta, el límite máximo de la deducción es de 2.000 euros.
+
+Cuando la base imponible total del contribuyente no supere el importe de 52.800 euros en el caso de tributación individual y de 84.480 euros en el de tributación conjunta, el límite máximo de la deducción es de 1.000 euros.
+
+4\. En el supuesto de adquisición o construcción de la vivienda, el inmueble constituirá la vivienda habitual del contribuyente y los gastos deducibles son, únicamente, los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida.
+
+5\. En cuanto a los contribuyentes mencionados en el apartado 2 con destino efectivo en la isla de Mallorca o en la isla de Formentera, los límites máximos de la deducción a que hace referencia el apartado 3 se reducirán un 30 % o se incrementarán un 30 %, respectivamente.
+
+En casos de destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratearán en función de los días de destino en cada una de las islas.
+
+> <small>Se modifica por la disposición final 11.6 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.12 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>

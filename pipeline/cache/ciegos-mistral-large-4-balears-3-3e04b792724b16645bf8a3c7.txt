@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "mejoraCalidadSostenibilidadVivienda",
+      "datos": {
+        "gasto": 10000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.00,
+        "requisitos": true
+      },
+      "importe_esperado": 5000.00,
+      "razonamiento": "Individual con base imponible igual al umbral (33.000 € no lo supera) y gasto exactamente en el tope: 50% × min(10.000, 10.000) = 5.000 €."
+    },
+    {
+      "deduccion": "mejoraCalidadSostenibilidadVivienda",
+      "datos": {
+        "gasto": 10000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Base imponible de 33.000,01 € supera en un céntimo el límite de 33.000 € en tributación individual, así que la deducción no procede."
+    },
+    {
+      "deduccion": "mejoraCalidadSostenibilidadVivienda",
+      "datos": {
+        "gasto": 18000.00,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 52800.00,
+        "requisitos": true
+      },
+      "importe_esperado": 5000.00,
+      "razonamiento": "Conjunta con base imponible justo en el umbral (52.800 €) y gasto de 18.000 € que supera el tope: la base queda limitada a 10.000 € y 50% × 10.000 = 5.000 €."
+    },
+    {
+      "deduccion": "mejoraCalidadSostenibilidadVivienda",
+      "datos": {
+        "gasto": 4000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 30000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Arrendador que incumple un requisito no numérico (p. ej. no constituyó el depósito de la fianza del art. 36.1 LAU a favor del IBVI): aunque la renta (30.000 €) y el gasto (4.000 € → 2.000 €) están dentro de límites, la deducción no procede."
+    }
+  ]
+}
+```

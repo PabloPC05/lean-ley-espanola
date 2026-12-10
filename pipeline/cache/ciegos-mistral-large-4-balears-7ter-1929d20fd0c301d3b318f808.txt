@@ -1,0 +1,102 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "gastosViviendaYTransporteTope2000",
+      "datos": {
+        "gasto": 6000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.00,
+        "requisitos": true
+      },
+      "importe_esperado": 2000.00,
+      "razonamiento": "40 % de 6.000 = 2.400; la base de 33.000 no supera el umbral individual de 33.000 €, así que el tope es 2.000 y prima sobre los 2.400 → 2.000."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope2000",
+      "datos": {
+        "gasto": 6000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "La base de 33.000,01 € supera en un céntimo los 33.000 €, por lo que ya no se cumple 'no supere 33.000' y no procede el tope de 2.000 € → 0."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope2000",
+      "datos": {
+        "gasto": 4000.00,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 52800.00,
+        "requisitos": true
+      },
+      "importe_esperado": 1600.00,
+      "razonamiento": "Tributación conjunta con base de 52.800 € (no supera el umbral conjunto): tope 2.000; 40 % de 4.000 = 1.600 < 2.000 → 1.600."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope2000",
+      "datos": {
+        "gasto": 10000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 25000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Aunque 40 % de 10.000 = 4.000 y la base está dentro del tramo, incumple el requisito de percibir el complemento durante todo el periodo o más de la mitad (requisitos=false) → 0."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope1000",
+      "datos": {
+        "gasto": 3000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 52800.00,
+        "requisitos": true
+      },
+      "importe_esperado": 1000.00,
+      "razonamiento": "Base de 52.800 € no supera el umbral individual del segundo tramo; 40 % de 3.000 = 1.200 > 1.000, prima el tope → 1.000."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope1000",
+      "datos": {
+        "gasto": 3000.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 52800.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "La base de 52.800,01 € supera en un céntimo el umbral máximo individual de 52.800 €, por lo que no entra en ningún tramo de la deducción → 0."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope1000",
+      "datos": {
+        "gasto": 2500.00,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 84480.00,
+        "requisitos": true
+      },
+      "importe_esperado": 1000.00,
+      "razonamiento": "Conjunta con base de 84.480 € (no supera el umbral conjunto): 40 % de 2.500 = 1.000, exactamente igual al tope → 1.000."
+    },
+    {
+      "deduccion": "gastosViviendaYTransporteTope1000",
+      "datos": {
+        "gasto": 1500.00,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 40000.00,
+        "requisitos": true
+      },
+      "importe_esperado": 600.00,
+      "razonamiento": "Base de 40.000 € individual: supera 33.000 pero no 52.800, luego rige el tope de 1.000; 40 % de 1.500 = 600 < 1.000 → 600."
+    }
+  ]
+}
+```

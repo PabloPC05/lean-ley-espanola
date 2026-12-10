@@ -1,0 +1,140 @@
+{
+  "articulo": "5.Diez",
+  "deducciones": [
+    {
+      "id": "inversionCapitalEntidadesNuevas",
+      "nombre": "Inversión en capital de entidades nuevas o de reciente creación",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Se deducen las cantidades invertidas durante el ejercicio en la adquisición de capital social como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+        "La participación del contribuyente, computada junto con la del cónyuge o de las personas unidas por razón de parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social de la sociedad objeto de la inversión ni de sus derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "El límite máximo de participación en el capital social no se aplica en el caso de sociedades laborales o cooperativas compuestas únicamente por dos personas socias, mientras se mantenga esta circunstancia.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no puede tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con contrato de duración mínima de un año formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo en sociedades laborales o cooperativas.",
+        "Si la inversión se realiza mediante una ampliación de capital, la sociedad mercantil debió de haberse constituido en los tres años anteriores a esa ampliación y su plantilla media con residencia habitual en Galicia debió incrementarse al menos en una persona durante los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades, manteniéndose el incremento otros doce meses, salvo en sociedades laborales o cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede llevar a cabo funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad durante diez años, salvo en sociedades laborales o cooperativas.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones previstas en los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 30 % de las cantidades invertidas durante el ejercicio en la adquisición de capital social"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un límite de 20.000 euros conjunto para las letras a) y b) del número 1, pero al formalizarse cada letra en una ficha con su propio tope el límite puede aplicarse dos veces.",
+          "caso": "Un contribuyente que invierta 60.000 euros en capital social y preste 60.000 euros a la misma entidad: con límite conjunto deduciría 20.000 euros; si los topes se aplican por separado, 18.000 + 18.000 euros."
+        }
+      ]
+    },
+    {
+      "id": "prestamosYGarantiasEntidadesNuevas",
+      "nombre": "Préstamos y garantías a entidades nuevas o de reciente creación",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Se deducen las cantidades prestadas durante el ejercicio y las garantizadas personalmente por el contribuyente, siempre que el préstamo se otorgue o la garantía se constituya en el ejercicio en el que se procede a la constitución de la sociedad o a la ampliación de capital de la misma.",
+        "En caso de préstamo o garantía no es necesaria una participación del contribuyente en el capital, pero si existe no puede ser superior al 40 %, con los mismos límites temporales de tres años.",
+        "El importe prestado o garantizado por el contribuyente tiene que ser superior al 1 % del patrimonio neto de la sociedad.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no puede tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con contrato de duración mínima de un año formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo en sociedades laborales o cooperativas.",
+        "Si el préstamo o la garantía se realiza en el ejercicio de una ampliación de capital, la sociedad mercantil debió de haberse constituido en los tres años anteriores a esa ampliación y su plantilla media con residencia habitual en Galicia debió incrementarse al menos en una persona durante los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades, manteniéndose el incremento otros doce meses, salvo en sociedades laborales o cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede llevar a cabo funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad durante diez años, salvo en sociedades laborales o cooperativas.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los contribuyentes que pretendan aplicar la deducción y el importe de la operación.",
+        "Los préstamos deben referirse a operaciones de financiación con plazo superior a cinco años y no pueden amortizar una cantidad superior al 20 % anual del importe del principal prestado.",
+        "Las garantías se extienden a todo el tiempo de vigencia de la operación garantizada y no pueden ser inferiores a cinco años.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones previstas en los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá deducirse el 30 % de las cantidades prestadas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El límite de 20.000 euros es conjunto con la deducción por adquisición de capital social de la letra a), de modo que el tope se comparte entre ambas letras y no se aplica a cada una por separado.",
+          "caso": "Un contribuyente que preste 100.000 euros y no invierta en capital: deduce 20.000 euros, no 30.000 euros."
+        }
+      ]
+    },
+    {
+      "id": "incrementoPymesInnovadoras",
+      "nombre": "Incremento para pymes innovadoras, iniciativas de base tecnológica y sociedades participadas por universidades",
+      "apartados": ["5.Diez.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 35000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Es un incremento adicional sobre las deducciones del número anterior, de modo que exige cumplir todos los requisitos de dicho número.",
+        "La inversión debe consistir en la adquisición de acciones o participaciones sociales como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+        "Debe darse una de estas circunstancias: que la entidad acredite ser pequeña y mediana empresa innovadora de acuerdo con la Orden ECC/1087/2015, de 5 de junio, con inscripción en el Registro de la Pequeña y Mediana Empresa Innovadora.",
+        "O que la entidad acredite ser sociedad promotora de un proyecto empresarial con calificación como iniciativa de empleo de base tecnológica, con inscripción en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica conforme al Decreto 56/2007, de 15 de marzo.",
+        "O que la sociedad esté participada por universidades u organismos de investigación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán incrementarse en un 15 % adicional"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 35.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no concreta si el 15 % adicional se suma al porcentaje del número anterior o se aplica sobre la deducción ya calculada.",
+          "caso": "Inversión de 100.000 euros: 45.000 euros si se suma al 30 %, frente a 34.500 euros si se aplica sobre la deducción; el resultado final difiere aunque en ambos casos actúe el límite de 35.000 euros."
+        },
+        {
+          "texto": "No se aclara si el límite de 35.000 euros sustituye al límite de 20.000 euros del número 1 o se acumula a él.",
+          "caso": "Una inversión cuya deducción del 30 % ya alcanza los 20.000 euros: el total sería 35.000 euros si el límite sustituye al anterior y 55.000 euros si se acumulan."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

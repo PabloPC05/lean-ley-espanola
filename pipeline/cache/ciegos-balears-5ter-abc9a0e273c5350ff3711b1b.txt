@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "donacionesCesionesMecenazgoDeportivo", "datos": {"gasto": 4000, "unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 600, "razonamiento": "15% de 4.000 = 600 €, por debajo del tope de 660; base imponible 33.000 = umbral individual, que no debe excederse, así que sí aplica"},
+  {"deduccion": "donacionesCesionesMecenazgoDeportivo", "datos": {"gasto": 4000, "unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "base imponible 33.000,01 excede en un céntimo el límite individual de 33.000: no hay derecho, 0 €"},
+  {"deduccion": "donacionesCesionesMecenazgoDeportivo", "datos": {"gasto": 9000, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 660, "razonamiento": "15% de 9.000 = 1.350 €, recortado al límite de 660 € por ejercicio; base 52.800 = umbral conjunto, luego cumple"},
+  {"deduccion": "donacionesCesionesMecenazgoDeportivo", "datos": {"gasto": 3000, "unidades": 1, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "tributación conjunta con base 52.800,01, un céntimo por encima del límite de 52.800: deducción no aplicable, 0 €"}
+]}
+```

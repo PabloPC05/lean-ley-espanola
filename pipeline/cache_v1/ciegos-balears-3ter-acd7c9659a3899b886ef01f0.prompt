@@ -1,0 +1,35 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso se describe con estos datos (los que no uses déjalos fuera):
+- "gasto": euros de gasto, inversión, donación o ayuda que da derecho a la deducción (o el importe al
+  que se aplica el tipo medio).
+- "unidades": número de hijos, personas o unidades por las que se multiplica la cuantía o el tope
+  (1 si no aplica).
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true si hay dos contribuyentes con derecho a la misma deducción que se la reparten.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica.
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- subvencionesEmergenciasProteccionCivil: Subvenciones por emergencias de protección civil. Colectivo o condiciones: El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas otorgadas por la comunidad autónoma de las Illes Balears.; Los daños deben traer causa de emergencias que hayan sido declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil.
+
+Texto oficial del artículo 3ter (Illes Balears):
+<<<
+Se establece una deducción en la cuota íntegra del impuesto a favor de los contribuyentes que integren en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas otorgadas por la comunidad autónoma de las Illes Balears por razón de daños que lleven causa de emergencias que, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil, hayan sido declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil.
+
+El importe de esta deducción será el resultado de aplicar el tipo mediano de gravamen al importe de la subvención en la base liquidable.
+
+> <small>Se añade por la disposición final 2.6 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

@@ -1,0 +1,79 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una), 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); los `incrementos` cuya condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta (subido por el primer
+`limite_renta.incrementos` cuya condición se cumpla), 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "inversionAccionesEmpresasEnExpansionMab",
+ "nombre": "Inversión en acciones de entidades del segmento de empresas en expansión del MAB",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 4000,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": true,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista.",
+  "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+  "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.",
+  "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+  "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+  "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento de tres años, contado desde la fecha de adquisición de la participación.",
+  "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+  "La deducción se prorratea por partes iguales entre el ejercicio en que se realiza la inversión y los tres ejercicios siguientes."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 12000, "unidades": 1, "requisitos": true}
+
+La ficha da 1800.0 € y el asesor esperaba 450.0 € («15 % de 12.000 = 1.800 (< 4.000), prorrateado en 4 ejercicios: 1.800 / 4 = 450,00.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 5.Once:
+<<<
+Once. Deducción por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite de 4.000 euros, el 15 % de las cantidades invertidas durante el ejercicio en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.
+
+La deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes.
+
+2\. Para poder aplicar la deducción a que se refiere el apartado 1 han de cumplirse los requisitos siguientes:
+
+a) La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.
+
+b) Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.
+
+c) La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia, y no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con lo dispuesto por el artículo 4.8.º Dous.a) de la Ley 19/1991, de 6 de junio, del impuesto sobre el patrimonio.
+
+Los requisitos indicados en las letras a) y c) anteriores deberán cumplirse durante todo el plazo de mantenimiento indicado en la letra b), contado desde la fecha de adquisición de la participación.
+
+d) Las operaciones en que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual ha de especificarse la identidad de los inversores y el importe de la inversión respectiva.
+
+3\. El incumplimiento de los requisitos anteriores comporta la pérdida del beneficio fiscal.
+
+4\. La deducción contenida en este apartado resultará incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores.
+>>>

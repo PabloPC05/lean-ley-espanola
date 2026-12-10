@@ -1,0 +1,19 @@
+{
+  "discrepancias": [],
+  "criterios": [
+    {
+      "ficha": "talidomida",
+      "criterio": "ayudasDeEjerciciosAnterioresNoDeducidas",
+      "pregunta": "La ley no dice qué ocurre con la ayuda integrada en la base general de un ejercicio ya autoliquidado sin aplicar la deducción, ni si puede recuperarse en la declaración de un ejercicio posterior.",
+      "lectura_guia": "La deducción se aplica a las ayudas integradas en las bases imponibles generales de 2023 y sucesivos y, para 2023 y 2024, solo se recupera instando la rectificación de la autoliquidación, con la deducción en la casilla [1038] del Anexo B.5.",
+      "lectura_otra": "La ayuda no deducida en 2023 o 2024 se deduce en la declaración del ejercicio en que el contribuyente la advierte, acumulándose a la del ejercicio corriente.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "reparto_ejercicios": 2
+      },
+      "caso": "Ayuda de 12.000 € integrada en la base general de 2023 sin deducir y ayuda de 4.000 € integrada en 2025: la guía exige rectificar 2023 (12.000 €, casilla [1038]) y deducir solo los 4.000 € de 2025; la otra lectura permite deducir en 2025 los 16.000 € acumulados.",
+      "cita_guia": "La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesivos."
+    }
+  ],
+  "ejemplos": []
+}

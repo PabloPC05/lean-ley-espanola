@@ -1,0 +1,108 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "6quinquies",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["6quinquies.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "6quinquies.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+   - "tipo_medio": la deducción es el resultado de aplicar el tipo medio (o «mediano») de gravamen a un importe (una ayuda, una subvención). Campos: tope (o null).
+   En cualquier tipo, si la deducción tiene un límite en porcentaje de la cuota íntegra autonómica («hasta el límite del 15 % de la cuota íntegra autonómica»), pon ese porcentaje en `tope_cuota_porcentaje`.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta» y también cuando el texto dice quién NO tiene derecho con «superior a» o «exceda de» (quien está justo en la cifra sí tiene derecho); false para «inferior a», «menos de», «no alcance» y para «no tendrán derecho quienes igualen o superen». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta. El incremento va SOLO en la ficha del colectivo al que se aplica (familias numerosas, monoparentales…), que es una ficha aparte; la ficha general lleva `incremento_porcentaje: null`. Si quien supera el límite no pierde la deducción sino que conserva una parte («tendrán derecho a aplicar el 50 % de la deducción»), pon ese porcentaje en `porcentaje_si_supera`.
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+5 bis. Topes en tributación conjunta: si el texto dice que en conjunta el máximo es «por cada contribuyente» que cumple los requisitos, usa `tope_por_unidad` con `unidad: "contribuyente con derecho de la unidad familiar"` (y el mismo importe en `tope_individual`); si da otra cifra para la conjunta, usa `tope_conjunta`. Escribe en `unidad` qué cuenta como unidad con una frase precisa (por ejemplo «hijo nacido en el periodo de ese número de orden»), porque otros la leerán sin ver el texto.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra, escrita como en el texto (en cifras o en letra: «cien por cien»). Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante y describe en `requisitos` qué colectivo es.
+8. No incluyas en la ficha el límite general de que la cuota líquida no puede ser negativa ni el orden de aplicación entre deducciones: se aplican al integrar todas. Si la cuantía se prorratea por días o meses del periodo («la parte proporcional»), escríbelo en `dudas` y en `requisitos`.
+9. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: depende de dos magnitudes de renta a la vez, es una diferencia entre dos importes, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+10. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "6quinquies.1", "6quinquies.2", "6quinquies.3", "6quinquies.4", "6quinquies.5", "6quinquies.6". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+11. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Illes Balears. Norma: Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 6quinquies:
+
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 %, con un límite de 660 euros, de los gastos satisfechos durante el ejercicio por razón de la prestación de los servicios siguientes al contribuyente o a cada uno de los ascendientes del contribuyente mayores en ambos casos de 65 años:
+
+a) Estancias en residencias o centros de día.
+
+b) Servicio de custodia, servicio de comedor y actividades en los centros de día.
+
+c) Contratación laboral de una persona para cuidar de la persona mayor de 65 años o con discapacidad.
+
+2\. Para poder aplicar esta deducción se cumplirán los siguientes requisitos:
+
+a) La base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+b) El pago de los gastos que dan derecho a la deducción se hará mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+c) En el caso de deducción de los gastos de la contratación laboral de una persona, esta tiene que estar dada de alta en la Seguridad Social.
+
+3\. Los ascendientes a cargo a que hacen referencia los apartados anteriores tienen que darán lugar al derecho de los contribuyentes a aplicar el mínimo por ascendientes que prevé el artículo 59 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+Cuando, de acuerdo con el mencionado precepto legal, dos o más contribuyentes tengan derecho a aplicar esta deducción respecto de ascendientes comunes, cada uno de los contribuyentes se podrá aplicar la deducción íntegramente.
+
+4\. La deducción regulada en este artículo también es aplicable a los contribuyentes con un grado de discapacidad reconocido del 33 % o superior o que tengan a cargo personas con un grado de discapacidad reconocido del 33 % o superior, siempre que se verifiquen los requisitos establecidos en las diversas letras de los apartados 1 y 2 y los contribuyentes tengan derecho a aplicar cualesquiera de los componentes del mínimo por discapacidad que prevé el artículo 60 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+5\. Cuando dos contribuyentes tengan derecho a aplicar esta deducción respecto de descendientes comunes a su cargo y opten por la declaración individual, se prorrateará entre los contribuyentes por partes iguales.
+
+6\. En todo caso, la deducción regulada en este artículo es incompatible con la deducción por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación regulada en el artículo 6 bis de este texto refundido.
+
+> <small>Se modifica por la disposición final 11.3 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.10 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>
+
+
+Un árbitro que comparó tu ficha anterior con casos calculados a mano ha visto estos errores.
+Tenlos en cuenta al hacer la ficha de nuevo:
+
+- Ficha `gastosAscendientesMayores`: El texto liga el límite de 660 euros a la cuantía del 40 % calculada «al contribuyente o a cada uno de los ascendientes», es decir, por persona, no a la suma de todas las cuantías; al aplicar además un tope global de 660 € la ficha recorta indebidamente los 960 € (480 € por cada uno de los dos ascendientes). Corrección: Poner `tope_individual` en null (no hay tope global sobre el total) y mantener el límite de 660 € únicamente como `tope_por_unidad`, ya que se aplica a la cuantía de cada persona mayor de 65 años: 40 % × 1.200 = 480 € por ascendiente, 480 × 2 = 960 €.
+- Ficha `gastosAscendientesMayores`: El prorrateo del artículo 5 solo rige para descendientes comunes cuando se opta por tributación individual; para ascendientes comunes el artículo 3 permite que cada contribuyente aplique la deducción íntegramente, y el caso es tributación conjunta. La ficha se prorratea indebidamente y por eso da 660 (mitad de 1.320). Corrección: Poner "se_prorratea": false (el prorrateo al 50 % no procede: el art. 5 lo limita a descendientes comunes con declaración individual, y el art. 3 reconoce la deducción íntegra por ascendientes comunes). Con ello, 660 € por cada una de las 2 personas mayores de 65 años = 1.320 €, con base imponible 52.800 € que aún no supera el límite conjunto.
+- Ficha `gastosMayoresConDiscapacidad`: El límite de 660 € del texto grava los gastos satisfechos «al contribuyente o a cada uno de los ascendientes», es decir, opera por persona, no sobre el total: min(40 % × 2.500 = 1.000; 660 × 2 = 1.320) = 1.000 €. La ficha se queda en 660 € porque aplica además un tope individual global de 660 € que el artículo no establece. Corrección: Poner `cuantia.tope_individual` a null (dejar solo `tope_por_unidad` = 660, multiplicado por `unidades`); con gasto 2.500 y 2 unidades el resultado pasa de 660 € a 1.000 €.

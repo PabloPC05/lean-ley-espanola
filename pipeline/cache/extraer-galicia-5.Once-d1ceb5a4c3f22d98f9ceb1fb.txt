@@ -1,0 +1,46 @@
+{
+  "articulo": "5.Once",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones de entidades del segmento de empresas en expansión del mercado alternativo bolsista",
+      "apartados": ["5.Once.1", "5.Once.2", "5.Once.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 4000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista.",
+        "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+        "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años.",
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+        "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con el artículo 4.8.º Dous.a) de la Ley 19/1991, de 6 de junio, del impuesto sobre el patrimonio.",
+        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento, contado desde la fecha de adquisición de la participación.",
+        "Las operaciones en que se aplique la deducción deben formalizarse en escritura pública, especificando la identidad de los inversores y el importe de la inversión respectiva.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades invertidas"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 4.000 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto ordena prorratear la deducción por partes iguales entre el ejercicio de la inversión y los tres siguientes, pero no aclara si el límite de 4.000 euros se aplica a la deducción total calculada o a cada uno de los cuatro ejercicios del prorrateo.", "caso": "Inversión de 40.000 euros: la deducción total sería de 6.000 euros; si el tope se aplica al total, la deducción queda en 4.000 y se prorratea a 1.000 euros al año, y si se aplica a cada ejercicio, se deducen 1.500 euros anuales sin recorte."},
+        {"texto": "No se indica si el prorrateo en cuatro ejercicios exige mantener la inversión o la condición de contribuyente durante todos ellos más allá del plazo mínimo de tres años de la letra b).", "caso": "Contribuyente que transmite las acciones en el cuarto año: el texto no dice si pierde la parte de la deducción del último ejercicio."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Once.3", "motivo": "Solo establece la pérdida del beneficio fiscal por incumplimiento de los requisitos, sin cuantía ni límite propio que se pueda expresar como regla de cálculo."}
+  ]
+}

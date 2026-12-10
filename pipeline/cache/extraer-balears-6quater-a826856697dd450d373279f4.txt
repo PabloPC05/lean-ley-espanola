@@ -1,0 +1,271 @@
+{
+  "articulo": "6quater",
+  "deducciones": [
+    {
+      "id": "primerHijoAdoptado",
+      "nombre": "Deducción por adopción del primer hijo",
+      "apartados": ["6quater.1", "6quater.2", "6quater.3", "6quater.5", "6quater.7", "6quater.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "por_unidad": 900,
+        "tope": null,
+        "unidad": "hijo o hija adoptado en el periodo impositivo que ocupa el primer lugar entre los hijos computables (naturales y adoptivos) que conviven con el contribuyente y por los que se puede aplicar el mínimo por descendientes en la fecha de devengo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {
+            "si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La adopción debe haberse inscrito en el Registro Civil en el periodo impositivo en que se aplica la deducción.",
+        "El hijo o la hija adoptado debe dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006 en la fecha de devengo del impuesto.",
+        "El hijo o la hija adoptado debe convivir con el contribuyente en la fecha de devengo.",
+        "Se computan tanto los hijos naturales como los adoptivos para determinar el número de orden del hijo adoptado.",
+        "No es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.",
+        "Es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos contribuyentes con derecho a la deducción y no optan por la tributación conjunta, el importe se prorratea entre ellos a partes iguales."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "a) Por el primer hijo o hija: 900 euros."},
+        {"campo": "limite_renta.individual", "literal": "que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.",
+          "caso": "Adopción de un hijo por dos contribuyentes que no tributan conjuntamente: uno no tenía hijos (le corresponderían 900 euros como primer hijo) y el otro tenía un hijo (le corresponderían 1.200 euros como segundo); el apartado 3 daría 450 euros a cada uno y el apartado 4, 450 y 600 euros respectivamente."
+        },
+        {
+          "texto": "No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.",
+          "caso": "Familia numerosa que además es monoparental con base imponible de 38.000 euros: con un solo incremento el límite sería 39.600 euros (tiene derecho) y con dos acumulados, 46.200 euros (también tendría derecho, pero el resultado cambia en bases entre 39.600 y 46.200 euros)."
+        }
+      ]
+    },
+    {
+      "id": "segundoHijoAdoptado",
+      "nombre": "Deducción por adopción del segundo hijo",
+      "apartados": ["6quater.1", "6quater.2", "6quater.3", "6quater.5", "6quater.7", "6quater.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo o hija adoptado en el periodo impositivo que ocupa el segundo lugar entre los hijos computables (naturales y adoptivos) que conviven con el contribuyente y por los que se puede aplicar el mínimo por descendientes en la fecha de devengo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {
+            "si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La adopción debe haberse inscrito en el Registro Civil en el periodo impositivo en que se aplica la deducción.",
+        "El hijo o la hija adoptado debe dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006 en la fecha de devengo del impuesto.",
+        "El hijo o la hija adoptado debe convivir con el contribuyente en la fecha de devengo.",
+        "Se computan tanto los hijos naturales como los adoptivos para determinar el número de orden del hijo adoptado.",
+        "No es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.",
+        "Es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos contribuyentes con derecho a la deducción y no optan por la tributación conjunta, el importe se prorratea entre ellos a partes iguales."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "b) Por el segundo hijo o hija: 1.200 euros."},
+        {"campo": "limite_renta.individual", "literal": "que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.",
+          "caso": "Adopción de un hijo por dos contribuyentes que no tributan conjuntamente: uno no tenía hijos y el otro tenía uno, de modo que el hijo adoptado es segundo para este último (1.200 euros) y primero para el otro (900 euros)."
+        },
+        {
+          "texto": "No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.",
+          "caso": "Familia numerosa que además es monoparental con base imponible de 60.000 euros en tributación conjunta: con un solo incremento el límite sería 63.360 euros y con dos acumulados, 73.920 euros."
+        }
+      ]
+    },
+    {
+      "id": "tercerHijoAdoptado",
+      "nombre": "Deducción por adopción del tercer hijo",
+      "apartados": ["6quater.1", "6quater.2", "6quater.3", "6quater.5", "6quater.7", "6quater.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "por_unidad": 1500,
+        "tope": null,
+        "unidad": "hijo o hija adoptado en el periodo impositivo que ocupa el tercer lugar entre los hijos computables (naturales y adoptivos) que conviven con el contribuyente y por los que se puede aplicar el mínimo por descendientes en la fecha de devengo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {
+            "si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La adopción debe haberse inscrito en el Registro Civil en el periodo impositivo en que se aplica la deducción.",
+        "El hijo o la hija adoptado debe dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006 en la fecha de devengo del impuesto.",
+        "El hijo o la hija adoptado debe convivir con el contribuyente en la fecha de devengo.",
+        "Se computan tanto los hijos naturales como los adoptivos para determinar el número de orden del hijo adoptado.",
+        "No es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.",
+        "Es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos contribuyentes con derecho a la deducción y no optan por la tributación conjunta, el importe se prorratea entre ellos a partes iguales."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "c) Por el tercer hijo o hija: 1.500 euros."},
+        {"campo": "limite_renta.individual", "literal": "que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.",
+          "caso": "Dos contribuyentes que no tributan conjuntamente adoptan un hijo: para uno, con dos hijos previos, es el tercero (1.500 euros); para el otro, sin hijos previos, es el primero (900 euros)."
+        },
+        {
+          "texto": "No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.",
+          "caso": "Familia numerosa que además es monoparental con base imponible de 38.000 euros en tributación individual: con un solo incremento el límite sería 39.600 euros y con dos acumulados, 46.200 euros."
+        }
+      ]
+    },
+    {
+      "id": "cuartoYSiguientesHijosAdoptados",
+      "nombre": "Deducción por adopción del cuarto hijo y siguientes",
+      "apartados": ["6quater.1", "6quater.2", "6quater.3", "6quater.5", "6quater.7", "6quater.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "hijo o hija adoptado en el periodo impositivo que ocupa el cuarto lugar o un lugar posterior entre los hijos computables (naturales y adoptivos) que conviven con el contribuyente y por los que se puede aplicar el mínimo por descendientes en la fecha de devengo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {
+            "si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La adopción debe haberse inscrito en el Registro Civil en el periodo impositivo en que se aplica la deducción.",
+        "El hijo o la hija adoptado debe dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006 en la fecha de devengo del impuesto.",
+        "El hijo o la hija adoptado debe convivir con el contribuyente en la fecha de devengo.",
+        "Se computan tanto los hijos naturales como los adoptivos para determinar el número de orden del hijo adoptado.",
+        "No es aplicable en el caso de la adopción del hijo del cónyuge o de la pareja de hecho.",
+        "Es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la comunidad autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos contribuyentes con derecho a la deducción y no optan por la tributación conjunta, el importe se prorratea entre ellos a partes iguales."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "d) Por el cuarto hijo o hija y siguientes: 1.800 euros."},
+        {"campo": "limite_renta.individual", "literal": "que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "los límites de renta a que hace referencia el párrafo anterior tendrán que incrementarse en un 20 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.",
+          "caso": "Dos contribuyentes que no tributan conjuntamente adoptan un hijo: para uno, con tres hijos previos, es el cuarto (1.800 euros); para el otro, sin hijos previos, es el primero (900 euros)."
+        },
+        {
+          "texto": "No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.",
+          "caso": "Familia numerosa que además es monoparental con base imponible de 60.000 euros en tributación conjunta: con un solo incremento el límite sería 63.360 euros y con dos acumulados, 73.920 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6quater.4",
+      "motivo": "Regula cómo se reparte la deducción cuando el número de hijos de cada contribuyente da lugar a importes distintos (mitad de la deducción que corresponda a cada uno), y cómo se calcula en declaración conjunta sumando lo que correspondería a cada uno en individual; es una regla de reparto que depende de dos números de orden distintos a la vez y no una cuantía o un límite comprobable, por lo que queda fuera de las fichas y se recoge en dudas."
+    },
+    {
+      "apartado": "6quater.6",
+      "motivo": "Regula el orden de aplicación frente a otras deducciones autonómicas y la solicitud de abono de la parte no deducida por insuficiencia de cuota, con remisión a una orden de la consejería; no contiene cuantía ni límite de renta."
+    },
+    {
+      "apartado": "6quater.9",
+      "motivo": "Califica la renta imputable por el abono del apartado 6 como prestación pública por adopción a efectos del artículo 7.h) de la Ley 35/2006; es una calificación jurídica sin cuantía ni límite."
+    }
+  ]
+}

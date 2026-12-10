@@ -1,0 +1,20 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": true,
+   "criterio": "porcentajeAdicionalSobreBaseInvertida",
+   "pregunta": "El texto no aclara si el «15 % adicional» son puntos porcentuales que se suman al 30 % sobre la inversión o un 15 % más aplicado sobre la deducción ya calculada.",
+   "lectura_adoptada": "El 15 % se aplica a la cantidad invertida y se suma al 30 %, de forma que la deducción es el 45 % de la inversión, con el límite de 35.000 euros.",
+   "lectura_alternativa": "El 15 % se aplica sobre la deducción del número 1 ya calculada, de forma que la deducción total es el 34,5 % de la inversión (el 30 % incrementado en un 15 %).",
+   "cambios": {"cuantia.porcentaje": 34.5},
+   "caso": "Con 50.000 euros invertidos: sumando puntos la deducción es 22.500 euros (45 % de 50.000); aplicando el 15 % sobre la deducción del 30 % son 17.250 euros (34,5 % de 50.000)."},
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "limite35SustituyeFrenteAAcumula",
+   "pregunta": "El texto no dice si el límite de 35.000 euros del número 2 sustituye al límite conjunto de 20.000 euros del número 1 o se añade a él.",
+   "lectura_adoptada": "El límite de 35.000 euros sustituye al de 20.000 euros y opera como tope único de la deducción ya incrementada.",
+   "lectura_alternativa": "El límite de 35.000 euros es propio del incremento y convive con el de 20.000 euros del número 1, de modo que el total puede llegar a 55.000 euros (20.000 más 35.000).",
+   "cambios": {"cuantia.tope_individual": 55000},
+   "caso": "Con una inversión de 200.000 euros: si el tope es único la deducción se queda en 35.000 euros; si los límites se acumulan alcanza 55.000 euros (20.000 por la deducción del 30 % y 35.000 por el incremento del 15 %)."}
+]}
+```

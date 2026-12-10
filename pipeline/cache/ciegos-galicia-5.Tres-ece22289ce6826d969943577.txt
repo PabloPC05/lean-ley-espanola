@@ -1,0 +1,18 @@
+```json
+{"casos": [
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1, "hijos": 2, "conjunta": false}, "importe_esperado": 250.00, "razonamiento": "Dos descendientes con derecho al mínimo por descendientes: 250 × 1 unidad, sin discapacidad ni prorrateo."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 0, "hijos": 1, "conjunta": false}, "importe_esperado": 0.00, "razonamiento": "Con un solo descendiente no existe la unidad «dos descendientes», así que queda fuera del colectivo: 0."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 1, "hijos": 2, "conjunta": true, "grado_discapacidad": 65}, "importe_esperado": 500.00, "razonamiento": "Discapacidad justo en el umbral del 65 % (igual o superior) duplica: 250 × 2 = 500; la tributación conjunta no altera el importe."},
+  {"deduccion": "dosDescendientes", "datos": {"unidades": 2, "hijos": 4, "compartida": true}, "importe_esperado": 250.00, "razonamiento": "Cuatro descendientes forman dos pares: 2 × 250 = 500; dos progenitores con derecho lo reparten por partes iguales → 500 / 2 = 250."},
+
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "conjunta": true}, "importe_esperado": 250.00, "razonamiento": "Título de familia numerosa general de hasta dos hijos: 250 × 1 unidad; la conjunta no multiplica ni minora."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 0, "hijos": 2, "familia_numerosa": false}, "importe_esperado": 0.00, "razonamiento": "Dos hijos pero sin título de familia numerosa en el devengo: no pertenece al colectivo, 0."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "familia_numerosa_especial": true, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Disfruta del título de categoría especial, excluido expresamente de esta deducción (le corresponde la de 400): 0."},
+  {"deduccion": "familiaNumerosaHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "grado_discapacidad": 65, "compartida": true}, "importe_esperado": 250.00, "razonamiento": "Discapacidad del 65 % duplica: 250 × 2 = 500; dos contribuyentes con derecho se lo reparten → 500 / 2 = 250."},
+
+  {"deduccion": "familiaNumerosaEspecialHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "familia_numerosa_especial": true}, "importe_esperado": 400.00, "razonamiento": "Título de categoría especial con hasta dos hijos: 400 × 1 unidad, sin discapacidad ni reparto."},
+  {"deduccion": "familiaNumerosaEspecialHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "familia_numerosa_especial": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Título general (no especial): incumple el requisito de categoría, no pertenece a este colectivo: 0."},
+  {"deduccion": "familiaNumerosaEspecialHastaDosHijos", "datos": {"unidades": 0, "hijos": 3, "familia_numerosa": true, "familia_numerosa_especial": true}, "importe_esperado": 0.00, "razonamiento": "Con tres hijos se sale del tramo «hasta dos hijos» y entra en el resto de casos (400 + 250 adicional por hijo), que no es esta deducción: 0."},
+  {"deduccion": "familiaNumerosaEspecialHastaDosHijos", "datos": {"unidades": 1, "hijos": 2, "familia_numerosa": true, "familia_numerosa_especial": true, "grado_discapacidad": 65, "compartida": true}, "importe_esperado": 400.00, "razonamiento": "Discapacidad del 65 % duplica la base de 400 → 800; prorrateo entre dos contribuyentes con derecho → 800 / 2 = 400."}
+]}
+```

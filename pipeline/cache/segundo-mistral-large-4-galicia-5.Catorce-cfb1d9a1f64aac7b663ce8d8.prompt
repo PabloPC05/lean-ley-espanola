@@ -1,0 +1,126 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: Criterios sin fuente AEAT: rehabilitacionCentrosHistoricos.limiteRecaeSobreLaDeduccion; el Manual AEAT contradice la ley según el contraste
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "rehabilitacionCentrosHistoricos",
+  "nombre": "Rehabilitación de bienes inmuebles en centros históricos",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": null,
+   "tope_individual": 9000,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [
+   {
+    "criterio": "atribucionTitularidadCotitulares",
+    "pregunta": "La ley no dice cómo se reparte la deducción entre cónyuges o cotitulares: si basta con que uno de ellos pague las obras para deducir todo lo pagado o si su derecho se limita a su cuota de titularidad.",
+    "lectura_adoptada": "Se atribuye a quien paga las obras, con independencia del régimen económico matrimonial, pero la base de deducción no puede superar el porcentaje de titularidad del contribuyente sobre el inmueble. (la de la AEAT)",
+    "lectura_alternativa": "Cada contribuyente deduce el 15 % de las cantidades que efectivamente paga, sin más tope que los 9.000 euros, aunque su cuota de titularidad sea menor.",
+    "cambios": {
+     "se_prorratea": false
+    },
+    "caso": "Inmueble ganancial al 50 %; obras por 60.000 euros pagadas íntegramente por el marido: la guía deduce 4.500 euros (15 % de 30.000) y la otra lectura 9.000 euros (15 % de 60.000, que coincide con el tope).",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deduc» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html",
+    "fuente_fecha": "2026-12-10"
+   },
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "limiteRecaeSobreLaDeduccion",
+    "pregunta": "El texto no dice si los 9.000 euros topan las cantidades invertidas o el importe que se deduce de la cuota.",
+    "lectura_adoptada": "Los 9.000 euros son un tope del importe de la deducción, aplicado al 15 % de lo invertido en el ejercicio.",
+    "lectura_alternativa": "Los 9.000 euros topan la base de cantidades invertidas, con lo que la deducción máxima sería el 15 % de 9.000, es decir 1.350 euros.",
+    "cambios": {
+     "cuantia.base_maxima": 9000,
+     "cuantia.tope_individual": null
+    },
+    "caso": "Con 100.000 euros invertidos, la ficha deduce el 15 % (15.000) limitado a 9.000 euros; con la otra lectura la base se topa en 9.000 euros y la deducción queda en 1.350 euros."
+   }
+  ],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Catorce):
+<<<
+Catorce. Deducción por rehabilitación de bienes inmuebles situados en centros históricos.
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos que mediante orden se determinen, con un límite de 9.000 euros.
+
+A estos efectos, se considerarán rehabilitación las obras que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % ciento del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al comienzo de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+En la orden que delimite los centros históricos se establecerá la justificación documental necesaria que acredite la pertenencia del bien a dicho centro.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por rehabilitación de bienes inmuebles situados en centros históricos
+Normativa: Art. 5.Catorce Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 15 por 100 de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles que sean propiedad del contribuyente situados en los centros históricos.
+
+Estos centros históricos son los señalados en el anexo de la Orden de 1 de marzo de 2018, por la que se determinan los centros históricos a efectos de las deducciones previstas en los números 14 del artículo 5, y 6 y 7 del artículo 13 ter, del texto refundido de las dis­posiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por el Decreto legislativo 1/2011, de 28 de julio (DOG del 13).
+
+El límite máximo de la deducción es de 9.000 euros.
+
+En tributación conjunta, el límite máximo de la deducción es de 9.000 euros, con independen­cia del número de miembros de la unidad familiar que tengan derecho a aplicar la deducción.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Se considerarán rehabilitación las obras que cumplan los siguientes requisitos: 
+
+Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+Que tengan por objeto principal la reconstrucción del inmueble mediante la consoli­dación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 por 100 del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al comienzo de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio.
+
+A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo.
+
+Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de ad­quisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+La pertenencia del bien inmueble a un centro histórico se acreditará, de acuerdo con lo establecido por el artículo único. 2 de la Orden de 1 de marzo de 2018 (DOG del 13), mediante certificado emitido por el ayuntamiento correspondiente de que el bien inmueble se encuentra situado dentro de la delimitación fijada en el anexo de la citada Orden de 1 de marzo de 2018.
+
+Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deducción sobre un importe superior al resultante de aplicar a las cantidades totales invertidas el porcentaje que el contribuyente tenga en la titularidad del inmueble.
+
+Ámbito temporal de aplicación de la deducción
+
+La deducción se aplicará en la declaración correspondiente al ejercicio en el que se paguen las obras.
+>>>

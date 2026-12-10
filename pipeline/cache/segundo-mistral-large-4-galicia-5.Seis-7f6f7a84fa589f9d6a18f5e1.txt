@@ -1,0 +1,25 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "severidad": "media",
+      "motivo": "La ficha omite dos requisitos legales sustantivos: la acreditación de la necesidad de ayuda de terceras personas (art. 5.Seis.b) y la exclusión de usuarios de residencias públicas o concertadas de Galicia (art. 5.Seis.c)."
+    },
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "severidad": "media",
+      "motivo": "El límite de 600 euros es un tope general del artículo 5.Seis sin distinción de modalidad de tributación; la ficha lo asigna solo como tope_individual y deja tope_conjunta en null sin respaldo en el texto."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+      "criterio": "prorrateoPorCumplimientoParcial",
+      "valido": true,
+      "nota": "El silencio de la ley sobre prorrateo temporal no habilita a prorratear: ni el artículo 5.Seis ni el manual AEAT contemplan esa mecánica, por lo que la lectura por defecto (deducción íntegra si se cumplen edad y grado en el periodo) es la correcta. Por otra parte, no se aprecia contradicción real entre manual y ley: las aclaraciones del manual sobre acreditación del grado de discapacidad provienen del art. 3.Tres y no alteran cuantía (10 %), tope (600 €) ni umbrales (22.000/31.000 €), que coinciden exactamente."
+    }
+  ]
+}
+```

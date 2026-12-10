@@ -1,0 +1,96 @@
+{
+  "articulo": "7",
+  "deducciones": [
+    {
+      "id": "inversionEnAccionesOParticipacionesDeSociedades",
+      "nombre": "Inversión en acciones o participaciones sociales de sociedades constituidas o ampliadas",
+      "apartados": ["7.1", "7.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 6000,
+        "unidad": "contribuyente de la unidad familiar que ha efectuado la inversión",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La participación conseguida por el contribuyente, computada con la del cónyuge o parientes hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, alta en el régimen general y que no sea socia ni partícipe.",
+        "En caso de ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total.",
+        "La cifra anual de negocio de la entidad no puede superar el límite de 2.000.000 de euros.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente un mínimo de cuatro años.",
+        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un mínimo de cuatro años desde la efectividad del acuerdo.",
+        "La inversión debe proceder de acuerdos de constitución de sociedades o de ampliación de capital, mediante aportaciones obligatorias o voluntarias de los socios."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 30 % de las cuantías invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "el importe máximo de deducción es de 6.000 euros por cada contribuyente de la unidad familiar que haya efectuado la inversión"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 6.000 euros anuales es un tope que se repite en cada uno de los tres ejercicios de aplicación o si la inversión se reparte entre ellos.", "caso": "Inversión de 40.000 euros: ¿se deducen 6.000 euros en el ejercicio de la inversión y 6.000 en cada uno de los dos siguientes hasta agotar los 12.000 que resultan del 30 %, o solo cabe deducir una vez con el tope de 6.000?"}
+      ]
+    },
+    {
+      "id": "inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades",
+      "nombre": "Inversión en sociedades participadas por centros de investigación o universidades",
+      "apartados": ["7.1", "7.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 12000,
+        "unidad": "contribuyente de la unidad familiar que ha efectuado la inversión, por ejercicio",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión debe llevarse a cabo en sociedades participadas por centros de investigación o universidades.",
+        "La participación conseguida por el contribuyente, computada con la del cónyuge o parientes hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, alta en el régimen general y que no sea socia ni partícipe.",
+        "En caso de ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total.",
+        "La cifra anual de negocio de la entidad no puede superar el límite de 2.000.000 de euros.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente un mínimo de cuatro años.",
+        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un mínimo de cuatro años desde la efectividad del acuerdo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "la deducción será del 50 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "un importe máximo de 12.000 euros por ejercicio y por contribuyente"}
+      ],
+      "dudas": [
+        {"texto": "El texto no fija qué grado de participación de un centro de investigación o de una universidad en la sociedad da acceso al porcentaje del 50 %.", "caso": "Sociedad en la que una universidad pública tiene el 5 % del capital: ¿se aplica el 50 % con tope de 12.000 euros o el 30 % con tope de 6.000?"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "7.3", "motivo": "Regula la pérdida del beneficio fiscal por incumplimiento de los requisitos de las letras a), c), e) y f) del apartado 2 y la regularización mediante ingreso de la parte del impuesto no pagada más intereses de demora; no contiene cuantía, base ni límite de renta que se pueda expresar como regla comprobable."}
+  ]
+}

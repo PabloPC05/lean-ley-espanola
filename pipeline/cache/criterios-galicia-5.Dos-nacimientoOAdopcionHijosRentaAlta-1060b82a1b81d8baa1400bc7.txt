@@ -1,0 +1,55 @@
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": false,
+    "criterio": "apartadoPrimeroLetraASinTechoDeRenta",
+    "pregunta": "Si la cuantía de 300 euros del apartado 1.a tiene además un techo de renta (y cuál), ya que el texto solo fija un umbral inferior de 22.000,01 euros.",
+    "lectura_adoptada": "El apartado 1.a solo exige que la base imponible total menos mínimos sea mayor o igual de 22.000,01 euros, sin límite superior, de modo que la deducción se mantiene íntegra por alta que sea la renta.",
+    "lectura_alternativa": "No hay una lectura alternativa que se sostenga en el texto: el techo de 31.000 euros existe solo en el apartado 2 y traerlo al apartado 1.a no lo autoriza ningún enunciado.",
+    "cambios": {},
+    "caso": "Con 60.000 euros de base imponible total menos mínimos, el texto (y la ficha) dan 300 euros; solo importando el techo de 31.000 euros del apartado 2 daría 0 euros, lectura que el texto no permite."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": true,
+    "criterio": "incrementoVeintePorCientoEnMunicipioFusionadoSinLimiteDeHabitantes",
+    "pregunta": "Si el incremento del 20 % de los municipios «resultantes de procedimientos de la fusión o incorporación» exige además que el municipio tenga menos de 5.000 habitantes, o se aplica por el solo hecho de ser resultante de una fusión o incorporación.",
+    "lectura_adoptada": "El incremento del 20 % se aplica únicamente cuando el municipio de residencia tiene menos de 5.000 habitantes, de modo que un municipio fusionado de mayor tamaño no lo recibe.",
+    "lectura_alternativa": "El inciso «y en los resultantes de procedimientos de la fusión o incorporación» es un supuesto autónomo: el 20 % se aplica también a los municipios fusionados o incorporados sin atender al número de habitantes.",
+    "cambios": {
+      "incrementos": [
+        {
+          "si": [
+            {
+              "dato": "municipio_menos_5000_habitantes_o_resultante_de_fusion_o_incorporacion",
+              "comparacion": "igual",
+              "valor": true
+            }
+          ],
+          "aumento_porcentaje": 20
+        },
+        {
+          "si": [
+            {
+              "dato": "grado_discapacidad",
+              "comparacion": "desde",
+              "valor": 33
+            }
+          ],
+          "aumento_porcentaje": 100
+        }
+      ]
+    },
+    "caso": "Residente en un municipio de 8.000 habitantes resultante de una fusión, con base imponible menos mínimos de 25.000 euros: la ficha da 300 euros y la lectura que respeta el inciso del texto da 360 euros."
+  },
+  {
+    "duda": 2,
+    "cambia_resultado": false,
+    "criterio": "incrementoVeintePorCientoSoloEnApartadoPrimero",
+    "pregunta": "Si el incremento del 20 % por residencia en municipio pequeño, enunciado una sola vez al final del apartado 1, se extiende también a las cuantías del apartado 2.",
+    "lectura_adoptada": "El incremento del 20 % pertenece solo a las cuantías del apartado 1 (período de nacimiento o adopción); el apartado 2 fija sus cuantías y límites de renta de forma completa y sin incremento.",
+    "lectura_alternativa": "No hay una lectura alternativa razonable: el apartado 2 enumera sus propias cuantías y añade un límite de renta que el apartado 1 no tiene, lo que confirma que el incremento no se repite ni se traslada.",
+    "cambios": {},
+    "caso": "En el segundo período impositivo, residente en municipio de 4.000 habitantes con base imponible menos mínimos de 25.000 euros: el texto da 300 euros, y solo extendiendo el 20 % al apartado 2 daría 360 euros, extensión que el texto no respalda."
+  }
+]}

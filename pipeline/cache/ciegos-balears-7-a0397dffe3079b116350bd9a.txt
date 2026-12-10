@@ -1,0 +1,12 @@
+```json
+{"casos": [
+  {"deduccion": "inversionSociedadesNuevasIllesBalears", "datos": {"gasto": 15000, "unidades": 1}, "importe_esperado": 4500.00, "razonamiento": "30 % de 15.000 = 4.500, por debajo del tope de 6.000 por contribuyente y ejercicio."},
+  {"deduccion": "inversionSociedadesNuevasIllesBalears", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000 = 6.000, justo en el límite máximo de 6.000: no se recorta."},
+  {"deduccion": "inversionSociedadesNuevasIllesBalears", "datos": {"gasto": 20001, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.001 = 6.000,30, pero el tope de 6.000 por contribuyente absorbe el exceso."},
+  {"deduccion": "inversionSociedadesNuevasIllesBalears", "datos": {"gasto": 44000, "unidades": 2, "conjunta": true}, "importe_esperado": 12000.00, "razonamiento": "Conjunta con dos inversores (22.000 cada uno): 30 % = 6.600 por contribuyente, topado a 6.000 cada uno = 12.000."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 10000.00, "razonamiento": "50 % de 20.000 = 10.000, por debajo del tope de 12.000 por contribuyente."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 24000, "unidades": 1}, "importe_esperado": 12000.00, "razonamiento": "50 % de 24.000 = 12.000, exactamente en el límite máximo: se aplica entero."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 50000, "unidades": 2, "conjunta": true}, "importe_esperado": 24000.00, "razonamiento": "Conjunta con dos inversores (25.000 cada uno): 50 % = 12.500 por contribuyente, topado a 12.000 cada uno = 24.000; el tope no es único de 12.000 para la unidad familiar."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 30000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Incumple un requisito no cifrado (p. ej. participación superior al 40 % o relación laboral con la entidad): no da derecho a deducción pese a los 30.000 invertidos."}
+]}
+```

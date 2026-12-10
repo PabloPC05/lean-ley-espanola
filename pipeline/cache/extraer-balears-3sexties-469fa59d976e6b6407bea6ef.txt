@@ -1,0 +1,37 @@
+```json
+{
+  "articulo": "3sexties",
+  "deducciones": [
+    {
+      "id": "talidomida",
+      "nombre": "Deducción por integración de la ayuda pública a las personas afectadas por la talidomida",
+      "apartados": ["3sexties"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del impuesto el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción se aplica en la cuota íntegra autonómica.",
+        "Solo es aplicable a partir del ejercicio fiscal de 2023."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto dice «aplicar el tipo medio de gravamen al importe de la ayuda pública a la base liquidable», sin aclarar si el tipo medio se aplica al importe de la ayuda o a la base liquidable.",
+          "caso": "Ayuda de 30.000 euros, base liquidable general de 50.000 euros y tipo medio de gravamen del 20 %: aplicado a la ayuda la deducción es 6.000 euros; aplicado a la base liquidable, 10.000 euros."
+        },
+        {
+          "texto": "No se precisa si el tipo medio de gravamen es el de la escala general (estatal y autonómica) o el de la escala autonómica, ni el periodo de referencia para calcularlo.",
+          "caso": "Si el tipo medio estatal es del 12 % y el autonómico del 8 %, la deducción sobre una ayuda de 30.000 euros es 6.000 euros con el tipo medio conjunto y 2.400 euros con el autonómico."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

@@ -1,0 +1,72 @@
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "nuevasTecnologiasHogares",
+      "nombre": "Gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 100,
+        "unidad": "linea de alta velocidad contratada en el hogar de la que el contribuyente es titular, con independencia de que en el hogar se mantengan varios contratos simultaneos",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet mediante la contratacion de lineas de alta velocidad.",
+        "La deduccion solo se aplica en el ejercicio en que se suscribe el contrato de conexion a lineas de alta velocidad.",
+        "La linea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La linea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexion supone simplemente un cambio de compania prestadora del servicio y el contrato con la compania anterior se realizo en otro ejercicio.",
+        "No se aplica si el contribuyente mantiene, al mismo tiempo, otras lineas contratadas en ejercicios anteriores.",
+        "El limite de 100 euros se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexion, ya a varios que se mantengan simultaneamente.",
+        "El dato de la titularidad de la linea se refiere al contribuyente que aplica la deduccion."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podran deducir de la cuota integra autonoma el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un limite maximo de 100 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un unico limite de 100 euros para todas las cantidades satisfechas en el ejercicio, pero no dice si en tributacion conjunta cada conyuge titular de una linea dispone de ese limite o si el limite es unico para la unidad familiar; la ficha lo resuelve poniendo el tope por unidad (linea de la que se es titular).",
+          "caso": "Matrimonio en tributacion conjunta con dos lineas de alta velocidad, una a nombre de cada conyuge, y 800 euros de gastos: con tope por titular la deduccion es 200 euros; con un tope unico de unidad familiar, 100 euros."
+        },
+        {
+          "texto": "El texto exige que la linea se destine al uso exclusivo del hogar, pero no aclara que ocurre si solo parte del contrato se destina al hogar.",
+          "caso": "Contribuyente que usa la misma linea de alta velocidad para el hogar y para una actividad profesional: el texto prohibe la deduccion, pero no regula una deduccion parcial."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El apartado d) aplica el limite maximo a todas las cantidades satisfechas durante el ejercicio, de uno o varios contratos simultaneos, sin dar un umbral distinto para la tributacion conjunta; el tope queda en cuantia.tope_por_unidad y no en cuantia.tope_conjunta."
+    },
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "El apartado c) excluye supuestos de hecho (cambio de compania con contrato anterior en otro ejercicio y mantenimiento simultaneo de lineas contratadas en ejercicios anteriores), no la concurrencia con otra deduccion de la norma; por eso va en requisitos y no en incompatible_con."
+    },
+    {
+      "disparador": "ejercicios",
+      "motivo": "El apartado a) limita la deduccion al ejercicio en que se suscribe el contrato, sin fijar anos concretos, por lo que ejercicios queda en null."
+    }
+  ]
+}

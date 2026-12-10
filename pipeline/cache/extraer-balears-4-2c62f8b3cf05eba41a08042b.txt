@@ -1,0 +1,120 @@
+{
+  "articulo": "4",
+  "deducciones": [
+    {
+      "id": "librosDeTexto",
+      "nombre": "Gastos en libros de texto",
+      "apartados": ["4.1", "4.2", "4.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 220,
+        "unidad": "hijo que cursa segundo ciclo de educación infantil, educación primaria, ESO, bachillerato o ciclo formativo de formación profesional específica",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Solo se computan los hijos que den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que han de mantenerse a disposición de la administración tributaria.",
+        "El prorrateo por partes iguales entre ambos padres solo se aplica si los hijos conviven con los dos y estos optan por la tributación individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos por cada hijo que curse estos estudios"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "hasta el límite máximo de 220 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, en un 30%"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere el apartado 3 de este artículo se incrementarán en un 20%"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "librosDeTextoLimiteIncrementado",
+      "nombre": "Gastos en libros de texto, límite incrementado",
+      "apartados": ["4.1", "4.2", "4.3", "4.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 350,
+        "unidad": "hijo que cursa segundo ciclo de educación infantil, educación primaria, ESO, bachillerato o ciclo formativo de formación profesional específica",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "menor_que", "valor": 30},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
+          {"dato": "familia_numerosa"},
+          {"dato": "monoparental"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad y la discapacidad son las del propio contribuyente.",
+        "Alternativamente a las condiciones recogidas, también da derecho al límite de 350 euros tener derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas.",
+        "Alternativamente, ser trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social con un mínimo de 183 días a lo largo del periodo impositivo.",
+        "La familia numerosa y la monoparental se entienden en los términos de los artículos 6 y 7.7 de la Ley 8/2018, de 31 de julio, y en el caso de familia numerosa el contribuyente ha de ser el padre, la madre o los padres que convivan con los hijos sometidos a la patria potestad.",
+        "Solo se computan los hijos que den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que han de mantenerse a disposición de la administración tributaria.",
+        "El prorrateo por partes iguales entre ambos padres solo se aplica si los hijos conviven con los dos y estos optan por la tributación individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos por cada hijo que curse estos estudios"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, en un 30%"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere el apartado 3 de este artículo se incrementarán en un 20%"},
+        {"campo": "condiciones[0][0].valor", "literal": "Cuando el contribuyente sea menor de 30 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "tenga reconocido un grado de discapacidad igual o superior al 33%"}
+      ],
+      "dudas": [
+        {"texto": "El apartado 4 enumera en alternativa supuestos que no se pueden expresar con los datos disponibles (tener derecho al mínimo por discapacidad de ascendientes o descendientes y ser autónomo con 183 días de alta), de modo que quedan en requisitos y pueden leerse como acumulativos en lugar de alternativos.", "caso": "Contribuyente de 40 años, sin discapacidad ni familia numerosa, autónomo de alta 200 días: el texto le da el límite de 350 euros, pero la ficha solo lo reconoce si se interpreta la lista de requisitos como alternativa."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

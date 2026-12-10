@@ -1,0 +1,42 @@
+{
+  "articulo": "5quater",
+  "deducciones": [
+    {
+      "id": "donacionesFomentoLenguaCatalana",
+      "nombre": "Donaciones para el fomento de la lengua catalana",
+      "apartados": ["5quater.1", "5quater.2", "5quater.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las donaciones deben ser dinerarias y realizarse durante el periodo impositivo.",
+        "La entidad donataria debe tener por objeto el fomento de la lengua catalana y ser una de las entidades relacionadas en el apartado 1.",
+        "La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.",
+        "Si la entidad donataria es de las previstas en la letra c), la consejería competente en materia de política lingüística debe declarar, mediante resolución, que la entidad verifica los requisitos de esa letra.",
+        "La deducción es incompatible con la deducción regulada en el artículo 5 bis del mismo texto refundido."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 % de las donaciones dinerarias que se realicen durante el periodo impositivo"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de la cuota íntegra autonómica"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todas las donaciones del periodo impositivo o a cada donación o entidad donataria por separado.", "caso": "Contribuyente que dona a dos entidades distintas del apartado 1 cantidades que suponen, cada una, un 8 % de su cuota íntegra autonómica: según se aplique el límite al conjunto, la deducción se recorta al 10 %; si se aplica a cada donación, se deduce el 15 % de ambas."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

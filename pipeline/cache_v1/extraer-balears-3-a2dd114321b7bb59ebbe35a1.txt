@@ -1,0 +1,64 @@
+{
+  "articulo": "3",
+  "deducciones": [
+    {
+      "id": "inversionesMejoraCalidadSostenibilidadVivienda",
+      "nombre": "Inversiones en mejora de la calidad y sostenibilidad de la vivienda",
+      "apartados": ["3.1", "3.2", "3.3", "3.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": 10000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "La inversión se realiza en un inmueble situado en las Illes Balears que constituye o va a constituir la vivienda habitual del contribuyente.",
+        "También se admite la inversión en la vivienda habitual de un arrendatario en virtud de un contrato de alquiler suscrito con el contribuyente y sometido a la legislación de arrendamientos urbanos.",
+        "La inversión consiste en la instalación de equipos de generación o que permitan utilizar energías renovables que reduzcan el consumo de energía convencional térmica o eléctrica del edificio.",
+        "La inversión consiste en la mejora de las instalaciones de suministro e instalación de mecanismos que favorezcan el ahorro de agua, redes de saneamiento separativas u otros sistemas de reutilización de aguas grises y pluviales o que reduzcan el volumen de vertido al alcantarillado.",
+        "La inversión debe mejorar como mínimo en un nivel la calificación de la eficiencia energética de la vivienda habitual.",
+        "Se requiere el registro de los certificados de eficiencia energética de la vivienda conforme al Real decreto 235/2013, antes y después de realizar las inversiones.",
+        "Si el contribuyente es el arrendador, la duración del contrato de arrendamiento con un mismo arrendatario debe ser igual o superior a un año.",
+        "Si el contribuyente es el arrendador, debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 a favor del Instituto Balear de la Vivienda.",
+        "Si el contribuyente es el arrendador, debe declarar el rendimiento del arrendamiento como rendimientos del capital inmobiliario en el IRPF.",
+        "Si el contribuyente es el arrendador, no puede repercutir en el arrendatario el coste de las inversiones."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 50% del importe de las inversiones"},
+        {"campo": "cuantia.base_maxima", "literal": "con un límite máximo de 10.000 euros por periodo impositivo"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total del contribuyente no podrá superar el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "ni el importe de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 10.000 euros es una base de deducción por contribuyente o una bolsa única por vivienda cuando varias personas invierten en ella.",
+          "caso": "Dos hermanos copropietarios invierten 18.000 euros cada uno en la misma vivienda: si el límite es por contribuyente deducen 5.000 euros cada uno, y si es por vivienda el conjunto solo llega a 5.000 euros."
+        },
+        {
+          "texto": "El texto no precisa si la «base imponible total» que se compara con el umbral suma la base imponible general y la del ahorro.",
+          "caso": "Contribuyente con base imponible general de 30.000 euros y base del ahorro de 5.000: sumando ambas (35.000) pierde la deducción y tomando solo la general (30.000) la mantiene."
+        },
+        {
+          "texto": "El texto no dice si la deducción se reparte cuando la inversión la pagan varios contribuyentes con derecho, ni fija regla de prorrateo por partes iguales.",
+          "caso": "Cónyuges en tributación individual que pagan a medias una inversión de 12.000 euros: el texto no determina si cada uno aplica el 50 % sobre 6.000 euros o sobre el total hasta el límite."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

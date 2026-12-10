@@ -1,0 +1,23 @@
+{
+  "conforme": true,
+  "objeciones": [
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "severidad": "media",
+      "motivo": "La ficha deja incompatible_con vacío aunque la guía AEAT declara esta deducción incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas de obras de mejora de eficiencia energética en viviendas y de adquisición/rehabilitación en proyectos de aldeas modelo."
+    },
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "severidad": "media",
+      "motivo": "condiciones figura vacío pese a que la norma exige requisitos sustantivos (registro en la OVI por instalador habilitado, aporte de presupuesto/facturas/justificantes de pago antes del fin del plazo de autoliquidación, pago solo mediante medios bancarios y constancia del código de instalación en la casilla 1033); no afecta a cifras ni topes, pero el cierre no puede ignorarlos."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "criterio": "limitePorDeclaracionEnTributacionConjunta",
+      "valido": true,
+      "nota": "No es una ambigüedad abierta: la guía AEAT resuelve expresamente que el límite de 280 € es por contribuyente y que en declaración conjunta aplica a cada uno que cumpla los requisitos, por lo que la lectura adoptada (dos topes de 280 €) es correcta; el criterio está mal etiquetado como 'sin fuente AEAT' porque la AEAT sí lo aclara, y los cambios propuestos (tope_individual 280 / tope_conjunta 280) son coherentes con esa fuente."
+    }
+  ]
+}

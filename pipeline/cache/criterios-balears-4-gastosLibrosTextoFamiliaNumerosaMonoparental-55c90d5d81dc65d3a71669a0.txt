@@ -1,0 +1,9 @@
+```json
+{"dudas": [{"duda": 0, "cambia_resultado": false,
+  "criterio": "elIncrementoAlcanzaALosDosUmbralesDelApartado3",
+  "pregunta": "No se aclara si el 20 % se aplica a los dos umbrales de renta del apartado 3 o solo al de la modalidad de tributación que corresponda.",
+  "lectura_adoptada": "El 20 % se aplica a los dos límites del apartado 3, porque el precepto dice «los límites de renta a que se refiere el apartado 3» en plural y ese apartado fija ambos: 33.000 y 52.800 euros, que pasan a 39.600 y 63.360 euros.",
+  "lectura_alternativa": "Solo se incrementaría el límite de la modalidad aplicable, dejando el umbral conjunto en 52.800 euros.",
+  "cambios": {},
+  "caso": "Matrimonio en tributación conjunta con base imponible total de 60.000 euros: con la lectura adoptada el límite conjunto es 63.360 euros, no lo supera y deduce 350 euros por hijo; con la alternativa el límite seguiría en 52.800 euros, lo supera y la deducción sería de 0 euros. La alternativa no es sostenible: el plural «los límites» remite a los dos importes que enumera el apartado 3, y no hay en el texto ningún indicio de que el incremento dependa de la modalidad de tributación elegida."}]}
+```

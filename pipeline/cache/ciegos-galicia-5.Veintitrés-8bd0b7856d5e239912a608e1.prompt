@@ -1,0 +1,63 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- arrendamientoViviendasVacias: Arrendamiento de viviendas vacías. Una unidad es: vivienda vacía radicada en Galicia que se pone en arrendamiento de vivienda en el primer período impositivo, aplicada sobre la cuota de propiedad o usufructo del contribuyente en el inmueble. Colectivo o condiciones: El contribuyente debe ser propietario o usufructuario de la vivienda, y la deducción se calcula sobre el porcentaje de participación en la propiedad del inmueble.; La deducción se aplica en el primer período impositivo en que se pone la vivienda en arrendamiento.; El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento; se entiende vacío el inmueble no habitado, no arrendado, no en uso y no afecto a actividades económicas.; El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.; El arrendatario no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.; El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas que puedan destinarse al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual, con independencia de donde estén radicadas.; El inmueble debe radicar en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+
+Texto oficial del artículo 5.Veintitrés (Galicia):
+<<<
+Veintitrés. Deducción por el arrendamiento de viviendas vacías.
+
+1\. Los contribuyentes propietarios o usufructuarios de viviendas vacías podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda. La cuantía señalada se aplicará por cada uno de los bienes inmuebles radicados en Galicia que se destinen al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+
+2\. El importe de la deducción se prorrateará en función del porcentaje de participación en la propiedad del inmueble.
+
+3\. La deducción solo resultará de aplicación para los inmuebles en los que se constituya el arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, y quedará sujeta al cumplimiento de los siguientes requisitos:
+
+a) El bien inmueble deberá llevar vacío durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento de vivienda. A estos efectos, se entenderá que un inmueble se encuentra vacío cuando no esté habitado, arrendado, en uso, ni afecto a actividades económicas.
+
+b) Que el precio mensual del alquiler de la vivienda, incluidos sus anexos, no supere los 700 euros.
+
+c) El arrendatario de la vivienda no podrá ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.
+
+d) Que el contribuyente sea propietario o usufructuario de un máximo de tres viviendas, con independencia de donde estén estas radicadas, que puedan ser destinadas al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.
+
+4\. No se perderá el derecho a la deducción en caso de que el contrato de arrendamiento tenga una duración inferior a tres años, siempre que dicho inmueble pase a estar en situación de expectativa de alquiler y vuelva a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro del plazo de seis meses desde la finalización del anterior contrato, y que la suma de los períodos de duración de ambos contratos de arrendamiento sea igual o superior a tres años.
+
+5\. La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa. Si, como consecuencia de ello, el contribuyente no pudiera aplicar la deducción en su totalidad, podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese período con los mismos requisitos del apartado 3, a excepción de lo recogido en el párrafo a).
+>>>

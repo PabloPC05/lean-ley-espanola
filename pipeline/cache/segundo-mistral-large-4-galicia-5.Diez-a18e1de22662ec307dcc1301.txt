@@ -1,0 +1,20 @@
+```json
+{
+  "conforme": true,
+  "objeciones": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "severidad": "media",
+      "motivo": "La ficha deja 'incrementos' vacío pese a que el apartado 2 del propio art. 5.Diez regula un incremento del 15 % adicional (45 % total) con límite de 35.000 € independiente del de 20.000 €; solo es admisible si se desagrega en la ficha 'inversionEntidadesInnovadoras', en cuyo caso debería quedar trazado desde esta ficha base."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "limiteConjuntoPorContribuyenteOPorDeclaracion",
+      "valido": true,
+      "nota": "El «límite conjunto de 20.000 euros» del art. 5.Diez.1 es el tope conjunto de las partidas a) y b) por contribuyente, no un tope conyugal: el contexto (se acaban de enumerar las letras a y b) resuelve el vocablo y la deducción se practica en la cuota íntegra autonómica de cada contribuyente, por lo que la lectura adoptada (20.000 € por contribuyente) es la correcta y la alternativa carece de base legal."
+    }
+  ]
+}
+```

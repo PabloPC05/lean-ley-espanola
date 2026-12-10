@@ -1,0 +1,47 @@
+{
+  "articulo": "5.Cuatro",
+  "deducciones": [
+    {
+      "id": "acogimiento",
+      "nombre": "Deducción por acogimiento",
+      "apartados": ["5.Cuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial, formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+        "No da derecho a la deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+        "En el caso de acogimiento por matrimonios o por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales en la declaración de cada uno de ellos si optan por la declaración individual."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la deducción se reduce cuando el acogimiento no abarca todo el período impositivo.",
+          "caso": "Menor en régimen de acogimiento formalizado solo durante dos meses del año: no se sabe si proceden los 300 euros íntegros o la parte proporcional al tiempo de acogimiento."
+        },
+        {
+          "texto": "El texto no aclara si el prorrateo entre los miembros de la pareja se aplica también cuando el acogimiento afecta a varios menores y solo uno de ellos es acogido por uno de los progenitores.",
+          "caso": "Matrimonio con dos menores en acogimiento que tributa individualmente: el texto solo ordena el reparto por partes iguales del importe, sin precisar la unidad de reparto."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,42 @@
+{
+  "articulo": "5.Dieciséis",
+  "deducciones": [
+    {
+      "id": "subvencionesIncendiosForestalesPeifoga2025",
+      "nombre": "Subvenciones y ayudas por daños de incendios forestales (Peifoga 2025)",
+      "apartados": ["5.Dieciséis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe correspondiente a la subvención o ayuda pública.",
+        "La subvención o ayuda debe haber sido obtenida de la Administración general de la Comunidad Autónoma de Galicia.",
+        "La ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
+        "Los daños deben derivar de los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025.",
+        "La deducción se aplica en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas.",
+        "El importe de la deducción se obtiene aplicando los tipos medios de gravamen al importe de la subvención en la base liquidable."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto dice «los tipos medios de gravamen» en plural sin precisar cuál se aplica cuando la subvención queda en la base liquidable del ahorro.",
+          "caso": "Contribuyente que integra la subvención en la base imponible general pero cuya base liquidable del ahorro absorbe parte del importe: el texto no aclara si se aplica el tipo medio general o el del ahorro, y el resultado cambia."
+        },
+        {
+          "texto": "El texto no fija en qué periodo impositivo se practica la deducción: solo identifica los incendios y el decreto de ayudas de 2025, no el ejercicio en que se aplica.",
+          "caso": "Ayuda de 2025 percibida e integrada en la base imponible general de la declaración presentada en 2026: el texto no resuelve si la deducción corresponde a 2025 o al ejercicio en que se integra la subvención."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

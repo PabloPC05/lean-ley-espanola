@@ -1,0 +1,102 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "seguroImpagoRentasArrendamiento",
+      "datos": {"gasto": 300, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true},
+      "importe_esperado": 225.00,
+      "razonamiento": "75% de 300 = 225, sin alcanzar el tope de 440 y con base 30.000 < 52.800 (individual)."
+    },
+    {
+      "deduccion": "seguroImpagoRentasArrendamiento",
+      "datos": {"gasto": 1000, "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true},
+      "importe_esperado": 440.00,
+      "razonamiento": "75% de 1.000 = 750 supera el máximo de 440, y la base 52.800 está justo en el umbral individual (no lo supera)."
+    },
+    {
+      "deduccion": "seguroImpagoRentasArrendamiento",
+      "datos": {"gasto": 586.67, "unidades": 1, "conjunta": true, "base_imponible": 84480, "requisitos": true},
+      "importe_esperado": 440.00,
+      "razonamiento": "75% de 586,67 = 440,0025, tope 440; base 84.480 conjunta justo en el límite, que no se supera."
+    },
+    {
+      "deduccion": "seguroImpagoRentasArrendamiento",
+      "datos": {"gasto": 500, "unidades": 1, "conjunta": false, "base_imponible": 52800.01, "requisitos": true},
+      "importe_esperado": 0.00,
+      "razonamiento": "Base 52.800,01 supera en un céntimo el límite de 52.800 en individual (apartado 4), así que no procede la deducción."
+    },
+    {
+      "deduccion": "seguroDanosConservacionViviendaArrendada",
+      "datos": {"gasto": 1000, "unidades": 1, "conjunta": false, "base_imponible": 40000, "requisitos": true},
+      "importe_esperado": 500.00,
+      "razonamiento": "50% de 1.000 = 500, por debajo del tope de 1.500 y con base dentro de límite."
+    },
+    {
+      "deduccion": "seguroDanosConservacionViviendaArrendada",
+      "datos": {"gasto": 4000, "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true},
+      "importe_esperado": 1500.00,
+      "razonamiento": "50% de 4.000 = 2.000 supera el máximo de 1.500; base 52.800 justo en el umbral individual."
+    },
+    {
+      "deduccion": "seguroDanosConservacionViviendaArrendada",
+      "datos": {"gasto": 3000, "unidades": 1, "conjunta": true, "base_imponible": 84480, "requisitos": true},
+      "importe_esperado": 1500.00,
+      "razonamiento": "50% de 3.000 = 1.500, justo en el tope, con base conjunta 84.480 justo en el límite."
+    },
+    {
+      "deduccion": "seguroDanosConservacionViviendaArrendada",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": true, "base_imponible": 84480.01, "requisitos": true},
+      "importe_esperado": 0.00,
+      "razonamiento": "Base conjunta 84.480,01 supera en un céntimo los 84.480 del apartado 4, por lo que la deducción no procede."
+    },
+    {
+      "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true},
+      "importe_esperado": 1000.00,
+      "razonamiento": "50% de 2.000 = 1.000, por debajo del tope incrementado de 1.800 por arrendamiento a la Administración autonómica."
+    },
+    {
+      "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+      "datos": {"gasto": 5000, "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true},
+      "importe_esperado": 1800.00,
+      "razonamiento": "50% de 5.000 = 2.500 supera el tope de 1.800; base 52.800 justo en el umbral individual."
+    },
+    {
+      "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+      "datos": {"gasto": 3600, "unidades": 1, "conjunta": true, "base_imponible": 84480, "requisitos": true},
+      "importe_esperado": 1800.00,
+      "razonamiento": "50% de 3.600 = 1.800, justo en el tope incrementado, con base conjunta 84.480 justo en el límite."
+    },
+    {
+      "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+      "datos": {"gasto": 1500, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": false},
+      "importe_esperado": 0.00,
+      "razonamiento": "Incumple un requisito no numérico: la vivienda estuvo arrendada en uno de los dos ejercicios anteriores, vetado por el apartado 2.a)."
+    },
+    {
+      "deduccion": "renovacionArrendamientoVivienda",
+      "datos": {"gasto": 1000, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true},
+      "importe_esperado": 500.00,
+      "razonamiento": "50% del rendimiento neto de 1.000 = 500, por debajo del tope de 800 por vivienda."
+    },
+    {
+      "deduccion": "renovacionArrendamientoVivienda",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 52800, "requisitos": true},
+      "importe_esperado": 800.00,
+      "razonamiento": "50% de 2.000 = 1.000 supera el tope de 800/año por vivienda; base 52.800 justo en el umbral individual."
+    },
+    {
+      "deduccion": "renovacionArrendamientoVivienda",
+      "datos": {"gasto": 5000, "unidades": 3, "conjunta": false, "base_imponible": 50000, "requisitos": true},
+      "importe_esperado": 2000.00,
+      "razonamiento": "50% de 5.000 = 2.500; tope por 3 viviendas = 800×3 = 2.400; tope por contribuyente = 2.000, que es el que prevalece."
+    },
+    {
+      "deduccion": "renovacionArrendamientoVivienda",
+      "datos": {"gasto": 3000, "unidades": 2, "conjunta": true, "base_imponible": 84480, "requisitos": true},
+      "importe_esperado": 1500.00,
+      "razonamiento": "50% de 3.000 = 1.500, por debajo del tope de 800×2 = 1.600 por las dos viviendas; base conjunta 84.480 justo en el límite."
+    }
+  ]
+}
+```

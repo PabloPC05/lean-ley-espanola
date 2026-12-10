@@ -1,0 +1,61 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- donacionesInvestigacionDesarrolloCientificoOtecnologico: Donaciones para investigación, desarrollo científico o tecnológico e innovación. Una unidad es: no aplica (usa 1). Colectivo o condiciones: La donación debe ser dineraria.; La donación debe realizarse durante el periodo impositivo.; La donación debe destinarse a financiar la investigación, el desarrollo científico o tecnológico, o la innovación.; La donataria debe ser la Administración de la comunidad autónoma de las Illes Balears o una entidad instrumental que dependa de ella cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico, o la innovación.; También encajan como donatarias la Universidad de las Illes Balears, las entidades sin finalidad lucrativa de los artículos 2 y 3 de la Ley 49/2002 cuyo fin exclusivo o principal sea la investigación, el desarrollo científico o tecnológico, o la innovación en el territorio de las Illes Balears y que estén inscritas en el Registro Único de Fundaciones de las Illes Balears, y las entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014.; La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.; En el caso de las entidades sin finalidad lucrativa, la consejería competente en materia de investigación, desarrollo científico o tecnológico, o innovación debe declarar mediante resolución que la entidad donataria verifica los requisitos exigidos.
+
+Texto oficial del artículo 5 (Illes Balears):
+<<<
+1\. Se establece una deducción del 25% de las donaciones dinerarias que se realicen durante el periodo impositivo, hasta el límite del 15% de la cuota íntegra autonómica, destinadas a financiar la investigación, el desarrollo científico o tecnológico, o la innovación, a favor de cualquiera de las siguientes entidades:
+
+a) La Administración de la comunidad autónoma de las Illes Balears o las entidades instrumentales que dependen de la misma cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico, o la innovación.
+
+b) La Universidad de las Illes Balears.
+
+c) Las entidades sin finalidad lucrativa a que hacen referencia los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo, siempre y cuando el fin exclusivo o principal que persigan sea la investigación, el desarrollo científico o tecnológico, o la innovación, en el territorio de las Illes Balears y estén inscritas en el Registro Único de Fundaciones de las Illes Balears.
+
+d) Las entidades parcialmente exentas del impuesto sobre sociedades a que se refiere el artículo 9.3 de la Ley 27/2014, de 27 de noviembre, del impuesto sobre sociedades.
+
+2\. La efectividad de las citadas donaciones en cada periodo impositivo deberá acreditarse mediante un certificado de la entidad donataria.
+
+Asimismo, en los casos de la letra c) del apartado anterior, la aplicación de la deducción exige que la consejería competente en materia de investigación, desarrollo científico o tecnológico, o innovación, declare, mediante una resolución, que la entidad donataria verifica los requisitos que establece la citada letra c).
+
+> <small>Se modifica el apartado 1 por la disposición final 2.6 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+> <small>Se modifica por la disposición final 2.3 y 4 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+> <small>Se modifica por la disposición final 2.10 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

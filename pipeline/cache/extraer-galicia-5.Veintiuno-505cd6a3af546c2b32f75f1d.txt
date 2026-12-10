@@ -1,0 +1,49 @@
+{
+  "articulo": "5.Veintiuno",
+  "deducciones": [
+    {
+      "id": "inversionAccionesParticipacionesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades que realizan proyectos de especial interés público, social o económico",
+      "apartados": ["5.Veintiuno"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": 10000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "entidad en la que se invierte",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La entidad en la que se invierte tiene por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
+        "Los proyectos son de los previstos en la legislación gallega de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
+        "Las cantidades se invierten durante el ejercicio en que se aplica la deducción.",
+        "La deducción es incompatible con cualquier otra que resulte de aplicación por la misma inversión en capital."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la base máxima de 10.000 euros por entidad es un límite único y global para toda la inversión en esa entidad o un límite que se reitera en cada periodo impositivo, pese a decir que se aplica con independencia de que la inversión se realice en uno o varios periodos impositivos.",
+          "caso": "Se invierten 8.000 euros en la entidad A en 2025 y otros 8.000 en la misma entidad en 2026: con un límite único solo se deduce sobre 10.000 euros en total; con un límite por ejercicio se deduce sobre 16.000."
+        },
+        {
+          "texto": "El texto no concreta el alcance de la incompatibilidad: dice «cualquier otra prevista en este artículo», pero este epígrafe es el único del artículo, por lo que no se sabe si se refiere a todas las deducciones autonómicas o solo a las de este epígrafe.",
+          "caso": "Una misma aportación de capital puede encajar también en otra deducción autonómica gallega por inversión en acciones: según el alcance que se dé a «este artículo», la deducción se pierde o se mantiene."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

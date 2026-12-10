@@ -1,0 +1,57 @@
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "gastosNuevasTecnologiasHogar",
+      "nombre": "Gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 100,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+        "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La línea contratada no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+        "No se aplica si, al contratar la conexión a una línea de alta velocidad, el contribuyente mantiene al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con un límite máximo de 100 euros"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 100 euros es por contribuyente o por hogar/declaración, ni si la deducción se reparte cuando varios contribuyentes del mismo hogar soportan el gasto.",
+          "caso": "Matrimonio en tributación individual que paga una única línea de alta velocidad del hogar: el texto no dice si cada cónyuge puede deducir hasta 100 euros o si el máximo es 100 euros entre ambos."
+        },
+        {
+          "texto": "El texto no concreta qué se entiende por «líneas de alta velocidad».",
+          "caso": "Contrato de conexión con una velocidad que no figure como alta velocidad en ninguna definición de la norma: el texto no permite decidir si hay derecho a la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

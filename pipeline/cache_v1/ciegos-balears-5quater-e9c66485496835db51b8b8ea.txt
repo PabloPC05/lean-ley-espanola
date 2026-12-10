@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 6000, "cuota_integra_autonomica": 9000}, "importe_esperado": 900.00, "razonamiento": "15% x 6.000 = 900,00; limite 10% x 9.000 = 900,00; justo en el umbral, no se recorta."},
+{"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 6000.01, "cuota_integra_autonomica": 9000}, "importe_esperado": 900.00, "razonamiento": "15% x 6.000,01 = 900,0015 > limite 900,00 (10% de 9.000); un centimo por encima, se aplica el tope."},
+{"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 30000, "conjunta": true, "cuota_integra_autonomica": 12000}, "importe_esperado": 1200.00, "razonamiento": "15% x 30.000 = 4.500,00, muy por encima del limite 10% x 12.000 = 1.200,00; la base de la deduccion es la cuota autonoma de la declaracion conjunta."},
+{"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 4000, "compartida": true, "cuota_integra_autonomica": 10000}, "importe_esperado": 300.00, "razonamiento": "15% x 4.000 = 600,00, por debajo del limite 10% x 10.000 = 1.000,00; al repartirse al 50% entre dos contribuyentes con derecho, 300,00 cada uno."}
+]}

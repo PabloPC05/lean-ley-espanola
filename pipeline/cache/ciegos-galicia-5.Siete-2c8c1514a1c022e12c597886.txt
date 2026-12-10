@@ -1,0 +1,10 @@
+{"casos": [
+  {"deduccion": "alquilerViviendaHabitual", "datos": {"gasto": 5000, "unidades": 1, "base_imponible": 20000, "edad": 30}, "importe_esperado": 300, "razonamiento": "10 % de 5000 = 500, tope por contrato 300 → 300"},
+  {"deduccion": "alquilerViviendaHabitual", "datos": {"gasto": 2500, "unidades": 1, "base_imponible": 22000, "edad": 35}, "importe_esperado": 250, "razonamiento": "base justo en 22.000 y edad justo 35: 10 % de 2500 = 250, por debajo del tope"},
+  {"deduccion": "alquilerViviendaHabitual", "datos": {"gasto": 2500, "unidades": 1, "base_imponible": 22000.01, "edad": 30}, "importe_esperado": 0, "razonamiento": "base 22.000,01 supera el límite de 22.000 → no hay deducción"},
+  {"deduccion": "alquilerViviendaHabitual", "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 19000, "edad": 32, "compartida": true}, "importe_esperado": 150, "razonamiento": "10 % de 4000 = 400, tope 300; dos contribuyentes con derecho: 300 / 2 = 150"},
+  {"deduccion": "alquilerViviendaHabitualDosOMasHijosMenores", "datos": {"gasto": 3500, "unidades": 1, "conjunta": true, "base_imponible": 22000, "edad": 34, "hijos": 3}, "importe_esperado": 600, "razonamiento": "conjunta con 3 hijos menores y base justo 22.000 (edad la cumple un cónyuge): 20 % de 3500 = 700, tope 600 → 600"},
+  {"deduccion": "alquilerViviendaHabitualDosOMasHijosMenores", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 18000, "edad": 30, "grado_discapacidad": 45, "hijos": 2}, "importe_esperado": 800, "razonamiento": "discapacidad ≥ 33 % duplica cuantías (20 %→40 %, tope 600→1200): 40 % de 2000 = 800"},
+  {"deduccion": "alquilerViviendaHabitualDosOMasHijosMenores", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 20000, "edad": 30, "hijos": 1}, "importe_esperado": 0, "razonamiento": "un solo hijo menor: no se cumple el requisito de dos o más, esta ficha no aplica"},
+  {"deduccion": "alquilerViviendaHabitualDosOMasHijosMenores", "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 19000, "edad": 33, "hijos": 2, "compartida": true}, "importe_esperado": 300, "razonamiento": "20 % de 4000 = 800, tope 600; dos progenitores con derecho: 600 / 2 = 300"}
+]}

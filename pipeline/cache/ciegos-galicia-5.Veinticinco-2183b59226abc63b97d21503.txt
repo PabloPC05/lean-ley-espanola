@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 500, "unidades": 1, "hijos": 1, "base_imponible": 30000, "conjunta": false}, "importe_esperado": 75.00, "razonamiento": "renta per cápita 30000 = límite (igual o inferior, cumple); 15% de 500 = 75, por debajo del tope de 105 por descendiente"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 500, "unidades": 1, "hijos": 1, "base_imponible": 30000.01, "conjunta": false}, "importe_esperado": 0.00, "razonamiento": "renta per cápita 30000,01 supera por un céntimo el umbral de 30000: no procede deducción"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 1000, "unidades": 2, "hijos": 2, "base_imponible": 20000, "conjunta": true}, "importe_esperado": 150.00, "razonamiento": "unidad familiar conjunta con 2 descendientes: 15% de 1000 = 150, tope 2 × 105 = 210, no se alcanza"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 900, "unidades": 1, "hijos": 1, "base_imponible": 15000, "requisitos": false, "conjunta": false}, "importe_esperado": 0.00, "razonamiento": "aunque 15% de 900 = 135 > 105 de tope por descendiente, es beneficiario de una beca pública del mismo curso: incompatible, deducción 0"}
+]}

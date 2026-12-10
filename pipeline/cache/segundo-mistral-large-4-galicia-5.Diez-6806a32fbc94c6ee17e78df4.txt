@@ -1,0 +1,40 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "severidad": "alta",
+      "motivo": "El art. 5.Diez.1 fija un 'límite conjunto de 20.000 euros' sobre la cuota íntegra autonómica (conjunto de operaciones de inversión, préstamo y garantía, y de la unidad familiar en declaración conjunta); asignarlo a tope_individual permite duplicar el límite por contribuyente."
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "severidad": "media",
+      "motivo": "La ficha omite los requisitos sustanciales del art. 5.Diez.1: participación entre el 1 % y el 40 %, domicilio social y fiscal en Galicia, actividad económica (no gestión de patrimonio), un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, prohibición de funciones ejecutivas/dirección y de relación laboral durante 10 años, escritura pública, mantenimiento de participaciones 3 años, préstamos con plazo >5 años y amortización máxima del 20 % anual, y garantías de al menos 5 años."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "severidad": "alta",
+      "motivo": "El art. 5.Diez.2 regula un incremento del 15 % adicional (45 % total) 'con límite de 35.000 euros' que sustituye al límite general de 20.000 €, no que se suma a él; modelarlo como deducción independiente del 15 % con tope propio de 35.000 € permite alcanzar 20.000 + 35.000 = 55.000 €, contradiciendo la ley y la guía AEAT ('el límite de 35.000 euros... es independiente del límite general de 20.000 euros')."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "severidad": "media",
+      "motivo": "El incremento del art. 5.Diez.2 solo alcanza a la adquisición de acciones o participaciones (letras a, b y c), no a préstamos ni garantías de la letra b) del art. 5.Diez.1; la ficha no delimita este ámbito de aplicación."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "severidad": "media",
+      "motivo": "El tope de 35.000 € se registra como tope_individual, pero la ley lo configura como límite conjunto de la deducción incrementada sobre la cuota íntegra autonómica, no como tope por contribuyente."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "topeDelIncrementoSumaOSustituyeLimiteConjunto",
+      "valido": true,
+      "nota": "La ambigüedad es real en el texto legal ('con límite de 35.000 euros' sin precisar si es adicional al de 20.000), pero la guía AEAT la resuelve expresamente: el 45 % (30 % + 15 %) se calcula con un límite de 35.000 € independiente del límite general de 20.000 €, es decir, el tope de 35.000 € sustituye al de 20.000 € y no se acumulan."
+    }
+  ]
+}
+```

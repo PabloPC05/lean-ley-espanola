@@ -1,0 +1,28 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": false,
+      "criterio": "topeConjuntoTotalAnualYaEsAgregado",
+      "pregunta": "el texto no dice cómo se reparte entre las viviendas el tope conjunto de 6.000 euros de base máxima total anual.",
+      "lectura_adoptada": "cuando conviven en el tiempo las deducciones de dos o tres viviendas, la base máxima total anual es de 6.000 euros para el conjunto, sin que la base llegue a la suma de los 3.000 euros de cada vivienda.",
+      "lectura_alternativa": "no hay otra lectura razonable: el apartado 5 dice «base máxima total anual» y la eleva «a los efectos del límite señalado en el apartado 3», de modo que el reparto interno entre viviendas es solo un cálculo de imputación y no altera ni la base conjunta ni la cuota.",
+      "cambios": {},
+      "caso": "Tres viviendas con 3.000 euros de gasto cada una dan 6.000 euros de base y 900 euros de deducción con cualquier reparto interno; solo leyendo el tope como 6.000 por vivienda saldrían 9.000 de base y 1.350 euros, y esa lectura la excluye el propio texto."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": true,
+      "criterio": "nueveMilComoTechoGlobalPorVivienda",
+      "pregunta": "el texto fija 9.000 euros por vivienda en el apartado 2 y 3.000 euros anuales en el apartado 3 sin decir si los 9.000 son el techo global de toda la deducción o solo el resultado de tres anualidades.",
+      "lectura_adoptada": "los 9.000 euros del apartado 2 no operan como techo autónomo: la base se limita a 3.000 euros por vivienda y año y las cantidades excedidas se arrastran dos ejercicios (cuatro en los supuestos de los apartados 5 y 7), por lo que la base acumulada puede superar los 9.000 euros.",
+      "lectura_alternativa": "los 9.000 euros del apartado 2 son el límite global de la base por vivienda para toda la deducción, de modo que el arrastre de los apartados 3, 5 y 7 nunca permite rebasar 9.000 euros de base por vivienda.",
+      "cambios": {
+        "cuantia.tope_por_unidad": 9000
+      },
+      "caso": "Una vivienda con 12.000 euros de gasto: sin techo global la base llega a 12.000 euros y la deducción a 1.800 euros; con los 9.000 euros como techo global la deducción se queda en 1.350 euros."
+    }
+  ]
+}
+```

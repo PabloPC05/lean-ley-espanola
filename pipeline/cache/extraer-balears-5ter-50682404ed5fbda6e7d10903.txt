@@ -1,0 +1,55 @@
+{
+  "articulo": "5ter",
+  "deducciones": [
+    {
+      "id": "mecenazgoDeportivo",
+      "nombre": "Donaciones y cesiones de uso para mecenazgo deportivo",
+      "apartados": ["5ter.1", "5ter.2", "5ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La donación, la cesión de uso o el contrato de comodato debe efectuarse de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, de mecenazgo deportivo.",
+        "Las cuantías satisfechas en virtud de convenios de colaboración deben formalizarse de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo.",
+        "Si la cesión de uso o el contrato de comodato tiene una duración inferior a un año, la deducción se prorratea en función del número de días del período anual.",
+        "Si la duración de la cesión de uso o del comodato es superior a un año, la deducción no se puede aplicar a más de tres ejercicios."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 15% de las cuantías en que se valoren"},
+        {"campo": "cuantia.tope_individual", "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."},
+        {"campo": "limite_renta.individual", "literal": "no exceda de la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara cómo opera el prorrateo por días sobre el límite de 660 euros por ejercicio", "caso": "comodato de seis meses: ¿el tope se reduce a 330 euros o se mantienen los 660 euros para la parte de cuantía imputable?"},
+        {"texto": "No se precisa si los tres ejercicios en que puede aplicarse la deducción, cuando la duración supera un año, deben ser consecutivos", "caso": "comodato de cuatro años: ¿cabe aplicar la deducción en 2024, 2026 y 2028, o solo en tres ejercicios seguidos?"},
+        {"texto": "No se dice si el tope de 660 euros es un límite único por ejercicio para el conjunto de donaciones, cesiones y convenios, o si se aplica a cada uno de ellos", "caso": "contribuyente que hace una donación y además un convenio de colaboración en el mismo ejercicio: ¿suma 660 euros de tope o 660 por cada operación?"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

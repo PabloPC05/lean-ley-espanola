@@ -1,0 +1,48 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso se describe con estos datos (los que no uses déjalos fuera):
+- "gasto": euros de gasto, inversión, donación o ayuda que da derecho a la deducción (o el importe al
+  que se aplica el tipo medio).
+- "unidades": número de hijos, personas o unidades por las que se multiplica la cuantía o el tope
+  (1 si no aplica).
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true si hay dos contribuyentes con derecho a la misma deducción que se la reparten.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica.
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- donacionesFomentoLenguaCatalana: Donaciones para el fomento de la lengua catalana. Colectivo o condiciones: La donación debe ser dineraria y realizarse durante el periodo impositivo.; La entidad donataria debe tener por objeto el fomento de la lengua catalana y pertenecer a alguna de las categorías enumeradas en el apartado 1.; Pueden ser donatarias la Administración de la comunidad autónoma o sus entidades instrumentales dependientes cuya finalidad esencial sea el fomento de la lengua catalana.; Pueden ser donatarias la Universidad de las Illes Balears, los centros de investigación y los centros superiores de enseñanzas artísticas de la comunidad autónoma.; En el caso de las entidades sin finalidad lucrativa del artículo 2 y 3 de la Ley 49/2002, deben perseguir como fin exclusivo o principal el fomento de la lengua catalana en el territorio y estar inscritas en el Registro de Fundaciones de la Administración de la comunidad autónoma.; En el caso de las entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014, deben pertenecer a esa categoría.; La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.; En el caso de las entidades sin finalidad lucrativa, se exige además una resolución de la consejería competente en materia de política lingüística que declare que la entidad donataria verifica los requisitos.
+
+Texto oficial del artículo 5quater (Illes Balears):
+<<<
+1\. Se establece una deducción del 15 % de las donaciones dinerarias que se realicen durante el periodo impositivo, hasta el límite del 10 % de la cuota íntegra autonómica, a entidades que tengan por objeto el fomento de la lengua catalana, a favor de cualquiera de las siguientes entidades:
+
+a) La Administración de la comunidad autónoma de las Illes Balears o las entidades instrumentales que dependen de ella cuya finalidad esencial sea el fomento de la lengua catalana.
+
+b) La Universidad de las Illes Balears, los centros de investigación y los centros superiores de enseñanzas artísticas de la comunidad autónoma de las Illes Balears.
+
+c) Las entidades sin finalidad lucrativa a las que se refieren los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo, siempre que el fin exclusivo o principal que persigan sea en el territorio el fomento de la lengua catalana, y estén inscritas en el Registro de Fundaciones de la Administración de la comunidad autónoma de las Illes Balears.
+
+d) Las entidades parcialmente exentas del impuesto sobre sociedades a que se refiere el artículo 9.3 de la Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades.
+
+2\. La efectividad de dichas donaciones en cada periodo impositivo se deberá acreditar mediante un certificado de la entidad donataria.
+
+Asimismo, en los casos de la letra c) del apartado anterior, la aplicación de la deducción exige que la consejería competente en materia de política lingüística declare, mediante una resolución, que la entidad donataria verifica los requisitos establecidos en la citada letra c).
+
+3\. Esta deducción es incompatible con la deducción regulada en el artículo 5 bis del presente texto refundido.
+
+> <small>Se añade la letra d) al apartado 1 por la disposición final 3.2 de la Ley 18/2016, de 29 de diciembre. Ref. BOE-A-2017-558.</small>
+> <small>Se añade por la disposición final 2.5 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+>>>

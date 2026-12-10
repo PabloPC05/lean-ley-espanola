@@ -1,0 +1,135 @@
+{
+  "articulo": "6",
+  "deducciones": [
+    {
+      "id": "discapacidadFisicaOSensorialGrado33a65",
+      "nombre": "Deducción por discapacidad física o sensorial del 33 % al 64 %",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 88,
+        "tope": null,
+        "unidad": "persona",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.",
+        "Tener la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 33 % e inferior al 65 %.",
+        "En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las deducciones por distinta naturaleza de discapacidad son acumulables entre sí.",
+          "caso": "Un contribuyente con minusvalía física del 70 % y psíquica del 40 %: ¿suma 165 + 165 euros o solo una de ellas?"
+        },
+        {
+          "texto": "El apartado 2 solo regula la aplicación íntegra en tributación individual cuando hay mínimo por descendientes y no dice qué ocurre si no lo hay.",
+          "caso": "Dos cónyuges que tributan individualmente, con un hijo con discapacidad, pero sin derecho al mínimo por descendientes: ¿88 euros cada uno o repartidos?"
+        }
+      ]
+    },
+    {
+      "id": "discapacidadFisicaOSensorialGrado65OMas",
+      "nombre": "Deducción por discapacidad física o sensorial del 65 % o más",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "persona",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.",
+        "Tener la consideración legal de persona con discapacidad física o sensorial de grado igual o superior al 65 %.",
+        "En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las deducciones por distinta naturaleza de discapacidad son acumulables entre sí.",
+          "caso": "Un contribuyente con minusvalía física del 70 % y psíquica del 40 %: ¿suma 165 + 165 euros o solo una de ellas?"
+        },
+        {
+          "texto": "El apartado 2 solo regula la aplicación íntegra en tributación individual cuando hay mínimo por descendientes.",
+          "caso": "Dos cónyuges que tributan individualmente por un hijo con discapacidad del 75 % pero sin derecho al mínimo por descendientes: ¿165 euros cada uno o repartidos?"
+        }
+      ]
+    },
+    {
+      "id": "discapacidadPsiquicaGrado33OMas",
+      "nombre": "Deducción por discapacidad psíquica del 33 % o más",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "persona",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Ser contribuyente o, en su caso, miembro de la unidad familiar, residente en las Illes Balears.",
+        "Tener la consideración legal de persona con discapacidad psíquica de grado igual o superior al 33 %.",
+        "En caso de tributación individual, si los cónyuges tienen derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006, cada uno se aplica íntegramente la deducción."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Minusvalía psíquica de grado igual o superior al 33 %: 165 euros."},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las deducciones por distinta naturaleza de discapacidad son acumulables entre sí.",
+          "caso": "Un contribuyente con minusvalía psíquica del 40 % y física del 70 %: ¿suma 165 + 165 euros o solo una de ellas?"
+        },
+        {
+          "texto": "El texto no exige un grado superior al 33 % ni distingue grados de discapacidad psíquica.",
+          "caso": "Una persona con discapacidad psíquica del 33 % exacto: la ficha la incluye, pero el texto no aclara el redondeo o la acreditación del grado."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

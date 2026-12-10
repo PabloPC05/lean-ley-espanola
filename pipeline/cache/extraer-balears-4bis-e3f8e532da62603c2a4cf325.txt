@@ -1,0 +1,52 @@
+{
+  "articulo": "4bis",
+  "deducciones": [
+    {
+      "id": "aprendizajeExtraescolarIdiomas",
+      "nombre": "Aprendizaje extraescolar de idiomas extranjeros",
+      "apartados": ["4bis.1", "4bis.2", "4bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo que cursa los estudios a que se refiere el artículo 4 y que da derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "Los gastos deben destinarse al aprendizaje extraescolar de idiomas extranjeros de los hijos.",
+        "Los hijos deben cursar los estudios a que se refiere el artículo 4.",
+        "Solo se tienen en cuenta los hijos que, a su vez, den derecho al mínimo por descendientes regulado en el artículo 58 de la Ley 35/2006.",
+        "La aplicación de la deducción exige justificación documental mediante las facturas o los documentos equivalentes correspondientes.",
+        "Esas facturas o documentos equivalentes deben mantenerse a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite de 110 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto ordena prorratear la deducción por partes iguales entre los padres en tributación individual, pero no dice si el límite de 110 euros por hijo se reparte también o se aplica íntegro a cada uno.",
+          "caso": "Un hijo con 1.500 euros de gasto y ambos padres en tributación individual: si el límite se reparte, cada uno deduce 82,50 euros (la mitad de 1.500 por el 15 % = 112,50, topado en 55); si no se reparte, cada uno deduce 112,50 o 110 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

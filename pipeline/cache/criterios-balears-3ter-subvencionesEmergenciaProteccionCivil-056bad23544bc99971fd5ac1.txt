@@ -1,0 +1,22 @@
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": false,
+    "criterio": "tipoMedianoDeLaBaseLiquidableGeneral",
+    "pregunta": "El texto no dice si el «tipo mediano de gravamen» se mide sobre la base liquidable general o sobre el total de la base liquidable.",
+    "lectura_adoptada": "El tipo mediano de gravamen es el que corresponde a la base liquidable general, porque la subvención se integra en la base imponible general y el precepto se refiere al importe de la subvención «en la base liquidable».",
+    "lectura_alternativa": "El tipo mediano se mediría sobre el conjunto de la base liquidable (general más del ahorro); no es una lectura del precepto, sino del cálculo del tipo, que la ficha no obtiene y que resuelven las reglas generales del impuesto.",
+    "cambios": {},
+    "caso": "Con 10.000 euros de subvención y un tipo mediano de la base general del 20 % frente a un tipo mediano del conjunto del 22 %, la deducción sería 2.000 o 2.200 euros; la ficha no fija ese tipo, lo toma del impuesto, así que no hay dos lecturas de la norma que cambien el importe."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": false,
+    "criterio": "baseIgualAlImporteEnBaseLiquidableDelEjercicio",
+    "pregunta": "El texto no dice si, cuando solo una parte de la subvención queda en la base liquidable del ejercicio, se toma el importe íntegro o solo el comprendido en ella.",
+    "lectura_adoptada": "La base es solo el importe de la subvención comprendido en la base liquidable del ejercicio, tal como recoge el requisito de la ficha.",
+    "lectura_alternativa": "Se tomaría el importe íntegro de la subvención aunque se impute en varios ejercicios; el texto lo excluye al referirse al «importe de la subvención en la base liquidable», que es una magnitud anual.",
+    "cambios": {},
+    "caso": "Con una subvención de 10.000 euros imputada a dos ejercicios y un tipo mediano del 20 %, la ficha deduce 1.000 euros cada año (5.000 al 20 %), no 2.000 en el año de cobro."
+  }
+]}

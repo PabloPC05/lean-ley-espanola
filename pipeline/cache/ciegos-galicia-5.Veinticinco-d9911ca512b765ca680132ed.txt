@@ -1,0 +1,11 @@
+```json
+{"casos": [
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 400, "unidades": 1, "base_imponible": 25000, "hijos": 1}, "importe_esperado": 60, "razonamiento": "15 % x 400 = 60 < 105 (tope 1 descendiente); renta per cápita 25.000 <= 30.000"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 1500, "unidades": 2, "base_imponible": 28000, "hijos": 2}, "importe_esperado": 210, "razonamiento": "15 % x 1500 = 225, pero tope 105 x 2 descendientes = 210"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 300, "unidades": 1, "base_imponible": 30000, "hijos": 1}, "importe_esperado": 45, "razonamiento": "renta per cápita justo en el umbral (igual o inferior); 15 % x 300 = 45 < 105"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 300, "unidades": 1, "base_imponible": 30000.01, "hijos": 1}, "importe_esperado": 0, "razonamiento": "renta per cápita 30.000,01 > 30.000: no se cumple el requisito del apartado 4, deducción 0"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 700, "unidades": 1, "base_imponible": 24000, "compartida": true, "hijos": 1}, "importe_esperado": 52.5, "razonamiento": "15 % x 700 = 105, cabe en el tope 105; dos progenitores con derecho, prorrateo por partes iguales: 105 / 2 = 52,5"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 500, "unidades": 1, "base_imponible": 20000, "requisitos": false, "hijos": 1}, "importe_esperado": 0, "razonamiento": "el descendiente no da derecho al mínimo por descendientes y paga el progenitor con derecho a ese mínimo (apartado 2): 0"},
+  {"deduccion": "librosDeTextoYMaterialEscolar", "datos": {"gasto": 2500, "unidades": 2, "base_imponible": 29500, "conjunta": true, "hijos": 2}, "importe_esperado": 210, "razonamiento": "tributación conjunta: 15 % x 2500 = 375, tope 105 x 2 = 210"}
+]}
+```

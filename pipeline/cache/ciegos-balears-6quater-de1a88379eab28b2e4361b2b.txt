@@ -1,0 +1,23 @@
+```json
+{"casos": [
+  {"deduccion": "primerHijoAdoptado", "datos": {"base_imponible": 33000, "unidades": 1}, "importe_esperado": 900.00, "razonamiento": "Individual con base total 33.000 = límite exacto (no lo supera): 900 × 1 adopción de primer hijo = 900."},
+  {"deduccion": "primerHijoAdoptado", "datos": {"base_imponible": 33000.01, "unidades": 1}, "importe_esperado": 0.00, "razonamiento": "Base 33.000,01 supera en un céntimo el límite de 33.000 sin incremento aplicable: deducción 0."},
+  {"deduccion": "primerHijoAdoptado", "datos": {"conjunta": true, "base_imponible": 52800, "unidades": 1}, "importe_esperado": 900.00, "razonamiento": "Conjunta con base 52.800 = límite exacto: al ser conjunta no hay prorrateo y se aplica el importe completo de 900."},
+  {"deduccion": "primerHijoAdoptado", "datos": {"compartida": true, "base_imponible": 30000, "unidades": 1}, "importe_esperado": 450.00, "razonamiento": "Dos contribuyentes con derecho sin tributación conjunta: 900 prorrateado a partes iguales = 450 para cada uno."},
+
+  {"deduccion": "segundoHijoAdoptado", "datos": {"base_imponible": 39600, "familia_numerosa": true, "unidades": 1}, "importe_esperado": 1200.00, "razonamiento": "Familia numerosa: límite 33.000 × 1,20 = 39.600, base justo en el umbral: 1.200 por el segundo hijo adoptado."},
+  {"deduccion": "segundoHijoAdoptado", "datos": {"base_imponible": 39600.01, "familia_numerosa": true, "unidades": 1}, "importe_esperado": 0.00, "razonamiento": "Base 39.600,01 supera en un céntimo el límite incrementado de 39.600: deducción 0."},
+  {"deduccion": "segundoHijoAdoptado", "datos": {"compartida": true, "base_imponible": 31000, "unidades": 1}, "importe_esperado": 600.00, "razonamiento": "Base 31.000 dentro del límite individual; dos progenitores con derecho reparten 1.200 al 50 % = 600 cada uno."},
+  {"deduccion": "segundoHijoAdoptado", "datos": {"conjunta": true, "base_imponible": 52800, "unidades": 1, "hijos": 2}, "importe_esperado": 1200.00, "razonamiento": "Conjunta en el límite exacto de 52.800: la deducción es la suma de lo que correspondería a cada cónyuge, 600 + 600 = 1.200."},
+
+  {"deduccion": "tercerHijoAdoptado", "datos": {"base_imponible": 33000, "unidades": 1}, "importe_esperado": 1500.00, "razonamiento": "Base 33.000 justo en el límite individual: 1.500 por el tercer hijo adoptado."},
+  {"deduccion": "tercerHijoAdoptado", "datos": {"conjunta": true, "monoparental": true, "base_imponible": 63360, "unidades": 1}, "importe_esperado": 1500.00, "razonamiento": "Monoparental: límite conjunto 52.800 × 1,20 = 63.360, base en el umbral exacto: 1.500."},
+  {"deduccion": "tercerHijoAdoptado", "datos": {"requisitos": false, "base_imponible": 20000, "unidades": 1}, "importe_esperado": 0.00, "razonamiento": "Se trata de la adopción del hijo del cónyuge, supuesto excluido por el apartado 8: fuera del colectivo, deducción 0 aunque la renta esté muy por debajo del límite."},
+  {"deduccion": "tercerHijoAdoptado", "datos": {"compartida": true, "base_imponible": 25000, "unidades": 1}, "importe_esperado": 750.00, "razonamiento": "Dos contribuyentes con derecho sin conjunta: 1.500 / 2 = 750 para la parte de uno."},
+
+  {"deduccion": "cuartoHijoYSiguientesAdoptado", "datos": {"base_imponible": 33000, "unidades": 2}, "importe_esperado": 3600.00, "razonamiento": "Dos adopciones que ocupan el cuarto y el quinto lugar, base en el límite exacto de 33.000: 1.800 × 2 = 3.600."},
+  {"deduccion": "cuartoHijoYSiguientesAdoptado", "datos": {"conjunta": true, "familia_numerosa": true, "base_imponible": 63360.01, "unidades": 1}, "importe_esperado": 0.00, "razonamiento": "Base 63.360,01 supera en un céntimo el límite conjunto incrementado de 63.360: deducción 0."},
+  {"deduccion": "cuartoHijoYSiguientesAdoptado", "datos": {"conjunta": true, "base_imponible": 52800, "unidades": 1}, "importe_esperado": 1800.00, "razonamiento": "Conjunta en el límite exacto de 52.800 sin incremento: 1.800 por el cuarto hijo adoptado."},
+  {"deduccion": "cuartoHijoYSiguientesAdoptado", "datos": {"compartida": true, "base_imponible": 20000, "unidades": 1}, "importe_esperado": 900.00, "razonamiento": "Dos contribuyentes con derecho, declaraciones individuales: 1.800 prorrateado a partes iguales = 900 cada uno."}
+]}
+```

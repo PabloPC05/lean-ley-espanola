@@ -1,0 +1,66 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "que": "La ficha eleva el tope a 600 euros con dos o más hijos sin filtrar la edad de los hijos computados (solo exige edad hasta 3 en una condición general), mientras la guía exige que esos dos o más hijos tengan los tres o menos años para hacer cómputo.",
+      "cita_guia": "Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).",
+      "la_ley_apoya": "las_dos"
+    },
+    {
+      "ficha": "cuidadoHijosMenores",
+      "que": "La ficha se formaliza como deducción autónoma de 400 euros que no excluye a quien tiene dos o más hijos de 3 o menos años, de modo que podría acumularse a los 600 de la otra ficha (hasta 1.000 euros), mientras la guía fija un único límite máximo alternativo por declarante, 400 o 600.",
+      "cita_guia": "El límite máximo de la deducción es de:",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "hijosComputablesTopeSeiscientos",
+      "pregunta": "La ley eleva el tope a 600 euros «si tienen dos o más hijos» sin decir si esos hijos son solo los de tres o menos años o todos los hijos, incluidos los mayores.",
+      "lectura_guia": "Solo computan los hijos de tres o menos años a la fecha de devengo, tanto para generar el derecho como para el tope incrementado.",
+      "lectura_otra": "Computan todos los hijos, de cualquier edad, de modo que basta un hijo de 2 años y otro de 8 para elevar el tope a 600 euros.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [{ "dato": "edad", "comparacion": "hasta", "valor": 3 }],
+          [{ "dato": "hijos", "comparacion": "desde", "valor": 2 }, { "dato": "edad", "comparacion": "hasta", "valor": 3 }]
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          [{ "dato": "edad", "comparacion": "hasta", "valor": 3 }],
+          [{ "dato": "hijos", "comparacion": "desde", "valor": 2 }]
+        ],
+        "requisitos": [
+          "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
+          "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
+          "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+          "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social (el Sistema Especial para Empleados del Hogar del Régimen General)."
+        ]
+      },
+      "caso": "Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450).",
+      "cita_guia": "600 euros si se tienen dos o más hijos de 3 o menos años de edad."
+    },
+    {
+      "ficha": "cuidadoHijosMenores",
+      "criterio": "regimenDelEmpleadoDelHogar",
+      "pregunta": "La ley exige que la persona empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», sin nombrar el régimen concreto ni aclarar si vale cualquier alta.",
+      "lectura_guia": "Debe estar de alta en el Sistema Especial para Empleados del Hogar del Régimen General; otra alta distinta no da derecho a la deducción.",
+      "lectura_otra": "Basta cualquier alta en la Seguridad Social de quien presta el cuidado, incluida la de una empleada contratada en el Régimen General ordinario o como autónoma.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "requisitos": [
+          "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años por motivos de trabajo, por cuenta propia o ajena.",
+          "La edad de tres o menos años es la de los hijos y se mide en la fecha de devengo del impuesto.",
+          "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+          "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en cualquier régimen de la Seguridad Social por el que cotice por su actividad."
+        ]
+      },
+      "caso": "Gastos de 1.000 euros de una empleada dada de alta en el Régimen General ordinario, no en el Sistema Especial: la guía da 0 euros; la otra lectura da 300 euros (30 % de 1.000, bajo el tope de 400).",
+      "cita_guia": "Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social."
+    }
+  ],
+  "ejemplos": []
+}
+```

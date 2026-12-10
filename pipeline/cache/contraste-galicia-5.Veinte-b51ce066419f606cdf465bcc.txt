@@ -1,0 +1,120 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "que": "La ficha no incorpora ninguna condición temporal (condiciones vacías) mientras que la guía limita la deducción por adquisición a las viviendas compradas a partir del 1 de enero de 2021 y por rehabilitación a las obras iniciadas desde esa fecha, sin que el precepto transcrito fije fecha alguna.",
+      "cita_guia": "En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "que": "La ficha tampoco recoge aquí el umbral temporal que la guía añade para las obras de rehabilitación (inicio a partir del 1 de enero de 2021), umbral que el artículo no menciona.",
+      "cita_guia": "En el caso de rehabilitación de vivienda, por obras de rehabilitación iniciadas a partir del 1 de enero de 2021.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "limiteConjuntaViviendaHabitual",
+      "pregunta": "El artículo fija un máximo de 9.000 euros anuales sin decir si en tributación conjunta ese límite se comparte o se duplica por cada cónyuge.",
+      "lectura_guia": "El límite es único por declaración: 9.000 euros tanto en tributación individual como en conjunta.",
+      "lectura_otra": "El límite es por contribuyente, de modo que dos cónyuges que declaran conjuntamente pueden sumar 18.000 euros de base.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_individual": 9000,
+        "cuantia.tope_conjunta": 18000
+      },
+      "caso": "Matrimonio en declaración conjunta que satisface 18.000 euros por su vivienda habitual en una aldea modelo: con la guía la base se queda en 9.000 euros y la cuota en 1.350 euros; con la otra lectura la base sería 18.000 euros y la cuota 2.700 euros.",
+      "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "limiteConjuntaOtrasViviendas",
+      "pregunta": "El artículo fija un máximo de 4.500 euros anuales para las viviendas no habituales sin precisar si en tributación conjunta el tope se comparte o se duplica.",
+      "lectura_guia": "El tope de 4.500 euros es único por declaración, igual en individual que en conjunta.",
+      "lectura_otra": "El tope es por contribuyente, de modo que en conjunta la base puede llegar a 9.000 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_individual": 4500,
+        "cuantia.tope_conjunta": 9000
+      },
+      "caso": "Matrimonio en conjunta que paga 9.000 euros por una vivienda de uso esporádico en una aldea modelo: la guía da base 4.500 euros y cuota 675 euros; la otra lectura, base 9.000 euros y cuota 1.350 euros.",
+      "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "conceptoObrasRehabilitacionIva",
+      "pregunta": "El apartado 2 define las obras de rehabilitación solo con dos requisitos (permisos y reconstrucción estructural con el umbral del 25 %) y no dice qué norma completa el concepto en lo demás.",
+      "lectura_guia": "En todo lo no establecido expresamente, el concepto de obras de rehabilitación se completa con la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011).",
+      "lectura_otra": "El concepto se agota en los dos requisitos del apartado 2, sin remisión alguna a la normativa del IVA.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Para determinar el concepto de obras de rehabilitación, en todo lo no previsto expresamente se aplica la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011)."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Obra de consolidación estructural de 5.000 euros más obras de adecuación interior de 4.000 euros: si la remisión al IVA hace entrar también las de adecuación, la base son 9.000 euros y la cuota 1.350 euros; sin la remisión solo cuentan las estructurales, base 5.000 euros y cuota 750 euros.",
+      "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "conceptoObrasRehabilitacionIvaOtrasViviendas",
+      "pregunta": "La ley tampoco precisa, para las viviendas de uso esporádico, qué norma define las obras de rehabilitación al margen de los dos requisitos del apartado 2.",
+      "lectura_guia": "Se aplica supletoriamente la normativa del IVA para determinar qué es obra de rehabilitación.",
+      "lectura_otra": "Solo valen las obras que cumplan literalmente los requisitos a) y b) del apartado 2.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Para determinar el concepto de obras de rehabilitación, en todo lo no previsto expresamente se aplica la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011)."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Rehabilitación de 4.500 euros en vivienda esporádica, de los que 1.500 son obras no estructurales admitidas por el concepto del IVA: con la guía la base son 4.500 euros (tope) y la cuota 675 euros; sin remisión, base 3.000 euros y cuota 450 euros.",
+      "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "datos": {
+        "gasto": 12000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 30000,
+        "requisitos": true,
+        "compartida": false,
+        "cotitulares": 1
+      },
+      "importe": 1350,
+      "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "datos": {
+        "gasto": 6000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 30000,
+        "requisitos": true,
+        "compartida": false,
+        "cotitulares": 1
+      },
+      "importe": 675,
+      "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "datos": {
+        "gasto": 18000,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 45000,
+        "requisitos": true,
+        "compartida": true,
+        "cotitulares": 2
+      },
+      "importe": 1350,
+      "cita_guia": "El 15 por 100 de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas."
+    }
+  ]
+}

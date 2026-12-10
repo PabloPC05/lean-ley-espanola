@@ -1,0 +1,245 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+      "que": "La ficha concede los 360 euros también cuando el hijo es simplemente adoptado (su unidad habla de «hijo nacido en un parto múltiple o adoptado» y su primer requisito admite el parto múltiple «o» la adopción), mientras que la guía reserva los 360 euros por hijo al parto múltiple y mantiene los 300 euros para el hijo adoptado con renta alta.",
+      "cita_guia": "360 euros por hijo en caso de parto múltiple",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
+      "criterio": "incrementoMunicipiosEnEjerciciosSiguientes",
+      "pregunta": "La ley coloca el incremento del 20 % para residentes en municipios de menos de 5.000 habitantes en el apartado 1 y no lo reitera en el apartado 2: ¿alcanza también a los dos períodos impositivos siguientes, es decir, a las cuatro fichas de ese apartado?",
+      "lectura_guia": "Solo se aplica en el período del nacimiento o adopción: la guía lo enuncia una sola vez, tras la primera tabla, y no lo repite al regular los dos ejercicios siguientes.",
+      "lectura_otra": "Se aplica igualmente en los dos ejercicios siguientes, porque el incremento se formula sobre «la deducción» y no sobre un período concreto.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "habitantes_municipio",
+                "comparacion": "menor_que",
+                "valor": 5000
+              }
+            ],
+            "aumento_porcentaje": 20
+          },
+          {
+            "si": [
+              {
+                "dato": "grado_discapacidad",
+                "comparacion": "desde",
+                "valor": 33
+              }
+            ],
+            "aumento_porcentaje": 100
+          }
+        ]
+      },
+      "caso": "Hijo nacido en 2024, residentes en un municipio de 3.000 habitantes y base imponible menos mínimos de 20.000 euros en 2025: 360 euros si el 20 % solo alcanza al año del nacimiento, 432 euros si alcanza también a los dos siguientes.",
+      "cita_guia": "Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+      "criterio": "partoMultipleSustituyeCuantiaBase",
+      "pregunta": "¿Los 360 euros del parto múltiple sustituyen a los 300 euros o se suman a ellos, teniendo en cuenta que la formalización los ha separado en dos fichas con el mismo supuesto de hecho y el mismo límite de renta?",
+      "lectura_guia": "Sustituyen: la guía presenta 300 euros por hijo y 360 euros por hijo como dos importes alternativos de la misma tabla, uno para cada supuesto.",
+      "lectura_otra": "Se acumulan: la ficha general aporta 300 euros y la de parto múltiple otros 360, es decir, 660 euros por hijo.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.por_unidad": 660
+      },
+      "caso": "Parto de mellizos con base imponible menos mínimos de 25.000 euros: 720 euros (360 × 2) con la lectura de la guía, 1.320 euros (660 × 2) si se acumulan las dos fichas.",
+      "cita_guia": "360 euros por hijo en caso de parto múltiple"
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "criterio": "duplicacionDiscapacidadEnEjerciciosSiguientes",
+      "pregunta": "El apartado 4 no precisa si la duplicación por discapacidad del hijo nacido o adoptado alcanza a las cuantías del apartado 2.",
+      "lectura_guia": "Sí alcanza: la guía duplica «las cuantías fijadas para esta deducción en los puntos anteriores», en plural, y lo dice después de exponer las dos tablas.",
+      "lectura_otra": "Solo alcanza al período del nacimiento o adopción, por simetría con el incremento del 20 % del apartado 1, que se agota en ese período.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": []
+      },
+      "caso": "Hijo nacido en 2024 con grado de discapacidad del 33 % y base imponible menos mínimos de 25.000 euros en 2025: 600 euros con la guía, 300 euros si la duplicación no pasa al apartado 2.",
+      "cita_guia": "Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 por 100."
+    },
+    {
+      "ficha": "nacimientoOAdopcionSegundoHijoRentaBaja",
+      "criterio": "computoOrdenHijos",
+      "pregunta": "La ley no dice con qué hijos se cuenta el número de orden (solo los nacidos en el período, todos los que conviven, los de ambos progenitores) ni si el criterio cambia en declaración conjunta.",
+      "lectura_guia": "Se aplican los mismos criterios que para el mínimo por descendientes, idénticos en declaración individual y conjunta.",
+      "lectura_otra": "Solo cuentan los hijos nacidos o adoptados en el propio período impositivo.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "dato": "hijos",
+            "criterio": "mismo_que_minimo_por_descendientes"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "dato": "hijos",
+            "criterio": "solo_hijos_nacidos_o_adoptados_en_el_periodo"
+          }
+        ]
+      },
+      "caso": "Matrimonio con un hijo de 2019 y un hijo nacido en 2025, base imponible menos mínimos de 20.000 euros: 1.200 euros si el nacido en 2025 es el segundo hijo según el mínimo por descendientes, 360 euros si solo se cuentan los nacidos en el período.",
+      "cita_guia": "Para determinar el número de orden de los hijos, tanto en declaración conjunta como individual se tendrán en cuenta los mismos criterios que para la aplicación del mínimo por descendientes."
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "criterio": "topeRentaEjerciciosSiguientes",
+      "pregunta": "El apartado 2.a) exige que la base imponible menos mínimos «esté comprendida entre 22.000,01 y 31.000 euros», pero no dice qué ocurre por encima de 31.000 euros.",
+      "lectura_guia": "Por encima de 31.000 euros la deducción es de 0 euros, fila que la segunda tabla recoge expresamente.",
+      "lectura_otra": "No hay tope superior: quien supera 31.000 euros sigue deduciendo 300 euros, porque ese apartado no fija límite máximo.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "limite_renta.individual": null
+      },
+      "caso": "Hijo nacido en 2023 y base imponible menos mínimos de 32.000 euros en 2025: 0 euros con la guía, 300 euros si se prescinde del tope.",
+      "cita_guia": "Más de 31.000 euros | 0 euros"
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "criterio": "acreditacionDiscapacidad",
+      "pregunta": "La ley exige que el hijo tenga «reconocido» un grado de discapacidad igual o superior al 33 %, pero no dice con qué documento se acredita, en qué fecha debe estar reconocido ni si equivalen otros reconocimientos.",
+      "lectura_guia": "Debe estar reconocido a la fecha de devengo mediante resolución del órgano competente en servicios sociales, y se tiene por acreditado el 33 % en los pensionistas de incapacidad permanente total, absoluta o gran invalidez y en los de clases pasivas, y el 65 % en la incapacidad declarada judicialmente y en la dependencia severa y gran dependencia.",
+      "lectura_otra": "Basta con que el dato del grado conste en la declaración, sin exigir resolución ni fijar la fecha de devengo como momento de acreditación.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 33,
+            "acreditacion": "resolucion_organo_servicios_sociales_a_fecha_devengo"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": []
+      },
+      "caso": "Perceptor de una pensión de incapacidad permanente absoluta, sin resolución de grado, con un hijo nacido en 2025 y base imponible menos mínimos de 25.000 euros: 600 euros si se sigue la guía, 300 euros si solo se admite la resolución de grado.",
+      "cita_guia": "El grado de discapacidad deberá estar referido a la fecha de devengo del impuesto (normalmente, el 31 de diciembre) y reconocido mediante resolución expedida por el órgano competente en materia de servicios sociales."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "base_imponible": 25000,
+        "hijos": 1,
+        "habitantes_municipio": 20000
+      },
+      "importe": 300,
+      "cita_guia": "300 euros por hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "base_imponible": 25000,
+        "hijos": 1,
+        "habitantes_municipio": 3000
+      },
+      "importe": 360,
+      "cita_guia": "Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "base_imponible": 25000,
+        "hijos": 1,
+        "grado_discapacidad": 33
+      },
+      "importe": 600,
+      "cita_guia": "Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 por 100."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+      "datos": {
+        "base_imponible": 25000,
+        "hijos": 2
+      },
+      "importe": 720,
+      "cita_guia": "360 euros por hijo en caso de parto múltiple"
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaBaja",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 1
+      },
+      "importe": 360,
+      "cita_guia": "360 euros el 1er hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionSegundoHijoRentaBaja",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 2
+      },
+      "importe": 1200,
+      "cita_guia": "1.200 euros el 2do hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionTercerHijoRentaBaja",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 3
+      },
+      "importe": 2400,
+      "cita_guia": "2.400 euros el 3er hijo y ss."
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "datos": {
+        "base_imponible": 28000,
+        "hijos": 1
+      },
+      "importe": 300,
+      "cita_guia": "Entre 22.000,01 y 31.000 euros | 300 euros por hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "datos": {
+        "base_imponible": 32000,
+        "hijos": 1
+      },
+      "importe": 0,
+      "cita_guia": "Más de 31.000 euros | 0 euros"
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaBaja",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 1
+      },
+      "importe": 360,
+      "cita_guia": "360 euros el 1er hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesSegundoHijo",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 2
+      },
+      "importe": 1200,
+      "cita_guia": "1.200 euros el 2do hijo"
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesTercerHijo",
+      "datos": {
+        "base_imponible": 18000,
+        "hijos": 3
+      },
+      "importe": 2400,
+      "cita_guia": "2.400 euros el 3er hijo y ss."
+    }
+  ]
+}

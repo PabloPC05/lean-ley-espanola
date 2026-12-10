@@ -1,0 +1,84 @@
+{
+  "articulo": "5.Veinticinco",
+  "deducciones": [
+    {
+      "id": "librosDeTextoYMaterialEscolar",
+      "nombre": "Adquisición de libros de texto y material escolar",
+      "apartados": ["5.Veinticinco.1", "5.Veinticinco.2", "5.Veinticinco.3", "5.Veinticinco.4", "5.Veinticinco.5", "5.Veinticinco.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 105,
+        "unidad": "descendiente matriculado en centros docentes sostenidos con fondos públicos",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "renta per cápita de la unidad familiar, calculada dividiendo la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables",
+        "individual": 30000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Los libros de texto deben estar editados para educación primaria, educación secundaria obligatoria o educación especial, y el material escolar debe destinarse a dichos niveles educativos.",
+        "Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.",
+        "Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
+        "En el cálculo de los miembros computables de la unidad familiar computan por dos los miembros que acrediten una discapacidad igual o superior al 33 % o la percepción de una pensión de la Seguridad Social por incapacidad permanente total, absoluta o gran invalidez, o la equivalente de clases pasivas.",
+        "El gasto se acredita mediante factura detallada de los bienes adquiridos y justificante del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pagos electrónicos instantáneos autorizadas en España.",
+        "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra la adquisición de estos libros de texto y material escolar y que se refiera al mismo curso escolar, en particular la participación en el fondo solidario de libros de texto y las ayudas de la consejería competente en materia de educación.",
+        "Si más de un contribuyente tiene derecho a la deducción, se aplican las reglas de prorrateo, convivencia y demás límites previstos en la normativa estatal del impuesto sobre la renta de las personas físicas.",
+        "Las categorías o elementos de material escolar incluibles y sus límites se concretarán mediante orden de la persona titular de la consejería competente en materia de hacienda."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades satisfechas"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "La deducción tendrá como límite 105 euros por descendiente matriculado."},
+        {"campo": "limite_renta.individual", "literal": "se exigirá que la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no concreta qué categorías o elementos de material escolar son deducibles ni sus límites, que se remiten a una orden de la consejería competente en materia de hacienda.",
+          "caso": "Si la orden no incluye la ropa y el calzado deportivo para educación física, ese gasto no podría deducirse aunque el apartado 1 lo mencione expresamente."
+        },
+        {
+          "texto": "El texto se remite a la normativa estatal para el prorrateo y la convivencia sin fijar regla propia, y no aclara qué ocurre cuando solo uno de los progenitores satisface las facturas pero ambos tienen derecho a la deducción.",
+          "caso": "Dos progenitores con derecho a la deducción y facturas pagadas íntegramente por uno de ellos: el texto no permite saber si el 15 % se prorratea por mitades o lo aplica íntegro quien pagó."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "discapacidad",
+      "motivo": "El grado de discapacidad igual o superior al 33 % del apartado 4 no condiciona el acceso a la deducción ni su cuantía: solo hace que ese miembro compute por dos en el cálculo de la renta per cápita de la unidad familiar, por lo que no se estructura como condición ni como incremento."
+    },
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "La incompatibilidad del apartado 5 se refiere a becas o ayudas públicas por el mismo curso escolar, no a otras deducciones de esta norma, por lo que no genera entradas en incompatible_con."
+    },
+    {
+      "disparador": "medios_de_pago_factura",
+      "motivo": "El apartado 6 detalla los medios de pago admitidos y la factura detallada, pero no fija ninguna cifra ni regla de cálculo: solo un requisito de acreditación."
+    }
+  ]
+}

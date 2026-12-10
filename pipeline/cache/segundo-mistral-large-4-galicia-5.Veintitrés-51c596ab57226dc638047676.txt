@@ -1,0 +1,30 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "alta",
+      "motivo": "La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "La ficha declara condiciones vacías y omite los requisitos del apartado 3: vivienda vacía al menos un año antes del contrato, precio mensual máximo de 700 € (incluidos anejos), arrendatario que no sea cónyuge ni pariente hasta tercer grado inclusive, y tope de tres viviendas arrendables por contribuyente (excluidos garajes, trasteros y vivienda habitual), además de la regla del apartado 4 sobre duración mínima de tres años."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "incompatible_con está vacío aunque la guía AEAT establece un orden de aplicación entre esta deducción y la deducción gallega por gastos de adecuación de un inmueble vacío con destino al arrendamiento (se aplica primero la de importe inferior)."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "prorrateoSoloEntreCoproprietarios",
+      "valido": false,
+      "nota": "La ambigüedad es real en el texto legal (el apartado 2 solo menciona la propiedad, en tensión con el apartado 1 que incluye a usufructuarios), pero no es un criterio sin fuente AEAT: la guía resuelve que el prorrateo se hace por el porcentaje de participación en la plena propiedad o en el usufructo; la lectura por defecto de la ficha (y su cambio a se_prorratea=false) es incorrecta, y la lectura alternativa tampoco es exacta, porque un usufructuario parcial prorratea por su porcentaje de usufructo (p. ej., 60 % → 300 €), no deduce siempre los 500 € íntegros."
+    }
+  ]
+}
+```

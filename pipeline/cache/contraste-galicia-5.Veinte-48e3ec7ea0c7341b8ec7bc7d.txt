@@ -1,0 +1,123 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "que": "La ficha no exige fecha a la inversión, mientras que la guía limita la deducción a las viviendas adquiridas desde el 1 de enero de 2021 y a las obras iniciadas desde esa fecha.",
+      "cita_guia": "En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "que": "La ficha no exige fecha a la inversión, mientras que la guía limita la deducción a las viviendas adquiridas desde el 1 de enero de 2021 y a las obras iniciadas desde esa fecha.",
+      "cita_guia": "En el caso de rehabilitación de vivienda, por obras de rehabilitación iniciadas a partir del 1 de enero de 2021.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "que": "La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003.",
+      "cita_guia": "el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "que": "La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003.",
+      "cita_guia": "el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "baseMaximaConjuntaNoSeDuplica",
+      "pregunta": "La ley fija la base máxima de 9.000 euros «anuales» sin decir si ese tope se duplica cuando la unidad familiar tributa de forma conjunta.",
+      "lectura_guia": "El tope de 9.000 euros es único por declaración y no se eleva en tributación conjunta.",
+      "lectura_otra": "El tope es por contribuyente, de modo que en tributación conjunta la base máxima ascendería a 18.000 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 18000
+      },
+      "caso": "Matrimonio en tributación conjunta que satisface 12.000 euros por su vivienda habitual: con la guía la base es 9.000 y la deducción 1.350 euros; con la otra lectura la base sería 12.000 y la deducción 1.800 euros.",
+      "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "baseMaximaConjuntaNoSeDuplica",
+      "pregunta": "La ley fija la base máxima de 4.500 euros «anuales» para la vivienda no habitual sin decir si ese tope se duplica en tributación conjunta.",
+      "lectura_guia": "El tope de 4.500 euros es único por declaración y no se eleva en tributación conjunta.",
+      "lectura_otra": "El tope es por contribuyente, de modo que en tributación conjunta la base máxima ascendería a 9.000 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_conjunta": 9000
+      },
+      "caso": "Matrimonio en tributación conjunta que satisface 6.000 euros por una segunda vivienda en aldea modelo: con la guía la base es 4.500 y la deducción 675 euros; con la otra lectura la base sería 6.000 y la deducción 900 euros.",
+      "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta."
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "conceptoRehabilitacionSegunIva",
+      "pregunta": "La ley define las obras de rehabilitación solo por sus dos requisitos (permisos y reconstrucción con coste superior al 25 %) y deja abierto qué otras obras o actuaciones entran en el concepto.",
+      "lectura_guia": "En todo lo no expresamente establecido, el concepto de obras de rehabilitación se completa con la normativa del IVA (artículo 3.Seis del Decreto Legislativo 1/2011).",
+      "lectura_otra": "El concepto se agota en los dos requisitos del apartado 2, sin remisión a la normativa del IVA, de modo que cualquier obra que los cumpla es rehabilitación.",
+      "cambios_para_guia": {
+        "requisitos[8]": "En lo no expresamente establecido, el concepto de obras de rehabilitación se determina conforme a la normativa reguladora del IVA (artículo 3.Seis del Decreto Legislativo 1/2011)."
+      },
+      "cambios_para_otra": {},
+      "caso": "Vivienda comprada por 80.000 euros con 20.000 de suelo (base del test 60.000, 25 % = 15.000) y obras de 20.000 euros que superan el umbral pero no encajan en el concepto de rehabilitación del IVA: con la guía la deducción es 0 euros; con la lectura literal del apartado 2, 15 % de 20.000 = 3.000 euros.",
+      "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido"
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "conceptoRehabilitacionSegunIva",
+      "pregunta": "La ley define las obras de rehabilitación solo por sus dos requisitos (permisos y reconstrucción con coste superior al 25 %) y deja abierto qué otras obras o actuaciones entran en el concepto.",
+      "lectura_guia": "En todo lo no expresamente establecido, el concepto de obras de rehabilitación se completa con la normativa del IVA (artículo 3.Seis del Decreto Legislativo 1/2011).",
+      "lectura_otra": "El concepto se agota en los dos requisitos del apartado 2, sin remisión a la normativa del IVA, de modo que cualquier obra que los cumpla es rehabilitación.",
+      "cambios_para_guia": {
+        "requisitos[8]": "En lo no expresamente establecido, el concepto de obras de rehabilitación se determina conforme a la normativa reguladora del IVA (artículo 3.Seis del Decreto Legislativo 1/2011)."
+      },
+      "cambios_para_otra": {},
+      "caso": "Vivienda esporádica comprada por 80.000 euros con 20.000 de suelo (base del test 60.000, 25 % = 15.000) y obras de 20.000 euros que superan el umbral pero no son rehabilitación según el IVA: con la guía la deducción es 0 euros; con la lectura literal, 15 % de 20.000 = 3.000 euros.",
+      "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido"
+    },
+    {
+      "ficha": "aldeasModeloViviendaHabitual",
+      "criterio": "identificacionDeduccionesIncompatibles",
+      "pregunta": "La ley declara la deducción incompatible, para las mismas inversiones, con las de los números trece y dieciocho, pero no identifica en el texto qué deducciones son.",
+      "lectura_guia": "El número trece es la deducción por instalaciones de climatización y/o agua caliente sanitaria con energías renovables para autoconsumo y el dieciocho la de obras de mejora de eficiencia energética en edificios o viviendas unifamiliares.",
+      "lectura_otra": "Los números remiten a las deducciones tal como quedan numeradas en el artículo 5 del texto refundido, de modo que sin el articulado completo no puede cerrarse la lista de incompatibilidades.",
+      "cambios_para_guia": {
+        "condiciones[0]": {
+          "tipo": "incompatibilidad",
+          "con": [
+            "instalacionesClimatizacionAcsRenovables",
+            "obrasMejoraEficienciaEnergetica"
+          ]
+        }
+      },
+      "cambios_para_otra": {},
+      "caso": "Inversión de 20.000 euros en la aldea modelo con la que además se aplican 1.200 euros por climatización renovable: con la guía se pierde la deducción de aldeas (3.000 euros) y solo caben los 1.200; con la otra lectura ambas cabrían y la suma sería 4.200 euros.",
+      "cita_guia": "Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”."
+    },
+    {
+      "ficha": "aldeasModeloOtrasViviendas",
+      "criterio": "identificacionDeduccionesIncompatibles",
+      "pregunta": "La ley declara la deducción incompatible, para las mismas inversiones, con las de los números trece y dieciocho, pero no identifica en el texto qué deducciones son.",
+      "lectura_guia": "El número trece es la deducción por instalaciones de climatización y/o agua caliente sanitaria con energías renovables para autoconsumo y el dieciocho la de obras de mejora de eficiencia energética en edificios o viviendas unifamiliares.",
+      "lectura_otra": "Los números remiten a las deducciones tal como quedan numeradas en el artículo 5 del texto refundido, de modo que sin el articulado completo no puede cerrarse la lista de incompatibilidades.",
+      "cambios_para_guia": {
+        "condiciones[0]": {
+          "tipo": "incompatibilidad",
+          "con": [
+            "instalacionesClimatizacionAcsRenovables",
+            "obrasMejoraEficienciaEnergetica"
+          ]
+        }
+      },
+      "cambios_para_otra": {},
+      "caso": "Segunda vivienda en aldea modelo con 6.000 euros satisfechos y 800 euros aplicados por eficiencia energética: con la guía se pierde la deducción de aldeas (675 euros) y solo caben los 800; con la otra lectura ambas cabrían y la suma sería 1.475 euros.",
+      "cita_guia": "Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”."
+    }
+  ],
+  "ejemplos": []
+}
+```

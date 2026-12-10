@@ -1,0 +1,57 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- descendientesEstudiosSuperioresFueraDeLaIsla: Descendientes que cursan estudios superiores fuera de la isla de residencia. Una unidad es: descendiente que dependa económicamente del contribuyente y curse estudios superiores fuera de la isla del archipiélago balear en que esté su residencia habitual. Colectivo o condiciones: El descendiente depende económicamente del contribuyente.; El descendiente cursa estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio considerado educación superior por la legislación orgánica estatal en materia de educación.; Los estudios se cursan fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.; La deducción se aplica en la declaración del ejercicio en el que se empieza el curso académico.; Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.; Los estudios deben completar un curso académico o un mínimo de treinta créditos.; El descendiente que genera el derecho no puede obtener durante el ejercicio rentas superiores a 8.000 euros.
+
+Texto oficial del artículo 4ter (Illes Balears):
+<<<
+1\. Se establece una deducción de 1.800 euros por cada descendente que dependa económicamente del contribuyente y curse, fuera de la isla del archipiélago balear en que se encuentre la residencia habitual del contribuyente, estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio que, de acuerdo con la legislación orgánica estatal en materia de educación, se considere educación superior, con el límite del 50 % de la cuota íntegra autonómica. La deducción se aplica a la declaración del ejercicio en el que se empieza el curso académico.
+
+2\. A efectos de aplicar esta deducción, solo se podrán tener en cuenta los descendientes que, a su vez, dan derecho al mínimo por descendientes que regula el artículo 58 de la Ley 35/2006.
+
+Si los descendientes conviven con dos o más ascendientes y estos tributan de manera individual, la deducción se prorrateará por partes iguales en la declaración de cada uno.
+
+3\. Esta deducción no será aplicable en los siguientes casos:
+
+a) Cuando los estudios no completen un curso académico o un mínimo de treinta créditos.
+
+b) Cuando la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta.
+
+c) Cuando el descendiente que genera el derecho a la deducción obtenga durante el ejercicio rentas superiores a 8.000 euros.
+
+> <small>Se modifica por el art. 5 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.7 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 3 por la disposición final 2.5 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.1 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

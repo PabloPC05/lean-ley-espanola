@@ -1,0 +1,53 @@
+{
+  "articulo": "5ter",
+  "deducciones": [
+    {
+      "id": "donacionesCesionesYConveniosMecenazgoDeportivo",
+      "nombre": "Donaciones, cesiones de uso, comodatos y convenios de colaboración en mecenazgo deportivo",
+      "apartados": ["5ter.1", "5ter.2", "5ter.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "La donación, la cesión de uso o el contrato de comodato debe realizarse de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, por la que se regula el mecenazgo deportivo y se establecen medidas tributarias.",
+        "El convenio de colaboración debe efectuarse de acuerdo con lo dispuesto en la Ley 6/2015, de 30 de marzo, por la que se regula el mecenazgo deportivo y se establecen medidas tributarias.",
+        "La deducción se aplica sobre las cuantías en que se valoran las donaciones, las cesiones de uso o los comodatos, y sobre las cuantías satisfechas en virtud de los convenios de colaboración."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 15% de las cuantías en que se valoren las donaciones"},
+        {"campo": "cuantia.tope_individual", "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."},
+        {"campo": "limite_renta.individual", "literal": "no exceda de la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el prorrateo por días de la cesión de uso o comodato inferior al año se aplica sobre el límite de 660 euros o sobre la base de la deducción, ni si ese prorrateo atiende a los días de duración de la cesión o a los días del período anual.",
+          "caso": "Comodato de seis meses por valor de 10.000 euros: si el prorrateo recae sobre el tope, la deducción máxima sería 330 euros; si no recae sobre el tope, sería 1.500 euros, limitados a 660 euros."
+        },
+        {
+          "texto": "El texto no indica cómo se computan los tres ejercicios máximos cuando la cesión o el comodato supera un año, ni qué ocurre en el ejercicio en que se agota ese plazo.",
+          "caso": "Comodato de cinco años: no se precisa si la deducción se aplica en los tres primeros ejercicios o en tres cualesquiera elegidos por el contribuyente."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

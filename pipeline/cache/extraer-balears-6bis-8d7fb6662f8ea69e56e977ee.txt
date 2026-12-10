@@ -1,0 +1,257 @@
+{
+  "articulo": "6bis",
+  "deducciones": [
+    {
+      "id": "deduccionCuidadoDescendientesMenoresSeisAnios",
+      "nombre": "Deducción por gastos de cuidado de descendientes menores de seis años",
+      "apartados": ["6bis.1", "6bis.2", "6bis.3", "6bis.4", "6bis.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Los gastos deben corresponder a estancias en escuelas infantiles o guarderías, a servicio de custodia, comedor o actividades extraescolares en centros educativos, o a la contratación laboral de una persona para cuidar del menor.",
+        "Los descendientes o acogidos deben ser menores de seis años.",
+        "Los contribuyentes deben desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de actividades económicas.",
+        "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el supuesto de contratación de una persona empleada, esta debe estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.",
+        "Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, si nacen o son adoptados a lo largo del año, o si los menores son acogidos a lo largo del año, el límite máximo de la deducción se prorratea por los días en que han sido menores de seis años."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 40 %, con un límite de 660 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "Se establece una deducción del 40 %, con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El apartado 5 ordena prorratear el límite máximo «por la suma del número de días» en que los menores han sido menores de seis años, pero no fija la fórmula ni el denominador.", "caso": "Un hijo cumple seis años el 1 de julio: no se sabe si el tope pasa a ser 660 × 182/365 o 660 × 182/366, ni si el prorrateo se redondea."},
+        {"texto": "El incremento de los límites de renta por familia numerosa o monoparental se sitúa en el apartado 6, pero modifica los límites de la letra b) del apartado 2, que son los de esta deducción general; el texto no aclara si el 40 % también goza de los límites incrementados.", "caso": "Familia numerosa con base imponible total de 35.000 euros en tributación individual: con el límite general no deduce nada; con el incremento del 20 % sí tendría derecho."}
+      ]
+    },
+    {
+      "id": "deduccionCuidadoDescendientesCincuentaPorCiento",
+      "nombre": "Deducción por gastos de cuidado de descendientes menores de seis años para determinados colectivos",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "menor_que", "valor": 36},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
+          {"dato": "familia_numerosa"},
+          {"dato": "monoparental"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad y el grado de discapacidad son los del contribuyente.",
+        "También tiene derecho el contribuyente que tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas.",
+        "También tiene derecho el trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia que corresponda un mínimo de 183 días a lo largo del periodo impositivo.",
+        "La familia numerosa o monoparental debe integrarse en los términos de los artículos 6 y 7.7 de la Ley 8/2018, de 13 de julio.",
+        "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.",
+        "Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "Cuando el contribuyente sea menor de 36 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "tenga reconocido un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {"texto": "El supuesto de tener derecho al mínimo por discapacidad de ascendientes o descendientes no precisa de quién es la discapacidad ni su grado, por lo que no se puede comprobar con el dato de grado de discapacidad del contribuyente.", "caso": "Contribuyente de 40 años sin discapacidad propia cuyo hijo tiene un grado reconocido del 40 %: el texto parece darle derecho, pero la ficha solo comprueba la discapacidad del contribuyente."},
+        {"texto": "No se aclara si los colectivos de esta variante agotan el derecho o si un contribuyente que cumple varias condiciones acumula porcentajes; el texto da un único 50 % con máximo de 900 euros anuales.", "caso": "Contribuyente de 30 años con discapacidad del 40 % y familia numerosa: no se sabe si el máximo se eleva por acumular condiciones."}
+      ]
+    },
+    {
+      "id": "deduccionCuidadoDescendientesFamiliaNumerosa",
+      "nombre": "Deducción por gastos de cuidado de descendientes menores de seis años, familia numerosa",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "familia_numerosa"}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.",
+        "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.",
+        "Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si el incremento del 20 % de los límites de renta beneficia también a la deducción del 40 % de la ficha general o solo al 50 % del apartado 6, donde está escrito.", "caso": "Familia numerosa con base imponible total de 38.000 euros en tributación individual que no cumple ninguna otra condición del apartado 6."}
+      ]
+    },
+    {
+      "id": "deduccionCuidadoDescendientesFamiliaNumerosaEspecial",
+      "nombre": "Deducción por gastos de cuidado de descendientes menores de seis años, familia numerosa de categoría especial",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 30,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "familia_numerosa_especial"}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.",
+        "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.",
+        "Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el 30 % de la categoría especial sustituye al 20 % general o se acumula a él.", "caso": "Familia numerosa de categoría especial con base imponible total de 40.000 euros en tributación individual: el límite sería 42.900 con incremento del 30 % o 46.200 si se acumulan 20 % y 30 %."}
+      ]
+    },
+    {
+      "id": "deduccionCuidadoDescendientesFamiliaMonoparental",
+      "nombre": "Deducción por gastos de cuidado de descendientes menores de seis años, familia monoparental",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "monoparental"}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 13 de julio.",
+        "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.",
+        "Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"}
+      ],
+      "dudas": [
+        {"texto": "El texto no indica si el incremento del 20 % de los límites se aplica también cuando la familia monoparental no cumple ninguna otra condición del apartado 6, ni si es compatible con el incremento por familia numerosa.", "caso": "Familia monoparental con base imponible total de 36.000 euros en tributación individual: con el límite general no deduce y con el incremento del 20 % sí."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "mejoraCalidadSostenibilidadVivienda", "datos": {"gasto": 6000, "unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 3000.00, "razonamiento": "50% x min(6.000, 10.000) = 3.000; base imponible individual de 33.000 no supera el umbral (el límite es «no podrá superar»), así que la deducción procede íntegra."},
+  {"deduccion": "mejoraCalidadSostenibilidadVivienda", "datos": {"gasto": 14000, "unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0.00, "razonamiento": "Base 33.000,01 supera por un céntimo el umbral individual de 33.000 y excluye la deducción; sin ese exceso habría sido 50% x 10.000 (tope) = 5.000 pese a gastar 14.000."},
+  {"deduccion": "mejoraCalidadSostenibilidadVivienda", "datos": {"gasto": 12000, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 5000.00, "razonamiento": "Tributación conjunta con base 52.800 (justo en el umbral de 52.800): 50% x min(12.000, 10.000) = 5.000, el exceso de 2.000 queda fuera por el tope."},
+  {"deduccion": "mejoraCalidadSostenibilidadVivienda", "datos": {"gasto": 8000, "unidades": 1, "conjunta": true, "base_imponible": 45000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Cumple cifras (base 45.000 < 52.800; 50% x 8.000 = 4.000), pero al ser arrendador incumple un requisito no numérico (falta la fianza o repercute la inversión), luego la deducción es 0."}
+]}
+```

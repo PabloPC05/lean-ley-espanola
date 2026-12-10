@@ -1,0 +1,137 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "inversionEmpresasEnExpansionMab",
+  "nombre": "Inversión en acciones de entidades del segmento de empresas en expansión del mercado alternativo bolsista",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": null,
+   "tope_individual": 4000,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": "deducción total calculada, prorrateada en cuatro ejercicios",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 4,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.",
+   "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+   "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.",
+   "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+   "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+   "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento de tres años, contado desde la fecha de adquisición de la participación.",
+   "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+   "El incumplimiento de los requisitos comporta la pérdida del beneficio fiscal."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Once):
+<<<
+Once. Deducción por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite de 4.000 euros, el 15 % de las cantidades invertidas durante el ejercicio en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.
+
+La deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes.
+
+2\. Para poder aplicar la deducción a que se refiere el apartado 1 han de cumplirse los requisitos siguientes:
+
+a) La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.
+
+b) Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.
+
+c) La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia, y no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con lo dispuesto por el artículo 4.8.º Dous.a) de la Ley 19/1991, de 6 de junio, del impuesto sobre el patrimonio.
+
+Los requisitos indicados en las letras a) y c) anteriores deberán cumplirse durante todo el plazo de mantenimiento indicado en la letra b), contado desde la fecha de adquisición de la participación.
+
+d) Las operaciones en que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual ha de especificarse la identidad de los inversores y el importe de la inversión respectiva.
+
+3\. El incumplimiento de los requisitos anteriores comporta la pérdida del beneficio fiscal.
+
+4\. La deducción contenida en este apartado resultará incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista
+Normativa: Art. 5.Once Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 15 por 100 de las cantidades invertidas durante el ejercicio en la adquisición de ac­ciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del seg­mento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.
+
+El límite máximo de la deducción es de 4.000 euros.
+
+La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la inversión y en los tres ejercicios siguientes.
+
+Requisitos para la aplicación de la deducción
+
+La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 por 100 de su capital social.
+
+Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un período de tres años, como mínimo.
+
+La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia, y no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con lo dispuesto por el artículo 4.8. Dos. a) de la Ley 19/1991, de 6 de junio, del Impuesto sobre el Patrimonio.
+
+Los requisitos indicados en las letras a y c anteriores deberán cumplirse durante todo el plazo de mantenimiento indicado en la letra b, contado desde la fecha de adquisición de la partici­pación.
+
+Las operaciones en las que sea aplicable la deducción deben formalizarse en escritura pública, en la que se debe especificar la identidad de los inversores y el importe de la inversión respectiva.
+
+Pérdida del derecho a la deducción practicada
+
+El incumplimiento de los requisitos anteriores comporta la pérdida del beneficio fiscal.
+
+Incompatibilidad
+
+La presente deducción resulta incompatible, para las mismas in­versiones, con la aplicación de las deducciones autonómicas "Por inversión en la adquisición de acciones o participacio­nes sociales en entidades nuevas o de reciente creación", "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación", "Por inversión en empresas que desarrollen actividades agrarias" y "Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico".
+
+Importante: una vez introducida por los contribuyentes con derecho a la deducción la información necesaria para su cálculo, será automáticamente trasladada al apartado "Información adicional a la deducción autonómica de Aragón, Galicia, Madrid o Murcia por inversiones en entidades que cotizan en el Mercado Alternativo Bursátil" del Anexo B.11 de la declaración.
+>>>

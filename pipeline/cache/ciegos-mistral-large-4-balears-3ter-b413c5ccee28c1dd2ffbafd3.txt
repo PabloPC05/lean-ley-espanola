@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "subvencionesEmergenciasProteccionCivil",
+      "datos": {
+        "gasto": 10000,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": true,
+        "tipo_medio": 15.5
+      },
+      "importe_esperado": 1550.00,
+      "razonamiento": "El artículo ordena aplicar el tipo medio de gravamen al importe de la subvención: 10.000 € x 15,5% = 1.550,00 €; no existe tope de gasto ni límite de renta en el texto."
+    },
+    {
+      "deduccion": "subvencionesEmergenciasProteccionCivil",
+      "datos": {
+        "gasto": 120000,
+        "unidades": 1,
+        "conjunta": true,
+        "requisitos": true,
+        "tipo_medio": 23
+      },
+      "importe_esperado": 27600.00,
+      "razonamiento": "Gasto muy superior a cualquier cifra habitual para probar que no hay tope máximo: 120.000 € x 23% = 27.600,00 €; la tributación conjunta no altera la fórmula, la unidad familiar aplica su tipo medio a la subvención integrada en la base imponible general."
+    },
+    {
+      "deduccion": "subvencionesEmergenciasProteccionCivil",
+      "datos": {
+        "gasto": 8000,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": false,
+        "tipo_medio": 20
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Requisito incumplido: la subvención no ha sido otorgada por la comunidad autónoma de las Illes Balears (lo es de otra comunidad), así que no nace el derecho a la deducción aunque el tipo medio fuera del 20%."
+    },
+    {
+      "deduccion": "subvencionesEmergenciasProteccionCivil",
+      "datos": {
+        "gasto": 6500,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": false,
+        "tipo_medio": 22
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Requisito incumplido: la ayuda no se ha integrado en la base imponible general (tampoco concurre la declaración de zona gravemente afectada por el Consejo de Ministros según el art. 23 de la Ley 17/2015), luego la deducción es 0 aunque exista la subvención."
+    }
+  ]
+}
+```

@@ -1,0 +1,57 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- dosDescendientes: Deducción por dos descendientes. Una unidad es: contribuyente que tenga dos descendientes que generen a su favor el mínimo por descendientes. Colectivo o condiciones: Tener dos descendientes que generen a favor del contribuyente el derecho a aplicar el mínimo por descendientes.; El requisito se cumple en la fecha de devengo del impuesto.
+- familiaNumerosaHastaDosHijos: Deducción por familia numerosa de hasta dos hijos. Una unidad es: contribuyente que posea el título de familia numerosa de hasta dos hijos/as, sin categoría especial. Colectivo o condiciones: Poseer el título de familia numerosa en la fecha de devengo del impuesto.; Tratarse de una familia numerosa de hasta dos hijos/as.; No disfrutar del título de familia numerosa de categoría especial.
+- familiaNumerosaCategoriaEspecial: Deducción por familia numerosa de categoría especial de hasta dos hijos. Una unidad es: contribuyente que disfrute del título de familia numerosa de categoría especial de hasta dos hijos/as. Colectivo o condiciones: Poseer el título de familia numerosa en la fecha de devengo del impuesto.; Disfrutar del título de familia numerosa de categoría especial.; Tratarse de una familia numerosa de hasta dos hijos/as.
+
+Texto oficial del artículo 5.Tres (Galicia):
+<<<
+Tres. Deducción para familias con hijos e hijas.
+
+1\. El contribuyente que, en la fecha de devengo del impuesto, tenga dos descendientes que generen a su favor el derecho a la aplicación del correspondiente mínimo por descendientes establecido por la normativa reguladora del impuesto, podrá deducir de la cuota íntegra autonómica la cantidad de 250 euros.
+
+En caso de que el contribuyente o alguno de los descendientes que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 %, la deducción anterior se duplicará.
+
+2\. El contribuyente que, en la fecha de devengo del impuesto, posea el título de familia numerosa podrá deducir de la cuota íntegra autonómica:
+
+a) en caso de que se trate de familias de hasta dos hijos/as, 250 euros, salvo que disfruten del título de categoría especial, en cuyo caso será de 400 euros.
+
+b) en el resto de los casos, la deducción se incrementará en 250 euros adicionales por cada hijo/a.
+
+En caso de que el contribuyente o alguno de los descendientes que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 %, las deducciones anteriores se duplicarán.
+
+3\. Cuando más de un contribuyente tenga derecho a la aplicación de las deducciones previstas en este apartado respecto de los mismos descendientes, su importe será prorrateado entre ellos por partes iguales.
+
+4\. Las deducciones previstas en este apartado son incompatibles entre sí.
+>>>

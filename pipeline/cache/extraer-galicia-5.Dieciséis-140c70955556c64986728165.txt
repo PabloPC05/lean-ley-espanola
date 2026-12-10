@@ -1,0 +1,48 @@
+{
+  "articulo": "5.Dieciséis",
+  "deducciones": [
+    {
+      "id": "subvencionesIncendiosForestales2025",
+      "nombre": "Deducción por subvenciones y ayudas por los incendios forestales de 2025",
+      "apartados": ["5.Dieciséis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": [2025],
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+        "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+        "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
+        "Los daños deben derivar de incendios forestales producidos en Galicia durante el verano y el otoño de 2025 que provocaron la activación del Peifoga en situación 2."
+      ],
+      "evidencias": [
+        {"campo": "ejercicios", "literal": "acaecidos en Galicia en 2025"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto ordena aplicar «los tipos medios de gravamen» al importe de la subvención «en la base liquidable», sin precisar si se trata del tipo medio general, del autonómico ni sobre qué base se calcula ese tipo medio.",
+          "caso": "Una subvención de 3.000 euros integrada en la base imponible general: con un tipo medio del 10 % la deducción sería 300 euros y con un tipo medio del 20 %, 600 euros."
+        },
+        {
+          "texto": "El texto no aclara si la subvención debe estar efectivamente integrada en la base imponible general para deducir, o si basta con tener derecho a integrarla.",
+          "caso": "Un contribuyente que declara la subvención pero la compensa con pérdidas, de modo que no queda importe positivo en la base liquidable: el texto no dice qué importe sirve de base a la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

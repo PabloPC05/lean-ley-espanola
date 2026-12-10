@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion", "datos": {"gasto": 8000, "unidades": 1, "conjunta": true, "cuota_integra_autonomica": 60000}, "importe_esperado": 2000, "razonamiento": "25% de 8000 = 2000; límite 15% de 60000 = 9000, no opera."},
+  {"deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion", "datos": {"gasto": 20000, "unidades": 1, "cuota_integra_autonomica": 20000}, "importe_esperado": 3000, "razonamiento": "25% de 20000 = 5000, pero el tope es 15% de 20000 = 3000; se aplica 3000."},
+  {"deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion", "datos": {"gasto": 12000.04, "unidades": 1, "cuota_integra_autonomica": 20000}, "importe_esperado": 3000, "razonamiento": "25% de 12000,04 = 3000,01, un céntimo por encima del tope 15% de 20000 = 3000; queda en 3000."},
+  {"deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion", "datos": {"gasto": 5000, "unidades": 1, "conjunta": true, "cuota_integra_autonomica": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Donación sin certificado de la entidad donataria (o entidad no incluida en las letras a-d): no hay deducción aunque 25% de 5000 = 1250 y el tope sea 3000."}
+]}
+```

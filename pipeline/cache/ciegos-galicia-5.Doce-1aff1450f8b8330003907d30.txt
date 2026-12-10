@@ -1,0 +1,8 @@
+{"casos": [
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 1500, "cuota_integra_autonomica": 5000}, "importe_esperado": 375.00, "razonamiento": "25% de 1500 = 375; tope 10% de 5000 = 500, no muerde: 375."},
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 1500, "cuota_integra_autonomica": 3000}, "importe_esperado": 300.00, "razonamiento": "25% de 1500 = 375 > tope 10% de 3000 = 300; manda el tope: 300."},
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 400, "cuota_integra_autonomica": 1000}, "importe_esperado": 100.00, "razonamiento": "25% de 400 = 100 y tope 10% de 1000 = 100; justo en el umbral, no se recorta: 100."},
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 400.04, "cuota_integra_autonomica": 1000}, "importe_esperado": 100.00, "razonamiento": "25% de 400,04 = 100,01, un céntimo por encima del tope (100); se limita a 100."},
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 2000, "cuota_integra_autonomica": 20000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Donativo en especie (o entidad no adscrita/universidad no gallega): falta el presupuesto de hecho, no hay deducción."},
+  {"deduccion": "donacionesInvestigacionDesarrollo", "datos": {"gasto": 6000, "cuota_integra_autonomica": 40000, "conjunta": true}, "importe_esperado": 1500.00, "razonamiento": "Unidad familiar conjunta: 25% de 6000 = 1500; tope 10% de 40000 = 4000; 1500."}
+]}

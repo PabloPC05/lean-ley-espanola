@@ -1,0 +1,26 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "severidad": "alta",
+      "motivo": "La ficha deja 'condiciones' vacías pese a que el art. 5.Quince.2 impone requisitos sustantivos para tener derecho a la deducción: escritura pública con identidad de contribuyentes e importe, permanencia mínima de 5 años, vencimiento ≥5 años y amortización máxima del 20 % anual del principal en operaciones de financiación, mantenimiento de las garantías durante 5 años, y prohibición de funciones ejecutivas/dirección y de relación laboral durante 10 años (salvo sociedades laborales o cooperativas)."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "limiteConjuntoPorDeclaracion",
+      "valido": true,
+      "nota": "Resuelto expresamente por la guía AEAT citada ('con independencia del número de miembros de la unidad familiar'): 20.000 € únicos por declaración; la lectura adoptada y el caso ejemplo son correctos."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "limiteConjuntoPorOperacion",
+      "valido": true,
+      "nota": "Ambigüedad menor, no real: la ley no vincula el tope a la operación y la guía lo ciñe a la unidad familiar; al ser la deducción personal (el art. 2.a exige identificar cada contribuyente y su importe en la escritura), la lectura por defecto (20.000 € por contribuyente, no repartidos por operación) es la correcta."
+    }
+  ]
+}
+```

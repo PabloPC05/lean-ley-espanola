@@ -1,0 +1,118 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "inversionAccionesProyectosInteresPublico",
+  "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 20,
+   "base_maxima": 10000,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": "entidad objeto de la inversión",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": 10000,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "La inversión debe consistir en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+   "La entidad objeto de la inversión debe tener por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
+   "Los proyectos deben ser los referidos en los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
+   "La inversión debe realizarse durante el ejercicio.",
+   "La base máxima de 10.000 euros es para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Veintiuno):
+<<<
+Veintiuno. Deducción por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico.
+
+Los contribuyentes podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio en la adquisición de acciones o participaciones sociales, a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital, de aquellas entidades que tengan por objeto social exclusivo la realización de proyectos que sean declarados de especial interés público, social o económico, a los que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia. El porcentaje de deducción prevista en este epígrafe se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.
+
+Esta deducción es incompatible con cualquier otra prevista en este artículo y que resulte de aplicación por la misma inversión en capital.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales-interes.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales-interes.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico
+Normativa: Art. 5.Veintiuno Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y base máxima de la deducción
+
+El 20 por 100 de las cantidades invertidas durante el ejercicio en la adquisición de acciones o participaciones sociales, a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital, de aquellas entidades que tengan por objeto social exclusivo la realización de proyectos que sean declarados de especial interés público, social o económico, a los que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.
+
+Regula a tal efecto el citado artículo 17 la "Declaración de especial interés público, social y económico de los proyectos de producción de energías renovables y sus infraestructuras", en los siguientes términos:
+
+1. Los proyectos de producción de energía a partir de fuentes renovables y sus infraestructuras asociadas podrán declararse de especial interés social y económico por el Consello de la Xunta de Galicia a propuesta de la consejería competente en materia de energía.
+
+2. Para la declaración de especial interés social y económico se valorarán discrecionalmente los beneficios de los proyectos de acuerdo con lo establecido en la presente ley. En particular, la declaración podrá recaer en los proyectos que cumplan alguno de los siguientes requisitos:
+
+a) Proyectos renovables que suscriban contratos de compraventa de energía a precio competitivo.
+
+b) Proyectos renovables que conlleven determinadas inversiones en el territorio o la ejecución de proyectos empresariales.
+
+c) Proyectos renovables destinados al autoconsumo eléctrico.
+
+d) Proyectos de repotenciación y actualización tecnológica de parques eólicos ya existentes.
+
+Se establece una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.
+
+La base máxima citada será similar en tributación individual y en tributación conjunta.
+
+Incompatibilidad
+
+Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.
+
+Resulta por lo tanto incompatible, respecto a una misma inversión, con la aplicación de las deducciones autonómicas “Por inversión en la adquisición de acciones o participaciones sociales de entidades de entidades de nueva o reciente creación”, “Por inversión en la adquisición de acciones o participaciones sociales de entidades de nueva o reciente creación y su financiación”, “Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista” y “Por inversión en empresas que desarrollen actividades agrarias”.
+
+Importante: una vez introducida por los contribuyentes con derecho a la deducción la información necesaria para su cálculo, será automáticamente trasladada al apartado "Información adicional a la deducción autonómica de Galicia por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico" del Anexo B.13 de la declaración.
+>>>

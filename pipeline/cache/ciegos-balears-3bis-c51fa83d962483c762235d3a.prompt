@@ -1,0 +1,63 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- alquilerViviendaHabitual: Alquiler de vivienda habitual. Una unidad es: contribuyente arrendatario con derecho a la deducción. Colectivo o condiciones: Ser menor de treinta y seis años o mayor de sesenta y cinco años sin ejercer ninguna actividad laboral o profesional.; Ser arrendatario de la vivienda habitual en el territorio de las Illes Balears.; Que se trate del arrendamiento de la vivienda habitual del contribuyente, ocupada efectivamente por este.; Que la duración del contrato de arrendamiento sea igual o superior a un año.; Que durante al menos la mitad del periodo impositivo ni el contribuyente ni ningún miembro de su unidad familiar sean titulares del pleno dominio o de un derecho real de uso o disfrute de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada.; Que la excepción a la vivienda próxima solo opera si la otra vivienda está ubicada fuera de las Illes Balears o en otra isla, o si genera rendimientos del capital inmobiliario para el contribuyente o su unidad familiar en el mismo periodo impositivo.; Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.; En tributación conjunta, solo pueden aplicar la deducción los integrantes de la unidad familiar que cumplan las condiciones anteriores y por las cuantías efectivamente satisfechas por ellos.
+- alquilerViviendaHabitualColectivosReforzados: Alquiler de vivienda habitual para menores de 30 años, personas con discapacidad, familias numerosas o monoparentales y trabajadores autónomos. Una unidad es: contribuyente arrendatario con derecho a la deducción. Colectivo o condiciones: Ser menor de treinta años.; Tener reconocido un grado de discapacidad igual o superior al 33 %.; Tener derecho al mínimo por discapacidad de ascendientes o descendientes en el IRPF.; Ser padre, madre o padres que convivan con los hijos sometidos a la patria potestad y que integren una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 31 de julio.; Ser padre, madre o padres que integren una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.; Ser trabajador autónomo dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda durante un mínimo de 183 días a lo largo del periodo impositivo.; Cumplir todos los requisitos establecidos en el apartado 1 del artículo.; Respetar los límites de renta del apartado 2 del artículo.
+- alquilerViviendaHabitualFamiliaNumerosaOMonoparental: Alquiler de vivienda habitual para familias numerosas y monoparentales (límites de renta incrementados). Una unidad es: contribuyente arrendatario con derecho a la deducción. Colectivo o condiciones: Integrar una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 31 de julio, o una familia monoparental de las previstas en el artículo 7.7 de la citada ley.; Cumplir todos los requisitos establecidos en el apartado 1 del artículo.; Ser arrendatario de la vivienda habitual en el territorio de las Illes Balears en alguno de los supuestos del apartado 3 del artículo.
+- alquilerViviendaHabitualFamiliaNumerosaCategoriaEspecial: Alquiler de vivienda habitual para familias numerosas de categoría especial (límites de renta incrementados). Una unidad es: contribuyente arrendatario con derecho a la deducción. Colectivo o condiciones: Integrar una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 31 de julio.; Cumplir todos los requisitos establecidos en el apartado 1 del artículo.; Ser arrendatario de la vivienda habitual en el territorio de las Illes Balears en alguno de los supuestos del apartado 3 del artículo.
+
+Texto oficial del artículo 3bis (Illes Balears):
+<<<
+1\. Los contribuyentes menores de treinta y seis años, y también los mayores de sesenta y cinco años que no ejerzan ninguna actividad laboral o profesional, que sean arrendatarios de una vivienda habitual en el territorio de las Illes Balears pueden deducir, de la cuota íntegra autonómica, el 15 % de los importes satisfechos en el periodo impositivo, con un máximo de 530 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que se trate del arrendamiento de la vivienda habitual del contribuyente, ocupada efectivamente por este, y que la duración del contrato de arrendamiento sea igual o superior a un año.
+
+b) Que, durante al menos la mitad del periodo impositivo, ni el contribuyente ni ninguno de los miembros de su unidad familiar sean titulares, del pleno dominio o de un derecho real de uso o disfrute, de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada, excepto en los casos en que la otra vivienda esté ubicada fuera de las Illes Balears o en otra isla, o genere, por el contribuyente o el resto de miembros de su unidad familiar, rendimientos del capital inmobiliario durante el mismo periodo impositivo.
+
+c) Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.
+
+2\. La aplicación de esta deducción exige que la base imponible total del contribuyente no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el de tributación individual. En caso de tributación conjunta, solo se pueden beneficiar de esta deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones establecidas en el apartado anterior y por el importe de las cuantías efectivamente satisfechas por estos.
+
+3\. Cuando el contribuyente sea menor de treinta años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendentes en el impuesto sobre la renta de las personas físicas, o sea el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, o una familia monoparental de las previstas en el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda durante un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo, con un máximo de 650 euros anuales, siempre que se cumplan los requisitos establecidos en el apartado 1 de este artículo, con los límites de renta a que se refiere el apartado 2 anterior.
+
+Además, en el supuesto de familias numerosas o monoparentales de las previstas en el artículo 7.7 de la citada Ley 8/2018, los límites de renta a que se refiere el apartado 2 de este artículo se incrementarán en un 20 % y, en el caso particular de familias numerosas de categoría especial, en un 30 %.
+
+> <small>Se modifica el apartado 3 por la disposición final 67.1 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.1 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se modifica por el art. 2 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.2 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 2 por la disposición final 2.2 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.1 y 2 de la Ley 5/2021, de 28 de diciembre. Ref. BOE-A-2022-807</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+> <small>Se añade por la disposición final 3.1 de la Ley 18/2016, de 29 de diciembre. Ref. BOE-A-2017-558.</small>
+>>>

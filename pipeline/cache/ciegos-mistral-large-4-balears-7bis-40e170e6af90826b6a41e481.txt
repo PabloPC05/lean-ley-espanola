@@ -1,0 +1,50 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.00,
+        "requisitos": true
+      },
+      "importe_esperado": 1000.00,
+      "razonamiento": "Base imponible de 33.000 € igual al límite individual (la norma exige que no supere 33.000 €); una alta en el censo da 1 × 1.000 € = 1.000 €."
+    },
+    {
+      "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Base imponible de 33.000,01 € supera en un céntimo el límite de 33.000 € en tributación individual, por lo que no procede la deducción."
+    },
+    {
+      "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+      "datos": {
+        "unidades": 2,
+        "conjunta": true,
+        "base_imponible": 52800.00,
+        "requisitos": true
+      },
+      "importe_esperado": 2000.00,
+      "razonamiento": "Tributación conjunta con base de 52.800 € igual al límite conjunto; el texto prevé la deducción íntegramente por cada miembro que cause alta: 2 × 1.000 € = 2.000 €."
+    },
+    {
+      "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+      "datos": {
+        "unidades": 2,
+        "conjunta": true,
+        "base_imponible": 52800.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Tributación conjunta con base de 52.800,01 € que supera el límite de 52.800 €, aunque dos miembros causen alta: la deducción no procede."
+    }
+  ]
+}
+```

@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "donacionesUcrania", "datos": {"gasto": 200, "unidades": 1, "requisitos": true}, "importe_esperado": 100, "razonamiento": "50% de 200 = 100, por debajo del tope de 150"},
+{"deduccion": "donacionesUcrania", "datos": {"gasto": 300, "unidades": 1, "requisitos": true}, "importe_esperado": 150, "razonamiento": "50% de 300 = 150, justo en el límite"},
+{"deduccion": "donacionesUcrania", "datos": {"gasto": 300.02, "unidades": 1, "requisitos": true}, "importe_esperado": 150, "razonamiento": "50% de 300.02 = 150.01, un céntimo por encima del tope, se limita a 150"},
+{"deduccion": "donacionesUcrania", "datos": {"gasto": 500, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "sin certificado de la entidad receptora no se acredita la donación: no hay deducción, pese a que el 50% de 500 superaría el tope"}
+]}

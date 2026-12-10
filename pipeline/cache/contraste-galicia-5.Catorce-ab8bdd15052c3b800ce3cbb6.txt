@@ -1,0 +1,51 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "que": "La ficha deja vacío el tope conjunto (tope_conjunta: null), de modo que en tributación conjunta cada miembro sumaría su propio límite de 9.000 euros, mientras que la guía fija un único límite de 9.000 euros para toda la unidad familiar.",
+      "cita_guia": "En tributación conjunta, el límite máximo de la deducción es de 9.000 euros, con independencia del número de miembros de la unidad familiar que tengan derecho a aplicar la deducción.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "que": "La ficha no exige que el inmueble rehabilitado sea propiedad del contribuyente, mientras que la guía añade ese requisito y deja fuera a usufructuarios, arrendatarios u otros titulares de derechos que costeen las obras.",
+      "cita_guia": "El 15 por 100 de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles que sean propiedad del contribuyente situados en los centros históricos.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "criterio": "atribucionTitularidadCotitulares",
+      "pregunta": "La ley no dice cómo se reparte la deducción entre cónyuges o cotitulares: si basta con que uno de ellos pague las obras para deducir todo lo pagado o si su derecho se limita a su cuota de titularidad.",
+      "lectura_guia": "Se atribuye a quien paga las obras, con independencia del régimen económico matrimonial, pero la base de deducción no puede superar el porcentaje de titularidad del contribuyente sobre el inmueble.",
+      "lectura_otra": "Cada contribuyente deduce el 15 % de las cantidades que efectivamente paga, sin más tope que los 9.000 euros, aunque su cuota de titularidad sea menor.",
+      "cambios_para_guia": {
+        "se_prorratea": true
+      },
+      "cambios_para_otra": {},
+      "caso": "Inmueble ganancial al 50 %; obras por 60.000 euros pagadas íntegramente por el marido: la guía deduce 4.500 euros (15 % de 30.000) y la otra lectura 9.000 euros (15 % de 60.000, que coincide con el tope).",
+      "cita_guia": "Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deducción sobre un importe superior al resultante de aplicar a las cantidades totales invertidas el porcentaje que el contribuyente tenga en la titularidad del inmueble."
+    },
+    {
+      "ficha": "rehabilitacionCentrosHistoricos",
+      "criterio": "pruebaPertenenciaCentroHistorico",
+      "pregunta": "La ley no fija qué documento acredita que el inmueble está en un centro histórico y se remite a la orden de delimitación.",
+      "lectura_guia": "Solo vale el certificado del ayuntamiento correspondiente que acredite que el inmueble está dentro de la delimitación fijada en el anexo de la Orden de 1 de marzo de 2018.",
+      "lectura_otra": "Sirve cualquier medio de prueba de que el inmueble está en el centro histórico, como nota simple del Registro o certificado catastral, sin exigir certificado municipal.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Certificado del ayuntamiento acreditando que el inmueble está situado dentro de la delimitación fijada en el anexo de la Orden de 1 de marzo de 2018"
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          "Cualquier medio de prueba admitido en derecho de que el inmueble está situado en un centro histórico de los delimitados por orden"
+        ]
+      },
+      "caso": "Rehabilitación de 20.000 euros en un inmueble de un centro histórico: con el certificado municipal del anexo de la Orden de 1 de marzo de 2018 la guía admite 3.000 euros de deducción; con una nota simple del Registro, la guía no admite deducción alguna (0 euros).",
+      "cita_guia": "La pertenencia del bien inmueble a un centro histórico se acreditará, de acuerdo con lo establecido por el artículo único. 2 de la Orden de 1 de marzo de 2018 (DOG del 13), mediante certificado emitido por el ayuntamiento correspondiente de que el bien inmueble se encuentra situado dentro de la delimitación fijada en el anexo de la citada Orden de 1 de marzo de 2018."
+    }
+  ],
+  "ejemplos": []
+}

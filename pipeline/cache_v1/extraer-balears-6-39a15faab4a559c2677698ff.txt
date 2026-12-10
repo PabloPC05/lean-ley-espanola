@@ -1,0 +1,156 @@
+{
+  "articulo": "6",
+  "deducciones": [
+    {
+      "id": "discapacidadFisicaSensorial33a65",
+      "nombre": "Discapacidad física o sensorial del 33 % al 64 %",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 88,
+        "tope": null,
+        "unidad": "persona con discapacidad"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad física o sensorial.",
+        "El grado de discapacidad debe encontrarse en el intervalo previsto para esta modalidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las deducciones por discapacidad física o sensorial y por discapacidad psíquica son acumulables cuando concurren en la misma persona.",
+          "caso": "Persona con un 40 % de discapacidad física y un 40 % de discapacidad psíquica: no se sabe si procede aplicar 88 + 165 euros o solo una de las dos deducciones."
+        },
+        {
+          "texto": "El texto no aclara si el cónyuge que no tiene derecho al mínimo por descendientes puede aplicar la deducción por un hijo con discapacidad en tributación individual.",
+          "caso": "Matrimonio que tributa individualmente con un hijo con discapacidad y solo uno de los cónyuges tiene derecho al mínimo por descendientes: el otro no tiene regla expresa para aplicar la deducción."
+        }
+      ]
+    },
+    {
+      "id": "discapacidadFisicaSensorial65",
+      "nombre": "Discapacidad física o sensorial del 65 % o más",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "persona con discapacidad"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad física o sensorial.",
+        "El grado de discapacidad debe alcanzar el umbral previsto para esta modalidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las deducciones por discapacidad física o sensorial y por discapacidad psíquica son acumulables cuando concurren en la misma persona.",
+          "caso": "Persona con un 70 % de discapacidad física y un 40 % de discapacidad psíquica: no se sabe si procede aplicar 165 + 165 euros o solo una de las dos deducciones."
+        },
+        {
+          "texto": "El texto no aclara si el cónyuge que no tiene derecho al mínimo por descendientes puede aplicar la deducción por un hijo con discapacidad en tributación individual.",
+          "caso": "Matrimonio que tributa individualmente con un hijo con discapacidad y solo uno de los cónyuges tiene derecho al mínimo por descendientes: el otro no tiene regla expresa para aplicar la deducción."
+        }
+      ]
+    },
+    {
+      "id": "discapacidadPsiquica33",
+      "nombre": "Discapacidad psíquica del 33 % o más",
+      "apartados": ["6.1", "6.2", "6.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "unidad": "persona con discapacidad"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente o el miembro de la unidad familiar debe tener la consideración legal de persona con discapacidad psíquica.",
+        "El grado de discapacidad debe alcanzar el umbral previsto para esta modalidad.",
+        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Minusvalía psíquica de grado igual o superior al 33 %: 165 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la deducción por discapacidad psíquica es acumulable con la deducción por discapacidad física o sensorial cuando concurren en la misma persona.",
+          "caso": "Persona con un 40 % de discapacidad psíquica y un 40 % de discapacidad física: no se sabe si procede aplicar 165 + 88 euros o solo una de las dos deducciones."
+        },
+        {
+          "texto": "El texto no aclara si el cónyuge que no tiene derecho al mínimo por descendientes puede aplicar la deducción por un hijo con discapacidad en tributación individual.",
+          "caso": "Matrimonio que tributa individualmente con un hijo con discapacidad y solo uno de los cónyuges tiene derecho al mínimo por descendientes: el otro no tiene regla expresa para aplicar la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

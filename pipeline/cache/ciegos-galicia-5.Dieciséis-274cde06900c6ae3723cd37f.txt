@@ -1,0 +1,6 @@
+{"casos": [
+  {"deduccion": "subvencionesIncendiosForestales", "datos": {"gasto": 12000, "unidades": 1, "tipo_medio": 15.5}, "importe_esperado": 1860.00, "razonamiento": "Ayuda de la Xunta (Decreto 76/2025) íntegra en base general: 12.000 x 15,5% = 1.860,00; sin tope ni límite de cuota."},
+  {"deduccion": "subvencionesIncendiosForestales", "datos": {"gasto": 3450.50, "unidades": 1, "tipo_medio": 18.25}, "importe_esperado": 629.72, "razonamiento": "3.450,50 x 18,25% = 629,71625, redondeado a 629,72 (no hay umbral de renta ni importe máximo que recortar)."},
+  {"deduccion": "subvencionesIncendiosForestales", "datos": {"gasto": 30000, "unidades": 1, "conjunta": true, "tipo_medio": 19.4}, "importe_esperado": 5820.00, "razonamiento": "Declaración conjunta con las dos subvenciones de la Xunta integradas (30.000) al tipo medio de la unidad familiar: 30.000 x 19,4% = 5.820,00; el texto no ordena reparto por partes iguales, así que no hay 'compartida'."},
+  {"deduccion": "subvencionesIncendiosForestales", "datos": {"gasto": 6000, "unidades": 1, "requisitos": false, "tipo_medio": 16}, "importe_esperado": 0.00, "razonamiento": "La ayuda percibida no es de la Administración general de Galicia ni figura en el Decreto 76/2025 (no cumple el colectivo): deducción 0 pese a integrar 6.000 en base general."}
+]}

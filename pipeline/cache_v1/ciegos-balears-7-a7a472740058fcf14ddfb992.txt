@@ -1,0 +1,84 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 15000, "unidades": 1},
+      "importe_esperado": 4500.0,
+      "razonamiento": "30% x 15.000 = 4.500, por debajo del tope de 6.000."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 20000, "unidades": 1},
+      "importe_esperado": 6000.0,
+      "razonamiento": "30% x 20.000 = 6.000, justo en el límite máximo por ejercicio."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 20000.04, "unidades": 1},
+      "importe_esperado": 6000.0,
+      "razonamiento": "30% x 20.000,04 = 6.000,012; un céntimo por encima del umbral, el tope absorbe el exceso y quedan 6.000."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 25000, "unidades": 1},
+      "importe_esperado": 6000.0,
+      "razonamiento": "30% x 25.000 = 7.500; gasto que supera el tope, se limita a 6.000."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 40000, "unidades": 2, "conjunta": true},
+      "importe_esperado": 12000.0,
+      "razonamiento": "Declaración conjunta con dos cónyuges que invierten 20.000 cada uno: el tope es por contribuyente inversor (6.000 x 2), no 6.000 para toda la unidad familiar."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 12000, "unidades": 2, "compartida": true},
+      "importe_esperado": 1800.0,
+      "razonamiento": "30% x 12.000 = 3.600 total; al repartirse entre dos contribuyentes con derecho, 1.800 cada uno."
+    },
+    {
+      "deduccion": "inversionEnSociedades",
+      "datos": {"gasto": 15000, "unidades": 1, "requisitos": false},
+      "importe_esperado": 0.0,
+      "razonamiento": "La sociedad no tiene domicilio social ni fiscal en Illes Balears (letra b.2) incumplida durante 4 años): pérdida del beneficio, deducción 0."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 10000, "unidades": 1},
+      "importe_esperado": 5000.0,
+      "razonamiento": "50% x 10.000 = 5.000, por debajo del tope de 12.000."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 24000, "unidades": 1},
+      "importe_esperado": 12000.0,
+      "razonamiento": "50% x 24.000 = 12.000, justo en el límite máximo por ejercicio y contribuyente."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 24000.04, "unidades": 1},
+      "importe_esperado": 12000.0,
+      "razonamiento": "50% x 24.000,04 = 12.000,02; un céntimo por encima del umbral, se limita a 12.000."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 40000, "unidades": 2, "conjunta": true},
+      "importe_esperado": 20000.0,
+      "razonamiento": "Conjunta con dos inversores de 20.000 cada uno: 50% x 20.000 = 10.000 por contribuyente (tope 12.000), total 20.000."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 24000, "unidades": 2, "compartida": true},
+      "importe_esperado": 6000.0,
+      "razonamiento": "50% x 24.000 = 12.000, ya en el tope; repartido entre dos contribuyentes, 6.000 cada uno."
+    },
+    {
+      "deduccion": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "datos": {"gasto": 24000, "unidades": 1, "requisitos": false},
+      "importe_esperado": 0.0,
+      "razonamiento": "La sociedad no está participada por centros de investigación ni universidades: no procede el 50% ni la deducción, importe 0."
+    }
+  ]
+}
+```

@@ -1,0 +1,68 @@
+{
+  "articulo": "5.Seis",
+  "deducciones": [
+    {
+      "id": "discapacidadMayores65AyudaTerceros",
+      "nombre": "Discapacidad y 65 años con ayuda de terceras personas",
+      "apartados": ["5.Seis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "desde", "valor": 65}],
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe precisar ayuda de terceras personas.",
+        "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "La edad y el grado de discapacidad son los del propio contribuyente."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 10 % de las cantidades satisfechas a los terceros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 600 euros"},
+        {"campo": "limite_renta.individual", "literal": "no exceda de 22.000 euros en tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o de 31.000 euros en tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "de edad igual o superior a sesenta y cinco años"},
+        {"campo": "condiciones[1][0].valor", "literal": "un grado de discapacidad igual o superior al 65 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 600 euros es por contribuyente o por unidad familiar cuando se tributa conjuntamente.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges cumplen los requisitos y satisfacen cada uno 10.000 euros de ayuda: no se sabe si la deducción es de 600 euros en total o de 1.200 euros."
+        },
+        {
+          "texto": "El texto no delimita qué cantidades satisfechas a terceros resultan deducibles ni exige un medio de pago concreto.",
+          "caso": "Pagos mensuales a una asistente del hogar hechos en efectivo sin factura: la ficha no puede decidir si entran en la base de la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

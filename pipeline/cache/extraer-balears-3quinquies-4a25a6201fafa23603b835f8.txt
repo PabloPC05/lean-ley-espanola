@@ -1,0 +1,58 @@
+{
+  "articulo": "3quinquies",
+  "deducciones": [
+    {
+      "id": "subvencionesGuerraOrienteMedio",
+      "nombre": "Subvenciones para paliar el impacto de la guerra en Oriente Medio",
+      "apartados": ["3quinquies.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe de la subvención o ayuda.",
+        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio durante el año 2026."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no concreta cómo se determina el tipo medio de gravamen autonómico ni sobre qué base liquidable autonómica se calcula cuando hay varias subvenciones.",
+          "caso": "Un contribuyente con dos subvenciones de 1.000 y 3.000 euros integradas en la base liquidable autonómica: no se aclara si se aplica el tipo medio al importe total o a cada ayuda por separado."
+        }
+      ]
+    },
+    {
+      "id": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "nombre": "Subvenciones para paliar el impacto de la guerra en Oriente Medio integradas en rendimientos de actividades económicas",
+      "apartados": ["3quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La subvención o ayuda debe formar parte de los rendimientos de actividades económicas del contribuyente.",
+        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio durante el año 2026."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no fija la fórmula de la parte proporcional del rendimiento neto reducido imputable a la ayuda, más allá de referirla al total de ingresos íntegros.",
+          "caso": "Un contribuyente con ingresos íntegros de 50.000 euros, de los que 5.000 son subvención, y un rendimiento neto reducido de 30.000 euros: no se aclara si la parte proporcional se calcula sobre ingresos íntegros incluyendo o excluyendo la propia subvención."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

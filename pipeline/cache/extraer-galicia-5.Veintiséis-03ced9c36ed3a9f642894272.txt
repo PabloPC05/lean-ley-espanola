@@ -1,0 +1,33 @@
+{
+  "articulo": "5.Veintiséis",
+  "deducciones": [
+    {
+      "id": "ayudasTalidomida",
+      "nombre": "Deducción por las ayudas recibidas por las personas afectadas por la talidomida",
+      "apartados": ["5.Veintiséis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe de la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La ayuda pública es la percibida por las personas afectadas por la talidomida en España durante el periodo 1950-1985."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El precepto dice «los tipos medios de gravamen» en plural sin precisar cuál o cuáles se aplican ni sobre qué magnitud exacta se proyectan (el importe de la ayuda en la base liquidable), de modo que no queda fijado el resultado numérico de la deducción.",
+          "caso": "Un contribuyente que integra 60.000 euros de ayuda en la base imponible general: según se aplique el tipo medio general, el autonómico o la combinación de ambos sobre el importe en la base liquidable, la deducción resultante difiere."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

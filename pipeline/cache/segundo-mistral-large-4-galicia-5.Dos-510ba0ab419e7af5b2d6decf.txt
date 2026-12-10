@@ -1,0 +1,48 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaBajaSegundoHijo",
+      "severidad": "alta",
+      "motivo": "La lectura por defecto del criterio ordenDelHijoEntreTodosLosHijosOSoloLosConvivientes (contar todos los hijos, convivan o no) contradice la guía AEAT, que remite expresamente a los criterios del mínimo por descendientes, esto es, a los descendientes convivientes; la lectura correcta es la alternativa (360 €) y no la adoptada (1.200 €)."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "severidad": "media",
+      "motivo": "El incremento del 20 % solo modela los municipios de menos de 5.000 habitantes y omite el segundo supuesto legal: los municipios resultantes de procedimientos de fusión o incorporación. La misma omisión está en partoMultiple y en las tres fichas de renta baja del año de nacimiento."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "severidad": "media",
+      "motivo": "se_prorratea=true no recoge la condición del apartado 3: el reparto por partes iguales solo procede cuando el hijo convive con ambos progenitores en la fecha de devengo; sin esa condición el prorrateo puede aplicarse indebidamente."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "nacimientoOAdopcionHijosPartoMultiple",
+      "criterio": "partoMultipleSustituyeNoSuma",
+      "valido": true,
+      "nota": "«Ascenderá a 360 euros por cada hijo» fija la cuantía en 360 € como importe único del tramo de renta alta; la guía AEAT lo confirma (360 € por hijo en parto múltiple, no acumulable a los 300 €)."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaBajaSegundoHijo",
+      "criterio": "ordenDelHijoEntreTodosLosHijosOSoloLosConvivientes",
+      "valido": false,
+      "nota": "El texto legal es ambiguo, pero la guía AEAT ya lo resuelve: el número de orden se determina con los mismos criterios que el mínimo por descendientes, que exigen convivencia; la lectura adoptada (todos los hijos) es incorrecta y debe invertirse."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosDosAniosRentaMedia",
+      "criterio": "incrementoVeinteSoloAnioNacimiento",
+      "valido": true,
+      "nota": "El incremento del 20 % está redactado dentro del apartado 1 y ni el apartado 2 ni la guía AEAT lo extienden a los dos períodos siguientes; la lectura adoptada (solo año de nacimiento) es correcta."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosDosAniosRentaMedia",
+      "criterio": "umbralSuperiorIncluido",
+      "valido": true,
+      "nota": "La tabla de la guía AEAT («entre 22.000,01 y 31.000 € → 300 €; más de 31.000 € → 0 €») confirma que el intervalo es cerrado por arriba; la lectura adoptada es correcta."
+    }
+  ]
+}
+```

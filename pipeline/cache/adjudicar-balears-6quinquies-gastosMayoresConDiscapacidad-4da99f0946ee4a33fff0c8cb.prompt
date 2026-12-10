@@ -1,0 +1,86 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos, 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "gastosMayoresConDiscapacidad",
+ "nombre": "Gastos de residencia, centro de día y cuidado con discapacidad reconocida",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 40,
+  "base_maxima": null,
+  "tope_individual": 660,
+  "tope_conjunta": null,
+  "tope_por_unidad": 660,
+  "unidad": "persona con discapacidad por la que se satisfacen los gastos (el contribuyente o la persona a su cargo)",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null
+ },
+ "se_prorratea": true,
+ "requisitos": [
+  "El contribuyente debe tener un grado de discapacidad reconocido del 33 % o superior, o tener a su cargo personas con un grado de discapacidad reconocido del 33 % o superior.",
+  "El contribuyente debe tener derecho a aplicar cualquiera de los componentes del mínimo por discapacidad del artículo 60 de la Ley 35/2006.",
+  "Deben verificarse los requisitos de los servicios y del medio de pago de las letras del apartado 1 y de las letras del apartado 2.",
+  "En el caso de deducción de los gastos de contratación laboral, la persona contratada debe estar dada de alta en la Seguridad Social.",
+  "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis de este texto refundido."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 2500, "unidades": 2, "conjunta": false, "base_imponible": 20000, "requisitos": true}
+
+La ficha da 660.0 € y el asesor esperaba 1000.0 € («Dos personas con discapacidad a cargo, 1.250 cada una: 40% × 1.250 = 500 por persona; 500 × 2 = 1.000.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 6quinquies:
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 %, con un límite de 660 euros, de los gastos satisfechos durante el ejercicio por razón de la prestación de los servicios siguientes al contribuyente o a cada uno de los ascendientes del contribuyente mayores en ambos casos de 65 años:
+
+a) Estancias en residencias o centros de día.
+
+b) Servicio de custodia, servicio de comedor y actividades en los centros de día.
+
+c) Contratación laboral de una persona para cuidar de la persona mayor de 65 años o con discapacidad.
+
+2\. Para poder aplicar esta deducción se cumplirán los siguientes requisitos:
+
+a) La base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+b) El pago de los gastos que dan derecho a la deducción se hará mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+c) En el caso de deducción de los gastos de la contratación laboral de una persona, esta tiene que estar dada de alta en la Seguridad Social.
+
+3\. Los ascendientes a cargo a que hacen referencia los apartados anteriores tienen que darán lugar al derecho de los contribuyentes a aplicar el mínimo por ascendientes que prevé el artículo 59 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+Cuando, de acuerdo con el mencionado precepto legal, dos o más contribuyentes tengan derecho a aplicar esta deducción respecto de ascendientes comunes, cada uno de los contribuyentes se podrá aplicar la deducción íntegramente.
+
+4\. La deducción regulada en este artículo también es aplicable a los contribuyentes con un grado de discapacidad reconocido del 33 % o superior o que tengan a cargo personas con un grado de discapacidad reconocido del 33 % o superior, siempre que se verifiquen los requisitos establecidos en las diversas letras de los apartados 1 y 2 y los contribuyentes tengan derecho a aplicar cualesquiera de los componentes del mínimo por discapacidad que prevé el artículo 60 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+5\. Cuando dos contribuyentes tengan derecho a aplicar esta deducción respecto de descendientes comunes a su cargo y opten por la declaración individual, se prorrateará entre los contribuyentes por partes iguales.
+
+6\. En todo caso, la deducción regulada en este artículo es incompatible con la deducción por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación regulada en el artículo 6 bis de este texto refundido.
+
+> <small>Se modifica por la disposición final 11.3 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.10 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>

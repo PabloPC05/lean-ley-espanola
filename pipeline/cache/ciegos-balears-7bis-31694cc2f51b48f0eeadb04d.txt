@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "altaCensoEmpresariosProfesionalesRetenedores", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000}, "importe_esperado": 1000, "razonamiento": "Base 33.000 = límite individual exacto (no lo supera), alta censal con requisitos cumplidos: 1.000 x 1 unidad = 1.000 €."},
+  {"deduccion": "altaCensoEmpresariosProfesionalesRetenedores", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera en un céntimo el límite individual de 33.000: no se aplica la deducción, 0 €."},
+  {"deduccion": "altaCensoEmpresariosProfesionalesRetenedores", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 2000, "razonamiento": "Conjunta con base 52.800 = límite exacto; los dos cónyuges causan alta y cada uno la aplica íntegra: 1.000 x 2 = 2.000 € (no se reparte, no es 'compartida')."},
+  {"deduccion": "altaCensoEmpresariosProfesionalesRetenedores", "datos": {"unidades": 1, "conjunta": false, "base_imponible": 20000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Base por debajo del límite, pero no se mantiene en el censo un año desde el alta (o la actividad no se desarrolla principalmente en Illes Balears): incumple requisito, 0 €."}
+]}
+```

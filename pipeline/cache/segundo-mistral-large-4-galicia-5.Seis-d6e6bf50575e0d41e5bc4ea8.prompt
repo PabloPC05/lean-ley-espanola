@@ -1,0 +1,118 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el Manual AEAT contradice la ley según el contraste
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "discapacidadMayores65AyudaTercerasPersonas",
+  "nombre": "Discapacitados de 65 años o más que precisan ayuda de terceras personas",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 10,
+   "base_maxima": null,
+   "tope_individual": 600,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "desde",
+     "valor": 65
+    }
+   ],
+   [
+    {
+     "dato": "grado_discapacidad",
+     "comparacion": "desde",
+     "valor": 65
+    }
+   ]
+  ],
+  "incrementos": [],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Seis):
+<<<
+Seis. Deducción por sujetos pasivos discapacitados, de edad igual o superior a sesenta y cinco años, que precisen ayuda de terceras personas.
+
+Los contribuyentes de edad igual o superior a sesenta y cinco años afectados por un grado de discapacidad igual o superior al 65 % y que precisen ayuda de terceras personas podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros, con un límite máximo de 600 euros, siempre que:
+
+a) La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta.
+
+b) Se acredite la necesidad de la ayuda de terceras personas.
+
+c) El contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por contribuyentes con discapacidad, de edad igual o superior a 65 años, que precisen ayuda de terceras personas
+Normativa: Art. 5.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 10 por 100 de las cantidades satisfechas a terceros por los contribuyentes de edad igual o superior a 65 años afectados por un grado de discapacidad igual o superior al 65 por 100 y que precisen ayuda de terceras personas.
+
+Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+De acuerdo con el artículo 3. Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado el grado de discapacidad habrá de acreditarse mediante certificado o resolución expedida por el órgano competente. En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.
+
+Igualmente, se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+Téngase en cuenta que, a partir de la entrada en vigor de la Ley 8/2021 de reforma del Código Civil, las referencias realizadas a la incapacitación judicial, se extienden a las resoluciones judiciales en las que se establece la curatela representativa de las personas con discapacidad.
+
+El límite máximo de la deducción es de 600 euros.
+
+Requisitos para la aplicación de la deducción
+
+Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no exceda de:
+
+- 22.000 euros en tributación individual.
+
+- 31.000 euros en tributación conjunta.
+
+Que acredite la necesidad de ayuda de terceras personas.
+
+Que el contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+>>>

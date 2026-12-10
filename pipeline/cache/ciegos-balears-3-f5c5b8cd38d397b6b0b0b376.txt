@@ -1,0 +1,20 @@
+```json
+{"casos": [
+  {"deduccion": "inversionesMejoraCalidadSostenibilidadVivienda",
+   "datos": {"gasto": 12000, "base_imponible": 33000, "requisitos": true, "conjunta": false},
+   "importe_esperado": 5000.00,
+   "razonamiento": "Base imponible justo en el umbral individual (33.000 no lo supera), pero la base se topa en 10.000: 50% x 10.000 = 5.000."},
+  {"deduccion": "inversionesMejoraCalidadSostenibilidadVivienda",
+   "datos": {"gasto": 6000, "base_imponible": 33000.01, "requisitos": true, "conjunta": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "Tributación individual y base 33.000,01 supera en un céntimo el límite de 33.000: no hay deducción aunque el gasto sea de 6.000."},
+  {"deduccion": "inversionesMejoraCalidadSostenibilidadVivienda",
+   "datos": {"gasto": 3200, "base_imponible": 52800, "requisitos": true, "conjunta": true},
+   "importe_esperado": 1600.00,
+   "razonamiento": "Conjunta con base justo en 52.800 (no lo supera) y gasto por debajo del tope: 50% x 3.200 = 1.600."},
+  {"deduccion": "inversionesMejoraCalidadSostenibilidadVivienda",
+   "datos": {"gasto": 9000, "base_imponible": 25000, "requisitos": false, "conjunta": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "Arrendador que repercute el coste de la inversión en el arrendatario (art. 4.d incumplido): renta y gasto dentro de límites, pero importe 0."}
+]}
+```

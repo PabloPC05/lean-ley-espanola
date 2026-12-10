@@ -1,0 +1,23 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "alta",
+      "motivo": "se_prorratea=false y la lectura adoptada del criterio permiten que cada contribuyente con derecho aplique el tope de 105 € por descendiente sin reparto, pero el apartado 3 remite a las reglas de prorrateo estatales y la guía AEAT aclara expresamente que el prorrateo alcanza al límite de 105 € respecto a un mismo descendiente; la lectura adoptada duplica el tope (hasta 210 € por hijo en una unidad familiar)."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "La ficha deja condiciones vacías y omite requisitos sustantivos de la ley: el apartado 2 (solo descendientes que den derecho al mínimo por descendientes, salvo que pague el progenitor que no tiene derecho a ese mínimo) y el apartado 6 (acreditación mediante factura detallada y pago no en efectivo). Además, la guía AEAT contradice al apartado 6 al admitir excepcionalmente el pago en efectivo en 2025; la ley prevalece sobre el manual."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoPorPartesIguales",
+      "valido": false,
+      "nota": "La ambigüedad es real en el apartado 3 (remisión genérica a la normativa estatal), pero la guía AEAT la resuelve: el prorrateo se refiere únicamente al límite de 105 € por descendiente y cada contribuyente deduce sobre los gastos que él mismo satisfizo; la lectura por defecto (sin prorrateo) es contraria a la AEAT y la alternativa (reparto del gasto por partes iguales) tampoco es la del manual."
+    }
+  ]
+}

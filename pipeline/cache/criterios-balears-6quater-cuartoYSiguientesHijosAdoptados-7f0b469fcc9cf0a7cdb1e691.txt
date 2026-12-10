@@ -1,0 +1,20 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": true,
+   "criterio": "prorrateoPorNumeroDeOrdenPropioEnLugarDePartesIguales",
+   "pregunta": "El apartado 4 reparte la deducción por mitades, pero respecto del importe que a cada contribuyente le corresponde según sus hijos preexistentes, mientras que el apartado 3 la reparte a partes iguales sobre una única cuantía; el texto no aclara cuál de los dos criterios prevalece.",
+   "lectura_adoptada": "La deducción es una cuantía fija de 1.800 euros por el cuarto hijo o posterior y, si concurren dos contribuyentes sin tributación conjunta, cada uno deduce 900 euros (mitad de 1.800).",
+   "lectura_alternativa": "Cada contribuyente aplica la mitad de la deducción que le corresponda por su número de orden propio, de modo que el importe puede ser 450, 600 o 750 euros aunque el adoptado sea el cuarto o posterior para el otro (900 euros).",
+   "cambios": {"cuantia.por_unidad": [900, 1200, 1500, 1800], "se_prorratea": true},
+   "caso": "Dos contribuyentes que no tributan conjuntamente adoptan al mismo hijo; uno tenía tres hijos computables, el adoptado es su cuarto (1.800 euros) y aplica 900 euros; el otro no tenía hijos, es su primero (900 euros) y aplica 450 euros. Con la lectura de la ficha ambos deducen 900 euros y el total es 1.800 euros; con la del apartado 4 el total es 1.350 euros."},
+
+  {"duda": 1,
+   "cambia_resultado": false,
+   "criterio": "incrementoUnicoDelVeintePorCiento",
+   "pregunta": "El apartado 5 dice que los límites se incrementan en un 20 por ciento en las familias numerosas o monoparentales, sin precisar qué ocurre cuando concurren ambas circunstancias.",
+   "lectura_adoptada": "El límite se incrementa una sola vez un 20 por ciento aunque la familia sea numerosa y monoparental a la vez.",
+   "lectura_alternativa": "Los dos incrementos se acumularían hasta un 40 por ciento en las familias que son numerosas y monoparentales.",
+   "cambios": {},
+   "caso": "Familia numerosa y monoparental con 70.000 euros de base imponible en conjunta: con un solo incremento el límite es 63.360 euros y no hay deducción (0 euros); con dos acumulados el límite sería 73.920 euros y deduciría 1.800 euros. El texto fija un incremento del 20 por ciento sobre los límites, sin prever un segundo incremento por concurrir ambas condiciones, así que la acumulación no es una lectura alternativa del precepto."}
+]}
+

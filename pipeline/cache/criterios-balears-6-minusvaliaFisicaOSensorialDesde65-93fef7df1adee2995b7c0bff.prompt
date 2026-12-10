@@ -1,0 +1,83 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "minusvaliaFisicaOSensorialDesde65",
+ "cuantia": {
+  "tipo": "fija",
+  "por_unidad": 165,
+  "tope": null,
+  "tope_cuota_porcentaje": null,
+  "unidad": "contribuyente y, en su caso, cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física o sensorial"
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total (la cuantía resultante de la suma de su base imponible total)",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [
+  [
+   {
+    "dato": "grado_discapacidad",
+    "comparacion": "desde",
+    "valor": 65
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "La discapacidad ha de ser física o sensorial; el grado y la naturaleza se acreditan con la consideración legal de persona con discapacidad.",
+  "El grado de discapacidad es el de la persona con discapacidad (el contribuyente o el miembro de la unidad familiar), no el del contribuyente que deduce.",
+  "La persona con discapacidad debe residir en las Illes Balears.",
+  "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no dice si esta deducción es acumulable con la de minusvalía psíquica cuando la misma persona tiene reconocidas ambas. Caso: Persona con grado de discapacidad física del 70 % y psíquica del 40 %: ¿suma 165 + 165 euros o solo una de ellas?
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (6):
+<<<
+1\. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía:
+
+a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros.
+
+b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros.
+
+c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros.
+
+2\. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes que regula el artículo 58 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y de modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio, cada uno tiene derecho a aplicarse íntegramente la deducción.
+
+3\. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta.
+
+> <small>Se modifican los apartados 1 y 3 por la disposición final 4.13 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.9 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.6 de la Ley 12/2015, de 29 de diciembre. Ref. BOE-A-2016-824.</small>
+> <small>Se modifica el apartado 2.c) por la disposición final 2.11 de la Ley 13/2014, de 29 de diciembre. Ref. BOE-A-2015-1059.</small>
+>>>

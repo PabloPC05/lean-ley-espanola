@@ -1,0 +1,22 @@
+```json
+{
+  "discrepancias": [],
+  "criterios": [
+    {
+      "ficha": "inversionEmpresasEnExpansionMab",
+      "criterio": "topeSobreTotalAntesDelProrrateo",
+      "pregunta": "La ley fija un límite de 4.000 euros y prorratea la deducción en el ejercicio de la inversión y los tres siguientes, pero no aclara si ese límite recae sobre la deducción total calculada o sobre el importe deducible en cada uno de los cuatro ejercicios.",
+      "lectura_guia": "El límite de 4.000 euros recae sobre la deducción total calculada (el 15 % de lo invertido) y solo después esa deducción total así calculada se prorratea por partes iguales, de modo que el máximo deducible queda en 1.000 euros por ejercicio.",
+      "lectura_otra": "El límite de 4.000 euros se aplica al importe deducible de cada ejercicio, de modo que la deducción total calculada puede llegar a 16.000 euros repartidos en los cuatro ejercicios.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_individual": null,
+        "cuantia.tope_por_unidad": 4000
+      },
+      "caso": "Con una inversión de 40.000 euros la deducción calculada al 15 % es de 6.000 euros: siguiendo la guía el tope de 4.000 euros se aplica al total y se deducen 1.000 euros cada año (4.000 euros en los cuatro ejercicios); con la otra lectura se deducen 1.500 euros cada año (6.000 euros en total), porque 1.500 euros no alcanza el tope anual de 4.000 euros.",
+      "cita_guia": "El límite máximo de la deducción es de 4.000 euros. La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la inversión y en los tres ejercicios siguientes."
+    }
+  ],
+  "ejemplos": []
+}
+```

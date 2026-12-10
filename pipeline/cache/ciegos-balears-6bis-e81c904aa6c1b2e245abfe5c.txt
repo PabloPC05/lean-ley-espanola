@@ -1,0 +1,113 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAnios",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "base_imponible": 33000,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe_esperado": 660.00,
+      "razonamiento": "40% de 2.000 = 800, tope 660; base 33.000 justo en el límite individual y año completo sin prorrateo de días."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAnios",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "base_imponible": 33000.01,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Base imponible un céntimo por encima de 33.000 en tributación individual: no se cumple el requisito b) del apartado 2, deducción 0."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAnios",
+      "datos": {
+        "gasto": 1000,
+        "unidades": 1,
+        "base_imponible": 52800,
+        "conjunta": true,
+        "requisitos": true
+      },
+      "importe_esperado": 400.00,
+      "razonamiento": "Conjunta con base 52.800 = límite exacto: 40% de 1.000 = 400, por debajo del tope de 660 y sin prorrateo entre cónyuges al ser conjunta."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAnios",
+      "datos": {
+        "gasto": 1800,
+        "unidades": 1,
+        "base_imponible": 30000,
+        "conjunta": false,
+        "compartida": true,
+        "requisitos": true
+      },
+      "importe_esperado": 330.00,
+      "razonamiento": "40% de 1.800 = 720, limitado a 660; dos progenitores con derecho en declaración individual: 660 / 2 = 330 por contribuyente."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "base_imponible": 33000,
+        "edad": 33,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Menor de 36 años: 50% de 2.000 = 1.000, tope 900; base 33.000 en el límite individual, que aquí no se incrementa por juventud."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "datos": {
+        "gasto": 1800,
+        "unidades": 1,
+        "base_imponible": 25000,
+        "edad": 45,
+        "grado_discapacidad": 0,
+        "conjunta": false,
+        "familia_numerosa": false,
+        "monoparental": false,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "No es menor de 36, ni discapacitado, ni familia numerosa o monoparental, ni autónomo: fuera del colectivo del apartado 6, esta deducción incrementada es 0 (le correspondería la ordinaria del 40%)."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "datos": {
+        "gasto": 1800,
+        "unidades": 1,
+        "base_imponible": 68640,
+        "conjunta": true,
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "requisitos": true
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Familia numerosa especial en conjunta: límite 52.800 + 30% = 68.640, justo en el umbral; 50% de 1.800 = 900, que coincide con el tope."
+    },
+    {
+      "deduccion": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "datos": {
+        "gasto": 1900,
+        "unidades": 1,
+        "base_imponible": 30000,
+        "edad": 34,
+        "conjunta": false,
+        "familia_numerosa": true,
+        "compartida": true,
+        "requisitos": true
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "Menor de 36 y familia numerosa: 50% de 1.900 = 950, tope 900; base 30.000 por debajo de 39.600 (límite +20%); dos progenitores con derecho en individual, 900 / 2 = 450."
+    }
+  ]
+}
+```

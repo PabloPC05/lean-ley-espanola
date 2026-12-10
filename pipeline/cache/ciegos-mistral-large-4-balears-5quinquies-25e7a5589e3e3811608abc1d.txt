@@ -1,0 +1,30 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+      "datos": { "gasto": 80, "unidades": 1, "conjunta": true },
+      "importe_esperado": 20.00,
+      "razonamiento": "Base 80 € inferior al tope de 165 €; la tributación conjunta no altera el artículo; 25 % × 80 = 20,00 €."
+    },
+    {
+      "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+      "datos": { "gasto": 165, "unidades": 1 },
+      "importe_esperado": 41.25,
+      "razonamiento": "Gasto exactamente igual a la base máxima (165 €); 25 % × 165 = 41,25 €, deducción máxima."
+    },
+    {
+      "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+      "datos": { "gasto": 600, "unidades": 1 },
+      "importe_esperado": 41.25,
+      "razonamiento": "Gasto de 600 € supera el tope, la base se limita a 165 €; 25 % × 165 = 41,25 €."
+    },
+    {
+      "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+      "datos": { "gasto": 300, "unidades": 1, "requisitos": false },
+      "importe_esperado": 0.00,
+      "razonamiento": "La donación no es dineraria (o la entidad no está inscrita en el registro), incumple un requisito no numérico del apartado 1; deducción 0 €."
+    }
+  ]
+}
+```

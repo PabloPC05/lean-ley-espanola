@@ -1,0 +1,60 @@
+{
+  "articulo": "7bis",
+  "deducciones": [
+    {
+      "id": "altaInicialCensoEmpresarios",
+      "nombre": "Alta inicial en el Censo de Empresarios, Profesionales y Retenedores",
+      "apartados": ["7bis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1000,
+        "tope": null,
+        "unidad": "contribuyente",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Causar alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores previsto en el Real decreto 1065/2007.",
+        "Desarrollar la actividad principalmente en el territorio de la comunidad autónoma de las Illes Balears.",
+        "Mantenerse en el censo durante al menos un año desde el alta.",
+        "Practicar la deducción en el período impositivo en que se produzca el alta en el censo.",
+        "En tributación conjunta, cada miembro de la unidad familiar que genere el derecho en el mismo período impositivo aplica la deducción íntegramente."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "podrán aplicar una deducción en la cuota íntegra del impuesto sobre la renta de las personas físicas de 1.000 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "la base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en el de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija ningún criterio para determinar cuándo la actividad se desarrolla «principalmente» en las Illes Balears.",
+          "caso": "Contribuyente que factura el 60 % en las Illes Balears y el 40 % en Madrid: el texto no permite decidir si tiene derecho a la deducción."
+        },
+        {
+          "texto": "El texto exige mantenerse en el censo un año pero no dice qué ocurre si se causa baja antes ni si debe devolverse la deducción.",
+          "caso": "Alta en 2025, deducción aplicada en 2025 y baja en el censo a los ocho meses: el texto no aclara si procede regularizar los 1.000 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

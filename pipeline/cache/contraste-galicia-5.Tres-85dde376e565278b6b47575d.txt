@@ -1,0 +1,170 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "familiasConDosDescendientes",
+      "que": "La ficha exige dos descendientes con derecho al mínimo por descendientes (incluidos, por tanto, nietos u otros descendientes), mientras que la guía limita la deducción a los hijos y excluye a cualquier otro descendiente.",
+      "cita_guia": "La presente deducción está pensada para familias con dos hijos que generen el derecho al correspondiente mínimo por descendientes, por lo tanto solo es aplicable en caso de hijos.",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "criterio": "importeBaseEnRestoDeCasos",
+      "pregunta": "La ley dice que, en el resto de los casos, «la deducción se incrementará en 250 euros adicionales por cada hijo/a», sin aclarar si esos 250 por hijo se suman a los 250 euros base de la letra a) o si la deducción es solo 250 por hijo.",
+      "lectura_guia": "La guía habla de «incremento adicional» de 250 euros por hijo, esto es, 250 euros de base más 250 por cada hijo.",
+      "lectura_otra": "Los 250 euros por hijo son toda la deducción: no hay importe base previo y la deducción es 250 × número de hijos.",
+      "cambios_para_guia": {
+        "cuantia.importe_base": 250
+      },
+      "cambios_para_otra": {},
+      "caso": "Familia numerosa con tres hijos sin discapacidad: 1.000 euros con la lectura de la guía (250 de base + 3 × 250) frente a 750 euros con la ficha (3 × 250).",
+      "cita_guia": "Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as)."
+    },
+    {
+      "ficha": "familiasConDosDescendientes",
+      "criterio": "numeroExactoDeDescendientes",
+      "pregunta": "La ley exige «dos descendientes» con derecho al mínimo por descendientes, sin decir si con tres o más descendientes se mantiene la deducción.",
+      "lectura_guia": "La deducción se reserva a las familias con dos hijos, de modo que con tres o más descendientes no se aplica.",
+      "lectura_otra": "Basta con tener al menos dos descendientes: con tres o más también se deducen los 250 euros, en importe único.",
+      "cambios_para_guia": {
+        "condiciones": [
+          [
+            {
+              "dato": "hijos",
+              "comparacion": "igual",
+              "valor": 2
+            }
+          ]
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Contribuyente con tres hijos que generan mínimo por descendientes y sin título de familia numerosa: 250 euros con la ficha y 0 euros con la lectura de la guía.",
+      "cita_guia": "La presente deducción está pensada para familias con dos hijos que generen el derecho al correspondiente mínimo por descendientes"
+    },
+    {
+      "ficha": "familiaNumerosaHastaDosHijos",
+      "criterio": "quienAplicaElIncrementoPorDiscapacidad",
+      "pregunta": "La ley duplica la deducción si el contribuyente o alguno de los descendientes tiene un grado igual o superior al 65 %, pero no dice cómo opera ese incremento cuando la deducción se prorratea entre dos progenitores y solo uno tiene el grado reconocido.",
+      "lectura_guia": "En tributación individual el incremento solo lo aplica el progenitor con el grado reconocido, sobre la parte que le corresponde tras el prorrateo, y en conjunta se aplica en idéntica cuantía.",
+      "lectura_otra": "La discapacidad de cualquiera de los progenitores duplica la deducción completa, incluida la parte prorrateada del progenitor sin discapacidad.",
+      "cambios_para_guia": {
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "grado_discapacidad",
+                "comparacion": "desde",
+                "valor": 65
+              }
+            ],
+            "aumento_porcentaje": 100,
+            "solo_contribuyente_con_discapacidad": true
+          }
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Matrimonio con dos hijos y título de familia numerosa, declaración individual al 50 % y solo el padre con un grado del 65 %: 125 euros en la declaración de la madre y 375 euros en la del padre con la guía, frente a 250 euros en cada una con la otra lectura.",
+      "cita_guia": "En tributación individual el incremento sólo podrá aplicarlo el contribuyente que tenga reconocido el grado de discapacidad indicado sobre la cuantía que le corresponda."
+    },
+    {
+      "ficha": "familiaNumerosaCategoriaEspecial",
+      "criterio": "categoriaEspecialSoloHastaDosHijos",
+      "pregunta": "La ley sitúa los 400 euros de la categoría especial dentro de la letra a), referida a familias de hasta dos hijos, sin aclarar qué cobra una familia numerosa de categoría especial con más hijos.",
+      "lectura_guia": "Los 400 euros se limitan a las familias numerosas de categoría especial de hasta dos hijos/as; con más hijos se aplica el incremento por hijo del resto de casos.",
+      "lectura_otra": "La categoría especial cobra siempre 400 euros, sea cual sea el número de hijos.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          [
+            {
+              "dato": "familia_numerosa_especial"
+            }
+          ]
+        ]
+      },
+      "caso": "Familia numerosa de categoría especial con cuatro hijos: 400 euros con la otra lectura y 1.000 euros con la guía (4 × 250 del resto de casos, más la base de 250 si se sigue el criterio del importe base inicial).",
+      "cita_guia": "400 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 2
+      },
+      "importe": 250,
+      "cita_guia": "250 euros, para los contribuyentes que, a la fecha de devengo del IRPF, tengan dos hijos que generen a su favor el derecho a la aplicación del correspondiente mínimo por descendientes establecido por la normativa reguladora del IRPF."
+    },
+    {
+      "ficha": "familiasConDosDescendientes",
+      "datos": {
+        "hijos": 2,
+        "grado_discapacidad": 65
+      },
+      "importe": 500,
+      "cita_guia": "500 euros, cuando el contribuyente o alguno de los hijos que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 por 100."
+    },
+    {
+      "ficha": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "familia_numerosa": true,
+        "hijos": 2
+      },
+      "importe": 250,
+      "cita_guia": "- 250 euros, en caso de que se trate de familias de hasta dos hijos/as."
+    },
+    {
+      "ficha": "familiaNumerosaHastaDosHijos",
+      "datos": {
+        "familia_numerosa": true,
+        "hijos": 2,
+        "grado_discapacidad": 65
+      },
+      "importe": 500,
+      "cita_guia": "- 500 euros, en caso de que se trate de familias de hasta dos hijos/as."
+    },
+    {
+      "ficha": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "hijos": 2
+      },
+      "importe": 400,
+      "cita_guia": "- 400 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial."
+    },
+    {
+      "ficha": "familiaNumerosaCategoriaEspecial",
+      "datos": {
+        "familia_numerosa": true,
+        "familia_numerosa_especial": true,
+        "hijos": 2,
+        "grado_discapacidad": 65
+      },
+      "importe": 800,
+      "cita_guia": "- 800 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial."
+    },
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "datos": {
+        "familia_numerosa": true,
+        "hijos": 3,
+        "unidades": 1
+      },
+      "importe": 250,
+      "cita_guia": "Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as)."
+    },
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "datos": {
+        "familia_numerosa": true,
+        "hijos": 3,
+        "unidades": 1,
+        "grado_discapacidad": 65
+      },
+      "importe": 500,
+      "cita_guia": "Incremento adicional de 500 euros por cada hijo/a en el resto de los casos."
+    }
+  ]
+}

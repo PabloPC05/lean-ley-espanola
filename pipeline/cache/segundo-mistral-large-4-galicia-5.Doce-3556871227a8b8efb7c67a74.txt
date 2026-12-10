@@ -1,0 +1,20 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "donacionesInvestigacionDesarrollo",
+      "severidad": "alta",
+      "motivo": "El array 'condiciones' está vacío, pero el art. 5.Doce.2 impone requisitos sustantivos y procedimentales inexcusables: donativos exclusivamente monetarios, destinatarios tasados (centros adscritos a universidades gallegas, centros promovidos/participados por la Comunidad Autónoma con objeto de fomento de I+D+i, y entidades Ley 49/2002 que sean organismos de investigación según el art. 2.83 del Reglamento (UE) 651/2014), justificación documental adecuada y suficiente, y envío por la entidad beneficiaria a la Agencia Tributaria de Galicia, en los primeros veinte días de cada año, de la relación de donantes del año anterior. Sin registrar estas condiciones, la ficha permitiría aplicar la deducción a donativos en especie o a entidades no habilitadas."
+    },
+    {
+      "ficha": "donacionesInvestigacionDesarrollo",
+      "severidad": "media",
+      "motivo": "La cuantía no restringe la base a 'donativos monetarios': el 25 % solo grava entregas dinerarias, y la ficha no lo expresa en ningún campo, lo que puede inducir a computar donaciones en especie si el motor no lo controla por otro lado."
+    }
+  ],
+  "criterios_revisados": []
+}
+```
+
+Notas de la revisión (fuera del JSON, como contexto): las cifras puramente cuantitativas de la ficha son fieles a la ley —25 % con tope del 10 % de la cuota íntegra autonómica, sin base máxima, sin límite de renta, sin prorrateo, sin arrastre de ejercicios (la ley no prevé exceso arrastrable) y sin incrementos por colectivo— y el Manual AEAT no contradice esos datos; lo que el manual omite es el requisito procedimental de los veinte días, que es una omisión, no una contradicción. La única lista `criterios` está vacía, así que no hay criterios que auditar. El bloqueo para dar el conforme es exclusivamente la ausencia de condiciones en la ficha.

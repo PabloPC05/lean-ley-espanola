@@ -1,0 +1,35 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "severidad": "alta",
+      "motivo": "El criterio limiteConjuntoPorContribuyente plantea una falsa dicotomía y adopta una lectura por defecto (tope único de 20.000 € compartido por todos los contribuyentes que invierten en la misma operación) que no se sostiene: la AEAT delimita el «conjunto» a la unidad familiar, de modo que dos hermanos de unidades familiares distintas deducen 20.000 € cada uno, no 20.000 € entre ambos."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "severidad": "media",
+      "motivo": "La ficha deja condiciones vacías pese a que el art. 5.Quince.2 impone requisitos sustantivos: escritura pública con identidad de los contribuyentes e importe, mantenimiento de la inversión 5 años, vencimiento ≥5 años y amortización ≤20 % anual en préstamos, mantenimiento de garantías 5 años, y veto de funciones ejecutivas/dirección y relación laboral durante 10 años (salvo sociedades laborales o cooperativas)."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "topeUnidadFamiliarVsPorDeclarante",
+      "valido": true,
+      "nota": "La guía AEAT resuelve expresamente que el límite es único para la unidad familiar «con independencia del número de miembros de la unidad familiar que satisfagan los importes», así que la lectura adoptada coincide con la fuente."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "topeConjuntoLimitaLaDeduccion",
+      "valido": true,
+      "nota": "Ley y AEAT califican el límite de «de la deducción»: los 20.000 € acotan la cuota deducible (el 20 % de la inversión, que puede superar los 100.000 €), no la base; la lectura adoptada es la correcta."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "limiteConjuntoPorContribuyente",
+      "valido": false,
+      "nota": "No es una ambigüedad abierta: la AEAT fija el ámbito del «conjunto» en la unidad familiar y cada unidad familiar/declaración tiene su propio límite de 20.000 €; la lectura adoptada de un tope compartido por todos los que invierten en la misma operación (caso de los dos hermanos) es incorrecta y el ejemplo queda mal resuelto."
+    }
+  ]
+}

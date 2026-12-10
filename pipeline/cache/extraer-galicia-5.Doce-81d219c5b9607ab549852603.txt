@@ -1,0 +1,53 @@
+{
+  "articulo": "5.Doce",
+  "deducciones": [
+    {
+      "id": "donacionesInvestigacionDesarrollo",
+      "nombre": "Donaciones para investigación y desarrollo científico e innovación tecnológica",
+      "apartados": ["5.Doce.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El donativo debe ser monetario; los donativos en especie no dan derecho a la deducción.",
+        "El donativo debe hacerse a favor de centros de investigación adscritos a universidades gallegas.",
+        "También son beneficiarios los centros de investigación promovidos o participados por la Comunidad Autónoma de Galicia.",
+        "En ambos casos, el centro beneficiario debe tener por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.",
+        "También son beneficiarias las entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.",
+        "En el caso de entidades acogidas a la Ley 49/2002, deben tener la consideración de organismo de investigación y difusión de conocimientos con arreglo al artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014.",
+        "La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica del impuesto el 25 %"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de dicha cuota"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todos los donativos del ejercicio o a cada donativo por separado.", "caso": "Contribuyente que dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: cambia el resultado según se aplique un único límite del 10 % al total o uno por cada donativo."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Doce.2", "motivo": "Solo impone la justificación documental de los presupuestos de hecho y requisitos y una obligación de información de las entidades beneficiarias a la Agencia Tributaria de Galicia; no contiene ninguna regla de cuantía ni de límite comprobable."}
+  ],
+  "disparadores_no_aplicables": []
+}

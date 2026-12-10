@@ -1,0 +1,10 @@
+{"casos": [
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 9000, "unidades": 1}, "importe_esperado": 1350, "razonamiento": "9000 × 15 % = 1350; base justo en el tope de 9000 para vivienda habitual."},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 9000.01, "unidades": 1}, "importe_esperado": 1350, "razonamiento": "base limitada a 9000 → 9000 × 15 % = 1350; el céntimo de más no deduce."},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 6400, "unidades": 1, "conjunta": true}, "importe_esperado": 960, "razonamiento": "6400 × 15 % = 960; la tributación conjunta no altera base ni tipo."},
+  {"deduccion": "aldeasModeloViviendaHabitual", "datos": {"gasto": 5000, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "la vivienda no se integra en aldea modelo ni se destina a residencia del contribuyente: no hay deducción."},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 4500, "unidades": 1}, "importe_esperado": 675, "razonamiento": "4500 × 15 % = 675; base justo en el tope de 4500 al no ser vivienda habitual."},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 4500.01, "unidades": 1}, "importe_esperado": 675, "razonamiento": "base limitada a 4500 → 4500 × 15 % = 675; el exceso sobre el tope no deduce."},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 2000, "unidades": 1, "conjunta": true}, "importe_esperado": 300, "razonamiento": "2000 × 15 % = 300; la conjunta no modifica ni base ni tipo."},
+  {"deduccion": "aldeasModeloOtrasViviendas", "datos": {"gasto": 8000, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "inmueble no situado en terrenos de aldea modelo: incumple el requisito, deducción 0."}
+]}

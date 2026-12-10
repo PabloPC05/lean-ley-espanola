@@ -1,0 +1,57 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "ayudasSubvencionesElaFenotipos",
+ "cuantia": {
+  "tipo": "tipo_medio",
+  "porcentaje": null,
+  "base_maxima": null,
+  "tope": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe tener diagnóstico de esclerosis lateral amiotrófica o de alguno de sus fenotipos.",
+  "La ayuda o subvención debe ser pública y estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.",
+  "El importe de la subvención o ayuda debe integrarse en la base imponible general del contribuyente.",
+  "La deducción se aplica sobre el importe de la subvención o ayuda pública en la base liquidable."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. No concreta cuáles son «los tipos medios de gravamen» que deben aplicarse: el tipo medio estatal, el autonómico o el agregado de la escala general. Caso: Una ayuda de 6.000 euros deducible al 18 % de tipo medio autonómico da 1.080 euros, y al 30 % de tipo medio agregado da 1.800 euros.
+1. No aclara si el tipo medio se aplica sobre el importe íntegro de la subvención o sobre la parte de ese importe efectivamente integrada en la base liquidable. Caso: Una subvención de 10.000 euros integrada en la base imponible general con una reducción del 30 % da 2.100 euros al 30 % sobre 7.000, o 3.000 euros al 30 % sobre 10.000.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Veinticuatro):
+<<<
+Veinticuatro. Deducción por las ayudas y subvenciones recibidas por personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.
+
+Cuando el contribuyente integre en la base imponible general el importe correspondiente a una subvención o cualquier otra ayuda pública destinadas a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos, podrá aplicar una deducción en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas, que consistirá en el importe resultante de aplicar los tipos medios de gravamen al importe de la subvención o ayuda pública en la base liquidable.
+>>>

@@ -1,0 +1,75 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una) o la renta
+mínima `desde`, 0; se limita el gasto por `base_maxima_por_unidad * unidades` si existe; se calcula
+la cuantía (porcentaje del gasto con base máxima y topes, o fija `importe_base + por_unidad * unidades`
+con tope, o escala por renta, o tipo medio sobre el importe); se aplican los `incrementos` cuya
+condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta
+(subido por el primer `limite_renta.incrementos` cuya condición se cumpla), 0 (o `porcentaje_si_supera`);
+si `se_prorratea`, se reparte por partes iguales entre `cotitulares` (o por mitad si `compartida`);
+finalmente se divide entre `reparto_ejercicios` (por defecto 1).
+
+FICHA:
+{
+ "id": "nuevasTecnologiasHogares",
+ "nombre": "Gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 30,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": 100,
+  "unidad": "línea de alta velocidad contratada para el hogar de la que el contribuyente es titular, con independencia de que en el hogar se mantengan varios contratos simultáneos",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "base_maxima_por_unidad": null,
+ "reparto_ejercicios": 1,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe acceder a internet mediante la contratación de líneas de alta velocidad.",
+  "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+  "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+  "La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+  "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+  "No se aplica si el contribuyente mantiene, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.",
+  "El límite de 100 euros se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.",
+  "El dato de la titularidad de la línea se refiere al contribuyente que aplica la deducción."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 500, "unidades": 2, "conjunta": true, "base_imponible": 28000}
+
+La ficha da 150.0 € y el asesor esperaba 100.0 € («dos líneas nuevas del mismo ejercicio se suman: 500 × 30% = 150, pero el límite de 100 se aplica sobre todas las cantidades del ejercicio, una sola vez»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope, `importe_base`,
+  `base_maxima_por_unidad`, `reparto_ejercicios` o un incremento mal puesto, o una regla del texto que
+  la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 5.Ocho:
+<<<
+Ocho. Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos.
+
+Los contribuyentes que durante el ejercicio accedan a internet mediante la contratación de líneas de alta velocidad podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales, con un límite máximo de 100 euros y según los requisitos siguientes:
+
+a) Solo podrá aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.
+
+b) La línea de alta velocidad contratada estará destinada al uso exclusivo del hogar y no estará vinculada al ejercicio de cualquier actividad empresarial o profesional.
+
+c) No resultará de aplicación si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio. Tampoco resultará de aplicación cuando se contrate la conexión a una línea de alta velocidad y el contribuyente mantenga, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.
+
+d) El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.
+>>>

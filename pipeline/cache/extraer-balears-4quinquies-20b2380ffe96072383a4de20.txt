@@ -1,0 +1,61 @@
+```json
+{
+  "articulo": "4quinquies",
+  "deducciones": [
+    {
+      "id": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "nombre": "Alquiler de vivienda por traslado temporal de isla de residencia",
+      "apartados": ["4quinquies.1", "4quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 440,
+        "tope_conjunta": null,
+        "tope_por_unidad": 440,
+        "unidad": "contribuyente con derecho de la unidad familiar que traslada temporalmente su residencia a otra isla del archipiélago balear",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El arrendamiento recae sobre un inmueble destinado a vivienda del contribuyente y efectivamente ocupado por este.",
+        "Se ha constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente identifica al arrendador en la autoliquidación del impuesto.",
+        "El contribuyente puede justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos.",
+        "El traslado temporal no supera los tres años de duración.",
+        "El traslado se produce del lugar de residencia en una isla a otra isla del archipiélago balear.",
+        "El traslado se produce en el ámbito de una misma relación laboral por cuenta ajena.",
+        "Los gastos se satisfacen por el contribuyente en el ejercicio en concepto de renta de alquiler de vivienda."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 % de los gastos satisfechos por el contribuyente"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 440 euros anuales"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "la deducción será aplicable a cada uno de los contribuyentes que trasladen su residencia"},
+        {"campo": "limite_renta.individual", "literal": "no supere la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el máximo de 440 euros anuales es un tope único del ejercicio o se aplica a cada traslado, cuando un mismo contribuyente realiza más de un traslado dentro del año.",
+          "caso": "Contribuyente que se traslada de isla, regresa y vuelve a trasladarse en el mismo ejercicio, con 4.000 euros de alquiler: al 15 % son 600 euros; ¿se concede 440 euros una sola vez o hasta 880 euros?"
+        },
+        {
+          "texto": "El texto no precisa si los 440 euros son un límite por contribuyente o un límite compartido por la unidad familiar en tributación conjunta cuando varios miembros trasladan su residencia.",
+          "caso": "Matrimonio en tributación conjunta, ambos con traslado y 3.000 euros de alquiler cada uno: ¿deducción de 440 euros por cada cónyuge (880 euros) o 440 euros en total?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

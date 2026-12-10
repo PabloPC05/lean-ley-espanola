@@ -1,0 +1,116 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "nuevasTecnologiasHogares",
+  "nombre": "Gastos de conexión a internet de alta velocidad en el hogar",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 30,
+   "base_maxima": null,
+   "tope_individual": 100,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+   "Solo puede aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+   "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+   "La línea no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+   "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora y el contrato con la compañía anterior se realizó en otro ejercicio.",
+   "No se aplica si el contribuyente mantiene simultáneamente otras líneas contratadas en ejercicios anteriores.",
+   "El límite máximo se aplica al conjunto de todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Ocho):
+<<<
+Ocho. Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos.
+
+Los contribuyentes que durante el ejercicio accedan a internet mediante la contratación de líneas de alta velocidad podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales, con un límite máximo de 100 euros y según los requisitos siguientes:
+
+a) Solo podrá aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.
+
+b) La línea de alta velocidad contratada estará destinada al uso exclusivo del hogar y no estará vinculada al ejercicio de cualquier actividad empresarial o profesional.
+
+c) No resultará de aplicación si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio. Tampoco resultará de aplicación cuando se contrate la conexión a una línea de alta velocidad y el contribuyente mantenga, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.
+
+d) El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos
+Normativa: Art. 5.Ocho Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 30 por 100 de las cantidades satisfechas durante el ejercicio en concepto de cuota de alta y cuotas mensuales para el acceso a Internet mediante contratación de líneas de alta velocidad.
+
+El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.
+
+Este límite máximo debe aplicarse respecto a todas las cantidades satisfechas durante el ejer­cicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultá­neamente.
+
+Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máxi­mo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos. En estos casos, el prorrateo tiene carácter obligato­rio, de forma que uno solo de los cónyuges no puede aplicar la totalidad de la deducción a la que tienen derecho ambos cónyuges de forma conjunta. No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+La deducción únicamente podrá aplicarse en el ejercicio en que se celebre el contrato de conexión a las líneas de alta velocidad.
+
+La línea de alta velocidad contratada deberá estar destinada a uso exclusivo del hogar y no podrá estar vinculada al ejercicio de cualquier actividad empresarial o profesional.
+
+No resultará aplicable la deducción si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se ha rea­lizado en otro ejercicio. Tampoco resultará de aplicación cuando se contrate la conexión a una línea de alta velocidad y el contribuyente mantenga, simultáneamente, otras líneas contratadas en ejercicios anteriores.
+
+La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la misma.
+>>>

@@ -1,0 +1,37 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "severidad": "alta",
+      "motivo": "El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "severidad": "media",
+      "motivo": "La ficha incluye el incremento del 20 % por municipio de menos de 5.000 habitantes en los dos ejercicios siguientes, pero el texto legal lo encierra en el apartado 1 (período de nacimiento) y la guía lo enuncia una sola vez, tras la primera tabla («las cuantías anteriores»), no tras las dos; la cita de la ficha («después de las dos tablas de importes») no se corresponde con el texto de la guía. Lo mismo ocurre en las tres fichas de ejercicios siguientes de renta baja, que arrastran el mismo incremento sin criterio ni fuente."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "criterio": "acumulacionIncrementoYDuplicacion",
+      "valido": true,
+      "nota": "Ambigüedad real (si el 20 % y la duplicación se acumulan sobre la misma base); la lectura adoptada (300 × 1,2 × 2 = 720 €) es la que sigue la guía de la AEAT, que incrementa primero y duplica después."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "criterio": "repartoEnConvivenciaParcial",
+      "valido": false,
+      "nota": "No es una ambigüedad que permita la lectura adoptada: el requisito de convivencia en la fecha de devengo de los apartados 1 y 2 ya resuelve que solo quien convive con el hijo en devengo puede deducir, de modo que el reparto por mitad del apartado 3 solo procede cuando ambos progenitores reúnen ese requisito en devengo; la lectura por defecto (se_prorratea incondicional) es incorrecta y el planteamiento binario (siempre prorratear vs. nunca) está mal formulado."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "criterio": "incrementoMunicipioEjerciciosSiguientes",
+      "valido": false,
+      "nota": "La ambigüedad existe (el 20 % está redactado dentro del apartado 1), pero la fuente AEAT citada no avala la lectura adoptada: en la guía el incremento aparece después de la primera tabla, no de las dos, y la segunda sección no lo repite; la lectura más fiel al texto legal es que el 20 % solo aplica en el período de nacimiento o adopción."
+    }
+  ]
+}
+```

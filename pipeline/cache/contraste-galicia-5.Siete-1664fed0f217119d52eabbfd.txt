@@ -1,0 +1,70 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "que": "La ficha exige que el contribuyente sea arrendatario de la vivienda habitual, mientras la guía atribuye la deducción por partes iguales a los cónyuges en régimen de gananciales aunque el contrato esté solo a nombre de uno de ellos.",
+      "cita_guia": "Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno de ellos.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "que": "La ficha hace depender la duplicación de las cuantías del grado de discapacidad reconocido, sin recoger las presunciones de acreditación de la guía (33 % para pensionistas de incapacidad permanente total, absoluta o gran invalidez; 65 % para incapacidad declarada judicialmente y dependencia severa o gran dependencia).",
+      "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "que": "La ficha deja sin fijar el tope en tributación conjunta (tope_conjunta nulo), mientras la guía mantiene el mismo límite por contrato en individual y en conjunta, 300 euros (600 euros con dos o más hijos menores).",
+      "cita_guia": "Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "que": "La ficha describe el umbral como «base imponible del período antes de las reducciones por mínimo personal o familiar» y deja nulo el de tributación conjunta, mientras la guía lo concreta en la suma de las bases imponibles general y del ahorro y lo fija en 22.000 euros también en conjunta.",
+      "cita_guia": "Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere el importe de 22.000 euros, tanto en tributación individual como en conjunta.",
+      "la_ley_apoya": "las_dos"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "alcanceDuplicacionPorDiscapacidad",
+      "pregunta": "La ley dice que «las cuantías fijadas por esta deducción se duplicarán» con discapacidad del 33 % o superior, pero no aclara si se duplica solo el porcentaje del 10 % o también el límite de 300 euros.",
+      "lectura_guia": "Se duplican porcentaje y límite máximo, de modo que la deducción pasa a 20 % con tope de 600 euros por contrato, porque la guía coloca la regla en el apartado «Cuantías y límites máximos».",
+      "lectura_otra": "Solo se duplica el porcentaje (20 %) y el tope sigue siendo 300 euros por contrato, porque el límite es una magnitud distinta de la cuantía porcentual.",
+      "cambios_para_guia": {
+        "incrementos.0.aumento_tope_porcentaje": 100
+      },
+      "cambios_para_otra": {},
+      "caso": "Arrendatario de 30 años con discapacidad del 40 % que paga 4.000 euros de alquiler: guía 600 euros (20 % de 4.000 = 800, con el tope duplicado en 600); otra lectura 300 euros (20 % de 4.000 = 800, pero tope de 300).",
+      "cita_guia": "Las cuantías fijadas para esta deducción se duplicarán en caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 por 100."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "plazoDepositoFianza",
+      "pregunta": "La ley exige haber constituido la fianza en el Instituto Gallego de la Vivienda y Suelo, pero no dice en qué momento debe estar constituida para tener derecho a la deducción.",
+      "lectura_guia": "El depósito o la denuncia deben estar hechos antes de presentar la autoliquidación o, como tarde, antes de que termine el plazo voluntario de presentación.",
+      "lectura_otra": "Basta con que la fianza esté constituida cuando la Administración compruebe la deducción, sin atarla al momento de presentar la autoliquidación.",
+      "cambios_para_guia": {
+        "requisitos": "Añadir: el depósito de la fianza o la denuncia deben haberse realizado antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+      },
+      "cambios_para_otra": {},
+      "caso": "Alquiler de 2.500 euros, fianza depositada el 20 de junio y autoliquidación presentada el 25 de junio: guía 0 euros (requisito incumplido en plazo); otra lectura 250 euros (10 % de 2.500, sin alcanzar el tope de 300).",
+      "cita_guia": "El contribuyente deberá acreditar, si es objeto de comprobación, que la fianza fue depositada o la denuncia fue presentada antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "criterio": "hijosMenoresQueCuentan",
+      "pregunta": "La ley pide «dos o más hijos menores de edad» sin aclarar si basta con que dos sean menores o si hace falta que todos los hijos del contribuyente lo sean.",
+      "lectura_guia": "Cuentan solo los hijos menores de edad, de modo que dos menores dan derecho al 20 % y 600 euros aunque haya además hijos mayores.",
+      "lectura_otra": "El tipo elevado exige que todos los hijos del contribuyente sean menores de edad; con un hijo mayor se vuelve al 10 % y 300 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "requisitos": "Sustituir «el dato hijos cuenta únicamente los hijos menores de edad» por: el 20 % y el tope de 600 euros exigen que todos los hijos del contribuyente sean menores de edad."
+      },
+      "caso": "Contribuyente de 32 años con tres hijos de 10, 15 y 22 años que paga 4.000 euros de alquiler: guía 600 euros (20 % de 4.000 = 800, con tope 600); otra lectura 300 euros (10 % de 4.000 = 400, con tope 300).",
+      "cita_guia": "Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta."
+    }
+  ],
+  "ejemplos": []
+}

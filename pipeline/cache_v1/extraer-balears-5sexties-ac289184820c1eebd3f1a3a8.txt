@@ -1,0 +1,39 @@
+{
+  "articulo": "5sexties",
+  "deducciones": [
+    {
+      "id": "donacionesUcrania",
+      "nombre": "Donaciones para paliar los efectos de la invasión de Ucrania",
+      "apartados": ["5sexties.1", "5sexties.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La deducción solo se aplica en el ejercicio fiscal de 2022.",
+        "La donación debe efectuarse a entidades de las previstas en la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo.",
+        "Los bienes o cuantías dinerarias donados deben destinarse a actividades y programas para paliar los efectos sobre las personas generados por la invasión de Ucrania por parte del ejército ruso.",
+        "La efectividad de la donación debe acreditarse mediante el certificado expedido por la entidad receptora de la donación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se establece una deducción del 50% del valor de los bienes o cuantías dinerarias"},
+        {"campo": "cuantia.tope_individual", "literal": "con el límite de 150 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 150 euros se refiere al importe de la deducción o a la base de la donación.", "caso": "Una donación de 400 euros: si el tope limita la deducción, se deducen 150 euros; si limita la base, la deducción sería del 50 % de 150, es decir, 75 euros."},
+        {"texto": "El texto no dice si el límite de 150 euros es anual por contribuyente o por donación, ni si en tributación conjunta cada cónyuge dispone de su propio límite.", "caso": "Un matrimonio en tributación conjunta que realiza dos donaciones de 200 euros cada una: la deducción sería 150, 300 o 200 euros según la lectura."},
+        {"texto": "El texto no fija regla de valoración para las donaciones de bienes no dinerarios.", "caso": "Donación de material sanitario: no se sabe si la base es el valor contable, el de mercado o el declarado por la entidad."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

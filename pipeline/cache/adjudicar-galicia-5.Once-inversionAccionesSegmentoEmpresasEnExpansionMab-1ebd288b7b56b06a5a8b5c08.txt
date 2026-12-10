@@ -1,0 +1,7 @@
+```json
+{
+  "veredicto": "ficha",
+  "motivo": "El artículo 5.Once prorratea la deducción total «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que la cuantía imputable en el ejercicio de la inversión es 3.900/4 = 975 €. El asesor lee bien el texto: el 15 % de 26.000 (3.900) no supera el tope de 4.000 y se divide en cuatro anualidades; la ficha, en cambio, devuelve la deducción total sin aplicar el prorrateo plurianual que ella misma declara (se_prorratea/prorrateo_ejercicios = 4).",
+  "correccion": "Hacer efectivo el prorrateo: la cuantía anual debe calcularse como (15 % del gasto, con el tope de 4.000 aplicado sobre la deducción total antes de prorratear) / prorrateo_ejercicios, es decir 3.900/4 = 975 € por ejercicio. El tope de 4.000 € sigue en tope_individual referido a la deducción total; lo que falta es dividir el resultado entre los 4 ejercicios de prorrateo_ejercicios (o, si la ficha debe dar el importe imputable del ejercicio, fijar la cuantía en esa anualidad de 975 €)."
+}
+```

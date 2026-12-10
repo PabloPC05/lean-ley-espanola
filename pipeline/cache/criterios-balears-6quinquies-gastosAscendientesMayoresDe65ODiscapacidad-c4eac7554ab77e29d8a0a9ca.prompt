@@ -1,0 +1,107 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "gastosAscendientesMayoresDe65ODiscapacidad",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 40,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": 660,
+  "unidad": "contribuyente o ascendiente mayor de 65 años (o persona con discapacidad) respecto del que se satisfacen los gastos",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total del contribuyente",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "mayor_que",
+    "valor": 65
+   },
+   {
+    "dato": "grado_discapacidad",
+    "comparacion": "desde",
+    "valor": 33
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "Los gastos se satisfacen durante el ejercicio por estancias en residencias o centros de día, por servicio de custodia, comedor y actividades en centros de día, o por la contratación laboral de una persona para cuidar a la persona mayor de 65 años o con discapacidad.",
+  "La edad de más de 65 años se refiere al contribuyente o a cada uno de los ascendientes del contribuyente respecto de los que se satisface el gasto.",
+  "La discapacidad del 33 % o superior puede ser la del propio contribuyente o la de una persona a su cargo.",
+  "Los ascendientes a cargo deben dar derecho a aplicar el mínimo por ascendientes del artículo 59 de la Ley 35/2006.",
+  "En el caso de discapacidad, el contribuyente debe tener derecho a aplicar cualesquiera de los componentes del mínimo por discapacidad del artículo 60 de la Ley 35/2006.",
+  "El pago se hace mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+  "En los gastos de contratación laboral, la persona contratada debe estar dada de alta en la Seguridad Social.",
+  "La deducción es incompatible con la deducción por gastos de descendientes o acogidos menores de seis años por conciliación del artículo 6 bis."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto fija el límite de 660 euros sin decir si es por cada ascendiente respecto del que se satisfacen gastos o por declaración, aunque la base se refiere a los gastos de «cada uno de los ascendientes». Caso: Dos ascendientes con 3.000 euros de gastos cada uno: el resultado es 660 euros si el tope es único por declaración y 1.320 euros si el tope es por ascendiente.
+1. El apartado 3 permite que, con ascendientes comunes, cada contribuyente aplique la deducción íntegramente, mientras que el apartado 5 ordena el prorrateo por partes iguales cuando se trata de descendientes comunes; el texto no aclara cuál prevalece. Caso: Dos hermanos que satisfacen gastos del mismo ascendiente común y declaran individualmente: deducción íntegra de 660 euros para cada uno o 330 euros por prorrateo.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (6quinquies):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 %, con un límite de 660 euros, de los gastos satisfechos durante el ejercicio por razón de la prestación de los servicios siguientes al contribuyente o a cada uno de los ascendientes del contribuyente mayores en ambos casos de 65 años:
+
+a) Estancias en residencias o centros de día.
+
+b) Servicio de custodia, servicio de comedor y actividades en los centros de día.
+
+c) Contratación laboral de una persona para cuidar de la persona mayor de 65 años o con discapacidad.
+
+2\. Para poder aplicar esta deducción se cumplirán los siguientes requisitos:
+
+a) La base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+b) El pago de los gastos que dan derecho a la deducción se hará mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+c) En el caso de deducción de los gastos de la contratación laboral de una persona, esta tiene que estar dada de alta en la Seguridad Social.
+
+3\. Los ascendientes a cargo a que hacen referencia los apartados anteriores tienen que darán lugar al derecho de los contribuyentes a aplicar el mínimo por ascendientes que prevé el artículo 59 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+Cuando, de acuerdo con el mencionado precepto legal, dos o más contribuyentes tengan derecho a aplicar esta deducción respecto de ascendientes comunes, cada uno de los contribuyentes se podrá aplicar la deducción íntegramente.
+
+4\. La deducción regulada en este artículo también es aplicable a los contribuyentes con un grado de discapacidad reconocido del 33 % o superior o que tengan a cargo personas con un grado de discapacidad reconocido del 33 % o superior, siempre que se verifiquen los requisitos establecidos en las diversas letras de los apartados 1 y 2 y los contribuyentes tengan derecho a aplicar cualesquiera de los componentes del mínimo por discapacidad que prevé el artículo 60 de la Ley 35/2006, de 28 de noviembre, del impuesto sobre la renta de las personas físicas y modificación parcial de las leyes de los impuestos sobre sociedades, sobre la renta de no residentes y sobre el patrimonio.
+
+5\. Cuando dos contribuyentes tengan derecho a aplicar esta deducción respecto de descendientes comunes a su cargo y opten por la declaración individual, se prorrateará entre los contribuyentes por partes iguales.
+
+6\. En todo caso, la deducción regulada en este artículo es incompatible con la deducción por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación regulada en el artículo 6 bis de este texto refundido.
+
+> <small>Se modifica por la disposición final 11.3 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.10 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>

@@ -1,0 +1,325 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "familiasConHijosDosDescendientes",
+  "nombre": "Familias con hijos: dos descendientes",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 250,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "unidad familiar del contribuyente que tiene dos descendientes que generan a su favor el derecho al mínimo por descendientes"
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "desde",
+     "valor": 2
+    }
+   ]
+  ],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 65
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "requisitos": [
+   "Los descendientes deben generar a favor del contribuyente el derecho a aplicar el correspondiente mínimo por descendientes de la normativa del impuesto.",
+   "La condición de descendiente se refiere a la fecha de devengo del impuesto.",
+   "La discapacidad que duplica la deducción puede ser la del contribuyente o la de cualquiera de los descendientes que dan derecho a ella."
+  ]
+ },
+ {
+  "id": "familiaNumerosaHastaDosHijos",
+  "nombre": "Familia numerosa con hasta dos hijos",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 250,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "unidad familiar con título de familia numerosa que ampara hasta dos hijos/as"
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "familia_numerosa"
+    }
+   ],
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "hasta",
+     "valor": 2
+    }
+   ]
+  ],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 65
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "requisitos": [
+   "El contribuyente debe poseer el título de familia numerosa en la fecha de devengo del impuesto.",
+   "No debe disfrutar del título de familia numerosa de categoría especial.",
+   "El título debe amparar hasta dos hijos/as.",
+   "La discapacidad que duplica la deducción puede ser la del contribuyente o la de cualquiera de los descendientes que dan derecho a ella."
+  ]
+ },
+ {
+  "id": "familiaNumerosaEspecialHastaDosHijos",
+  "nombre": "Familia numerosa de categoría especial con hasta dos hijos",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 400,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "unidad familiar con título de familia numerosa de categoría especial que ampara hasta dos hijos/as"
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "familia_numerosa_especial"
+    }
+   ],
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "hasta",
+     "valor": 2
+    }
+   ]
+  ],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 65
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "requisitos": [
+   "El contribuyente debe disfrutar del título de familia numerosa de categoría especial en la fecha de devengo del impuesto.",
+   "El título debe amparar hasta dos hijos/as.",
+   "La discapacidad que duplica la deducción puede ser la del contribuyente o la de cualquiera de los descendientes que dan derecho a ella."
+  ]
+ },
+ {
+  "id": "familiaNumerosaRestoCasos",
+  "nombre": "Familia numerosa: resto de los casos",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 250,
+   "importe_base": 250,
+   "tope": null,
+   "unidad": "hijo/a de la familia numerosa que ampara más de dos hijos/as"
+  },
+  "limite_renta": null,
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [
+   [
+    {
+     "dato": "familia_numerosa"
+    }
+   ],
+   [
+    {
+     "dato": "hijos",
+     "comparacion": "mayor_que",
+     "valor": 2
+    }
+   ]
+  ],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 65
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "requisitos": [
+   "El contribuyente debe poseer el título de familia numerosa en la fecha de devengo del impuesto.",
+   "El título debe amparar más de dos hijos/as, es decir, no debe tratarse de una familia de hasta dos hijos/as.",
+   "La discapacidad que duplica la deducción puede ser la del contribuyente o la de cualquiera de los descendientes que dan derecho a ella."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Tres):
+<<<
+Tres. Deducción para familias con hijos e hijas.
+
+1\. El contribuyente que, en la fecha de devengo del impuesto, tenga dos descendientes que generen a su favor el derecho a la aplicación del correspondiente mínimo por descendientes establecido por la normativa reguladora del impuesto, podrá deducir de la cuota íntegra autonómica la cantidad de 250 euros.
+
+En caso de que el contribuyente o alguno de los descendientes que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 %, la deducción anterior se duplicará.
+
+2\. El contribuyente que, en la fecha de devengo del impuesto, posea el título de familia numerosa podrá deducir de la cuota íntegra autonómica:
+
+a) en caso de que se trate de familias de hasta dos hijos/as, 250 euros, salvo que disfruten del título de categoría especial, en cuyo caso será de 400 euros.
+
+b) en el resto de los casos, la deducción se incrementará en 250 euros adicionales por cada hijo/a.
+
+En caso de que el contribuyente o alguno de los descendientes que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 %, las deducciones anteriores se duplicarán.
+
+3\. Cuando más de un contribuyente tenga derecho a la aplicación de las deducciones previstas en este apartado respecto de los mismos descendientes, su importe será prorrateado entre ellos por partes iguales.
+
+4\. Las deducciones previstas en este apartado son incompatibles entre sí.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familias-dos-hijos-hijas.html, https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familias-dos-hijos-hijas.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Para familias con dos hijos e hijas
+Normativa: Art. 5.Tres.1 Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio.
+
+Cuantía y requisitos para la aplicación de la deducción
+
+250 euros, para los contribuyentes que, a la fecha de devengo del IRPF, tengan dos hijos que generen a su favor el derecho a la aplicación del correspondiente mínimo por descendientes establecido por la normativa reguladora del IRPF.
+
+La presente deducción está pensada para familias con dos hijos que generen el derecho al correspondiente mínimo por descendientes, por lo tanto solo es aplicable en caso de hijos.
+
+500 euros, cuando el contribuyente o alguno de los hijos que den derecho a aplicar esta deducción tenga un grado de discapacidad igual o superior al 65 por 100.
+
+De acuerdo con el artículo 3. Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, el grado de discapacidad habrá de acreditarse mediante certificado o resolución expedida por el órgano competente. En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.
+
+Igualmente, se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+Téngase en cuenta que, a partir de la entrada en vigor de la Ley 8/2021 de reforma del Código Civil, las referencias realizadas a la incapacitación judicial, se extienden a las resoluciones judiciales en las que se establece la curatela representativa de las personas con discapacidad.
+
+Cuando más de un contribuyente tenga derecho a la aplicación de la deducción respecto de los mismos descendientes, su importe será prorrateado entre ellos por partes iguales.
+
+Incompatibilidad
+
+La presente deducción resulta incompatible con la aplicación de la deducción autonómica “Por familia numerosa”.
+
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por familia numerosa
+Normativa: Art. 5.Tres.2 Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía de la deducción
+
+El contribuyente que posea el título de familia numerosa a la fecha de devengo del IRPF podrá deducir de la cuota íntegra autonómica las cantidades siguientes:
+
+En general:
+
+- 250 euros, en caso de que se trate de familias de hasta dos hijos/as.
+
+- 400 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial.
+
+- Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as).
+
+Contribuyente o descendientes con discapacidad igual o superior al 65 por 100:
+
+Cuando el contribuyente o alguno de los descendientes que den derecho a aplicar esta deducción tenga el grado de discapacidad citado, la deducción anterior se duplicará. Por lo tanto:
+
+- 500 euros, en caso de que se trate de familias de hasta dos hijos/as.
+
+- 800 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial.
+
+- Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.
+
+Quién aplica el incremento:
+
+- En tributación individual el incremento sólo podrá aplicarlo el contribuyente que tenga reconocido el grado de discapacidad indicado sobre la cuantía que le corresponda.
+
+- El incremento que corresponda en tributación individual al contribuyente con discapacidad, se aplicará en idéntica cuantía en la tributación conjunta.
+
+Precisión: de acuerdo con el artículo 3. Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado el grado de discapacidad habrá de acreditarse mediante certificado o resolución expedida por el órgano competente. En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.
+
+Igualmente, se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+Téngase en cuenta que, a partir de la entrada en vigor de la Ley 8/2021 de reforma del Código Civil, las referencias realizadas a la incapacitación judicial, se extienden a las resoluciones judiciales en las que se establece la curatela representativa de las personas con discapacidad.
+
+Requisitos y otras condiciones
+
+El concepto de familia numerosa y su clasificación por categorías se contienen en la Ley 40/2003, de 18 de noviembre, de protección a las familias numerosas (BOE de 19 de noviembre).
+
+El contribuyente debe poseer el título de familia numerosa en la fecha de devengo del impuesto (normalmente, el 31 de diciembre).
+
+Cuando más de un contribuyente tenga derecho a la aplicación de la deducción respecto de los mismos descendientes, su importe será prorrateado entre ellos por partes iguales.
+
+Incompatibilidad
+
+La presente deducción resulta incompatible con la aplicación de la deducción autonómica “Para familias con dos hijos e hijas”.
+>>>

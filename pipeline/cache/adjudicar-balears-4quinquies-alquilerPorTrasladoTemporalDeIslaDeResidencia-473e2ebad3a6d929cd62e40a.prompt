@@ -1,0 +1,80 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos, 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+ "nombre": "Alquiler de vivienda por traslado temporal de isla de residencia",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 440,
+  "tope_conjunta": null,
+  "tope_por_unidad": 440,
+  "unidad": "contribuyente con derecho de la unidad familiar que traslada temporalmente su residencia a otra isla del archipiélago balear",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null
+ },
+ "se_prorratea": false,
+ "requisitos": [
+  "El arrendamiento recae sobre un inmueble destinado a vivienda del contribuyente y efectivamente ocupado por este.",
+  "Se ha constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 a favor del Instituto Balear de la Vivienda.",
+  "El contribuyente identifica al arrendador en la autoliquidación del impuesto.",
+  "El contribuyente puede justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos.",
+  "El traslado temporal no supera los tres años de duración.",
+  "El traslado se produce del lugar de residencia en una isla a otra isla del archipiélago balear.",
+  "El traslado se produce en el ámbito de una misma relación laboral por cuenta ajena.",
+  "Los gastos se satisfacen por el contribuyente en el ejercicio en concepto de renta de alquiler de vivienda."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 6000, "unidades": 2, "conjunta": true, "base_imponible": 52800}
+
+La ficha da 440.0 € y el asesor esperaba 880 € («Declaración conjunta con dos contribuyentes que trasladan su residencia (3.000 euros cada uno): 3.000 × 15 % = 450, con tope de 440 por contribuyente, luego 440 × 2 = 880; la base imponible es exactamente 52.800, que no supera el umbral conjunto.»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 4quinquies:
+<<<
+1\. Se establece una deducción del 15 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de renta de alquiler de vivienda por razón del traslado temporal de su isla de residencia a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena, con un máximo de 440 euros anuales, siempre y cuando se cumplan los siguientes requisitos:
+
+a) Que se trate del arrendamiento de un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por este.
+
+b) Que se haya constituido el depósito de la fianza a la que se refiere el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que la base imponible total del contribuyente no supere la cuantía de 33.000 euros en el caso de tributación individual y de 52.800 en el caso de tributación conjunta.
+
+d) Que el contribuyente identifique al arrendador en la autoliquidación del impuesto.
+
+e) Que el contribuyente pueda justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles para la deducción.
+
+f) Que el traslado temporal no supere los tres años de duración.
+
+2\. En caso de tributación conjunta, la deducción será aplicable a cada uno de los contribuyentes que trasladen su residencia en los términos establecidos en el apartado anterior.
+
+> <small>Se modifica el apartado 1 por la disposición final 4.9 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra c) del apartado 1 por la disposición final 2.6 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.5 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

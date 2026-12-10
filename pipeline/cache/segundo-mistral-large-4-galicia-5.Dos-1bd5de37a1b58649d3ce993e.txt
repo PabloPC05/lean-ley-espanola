@@ -1,0 +1,40 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "severidad": "alta",
+      "motivo": "se_prorratea=true se marca sin condición, pero el apartado 3 solo ordena el reparto por mitad cuando el hijo convive con ambos progenitores; sin esa condición (convivencia con ambos progenitores en el período de nacimiento o en cada uno de los dos siguientes) se minoraría indebidamente la deducción cuando el hijo convive con un solo progenitor. Afecta a las ocho fichas del bloque."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAlta",
+      "severidad": "media",
+      "motivo": "El incremento del 20% solo recoge municipios de menos de 5.000 habitantes y omite los municipios resultantes de procedimientos de fusión o incorporación, que el apartado 1 de la ley también incluye como acreedores del incremento."
+    },
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaAltaPartoMultiple",
+      "severidad": "media",
+      "motivo": "La unidad de la ficha admite hijos adoptados, pero la ley prevé los 360 euros en renta alta únicamente 'en caso de parto múltiple' (nacimientos); extenderlo a adopciones es una ampliación no prevista en el texto."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "nacimientoOAdopcionHijosRentaBaja",
+      "criterio": "computoDelOrdenDelHijo",
+      "valido": true,
+      "nota": "Es una ambigüedad real del texto legal, pero la guía AEAT la resuelve expresamente: el orden se determina con los mismos criterios que el mínimo por descendientes, que solo alcanza a los descendientes del propio contribuyente; la lectura adoptada (360 euros, no 1.200) es la correcta."
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "criterio": "topeRentaEjerciciosSiguientes",
+      "valido": true,
+      "nota": "La guía AEAT fija expresamente 'Más de 31.000 euros: 0 euros', de modo que el tope superior existe y la lectura adoptada es correcta."
+    },
+    {
+      "ficha": "nacimientoOAdopcionDosEjerciciosSiguientesRentaMedia",
+      "criterio": "duplicacionDiscapacidadEnEjerciciosSiguientes",
+      "valido": true,
+      "nota": "La guía duplica 'las cuantías fijadas para esta deducción en los puntos anteriores' en plural, tras exponer ambas tablas, por lo que la duplicación alcanza al apartado 2; la lectura adoptada es correcta."
+    }
+  ]
+}

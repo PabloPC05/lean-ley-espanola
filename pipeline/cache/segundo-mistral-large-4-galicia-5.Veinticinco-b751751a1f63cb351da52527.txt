@@ -1,0 +1,31 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "alta",
+      "motivo": "El criterio sin fuente AEAT 'prorrateoEntreProgenitores' adopta por defecto que el tope de 105 € por descendiente NO se reparte entre los contribuyentes con derecho, lo que contradice directamente el Manual AEAT ('el prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente') y la remisión expresa del apartado 3 a las reglas de prorrateo estatal; además es mutuamente excluyente del criterio 'prorrateoDelTopePorDescendiente', que sí tiene fuente AEAT y adopta la lectura contraria."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "severidad": "media",
+      "motivo": "La ficha deja 'condiciones' vacío, omitiendo requisitos legales sustantivos: el apartado 2 (solo descendientes que den derecho al mínimo por descendientes, salvo pago por el progenitor sin derecho a ese mínimo), el apartado 5 (incompatibilidad con becas/ayudas públicas y con el fondo solidario de libros para el mismo curso) y el apartado 6 (acreditación mediante factura y pago no en efectivo)."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoDelTopePorDescendiente",
+      "valido": true,
+      "nota": "Ambigüedad real: el apartado 3 remite a la normativa estatal sin aclarar si el prorrateo alcanza a la deducción entera o solo al límite; la guía AEAT la resuelve (solo se prorratea el tope de 105 €, cada uno deduce el 15 % de lo que pagó) y la lectura adoptada coincide con esa fuente. Nota interna: el campo 'cambios' del criterio fija se_prorratea=false, en sentido contrario a su propia lectura adoptada; debería ser true."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "prorrateoEntreProgenitores",
+      "valido": false,
+      "nota": "No es una ambigüedad abierta: el apartado 3 ordena aplicar las reglas de prorrateo estatal y el Manual AEAT aclara que el prorrateo recae sobre el límite de 105 € por el mismo descendiente, por lo que la lectura por defecto (tope íntegro para cada progenitor, se_prorratea=false) contradice la guía AEAT y es incorrecta; el caso ejemplo (uno deduce 105 € y el otro 0) solo se sostiene si se ignora que la deducción se aplica sobre los gastos efectivamente satisfechos por cada contribuyente."
+    }
+  ]
+}
+```

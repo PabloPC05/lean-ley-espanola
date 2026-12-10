@@ -1,0 +1,58 @@
+{
+  "articulo": "3quater",
+  "deducciones": [
+    {
+      "id": "interesesHipotecariosTipoVariableViviendaHabitual",
+      "nombre": "Intereses de préstamos hipotecarios a tipo variable para vivienda habitual",
+      "apartados": ["3quater.1", "3quater.2", "3quater.3", "3quater.4"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía no es un porcentaje, un importe fijo, una escala ni un tipo medio: es la diferencia entre los intereses abonados en 2026 y los abonados en 2025, es decir, el resultado de restar dos magnitudes. Solo se puede formalizar el límite máximo de 400 euros por contribuyente, no el importe de la deducción.",
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 400,
+        "tope": 400,
+        "unidad": "contribuyente",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El inmueble cuya adquisición se financió con el préstamo hipotecario es la vivienda habitual del contribuyente.",
+        "El préstamo o crédito se suscribió para financiar la adquisición de la vivienda.",
+        "El préstamo o crédito está garantizado con hipoteca y tiene tipo de interés variable.",
+        "El incremento del coste se justifica mediante un certificado bancario que se mantiene a disposición de la administración tributaria.",
+        "La aplicación de la deducción se justifica documentalmente mediante facturas o documentos equivalentes que se mantienen a disposición de la administración tributaria.",
+        "La deducción es incompatible con la deducción estatal por inversión en vivienda habitual de la disposición transitoria decimoctava de la Ley 35/2006.",
+        "La deducción se aplica en el ejercicio fiscal de 2026."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.tope", "literal": "con el límite máximo de 400 euros por contribuyente"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite máximo de 400 euros por contribuyente"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija el límite máximo «por contribuyente» pero no aclara si en tributación conjunta cada cónyuge con derecho aplica su propio límite.",
+          "caso": "Matrimonio en tributación conjunta con dos titulares del préstamo: ¿el tope es 400 euros en total o 400 euros para cada uno, 800 euros?"
+        },
+        {
+          "texto": "El texto no dice qué ocurre si los intereses abonados en 2026 son inferiores a los abonados en 2025.",
+          "caso": "Intereses de 2026 de 2.000 euros e intereses de 2025 de 2.500 euros: ¿la deducción es nula por no haber incremento o no se plantea la diferencia negativa?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

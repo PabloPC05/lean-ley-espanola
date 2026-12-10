@@ -1,0 +1,131 @@
+```json
+{
+  "articulo": "7ter",
+  "deducciones": [
+    {
+      "id": "gastosViviendaOTransporteInterinsularHasta33000",
+      "nombre": "Gastos de vivienda o transporte interinsular (base imponible hasta 33.000 €)",
+      "apartados": ["7ter.1", "7ter.2", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe percibir el complemento de difícil o de muy difícil cobertura, según la legislación aplicable en el sector público de la Administración de la comunidad autónoma de las Illes Balears, durante todo el periodo impositivo o más de la mitad de este periodo.",
+        "También tienen derecho los contribuyentes que ocupen puestos de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo, que se entienden como de difícil cobertura.",
+        "Los gastos deducibles son los satisfechos en el ejercicio por adquisición o construcción o alquiler de la vivienda en las Illes Balears o por transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida.",
+        "Si en un mismo periodo impositivo el destino es en diferentes islas, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla (la parte proporcional del periodo)."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 5 reduce un 30 % los límites máximos para el destino efectivo en Mallorca y los incrementa un 30 % para el de Formentera, pero la isla de destino no es un dato que la ficha pueda comprobar; la cuantía recogida es la del límite sin ajustar.",
+          "caso": "Personal de la Guardia Civil con destino en Mallorca y base imponible total de 30.000 euros: el texto da un tope de 1.400 euros y la ficha, 2.000."
+        },
+        {
+          "texto": "El texto no dice que el segundo tramo del apartado 3 exija superar los 33.000 euros de base imponible individual (52.800 en conjunta); los dos umbrales se solapan y no se fija el límite inferior del segundo tramo.",
+          "caso": "Contribuyente individual con base imponible total de 30.000 euros: cumple literalmente los dos párrafos del apartado 3 y el texto no aclara si el tope es de 2.000 o de 1.000 euros."
+        },
+        {
+          "texto": "No se aclara si en tributación conjunta el límite máximo de 2.000 euros es por unidad familiar o por cada contribuyente con derecho a la deducción.",
+          "caso": "Matrimonio en tributación conjunta, ambos con complemento de difícil cobertura: el texto no permite decidir entre 2.000 y 4.000 euros de tope."
+        }
+      ]
+    },
+    {
+      "id": "gastosViviendaOTransporteInterinsularHasta52800",
+      "nombre": "Gastos de vivienda o transporte interinsular (base imponible hasta 52.800 €)",
+      "apartados": ["7ter.1", "7ter.2", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 1000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe percibir el complemento de difícil o de muy difícil cobertura, según la legislación aplicable en el sector público de la Administración de la comunidad autónoma de las Illes Balears, durante todo el periodo impositivo o más de la mitad de este periodo.",
+        "También tienen derecho los contribuyentes que ocupen puestos de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo, que se entienden como de difícil cobertura.",
+        "Los gastos deducibles son los satisfechos en el ejercicio por adquisición o construcción o alquiler de la vivienda en las Illes Balears o por transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida.",
+        "Si en un mismo periodo impositivo el destino es en diferentes islas, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla (la parte proporcional del periodo)."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 1.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 5 reduce un 30 % los límites máximos para el destino efectivo en Mallorca y los incrementa un 30 % para el de Formentera, pero la isla de destino no es un dato que la ficha pueda comprobar; la cuantía recogida es la del límite sin ajustar.",
+          "caso": "Personal de la Guardia Civil con destino en Formentera y base imponible total de 50.000 euros: el texto da un tope de 1.300 euros y la ficha, 1.000."
+        },
+        {
+          "texto": "El texto no fija el límite inferior de este tramo: no dice que exija superar los 33.000 euros de base imponible individual (52.800 en conjunta), de modo que los dos párrafos del apartado 3 se solapan.",
+          "caso": "Contribuyente individual con base imponible total de 30.000 euros: cumple literalmente los dos párrafos y el texto no aclara si el tope es de 2.000 o de 1.000 euros."
+        },
+        {
+          "texto": "No se aclara si en tributación conjunta el límite máximo de 1.000 euros es por unidad familiar o por cada contribuyente con derecho a la deducción.",
+          "caso": "Matrimonio en tributación conjunta, ambos con complemento de difícil cobertura: el texto no permite decidir entre 1.000 y 2.000 euros de tope."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "7ter.5",
+      "motivo": "Ajusta los límites máximos del apartado 3 en un -30 % para el destino efectivo en Mallorca y en un +30 % para el de Formentera, y ordena prorratearlos por los días de destino en cada isla cuando el destino es en diferentes islas: dependen de la isla y de los días de destino, que no son ninguno de los datos que el kernel comprueba, y el texto no da un criterio de reparto distinto del proporcional a los días."
+    }
+  ]
+}
+```

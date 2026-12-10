@@ -1,0 +1,114 @@
+{
+  "articulo": "5.Veinte",
+  "deducciones": [
+    {
+      "id": "aldeasModeloViviendaHabitual",
+      "nombre": "Adquisición o rehabilitación de la vivienda habitual en aldeas modelo",
+      "apartados": ["5.Veinte.1", "5.Veinte.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["5.Trece", "5.Dieciocho"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las viviendas deben situarse en terrenos integrados en proyectos de aldeas modelo conforme a la Ley de recuperación de la tierra agraria de Galicia.",
+        "La vivienda debe estar destinada a residencia habitual del contribuyente que la adquiere o rehabilita.",
+        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, en caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y los demás gastos derivados de ella.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por la aplicación del instrumento.",
+        "Solo son obras de rehabilitación las que dispongan de los permisos y autorizaciones administrativas correspondientes.",
+        "Solo son obras de rehabilitación las que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "El coste global de las operaciones de rehabilitación debe exceder del 25 % del precio de adquisición, si la adquisición se efectuó durante los dos años inmediatamente anteriores al inicio de las obras, o, en otro caso, del valor de mercado del inmueble en el momento de dicho inicio.",
+        "Del precio de adquisición o del valor de mercado se descuenta la parte proporcional correspondiente al suelo; si no se conoce su valor, se prorratea el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas"},
+        {"campo": "cuantia.base_maxima", "literal": "La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes."},
+        {"campo": "requisitos", "literal": "siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición"},
+        {"campo": "incompatible_con", "literal": "Esta deducción resultará incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto dice que la base «no podrá exceder de 9.000 euros anuales» sin aclarar si el tope es por vivienda o por contribuyente y ejercicio cuando en el mismo año se adquieren o rehabilitan varias viviendas en aldeas modelo.",
+          "caso": "Un contribuyente adquiere en el año dos viviendas habituales en una aldea modelo, con 7.000 euros satisfechos en cada una: con tope por vivienda deduciría el 15 % de 14.000; con tope anual único, el 15 % de 9.000."
+        }
+      ]
+    },
+    {
+      "id": "aldeasModeloOtrasViviendas",
+      "nombre": "Adquisición o rehabilitación de viviendas no habituales en aldeas modelo",
+      "apartados": ["5.Veinte.1", "5.Veinte.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 4500,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": "aldeasModeloViviendaHabitual",
+      "incompatible_con": ["5.Trece", "5.Dieciocho"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las viviendas deben situarse en terrenos integrados en proyectos de aldeas modelo conforme a la Ley de recuperación de la tierra agraria de Galicia.",
+        "La vivienda debe estar destinada a residencia del contribuyente que la adquiere o rehabilita con carácter esporádico, es decir, sin constituir su vivienda habitual.",
+        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, en caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y los demás gastos derivados de ella.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por la aplicación del instrumento.",
+        "Solo son obras de rehabilitación las que dispongan de los permisos y autorizaciones administrativas correspondientes.",
+        "Solo son obras de rehabilitación las que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "El coste global de las operaciones de rehabilitación debe exceder del 25 % del precio de adquisición, si la adquisición se efectuó durante los dos años inmediatamente anteriores al inicio de las obras, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio.",
+        "Del precio de adquisición o del valor de mercado se descuenta la parte proporcional correspondiente al suelo; si no se conoce su valor, se prorratea el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas"},
+        {"campo": "cuantia.base_maxima", "literal": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales."},
+        {"campo": "requisitos", "literal": "siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición"},
+        {"campo": "incompatible_con", "literal": "Esta deducción resultará incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si, con varias viviendas no habituales adquiridas o rehabilitadas en el mismo año, el límite de 4.500 euros es único y anual para el contribuyente o se aplica a cada vivienda.",
+          "caso": "Dos viviendas no habituales en la misma aldea modelo con 4.000 euros satisfechos en cada una: con límite anual único la base es 4.500; con límite por vivienda, 8.000."
+        },
+        {
+          "texto": "No se precisa qué ocurre si una misma vivienda deja de ser residencia habitual o esporádica a lo largo del año, ni si la base debe reducirse por la parte del año en que no se cumple el destino, cuestión que el texto solo insinúa.",
+          "caso": "Una vivienda adquirida en diciembre y destinada a residencia esporádica desde el ejercicio siguiente: el texto no dice si se admite la base íntegra del año de la adquisición."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "prorrateo", "motivo": "el texto menciona prorratear solo para calcular el valor del suelo cuando no se conoce, no para repartir la deducción entre contribuyentes ni entre ejercicios"},
+    {"disparador": "ejercicios siguientes", "motivo": "los «dos años inmediatamente anteriores» se refieren al periodo para comparar el coste de rehabilitación con el precio de adquisición, no al arrastre de deducciones no aplicadas"}
+  ]
+}

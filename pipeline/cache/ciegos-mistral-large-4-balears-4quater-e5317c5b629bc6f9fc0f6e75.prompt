@@ -1,0 +1,68 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- seguroImpagoRentasArrendamiento: Seguro de impago de rentas de viviendas arrendadas. Una unidad es: no aplica (usa 1). Colectivo o condiciones: Que las primas aseguren total o parcialmente el impago de las rentas del arrendamiento a terceros de inmuebles destinados a vivienda situados en las Illes Balears.; Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.; Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.; Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.; Que se arriende la totalidad de la vivienda en un único contrato.; Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria.
+- seguroDanosConservacionViviendaArrendada: Seguros de daños, conservación y gastos de la vivienda arrendada. Una unidad es: no aplica (usa 1). Colectivo o condiciones: Que los gastos sean primas de seguros de daños, gastos de conservación y reparación, resto de gastos inherentes a la comunidad de propietarios, gastos tributarios, gastos de formalización de los contratos de arrendamiento o gastos para obtener certificados de eficiencia energética, relacionados con las viviendas arrendadas.; Que se trate de viviendas situadas en las Illes Balears.; Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.; Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.; Que los gastos se satisfagan en el mismo periodo impositivo.; Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.; Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.; Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.; Que la deducción se aplique por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos.; Que se arriende la totalidad de la vivienda en un único contrato.; Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria.
+- seguroDanosConservacionArrendamientoAdministracion: Seguros de daños y gastos de la vivienda arrendada a la Administración autonómica. Una unidad es: no aplica (usa 1). Colectivo o condiciones: Que la vivienda se arriende a la Administración de la comunidad autónoma de las Illes Balears o a un ente integrante del sector público instrumental de esta administración para su subarrendamiento a los beneficiarios correspondientes en el marco de los programas de Alquiler Seguro u otros específicos aprobados al efecto por la comunidad autónoma.; Que se cumplan todos los requisitos aplicables a la deducción del apartado 2, incluidos los de las letras a), b) y c) del apartado 1.; Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.; Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.; Que los gastos se satisfagan en el mismo periodo impositivo.; Que la deducción se aplique por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos.; Que se arriende la totalidad de la vivienda en un único contrato.; Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria.
+- renovacionArrendamientoVivienda: Renovación o nuevo arrendamiento de vivienda sin incremento de renta. Una unidad es: vivienda arrendada (máximo anual, o la parte proporcional correspondiente al periodo impositivo). Colectivo o condiciones: Que se trate de renovación temporal de arrendamientos de viviendas o de nuevos arrendamientos producidos antes del transcurso de seis meses desde la finalización del anterior.; Que la renta exigible al arrendatario no se incremente, o se incremente como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento.; Que se trate de viviendas situadas en las Illes Balears.; Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.; Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.; Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.; Que la deducción se aplique por una sola vez.; Que la cuantía se ajuste a la parte proporcional correspondiente al periodo impositivo cuando este no comprenda el año completo.; Que se arriende la totalidad de la vivienda en un único contrato.; Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria.
+
+Texto oficial del artículo 4quater (Illes Balears):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 75 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros que cubran total o parcialmente el impago de las rentas a que el contribuyente tenga derecho por razón del arrendamiento a terceros de uno o varios inmuebles situados en las Illes Balears destinados a vivienda, con un máximo de 440 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que la duración inicial del contrato de arrendamiento de la vivienda con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador reguladas en el artículo 9 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.
+
+b) Que se haya constituido el depósito de la fianza a que hace referencia el artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.
+
+c) Que el contribuyente declare en el impuesto sobre la renta de las personas físicas el rendimiento derivado de las rentas del arrendamiento de la vivienda como rendimientos del capital inmobiliario.
+
+2\. Asimismo, se establece una deducción en la cuota íntegra autonómica, compatible con la deducción regulada en el apartado anterior y aplicable por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos de esta deducción, por la cuantía correspondiente al 50 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros de daños, de gastos de conservación y reparación y, si procede, del resto de gastos inherentes a la comunidad de propietarios, de gastos tributarios, de gastos vinculados a la formalización de los contratos de arrendamiento y de gastos para obtener certificados de eficiencia energética relacionados con las viviendas arrendadas, con un máximo de 1.500 euros, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado anterior, así como los siguientes requisitos adicionales:
+
+a) Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.
+
+b) Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.
+
+c) Que los gastos se satisfagan en el mismo periodo impositivo.
+
+El límite máximo de 1.500 euros a que se refiere el primer párrafo de este apartado se tiene que incrementar hasta los 1.800 euros para los contribuyentes que, cumpliendo todos los requisitos aplicables a esta deducción, arrienden la vivienda a la Administración de la comunidad autónoma de las Illes Balears o a un ente integrante del sector público instrumental de esta administración para su subarrendamiento a los beneficiarios correspondientes en el marco de los programas de Alquiler Seguro u otros específicos aprobados al efecto por la comunidad autónoma.
+
+3\. Por otro lado, con carácter compatible con la deducción del apartado 1 e incompatible con la deducción del apartado 2, se establece una deducción en la cuota íntegra autonómica, aplicable por una sola vez, equivalente al 50 % del rendimiento neto, con un máximo anual de 800 euros o la parte proporcional correspondiente al periodo impositivo por vivienda y de 2.000 euros por contribuyente, en los casos de renovación temporal de arrendamientos de viviendas, o de nuevos arrendamientos que se produzcan antes del transcurso de seis meses desde la finalización del anterior, en los que la renta exigible al arrendatario no se incremente, o se incremente como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento a que se refiere la disposición adicional undécima de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, respecto de la renta exigible en el contrato de arrendamiento anterior, siempre que se trate de viviendas situadas en las Illes Balears y se cumplan todos los requisitos establecidos en las letras a), b) y c) del apartado 1.
+
+4\. En cualquier caso, la aplicación de las deducciones a que se refieren los tres apartados anteriores exige el arrendamiento de la totalidad de la vivienda en un único contrato y que la base imponible total del contribuyente no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual, así como la justificación documental, mediante los contratos, las facturas o los documentos equivalentes correspondientes en cada caso, que se deberán que mantener a disposición de la administración tributaria.
+
+> <small>Se modifica el apartado 3 y se añade el 4 por la disposición final 67.3 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica por la disposición final 11.1 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+> <small>Se modifica por la disposición final 4.8 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se añade por la disposición final 2.4 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

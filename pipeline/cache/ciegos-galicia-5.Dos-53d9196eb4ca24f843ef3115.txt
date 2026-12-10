@@ -1,0 +1,357 @@
+{
+  "casos": [
+    {
+      "deduccion": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 300.00,
+      "razonamiento": "300 × 1 hijo; BI−mínimos = 22.000,01, justo en el umbral alto."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,00 no alcanza 22.000,01; la ficha de renta alta no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "unidades": 2,
+        "base_imponible": 30000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 720.00,
+      "razonamiento": "300 × 2 hijos × 1,20 por municipio <5.000; conjunta no reparte."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 25000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El hijo no nació ni se adoptó en el ejercicio: no pertenece al colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPartoMultiple",
+      "datos": {
+        "unidades": 2,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 720.00,
+      "razonamiento": "Parto múltiple: 360 × 2 hijos; BI justo en 22.000,01."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPartoMultiple",
+      "datos": {
+        "unidades": 2,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,00 no llega al umbral de la ficha de renta alta; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPartoMultiple",
+      "datos": {
+        "unidades": 3,
+        "base_imponible": 35000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 1296.00,
+      "razonamiento": "360 × 3 hijos × 1,20 municipio <5.000; conjunta íntegra."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPartoMultiple",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 30000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Nacimiento único, no parto múltiple: no pertenece al colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 360.00,
+      "razonamiento": "Primer hijo; BI 22.000,00, justo en el límite bajo; 360."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; esta ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 15000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 432.00,
+      "razonamiento": "360 × 1,20 por municipio <5.000; conjunta no reparte."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 18000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El nuevo hijo es el segundo, no el primero: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 1200.00,
+      "razonamiento": "Segundo hijo; BI 22.000,00, límite bajo; 1.200."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; la ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 10000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 1440.00,
+      "razonamiento": "1.200 × 1,20 municipio <5.000; conjunta íntegra."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 12000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El nuevo hijo es el primero, no el segundo: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 2400.00,
+      "razonamiento": "Tercer hijo; BI 22.000,00, límite bajo; 2.400."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; la ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 2,
+        "base_imponible": 5000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 5760.00,
+      "razonamiento": "2.400 × 2 hijos tercero/cuarto × 1,20 municipio <5.000; conjunta."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 8000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El nuevo hijo es el segundo, no el tercero: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 300.00,
+      "razonamiento": "Ejercicio siguiente; BI 22.000,01, límite inferior de la ficha alta; 300."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 31000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "31.000,01 supera el máximo de 31.000; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "datos": {
+        "unidades": 2,
+        "base_imponible": 31000.00,
+        "habitantes_municipio": 4999,
+        "conjunta": true
+      },
+      "importe_esperado": 720.00,
+      "razonamiento": "300 × 2 hijos × 1,20 municipio <5.000; BI 31.000,00 incluida; conjunta."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 25000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Hijo nacido este año, no en los dos siguientes: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 360.00,
+      "razonamiento": "Primer hijo en ejercicio siguiente; BI 22.000,00, límite bajo; 360."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; la ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 10000.00,
+        "habitantes_municipio": 5000,
+        "conjunta": true
+      },
+      "importe_esperado": 360.00,
+      "razonamiento": "360; municipio de 5.000 habitantes no es <5.000, sin incremento; conjunta."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 12000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Hijo nacido este año, no en ejercicio siguiente: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 1200.00,
+      "razonamiento": "Segundo hijo en ejercicio siguiente; BI 22.000,00; 1.200."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; la ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 9000.00,
+        "grado_discapacidad": 33,
+        "habitantes_municipio": 4999,
+        "compartida": true
+      },
+      "importe_esperado": 1440.00,
+      "razonamiento": "1.200 × 2 discapacidad × 1,20 municipio <5.000 = 2.880; /2 progenitores = 1.440."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 11000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El nuevo hijo es el primero, no el segundo: fuera del colectivo; 0."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.00
+      },
+      "importe_esperado": 2400.00,
+      "razonamiento": "Tercer hijo en ejercicio siguiente; BI 22.000,00; 2.400."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 22000.01
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "22.000,01 supera el límite bajo; la ficha no aplica."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 5000.00,
+        "grado_discapacidad": 33,
+        "habitantes_municipio": 4999,
+        "compartida": true
+      },
+      "importe_esperado": 2880.00,
+      "razonamiento": "2.400 × 2 discapacidad × 1,20 municipio <5.000 = 5.760; /2 progenitores = 2.880."
+    },
+    {
+      "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
+      "datos": {
+        "unidades": 1,
+        "base_imponible": 7000.00,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "El nuevo hijo es el segundo, no el tercero: fuera del colectivo; 0."
+    }
+  ]
+}

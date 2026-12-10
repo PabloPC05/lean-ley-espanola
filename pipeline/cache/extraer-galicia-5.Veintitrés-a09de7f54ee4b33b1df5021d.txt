@@ -1,0 +1,47 @@
+```json
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Deducción por el arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "tope": null,
+        "unidad": "vivienda vacía radicada en Galicia que se pone en arrendamiento de vivienda en el primer período impositivo"
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía que se pone en arrendamiento.",
+        "La deducción se aplica en el primer período impositivo en que la vivienda se pone en arrendamiento.",
+        "El inmueble debe destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento.",
+        "Se entiende que el inmueble está vacío cuando no está habitado, arrendado, en uso, ni afecto a actividades económicas.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+        "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas que puedan destinarse al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "La deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda"}
+      ],
+      "dudas": [
+        {"texto": "El prorrateo del apartado 2 se hace según el porcentaje de participación en la propiedad, no por partes iguales entre los contribuyentes con derecho, y el texto no aclara cómo se reparte cuando solo alguno de los copropietarios cumple los requisitos.", "caso": "Dos copropietarios al 50 % de una vivienda vacía que la alquilan: cada uno deduce 250 euros, pero el texto no dice si el que no formaliza el contrato tiene derecho a su parte."},
+        {"texto": "El texto no aclara si un nuevo contrato celebrado tras la finalización del anterior dentro de seis meses (apartado 4) vuelve a generar el derecho a los 500 euros como primer período impositivo de un nuevo arrendamiento.", "caso": "Arrendamiento de dos años que termina y se vuelve a formalizar a los cuatro meses: no se sabe si procede otra deducción de 500 euros."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Veintitrés.4", "motivo": "Regula solo la conservación del derecho cuando el contrato dura menos de tres años y se reanuda en seis meses con una suma de duraciones de al menos tres años; es un requisito de permanencia sin cifra de cuantía ni umbral de renta formalizable."},
+    {"apartado": "5.Veintitrés.5", "motivo": "Establece que la deducción no puede generar cuota autonómica negativa y la compensación de la cantidad no deducida en los cuatro ejercicios siguientes, reglas de integración que se aplican al conjunto de deducciones y no definen cuantía ni límite de renta."}
+  ]
+}
+```

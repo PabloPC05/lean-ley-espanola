@@ -1,0 +1,20 @@
+```json
+{"casos": [
+  {"deduccion": "discapacidadMayores65AyudaTercerasPersonas",
+   "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 22000, "edad": 65, "grado_discapacidad": 65},
+   "importe_esperado": 300.00,
+   "razonamiento": "65 años y 65 % justo en el límite, base 22.000 = umbral individual (no excede): 10 % x 3.000 = 300, menor que 600"},
+  {"deduccion": "discapacidadMayores65AyudaTercerasPersonas",
+   "datos": {"gasto": 5000, "unidades": 1, "base_imponible": 22000.01, "edad": 74, "grado_discapacidad": 80},
+   "importe_esperado": 0.00,
+   "razonamiento": "un céntimo por encima de 22.000 en individual: no cumple el requisito a), deducción 0 pese a los 5.000 de gasto"},
+  {"deduccion": "discapacidadMayores65AyudaTercerasPersonas",
+   "datos": {"gasto": 7000, "unidades": 1, "conjunta": true, "base_imponible": 31000, "edad": 70, "grado_discapacidad": 90},
+   "importe_esperado": 600.00,
+   "razonamiento": "conjunta con base 31.000 = umbral (no excede): 10 % x 7.000 = 700, tope de 600"},
+  {"deduccion": "discapacidadMayores65AyudaTercerasPersonas",
+   "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 15000, "edad": 64, "grado_discapacidad": 90},
+   "importe_esperado": 0.00,
+   "razonamiento": "64 años: no alcanza los 65 exigidos, no pertenece al colectivo, aunque tenga 90 % y base baja"}
+]}
+```

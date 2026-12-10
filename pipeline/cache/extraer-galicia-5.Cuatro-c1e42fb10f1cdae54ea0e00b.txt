@@ -1,0 +1,64 @@
+{
+  "articulo": "5.Cuatro",
+  "deducciones": [
+    {
+      "id": "acogimiento",
+      "nombre": "Deducción por acogimiento",
+      "apartados": ["5.Cuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial, formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El menor debe estar en régimen de acogimiento familiar, en cualquiera de sus modalidades: simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+        "No da lugar a la deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+        "El prorrateo por partes iguales entre los cónyuges o miembros de la pareja de hecho solo se aplica si optan por la declaración individual."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la deducción se reduce cuando el acogimiento no abarca todo el período impositivo, ni si procede la parte proporcional por días o meses.",
+          "caso": "Acogimiento formalizado el 1 de septiembre: no se sabe si corresponden 300 euros íntegros o la parte proporcional a cuatro meses."
+        },
+        {
+          "texto": "El texto no aclara si la deducción se aplica también en el ejercicio en que finaliza el acogimiento por adopción cuando esta no se produce en ese mismo período.",
+          "caso": "Adopción del menor acogido en régimen preadoptivo en enero del año siguiente: no se resuelve si la deducción por acogimiento del ejercicio anterior se mantiene."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto solo ordena el prorrateo en la declaración individual de los cónyuges o miembros de la pareja de hecho; no fija límites ni cuantías distintas para la tributación conjunta."
+    },
+    {
+      "disparador": "menor/mayor de edad",
+      "motivo": "«Menor» se usa como sustantivo (el niño acogido), no como umbral de edad del contribuyente ni del descendiente."
+    }
+  ]
+}

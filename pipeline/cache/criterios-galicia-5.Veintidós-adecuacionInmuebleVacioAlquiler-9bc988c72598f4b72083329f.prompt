@@ -1,0 +1,95 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "adecuacionInmuebleVacioAlquiler",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": 9000,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": "vivienda (la base máxima es de 9.000 euros por vivienda y la base máxima anual de 3.000 euros por vivienda)",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": true,
+ "base_maxima_por_unidad": 3000,
+ "reparto_ejercicios": 1,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El inmueble debe estar radicado en Galicia.",
+  "El arrendamiento debe ser el de vivienda previsto en el artículo 2 de la Ley 29/1994, de arrendamientos urbanos.",
+  "El inmueble debe haber estado vacío durante al menos un año anterior al inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.",
+  "Las obras deben concluir en el plazo máximo de dos años, acreditándose la fecha de finalización con la factura expedida por las obras.",
+  "El inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.",
+  "El valor del bien inmueble no puede superar los 250.000 euros, tomándose el valor de referencia catastral y, si no existe o no puede certificarse, el valor de mercado.",
+  "La persona arrendataria no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+  "El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una.",
+  "El contribuyente debe ser propietario de un máximo de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.",
+  "Las cantidades deben estar justificadas con factura conforme al Reglamento aprobado por el Real decreto 1619/2012 y la factura debe conservarse durante el plazo de prescripción.",
+  "La deducción se aplica en el periodo impositivo en que se constituya el arrendamiento.",
+  "La duración del arrendamiento debe alcanzar tres años; si es inferior no se pierde el derecho cuando la vivienda pase a situación de expectativa de alquiler y sea objeto de un nuevo contrato de arrendamiento de vivienda en el plazo máximo de seis meses desde la finalización del anterior, sumando ambos contratos tres años o más.",
+  "Las cantidades satisfechas no deducidas por exceder la base máxima anual pueden deducirse con el mismo límite en los dos ejercicios siguientes.",
+  "La cantidad no deducida por insuficiencia de cuota íntegra autonómica puede deducirse en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese periodo con los requisitos del apartado 4, excepto el del párrafo a)."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no dice cómo se reparte la base máxima entre varios titulares que pagan las obras. Caso: Dos hermanos titulares al 50 % que pagan 12.000 euros de obras: no se aclara si cada uno aplica su base máxima de 9.000/3.000 euros o si estas se prorratean por el importe pagado.
+1. El texto da dos plazos de arrastre distintos: dos ejercicios para el exceso de base y cuatro para el exceso por cuota íntegra autonómica insuficiente. Caso: Contribuyente con 5.000 euros de gasto facturado y cuota suficiente: no se aclara si los 2.000 euros que exceden de 3.000 se arrastran a dos o a cuatro ejercicios.
+2. El texto no fija expresamente en el apartado 4 una duración mínima del contrato, que solo aparece de forma indirecta en el apartado 6. Caso: Contrato de dos años que no se renueva ni vuelve a arrendarse en seis meses: el texto no dice si se pierde la deducción ya aplicada.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Veintidós):
+<<<
+Veintidós. Deducción por gastos derivados de la adecuación de un inmueble vacío con destino al arrendamiento como vivienda.
+
+1\. Los contribuyentes podrán deducir de la cuota autonómica el 15 % de las cantidades satisfechas por las obras de reparación y conservación, así como cualquier otro gasto necesario para que un inmueble radicado en Galicia se encuentre en condiciones de ser arrendado como vivienda, incluidas la obtención del certificado de eficiencia energética y la formalización del contrato de arrendamiento, en el periodo impositivo en que se constituya el arrendamiento. La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.
+
+2\. La base máxima de esta deducción ascenderá a 9.000 euros por vivienda y estará constituida por las cantidades justificadas con factura, que deberá cumplir todas las condiciones establecidas en el Reglamento por el que se regulan las obligaciones de facturación aprobado por el Real decreto 1619/2012, de 30 de noviembre. La factura recibida por el contribuyente deberá conservarse durante el plazo de prescripción.
+
+3\. La base máxima anual de esta deducción será de 3.000 euros por vivienda, tanto en tributación individual como en tributación conjunta. Las cantidades satisfechas no deducidas por exceder la base este máximo podrán deducirse con el mismo límite en los dos ejercicios siguientes.
+
+4\. La deducción solo resultará aplicable para los inmuebles en que se constituya el arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, y quedará sujeta al cumplimiento de los siguientes requisitos:
+
+a) El bien inmueble deberá llevar vacío durante, por lo menos, un año anterior al inicio de las obras. A estos efectos, se entenderá que un inmueble se encuentra vacío cuando no esté habitado, arrendado, en uso, ni afecto a actividades económicas.
+
+b) Las obras deberán concluir en el plazo máximo de dos años. La fecha de finalización se acreditará mediante la fecha de la factura expedida por las obras.
+
+c) El bien inmueble deberá estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.
+
+d) El valor del bien inmueble no podrá superar los 250.000 euros. A estos efectos, se tomará como valor del bien inmueble el valor de referencia previsto en la normativa reguladora del catastro inmobiliario, en la fecha de devengo del impuesto en el periodo impositivo en que finalicen las obras. En caso de que no exista el valor de referencia o cuando este no pueda ser certificado por la Dirección General del Catastro, se tomará como valor el valor de mercado.
+
+e) La persona arrendataria de la vivienda no podrá ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.
+
+f) El contribuyente deberá declarar el número de identificación fiscal de la persona o personas prestadoras de los servicios y el importe total satisfecho a cada una de ellas.
+
+g) Que el contribuyente sea propietario de un máximo de tres viviendas, con independencia de donde estén estas radicadas, que puedan ser destinadas al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.
+
+5\. En caso de que convivan en el tiempo la deducción regulada en este artículo para dos o para las tres viviendas, a los efectos del límite señalado en el apartado 3, se elevará hasta 6.000 euros la base máxima total anual, y las cantidades satisfechas no deducidas por exceder este importe se podrán deducir con el mismo límite en los cuatro ejercicios siguientes.
+
+6\. No se perderá el derecho a la deducción en caso de que la duración del arrendamiento sea inferior a tres años, siempre que la vivienda pase a estar en situación de expectativa de alquiler y vuelva a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro del plazo máximo de seis meses desde la finalización del anterior contrato, y que la suma de los períodos de duración de ambos contratos de arrendamiento sea igual o superior a tres años.
+
+7\. La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa. Si, a consecuencia de ello, el contribuyente no pudiera aplicar la deducción en su totalidad, podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese período con los mismos requisitos del apartado 4, a excepción del recogido en el párrafo a).
+>>>

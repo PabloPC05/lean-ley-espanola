@@ -1,0 +1,26 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEntidadesNuevasIncrementada",
+      "severidad": "alta",
+      "motivo": "El 15 % adicional no es una deducción acumulable con tope propio de 9.000 €: eleva la deducción al 45 % (30 % + 15 %) con límite total de 9.000 €, que la guía AEAT declara independiente del límite de 6.000 € (sustituye, no se suma). Modelarla como ficha separada con tope_individual 9.000 permite computar hasta 15.000 € (6.000 + 9.000), contrario al texto oficial y a la guía."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "severidad": "alta",
+      "motivo": "incompatible_con está vacío, pero la guía AEAT declara expresamente la incompatibilidad, para las mismas inversiones, con otras cuatro deducciones autonómicas (entidades nuevas y su financiación, entidades del segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público, social o económico)."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "severidad": "media",
+      "motivo": "condiciones vacío pese a requisitos sustantivos del número 1: participación entre el 1 % y el 40 % del capital o derechos de voto (umbral no recogido en ningún campo), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa con residencia en Galicia, escritura pública, mantenimiento de las participaciones 3 años y, en ampliaciones de capital, constitución en los 3 años previos e incremento de plantilla media en Galicia."
+    },
+    {
+      "ficha": "inversionEntidadesNuevasIncrementada",
+      "severidad": "media",
+      "motivo": "condiciones vacío; deberían recogerse las tres circunstancias habilitantes del número 2 (sello de PYME innovadora según Orden ECC/1087/2015, calificación como IEBT según Decreto 56/2007, participación de universidades u organismos de investigación) además de todos los requisitos del número 1, que la ley exige acumulativamente."
+    }
+  ],
+  "criterios_revisados": []
+}

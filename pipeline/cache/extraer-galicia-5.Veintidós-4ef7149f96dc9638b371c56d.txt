@@ -1,0 +1,112 @@
+```json
+{
+  "articulo": "5.Veintidós",
+  "deducciones": [
+    {
+      "id": "adecuacionInmuebleVacioAlquiler",
+      "nombre": "Adecuación de inmueble vacío para arrendamiento como vivienda",
+      "apartados": ["5.Veintidós.1", "5.Veintidós.2", "5.Veintidós.3", "5.Veintidós.4", "5.Veintidós.6", "5.Veintidós.7"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "vivienda arrendada",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": 2,
+      "base_maxima_por_unidad": 3000,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante al menos un año anterior al inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.",
+        "Las obras deben concluir en el plazo máximo de dos años, acreditándose la fecha de finalización con la fecha de la factura expedida por las obras.",
+        "El bien inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.",
+        "El valor del bien inmueble no puede superar 250.000 euros, tomándose el valor de referencia catastral y, si no existe o no puede certificarse, el valor de mercado.",
+        "La persona arrendataria no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+        "El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una de ellas.",
+        "El contribuyente puede ser propietario de un máximo de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.",
+        "Las cantidades deben estar justificadas con factura que cumpla el Reglamento de obligaciones de facturación aprobado por el Real decreto 1619/2012, y la factura debe conservarse durante el plazo de prescripción.",
+        "No se pierde el derecho a la deducción si el arrendamiento dura menos de tres años, siempre que la vivienda pase a situación de expectativa de alquiler y se formalice un nuevo contrato en el plazo máximo de seis meses desde la finalización del anterior, sumando ambos periodos al menos tres años.",
+        "Los gastos deben ser obras de reparación y conservación y demás gastos necesarios para que el inmueble esté en condiciones de ser arrendado, incluidos el certificado de eficiencia energética y la formalización del contrato, satisfechos en el periodo impositivo en que se constituya el arrendamiento."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades satisfechas por las obras de reparación y conservación"},
+        {"campo": "cuantia.base_maxima", "literal": "La base máxima de esta deducción ascenderá a 9.000 euros por vivienda"},
+        {"campo": "base_maxima_por_unidad", "literal": "La base máxima anual de esta deducción será de 3.000 euros por vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "Las cantidades satisfechas no deducidas por exceder la base este máximo podrán deducirse con el mismo límite en los dos ejercicios siguientes"},
+        {"campo": "reparto_ejercicios", "literal": "en el periodo impositivo en que se constituya el arrendamiento"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice cómo se reparte la base máxima por vivienda entre varios titulares que satisfacen las obras.", "caso": "Dos copropietarios que pagan 9.000 euros de obras: la ficha no aclara si cada uno deduce sobre 4.500 euros o si uno solo aplica los 9.000 euros."},
+        {"texto": "El apartado 3 permite arrastrar dos ejercicios el exceso de base anual y el apartado 7 permite arrastrar cuatro el exceso por insuficiencia de cuota autonómica, sin aclarar cómo conviven ambos plazos.", "caso": "Exceso de 1.000 euros sobre la base anual y cuota autonómica insuficiente: la ficha solo recoge el arrastre de dos ejercicios."},
+        {"texto": "El texto no aclara si los 9.000 euros de base máxima se agotan con las obras de un año o se refieren al conjunto de obras de la vivienda.", "caso": "Obras de 5.000 euros en un año y 6.000 euros en el siguiente: no se sabe si la base del segundo año queda limitada a 4.000 euros por la base máxima total."}
+      ]
+    },
+    {
+      "id": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "nombre": "Adecuación de varias viviendas vacías para arrendamiento (dos o tres viviendas)",
+      "apartados": ["5.Veintidós.1", "5.Veintidós.2", "5.Veintidós.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "vivienda arrendada",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": "adecuacionInmuebleVacioAlquiler",
+      "incompatible_con": [],
+      "arrastre_ejercicios": 4,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La deducción se aplica a cada vivienda con la base máxima de 9.000 euros por vivienda del apartado 2.",
+        "Cuando convivan en el tiempo dos o tres viviendas acogidas a esta deducción, la base máxima total anual a la que se aplica el porcentaje se eleva a 6.000 euros.",
+        "Se aplican los mismos requisitos del apartado 4 y la regla del apartado 6 sobre arrendamientos de duración inferior a tres años.",
+        "Los gastos deben ser obras de reparación y conservación y demás gastos necesarios, incluidos el certificado de eficiencia energética y la formalización del contrato, satisfechos en el periodo impositivo en que se constituya cada arrendamiento."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades satisfechas por las obras de reparación y conservación"},
+        {"campo": "cuantia.base_maxima", "literal": "La base máxima de esta deducción ascenderá a 9.000 euros por vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "las cantidades satisfechas no deducidas por exceder este importe se podrán deducir con el mismo límite en los cuatro ejercicios siguientes"}
+      ],
+      "dudas": [
+        {"texto": "La base máxima total anual de 6.000 euros del apartado 5 no tiene campo propio en la ficha: convive con la base máxima de 9.000 euros por vivienda, que el texto no eleva.", "caso": "Tres viviendas con 9.000 euros de obras cada una: la base anual aplicable es 6.000 euros, pero la ficha solo refleja 9.000 euros por vivienda."},
+        {"texto": "El texto no aclara si el límite conjunto de 6.000 euros anuales sustituye la base máxima anual de 3.000 euros por vivienda del apartado 3 o si cada vivienda conserva además ese límite.", "caso": "Dos viviendas con 2.000 euros de obras cada una: con el límite conjunto caben 4.000 euros, y con el límite de 3.000 por vivienda también, pero con tres viviendas de 2.500 euros el resultado difiere según el criterio."},
+        {"texto": "El texto no precisa qué ocurre si en el mismo año conviven dos viviendas y en el siguiente tres, ni cómo se recalcula el límite anual.", "caso": "Dos viviendas en 2024 y tres en 2025: la ficha no determina si el límite de 6.000 euros se aplica igual en ambos ejercicios."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "el apartado 3 fija la misma base máxima anual de 3.000 euros por vivienda tanto en tributación individual como en conjunta, sin límite distinto ni tope por contribuyente"},
+    {"disparador": "incompatibilidad", "motivo": "el texto no declara la deducción incompatible con ninguna otra deducción o apartado"},
+    {"disparador": "familia_numerosa", "motivo": "no se menciona familia numerosa ni colectivo alguno como condición de la deducción"},
+    {"disparador": "discapacidad", "motivo": "no se menciona grado de discapacidad del contribuyente ni de ninguna otra persona"},
+    {"disparador": "habitantes_municipio", "motivo": "no hay umbral de habitantes; solo se exige que el inmueble radique en Galicia"}
+  ]
+}
+```

@@ -1,0 +1,76 @@
+{
+  "articulo": "6quinquies",
+  "deducciones": [
+    {
+      "id": "gastosAscendientesMayores65ODiscapacidad",
+      "nombre": "Gastos de ascendientes mayores de 65 años o con discapacidad",
+      "apartados": ["6quinquies.1", "6quinquies.2", "6quinquies.3", "6quinquies.4", "6quinquies.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 660,
+        "unidad": "persona por la que se satisfacen los gastos: el contribuyente o cada uno de los ascendientes a su cargo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total del contribuyente",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "mayor_que", "valor": 65},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad es la de la persona que recibe los servicios: el contribuyente o cada uno de los ascendientes a su cargo, mayores en ambos casos de 65 años.",
+        "La discapacidad es la del contribuyente o la de las personas a su cargo, con grado reconocido del 33 % o superior, y el contribuyente debe tener derecho a aplicar alguno de los componentes del mínimo por discapacidad del artículo 60 de la Ley 35/2006.",
+        "Los ascendientes a cargo deben dar derecho a aplicar el mínimo por ascendientes del artículo 59 de la Ley 35/2006.",
+        "Los gastos deben corresponder a estancias en residencias o centros de día, a servicio de custodia, comedor y actividades en centros de día, o a la contratación laboral de una persona para cuidar.",
+        "El pago de los gastos se hará mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el caso de la contratación laboral de una persona cuidadora, esta debe estar dada de alta en la Seguridad Social.",
+        "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis.",
+        "La deducción se aplica a los gastos satisfechos durante el ejercicio, sin prorrateo por días o meses."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "por la cuantía correspondiente al 40 %, con un límite de 660 euros"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "La base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 euros en el de tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "mayores en ambos casos de 65 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "con un grado de discapacidad reconocido del 33 % o superior"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 660 euros se aplica a la deducción de cada persona (el contribuyente o cada ascendiente) o es un máximo único por contribuyente.",
+          "caso": "Dos ascendientes a cargo con 2.000 euros de gastos cada uno: 660 + 660 = 1.320 euros si el límite es por persona, frente a 660 euros si es un único tope."
+        },
+        {
+          "texto": "El apartado 5 prorratea la deducción entre dos contribuyentes «respecto de descendientes comunes», mientras que el artículo regula gastos de ascendientes y el apartado 3 permite a cada contribuyente aplicar la deducción íntegra sobre ascendientes comunes.",
+          "caso": "Dos hermanos que declaran individualmente y soportan gastos de un mismo ascendiente: la deducción íntegra para cada uno según el apartado 3, o el 50 % para cada uno según el apartado 5."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6quinquies.6",
+      "motivo": "Solo establece una incompatibilidad con otra deducción (la del artículo 6 bis de este texto refundido), sin cuantía ni condición de renta comprobable en la ficha."
+    }
+  ]
+}

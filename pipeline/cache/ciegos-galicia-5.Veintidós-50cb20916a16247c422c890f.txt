@@ -1,0 +1,62 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 3000.00,
+        "unidades": 1
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "Base = min(3.000 gasto; 3.000 tope anual por vivienda) = 3.000; 15 % × 3.000 = 450,00 (justo en el umbral, no hay exceso que arrastrar)."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 3000.01,
+        "unidades": 1
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "Base = min(3.000,01; 3.000) = 3.000; 15 % × 3.000 = 450,00; el céntimo de exceso no deduce ahora (se arrastra a los dos ejercicios siguientes)."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 6000.00,
+        "unidades": 2
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Dos viviendas que conviven: base máxima total 6.000 (art. 5) = min(6.000; 6.000); 15 % × 6.000 = 900,00."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 9000.00,
+        "unidades": 3
+      },
+      "importe_esperado": 900.00,
+      "razonamiento": "Tres viviendas: 3.000 cada una serían 9.000, pero el tope conjunto es 6.000; 15 % × 6.000 = 900,00 (no 1.350); los 3.000 de exceso se arrastran cuatro ejercicios."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 4500.00,
+        "unidades": 1,
+        "conjunta": true
+      },
+      "importe_esperado": 450.00,
+      "razonamiento": "En tributación conjunta la base máxima sigue siendo 3.000 por vivienda (art. 3): min(4.500; 3.000); 15 % × 3.000 = 450,00; los 1.500 excedidos no se deducen este año."
+    },
+    {
+      "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+      "datos": {
+        "gasto": 3000.00,
+        "unidades": 1,
+        "requisitos": false
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "No pertenece al colectivo: es propietario de cuatro viviendas destinables al arrendamiento (el límite es tres, art. 4.g), así que aunque gaste 3.000 la deducción es 0."
+    }
+  ]
+}
+```

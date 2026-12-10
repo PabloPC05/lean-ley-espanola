@@ -1,0 +1,45 @@
+{
+  "articulo": "5.Veintiséis",
+  "deducciones": [
+    {
+      "id": "ayudasTalidomida",
+      "nombre": "Deducción por las ayudas recibidas por las personas afectadas por la talidomida",
+      "apartados": ["5.Veintiséis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La ayuda pública debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción se aplica sobre el importe de la ayuda pública en la base liquidable, aplicando los tipos medios de gravamen."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no identifica qué «tipos medios de gravamen» deben aplicarse (los de la escala autonómica o los de la escala general) ni el ejercicio cuyo tipo medio se toma.",
+          "caso": "Un contribuyente con la misma ayuda en un ejercicio en que el tipo medio autonómico y el tipo medio general difieren obtendría una deducción distinta según la escala que se utilice."
+        },
+        {
+          "texto": "El texto no fija si la deducción tiene algún límite ni si la ayuda debe estar efectivamente integrada en la base imponible general en su totalidad.",
+          "caso": "Un contribuyente que integre solo una parte de la ayuda en la base imponible general no sabría si el tipo medio se aplica al importe total de la ayuda o solo al importe integrado."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

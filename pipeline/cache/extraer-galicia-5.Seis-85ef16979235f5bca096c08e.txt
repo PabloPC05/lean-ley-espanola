@@ -1,0 +1,62 @@
+{
+  "articulo": "5.Seis",
+  "deducciones": [
+    {
+      "id": "discapacitadosMayores65AyudaTercerasPersonas",
+      "nombre": "Deducción por discapacidad igual o superior al 65 % y edad igual o superior a 65 años con ayuda de terceras personas",
+      "apartados": ["5.Seis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "desde", "valor": 65}],
+        [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 65}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad y el grado de discapacidad son los del propio contribuyente que deduce.",
+        "El contribuyente debe precisar ayuda de terceras personas.",
+        "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "Las cantidades deducibles son las satisfechas a los terceros que prestan la ayuda."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 600 euros"},
+        {"campo": "limite_renta.individual", "literal": "no exceda de 22.000 euros en tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o de 31.000 euros en tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "Los contribuyentes de edad igual o superior a sesenta y cinco años"},
+        {"campo": "condiciones[1][0].valor", "literal": "afectados por un grado de discapacidad igual o superior al 65 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un límite máximo de 600 euros sin decir si en tributación conjunta se aplica por contribuyente que cumpla los requisitos o una sola vez para la unidad familiar.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges tienen 67 años y un grado de discapacidad del 65 % y cada uno satisface 5.000 euros a una tercera persona: no se sabe si la deducción máxima es de 600 o de 1.200 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

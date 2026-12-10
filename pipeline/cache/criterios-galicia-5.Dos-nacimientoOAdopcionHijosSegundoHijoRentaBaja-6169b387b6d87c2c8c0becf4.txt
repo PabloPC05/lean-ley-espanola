@@ -1,0 +1,32 @@
+{"dudas": [
+  {"duda": 0, "cambia_resultado": true,
+   "criterio": "incrementoMunicipioFusionadoOIncorporado",
+   "pregunta": "El texto no aclara si el 20 % alcanza a los municipios resultantes de procedimientos de fusión o incorporación con independencia de su población.",
+   "lectura_adoptada": "El incremento del 20 % solo se aplica cuando el municipio tiene menos de 5.000 habitantes, que es el único supuesto comprobable con el dato habitantes_municipio.",
+   "lectura_alternativa": "El texto extiende el 20 % también a los municipios resultantes de procedimientos de fusión o incorporación, sin umbral de habitantes.",
+   "cambios": {"incrementos": [
+     {"si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}], "aumento_porcentaje": 20},
+     {"si": [{"dato": "municipio_resultante_de_fusion_o_incorporacion", "comparacion": "igual", "valor": true}], "aumento_porcentaje": 20},
+     {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100}
+   ]},
+   "caso": "Segundo hijo con base imponible total menos mínimos de 20.000 euros y residencia en un municipio fusionado de 45.000 habitantes: 1.440 euros según el texto (1.200 más el 20 %) y 1.200 según el kernel, que solo mira el umbral de habitantes."},
+
+  {"duda": 1, "cambia_resultado": false,
+   "criterio": "ordinalDelHijoNacidoEnElPeriodo",
+   "pregunta": "El kernel no puede expresar que el hijo nacido en el periodo sea exactamente el segundo, porque no admite igualdad y exige la cifra en cifras en la evidencia.",
+   "lectura_adoptada": "La cuantía se determina por el ordinal del hijo nacido o adoptado en el periodo impositivo, no por el número total de hijos del contribuyente.",
+   "lectura_alternativa": "No hay lectura alternativa del texto: la cuantía se refiere al hijo que nace o se adopta, y contarlo con el total de hijos es un defecto del dato, no de la interpretación.",
+   "cambios": {},
+   "caso": "Tres hijos nacidos en ejercicios distintos y en 2025 nace el segundo: 1.200 euros por ser el segundo hijo; tomar hijos = 3 daría 2.400, pero esa lectura no la sostiene el texto, solo un dato mal codificado."},
+
+  {"duda": 2, "cambia_resultado": true,
+   "criterio": "fechaReconocimientoGradoDiscapacidad",
+   "pregunta": "El texto exige que el hijo nacido o adoptado tenga reconocido un grado de discapacidad del 33 % o superior pero no fija en qué momento debe estarlo ni cómo se acredita.",
+   "lectura_adoptada": "Basta con que el grado del 33 % esté reconocido en cualquier momento para duplicar la cuantía, aunque el reconocimiento sea posterior a la fecha de devengo.",
+   "lectura_alternativa": "El grado debe estar ya reconocido en la fecha de devengo del impuesto para duplicar la cuantía; el reconocimiento posterior no duplica.",
+   "cambios": {"incrementos": [
+     {"si": [{"dato": "habitantes_municipio", "comparacion": "menor_que", "valor": 5000}], "aumento_porcentaje": 20},
+     {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}, {"dato": "fecha_reconocimiento_grado_discapacidad", "comparacion": "hasta", "valor": "fecha_de_devengo"}], "aumento_porcentaje": 100}
+   ]},
+   "caso": "Segundo hijo con base imponible total menos mínimos de 20.000 euros y grado del 33 % reconocido en 2026, con devengo en 2025: 1.200 euros si se exige el grado en la fecha de devengo y 2.400 si basta el reconocimiento posterior."}
+]}

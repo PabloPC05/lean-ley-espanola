@@ -1,0 +1,84 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "que": "La ficha fija los 20.000 euros como tope individual del contribuyente (cuantia.tope_individual) y deja vacío el tope conjunto, mientras que la guía los presenta como límite máximo conjunto de la deducción, compartido por todos los miembros de la unidad familiar que realicen las inversiones.",
+      "cita_guia": "El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "alcanceLimiteConjuntoUnidadFamiliar",
+      "pregunta": "La ley dice «límite conjunto de 20.000 euros» sin aclarar si ese límite se comparte por toda la unidad familiar o si cada contribuyente que invierte dispone de sus propios 20.000 euros.",
+      "lectura_guia": "Hay un único límite de 20.000 euros por unidad familiar, con independencia de cuántos miembros satisfagan las cantidades invertidas.",
+      "lectura_otra": "El límite conjunto es el de cada contribuyente que realiza la inversión, de modo que dos cónyuges que invierten pueden deducir hasta 20.000 euros cada uno.",
+      "cambios_para_guia": {
+        "cuantia.tope_individual": null,
+        "cuantia.tope_conjunta": 20000
+      },
+      "cambios_para_otra": {},
+      "caso": "Matrimonio en declaración conjunta: el marido invierte 150.000 euros y la mujer 100.000 euros en una cooperativa agraria (20 % = 30.000 y 20.000 euros). Según la guía la deducción conjunta se corta en 20.000 euros; según la otra lectura serían 20.000 + 20.000 = 40.000 euros.",
+      "cita_guia": "El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "alcanceIncompatibilidad",
+      "pregunta": "La ley declara la deducción incompatible con las de los números nueve, diez y once del artículo, pero no aclara si la incompatibilidad opera sobre cada inversión concreta o excluye la deducción por completo en el ejercicio.",
+      "lectura_guia": "La incompatibilidad se refiere a una misma inversión: cada inversión admite una sola deducción, a elección del contribuyente, y varias inversiones distintas permiten aplicar a cada una la deducción que corresponda.",
+      "lectura_otra": "La incompatibilidad es absoluta por contribuyente y ejercicio: aplicar cualquiera de las deducciones de los números nueve, diez u once impide aplicar esta deducción agraria a cualquier inversión del año.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "incompatibilidad",
+            "alcance": "misma_inversion",
+            "con": [
+              "inversionAccionesEntidadesNuevas",
+              "inversionAccionesEntidadesNuevasFinanciacion",
+              "inversionAccionesMABExpansion",
+              "inversionAccionesProyectosInteresPublico"
+            ]
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "incompatibilidad",
+            "alcance": "total_ejercicio",
+            "con": [
+              "inversionAccionesEntidadesNuevas",
+              "inversionAccionesEntidadesNuevasFinanciacion",
+              "inversionAccionesMABExpansion",
+              "inversionAccionesProyectosInteresPublico"
+            ]
+          }
+        ]
+      },
+      "caso": "Un contribuyente aporta 50.000 euros a una cooperativa agraria y además 30.000 euros a una sociedad de nueva creación acogiéndose a la deducción del número nueve. Según la guía deduce 10.000 euros por la agraria (20 % de 50.000) y lo que corresponda por la otra; según la otra lectura, al aplicar la del número nueve la deducción agraria sería de 0 euros.",
+      "cita_guia": "La incompatibilidad está referida a una misma inversión, es decir, para cada inversión única­mente se podrá aplicar una deducción (a opción del contribuyente), pero nada impide que si se hacen varias inversiones distintas se pueda aplicar a cada una de ellas la deducción que corresponda."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "conceptoActividadAgraria",
+      "pregunta": "La ley exige que las entidades beneficiarias tengan por objeto exclusivo «actividades agrarias», pero no define qué se entiende por tal a efectos de la deducción.",
+      "lectura_guia": "Se aplica el concepto de actividad agraria de la Ley 19/1995, de modernización de las explotaciones agrarias, por remisión del artículo 3.Cinco del Texto Refundido gallego.",
+      "lectura_otra": "Se atiende al sentido corriente o a la actividad realmente desarrollada por la entidad, sin exigir el encaje en la delimitación de la Ley 19/1995.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "definicion_actividad_agraria",
+            "remision": "art. 3 Ley 19/1995, de 4 de julio"
+          }
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Sociedad cuyo objeto exclusivo es la producción de energía a partir de biomasa de residuos agrícolas: una inversión de 20.000 euros daría 0 euros de deducción según la guía (no es actividad agraria del art. 3 de la Ley 19/1995) y 4.000 euros según la otra lectura.",
+      "cita_guia": "Atención: el concepto de “actividad agraria” será el recogido en la Ley 19/1995, de 4 de julio, de modernización de las explotaciones agrarias (artículo 3.Cinco Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+    }
+  ],
+  "ejemplos": []
+}
+```

@@ -1,0 +1,127 @@
+Eres un jurista que convierte deducciones autonómicas del IRPF en fichas de datos. No uses herramientas ni consultes nada: trabaja SOLO con el texto oficial de abajo. No añadas nada que no esté en el texto.
+
+Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del JSON) con esta forma:
+
+{
+  "articulo": "5.Dieciocho",
+  "deducciones": [
+    {
+      "id": "nombreEnLowerCamelCaseSinTildes",
+      "nombre": "nombre corto en español",
+      "apartados": ["5.Dieciocho.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": ["requisito sin cifras, en una frase"],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"}
+      ],
+      "dudas": [
+        {"texto": "qué no resuelve el texto", "caso": "ejemplo concreto en el que cambia el resultado"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Dieciocho.4", "motivo": "por qué no tiene regla comprobable"}
+  ]
+}
+
+Reglas de la ficha:
+
+1. `cuantia.tipo` es uno de:
+   - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
+   - "tipo_medio": la deducción es el resultado de aplicar el tipo medio (o «mediano») de gravamen a un importe (una ayuda, una subvención). Campos: tope (o null).
+   En cualquier tipo, si la deducción tiene un límite en porcentaje de la cuota íntegra autonómica («hasta el límite del 15 % de la cuota íntegra autonómica»), pon ese porcentaje en `tope_cuota_porcentaje`.
+2. Importes en euros como número JSON con punto decimal (52.800 euros → 52800; 1.234,56 → 1234.56). Porcentajes como número (15 %, «15 por 100» → 15; 7,5 % → 7.5). Lo que no fije el texto va a null.
+3. `limite_renta`: el límite de renta para tener derecho, o null si no hay. `individual` y `conjunta` son los umbrales. Si el texto da un solo umbral sin distinguir, ponlo en `individual` y deja `conjunta` en null. `incluye_umbral`: true para «no supere», «igual o inferior», «hasta» y también cuando el texto dice quién NO tiene derecho con «superior a» o «exceda de» (quien está justo en la cifra sí tiene derecho); false para «inferior a», «menos de», «no alcance» y para «no tendrán derecho quienes igualen o superen». Si para un colectivo el texto obtiene el límite incrementando otro en un porcentaje («los límites de renta se incrementarán en un 20 %»), copia los umbrales de partida en `individual` y `conjunta`, pon el porcentaje en `incremento_porcentaje` (con su evidencia) y marca la ficha como `encaja: true`: el pipeline hace la cuenta. El incremento va SOLO en la ficha del colectivo al que se aplica (familias numerosas, monoparentales…), que es una ficha aparte; la ficha general lleva `incremento_porcentaje: null`. Si quien supera el límite no pierde la deducción sino que conserva una parte («tendrán derecho a aplicar el 50 % de la deducción»), pon ese porcentaje en `porcentaje_si_supera`. Si la cuantía cambia por tramos de renta («300 euros si la base es mayor o igual de 22.000,01; 360 euros si es menor o igual a 22.000»), haz una ficha por tramo: el límite superior del tramo va en `individual` (y `conjunta` si es distinto) y el inferior en `desde`, con `desde_incluido` true para «mayor o igual» y false para «superior a». `magnitud` dice con precisión qué renta se compara (por ejemplo «base imponible total menos los mínimos personal y familiar»).
+4. `se_prorratea`: true solo si el texto ordena repartir la deducción por partes iguales entre los contribuyentes con derecho.
+5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
+5 bis. Topes en tributación conjunta: si el texto dice que en conjunta el máximo es «por cada contribuyente» que cumple los requisitos (o «por ejercicio y por contribuyente»), pon ese importe SOLO en `tope_por_unidad`, con `unidad: "contribuyente de la unidad familiar que cumple los requisitos"`, y deja `tope_individual` y `tope_conjunta` en null (con una sola unidad el tope es el mismo). Si da otra cifra para la conjunta, usa `tope_conjunta`. Escribe en `unidad` qué cuenta como unidad con una frase precisa (por ejemplo «hijo nacido en el periodo de ese número de orden»), porque otros la leerán sin ver el texto.
+5 ter. `ejercicios`: si el texto limita la deducción a ciertos ejercicios («durante el ejercicio fiscal de 2022», «para los periodos impositivos 2024 y 2025»), la lista de años (con su evidencia, campo "ejercicios"); si no, null.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra, escrita como en el texto (en cifras o en letra: «cien por cien»). Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante y describe en `requisitos` qué colectivo es.
+8. No incluyas en la ficha el límite general de que la cuota líquida no puede ser negativa ni el orden de aplicación entre deducciones: se aplican al integrar todas. Si la cuantía se prorratea por días o meses del periodo («la parte proporcional»), escríbelo en `dudas` y en `requisitos`.
+9. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: depende de dos magnitudes de renta a la vez, es una diferencia entre dos importes, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.
+10. `apartados`: los apartados del artículo que la ficha formaliza, con esta forma exacta. Los apartados citables de este artículo son: "5.Dieciocho.1", "5.Dieciocho.2", "5.Dieciocho.3", "5.Dieciocho.4", "5.Dieciocho.5". Cada uno de ellos tiene que aparecer en alguna ficha o en `apartados_no_formalizados`.
+11. `dudas`: solo lo que el texto deja de verdad abierto, con un caso concreto. Lista vacía si no hay.
+
+Comunidad: Galicia. Norma: Decreto Legislativo 1/2011, de 28 de julio, texto refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado.
+
+Texto oficial del artículo 5.Dieciocho:
+
+<<<
+Dieciocho. Deducción en la cuota íntegra autonómica por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares.
+
+1\. Los contribuyentes podrán deducir de la cuota íntegra autonómica en el ejercicio en que se finalice la obra de mejora de eficiencia energética de los inmuebles de uso residencial vivienda:
+
+a) El 15 % de las cantidades totales invertidas. La base de la deducción tendrá como límite 9.000 € por sujeto pasivo.
+
+b) El coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda.
+
+A estos efectos, se considerarán obras de mejora de eficiencia energética las que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos, autorizaciones o títulos habilitantes correspondientes.
+
+b) Que mejoren el comportamiento energético de las edificaciones reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas y/o incorporando equipos que utilicen fuentes de energía renovable y que tengan por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.
+
+2\. En relación con la letra a) del número 1, la base de esta deducción estará constituida por las cantidades efectivamente satisfechas en las obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares, mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito. En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+
+3\. Para tener derecho a esta deducción deberá presentarse, antes de que expire el plazo para presentar la autoliquidación correspondiente al período impositivo en que se finalice la obra de mejora energética objeto de deducción, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia:
+
+a) Certificado de eficiencia energética del edificio, una vez ejecutadas las obras que dan lugar a esta deducción, que debe estar inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia mediante el procedimiento establecido a tal fin.
+
+b) Informe firmado por un técnico competente que justifique el salto de letra conseguido con las mejoras, según el modelo que conste en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.
+
+c) La totalidad de las facturas correspondientes a las obras de mejora de eficiencia energética objeto de deducción, así como las relativas a la obtención del certificado de eficiencia energética.
+
+d) Los justificantes de pago de estas facturas.
+
+En caso de que la inversión se realice en una vivienda unifamiliar, esta documentación será aportada por el sujeto pasivo. En el caso de edificios en régimen de propiedad horizontal, será aportada por el representante legal de la comunidad de propietarios, que, además, deberá adjuntar un certificado de las aportaciones económicas correspondientes a cada comunero.
+
+4\. Para poder practicarse esta deducción deberá constar en la declaración tributaria del sujeto pasivo el número de inscripción del certificado de eficiencia energética tras la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, proporcionado por el propio Registro en la etiqueta de eficiencia energética del inmueble.
+
+5\. La deducción prevista en este número es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo.
+>>>
+
+
+Un árbitro que comparó tu ficha anterior con casos calculados a mano ha visto estos errores.
+Tenlos en cuenta al hacer la ficha de nuevo:
+
+- Ficha `obrasMejoraEficienciaEnergetica`: El texto limita la base a 9.000 € «por sujeto pasivo», no por declaración: en tributación conjunta hay dos sujetos pasivos y cada uno puede aplicar su propio límite sobre las cantidades invertidas, por lo que la base alcanza 18.000 € y la deducción 2.700 €. La ficha ha convertido el límite «por sujeto pasivo» en un tope único por declaración. Corrección: El campo `cuantia.base_maxima` (9000) debe quedar marcado como límite POR SUJETO PASIVO: añadir `base_maxima_por_sujeto: true` (o, si solo se usan los campos existentes, fijar `base_maxima` = 9000 por sujeto y 18000 cuando `conjunta` sea true, con `tope_individual` = 9000 y `tope_conjunta` = 18000); así 15 % × 18.000 = 2.700 €. Además, la ficha omite la letra b) del número 1: coste de honorarios del certificado y tasas de inscripción, con límite único de 150 € prorrateado según el porcentaje de titularidad.
+- Ficha `obrasMejoraEficienciaEnergetica`: El texto limita la base a 9.000 € «por sujeto pasivo», no por declaración: con dos sujetos pasivos con derecho en tributación conjunta la base alcanza 18.000 € (15 % = 2.700) y el céntimo excedente queda absorbido por el tope de 9.000 € de cada sujeto, tal como el propio campo `unidad` de la ficha describe. El error está en que `base_maxima`: 9000 funciona como tope global y recorta la base a 9.000 €, dando 1.350 €. Corrección: `base_maxima`: poner null (o 9.000 × número de sujetos pasivos, 18.000 en este caso) y dejar que el límite lo gobierne `tope_por_unidad`: 9000, que es por sujeto pasivo; así 2 sujetos pasivos × 9.000 = 18.000 de base y 15 % = 2.700 €.
+- Ficha `honorariosCertificadoEficienciaEnergetica`: La letra b) del número 1 no fija un importe deducible de 150 €: deduce «el coste de los honorarios... así como las tasas», con un límite único de 150 €, es decir, un tope, no una cuantía fija. Con un gasto de 90 € la deducción es 90 €, como calculó el asesor. Corrección: Cambiar `cuantia` de tipo fija a tipo que tome el gasto real: `{"tipo": "coste", "base": "gasto", "tope": 150, "tope_es_por": "vivienda (prorrateado según porcentaje de titularidad)"}`; eliminar `por_unidad: 150`, que convierte el límite en importe deducible. La unidad sigue siendo la vivienda objeto de la obra.
+
+Tu respuesta anterior fue este JSON:
+
+{"articulo": "5.Dieciocho", "deducciones": [{"id": "obrasMejoraEficienciaEnergetica", "nombre": "Obras de mejora de eficiencia energética en viviendas (15 %)", "apartados": ["5.Dieciocho.1", "5.Dieciocho.2"], "encaja": true, "motivo_no_encaja": null, "cuantia": {"tipo": "porcentual", "porcentaje": 15, "base_maxima": null, "tope_individual": null, "tope_conjunta": null, "tope_por_unidad": 9000, "unidad": "sujeto pasivo con derecho a la deducción: el límite de 9.000 € de base se aplica a cada sujeto pasivo, de modo que en tributación conjunta con dos sujetos pasivos con derecho la base alcanza 18.000 €", "tope_cuota_porcentaje": null}, "limite_renta": null, "se_prorratea": false, "ejercicios": null, "requisitos": ["La obra debe ejecutarse en un inmueble de uso residencial vivienda, en edificios de viviendas o en viviendas unifamiliares.", "La deducción se practica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.", "La obra debe disponer de los permisos, autorizaciones o títulos habilitantes correspondientes.", "La obra debe mejorar el comportamiento energético reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas o incorporando equipos que utilicen fuentes de energía renovable.", "La obra debe tener por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.", "La base son las cantidades efectivamente satisfechas en las obras, pagadas mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.", "En ningún caso dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.", "Antes de que expire el plazo de autoliquidación del período impositivo en que se finalice la obra debe presentarse, por la plataforma electrónica del Registro de Eficiencia Energética de Edificios de Galicia, el certificado de eficiencia energética inscrito, el informe firmado por técnico competente que justifique el salto de letra, la totalidad de las facturas y los justificantes de pago.", "En vivienda unifamiliar la documentación la aporta el sujeto pasivo; en edificios en propiedad horizontal la aporta el representante legal de la comunidad de propietarios, adjuntando certificado de las aportaciones económicas de cada comunero.", "Debe constar en la declaración tributaria el número de inscripción del certificado de eficiencia energética posterior a la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.", "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."], "evidencias": [{"campo": "cuantia.porcentaje", "literal": "El 15 % de las cantidades totales invertidas"}, {"campo": "cuantia.tope_por_unidad", "literal": "La base de la deducción tendrá como límite 9.000 € por sujeto pasivo"}], "dudas": [{"texto": "El texto no precisa si, en propiedad horizontal, la base de cada contribuyente es el total de la obra o solo su aportación.", "caso": "Comunidad de propietarios que invierte 60.000 € y un comunero con el 10 % de participación: 6.000 € de base (15 % = 900 €) frente a 60.000 € de base (15 % = 9.000 €, absorbidos por el límite de 9.000 € por sujeto pasivo)."}]}, {"id": "honorariosCertificadoEficienciaEnergetica", "nombre": "Honorarios del certificado de eficiencia energética y tasas de inscripción", "apartados": ["5.Dieciocho.1"], "encaja": true, "motivo_no_encaja": null, "cuantia": {"tipo": "porcentual", "porcentaje": 100, "base_maxima": 150, "tope_individual": null, "tope_conjunta": null, "tope_por_unidad": null, "unidad": "vivienda objeto de la obra de mejora de eficiencia energética, prorrateando el límite de 150 € en función del porcentaje de titularidad de la vivienda", "tope_cuota_porcentaje": null}, "limite_renta": null, "se_prorratea": false, "ejercicios": null, "requisitos": ["Se deducen el coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble y las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.", "El importe de honorarios y tasas se deduce íntegramente, sin aplicar porcentaje, con el límite único de 150 € prorrateado según el porcentaje de titularidad de la vivienda.", "La deducción se practica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.", "La obra debe ejecutarse en un inmueble de uso residencial vivienda y cumplir los requisitos de mejora de eficiencia energética del apartado 1.", "Debe presentarse, antes de que expire el plazo de autoliquidación del período impositivo en que finalice la obra, el certificado de eficiencia energética inscrito, el informe del técnico competente, las facturas (también las relativas a la obtención del certificado) y los justificantes de pago.", "En propiedad horizontal la documentación la aporta el representante legal de la comunidad de propietarios con certificado de las aportaciones de cada comunero; en vivienda unifamiliar, el sujeto pasivo.", "Debe constar en la declaración el número de inscripción del certificado de eficiencia energética posterior a la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.", "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."], "evidencias": [{"campo": "cuantia.base_maxima", "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda"}], "dudas": [{"texto": "El texto no dice con qué porcentaje se deduce el coste de honorarios y tasas, sino solo que se deduce su coste con un límite único de 150 €; la ficha lo traduce como el 100 % del gasto hasta ese límite.", "caso": "Honorarios y tasas de 90 €: la ficha deduce 90 €; si el límite de 150 € se entendiera como importe deducible fijo, se deducirían 150 €."}, {"texto": "El texto no aclara cómo se materializa el prorrateo del límite de 150 € en función del porcentaje de titularidad.", "caso": "Dos titulares al 50 % con honorarios y tasas de 200 €: 100 € cada uno si el límite se reparte por titularidad, frente a 150 € si lo aplica íntegro el titular que soportó el pago."}]}], "apartados_no_formalizados": [{"apartado": "5.Dieciocho.3", "motivo": "Solo impone requisitos documentales y de presentación previa a la autoliquidación, sin regla de cuantía ni de límite de renta; sus exigencias se recogen como requisitos en las fichas."}, {"apartado": "5.Dieciocho.4", "motivo": "Solo exige que conste en la declaración el número de inscripción del certificado, sin regla de cuantía ni de límite de renta; se recoge como requisito en las fichas."}, {"apartado": "5.Dieciocho.5", "motivo": "Establece una incompatibilidad con otra deducción, no una cuantía ni un límite de renta; se recoge como requisito y se resuelve al integrar todas las deducciones."}]}
+
+Un comprobador automático ha encontrado estos fallos:
+
+- G2 5.Dieciocho/honorariosCertificadoEficienciaEnergetica: cuantia.porcentaje=100 NO aparece en el texto
+
+Corrige SOLO lo que señalan (copia las evidencias carácter a carácter del texto, añade los apartados
+que faltan, pon `encaja: false` con su motivo si la cifra no está en el texto) y devuelve el JSON
+completo corregido, sin nada más.

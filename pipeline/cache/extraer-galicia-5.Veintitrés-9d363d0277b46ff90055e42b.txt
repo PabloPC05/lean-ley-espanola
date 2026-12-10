@@ -1,0 +1,66 @@
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Deducción por el arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3", "5.Veintitrés.4", "5.Veintitrés.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "cada bien inmueble radicado en Galicia que se pone en arrendamiento de vivienda en el período impositivo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": 4,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía que pone en arrendamiento.",
+        "El inmueble debe estar radicado en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento de vivienda; se entiende vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.",
+        "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "No se pierde el derecho a la deducción aunque el contrato dure menos de tres años si el inmueble pasa a situación de expectativa de alquiler y vuelve a ser objeto de un nuevo contrato de arrendamiento de vivienda dentro de los seis meses siguientes a la finalización del anterior y la suma de los períodos de duración de ambos contratos es igual o superior a tres años.",
+        "Para aplicar en ejercicios siguientes la cantidad no deducida, la vivienda debe continuar arrendada durante ese período con los mismos requisitos del apartado 3, a excepción de haber estado vacía un año antes."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 2 ordena prorratear el importe «en función del porcentaje de participación en la propiedad del inmueble», pero el apartado 1 admite como beneficiarios tanto a propietarios como a usufructuarios y el texto no precisa cómo se calcula ese porcentaje cuando el derecho del contribuyente es un usufructo y no una cuota de propiedad.",
+          "caso": "Un contribuyente usufructuario de una vivienda vacía sin cuota de propiedad: si el prorrateo se hace solo sobre la propiedad el resultado es 0 euros y la deducción no se aplica a quien el apartado 1 declara beneficiario; si se hace sobre el porcentaje de usufructo, deduce los 500 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "habitantes_municipio",
+      "motivo": "el texto solo exige que el inmueble esté radicado en Galicia, sin fijar umbral de habitantes ni de tamaño de municipio"
+    },
+    {
+      "disparador": "limite_cuota_liquida_no_negativa",
+      "motivo": "el apartado 5 prohíbe que la deducción genere cuota autonómica negativa, regla que se aplica al integrar todas las deducciones; de ese apartado aquí solo se recoge el arrastre de cuatro ejercicios, y no se fija ningún límite de renta ni límite conjunto"
+    },
+    {
+      "disparador": "prorrateo_por_dias_o_meses",
+      "motivo": "el prorrateo previsto es por el porcentaje de participación en el inmueble, no por fracciones temporales del período impositivo, que el texto no contempla"
+    }
+  ]
+}

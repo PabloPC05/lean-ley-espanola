@@ -1,0 +1,50 @@
+{
+  "articulo": "5.Diecinueve",
+  "deducciones": [
+    {
+      "id": "ayudasYSubvencionesDeportistasAltoNivel",
+      "nombre": "Deducción por ayudas y subvenciones recibidas por deportistas de alto nivel de Galicia",
+      "apartados": ["5.Diecinueve.1", "5.Diecinueve.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+        "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia o de las restantes entidades del sector público autonómico.",
+        "La subvención o ayuda debe haberse obtenido para el desarrollo de la actividad deportiva.",
+        "La actividad deportiva no puede generar rendimientos de actividades económicas.",
+        "El contribuyente debe tener reconocida la condición de deportista de alto nivel mediante resolución del órgano superior de la Administración general de la Comunidad Autónoma con competencias en materia de deporte."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.tipo",
+          "literal": "El importe de la deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención o ayuda pública en la base liquidable."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto se refiere a «los tipos medios de gravamen» en plural sin precisar cuáles (autonómico, estatal o la suma de ambos) ni el ejercicio de referencia.",
+          "caso": "Un contribuyente con base liquidable de 30.000 euros y un tipo medio autonómico del 15 % y estatal del 12 %: aplicar solo el autonómico da una deducción del 15 % de la subvención, y sumar ambos da el 27 %."
+        },
+        {
+          "texto": "El texto no aclara si la subvención debe estar íntegramente integrada en la base imponible general (y no en la del ahorro) para aplicar la deducción sobre su importe completo.",
+          "caso": "Una subvención de 6.000 euros de la que solo 4.000 se integran en la base imponible general porque el resto tributa en la base del ahorro: no se sabe si la deducción se calcula sobre 6.000 o sobre 4.000."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

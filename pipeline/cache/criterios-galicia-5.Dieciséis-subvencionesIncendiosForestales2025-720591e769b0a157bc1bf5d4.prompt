@@ -1,0 +1,59 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "subvencionesIncendiosForestales2025",
+ "cuantia": {
+  "tipo": "tipo_medio",
+  "porcentaje": null,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null,
+  "tope": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+  "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+  "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
+  "Los daños deben derivar de incendios forestales producidos en Galicia durante el verano y el otoño de 2025 que provocaron la activación del Peifoga en situación 2."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto ordena aplicar «los tipos medios de gravamen» al importe de la subvención «en la base liquidable», sin precisar si se trata del tipo medio general, del autonómico ni sobre qué base se calcula ese tipo medio. Caso: Una subvención de 3.000 euros integrada en la base imponible general: con un tipo medio del 10 % la deducción sería 300 euros y con un tipo medio del 20 %, 600 euros.
+1. El texto no aclara si la subvención debe estar efectivamente integrada en la base imponible general para deducir, o si basta con tener derecho a integrarla. Caso: Un contribuyente que declara la subvención pero la compensa con pérdidas, de modo que no queda importe positivo en la base liquidable: el texto no dice qué importe sirve de base a la deducción.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Dieciséis):
+<<<
+Dieciséis. Deducción por las subvenciones y/o ayudas obtenidas como consecuencia de los daños causados por los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025.
+
+Cuando el contribuyente integre en la base imponible general el importe correspondiente a una subvención o cualquier otra ayuda pública obtenida de la Administración general de la Comunidad Autónoma de Galicia de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales producidos en Galicia durante el verano y el otoño de 2025, podrá aplicarse una deducción en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas.
+
+El importe de dicha deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención en la base liquidable.
+>>>

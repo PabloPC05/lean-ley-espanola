@@ -1,0 +1,24 @@
+```json
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": false,
+    "criterio": "topePorHijoAntesDelProrrateo",
+    "pregunta": "El texto no encadena expresamente el tope del apartado 1 con el prorrateo del apartado 2, pero el tope esta fijado por hijo y no por declaracion.",
+    "lectura_adoptada": "El 15 % se calcula sobre el gasto del hijo, se limita a 110 euros por hijo y esa deduccion ya limitada se prorratea por partes iguales: 55 euros en cada declaracion.",
+    "lectura_alternativa": "El prorrateo recae sobre el gasto y cada progenitor aplica su 15 % con un tope propio de 110 euros en su declaracion: 75 euros cada uno, 150 en total por el mismo hijo.",
+    "cambios": {},
+    "caso": "Hijo con 1.000 euros de gasto y padres que conviven con el y tributan individualmente: 15 % de 1.000 son 150, con tope de 110; la ficha da 55 euros a cada padre (110 entre dos). La otra lectura daria 75 euros a cada padre, 150 en total, y dejaria sin efecto el limite de 110 euros por hijo."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": false,
+    "criterio": "limitePorDeclaracionSinAlterarProrrateo",
+    "pregunta": "El texto no dice que ocurre con la mitad del progenitor excluido, pero si fija el limite por declaracion (33.000 en individual frente a 52.800 en conjunta) y ordena el reparto por partes iguales sin regla de reasignacion.",
+    "lectura_adoptada": "El limite se comprueba en la base imponible total de cada declaracion individual y el prorrateo por partes iguales se mantiene: el progenitor excluido pierde su mitad y el otro deduce 55 euros.",
+    "lectura_alternativa": "El limite se comprueba sumando las bases de ambos o, excluido uno, el progenitor que si cumple concentra la deduccion integra de 110 euros.",
+    "cambios": {},
+    "caso": "Padres con bases imponibles de 30.000 y 36.000 euros y 1.000 euros de gasto: el segundo supera los 33.000 y no deduce nada, el primero deduce 55 euros. La lectura agregada (66.000 euros, por encima de 52.800) dejaria a los dos sin deduccion y la que concentra la deduccion daria 110 euros al primero."
+  }
+]}
+```

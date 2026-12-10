@@ -1,0 +1,91 @@
+{
+  "articulo": "5.Nueve",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEntidadesNuevas",
+      "nombre": "Inversión en acciones o participaciones de entidades nuevas o de reciente creación",
+      "apartados": ["5.Nueve.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 6000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión se materializa en la adquisición de acciones o participaciones sociales por acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+        "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social ni de los derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "El límite máximo de participación en el capital social no se aplica a las sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario conforme al artículo 4.8.º Dos.a) de la Ley 19/1991.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.",
+        "En las ampliaciones de capital, la sociedad debió constituirse en los tres años anteriores a la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse al menos en una persona durante los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades en que se realizó la ampliación, mantenido el incremento otros veinticuatro meses.",
+        "La plantilla media y su incremento se calculan tomando las personas empleadas según la legislación laboral y ponderando la jornada contratada respecto de la jornada completa.",
+        "Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 30 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "y con límite de 6.000 euros"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "inversionAccionesEntidadesNuevasIncrementada",
+      "nombre": "Inversión en entidades nuevas o de reciente creación: incremento para pymes innovadoras, iniciativas de empleo de base tecnológica o participadas por universidades u organismos de investigación",
+      "apartados": ["5.Nueve.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 9000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Deben cumplirse además todos los requisitos del apartado 1 del artículo.",
+        "Basta con que concurra una de estas tres circunstancias: que la sociedad acredite ser pequeña y mediana empresa innovadora según la Orden ECC/1087/2015, de 5 de junio; o que acredite ser sociedad promotora de un proyecto empresarial con calificación como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, inscrita en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica; o que la sociedad esté participada por universidades u organismos de investigación.",
+        "El incremento se aplica sobre la cuantía de la deducción del apartado 1, es decir, sobre el porcentaje adicional del 15 % de las cantidades invertidas."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá incrementarse en un 15 % adicional"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 9.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 9.000 euros del apartado 2 es el tope conjunto de la deducción ya incrementada o un tope adicional que se suma al de 6.000 euros del apartado 1.",
+          "caso": "Inversión de 40.000 euros en una pyme innovadora: el 45 % son 18.000 euros; según se lea, la deducción máxima es 9.000 euros o 15.000 euros (6.000 del apartado 1 más 9.000 del apartado 2)."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Nueve.3", "motivo": "El texto oficial facilitado solo reproduce los apartados 1 y 2; el apartado 3 no aparece, por lo que no hay cuantía ni condición que formalizar."},
+    {"apartado": "5.Nueve.4", "motivo": "El texto oficial facilitado solo reproduce los apartados 1 y 2; el apartado 4 no aparece, por lo que no hay cuantía ni condición que formalizar."}
+  ]
+}

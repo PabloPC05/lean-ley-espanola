@@ -1,0 +1,20 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "prorrateoProporcionalPorDiasMenorDeSeisAnios",
+   "pregunta": "El apartado 5 no fija el denominador del prorrateo (365 o 366 días) ni la regla de redondeo del límite máximo.",
+   "lectura_adoptada": "El tope de 660 euros se prorratea en proporción a los días en que el menor ha sido menor de seis años durante el año natural, sin redondeo.",
+   "lectura_alternativa": "Podría tomarse como denominador el número de días del año concreto (366 en año bisiesto) o redondearse el resultado, pero la ficha no calcula esa aritmética: solo registra que hay prorrateo.",
+   "cambios": {},
+   "caso": "Menor que cumple seis años el 1 de julio de 2024: 660 × 182/365 = 329,10 euros frente a 660 × 182/366 = 328,20 euros; la diferencia es de céntimos y ningún campo de la ficha codifica el factor."},
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "incrementoDeLimitesPorFamiliaNumerosaEnDeduccionGeneral",
+   "pregunta": "El párrafo final del apartado 6 incrementa los límites de renta de la letra b) del apartado 2, compartidos por las dos deducciones, pero no aclara si el 40 % del apartado 1 goza también del incremento.",
+   "lectura_adoptada": "El incremento del 20 % (30 % en categoría especial) solo opera dentro del supuesto del apartado 6, para la deducción del 50 % con máximo de 900 euros.",
+   "lectura_alternativa": "Al incrementarse los límites de la letra b) del apartado 2, el 40 % con tope de 660 euros también alcanza a las familias numerosas y monoparentales con los límites elevados.",
+   "cambios": {"limite_renta.incremento_porcentaje": 20},
+   "caso": "Familia numerosa con base imponible total de 35.000 euros en tributación individual: con el límite de 33.000 euros no se deduce nada; con el incremento del 20 % el límite sube a 39.600 euros y la deducción del 40 % puede llegar a 660 euros."}
+]}
+```

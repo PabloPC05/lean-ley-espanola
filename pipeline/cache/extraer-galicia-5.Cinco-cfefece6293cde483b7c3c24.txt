@@ -1,0 +1,143 @@
+{
+  "articulo": "5.Cinco",
+  "deducciones": [
+    {
+      "id": "cuidadoHijosMenores",
+      "nombre": "Cuidado de hijos menores (con un hijo)",
+      "apartados": ["5.Cinco"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 400,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": "cuidadoHijosMenores",
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "hasta", "valor": 3}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.",
+        "El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.",
+        "La edad de tres años o menos es la del hijo y se refiere a la fecha de devengo del impuesto.",
+        "Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período"},
+        {"campo": "cuantia.tope_individual", "literal": "con el límite máximo de 400 euros"},
+        {"campo": "limite_renta.individual", "literal": "no exceda 22.000 euros en tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o 31.000 euros en tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "los hijos tengan tres o menos años de edad"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si los 600 euros por «dos o más hijos» cuentan solo los hijos de tres o menos años o todos los hijos.",
+          "caso": "Contribuyente con un hijo de 2 años y otro de 7 años: con 400 euros de tope la deducción máxima es 400; si se cuentan todos los hijos, sería 600."
+        },
+        {
+          "texto": "El texto no dice si el gasto se limita a la parte proporcional del periodo en que concurren los requisitos ni cómo se prorratea entre los contribuyentes con derecho.",
+          "caso": "Dos progenitores con derecho sobre los mismos descendientes y 1.000 euros de gasto: el prorrateo por partes iguales daría 150 euros a cada uno."
+        }
+      ]
+    },
+    {
+      "id": "cuidadoHijosMenoresDosOMasHijos",
+      "nombre": "Cuidado de hijos menores (dos o más hijos)",
+      "apartados": ["5.Cinco"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": "cuidadoHijosMenores",
+      "variante_de": "cuidadoHijosMenores",
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "hasta", "valor": 3}],
+        [{"dato": "hijos", "comparacion": "desde", "valor": 2}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "Los hijos menores deben quedar al cuidado de una persona empleada del hogar o en escuelas infantiles de 0-3 años.",
+        "El cuidado debe venir motivado por trabajo del contribuyente, por cuenta propia o ajena.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena y estar dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social.",
+        "El número de hijos que cuenta es el de hijos con derecho a la deducción (de tres o menos años a la fecha de devengo), y deben ser dos o más.",
+        "Los requisitos se refieren a los hijos del contribuyente y, en su caso, a los padres de esos hijos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período"},
+        {"campo": "cuantia.tope_individual", "literal": "y 600 euros si tienen dos o más hijos"},
+        {"campo": "limite_renta.individual", "literal": "no exceda 22.000 euros en tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "o 31.000 euros en tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "los hijos tengan tres o menos años de edad"},
+        {"campo": "condiciones[1][0].valor", "literal": "y 600 euros si tienen dos o más hijos"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si los «dos o más hijos» son los de tres o menos años o todos los hijos del contribuyente.",
+          "caso": "Un hijo de 2 años y otro de 7: si solo cuentan los de 0-3 años, el tope es 400 euros; si cuentan todos, 600 euros."
+        },
+        {
+          "texto": "El texto no dice cómo se prorratea el importe entre los contribuyentes con derecho sobre los mismos descendientes.",
+          "caso": "Dos progenitores con derecho y 2.000 euros de gasto: 300 euros cada uno si se reparte por partes iguales."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "el texto fija límites de renta distintos para individual (22.000) y conjunta (31.000), ya recogidos en limite_renta.individual y limite_renta.conjunta"},
+    {"disparador": "prorrateo", "motivo": "el prorrateo entre contribuyentes con derecho sobre los mismos descendientes ya se recoge en se_prorratea, sin cifras adicionales"},
+    {"disparador": "menor_de_edad", "motivo": "la referencia a «hijos menores» y a «tres o menos años» ya se recoge en condiciones (edad hasta 3) y en requisitos"}
+  ]
+}

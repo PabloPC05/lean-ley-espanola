@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "donacionesMecenazgoCultural",
+      "datos": {"gasto": 10000, "unidades": 1, "conjunta": false, "base_imponible": 25000, "requisitos": true},
+      "importe_esperado": 660,
+      "razonamiento": "15% de 10.000 = 1.500, pero el apartado 2 impone un tope de 660 € por ejercicio → 660."
+    },
+    {
+      "deduccion": "donacionesMecenazgoCultural",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 33000, "requisitos": true},
+      "importe_esperado": 300,
+      "razonamiento": "Base imponible de 33.000 no excede el límite individual de 33.000; 15% de 2.000 = 300, inferior al tope de 660 → 300."
+    },
+    {
+      "deduccion": "donacionesMecenazgoCultural",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 33000.01, "requisitos": true},
+      "importe_esperado": 0,
+      "razonamiento": "33.000,01 excede el límite de 33.000 € en tributación individual, un céntimo basta → la deducción no procede → 0."
+    },
+    {
+      "deduccion": "donacionesMecenazgoCultural",
+      "datos": {"gasto": 6000, "unidades": 1, "conjunta": true, "base_imponible": 52800, "requisitos": true},
+      "importe_esperado": 660,
+      "razonamiento": "Conjunta: 52.800 no excede el límite de 52.800; 15% de 6.000 = 900, tope de 660 € → 660."
+    },
+    {
+      "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+      "datos": {"gasto": 10000, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true},
+      "importe_esperado": 1200,
+      "razonamiento": "25% de 10.000 = 2.500, pero el apartado 4 fija un tope de 1.200 € por ejercicio → 1.200."
+    },
+    {
+      "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+      "datos": {"gasto": 4800, "unidades": 1, "conjunta": false, "base_imponible": 30000, "requisitos": true},
+      "importe_esperado": 1200,
+      "razonamiento": "25% de 4.800 = 1.200, justo en el tope del apartado 4 → 1.200."
+    },
+    {
+      "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+      "datos": {"gasto": 2000, "unidades": 1, "conjunta": false, "base_imponible": 150000, "requisitos": true},
+      "importe_esperado": 500,
+      "razonamiento": "El apartado 4 excluye expresamente los límites de base imponible del apartado 3, aunque la renta sea de 150.000; 25% de 2.000 = 500 → 500."
+    },
+    {
+      "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+      "datos": {"gasto": 5000, "unidades": 1, "conjunta": false, "base_imponible": 40000, "requisitos": false},
+      "importe_esperado": 0,
+      "razonamiento": "Incumple el requisito sustantivo del apartado 4 (beneficiario no es la Administración autonómica o el proyecto no es propio) → la deducción del 25% no procede → 0."
+    }
+  ]
+}
+```

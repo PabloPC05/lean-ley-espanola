@@ -1,0 +1,35 @@
+{
+  "articulo": "3ter",
+  "deducciones": [
+    {
+      "id": "subvencionesEmergenciasProteccionCivil",
+      "nombre": "Subvenciones por emergencias de protección civil",
+      "apartados": ["3ter"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas.",
+        "Las subvenciones o ayudas deben haber sido otorgadas por la comunidad autónoma de las Illes Balears.",
+        "Las subvenciones o ayudas deben compensar daños que lleven causa de emergencias declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no precisa si el tipo mediano de gravamen que debe aplicarse es el autonómico, el estatal o el total, ni sobre qué escala se calcula.",
+          "caso": "Un contribuyente con una subvención de 10.000 euros integrada en la base liquidable general obtiene una deducción distinta si se aplica el tipo mediano autonómico que si se aplica el tipo mediano total."
+        },
+        {
+          "texto": "El texto dice «tipo mediano» y no aclara si equivale al tipo medio de gravamen ni cómo se calcula el mediano.",
+          "caso": "Con una base liquidable general de 40.000 euros, el tipo mediano y el tipo medio pueden diferir y dar importes de deducción distintos sobre la misma subvención."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

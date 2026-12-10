@@ -1,0 +1,22 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "severidad": "media",
+      "motivo": "El supuesto legal del art. 5.Tres.2.b es «el resto de los casos», es decir, familias numerosas con MÁS de dos hijos/as, pero la ficha solo exige «familia_numerosa» sin condición de hijos ≥ 3, solapándose con las fichas de hasta dos hijos (2.a). Además, el art. 5.Tres.4 declara incompatibles entre sí todas las deducciones del apartado, y las fichas 2.a/2.b no se declaran incompatibles entre sí; debería añadirse la condición «hijos desde 3» (o la incompatibilidad mutua) para que el colectivo quede fielmente delimitado."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "familiaNumerosaRestoCasos",
+      "criterio": "incrementoPorHijoSinCuantiaBase",
+      "valido": true,
+      "nota": "Es una ambigüedad real del texto («la deducción se incrementará en 250 euros adicionales por cada hijo/a» no explicita la base), pero la lectura adoptada es la correcta: el apartado 2.a solo fija cuantía para familias de hasta dos hijos, so en el resto de casos no existe cuantía base previa y la deducción es 250 € por cada hijo/a (500 € con discapacidad ≥ 65 %), tal como resuelve el Manual de la AEAT; la lectura alternativa (250 de base + 250 × hijos) carece de fundamento legal."
+    }
+  ]
+}
+```
+
+Notas de la revisión (fuera del JSON, como contexto): las cuatro fichas reproducen fielmente las cuantías (250 / 400 / 250 por hijo), la duplicación por discapacidad ≥ 65 % (+100 %), el prorrateo entre varios contribuyentes (art. 5.Tres.3) y la incompatibilidad con la otra deducción del apartado (art. 5.Tres.4); no hay límite de renta en la ley y las fichas no inventan ninguno. La única desviación es la omisión de la condición «más de dos hijos/as» en la ficha del resto de casos, que es la que blinda el colectivo frente a las fichas de hasta dos hijos.

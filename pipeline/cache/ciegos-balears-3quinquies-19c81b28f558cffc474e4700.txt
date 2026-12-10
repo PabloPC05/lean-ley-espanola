@@ -1,0 +1,23 @@
+```json
+{"casos": [
+  {"deduccion": "subvencionesGuerraOrienteMedio",
+   "datos": {"gasto": 1500, "unidades": 1, "base_imponible": 24000, "tipo_medio": 15.5, "requisitos": true},
+   "importe_esperado": 232.50,
+   "razonamiento": "Ayuda CAIB de 2026 íntegra en la base liquidable autonómica: 1.500 × 15,5% = 232,50 (la deducción es el tipo medio autonómico aplicado a la subvención, no un porcentaje fijo ni un tope)."},
+
+  {"deduccion": "subvencionesGuerraOrienteMedio",
+   "datos": {"gasto": 3200, "unidades": 1, "base_imponible": 61000, "tipo_medio": 21.4, "requisitos": true},
+   "importe_esperado": 684.80,
+   "razonamiento": "Sin límite de renta ni tope de importe: 3.200 × 21,4% = 684,80, aunque la base imponible sea alta."},
+
+  {"deduccion": "subvencionesGuerraOrienteMedio",
+   "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 18000, "tipo_medio": 14.2, "requisitos": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "La ayuda la concedió el Estado y no la CAIB (y no es del año 2026): fuera del colectivo del artículo 3quinquies, deducción 0 pese a integrarla en la base."},
+
+  {"deduccion": "subvencionesGuerraOrienteMedio",
+   "datos": {"gasto": 250, "unidades": 1, "base_imponible": 8000, "tipo_medio": 0, "requisitos": true},
+   "importe_esperado": 0.00,
+   "razonamiento": "Base liquidable autonómica sin cuota (tipo medio autonómico 0%): 250 × 0% = 0, la subvención no genera cuota que recuperar."}
+]}
+```

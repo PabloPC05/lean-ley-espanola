@@ -1,0 +1,104 @@
+{
+  "articulo": "5.Nueve",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEntidadesNuevas",
+      "nombre": "Inversión en acciones o participaciones de entidades nuevas o de reciente creación",
+      "apartados": ["5.Nueve.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 6000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones o participaciones sociales por acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+        "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "El límite máximo de participación no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.",
+        "En caso de ampliación de capital, la sociedad debió constituirse en los tres años anteriores a la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse al menos en una persona en los veinticuatro meses siguientes al inicio del periodo impositivo del impuesto sobre sociedades, manteniéndose el incremento otros veinticuatro meses.",
+        "La plantilla media y su incremento se calculan con las personas empleadas según la legislación laboral, ponderando la jornada contratada respecto de la jornada completa.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 30 % de las cantidades invertidas"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 6.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 6.000 euros se aplica por contribuyente o por unidad familiar cuando varios contribuyentes invierten y tributan conjuntamente.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges invierten 40.000 euros cada uno: con 6.000 euros por contribuyente la deducción sería 12.000; con un solo límite por unidad familiar, 6.000."
+        },
+        {
+          "texto": "El texto no dice si varias inversiones realizadas en el mismo ejercicio comparten un único límite de 6.000 euros o si el límite se aplica a cada operación.",
+          "caso": "Dos ampliaciones de capital en el mismo ejercicio de 20.000 euros cada una: 30 % de 40.000 son 12.000 euros, que exceden el límite si este es único para el ejercicio."
+        }
+      ]
+    },
+    {
+      "id": "inversionEntidadesNuevasIncrementada",
+      "nombre": "Incremento por inversión en pymes innovadoras, iniciativas de empleo de base tecnológica o sociedades participadas por universidades u organismos de investigación",
+      "apartados": ["5.Nueve.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 9000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Se deben cumplir además todos los requisitos de la deducción del número 1.",
+        "La inversión debe realizarse en sociedades anónimas, limitadas, sociedades laborales o cooperativas que acrediten ser pequeñas y medianas empresas innovadoras conforme a la Orden ECC/1087/2015, de 5 de junio, o ser sociedades promotoras de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, o estar participadas por universidades u organismos de investigación.",
+        "Basta con que concurra una de las circunstancias anteriores además de los requisitos del número 1."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá incrementarse en un 15 % adicional"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 9.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 9.000 euros es el importe máximo total de la deducción (30 % más 15 %) o un límite autónomo del incremento que se suma al de 6.000 euros del número 1.",
+          "caso": "Inversión de 30.000 euros en una pyme innovadora: 30 % = 9.000 (limitado a 6.000) y 15 % adicional = 4.500; según la lectura, la deducción total sería 9.000 euros o 10.500 euros."
+        },
+        {
+          "texto": "El texto no aclara si el incremento del 15 % se calcula sobre las mismas cantidades invertidas del número 1 o sobre otra base.",
+          "caso": "Si la base del incremento fuese distinta de las cantidades invertidas, el resultado cambiaría para cualquier inversión próxima al límite."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Nueve.3",
+      "motivo": "El texto oficial facilitado del artículo 5.Nueve termina en el número 2 y no contiene contenido de este apartado, por lo que no hay regla comprobable que formalizar."
+    },
+    {
+      "apartado": "5.Nueve.4",
+      "motivo": "El texto oficial facilitado del artículo 5.Nueve termina en el número 2 y no contiene contenido de este apartado, por lo que no hay regla comprobable que formalizar."
+    }
+  ]
+}

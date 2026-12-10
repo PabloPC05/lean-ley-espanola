@@ -1,0 +1,25 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "severidad": "alta",
+      "motivo": "La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "severidad": "media",
+      "motivo": "La ficha omite la única regla de prorrateo que sí está resuelta por la guía AEAT: en matrimonios en régimen de gananciales el tope es de 50 € por cónyuge con prorrateo obligatorio, salvo que cada cónyuge sea titular de su propia línea."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "criterio": "prorrateoEntreCotitulares",
+      "valido": false,
+      "nota": "No es una ambigüedad abierta: fuera de gananciales no hay prorrateo, pero cada contribuyente deduce únicamente el 30% de lo que él satisface con su tope de 100 €; la guía AEAT solo impone prorrateo en gananciales, así que la lectura adoptada (no prorratear y tomar el total satisfecho por todos) es incorrecta."
+    }
+  ]
+}
+```

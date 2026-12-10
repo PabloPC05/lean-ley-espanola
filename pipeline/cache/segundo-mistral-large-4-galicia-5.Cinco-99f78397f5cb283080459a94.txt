@@ -1,0 +1,34 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "severidad": "alta",
+      "motivo": "La condición 'hijos ≥ 2' no está cualificada por la edad: con un hijo de 2 años y otro de 7 años la ficha aplicaría el tope de 600 euros, lectura que tanto el art. 5.Cinco (requisito a) como la guía AEAT excluyen ('dos o más hijos de 3 o menos años'). Debe exigirse 'dos o más hijos de tres o menos años' como un único requisito compuesto."
+    },
+    {
+      "ficha": "cuidadoHijosMenores",
+      "severidad": "media",
+      "motivo": "La ficha no recoge los requisitos b) y c) de la ley (actividad por cuenta propia o ajena de ambos padres y alta en Seguridad Social del empleado del hogar), que son condiciones de generación del derecho; ídem en la ficha de dos o más hijos."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "severidad": "media",
+      "motivo": "La condición 'edad ≤ 3' aparece en una rama separada de 'hijos ≥ 2'; si el motor evalúa las sublistas en disyunción, se admitiría la ficha sin ningún hijo de 0-3 años. Conviene unir ambas en una única conjunción."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "cuidadoHijosMenores",
+      "criterio": "computoDeTodosLosHijosParaElLimiteDe600",
+      "valido": true,
+      "nota": "Es una ambigüedad real del texto ('600 euros si tienen dos o más hijos' sin cualificar la edad), ya resuelta por la guía AEAT a favor de la lectura adoptada; solo se echa en falta que el criterio no citara esa fuente."
+    },
+    {
+      "ficha": "cuidadoHijosMenoresDosOMasHijos",
+      "criterio": "computoHijosParaLimiteIncrementado",
+      "valido": true,
+      "nota": "La AEAT aclara expresamente que los hijos han de tener tres o menos años tanto para generar el derecho como para el cómputo del límite incrementado de 600; la lectura adoptada es la correcta y está bien fundamentada."
+    }
+  ]
+}

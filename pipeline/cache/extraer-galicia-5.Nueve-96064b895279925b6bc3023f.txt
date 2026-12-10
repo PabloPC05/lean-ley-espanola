@@ -1,0 +1,104 @@
+{
+  "articulo": "5.Nueve",
+  "deducciones": [
+    {
+      "id": "inversionEntidadesNuevas",
+      "nombre": "Inversión en acciones o participaciones de entidades nuevas o de reciente creación",
+      "apartados": ["5.Nueve.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 6000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión se materializa en acciones o participaciones sociales adquiridas por acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+        "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social ni de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "El límite máximo de participación en el capital social no se aplica en sociedades laborales o cooperativas compuestas únicamente por dos personas socias, mientras se mantenga esta circunstancia.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar, como mínimo, con una persona ocupada con contrato laboral y a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, durante los tres años siguientes a la constitución o ampliación.",
+        "Si la inversión se realiza mediante ampliación de capital, la sociedad debió constituirse en los tres años anteriores a la ampliación y su plantilla media con residencia habitual en Galicia debe incrementarse al menos en una persona en los veinticuatro meses siguientes, manteniendo ese incremento otros veinticuatro meses.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.",
+        "La deducción se aplica sobre las cantidades invertidas en el ejercicio."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 30 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 6.000 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 6.000 euros opera por ejercicio, por entidad o por operación.", "caso": "Dos inversiones en dos sociedades nuevas distintas el mismo año, de 30.000 euros cada una: el 30 % son 9.000 euros por cada una; el texto no resuelve si la deducción se corta en 6.000 en total o si caben 6.000 por cada sociedad."},
+        {"texto": "El texto no dice si la deducción se prorratea entre los cónyuges o parientes que computan conjuntamente su participación.", "caso": "Marido y mujer que invierten ambos en la misma sociedad: el texto no indica si cada uno deduce su propia aportación ni si hay reparto por partes iguales."}
+      ]
+    },
+    {
+      "id": "inversionEntidadesInnovadoras",
+      "nombre": "Incremento por inversión en pymes innovadoras, iniciativas de empleo de base tecnológica o sociedades participadas por universidades u organismos de investigación",
+      "apartados": ["5.Nueve.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 9000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": "inversionEntidadesNuevas",
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Deben cumplirse además todos los requisitos del número 1 de este apartado, con la misma cuantía invertida.",
+        "El 15 % es adicional al porcentaje del número 1 y se aplica cuando concurre una de las circunstancias del número 2, que son alternativas entre sí.",
+        "Circunstancia a): la sociedad destinataria acredita ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio.",
+        "Circunstancia b): la sociedad destinataria acredita ser sociedad promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, inscrito en el registro administrativo correspondiente.",
+        "Circunstancia c): la sociedad destinataria está participada por universidades u organismos de investigación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá incrementarse en un 15 % adicional"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 9.000 euros"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 9.000 euros sustituye al de 6.000 euros del número 1 o se acumula a él.", "caso": "Inversión de 40.000 euros en una pyme innovadora: 30 % = 12.000 y 15 % adicional = 6.000; el texto no resuelve si la deducción máxima es 9.000 en total o 6.000 más 9.000."},
+        {"texto": "El texto no aclara si el 15 % adicional se calcula sobre la totalidad de las cantidades invertidas o solo hasta el importe que cabe en el límite del número 1.", "caso": "Inversión de 40.000 euros: 15 % de 40.000 son 6.000, pero si la base se recorta al límite de 6.000 euros del número 1 el adicional sería muy inferior."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Nueve.3", "motivo": "El texto de esta unidad no contiene el apartado 3: no hay regla ni cifra que formalizar."},
+    {"apartado": "5.Nueve.4", "motivo": "El texto de esta unidad no contiene el apartado 4: no hay regla ni cifra que formalizar."}
+  ],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "La única mención al cónyuge se refiere al cómputo conjunto de la participación en el capital, no a un límite de renta o de cuantía distinto para la tributación conjunta, que el texto no fija."},
+    {"disparador": "incompatibilidad", "motivo": "El número 2 dice que la deducción del número 1 «podrá incrementarse», es decir, se acumula; no hay incompatibilidad expresa entre ambas."}
+  ]
+}

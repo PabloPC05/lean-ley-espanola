@@ -1,0 +1,12 @@
+```json
+{"casos": [
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 30000}, "importe_esperado": 9000.00, "razonamiento": "30 % de 30.000 = 9.000; por debajo del límite conjunto de 20.000."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 66666.67}, "importe_esperado": 20000.00, "razonamiento": "30 % de 66.666,67 = 20.000,001; el límite conjunto de 20.000 lo deja en 20.000,00 (un céntimo por encima del umbral ya topa)."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 90000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Participación del 45 % del capital (o domicilio social fuera de Galicia): incumple el requisito del 1 %-40 % y no hay derecho a deducir aunque el 30 % daría 27.000."},
+  {"deduccion": "inversionEntidadesNuevasRecienteCreacion", "datos": {"gasto": 100000, "conjunta": true}, "importe_esperado": 20000.00, "razonamiento": "En conjunta se suman las inversiones de la unidad familiar: 30 % de 100.000 = 30.000, pero el límite conjunto de 20.000 se aplica una sola vez, resultando 20.000,00."},
+  {"deduccion": "incrementoInversionEntidadesInnovadoras", "datos": {"gasto": 40000}, "importe_esperado": 6000.00, "razonamiento": "15 % adicional sobre 40.000 = 6.000; muy por debajo del límite de 35.000."},
+  {"deduccion": "incrementoInversionEntidadesInnovadoras", "datos": {"gasto": 233333}, "importe_esperado": 34999.95, "razonamiento": "15 % de 233.333 = 34.999,95; queda justo por debajo del tope de 35.000."},
+  {"deduccion": "incrementoInversionEntidadesInnovadoras", "datos": {"gasto": 233334, "conjunta": true}, "importe_esperado": 35000.00, "razonamiento": "En conjunta el 15 % de 233.334 = 35.000,10 y el límite de 35.000 lo deja en 35.000,00 (un euro más de inversión ya no aporta deducción)."},
+  {"deduccion": "incrementoInversionEntidadesInnovadoras", "datos": {"gasto": 150000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La entidad no acredita ser pyme innovadora ni IEBT ni estar participada por universidad, o incumple los requisitos del número 1: el incremento del 15 % no se aplica, luego 0 aunque fueran 22.500."}
+]}
+```

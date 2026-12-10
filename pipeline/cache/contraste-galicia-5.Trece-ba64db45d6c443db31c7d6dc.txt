@@ -1,0 +1,45 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "que": "La ficha formaliza la deducción sin ninguna condición de destino, mientras la guía mantiene en el propio título que la instalación debe estar destinada exclusivamente al autoconsumo, requisito que la ficha no recoge en «condiciones» ni en «requisitos».",
+      "cita_guia": "Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "criterio": "topeEnTributacionConjunta",
+      "pregunta": "La ley fija el tope en 280 euros «por sujeto pasivo», sin aclarar si en tributación conjunta ese sujeto pasivo es la unidad familiar (un solo tope por declaración) o cada contribuyente que cumpla los requisitos.",
+      "lectura_guia": "El tope de 280 euros se aplica a cada contribuyente que cumpla los requisitos, también en declaración conjunta, donde puede llegar a 280 euros por cada uno de ellos.",
+      "lectura_otra": "En declaración conjunta hay un único sujeto pasivo, la unidad familiar, y el tope de 280 euros se aplica una sola vez por declaración.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_por_unidad": null,
+        "cuantia.tope_individual": 280,
+        "cuantia.unidad": "sujeto pasivo (un único tope por declaración, también en tributación conjunta)"
+      },
+      "caso": "Matrimonio en declaración conjunta, ambos cónyuges titulares de la vivienda habitual y ambos con derecho a la deducción, gasto de 12.000 euros: al 5 % son 600 euros cada uno, topados a 280 euros, de modo que la guía admite 560 euros en la declaración; la otra lectura limita la deducción de toda la declaración conjunta a 280 euros.",
+      "cita_guia": "En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción."
+    },
+    {
+      "ficha": "instalacionesClimatizacionRenovables",
+      "criterio": "incompatibilidadConOtrasDeducciones",
+      "pregunta": "La ley no dice si estas cantidades invertidas pueden simultanearse con otras deducciones autonómicas que recaigan sobre la misma inversión.",
+      "lectura_guia": "La deducción es incompatible, sobre las mismas cantidades invertidas, con las deducciones por obras de mejora de eficiencia energética en edificios o viviendas unifamiliares y por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo.",
+      "lectura_otra": "Al no preverlo el artículo 5.Trece, no existe incompatibilidad y las mismas cantidades pueden generar a la vez esta deducción y las otras dos.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas «Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares» y «Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo»."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "6.000 euros de instalación de climatización renovable que además computa como obra de mejora de eficiencia energética: con la guía solo se aplica una de las dos deducciones sobre esos 6.000 euros (5 % = 300 euros, topados a 280 euros); con la otra lectura se acumulan ambas sobre los mismos 6.000 euros.",
+      "cita_guia": "Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas \"Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares\" y \"Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo\"."
+    }
+  ],
+  "ejemplos": []
+}
+```

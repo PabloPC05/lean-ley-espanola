@@ -1,0 +1,54 @@
+{
+  "articulo": "5.Catorce",
+  "deducciones": [
+    {
+      "id": "rehabilitacionBienesInmueblesCentrosHistoricos",
+      "nombre": "Rehabilitación de bienes inmuebles en centros históricos",
+      "apartados": ["5.Catorce"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 9000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El inmueble rehabilitado debe estar situado en un centro histórico de los que se determinen mediante orden.",
+        "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
+        "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "El coste global de las operaciones de rehabilitación debe exceder del porcentaje del precio de adquisición o del valor de mercado del inmueble que fija el precepto, descontada la parte proporcional correspondiente al suelo.",
+        "Debe justificarse documentalmente la pertenencia del bien al centro histórico en los términos que establezca la orden de delimitación.",
+        "Las cantidades deben invertirse en el ejercicio para el que se aplica la deducción."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con un límite de 9.000 euros"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el límite de 9.000 euros es por contribuyente o por unidad familiar cuando la tributación es conjunta.",
+          "caso": "Un matrimonio en gananciales que invierte 120.000 euros en la rehabilitación: el texto no permite saber si la deducción se limita a 9.000 euros o a 18.000."
+        },
+        {
+          "texto": "Se exige que las cantidades se inviertan en el ejercicio, pero no se dice cómo tratar las obras que se ejecutan en varios ejercicios ni si cabe la parte proporcional por días o meses.",
+          "caso": "Obras iniciadas en noviembre y acabadas en marzo siguiente con pagos en ambos años: el texto no resuelve qué parte de la inversión corresponde a cada ejercicio."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,25 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "alta",
+      "motivo": "El criterio baseLimitadaPorTitularidad declara como lectura_adoptada la de la AEAT (base limitada por el porcentaje de titularidad, es decir, con prorrateo), pero su bloque \"cambios\" fija se_prorratea: false, que materializa justo la lectura alternativa contraria; contradicción interna que invierte el prorrateo declarado y haría aplicar la deducción al revés."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "El prorrateo por titularidad en la letra a) (se_prorratea: true en la ficha) no consta en el texto legal: la norma solo prorratea expresamente el límite de 150 € de la letra b); la restricción de la base al porcentaje de titularidad proviene únicamente de la guía AEAT, que añade un requisito no explicitado en la ley."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "criterio": "baseLimitadaPorTitularidad",
+      "valido": true,
+      "nota": "La ambigüedad es real: el art. 5.Dieciocho.1.a y .2 habla de 'cantidades totales invertidas' y 'efectivamente satisfechas' con tope de 9.000 € por sujeto pasivo sin mencionar la titularidad, y solo la letra b) prorratea explícitamente; la lectura por defecto adoptada no se sustenta en la ley sino solo en la guía AEAT, y el campo 'cambios' (se_prorratea: false) contradice dicha lectura."
+    }
+  ]
+}
+```

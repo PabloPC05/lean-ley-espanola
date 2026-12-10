@@ -1,0 +1,13 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionAccionesProyectosInteresPublico",
+      "severidad": "media",
+      "motivo": "El art. 5.Veintiuno declara expresamente la deducción incompatible con cualquier otra prevista en el mismo artículo que resulte de aplicación por la misma inversión en capital (el manual AEAT concreta cuatro deducciones); la ficha deja \"incompatible_con\" vacío, lo que permitiría acumular deducciones sobre una misma inversión. Por lo demás, cifras y topes son fieles: 20 %, base máxima de 10.000 € por entidad con independencia del número de periodos, sin prorrateo, sin límite de renta, sin reparto entre ejercicios ni arrastre; y no se aprecia contradicción sustantiva entre el manual y la ley (la coletilla sobre tributación conjunta es neutra, pues la ley guarda silencio y no cabe duplicar ni prorratear la base)."
+    }
+  ],
+  "criterios_revisados": []
+}
+```

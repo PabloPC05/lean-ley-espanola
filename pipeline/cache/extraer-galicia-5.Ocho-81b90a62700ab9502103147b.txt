@@ -1,0 +1,69 @@
+```json
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "nuevasTecnologiasHogares",
+      "nombre": "Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 100,
+        "tope_conjunta": 100,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet mediante la contratación de líneas de alta velocidad.",
+        "La deducción solo puede aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+        "No se aplica cuando el contribuyente mantenga al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo se aplica al conjunto de todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente; por tanto, el tope es global y no se multiplica por cada línea contratada."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 100 euros y según los requisitos siguientes"},
+        {"campo": "cuantia.tope_conjunta", "literal": "con un límite máximo de 100 euros y según los requisitos siguientes"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un único límite de 100 euros sobre las cantidades satisfechas en el ejercicio y no aclara si en tributación conjunta cada cónyuge titular de su propia línea puede aplicar el límite completo.",
+          "caso": "Matrimonio en tributación conjunta, cada cónyuge titular de una línea contratada en el mismo ejercicio, 800 euros de gasto: la deducción sería 100 euros en total si el tope es único por unidad familiar y 200 euros si cada titular aplica su propio límite."
+        },
+        {
+          "texto": "El texto no dice si la deducción se prorratea entre varios contribuyentes con derecho a ella cuando la línea y las cuotas constan satisfechas por más de uno.",
+          "caso": "Dos personas no casadas que declaran individualmente y comparten la titularidad de la única línea, con 600 euros satisfechos: no se sabe si cada una deduce 90 euros (reparto del gasto) o si una sola aplica el 30 % sobre 600 euros hasta 100 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "El apartado c) excluye la deducción cuando hay cambio de compañía o se mantienen otras líneas de ejercicios anteriores, pero no declara la incompatibilidad con otra deducción de la norma; por eso no se rellena incompatible_con."
+    },
+    {
+      "disparador": "lineas simultaneas",
+      "motivo": "La letra d) menciona varios contratos mantenidos simultáneamente solo para aclarar que el tope de 100 euros es único y global, no para crear un cómputo por unidad; por eso tope_por_unidad queda en null."
+    }
+  ]
+}
+```

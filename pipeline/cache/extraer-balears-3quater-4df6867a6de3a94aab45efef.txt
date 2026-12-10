@@ -1,0 +1,62 @@
+{
+  "articulo": "3quater",
+  "deducciones": [
+    {
+      "id": "interesesPrestamoHipotecarioVariableViviendaHabitual",
+      "nombre": "Intereses de préstamo hipotecario a tipo variable para vivienda habitual",
+      "apartados": ["3quater.1", "3quater.4"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía es una diferencia entre dos importes (intereses abonados en 2026 menos intereses abonados en 2025), no un porcentaje ni un importe fijo ni una escala ni un tipo medio; el texto tampoco dice qué resultado procede si los intereses de 2026 son inferiores a los de 2025.",
+      "cuantia": {
+        "tipo": "fija",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 400,
+        "unidad": "contribuyente de la unidad familiar que cumple los requisitos",
+        "tope_cuota_porcentaje": null,
+        "por_unidad": null,
+        "tope": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": [2026],
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El préstamo o crédito debe estar garantizado con hipoteca sobre el inmueble.",
+        "El préstamo o crédito debe haberse suscrito para financiar la adquisición de la vivienda.",
+        "El tipo de interés del préstamo o crédito debe ser variable.",
+        "El inmueble para cuya adquisición se constituyó la hipoteca debe ser la vivienda habitual del contribuyente.",
+        "El incremento del coste debe justificarse mediante un certificado bancario, que debe mantenerse a disposición de la administración tributaria.",
+        "La aplicación de la deducción exige justificación documental mediante las facturas o los documentos equivalentes correspondientes, que deben mantenerse a disposición de la administración tributaria.",
+        "La deducción es incompatible con la deducción estatal por inversión en vivienda habitual de la disposición transitoria decimoctava de la Ley 35/2006.",
+        "El tope de 400 euros se aplica por contribuyente, no por unidad familiar."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite máximo de 400 euros por contribuyente"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "ejercicios", "literal": "Para el ejercicio fiscal de 2026"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice qué ocurre si los intereses abonados en 2026 son inferiores a los de 2025, ya que la cuantía es una diferencia entre ambos importes.", "caso": "Intereses de 2025: 3.200 euros; intereses de 2026: 2.900 euros. La diferencia es negativa y el texto no aclara si la deducción es cero o si se toma algún otro importe."},
+        {"texto": "El texto no concreta si el límite de 400 euros por contribuyente opera de forma independiente para cada cónyuge cuando ambos declaran por la misma vivienda habitual.", "caso": "Matrimonio en tributación conjunta que paga 900 euros más de intereses en 2026 que en 2025: el texto permite leer 400 euros (un contribuyente) o 800 euros (400 por cada contribuyente)."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "3quater.2", "motivo": "Regula una incompatibilidad con una deducción estatal, sin cuantía ni límite de renta que se pueda formalizar como regla de cálculo."},
+    {"apartado": "3quater.3", "motivo": "Solo impone una obligación de justificación documental mediante certificado bancario, sin cuantía ni límite comprobable."}
+  ]
+}

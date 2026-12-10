@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "esclerosisLateralAmiotrofica",
+      "datos": {
+        "gasto": 3500,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 40000,
+        "requisitos": true
+      },
+      "importe_esperado": 3500.00,
+      "razonamiento": "100% de 3.500 € = 3.500 €, justo en el tope máximo; base imponible 40.000 € no supera 52.800 € en individual, así que procede la deducción íntegra."
+    },
+    {
+      "deduccion": "esclerosisLateralAmiotrofica",
+      "datos": {
+        "gasto": 6200,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 52800,
+        "requisitos": true
+      },
+      "importe_esperado": 3500.00,
+      "razonamiento": "100% de 6.200 € = 6.200 €, pero el límite máximo es 3.500 €; base imponible 52.800 € no supera el umbral de 52.800 € en individual, luego se aplica el tope: 3.500 €."
+    },
+    {
+      "deduccion": "esclerosisLateralAmiotrofica",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 52800.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "Aunque el gasto daría 2.000 €, la base imponible 52.800,01 € supera en un céntimo los 52.800 € del límite en tributación individual, por lo que no procede la deducción."
+    },
+    {
+      "deduccion": "esclerosisLateralAmiotrofica",
+      "datos": {
+        "gasto": 1800,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 84480,
+        "requisitos": true
+      },
+      "importe_esperado": 1800.00,
+      "razonamiento": "100% de 1.800 € = 1.800 € (bajo el tope de 3.500 €); base imponible 84.480 € no supera el umbral de 84.480 € en conjunta; el texto no prevé reparto entre progenitores ni importe por descendiente, así que no hay prorrateo."
+    }
+  ]
+}
+```

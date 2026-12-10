@@ -1,0 +1,94 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "cuidadoHijosMenoresDosOMasHijos",
+   "que": "La ficha eleva el tope a 600 euros con solo dos hijos computados, sin exigirles edad (su condición es únicamente «hijos desde 2»), mientras que la guía exige que esos dos o más hijos tengan 3 años o menos para aplicar el tope incrementado.",
+   "cita_guia": "600 euros si se tienen dos o más hijos de 3 o menos años de edad.",
+   "la_ley_apoya": "las_dos"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "cuidadoHijosMenoresDosOMasHijos",
+   "criterio": "hijosComputablesSoloDeTresAniosOMenos",
+   "pregunta": "La ley dice «600 euros si tienen dos o más hijos» sin aclarar si ese cómputo incluye a los hijos mayores de 3 años o solo a los que generan el derecho.",
+   "lectura_guia": "Solo computan los hijos de 3 años o menos, tanto para generar el derecho como para la deducción incrementada.",
+   "lectura_otra": "Basta tener dos hijos de cualquier edad, pues la condición de edad se exige únicamente respecto del hijo menor que se deja al cuidado.",
+   "cambios_para_guia": {
+    "condiciones": [
+     [
+      {
+       "dato": "edad",
+       "comparacion": "hasta",
+       "valor": 3
+      }
+     ],
+     [
+      {
+       "dato": "hijos",
+       "comparacion": "desde",
+       "valor": 2
+      },
+      {
+       "dato": "edad",
+       "comparacion": "hasta",
+       "valor": 3
+      }
+     ]
+    ]
+   },
+   "cambios_para_otra": {},
+   "caso": "Matrimonio con un hijo de 2 años y otro de 10 que satisface 2.000 euros de escuela infantil: con la guía solo computa un hijo, el 30 % son 600 euros y el tope de 400 euros deja la deducción en 400 euros; con la otra lectura computan dos hijos, el tope es 600 euros y la deducción es 600 euros.",
+   "cita_guia": "Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre)."
+  },
+  {
+   "ficha": "cuidadoHijosMenoresDosOMasHijos",
+   "criterio": "seiscientosEsTopeAlternativoNoAdicional",
+   "pregunta": "La ley dice «con el límite máximo de 400 euros, y 600 euros si tienen dos o más hijos» sin aclarar si los 600 euros sustituyen a los 400 o se acumulan a ellos.",
+   "lectura_guia": "Los 600 euros son un límite máximo único que sustituye a los 400 euros cuando se tienen dos o más hijos de 3 años o menos.",
+   "lectura_otra": "Los 600 euros son una cantidad adicional que se suma al límite de 400 euros, de modo que la deducción puede llegar a 400 más 600 euros.",
+   "cambios_para_guia": {},
+   "cambios_para_otra": {
+    "cuantia.tope_individual": 400,
+    "incrementos": [
+     {
+      "dato": "hijos",
+      "comparacion": "desde",
+      "valor": 2,
+      "importe": 600
+     }
+    ]
+   },
+   "caso": "Familia con dos hijos de 2 años y 3.000 euros de gasto en escuela infantil: el 30 % son 900 euros; con la guía el tope de 600 euros deja la deducción en 600 euros; con la otra lectura (400 euros de tope más 600 euros adicionales) la deducción sería de 900 euros.",
+   "cita_guia": "El límite máximo de la deducción es de:"
+  }
+ ],
+ "ejemplos": [
+  {
+   "ficha": "cuidadoHijosMenores",
+   "datos": {
+    "gasto": 1500,
+    "hijos": 1,
+    "edad": 2,
+    "base_imponible": 20000,
+    "requisitos": true,
+    "conjunta": false
+   },
+   "importe": 400,
+   "cita_guia": "- 400 euros."
+  },
+  {
+   "ficha": "cuidadoHijosMenoresDosOMasHijos",
+   "datos": {
+    "gasto": 2500,
+    "hijos": 2,
+    "edad": 2,
+    "base_imponible": 25000,
+    "requisitos": true,
+    "conjunta": false
+   },
+   "importe": 600,
+   "cita_guia": "- 600 euros si se tienen dos o más hijos de 3 o menos años de edad."
+  }
+ ]
+}

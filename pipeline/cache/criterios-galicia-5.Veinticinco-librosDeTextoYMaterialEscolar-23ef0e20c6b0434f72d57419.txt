@@ -1,0 +1,36 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "prorrateoPorPartesIguales",
+      "pregunta": "El apartado 3 no dice literalmente que el reparto entre contribuyentes con derecho sea por partes iguales, solo remite a las reglas de prorrateo de la normativa estatal.",
+      "lectura_adoptada": "La ficha no prorratea porque el texto no ordena expresamente el reparto por partes iguales.",
+      "lectura_alternativa": "El apartado 3 ordena aplicar las reglas de prorrateo de la normativa estatal, de modo que la deducción se reparte entre los contribuyentes con derecho.",
+      "cambios": { "se_prorratea": true },
+      "caso": "Dos progenitores con derecho por el mismo hijo y 140 euros de gasto: prorrateando, cada uno deduce 10,5 euros (15 % de 70) y la suma es 21; sin prorratear, cada uno podría practicar 21 euros y la suma sería 42, duplicando la deducción."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "incompatibilidadConBecasYAyudas",
+      "pregunta": "El texto declara la incompatibilidad con becas y ayudas públicas del mismo curso pero no fija ningún importe de la beca ni campo para cruzarla con la cuota.",
+      "lectura_adoptada": "La incompatibilidad se traslada a los requisitos de la ficha y no toca la cuantía ni el límite.",
+      "lectura_alternativa": "Podría tratarse como una minoración del importe deducible, pero el texto no da cifra alguna de la ayuda para hacerlo.",
+      "cambios": {},
+      "caso": "Quien participa en el fondo solidario con un gasto de 140 euros: la ficha no puede calcular la minoración porque el texto no cuantifica la ayuda; el efecto es excluir la deducción, no recalcular los 21 euros (tope 105)."
+    },
+    {
+      "duda": 2,
+      "cambia_resultado": false,
+      "criterio": "umbralUnicoRentaPerCapita",
+      "pregunta": "El texto fija un solo umbral de 30.000 euros de renta per cápita y no distingue tributación individual de conjunta.",
+      "lectura_adoptada": "Se aplica el mismo umbral de 30.000 euros de renta per cápita con independencia de cómo tribute la unidad familiar.",
+      "lectura_alternativa": "Podría pensarse en un umbral distinto para conjunta, pero el texto no ofrece ninguna cifra alternativa que aplicar.",
+      "cambios": {},
+      "caso": "Matrimonio que tributa conjuntamente con dos hijos y renta de la unidad del año anterior de 90.000 euros: la renta per cápita es 22.500 (cuatro miembros) y la deducción procede igual que en tributación individual; con 130.000 euros serían 32.500 y quedaría fuera, sin que exista otro umbral en el texto."
+    }
+  ]
+}
+```

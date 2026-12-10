@@ -1,0 +1,65 @@
+{
+  "articulo": "6sexties",
+  "deducciones": [
+    {
+      "id": "esclerosisLateralAmiotrofica",
+      "nombre": "Gastos por esclerosis lateral amiotrófica",
+      "apartados": ["6sexties.1", "6sexties.2", "6sexties.3", "6sexties.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": 3500,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Los gastos deben haberse satisfecho durante el ejercicio y derivar de la esclerosis lateral amiotrófica del contribuyente, de sus descendientes o de sus ascendientes a cargo de este.",
+        "Solo se tienen en cuenta los descendientes y ascendientes del contribuyente que den derecho a aplicar el mínimo por descendientes o por ascendientes de los artículos 58 y 59 de la Ley 35/2006.",
+        "Los gastos se justifican mediante las facturas o los documentos equivalentes correspondientes, que se mantendrán a disposición de la administración tributaria.",
+        "No se integran en la base de la deducción las primas de seguros de salud ni el resto de gastos que no lleven causa de la esclerosis lateral amiotrófica.",
+        "La deducción es compatible con la deducción del artículo 6 quinquies de este texto refundido respecto de determinados gastos relativos a personas mayores de 65 años o a personas con discapacidad."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "correspondiente al cien por cien de los gastos satisfechos durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con un límite máximo de 3.500 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "de 52.800 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "84.480 euros en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el límite de 3.500 euros es un tope único por declaración o un tope por cada contribuyente con derecho a la deducción.",
+          "caso": "Matrimonio en tributación conjunta cuyos dos cónyuges y un hijo a cargo tienen ELA y suman 6.000 euros de gastos: con tope único se deduce 3.500 euros; con tope por contribuyente, una cantidad distinta y además habría que decidir si se prorratea."
+        },
+        {
+          "texto": "No se concreta cómo se calcula la deducción cuando el límite de renta se supera en tributación conjunta por causa de la acumulación de rentas de los miembros de la unidad familiar.",
+          "caso": "Unidad familiar con base imponible total de 85.000 euros en conjunta, que no deduce nada, mientras que declarando individualmente cada cónyuge quedaría por debajo de 52.800 euros y sí tendría derecho."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,95 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "que": "La ficha ancla el tope de 100 euros a cada línea «de la que el contribuyente es titular» (cuantia.tope_por_unidad) y deja vacíos tope_individual y tope_conjunta, mientras que la guía fija un único tope de 100 euros sobre el conjunto de las cantidades satisfechas en el ejercicio, igual en tributación individual y en conjunta, con independencia del número de contratos simultáneos.",
+      "cita_guia": "Este límite máximo debe aplicarse respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "que": "La ficha exige que la línea sea del contribuyente que aplica la deducción y no prorratea (se_prorratea: false, tope entero de 100 euros para el titular), mientras que la guía permite que el cónyuge que no figura como titular del contrato deduzca 50 euros en gananciales, con prorrateo obligatorio.",
+      "cita_guia": "Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "criterio": "prorrateoGananciales",
+      "pregunta": "La ley no dice si el tope de 100 euros se reparte entre los cónyuges cuando el contrato es ganancial y está a nombre de uno solo de ellos.",
+      "lectura_guia": "El reparto es obligatorio: 50 euros cada cónyuge y ninguno puede aplicar los 100, salvo que cada uno sea titular de una línea, en cuyo caso cada uno aplica la totalidad.",
+      "lectura_otra": "El tope de 100 euros es del contribuyente que contrata y satisface el gasto: no se reparte y solo el titular de la línea deduce, hasta 100 euros.",
+      "cambios_para_guia": {
+        "se_prorratea": true,
+        "cuantia.tope_individual": 100,
+        "cuantia.tope_conjunta": 100
+      },
+      "cambios_para_otra": {},
+      "caso": "Matrimonio en gananciales con 500 euros de cuota de alta y cuotas mensuales y contrato a nombre de uno solo: con la guía deduce 50 euros cada cónyuge (100 euros en total); con la otra lectura el cónyuge titular deduce 100 euros y el otro 0.",
+      "cita_guia": "En estos casos, el prorrateo tiene carácter obligatorio, de forma que uno solo de los cónyuges no puede aplicar la totalidad de la deducción a la que tienen derecho ambos cónyuges de forma conjunta."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "criterio": "justificacionDocumental",
+      "pregunta": "La ley no exige expresamente acreditar el gasto ni la titularidad para aplicar la deducción.",
+      "lectura_guia": "La deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos, como requisito adicional del apartado.",
+      "lectura_otra": "La justificación se rige por la obligación general de acreditación de las deducciones: sin factura del operador no hay deducción, pero no se añade un requisito autónomo al precepto.",
+      "cambios_para_guia": {
+        "requisitos": [
+          "El contribuyente debe acceder a internet mediante la contratación de líneas de alta velocidad.",
+          "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+          "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+          "La línea no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+          "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+          "No se aplica si el contribuyente mantiene, al mismo tiempo, otras líneas contratadas en ejercicios anteriores.",
+          "El límite de 100 euros se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.",
+          "El dato de la titularidad de la línea se refiere al contribuyente que aplica la deducción.",
+          "La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan su aplicabilidad."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Contribuyente con 400 euros satisfechos: si conserva la factura del operador deduce 100 euros (30% de 400 = 120, con el tope de 100); sin justificante documental la deducción queda en 0.",
+      "cita_guia": "La práctica de la deducción está condicionada a la justificación documental adecuada del presupuesto de hecho y de los requisitos que determinan la aplicabilidad de la misma."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 500,
+        "unidades": 1,
+        "conjunta": true,
+        "compartida": true,
+        "cotitulares": 1,
+        "requisitos": true
+      },
+      "importe": 50,
+      "cita_guia": "Tratándose de matrimonios en régimen de sociedad legal de gananciales, el importe máximo que puede deducir cada uno de los cónyuges es de 50 euros, con independencia de que el contrato esté a nombre de uno solo de ellos."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 400,
+        "unidades": 2,
+        "conjunta": false,
+        "compartida": true,
+        "cotitulares": 2,
+        "requisitos": true
+      },
+      "importe": 100,
+      "cita_guia": "No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 400,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe": 100,
+      "cita_guia": "El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta."
+    }
+  ]
+}

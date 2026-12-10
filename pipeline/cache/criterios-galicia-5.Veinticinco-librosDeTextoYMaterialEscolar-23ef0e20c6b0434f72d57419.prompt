@@ -1,0 +1,87 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "librosDeTextoYMaterialEscolar",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": 105,
+  "unidad": "descendiente matriculado en centros docentes sostenidos con fondos públicos",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "renta per cápita de la unidad familiar, esto es, la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior dividida entre el número de miembros computables, computando por dos los miembros con discapacidad igual o superior al 33 % o con pensión de incapacidad permanente en los grados de total, absoluta o gran invalidez",
+  "individual": 30000,
+  "conjunta": null,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "base_maxima_por_unidad": null,
+ "reparto_ejercicios": 1,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "Los libros de texto han de estar editados para educación primaria, educación secundaria obligatoria o educación especial, y el material escolar ha de corresponder a dichos niveles educativos.",
+  "Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.",
+  "Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes de la normativa estatal, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
+  "El gasto debe justificarse con factura detallada de los bienes adquiridos y con justificantes del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pago electrónicos instantáneos autorizadas en España.",
+  "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+  "Es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra la adquisición de libros de texto y material escolar y se refiera al mismo curso escolar, en particular la participación en el fondo solidario de libros de texto y las ayudas para su adquisición de la consejería competente en materia de educación.",
+  "Si más de un contribuyente tiene derecho a la deducción, se aplican las reglas de prorrateo, convivencia y demás límites de la normativa estatal del impuesto sobre la renta de las personas físicas.",
+  "Los miembros de la unidad familiar que acrediten discapacidad igual o superior al 33 % o pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas, computan por dos a efectos del número de miembros computables de la renta per cápita; la discapacidad es la de cualquier miembro de la unidad familiar."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. No se marca se_prorratea porque el apartado 3 remite a las reglas de prorrateo de la normativa estatal sin ordenar expresamente el reparto por partes iguales. Caso: Dos progenitores con derecho a la deducción por el mismo hijo con 140 euros de gasto: si se prorratea, cada uno deduce 10,5 euros (15 % de 70, tope 105 por descendiente); si no, la ficha no reparte y el cálculo puede duplicar la deducción.
+1. La incompatibilidad del apartado 5 opera frente a becas y ayudas públicas externas, no frente a otra deducción de esta norma, por lo que se referencia el propio apartado 5.Veinticinco.5 y se detalla en requisitos; el texto no identifica un campo con el importe de la beca ni con el curso escolar. Caso: Beneficiario del fondo solidario de libros de texto del mismo curso: si el sistema no cruza la ayuda pública con la ficha, se practicaría una deducción indebida de hasta 105 euros por descendiente.
+2. El texto no fija límite de renta distinto para tributación conjunta ni aclara si la renta per cápita se calcula igual en conjunta. Caso: Unidad familiar de dos progenitores que tributan conjuntamente con dos hijos: el número de miembros computables y la renta de la unidad del ejercicio anterior determinan si se supera el umbral de 30.000 euros, y la ficha aplica el mismo umbral sin distinguir.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Veinticinco):
+<<<
+Veinticinco. Deducción por la adquisición de libros de texto y material escolar.
+
+1\. Los contribuyentes podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el periodo impositivo para la adquisición de libros de texto editados para educación primaria y educación secundaria obligatoria y educación especial, así como del material escolar para dichos niveles educativos, para sus descendientes matriculados en centros docentes sostenidos con fondos públicos. La deducción tendrá como límite 105 euros por descendiente matriculado.
+
+Se entenderá por material escolar el conjunto de medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar, tales como cuadernos, lápices o bolígrafos, así como la ropa y el calzado deportivo para la materia de educación física, destinados a ser utilizados por el alumnado para el desarrollo y la aplicación de los contenidos determinados por el currículo de las enseñanzas de régimen general establecidas por la normativa académica vigente. Mediante orden de la persona titular de la consejería competente en materia de hacienda se concretarán las categorías o los elementos de material escolar y los límites aplicables que podrán incluirse en la deducción.
+
+2\. Para la aplicación de esta deducción solo se tendrán en cuenta aquellos descendientes que den derecho a la aplicación del mínimo por descendientes establecido por la normativa reguladora del impuesto, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.
+
+3\. En caso de que más de un contribuyente tenga derecho a la aplicación de la deducción, se aplicarán las reglas de prorrateo, convivencia y demás límites previstos en la normativa estatal del impuesto sobre la renta de las personas físicas.
+
+4\. Para la aplicación de esta deducción se exigirá que la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros. Se entenderá por renta per cápita de la unidad familiar el resultado de dividir la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables, teniendo en cuenta que computarán por dos los miembros que acrediten una discapacidad igual o superior al 33 % o la percepción de una pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas.
+
+5\. Esta deducción será incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo del que se trate que cubra la adquisición de libros de texto y material escolar señalados en el número 1 y que se refieran al mismo curso escolar.
+
+En particular, las personas beneficiarias de la participación en el fondo solidario de libros de texto y de la percepción de ayudas para la adquisición de libros de texto y material escolar de la consejería competente en materia de educación no podrán aplicar esta deducción con respecto a los gastos correspondientes al mismo curso escolar.
+
+6\. La acreditación del gasto por la adquisición de los libros de texto y del material escolar se realizará mediante la factura detallada de los bienes adquiridos y los justificantes del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o a través de plataformas de servicios de pagos electrónicos instantáneos autorizadas en España. En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+>>>

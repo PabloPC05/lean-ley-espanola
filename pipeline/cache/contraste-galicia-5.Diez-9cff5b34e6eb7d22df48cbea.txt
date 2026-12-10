@@ -1,0 +1,100 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha aplica solo el 30 % y deja `incrementos` vacío, mientras la guía añade un 15 por 100 adicional, hasta el 45 por 100, para PYME innovadora, IEBT y sociedades participadas por universidades u organismos de investigación.",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha solo recoge un tope de 20.000 euros y ningún tope para el tramo incrementado, mientras la guía fija un límite máximo de 35.000 euros cuando concurren las circunstancias del incremento.",
+      "cita_guia": "El límite máximo de la deducción en estos casos es de 35.000 euros.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha no declara ninguna incompatibilidad (deja `condiciones` vacía), mientras la guía afirma que la deducción es incompatible, para las mismas inversiones, con otras deducciones autonómicas.",
+      "cita_guia": "La presente deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "topeIncrementoIndependienteDelGeneral",
+      "pregunta": "La ley pone un límite conjunto de 20.000 euros en el número 1 y un límite de 35.000 euros en el número 2, sin decir si el segundo sustituye al primero o se acumula a él.",
+      "lectura_guia": "El tope de 35.000 euros es independiente del general de 20.000, de modo que un mismo contribuyente puede deducir hasta 55.000 euros sumando ambos tramos.",
+      "lectura_otra": "El tope de 35.000 euros absorbe el general y opera como límite global único, de modo que la deducción total no puede pasar de 35.000 euros.",
+      "cambios_para_guia": {
+        "incrementos": [
+          {
+            "porcentaje": 15,
+            "tope": 35000,
+            "acumulable_con_tope_general": true
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "porcentaje": 15,
+            "tope": 35000,
+            "acumulable_con_tope_general": false
+          }
+        ],
+        "cuantia.tope_individual": 35000
+      },
+      "caso": "Con 200.000 euros invertidos en una PYME innovadora y 100.000 euros en una sociedad no innovadora: según la guía 35.000 + 20.000 = 55.000 euros; según la otra lectura el total queda en 35.000 euros.",
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "incrementoComoPuntosSobreLaBase",
+      "pregunta": "La ley dice que las deducciones del número 1 se incrementan en un 15 % adicional, sin aclarar si ese 15 % son puntos porcentuales sobre la base o un 15 % del importe ya deducido.",
+      "lectura_guia": "El 15 es un incremento en puntos sobre la base, que pasa del 30 al 45 por 100 de la cantidad invertida.",
+      "lectura_otra": "El 15 % se aplica sobre el importe de la deducción del 30 %, que pasa a ser del 34,5 por 100 de la base.",
+      "cambios_para_guia": {
+        "incrementos": [
+          {
+            "tipo": "puntos_sobre_la_base",
+            "porcentaje": 15,
+            "porcentaje_total": 45,
+            "tope": 35000
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "tipo": "porcentaje_sobre_la_deduccion",
+            "porcentaje": 15,
+            "tope": 35000
+          }
+        ]
+      },
+      "caso": "Con 100.000 euros invertidos en una PYME innovadora: según la guía la deducción es de 35.000 euros (45 % = 45.000, topado en 35.000); según la otra lectura es de 34.500 euros (30 % = 30.000 más el 15 % de esa cifra).",
+      "cita_guia": "el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "criterio": "listaCerradaDeIncompatibles",
+      "pregunta": "La ley se remite a los números 9 y 11 sin nombrar las deducciones, de modo que queda abierto cuántas son y si la lista es cerrada o meramente enunciativa.",
+      "lectura_guia": "La incompatibilidad alcanza a cuatro deducciones autonómicas (entidades nuevas o de reciente creación, sociedades del segmento de empresas en expansión del MAB, empresas con actividades agrarias y entidades con proyectos de especial interés público, social o económico).",
+      "lectura_otra": "La incompatibilidad se limita a las dos deducciones que corresponden a los números 9 y 11, sin incluir esta misma deducción del número 10 ni añadir la de actividades agrarias.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Incompatible, para las mismas inversiones, con las deducciones por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación, por inversión en acciones de entidades del segmento de empresas en expansión del MAB, por inversión en empresas que desarrollen actividades agrarias y por inversión en entidades que realicen proyectos declarados de especial interés público, social o económico."
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          "Incompatible, para las mismas inversiones, solo con las deducciones de los números 9 y 11 del artículo 5 (dos deducciones), sin incluir esta misma deducción."
+        ]
+      },
+      "caso": "Un contribuyente con 10.000 euros invertidos en esta deducción y otros 10.000 en la deducción por inversión en empresas que desarrollan actividades agrarias: según la guía debe elegir una (10.000 euros deducidos por una sola vía); según la otra lectura, al no estar esa segunda deducción entre los números 9 y 11, podría aplicar ambas y deducir 20.000 euros en total.",
+      "cita_guia": "La presente deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\"."
+    }
+  ],
+  "ejemplos": []
+}

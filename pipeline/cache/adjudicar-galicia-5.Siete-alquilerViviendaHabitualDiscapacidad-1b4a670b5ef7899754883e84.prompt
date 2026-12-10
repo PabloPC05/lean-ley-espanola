@@ -1,0 +1,79 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos, 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "alquilerViviendaHabitualDiscapacidad",
+ "nombre": "Alquiler de vivienda habitual con grado de discapacidad igual o superior al 33 %",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 10,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": 600,
+  "unidad": "contrato de arrendamiento de la vivienda habitual, con las cuantías duplicadas por discapacidad",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar",
+  "individual": 22000,
+  "conjunta": null,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "requisitos": [
+  "El arrendatario debe tener reconocido un grado de discapacidad igual o superior al 33 %.",
+  "Que la edad del contribuyente, en la fecha de devengo del impuesto, sea igual o inferior a 35 años.",
+  "Que la fecha del contrato de arrendamiento sea posterior al 1 de enero de 2003.",
+  "Que se hubiese constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o se posea copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+  "Que las cantidades se hayan satisfecho durante el período impositivo en concepto de alquiler de la vivienda habitual del contribuyente.",
+  "En caso de tributación conjunta, el requisito de edad debe cumplirlo por lo menos uno de los cónyuges o, en su caso, el padre o la madre.",
+  "Si dos contribuyentes con derecho aplican la deducción, el importe total, sin exceder el límite por contrato, se prorratea por partes iguales en la declaración de cada uno."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"gasto": 2500, "unidades": 1, "base_imponible": 12000}
+
+La ficha da 250.0 € y el asesor esperaba 500.0 € («cuantías duplicadas: 20% x 2500 = 500, por debajo del tope duplicado de 600»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 5.Siete:
+<<<
+Siete. Deducción por alquiler de vivienda habitual.
+
+El contribuyente podrá deducir de la cuota íntegra autonómica el 10 %, con un límite de 300 euros por contrato de arrendamiento, que será del 20 % con un límite de 600 euros si tiene dos o más hijos menores de edad, de las cantidades que hubiese satisfecho durante el período impositivo en concepto de alquiler de su vivienda habitual, con la condición de que concurran los siguientes requisitos:
+
+a) Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años.
+
+b) Que la fecha del contrato de arrendamiento sea posterior al 1 de enero de 2003.
+
+c) Que hubiese constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o bien se posea copia compulsada de la denuncia presentada ante dicho organismo por no entregarle dicho justificante la persona arrendadora.
+
+d) Que la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros.
+
+Las cuantías fijadas por esta deducción se duplicarán en el caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 %.
+
+Cuando, cumpliendo estos requisitos, dos contribuyentes tengan derecho a la aplicación de esta deducción, el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento, se prorrateará por partes iguales en la declaración de cada uno de ellos.
+
+En caso de tributación conjunta, el requisito de la edad deberá de cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.
+>>>

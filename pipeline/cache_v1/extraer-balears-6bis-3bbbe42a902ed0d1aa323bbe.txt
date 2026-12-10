@@ -1,0 +1,180 @@
+{
+  "articulo": "6bis",
+  "deducciones": [
+    {
+      "id": "cuidadoDescendientesMenoresDeSeisAnos",
+      "nombre": "Cuidado de descendientes o acogidos menores de seis años",
+      "apartados": ["6bis.1", "6bis.2", "6bis.3", "6bis.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "Los gastos deben derivar de la prestación de los servicios a descendientes o acogidos menores de seis años.",
+        "Los servicios son estancias de niños y niñas de cero a tres años en escuelas infantiles o guarderías, custodia, comedor y actividades extraescolares de niños y niñas de tres a seis años en centros educativos, o contratación laboral de una persona para cuidar del menor.",
+        "Los contribuyentes deben desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.",
+        "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "Cuando se deduzcan gastos de contratación de una persona empleada, esta debe estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 40 %, con un límite de 660 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el límite de 660 euros es por cada descendiente o acogido o el máximo conjunto de la deducción.",
+          "caso": "Dos hijos en guardería con 6.000 euros de gasto cada uno: el 40 % de 12.000 euros son 4.800, que quedan en 660 si el tope es conjunto y en 1.320 si es por menor."
+        },
+        {
+          "texto": "El prorrateo del límite máximo por días del apartado 5 no precisa cómo se computan los días ni el redondeo.",
+          "caso": "Un menor que cumple seis años el 1 de julio: el tope sería 660 × 182/365 ≈ 329,10 euros, pero el texto no dice si se cuenta el día del cumpleaños."
+        }
+      ]
+    },
+    {
+      "id": "cuidadoMenoresSeisAnosMenor36DiscapacidadAutonomo",
+      "nombre": "Cuidado de menores de seis años para menores de 36 años, personas con discapacidad o trabajadores autónomos",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El contribuyente debe ser menor de 36 años, o tener reconocido un grado de discapacidad igual o superior al 33 %, o tener derecho al mínimo por discapacidad de ascendientes o descendientes.",
+        "También tiene derecho el trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social al que corresponda un mínimo de 183 días a lo largo del periodo impositivo.",
+        "Deben cumplirse los requisitos de los apartados 1 y 2 del artículo sobre servicios, colectivo destinatario, actividades generadoras de rendimientos y forma de pago.",
+        "Se aplican las reglas de los apartados 3, 4 y 5 sobre alta en el régimen especial de empleados del hogar, prorrateo entre contribuyentes y prorrateo del límite."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el 50 % con máximo de 900 euros sustituye al 40 % con límite de 660 euros o se acumula a él.",
+          "caso": "Contribuyente de 30 años con 2.000 euros de gasto: 900 euros si lo sustituye y 1.560 euros si se suman ambos límites."
+        }
+      ]
+    },
+    {
+      "id": "cuidadoMenoresSeisAnosFamiliaNumerosaOMonoparental",
+      "nombre": "Cuidado de menores de seis años en familias numerosas o monoparentales",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El contribuyente debe ser padre o madre que conviva con el hijo o hijos sometidos a la patria potestad e integre una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.",
+        "Alternativamente, debe integrar una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 13 de julio.",
+        "Deben cumplirse los requisitos de los apartados 1 y 2 del artículo sobre servicios, colectivo destinatario, actividades generadoras de rendimientos y forma de pago.",
+        "Se aplican las reglas de los apartados 3, 4 y 5 sobre alta en el régimen especial de empleados del hogar, prorrateo entre contribuyentes y prorrateo del límite."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "cuidadoMenoresSeisAnosFamiliaNumerosaCategoriaEspecial",
+      "nombre": "Cuidado de menores de seis años en familias numerosas de categoría especial",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 30
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El contribuyente debe ser padre o madre que conviva con el hijo o hijos sometidos a la patria potestad e integre una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.",
+        "Deben cumplirse los requisitos de los apartados 1 y 2 del artículo sobre servicios, colectivo destinatario, actividades generadoras de rendimientos y forma de pago.",
+        "Se aplican las reglas de los apartados 3, 4 y 5 sobre alta en el régimen especial de empleados del hogar, prorrateo entre contribuyentes y prorrateo del límite."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"}
+      ],
+      "dudas": [
+        {
+          "texto": "No se aclara si el 30 % sustituye al 20 % previsto para las familias numerosas o se acumula a él.",
+          "caso": "Familia numerosa de categoría especial en tributación individual: el umbral de renta sería 39.600 euros con el 20 % y 42.900 euros con el 30 %."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6bis.5",
+      "motivo": "Solo prorroga por días el límite máximo de la deducción cuando los menores dejan de serlo o nacen, son adoptados o acogidos a lo largo del año; no fija cuantía ni umbral propio y el esquema no admite un tope variable según el número de días."
+    }
+  ]
+}

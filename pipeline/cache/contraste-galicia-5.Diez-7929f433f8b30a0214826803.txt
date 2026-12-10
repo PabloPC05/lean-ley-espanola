@@ -1,0 +1,49 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "incrementoInversionEntidadesInnovadoras",
+      "que": "La ficha mantiene el 30 % con base topada en 20.000 euros y añade el 15 % como deducción aparte con tope propio de 35.000 euros (11.250 euros con 35.000 invertidos), mientras que la guía aplica un 45 % único sobre una base de hasta 35.000 euros (15.750 euros con la misma inversión).",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha limita la incompatibilidad a las deducciones de los números 9 y 11 del artículo (dos deducciones), mientras que la guía la extiende a cuatro deducciones autonómicas e incluye en la propia lista la deducción por entidades nuevas o de reciente creación.",
+      "cita_guia": "La presente deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "incrementoInversionEntidadesInnovadoras",
+      "criterio": "limiteIncrementoIndependienteDelGeneral",
+      "pregunta": "La ley dice que la deducción se incrementa «en un 15 % adicional, con límite de 35.000 euros» sin aclarar si ese límite sustituye al general de 20.000 euros o se suma a él.",
+      "lectura_guia": "El límite de 35.000 euros es independiente del general de 20.000, de modo que en las inversiones con incremento la base llega hasta 35.000 euros.",
+      "lectura_otra": "El límite de 35.000 euros absorbe el general: el incremento se calcula sobre la misma base ya topada en 20.000 euros y los 35.000 solo actúan como techo conjunto del 30 % más el 15 %.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_individual": 20000
+      },
+      "caso": "35.000 euros invertidos en una pyme innovadora: la guía da 45 % × 35.000 = 15.750 euros; la otra lectura, 45 % × 20.000 = 9.000 euros.",
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros"
+    },
+    {
+      "ficha": "incrementoInversionEntidadesInnovadoras",
+      "criterio": "incrementoSoloSobreCapitalNoSobrePrestamos",
+      "pregunta": "La ley dice que se incrementan «las deducciones reguladas en el número anterior» (plural, que incluye las cantidades prestadas o garantizadas de la letra b) y a la vez exige que concurra «la adquisición de acciones o participaciones sociales», sin aclarar si los préstamos y garantías también se incrementan.",
+      "lectura_guia": "El incremento solo alcanza a las cantidades invertidas en la adquisición de capital social; las prestadas o garantizadas se quedan en el 30 %.",
+      "lectura_otra": "El incremento alcanza a las dos letras del apartado 1, también a las cantidades prestadas o garantizadas, porque la ley dice que se incrementan «las deducciones» en plural.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "El incremento del 15 % solo se aplica a las cantidades invertidas en la adquisición de capital social (letra a), no a las prestadas o garantizadas (letra b)"
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "20.000 euros prestados a una sociedad innovadora: la guía da 30 % × 20.000 = 6.000 euros; la otra lectura, 45 % × 20.000 = 9.000 euros.",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
+    }
+  ],
+  "ejemplos": []
+}
+```

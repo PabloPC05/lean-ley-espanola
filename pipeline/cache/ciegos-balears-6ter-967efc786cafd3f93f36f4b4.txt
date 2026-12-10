@@ -1,0 +1,21 @@
+{"casos": [
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 52800, "hijos": 1, "unidades": 1}, "importe_esperado": 900.00, "razonamiento": "Base 52.800 = límite individual y no lo supera, luego deducción íntegra de 900."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 52800.01, "hijos": 1, "unidades": 1}, "importe_esperado": 450.00, "razonamiento": "Un céntimo por encima del límite: se supera y solo cabe el 50 % de 900 = 450."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 40000, "hijos": 1, "unidades": 1, "compartida": true}, "importe_esperado": 450.00, "razonamiento": "Dos progenitores con derecho sin tributación conjunta: 900 × 50 % para cada uno."},
+  {"deduccion": "primerHijo", "datos": {"base_imponible": 40000, "hijos": 1, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "No fue residente fiscal en Illes Balears el ejercicio anterior al nacimiento: no hay deducción."},
+
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 63360, "hijos": 2, "unidades": 1, "monoparental": true}, "importe_esperado": 1200.00, "razonamiento": "Familia monoparental: límite 52.800 × 1,2 = 63.360; la base es exactamente el límite y se aplica el 100 % de 1.200."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 63360.01, "hijos": 2, "unidades": 1, "monoparental": true}, "importe_esperado": 600.00, "razonamiento": "Supera en un céntimo el límite incrementado de 63.360: 50 % de 1.200 = 600."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 60000, "hijos": 2, "unidades": 1}, "importe_esperado": 600.00, "razonamiento": "Sin monoparental ni numerosa el límite es 52.800 y 60.000 lo supera: 50 % de 1.200 = 600."},
+  {"deduccion": "segundoHijo", "datos": {"base_imponible": 30000, "hijos": 2, "unidades": 1, "compartida": true}, "importe_esperado": 600.00, "razonamiento": "Dos progenitores con derecho y declaraciones individuales: mitad de 1.200 = 600 cada uno."},
+
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 84480, "hijos": 3, "unidades": 1, "conjunta": true}, "importe_esperado": 1500.00, "razonamiento": "Tributación conjunta: límite 84.480 y la base coincide, luego deducción íntegra de 1.500 (no hay reparto al ser conjunta)."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 84480.01, "hijos": 3, "unidades": 1, "conjunta": true}, "importe_esperado": 750.00, "razonamiento": "Base un céntimo por encima del límite conjunto: 50 % de 1.500 = 750."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 63360, "hijos": 3, "unidades": 1, "familia_numerosa": true}, "importe_esperado": 1500.00, "razonamiento": "Familia numerosa en individual: límite 52.800 × 1,2 = 63.360 y la base es justo el límite, luego 1.500 completos."},
+  {"deduccion": "tercerHijo", "datos": {"base_imponible": 30000, "hijos": 3, "unidades": 1, "compartida": true}, "importe_esperado": 750.00, "razonamiento": "Dos progenitores con derecho, sin conjunta: 1.500 × 50 % = 750 para cada uno."},
+
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 52800.01, "hijos": 4, "unidades": 1}, "importe_esperado": 900.00, "razonamiento": "Base un céntimo por encima de 52.800: 50 % de 1.800 = 900."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 101376, "hijos": 4, "unidades": 1, "conjunta": true, "familia_numerosa": true}, "importe_esperado": 1800.00, "razonamiento": "Conjunta y familia numerosa: límite 84.480 × 1,2 = 101.376, base exacta al límite, deducción íntegra 1.800."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 50000, "hijos": 5, "unidades": 2, "conjunta": true}, "importe_esperado": 3600.00, "razonamiento": "Gemelos que ocupan el 4.º y el 5.º lugar: dos nacimientos de cuarto hijo o posterior, 2 × 1.800 = 3.600; en conjunta no se divide."},
+  {"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 45000, "hijos": 4, "unidades": 1, "compartida": true}, "importe_esperado": 900.00, "razonamiento": "Dos progenitores con derecho en declaraciones individuales: mitad de 1.800 = 900 cada uno."}
+]}

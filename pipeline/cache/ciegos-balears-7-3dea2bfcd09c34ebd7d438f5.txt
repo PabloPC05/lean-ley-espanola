@@ -1,0 +1,15 @@
+```json
+{"casos": [
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000 = 6.000, justo en el tope de 6.000 por ejercicio y contribuyente: se aplica entero."},
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 20000.01, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000,01 = 6.000,003, un céntimo de euro por encima del tope: se limita a 6.000."},
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 40000, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 40.000 = 12.000; el tope es anual y por contribuyente, no acumulable por importe: 6.000."},
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 30000, "unidades": 2, "conjunta": true}, "importe_esperado": 9000.00, "razonamiento": "Conjunta con dos contribuyentes que invierten 15.000 cada uno: 30 % de 15.000 = 4.500, bajo el tope individual de 6.000; total 4.500 x 2 = 9.000."},
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 30000, "unidades": 1, "conjunta": true}, "importe_esperado": 6000.00, "razonamiento": "Conjunta pero solo invierte un cónyuge: 30 % de 30.000 = 9.000 y el tope es 6.000 por cada contribuyente que invierte, no por declaración: 6.000."},
+  {"deduccion": "inversionNuevasSociedades", "datos": {"gasto": 20000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La participación del contribuyente con su cónyuge alcanza el 45 % del capital, por encima del 40 %: no se cumple la letra a) y la deducción no procede."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 24000, "unidades": 1}, "importe_esperado": 12000.00, "razonamiento": "Sociedad participada por una universidad: 50 % de 24.000 = 12.000, exactamente el tope por ejercicio y contribuyente."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 24000.02, "unidades": 1}, "importe_esperado": 12000.00, "razonamiento": "50 % de 24.000,02 = 12.000,01, un céntimo por encima del tope de 12.000: se limita a 12.000."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 10000, "unidades": 1}, "importe_esperado": 5000.00, "razonamiento": "50 % de 10.000 = 5.000, por debajo del tope: deducción íntegra."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 48000, "unidades": 2, "conjunta": true}, "importe_esperado": 24000.00, "razonamiento": "Conjunta con dos contribuyentes que invierten 24.000 cada uno: 50 % de 24.000 = 12.000, justo el tope individual; total 12.000 x 2 = 24.000."},
+  {"deduccion": "inversionSociedadesInvestigacionUniversidades", "datos": {"gasto": 30000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La sociedad no está participada por ningún centro de investigación ni universidad: falta la condición propia de esta modalidad, deducción 0."}
+]}
+```

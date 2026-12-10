@@ -1,0 +1,42 @@
+{
+  "articulo": "3quinquies",
+  "deducciones": [
+    {
+      "id": "subvencionesGuerraOrienteMedio",
+      "nombre": "Deducción por subvenciones para paliar el impacto de la guerra en Oriente Medio",
+      "apartados": ["3quinquies.1", "3quinquies.2"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía no es un porcentaje fijo sobre un gasto o inversión ni un importe fijo, sino el resultado de aplicar el tipo medio de gravamen autonómico sobre el importe de la subvención integrado en la base liquidable autonómica (o sobre la parte proporcional del rendimiento neto reducido en actividades económicas); depende de la cuota y del tipo medio efectivo del contribuyente, magnitud que el texto no fija y que no cabe en las reglas de cuantía.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe de la subvención o ayuda.",
+        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio.",
+        "La deducción se aplica en la cuota íntegra autonómica del impuesto.",
+        "Si la subvención forma parte de los rendimientos de actividades económicas, la deducción se calcula sobre la parte proporcional del rendimiento neto reducido que corresponda a la ayuda respecto del total de ingresos íntegros."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no indica cómo se determina el tipo medio de gravamen autonómico ni sobre qué base se calcula exactamente cuando la subvención se integra junto con otros rendimientos.",
+          "caso": "Un contribuyente con base liquidable autonómica de 20.000 euros que incluye una subvención de 3.000 euros: según se calcule el tipo medio sobre la base total o sobre tramos distintos, la deducción resultante cambia."
+        },
+        {
+          "texto": "El texto no aclara si la subvención debe haberse percibido en el año de la guerra en Oriente Medio o si basta con que se integre en la base imponible de ese ejercicio.",
+          "caso": "Una ayuda concedida por la guerra en Oriente Medio y abonada en un ejercicio posterior a su integración en la base imponible: el texto no resuelve a qué periodo se imputa la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

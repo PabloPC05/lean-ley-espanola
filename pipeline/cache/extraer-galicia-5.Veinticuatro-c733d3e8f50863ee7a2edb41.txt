@@ -1,0 +1,47 @@
+{
+  "articulo": "5.Veinticuatro",
+  "deducciones": [
+    {
+      "id": "subvencionesEsclerosisLateralAmiotrofica",
+      "nombre": "Ayudas y subvenciones a personas con ELA o sus fenotipos",
+      "apartados": ["5.Veinticuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe de una subvención o de cualquier otra ayuda pública.",
+        "La subvención o ayuda pública debe estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con alguno de sus fenotipos."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.tipo",
+          "literal": "el importe resultante de aplicar los tipos medios de gravamen al importe de la subvención o ayuda pública en la base liquidable"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no precisa si los tipos medios de gravamen que se aplican son los de la escala autonómica o los del gravamen total del impuesto.",
+          "caso": "Con una ayuda de 6.000 euros, si el tipo medio autonómico es el 9 % la deducción es 540 euros; si se aplica el tipo medio conjunto (estatal y autonómico) del 18 %, la deducción es 1.080 euros."
+        },
+        {
+          "texto": "El texto no aclara si el tipo medio se aplica sobre el importe íntegro de la ayuda o solo sobre la parte de ese importe efectivamente integrada en la base liquidable cuando esta es menor.",
+          "caso": "Con una ayuda de 12.000 euros y una base liquidable general de 9.000 euros, no se sabe si la deducción se calcula sobre 12.000 o sobre 9.000 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,87 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "discapacidadMayores65AyudaTerceros",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 10,
+  "base_maxima": null,
+  "tope_individual": 600,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+  "individual": 22000,
+  "conjunta": 31000,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "desde",
+    "valor": 65
+   }
+  ],
+  [
+   {
+    "dato": "grado_discapacidad",
+    "comparacion": "desde",
+    "valor": 65
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe precisar ayuda de terceras personas.",
+  "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+  "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+  "La edad y el grado de discapacidad son los del propio contribuyente."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el límite de 600 euros es por contribuyente o por unidad familiar cuando se tributa conjuntamente. Caso: Matrimonio en tributación conjunta en el que ambos cónyuges cumplen los requisitos y satisfacen cada uno 10.000 euros de ayuda: no se sabe si la deducción es de 600 euros en total o de 1.200 euros.
+1. El texto no delimita qué cantidades satisfechas a terceros resultan deducibles ni exige un medio de pago concreto. Caso: Pagos mensuales a una asistente del hogar hechos en efectivo sin factura: la ficha no puede decidir si entran en la base de la deducción.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Seis):
+<<<
+Seis. Deducción por sujetos pasivos discapacitados, de edad igual o superior a sesenta y cinco años, que precisen ayuda de terceras personas.
+
+Los contribuyentes de edad igual o superior a sesenta y cinco años afectados por un grado de discapacidad igual o superior al 65 % y que precisen ayuda de terceras personas podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros, con un límite máximo de 600 euros, siempre que:
+
+a) La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta.
+
+b) Se acredite la necesidad de la ayuda de terceras personas.
+
+c) El contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+>>>

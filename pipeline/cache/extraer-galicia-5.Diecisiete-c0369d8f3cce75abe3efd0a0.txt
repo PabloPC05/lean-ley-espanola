@@ -1,0 +1,11 @@
+{
+  "articulo": "5.Diecisiete",
+  "deducciones": [],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Diecisiete",
+      "motivo": "El apartado está suprimido: el texto oficial solo dice «Diecisiete. (Suprimido)», sin hecho imponible, cuantía, límite de renta ni condiciones, por lo que no hay regla comprobable que formalizar."
+    }
+  ],
+  "disparadores_no_aplicables": []
+}

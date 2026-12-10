@@ -1,0 +1,80 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "inversionAccionesSegmentoEmpresasEnExpansionMab",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 4000,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null,
+  "prorrateo_ejercicios": 4
+ },
+ "limite_renta": null,
+ "se_prorratea": true,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+  "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años.",
+  "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+  "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento, contado desde la fecha de adquisición de la participación.",
+  "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+  "Las acciones se adquieren como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista.",
+  "La deducción es incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores.",
+  "La deducción total calculada se reparte por partes iguales entre el ejercicio de la inversión y los tres siguientes: cada año se consigna la cuarta parte de esa deducción total."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el límite de 4.000 euros se aplica a la deducción total calculada antes de prorratear o a cada anualidad. Caso: Inversión de 40.000 euros: el 15 % da 6.000 euros; si el tope opera sobre el total, la deducción es 4.000 euros y la cuantía anual 1.000 euros, mientras que si opera sobre cada anualidad serían 4.000 euros al año durante cuatro ejercicios.
+1. No se dice qué ocurre con las cuotas de los ejercicios siguientes si se incumple el requisito de mantenimiento o de participación dentro del periodo de tres años. Caso: Inversión de 3.000 euros con 750 euros anuales: si el contribuyente vende las acciones en el segundo año, el texto no determina si pierde solo los 750 euros de ese año o debe devolver también los 750 ya deducidos.
+2. No se precisa si el prorrateo en cuatro ejercicios se mantiene aunque en algún ejercicio posterior el contribuyente no realice nuevas inversiones. Caso: Contribuyente que solo invierte en 2024: el texto ordena deducir la cuarta parte en 2024, 2025, 2026 y 2027, pero no fija cómo declarar las anualidades si en esos años no hay inversión alguna.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Once):
+<<<
+Once. Deducción por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite de 4.000 euros, el 15 % de las cantidades invertidas durante el ejercicio en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.
+
+La deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes.
+
+2\. Para poder aplicar la deducción a que se refiere el apartado 1 han de cumplirse los requisitos siguientes:
+
+a) La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.
+
+b) Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.
+
+c) La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia, y no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con lo dispuesto por el artículo 4.8.º Dous.a) de la Ley 19/1991, de 6 de junio, del impuesto sobre el patrimonio.
+
+Los requisitos indicados en las letras a) y c) anteriores deberán cumplirse durante todo el plazo de mantenimiento indicado en la letra b), contado desde la fecha de adquisición de la participación.
+
+d) Las operaciones en que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual ha de especificarse la identidad de los inversores y el importe de la inversión respectiva.
+
+3\. El incumplimiento de los requisitos anteriores comporta la pérdida del beneficio fiscal.
+
+4\. La deducción contenida en este apartado resultará incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores.
+>>>

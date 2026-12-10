@@ -1,0 +1,100 @@
+{
+  "casos": [
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": {
+        "gasto": 6000,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 22000,
+        "edad": 35
+      },
+      "importe_esperado": 300.0,
+      "razonamiento": "10% de 6.000 = 600, pero el tope por contrato es 300; edad 35 y base 22.000 justo en el límite."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1,
+        "base_imponible": 20000,
+        "edad": 36
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Edad 36 > 35: no pertenece al colectivo por edad; 0."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1,
+        "base_imponible": 22000.01,
+        "edad": 30
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Base 22.000,01 > 22.000: falla el límite de renta por un céntimo; 0."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": {
+        "gasto": 4000,
+        "unidades": 1,
+        "base_imponible": 21000,
+        "edad": 30,
+        "compartida": true
+      },
+      "importe_esperado": 150.0,
+      "razonamiento": "10% de 4.000 = 400, tope 300; dos contribuyentes con derecho: 300 / 2 = 150."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1,
+        "base_imponible": 22000,
+        "edad": 34,
+        "hijos": 2
+      },
+      "importe_esperado": 600.0,
+      "razonamiento": "20% de 3.000 = 600, justo el tope de 600; dos hijos menores y base 22.000."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "datos": {
+        "gasto": 3500,
+        "unidades": 1,
+        "conjunta": true,
+        "base_imponible": 22000,
+        "edad": 34,
+        "hijos": 2
+      },
+      "importe_esperado": 600.0,
+      "razonamiento": "20% de 3.500 = 700, limitado a 600; conjunta, edad 34 y dos hijos."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 1,
+        "base_imponible": 20000,
+        "edad": 30,
+        "hijos": 1
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Un solo hijo menor: no cumple el colectivo de dos o más hijos de esta ficha; 0."
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "datos": {
+        "gasto": 5000,
+        "unidades": 1,
+        "base_imponible": 21000,
+        "edad": 30,
+        "hijos": 3,
+        "compartida": true
+      },
+      "importe_esperado": 300.0,
+      "razonamiento": "20% de 5.000 = 1.000, tope 600; tres hijos y dos contribuyentes con derecho: 600 / 2 = 300."
+    }
+  ]
+}

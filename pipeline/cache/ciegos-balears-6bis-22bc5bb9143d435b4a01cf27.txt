@@ -1,0 +1,23 @@
+```json
+{"casos": [
+  {"deduccion": "deduccionGastosGuarderiaDescendientes", "datos": {"gasto": 1600, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 640, "razonamiento": "Base 33.000 = umbral individual exacto, cumple; 40% x 1.600 = 640 < 660, no topa"},
+  {"deduccion": "deduccionGastosGuarderiaDescendientes", "datos": {"gasto": 1600, "unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera en un céntimo el límite de 33.000, no hay deducción"},
+  {"deduccion": "deduccionGastosGuarderiaDescendientes", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 20000}, "importe_esperado": 660, "razonamiento": "40% x 2.000 = 800, topa en el límite de 660"},
+  {"deduccion": "deduccionGastosGuarderiaDescendientes", "datos": {"gasto": 2000, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 660, "razonamiento": "Conjunta: base 52.800 = umbral exacto, cumple; 40% x 2.000 = 800, topa en 660; sin reparto porque es unidad familiar"},
+
+  {"deduccion": "deduccionGastosGuarderiaColectivosEspeciales", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 500, "razonamiento": "Cumple el colectivo del apartado 6 y la base 33.000 (umbral exacto); 50% x 1.000 = 500 < 900"},
+  {"deduccion": "deduccionGastosGuarderiaColectivosEspeciales", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0, "razonamiento": "Base 33.000,01 supera en un céntimo el límite del apartado 2.b), no procede la deducción"},
+  {"deduccion": "deduccionGastosGuarderiaColectivosEspeciales", "datos": {"gasto": 2400, "unidades": 1, "base_imponible": 25000}, "importe_esperado": 900, "razonamiento": "50% x 2.400 = 1.200, topa en el máximo de 900 anuales"},
+  {"deduccion": "deduccionGastosGuarderiaColectivosEspeciales", "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 30000, "compartida": true}, "importe_esperado": 300, "razonamiento": "50% x 1.200 = 600, se prorratea por partes iguales entre dos contribuyentes (apartado 4): 600/2 = 300"},
+
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasMonoparentales", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 39600}, "importe_esperado": 500, "razonamiento": "Límite incrementado 20%: 33.000 x 1,2 = 39.600, base justo en el umbral; 50% x 1.000 = 500"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasMonoparentales", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 39600.01}, "importe_esperado": 0, "razonamiento": "Base 39.600,01 supera en un céntimo el límite incrementado de 39.600, sin deducción"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasMonoparentales", "datos": {"gasto": 2400, "unidades": 1, "conjunta": true, "base_imponible": 63360}, "importe_esperado": 900, "razonamiento": "Conjunta: 52.800 x 1,2 = 63.360, base exacta; 50% x 2.400 = 1.200, topa en 900"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasMonoparentales", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 30000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Renta dentro del límite, pero el pago no se hizo por tarjeta, transferencia, cheque nominativo ni ingreso: incumple el requisito 2.c)"},
+
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasCategoriaEspecial", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 42900}, "importe_esperado": 500, "razonamiento": "Límite incrementado 30%: 33.000 x 1,3 = 42.900, base en el umbral exacto; 50% x 1.000 = 500"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasCategoriaEspecial", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 42900.01}, "importe_esperado": 0, "razonamiento": "Base 42.900,01 supera en un céntimo el límite del 30%, no hay deducción"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasCategoriaEspecial", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 900, "razonamiento": "50% x 3.000 = 1.500, topa en el máximo de 900 anuales"},
+  {"deduccion": "deduccionGastosGuarderiaFamiliasNumerosasCategoriaEspecial", "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 40000, "compartida": true}, "importe_esperado": 300, "razonamiento": "50% x 1.200 = 600, prorrateo por partes iguales entre dos contribuyentes: 600/2 = 300"}
+]}
+```

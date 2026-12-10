@@ -1,0 +1,104 @@
+{
+  "articulo": "5.Dieciocho",
+  "deducciones": [
+    {
+      "id": "obrasMejoraEficienciaEnergetica",
+      "nombre": "Obras de mejora de eficiencia energética en viviendas",
+      "apartados": ["5.Dieciocho.1", "5.Dieciocho.2", "5.Dieciocho.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["instalacionesClimatizacionEnergiasRenovablesAutoconsumo"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La deducción se aplica en el ejercicio en que se finalice la obra de mejora de eficiencia energética del inmueble de uso residencial vivienda.",
+        "Las obras deben disponer de los permisos, autorizaciones o títulos habilitantes correspondientes.",
+        "Las obras deben mejorar el comportamiento energético reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas y/o incorporando equipos que utilicen fuentes de energía renovable.",
+        "Las obras deben tener por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.",
+        "La base son las cantidades efectivamente satisfechas en las obras mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito; no dan derecho las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "Antes de que expire el plazo para presentar la autoliquidación del periodo impositivo en que se finalice la obra debe presentarse, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, el certificado de eficiencia energética inscrito, un informe firmado por técnico competente que justifique el salto de letra, la totalidad de las facturas y los justificantes de pago.",
+        "En edificios en régimen de propiedad horizontal la documentación la aporta el representante legal de la comunidad de propietarios, adjuntando certificado de las aportaciones económicas de cada comunero; en vivienda unifamiliar la aporta el sujeto pasivo.",
+        "Debe constar en la declaración del sujeto pasivo el número de inscripción del certificado de eficiencia energética posterior a la reforma, proporcionado por el Registro."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 15 % de las cantidades totales invertidas."},
+        {"campo": "cuantia.base_maxima", "literal": "La base de la deducción tendrá como límite 9.000 € por sujeto pasivo."},
+        {"campo": "reparto_ejercicios", "literal": "en el ejercicio en que se finalice la obra de mejora de eficiencia energética"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si la base de la letra a) se prorratea por el porcentaje de titularidad del inmueble; el prorrateo por titularidad solo se ordena expresamente para el límite de 150 € de la letra b).", "caso": "Dos titulares al 50 % de una vivienda que invierten 20.000 €: no se deduce si la base de cada uno es su 50 % (10.000 €, con el límite de 9.000 € por sujeto pasivo) o si cada uno parte del total invertido."},
+        {"texto": "El apartado 5 no identifica con su ordinal la deducción incompatible por inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables.", "caso": "Un contribuyente que instala aerotermia y además mejora el aislamiento: la ficha no puede citar el apartado exacto de la deducción incompatible."}
+      ]
+    },
+    {
+      "id": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "nombre": "Honorarios y tasas del certificado de eficiencia energética",
+      "apartados": ["5.Dieciocho.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La deducción alcanza al coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble y a las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
+        "Se aplica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.",
+        "El límite de 150 € es único y se prorratea en función del porcentaje de titularidad de la vivienda.",
+        "Rigen los mismos requisitos de obra, medios de pago, presentación electrónica de la documentación e inscripción del certificado previstos para la deducción por las cantidades invertidas."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda"},
+        {"campo": "reparto_ejercicios", "literal": "en el ejercicio en que se finalice la obra de mejora de eficiencia energética"}
+      ],
+      "dudas": [
+        {"texto": "El texto no fija un porcentaje: deducible es el coste real soportado, con el límite de 150 €; se formaliza como el 100 % del coste hasta ese límite.", "caso": "Honorarios y tasas de 80 €: la deducción es 80 €, no 150 €."},
+        {"texto": "El texto no aclara si el límite de 150 € se minora por la parte de la vivienda no titularidad del contribuyente cuando la obra es en un edificio en propiedad horizontal.", "caso": "Comunero titular del 30 % con honorarios de 200 €: el prorrateo da 45 €, pero el texto no precisa si la base de partida son los 200 € de la comunidad o los 60 € imputables."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Dieciocho.3", "motivo": "solo regula la presentación telemática de certificado, informe técnico, facturas y justificantes de pago ante el Registro, sin regla de cálculo; se recoge como requisitos de las fichas."},
+    {"apartado": "5.Dieciocho.4", "motivo": "solo exige consignar en la declaración el número de inscripción del certificado; no contiene cuantía ni límite comprobable."}
+  ],
+  "disparadores_no_aplicables": [
+    {"disparador": "prorrateo", "motivo": "en la letra a) el prorrateo por titularidad no se ordena; el único prorrateo expreso, el del límite de 150 €, se formaliza en la ficha de honorarios y tasas."},
+    {"disparador": "medios_de_pago_factura", "motivo": "el número 2 y el número 3 exigen medios de pago identificables y facturas, pero no crean ninguna regla de cuantía; van a requisitos."},
+    {"disparador": "incompatibilidad", "motivo": "la incompatibilidad del número 5 se recoge en el campo incompatible_con de la ficha principal; no altera la cuantía de la ficha de honorarios y tasas."}
+  ]
+}

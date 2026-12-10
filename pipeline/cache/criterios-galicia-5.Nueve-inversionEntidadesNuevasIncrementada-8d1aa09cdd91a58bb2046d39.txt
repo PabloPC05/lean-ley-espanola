@@ -1,0 +1,26 @@
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "topeDelIncrementoODeLaDeduccionTotal",
+      "pregunta": "El texto no aclara si los 9.000 euros limitan solo el incremento del 15 % o el importe total de la deducción ya incrementada.",
+      "lectura_adoptada": "Los 9.000 euros son un límite autónomo del 15 % adicional, que se suma a los 6.000 euros del número 1.",
+      "lectura_alternativa": "Los 9.000 euros son el máximo de la deducción total (30 % más 15 %), por lo que el incremento solo puede añadir 3.000 euros por encima de los 6.000.",
+      "cambios": {
+        "cuantia.tope_individual": 3000
+      },
+      "caso": "Con 30.000 euros invertidos en una pyme innovadora, el 30 % son 9.000 euros (limitados a 6.000) y el 15 % son 4.500. Si los 9.000 limitan solo el incremento, la deducción total es 10.500 euros; si son el tope de toda la deducción, es 9.000 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "baseDelIncremento",
+      "pregunta": "El texto no dice con fórmula expresa sobre qué base se aplica el 15 %, pero vincula el incremento a la misma adquisición de acciones o participaciones ya descrita en el número 1.",
+      "lectura_adoptada": "El 15 % se aplica sobre las mismas cantidades invertidas que sirven de base al 30 % del número 1.",
+      "lectura_alternativa": null,
+      "cambios": {},
+      "caso": null
+    }
+  ]
+}

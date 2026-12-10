@@ -1,0 +1,65 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- nacimiento300RentaAlta: Nacimiento o adopción: 300 euros (renta alta). Una unidad es: hijo nacido o adoptado en el período impositivo, con independencia del orden de nacimiento. Colectivo o condiciones: El hijo debe haber nacido o haber sido adoptado en el período impositivo.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+- nacimientoPartoMultiple360: Nacimiento: parto múltiple. Una unidad es: hijo nacido en un parto múltiple en el período impositivo. Colectivo o condiciones: El hijo debe haber nacido en un parto múltiple en el período impositivo.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.
+- nacimientoPrimerHijo360: Nacimiento o adopción: 360 euros (renta baja). Una unidad es: hijo nacido o adoptado en el período impositivo que no es el segundo ni el tercero o siguiente. Colectivo o condiciones: El hijo debe haber nacido o haber sido adoptado en el período impositivo.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.; La cuantía de 360 euros es la que resulta cuando no procede la de 1.200 ni la de 2.400 euros por orden del hijo.
+- nacimientoSegundoHijo1200: Nacimiento o adopción: segundo hijo. Una unidad es: hijo nacido o adoptado en el período impositivo cuando es el segundo hijo. Colectivo o condiciones: El hijo debe haber nacido o haber sido adoptado en el período impositivo.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.; El hijo nacido o adoptado debe ser el segundo hijo.
+- nacimientoTercerHijoOSiguientes2400: Nacimiento o adopción: tercer hijo o siguientes. Una unidad es: hijo nacido o adoptado en el período impositivo cuando es el tercer hijo o uno de los siguientes. Colectivo o condiciones: El hijo debe haber nacido o haber sido adoptado en el período impositivo.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.; El hijo nacido o adoptado debe ser el tercero o uno de los siguientes.
+- dosEjerciciosSiguientes300: Dos ejercicios siguientes: 300 euros. Una unidad es: hijo nacido o adoptado en el período impositivo de referencia, en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción. Colectivo o condiciones: La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.; Se aplica con independencia del orden de nacimiento del hijo en este tramo de renta.
+- dosEjerciciosSiguientesPrimerHijo360: Dos ejercicios siguientes: 360 euros. Una unidad es: hijo nacido o adoptado en el período impositivo de referencia, en cada uno de los dos períodos impositivos siguientes, cuando no es el segundo ni el tercero o siguiente. Colectivo o condiciones: La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.; La cuantía de 360 euros es la que resulta cuando no procede la de 1.200 ni la de 2.400 euros por orden del hijo.
+- dosEjerciciosSiguientesSegundoHijo1200: Dos ejercicios siguientes: segundo hijo. Una unidad es: hijo nacido o adoptado en el período impositivo de referencia que es el segundo hijo, en cada uno de los dos períodos impositivos siguientes. Colectivo o condiciones: La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.; El hijo debe ser el segundo hijo.
+- dosEjerciciosSiguientesTercerHijoOSiguientes2400: Dos ejercicios siguientes: tercer hijo o siguientes. Una unidad es: hijo nacido o adoptado en el período impositivo de referencia que es el tercero o siguiente, en cada uno de los dos períodos impositivos siguientes. Colectivo o condiciones: La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.; El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.; El hijo debe ser el tercero o uno de los siguientes.
+
+Texto oficial del artículo 5.Dos (Galicia):
+<<<
+Dos. Deducción por nacimiento o adopción de hijos.
+
+1\. El contribuyente podrá deducir de la cuota íntegra autonómica por cada hijo nacido o adoptado en el período impositivo, que conviva con el contribuyente en la fecha de devengo del impuesto, la siguiente cuantía:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros. En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de la fusión o incorporación.
+
+2\. La deducción se extenderá a los dos períodos impositivos siguientes al nacimiento o adopción, siempre que el hijo nacido o adoptado conviva con el contribuyente en la fecha de devengo del impuesto que corresponda a cada uno de ellos, según las siguientes cuantías y límites de renta:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+3\. Cuando, en el período impositivo de nacimiento o adopción, o en los dos siguientes, los hijos convivan con ambos progenitores la deducción se practicará por partes iguales en la declaración de cada uno de ellos.
+
+4\. Las cuantías fijadas por esta deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 %.
+>>>

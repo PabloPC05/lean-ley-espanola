@@ -1,0 +1,28 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "cantidadesTotalesInvertidas",
+   "pregunta": "El texto no dice con palabras expresas si en la base entran solo los pagos de la anualidad en que termina la obra o todos los satisfechos en ella.",
+   "lectura_adoptada": "La base son todas las cantidades efectivamente satisfechas en las obras, con independencia de la anualidad del pago, porque el precepto habla de «cantidades totales invertidas».",
+   "lectura_alternativa": "La base se limita a los pagos realizados en el ejercicio en que finaliza la obra.",
+   "cambios": {},
+   "caso": "Obra de 20.000 euros pagada 10.000 en 2025 y 10.000 en 2026, terminada en 2026: la ficha deduce 1.350 euros (15 % de los 9.000 topados); y aun leyendo que solo cuenta 2026, la base tope sigue siendo 9.000 y la deducción también 1.350, de modo que en el propio ejemplo del anotador las dos lecturas coinciden y la alternativa no se sostiene frente a «totales invertidas»."},
+
+  {"duda": 1,
+   "cambia_resultado": false,
+   "criterio": "incompatibilidadSoloClimatizacion",
+   "pregunta": "El texto enumera una sola incompatibilidad y no menciona la deducción por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo.",
+   "lectura_adoptada": "Solo hay incompatibilidad con la deducción por instalaciones de climatización y/o agua caliente sanitaria con renovables, tal como dice el apartado 5.",
+   "lectura_alternativa": "Hay además incompatibilidad cuando el gasto se imputa a un proyecto de aldea modelo.",
+   "cambios": {},
+   "caso": "Quien instala climatización renovable y a la vez hace obras de eficiencia energética en la misma vivienda: según este texto no puede deducir las dos cosas, pero sí podría aplicar la deducción de eficiencia energética (1.350 euros con base de 9.000) sin que el texto añada la incompatibilidad de aldea modelo, que solo aparece en la guía de la AEAT y no es lectura de esta norma."},
+
+  {"duda": 2,
+   "cambia_resultado": false,
+   "criterio": "limitePorSujetoPasivoSinProrrateo",
+   "pregunta": "El texto no dice si el límite de 9.000 euros se prorratea entre cotitulares cuando solo prorratea expresamente el límite de 150 euros de honorarios y tasas.",
+   "lectura_adoptada": "El límite de 9.000 euros es por sujeto pasivo y no se prorratea por titularidad; cada uno deduce el 15 % de lo que efectivamente satisfizo.",
+   "lectura_alternativa": "El límite de 9.000 euros se prorratea por el porcentaje de titularidad de la vivienda, igual que el límite de 150 euros.",
+   "cambios": {},
+   "caso": "Vivienda al 50 % con obra de 12.000 euros pagada a medias: cada uno deduce 900 euros (15 % de sus 6.000, por debajo del tope de 9.000 por sujeto pasivo). Si se prorrateara el tope, cada uno toparía en 4.500 y deduciría 675 euros; pero el texto reserva el prorrateo solo para el límite de 150 euros y atribuye el de 9.000 «por sujeto pasivo»."}
+]}

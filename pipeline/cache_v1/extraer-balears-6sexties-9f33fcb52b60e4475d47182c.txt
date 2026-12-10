@@ -1,0 +1,55 @@
+{
+  "articulo": "6sexties",
+  "deducciones": [
+    {
+      "id": "esclerosisLateralAmiotrofica",
+      "nombre": "Gastos por esclerosis lateral amiotrófica",
+      "apartados": ["6sexties.1", "6sexties.2", "6sexties.3", "6sexties.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": 3500,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Los gastos deben haberse satisfecho durante el ejercicio y derivar de la esclerosis lateral amiotrófica del contribuyente o de sus descendientes o ascendientes a cargo.",
+        "Solo se computan los descendientes y ascendientes que den derecho al mínimo por descendientes o por ascendientes de los artículos 58 y 59 de la Ley 35/2006.",
+        "Los gastos deben justificarse con facturas o documentos equivalentes, que se mantendrán a disposición de la administración tributaria.",
+        "No se integran en la base de la deducción las primas de seguros de salud ni el resto de gastos que no lleven causa de la esclerosis lateral amiotrófica.",
+        "La deducción es compatible con la deducción del artículo 6 quinquies respecto de determinados gastos relativos a personas mayores de 65 años o a personas con discapacidad."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "la cuantía correspondiente al cien por cien de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 3.500 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "la base imponible total no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 3.500 euros es un tope único por declaración o se aplica por cada persona afectada por la esclerosis lateral amiotrófica.",
+          "caso": "Matrimonio con dos hijos a cargo, ambos con esclerosis lateral amiotrófica, y 5.000 euros de gastos: ¿deducen 3.500 euros o 7.000 euros?"
+        },
+        {
+          "texto": "El texto no precisa si el límite de base imponible se aplica a la base imponible total del ejercicio o a otra magnitud, ni si el contribuyente que supera el umbral pierde toda la deducción.",
+          "caso": "Contribuyente individual con base imponible total de 53.000 euros y 2.000 euros de gastos: el texto no dice si pierde íntegramente la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,28 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "baseDeAplicacionDeLosTiposMedios",
+      "pregunta": "No queda claro si los tipos medios se aplican al importe de la subvención tal como se integra en la base imponible general o al importe de esa subvención que queda dentro de la base liquidable tras las reducciones.",
+      "lectura_adoptada": "Los tipos medios se aplican al importe íntegro de la subvención integrado en la base imponible general.",
+      "lectura_alternativa": "Los tipos medios se aplican solo al importe de la subvención que permanece en la base liquidable general una vez practicadas las reducciones.",
+      "cambios": {
+        "cuantia.base_calculo": "importe_subvencion_en_base_liquidable"
+      },
+      "caso": "Subvención de 10.000 euros integrada en la base imponible general y reducciones que dejan la base liquidable general en 9.000 euros: con un tipo medio del 20 % la deducción es 2.000 euros si se aplica a los 10.000 y 1.800 euros si se aplica a los 9.000."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "periodoImpositivoDeLaDeduccion",
+      "pregunta": "El texto no fija el ejercicio, pero sí condiciona la deducción a que el contribuyente integre la subvención en la base imponible general, lo que sitúa la deducción en el ejercicio de esa integración.",
+      "lectura_adoptada": "La deducción se aplica en el ejercicio en que la subvención se integra en la base imponible general, sin reparto entre ejercicios.",
+      "lectura_alternativa": "No hay otra lectura que cambie el importe: el año 2025 del enunciado describe los incendios y las ayudas del Decreto 76/2025, no el periodo de la deducción, y el texto no permite prorratearla ni duplicarla entre dos ejercicios.",
+      "cambios": {},
+      "caso": "Subvención notificada en 2025 y cobrada e integrada en la base imponible de 2026: la deducción va íntegra al ejercicio 2026, en 2025 no hay deducción, y el importe total no varía porque el texto no autoriza a repartirlo entre los dos años."
+    }
+  ]
+}
+```

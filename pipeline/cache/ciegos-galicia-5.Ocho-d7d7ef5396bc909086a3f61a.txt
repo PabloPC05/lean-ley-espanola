@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "nuevasTecnologiasHogares", "datos": {"gasto": 200, "unidades": 1, "conjunta": false, "base_imponible": 30000}, "importe_esperado": 60.00, "razonamiento": "200 × 30% = 60, por debajo del tope de 100 euros"},
+{"deduccion": "nuevasTecnologiasHogares", "datos": {"gasto": 333.34, "unidades": 1, "conjunta": false, "base_imponible": 42000}, "importe_esperado": 100.00, "razonamiento": "333,34 × 30% = 100,002, topado en 100 (un céntimo más de gasto ya no suma nada)"},
+{"deduccion": "nuevasTecnologiasHogares", "datos": {"gasto": 500, "unidades": 2, "conjunta": true, "base_imponible": 28000}, "importe_esperado": 100.00, "razonamiento": "dos líneas nuevas del mismo ejercicio se suman: 500 × 30% = 150, pero el límite de 100 se aplica sobre todas las cantidades del ejercicio, una sola vez"},
+{"deduccion": "nuevasTecnologiasHogares", "datos": {"gasto": 240, "unidades": 1, "conjunta": false, "base_imponible": 25000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "no procede: la línea ya existía de un ejercicio anterior (o es mero cambio de compañía), supuesto excluido por la letra c), así que 240 × 30% = 72 pero el importe es 0"}
+]}

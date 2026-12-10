@@ -1,0 +1,113 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta 2025). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "talidomida",
+  "nombre": "Ayudas a personas afectadas por la talidomida",
+  "cuantia": {
+   "tipo": "tipo_medio",
+   "tope": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "requisitos": [
+   "El contribuyente debe integrar en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+   "La ayuda debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+   "La deducción consiste en aplicar los tipos medios de gravamen al importe de la ayuda pública integrado en la base liquidable."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
+  del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
+  por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
+  edad o todos los hijos). `cambios_para_guia` es lo que hay que cambiar en la ficha para que siga la
+  guía ({} si ya la sigue) y `cambios_para_otra` lo que hay que cambiar para la otra lectura. Las
+  rutas son campos de la ficha: "cuantia.por_unidad", "cuantia.importe_base",
+  "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
+  "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
+  "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
+  caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
+  requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
+  grado_discapacidad, hijos, habitantes_municipio, familia_numerosa, familia_numerosa_especial,
+  monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Veintiséis):
+<<<
+Veintiséis. Deducción por las ayudas recibidas por las personas afectadas por la talidomida en España durante el periodo 1950-1985.
+
+Cuando el contribuyente integre en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985, podrá aplicar una deducción en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas, que consistirá en el importe resultante de aplicar los tipos medios de gravamen al importe de la ayuda pública en la base liquidable.
+
+> <small>Se añaden los apartados dieciséis, veinticuatro, veinticinco y veintiséis y se modifica el apartado veintidós.1 y 4, por el art. 2 de la Ley 5/2025, de 23 de diciembre. Ref. BOE-A-2026-3385</small>
+> <small>Téngase en cuenta que la modificación del apartado veintidós y los apartados dieciséis, veinticuatro y veinticinco, surten efectos desde el 1 de enero de 2025, y el apartado veintiséis surte efectos desde el 1 de enero de 2023, según establece la disposición final tercera.2.a), c), d) y e) de la citada Ley. Véase la disposición adicional quinta para la aplicación de la deducción del apartado veinticinco a la declaración correspondiente al periodo impositivo del año 2025.</small>
+> <small>Se modifica el apartado 6, se suprimen el 16 y 17 y se añaden los apartados 22 y 23 por el art. 2 de la Ley 5/2024, de 27 de diciembre. Ref. BOE-A-2025-2145#a2</small>
+> <small>Se añade el apartado 21 por la disposición final 3.1 de la Ley 2/2024, de 7 de noviembre. Ref. BOE-A-2025-237</small>
+> <small>Se modifican los apartados tres y cuatro por el art. 3 de la Ley 10/2023, de 28 de diciembre. Ref. BOE-A-2024-2777</small>
+> <small>Téngase en cuenta que la modificación del apartado tres produce efectos desde el 1 de enero de 2023, según establece la disposición final 3.2.a) de la citada Ley.</small>
+> <small>Se modifica el apartado tres por el art. 3 de la Ley 7/2022, de 27 de diciembre. Ref. BOE-A-2023-6382</small>
+> <small>Se modifica el apartado cuatro por el art. 1.2 de la Ley 18/2021, de 27 de diciembre. Ref. BOE-A-2022-3415</small>
+> <small>Se modifica el apartado quince y se añade el veinte por la disposición final 1.2 y 3 de la Ley 11/2021, de 14 de mayo. Ref. BOE-A-2021-10669#df</small>
+> <small>Téngase en cuenta que esta modificación tiene efectos desde el 1 de enero de 2021, según establece la disposición final 10 de la citada Ley.</small>
+> <small>Se modifican los apartados 9, 10, 15 y se añaden el 18 y 19 por el art.1 de la Ley 7/2019, de 23 de diciembre. Ref. BOE-A-2020-1849</small>
+> <small>Se modifican los apartados 9, 10 y 12 y se añade el 17 por el art. 1.1 a 4 de la Ley 3/2018, de 26 de diciembre. Ref. BOE-A-2019-3997#ar</small>
+> <small>Se añaden los apartados 14, 15 y 16 por el art. 1 de la Ley 9/2017, de 26 de diciembre. Ref. BOE-A-2018-1753</small>
+> <small>Se modifican los apartados 2, 5, 7 y 9 y se añaden el 12 y 13 por el art. 2 de la Ley 12/2014, de 22 de diciembre. Ref. BOE-A-2015-2606.</small>
+> <small>Redactado conforme a la corrección de errores publicada en DOG núm. 43, de 4 de marzo de 2015. Ref. BOE-A-2015-2746.</small>
+> <small>Se modifican los apartados 2, 5 y 7 por el art. 67.2 a 4 de la Ley 11/2013, de 26 de diciembre. Ref. BOE-A-2014-885.</small>
+> <small>Se modifican los apartados 10 y 11, con efectos de 1 de enero de 2013, por la disposición final 1.1 y 2 de la Ley 9/2013, de 19 de diciembre. Ref. BOE-A-2014-883#dfprimera.</small>
+> <small>Redactado conforme a la corrección de errores publicada en el DOG núm. 39, de 26 de febrero de 2014. Ref. BOE-A-2014-3381.</small>
+> <small>Se modifica por el art. 71 de la Ley 2/2013, de 27 de febrero. Ref. BOE-A-2013-4088.</small>
+> <small>Se modifica la letra c) del apartado 7 por la disposición adicional 18 de la Ley 8/2012, de 29 de junio. Ref. BOE-A-2012-11415.</small>
+> <small>Se modifica el apartado 11 por el art. 1 de la Ley 12/2011, de 26 de diciembre. Ref. BOE-A-2012-1252.</small>
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por las ayudas recibidas por las personas afectadas por la talidomida en España durante el período 1950-1985
+Normativa: Art. 5.Veintiséis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y requisitos para la aplicación de la deducción
+
+El importe de esta deducción será el resultado de aplicar los tipos medios de gravamen al importe de la ayuda pública que se integre en la base liquidable.
+
+La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el período 1950-1985.
+
+Ámbito temporal de aplicación de la deducción
+
+La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesivos.
+
+En caso de que el contribuyente inste la rectificación de sus autoliquidaciones de IRPF de los ejercicios 2023 y 2024 el importe de la deducción aparecerá recogido en la casilla [1038] del Anexo B.5 de sus declaraciones, "Otras deducciones".
+>>>

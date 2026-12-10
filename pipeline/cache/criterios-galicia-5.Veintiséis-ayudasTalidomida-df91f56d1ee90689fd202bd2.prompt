@@ -1,0 +1,78 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "ayudasTalidomida",
+ "cuantia": {
+  "tipo": "tipo_medio",
+  "porcentaje": null,
+  "base_maxima": null,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe integrar en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+  "La ayuda pública debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+  "La deducción se aplica sobre el importe de la ayuda pública en la base liquidable, aplicando los tipos medios de gravamen."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no identifica qué «tipos medios de gravamen» deben aplicarse (los de la escala autonómica o los de la escala general) ni el ejercicio cuyo tipo medio se toma. Caso: Un contribuyente con la misma ayuda en un ejercicio en que el tipo medio autonómico y el tipo medio general difieren obtendría una deducción distinta según la escala que se utilice.
+1. El texto no fija si la deducción tiene algún límite ni si la ayuda debe estar efectivamente integrada en la base imponible general en su totalidad. Caso: Un contribuyente que integre solo una parte de la ayuda en la base imponible general no sabría si el tipo medio se aplica al importe total de la ayuda o solo al importe integrado.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Veintiséis):
+<<<
+Veintiséis. Deducción por las ayudas recibidas por las personas afectadas por la talidomida en España durante el periodo 1950-1985.
+
+Cuando el contribuyente integre en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985, podrá aplicar una deducción en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas, que consistirá en el importe resultante de aplicar los tipos medios de gravamen al importe de la ayuda pública en la base liquidable.
+
+> <small>Se añaden los apartados dieciséis, veinticuatro, veinticinco y veintiséis y se modifica el apartado veintidós.1 y 4, por el art. 2 de la Ley 5/2025, de 23 de diciembre. Ref. BOE-A-2026-3385</small>
+> <small>Téngase en cuenta que la modificación del apartado veintidós y los apartados dieciséis, veinticuatro y veinticinco, surten efectos desde el 1 de enero de 2025, y el apartado veintiséis surte efectos desde el 1 de enero de 2023, según establece la disposición final tercera.2.a), c), d) y e) de la citada Ley. Véase la disposición adicional quinta para la aplicación de la deducción del apartado veinticinco a la declaración correspondiente al periodo impositivo del año 2025.</small>
+> <small>Se modifica el apartado 6, se suprimen el 16 y 17 y se añaden los apartados 22 y 23 por el art. 2 de la Ley 5/2024, de 27 de diciembre. Ref. BOE-A-2025-2145#a2</small>
+> <small>Se añade el apartado 21 por la disposición final 3.1 de la Ley 2/2024, de 7 de noviembre. Ref. BOE-A-2025-237</small>
+> <small>Se modifican los apartados tres y cuatro por el art. 3 de la Ley 10/2023, de 28 de diciembre. Ref. BOE-A-2024-2777</small>
+> <small>Téngase en cuenta que la modificación del apartado tres produce efectos desde el 1 de enero de 2023, según establece la disposición final 3.2.a) de la citada Ley.</small>
+> <small>Se modifica el apartado tres por el art. 3 de la Ley 7/2022, de 27 de diciembre. Ref. BOE-A-2023-6382</small>
+> <small>Se modifica el apartado cuatro por el art. 1.2 de la Ley 18/2021, de 27 de diciembre. Ref. BOE-A-2022-3415</small>
+> <small>Se modifica el apartado quince y se añade el veinte por la disposición final 1.2 y 3 de la Ley 11/2021, de 14 de mayo. Ref. BOE-A-2021-10669#df</small>
+> <small>Téngase en cuenta que esta modificación tiene efectos desde el 1 de enero de 2021, según establece la disposición final 10 de la citada Ley.</small>
+> <small>Se modifican los apartados 9, 10, 15 y se añaden el 18 y 19 por el art.1 de la Ley 7/2019, de 23 de diciembre. Ref. BOE-A-2020-1849</small>
+> <small>Se modifican los apartados 9, 10 y 12 y se añade el 17 por el art. 1.1 a 4 de la Ley 3/2018, de 26 de diciembre. Ref. BOE-A-2019-3997#ar</small>
+> <small>Se añaden los apartados 14, 15 y 16 por el art. 1 de la Ley 9/2017, de 26 de diciembre. Ref. BOE-A-2018-1753</small>
+> <small>Se modifican los apartados 2, 5, 7 y 9 y se añaden el 12 y 13 por el art. 2 de la Ley 12/2014, de 22 de diciembre. Ref. BOE-A-2015-2606.</small>
+> <small>Redactado conforme a la corrección de errores publicada en DOG núm. 43, de 4 de marzo de 2015. Ref. BOE-A-2015-2746.</small>
+> <small>Se modifican los apartados 2, 5 y 7 por el art. 67.2 a 4 de la Ley 11/2013, de 26 de diciembre. Ref. BOE-A-2014-885.</small>
+> <small>Se modifican los apartados 10 y 11, con efectos de 1 de enero de 2013, por la disposición final 1.1 y 2 de la Ley 9/2013, de 19 de diciembre. Ref. BOE-A-2014-883#dfprimera.</small>
+> <small>Redactado conforme a la corrección de errores publicada en el DOG núm. 39, de 26 de febrero de 2014. Ref. BOE-A-2014-3381.</small>
+> <small>Se modifica por el art. 71 de la Ley 2/2013, de 27 de febrero. Ref. BOE-A-2013-4088.</small>
+> <small>Se modifica la letra c) del apartado 7 por la disposición adicional 18 de la Ley 8/2012, de 29 de junio. Ref. BOE-A-2012-11415.</small>
+> <small>Se modifica el apartado 11 por el art. 1 de la Ley 12/2011, de 26 de diciembre. Ref. BOE-A-2012-1252.</small>
+>>>

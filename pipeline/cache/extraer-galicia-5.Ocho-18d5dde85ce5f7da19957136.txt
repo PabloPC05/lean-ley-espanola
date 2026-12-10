@@ -1,0 +1,52 @@
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "gastosNuevasTecnologiasHogares",
+      "nombre": "Deducción por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 100,
+        "tope_conjunta": 100,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "variante_de": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+        "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La línea contratada no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
+        "No se aplica si se contrata la conexión a una línea de alta velocidad y el contribuyente mantiene al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente.",
+        "El límite máximo de la deducción es el mismo en tributación individual y en tributación conjunta, sin duplicarse."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 100 euros"},
+        {"campo": "cuantia.tope_conjunta", "literal": "con un límite máximo de 100 euros y según los requisitos siguientes"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 100 euros se aplica una sola vez por hogar o por cada contribuyente con derecho en tributación conjunta.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges contratan líneas de alta velocidad en el mismo ejercicio: ¿la deducción máxima es de 100 euros o de 200?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,87 @@
+{
+  "articulo": "5bis",
+  "deducciones": [
+    {
+      "id": "mecenazgoCultural",
+      "nombre": "Mecenazgo cultural, científico y de desarrollo tecnológico",
+      "apartados": ["5bis.1", "5bis.2", "5bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Las donaciones, las cesiones de uso o comodatos y los convenios de colaboración empresarial deben efectuarse de acuerdo con la Ley 3/2015, de 23 de marzo.",
+        "El límite de la deducción es por ejercicio, no por operación.",
+        "Si la cesión de uso o el comodato dura menos de un año, la deducción se prorratea en función del número de días del periodo anual.",
+        "Si la duración de la cesión o el comodato supera un año, la deducción no se aplica a más de tres ejercicios.",
+        "La base imponible total del contribuyente no puede exceder el umbral de renta."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 15 % de las cuantías en que se valoren las donaciones"},
+        {"campo": "cuantia.tope_individual", "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total del contribuyente no exceda de la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 2 ordena prorratear la deducción por días cuando la cesión dura menos de un año, pero no dice si el prorrateo recae sobre la base (valor de la cesión) o sobre el tope de 660 euros.",
+          "caso": "Comodato de 100 días sobre un bien valorado en 1.000 euros: prorratear la base da 1.000 x 100/365 x 15 % = 41,10 euros; prorratear el tope y aplicar el 15 % a los 1.000 euros da 660 x 100/365 = 180,82 euros."
+        }
+      ]
+    },
+    {
+      "id": "mecenazgoCulturalAdministracionAutonomica",
+      "nombre": "Mecenazgo a favor de la Administración autonómica o sus entidades instrumentales",
+      "apartados": ["5bis.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": 1200,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El beneficiario del mecenazgo debe ser la Administración de la comunidad autónoma de las Illes Balears o alguna de las entidades instrumentales de la letra b) del artículo 4.1 de la Ley 3/2015.",
+        "El proyecto o la actividad cultural objeto del mecenazgo debe constituir un proyecto propio de la Administración de la comunidad autónoma o de sus entidades instrumentales.",
+        "No se aplican los límites relativos a la base imponible del apartado 3.",
+        "Se mantienen el resto de las condiciones del apartado 2 sobre prorrateo por días y límite de tres ejercicios."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 25% de las cuantías de las donaciones dinerarias"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción aplicable será de 1.200 euros por ejercicio"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 4 fija un tope propio de 1.200 euros «sin perjuicio del resto de las condiciones del apartado 2», sin aclarar si el tope de 660 euros del apartado 2 sigue operando de forma acumulada o queda desplazado.",
+          "caso": "Donación de 10.000 euros a la Administración autonómica (25 % = 2.500, limitado a 1.200) y donación de 4.000 euros a una fundación privada (15 % = 600): el texto no aclara si la deducción total es 1.800 euros o si el conjunto queda topado en 660 + 1.200."
+        },
+        {
+          "texto": "El apartado 4 se refiere a las mismas cuantías del apartado 1 sin decir si sustituye el 15 % por el 25 % o si ambos porcentajes pueden aplicarse a la misma donación.",
+          "caso": "Donación de 1.000 euros a la Administración autonómica para un proyecto propio: el texto no aclara si la deducción es 250 euros (25 %) o 400 euros (15 % + 25 %)."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

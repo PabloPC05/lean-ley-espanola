@@ -1,0 +1,96 @@
+{
+  "articulo": "7",
+  "deducciones": [
+    {
+      "id": "inversionEnSociedades",
+      "nombre": "Inversión en acciones o participaciones de sociedades",
+      "apartados": ["7.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 6000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La participación del contribuyente, computada con la del cónyuge o parientes en línea directa o colateral por consanguinidad o afinidad hasta el grado que fija el precepto, no puede superar el porcentaje máximo del capital social o de los derechos de voto.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no puede tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears con contrato laboral a jornada completa, alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
+        "Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en el periodo previo que fija el precepto, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total en los términos de la normativa laboral.",
+        "La cifra anual de negocio de la entidad no puede superar el límite que fija el precepto.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante el periodo mínimo que fija el precepto.",
+        "Los requisitos de la entidad, el límite de participación y la prohibición de funciones ejecutivas deben cumplirse durante el periodo mínimo que fija el precepto desde la efectividad del acuerdo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "deducción del 30 % de las cuantías invertidas"},
+        {"campo": "cuantia.tope_individual", "literal": "El importe máximo de esta deducción es de 6.000 euros por ejercicio"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija el máximo en 6.000 euros por cada contribuyente de la unidad familiar que haya efectuado la inversión, pero no dice si en declaración conjunta los máximos individuales se suman.",
+          "caso": "Matrimonio en declaración conjunta en el que ambos cónyuges invierten 30.000 euros cada uno: ¿la deducción máxima es de 6.000 euros o de 12.000 euros?"
+        }
+      ]
+    },
+    {
+      "id": "inversionEnSociedadesConCentrosDeInvestigacion",
+      "nombre": "Inversión en sociedades participadas por centros de investigación o universidades",
+      "apartados": ["7.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 12000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "La inversión debe llevarse a cabo en sociedades participadas por centros de investigación o universidades.",
+        "La participación del contribuyente, computada con la del cónyuge o parientes en línea directa o colateral por consanguinidad o afinidad hasta el grado que fija el precepto, no puede superar el porcentaje máximo del capital social o de los derechos de voto.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no puede tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears con contrato laboral a jornada completa, alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
+        "Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en el periodo previo que fija el precepto, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total en los términos de la normativa laboral.",
+        "La cifra anual de negocio de la entidad no puede superar el límite que fija el precepto.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante el periodo mínimo que fija el precepto.",
+        "Los requisitos de la entidad, el límite de participación y la prohibición de funciones ejecutivas deben cumplirse durante el periodo mínimo que fija el precepto desde la efectividad del acuerdo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "la deducción será del 50 %"},
+        {"campo": "cuantia.tope_individual", "literal": "un importe máximo de 12.000 euros por ejercicio y por contribuyente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si esta variante del 50 % sustituye a la general del 30 % o se aplica con independencia de ella.",
+          "caso": "Contribuyente que invierte 40.000 euros en una sociedad participada por una universidad: ¿aplica solo el 50 % con tope de 12.000 euros, o puede optar al régimen general del 30 % con tope de 6.000 euros?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "7.2", "motivo": "Solo enumera los requisitos y condiciones para aplicar la deducción, sin regla de cuantía ni límite de renta comprobable."},
+    {"apartado": "7.3", "motivo": "Regula la pérdida del beneficio fiscal y la regularización con intereses de demora si se incumplen requisitos, sin contener cuantía ni límite expresable en la ficha."}
+  ]
+}

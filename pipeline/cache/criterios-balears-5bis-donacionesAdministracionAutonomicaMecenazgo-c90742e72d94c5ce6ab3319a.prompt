@@ -1,0 +1,68 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "donacionesAdministracionAutonomicaMecenazgo",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 25,
+  "base_maxima": null,
+  "tope_individual": 1200,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El beneficiario del mecenazgo debe ser la Administración de la comunidad autónoma de las Illes Balears o cualquiera de las entidades instrumentales de la letra b) del artículo 4.1 de la Ley 3/2015.",
+  "El proyecto o la actividad cultural objeto del mecenazgo debe constituir un proyecto propio de la Administración autonómica o de sus entidades instrumentales.",
+  "No se aplican los límites de base imponible del apartado 3.",
+  "Se mantienen el resto de condiciones del apartado 2, incluido el prorrateo por días si la cesión de uso o el comodato dura menos de un año y el máximo de tres ejercicios si dura más.",
+  "El límite de 1.200 euros es por ejercicio."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si una misma donación puede acogerse a las dos deducciones del artículo ni cómo se coordinan sus topes. Caso: Donación de 8.000 euros a la Administración autonómica para un proyecto propio: no se sabe si además del 25 % con tope de 1.200 euros cabe el 15 % con tope de 660 euros del apartado 2.
+1. Al remitirse al apartado 2, el texto no resuelve si el prorrateo por días de la cesión de uso reduce también el tope de 1.200 euros. Caso: Comodato de seis meses a favor de la Administración autonómica: no se sabe si el límite aplicable sigue siendo 1.200 euros o su parte proporcional.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5bis):
+<<<
+1\. Se establece una deducción del 15 % de las cuantías en que se valoren las donaciones, las cesiones de uso o los contratos de comodato, y de las cuantías satisfechas en virtud de convenios de colaboración empresarial efectuados de acuerdo con lo que dispone la Ley 3/2015, de 23 de marzo, por la que se regula el consumo cultural y el mecenazgo cultural, científico y de desarrollo tecnológico, y se establecen medidas tributarias.
+
+2\. El límite de la deducción aplicable es de 660 euros por ejercicio. En caso de que la cesión de uso o el contrato de comodato tenga una duración inferior a un año, esta deducción se debe prorratear en función del número de días del periodo anual. Si la duración es superior a un año, la deducción no se puede aplicar a más de tres ejercicios.
+
+3\. La aplicación de esta deducción exige que la base imponible total del contribuyente no exceda de la cuantía de 33.000 euros en el caso de tributación individual y de 52.800 euros en el caso de tributación conjunta.
+
+4\. Asimismo, se establece una deducción del 25% de las cuantías de las donaciones dinerarias o del valor del resto de donaciones y modalidades a que se refieren el apartado 1 del presente artículo y el artículo 3 de la mencionada Ley 3/2015, cuando el beneficiario del mecenazgo sea la Administración de la comunidad autónoma de las Illes Balears o cualquiera de las entidades instrumentales a que hace referencia la letra b) del artículo 4.1 de la misma Ley 3/2015 y el proyecto o la actividad cultural objeto del mecenazgo constituya un proyecto propio de la Administración de la comunidad autónoma o de sus entidades instrumentales.
+
+En estos casos no serán aplicables los límites relativos a la base imponible del apartado 3 anterior, y el límite máximo de la deducción aplicable será de 1.200 euros por ejercicio, sin perjuicio del resto de las condiciones del apartado 2 de este mismo artículo.
+
+> <small>Se modifican los apartados 2 y 3 por la diposición final 4.10 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.7 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade el apartado 4 por la disposición final 2.1 de la Ley 19/2019, de 30 de diciembre. Ref. BOE-A-2020-850</small>
+> <small>Se añade por la disposición final 2.1 de la Ley 3/2015, de 23 de marzo. Ref. BOE-A-2015-4331#dfsegunda-2.</small>
+>>>

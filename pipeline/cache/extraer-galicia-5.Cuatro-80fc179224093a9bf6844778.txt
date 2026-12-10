@@ -1,0 +1,43 @@
+{
+  "articulo": "5.Cuatro",
+  "deducciones": [
+    {
+      "id": "acogimiento",
+      "nombre": "Deducción por acogimiento familiar de menores",
+      "apartados": ["5.Cuatro"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial"
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+        "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+        "No da derecho a la deducción el acogimiento familiar preadoptivo cuando se produce la adopción del menor durante el periodo impositivo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "la cantidad de 300 euros por cada menor en régimen de acogimiento familiar simple"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si la deducción se reduce cuando el acogimiento no abarca todo el periodo impositivo ni cómo calcular la parte proporcional.",
+          "caso": "Menor acogido solo durante seis meses del año: el texto no aclara si corresponden 300 euros íntegros o su parte proporcional."
+        },
+        {
+          "texto": "El prorrateo se menciona solo para matrimonios y parejas de hecho que optan por declaración individual, sin decir cómo se aplica el importe en tributación conjunta.",
+          "caso": "Matrimonio con un menor acogido que tributa conjuntamente: el texto no indica si la deducción es de 300 euros en la declaración única."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

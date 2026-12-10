@@ -1,0 +1,61 @@
+{
+  "articulo": "4bis",
+  "deducciones": [
+    {
+      "id": "aprendizajeExtraescolarIdiomasExtranjeros",
+      "nombre": "Gastos en el aprendizaje extraescolar de idiomas extranjeros",
+      "apartados": ["4bis.1", "4bis.2", "4bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo que cursa los estudios del artículo 4 y da derecho al mínimo por descendientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Los gastos deben destinarse al aprendizaje extraescolar de idiomas extranjeros.",
+        "Solo se tienen en cuenta los hijos que cursen los estudios a que se refiere el artículo 4 de esta norma.",
+        "Solo se tienen en cuenta los hijos que, a su vez, den derecho al mínimo por descendientes regulado en el artículo 58 de la Ley 35/2006.",
+        "La aplicación de la deducción exige justificación documental mediante las facturas o los documentos equivalentes correspondientes, que deben mantenerse a disposición de la administración tributaria.",
+        "El prorrateo por partes iguales entre los padres procede cuando los hijos conviven con ambos y estos optan por la tributación individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 % de los importes destinados a dicho aprendizaje"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite de 110 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara cómo interactúan el prorrateo entre los padres y el límite de 110 euros por hijo.",
+          "caso": "Dos hijos, matrimonio que tributa individualmente: ¿el tope es de 110 euros por hijo en cada declaración (220 euros cada uno) o de 110 euros por hijo repartidos entre los dos (110 euros cada uno)?"
+        },
+        {
+          "texto": "El texto no dice si el límite de 110 euros es por hijo en cada declaración cuando la unidad familiar tributa conjuntamente con varios hijos.",
+          "caso": "Tributación conjunta con tres hijos: ¿el tope es de 330 euros (110 por cada hijo) o de 110 euros en total?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,39 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "limite_renta.conjunta figura como null, pero el art. 5.Siete.d) no excluye la tributación conjunta y la guía AEAT aplica expresamente el tope de 22.000 € tanto en individual como en conjunta."
+    },
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "severidad": "media",
+      "motivo": "En 'condiciones' faltan los requisitos b) (fecha del contrato posterior al 1-1-2003) y c) (depósito de la fianza en el IVVS o copia compulsada de la denuncia), que son condiciones de acceso a la deducción."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "La condición 'hijos desde 2' omite el calificativo 'menores de edad' que la ley exige para la modalidad del 20 % con límite de 600 €."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "severidad": "media",
+      "motivo": "Igual que en la ficha base: limite_renta.conjunta en null (el tope de 22.000 € también rige en conjunta) y ausencia de los requisitos b) y c) en 'condiciones'."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "alquilerViviendaHabitual",
+      "criterio": "prorrateoEnGananciales",
+      "valido": true,
+      "nota": "No es una ambigüedad real: la guía AEAT resuelve expresamente que en régimen de gananciales la deducción corresponde a los cónyuges por partes iguales aunque el contrato esté solo a nombre de uno, y el art. 5.Siete ya prevé el prorrateo entre dos contribuyentes con derecho; la lectura adoptada (prorratear) es la correcta y está bien fundamentada."
+    },
+    {
+      "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "criterio": "edadExigibleEnModalidadAgravada",
+      "valido": true,
+      "nota": "Ya está resuelto por el texto: el art. 5.Siete supedita toda la deducción (tanto el 10 % como el 20 %) a los requisitos a)-d), incluida la edad igual o inferior a 35 años, y la guía AEAT lo confirma sin excepción para la modalidad de dos o más hijos; la lectura por defecto (sí se exige la edad) es la correcta."
+    }
+  ]
+}

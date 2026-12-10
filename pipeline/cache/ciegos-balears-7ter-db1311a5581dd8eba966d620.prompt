@@ -1,0 +1,55 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- gastosViviendaYTransporteTope2000: Gastos de vivienda y transporte interinsular de personal de difícil cobertura (límite 2.000). Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente percibe el complemento de difícil o de muy difícil cobertura, conforme a la legislación del sector público autonómico, durante todo el periodo impositivo o más de la mitad de este.; También tiene derecho quien ocupe un puesto de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.; Los gastos deducibles son los de adquisición, construcción o alquiler de la vivienda en las Illes Balears o los de transporte aéreo o marítimo interinsular.; En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.; En el supuesto de adquisición o construcción, solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda adquirida o construida.; Si hay destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla.
+- gastosViviendaYTransporteTope1000: Gastos de vivienda y transporte interinsular de personal de difícil cobertura (límite 1.000). Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente percibe el complemento de difícil o de muy difícil cobertura, conforme a la legislación del sector público autonómico, durante todo el periodo impositivo o más de la mitad de este.; También tiene derecho quien ocupe un puesto de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.; Los gastos deducibles son los de adquisición, construcción o alquiler de la vivienda en las Illes Balears o los de transporte aéreo o marítimo interinsular.; En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.; En el supuesto de adquisición o construcción, solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda adquirida o construida.; Si hay destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla.
+
+Texto oficial del artículo 7ter (Illes Balears):
+<<<
+1\. Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 % de los gastos satisfechos durante el ejercicio en concepto de adquisición o construcción o alquiler de la vivienda en las Illes Balears o del transporte aéreo o marítimo interinsular de los contribuyentes que, de acuerdo con la legislación vigente aplicable en el ámbito del sector público de la Administración de la comunidad autónoma de las Illes Balears, perciban el complemento de difícil o de muy difícil cobertura durante todo el periodo impositivo o más de la mitad de este periodo.
+
+2\. Esta deducción es aplicable también a los contribuyentes que ocupen puestos de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este periodo, que se entenderán a estos efectos como de difícil cobertura.
+
+3\. Cuando la base imponible total del contribuyente no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta, el límite máximo de la deducción es de 2.000 euros.
+
+Cuando la base imponible total del contribuyente no supere el importe de 52.800 euros en el caso de tributación individual y de 84.480 euros en el de tributación conjunta, el límite máximo de la deducción es de 1.000 euros.
+
+4\. En el supuesto de adquisición o construcción de la vivienda, el inmueble constituirá la vivienda habitual del contribuyente y los gastos deducibles son, únicamente, los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida.
+
+5\. En cuanto a los contribuyentes mencionados en el apartado 2 con destino efectivo en la isla de Mallorca o en la isla de Formentera, los límites máximos de la deducción a que hace referencia el apartado 3 se reducirán un 30 % o se incrementarán un 30 %, respectivamente.
+
+En casos de destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratearán en función de los días de destino en cada una de las islas.
+
+> <small>Se modifica por la disposición final 11.6 de la Ley 7/2024, de 11 de diciembre. Ref. BOE-A-2025-720#df-11</small>
+> <small>Se añade por la disposición final 2.12 de la Ley 12/2023, de 29 de diciembre. Ref. BOE-A-2024-1569</small>
+>>>

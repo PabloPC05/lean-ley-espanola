@@ -1,0 +1,31 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "topeUnicoPorDeclaracionOTopePorPersona",
+      "pregunta": "El apartado 1 fija el límite de 660 euros sobre los gastos satisfechos al contribuyente «o a cada uno de los ascendientes», pero no dice si ese tope opera por cada persona o una sola vez por declaración.",
+      "lectura_adoptada": "El tope de 660 euros se aplica por cada unidad (contribuyente o ascendiente mayor de 65 años o con discapacidad) respecto de la que se satisfacen los gastos.",
+      "lectura_alternativa": "El tope de 660 euros es único por declaración, con independencia del número de ascendientes cuyos gastos se satisfagan.",
+      "cambios": {
+        "cuantia.tope_por_unidad": null,
+        "cuantia.tope_individual": 660
+      },
+      "caso": "Dos ascendientes con 3.000 euros de gastos cada uno: si el tope es por persona, el 40 % de cada uno (1.200 euros) queda en 660 y la deducción total es 1.320 euros; si el tope es único por declaración, la deducción total es 660 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": true,
+      "criterio": "prorrateoEntreContribuyentesConLaMismaPersona",
+      "pregunta": "El apartado 3 permite a cada contribuyente aplicar íntegramente la deducción por ascendientes comunes, mientras que el apartado 5 ordena el prorrateo por partes iguales cuando la deducción se refiere a descendientes comunes, y no se precisa qué ocurre cuando la persona atendida (con discapacidad a cargo) es descendiente.",
+      "lectura_adoptada": "Cuando varios contribuyentes tienen derecho a la deducción respecto de una misma persona, la deducción se prorratea entre ellos por partes iguales.",
+      "lectura_alternativa": "Cada contribuyente con derecho a la deducción respecto de la misma persona aplica la deducción íntegramente, sin prorrateo.",
+      "cambios": {
+        "se_prorratea": false
+      },
+      "caso": "Dos hermanos que pagan los gastos del mismo ascendiente común y declaran individualmente: con prorrateo, 330 euros cada uno; con deducción íntegra, 660 euros cada uno."
+    }
+  ]
+}
+```

@@ -1,0 +1,67 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "La ficha cuenta los veinticuatro meses desde la fecha de la ampliación de capital y sin término de comparación, mientras que la guía los cuenta desde el inicio del periodo impositivo del Impuesto sobre Sociedades en que se amplió el capital y compara el incremento con la plantilla media de los doce meses anteriores.",
+      "cita_guia": "durante los veinticuatro meses siguientes a la fecha del inicio del período impositivo del Impuesto sobre Sociedades en el que se realizase la ampliación de su plantilla media con residencia habitual en Galicia se hubiera incrementado, al menos, en una persona con respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores, y que dicho incremento se mantenga durante un período adicional de otros veinticuatro meses.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "que": "La ficha no incorpora ninguna regla de cómputo de la plantilla media, mientras que la guía obliga a contar las personas empleadas ponderando la jornada contratada respecto de la jornada completa.",
+      "cita_guia": "Para el cálculo de la plantilla media total de la empresa y de su incremento se tomarán las personas empleadas, en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "topeDelIncrementoAdicional",
+      "pregunta": "La ley dice que la deducción del número 1 «podrá incrementarse en un 15 % adicional, con límite de 9.000 euros» sin aclarar si esos 9.000 euros limitan solo el incremento acumulable a los 6.000 euros del número 1 o son el límite conjunto de la deducción incrementada.",
+      "lectura_guia": "El 9.000 euros es el límite de la deducción total, independiente del límite general de 6.000 euros, y el porcentaje aplicable a la inversión es el 45 % (30 % + 15 %).",
+      "lectura_otra": "El 9.000 euros limita únicamente el incremento del 15 %, que se acumula al tope de 6.000 euros del número 1, con un máximo conjunto de 15.000 euros.",
+      "cambios_para_guia": {
+        "cuantia.porcentaje": 45,
+        "condiciones": [
+          "El tipo aplicable a la inversión es el 45 % (30 % del número 1 más 15 % adicional) y el límite de 9.000 euros se aplica a la deducción total, siendo independiente del límite general de 6.000 euros."
+        ]
+      },
+      "cambios_para_otra": {
+        "cuantia.porcentaje": 15,
+        "condiciones": [
+          "El 15 % es adicional al 30 % del número 1 y el límite de 9.000 euros se aplica solo al incremento, acumulándose al tope general de 6.000 euros, con un máximo conjunto de 15.000 euros."
+        ]
+      },
+      "caso": "Una inversión de 30.000 euros en una pyme innovadora: siguiendo la guía son 13.500 euros con tope de 9.000, es decir 9.000 euros; con la otra lectura son 9.000 euros del número 1 topados en 6.000 más 4.500 euros del incremento, es decir 10.500 euros.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesNuevas",
+      "criterio": "incompatibilidadConOtrasDeducciones",
+      "pregunta": "El texto legal no enumera las deducciones autonómicas con las que esta resulta incompatible ni aclara qué ocurre cuando una misma inversión encaja en varias, por lo que la ficha deja «condiciones» vacía.",
+      "lectura_guia": "La deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas gallegas, de modo que hay que elegir una sola por cada inversión.",
+      "lectura_otra": "Al no preverse la incompatibilidad, la deducción sería acumulable a las demás deducciones autonómicas que alcancen la misma inversión, sumando sus importes.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "Incompatible, para las mismas inversiones, con las deducciones autonómicas por inversión en entidades nuevas o de reciente creación y su financiación, por inversión en acciones del segmento de empresas en expansión del mercado alternativo bolsista, por inversión en empresas que desarrollen actividades agrarias y por inversión en entidades que realicen proyectos declarados de especial interés público, social o económico."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Una inversión de 20.000 euros en una entidad nueva que además desarrolla actividades agrarias: con la guía solo se deduce esta, 6.000 euros por el tope general; sin la incompatibilidad se sumaría también la deducción agraria sobre la misma inversión, por ejemplo 4.000 euros, hasta 10.000 euros.",
+      "cita_guia": "La presente deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación\", \"Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\"."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "datos": {
+        "gasto": 20000,
+        "requisitos": true
+      },
+      "importe": 9000,
+      "cita_guia": "el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros."
+    }
+  ]
+}
+```

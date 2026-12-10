@@ -1,0 +1,46 @@
+{
+  "articulo": "5.Veintiséis",
+  "deducciones": [
+    {
+      "id": "talidomida",
+      "nombre": "Ayudas a personas afectadas por la talidomida",
+      "apartados": ["5.Veintiséis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La ayuda debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción consiste en aplicar los tipos medios de gravamen al importe de la ayuda pública integrado en la base liquidable."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no identifica qué «tipos medios de gravamen» deben aplicarse (autonómicos, estatal o el tipo medio general), ni si se refiere al tipo medio o al tipo mediano.",
+          "caso": "Un contribuyente con base liquidable general de 40.000 euros que integra una ayuda de 10.000 euros obtendría una deducción distinta según se aplique el tipo medio autonómico o el tipo medio estatal."
+        },
+        {
+          "texto": "La nota de vigencia indica que el apartado surte efectos desde el 1 de enero de 2023, pero el texto del artículo no delimita los periodos impositivos a los que se aplica la deducción.",
+          "caso": "Un contribuyente que integró la ayuda en la base imponible general en 2022 no sabría, con solo el texto del artículo, si puede aplicar la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": []
+}

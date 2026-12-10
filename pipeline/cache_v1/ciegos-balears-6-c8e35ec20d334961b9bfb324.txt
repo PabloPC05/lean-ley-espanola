@@ -1,0 +1,16 @@
+{"casos": [
+  {"deduccion": "discapacidadFisicaOSensorialGrado33a65", "datos": {"unidades": 1, "base_imponible": 33000}, "importe_esperado": 88.00, "razonamiento": "Base 33.000 = límite individual («no supere»), cumple: 1 unidad x 88 = 88,00."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado33a65", "datos": {"unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0.00, "razonamiento": "Base 33.000,01 supera el límite individual de 33.000 por un céntimo: no hay derecho, 0."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado33a65", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 176.00, "razonamiento": "Conjunta con base 52.800 = límite; dos miembros de la unidad familiar con grado 33-64 %: 2 x 88 = 176,00."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado33a65", "datos": {"unidades": 1, "base_imponible": 20000, "compartida": true}, "importe_esperado": 44.00, "razonamiento": "Base 20.000 dentro del límite; 88 euros repartidos entre dos contribuyentes con derecho: 88 / 2 = 44,00."},
+
+  {"deduccion": "discapacidadFisicaOSensorialGrado65OMas", "datos": {"unidades": 1, "base_imponible": 33000}, "importe_esperado": 165.00, "razonamiento": "Base 33.000 justo en el límite individual: 1 unidad x 165 = 165,00."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado65OMas", "datos": {"unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0.00, "razonamiento": "Un céntimo por encima de 33.000: pierde la deducción, 0."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado65OMas", "datos": {"unidades": 3, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 495.00, "razonamiento": "Conjunta en el límite de 52.800 con tres miembros de la unidad familiar con grado ≥65 %: 3 x 165 = 495,00."},
+  {"deduccion": "discapacidadFisicaOSensorialGrado65OMas", "datos": {"unidades": 1, "base_imponible": 25000, "compartida": true}, "importe_esperado": 82.50, "razonamiento": "Base 25.000 dentro del límite; 165 euros al 50 % entre dos contribuyentes: 82,50."},
+
+  {"deduccion": "discapacidadPsiquicaGrado33OMas", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 330.00, "razonamiento": "Conjunta con base 52.800 = límite (no lo supera) y dos miembros con discapacidad psíquica ≥33 %: 2 x 165 = 330,00."},
+  {"deduccion": "discapacidadPsiquicaGrado33OMas", "datos": {"unidades": 2, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0.00, "razonamiento": "Base conjunta 52.800,01 supera el límite de 52.800 por un céntimo: 0."},
+  {"deduccion": "discapacidadPsiquicaGrado33OMas", "datos": {"unidades": 1, "base_imponible": 33000, "compartida": true}, "importe_esperado": 82.50, "razonamiento": "Límite individual alcanzado pero no superado; deducción de 165 repartida entre dos: 165 / 2 = 82,50."},
+  {"deduccion": "discapacidadPsiquicaGrado33OMas", "datos": {"unidades": 1, "base_imponible": 15000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Base holgada, pero no se acredita el grado de discapacidad psíquica ≥33 % (requisito no numérico incumplido): 0."}
+]}

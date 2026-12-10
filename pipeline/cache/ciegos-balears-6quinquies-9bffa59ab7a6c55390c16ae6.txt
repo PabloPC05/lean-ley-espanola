@@ -1,0 +1,12 @@
+```json
+{"casos": [
+  {"deduccion": "gastosAscendientesMayores", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 400.00, "razonamiento": "Base 33.000 = umbral exacto, cumple; 40% x 1.000 = 400, por debajo del tope de 660 por persona."},
+  {"deduccion": "gastosAscendientesMayores", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 0.00, "razonamiento": "Base 33.000,01 supera en un céntimo el límite de 33.000 en individual: no hay deducción."},
+  {"deduccion": "gastosAscendientesMayores", "datos": {"gasto": 4800, "unidades": 2, "base_imponible": 31500}, "importe_esperado": 1320.00, "razonamiento": "2 ascendientes: 4.800/2 = 2.400 cada uno, 40% = 960 > 660, se topa a 660 por unidad: 660 x 2 = 1.320."},
+  {"deduccion": "gastosAscendientesMayores", "datos": {"gasto": 2000, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 660.00, "razonamiento": "Conjunta con base 52.800 = umbral exacto, cumple; 40% x 2.000 = 800, limitado a 660."},
+  {"deduccion": "gastosMayoresConDiscapacidad", "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 480.00, "razonamiento": "Base 33.000 = límite exacto en individual; 40% x 1.200 = 480 < 660."},
+  {"deduccion": "gastosMayoresConDiscapacidad", "datos": {"gasto": 2000, "unidades": 1, "conjunta": true, "base_imponible": 52800.01}, "importe_esperado": 0.00, "razonamiento": "Conjunta con base 52.800,01, un céntimo por encima del umbral de 52.800: deducción 0."},
+  {"deduccion": "gastosMayoresConDiscapacidad", "datos": {"gasto": 6000, "unidades": 3, "base_imponible": 29000}, "importe_esperado": 1980.00, "razonamiento": "3 personas con discapacidad a cargo: 6.000/3 = 2.000 cada una, 40% = 800 > 660, tope por unidad: 660 x 3 = 1.980."},
+  {"deduccion": "gastosMayoresConDiscapacidad", "datos": {"gasto": 1800, "unidades": 1, "base_imponible": 25000, "compartida": true}, "importe_esperado": 330.00, "razonamiento": "Hijo común con discapacidad y declaración individual: 40% x 1.800 = 720, topado a 660, prorrateado por partes iguales = 330."}
+]}
+```

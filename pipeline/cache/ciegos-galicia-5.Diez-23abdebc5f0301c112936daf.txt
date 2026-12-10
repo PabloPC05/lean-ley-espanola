@@ -1,0 +1,18 @@
+```json
+{"casos": [
+  {"deduccion": "inversionCapitalEntidadesNuevas", "datos": {"gasto": 10000, "unidades": 1, "conjunta": false, "base_imponible": 45000, "requisitos": true}, "importe_esperado": 3000.00, "razonamiento": "30 % de 10.000 = 3.000, muy por debajo del límite conjunto de 20.000."},
+  {"deduccion": "inversionCapitalEntidadesNuevas", "datos": {"gasto": 66666, "unidades": 1, "conjunta": false, "base_imponible": 60000, "requisitos": true}, "importe_esperado": 19999.80, "razonamiento": "30 % de 66.666 = 19.999,80: queda un céntimo por debajo del tope de 20.000."},
+  {"deduccion": "inversionCapitalEntidadesNuevas", "datos": {"gasto": 66667, "unidades": 1, "conjunta": true, "base_imponible": 90000, "requisitos": true}, "importe_esperado": 20000.00, "razonamiento": "30 % de 66.667 = 20.000,10, recortado al límite conjunto de 20.000 (declaración conjunta)."},
+  {"deduccion": "inversionCapitalEntidadesNuevas", "datos": {"gasto": 50000, "unidades": 1, "conjunta": false, "base_imponible": 55000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La participación del contribuyente y su cónyuge alcanza el 42 % del capital, por encima del 40 %: no pertenece al colectivo y no deduce nada."},
+
+  {"deduccion": "prestamosYGarantiasEntidadesNuevas", "datos": {"gasto": 20000, "unidades": 1, "conjunta": false, "base_imponible": 40000, "requisitos": true}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000 prestados = 6.000, sin tocar el límite conjunto de 20.000."},
+  {"deduccion": "prestamosYGarantiasEntidadesNuevas", "datos": {"gasto": 66666, "unidades": 1, "conjunta": false, "base_imponible": 70000, "requisitos": true}, "importe_esperado": 19999.80, "razonamiento": "30 % de 66.666 = 19.999,80, un céntimo por debajo del tope conjunto de 20.000."},
+  {"deduccion": "prestamosYGarantiasEntidadesNuevas", "datos": {"gasto": 70000, "unidades": 1, "conjunta": true, "base_imponible": 95000, "requisitos": true}, "importe_esperado": 20000.00, "razonamiento": "30 % de 70.000 = 21.000, recortado a 20.000 por el límite conjunto del número 1 (sin inversión simultánea)."},
+  {"deduccion": "prestamosYGarantiasEntidadesNuevas", "datos": {"gasto": 40000, "unidades": 1, "conjunta": false, "base_imponible": 50000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "El préstamo se amortiza al 25 % anual del principal, más del 20 % permitido: incumple requisito y no deduces nada."},
+
+  {"deduccion": "incrementoPymesInnovadoras", "datos": {"gasto": 30000, "unidades": 1, "conjunta": false, "base_imponible": 50000, "requisitos": true}, "importe_esperado": 4500.00, "razonamiento": "15 % adicional de 30.000 = 4.500, lejos del límite de 35.000."},
+  {"deduccion": "incrementoPymesInnovadoras", "datos": {"gasto": 233333, "unidades": 1, "conjunta": false, "base_imponible": 120000, "requisitos": true}, "importe_esperado": 34999.95, "razonamiento": "15 % de 233.333 = 34.999,95, justo por debajo del tope de 35.000."},
+  {"deduccion": "incrementoPymesInnovadoras", "datos": {"gasto": 233334, "unidades": 1, "conjunta": true, "base_imponible": 200000, "requisitos": true}, "importe_esperado": 35000.00, "razonamiento": "15 % de 233.334 = 35.000,10, recortado al límite de 35.000 (conjunta)."},
+  {"deduccion": "incrementoPymesInnovadoras", "datos": {"gasto": 100000, "unidades": 1, "conjunta": false, "base_imponible": 80000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La sociedad no acredita sello de pyme innovadora, no es IEBT ni está participada por universidad: no hay incremento."}
+]}
+```

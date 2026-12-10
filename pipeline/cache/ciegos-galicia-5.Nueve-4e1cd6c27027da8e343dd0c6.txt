@@ -1,0 +1,11 @@
+{"casos": [
+{"deduccion": "inversionEntidadesNuevasORecienteCreacion", "datos": {"gasto": 10000, "unidades": 1, "conjunta": true}, "importe_esperado": 3000.00, "razonamiento": "30 % de 10.000 = 3.000, por debajo del tope de 6.000; la tributación conjunta no altera tipo ni límite"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacion", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000 = 6.000, justo en el límite máximo, no se recorta"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacion", "datos": {"gasto": 20000.04, "unidades": 1}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000,04 = 6.000,012, excede el tope por un céntimo y se limita a 6.000"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacion", "datos": {"gasto": 15000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "participación del contribuyente más cónyuge del 45 %, supera el 40 % del capital, incumple el requisito a) y no hay deducción pese a invertir 15.000"},
+
+{"deduccion": "inversionEntidadesNuevasORecienteCreacionInnovadoras", "datos": {"gasto": 10000, "unidades": 1}, "importe_esperado": 1500.00, "razonamiento": "solo el incremento: 15 % de 10.000 = 1.500, lejos del tope de 9.000 (más los 3.000 del 30 % del apartado 1)"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacionInnovadoras", "datos": {"gasto": 60000, "unidades": 1}, "importe_esperado": 9000.00, "razonamiento": "15 % de 60.000 = 9.000, justo en el límite del incremento (y el 30 % quedaría topado en 6.000)"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacionInnovadoras", "datos": {"gasto": 60000.04, "unidades": 1, "conjunta": true}, "importe_esperado": 9000.00, "razonamiento": "15 % de 60.000,04 = 9.000,006, un céntimo por encima del tope del incremento y se limita a 9.000; la conjunta no cambia la cifra"},
+{"deduccion": "inversionEntidadesNuevasORecienteCreacionInnovadoras", "datos": {"gasto": 40000, "unidades": 1, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "la sociedad no acredita ser pyme innovadora, ni iniciativa de base tecnológica, ni estar participada por universidad u organismo de investigación: no hay incremento del 15 %"}
+]}

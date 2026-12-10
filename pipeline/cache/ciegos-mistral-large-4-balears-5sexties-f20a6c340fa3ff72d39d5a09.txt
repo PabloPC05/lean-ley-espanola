@@ -1,0 +1,50 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "donacionesUcrania",
+      "datos": {
+        "gasto": 80.0,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe_esperado": 40.0,
+      "razonamiento": "50% de 80 € = 40 €, inferior al límite de 150 €, luego la deducción es 40 €."
+    },
+    {
+      "deduccion": "donacionesUcrania",
+      "datos": {
+        "gasto": 300.0,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": true
+      },
+      "importe_esperado": 150.0,
+      "razonamiento": "50% de 300 € = 150 €, justo en el tope: min(150, 150) = 150 €."
+    },
+    {
+      "deduccion": "donacionesUcrania",
+      "datos": {
+        "gasto": 300.01,
+        "unidades": 1,
+        "conjunta": true,
+        "requisitos": true
+      },
+      "importe_esperado": 150.0,
+      "razonamiento": "50% de 300,01 € = 150,005 €, un céntimo por encima del tope, pero el artículo lo limita a 150 €: min(150,005, 150) = 150 €."
+    },
+    {
+      "deduccion": "donacionesUcrania",
+      "datos": {
+        "gasto": 2000.0,
+        "unidades": 1,
+        "conjunta": false,
+        "requisitos": false
+      },
+      "importe_esperado": 0.0,
+      "razonamiento": "Aunque 50% de 2.000 € = 1.000 € superaría el tope de 150 €, el caso incumple un requisito no numérico (la entidad no está prevista en la Ley 49/2002 o la donación no se destina a paliar la invasión de Ucrania), así que no nace el derecho a deducir: 0 €."
+    }
+  ]
+}
+```

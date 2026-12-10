@@ -1,0 +1,43 @@
+{
+  "articulo": "5quater",
+  "deducciones": [
+    {
+      "id": "donacionesFomentoLenguaCatalana",
+      "nombre": "Donaciones para el fomento de la lengua catalana",
+      "apartados": ["5quater.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 10
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Las donaciones deben ser dinerarias y realizarse durante el periodo impositivo.",
+        "La entidad donataria debe ser la Administración de la comunidad autónoma de las Illes Balears o una entidad instrumental dependiente de ella cuya finalidad esencial sea el fomento de la lengua catalana.",
+        "También pueden ser donatarias la Universidad de las Illes Balears, los centros de investigación y los centros superiores de enseñanzas artísticas de la comunidad autónoma de las Illes Balears.",
+        "También pueden ser donatarias las entidades sin finalidad lucrativa de los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, si el fin exclusivo o principal que persiguen en el territorio es el fomento de la lengua catalana y están inscritas en el Registro de Fundaciones de la Administración de la comunidad autónoma de las Illes Balears.",
+        "También pueden ser donatarias las entidades parcialmente exentas del impuesto sobre sociedades a que se refiere el artículo 9.3 de la Ley 27/2014, de 27 de noviembre."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 % de las donaciones dinerarias"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 10 % de la cuota íntegra autonómica"}
+      ],
+      "dudas": []
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5quater.2", "motivo": "Solo exige acreditar la donación con un certificado de la entidad donataria y, para las entidades de la letra c), una resolución de la consejería competente en política lingüística: es una carga de prueba, no una regla de cuantía o de límite comprobable."},
+    {"apartado": "5quater.3", "motivo": "Solo fija la incompatibilidad con la deducción del artículo 5 bis, que se resuelve al integrar todas las deducciones y no define cuantía ni límite."}
+  ]
+}

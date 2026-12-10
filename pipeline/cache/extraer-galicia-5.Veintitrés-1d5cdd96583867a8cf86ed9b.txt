@@ -1,0 +1,61 @@
+```json
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Deducción por el arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3", "5.Veintitrés.4", "5.Veintitrés.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "vivienda vacía radicada en Galicia que se destina al arrendamiento de vivienda por primera vez, ponderada por el porcentaje de participación en la propiedad del inmueble"
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": 4,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía.",
+        "La vivienda debe estar radicada en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe llevar vacío durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento; se entiende vacío el inmueble que no esté habitado, arrendado, en uso, ni afecto a actividades económicas.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente, por consanguinidad o por afinidad, hasta el tercer grado inclusive, del contribuyente.",
+        "El contribuyente solo puede ser propietario o usufructuario de un máximo de tres viviendas que puedan destinarse al arrendamiento, con independencia de dónde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "El contrato de arrendamiento debe tener una duración efectiva de al menos tres años.",
+        "Si el contrato dura menos de tres años, no se pierde el derecho siempre que el inmueble pase a situación de expectativa de alquiler y vuelva a arrendarse dentro de los seis meses siguientes a la finalización del contrato anterior y la suma de los períodos de duración de ambos contratos sea igual o superior a tres años.",
+        "El importe de la deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble.",
+        "El exceso no deducido por insuficiencia de cuota íntegra autonómica solo puede aplicarse en los cuatro ejercicios siguientes si la vivienda continúa arrendada durante ese período con los mismos requisitos del apartado 3, excepto el de haber estado vacía durante al menos un año antes de la formalización del contrato."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda de la cuota íntegra autonómica del primer período impositivo en que pongan en arrendamiento la vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 2 ordena prorratear la deducción en función del porcentaje de participación en la propiedad del inmueble, pero el apartado 1 admite como beneficiarios también a los usufructuarios, y el texto no aclara cómo se prorratea cuando la titularidad no es plena ni coincide con la propiedad.",
+          "caso": "Contribuyente que es usufructuario vitalicio del 100 % de la vivienda, siendo la nuda propiedad de un tercero: el texto no permite decidir si deduce los 500 euros íntegros o solo una parte proporcional a su derecho."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "límite de cuota íntegra autonómica",
+      "motivo": "el apartado 5 solo impide que la deducción genere cuota autonómica negativa y regula el arrastre del exceso, sin fijar un porcentaje de la cuota íntegra autonómica, por lo que no hay cifra que llevar a cuantia.tope_cuota_porcentaje"
+    }
+  ]
+}
+```

@@ -1,0 +1,60 @@
+{
+  "articulo": "5.Once",
+  "deducciones": [
+    {
+      "id": "inversionAccionesEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones de empresas en expansión del mercado alternativo bolsista",
+      "apartados": ["5.Once.1", "5.Once.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 4000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "prorrateo_ejercicios": 4,
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión debe realizarse en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista.",
+        "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+        "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años como mínimo.",
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+        "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con el artículo 4.8.º Dous.a) de la Ley 19/1991, de 6 de junio, del impuesto sobre el patrimonio.",
+        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento de tres años contado desde la fecha de adquisición de la participación.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 4.000 euros"},
+        {"campo": "prorrateo_ejercicios", "literal": "por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto limita la deducción «con un límite de 4.000 euros» sin decir si el tope se aplica a la deducción total calculada o a la cuota de cada ejercicio.",
+          "caso": "Con una inversión de 40.000 euros: si el tope es de la deducción total, 6.000 quedan en 4.000 y resultan 1.000 euros al año durante cuatro ejercicios; si el tope fuera anual, serían 1.500 euros al año."
+        },
+        {
+          "texto": "El texto no regula la regularización de las cuotas ya deducidas cuando el incumplimiento de los requisitos se produce en un ejercicio posterior al de la inversión.",
+          "caso": "Quien vende las acciones en el segundo año, tras haber deducido 1.000 euros en el primero: el apartado 3 solo dice que el incumplimiento comporta la pérdida del beneficio, sin indicar si debe devolver lo ya deducido ni en qué ejercicio."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Once.3",
+      "motivo": "Solo fija la consecuencia jurídica del incumplimiento (pérdida del beneficio fiscal), sin cuantía ni límite comprobable que formalizar."
+    },
+    {
+      "apartado": "5.Once.4",
+      "motivo": "Solo establece una regla de incompatibilidad con las deducciones de los apartados 9 y 10 para las mismas inversiones, sin cuantía propia; se aplica al integrar las fichas de esas otras deducciones."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+```json
+{
+  "articulo": "7ter",
+  "deducciones": [
+    {
+      "id": "viviendaTransporteDificilCoberturaLimite2000",
+      "nombre": "Vivienda o transporte interinsular del personal de difícil cobertura (límite 2.000)",
+      "apartados": ["7ter.1", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente percibe el complemento de difícil o de muy difícil cobertura según la legislación aplicable en el sector público de la comunidad autónoma.",
+        "El complemento se percibe durante todo el periodo impositivo o más de la mitad de ese periodo.",
+        "Los gastos son de adquisición, construcción o alquiler de la vivienda en las Illes Balears o de transporte aéreo o marítimo interinsular.",
+        "Si el gasto es de adquisición o construcción, el inmueble constituye la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción, los gastos deducibles son únicamente los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda construida o adquirida."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el 40 % se aplica al conjunto de los gastos de vivienda y de transporte o a cada uno de ellos por separado.",
+          "caso": "Contribuyente con 3.000 euros de alquiler y 1.000 euros de vuelos interinsulares y base imponible de 30.000 euros: el resultado es el mismo con el tope de 2.000, pero con 2.000 euros de alquiler y 1.500 de transporte la deducción sería 2.000 si se suman y se aplica el tope, y 1.400 si se aplica el 40 % a cada concepto."
+        },
+        {
+          "texto": "El texto no dice si los gastos de transporte se limitan a los desplazamientos necesarios por el puesto de trabajo ni si exigen justificación documental.",
+          "caso": "Un contribuyente que deduce los vuelos interinsulares de las vacaciones de su familia: el texto solo exige que el gasto sea de transporte aéreo o marítimo interinsular, sin precisar el motivo del desplazamiento."
+        }
+      ]
+    },
+    {
+      "id": "viviendaTransporteDificilCoberturaLimite1000",
+      "nombre": "Vivienda o transporte interinsular del personal de difícil cobertura (límite 1.000)",
+      "apartados": ["7ter.1", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 1000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente percibe el complemento de difícil o de muy difícil cobertura según la legislación aplicable en el sector público de la comunidad autónoma.",
+        "El complemento se percibe durante todo el periodo impositivo o más de la mitad de ese periodo.",
+        "La base imponible total supera el umbral del tramo anterior, al que se aplica un límite máximo distinto.",
+        "Los gastos son de adquisición, construcción o alquiler de la vivienda en las Illes Balears o de transporte aéreo o marítimo interinsular.",
+        "Si el gasto es de adquisición o construcción, el inmueble constituye la vivienda habitual del contribuyente y solo se deducen los intereses de préstamos con garantía hipotecaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 1.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija límite máximo para quien supera la base imponible de 52.800 euros en individual o de 84.480 en conjunta, de modo que no se sabe si la deducción queda sin tope o si no hay derecho a ella.",
+          "caso": "Contribuyente individual con base imponible de 60.000 euros e intereses hipotecarios de 8.000 euros: con el 40 % la deducción sería de 3.200 euros sin tope, mientras que en el tramo anterior el tope era de 1.000 euros."
+        },
+        {
+          "texto": "El texto no dice si los dos tramos del apartado 3 son alternativos o acumulables.",
+          "caso": "Contribuyente individual con base imponible de 30.000 euros: si los límites fueran acumulables el tope sería 3.000 euros; si son alternativos, 2.000 euros."
+        }
+      ]
+    },
+    {
+      "id": "viviendaTransportePoliciaGuardiaCivilLimite2000",
+      "nombre": "Vivienda o transporte interinsular de Policía Nacional y Guardia Civil (límite 2.000)",
+      "apartados": ["7ter.2", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente ocupa un puesto de trabajo de la Policía Nacional o de la Guardia Civil.",
+        "El destino efectivo está en las Illes Balears durante todo el periodo impositivo o más de la mitad de ese periodo.",
+        "El puesto se entiende de difícil cobertura a estos efectos por mandato legal, sin necesidad de percibir el complemento.",
+        "Los gastos son de adquisición, construcción o alquiler de la vivienda en las Illes Balears o de transporte aéreo o marítimo interinsular.",
+        "Si el gasto es de adquisición o construcción, el inmueble constituye la vivienda habitual del contribuyente y solo se deducen los intereses de préstamos con garantía hipotecaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si estos contribuyentes pueden aplicar además la reducción o el incremento del 30 % del apartado 5 o si este opera solo sobre los límites del apartado 3.",
+          "caso": "Guardia civil destinado en Mallorca con base imponible de 30.000 euros e intereses de 6.000 euros: el tope es 2.000 euros o 1.400 euros según cómo se lea el apartado 5."
+        }
+      ]
+    },
+    {
+      "id": "viviendaTransportePoliciaGuardiaCivilLimite1000",
+      "nombre": "Vivienda o transporte interinsular de Policía Nacional y Guardia Civil (límite 1.000)",
+      "apartados": ["7ter.2", "7ter.3", "7ter.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 1000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente ocupa un puesto de trabajo de la Policía Nacional o de la Guardia Civil.",
+        "El destino efectivo está en las Illes Balears durante todo el periodo impositivo o más de la mitad de ese periodo.",
+        "El puesto se entiende de difícil cobertura a estos efectos por mandato legal, sin necesidad de percibir el complemento.",
+        "La base imponible total supera el umbral del tramo anterior, al que se aplica un límite máximo distinto.",
+        "Los gastos son de adquisición, construcción o alquiler de la vivienda en las Illes Balears o de transporte aéreo o marítimo interinsular.",
+        "Si el gasto es de adquisición o construcción, el inmueble constituye la vivienda habitual del contribuyente y solo se deducen los intereses de préstamos con garantía hipotecaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 1.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija límite máximo por encima de 52.800 euros en individual y de 84.480 en conjunta para este colectivo.",
+          "caso": "Policía Nacional destinado en Ibiza con base imponible de 70.000 euros y 5.000 euros de alquiler: no hay tope expreso, de modo que la deducción sería 2.000 euros o ninguna."
+        }
+      ]
+    },
+    {
+      "id": "viviendaTransportePoliciaGuardiaCivilMallorcaFormentera",
+      "nombre": "Vivienda o transporte interinsular de Policía Nacional y Guardia Civil con destino en Mallorca o Formentera",
+      "apartados": ["7ter.5"],
+      "encaja": false,
+      "motivo_no_encaja": "Los límites máximos no se fijan como importe, sino como porcentaje de reducción del 30 % para destino en Mallorca o de incremento del 30 % para destino en Formentera sobre los límites del apartado 3, y además se prorratean por días de destino en cada isla; el tope resultante es relativo a otro tope y no encaja en las reglas 1 y 3.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente ocupa un puesto de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.",
+        "El destino efectivo está en la isla de Mallorca o en la isla de Formentera.",
+        "En caso de destino en diferentes islas en un mismo periodo impositivo, los límites máximos se prorratean en función de los días de destino en cada isla.",
+        "Los gastos son de adquisición, construcción o alquiler de la vivienda en las Illes Balears o de transporte aéreo o marítimo interinsular."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no da el importe resultante de reducir o incrementar un 30 % los límites máximos del apartado 3.",
+          "caso": "Guardia civil destinado en Mallorca con base imponible de 30.000 euros: ¿el tope es 1.400 euros (2.000 menos el 30 %) y, si el mismo año tiene 200 días en Mallorca y 165 en Ibiza, qué parte de ese tope resulta aplicable?"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

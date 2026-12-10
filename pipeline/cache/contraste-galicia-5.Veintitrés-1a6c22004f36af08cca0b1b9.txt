@@ -1,0 +1,200 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "que": "La ficha marca «se_prorratea: false» (aunque su propio requisito 8 dice que la deducción se prorratea por el porcentaje de propiedad), mientras que la guía prorratea el importe en función del porcentaje de participación en la plena propiedad o en el usufructo.",
+      "cita_guia": "El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.",
+      "la_ley_apoya": "guia"
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "que": "La ficha solo recoge la excepción del apartado 4 (contrato inferior a tres años que se vuelve a arrendar en seis meses) y no exige una duración mínima de tres años, mientras que la guía eleva los tres años a requisito autónomo de duración efectiva del contrato.",
+      "cita_guia": "El contrato de arrendamiento deberá tener una duración efectiva de al menos tres años.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "computoViviendasEnTributacionConjunta",
+      "pregunta": "La ley limita a tres las viviendas arrendables de las que debe ser propietario «el contribuyente», pero no dice si en tributación conjunta el límite se computa por declaración o por cada cónyuge.",
+      "lectura_guia": "En tributación conjunta el cómputo del máximo de tres viviendas se hace por contribuyente, de modo que cada cónyuge tiene su propio límite.",
+      "lectura_otra": "El límite se computa por declaración, sumando las viviendas de todos los miembros de la unidad familiar.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "limite_tres_viviendas",
+            "computo": "por_declaracion_en_tributacion_conjunta"
+          }
+        ]
+      },
+      "caso": "Matrimonio en gananciales con cinco viviendas arrendables además de su vivienda habitual: por contribuyente cada uno tiene 2,5 viviendas y ambos deducen 250,00 € (500 € x 50 %); por declaración suman 5 y la deducción es de 0,00 €.",
+      "cita_guia": "En tributación conjunta el cómputo del número máximo de viviendas debe realizarse por contribuyente."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "computoViviendasSegunCuotaDePropiedad",
+      "pregunta": "La ley habla de ser propietario de un máximo de tres viviendas sin aclarar si una vivienda en copropiedad al 50 % cuenta como una vivienda entera o como media.",
+      "lectura_guia": "Se atiende a que el inmueble tenga la condición de vivienda, con independencia del porcentaje de participación del contribuyente, de modo que cada vivienda en copropiedad computa como una.",
+      "lectura_otra": "El límite se computa en viviendas equivalentes a tiempo completo, sumando las cuotas de copropiedad.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "limite_tres_viviendas",
+            "computo": "viviendas_equivalentes_segun_cuota_de_participacion"
+          }
+        ]
+      },
+      "caso": "Contribuyente con seis viviendas arrendables poseídas al 50 % (tres viviendas equivalentes) que arrienda una de ellas: según la guía computa seis viviendas y la deducción es de 0,00 €; contando cuotas, computa 3 y deduce 250,00 € (500 € x 50 %).",
+      "cita_guia": "Se atenderá a que el inmueble tenga la condición de vivienda y con independencia del porcentaje de participación del contribuyente propietario o usufructuario."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "duracionEfectivaConProrrogasObligatorias",
+      "pregunta": "La ley solo dice que no se pierde el derecho si el contrato dura menos de tres años y se vuelve a arrendar en seis meses, sin aclarar si los tres años pueden alcanzarse con las prórrogas anuales obligatorias.",
+      "lectura_guia": "Los tres años se entienden cumplidos aunque el plazo pactado sea inferior, nulo o indeterminado, si con las prórrogas anuales obligatorias se alcanza la duración efectiva de tres años.",
+      "lectura_otra": "Se atiende al plazo pactado inicialmente: si es inferior a tres años solo cabe salvar la deducción por la vía de los dos contratos con nuevo arrendamiento en seis meses.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "duracion_minima_arrendamiento",
+            "anios": 3,
+            "computa_prorrogas_obligatorias": true
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "duracion_minima_arrendamiento",
+            "anios": 3,
+            "computa_prorrogas_obligatorias": false
+          }
+        ]
+      },
+      "caso": "Contrato de doce meses prorrogado por las prórrogas anuales obligatorias hasta los treinta y seis meses, sin segundo contrato: según la guía la deducción es de 500,00 €; con la otra lectura, de 0,00 €.",
+      "cita_guia": "Se entiende cumplido este requisito cuando la duración inicial establecida en el contrato de arrendamiento hubiera sido por un plazo inferior al plazo mínimo de duración de tres años (o no se hubiera estipulado plazo de duración o este fuese indeterminado) y con el sistema de prórrogas anuales obligatorias se alcance el mínimo de tres años de duración."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "precioAlquilerSinActualizacionesAnuales",
+      "pregunta": "La ley fija el tope de 700 euros en el «precio mensual del alquiler» sin decir si se mira la renta pactada inicialmente o la renta vigente en el ejercicio una vez actualizada.",
+      "lectura_guia": "Se atiende a la renta mensual pactada inicialmente en el contrato, sin tener en cuenta las actualizaciones anuales previstas en sus cláusulas.",
+      "lectura_otra": "Se atiende a la renta mensual efectivamente vigente en el período impositivo, incluidas las actualizaciones ya aplicadas.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "precio_maximo_mensual",
+            "importe": 700,
+            "base": "renta_pactada_inicialmente"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "precio_maximo_mensual",
+            "importe": 700,
+            "base": "renta_vigente_en_el_ejercicio"
+          }
+        ]
+      },
+      "caso": "Contrato con renta inicial de 680,00 € y actualización anual hasta 745,00 € en el ejercicio en que se aplica la deducción: según la guía se deduce 500,00 €; con la renta actualizada se supera el tope y se deduce 0,00 €.",
+      "cita_guia": "El precio mensual del alquiler hace referencia a la renta mensual pactada inicialmente en el contrato entre el contribuyente y el inquilino, sin tener en cuenta las actualizaciones anuales previstas en las cláusulas del mismo."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "computoAnioVacioFechaAFecha",
+      "pregunta": "La ley exige que el inmueble lleve vacío al menos un año antes de la formalización, pero no aclara cómo se computa ese año ni si debe serlo desde que el contribuyente es propietario.",
+      "lectura_guia": "El año se computa de fecha a fecha y basta con que el inmueble haya estado vacío ese plazo, aunque el contribuyente lo sea desde hace menos tiempo.",
+      "lectura_otra": "El año se computa por períodos o ejercicios completos y ha de transcurrir desde que el contribuyente adquirió el inmueble.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "periodo_vacio",
+            "anios": 1,
+            "computo": "fecha_a_fecha",
+            "exige_antiguedad_en_la_propiedad": false
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "periodo_vacio",
+            "anios": 1,
+            "computo": "desde_la_adquisicion",
+            "exige_antiguedad_en_la_propiedad": true
+          }
+        ]
+      },
+      "caso": "Vivienda adquirida el 1 de septiembre de 2025, vacía desde 2020 por el anterior propietario, arrendada el 1 de marzo de 2026: según la guía lleva vacía más de un año y se deducen 500,00 €; exigiendo el año desde la adquisición solo han pasado seis meses y se deducen 0,00 €.",
+      "cita_guia": "Lo que se exige es que el inmueble haya estado vacío el plazo indicado y no que haya estado vacío al menos un año desde que el contribuyente sea propietario del mismo."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "ejercicioDeFormalizacionDelContrato",
+      "pregunta": "La ley sitúa la deducción en el «primer período impositivo en que pongan en arrendamiento la vivienda», sin aclarar si eso es la firma del contrato o la puesta efectiva en arrendamiento.",
+      "lectura_guia": "La deducción se aplica en el período impositivo en que se formaliza el contrato de arrendamiento.",
+      "lectura_otra": "La deducción se aplica en el período impositivo en que el arrendamiento despliega efectos, con ocupación y cobro de rentas.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "ejercicio_de_aplicacion",
+            "regla": "formalizacion_del_contrato"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "ejercicio_de_aplicacion",
+            "regla": "puesta_efectiva_en_arrendamiento"
+          }
+        ]
+      },
+      "caso": "Contrato firmado el 20 de diciembre de 2025 con efectos y ocupación desde el 1 de febrero de 2026: según la guía se deducen 500,00 € en 2025 y nada en 2026; con la otra lectura 0,00 € en 2025 y 500,00 € en 2026.",
+      "cita_guia": "Debe entenderse que la deducción resulta aplicable en el período impositivo en el que se formalice el contrato de arrendamiento."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "ordenEnConcurrenciaAdecuacionInmuebleVacio",
+      "pregunta": "La ley no dice en qué orden se aplican esta deducción y la deducción por gastos de adecuación de un inmueble vacío cuando coinciden en el mismo ejercicio y la cuota íntegra autonómica no cubre ambas.",
+      "lectura_guia": "Se aplica primero la deducción de importe inferior y después la restante hasta agotar la cuota íntegra autonómica.",
+      "lectura_otra": "Se aplican en el orden que elija el contribuyente en la declaración, o empezando por la de mayor importe.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "concurrencia_deduccion_adecuacion_inmueble_vacio",
+            "orden": "menor_importe_primero"
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "concurrencia_deduccion_adecuacion_inmueble_vacio",
+            "orden": "mayor_importe_primero"
+          }
+        ]
+      },
+      "caso": "Cuota íntegra autonómica de 600,00 €, deducción por adecuación de 300,00 € y por arrendamiento de 500,00 €: según la guía se aplican 300,00 € de adecuación y 300,00 € de arrendamiento (200,00 € pendientes para los cuatro ejercicios siguientes); aplicando primero la de 500,00 € se deducen 500,00 € por arrendamiento y 100,00 € por adecuación.",
+      "cita_guia": "En caso de que el contribuyente tenga derecho, en el mismo período impositivo, a la presente deducción y a la deducción \"Por gastos derivados de la adecuación de un inmuble vacío con destino al arrendamiento como vivienda\", se aplicará en primer lugar aquella cuyo importe sea inferior y a continuación la restante hasta alcanzar el total de la cuota íntegra autonómica."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "datos": {
+        "unidades": 1,
+        "requisitos": true,
+        "compartida": false,
+        "cotitulares": 1
+      },
+      "importe": 500,
+      "cita_guia": "500 euros por cada uno de los bienes inmuebles destinados al arrendamiento de vivienda."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "articulo": "5.Trece",
+  "deducciones": [
+    {
+      "id": "instalacionesClimatizacionRenovables",
+      "nombre": "Inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables en la vivienda habitual",
+      "apartados": ["5.Trece.1", "5.Trece.2", "5.Trece.3", "5.Trece.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 5,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 280,
+        "unidad": "sujeto pasivo que cumple los requisitos (en tributación conjunta, cada contribuyente de la unidad familiar que cumpla los requisitos)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La instalación debe realizarse en la vivienda habitual del contribuyente.",
+        "Los sistemas instalados deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+        "La base son las cantidades efectivamente satisfechas por la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
+        "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito, a instaladores habilitados que realicen la instalación; no da derecho la deducción lo satisfecho en dinero de curso legal.",
+        "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007.",
+        "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que se sufragó la instalación debe aportarse por la OVI el presupuesto analizado, la factura o facturas del instalador habilitado y los justificantes de pago por la totalidad del coste.",
+        "Si la inversión la efectúa una comunidad de propietarios, debe aportarse un certificado de su representante legal con las aportaciones económicas de cada comunero.",
+        "En edificios en régimen de propiedad horizontal, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios.",
+        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo; en edificios en propiedad horizontal, el representante legal de la comunidad o persona autorizada.",
+        "Debe constar en la declaración tributaria del sujeto pasivo la referencia al código de la instalación proporcionado por la OVI en el certificado de registro."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 280 euros por sujeto pasivo"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 280 euros es anual por sujeto pasivo aunque se realicen varias instalaciones en el mismo ejercicio ni si se computa por vivienda.",
+          "caso": "Dos instalaciones en la misma vivienda habitual en 2024 con 6.000 euros satisfechos cada una: no se sabe si la deducción se limita a 280 euros en total o a 280 euros por instalación."
+        },
+        {
+          "texto": "El texto no resuelve el tratamiento de las cantidades pagadas en un ejercicio distinto del de la finalización de la instalación ni el de los pagos aplazados.",
+          "caso": "Presupuesto pagado al 50 % en 2023 y liquidado en 2024: no se sabe si la deducción se practica íntegra en 2024 o se reparte por las cantidades satisfechas en cada ejercicio."
+        },
+        {
+          "texto": "El texto no precisa qué ocurre cuando varios comuneros satisfacen aportaciones y alguno no cumple los requisitos, pues la deducción se atribuye «en el porcentaje que le corresponda en la comunidad de propietarios».",
+          "caso": "Comunidad de propietarios con dos viviendas al 50 % donde solo uno de los propietarios tiene la vivienda como habitual: no se aclara si el otro puede deducir el 50 % del total o solo el 50 % imputable a quien cumple."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no distingue entre tributación individual y conjunta: fija un límite por sujeto pasivo, que se recoge en cuantia.tope_por_unidad, sin tope_conjunta propio ni regla de reparto entre los contribuyentes de la unidad familiar."
+    }
+  ]
+}

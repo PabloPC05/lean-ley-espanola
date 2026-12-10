@@ -1,0 +1,54 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "alta",
+      "motivo": "El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true)."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "alta",
+      "motivo": "se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "severidad": "alta",
+      "motivo": "La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "incompatible_con incluye adquisicionRehabilitacionViviendasAldeasModelo, que no consta en el art. 5.Dieciocho (el número 5 solo declara la incompatibilidad con la deducción de instalaciones de climatización/ACS renovables); la segunda incompatibilidad solo aparece en la guía AEAT, con el matiz 'sobre las mismas cantidades invertidas', que la ficha no recoge."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "severidad": "media",
+      "motivo": "Misma incompatibilidad ampliada respecto del texto legal (solo la de climatización/ACS consta en el número 5 de la ley), sin el matiz de la guía de que opera 'sobre las mismas cantidades invertidas'."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "severidad": "media",
+      "motivo": "condiciones vacío: la ley impone requisitos esenciales que la ficha no recoge — medios de pago trazables y exclusión del efectivo (núm. 2), presentación previa en el Registro de certificado inscrito, informe técnico, facturas y justificantes (núm. 3), número de inscripción en la declaración (núm. 4) y requisitos de la obra: permisos y salto de una letra en ambas escalas (núm. 1.b)."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "severidad": "media",
+      "motivo": "condiciones vacío: omite los mismos requisitos documentales y de pago de los números 2, 3 y 4, además de que la letra b) solo cubre el certificado que justifica el salto de letra y sus tasas de inscripción."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "obrasMejoraEficienciaEnergetica",
+      "criterio": "prorrateoBasePorTitularidad",
+      "valido": true,
+      "nota": "Es una ambigüedad real: la ley no aborda el prorrateo en la letra a) (solo prorratea expresamente en la b)), pero la lectura adoptada proviene de la guía AEAT y no del texto legal, el caso planteado es impreciso porque el núm. 2 ('cantidades efectivamente satisfechas') ya limita la base a lo pagado por cada contribuyente, y el cambio se_prorratea: false contradice la lectura adoptada."
+    },
+    {
+      "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "criterio": "limitePorCertificadoIndependiente",
+      "valido": true,
+      "nota": "Ambigüedad real: 'límite único de 150 €' no precisa si el límite es por certificado o por contribuyente y ejercicio; la lectura adoptada (un límite de 150 € por certificado e inscripción independiente, según la guía AEAT) es razonable y coherente con 'del porcentaje de titularidad de la vivienda' en singular."
+    }
+  ]
+}

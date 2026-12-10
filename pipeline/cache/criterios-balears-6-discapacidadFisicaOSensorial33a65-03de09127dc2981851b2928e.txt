@@ -1,0 +1,35 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "acumulacionLetrasAyC",
+      "pregunta": "El texto no dice si las deducciones de las letras a), b) y c) se acumulan cuando una misma persona tiene a la vez discapacidad física o sensorial y psíquica.",
+      "lectura_adoptada": "La ficha reconoce una sola deducción de 88 euros por persona, con independencia de que acumule varios tipos de minusvalía.",
+      "lectura_alternativa": "Las letras a) y c) se suman porque responden a naturalezas distintas de la minusvalía, de modo que esa misma persona percibe 88 euros por la física y otros 165 por la psíquica.",
+      "cambios": {
+        "incrementos": [
+          {
+            "dato": "grado_discapacidad_psiquica",
+            "comparacion": "desde",
+            "valor": 33,
+            "importe": 165
+          }
+        ]
+      },
+      "caso": "Persona con minusvalía física del 40 % y psíquica del 40 %: con la ficha deduce 88 euros; con la lectura acumulativa deduciría 88 + 165 = 253 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "atribucionSubjetivaDelImporte",
+      "pregunta": "El apartado 2 solo reparte la deducción entre cónyuges con derecho al mínimo por descendientes y no dice qué contribuyente la aplica cuando la persona con discapacidad es un ascendiente u otro miembro de la unidad familiar.",
+      "lectura_adoptada": "La ficha fija una deducción única por cada persona con discapacidad, que aplica el declarante por el miembro que convive con él.",
+      "lectura_alternativa": "La deducción la aplicaría el propio miembro con discapacidad en su declaración, o incluso ambos, al ser sujetos distintos.",
+      "cambios": {},
+      "caso": "Abuelo con discapacidad del 70 % que convive con el contribuyente que tributa individualmente: tanto si la aplica el contribuyente como si la aplica el abuelo en su propia declaración, la deducción es de 165 euros; el texto no permite leer que sean 330 en una misma declaración, y en todo caso la duda es de imputación, no de importe."
+    }
+  ]
+}
+```

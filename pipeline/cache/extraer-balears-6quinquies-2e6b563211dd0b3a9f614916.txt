@@ -1,0 +1,100 @@
+```json
+{
+  "articulo": "6quinquies",
+  "deducciones": [
+    {
+      "id": "gastosAscendientesMayores",
+      "nombre": "Gastos de residencia, centro de día y cuidado de mayores de 65 años",
+      "apartados": ["6quinquies.1", "6quinquies.2", "6quinquies.3", "6quinquies.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": 660,
+        "unidad": "persona mayor de 65 años por la que se satisfacen los gastos (el contribuyente o cada uno de sus ascendientes)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "Los gastos se satisfacen durante el ejercicio por servicios prestados al contribuyente o a cada uno de sus ascendientes mayores de 65 años.",
+        "Los servicios deben consistir en estancias en residencias o centros de día, servicio de custodia, servicio de comedor y actividades en centros de día, o contratación laboral de una persona para cuidar de la persona mayor.",
+        "Los ascendientes a cargo deben dar lugar al derecho del contribuyente a aplicar el mínimo por ascendientes del artículo 59 de la Ley 35/2006.",
+        "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el caso de deducción de los gastos de contratación laboral, la persona contratada debe estar dada de alta en la Seguridad Social.",
+        "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis de este texto refundido."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 %, con un límite de 660 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "no puede superar el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto se contradice sobre el reparto: el apartado 3 dice que, respecto de ascendientes comunes, cada contribuyente «se podrá aplicar la deducción íntegramente», mientras que el apartado 5 ordena el prorrateo por partes iguales solo cuando se trata de «descendientes comunes a su cargo».", "caso": "Dos hermanos con la misma madre interna en una residencia y declaración individual: ¿660 euros cada uno (apartado 3) o 330 euros cada uno (apartado 5)?"},
+        {"texto": "No se aclara si el límite de 660 euros es por cada persona (contribuyente o ascendiente) cuyos gastos se satisfacen o un máximo total por declaración.", "caso": "Contribuyente que paga residencia para dos ascendientes: ¿tope de 1.320 euros (660 por cada uno) o de 660 euros en total?"},
+        {"texto": "El apartado 5 solo prevé el prorrateo en declaración individual, sin decir qué ocurre en tributación conjunta con dos contribuyentes con derecho respecto de las mismas personas.", "caso": "Matrimonio en tributación conjunta que paga el centro de día de la madre de uno de ellos: ¿se aplica la deducción una sola vez o duplicada?"}
+      ]
+    },
+    {
+      "id": "gastosMayoresConDiscapacidad",
+      "nombre": "Gastos de residencia, centro de día y cuidado con discapacidad reconocida",
+      "apartados": ["6quinquies.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": 660,
+        "unidad": "persona con discapacidad por la que se satisfacen los gastos (el contribuyente o la persona a su cargo)",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El contribuyente debe tener un grado de discapacidad reconocido del 33 % o superior, o tener a su cargo personas con un grado de discapacidad reconocido del 33 % o superior.",
+        "El contribuyente debe tener derecho a aplicar cualquiera de los componentes del mínimo por discapacidad del artículo 60 de la Ley 35/2006.",
+        "Deben verificarse los requisitos de los servicios y del medio de pago de las letras del apartado 1 y de las letras del apartado 2.",
+        "En el caso de deducción de los gastos de contratación laboral, la persona contratada debe estar dada de alta en la Seguridad Social.",
+        "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis de este texto refundido."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción en la cuota íntegra autonómica por la cuantía correspondiente al 40 %, con un límite de 660 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "no puede superar el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El apartado 4 no fija cuantía propia ni precisa a quién deben prestarse los servicios en el caso de discapacidad: se remite a los apartados 1 y 2, cuyo apartado 1 habla de servicios al contribuyente o a sus ascendientes mayores de 65 años.", "caso": "Contribuyente con discapacidad del 40 % que contrata una persona cuidadora para sí mismo sin ser mayor de 65 años: ¿aplica el 40 % con el límite de 660 euros por esa contratación?"},
+        {"texto": "No se concreta si el límite de 660 euros se multiplica por cada persona con discapacidad a cargo.", "caso": "Contribuyente con dos personas a cargo con discapacidad reconocida: ¿1.320 euros de tope o 660 euros en total?"}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "6quinquies.6", "motivo": "Solo establece una incompatibilidad con la deducción del artículo 6 bis: no contiene cuantía, base ni límite de renta expresable en los campos de la ficha; se recoge como requisito en las fichas."}
+  ]
+}
+```

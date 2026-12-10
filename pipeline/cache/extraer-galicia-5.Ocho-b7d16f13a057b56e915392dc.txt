@@ -1,0 +1,67 @@
+{
+  "articulo": "5.Ocho",
+  "deducciones": [
+    {
+      "id": "nuevasTecnologiasHogares",
+      "nombre": "Gastos de conexión a internet de alta velocidad en el hogar",
+      "apartados": ["5.Ocho"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 100,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
+        "Solo puede aplicarse en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
+        "La línea no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora y el contrato con la compañía anterior se realizó en otro ejercicio.",
+        "No se aplica si el contribuyente mantiene simultáneamente otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo se aplica al conjunto de todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite máximo de 100 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si las «cantidades satisfechas» incluyen los impuestos indirectos que gravan la cuota de alta y las cuotas mensuales.",
+          "caso": "Una cuota mensual de 40 euros más 8,40 euros de IVA: la deducción sería 12 euros (solo la cuota) o 14,52 euros (cuota más IVA), con el tope de 100 euros aplicado después."
+        },
+        {
+          "texto": "El texto no define qué se entiende por «líneas de alta velocidad», por lo que no fija un umbral de velocidad ni una tecnología concreta.",
+          "caso": "Un contrato de fibra de 100 Mbps y otro de 1 Gbps: la norma no permite decidir con su solo texto si ambos son «alta velocidad» a efectos de la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "arrastre_ejercicios",
+      "motivo": "la única referencia a otros ejercicios sirve para excluir la deducción (cambio de compañía con contrato anterior en otro ejercicio y líneas contratadas en ejercicios anteriores), no para permitir aplicar cantidades no deducidas en ejercicios posteriores"
+    },
+    {
+      "disparador": "limite_conjunto",
+      "motivo": "el apartado d) unifica el límite máximo respecto a todas las cantidades satisfechas en el ejercicio, sin distinguir tributación individual y conjunta ni dar un tope por contribuyente"
+    }
+  ]
+}

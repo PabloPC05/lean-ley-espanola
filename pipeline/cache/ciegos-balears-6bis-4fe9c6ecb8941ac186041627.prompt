@@ -1,0 +1,79 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- deduccionCuidadoDescendientesMenoresSeisAnios: Deducción por gastos de cuidado de descendientes menores de seis años. Una unidad es: no aplica (usa 1). Colectivo o condiciones: Los gastos deben corresponder a estancias en escuelas infantiles o guarderías, a servicio de custodia, comedor o actividades extraescolares en centros educativos, o a la contratación laboral de una persona para cuidar del menor.; Los descendientes o acogidos deben ser menores de seis años.; Los contribuyentes deben desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de actividades económicas.; El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.; En el supuesto de contratación de una persona empleada, esta debe estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.; Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, si nacen o son adoptados a lo largo del año, o si los menores son acogidos a lo largo del año, el límite máximo de la deducción se prorratea por los días en que han sido menores de seis años.
+- deduccionCuidadoDescendientesCincuentaPorCiento: Deducción por gastos de cuidado de descendientes menores de seis años para determinados colectivos. Una unidad es: no aplica (usa 1). Colectivo o condiciones: La edad y el grado de discapacidad son los del contribuyente.; También tiene derecho el contribuyente que tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas.; También tiene derecho el trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia que corresponda un mínimo de 183 días a lo largo del periodo impositivo.; La familia numerosa o monoparental debe integrarse en los términos de los artículos 6 y 7.7 de la Ley 8/2018, de 13 de julio.; Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.; Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años.
+- deduccionCuidadoDescendientesFamiliaNumerosa: Deducción por gastos de cuidado de descendientes menores de seis años, familia numerosa. Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.; Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.; Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años.
+- deduccionCuidadoDescendientesFamiliaNumerosaEspecial: Deducción por gastos de cuidado de descendientes menores de seis años, familia numerosa de categoría especial. Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.; Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.; Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años.
+- deduccionCuidadoDescendientesFamiliaMonoparental: Deducción por gastos de cuidado de descendientes menores de seis años, familia monoparental. Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente debe integrar una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 13 de julio.; Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo y se aplica sin perjuicio de lo establecido en los apartados 3, 4 y 5.; Los gastos que dan derecho son los del apartado 1 y los descendientes o acogidos deben ser menores de seis años.
+
+Texto oficial del artículo 6bis (Illes Balears):
+<<<
+1\. Se establece una deducción del 40 %, con un límite de 660 euros, del importe anual satisfecho por los gastos derivados de la prestación de los siguientes servicios a descendientes o acogidos menores de seis años:
+
+a) Estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.
+
+b) Servicio de custodia, servicio de comedor y actividades extraescolares de niños y niñas de tres a seis años en centros educativos.
+
+c) Contratación laboral de una persona para cuidar del menor.
+
+2\. Para poder aplicar esta deducción se tienen que cumplir los requisitos siguientes:
+
+a) Que los contribuyentes desarrollen actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.
+
+b) Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+c) Que el pago de los gastos que dan derecho a la deducción se haga mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+3\. En el supuesto de deducción de los gastos de la contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.
+
+4\. Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.
+
+5\. Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, el límite máximo de la deducción se tiene que prorratear por la suma del número de días en qué los descendientes o acogidos hayan sido menores de seis años durante el año natural. También se tiene que prorratear de la misma forma el límite máximo de la deducción si los descendientes han nacido o han sido adoptados a lo largo del año, o si los menores han sido acogidos a lo largo del año.
+
+6\. Cuando el contribuyente sea menor de 36 años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, madre o padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 13 de julio, de apoyo a las familias, o una familia monoparental de las que prevé el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que corresponda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se puede deducir el 50 % de los importes satisfechos en el periodo impositivo, con un máximo de 900 euros anuales, siempre que se cumplan los requisitos establecidos en los apartados 1 y 2 de este artículo, y sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5 anteriores.
+
+Sin embargo, en el supuesto de familias numerosas o monoparentales, los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %, y, en el caso particular de familias numerosas de categoría especial, un 30 %.
+
+> <small>Se modifica el apartado 6 por la disposición final 3 de la Ley 3/2025, de 4 de julio. Ref. BOE-A-2025-15047#df-3</small>
+> <small>Se añade por el art. 6 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica el apartado 1 por la disposición final 4.14 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 2 por la disposición final 2.10 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

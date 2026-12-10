@@ -1,0 +1,59 @@
+{
+  "articulo": "5.Once",
+  "deducciones": [
+    {
+      "id": "inversionEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones de entidades del segmento de empresas en expansión del mercado alternativo bolsista",
+      "apartados": ["5.Once.1", "5.Once.2", "5.Once.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 4000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "deducción total calculada, prorrateada en cuatro ejercicios",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": ["5.Nueve", "5.Diez"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 4,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.",
+        "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+        "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.",
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+        "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento de tres años, contado desde la fecha de adquisición de la participación.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "El incumplimiento de los requisitos comporta la pérdida del beneficio fiscal."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "y con un límite de 4.000 euros"},
+        {"campo": "reparto_ejercicios", "literal": "se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes"}
+      ],
+      "dudas": [
+        {"texto": "El texto fija el límite de 4.000 euros sobre la deducción total calculada y a la vez ordena prorratearla en cuatro ejercicios, sin decir si el límite se aplica al total o a cada ejercicio.", "caso": "Inversión de 40.000 euros: si el límite se aplica al total, la deducción es 4.000 y se deduce 1.000 al año; si se aplica a cada ejercicio, no opera, porque el 15 % prorrateado es 1.500 al año."},
+        {"texto": "El texto no dice qué ocurre con las partes ya deducidas si se incumple el requisito de mantenimiento de tres años o si la deducción resulta incompatible con las de los apartados 9 y 10.", "caso": "Contribuyente que deduce la primera anualidad y vende las acciones al segundo año: el texto solo dice que el incumplimiento comporta la pérdida del beneficio, sin regular la regularización."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Once.3", "motivo": "Solo establece la pérdida del beneficio fiscal por incumplimiento de los requisitos, sin contener una regla de cuantía, base o límite comprobable."}
+  ],
+  "disparadores_no_aplicables": [
+    {"disparador": "incompatibilidad", "motivo": "Se recoge en incompatible_con con las deducciones de los apartados 9 y 10; no genera ninguna regla de cálculo."},
+    {"disparador": "ejercicios siguientes", "motivo": "El reenvío a los tres ejercicios siguientes es un prorrateo de la deducción (reparto_ejercicios), no un arrastre de excesos por insuficiencia de cuota."}
+  ]
+}

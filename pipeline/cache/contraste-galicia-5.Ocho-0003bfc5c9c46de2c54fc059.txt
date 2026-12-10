@@ -1,0 +1,53 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "que": "La ficha deja el tope conjunto sin fijar (tope_conjunta: null), mientras que la guía fija el límite máximo en 100 euros tanto en tributación individual como en conjunta, sin duplicarlo por declarar dos cónyuges.",
+      "cita_guia": "El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "criterio": "prorrateoGananciales",
+      "pregunta": "La ley fija un límite de 100 euros sin decir cómo se reparte entre los cónyuges cuando el matrimonio es en gananciales y el contrato de la línea está a nombre de uno solo de ellos.",
+      "lectura_guia": "El prorrateo es obligatorio: cada cónyuge deduce como máximo 50 euros aunque el contrato esté a nombre de uno solo, y solo si cada uno es titular de su propia línea puede cada uno aplicar los 100 euros completos.",
+      "lectura_otra": "El cónyuge titular del contrato, o quien satisface el gasto, aplica íntegro el límite de 100 euros y el otro cónyuge no deduce nada.",
+      "cambios_para_guia": {
+        "se_prorratea": true,
+        "cuantia.tope_individual": 50,
+        "cuantia.tope_conjunta": 100
+      },
+      "cambios_para_otra": {
+        "se_prorratea": false,
+        "cuantia.tope_individual": 100
+      },
+      "caso": "Contrato de 500 euros a nombre de un solo cónyuge en sociedad de gananciales: el 30% son 150 euros; con la guía el tope de 100 se reparte en 50 euros para cada cónyuge, con la otra lectura el titular deduce 100 euros y el otro 0.",
+      "cita_guia": "con independencia de que el contrato esté a nombre de uno solo de ellos."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 500,
+        "conjunta": true,
+        "compartida": true,
+        "cotitulares": 1
+      },
+      "importe": 50,
+      "cita_guia": "con independencia de que el contrato esté a nombre de uno solo de ellos."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "datos": {
+        "gasto": 1000,
+        "compartida": true,
+        "cotitulares": 2
+      },
+      "importe": 200,
+      "cita_guia": "No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción."
+    }
+  ]
+}

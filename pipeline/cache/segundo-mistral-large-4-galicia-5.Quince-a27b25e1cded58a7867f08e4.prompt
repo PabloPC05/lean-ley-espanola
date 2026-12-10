@@ -1,0 +1,185 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: Criterios sin fuente AEAT: inversionEmpresasActividadesAgrarias.limiteConjuntoPorContribuyente
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "inversionEmpresasActividadesAgrarias",
+  "nombre": "Inversión en empresas que desarrollan actividades agrarias",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 20,
+   "base_maxima": null,
+   "tope_individual": null,
+   "tope_conjunta": 20000,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [
+   {
+    "criterio": "topeUnidadFamiliarVsPorDeclarante",
+    "pregunta": "La ley dice «límite conjunto de 20.000 euros» sin precisar si el tope se comparte entre los miembros de la unidad familiar o se aplica a cada contribuyente.",
+    "lectura_adoptada": "El tope es único para toda la unidad familiar, con independencia de cuántos miembros hayan invertido. (la de la AEAT)",
+    "lectura_alternativa": "El tope es de 20.000 euros por declarante, de modo que dos cónyuges que tributan separadamente pueden deducir hasta 40.000 euros entre ambos.",
+    "cambios": {
+     "cuantia": {
+      "tipo": "porcentual",
+      "porcentaje": 20,
+      "base_maxima": null,
+      "tope_individual": 20000,
+      "tope_conjunta": null,
+      "tope_por_unidad": null,
+      "unidad": null,
+      "tope_cuota_porcentaje": null
+     }
+    },
+    "caso": "Matrimonio en separación de bienes en el que cada cónyuge aporta 60.000 euros a una sociedad de fomento forestal: el 20 % son 12.000 euros por cabeza (24.000 en total); con la guía la unidad familiar deduce 20.000 euros, con la otra lectura 24.000 euros.",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html",
+    "fuente_fecha": "2026-12-10"
+   },
+   {
+    "criterio": "topeConjuntoLimitaLaDeduccion",
+    "pregunta": "La ley no aclara si el límite conjunto de 20.000 euros acota la cuota que se deduce o la base de la inversión sobre la que se aplica el 20 %.",
+    "lectura_adoptada": "Los 20.000 euros son el límite máximo de la deducción, de modo que la inversión puede llegar a 100.000 euros. (la de la AEAT)",
+    "lectura_alternativa": "Los 20.000 euros acotan las cantidades invertidas con derecho a deducción, de modo que la cuota deducible máxima sería el 20 % de 20.000, es decir 4.000 euros.",
+    "cambios": {
+     "cuantia": {
+      "tipo": "porcentual",
+      "porcentaje": 20,
+      "base_maxima": 20000,
+      "tope_individual": null,
+      "tope_conjunta": null,
+      "tope_por_unidad": null,
+      "unidad": null,
+      "tope_cuota_porcentaje": null
+     }
+    },
+    "caso": "Aportación de 150.000 euros a una cooperativa agraria: el 20 % son 30.000 euros; con la guía la deducción queda en 20.000 euros, con la otra lectura la base se recorta a 20.000 euros y la deducible es 4.000 euros.",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html",
+    "fuente_fecha": "2026-12-10"
+   },
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "limiteConjuntoPorContribuyente",
+    "pregunta": "El texto califica el límite de 20.000 euros de «conjunto» sin decir si se comparte entre todos los contribuyentes que invierten en la misma operación o si cada uno tiene el suyo.",
+    "lectura_adoptada": "Los 20.000 euros son un tope único compartido por todos los contribuyentes que invierten, de modo que la unidad familiar en su conjunto no deduce más de 20.000 euros.",
+    "lectura_alternativa": "«Conjunto» se refiere solo a la suma de las modalidades de inversión de las letras a), b) y c) de cada contribuyente, y cada contribuyente tiene su propio límite de 20.000 euros en su cuota íntegra autonómica.",
+    "cambios": {
+     "cuantia.tope_individual": 20000,
+     "cuantia.tope_conjunta": null
+    },
+    "caso": "Dos hermanos no casados entre sí invierten 200.000 euros cada uno en la ampliación de capital de la misma cooperativa agraria y el 20 % son 40.000 euros por cabeza: con la ficha deducen 20.000 euros entre los dos; con la lectura alternativa cada uno deduce 20.000, es decir 40.000 euros en total."
+   }
+  ],
+  "incompatible_con": [
+   "5.Nueve",
+   "5.Diez",
+   "5.Once"
+  ],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Quince):
+<<<
+Quince. Deducción por inversión en empresas que desarrollen actividades agrarias.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, el 20 % de las cantidades o, en caso de aportaciones no dinerarias, del valor de los bienes que destinen en el ejercicio a las siguientes inversiones:
+
+a) Adquisición de capital social a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital, así como cualquier aportación a reservas en:
+
+1.º Sociedades de fomento forestal reguladas en la Ley 7/2012, de 28 de junio, de montes de Galicia, y otro tipo de sociedades de gestión conjunta.
+
+2.º Entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra que tengan por objeto exclusivo actividades agrarias.
+
+3.º Entidades que tengan por objeto la movilización o recuperación de las tierras agrarias de Galicia al amparo de los instrumentos previstos en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+b) Préstamos realizados a favor de las mismas entidades citadas en la letra a) anterior, así como garantías que el contribuyente constituya personalmente a favor de estas entidades.
+
+c) Aportaciones que los socios capitalistas realicen a cuentas en participación constituidas para el desarrollo de actividades agrarias y en las que el partícipe gestor sea alguna de las entidades citadas en la letra a) anterior.
+
+2\. Para tener derecho a estas deducciones deberán cumplirse los siguientes requisitos:
+
+a) Las operaciones a las que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual debe especificarse la identidad de los contribuyentes que pretendan aplicar esta deducción y el importe de la operación respectiva.
+
+b) Las inversiones realizadas deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cinco años, computado a partir del día siguiente a la fecha en que se formalice la operación en escritura pública. En caso de operaciones de financiación, el plazo de vencimiento deberá ser superior o igual a cinco años, sin que se pueda amortizar una cantidad superior al 20 % anual del importe de la principal. Durante ese mismo plazo de cinco años deben mantenerse las garantías constituidas.
+
+c) El contribuyente puede formar parte del consejo de administración de la sociedad en que materializó la inversión, pero en ningún caso puede llevar a cabo funciones ejecutivas ni de dirección durante un plazo de diez años, ni puede mantener una relación laboral con la entidad objeto de la inversión durante ese mismo plazo, excepto en el caso de sociedades laborales o sociedades cooperativas.
+
+Esta deducción es incompatible con las recogidas en los números nueve, diez y once de este artículo.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por inversión en empresas que desarrollen actividades agrarias 
+Normativa: Art. 5.Quince Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantías y límite máximo de la deducción
+
+El 20 por 100 de las cantidades invertidas o, en caso de aportaciones no dinerarias, del valor de los bienes que destinen en el ejercicio a las siguientes inversiones:
+
+Adquisición de capital social a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital, así como cualquier aportación a reservas en:
+
+1.º Sociedades de fomento forestal reguladas en la Ley 7/2012, de 28 de junio, de montes de Galicia, y otro tipo de sociedades de gestión conjunta.
+
+2.º Entidades agrarias, cooperativas agrarias o de explotación comunitaria de la tierra que tengan por objeto exclusivo actividades agrarias.
+
+3.º Entidades que tengan por objeto la movilización o recuperación de las tierras agrarias de Galicia al amparo de los instrumentos previstos en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+Atención: el concepto de “actividad agraria” será el recogido en la Ley 19/1995, de 4 de julio, de modernización de las explotaciones agrarias (artículo 3.Cinco Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio).
+
+Préstamos realizados a favor de las mismas entidades citadas en la letra a) anterior, así como garantías que el contribuyente constituya personalmente a favor de estas entidades.
+
+Aportaciones que los socios capitalistas realicen a cuentas en participación constituidas para el desarrollo de actividades agrarias y en las que el partícipe gestor sea alguna de las entidades citadas en la letra a) anterior.
+
+El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Las operaciones en las que sea de aplicación la deducción deben formalizarse en escritura pública, en la cual debe especificarse la identidad de los contribuyentes que pretendan aplicar esta deducción y el importe de la operación respectiva.
+
+Las inversiones realizadas deben mantenerse en el patrimonio del contribuyente duran­te un período mínimo de cinco años, computado a partir del día siguiente a la fecha en que se formalice la operación en escritura pública.
+
+En el caso de operaciones de financiación el plazo de vencimiento deberá ser superior o igual a cinco años, sin que se pueda amortizar una cantidad superior al 20 por 100 anual del importe del principal prestado.
+
+Durante ese mismo plazo de cinco años deben mantenerse las garantías constituidas.
+
+El contribuyente puede formar parte del consejo de administración de la sociedad en que materializó la inversión, pero en ningún caso puede llevar a cabo funciones ejecutivas ni de dirección durante un plazo de diez años, ni puede mantener una relación laboral con la entidad objeto de la inversión durante ese mismo plazo, excepto en el caso de sociedades laborales o sociedades cooperativas.
+
+Incompatibilidad
+
+La presente deducción resulta incompatible con la aplicación de las deducciones autonómicas “Por inversión en la adquisición de accio­nes o participaciones sociales en entidades nuevas o de reciente creación”, “Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación”, “Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista” y "Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico".
+
+La incompatibilidad está referida a una misma inversión, es decir, para cada inversión úni­camente se podrá aplicar una deducción (a opción del contribuyente), pero nada impide que si se hacen varias inversiones distintas se pueda aplicar a cada una de ellas la deducción que corresponda.
+
+Importante: una vez introducida por los contribuyentes con derecho a la deducción la información necesaria para su cálculo, será automáticamente trasladada al apartado "Información adicional a la deducción autonómica de Galicia por inversión en empresas que desarrollen actividades agrarias" del Anexo B.11 de la declaración.
+>>>

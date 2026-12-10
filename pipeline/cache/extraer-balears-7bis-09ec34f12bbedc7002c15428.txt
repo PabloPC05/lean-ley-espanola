@@ -1,0 +1,55 @@
+{
+  "articulo": "7bis",
+  "deducciones": [
+    {
+      "id": "altaPrimeraCensoEmpresarios",
+      "nombre": "Deducción por alta censal",
+      "apartados": ["7bis"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1000,
+        "tope": null,
+        "unidad": "contribuyente que causa alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores y genera el derecho en el periodo impositivo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe causar alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores.",
+        "La actividad debe desarrollarse principalmente en el territorio de la comunidad autónoma de las Illes Balears.",
+        "El contribuyente debe mantenerse en el censo durante al menos un año desde el alta.",
+        "La deducción se practica en el periodo impositivo en que se produce el alta en el censo.",
+        "En tributación conjunta, la deducción se aplica íntegramente por cada miembro de la unidad familiar que, en su caso, genere el derecho en el mismo periodo impositivo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "de 1.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no puede superar el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto exige mantenerse en el censo al menos un año desde el alta, pero también ordena practicar la deducción en el periodo impositivo del alta; no dice qué ocurre si el contribuyente causa baja antes de cumplirse el año.",
+          "caso": "Alta el 1 de junio de 2024 y baja en el censo el 1 de enero de 2025: el texto no aclara si se pierde la deducción ya aplicada en 2024 ni si procede regularizar."
+        },
+        {
+          "texto": "No se precisa qué se entiende por que la actividad se desarrolle «principalmente» en las Illes Balears.",
+          "caso": "Contribuyente con alta censal en Mallorca que factura el 55 % fuera de las islas: el texto no permite decidir si cumple el requisito."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

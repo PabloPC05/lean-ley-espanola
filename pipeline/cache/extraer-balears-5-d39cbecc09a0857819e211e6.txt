@@ -1,0 +1,47 @@
+{
+  "articulo": "5",
+  "deducciones": [
+    {
+      "id": "donacionesInvestigacionDesarrolloCientificoOtecnologico",
+      "nombre": "Donaciones para investigación, desarrollo científico o tecnológico e innovación",
+      "apartados": ["5.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": 15
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La donación debe ser dineraria.",
+        "La donación debe realizarse durante el periodo impositivo.",
+        "La donación debe destinarse a financiar la investigación, el desarrollo científico o tecnológico, o la innovación.",
+        "La donataria debe ser la Administración de la comunidad autónoma de las Illes Balears o una entidad instrumental que dependa de ella cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico, o la innovación.",
+        "También encajan como donatarias la Universidad de las Illes Balears, las entidades sin finalidad lucrativa de los artículos 2 y 3 de la Ley 49/2002 cuyo fin exclusivo o principal sea la investigación, el desarrollo científico o tecnológico, o la innovación en el territorio de las Illes Balears y que estén inscritas en el Registro Único de Fundaciones de las Illes Balears, y las entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014.",
+        "La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.",
+        "En el caso de las entidades sin finalidad lucrativa, la consejería competente en materia de investigación, desarrollo científico o tecnológico, o innovación debe declarar mediante resolución que la entidad donataria verifica los requisitos exigidos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 25% de las donaciones dinerarias que se realicen durante el periodo impositivo"},
+        {"campo": "cuantia.tope_cuota_porcentaje", "literal": "hasta el límite del 15% de la cuota íntegra autonómica"}
+      ],
+      "dudas": []
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.2",
+      "motivo": "Solo regula la acreditación documental de la donación y la resolución de la consejería competente; no contiene cuantía ni límite comprobable, sus exigencias quedan recogidas como requisitos de la ficha del apartado 5.1."
+    }
+  ]
+}

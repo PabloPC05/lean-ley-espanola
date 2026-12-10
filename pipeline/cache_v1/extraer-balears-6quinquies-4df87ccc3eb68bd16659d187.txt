@@ -1,0 +1,107 @@
+{
+  "articulo": "6quinquies",
+  "deducciones": [
+    {
+      "id": "gastosCuidadoAscendientesMayores65",
+      "nombre": "Gastos de residencia, centro de día y cuidado de mayores de 65 años",
+      "apartados": ["6quinquies.1", "6quinquies.2", "6quinquies.3", "6quinquies.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Los gastos deben corresponder a estancias en residencias o centros de día, a servicio de custodia, comedor y actividades en centros de día, o a la contratación laboral de una persona para cuidar de la persona mayor.",
+        "Los servicios deben prestarse al contribuyente o a cada uno de sus ascendientes, y en ambos casos la persona atendida debe ser mayor de 65 años.",
+        "Los ascendientes a cargo deben dar lugar al derecho a aplicar el mínimo por ascendientes del artículo 59 de la Ley 35/2006.",
+        "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el caso de la contratación laboral de una persona cuidadora, esta debe estar dada de alta en la Seguridad Social.",
+        "Cuando dos o más contribuyentes tengan derecho a la deducción respecto de ascendientes comunes, cada uno puede aplicarla íntegramente.",
+        "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "por la cuantía correspondiente al 40 %"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "no puede superar el importe de 33.000 euros"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El límite de 660 euros no dice si es por cada persona atendida o para el conjunto de la deducción.",
+          "caso": "Contribuyente que paga 2.000 euros de residencia de su madre y 2.000 de la de su padre: deduciría 660 si el límite es global o 1.320 si es por cada ascendiente."
+        },
+        {
+          "texto": "El apartado 3 permite aplicar la deducción íntegramente a cada contribuyente con derecho respecto de ascendientes comunes, mientras que el apartado 5 ordena el prorrateo por partes iguales respecto de descendientes comunes.",
+          "caso": "Dos hermanos que declaran individualmente y sostienen los gastos de la misma madre: cada uno deduce 660 íntegros o 330 por prorrateo."
+        }
+      ]
+    },
+    {
+      "id": "gastosCuidadoPersonasConDiscapacidad",
+      "nombre": "Gastos de residencia, centro de día y cuidado de personas con discapacidad",
+      "apartados": ["6quinquies.4", "6quinquies.2", "6quinquies.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe tener un grado de discapacidad reconocido del 33 % o superior, o tener a su cargo personas con un grado de discapacidad reconocido del 33 % o superior.",
+        "Deben verificarse los requisitos de las letras de los apartados 1 y 2, incluidos el destino del gasto, la forma de pago y, en su caso, el alta en la Seguridad Social de la persona cuidadora.",
+        "El contribuyente debe tener derecho a aplicar cualquiera de los componentes del mínimo por discapacidad del artículo 60 de la Ley 35/2006.",
+        "Los gastos deben corresponder a estancias en residencias o centros de día, a servicio de custodia, comedor y actividades en centros de día, o a la contratación laboral de una persona cuidadora.",
+        "La deducción es incompatible con la deducción por gastos relativos a descendientes o acogidos menores de seis años por motivos de conciliación del artículo 6 bis."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "por la cuantía correspondiente al 40 %"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "no puede superar el importe de 33.000 euros"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 660 euros se aplica por cada persona con discapacidad a cargo o una sola vez por el conjunto de la deducción.",
+          "caso": "Contribuyente con dos hijos con discapacidad a cargo, con 3.000 euros de gastos de centro de día de cada uno: deduciría 660 si el límite es único o 1.320 si es por persona."
+        },
+        {
+          "texto": "El apartado 4 remite a los requisitos de los apartados 1 y 2, cuyo apartado 1 exige personas mayores de 65 años, sin precisar si ese requisito de edad se sustituye por el de discapacidad o se suma a él.",
+          "caso": "Contribuyente de 40 años con discapacidad reconocida que paga su propio centro de día: encaja en el apartado 4, pero no cumple la letra del apartado 1."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6quinquies.5",
+      "motivo": "Ordena el prorrateo por partes iguales entre contribuyentes con derecho respecto de descendientes comunes a su cargo, colectivo que no es el regulado en el artículo (contribuyente o ascendientes), y contradice el apartado 3, que permite a cada contribuyente aplicar la deducción íntegramente respecto de ascendientes comunes; el texto no permite determinar qué regla de reparto rige y la ficha no puede fijar se_prorratea sin contradecir uno de los dos apartados."
+    }
+  ]
+}

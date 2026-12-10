@@ -1,0 +1,99 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "arrendamientoViviendaHabitual",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": null,
+  "tope_individual": 530,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": false,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "menor_que",
+    "valor": 36
+   },
+   {
+    "dato": "edad",
+    "comparacion": "mayor_que",
+    "valor": 65
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe ser arrendatario de una vivienda habitual situada en el territorio de las Illes Balears.",
+  "El contribuyente mayor de sesenta y cinco años no debe ejercer ninguna actividad laboral o profesional.",
+  "La vivienda arrendada debe ser la vivienda habitual del contribuyente y estar ocupada efectivamente por este.",
+  "La duración del contrato de arrendamiento debe ser igual o superior a un año.",
+  "Durante al menos la mitad del periodo impositivo, ni el contribuyente ni ninguno de los miembros de su unidad familiar deben ser titulares del pleno dominio o de un derecho real de uso o disfrute de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada, salvo que la otra vivienda esté ubicada fuera de las Illes Balears o en otra isla, o que genere rendimientos del capital inmobiliario durante el mismo periodo impositivo.",
+  "El contribuyente no debe tener derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.",
+  "En caso de tributación conjunta solo pueden beneficiarse de la deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones, y por el importe de las cuantías efectivamente satisfechas por estos."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el máximo de 530 euros anuales opera por contribuyente o una sola vez por unidad familiar cuando se tributa conjuntamente y varios miembros cumplen las condiciones. Caso: Matrimonio en tributación conjunta, ambos menores de 36 años y arrendatarios de la misma vivienda, que satisfacen 6.000 euros de alquiler: ¿la deducción es 530 euros o 1.060 euros (530 por cada contribuyente con derecho)?
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (3bis):
+<<<
+1\. Los contribuyentes menores de treinta y seis años, y también los mayores de sesenta y cinco años que no ejerzan ninguna actividad laboral o profesional, que sean arrendatarios de una vivienda habitual en el territorio de las Illes Balears pueden deducir, de la cuota íntegra autonómica, el 15 % de los importes satisfechos en el periodo impositivo, con un máximo de 530 euros anuales, siempre que se cumplan los siguientes requisitos:
+
+a) Que se trate del arrendamiento de la vivienda habitual del contribuyente, ocupada efectivamente por este, y que la duración del contrato de arrendamiento sea igual o superior a un año.
+
+b) Que, durante al menos la mitad del periodo impositivo, ni el contribuyente ni ninguno de los miembros de su unidad familiar sean titulares, del pleno dominio o de un derecho real de uso o disfrute, de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada, excepto en los casos en que la otra vivienda esté ubicada fuera de las Illes Balears o en otra isla, o genere, por el contribuyente o el resto de miembros de su unidad familiar, rendimientos del capital inmobiliario durante el mismo periodo impositivo.
+
+c) Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.
+
+2\. La aplicación de esta deducción exige que la base imponible total del contribuyente no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el de tributación individual. En caso de tributación conjunta, solo se pueden beneficiar de esta deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones establecidas en el apartado anterior y por el importe de las cuantías efectivamente satisfechas por estos.
+
+3\. Cuando el contribuyente sea menor de treinta años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendentes en el impuesto sobre la renta de las personas físicas, o sea el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias, o una familia monoparental de las previstas en el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda durante un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo, con un máximo de 650 euros anuales, siempre que se cumplan los requisitos establecidos en el apartado 1 de este artículo, con los límites de renta a que se refiere el apartado 2 anterior.
+
+Además, en el supuesto de familias numerosas o monoparentales de las previstas en el artículo 7.7 de la citada Ley 8/2018, los límites de renta a que se refiere el apartado 2 de este artículo se incrementarán en un 20 % y, en el caso particular de familias numerosas de categoría especial, en un 30 %.
+
+> <small>Se modifica el apartado 3 por la disposición final 67.1 de la Ley 4/2026, de 11 de junio. Ref. BOE-A-2026-15579#df-67</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.1 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+> <small>Se modifica por el art. 2 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.2 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica el apartado 2 por la disposición final 2.2 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica por la disposición final 2.1 y 2 de la Ley 5/2021, de 28 de diciembre. Ref. BOE-A-2022-807</small>
+> <small>Se modifica por la disposición final 2.2 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+> <small>Se añade por la disposición final 3.1 de la Ley 18/2016, de 29 de diciembre. Ref. BOE-A-2017-558.</small>
+>>>

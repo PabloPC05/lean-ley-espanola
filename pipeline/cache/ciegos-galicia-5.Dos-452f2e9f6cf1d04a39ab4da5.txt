@@ -1,0 +1,46 @@
+{"casos":[
+{"deduccion":"nacimiento300RentaAlta","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":300,"razonamiento":"Base liquidable (BI total − mínimos) = 22.000,01, justo en el umbral del art. 5.Dos.1.a): 300 € × 1 hijo."},
+{"deduccion":"nacimiento300RentaAlta","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":0,"razonamiento":"Un céntimo por debajo del umbral: cae en la letra b) (360 €, y 1.200/2.400 por orden), no en la letra a), luego esta deducción de 300 € no procede."},
+{"deduccion":"nacimiento300RentaAlta","datos":{"unidades":1,"base_imponible":30000,"compartida":true},"importe_esperado":150,"razonamiento":"Renta alta: 300 €; convive con ambos progenitores y el art. 5.Dos.3 obliga a repartir por partes iguales: 300/2 = 150 €."},
+{"deduccion":"nacimiento300RentaAlta","datos":{"unidades":2,"conjunta":true,"base_imponible":35000},"importe_esperado":600,"razonamiento":"Renta alta, dos hijos nacidos en el período (parto simple), en renta alta el orden es indiferente: 300 × 2 = 600 € en la declaración conjunta."},
+
+{"deduccion":"nacimientoPartoMultiple360","datos":{"unidades":2,"base_imponible":22000.01},"importe_esperado":720,"razonamiento":"Parto múltiple en el tramo a) (≥ 22.000,01): 360 € por cada hijo × 2 gemelos = 720 €."},
+{"deduccion":"nacimientoPartoMultiple360","datos":{"unidades":2,"base_imponible":22000.00},"importe_esperado":0,"razonamiento":"En el tramo b) (≤ 22.000) la letra a) no se aplica y su recargo de parto múltiple tampoco: las cuantías son 360/1.200/2.400 por orden del hijo (otras deducciones), aquí 0 €."},
+{"deduccion":"nacimientoPartoMultiple360","datos":{"unidades":3,"conjunta":true,"base_imponible":28000},"importe_esperado":1080,"razonamiento":"Tramo a) con trillizos: 360 × 3 = 1.080 € en tributación conjunta."},
+{"deduccion":"nacimientoPartoMultiple360","datos":{"unidades":2,"base_imponible":24000,"compartida":true},"importe_esperado":360,"razonamiento":"360 × 2 = 720 € que se reparten por partes iguales entre los dos progenitores: 720/2 = 360 €."},
+
+{"deduccion":"nacimientoPrimerHijo360","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":360,"razonamiento":"Base liquidable justo en 22.000,00 (límite de la letra b, incluido): 360 € por ser el primer hijo."},
+{"deduccion":"nacimientoPrimerHijo360","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"22.000,01 supera el límite de la letra b): pasa al tramo a) con 300 €, por lo que esta deducción de 360 € es 0."},
+{"deduccion":"nacimientoPrimerHijo360","datos":{"unidades":1,"base_imponible":12000,"compartida":true},"importe_esperado":180,"razonamiento":"Tramo b), primer hijo: 360 €; convivencia con ambos progenitores → 360/2 = 180 €."},
+{"deduccion":"nacimientoPrimerHijo360","datos":{"unidades":1,"base_imponible":19000,"requisitos":false},"importe_esperado":0,"razonamiento":"No convive con el contribuyente en la fecha de devengo: falta el requisito del art. 5.Dos.1 y la deducción es 0 €."},
+
+{"deduccion":"nacimientoSegundoHijo1200","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":1200,"razonamiento":"Tramo b) en el límite exacto (≤ 22.000) y segundo hijo: 1.200 €."},
+{"deduccion":"nacimientoSegundoHijo1200","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"Un céntimo por encima: en el tramo a) la cuantía es 300 € con independencia del orden, luego no hay 1.200 €."},
+{"deduccion":"nacimientoSegundoHijo1200","datos":{"unidades":1,"base_imponible":15000,"compartida":true},"importe_esperado":600,"razonamiento":"Segundo hijo en tramo b): 1.200 €, repartidos por partes iguales: 1.200/2 = 600 €."},
+{"deduccion":"nacimientoSegundoHijo1200","datos":{"unidades":1,"conjunta":true,"base_imponible":9000},"importe_esperado":1200,"razonamiento":"Segundo hijo, base muy por debajo del umbral, sin reparto por ser declaración conjunta: 1.200 €."},
+
+{"deduccion":"nacimientoTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":2400,"razonamiento":"Tercer hijo en el límite exacto de la letra b): 2.400 €."},
+{"deduccion":"nacimientoTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"22.000,01 entra en la letra a) (300 € sin atender al orden), así que no procede la cuantía de 2.400 €."},
+{"deduccion":"nacimientoTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":13000,"compartida":true},"importe_esperado":1200,"razonamiento":"Tercer hijo en tramo b): 2.400 €; dos progenitores con derecho → 2.400/2 = 1.200 €."},
+{"deduccion":"nacimientoTercerHijoOSiguientes2400","datos":{"unidades":2,"conjunta":true,"base_imponible":18000},"importe_esperado":4800,"razonamiento":"Dos hijos nacidos en el período que son el tercero y el cuarto: 2.400 × 2 = 4.800 € en conjunta."},
+
+{"deduccion":"dosEjerciciosSiguientes300","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":300,"razonamiento":"Uno de los dos ejercicios siguientes, base liquidable justo en 22.000,01 (inicio del tramo 22.000,01–31.000): 300 €, sin atender al orden del hijo."},
+{"deduccion":"dosEjerciciosSiguientes300","datos":{"unidades":1,"base_imponible":31000.00},"importe_esperado":300,"razonamiento":"Límite superior del art. 5.Dos.2.a, que es inclusivo («entre 22.000,01 y 31.000»): 300 €."},
+{"deduccion":"dosEjerciciosSiguientes300","datos":{"unidades":1,"base_imponible":31000.01},"importe_esperado":0,"razonamiento":"Un céntimo por encima de 31.000: fuera del tramo, en los dos ejercicios siguientes no hay deducción (0 €)."},
+{"deduccion":"dosEjerciciosSiguientes300","datos":{"unidades":1,"base_imponible":25000,"compartida":true},"importe_esperado":150,"razonamiento":"Dentro del tramo 300 €, el hijo convive con ambos progenitores: 300/2 = 150 €."},
+
+{"deduccion":"dosEjerciciosSiguientesPrimerHijo360","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":360,"razonamiento":"Uno de los dos ejercicios siguientes, base liquidable justo en 22.000,00 (límite de la letra b, incluido), primer hijo: 360 €."},
+{"deduccion":"dosEjerciciosSiguientesPrimerHijo360","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"22.000,01 sale de la letra b) y entra en la a) (300 €), luego los 360 € son 0."},
+{"deduccion":"dosEjerciciosSiguientesPrimerHijo360","datos":{"unidades":1,"base_imponible":10000,"compartida":true},"importe_esperado":180,"razonamiento":"360 € de la letra b) repartidos por partes iguales entre los dos progenitores: 180 €."},
+{"deduccion":"dosEjerciciosSiguientesPrimerHijo360","datos":{"unidades":1,"conjunta":true,"base_imponible":17000},"importe_esperado":360,"razonamiento":"Tramo b), sin reparto por ser conjunta: 360 €."},
+
+{"deduccion":"dosEjerciciosSiguientesSegundoHijo1200","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":1200,"razonamiento":"Ejercicio siguiente al nacimiento del segundo hijo, base en el límite de 22.000,00: 1.200 €."},
+{"deduccion":"dosEjerciciosSiguientesSegundoHijo1200","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"Con 22.000,01 el art. 5.Dos.2.a fija 300 € sin atender al orden: los 1.200 € del segundo hijo son 0."},
+{"deduccion":"dosEjerciciosSiguientesSegundoHijo1200","datos":{"unidades":1,"base_imponible":8000,"compartida":true},"importe_esperado":600,"razonamiento":"1.200 € de la letra b) del apartado 2, repartidos entre los dos progenitores: 600 €."},
+{"deduccion":"dosEjerciciosSiguientesSegundoHijo1200","datos":{"unidades":1,"base_imponible":14000,"requisitos":false},"importe_esperado":0,"razonamiento":"En el ejercicio siguiente el hijo no convive con el contribuyente en la fecha de devengo: falla el requisito del art. 5.Dos.2 y la deducción es 0."},
+
+{"deduccion":"dosEjerciciosSiguientesTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":22000.00},"importe_esperado":2400,"razonamiento":"Tercer hijo en uno de los dos ejercicios siguientes, base justo en 22.000,00: 2.400 €."},
+{"deduccion":"dosEjerciciosSiguientesTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":22000.01},"importe_esperado":0,"razonamiento":"22.000,01 cae en la letra a) del apartado 2 (300 €), no en la b): 0 € de esta deducción."},
+{"deduccion":"dosEjerciciosSiguientesTercerHijoOSiguientes2400","datos":{"unidades":1,"base_imponible":12000,"compartida":true},"importe_esperado":1200,"razonamiento":"2.400 € de la letra b) del apartado 2, repartidos por partes iguales: 1.200 €."},
+{"deduccion":"dosEjerciciosSiguientesTercerHijoOSiguientes2400","datos":{"unidades":1,"conjunta":true,"base_imponible":16000},"importe_esperado":2400,"razonamiento":"Tercer hijo, base por debajo de 22.000, declaración conjunta sin reparto: 2.400 €."}
+]}

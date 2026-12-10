@@ -1,0 +1,133 @@
+{
+  "articulo": "6bis",
+  "deducciones": [
+    {
+      "id": "gastosDescendientesMenoresSeisAnios",
+      "nombre": "Gastos de guardería, custodia, comedor, actividades extraescolares y cuidador de menores de seis años",
+      "apartados": ["6bis.1", "6bis.2", "6bis.3", "6bis.4", "6bis.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "menor_que", "valor": 6}]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad la tiene que cumplir el descendiente o acogido: la deducción se refiere a descendientes o acogidos menores de seis años.",
+        "Los gastos tienen que derivar de estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.",
+        "Los gastos tienen que derivar del servicio de custodia, del servicio de comedor o de actividades extraescolares de niños y niñas de tres a seis años en centros educativos.",
+        "También se incluye la contratación laboral de una persona para cuidar del menor.",
+        "Los contribuyentes tienen que desarrollar actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.",
+        "El pago de los gastos tiene que hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.",
+        "En el supuesto de gastos de contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.",
+        "Cuando dos contribuyentes tengan derecho a la deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.",
+        "El límite máximo de la deducción se tiene que prorratear por la suma del número de días en que los descendientes o acogidos hayan sido menores de seis años durante el año natural, también si han nacido, han sido adoptados o han sido acogidos a lo largo del año."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 40 %"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 660 euros"},
+        {"campo": "limite_renta.individual", "literal": "Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"},
+        {"campo": "condiciones[0][0].valor", "literal": "acogidos menores de seis años"}
+      ],
+      "dudas": [
+        {"texto": "El texto fija un límite de 660 euros sin decir si es por cada menor o por declaración.", "caso": "Dos hijos escolarizados en guardería: la deducción máxima sería 660 euros si el límite es único y 1.320 euros si es por cada menor."},
+        {"texto": "El prorrateo del límite máximo «por la suma del número de días» en que el menor fue menor de seis años no concreta la fórmula del reparto.", "caso": "Un hijo que cumple seis años el 1 de julio: no se sabe si el límite queda en 660 × 182/365 o en otra proporción."}
+      ]
+    },
+    {
+      "id": "gastosDescendientesMenoresSeisAniosIncrementada",
+      "nombre": "Gastos de menores de seis años incrementada para jóvenes, discapacidad, familia numerosa o monoparental y autónomos",
+      "apartados": ["6bis.6"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 900,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [
+          {"si": [{"dato": "familia_numerosa_especial"}], "aumento_porcentaje": 30},
+          {"si": [{"dato": "familia_numerosa"}, {"dato": "monoparental"}], "aumento_porcentaje": 20}
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "menor_que", "valor": 36},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
+          {"dato": "familia_numerosa"},
+          {"dato": "monoparental"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad de 36 años es la del contribuyente.",
+        "La discapacidad es la del contribuyente: tiene que tener reconocido un grado de discapacidad igual o superior al 33 %.",
+        "Alternativamente, el contribuyente puede tener derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas.",
+        "Alternativamente, el contribuyente puede ser el padre, madre o padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa en los términos del artículo 6 de la Ley 8/2018, de 13 de julio.",
+        "Alternativamente, el contribuyente puede integrar una familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 13 de julio.",
+        "Alternativamente, el contribuyente puede ser un trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social al que corresponda un mínimo de 183 días a lo largo del periodo impositivo.",
+        "Se tienen que cumplir los requisitos de los apartados 1 y 2 del artículo y tenerse en cuenta lo establecido en los apartados 3, 4 y 5.",
+        "Los gastos tienen que ser los de estancias en escuelas infantiles o guarderías, custodia, comedor, actividades extraescolares o contratación de una persona para cuidar del menor.",
+        "El pago de los gastos tiene que hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se puede deducir el 50 % de los importes satisfechos en el periodo impositivo"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 900 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incrementos[0].aumento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, un 30 %"},
+        {"campo": "limite_renta.incrementos[1].aumento_porcentaje", "literal": "los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %"},
+        {"campo": "condiciones[0][0].valor", "literal": "Cuando el contribuyente sea menor de 36 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "tenga reconocido un grado de discapacidad igual o superior al 33 %"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el 50 % con máximo de 900 euros sustituye a la deducción del apartado 1 o se acumula a ella.", "caso": "Contribuyente de 30 años con un hijo de dos años en guardería y 2.000 euros de gasto: no se sabe si la deducción es solo 900 euros o 660 euros del apartado 1 más 900 euros."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

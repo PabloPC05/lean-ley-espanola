@@ -1,0 +1,12 @@
+```json
+{"casos": [
+  {"deduccion": "inversionConstitucionOAmpliacionCapital", "datos": {"gasto": 12000, "unidades": 1}, "importe_esperado": 3600, "razonamiento": "30 % x 12.000 = 3.600, por debajo del tope de 6.000, se deduce entero"},
+  {"deduccion": "inversionConstitucionOAmpliacionCapital", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 6000, "razonamiento": "30 % x 20.000 = 6.000, justo en el tope por ejercicio y contribuyente"},
+  {"deduccion": "inversionConstitucionOAmpliacionCapital", "datos": {"gasto": 20000.01, "unidades": 1}, "importe_esperado": 6000, "razonamiento": "30 % x 20.000,01 = 6.000,003, un céntimo por encima del umbral: se topa en 6.000"},
+  {"deduccion": "inversionConstitucionOAmpliacionCapital", "datos": {"gasto": 50000, "unidades": 2, "conjunta": true}, "importe_esperado": 12000, "razonamiento": "conjunta con dos inversores: 30 % x 50.000 = 15.000, tope 6.000 x 2 contribuyentes = 12.000"},
+  {"deduccion": "inversionSociedadesParticipadasPorInvestigacionOUniversidades", "datos": {"gasto": 20000, "unidades": 1}, "importe_esperado": 10000, "razonamiento": "50 % x 20.000 = 10.000, por debajo del tope de 12.000"},
+  {"deduccion": "inversionSociedadesParticipadasPorInvestigacionOUniversidades", "datos": {"gasto": 24000, "unidades": 1}, "importe_esperado": 12000, "razonamiento": "50 % x 24.000 = 12.000, justo en el tope de 12.000 por ejercicio y contribuyente"},
+  {"deduccion": "inversionSociedadesParticipadasPorInvestigacionOUniversidades", "datos": {"gasto": 24000.01, "unidades": 1}, "importe_esperado": 12000, "razonamiento": "50 % x 24.000,01 = 12.000,005, un céntimo por encima del umbral: se topa en 12.000"},
+  {"deduccion": "inversionSociedadesParticipadasPorInvestigacionOUniversidades", "datos": {"gasto": 18000, "unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "incumple un requisito (p. ej. la sociedad no está participada por centro de investigación o universidad): no hay deducción"}
+]}
+```

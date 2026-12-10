@@ -1,0 +1,54 @@
+{
+  "articulo": "4quinquies",
+  "deducciones": [
+    {
+      "id": "alquilerPorTrasladoTemporalDeIsla",
+      "nombre": "Alquiler de vivienda por traslado temporal a otra isla",
+      "apartados": ["4quinquies.1", "4quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 440,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El traslado temporal debe producirse desde la isla de residencia del contribuyente a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena.",
+        "El arrendamiento debe recaer sobre un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por él.",
+        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente debe identificar al arrendador en la autoliquidación del impuesto.",
+        "El contribuyente debe poder justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles.",
+        "El traslado temporal no puede superar los tres años de duración."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 15 % de los gastos satisfechos"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 440 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere la cuantía de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "y de 52.800 en el caso de tributación conjunta"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara qué umbral de base imponible rige cuando solo uno de los cónyuges se traslada de isla pero la declaración se presenta conjunta.",
+          "caso": "Matrimonio en tributación conjunta con base imponible total de 40.000 euros en el que solo uno de los cónyuges alquila vivienda en otra isla: con el umbral de 52.800 habría deducción y con el de 33.000 no."
+        },
+        {
+          "texto": "El texto no precisa si el máximo de 440 euros opera de forma independiente para cada contribuyente que se traslada en tributación conjunta.",
+          "caso": "Dos cónyuges que se trasladan juntos y soportan 4.000 euros de alquiler cada uno: con máximo por contribuyente deducen 440 cada uno; con máximo único para la unidad familiar deducen 440 en total."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

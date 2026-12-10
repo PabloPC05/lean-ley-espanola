@@ -1,0 +1,23 @@
+```json
+{"casos": [
+  {"deduccion": "arrendamientoViviendasVacias",
+   "datos": {"unidades": 1},
+   "importe_esperado": 500.00,
+   "razonamiento": "1 vivienda × 500 € = 500 €; propiedad al 100 % (sin prorrateo del art. 5.23.2) y la norma no fija límite de renta ni de cuota en este supuesto."},
+
+  {"deduccion": "arrendamientoViviendasVacias",
+   "datos": {"unidades": 3},
+   "importe_esperado": 1500.00,
+   "razonamiento": "3 viviendas × 500 € = 1.500 €; justo en el máximo de tres viviendas del art. 5.23.3.d), que aún se cumple y no recorta la cuantía."},
+
+  {"deduccion": "arrendamientoViviendasVacias",
+   "datos": {"unidades": 4, "requisitos": false},
+   "importe_esperado": 0.00,
+   "razonamiento": "4 viviendas superan el tope de tres del art. 5.23.3.d): un inmueble por encima del límite anula el requisito y la deducción (500 × 4 no procede) = 0 €."},
+
+  {"deduccion": "arrendamientoViviendasVacias",
+   "datos": {"unidades": 2, "conjunta": true},
+   "importe_esperado": 1000.00,
+   "razonamiento": "2 viviendas × 500 € = 1.000 €; en tributación conjunta se agrega el 50 % de cada cónyuge (250 + 250 por vivienda), de modo que la unidad familiar deduce el importe íntegro una sola vez, sin duplicarlo."}
+]}
+```

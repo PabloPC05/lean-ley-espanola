@@ -1,0 +1,43 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- subvencionesEmergenciasProteccionCivil: Subvenciones por daños de emergencias de protección civil. Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas.; Las subvenciones o ayudas deben haber sido otorgadas por la comunidad autónoma de las Illes Balears.; Las subvenciones o ayudas deben compensar daños que lleven causa de emergencias declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio.
+
+Texto oficial del artículo 3ter (Illes Balears):
+<<<
+Se establece una deducción en la cuota íntegra del impuesto a favor de los contribuyentes que integren en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas otorgadas por la comunidad autónoma de las Illes Balears por razón de daños que lleven causa de emergencias que, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil, hayan sido declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil.
+
+El importe de esta deducción será el resultado de aplicar el tipo mediano de gravamen al importe de la subvención en la base liquidable.
+
+> <small>Se añade por la disposición final 2.6 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

@@ -1,0 +1,21 @@
+{"casos": [
+  {"deduccion": "donacionesEntidadesTercerSector",
+   "datos": {"gasto": 100, "unidades": 1, "requisitos": true},
+   "importe_esperado": 25.00,
+   "razonamiento": "100 < 165, base = 100; 25 % de 100 = 25,00"},
+
+  {"deduccion": "donacionesEntidadesTercerSector",
+   "datos": {"gasto": 165, "unidades": 1, "requisitos": true},
+   "importe_esperado": 41.25,
+   "razonamiento": "gasto justo en el tope, base = 165; 25 % de 165 = 41,25"},
+
+  {"deduccion": "donacionesEntidadesTercerSector",
+   "datos": {"gasto": 165.01, "unidades": 1, "requisitos": true},
+   "importe_esperado": 41.25,
+   "razonamiento": "un céntimo por encima del tope: base limitada a 165; 25 % de 165 = 41,25"},
+
+  {"deduccion": "donacionesEntidadesTercerSector",
+   "datos": {"gasto": 500, "unidades": 1, "requisitos": false},
+   "importe_esperado": 0,
+   "razonamiento": "donación a una asociación no inscrita en el registro de Asuntos Sociales (ni art. 2 y 3 L 49/2002 ni art. 9.3 L 27/2014): no es entidad del tercer sector, deducción 0"}
+]}

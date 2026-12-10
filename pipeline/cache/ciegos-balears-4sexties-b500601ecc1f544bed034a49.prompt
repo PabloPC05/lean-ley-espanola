@@ -1,0 +1,63 @@
+Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
+trabaja SOLO con el texto oficial de abajo.
+
+Para cada deducción de la lista, inventa 4 casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
+deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
+el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
+progenitores que se reparten la deducción.
+
+Cada caso es la declaración de UN contribuyente (o de la unidad familiar si es conjunta) y se describe
+con estos datos (los que no uses déjalos fuera):
+- "gasto": euros TOTALES de gasto, inversión, donación o ayuda que ese contribuyente ha satisfecho o
+  integrado en el ejercicio y que dan derecho a la deducción, sumando todas las unidades (o el importe
+  al que se aplica el tipo medio). No lo repartas tú: si hay dos con derecho, usa "compartida".
+- "unidades": cuántas unidades del tipo que indica la lista hay en el caso (1 si no aplica). Lee bien
+  qué es una unidad para cada deducción.
+- "conjunta": true si es tributación conjunta.
+- "base_imponible": euros de la renta que la norma compara con su límite.
+- "requisitos": false si el caso incumple algún requisito que no es una cifra (por defecto true).
+- "compartida": true SOLO si el texto ordena repartir la deducción por partes iguales y en el caso hay
+  dos contribuyentes con derecho que la reparten; el importe esperado es entonces la parte de uno.
+- "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
+  límite en porcentaje de la cuota).
+- "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
+
+No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
+deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
+meses ni de reglas que no puedas expresar con estos datos.
+
+Responde SOLO con JSON:
+{"casos": [{"deduccion": "id de la lista", "datos": {...}, "importe_esperado": 123.45,
+  "razonamiento": "cuenta en una línea"}]}
+
+Deducciones (id: descripción):
+- gastosInmuebleOcupadoIlegalmente: Gastos de inmueble ocupado ilegalmente o con lanzamiento suspendido. Una unidad es: no aplica (usa 1). Colectivo o condiciones: El contribuyente debe ser propietario del inmueble ocupado ilegalmente o del inmueble sobre el que se haya suspendido el lanzamiento.; En el caso de suspensión del lanzamiento, el arrendatario debe encontrarse en situación de vulnerabilidad económica que le impida encontrar una alternativa para sí mismo y para las personas con quienes convive.; En ese mismo caso, el arrendador debe tener derecho a deducir en la determinación de los rendimientos del capital inmobiliario del mismo ejercicio fiscal la deuda del arrendatario en concepto de saldo de dudoso cobro, de acuerdo con la legislación estatal reguladora del impuesto sobre la renta de las personas físicas.; Solo son deducibles los gastos del apartado 2: el impuesto sobre bienes inmuebles; la tasa de residuos sólidos urbanos; los gastos de suministro de los servicios de la vivienda, como electricidad, agua, gas y telecomunicaciones; los gastos ordinarios de comunidad; los gastos de conservación y mantenimiento de la vivienda; y los gastos asociados a procedimientos judiciales cuya finalidad sea la recuperación de la posesión del inmueble.
+
+Texto oficial del artículo 4sexties (Illes Balears):
+<<<
+1\. Se establece una deducción del 40%, con el límite de 500 euros, de los gastos satisfechos por el contribuyente propietario de un inmueble ocupado ilegalmente o sobre el que se haya suspendido el lanzamiento por encontrarse el arrendatario en situación de vulnerabilidad económica que le impida encontrar una alternativa para sí mismo y para las personas con quienes convive, siempre que en este último caso, además, el arrendador tenga derecho a deducir en la determinación de los rendimientos del capital inmobiliario del mismo ejercicio fiscal la deuda del arrendatario en concepto de saldo de dudoso cobro, de acuerdo con la legislación estatal reguladora del impuesto sobre la renta de las personas físicas.
+
+2\. Los gastos deducibles son los siguientes:
+
+a) El impuesto sobre bienes inmuebles.
+
+b) La tasa de residuos sólidos urbanos.
+
+c) Los gastos de suministro de los servicios de la vivienda, como por ejemplo electricidad, agua, gas y telecomunicaciones.
+
+d) Los gastos ordinarios de comunidad.
+
+e) Los gastos de conservación y mantenimiento de la vivienda.
+
+f) Los gastos asociados a procedimientos judiciales cuya finalidad sea la recuperación de la posesión del inmueble.
+
+3\. Para poder aplicar esta deducción, la base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual, ni el importe de 52.800 euros en el caso de tributación conjunta.
+
+> <small>Se añade por la disposición final 2.3 de la Ley 6/2025, de 23 de julio. Ref. BOE-A-2025-22028</small>
+>>>

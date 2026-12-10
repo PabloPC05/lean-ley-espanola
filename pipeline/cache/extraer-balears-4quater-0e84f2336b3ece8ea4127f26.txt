@@ -1,0 +1,162 @@
+{
+  "articulo": "4quater",
+  "deducciones": [
+    {
+      "id": "seguroImpagoRentasArrendamiento",
+      "nombre": "Seguro de impago de rentas de vivienda arrendada",
+      "apartados": ["4quater.1", "4quater.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 75,
+        "base_maxima": null,
+        "tope_individual": 440,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total del contribuyente",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El inmueble arrendado está situado en las Illes Balears y destinado a vivienda.",
+        "La duración inicial del contrato de arrendamiento con un mismo arrendatario es igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
+        "Se ha constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente declara el rendimiento del arrendamiento como rendimiento del capital inmobiliario en el IRPF.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "la cuantía correspondiente al 75 % de los gastos satisfechos"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 440 euros anuales"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si el máximo de 440 euros es por vivienda arrendada, por contrato o por contribuyente.", "caso": "Contribuyente con tres viviendas arrendadas y 800 euros de primas por cada una: el tope de la deducción es 440 euros en total o 1.320 euros sumando cada vivienda."}
+      ]
+    },
+    {
+      "id": "gastosPrimerArrendamientoVivienda",
+      "nombre": "Gastos de puesta en alquiler de una vivienda que llevaba dos ejercicios sin arrendarse",
+      "apartados": ["4quater.2", "4quater.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 1500,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total del contribuyente",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La deducción se aplica por una sola vez, en el primer ejercicio fiscal en que se verifiquen todos sus requisitos.",
+        "El contribuyente satisface durante el ejercicio primas de seguros de daños, gastos de conservación y reparación y, si procede, el resto de gastos inherentes a la comunidad de propietarios, gastos tributarios, gastos vinculados a la formalización de los contratos de arrendamiento y gastos para obtener certificados de eficiencia energética relacionados con las viviendas arrendadas.",
+        "La vivienda está situada en las Illes Balears.",
+        "La vivienda no se ha arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.",
+        "El importe de la renta del arrendamiento para cada arrendatario no es superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.",
+        "Los gastos se satisfacen en el mismo periodo impositivo.",
+        "Se cumplen los requisitos de las letras a), b) y c) del apartado 1: duración inicial igual o superior a un año, fianza depositada a favor del Instituto Balear de la Vivienda y declaración de las rentas como rendimientos del capital inmobiliario.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "por la cuantía correspondiente al 50 % de los gastos satisfechos"},
+        {"campo": "cuantia.tope_individual", "literal": "con un máximo de 1.500 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {"texto": "El texto eleva el tope de 1.500 a 1.800 euros si se arrienda a la Administración de la comunidad autónoma o a un ente de su sector público instrumental para subarrendamiento en los programas de Alquiler Seguro; ese colectivo no se puede expresar con las condiciones del kernel, por lo que la ficha recoge solo el tope general.", "caso": "Contribuyente que arrienda la vivienda al Instituto Balear de la Vivienda y satisface 4.000 euros de gastos: con esta ficha el tope aplicado es 1.500 euros y no los 1.800 euros que permite el texto."},
+        {"texto": "El texto no concreta cómo se acredita el requisito de que la vivienda no se arrendó en los dos ejercicios anteriores.", "caso": "Vivienda arrendada dieciocho meses antes: el texto no aclara si basta la declaración del contribuyente o hace falta prueba de la desocupación."}
+      ]
+    },
+    {
+      "id": "renovacionArrendamientoSinIncrementoRenta",
+      "nombre": "Renovación o nuevo arrendamiento de vivienda sin incremento de la renta",
+      "apartados": ["4quater.3", "4quater.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": 800,
+        "unidad": "vivienda arrendada cuya renta no se incrementa o se incrementa como máximo según el índice de referencia",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total del contribuyente",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La deducción se aplica por una sola vez.",
+        "Se trata de la renovación temporal de arrendamientos de viviendas o de nuevos arrendamientos que se produzcan antes del transcurso de seis meses desde la finalización del anterior.",
+        "La renta exigible al arrendatario no se incrementa, o se incrementa como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento.",
+        "La vivienda está situada en las Illes Balears.",
+        "Se cumplen los requisitos de las letras a), b) y c) del apartado 1: duración inicial igual o superior a un año, fianza depositada a favor del Instituto Balear de la Vivienda y declaración de las rentas como rendimientos del capital inmobiliario.",
+        "La deducción es incompatible con la del apartado 2 y compatible con la del apartado 1.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria.",
+        "La base de la deducción es el rendimiento neto y la cuantía se reduce a la parte proporcional correspondiente al periodo impositivo cuando este es inferior al año."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "equivalente al 50 % del rendimiento neto"},
+        {"campo": "cuantia.tope_individual", "literal": "y de 2.000 euros por contribuyente"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un máximo anual de 800 euros o la parte proporcional correspondiente al periodo impositivo por vivienda"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el máximo de 800 euros por vivienda se acumula por cada vivienda renovada hasta el límite de 2.000 euros por contribuyente, ni cómo se combinan ambos topes.", "caso": "Contribuyente que renueva tres viviendas con rendimiento neto de 3.000 euros cada una: el resultado puede ser 800 euros por vivienda (2.000 con el tope por contribuyente) o un único tope global de 2.000 euros."},
+        {"texto": "El texto no precisa cómo se calcula la parte proporcional al periodo impositivo cuando la renovación se produce a mitad de año.", "caso": "Renovación firmada el 1 de octubre: el texto no dice si la parte proporcional se prorratea por días o por meses."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

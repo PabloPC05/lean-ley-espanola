@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "talidomida", "datos": {"gasto": 45000, "unidades": 1, "conjunta": true, "base_imponible": 60000, "tipo_medio": 16}, "importe_esperado": 7200.00, "razonamiento": "45000 × 16% = 7200; la ayuda se integra en la base general de la unidad familiar conjunta y el texto no modula por conjunta ni por renta."},
+{"deduccion": "talidomida", "datos": {"gasto": 12345.67, "unidades": 1, "base_imponible": 30000, "tipo_medio": 18.5}, "importe_esperado": 2283.95, "razonamiento": "12345.67 × 18,5% = 2283,94895, redondeado a 2283,95; no hay tope ni límite de cuota en el artículo."},
+{"deduccion": "talidomida", "datos": {"gasto": 60000, "unidades": 1, "base_imponible": 75000, "requisitos": false, "tipo_medio": 15}, "importe_esperado": 0.00, "razonamiento": "El perceptor no es afectado por la talidomida (1950-1985), así que no hay ayuda del colectivo que integrar: no nace la deducción pese al tipo medio."},
+{"deduccion": "talidomida", "datos": {"gasto": 90000, "unidades": 1, "base_imponible": 100000, "cuota_integra_autonomica": 5000, "tipo_medio": 24}, "importe_esperado": 21600.00, "razonamiento": "90000 × 24% = 21600; aunque supera la cuota íntegra autonómica de 5000, el artículo no fija límite porcentual, y el límite de cuota líquida no negativa se aplica después."}
+]}

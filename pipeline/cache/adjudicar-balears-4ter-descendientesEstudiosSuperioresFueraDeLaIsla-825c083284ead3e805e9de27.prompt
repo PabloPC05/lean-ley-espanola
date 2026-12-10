@@ -1,0 +1,77 @@
+Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
+decide SOLO con el texto oficial.
+
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos, 0;
+cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
+sobre el importe); tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+(o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
+
+FICHA:
+{
+ "id": "descendientesEstudiosSuperioresFueraDeLaIsla",
+ "nombre": "Estudios superiores fuera de la isla de residencia",
+ "cuantia": {
+  "tipo": "fija",
+  "por_unidad": 1800,
+  "tope": null,
+  "unidad": "descendiente que depende económicamente del contribuyente y cursa fuera de la isla de su residencia habitual estudios de educación superior",
+  "tope_cuota_porcentaje": 50
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "porcentaje_si_supera": null
+ },
+ "se_prorratea": true,
+ "requisitos": [
+  "El descendiente debe depender económicamente del contribuyente.",
+  "El descendiente debe cursar estudios fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.",
+  "Los estudios deben ser universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior u otros que la legislación orgánica estatal en materia de educación considere educación superior.",
+  "El descendiente debe dar derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+  "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+  "El descendiente no puede obtener durante el ejercicio rentas superiores a 8.000 euros.",
+  "La deducción se aplica en la declaración del ejercicio en el que se empieza el curso académico.",
+  "El prorrateo entre ascendientes que tributan individualmente divide solo la cuantía de la deducción, no el límite del 50 % de la cuota íntegra autonómica, que se calcula sobre la cuota íntegra completa del contribuyente y se compara después con la cuantía prorrateada."
+ ]
+}
+
+CASO (calculado por otro asesor sin ver la ficha):
+{"unidades": 2, "base_imponible": 30000, "cuota_integra_autonomica": 3000, "compartida": true}
+
+La ficha da 750.0 € y el asesor esperaba 1500 € («2 x 1.800 = 3.600, prorrateo entre dos ascendientes = 1.800 para cada uno; el limite se calcula sobre la cuota integra completa (50% x 3.000 = 1.500, no 750) y se compara despues: 1.500»).
+
+Decide quién tiene razón según el texto:
+- "ficha": la ficha está mal (una cifra, un umbral incluido o excluido, un tope o un incremento mal
+  puesto, una regla del texto que la ficha no recoge). Di qué campo hay que cambiar y cómo.
+- "caso": el asesor se equivocó (leyó mal el texto, usó mal los datos —por ejemplo `unidades`,
+  `gasto` o `compartida`— o aplicó una regla que no está en el texto).
+- "ambiguo": el texto admite de verdad las dos lecturas.
+
+Responde SOLO con JSON: {"veredicto": "ficha|caso|ambiguo", "motivo": "una o dos frases",
+"correccion": "qué cambiar en la ficha (solo si el veredicto es ficha)"}
+
+Texto oficial del artículo 4ter:
+<<<
+1\. Se establece una deducción de 1.800 euros por cada descendente que dependa económicamente del contribuyente y curse, fuera de la isla del archipiélago balear en que se encuentre la residencia habitual del contribuyente, estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio que, de acuerdo con la legislación orgánica estatal en materia de educación, se considere educación superior, con el límite del 50 % de la cuota íntegra autonómica. La deducción se aplica a la declaración del ejercicio en el que se empieza el curso académico.
+
+2\. A efectos de aplicar esta deducción, solo se podrán tener en cuenta los descendientes que, a su vez, dan derecho al mínimo por descendientes que regula el artículo 58 de la Ley 35/2006.
+
+Si los descendientes conviven con dos o más ascendientes y estos tributan de manera individual, la deducción se prorrateará por partes iguales en la declaración de cada uno.
+
+3\. Esta deducción no será aplicable en los siguientes casos:
+
+a) Cuando los estudios no completen un curso académico o un mínimo de treinta créditos.
+
+b) Cuando la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual o a 52.800 en el caso de tributación conjunta.
+
+c) Cuando el descendiente que genera el derecho a la deducción obtenga durante el ejercicio rentas superiores a 8.000 euros.
+
+> <small>Se modifica por el art. 5 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica por la disposición final 4.7 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 3 por la disposición final 2.5 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se modifica el apartado 3 por la disposición final 2.1 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 13/2017, de 29 de diciembre. Ref. BOE-A-2018-929</small>
+>>>

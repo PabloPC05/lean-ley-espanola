@@ -1,0 +1,30 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "severidad": "alta",
+      "motivo": "tope_conjunta figura como null, pero la guía AEAT fija expresamente el límite máximo de 100 euros tanto en tributación individual como en conjunta; dejarlo a null puede suponer aplicar la deducción sin tope en conjunta."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "severidad": "alta",
+      "motivo": "se_prorratea: false contradice la guía AEAT, que impone prorrateo obligatorio (50 euros por cónyuge, con independencia del titular del contrato) en matrimonios en régimen de sociedad legal de gananciales, salvo que cada cónyuge sea titular de su propia línea."
+    },
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "severidad": "media",
+      "motivo": "condiciones vacío: faltan los requisitos sustantivos de las letras a) (solo el ejercicio de suscripción del contrato), b) (uso exclusivo del hogar y no vinculado a actividad empresarial o profesional), c) (no cambio de operador desde contrato de otro ejercicio ni otras líneas vigentes de ejercicios anteriores) y d) (el tope del 30% se aplica sobre todas las cantidades del ejercicio, uno o varios contratos simultáneos)."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "nuevasTecnologiasHogares",
+      "criterio": "prorrateoEntreCotitulares",
+      "valido": true,
+      "nota": "No es una ambigüedad abierta ni un criterio sin fuente: la guía AEAT resuelve que en gananciales el prorrateo es obligatorio (50/50) salvo línea propia por cónyuge, por lo que debe atribuirse fuente AEAT y la ficha debe reflejar tope_conjunta = 100 y prorrateo en gananciales en lugar de se_prorratea: false."
+    }
+  ]
+}
+```

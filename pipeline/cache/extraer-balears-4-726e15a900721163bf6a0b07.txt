@@ -1,0 +1,217 @@
+```json
+{
+  "articulo": "4",
+  "deducciones": [
+    {
+      "id": "gastosLibrosTexto",
+      "nombre": "Gastos en libros de texto",
+      "apartados": ["4.1", "4.2", "4.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 220,
+        "unidad": "hijo que curse los estudios que dan derecho a la deducción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+        "Los libros de texto deben estar editados para el desarrollo y la aplicación de los currículos correspondientes a esos estudios.",
+        "Solo cuentan los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "hasta el límite máximo de 220 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"}
+      ],
+      "dudas": []
+    },
+    {
+      "id": "gastosLibrosTextoMenor30DiscapacidadAutonomo",
+      "nombre": "Gastos en libros de texto (menor de 30 años, discapacidad o autónomo)",
+      "apartados": ["4.1", "4.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 350,
+        "unidad": "hijo que curse los estudios que dan derecho a la deducción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "edad", "comparacion": "menor_que", "valor": 30},
+          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La edad es la del contribuyente.",
+        "La discapacidad es la del contribuyente.",
+        "Alternativamente a la edad o a la discapacidad del contribuyente: tener derecho al mínimo por discapacidad de ascendientes o descendientes en el IRPF, o ser trabajador autónomo de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social del que proceda un mínimo de 183 días a lo largo del periodo impositivo.",
+        "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+        "Solo cuentan los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "condiciones[0][0].valor", "literal": "Cuando el contribuyente sea menor de 30 años"},
+        {"campo": "condiciones[0][1].valor", "literal": "tenga reconocido un grado de discapacidad igual o superior al 33%"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si los supuestos del apartado 4 son puramente alternativos o si quien cumple varios (por ejemplo, menor de 30 años y familia numerosa) aplica además el incremento del 20 % del límite de renta previsto para las familias numerosas y monoparentales.", "caso": "Contribuyente de 28 años con familia numerosa y base imponible total individual de 38.000 euros: si se aplica el incremento del 20 % el límite es 39.600 euros y tiene derecho a 350 euros por hijo; si se aplica la ficha de menor de 30 años sin incremento el límite es 33.000 euros y no tiene derecho."}
+      ]
+    },
+    {
+      "id": "gastosLibrosTextoFamiliaNumerosaMonoparental",
+      "nombre": "Gastos en libros de texto (familia numerosa o monoparental)",
+      "apartados": ["4.1", "4.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 350,
+        "unidad": "hijo que curse los estudios que dan derecho a la deducción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "familia_numerosa"},
+          {"dato": "monoparental"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad.",
+        "La familia numerosa debe serlo en los términos del artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias.",
+        "La familia monoparental debe serlo en los términos del artículo 7.7 de la Ley 8/2018, de 31 de julio, de apoyo a las familias.",
+        "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+        "Solo cuentan los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a que se refiere el apartado 3 de este artículo se incrementarán en un 20%"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el incremento del 20 % se aplica a los dos umbrales de renta (individual y conjunta) o solo al de la modalidad de tributación que corresponda.", "caso": "Matrimonio en tributación conjunta con base imponible total de 60.000 euros: si el 20 % se aplica también al umbral conjunto el límite es 63.360 euros y tiene derecho; si solo se incrementa el umbral individual el límite conjunto sigue en 52.800 euros y no tiene derecho."}
+      ]
+    },
+    {
+      "id": "gastosLibrosTextoFamiliaNumerosaEspecial",
+      "nombre": "Gastos en libros de texto (familia numerosa de categoría especial)",
+      "apartados": ["4.1", "4.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 350,
+        "unidad": "hijo que curse los estudios que dan derecho a la deducción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 30,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {"dato": "familia_numerosa_especial"}
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad.",
+        "La familia debe ser numerosa de categoría especial en los términos del artículo 6 de la Ley 8/2018, de 31 de julio, de apoyo a las familias.",
+        "El hijo debe cursar el segundo ciclo de educación infantil, la educación primaria, la educación secundaria obligatoria, el bachillerato o un ciclo formativo de formación profesional específica.",
+        "Solo cuentan los hijos que a su vez den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse con facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "Si los hijos conviven con ambos padres y estos optan por la tributación individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 100% de los importes destinados a estos gastos"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "el límite máximo a que hace referencia el apartado 1 de este artículo será de 350 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "en el caso particular de familias numerosas de categoría especial, en un 30%"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el 30 % de las familias numerosas de categoría especial sustituye al 20 % o se acumula a él cuando la familia es además monoparental.", "caso": "Familia numerosa de categoría especial y monoparental con base imponible total individual de 45.000 euros: solo con el 30 % el límite es 42.900 euros y no tiene derecho; si se acumulan el 20 % y el 30 % el límite sería 49.500 euros y sí tendría derecho."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

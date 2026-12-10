@@ -1,0 +1,108 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "que": "La ficha no recoge ninguna incompatibilidad (condiciones y requisitos no la mencionan), mientras la guía declara la deducción incompatible con cuatro deducciones nombradas —una más que los tres números (nueve, diez y once) que cita la ley— y limita esa incompatibilidad a la misma inversión.",
+      "cita_guia": "La presente deducción resulta incompatible con la aplicación de las deducciones autonómicas “Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación”, “Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación y su financiación”, “Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del mercado alternativo bolsista” y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "topeConjuntoLimitaLaDeduccion",
+      "pregunta": "La ley no aclara si el límite conjunto de 20.000 euros acota la cuota que se deduce o la base de la inversión sobre la que se aplica el 20 %.",
+      "lectura_guia": "Los 20.000 euros son el límite máximo de la deducción, de modo que la inversión puede llegar a 100.000 euros.",
+      "lectura_otra": "Los 20.000 euros acotan las cantidades invertidas con derecho a deducción, de modo que la cuota deducible máxima sería el 20 % de 20.000, es decir 4.000 euros.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.base_maxima": 20000,
+        "cuantia.tope_conjunta": null
+      },
+      "caso": "Aportación de 150.000 euros a una cooperativa agraria: el 20 % son 30.000 euros; con la guía la deducción queda en 20.000 euros, con la otra lectura la base se recorta a 20.000 euros y la deducible es 4.000 euros.",
+      "cita_guia": "El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "topeUnidadFamiliarVsPorDeclarante",
+      "pregunta": "La ley dice «límite conjunto de 20.000 euros» sin precisar si el tope se comparte entre los miembros de la unidad familiar o se aplica a cada contribuyente.",
+      "lectura_guia": "El tope es único para toda la unidad familiar, con independencia de cuántos miembros hayan invertido.",
+      "lectura_otra": "El tope es de 20.000 euros por declarante, de modo que dos cónyuges que tributan separadamente pueden deducir hasta 40.000 euros entre ambos.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "cuantia.tope_individual": 20000,
+        "cuantia.tope_conjunta": null
+      },
+      "caso": "Matrimonio en separación de bienes en el que cada cónyuge aporta 60.000 euros a una sociedad de fomento forestal: el 20 % son 12.000 euros por cabeza (24.000 en total); con la guía la unidad familiar deduce 20.000 euros, con la otra lectura 24.000 euros.",
+      "cita_guia": "con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "incompatibilidadPorInversion",
+      "pregunta": "La ley declara la deducción incompatible con las de los números nueve, diez y once sin decir si la incompatibilidad opera para todo el ejercicio o solo respecto de la inversión concreta que se acoge a una de ellas.",
+      "lectura_guia": "La incompatibilidad se refiere a cada inversión: se elige una deducción por inversión, pero inversiones distintas pueden acogerse cada una a la deducción que corresponda.",
+      "lectura_otra": "Si se aplica cualquiera de las deducciones de los números nueve, diez u once en el ejercicio, no puede aplicarse esta otra deducción, aunque se trate de inversiones diferentes.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "incompatibilidad",
+            "alcance": "mismaInversion",
+            "deducciones": ["nueve", "diez", "once"]
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "incompatibilidad",
+            "alcance": "mismoEjercicio",
+            "deducciones": ["nueve", "diez", "once"]
+          }
+        ]
+      },
+      "caso": "Contribuyente que aporta 30.000 euros a una cooperativa agraria (20 % = 6.000 euros) y además suscribe 20.000 euros en una entidad de reciente creación (20 % = 4.000 euros): con la guía deduce 6.000 + 4.000 = 10.000 euros; con la otra lectura ha de renunciar a una de las dos y se queda en 6.000 euros.",
+      "cita_guia": "La incompatibilidad está referida a una misma inversión, es decir, para cada inversión únicamente se podrá aplicar una deducción (a opción del contribuyente), pero nada impide que si se hacen varias inversiones distintas se pueda aplicar a cada una de ellas la deducción que corresponda."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "baseAmortizacionPrincipalPrestamo",
+      "pregunta": "La ley prohíbe amortizar más del 20 % anual «del importe de la principal» sin precisar si ese 20 % se calcula sobre el principal inicial o sobre el saldo pendiente de cada año.",
+      "lectura_guia": "El 20 % anual se calcula sobre el importe del principal prestado, es decir, sobre el nominal inicial del préstamo.",
+      "lectura_otra": "El 20 % anual se calcula sobre el capital vivo al inicio de cada ejercicio, con lo que la amortización permitida decrece cada año.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          {
+            "tipo": "limiteAmortizacion",
+            "base": "principalPendiente",
+            "porcentajeAnual": 20
+          }
+        ]
+      },
+      "caso": "Préstamo de 100.000 euros a la entidad agraria: en el segundo año la guía permite amortizar 20.000 euros (20 % del principal prestado), mientras que la otra lectura solo permitiría 16.000 euros (20 % de los 80.000 pendientes).",
+      "cita_guia": "En el caso de operaciones de financiación el plazo de vencimiento deberá ser superior o igual a cinco años, sin que se pueda amortizar una cantidad superior al 20 por 100 anual del importe del principal prestado."
+    },
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "conceptoActividadAgraria",
+      "pregunta": "La ley exige que las entidades tengan por objeto exclusivo «actividades agrarias» sin definir ese concepto.",
+      "lectura_guia": "Se atiende al concepto de actividad agraria de la Ley 19/1995 de modernización de las explotaciones agrarias, al que se remite el texto refundido autonómico.",
+      "lectura_otra": "Se atiende al sentido amplio y usual del término, que incluiría la primera transformación y la comercialización de productos agrarios aunque no procedan de explotaciones propias.",
+      "cambios_para_guia": {
+        "condiciones": [
+          {
+            "tipo": "definicion",
+            "clave": "actividadAgraria",
+            "valor": "concepto del artículo 3.Cinco del texto refundido autonómico (Ley 19/1995, de 4 de julio)"
+          }
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Aportación de 50.000 euros a una sociedad que solo selecciona y comercializa uva comprada a terceros: con el concepto de la Ley 19/1995 la actividad no es agraria y la deducción es 0 euros; con el concepto amplio, el 20 % son 10.000 euros.",
+      "cita_guia": "Atención: el concepto de “actividad agraria” será el recogido en la Ley 19/1995, de 4 de julio, de modernización de las explotaciones agrarias (artículo 3.Cinco Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+    }
+  ],
+  "ejemplos": []
+}
+```

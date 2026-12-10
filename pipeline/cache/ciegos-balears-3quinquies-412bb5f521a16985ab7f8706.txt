@@ -1,0 +1,12 @@
+```json
+{"casos": [
+  {"deduccion": "subvencionesGuerraOrienteMedio", "datos": {"gasto": 3000, "unidades": 1, "tipo_medio": 15.5}, "importe_esperado": 465.00, "razonamiento": "3000 × 15,5% = 465,00 (no hay tope ni límite de base, la norma solo manda aplicar el tipo medio)"},
+  {"deduccion": "subvencionesGuerraOrienteMedio", "datos": {"gasto": 1200.50, "unidades": 1, "tipo_medio": 9.25}, "importe_esperado": 111.05, "razonamiento": "1200,50 × 9,25% = 111,04625, que redondeado a céntimos es 111,05"},
+  {"deduccion": "subvencionesGuerraOrienteMedio", "datos": {"gasto": 5000, "unidades": 1, "tipo_medio": 18, "requisitos": false}, "importe_esperado": 0, "razonamiento": "La ayuda no la otorga la CAIB (requisito incumplido): 0 aunque 5000 × 18% = 900"},
+  {"deduccion": "subvencionesGuerraOrienteMedio", "datos": {"gasto": 10000, "unidades": 1, "conjunta": true, "tipo_medio": 22.5}, "importe_esperado": 2250.00, "razonamiento": "Declaración conjunta pero una sola subvención integrada: 10000 × 22,5% = 2250,00 (la conjunta no altera el cálculo ni hay reparto)"},
+  {"deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas", "datos": {"gasto": 8000, "unidades": 1, "tipo_medio": 14.8}, "importe_esperado": 1184.00, "razonamiento": "Parte proporcional del rendimiento neto reducido ya calculada (8000) × 14,8% = 1184,00"},
+  {"deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas", "datos": {"gasto": 2500.75, "unidades": 1, "tipo_medio": 11.2}, "importe_esperado": 280.08, "razonamiento": "2500,75 × 11,2% = 280,084, redondeado a 280,08"},
+  {"deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas", "datos": {"gasto": 6000, "unidades": 1, "tipo_medio": 20, "requisitos": false}, "importe_esperado": 0, "razonamiento": "La ayuda no se integra en rendimientos de actividades económicas (requisito incumplido): 0 en lugar de 1200"},
+  {"deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas", "datos": {"gasto": 45000, "unidades": 1, "conjunta": true, "tipo_medio": 25.5}, "importe_esperado": 11475.00, "razonamiento": "Unidad familiar conjunta sin reparto y sin tope: 45000 × 25,5% = 11475,00"}
+]}
+```

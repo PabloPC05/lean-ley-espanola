@@ -1,0 +1,62 @@
+{
+  "articulo": "5.Catorce",
+  "deducciones": [
+    {
+      "id": "rehabilitacionCentrosHistoricos",
+      "nombre": "Rehabilitación de bienes inmuebles en centros históricos",
+      "apartados": ["5.Catorce"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 9000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El inmueble debe estar situado en un centro histórico de los que se determinen mediante orden.",
+        "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
+        "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "El coste global de las operaciones de rehabilitación debe exceder del 25 % ciento del precio de adquisición, si esta se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o, en otro caso, del valor de mercado del inmueble en el momento de dicho inicio.",
+        "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si no se conoce su valor, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
+        "Debe acreditarse documentalmente la pertenencia del bien al centro histórico, con la justificación que establezca la orden que delimite los centros históricos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos"},
+        {"campo": "cuantia.tope_individual", "literal": "que mediante orden se determinen, con un límite de 9.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto dice «con un límite de 9.000 euros» sin precisar si el límite recae sobre la base de la inversión o sobre el importe de la deducción.",
+          "caso": "Con 100.000 euros invertidos: si el tope limita la deducción se deducen 9.000 euros; si limita la base, la deducción sería el 15 % de 9.000, es decir 1.350 euros."
+        },
+        {
+          "texto": "No queda claro si el exceso del 25 % del coste global se mide en cada ejercicio o sobre el conjunto de la obra, ni cómo se reparte la deducción cuando la obra dura varios ejercicios.",
+          "caso": "Una obra que en 2024 supone el 10 % del valor del inmueble y en 2025 el 30 % adicional: no se sabe si en 2024 ya hay derecho a deducir lo invertido ese ejercicio."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "prorrateo",
+      "motivo": "El «prorrateo» y la «parte proporcional» del texto se refieren al cálculo del valor del suelo dentro de la base de la inversión, no al reparto de la deducción entre contribuyentes ni entre ejercicios."
+    }
+  ]
+}

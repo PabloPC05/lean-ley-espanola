@@ -1,0 +1,75 @@
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "que": "La ficha fija el tipo de la deducción en el 15 % (el incremento del número 2), mientras que la guía fija el porcentaje aplicable en el 45 % (30 % del número 1 más 15 % adicional) sobre la misma inversión.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.",
+      "la_ley_apoya": "las_dos"
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "que": "La ficha dice que los 35.000 euros son el máximo de la deducción resultante de la suma y que no se acumulan al tope de 20.000 euros del número 1, mientras que la guía dice que el límite de 35.000 euros es independiente del límite general de 20.000 euros.",
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "incrementoSoloEnAdquisicionesDeCapital",
+      "pregunta": "El número 2 dice que se incrementan «las deducciones reguladas en el número anterior», en plural, pero las tres circunstancias que enumera solo hablan de adquisición de acciones o participaciones, sin aclarar si el 15 % alcanza al 30 % de los préstamos y garantías del número 1.b).",
+      "lectura_guia": "El 15 % adicional se aplica únicamente a la inversión en capital y nunca a las cantidades prestadas o garantizadas.",
+      "lectura_otra": "El 15 % alcanza también al 30 % de los préstamos y garantías, porque el número 2 se refiere a todas las deducciones del número anterior.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "porcentaje": 15,
+            "aplica_a": ["capital", "prestamos", "garantias"]
+          }
+        ]
+      },
+      "caso": "Un contribuyente presta 60.000 euros a una sociedad que acredita ser pyme innovadora: con la guía deduce 18.000 euros (solo el 30 % del préstamo) y con la otra lectura 27.000 euros (45 %).",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cumplir los requisitos establecidos para la deducción en general, se dé una de las siguientes circunstancias:"
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "limiteIncrementoIndependiente",
+      "pregunta": "La ley dice que la deducción «podrá incrementarse en un 15 % adicional, con límite de 35.000 euros» sin aclarar si ese límite grava solo el incremento o toda la deducción ya incrementada.",
+      "lectura_guia": "El límite de 35.000 euros grava solo el incremento y es independiente del límite general de 20.000 euros, de modo que la deducción puede llegar a 55.000 euros.",
+      "lectura_otra": "El límite de 35.000 euros es el máximo de la deducción total ya incrementada y absorbe el límite de 20.000 euros.",
+      "cambios_para_guia": {
+        "cuantia.porcentaje": 45,
+        "incrementos": [
+          {
+            "porcentaje": 15,
+            "tope": 35000,
+            "acumula_limite_general": true
+          }
+        ]
+      },
+      "cambios_para_otra": {
+        "cuantia.porcentaje": 15,
+        "incrementos": [
+          {
+            "porcentaje": 15,
+            "tope": 35000,
+            "acumula_limite_general": false
+          }
+        ]
+      },
+      "caso": "Inversión de 200.000 euros en una empresa innovadora: con la guía la deducción es de 50.000 euros (20.000 del 30 % con el límite general más 30.000 del 15 %) y con la otra lectura queda en 35.000 euros.",
+      "cita_guia": "el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros"
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "datos": {
+        "gasto": 100000
+      },
+      "importe": 45000,
+      "cita_guia": "el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)"
+    }
+  ]
+}

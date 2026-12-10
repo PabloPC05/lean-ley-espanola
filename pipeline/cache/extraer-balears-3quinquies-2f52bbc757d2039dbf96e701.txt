@@ -1,0 +1,42 @@
+```json
+{
+  "articulo": "3quinquies",
+  "deducciones": [
+    {
+      "id": "subvencionesGuerraOrienteMedio",
+      "nombre": "Subvenciones para paliar el impacto de la guerra en Oriente Medio",
+      "apartados": ["3quinquies.1", "3quinquies.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": [2026],
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
+        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio.",
+        "La subvención o ayuda debe corresponder al año 2026.",
+        "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general del IRPF.",
+        "Si la subvención forma parte de los rendimientos de actividades económicas, la deducción se calcula sobre la parte proporcional del rendimiento neto reducido que corresponda a la ayuda o subvención respecto del total de ingresos íntegros.",
+        "La deducción se aplica sobre el tipo medio de gravamen autonómico, no sobre el tipo medio estatal."
+      ],
+      "evidencias": [
+        {"campo": "ejercicios", "literal": "durante el año 2026"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la deducción se aplica en el ejercicio en que se concede la ayuda o en el ejercicio en que su importe se integra en la base imponible.",
+          "caso": "Ayuda concedida en diciembre de 2026 e integrada en la base imponible general de la declaración de 2027: el texto no permite decidir en cuál de los dos ejercicios se deduce."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

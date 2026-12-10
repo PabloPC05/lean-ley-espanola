@@ -1,0 +1,20 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "limitePorContratoAntesDelProrrateo",
+   "pregunta": "Si el tope de 600 euros por contrato se agota antes de dividir entre cotitulares o se aplica a la cuota ya dividida.",
+   "lectura_adoptada": "El importe total de la deducción se limita primero a 600 euros por contrato y después se prorratea por partes iguales.",
+   "lectura_alternativa": "El prorrateo se hace sobre el 20 % del alquiler y cada cuota individual se compara luego con el tope.",
+   "cambios": {},
+   "caso": "Alquiler de 5.000 euros, dos hijos menores y dos arrendatarios con derecho: el 20 % son 1.000 euros, el texto los topa en 600 por contrato y el prorrateo da 300 euros a cada uno; el otro orden daría 500 euros a cada uno."},
+
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "duplicacionDeTodasLasCuantias",
+   "pregunta": "Si la duplicación por discapacidad alcanza también al límite de 600 euros cuando se aplica la variante de dos o más hijos menores.",
+   "lectura_adoptada": "La duplicación actúa solo sobre el porcentaje, de modo que queda un 40 % con el tope de 600 euros por contrato.",
+   "lectura_alternativa": "Se duplican las dos cuantías, porcentaje y límite, de modo que queda un 40 % con tope de 1.200 euros por contrato.",
+   "cambios": {"incrementos": [{"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100, "aumento_tope_porcentaje": 100}]},
+   "caso": "Alquiler de 4.000 euros, dos hijos menores y discapacidad del 33 %: con el 40 % sobre 4.000 salen 1.600 euros; con la ficha topan en 600 euros y duplicando el tope salen 1.200 euros."}
+]}
+```

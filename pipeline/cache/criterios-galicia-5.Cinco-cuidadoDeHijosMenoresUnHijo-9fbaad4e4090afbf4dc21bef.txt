@@ -1,0 +1,20 @@
+```json
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": true,
+   "criterio": "topePorUnidadAntesDelProrrateo",
+   "pregunta": "El texto fija el límite de 400 euros pero no dice si ese tope es por contribuyente o por el conjunto de descendientes compartidos, que es lo que luego se prorratea.",
+   "lectura_adoptada": "El tope de 400 euros se aplica a cada contribuyente sobre los gastos que satisface, y el resultado se prorratea después, de modo que la suma puede superar 400 euros.",
+   "lectura_alternativa": "El tope de 400 euros limita el importe único de la deducción por los mismos descendientes y solo ese importe ya topado se reparte entre los contribuyentes.",
+   "cambios": {"cuantia.tope_individual": null, "cuantia.tope_por_unidad": 400},
+   "caso": "Matrimonio con un hijo de 2 años en escuela infantil y 1.500 euros de gastos (30 % = 450). Con el tope por contribuyente cada uno deduce 225 euros, 450 en total; con el tope único de 400 prorrateado, cada uno deduce 200 euros, 400 en total."},
+  {"duda": 1,
+   "cambia_resultado": true,
+   "criterio": "computoDeTodosLosHijosParaElTope",
+   "pregunta": "El texto eleva el límite a 600 euros «si tienen dos o más hijos» sin decir si en esa cuenta entran solo los hijos de tres años o menos o todos los hijos del contribuyente.",
+   "lectura_adoptada": "Solo cuentan como hijos a estos efectos los que tienen tres años o menos, porque el requisito a) se refiere a «los hijos», así que con un hijo de 2 años y otro de 6 el tope es el de 400 euros.",
+   "lectura_alternativa": "Cuentan todos los hijos, sea cual sea su edad, porque la elevación a 600 euros no lleva ninguna calificación de edad, así que con un hijo de 2 años y otro de 6 el tope es el de 600 euros.",
+   "cambios": {"cuantia.tope_individual": 600, "condiciones": [[{"dato": "edad", "comparacion": "hasta", "valor": 3}]]},
+   "caso": "Contribuyente con un hijo de 2 años en escuela infantil y otro de 6, y 1.500 euros de gastos (30 % = 450). Si solo cuentan los hijos de tres años o menos, el tope es 400 y deduce 400; si cuentan todos los hijos, el tope es 600 y deduce los 450 íntegros porque no llega al límite."}
+]}
+```

@@ -1,0 +1,52 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "subvencionesEmergenciaProteccionCivil",
+ "cuantia": {
+  "tipo": "tipo_medio",
+  "tope": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas.",
+  "Las subvenciones o ayudas deben haber sido otorgadas por la comunidad autónoma de las Illes Balears.",
+  "Las subvenciones o ayudas deben responder a daños que lleven causa de emergencias declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil.",
+  "La base de la deducción es el importe de la subvención comprendido en la base liquidable."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no concreta cómo se obtiene el «tipo mediano de gravamen» al que se aplica el importe de la subvención. Caso: Con una subvención de 10.000 euros, la deducción varía según si el tipo mediano se calcula sobre la base liquidable general del contribuyente o sobre el conjunto de la base liquidable.
+1. El texto no aclara qué parte de la subvención se toma cuando solo una parte de ella queda integrada en la base liquidable del ejercicio. Caso: Si la subvención se percibe en un ejercicio y se imputa en varios, no se sabe si la base de la deducción es el importe íntegro o el imputado a cada periodo.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (3ter):
+<<<
+Se establece una deducción en la cuota íntegra del impuesto a favor de los contribuyentes que integren en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas otorgadas por la comunidad autónoma de las Illes Balears por razón de daños que lleven causa de emergencias que, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio, del Sistema Nacional de Protección Civil, hayan sido declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil.
+
+El importe de esta deducción será el resultado de aplicar el tipo mediano de gravamen al importe de la subvención en la base liquidable.
+
+> <small>Se añade por la disposición final 2.6 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

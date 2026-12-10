@@ -1,0 +1,52 @@
+{
+  "casos": [
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+      "datos": {"gasto": 10000.00, "unidades": 1, "conjunta": true, "tipo_medio": 15.5},
+      "importe_esperado": 1550.00,
+      "razonamiento": "Deducción = tipo medio de gravamen autonómico × subvención integrada en la base liquidable autonómica = 15,5% × 10.000 = 1.550,00 €; la tributación conjunta no altera el cálculo y la norma no fija tope ni umbral de renta."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+      "datos": {"gasto": 250000.00, "unidades": 1, "tipo_medio": 21.5},
+      "importe_esperado": 53750.00,
+      "razonamiento": "Gasto que supera cualquier tope: el artículo 3quinquies.1 no fija importe máximo, así que 21,5% × 250.000 = 53.750,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+      "datos": {"gasto": 8000.00, "unidades": 1, "requisitos": false, "tipo_medio": 15},
+      "importe_esperado": 0.00,
+      "razonamiento": "La ayuda no fue otorgada por la Comunidad Autónoma de las Illes Balears (requisito del apartado 1), así que no procede deducción: 0,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+      "datos": {"gasto": 600.00, "unidades": 1, "base_imponible": 2500.00, "tipo_medio": 9.5},
+      "importe_esperado": 57.00,
+      "razonamiento": "Renta muy baja (2.500 €): la norma no exige renta mínima ni umbral alguno, deducción = 9,5% × 600 = 57,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": {"gasto": 6000.00, "unidades": 1, "tipo_medio": 15},
+      "importe_esperado": 900.00,
+      "razonamiento": "El 'gasto' es la parte proporcional del rendimiento neto reducido que corresponde a la ayuda (p. ej. rendimiento neto reducido 48.000 × ayuda 10.000 / ingresos íntegros 80.000 = 6.000 €); deducción = 15% × 6.000 = 900,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": {"gasto": 180000.00, "unidades": 1, "base_imponible": 500000.00, "tipo_medio": 23},
+      "importe_esperado": 41400.00,
+      "razonamiento": "Sin tope máximo ni umbral de renta en el apartado 2: 23% × 180.000 = 41.400,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": {"gasto": 8000.00, "unidades": 1, "requisitos": false, "tipo_medio": 15},
+      "importe_esperado": 0.00,
+      "razonamiento": "La subvención no forma parte de los rendimientos de actividades económicas (se integró en la base imponible general), incumple el requisito del apartado 2: 0,00 €."
+    },
+    {
+      "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+      "datos": {"gasto": 3500.00, "unidades": 1, "conjunta": true, "tipo_medio": 11.25},
+      "importe_esperado": 393.75,
+      "razonamiento": "Deducción = 11,25% × 3.500 (parte proporcional del rendimiento neto reducido) = 393,75 €; la tributación conjunta no modifica el importe y el texto no ordena ningún reparto entre dos progenitores."
+    }
+  ]
+}

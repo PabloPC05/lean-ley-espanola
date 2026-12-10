@@ -1,0 +1,42 @@
+```json
+{
+  "articulo": "3sexties",
+  "deducciones": [
+    {
+      "id": "talidomida",
+      "nombre": "Deducción por ayudas públicas a afectados por la talidomida",
+      "apartados": ["3sexties"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción se aplica sobre el importe de esa ayuda pública.",
+        "La deducción se aplica en la cuota íntegra autonómica.",
+        "La deducción está disponible a partir del ejercicio fiscal de 2023, sin que el texto fije un ejercicio final."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el tipo medio de gravamen que se aplica es el de la base liquidable general o el tipo medio global del contribuyente.",
+          "caso": "Contribuyente con base liquidable general de 40.000 euros y base del ahorro de 60.000 euros: el resultado cambia si se usa el tipo medio de la base general o el tipo medio global."
+        },
+        {
+          "texto": "El texto no precisa si la deducción se calcula sobre el importe total de la ayuda o solo sobre la parte efectivamente integrada en la base imponible general, ni si se prorratea cuando la ayuda corresponde a varios contribuyentes.",
+          "caso": "Ayuda de 30.000 euros integrada solo en parte en la base imponible general por haberse percibido en varios ejercicios o por corresponder a dos contribuyentes: el importe deducible difiere según se tome la ayuda completa o la parte integrada."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

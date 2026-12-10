@@ -1,0 +1,117 @@
+```json
+{
+  "articulo": "7",
+  "deducciones": [
+    {
+      "id": "inversionConstitucionOAmpliacionCapital",
+      "nombre": "Deducción por inversión en la constitución o ampliación de capital de sociedades",
+      "apartados": ["7.1", "7.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 6000,
+        "tope_conjunta": null,
+        "tope_por_unidad": 6000,
+        "unidad": "contribuyente de la unidad familiar que haya efectuado la inversión, en declaración conjunta",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": null,
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": null,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente, junto con su cónyuge o parientes en línea directa o colateral hasta el tercer grado, no puede tener una participación superior al cuarenta por ciento del capital social ni de los derechos de voto de la sociedad objeto de la inversión.",
+        "La entidad debe tener naturaleza de sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no puede tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
+        "Si la inversión se materializa mediante ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores a esa ampliación, salvo que sea una empresa innovadora en investigación y desarrollo con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, medida la conservación por la plantilla media total en términos de personas por año.",
+        "El contribuyente puede formar parte del consejo de administración pero no puede realizar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad objeto de la inversión.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante el periodo mínimo exigido.",
+        "Los requisitos de la entidad, el límite de participación y la prohibición de funciones ejecutivas deben cumplirse durante el periodo mínimo exigido desde la fecha de efectividad del acuerdo de ampliación de capital o de constitución."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "una deducción del 30 % de las cuantías invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "El importe máximo de esta deducción es de 6.000 euros por ejercicio."},
+        {"campo": "cuantia.tope_por_unidad", "literal": "En el caso de declaración conjunta, el importe máximo de deducción es de 6.000 euros por cada contribuyente de la unidad familiar que haya efectuado la inversión."}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no precisa si, al aplicarse la deducción en el ejercicio de la inversión y en los dos siguientes, el límite de 6.000 euros por cada contribuyente de la unidad familiar que ha invertido se reitera en cada uno de esos ejercicios.",
+          "caso": "Declaración conjunta en la que ambos cónyuges invierten 30.000 euros cada uno: si el límite se reitera, deducen 6.000 euros cada uno en cada uno de los tres ejercicios; si no se reitera, solo 6.000 euros cada uno una vez."
+        }
+      ]
+    },
+    {
+      "id": "inversionSociedadesParticipadasPorInvestigacionOUniversidades",
+      "nombre": "Deducción por inversión en sociedades participadas por centros de investigación o universidades",
+      "apartados": ["7.1", "7.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 12000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": null,
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": null,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "La inversión debe llevarse a cabo en sociedades participadas por centros de investigación o universidades.",
+        "El contribuyente, junto con su cónyuge o parientes en línea directa o colateral hasta el tercer grado, no puede tener una participación superior al cuarenta por ciento del capital social ni de los derechos de voto de la sociedad objeto de la inversión.",
+        "La entidad debe tener naturaleza de sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
+        "La entidad debe desarrollar una actividad económica y no puede tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
+        "Si la inversión se materializa mediante ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores a esa ampliación, salvo que sea una empresa innovadora en investigación y desarrollo con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, medida la conservación por la plantilla media total en términos de personas por año.",
+        "El contribuyente puede formar parte del consejo de administración pero no puede realizar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad objeto de la inversión.",
+        "Las operaciones deben formalizarse en escritura pública, especificando la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante el periodo mínimo exigido.",
+        "Los requisitos de la entidad, el límite de participación y la prohibición de funciones ejecutivas deben cumplirse durante el periodo mínimo exigido desde la fecha de efectividad del acuerdo de ampliación de capital o de constitución."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "la deducción será del 50 % con un importe máximo de 12.000 euros"},
+        {"campo": "cuantia.tope_individual", "literal": "la deducción será del 50 % con un importe máximo de 12.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no concreta qué se entiende por sociedad participada por centros de investigación o universidades ni qué porcentaje de participación se exige.",
+          "caso": "Una sociedad con el dos por ciento del capital en manos de una universidad: con el texto no puede decidirse si corresponde el cincuenta por ciento o el treinta por ciento de deducción."
+        },
+        {
+          "texto": "El texto no aclara si este porcentaje y tope superiores sustituyen a los del párrafo primero a todos los efectos, incluido el límite anual de 6.000 euros aplicable en los dos ejercicios siguientes.",
+          "caso": "Inversión de 30.000 euros en una sociedad participada por una universidad: si se aplica el régimen agravado, la deducción del ejercicio de la inversión puede ser 12.000 euros y no 6.000."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "7.3",
+      "motivo": "Solo regula la pérdida del beneficio fiscal y la regularización con intereses de demora si se incumplen requisitos; no contiene cuantía ni límite de renta expresable como regla de cálculo de la deducción."
+    }
+  ]
+}
+```

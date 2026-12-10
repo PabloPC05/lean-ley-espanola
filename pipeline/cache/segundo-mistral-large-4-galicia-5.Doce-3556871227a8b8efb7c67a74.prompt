@@ -1,0 +1,75 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el Manual AEAT contradice la ley según el contraste; ronda extra tras objeciones graves del segundo modelo
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "donacionesInvestigacionDesarrollo",
+  "nombre": "Donaciones para investigación y desarrollo científico e innovación tecnológica",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 25,
+   "base_maxima": null,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": 10
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Doce):
+<<<
+Doce. Deducción por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica.
+
+1\. Los contribuyentes podrán deducir de la cuota íntegra autonómica del impuesto el 25 %, hasta el límite del 10 % de dicha cuota, de los donativos monetarios que hagan a favor de centros de investigación adscritos a universidades gallegas y de los promovidos o participados por la Comunidad Autónoma de Galicia que tengan por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos, así como de los realizados a favor de entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo, a condición de que estas últimas tengan la consideración de organismo de investigación y difusión de conocimientos con arreglo a lo previsto en el artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014, por el que se declaran determinadas categorías de ayudas compatibles con el mercado interior en aplicación de los artículos 107 y 108 del Tratado.
+
+2\. La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad. En particular, las entidades beneficiarias de estos donativos deben enviar a la Agencia Tributaria de Galicia, dentro de los primeros veinte días de cada año, una relación de las personas físicas que efectuaron donativos durante el año anterior, con indicación de las cantidades donadas por cada una de estas personas.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica
+Normativa: Art. 5.Doce Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía, límite y requisito para la aplicación de la deducción
+
+El 25 por 100 de los donativos monetarios realizados a favor de los siguientes centros o entidades: 
+
+Centros de investigación adscritos a universidades gallegas y de los promovidos o parti­cipados por la Comunidad Autónoma de Galicia que tengan por objeto el fomento de la investigación científica y el desarrollo y la innovación tecnológicos.
+
+Entidades sin ánimo de lucro acogidas a la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo, a con­dición de que estas últimas tengan la consideración de organismo de investigación y difusión de conocimientos con arreglo a lo previsto en el artículo 2.83 del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014, por el que se declaran determinadas categorías de ayudas compatibles con el mercado interior en aplicación de los artículos 107 y 108 del Tratado.
+
+Límite máximo: el importe de la deducción no podrá superar el 10 por 100 de la cuota íntegra autonómica del IRPF.
+
+La deducción queda condicionada a la justificación documental adecuada y suficiente de los presupuestos de hecho y de los requisitos que determinan su aplicabilidad.
+>>>

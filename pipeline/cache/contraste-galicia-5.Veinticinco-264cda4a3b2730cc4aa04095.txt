@@ -1,0 +1,119 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "que": "La ficha excluye sin excepción las cantidades pagadas en efectivo, mientras que la guía admite en 2025 los pagos mediante entregas de dinero de curso legal.",
+   "cita_guia": "Importante: de manera excepcional, en el año 2025 serán también admisibles las cuantías satisfechas mediante entregas de dinero de curso legal.",
+   "la_ley_apoya": "ficha"
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "que": "La ficha toma como gasto deducible todo lo satisfecho en el periodo impositivo, pero la guía limita el ejercicio 2025 a las facturas emitidas entre el 1 de julio y el 31 de diciembre.",
+   "cita_guia": "Importante: únicamente darán derecho a la aplicación de la deducción en el ejercicio 2025 los importes correspondientes a las adquisiciones recogidas en las facturas emitidas entre el 1 de julio y el 31 de diciembre, ambos inclusive.",
+   "la_ley_apoya": "ficha"
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "que": "La ficha no fija tope de gasto en material escolar (base_maxima_por_unidad y base_maxima nulas), mientras que la guía impone 300 euros por periodo impositivo y 150 euros para material escolar deportivo.",
+   "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "que": "La ficha describe el material escolar por su función sin excluir partidas, mientras que la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo.",
+   "cita_guia": "No tendrán la consideración de material escolar a efectos de la deducción fiscal:",
+   "la_ley_apoya": "guia"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "criterio": "prorrateoSoloDelTope",
+   "pregunta": "La ley remite al prorrateo estatal sin aclarar si lo que se prorratea es el gasto soportado o solo el límite de 105 euros por descendiente.",
+   "lectura_guia": "Se prorratea únicamente el límite de 105 euros por descendiente y cada progenitor deduce el 15 % de lo que él mismo pagó.",
+   "lectura_otra": "Se prorratea también el gasto, de modo que cada progenitor deduce el 15 % de la mitad del gasto común aunque lo haya pagado solo uno.",
+   "cambios_para_guia": {},
+   "cambios_para_otra": {
+    "se_prorratea": "base_y_tope"
+   },
+   "caso": "Matrimonio con un descendiente y 700 euros de libros pagados íntegramente por la madre: según la guía la madre deduce 105 euros (15 % de 700 = 105, tope 105) y el padre 0 euros; con la otra lectura cada uno deduce 52,50 euros (15 % de 350).",
+   "cita_guia": "El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfechos por los contribuyentes por razón de la adquisición de los libros y material escolar."
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "criterio": "incompatibilidadPorDescendiente",
+   "pregunta": "La ley declara la deducción incompatible con becas, ayudas y fondo solidario sin decir si la incompatibilidad alcanza a toda la unidad familiar o solo al descendiente que percibe la ayuda.",
+   "lectura_guia": "La incompatibilidad opera por descendiente, de modo que se deduce por el hijo sin ayuda aunque otro hermano sea beneficiario del fondo solidario.",
+   "lectura_otra": "La percepción de la beca o del fondo solidario por cualquier descendiente excluye la deducción de todos los descendientes en ese curso escolar.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "La incompatibilidad con becas, ayudas públicas y fondo solidario de libros de texto opera por descendiente: solo impide la deducción respecto del descendiente que percibe la ayuda en el mismo curso escolar."
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "La incompatibilidad con becas, ayudas públicas y fondo solidario de libros de texto afecta a todos los descendientes de la unidad familiar en el mismo curso escolar."
+    ]
+   },
+   "caso": "Dos descendientes matriculados, uno de ellos beneficiario del fondo solidario; se compran los libros del otro por 400 euros: según la guía la deducción es de 60 euros (15 % de 400), con la otra lectura 0 euros.",
+   "cita_guia": "La incompatibilidad es por descendiente. Es decir, si un contribuyente tiene dos hijos y sólo uno de ellos tiene derecho al fondo solidario de libros, pero compra los libros del otro hijo, podrá aplicar la deducción por el hijo al que sí compra los libros."
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "criterio": "miembrosComputablesUnidadFamiliar",
+   "pregunta": "La ley no define qué miembros computan en el divisor de la renta per cápita ni si la pareja de hecho o el nuevo cónyuge del progenitor entran en el cómputo.",
+   "lectura_guia": "Computan progenitores y tutores, hijos menores no emancipados, hijos mayores con discapacidad bajo curatela o patria potestad prorrogada, hijos solteros menores de 25 años que convivan y la persona unida por nuevo matrimonio o unión de hecho al progenitor, salvo custodia compartida.",
+   "lectura_otra": "Computan solo los miembros de la unidad familiar del IRPF estatal, sin incluir a la pareja de hecho o nuevo cónyuge del progenitor.",
+   "cambios_para_guia": {
+    "limite_renta.magnitud": "renta per cápita de la unidad familiar, resultado de dividir la renta de la unidad familiar de 2024 (base imponible general más base imponible del ahorro, o ingresos del certificado de imputaciones si no hubo declaración) entre los miembros computables: progenitores no separados legalmente ni divorciados o tutores, hijos menores no emancipados, hijos mayores con discapacidad con curatela representativa o patria potestad prorrogada, hijos solteros menores de 25 años que convivan en el domicilio familiar, progenitores separados o divorciados con custodia compartida con los hijos comunes y la persona unida por nuevo matrimonio o unión de hecho al progenitor, salvo custodia compartida; no computan el progenitor que no convive salvo custodia compartida ni el agresor en casos de violencia de género"
+   },
+   "cambios_para_otra": {},
+   "caso": "Madre con un hijo y pareja de hecho, con rentas de 70.000 y 5.000 euros: la guía computa tres miembros (25.000 euros de renta per cápita) y la deducción es de 105 euros; la otra lectura computa dos (35.000 euros) y la deducción es de 0 euros.",
+   "cita_guia": "f) La persona unida por nuevo matrimonio o por unión de hecho a la persona progenitora del/de la alumno/a, excepto en los casos de custodia compartida."
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "criterio": "topeMaterialEscolarPorDeclaracion",
+   "pregunta": "La orden autonómica fija un máximo de gasto en material escolar por periodo impositivo sin precisar si es un tope único por declaración o un tope por cada descendiente matriculado.",
+   "lectura_guia": "El tope de 300 euros es único por declarante y periodo impositivo, con independencia del número de descendientes, y dentro de él 150 euros como máximo de material deportivo.",
+   "lectura_otra": "El tope de 300 euros se aplica a cada descendiente matriculado, igual que el límite de 105 euros de la deducción.",
+   "cambios_para_guia": {
+    "cuantia.base_maxima": 300
+   },
+   "cambios_para_otra": {
+    "base_maxima_por_unidad": 300
+   },
+   "caso": "Dos descendientes con 400 euros de material escolar cada uno (800 euros): con el tope por declaración la base es 300 euros y la deducción 45 euros; con el tope por descendiente la base es 600 euros y la deducción 90 euros.",
+   "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros."
+  }
+ ],
+ "ejemplos": [
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "datos": {
+    "gasto": 700,
+    "unidades": 1
+   },
+   "importe": 105,
+   "cita_guia": "Se establece un límite máximo de la deducción de 105 euros por cada descendiente matriculado."
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "datos": {
+    "gasto": 300,
+    "unidades": 1
+   },
+   "importe": 45,
+   "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros."
+  },
+  {
+   "ficha": "librosDeTextoYMaterialEscolar",
+   "datos": {
+    "gasto": 150,
+    "unidades": 1
+   },
+   "importe": 22.5,
+   "cita_guia": "En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros."
+  }
+ ]
+}

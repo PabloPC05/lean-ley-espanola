@@ -1,0 +1,147 @@
+Contrastas la formalización de una deducción autonómica del IRPF con la guía que publica la
+Agencia Tributaria (Manual práctico de Renta). No uses herramientas: trabaja SOLO con los dos textos.
+La ley manda; la guía es la interpretación de la administración.
+
+FICHAS (la formalización):
+[
+ {
+  "id": "discapacidadMayores65AyudaTerceros",
+  "nombre": "Discapacidad y 65 años con ayuda de terceras personas",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 10,
+   "base_maxima": null,
+   "tope_individual": 600,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar a efectos del IRPF",
+   "individual": 22000,
+   "conjunta": 31000,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": false,
+  "condiciones": [
+   [
+    {
+     "dato": "edad",
+     "comparacion": "desde",
+     "valor": 65
+    }
+   ],
+   [
+    {
+     "dato": "grado_discapacidad",
+     "comparacion": "desde",
+     "valor": 65
+    }
+   ]
+  ],
+  "incrementos": [],
+  "requisitos": [
+   "El contribuyente debe precisar ayuda de terceras personas.",
+   "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+   "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+   "La edad y el grado de discapacidad son los del propio contribuyente."
+  ]
+ }
+]
+
+Devuelve SOLO JSON:
+{
+ "discrepancias": [{"ficha": "id", "que": "qué dice la ficha y qué dice la guía, en una frase",
+                     "cita_guia": "frase copiada literalmente de la guía",
+                     "la_ley_apoya": "ficha|guia|las_dos"}],
+ "criterios": [{"ficha": "id", "criterio": "nombreLowerCamelCase",
+                 "pregunta": "qué deja abierto la ley, en una frase",
+                 "lectura_guia": "la de la guía, en una frase",
+                 "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "cambios_para_guia": {"ruta.del.campo": "valor nuevo"},
+                 "cambios_para_otra": {"ruta.del.campo": "valor nuevo"},
+                 "caso": "ejemplo concreto con los dos importes",
+                 "cita_guia": "frase copiada literalmente de la guía"}],
+ "ejemplos": [{"ficha": "id", "datos": {...}, "importe": 123.45,
+                "cita_guia": "frase literal de la guía con el ejemplo o el importe"}]
+}
+
+Reglas:
+- Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+- Un criterio es un punto que la LEY deja abierto y la guía resuelve. `cambios_para_guia` es lo que hay
+  que cambiar en la ficha para que siga la guía ({} si ya la sigue) y `cambios_para_otra` lo que hay
+  que cambiar para la otra lectura. Las rutas son campos de la ficha: "cuantia.por_unidad",
+  "cuantia.tope_por_unidad", "condiciones", "incrementos", "limite_renta.incrementos",
+  "limite_renta.individual", "se_prorratea"… Usa solo cifras que estén en la ley.
+- `ejemplos`: solo si la guía trae un ejemplo con importe o una tabla que fije el importe de un caso
+  concreto. `datos` usa las claves: gasto, unidades, conjunta, base_imponible, requisitos, compartida,
+  cuota_integra_autonomica, tipo_medio, edad, grado_discapacidad, hijos, habitantes_municipio,
+  familia_numerosa, familia_numerosa_especial, monoparental.
+- Listas vacías si no hay nada.
+
+LEY (5.Seis):
+<<<
+Seis. Deducción por sujetos pasivos discapacitados, de edad igual o superior a sesenta y cinco años, que precisen ayuda de terceras personas.
+
+Los contribuyentes de edad igual o superior a sesenta y cinco años afectados por un grado de discapacidad igual o superior al 65 % y que precisen ayuda de terceras personas podrán deducir de la cuota íntegra autonómica el 10 % de las cantidades satisfechas a los terceros, con un límite máximo de 600 euros, siempre que:
+
+a) La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta.
+
+b) Se acredite la necesidad de la ayuda de terceras personas.
+
+c) El contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+>>>
+
+GUÍA DE LA AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html):
+<<<
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por contribuyentes con discapacidad, de edad igual o superior a 65 años, que precisen ayuda de terceras personas
+Normativa: Art. 5.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite máximo de la deducción
+
+El 10 por 100 de las cantidades satisfechas a terceros por los contribuyentes de edad igual o superior a 65 años afectados por un grado de discapacidad igual o superior al 65 por 100 y que precisen ayuda de terceras personas.
+
+Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+De acuerdo con el artículo 3. Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado el grado de discapacidad habrá de acreditarse mediante certificado o resolución expedida por el órgano competente. En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.
+
+Igualmente, se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+Téngase en cuenta que, a partir de la entrada en vigor de la Ley 8/2021 de reforma del Código Civil, las referencias realizadas a la incapacitación judicial, se extienden a las resoluciones judiciales en las que se establece la curatela representativa de las personas con discapacidad.
+
+El límite máximo de la deducción es de 600 euros.
+
+Requisitos para la aplicación de la deducción
+
+Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no exceda de:
+
+- 22.000 euros en tributación individual.
+
+- 31.000 euros en tributación conjunta.
+
+Que acredite la necesidad de ayuda de terceras personas.
+
+Que el contribuyente no sea usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.
+
+Generar PDFCerrar
+
+La generación del PDF puede tardar varios minutos dependiendo de la cantidad de información.
+Seleccione la información que desee incluir en el PDF:
+
+Página actual
+
+Apartado actual y subapartados
+
+Todo el documento
+Puede cancelar la generación del PDF en cualquier momento.
+CancelarContinuar
+>>>

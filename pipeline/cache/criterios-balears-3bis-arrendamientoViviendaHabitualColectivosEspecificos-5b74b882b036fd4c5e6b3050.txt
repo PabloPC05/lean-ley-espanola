@@ -1,0 +1,33 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "acumulacionDelIncrementoPorCategoriaEspecial",
+      "pregunta": "El precepto dice que los límites se incrementan «en un 20 % y, en el caso particular de familias numerosas de categoría especial, en un 30 %», sin precisar si el 30 % sustituye al 20 % o se añade a él.",
+      "lectura_adoptada": "El 30 % del supuesto particular sustituye al 20 % general, de modo que el límite individual queda en 42.900 euros y el conjunto en 68.640.",
+      "lectura_alternativa": "Una familia de categoría especial es también familia numerosa, así que se cumplen las dos previsiones y el 30 % se acumula al 20 %: límite individual de 49.500 euros y conjunto de 79.200.",
+      "cambios": {
+        "limite_renta.incrementos": [
+          { "si": [{ "dato": "familia_numerosa_especial" }], "aumento_porcentaje": 30 },
+          { "si": [{ "dato": "familia_numerosa_especial" }], "aumento_porcentaje": 20 },
+          { "si": [{ "dato": "familia_numerosa" }], "aumento_porcentaje": 20 },
+          { "si": [{ "dato": "monoparental" }], "aumento_porcentaje": 20 }
+        ]
+      },
+      "caso": "Familia numerosa de categoría especial, tributación individual, base imponible total de 45.000 euros: si el 30 % sustituye al 20 %, el límite es 42.900 euros, se supera y la deducción es de 0 euros; si se acumulan (límite 49.500 euros), no se supera y deduce el 20 % de lo satisfecho hasta 650 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "remisionAlMinimoPorDiscapacidadDelIRPF",
+      "pregunta": "El precepto no fija el grado de discapacidad ni a quién debe referirse el mínimo, porque no lo define: se remite al mínimo por discapacidad de ascendientes o descendientes del IRPF, que exige grado reconocido igual o superior al 33 % en el ascendiente o descendiente que lo genera.",
+      "lectura_adoptada": "El supuesto exige tener derecho al mínimo por discapacidad de ascendientes o descendientes, es decir, discapacidad reconocida del 33 % o superior en el ascendiente o descendiente, no en el contribuyente.",
+      "lectura_alternativa": null,
+      "cambios": {},
+      "caso": "Contribuyente de 40 años sin discapacidad propia y con un descendiente con el 20 %: no genera el mínimo por discapacidad de descendientes, luego no entra en la deducción del 20 % y deduciría 0 euros; con el descendiente al 33 % sí entra y deduciría el 20 % de lo satisfecho hasta 650 euros. La remisión cierra el grado exigido, así que el importe no depende de la lectura."
+    }
+  ]
+}
+```

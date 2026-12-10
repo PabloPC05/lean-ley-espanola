@@ -1,0 +1,6 @@
+{"casos": [
+{"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "requisitos": true}, "importe_esperado": 500, "razonamiento": "1 vivienda vacía en Galicia puesta en alquiler por 700 €/mes (justo en el tope), contribuyente titular único y con 3 viviendas alquilables: 500 x 1 = 500."},
+{"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 2, "conjunta": true, "requisitos": true}, "importe_esperado": 1000, "razonamiento": "Unidad familiar en conjunta, dos viviendas vacías privativas (100% de la unidad) puestas en arrendamiento: 500 x 2 = 1.000."},
+{"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "El contribuyente es el inquilino que toma en alquiler la vivienda, no propietario ni usufructuario: fuera del colectivo, no deduce."},
+{"deduccion": "arrendamientoViviendasVacias", "datos": {"unidades": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Quien arrienda es propietario de 4 viviendas destinables al arrendamiento (máximo permitido: 3), incumple el requisito d): importe 0."}
+]}

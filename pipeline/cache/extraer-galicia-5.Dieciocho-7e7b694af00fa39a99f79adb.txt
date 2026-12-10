@@ -1,0 +1,103 @@
+```json
+{
+  "articulo": "5.Dieciocho",
+  "deducciones": [
+    {
+      "id": "obrasMejoraEficienciaEnergetica",
+      "nombre": "Obras de mejora de eficiencia energética en viviendas",
+      "apartados": ["5.Dieciocho.1", "5.Dieciocho.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 9000,
+        "unidad": "sujeto pasivo que realiza la inversión: el límite de 9.000 € de base se aplica a cada sujeto pasivo, de modo que en tributación conjunta cada sujeto pasivo con derecho aplica su propio límite",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La inversión debe realizarse en un inmueble de uso residencial vivienda, unifamiliar o en edificio de viviendas.",
+        "Las obras deben reducir la demanda energética, mejorar el rendimiento de las instalaciones térmicas o incorporar equipos que utilicen fuentes de energía renovable.",
+        "Las obras deben tener por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.",
+        "Las obras deben disponer de los permisos, autorizaciones o títulos habilitantes correspondientes.",
+        "Las cantidades deben pagarse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, y no por entregas de dinero de curso legal.",
+        "Debe presentarse, antes de que expire el plazo de autoliquidación del período impositivo en que se finalice la obra, el certificado de eficiencia energética inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, un informe firmado por técnico competente que justifique el salto de letra, la totalidad de las facturas y los justificantes de pago.",
+        "En edificios en régimen de propiedad horizontal la documentación la aporta el representante legal de la comunidad de propietarios, adjuntando certificado de las aportaciones económicas de cada comunero.",
+        "Debe constar en la declaración tributaria el número de inscripción del certificado de eficiencia energética tras la reforma, proporcionado por el Registro en la etiqueta de eficiencia energética del inmueble.",
+        "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 15 % de las cantidades totales invertidas."},
+        {"campo": "cuantia.base_maxima", "literal": "La base de la deducción tendrá como límite 9.000 € por sujeto pasivo."},
+        {"campo": "cuantia.tope_por_unidad", "literal": "La base de la deducción tendrá como límite 9.000 € por sujeto pasivo."}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto limita la base a 9.000 € «por sujeto pasivo», pero no dice si en tributación conjunta los límites de los distintos sujetos pasivos se suman.",
+          "caso": "Matrimonio en tributación conjunta que invierte 20.000 € en la obra: si el límite es por sujeto pasivo, la base es 18.000 € y la deducción 2.700 €; si se entendiera único por declaración, la base sería 9.000 € y la deducción 1.350 €."
+        },
+        {
+          "texto": "El texto no aclara si la deducción del 15 % se aplica solo al sujeto pasivo titular o a quien soporta el pago cuando titularidad y aportación no coinciden.",
+          "caso": "Vivienda de dos titulares al 50 % en la que solo uno paga la totalidad de la obra: no se resuelve si ese cónyuge puede deducir sobre toda la cantidad satisfecha."
+        }
+      ]
+    },
+    {
+      "id": "honorariosCertificadoEficienciaEnergetica",
+      "nombre": "Honorarios del certificado y tasas de inscripción de eficiencia energética",
+      "apartados": ["5.Dieciocho.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 150,
+        "tope": 150,
+        "unidad": "vivienda objeto de la obra: el límite único de 150 € cubre el coste de los honorarios del certificado y las tasas de inscripción, prorrateado según el porcentaje de titularidad de la vivienda"
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El gasto debe corresponder al coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble.",
+        "El gasto debe corresponder a las tasas relacionadas con la inscripción del certificado en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
+        "La deducción se aplica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.",
+        "El importe se prorratea en función del porcentaje de titularidad de la vivienda."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "con un límite único de 150 €"},
+        {"campo": "cuantia.tope", "literal": "con un límite único de 150 €"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un límite único de 150 € pero no dice si la deducción es el coste real cuando este es inferior a ese límite.",
+          "caso": "Honorarios del certificado y tasas que suman 90 €: no se aclara si se deducen 90 € o los 150 € del límite."
+        },
+        {
+          "texto": "El prorrateo se ordena «en función del porcentaje de titularidad», no por partes iguales, y el texto no precisa cómo se aplica cuando la vivienda pertenece a la sociedad de gananciales.",
+          "caso": "Vivienda ganancial adquirida al 50 % con honorarios de 150 €: no se resuelve si cada cónyuge deduce 75 € o si uno solo puede deducir el límite completo."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Dieciocho.3",
+      "motivo": "Regula el procedimiento documental (plazo, plataforma electrónica y documentos a presentar) y quién los aporta según el tipo de inmueble; no contiene regla de cuantía ni límite de renta, y sus condiciones ya se recogen como requisitos."
+    },
+    {
+      "apartado": "5.Dieciocho.4",
+      "motivo": "Impone consignar en la declaración el número de inscripción del certificado, obligación formal sin cuantía ni límite comprobable."
+    },
+    {
+      "apartado": "5.Dieciocho.5",
+      "motivo": "Establece una incompatibilidad con otra deducción, que se aplica al integrar la deducción con las demás y no define cuantía ni límite de renta."
+    }
+  ]
+}
+```

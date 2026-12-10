@@ -1,0 +1,184 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el bloque llegó a segunda ronda de re-extracción del árbitro; el Manual AEAT contradice la ley según el contraste; ronda extra tras objeciones graves del segundo modelo
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "obrasMejoraEficienciaEnergetica",
+  "nombre": "Obras de mejora de eficiencia energética en viviendas",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": 9000,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": 150,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [
+   {
+    "criterio": "honorariosLimitePorCertificado",
+    "pregunta": "¿El límite de 150 € de honorarios y tasas se agota una vez por edificio o se repite por cada certificado e inscripción cuando las obras afectan a viviendas separadas?",
+    "lectura_adoptada": "El límite es único por certificado e inscripción: 150 € por el certificado de un edificio de viviendas, a prorratear entre los comuneros, y otros 150 € por cada certificado independiente de otra vivienda. (la de la AEAT)",
+    "lectura_alternativa": "El límite de 150 € es único por contribuyente y ejercicio, con independencia del número de certificados e inscripciones.",
+    "cambios": {
+     "cuantia": {
+      "tipo": "porcentual",
+      "porcentaje": 15,
+      "base_maxima": 9000,
+      "tope_individual": 150,
+      "tope_conjunta": null,
+      "tope_por_unidad": null,
+      "unidad": null,
+      "tope_cuota_porcentaje": null
+     }
+    },
+    "caso": "Dos viviendas separadas, cada una con su certificado y 300 € de honorarios: con la guía se deducen 150 € por certificado (300 € en total); con la otra lectura, 150 € en total.",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspo» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+    "fuente_fecha": "2026-12-10"
+   },
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "prorrateoBasePorTitularidad",
+    "pregunta": "No queda claro si en cotitularidad la base de la letra a) de cada sujeto pasivo son las cantidades totales invertidas o solo la parte proporcional a su porcentaje de titularidad, ya que el prorrateo solo se ordena para el límite de 150 € de la letra b).",
+    "lectura_adoptada": "Cada sujeto pasivo parte de las cantidades totales invertidas, sin prorratear por titularidad, con el único tope de 9.000 € de base por sujeto pasivo.",
+    "lectura_alternativa": "La base de cada cotitular se reduce a su porcentaje de titularidad sobre la inversión, sin reparto por partes iguales, manteniendo el tope de 9.000 € por sujeto pasivo.",
+    "cambios": {
+     "se_prorratea": true
+    },
+    "caso": "Dos titulares al 50 % invierten 12.000 € en aislar la fachada: sin prorrateo cada uno deduce 1.350 € (base total 12.000 € topada en 9.000 €), 2.700 € entre los dos; con prorrateo cada uno parte de 6.000 € y deduce 900 €, 1.800 € entre los dos."
+   }
+  ],
+  "incompatible_con": [
+   "5.Dieciocho.5"
+  ],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Dieciocho):
+<<<
+Dieciocho. Deducción en la cuota íntegra autonómica por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares.
+
+1\. Los contribuyentes podrán deducir de la cuota íntegra autonómica en el ejercicio en que se finalice la obra de mejora de eficiencia energética de los inmuebles de uso residencial vivienda:
+
+a) El 15 % de las cantidades totales invertidas. La base de la deducción tendrá como límite 9.000 € por sujeto pasivo.
+
+b) El coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda.
+
+A estos efectos, se considerarán obras de mejora de eficiencia energética las que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos, autorizaciones o títulos habilitantes correspondientes.
+
+b) Que mejoren el comportamiento energético de las edificaciones reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas y/o incorporando equipos que utilicen fuentes de energía renovable y que tengan por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.
+
+2\. En relación con la letra a) del número 1, la base de esta deducción estará constituida por las cantidades efectivamente satisfechas en las obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares, mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito. En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+
+3\. Para tener derecho a esta deducción deberá presentarse, antes de que expire el plazo para presentar la autoliquidación correspondiente al período impositivo en que se finalice la obra de mejora energética objeto de deducción, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia:
+
+a) Certificado de eficiencia energética del edificio, una vez ejecutadas las obras que dan lugar a esta deducción, que debe estar inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia mediante el procedimiento establecido a tal fin.
+
+b) Informe firmado por un técnico competente que justifique el salto de letra conseguido con las mejoras, según el modelo que conste en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.
+
+c) La totalidad de las facturas correspondientes a las obras de mejora de eficiencia energética objeto de deducción, así como las relativas a la obtención del certificado de eficiencia energética.
+
+d) Los justificantes de pago de estas facturas.
+
+En caso de que la inversión se realice en una vivienda unifamiliar, esta documentación será aportada por el sujeto pasivo. En el caso de edificios en régimen de propiedad horizontal, será aportada por el representante legal de la comunidad de propietarios, que, además, deberá adjuntar un certificado de las aportaciones económicas correspondientes a cada comunero.
+
+4\. Para poder practicarse esta deducción deberá constar en la declaración tributaria del sujeto pasivo el número de inscripción del certificado de eficiencia energética tras la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, proporcionado por el propio Registro en la etiqueta de eficiencia energética del inmueble.
+
+5\. La deducción prevista en este número es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares
+Normativa: Art. 5.Dieciocho Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía y límite de la deducción
+
+Los contribuyentes podrán deducir de la cuota íntegra autonómica en el ejercicio en que finalice la obra de mejora de eficiencia energética de los inmuebles de uso residencial vivienda:
+
+El 15 por 100 de las cantidades totales invertidas, con una base máxima de la deducción de 9.000 euros por contribuyente.
+
+A estos efectos la base de esta deducción estará constituida por las cantidades efectivamente satisfechas en las obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares, mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito.
+
+La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin que pueda exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido.
+
+En ningún caso darán derecho a practicar esta deducción las cantidades satisfechas mediante entregas de dinero de curso legal.
+
+El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.
+
+El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas. Sin embargo, si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspondiente Registro, cada uno tendrá su propio límite de 150 euros.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+Las obras se deben realizar en edificios de viviendas o en viviendas unifamiliares y por los propietarios de las mismas.
+
+Precisiones:
+
+- Se entiende por vivienda la edificación destinada a la residencia de las personas físicas. Por lo tanto, el inmueble sobre el que se aplique tendrá que tener dicha finalidad, pudiendo ser vivienda habitual, segunda residencia, estar alquilado para cualquiera de dichos fines salvo que las rentas percibidas por dicho alquiler tributen como actividad económica, e incluso estar desocupada pese a tener esa finalidad, quedando por tanto fuera del ámbito objetivo de la misma, los despachos profesionales o los inmuebles para el ejercicio de una actividad económica.
+
+- La deducción solo es aplicable por el titular del pleno dominio o por el nudo propietario del inmueble que satisfaga el importe de las obras, no pudiendo aplicarla el usufructuario del inmueble ni el arrendatario, aunque satisfagan la totalidad o una parte del importe de las obras.
+
+Ha de tratarse de obras de mejora de eficiencia energética considerándose, a estos efectos, como tales las que cumplan los siguientes requisitos:
+
+Que dispongan de los permisos, autorizaciones o títulos habilitantes correspondientes.
+
+Que mejoren el comportamiento energético de las edificaciones reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas y/o incorporando equipos que utilicen fuentes de energía renovable y que tengan por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.
+
+Deberán presentarse, antes de que expire el plazo para presentar la autoliquidación correspondiente al período impositivo en que finalice la obra de mejora energética objeto de deducción, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, los siguientes documentos:
+
+Certificado de eficiencia energética del edificio, una vez ejecutadas las obras que dan lugar a esta deducción, que debe estar inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia mediante el procedimiento establecido a tal fin.
+
+Informe firmado por un técnico competente que justifique el salto de letra conseguido con las mejoras, según el modelo que conste en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.
+
+La totalidad de las facturas correspondientes a las obras de mejora de eficiencia energética objeto de deducción, así como las relativas a la obtención del certificado de eficiencia energética.
+
+Los justificantes de pago de estas facturas.
+
+Precisiones:
+
+- La justificación de las cantidades satisfechas por el contribuyente ha de realizarse mediante las facturas correspondientes a las obras realizadas y solo podrá aplicar la deducción la persona en cuyo favor se expidan, salvo en el caso de edificios en régimen de propiedad horizontal.
+
+- En el caso de comunidad de bienes o régimen de sociedad legal de gananciales, se imputará a aquel a cuyo nombre esté la factura salvo que se demuestre que ha sido pagada con cargo a la renta de los comuneros o de la sociedad de gananciales.
+
+En caso de que la inversión se realice en una vivienda unifamiliar, esta documentación será aportada por el contribuyente.
+
+En el caso de edificios en régimen de propiedad horizontal, será aportada por el representante legal de la comunidad de propietarios, que, además, deberá adjuntar un certificado de las aportaciones económicas correspondientes a cada comunero.
+
+Deberá constar en la declaración tributaria del contribuyente el número de inscripción del certificado de eficiencia energética tras la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, proporcionado por el propio Registro en la etiqueta de eficiencia energética del inmueble.
+
+Incompatibilidad
+
+Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas "Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo" y "Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo".
+>>>

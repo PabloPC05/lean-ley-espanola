@@ -1,0 +1,18 @@
+{"dudas": [
+  {"duda": 0,
+   "cambia_resultado": false,
+   "criterio": "limitePorContribuyenteSegunImporteSatisfecho",
+   "pregunta": "Si el tope de 10.000 euros por periodo impositivo se aplica a cada contribuyente o al conjunto de copropietarios de la misma vivienda.",
+   "lectura_adoptada": "El tope se aplica a la base de cada contribuyente, que el texto define como el importe que él mismo ha satisfecho, sin límite compartido por vivienda.",
+   "lectura_alternativa": "No hay lectura alternativa sostenible: el apartado 2 anuda la base al importe realmente satisfecho por el contribuyente y usa el tope solo para acotar el periodo impositivo, no el inmueble, de modo que cada uno agota sus 10.000 euros.",
+   "cambios": {},
+   "caso": "Dos cónyuges que tributan individualmente y satisfacen 20.000 euros (10.000 cada uno) deducen 5.000 euros cada uno; la ficha ya da ese resultado porque no fija tope por vivienda, y solo un tope por inmueble lo rebajaría a 2.500 cada uno, lectura que el texto no respalda."},
+  {"duda": 1,
+   "cambia_resultado": false,
+   "criterio": "basePorImporteSatisfechoEnCadaPeriodo",
+   "pregunta": "Si el importe satisfecho se imputa íntegro al ejercicio en que se paga o se reparte entre los ejercicios de la inversión.",
+   "lectura_adoptada": "Cada periodo impositivo toma como base lo realmente satisfecho en ese periodo, con el tope de 10.000 euros, sin prorrateo del importe entre ejercicios.",
+   "lectura_alternativa": "El texto ya resuelve el reparto al identificar base con importe realmente satisfecho y acotarlo por periodo, sin prever diferimiento del exceso; la pérdida de la condición de vivienda habitual dentro del periodo afecta al requisito de aplicación, no a la fórmula de cálculo, que la ficha no desarrolla.",
+   "cambios": {},
+   "caso": "En una inversión de 30.000 euros pagada 20.000 en el primer año y 5.000 en cada uno de los dos siguientes, la ficha da 5.000 euros el primer año (base limitada a 10.000) y 2.500 euros en cada uno de los otros; repartir los 30.000 a razón de 10.000 por año daría 5.000 euros cada año, pero esa lectura choca con el «importe realmente satisfecho» que el texto exige."}
+]}

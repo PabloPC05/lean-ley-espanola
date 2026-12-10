@@ -1,0 +1,37 @@
+```json
+{
+  "articulo": "3ter",
+  "deducciones": [
+    {
+      "id": "subvencionesEmergenciasProteccionCivil",
+      "nombre": "Subvenciones por emergencias de protección civil",
+      "apartados": ["3ter"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas otorgadas por la comunidad autónoma de las Illes Balears.",
+        "Los daños deben traer causa de emergencias que hayan sido declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el «tipo mediano de gravamen» es el tipo medio autonómico o el tipo medio total (autonómico más estatal).",
+          "caso": "Un contribuyente con base liquidable general de 40.000 euros que recibe una subvención de 10.000 euros: aplicar solo el tipo medio autonómico o el tipo medio total cambia el importe de la deducción en varios cientos de euros."
+        },
+        {
+          "texto": "El texto no resuelve qué ocurre si la subvención no queda íntegramente en la base liquidable del mismo ejercicio (por ejemplo, por imputación temporal o por exención parcial).",
+          "caso": "Una subvención de 12.000 euros imputada por mitades en dos ejercicios: el texto no precisa si la deducción se calcula sobre el importe íntegro o solo sobre la parte integrada en la base liquidable del año."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

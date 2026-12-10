@@ -1,0 +1,54 @@
+{
+  "articulo": "5quinquies",
+  "deducciones": [
+    {
+      "id": "donacionesEntidadesTercerSector",
+      "nombre": "Donaciones a entidades sin ánimo de lucro del tercer sector",
+      "apartados": ["5quinquies.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": 165,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La donación ha de ser dineraria y realizarse durante el periodo impositivo.",
+        "El donatario ha de ser una entidad sin ánimo de lucro a la que se refiere la Ley 3/2018, de 29 de mayo, del tercer sector de acción social.",
+        "La entidad ha de estar inscrita en el registro correspondiente de la Consejería de Asuntos Sociales y Deportes.",
+        "La entidad ha de cumplir los requisitos de los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, o estar parcialmente exenta del impuesto sobre sociedades de acuerdo con el artículo 9.3 de la Ley 27/2014, de 27 de noviembre.",
+        "La efectividad de la donación se ha de acreditar mediante certificado expedido por la entidad beneficiaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "Se establece una deducción del 25 %, aplicable sobre una base máxima de 165 euros"},
+        {"campo": "cuantia.base_maxima", "literal": "aplicable sobre una base máxima de 165 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la base máxima de 165 euros opera por donación, por entidad donataria o sobre el conjunto de las donaciones del periodo impositivo.",
+          "caso": "Quien dona 200 euros a cada una de dos entidades del tercer sector: si el límite es global la base es 165 euros y la deducción 41,25 euros; si es por entidad la base es 330 euros y la deducción 82,50 euros."
+        },
+        {
+          "texto": "El texto no dice si la donación debe ser incondicional y no onerosa ni si se admite cualquier medio de pago, remitiéndose en bloque a la normativa estatal de mecenazgo.",
+          "caso": "Una donación con contraprestación de publicidad: el texto no permite decidir si la base de 165 euros se reduce o si la donación queda fuera de la deducción."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5quinquies.2",
+      "motivo": "Solo impone acreditar la donación con un certificado de la entidad beneficiaria; es un requisito de justificación documental sin cifra ni regla de cálculo comprobable, recogido en los requisitos de la ficha del apartado 1."
+    }
+  ]
+}

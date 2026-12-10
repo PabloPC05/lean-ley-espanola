@@ -1,0 +1,9 @@
+{"casos": [
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 1000, "unidades": 1, "cuota_integra_autonomica": 20000}, "importe_esperado": 150.00, "razonamiento": "15% x 1000 = 150; tope 10% x 20000 = 2000, no opera: 150"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 20000, "unidades": 1, "cuota_integra_autonomica": 20000}, "importe_esperado": 2000.00, "razonamiento": "15% x 20000 = 3000 > tope 10% x 20000 = 2000: queda en 2000"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 10000, "unidades": 1, "cuota_integra_autonomica": 15000}, "importe_esperado": 1500.00, "razonamiento": "15% x 10000 = 1500 = tope 10% x 15000 = 1500: justo en el límite, 1500"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 10000.01, "unidades": 1, "cuota_integra_autonomica": 15000}, "importe_esperado": 1500.00, "razonamiento": "15% x 10000.01 = 1500.0015, un céntimo por encima del tope 1500: se recorta a 1500"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 5000, "unidades": 1, "cuota_integra_autonomica": 20000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "sin certificado de la entidad donataria no se acredita la efectividad: no hay deducción, 0"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 3000, "unidades": 1, "conjunta": true, "cuota_integra_autonomica": 12000}, "importe_esperado": 450.00, "razonamiento": "15% x 3000 = 450; tope 10% x 12000 = 1200; en conjunta la donación se computa una sola vez: 450"},
+  {"deduccion": "donacionesFomentoLenguaCatalana", "datos": {"gasto": 800, "unidades": 1, "compartida": false, "cuota_integra_autonomica": 10000}, "importe_esperado": 120.00, "razonamiento": "dos donantes con derecho pero el artículo no ordena reparto por partes iguales: 15% x 800 = 120 íntegro (tope 1000)"}
+]}

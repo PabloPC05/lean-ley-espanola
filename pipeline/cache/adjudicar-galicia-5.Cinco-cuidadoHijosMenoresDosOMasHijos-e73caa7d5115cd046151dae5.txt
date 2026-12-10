@@ -1,0 +1,1 @@
+{"veredicto": "caso", "motivo": "La base imponible total menos mínimos (25.000 €) supera el límite de 22.000 € en tributación individual del apartado d), por lo que la deducción es 0; el asesor omitió ese requisito de renta. El tope de 600 € solo habría entrado en juego si se cumpliera el límite.", "correccion": ""}

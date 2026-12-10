@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "datos": {
+        "gasto": 5000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000,
+        "requisitos": true
+      },
+      "importe_esperado": 440.00,
+      "razonamiento": "BI de 33.000 € no supera el límite individual; 15% de 5.000 = 750 €, pero el máximo anual es 440 €, luego la deducción es 440 €."
+    },
+    {
+      "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "datos": {
+        "gasto": 1000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0,
+      "razonamiento": "La base imponible supera en 0,01 € el tope de 33.000 € de la letra c) en tributación individual, así que no procede deducción (0 €)."
+    },
+    {
+      "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 28000,
+        "requisitos": true
+      },
+      "importe_esperado": 300.00,
+      "razonamiento": "BI dentro del límite; 15% de 2.000 € = 300 €, inferior al tope de 440 €, luego la deducción es 300 €."
+    },
+    {
+      "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "datos": {
+        "gasto": 6000,
+        "unidades": 2,
+        "conjunta": true,
+        "base_imponible": 52800,
+        "requisitos": true
+      },
+      "importe_esperado": 880.00,
+      "razonamiento": "Conjunta con BI justo en el umbral de 52.800 €; al trasladarse los dos, cada uno aplica el 15% sobre 3.000 € = 450 €, limitado a 440 € cada uno, total unidad familiar 880 €."
+    }
+  ]
+}
+```

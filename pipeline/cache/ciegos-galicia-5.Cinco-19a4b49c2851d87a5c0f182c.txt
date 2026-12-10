@@ -1,0 +1,11 @@
+{"casos": [
+  {"deduccion": "cuidadoDeHijosMenores", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 22000}, "importe_esperado": 400, "razonamiento": "30% de 2.000 = 600, tope 400 al ser un solo hijo (base = 22.000, justo en el umbral): 400,00"},
+  {"deduccion": "cuidadoDeHijosMenores", "datos": {"gasto": 1500, "unidades": 1, "base_imponible": 22000.01}, "importe_esperado": 0, "razonamiento": "base 22.000,01 supera el umbral individual de 22.000 → no hay deducción (30% de 1.500 = 450 quedaría sin efecto)"},
+  {"deduccion": "cuidadoDeHijosMenores", "datos": {"gasto": 1000, "unidades": 1, "conjunta": true, "base_imponible": 31000}, "importe_esperado": 300, "razonamiento": "conjunta con base 31.000, justo en el umbral; 30% de 1.000 = 300, por debajo del tope de 400: 300,00"},
+  {"deduccion": "cuidadoDeHijosMenores", "datos": {"gasto": 1200, "unidades": 1, "base_imponible": 18000, "compartida": true}, "importe_esperado": 180, "razonamiento": "30% de 1.200 = 360, sin alcanzar el tope; dos progenitores con derecho sobre el mismo hijo, 360 / 2 = 180,00"},
+
+  {"deduccion": "cuidadoDeHijosMenoresDosOMasHijos", "datos": {"gasto": 1500, "unidades": 2, "base_imponible": 21999.99}, "importe_esperado": 450, "razonamiento": "dos hijos, tope 600; 30% de 1.500 = 450 no llega al tope; base 21.999,99 por debajo del umbral: 450,00"},
+  {"deduccion": "cuidadoDeHijosMenoresDosOMasHijos", "datos": {"gasto": 3000, "unidades": 3, "base_imponible": 22000}, "importe_esperado": 600, "razonamiento": "tres hijos, tope 600; 30% de 3.000 = 900 se corta en 600; base justo en 22.000, dentro del umbral: 600,00"},
+  {"deduccion": "cuidadoDeHijosMenoresDosOMasHijos", "datos": {"gasto": 1800, "unidades": 2, "conjunta": true, "base_imponible": 31000.01}, "importe_esperado": 0, "razonamiento": "conjunta con base 31.000,01, un céntimo por encima del umbral de 31.000 → deducción 0 (no se aplica el 30% de 1.800 = 540)"},
+  {"deduccion": "cuidadoDeHijosMenoresDosOMasHijos", "datos": {"gasto": 1400, "unidades": 2, "base_imponible": 20000, "compartida": true}, "importe_esperado": 210, "razonamiento": "30% de 1.400 = 420, tope 600 no aplica; reparto entre los dos progenitores con derecho: 420 / 2 = 210,00"}
+]}

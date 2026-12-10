@@ -1,0 +1,13 @@
+```json
+{"casos": [
+  {"deduccion": "gastosViviendaYTransporteTope2000", "datos": {"gasto": 6000, "unidades": 1, "base_imponible": 33000}, "importe_esperado": 2000, "razonamiento": "40% x 6.000 = 2.400, pero con base imponible 33.000 (justo el umbral individual) el tope es 2.000 y se aplica."},
+  {"deduccion": "gastosViviendaYTransporteTope2000", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 20000}, "importe_esperado": 1200, "razonamiento": "40% x 3.000 = 1.200, por debajo del tope de 2.000 que corresponde a 20.000 de base imponible."},
+  {"deduccion": "gastosViviendaYTransporteTope2000", "datos": {"gasto": 5500, "unidades": 1, "conjunta": true, "base_imponible": 52800}, "importe_esperado": 2000, "razonamiento": "Conjunta con base imponible 52.800 (justo el umbral) mantiene el tope de 2.000; 40% x 5.500 = 2.200 y se limita a 2.000."},
+  {"deduccion": "gastosViviendaYTransporteTope2000", "datos": {"gasto": 8000, "unidades": 1, "base_imponible": 25000, "requisitos": false}, "importe_esperado": 0, "razonamiento": "No acredita el complemento de difícil cobertura ni destino en Policía/Guardia Civil, luego no hay derecho: 0 pese al gasto y a la base imponible."},
+
+  {"deduccion": "gastosViviendaYTransporteTope1000", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 33000.01}, "importe_esperado": 1000, "razonamiento": "Un céntimo por encima de 33.000 baja al tramo de 52.800 con tope 1.000; 40% x 3.000 = 1.200 y se limita a 1.000."},
+  {"deduccion": "gastosViviendaYTransporteTope1000", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 800, "razonamiento": "Base imponible 40.000 esta en el tramo de tope 1.000; 40% x 2.000 = 800, sin alcanzar el límite."},
+  {"deduccion": "gastosViviendaYTransporteTope1000", "datos": {"gasto": 3000, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 1000, "razonamiento": "Conjunta con base imponible 84.480 (justo el umbral del tramo de 1.000); 40% x 3.000 = 1.200 y se limita a 1.000."},
+  {"deduccion": "gastosViviendaYTransporteTope1000", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "Individual con base imponible 52.800,01 supera todos los umbrales del artículo y ya no hay límite aplicable: deducción 0."}
+]}
+```

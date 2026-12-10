@@ -1,0 +1,7 @@
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "repeticionAnualDeLaDeduccion",
+  "pregunta": "El texto no dice si el tope de 6.000 euros anuales se aplica una sola vez sobre el 30 % de lo invertido, trasladando a los dos ejercicios siguientes solo el exceso, o si esos 6.000 euros se pueden deducir en cada uno de los tres ejercicios sobre la misma inversión.",
+  "lectura_adoptada": "La deducción es única: el 30 % de lo invertido, con el tope de 6.000 euros, y los dos ejercicios siguientes solo permiten aplicar la parte de esa deducción que no cupo en el primero.",
+  "lectura_alternativa": "La deducción vuelve a aplicarse en cada uno de los tres ejercicios con su propio tope de 6.000 euros anuales, de modo que la misma inversión permite deducir hasta 6.000 euros cada año.",
+  "cambios": {"cuantia.tope_por_unidad": 18000, "cuantia.unidad": "contribuyente de la unidad familiar que ha efectuado la inversión, por el conjunto de los tres ejercicios, con 6.000 euros anuales"},
+  "caso": "Con 20.000 euros invertidos, el 30 % son 6.000 euros, que ya agotan el tope: la ficha deduce 6.000 euros una sola vez, mientras que la lectura alternativa deduce 6.000 euros en el ejercicio de la inversión y otros 6.000 en cada uno de los dos siguientes, 18.000 euros en total."}]}

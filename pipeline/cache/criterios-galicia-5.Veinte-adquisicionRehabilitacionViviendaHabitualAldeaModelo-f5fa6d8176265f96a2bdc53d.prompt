@@ -1,0 +1,74 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "adquisicionRehabilitacionViviendaHabitualAldeaModelo",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 15,
+  "base_maxima": 9000,
+  "tope_individual": null,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": null,
+ "se_prorratea": false,
+ "condiciones": [],
+ "incrementos": [],
+ "requisitos": [
+  "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+  "La vivienda debe estar destinada a residencia habitual del contribuyente que la adquiere o rehabilita.",
+  "La base está constituida por las cantidades satisfechas para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios del artículo décimo noveno de la Ley 36/2003 y los demás gastos derivados.",
+  "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por su aplicación.",
+  "En el caso de rehabilitación, las obras deben disponer de los permisos y autorizaciones administrativas correspondientes y tener por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+  "La deducción resulta incompatible, para las mismas inversiones, con las deducciones de los números trece y dieciocho."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si la base máxima de 9.000 euros anuales se aplica por vivienda o por contribuyente cuando la vivienda se adquiere o rehabilita por varios contribuyentes. Caso: Dos cónyuges que adquieren conjuntamente una vivienda habitual en una aldea modelo y satisfacen 12.000 euros: la base sería 9.000 euros en total o 9.000 euros para cada uno.
+1. El texto no dice si la base máxima se prorratea por días o meses cuando la adquisición o rehabilitación no abarca todo el año. Caso: Adquisición de la vivienda habitual en aldea modelo en octubre, con 8.000 euros satisfechos: no se aclara si la base máxima anual se reduce o se aplica íntegra.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Veinte):
+<<<
+Veinte. Deducción por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas, siempre que:
+
+a) Las viviendas se sitúen en terrenos que se integren en proyectos de aldeas modelo, de conformidad con lo previsto en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+b) Las viviendas estén destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.
+
+La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes. En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales.
+
+La base de la deducción estará constituida por las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente, y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados. En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminorarán en las cantidades obtenidas por la aplicación del citado instrumento.
+
+2\. A los efectos de la presente deducción, tendrán la consideración de obras de rehabilitación aquellas que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al inicio de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+Esta deducción resultará incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho.
+>>>

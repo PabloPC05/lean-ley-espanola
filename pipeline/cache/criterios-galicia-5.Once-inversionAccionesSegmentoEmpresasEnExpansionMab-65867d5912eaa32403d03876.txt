@@ -1,0 +1,23 @@
+{"dudas": [
+{"duda": 0, "cambia_resultado": true,
+ "criterio": "ambitoDelTopeDeCuatroMilAntesODespuesDelProrrateo",
+ "pregunta": "El texto no aclara si el límite de 4.000 euros grava la deducción total calculada antes de prorratear o la cuota que se consigna en cada uno de los cuatro ejercicios.",
+ "lectura_adoptada": "El límite de 4.000 euros se aplica a la deducción total («la deducción total calculada conforme al párrafo anterior») y esa cifra ya limitada se divide en cuatro partes iguales.",
+ "lectura_alternativa": "El límite de 4.000 euros se aplica a lo que se deduce en la cuota íntegra autonómica de cada ejercicio, de modo que no recorta la deducción total de las cuatro anualidades.",
+ "cambios": {"cuantia.tope_individual": null, "cuantia.tope_por_unidad": 4000, "cuantia.unidad": "anualidad"},
+ "caso": "Inversión de 40.000 euros: el 15 % son 6.000 euros; con la lectura de la ficha el tope deja la deducción total en 4.000 euros y se consignan 1.000 euros en cada uno de los cuatro ejercicios; si el tope operara sobre cada anualidad, el total no se recortaría y serían 1.500 euros al año (6.000 euros en total)."},
+{"duda": 1, "cambia_resultado": false,
+ "criterio": "perdidaTotalDelBeneficioFiscalPorIncumplimiento",
+ "pregunta": "El texto no detalla si, al vender las acciones antes de tres años, se pierden solo las anualidades pendientes o también las ya deducidas.",
+ "lectura_adoptada": "El incumplimiento comporta la pérdida de todo el beneficio fiscal, es decir, de la deducción completa de 15 % con su tope, incluidas las partes ya aplicadas en ejercicios anteriores.",
+ "lectura_alternativa": "El incumplimiento solo impide aplicar las anualidades aún no consignadas, conservando lo deducido en los ejercicios ya cerrados.",
+ "cambios": {},
+ "caso": "Inversión de 3.000 euros con 1.125 euros de deducción (281,25 euros al año): la lectura adoptada obliga a devolver lo deducido en el primer ejercicio además de renunciar a lo pendiente; la alternativa permitiría conservar esa cantidad ya deducida y limitar la pérdida a las anualidades restantes. Aun así, el apartado 3 resuelve la duda al decir que el incumplimiento «comporta la pérdida del beneficio fiscal», sin distinguir anualidades."},
+{"duda": 2, "cambia_resultado": false,
+ "criterio": "prorrateoNoCondicionadoANuevasInversiones",
+ "pregunta": "El texto no dice si hay que volver a invertir para consignar la cuarta parte en los tres ejercicios siguientes.",
+ "lectura_adoptada": "La cuarta parte de la deducción se consigna en el ejercicio de la inversión y en los tres siguientes aunque en ellos no se realice ninguna inversión nueva.",
+ "lectura_alternativa": "Las anualidades posteriores solo podrían consignarse si en ese ejercicio se realiza una nueva inversión en el segmento de empresas en expansión.",
+ "cambios": {},
+ "caso": "Quien invierte 4.000 euros en 2024 calcula 600 euros de deducción total y consigna 150 euros en 2024, 150 en 2025, 150 en 2026 y 150 en 2027 sin volver a comprar acciones; con la otra lectura solo se deducirían los 150 euros del ejercicio de la inversión. El texto fija el prorrateo «en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes» sin exigir inversión nueva, así que la duda queda resuelta."}
+]}

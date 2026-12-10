@@ -1,0 +1,51 @@
+{
+  "articulo": "5.Once",
+  "deducciones": [
+    {
+      "id": "inversionAccionesSegmentoEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones del segmento de empresas en expansión del MAB",
+      "apartados": ["5.Once.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 4000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "prorrateo_ejercicios": 4
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.",
+        "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social, y ese límite debe cumplirse durante todo el plazo de mantenimiento de las acciones.",
+        "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años.",
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia y no puede tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario, de acuerdo con el artículo 4.8.º Dous.a) de la Ley 19/1991, y ese límite debe cumplirse durante todo el plazo de mantenimiento de las acciones.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "La deducción total calculada se reparte por partes iguales entre el ejercicio de la inversión y los tres ejercicios siguientes (cuatro anualidades); el tope de 4.000 euros se aplica a la deducción total antes de ese reparto, no a la cuantía anual.",
+        "El incumplimiento de los requisitos comporta la pérdida del beneficio fiscal."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades invertidas durante el ejercicio en la adquisición de acciones"},
+        {"campo": "cuantia.tope_individual", "literal": "con un límite de 4.000 euros, el 15 %"},
+        {"campo": "prorrateo_ejercicios", "literal": "en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes"}
+      ],
+      "dudas": [
+        {"texto": "El texto ordena prorratear «la deducción total calculada» con el límite de 4.000 euros, pero no dice si el exceso de inversión sobre el importe que genera ese tope puede recuperarse en las anualidades siguientes.", "caso": "Inversión de 40.000 euros: 15 % = 6.000 euros, topado en 4.000 euros totales; con prorrateo en cuatro anualidades son 1.000 euros al año, y el texto no permite deducir los 2.000 euros excedidos en ningún ejercicio posterior."},
+        {"texto": "El texto no aclara si el prorrateo en cuatro ejercicios se mantiene cuando el contribuyente pierde el derecho por incumplir los requisitos de permanencia antes de agotarlo.", "caso": "Inversión realizada en 2024 y acciones vendidas en 2025: el texto solo dice que el incumplimiento comporta la pérdida del beneficio fiscal, sin precisar si deben regularizarse las anualidades ya practicadas."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Once.2", "motivo": "Solo contiene requisitos (porcentaje máximo de participación, plazo de mantenimiento, domicilio y actividad de la sociedad, escritura pública), sin cifras de cuantía ni de límite de renta; se recogen como requisitos de la ficha."},
+    {"apartado": "5.Once.3", "motivo": "Solo establece la pérdida del beneficio fiscal por incumplimiento, sin regla de cuantía comprobable."},
+    {"apartado": "5.Once.4", "motivo": "Solo fija una incompatibilidad con las deducciones de los apartados 9 y 10, sin regla de cuantía propia; no es una regla de esta ficha."}
+  ]
+}

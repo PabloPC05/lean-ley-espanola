@@ -1,0 +1,54 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "inversionSociedadesNuevasIllesBalears",
+      "datos": { "gasto": 10000, "unidades": 1, "conjunta": false },
+      "importe_esperado": 3000.00,
+      "razonamiento": "30% de 10.000 = 3.000, inferior al tope de 6.000 € por ejercicio; importe = 3.000."
+    },
+    {
+      "deduccion": "inversionSociedadesNuevasIllesBalears",
+      "datos": { "gasto": 20000, "unidades": 1, "conjunta": false },
+      "importe_esperado": 6000.00,
+      "razonamiento": "30% de 20.000 = 6.000, exactamente igual al tope anual de 6.000 €; no se recorta: 6.000."
+    },
+    {
+      "deduccion": "inversionSociedadesNuevasIllesBalears",
+      "datos": { "gasto": 20000.01, "unidades": 1, "conjunta": false },
+      "importe_esperado": 6000.00,
+      "razonamiento": "30% de 20.000,01 = 6.000,003; al superar el tope de 6.000 € se aplica el máximo: 6.000."
+    },
+    {
+      "deduccion": "inversionSociedadesNuevasIllesBalears",
+      "datos": { "gasto": 40000, "unidades": 2, "conjunta": true },
+      "importe_esperado": 12000.00,
+      "razonamiento": "Declaración conjunta con dos contribuyentes que invierten (20.000 cada uno, gasto total 40.000): 30% de 40.000 = 12.000 y el tope es 6.000 € por cada contribuyente que invierte (6.000 × 2 = 12.000); el texto no ordena reparto a partes iguales, así que el importe de la declaración conjunta es 12.000."
+    },
+    {
+      "deduccion": "inversionSociedadesInvestigacionUniversidades",
+      "datos": { "gasto": 8000, "unidades": 1, "conjunta": false },
+      "importe_esperado": 4000.00,
+      "razonamiento": "Sociedad participada por centro de investigación/universidad: 50% de 8.000 = 4.000, inferior al tope de 12.000 €; importe = 4.000."
+    },
+    {
+      "deduccion": "inversionSociedadesInvestigacionUniversidades",
+      "datos": { "gasto": 24000, "unidades": 1, "conjunta": false },
+      "importe_esperado": 12000.00,
+      "razonamiento": "50% de 24.000 = 12.000, exactamente igual al tope de 12.000 € por ejercicio y contribuyente; importe = 12.000."
+    },
+    {
+      "deduccion": "inversionSociedadesInvestigacionUniversidades",
+      "datos": { "gasto": 24000.01, "unidades": 1, "conjunta": false },
+      "importe_esperado": 12000.00,
+      "razonamiento": "50% de 24.000,01 = 12.000,005; supera el tope de 12.000 € y se recorta a 12.000."
+    },
+    {
+      "deduccion": "inversionSociedadesInvestigacionUniversidades",
+      "datos": { "gasto": 30000, "unidades": 1, "conjunta": true },
+      "importe_esperado": 12000.00,
+      "razonamiento": "Declaración conjunta pero solo un contribuyente efectuó la inversión: 50% de 30.000 = 15.000, pero el tope es 12.000 € por cada contribuyente que invierte (solo 1, no 2); se recorta a 12.000."
+    }
+  ]
+}
+```

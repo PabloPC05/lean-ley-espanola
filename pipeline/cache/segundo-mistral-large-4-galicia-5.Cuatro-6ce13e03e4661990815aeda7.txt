@@ -1,0 +1,11 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "acogimiento",
+      "severidad": "alta",
+      "motivo": "El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+    }
+  ],
+  "criterios_revisados": []
+}

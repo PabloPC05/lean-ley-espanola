@@ -1,0 +1,50 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "alta",
+      "motivo": "El criterio prorrateoEntreTitulares declara como lectura adoptada el prorrateo entre cotitulares (acorde con la guía AEAT) pero su bloque 'cambios' fija se_prorratea: false; si el pipeline aplicara ese cambio, la ficha invertiría la lectura correcta y contradiría la propia fuente AEAT citada en el criterio."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "alta",
+      "motivo": "No si recoge el apartado 5 de la ley: con 2 o 3 viviendas la base máxima total anual se eleva hasta 6.000 euros; ningún campo de la ficha contiene ese tope (base_maxima 9.000 es por vivienda y base_maxima_por_unidad está a null)."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "media",
+      "motivo": "arrastre_ejercicios: 2 solo cubre el exceso de la base máxima anual (apartado 3); el apartado 7 permite arrastrar el saldo no deducido por no poder dar cuota autonómica negativa durante 4 ejercicios siguientes, plazo que la ficha no distingue ni recoge."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "media",
+      "motivo": "El array 'condiciones' está vacío pese a que el apartado 4 impone requisitos con umbrales y plazos: vacío ≥1 año, obras ≤2 años, arrendamiento ≤6 meses, valor del inmueble ≤250.000 €, arrendatario no cónyuge/pariente hasta 3.er grado, declaración de NIF e importes, y máximo 3 viviendas; el umbral de 250.000 € no aparece en ningún campo de la ficha."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "media",
+      "motivo": "Igual que la ficha anterior: 'condiciones' vacío, sin los requisitos del apartado 4 ni la regla del apartado 6 (duración efectiva mínima de 3 años o nuevo contrato en 6 meses con suma ≥3 años)."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "severidad": "media",
+      "motivo": "reparto_ejercicios: 1 no se corresponde con ningún plazo de la ley (2 ejercicios siguientes para una vivienda; 4 para varias y para el saldo por cuota negativa); debería ser 2 o eliminarse."
+    },
+    {
+      "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+      "severidad": "media",
+      "motivo": "reparto_ejercicios: 1 contradice el arrastre_ejercicios: 4 de la propia ficha y el apartado 5 de la ley (4 ejercicios siguientes); valor incoherente."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "adecuacionInmuebleVacioAlquiler",
+      "criterio": "prorrateoEntreTitulares",
+      "valido": true,
+      "nota": "Es un silencio real de la ley, pero no queda abierto: la guía AEAT (Manual práctico de Renta 2025) resuelve expresamente que la base máxima y la base máxima anual se prorratean en función del importe pagado por cada titular, por lo que la lectura por defecto (se_prorratea: true) es correcta; el defecto está en el bloque 'cambios' (se_prorratea: false), que contradice la lectura adoptada y debe corregirse."
+    }
+  ]
+}
+```

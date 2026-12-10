@@ -1,0 +1,84 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "que": "La ficha deduce el 15 % de todo lo satisfecho en el periodo impositivo, sin ventana temporal, mientras que la guía restringe el ejercicio 2025 a las adquisiciones facturadas entre el 1 de julio y el 31 de diciembre.",
+      "cita_guia": "Importante: únicamente darán derecho a la aplicación de la deducción en el ejercicio 2025 los importes correspondientes a las adquisiciones recogidas en las facturas emitidas entre el 1 de julio y el 31 de diciembre, ambos inclusive.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "que": "La ficha mantiene la exclusión absoluta del pago en efectivo («no dan derecho»), mientras que la guía lo admite de forma excepcional en 2025.",
+      "cita_guia": "Importante: de manera excepcional, en el año 2025 serán también admisibles las cuantías satisfechas mediante entregas de dinero de curso legal.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "que": "La ficha declara que la deducción no se prorratea (se_prorratea: false), mientras que la guía prorratea el tope de 105 euros por descendiente entre los contribuyentes con derecho.",
+      "cita_guia": "El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfechos por los contribuyentes por razón de la adquisición de los libros y material escolar.",
+      "la_ley_apoya": "guia"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "baseMaximaMaterialEscolar",
+      "pregunta": "La ley remite a una orden autonómica la fijación de las categorías de material escolar y de «los límites aplicables», sin decir cuál es el gasto máximo computable.",
+      "lectura_guia": "El gasto total en material escolar se limita a 300 euros por periodo impositivo y a 150 euros en la categoría de material escolar deportivo.",
+      "lectura_otra": "No existe base máxima: se deduce el 15 % de todo el material escolar satisfecho, con el único límite de 105 euros por descendiente.",
+      "cambios_para_guia": {
+        "base_maxima_por_unidad": 300
+      },
+      "cambios_para_otra": {},
+      "caso": "Un descendiente con 400 euros de material escolar (sin ropa deportiva): con la guía la base es 300 euros y la deducción 45 euros; con la otra lectura la base es 400 euros y la deducción 60 euros.",
+      "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "exclusionesMaterialEscolar",
+      "pregunta": "La ley define el material escolar por su función (medios y recursos fungibles, incluida ropa y calzado deportivo) sin cerrar qué bienes concretos entran y cuáles no.",
+      "lectura_guia": "Se excluyen los dispositivos electrónicos de uso general, los uniformes salvo la ropa deportiva de educación física, los servicios complementarios y el material recreativo, y se incluyen mochilas, estuches, libros de lectura del centro, diccionarios y calculadoras básicas.",
+      "lectura_otra": "Todo bien fungible usado para el desarrollo del currículo entra en la deducción, incluidas tabletas u ordenadores, y solo se excluye la ropa deportiva no vinculada a educación física.",
+      "cambios_para_guia": {
+        "requisitos": [
+          "No se consideran material escolar los dispositivos electrónicos de uso general (ordenadores, tabletas, teléfonos móviles), los uniformes salvo la ropa deportiva para la materia de educación física, los servicios complementarios (comedor, transporte escolar, actividades extraescolares) ni el material de carácter recreativo no vinculado al currículo.",
+          "Sí se consideran material escolar las mochilas, los estuches, los libros de lectura establecidos por el centro, los diccionarios y las calculadoras básicas exigidas por el currículo."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Un descendiente con 600 euros de gasto, de los que 250 euros son una tableta y 350 euros cuadernos y libros de lectura del centro: con la guía la base es 350 euros y la deducción 52,50 euros; con la otra lectura la base es 600 euros y la deducción 90 euros.",
+      "cita_guia": "- Dispositivos electrónicos de uso general (ordenadores, tabletas, teléfonos móviles)."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "incompatibilidadPorDescendiente",
+      "pregunta": "La ley declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar, sin precisar si la incompatibilidad se refiere al contribuyente o a cada descendiente.",
+      "lectura_guia": "La incompatibilidad opera descendiente a descendiente: la beca de un hijo no impide deducir los gastos de otro hijo.",
+      "lectura_otra": "Percibir cualquier beca o ayuda de libros en el periodo impositivo excluye la deducción para todos los descendientes de la unidad familiar.",
+      "cambios_para_guia": {
+        "condiciones": [
+          "La incompatibilidad con becas o ayudas públicas se aprecia por descendiente: si solo uno de los descendientes es beneficiario del fondo solidario de libros de texto o de las ayudas de la consejería, la deducción puede aplicarse respecto de los gastos de los demás descendientes."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Dos descendientes; solo uno tiene fondo solidario de libros y se gastan 500 euros en los libros del otro: con la guía la base es 500 euros y la deducción 75 euros; con la otra lectura la deducción es 0 euros.",
+      "cita_guia": "La incompatibilidad es por descendiente."
+    },
+    {
+      "ficha": "librosDeTextoYMaterialEscolar",
+      "criterio": "medicionRentaUnidadFamiliar",
+      "pregunta": "La ley exige renta per cápita de la unidad familiar del ejercicio inmediatamente anterior, pero no concreta con qué magnitud se mide esa renta ni cómo se calcula cuando no hay declaración.",
+      "lectura_guia": "Para el curso 2025-2026 se toma la declaración de 2024 sumando base imponible general (casilla [435]) y base imponible del ahorro (casilla [460]); si no hubo declaración, los ingresos del certificado de imputaciones de la AEAT.",
+      "lectura_otra": "Se suman únicamente las rentas individuales de cada miembro computable con ingresos de cualquier naturaleza, sin añadir la base del ahorro ni acudir a las casillas de la declaración.",
+      "cambios_para_guia": {
+        "limite_renta.magnitud": "renta de la unidad familiar del ejercicio 2024, resultado de sumar la base imponible general (casilla [435]) y la base imponible del ahorro (casilla [460]) de la declaración de 2024, o los ingresos según el certificado de imputaciones si no se presentó, dividida entre el número de miembros computables, computando por dos los miembros que acrediten una discapacidad igual o superior al 33 % o la percepción de una pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas"
+      },
+      "cambios_para_otra": {},
+      "caso": "Unidad familiar de dos miembros con base imponible general de 40.000 euros y base del ahorro de 25.000 euros en 2024: con la guía la renta es 65.000 euros, la per cápita 32.500 euros y la deducción 0 euros; computando solo la base general la per cápita es 20.000 euros y la deducción llega a 105 euros.",
+      "cita_guia": "Cuando se presentara declaración del IRPF en el ejercicio fiscal 2024, se sumarán la base imponible general (casilla [435]) y la base imponible del ahorro (casilla [460]); cuando no se presentara, se tendrán en cuenta los ingresos de acuerdo con los datos tributarios facilitados por la Agencia Estatal de Administración Tributaria (certificado de imputaciones)."
+    }
+  ],
+  "ejemplos": []
+}
+```

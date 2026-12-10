@@ -1,0 +1,75 @@
+{
+  "articulo": "5.Veintitrés",
+  "deducciones": [
+    {
+      "id": "arrendamientoViviendasVacias",
+      "nombre": "Deducción por el arrendamiento de viviendas vacías",
+      "apartados": ["5.Veintitrés.1", "5.Veintitrés.2", "5.Veintitrés.3", "5.Veintitrés.4", "5.Veintitrés.5"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 500,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "vivienda vacía radicada en Galicia puesta en arrendamiento de vivienda"
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": 4,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "El contribuyente debe ser propietario o usufructuario de la vivienda vacía.",
+        "La vivienda debe estar radicada en Galicia y destinarse al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos.",
+        "El bien inmueble debe haber estado vacío durante al menos un año anterior a la formalización del contrato de arrendamiento de vivienda.",
+        "Se entiende que el inmueble está vacío cuando no está habitado, arrendado, en uso ni afecto a actividades económicas.",
+        "El precio mensual del alquiler de la vivienda, incluidos sus anexos, no puede superar los 700 euros.",
+        "El arrendatario no puede ser el cónyuge ni un pariente por consanguinidad o por afinidad hasta el tercer grado inclusive del contribuyente.",
+        "El contribuyente debe ser propietario o usufructuario de un máximo de tres viviendas destinables al arrendamiento, con independencia de donde estén radicadas, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.",
+        "La deducción se prorratea en función del porcentaje de participación en la propiedad del inmueble; el prorrateo no es por partes iguales entre los contribuyentes con derecho.",
+        "No se pierde el derecho a la deducción si el contrato tiene una duración inferior a tres años, siempre que el inmueble pase a expectativa de alquiler y vuelva a arrendarse en los seis meses siguientes y la suma de ambos contratos sea igual o superior a tres años.",
+        "Para aplicar la cantidad no deducida en los cuatro ejercicios siguientes la vivienda debe continuar arrendada durante ese período con los mismos requisitos del apartado 3, excepto el del párrafo a)."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "podrán deducir 500 euros por vivienda"},
+        {"campo": "arrastre_ejercicios", "literal": "podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento"}
+      ],
+      "dudas": [
+        {
+          "texto": "El apartado 2 ordena prorratear el importe según el porcentaje de participación en la propiedad, pero no hay campo para ese reparto y no es un reparto por partes iguales entre contribuyentes.",
+          "caso": "Dos cotitulares al 50 % de una vivienda vacía que la arrendan: el texto parece dar 250 euros a cada uno, no 500 a cada uno."
+        },
+        {
+          "texto": "El texto no fija regla de reparto entre los miembros de la unidad familiar cuando la vivienda es de ambos cónyuges y se declara conjuntamente, ni distingue límites individuales y conjuntos.",
+          "caso": "Matrimonio en tributación conjunta que arrienda una vivienda vacía en gananciales: el texto no aclara si la deducción es 500 euros en la declaración conjunta o se aplica por participación."
+        },
+        {
+          "texto": "El texto no fija cómo se computa el año de vacancia ni exige prueba documental concreta.",
+          "caso": "Vivienda vacía durante once meses y quince días antes del contrato: el texto no resuelve si se cumple el requisito del párrafo a)."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "el texto no distingue entre tributación individual y conjunta ni fija límites de renta o topes distintos; la deducción es un importe por vivienda"
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "el prorrateo del apartado 2 es según el porcentaje de participación en la propiedad, no un reparto por partes iguales entre los contribuyentes con derecho, por lo que no activa se_prorratea; queda en requisitos y dudas"
+    },
+    {
+      "disparador": "discapacidad",
+      "motivo": "el texto no menciona la discapacidad en ningún apartado de esta unidad"
+    }
+  ]
+}

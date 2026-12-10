@@ -1,0 +1,81 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "inversionEntidadesNuevasRecienteCreacion",
+      "que": "La ficha declara la deducción incompatible solo con las deducciones de los números 9 y 11 del artículo, mientras la guía la declara incompatible con cuatro deducciones nominadas e incluye en esa lista la propia deducción por entidades nuevas o de reciente creación, que es esta misma.",
+      "cita_guia": "La presente deducción resulta incompatible, para las mismas inver­siones, con la aplicación de las deducciones autonómicas \"Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación\", \"Por inversión en acciones de entidades que cotizan en el segmento de em­presas en expansión del mercado alternativo bolsista\", \"Por inversión en empresas que desarrollen actividades agrarias\" y \"Por inversión en la adquisición de acciones o participaciones sociales en entidades que realicen determinados proyectos declarados de especial interés público, social o económico\".",
+      "la_ley_apoya": "ficha"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "topeDelIncrementoIndependienteDelGeneral",
+      "pregunta": "La ley dice que la deducción del número 1 se incrementa en un 15 % adicional «con límite de 35.000 euros», sin aclarar si ese límite es el máximo de la deducción ya incrementada o un tope propio del incremento que convive con el de 20.000 euros.",
+      "lectura_guia": "El límite de 35.000 euros es el máximo de la deducción cuando concurre alguna circunstancia del número 2 y es independiente del límite general de 20.000 euros, de modo que no se suman.",
+      "lectura_otra": "El incremento del 15 % lleva su propio tope de 35.000 euros, que se acumula al tope de 20.000 euros de la deducción general del número 1.",
+      "cambios_para_guia": {
+        "cuantia.tope_individual": 35000,
+        "condiciones": [
+          "El límite de 35.000 euros es el máximo de la deducción cuando concurre alguna circunstancia del número 2 y no se acumula al límite general de 20.000 euros del número 1"
+        ]
+      },
+      "cambios_para_otra": {
+        "condiciones": [
+          "El límite de 35.000 euros del incremento del 15 % se acumula al límite general de 20.000 euros del número 1"
+        ]
+      },
+      "caso": "Inversión de 200.000 euros en una sociedad con sello PYME innovadora: la guía permite 35.000 euros (el 45 % serían 90.000, rebajados al tope); la otra lectura daría 20.000 euros por el número 1 (30 % topado) más 30.000 euros del 15 %, es decir 50.000 euros.",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "quincePuntosDePorcentajeOSobreLaDeduccion",
+      "pregunta": "«Incrementarse en un 15 % adicional» admite leerse como quince puntos más de porcentaje sobre la cantidad invertida o como un aumento del 15 % sobre la deducción ya calculada del número 1.",
+      "lectura_guia": "Se suman los porcentajes y se aplican a la cantidad invertida: 30 por 100 más 15 por 100, esto es, el 45 por 100 de la inversión.",
+      "lectura_otra": "El 15 % se aplica sobre la deducción del 30 por 100 ya calculada, no sobre la cantidad invertida.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "incrementos": [
+          {
+            "tipo": "porcentaje_sobre_deduccion",
+            "porcentaje": 15,
+            "base": "deduccion_del_numero_1"
+          }
+        ]
+      },
+      "caso": "Inversión de 10.000 euros en una sociedad innovadora: la guía deduce 4.500 euros (45 % de 10.000); la otra lectura deduce 3.450 euros (3.000 euros del 30 % más el 15 % de esos 3.000).",
+      "cita_guia": "Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros."
+    },
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "criterio": "alcanceDelIncrementoAPrestamosYGarantias",
+      "pregunta": "La ley dice que se incrementan «las deducciones reguladas en el número anterior», que incluyen el 30 % de las cantidades prestadas o garantizadas, pero las tres circunstancias del número 2 solo hablan de adquisición de acciones o participaciones, sin aclarar si el 15 % llega también a préstamos y garantías.",
+      "lectura_guia": "La guía enumera el incremento únicamente para la adquisición de acciones o participaciones por constitución o ampliación de capital y no lo extiende a las cantidades prestadas ni garantizadas, que se quedan en el 30 por 100.",
+      "lectura_otra": "Al decir la ley que se incrementan «las deducciones» del número anterior, el 15 % se aplicaría también al 30 % de las cantidades prestadas o garantizadas cuando la entidad cumpla alguna de las circunstancias del número 2.",
+      "cambios_para_guia": {},
+      "cambios_para_otra": {
+        "condiciones": [
+          "El porcentaje adicional del 15 % se aplica también a las cantidades prestadas o garantizadas del número 1.b) cuando la entidad cumpla alguna de las circunstancias del número 2"
+        ]
+      },
+      "caso": "Préstamo de 50.000 euros a una sociedad con sello PYME innovadora: la guía deduce 15.000 euros (30 %); la otra lectura deduce 22.500 euros (30 % más el 15 % adicional).",
+      "cita_guia": "La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cum­plir los requisitos establecidos para la deducción en general, se dé una de las siguientes cir­cunstancias:"
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "inversionEntidadesInnovadoras",
+      "datos": {
+        "gasto": 100000,
+        "requisitos": [
+          "sociedad anónima, limitada, laboral o cooperativa que acredita ser pequeña y mediana empresa innovadora (Orden ECC/1087/2015)"
+        ]
+      },
+      "importe": 35000,
+      "cita_guia": "El límite máximo de la deducción en estos casos es de 35.000 euros."
+    }
+  ]
+}
+```

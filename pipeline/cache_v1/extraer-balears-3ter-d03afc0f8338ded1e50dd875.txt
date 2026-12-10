@@ -1,0 +1,43 @@
+```json
+{
+  "articulo": "3ter",
+  "deducciones": [
+    {
+      "id": "subvencionesEmergenciasProteccionCivil",
+      "nombre": "Subvenciones por daños de emergencias de protección civil",
+      "apartados": ["3ter"],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía no es un porcentaje, un importe fijo ni una escala fijados por el texto: resulta de aplicar el «tipo mediano de gravamen» al importe de la subvención en la base liquidable, es decir, un tipo que depende del cálculo del propio impuesto y que la norma no determina.",
+      "cuantia": {
+        "tipo": null,
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas.",
+        "Las subvenciones o ayudas deben haber sido otorgadas por la comunidad autónoma de las Illes Balears.",
+        "Las ayudas deben compensar daños causados por emergencias que el Consejo de Ministros haya declarado como zonas afectadas gravemente por una emergencia de protección civil, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio.",
+        "La subvención debe formar parte de la base liquidable del contribuyente."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no concreta cómo se obtiene el «tipo mediano de gravamen» ni si se refiere al tipo medio autonómico o al tipo medio total del impuesto.",
+          "caso": "Dos contribuyentes con la misma subvención de 10.000 euros pero bases liquidables de 20.000 y 60.000 euros obtendrían deducciones distintas, y la ficha no puede fijar el importe sin la regla de cálculo."
+        },
+        {
+          "texto": "No aclara qué ocurre si solo una parte de la subvención queda integrada en la base liquidable (por reducciones o minoraciones previas).",
+          "caso": "Una subvención de 10.000 euros de la que solo 7.000 llegan a la base liquidable: el texto no dice si el tipo mediano se aplica sobre 10.000 o sobre 7.000."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}
+```

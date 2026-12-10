@@ -1,0 +1,76 @@
+{
+  "articulo": "5.Veinticinco",
+  "deducciones": [
+    {
+      "id": "librosDeTextoYMaterialEscolar",
+      "nombre": "Deducción por adquisición de libros de texto y material escolar",
+      "apartados": ["5.Veinticinco.1", "5.Veinticinco.3", "5.Veinticinco.4"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 105,
+        "unidad": "descendiente matriculado en centros docentes sostenidos con fondos públicos",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "renta per cápita de la unidad familiar, entendida como la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior dividida entre el número de miembros computables",
+        "individual": 30000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Los libros de texto y el material escolar deben corresponder a educación primaria, educación secundaria obligatoria o educación especial.",
+        "Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.",
+        "El gasto y la matrícula son del descendiente; la renta comparada es la de la unidad familiar del ejercicio anterior.",
+        "Solo se tienen en cuenta los descendientes que den derecho al mínimo por descendientes, salvo que el pago de las facturas lo realice el progenitor que no tenga derecho a aplicar ese mínimo.",
+        "El material escolar es el definido en el apartado 1 y sus categorías y límites se concretan por orden de la consejería competente en materia de hacienda.",
+        "La deducción es incompatible con cualquier beca o ayuda pública del periodo impositivo que cubra libros de texto y material escolar del mismo curso escolar.",
+        "Las personas beneficiarias del fondo solidario de libros de texto y de las ayudas para libros de texto y material escolar de la consejería competente en materia de educación no pueden aplicarla respecto de los gastos del mismo curso escolar.",
+        "El gasto se acredita con factura detallada de los bienes adquiridos y justificante del pago efectuado por tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta o plataforma de servicios de pagos electrónicos instantáneos autorizada en España.",
+        "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades satisfechas en el periodo impositivo"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "La deducción tendrá como límite 105 euros por descendiente matriculado."},
+        {"campo": "limite_renta.individual", "literal": "la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto remite a una orden de la consejería la concreción de las categorías o elementos de material escolar y de los límites aplicables, que no se fijan aquí.",
+          "caso": "Un gasto en ropa y calzado deportivo superior al límite que fije la orden: la ficha no puede recortar la base, porque ese límite no está en el texto."
+        },
+        {
+          "texto": "El texto no aclara si el límite de 105 euros por descendiente se aplica igual cuando las facturas las paga el progenitor que no tiene derecho al mínimo por descendientes.",
+          "caso": "Dos progenitores separados, ambos con facturas del mismo hijo: uno con derecho al mínimo por descendientes y otro sin él; la ficha no determina si cada uno tiene su propio tope de 105 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Veinticinco.2",
+      "motivo": "Delimita el colectivo remitiendo al mínimo por descendientes de la normativa estatal y a quién paga las facturas; se recoge en requisitos y no fija cifra ni condición comprobable con los datos del kernel."
+    },
+    {
+      "apartado": "5.Veinticinco.5",
+      "motivo": "Establece una causa de incompatibilidad con becas y ayudas públicas del mismo curso escolar, que se recoge en requisitos y no es una regla de cuantía."
+    },
+    {
+      "apartado": "5.Veinticinco.6",
+      "motivo": "Regula la acreditación documental del gasto y excluye los pagos en efectivo; se recoge en requisitos y no contiene cifras ni condiciones comprobables."
+    }
+  ]
+}

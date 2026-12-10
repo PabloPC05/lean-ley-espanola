@@ -1,0 +1,26 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "inversionAccionesProyectosInteresPublico",
+   "que": "La ficha limita la incompatibilidad a las deducciones «previstas en este artículo», mientras que la guía la extiende a cualquier otra deducción autonómica y, además, enumera cuatro concretas: nueva o reciente creación, nueva o reciente creación y su financiación, empresas en expansión del mercado alternativo bolsista y actividades agrarias.",
+   "cita_guia": "Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.",
+   "la_ley_apoya": "ficha"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "inversionAccionesProyectosInteresPublico",
+   "criterio": "baseMaximaEnTributacionConjunta",
+   "pregunta": "La ley fija una base máxima de 10.000 euros «para cada entidad» pero no dice si en tributación conjunta ese límite se comparte entre los cónyuges o se aplica a cada uno de ellos.",
+   "lectura_guia": "El límite de 10.000 euros por entidad es uno solo y funciona igual en tributación individual que en conjunta, sin duplicarse por el hecho de declarar dos cónyuges.",
+   "lectura_otra": "Como la base máxima se anuda a «cada entidad» y la ley calla sobre la conjunta, cada cónyuge aplica su propio límite de 10.000 euros a la parte de inversión que le corresponda.",
+   "cambios_para_guia": {},
+   "cambios_para_otra": {
+    "cuantia.tope_conjunta": 20000
+   },
+   "caso": "Matrimonio en tributación conjunta que invierte 8.000 euros cada uno, 16.000 euros en total, en la misma entidad: con la lectura de la guía la base se recorta a 10.000 euros y la deducción es 2.000 euros; con la otra lectura la base no se recorta y la deducción es 3.200 euros.",
+   "cita_guia": "La base máxima citada será similar en tributación individual y en tributación conjunta."
+  }
+ ],
+ "ejemplos": []
+}

@@ -1,0 +1,28 @@
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "alta",
+      "motivo": "El array condiciones está vacío, pero el apartado 3 de la norma exige: inmueble vacío al menos un año previo (no habitado, arrendado, en uso ni afecto a actividad económica), precio mensual de alquiler incluidos anexos ≤ 700 €, arrendatario no cónyuge ni pariente hasta tercer grado inclusive, y máximo de tres viviendas arrendables (excluidos garajes/trasteros y sin contar la habitual); el apartado 4 añade la duración mínima de tres años con la regla de expectativa de alquiler en seis meses y suma de períodos ≥ 3 años."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "La unidad de cuantía omite el filtro esencial de que el bien inmueble se destine al arrendamiento de vivienda previsto en el artículo 2 de la Ley 29/1994 (apartados 1 y 3 de la norma), que la guía AEAT reitera expresamente."
+    },
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "severidad": "media",
+      "motivo": "No se recoge la regla de prelación de la guía AEAT respecto a la deducción por gastos de adecuación de un inmueble vacío (se aplica primero la de menor importe) ni las precisiones de que el año de vacío se computa de fecha a fecha, que la renta mensual es la pactada inicialmente sin actualizaciones, que el cómputo de las tres viviendas en tributación conjunta se hace por contribuyente y que se atiende a la condición de vivienda con independencia del porcentaje de participación."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "arrendamientoViviendasVacias",
+      "criterio": "prorrateoSoloEntreCoproprietarios",
+      "valido": false,
+      "nota": "No es una ambigüedad real de la ley: el apartado 2 prorratea 'en función del porcentaje de participación en la propiedad del inmueble' y la guía AEAT precisa que se atiende a la plena propiedad o al usufructo, por lo que el prorrateo no queda restringido a copropietarios ni excluye al usufructuario; la lectura por defecto (prorrateo por porcentaje de participación en propiedad o usufructo) es la correcta."
+    }
+  ]
+}

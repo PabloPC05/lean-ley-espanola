@@ -1,0 +1,623 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el bloque llegó a segunda ronda de re-extracción del árbitro; Criterios sin fuente AEAT: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial; ronda extra tras objeciones graves del segundo modelo
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "nacimientoOAdopcionHijosRentaAlta",
+  "nombre": "Deducción por nacimiento o adopción de hijos con renta alta en el año del nacimiento",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 300,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "hijo nacido o adoptado en el período impositivo que convive con el contribuyente en la fecha de devengo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": null,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": 22000.01,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "habitantes_municipio",
+      "comparacion": "menor_que",
+      "valor": 5000
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosPartoMultiple",
+  "nombre": "Deducción por nacimiento en parto múltiple (año del nacimiento)",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 360,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "hijo nacido en un parto múltiple en el período impositivo que convive con el contribuyente en la fecha de devengo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": null,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": 22000.01,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "habitantes_municipio",
+      "comparacion": "menor_que",
+      "valor": 5000
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [
+   {
+    "criterio": "partoMultipleSustituyeNoSuma",
+    "pregunta": "La ley dice que en parto múltiple «esta deducción ascenderá a 360 euros por cada hijo», pero no aclara si esos 360 se suman a los 300 de la letra a) o los reemplazan.",
+    "lectura_adoptada": "Los 360 euros por hijo del parto múltiple son la cuantía única del tramo de renta alta y sustituyen a los 300 euros. (la de la AEAT)",
+    "lectura_alternativa": "Los 360 euros son una cuantía adicional por hijo que se acumula a los 300 euros de base, dando 660 euros por hijo.",
+    "cambios": {
+     "cuantia": {
+      "tipo": "fija",
+      "por_unidad": 360,
+      "importe_base": 300,
+      "tope": null,
+      "unidad": "hijo nacido en un parto múltiple en el período impositivo que convive con el contribuyente en la fecha de devengo",
+      "tope_cuota_porcentaje": null
+     }
+    },
+    "caso": "Parto de gemelos con base imponible total menos mínimos de 25.000 euros: 720 euros según la guía (360 por cada hijo) y 1.320 euros si los 360 se sumaran a los 300 de base.",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «360 euros por hijo en caso de parto múltiple» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+    "fuente_fecha": "2026-12-10"
+   }
+  ],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosRentaBajaPrimerHijo",
+  "nombre": "Deducción por nacimiento o adopción de un hijo con renta baja (año del nacimiento)",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 360,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "hijo nacido o adoptado en el período impositivo que convive con el contribuyente en la fecha de devengo, cuando es un solo hijo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "habitantes_municipio",
+      "comparacion": "menor_que",
+      "valor": 5000
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosRentaBajaSegundoHijo",
+  "nombre": "Deducción por nacimiento o adopción del segundo hijo con renta baja",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 1200,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "segundo hijo nacido o adoptado en el período impositivo que convive con el contribuyente en la fecha de devengo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "habitantes_municipio",
+      "comparacion": "menor_que",
+      "valor": 5000
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "ordenDelHijoEntreTodosLosHijosOSoloLosConvivientes",
+    "pregunta": "El texto no aclara si el ordinal «segundo hijo» (1.200 euros) se cuenta sobre todos los hijos del contribuyente o solo sobre los hijos que conviven en la fecha de devengo.",
+    "lectura_adoptada": "El ordinal se cuenta con todos los hijos del contribuyente, convivan o no en la fecha de devengo, de modo que el nacido o adoptado en el período es el segundo y la cuantía es 1.200 euros.",
+    "lectura_alternativa": "El ordinal se cuenta solo con los hijos que conviven en la fecha de devengo, de modo que el nacido o adoptado en el período, al no convivir el anterior, es el primero y la cuantía es 360 euros.",
+    "cambios": {
+     "cuantia.por_unidad": 360,
+     "cuantia.unidad": "primer hijo nacido o adoptado en el período impositivo que convive con el contribuyente en la fecha de devengo, contando el orden solo entre los hijos convivientes"
+    },
+    "caso": "El contribuyente tuvo un hijo antes que ya no convive en la fecha de devengo y en el período impositivo nace otro hijo en un municipio de más de 5.000 habitantes: contando todos los hijos es el segundo y la deducción es de 1.200 euros; contando solo los convivientes es el primero y la deducción es de 360 euros."
+   }
+  ],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosRentaBajaTercerHijo",
+  "nombre": "Deducción por nacimiento o adopción del tercer hijo o siguientes con renta baja",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 2400,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "tercer hijo o siguiente nacido o adoptado en el período impositivo que convive con el contribuyente en la fecha de devengo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "habitantes_municipio",
+      "comparacion": "menor_que",
+      "valor": 5000
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosDosAniosRentaMedia",
+  "nombre": "Deducción por nacimiento o adopción en los dos períodos siguientes con renta entre 22.000,01 y 31.000 euros",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 300,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "hijo nacido o adoptado en uno de los dos períodos impositivos siguientes que convive con el contribuyente en la fecha de devengo de cada uno de ellos",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 31000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": 22000.01,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [
+   {
+    "criterio": "incrementoVeinteSoloAnioNacimiento",
+    "pregunta": "La ley coloca el incremento del 20 % al final del apartado 1, así que queda abierto si alcanza también a las cuantías del apartado 2 en los dos ejercicios siguientes.",
+    "lectura_adoptada": "El incremento se aplica solo a las cuantías del año de nacimiento o adopción y no a los dos ejercicios siguientes. (la de la AEAT)",
+    "lectura_alternativa": "El apartado 3 y el 4 hablan de «la deducción» en conjunto, de modo que el 20 % se aplicaría a todas las cuantías, también a las del apartado 2.",
+    "cambios": {
+     "incrementos": [
+      {
+       "si": [
+        {
+         "dato": "habitantes_municipio",
+         "comparacion": "menor_que",
+         "valor": 5000
+        }
+       ],
+       "aumento_porcentaje": 20
+      }
+     ]
+    },
+    "caso": "Municipio de 3.000 habitantes, hijo nacido en 2023 y declaración de 2025 con base imponible total menos mínimos de 25.000 euros: 300 euros según la guía y 360 euros si el 20 % se extendiera a los dos ejercicios siguientes.",
+    "fuente": "AEAT, Manual práctico de Renta 2025, «Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitan» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10)",
+    "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html",
+    "fuente_fecha": "2026-12-10"
+   },
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "umbralSuperiorIncluido",
+    "pregunta": "El apartado 2.a dice que la renta debe estar «comprendida entre 22.000,01 y 31.000 euros» y no aclara si el extremo superior del intervalo queda dentro o fuera.",
+    "lectura_adoptada": "El intervalo es cerrado por arriba: con 31.000 euros exactos se cumplen los dos extremos y la deducción es de 300 euros.",
+    "lectura_alternativa": "El intervalo es abierto por arriba: con 31.000 euros exactos se supera el límite y no hay deducción.",
+    "cambios": {
+     "limite_renta.incluye_umbral": false
+    },
+    "caso": "Base imponible total menos mínimos de 31.000 euros justos: con la ficha el contribuyente deduce 300 euros; con el intervalo abierto deduciría 0 euros."
+   }
+  ],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosDosAniosRentaBajaPrimerHijo",
+  "nombre": "Deducción por nacimiento o adopción en los dos períodos siguientes con renta baja",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 360,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "hijo nacido o adoptado en uno de los dos períodos impositivos siguientes que convive con el contribuyente en la fecha de devengo de cada uno de ellos, cuando es un solo hijo",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosDosAniosRentaBajaSegundoHijo",
+  "nombre": "Deducción por nacimiento o adopción del segundo hijo en los dos períodos siguientes con renta baja",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 1200,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "segundo hijo nacido o adoptado en uno de los dos períodos impositivos siguientes que convive con el contribuyente en la fecha de devengo de cada uno de ellos",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "nacimientoOAdopcionHijosDosAniosRentaBajaTercerHijo",
+  "nombre": "Deducción por nacimiento o adopción del tercer hijo o siguientes en los dos períodos siguientes con renta baja",
+  "cuantia": {
+   "tipo": "fija",
+   "por_unidad": 2400,
+   "importe_base": null,
+   "tope": null,
+   "unidad": "tercer hijo o siguiente nacido o adoptado en uno de los dos períodos impositivos siguientes que convive con el contribuyente en la fecha de devengo de cada uno de ellos",
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": {
+   "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+   "individual": 22000,
+   "conjunta": null,
+   "incluye_umbral": true,
+   "incremento_porcentaje": null,
+   "incrementos": [],
+   "porcentaje_si_supera": null,
+   "desde": null,
+   "desde_incluido": true
+  },
+  "se_prorratea": true,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "grado_discapacidad",
+      "comparacion": "desde",
+      "valor": 33
+     }
+    ],
+    "aumento_porcentaje": 100
+   }
+  ],
+  "criterios": [],
+  "incompatible_con": [],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Dos):
+<<<
+Dos. Deducción por nacimiento o adopción de hijos.
+
+1\. El contribuyente podrá deducir de la cuota íntegra autonómica por cada hijo nacido o adoptado en el período impositivo, que conviva con el contribuyente en la fecha de devengo del impuesto, la siguiente cuantía:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros. En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de la fusión o incorporación.
+
+2\. La deducción se extenderá a los dos períodos impositivos siguientes al nacimiento o adopción, siempre que el hijo nacido o adoptado conviva con el contribuyente en la fecha de devengo del impuesto que corresponda a cada uno de ellos, según las siguientes cuantías y límites de renta:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+3\. Cuando, en el período impositivo de nacimiento o adopción, o en los dos siguientes, los hijos convivan con ambos progenitores la deducción se practicará por partes iguales en la declaración de cada uno de ellos.
+
+4\. Las cuantías fijadas por esta deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 %.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por nacimiento o adopción de hijos
+Normativa: Art. 5. Dos Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantías y requisitos para la aplicación de la deducción
+
+Por cada hijo nacido o adoptado en el período impositivo que conviva con el contribuyente a la fecha de devengo del impuesto (normalmente, el 31 de diciembre), este podrá deducir de la cuota íntegra autonómica la siguiente cuantía, en función de la base imponible total menos el mínimo personal y familiar del contribuyente:
+
+ | (Base imponible general + Base imponible del ahorro) 
+ - (Mínimo personal y familiar)
+ | Importe de la deducción
+
+ | Menor o igual a 22.000 euros
+ | 360 euros el 1er hijo
+
+ | 1.200 euros el 2do hijo
+
+ | 2.400 euros el 3er hijo y ss.
+
+ | Mayor o igual a 22.000,01 euros
+ | 300 euros por hijo
+
+ | 360 euros por hijo en caso de parto múltiple
+
+Nota al cuadro: la base imponible total menos el mínimo personal y familiar se determina sumando los importes de la base imponible general, casilla [0435] de la declaración, y de la base imponible del ahorro, casilla [0460] de la declaración, y minorando dicho resultado en la cuantía del mínimo personal y familiar, casilla [0520] de la declaración.
+
+Para determinar el número de orden de los hijos, tanto en declaración conjunta como individual se tendrán en cuenta los mismos criterios que para la aplicación del mínimo por descendientes.
+
+Incremento de la deducción: Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.
+
+Aplicación de la deducción en los dos períodos impositivos siguientes al de nacimiento o adopción.
+
+La deducción se extenderá a los dos períodos impositivos siguientes al de nacimiento o adopción, siempre que el hijo nacido o adoptado conviva con el contribuyente a la fecha de devengo del impuesto que corresponda a cada uno de ellos, con arreglo a las siguientes cuantías y límites de renta:
+
+ | (Base imponible general + Base imponible del ahorro)
+− (Mínimo personal y familiar)
+ | Importe de la deducción
+
+ | Igual o menor a 22.000 euros
+ | 360 euros el 1er hijo
+
+ | 1.200 euros el 2do hijo
+
+ | 2.400 euros el 3er hijo y ss.
+
+ | Entre 22.000,01 y 31.000 euros
+ | 300 euros por hijo
+
+ | Más de 31.000 euros
+ | 0 euros
+
+Para determinar el número de orden de los hijos, tanto en declaración conjunta como individual se tendrán en cuenta los mismos criterios que para la aplicación del mínimo por descendientes.
+
+Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 por 100.
+
+El grado de discapacidad deberá estar referido a la fecha de devengo del impuesto (normalmente, el 31 de diciembre) y reconocido mediante resolución expedida por el órgano competente en materia de servicios sociales.
+
+También se considerará acreditado el grado y la condición de persona con discapacidad en los supuestos que establece el artículo 3.Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado:
+
+-En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.
+
+-Igualmente, se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.
+
+Téngase en cuenta que, a partir de la entrada en vigor de la Ley 8/2021 de reforma del Código Civil, las referencias realizadas a la incapacitación judicial, se extienden a las resoluciones judiciales en las que se establece la curatela representativa de las personas con discapacidad.
+
+Cuando, en el período impositivo del nacimiento o adopción o en los dos siguientes, los hijos nacidos o adoptados convivan con ambos progenitores, la deducción que corresponda se practicará por mitad en la declaración de cada uno de ellos.
+
+Aplicación en 2025 de la deducción por hijos nacidos en 2023 o 2024
+
+Los contribuyentes que tuvieron derecho a la deducción por nacimiento o adopción de hijos en los ejercicios 2023 o 2024 pueden practicar esta deducción en el ejercicio 2025 siempre que el hijo o hijos que originaron el derecho a la deducción en aquellos ejercicios convivan con el contribuyente a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).
+
+El importe, requisitos y límites de renta para la aplicación de la deducción por los hijos nacidos o adoptados en los ejercicios 2023 o 2024 son los anteriormente comentados.
+>>>

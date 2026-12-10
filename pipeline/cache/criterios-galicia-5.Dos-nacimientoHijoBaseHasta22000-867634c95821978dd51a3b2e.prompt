@@ -1,0 +1,99 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "nacimientoHijoBaseHasta22000",
+ "cuantia": {
+  "tipo": "fija",
+  "por_unidad": 360,
+  "tope": null,
+  "unidad": "hijo nacido o adoptado en el período impositivo que conviva con el contribuyente en la fecha de devengo",
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total menos los mínimos personal y familiar para los efectos del IRPF",
+  "individual": 22000,
+  "conjunta": null,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [],
+ "incrementos": [
+  {
+   "si": [
+    {
+     "dato": "habitantes_municipio",
+     "comparacion": "menor_que",
+     "valor": 5000
+    }
+   ],
+   "aumento_porcentaje": 20
+  },
+  {
+   "si": [
+    {
+     "dato": "grado_discapacidad",
+     "comparacion": "desde",
+     "valor": 33
+    }
+   ],
+   "aumento_porcentaje": 100
+  }
+ ],
+ "requisitos": [
+  "El hijo nace o es adoptado en el período impositivo y convive con el contribuyente en la fecha de devengo del impuesto.",
+  "Si el hijo convive con ambos progenitores, la deducción se practica por partes iguales en la declaración de cada uno de ellos.",
+  "El grado de discapacidad que duplica la cuantía es el del hijo nacido o adoptado y debe estar reconocido.",
+  "La residencia que incrementa la cuantía es la del contribuyente, en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El texto no aclara si el incremento del 20 % por residencia se calcula sobre la cuantía ya duplicada por discapacidad o solo sobre la cuantía base. Caso: Residente en un municipio de 3.000 habitantes con un hijo con discapacidad reconocida del 33 %: ¿864 euros (360 × 1,2 × 2) o 792 euros (360 × 2 + 20 % de 360)?
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (5.Dos):
+<<<
+Dos. Deducción por nacimiento o adopción de hijos.
+
+1\. El contribuyente podrá deducir de la cuota íntegra autonómica por cada hijo nacido o adoptado en el período impositivo, que conviva con el contribuyente en la fecha de devengo del impuesto, la siguiente cuantía:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros. En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de la fusión o incorporación.
+
+2\. La deducción se extenderá a los dos períodos impositivos siguientes al nacimiento o adopción, siempre que el hijo nacido o adoptado conviva con el contribuyente en la fecha de devengo del impuesto que corresponda a cada uno de ellos, según las siguientes cuantías y límites de renta:
+
+a) 300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros.
+
+b) 360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros. Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes.
+
+3\. Cuando, en el período impositivo de nacimiento o adopción, o en los dos siguientes, los hijos convivan con ambos progenitores la deducción se practicará por partes iguales en la declaración de cada uno de ellos.
+
+4\. Las cuantías fijadas por esta deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 %.
+>>>

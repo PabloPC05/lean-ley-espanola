@@ -1,0 +1,39 @@
+{"dudas": [
+  {"duda": 0, "cambia_resultado": true,
+   "criterio": "prorrateoEntreCotitulares",
+   "pregunta": "El texto fija la base máxima «por vivienda», pero no dice si ese límite se reparte entre los cotitulares que pagan las obras o si cada uno aplica el límite entero a lo que él ha pagado.",
+   "lectura_adoptada": "El límite de 3.000 euros anuales (y 9.000 en total) es de la vivienda y se prorratea entre los titulares según su participación, de modo que entre todos no se supera.",
+   "lectura_alternativa": "El límite es «por vivienda» en el sentido de que cada contribuyente lo aplica íntegro a las cantidades que él ha satisfecho, sin dividirlo entre cotitulares.",
+   "cambios": {"se_prorratea": false},
+   "caso": "Dos hermanos titulares al 50 % que pagan 12.000 euros de obras: con prorrateo cada uno deduce 15 % de 1.500 = 225 euros (450 entre los dos); sin prorrateo cada uno deduce 15 % de 3.000 = 450 euros (900 entre los dos)."},
+
+  {"duda": 1, "cambia_resultado": false,
+   "criterio": "plazoArrastreExcesoBase",
+   "pregunta": "Conviven dos plazos de arrastre (dos y cuatro ejercicios), pero el texto asigna cada uno a una causa distinta y no deja abierto cuál se aplica al exceso de base.",
+   "lectura_adoptada": "El exceso sobre la base máxima anual se arrastra dos ejercicios (apartado 3); los cuatro ejercicios son solo para el exceso sobre 6.000 euros cuando conviven dos o tres viviendas (apartado 5) y para lo no deducido por insuficiencia de cuota íntegra autonómica (apartado 7).",
+   "lectura_alternativa": "No hay lectura alternativa razonable: los apartados 5 y 7 exigen presupuestos que el caso no cumple (dos o tres viviendas simultáneas, o cuota íntegra autonómica insuficiente), así que el plazo de cuatro ejercicios no es invocable.",
+   "cambios": {},
+   "caso": "Con 5.000 euros facturados, una sola vivienda y cuota suficiente, la base anual es 3.000 y los 2.000 restantes se deducen en los dos ejercicios siguientes; solo si convivieran dos viviendas simultáneas o faltara cuota íntegra autonómica el plazo sería de cuatro ejercicios."},
+
+  {"duda": 2, "cambia_resultado": true,
+   "criterio": "duracionMinimaArrendamiento",
+   "pregunta": "El apartado 4 no enumera la duración mínima del contrato entre sus requisitos y el apartado 6 solo regula el caso favorable de encadenar un segundo contrato, sin decir qué pasa si no se encadena.",
+   "lectura_adoptada": "Los tres años son un requisito de la deducción: si el contrato dura menos y no se encadena otro en seis meses, se pierde el derecho y hay que regularizar lo deducido.",
+   "lectura_alternativa": "El apartado 6 solo aclara un supuesto de no pérdida y no crea un requisito: como el apartado 4 no exige duración, un contrato inferior a tres años no encadenado no obliga a devolver lo deducido.",
+   "cambios": {"requisitos": [
+     "El inmueble debe estar radicado en Galicia.",
+     "El arrendamiento debe ser el de vivienda previsto en el artículo 2 de la Ley 29/1994, de arrendamientos urbanos.",
+     "El inmueble debe haber estado vacío durante al menos un año anterior al inicio de las obras, entendiéndose vacío cuando no esté habitado, arrendado, en uso ni afecto a actividades económicas.",
+     "Las obras deben concluir en el plazo máximo de dos años, acreditándose la fecha de finalización con la factura expedida por las obras.",
+     "El inmueble debe estar arrendado en un plazo máximo de seis meses desde la fecha de finalización de las obras.",
+     "El valor del bien inmueble no puede superar los 250.000 euros, tomándose el valor de referencia catastral y, si no existe o no puede certificarse, el valor de mercado.",
+     "La persona arrendataria no puede ser el cónyuge ni un pariente por consanguinidad o afinidad hasta el tercer grado inclusive del contribuyente.",
+     "El contribuyente debe declarar el número de identificación fiscal de las personas prestadoras de los servicios y el importe total satisfecho a cada una.",
+     "El contribuyente debe ser propietario de un máximo de tres viviendas destinables al arrendamiento, excluidos garajes y trasteros y sin contar su vivienda habitual.",
+     "Las cantidades deben estar justificadas con factura conforme al Reglamento aprobado por el Real decreto 1619/2012 y la factura debe conservarse durante el plazo de prescripción.",
+     "La deducción se aplica en el periodo impositivo en que se constituya el arrendamiento.",
+     "Las cantidades satisfechas no deducidas por exceder la base máxima anual pueden deducirse con el mismo límite en los dos ejercicios siguientes.",
+     "La cantidad no deducida por insuficiencia de cuota íntegra autonómica puede deducirse en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese periodo con los requisitos del apartado 4, excepto el del párrafo a)."
+   ]},
+   "caso": "Obras de 6.000 euros con base anual de 3.000 y cuota suficiente: se deducen 450 euros. Si el contrato de dos años no se renueva ni se vuelve a arrendar en seis meses, con la lectura adoptada devuelve los 450 euros; con la alternativa no devuelve nada."}
+]}

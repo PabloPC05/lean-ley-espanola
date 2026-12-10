@@ -1,0 +1,9 @@
+```json
+{"casos": [
+  {"deduccion": "inversionAccionesSegmentoEmpresasEnExpansionMab", "datos": {"gasto": 20000, "unidades": 1, "conjunta": false, "requisitos": true}, "importe_esperado": 750.00, "razonamiento": "15% de 20.000 = 3.000, por debajo del tope de 4.000; prorrateo en 4 ejercicios: 3.000 / 4 = 750,00."},
+  {"deduccion": "inversionAccionesSegmentoEmpresasEnExpansionMab", "datos": {"gasto": 26000, "unidades": 1, "conjunta": false, "requisitos": true}, "importe_esperado": 975.00, "razonamiento": "15% de 26.000 = 3.900, aún bajo el tope (que se alcanza en 26.666,67); 3.900 / 4 = 975,00."},
+  {"deduccion": "inversionAccionesSegmentoEmpresasEnExpansionMab", "datos": {"gasto": 27000, "unidades": 1, "conjunta": false, "requisitos": true}, "importe_esperado": 1000.00, "razonamiento": "15% de 27.000 = 4.050, supera el tope: se toman 4.000 y se prorratean 4.000 / 4 = 1.000,00."},
+  {"deduccion": "inversionAccionesSegmentoEmpresasEnExpansionMab", "datos": {"gasto": 30000, "unidades": 1, "conjunta": false, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Incumple requisito (participación superior al 10% del capital o sociedad sin domicilio social y fiscal en Galicia): pérdida del beneficio, 0,00. No hay límite de renta en esta deducción, solo el tope de 4.000 y el prorrateo en cuatro ejercicios."},
+  {"deduccion": "inversionAccionesSegmentoEmpresasEnExpansionMab", "datos": {"gasto": 12000, "unidades": 1, "conjunta": true, "requisitos": true}, "importe_esperado": 450.00, "razonamiento": "Declaración conjunta con 12.000 invertidos: 15% = 1.800, / 4 ejercicios = 450,00."}
+]}
+```

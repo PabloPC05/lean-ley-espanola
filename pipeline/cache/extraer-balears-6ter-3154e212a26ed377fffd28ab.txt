@@ -1,0 +1,375 @@
+{
+  "articulo": "6ter",
+  "deducciones": [
+    {
+      "id": "nacimientoPrimerHijo",
+      "nombre": "Nacimiento del primer hijo",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 900,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el primer lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el primero en el cómputo de los hijos que conviven con el contribuyente.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el primer hijo o hija: 900 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija ninguna regla de prorrateo por la fecha del nacimiento dentro del periodo impositivo.",
+          "caso": "Nacimiento el 30 de diciembre: la ficha aplica los 900 euros íntegros; si se prorrateara por días del periodo corresponderían poco más de 2 euros."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoSegundoHijo",
+      "nombre": "Nacimiento del segundo hijo",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el segundo lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el segundo en el cómputo de los hijos que conviven con el contribuyente.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el segundo hijo o hija: 1.200 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija ninguna regla de prorrateo por la fecha del nacimiento dentro del periodo impositivo.",
+          "caso": "Nacimiento el 30 de diciembre: la ficha aplica los 1.200 euros íntegros; si se prorrateara por días del periodo corresponderían poco más de 3 euros."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoTercerHijo",
+      "nombre": "Nacimiento del tercer hijo",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1500,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el tercer lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el tercero en el cómputo de los hijos que conviven con el contribuyente.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el tercer hijo o hija: 1.500 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija ninguna regla de prorrateo por la fecha del nacimiento dentro del periodo impositivo.",
+          "caso": "Nacimiento el 30 de diciembre: la ficha aplica los 1.500 euros íntegros; si se prorrateara por días del periodo corresponderían poco más de 4 euros."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoCuartoHijoSiguientes",
+      "nombre": "Nacimiento del cuarto hijo y siguientes",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el cuarto lugar o un lugar posterior en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el cuarto o posterior en el cómputo de los hijos que conviven con el contribuyente.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el cuarto hijo o hija y siguientes: 1.800 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no fija ninguna regla de prorrateo por la fecha del nacimiento dentro del periodo impositivo.",
+          "caso": "Nacimiento el 30 de diciembre: la ficha aplica los 1.800 euros íntegros; si se prorrateara por días del periodo corresponderían unos 5 euros."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoPrimerHijoFamiliasNumerosasMonoparentales",
+      "nombre": "Nacimiento del primer hijo en familias numerosas o monoparentales",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 900,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el primer lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el primero en el cómputo de los hijos que conviven con el contribuyente.",
+        "La unidad familiar debe tener la consideración de familia numerosa o de familia monoparental en los términos del artículo 7.7 de la Ley 8/2018, de 31 de julio.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el primer hijo o hija: 900 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el 50 % aplicable a quien supera el límite se calcula sobre los límites ya incrementados o sobre los límites de partida.",
+          "caso": "Familia numerosa con base imponible total de 60.000 euros: si el umbral del 50 % es el incrementado cobra la deducción íntegra; si es el de partida cobra la mitad."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoSegundoHijoFamiliasNumerosasMonoparentales",
+      "nombre": "Nacimiento del segundo hijo en familias numerosas o monoparentales",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el segundo lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el segundo en el cómputo de los hijos que conviven con el contribuyente.",
+        "La unidad familiar debe tener la consideración de familia numerosa o de familia monoparental en los términos del artículo 7.7 de la Ley 8/2018, de 31 de julio.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el segundo hijo o hija: 1.200 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el 50 % aplicable a quien supera el límite se calcula sobre los límites ya incrementados o sobre los límites de partida.",
+          "caso": "Familia numerosa con base imponible total de 60.000 euros: si el umbral del 50 % es el incrementado cobra la deducción íntegra; si es el de partida cobra la mitad."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoTercerHijoFamiliasNumerosasMonoparentales",
+      "nombre": "Nacimiento del tercer hijo en familias numerosas o monoparentales",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1500,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el tercer lugar en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el tercero en el cómputo de los hijos que conviven con el contribuyente.",
+        "La unidad familiar debe tener la consideración de familia numerosa o de familia monoparental en los términos del artículo 7.7 de la Ley 8/2018, de 31 de julio.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el tercer hijo o hija: 1.500 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el 50 % aplicable a quien supera el límite se calcula sobre los límites ya incrementados o sobre los límites de partida.",
+          "caso": "Familia numerosa con base imponible total de 60.000 euros: si el umbral del 50 % es el incrementado cobra la deducción íntegra; si es el de partida cobra la mitad."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoCuartoHijoSiguientesFamiliasNumerosasMonoparentales",
+      "nombre": "Nacimiento del cuarto hijo y siguientes en familias numerosas o monoparentales",
+      "apartados": ["6ter.1", "6ter.2", "6ter.3", "6ter.4", "6ter.8"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el cuarto lugar o un lugar posterior en el cómputo de los hijos que conviven con el contribuyente y por los que se aplica el mínimo por descendientes en la fecha de devengo"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": 20,
+        "porcentaje_si_supera": 50
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "Computan tanto los hijos naturales como los adoptivos.",
+        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
+        "El hijo debe ser el cuarto o posterior en el cómputo de los hijos que conviven con el contribuyente.",
+        "La unidad familiar debe tener la consideración de familia numerosa o de familia monoparental en los términos del artículo 7.7 de la Ley 8/2018, de 31 de julio.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento.",
+        "Si concurren dos progenitores con derecho y no optan por la tributación conjunta, cada uno aplica la mitad del importe."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.por_unidad", "literal": "Por el cuarto hijo o hija y siguientes: 1.800 euros"},
+        {"campo": "limite_renta.individual", "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 84.480 euros en el de tributación conjunta"},
+        {"campo": "limite_renta.incremento_porcentaje", "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"},
+        {"campo": "limite_renta.porcentaje_si_supera", "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el 50 % aplicable a quien supera el límite se calcula sobre los límites ya incrementados o sobre los límites de partida.",
+          "caso": "Familia numerosa con base imponible total de 60.000 euros: si el umbral del 50 % es el incrementado cobra la deducción íntegra; si es el de partida cobra la mitad."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6ter.5",
+      "motivo": "Solo fija cómo se combinan las deducciones de cada progenitor cuando el número de hijos de cada uno da importes distintos (cada uno aplica la mitad de la que le corresponde, y en conjunta se suman las que corresponderían individualmente); no fija cuantía ni límite propio y se resuelve al integrar las fichas."
+    },
+    {
+      "apartado": "6ter.6",
+      "motivo": "Regula la solicitud de abono anticipado ante la consejería y su regularización al declarar; remite a una orden y no contiene cuantía ni límite comprobable."
+    },
+    {
+      "apartado": "6ter.7",
+      "motivo": "Fija la prioridad de aplicación frente a otras deducciones autonómicas y la solicitud de abono del importe no deducido por insuficiencia de cuota; es una regla de aplicación entre deducciones, sin cuantía propia."
+    },
+    {
+      "apartado": "6ter.9",
+      "motivo": "Califica la renta imputable de los apartados 6 y 7 como prestación pública a efectos del artículo 7.h) de la Ley 35/2006; es una calificación tributaria, no una regla de cuantía o límite."
+    }
+  ]
+}

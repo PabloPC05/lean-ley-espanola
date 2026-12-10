@@ -1,0 +1,137 @@
+{
+  "articulo": "5.Siete",
+  "deducciones": [
+    {
+      "id": "alquilerViviendaHabitual",
+      "nombre": "Deducción por alquiler de vivienda habitual",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 10,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 300,
+        "unidad": "contrato de arrendamiento de la vivienda habitual",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": "alquilerViviendaHabitual",
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "hasta", "valor": 35}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "El alquiler satisfecho durante el período impositivo corresponde a la vivienda habitual del contribuyente.",
+        "La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.",
+        "El contribuyente constituyó el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+        "La edad es la del contribuyente en la fecha de devengo del impuesto.",
+        "El grado de discapacidad del incremento es el reconocido al arrendatario."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrá deducir de la cuota íntegra autonómica el 10 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 300 euros por contrato de arrendamiento"},
+        {"campo": "limite_renta.individual", "literal": "no sea superior a 22.000 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "sea igual o inferior a 35 años"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"}
+      ],
+      "dudas": [
+        {"texto": "El texto dice que «las cuantías fijadas por esta deducción se duplicarán» sin precisar si el duplicado alcanza solo a los límites en euros o también al porcentaje aplicable.", "caso": "Arrendatario de 30 años con discapacidad del 40 % y un solo hijo: ¿deduce el 10 % con tope de 600 euros o el 20 % con tope de 600 euros?"},
+        {"texto": "El prorrateo se ordena sobre «el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento», sin aclarar si el límite de 300 o 600 euros se divide entre los dos contribuyentes o si cada uno aplica el límite íntegro sobre su parte.", "caso": "Dos arrendatarios con derecho y 900 euros de alquiler pagados: ¿300 euros para cada uno (600 en total) o 150 euros para cada uno (300 en total)?"}
+      ]
+    },
+    {
+      "id": "alquilerViviendaHabitualDosOMasHijosMenores",
+      "nombre": "Deducción por alquiler de vivienda habitual con dos o más hijos menores de edad",
+      "apartados": ["5.Siete"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 600,
+        "unidad": "contrato de arrendamiento de la vivienda habitual",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible del período antes de la aplicación de las reducciones por mínimo personal o familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "grupo_exclusion": "alquilerViviendaHabitual",
+      "variante_de": "alquilerViviendaHabitual",
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [
+        [{"dato": "edad", "comparacion": "hasta", "valor": 35}],
+        [{"dato": "hijos", "comparacion": "desde", "valor": 2}]
+      ],
+      "incrementos": [
+        {"si": [{"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33}], "aumento_porcentaje": 100}
+      ],
+      "requisitos": [
+        "El alquiler satisfecho durante el período impositivo corresponde a la vivienda habitual del contribuyente.",
+        "La fecha del contrato de arrendamiento es posterior al 1 de enero de 2003.",
+        "El contribuyente constituyó el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o posee copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+        "Los dos o más hijos contados son menores de edad.",
+        "La edad es la del contribuyente en la fecha de devengo del impuesto; en tributación conjunta basta con que la cumpla uno de los cónyuges o, en su caso, el padre o la madre.",
+        "El grado de discapacidad del incremento es el reconocido al arrendatario."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "que será del 20 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con un límite de 600 euros"},
+        {"campo": "condiciones[0][0].valor", "literal": "sea igual o inferior a 35 años"},
+        {"campo": "condiciones[1][0].valor", "literal": "si tiene dos o más hijos menores de edad"},
+        {"campo": "limite_renta.individual", "literal": "no sea superior a 22.000 euros"},
+        {"campo": "incrementos[0].si[0].valor", "literal": "un grado de discapacidad igual o superior al 33 %"},
+        {"campo": "incrementos[0].aumento_porcentaje", "literal": "Las cuantías fijadas por esta deducción se duplicarán"}
+      ],
+      "dudas": [
+        {"texto": "No se aclara si la duplicación por discapacidad se acumula a la variante de dos o más hijos menores, dando 40 % y 1.200 euros, o solo opera sobre la cuantía general.", "caso": "Arrendatario de 30 años con dos hijos menores y discapacidad del 40 %: ¿20 % con tope de 1.200 euros, o 40 % con tope de 1.200 euros?"},
+        {"texto": "El texto exige «dos o más hijos menores de edad» sin decir si se computan solo los que conviven con el contribuyente ni si la minoría de edad se mide a la fecha de devengo.", "caso": "Un hijo de 17 años que cumple 18 en diciembre: según el criterio, la deducción sería del 20 % con 600 euros o del 10 % con 300 euros."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "la tributación conjunta solo altera quién debe cumplir el requisito de edad (uno de los cónyuges o el padre o la madre); el texto fija el mismo límite de renta para individual y conjunta, sin tope distinto"},
+    {"disparador": "menor de edad", "motivo": "la minoría de edad se predica de los hijos, no del contribuyente, y no hay campo estructurado para la edad de los hijos; queda como requisito"},
+    {"disparador": "habitantes/municipio", "motivo": "no se menciona ningún umbral de habitantes ni de municipio"},
+    {"disparador": "medios de pago/factura", "motivo": "no se exige forma de pago ni factura; solo la constitución de la fianza o la copia de la denuncia, que no es un campo estructurado"}
+  ]
+}

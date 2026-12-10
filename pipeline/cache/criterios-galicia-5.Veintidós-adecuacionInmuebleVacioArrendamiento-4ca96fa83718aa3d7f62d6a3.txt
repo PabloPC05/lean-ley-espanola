@@ -1,0 +1,43 @@
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "baseAnualDeTresMil",
+      "pregunta": "Si los 9.000 euros del apartado 2 son la base sobre la que se aplica el 15 % en el año en que se constituye el arrendamiento o si el apartado 3 limita cada ejercicio a 3.000 euros y difiere el exceso.",
+      "lectura_adoptada": "La base máxima de la deducción es de 9.000 euros, de modo que el 15 % se calcula sobre todo el gasto del ejercicio en que se firma el contrato.",
+      "lectura_alternativa": "La base máxima anual es de 3.000 euros por vivienda, igual en tributación individual y conjunta, y el exceso hasta 9.000 euros se deduce con el mismo límite en los dos ejercicios siguientes.",
+      "cambios": {
+        "cuantia.base_maxima": 3000,
+        "condiciones": [
+          "La base anual es de 3.000 euros por vivienda; las cantidades no deducidas por exceder ese límite, hasta 9.000 euros, se deducen con el mismo límite de 3.000 euros en los dos ejercicios siguientes"
+        ]
+      },
+      "caso": "Obras de 9.000 euros y contrato firmado en 2024: la ficha da 1.350 euros en 2024; el texto da 450 euros en 2024, 450 en 2025 y 450 en 2026."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": true,
+      "criterio": "topePorViviendaOporActuacion",
+      "pregunta": "Si el límite de 9.000 euros se agota una sola vez en la vida del inmueble o se reitera en cada nueva reforma y arrendamiento de la misma vivienda.",
+      "lectura_adoptada": "Los 9.000 euros son el límite global de la actuación sobre la vivienda, de modo que una segunda reforma de la misma vivienda no genera nueva base.",
+      "lectura_alternativa": "Los 9.000 euros se aplican a cada actuación, de modo que una vivienda que vuelve a quedar vacía, se reforma y se arrienda otra vez genera una base máxima nueva de 9.000 euros.",
+      "cambios": {
+        "condiciones": [
+          "El límite de 9.000 euros se aplica a cada actuación: si la vivienda vuelve a estar vacía al menos un año antes del inicio de las obras, se reforma y se arrienda de nuevo, la nueva actuación tiene su propia base máxima de 9.000 euros"
+        ]
+      },
+      "caso": "Vivienda reformada y arrendada en 2024 y, tras volver a quedar vacía, reformada y arrendada otra vez en 2027: con el límite global la segunda actuación da 0 euros; con el límite por actuación da otros 450 euros al año, 1.350 euros en total."
+    },
+    {
+      "duda": 2,
+      "cambia_resultado": false,
+      "criterio": "inicioDelPlazoDeDosAnos",
+      "pregunta": "Desde qué momento se cuentan los dos años para concluir las obras.",
+      "lectura_adoptada": "Los dos años se cuentan desde el inicio de las obras, único hito temporal que el artículo maneja para referirse a ellas.",
+      "lectura_alternativa": "Podría contarse desde la primera factura o desde el momento en que la vivienda quedó vacía.",
+      "cambios": {},
+      "caso": "Obras iniciadas en 2022 y última factura de 2025: es un requisito que se cumple o no se cumple, no una cifra que la ficha combine, y el texto ancla las obras a su inicio en el apartado 4.a, de modo que no hay un importe alternativo que representar."
+    }
+  ]
+}

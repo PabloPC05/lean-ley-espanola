@@ -1,0 +1,55 @@
+```json
+{
+  "casos": [
+    {
+      "deduccion": "aprendizajeExtraescolarIdiomas",
+      "datos": {
+        "gasto": 400,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000,
+        "requisitos": true
+      },
+      "importe_esperado": 60.00,
+      "razonamiento": "15% de 400 = 60 (bajo el tope de 110 por hijo) y base imponible 33.000 no supera el límite de 33.000 en individual, así que aplica integra: 60 €."
+    },
+    {
+      "deduccion": "aprendizajeExtraescolarIdiomas",
+      "datos": {
+        "gasto": 400,
+        "unidades": 1,
+        "conjunta": false,
+        "base_imponible": 33000.01,
+        "requisitos": true
+      },
+      "importe_esperado": 0.00,
+      "razonamiento": "La base imponible 33.000,01 supera en un céntimo el límite de 33.000 para tributación individual, por lo que la deducción no procede: 0 €."
+    },
+    {
+      "deduccion": "aprendizajeExtraescolarIdiomas",
+      "datos": {
+        "gasto": 3000,
+        "unidades": 3,
+        "conjunta": true,
+        "base_imponible": 52800,
+        "requisitos": true
+      },
+      "importe_esperado": 330.00,
+      "razonamiento": "15% de 3.000 = 450, pero el tope es 110 € por hijo × 3 = 330; al estar la base conjunta en 52.800 justo (no supera el límite) prima el tope: 330 €."
+    },
+    {
+      "deduccion": "aprendizajeExtraescolarIdiomas",
+      "datos": {
+        "gasto": 2000,
+        "unidades": 2,
+        "conjunta": false,
+        "base_imponible": 30000,
+        "requisitos": true,
+        "compartida": true
+      },
+      "importe_esperado": 110.00,
+      "razonamiento": "Hijos que conviven con ambos padres en tributación individual: deducción total = min(15% de 2.000 = 300, tope 110 × 2 = 220) = 220, prorrateada por partes iguales entre los dos progenitores, parte de uno = 110 €."
+    }
+  ]
+}
+```

@@ -1,0 +1,46 @@
+{"casos":[
+{"deduccion":"nacimientoHijoBaseDesde22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":1,"compartida":true},"importe_esperado":150.00,"razonamiento":"300 € por el hijo; al convivir con ambos progenitores se reparte por partes iguales: 300/2 = 150 €."},
+{"deduccion":"nacimientoHijoBaseDesde22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":1},"importe_esperado":0.00,"razonamiento":"Base comparada 22.000,00 €, inferior a 22.000,01 €: no procede esta deducción (correspondería a la de base hasta 22.000)."},
+{"deduccion":"nacimientoHijoBaseDesde22000","datos":{"base_imponible":25000,"unidades":2,"hijos":2,"habitantes_municipio":4999},"importe_esperado":720.00,"razonamiento":"Dos hijos adoptados: 300 × 2 = 600 €; municipio de 4.999 hab. (<5.000): +20% = 720 €."},
+{"deduccion":"nacimientoHijoBaseDesde22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":1,"grado_discapacidad":33,"conjunta":true},"importe_esperado":600.00,"razonamiento":"Hijo con discapacidad del 33%: 300 × 2 = 600 €; declaración conjunta, no hay reparto entre progenitores."},
+
+{"deduccion":"nacimientoHijoBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":1,"compartida":true},"importe_esperado":180.00,"razonamiento":"360 € por el primer hijo; reparto entre ambos progenitores: 360/2 = 180 €."},
+{"deduccion":"nacimientoHijoBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":1},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, superior al límite de 22.000,00 €: no procede esta deducción (iría a la de 300 €)."},
+{"deduccion":"nacimientoHijoBaseHasta22000","datos":{"base_imponible":15000,"unidades":1,"hijos":1,"habitantes_municipio":5000},"importe_esperado":360.00,"razonamiento":"360 €; municipio de 5.000 hab., que no es menos de 5.000: no se aplica el 20%."},
+{"deduccion":"nacimientoHijoBaseHasta22000","datos":{"base_imponible":21999.99,"unidades":1,"hijos":1,"grado_discapacidad":33},"importe_esperado":720.00,"razonamiento":"360 € con hijo de discapacidad ≥33%: 360 × 2 = 720 €."},
+
+{"deduccion":"partoMultipleBaseDesde22000","datos":{"base_imponible":22000.01,"unidades":2,"hijos":2,"compartida":true},"importe_esperado":360.00,"razonamiento":"Parto múltiple de dos hijos: 360 × 2 = 720 €; reparto entre progenitores: 720/2 = 360 €."},
+{"deduccion":"partoMultipleBaseDesde22000","datos":{"base_imponible":22000.00,"unidades":2,"hijos":2},"importe_esperado":0.00,"razonamiento":"Base 22.000,00 €, por debajo de 22.000,01 €: esta deducción de parto múltiple con base alta no procede."},
+{"deduccion":"partoMultipleBaseDesde22000","datos":{"base_imponible":30000,"unidades":3,"hijos":3,"habitantes_municipio":3000},"importe_esperado":1296.00,"razonamiento":"Tres hijos de parto múltiple: 360 × 3 = 1.080 €; municipio <5.000 hab.: +20% = 1.296 €."},
+{"deduccion":"partoMultipleBaseDesde22000","datos":{"base_imponible":22000.01,"unidades":2,"hijos":2,"conjunta":true},"importe_esperado":720.00,"razonamiento":"Dos hijos de parto múltiple en declaración conjunta: 360 × 2 = 720 €, sin reparto."},
+
+{"deduccion":"segundoHijoBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":2,"compartida":true},"importe_esperado":600.00,"razonamiento":"Segundo hijo con base 22.000,00 €: 1.200 €; reparto entre progenitores: 1.200/2 = 600 €."},
+{"deduccion":"segundoHijoBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":2},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, fuera del límite de 22.000,00 €: no procede la deducción de 1.200 € (serían 300 €)."},
+{"deduccion":"segundoHijoBaseHasta22000","datos":{"base_imponible":20000,"unidades":1,"hijos":2,"grado_discapacidad":33,"habitantes_municipio":3000},"importe_esperado":2880.00,"razonamiento":"Segundo hijo con discapacidad ≥33%: 1.200 × 2 = 2.400 €; municipio <5.000 hab.: +20% = 2.880 €."},
+{"deduccion":"segundoHijoBaseHasta22000","datos":{"base_imponible":21000,"unidades":0,"hijos":1,"requisitos":false},"importe_esperado":0.00,"razonamiento":"El hijo es el primero, no el segundo: no hay unidad de segundo hijo y no procede."},
+
+{"deduccion":"tercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":3,"compartida":true},"importe_esperado":1200.00,"razonamiento":"Tercer hijo con base 22.000,00 €: 2.400 €; reparto entre progenitores: 2.400/2 = 1.200 €."},
+{"deduccion":"tercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":3},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, fuera del límite: no procede la deducción de 2.400 € (serían 300 €)."},
+{"deduccion":"tercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":18000,"unidades":2,"hijos":4,"habitantes_municipio":3000},"importe_esperado":5760.00,"razonamiento":"Dos hijos (tercero y cuarto): 2.400 × 2 = 4.800 €; municipio <5.000 hab.: +20% = 5.760 €."},
+{"deduccion":"tercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":20000,"unidades":0,"hijos":2,"requisitos":false},"importe_esperado":0.00,"razonamiento":"Solo hay dos hijos: el segundo no es tercero o siguiente; no hay unidad y no procede."},
+
+{"deduccion":"siguientesEjerciciosBaseEntre22000y31000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":1,"compartida":true},"importe_esperado":150.00,"razonamiento":"300 € por el hijo en el primer ejercicio siguiente; reparto entre progenitores: 150 €."},
+{"deduccion":"siguientesEjerciciosBaseEntre22000y31000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":1},"importe_esperado":0.00,"razonamiento":"Base 22.000,00 €, fuera del intervalo 22.000,01-31.000 €: no procede esta deducción (iría a la de 360 €)."},
+{"deduccion":"siguientesEjerciciosBaseEntre22000y31000","datos":{"base_imponible":31000.00,"unidades":2,"hijos":2,"habitantes_municipio":3000},"importe_esperado":600.00,"razonamiento":"Dos hijos en el segundo ejercicio siguiente con base 31.000,00 € (límite incluido): 300 × 2 = 600 €; el 20% no está previsto para los ejercicios siguientes."},
+{"deduccion":"siguientesEjerciciosBaseEntre22000y31000","datos":{"base_imponible":31000.01,"unidades":1,"hijos":1},"importe_esperado":0.00,"razonamiento":"Base 31.000,01 €, un céntimo por encima del límite: no procede."},
+
+{"deduccion":"siguientesEjerciciosBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":1,"compartida":true},"importe_esperado":180.00,"razonamiento":"360 € por el hijo en el ejercicio siguiente; reparto entre progenitores: 180 €."},
+{"deduccion":"siguientesEjerciciosBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":1},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, fuera del límite de 22.000,00 €: no procede esta deducción (iría a la de 300 €)."},
+{"deduccion":"siguientesEjerciciosBaseHasta22000","datos":{"base_imponible":10000,"unidades":1,"hijos":1,"grado_discapacidad":33},"importe_esperado":720.00,"razonamiento":"360 € con hijo de discapacidad ≥33%: 360 × 2 = 720 €."},
+{"deduccion":"siguientesEjerciciosBaseHasta22000","datos":{"base_imponible":21999.99,"unidades":1,"hijos":1,"conjunta":true},"importe_esperado":360.00,"razonamiento":"Declaración conjunta: 360 € íntegros, sin reparto entre progenitores."},
+
+{"deduccion":"siguientesEjerciciosSegundoHijoBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":1,"hijos":2,"compartida":true},"importe_esperado":600.00,"razonamiento":"Segundo hijo en el ejercicio siguiente con base 22.000,00 €: 1.200 €; reparto: 600 €."},
+{"deduccion":"siguientesEjerciciosSegundoHijoBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":2},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, fuera del límite: no procede la deducción de 1.200 € (serían 300 €)."},
+{"deduccion":"siguientesEjerciciosSegundoHijoBaseHasta22000","datos":{"base_imponible":19000,"unidades":1,"hijos":2,"grado_discapacidad":33},"importe_esperado":2400.00,"razonamiento":"Segundo hijo con discapacidad ≥33%: 1.200 × 2 = 2.400 €."},
+{"deduccion":"siguientesEjerciciosSegundoHijoBaseHasta22000","datos":{"base_imponible":20000,"unidades":0,"hijos":1,"requisitos":false},"importe_esperado":0.00,"razonamiento":"El hijo es el primero, no el segundo: no hay unidad de segundo hijo y no procede."},
+
+{"deduccion":"siguientesEjerciciosTercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":22000.00,"unidades":2,"hijos":4,"compartida":true},"importe_esperado":2400.00,"razonamiento":"Dos hijos (tercero y cuarto) en el ejercicio siguiente: 2.400 × 2 = 4.800 €; reparto: 2.400 €."},
+{"deduccion":"siguientesEjerciciosTercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":22000.01,"unidades":1,"hijos":3},"importe_esperado":0.00,"razonamiento":"Base 22.000,01 €, fuera del límite: no procede la deducción de 2.400 € (serían 300 €)."},
+{"deduccion":"siguientesEjerciciosTercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":15000,"unidades":3,"hijos":5},"importe_esperado":7200.00,"razonamiento":"Tres hijos (tercero, cuarto y quinto): 2.400 × 3 = 7.200 €."},
+{"deduccion":"siguientesEjerciciosTercerHijoSiguientesBaseHasta22000","datos":{"base_imponible":18000,"unidades":0,"hijos":2,"requisitos":false},"importe_esperado":0.00,"razonamiento":"Solo hay dos hijos: el hijo es el segundo, no el tercero o siguiente; no hay unidad y no procede."}
+]}

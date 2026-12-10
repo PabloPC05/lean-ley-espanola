@@ -1,0 +1,176 @@
+{
+ "discrepancias": [
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "que": "La ficha reparte el exceso de base en un solo ejercicio (reparto_ejercicios: 1), mientras que la guía permite deducir lo que exceda de los 3.000 euros anuales en los 2 ejercicios siguientes.",
+   "cita_guia": "Las cantidades satisfechas no deducidas por exceder la base este límite máximo podrán deducirse con el mismo límite en los 2 ejercicios siguientes.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "que": "La ficha marca se_prorratea: false, mientras que la guía prorratea la base máxima de 9.000 euros y la base máxima anual de 3.000 euros en función del importe pagado por cada uno de los titulares de la vivienda.",
+   "cita_guia": "Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "que": "La ficha deja tope_cuota_porcentaje en null (sin límite de cuota), mientras que la guía limita la deducción a la cuota íntegra autonómica disponible, con arrastre de lo no aplicado a 4 ejercicios.",
+   "cita_guia": "La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+   "que": "La ficha reparte el exceso en un solo ejercicio (reparto_ejercicios: 1), mientras que la guía, para la base máxima total anual de 6.000 euros de dos o tres viviendas, permite deducir el exceso en los 4 ejercicios siguientes.",
+   "cita_guia": "En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros y las cantidades satisfechas no deducidas por exceder este importe podrán deducirse con el mismo límite en los 4 ejercicios siguientes.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+   "que": "La ficha marca se_prorratea: false, mientras que la guía prorratea la base máxima y la base máxima anual (también la total de 6.000 euros) en función del importe pagado por cada titular de las viviendas.",
+   "cita_guia": "Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.",
+   "la_ley_apoya": "guia"
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+   "que": "La ficha deja tope_cuota_porcentaje en null (sin límite de cuota), mientras que la guía exige que la deducción se aplique solo con cuota íntegra autonómica suficiente, sin poder generar cuota negativa.",
+   "cita_guia": "Dicha aplicación tendrá lugar, siempre que exista cuota íntegra autonómica suficiente, una vez practicadas la parte autonómica de las deducciones estatales y el resto de las deducciones autonómicas del ejercicio.",
+   "la_ley_apoya": "guia"
+  }
+ ],
+ "criterios": [
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "gastosIncluidosEnLaBase",
+   "pregunta": "La ley admite «cualquier otro gasto necesario» pero no enumera qué gastos entran en la base además de las obras de reparación y conservación.",
+   "lectura_guia": "Entran los gastos de reparación y conservación del artículo 13 del Reglamento del IRPF y también los de gestoría, impuestos por obras, alta de suministros y publicidad del alquiler.",
+   "lectura_otra": "Solo entran las obras de reparación y conservación del artículo 13 del Reglamento del IRPF, sin gestoría, impuestos, suministros ni publicidad.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "La base incluye los gastos de reparación y conservación del artículo 13 del Reglamento del IRPF y además los de gestoría, impuestos por obras, alta de suministros y publicidad del alquiler"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "La base solo incluye las obras de reparación y conservación del artículo 13 del Reglamento del IRPF, excluidos gestoría, impuestos por obras, alta de suministros y publicidad"
+    ]
+   },
+   "caso": "Obras de reparación por 2.500 euros más 300 de gestoría y 200 de publicidad (3.000 en total): la guía deduce 450 euros (15 % de 3.000); la otra lectura, 375 euros (15 % de 2.500).",
+   "cita_guia": "Se entienden incluidos en el concepto cualquier otro gasto necesario para que un inmueble se encuentre en condiciones de ser arrendado como vivienda, junto a los de obtención del certificado de eficiencia energética y de formalización del contrato de arrendamiento, los gastos de gestoría, impuestos por obras, alta de suministros y publicidad del alquiler."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "gastosDelPlazoParaArrendar",
+   "pregunta": "La ley no aclara si entran en la base los gastos devengados después de terminar las obras mientras se busca inquilino dentro del plazo de seis meses.",
+   "lectura_guia": "Sí, son deducibles los gastos devengados en el plazo de que dispone el contribuyente para arrendar el inmueble desde la finalización de las obras.",
+   "lectura_otra": "No, la base se cierra con los gastos devengados hasta la finalización de las obras y no alcanza a los del periodo de búsqueda de arrendatario.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "La base incluye los gastos devengados en los seis meses siguientes a la finalización de las obras mientras el inmueble está en expectativa de alquiler"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "La base solo incluye gastos devengados hasta la finalización de las obras, excluidos los del plazo de seis meses para arrendar"
+    ]
+   },
+   "caso": "Obras facturadas por 1.800 euros con factura de 30 de junio de 2025 y 800 euros de gestoría y publicidad devengados hasta arrendar el 1 de noviembre de 2025: la guía deduce 390 euros (15 % de 2.600); la otra lectura, 270 euros (15 % de 1.800).",
+   "cita_guia": "Serán asimismo deducibles los gastos devengados en el plazo con que cuenta el contribuyente para arrendar el inmueble a partir de la finalización de las obras, seguidamente comentado."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "computoDelAnioVacio",
+   "pregunta": "La ley exige que el inmueble lleve vacío al menos un año antes de las obras, pero no dice cómo se computa ese año ni si el contribuyente debe ser propietario durante todo él.",
+   "lectura_guia": "Se computa de fecha a fecha y basta con que el inmueble esté vacío ese año, aunque el contribuyente lo haya adquirido poco antes de iniciar las obras.",
+   "lectura_otra": "El año de vacío debe transcurrir siendo ya propietario el contribuyente, de modo que un inmueble comprado recientemente no cumple el requisito.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "El año de vacío se computa de fecha a fecha y no exige que el contribuyente sea propietario durante ese año"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "El año de vacío debe completarse con el contribuyente ya como propietario del inmueble"
+    ]
+   },
+   "caso": "Inmueble vacío desde el 1 de enero de 2024 y comprado el 1 de diciembre de 2024, con obras facturadas por 2.000 euros: la guía deduce 300 euros; la otra lectura, 0 euros.",
+   "cita_guia": "Lo que se exige es que la vivienda haya estado vacía el plazo indicado y no que haya estado vacía al menos un año desde que el contribuyente sea propietario de la misma."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "computoDeLosTresAniosDeArrendamiento",
+   "pregunta": "La ley habla de arrendamiento inferior a tres años sin precisar si los tres años se miden por el plazo pactado o contando las prórrogas obligatorias.",
+   "lectura_guia": "Se computan las prórrogas anuales obligatorias y también los contratos sin plazo estipulado o con plazo indeterminado.",
+   "lectura_otra": "Se atiende solo al plazo inicialmente pactado en el contrato, sin sumar las prórrogas legales.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "Los tres años de duración se computan contando las prórrogas anuales obligatorias, y también cuando no se estipuló plazo o este es indeterminado"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "Los tres años de duración se miden por el plazo inicialmente pactado, sin computar prórrogas"
+    ]
+   },
+   "caso": "Contrato de un año prorrogado automáticamente hasta octubre de 2028, con gastos de 4.000 euros (base anual 3.000): la guía deduce 450 euros; la otra lectura, 0 euros por incumplir la duración mínima.",
+   "cita_guia": "Se entiende cumplido este requisito cuando la duración inicial establecida en el contrato de arrendamiento hubiera sido por un plazo inferior al plazo mínimo de duración de tres años (o no se hubiera estipulado plazo de duración, o este fuese indeterminado) y con el sistema de prórrogas anuales obligatorias se alcance el mínimo de tres años de duración."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "computoDeViviendasYParticipacion",
+   "pregunta": "La ley limita a tres las viviendas del «contribuyente» sin decir cómo se cuenta en tributación conjunta ni si una participación mínima o un usufructo consumen el cupo.",
+   "lectura_guia": "El cómputo se hace por contribuyente en tributación conjunta y cada vivienda cuenta entera con independencia del porcentaje de participación, incluyendo al propietario o usufructuario.",
+   "lectura_otra": "El cómputo se hace por declaración, sumando las viviendas de los cónyuges, y solo cuentan las viviendas en plena propiedad.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "En tributación conjunta el máximo de tres viviendas se computa por contribuyente y cada vivienda cuenta entera con independencia del porcentaje de participación, incluyendo al usufructuario"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "El máximo de tres viviendas se computa por declaración, sumando las viviendas de ambos cónyuges y atendiendo solo a la plena propiedad"
+    ]
+   },
+   "caso": "Matrimonio en tributación conjunta con tres viviendas arrendables cada uno y gastos de adecuación de 2.000 euros en una de ellas: la guía deduce 300 euros; la otra lectura, 0 euros por sumar seis viviendas.",
+   "cita_guia": "En tributación conjunta el cómputo del número máximo de viviendas debe realizarse por contribuyente."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "ordenDeAplicacionEntreDeducciones",
+   "pregunta": "La ley solo prohíbe la cuota autonómica negativa, sin fijar el orden frente a las demás deducciones ni frente a la deducción por arrendamiento de viviendas vacías.",
+   "lectura_guia": "Se aplica después de las deducciones estatales en su parte autonómica y del resto de deducciones autonómicas y, si coexiste con la de arrendamiento de viviendas vacías, primero la de menor importe.",
+   "lectura_otra": "Se aplica primero esta deducción, por ser la específica de la adecuación del inmueble, y después la de arrendamiento de viviendas vacías.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "La deducción se aplica una vez practicadas la parte autonómica de las deducciones estatales y el resto de deducciones autonómicas y, si coexiste con la de arrendamiento de viviendas vacías, se aplica primero la de menor importe"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "La deducción por adecuación se aplica antes que la de arrendamiento de viviendas vacías, con independencia de sus importes"
+    ]
+   },
+   "caso": "Cuota íntegra autonómica de 500 euros, deducción por adecuación de 300 euros y por arrendamiento de viviendas vacías de 400 euros: la guía aplica 300 + 200 y deja 200 euros pendientes de la deducción por viviendas vacías; la otra lectura aplica 300 de adecuación y 200 de la otra, dejando 200 euros pendientes de la deducción por viviendas vacías pero sin consumir antes la de menor importe.",
+   "cita_guia": "En caso de que el contribuyente tenga derecho, en el mismo período impositivo, a la presente deducción y a la deducción \"Por el arrendamiento de viviendas vacías\", se aplicará en primer lugar aquella cuyo importe sea inferior y a continuación la restante hasta alcanzar el total de la cuota íntegra autonómica."
+  },
+  {
+   "ficha": "adecuacionInmuebleVacioAlquiler",
+   "criterio": "imputacionDeFacturaDeLaComunidad",
+   "pregunta": "La ley exige factura a nombre del contribuyente pero no resuelve el caso de facturas a nombre de la comunidad de propietarios o pagadas con dinero común.",
+   "lectura_guia": "Las cantidades se imputan a quien figure en la factura salvo que se demuestre que se pagaron con cargo a la renta de los comuneros o de la sociedad de gananciales.",
+   "lectura_otra": "Solo son deducibles las facturas expedidas a nombre del propio contribuyente, sin excepciones por pagos con dinero común.",
+   "cambios_para_guia": {
+    "condiciones": [
+     "Las cantidades facturadas a nombre de la comunidad de propietarios se imputan a quien figure en la factura salvo prueba de pago con cargo a la renta de los comuneros o de la sociedad de gananciales"
+    ]
+   },
+   "cambios_para_otra": {
+    "condiciones": [
+     "Solo son deducibles las facturas expedidas a nombre del contribuyente, sin admitir facturas a nombre de la comunidad de propietarios"
+    ]
+   },
+   "caso": "Factura de 2.000 euros a nombre de la comunidad de propietarios por obras necesarias para arrendar la vivienda, pagada con rentas gananciales: la guía permite deducir 300 euros; la otra lectura, 0 euros.",
+   "cita_guia": "En el caso de una comunidad de propietarios, las cantidades satisfechas se imputarán a aquel a cuyo nombre esté la factura salvo que se demuestre que ha sido pagada con cargo a la renta de los comuneros o de la sociedad de gananciales."
+  }
+ ],
+ "ejemplos": []
+}

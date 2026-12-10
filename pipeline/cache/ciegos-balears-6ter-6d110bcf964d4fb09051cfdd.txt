@@ -1,0 +1,41 @@
+{"casos": [
+{"deduccion": "primerHijo", "datos": {"base_imponible": 52800, "unidades": 1, "hijos": 1, "compartida": true}, "importe_esperado": 450, "razonamiento": "Base 52.800 = límite individual, no lo supera: 900 €; dos progenitores no conjunta: 50% = 450 €"},
+{"deduccion": "primerHijo", "datos": {"base_imponible": 52800.01, "unidades": 1, "hijos": 1}, "importe_esperado": 450, "razonamiento": "Un céntimo por encima de 52.800: 50% de 900 = 450 €"},
+{"deduccion": "primerHijo", "datos": {"base_imponible": 84480, "unidades": 1, "hijos": 1, "conjunta": true}, "importe_esperado": 900, "razonamiento": "Conjunta en el límite exacto de 84.480: 900 € íntegros, sin reparto"},
+{"deduccion": "primerHijo", "datos": {"base_imponible": 40000, "unidades": 1, "hijos": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "No fue residente fiscal en Illes Balears el ejercicio anterior al nacimiento: requisito del 3.a) incumplido, 0 €"},
+
+{"deduccion": "segundoHijo", "datos": {"base_imponible": 60000, "unidades": 1, "hijos": 2, "familia_numerosa": true}, "importe_esperado": 1200, "razonamiento": "Familia numerosa eleva el límite a 63.360; 60.000 no lo supera: 1.200 €"},
+{"deduccion": "segundoHijo", "datos": {"base_imponible": 63360.01, "unidades": 1, "hijos": 2, "familia_numerosa": true}, "importe_esperado": 600, "razonamiento": "Supera en un céntimo el límite elevado 63.360: 50% de 1.200 = 600 €"},
+{"deduccion": "segundoHijo", "datos": {"base_imponible": 101376, "unidades": 1, "hijos": 2, "conjunta": true, "familia_numerosa": true}, "importe_esperado": 1200, "razonamiento": "Conjunta familia numerosa en el límite exacto 101.376: 1.200 € íntegros"},
+{"deduccion": "segundoHijo", "datos": {"base_imponible": 55000, "unidades": 1, "hijos": 2, "compartida": true}, "importe_esperado": 300, "razonamiento": "Supera 52.800: 1.200 × 50% = 600; dos progenitores con derecho: mitad = 300 €"},
+
+{"deduccion": "tercerHijo", "datos": {"base_imponible": 30000, "unidades": 1, "hijos": 3, "compartida": true}, "importe_esperado": 750, "razonamiento": "Sin exceso de renta: 1.500 € repartidos al 50% = 750 €"},
+{"deduccion": "tercerHijo", "datos": {"base_imponible": 84480.01, "unidades": 1, "hijos": 3, "conjunta": true}, "importe_esperado": 750, "razonamiento": "Conjunta un céntimo por encima de 84.480: 50% de 1.500 = 750 €"},
+{"deduccion": "tercerHijo", "datos": {"base_imponible": 63360, "unidades": 1, "hijos": 3, "monoparental": true}, "importe_esperado": 1500, "razonamiento": "Monoparental: límite elevado 63.360, justo en el umbral: 1.500 € íntegros"},
+{"deduccion": "tercerHijo", "datos": {"base_imponible": 45000, "unidades": 1, "hijos": 3, "requisitos": false}, "importe_esperado": 0, "razonamiento": "El tercer hijo no convive ni da derecho al mínimo por descendientes al devengo: no hay deducción, 0 €"},
+
+{"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 52800, "unidades": 1, "hijos": 4}, "importe_esperado": 1800, "razonamiento": "Base justo en 52.800, no supera: 1.800 € por el cuarto hijo"},
+{"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 52800.01, "unidades": 2, "hijos": 5}, "importe_esperado": 1800, "razonamiento": "Gemelos que ocupan 4.º y 5.º lugar: 2 × 1.800 = 3.600; supera 52.800 → 50% = 1.800 €"},
+{"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 101376, "unidades": 1, "hijos": 4, "conjunta": true, "familia_numerosa_especial": true}, "importe_esperado": 1800, "razonamiento": "Categoría especial cuenta como numerosa: límite conjunto 101.376 exacto, 1.800 €"},
+{"deduccion": "cuartoHijoYSiguientes", "datos": {"base_imponible": 20000, "unidades": 1, "hijos": 4, "compartida": true}, "importe_esperado": 900, "razonamiento": "Sin exceso de renta, dos progenitores con derecho: mitad de 1.800 = 900 €"},
+
+{"deduccion": "primerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360, "unidades": 1, "hijos": 1, "familia_numerosa": true, "compartida": true}, "importe_esperado": 450, "razonamiento": "En el umbral elevado exacto 63.360: 900 €; reparto al 50% entre progenitores = 450 €"},
+{"deduccion": "primerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360.01, "unidades": 1, "hijos": 1, "monoparental": true}, "importe_esperado": 450, "razonamiento": "Un céntimo por encima de 63.360: 50% de 900 = 450 €"},
+{"deduccion": "primerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 101376, "unidades": 1, "hijos": 1, "conjunta": true, "familia_numerosa_especial": true}, "importe_esperado": 900, "razonamiento": "Conjunta numerosa especial en el límite exacto 101.376: 900 € íntegros"},
+{"deduccion": "primerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 30000, "unidades": 1, "hijos": 1, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Ni familia numerosa ni monoparental del art. 7.7: fuera del colectivo, 0 €"},
+
+{"deduccion": "segundoHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360, "unidades": 1, "hijos": 2, "monoparental": true}, "importe_esperado": 1200, "razonamiento": "Monoparental en el umbral elevado exacto 63.360: 1.200 € íntegros"},
+{"deduccion": "segundoHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 101376.01, "unidades": 1, "hijos": 2, "conjunta": true, "familia_numerosa": true}, "importe_esperado": 600, "razonamiento": "Conjunta numerosa, un céntimo por encima de 101.376: 50% de 1.200 = 600 €"},
+{"deduccion": "segundoHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 40000, "unidades": 1, "hijos": 2, "familia_numerosa": true, "compartida": true}, "importe_esperado": 600, "razonamiento": "Dentro de límites: 1.200 € repartidos al 50% = 600 €"},
+{"deduccion": "segundoHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 55000, "unidades": 1, "hijos": 2, "familia_numerosa": true}, "importe_esperado": 1200, "razonamiento": "55.000 supera 52.800 pero no el elevado 63.360 por ser numerosa: 1.200 € completos"},
+
+{"deduccion": "tercerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360.01, "unidades": 1, "hijos": 3, "familia_numerosa_especial": true}, "importe_esperado": 750, "razonamiento": "Supera en un céntimo el límite elevado 63.360: 50% de 1.500 = 750 €"},
+{"deduccion": "tercerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 101376, "unidades": 1, "hijos": 3, "conjunta": true, "monoparental": true}, "importe_esperado": 1500, "razonamiento": "Conjunta monoparental en el límite exacto 101.376: 1.500 € íntegros"},
+{"deduccion": "tercerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 50000, "unidades": 1, "hijos": 3, "familia_numerosa": true, "compartida": true}, "importe_esperado": 750, "razonamiento": "Dentro de límites: 1.500 € con dos progenitores con derecho, mitad = 750 €"},
+{"deduccion": "tercerHijoFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 52000, "unidades": 1, "hijos": 3, "requisitos": false}, "importe_esperado": 0, "razonamiento": "Familia no numerosa ni monoparental: no pertenece al colectivo, 0 €"},
+
+{"deduccion": "cuartoHijoYSiguientesFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360, "unidades": 1, "hijos": 4, "familia_numerosa": true}, "importe_esperado": 1800, "razonamiento": "En el umbral elevado exacto 63.360: 1.800 € por el cuarto hijo"},
+{"deduccion": "cuartoHijoYSiguientesFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 63360.01, "unidades": 2, "hijos": 5, "familia_numerosa": true}, "importe_esperado": 1800, "razonamiento": "Gemelos 4.º y 5.º: 2 × 1.800 = 3.600; supera 63.360 → 50% = 1.800 €"},
+{"deduccion": "cuartoHijoYSiguientesFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 101376, "unidades": 1, "hijos": 4, "conjunta": true, "familia_numerosa": true}, "importe_esperado": 1800, "razonamiento": "Conjunta numerosa en el límite exacto 101.376: 1.800 € íntegros"},
+{"deduccion": "cuartoHijoYSiguientesFamiliaNumerosaOMonoparental", "datos": {"base_imponible": 45000, "unidades": 1, "hijos": 4, "familia_numerosa": true, "compartida": true}, "importe_esperado": 900, "razonamiento": "Dentro de límites: 1.800 € con dos progenitores con derecho, mitad = 900 €"}
+]}

@@ -1,0 +1,71 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "acogimiento",
+      "que": "La ficha cierra las modalidades a las seis denominaciones del precepto («simple, permanente, provisional o preadoptivo, administrativo o judicial»), mientras que la guía considera incluido cualquier acogimiento familiar del artículo 173 bis del Código Civil, añadiendo el acogimiento de urgencia, y asimila «simple» a temporal y «preadoptivo» a delegación de guarda para la convivencia preadoptiva.",
+      "cita_guia": "Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "acogimiento",
+      "que": "La ficha prorratea al 50 por ciento tanto en matrimonios como en parejas de hecho solo «si optan por la declaración individual», mientras que la guía reserva esa condición para los matrimonios y prorratea siempre, por partes iguales, entre los miembros de la pareja de hecho.",
+      "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.",
+      "la_ley_apoya": "las_dos"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "acogimiento",
+      "criterio": "ambitoModalidades",
+      "pregunta": "La ley enumera modalidades con nomenclatura anterior a la Ley 26/2015 y no aclara si la lista es cerrada o si remite a las modalidades vigentes del Código Civil, entre ellas el acogimiento de urgencia.",
+      "lectura_guia": "La deducción alcanza a cualquier modalidad de acogimiento familiar del artículo 173 bis del Código Civil (urgencia, temporal y permanente) y a la delegación de guarda para la convivencia preadoptiva del artículo 176 bis.",
+      "lectura_otra": "La lista de seis denominaciones del precepto es cerrada, de modo que el acogimiento de urgencia no da derecho a la deducción.",
+      "cambios_para_guia": {
+        "cuantia.unidad": "menor en régimen de acogimiento familiar en cualquiera de las modalidades del artículo 173 bis del Código Civil (urgencia, temporal o permanente) o en delegación de guarda para la convivencia preadoptiva del artículo 176 bis, formalizado por el órgano competente en materia de menores de la Xunta de Galicia"
+      },
+      "cambios_para_otra": {},
+      "caso": "Un menor en acogimiento familiar de urgencia acordado por la Xunta: la guía da 300 euros de deducción; la lectura de lista cerrada da 0 euros.",
+      "cita_guia": "Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil."
+    },
+    {
+      "ficha": "acogimiento",
+      "criterio": "prorrateoParejasDeHecho",
+      "pregunta": "La condición «si optan por la declaración individual» cierra el párrafo y puede entenderse referida solo a los matrimonios o también a las parejas de hecho, por lo que la ley no aclara si el prorrateo entre miembros de la pareja exige esa opción.",
+      "lectura_guia": "El prorrateo por partes iguales entre los miembros de la pareja de hecho se aplica sin exigir que opten por la declaración individual.",
+      "lectura_otra": "La condición alcanza también a las parejas de hecho, de modo que sin opción por declaración individual no hay prorrateo y la deducción no se reparte.",
+      "cambios_para_guia": {
+        "requisitos": [
+          "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
+          "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
+          "No da derecho a esta deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+          "En el acogimiento de menores por matrimonios, el importe de la deducción se prorratea por partes iguales en la declaración de cada uno de ellos si optan por la declaración individual; en el acogimiento por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales entre sus miembros sin exigir opción por declaración individual."
+        ]
+      },
+      "cambios_para_otra": {},
+      "caso": "Un menor acogido por una pareja de hecho que declara cada miembro por separado sin acogerse expresamente a esa opción: según la guía cada uno deduce 150 euros; según la lectura de que la condición alcanza a la pareja, 0 euros en cada declaración.",
+      "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros."
+    }
+  ],
+  "ejemplos": [
+    {
+      "ficha": "acogimiento",
+      "datos": {
+        "unidades": 1
+      },
+      "importe": 300,
+      "cita_guia": "300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial."
+    },
+    {
+      "ficha": "acogimiento",
+      "datos": {
+        "unidades": 1,
+        "conjunta": false,
+        "compartida": true
+      },
+      "importe": 150,
+      "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros."
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{"dudas": [
+  {"duda": 0, "cambia_resultado": false,
+   "criterio": "topePorViviendaNoPorTitular",
+   "pregunta": "El texto no dice cómo se reparte entre varios titulares que satisfacen las obras el tope de 9.000 euros (3.000 anuales) fijado por vivienda.",
+   "lectura_adoptada": "El tope pertenece a la vivienda y se prorratea entre los copropietarios según lo que cada uno satisface.",
+   "lectura_alternativa": "El tope se aplica íntegro a cada contribuyente sobre las cantidades que él paga, sin repartirlo.",
+   "cambios": {},
+   "caso": "Dos copropietarios que pagan 4.500 euros cada uno: si se prorratea, cada uno deduce 675 euros (1.350 en total); si uno solo aplica los 9.000 euros, deduce 1.350 euros. La cifra final es la misma, 1.350 euros, porque el 15 % recae sobre las mismas cantidades y el apartado 3 aclara que el límite es por vivienda tanto en tributación individual como conjunta, sin multiplicarse por el número de declarantes."},
+
+  {"duda": 1, "cambia_resultado": false,
+   "criterio": "convivenciaArrastreBaseYArrastreCuota",
+   "pregunta": "El texto no dice cómo conviven el arrastre de dos ejercicios del exceso de base (apartado 3) y el de cuatro ejercicios por insuficiencia de cuota autonómica (apartado 7).",
+   "lectura_adoptada": "El exceso sobre la base anual se arrastra dos ejercicios, y el apartado 7 añade cuatro años solo para lo que no cupo en la cuota autonómica.",
+   "lectura_alternativa": "El plazo de cuatro ejercicios del apartado 7 se superpone también al exceso de base, de modo que este dispone de cuatro años.",
+   "cambios": {},
+   "caso": "Con 4.000 euros de gastos, la base del año de las obras es 3.000 euros y la deducción 450 euros; los 1.000 euros de exceso valen 150 euros y no alteran esos 450 euros en ninguna de las dos lecturas. Solo cambia el plazo para aplicar los 150 euros (dos o cuatro ejercicios), extremo que la ficha no calcula: no modela arrastres ni límite de cuota."},
+
+  {"duda": 2, "cambia_resultado": false,
+   "criterio": "baseMaximaGlobalPorVivienda",
+   "pregunta": "El texto no aclara si los 9.000 euros del apartado 2 son un tope único por vivienda para todo el conjunto de obras o un tope que se reinicia cada año.",
+   "lectura_adoptada": "Los 9.000 euros son el tope global de base por vivienda, aplicable a 3.000 euros anuales.",
+   "lectura_alternativa": "Los 9.000 euros son un tope que opera en cada ejercicio, sumándose a los 3.000 euros anuales.",
+   "cambios": {},
+   "caso": "Con 5.000 euros de obras en un año y 6.000 al siguiente, en ambos casos la base de cada año queda en 3.000 euros por el tope anual (450 euros de deducción) y el conjunto se agota en 1.350 euros, porque 3.000 × 3 = 9.000: el tope global coincide con tres anualidades, así que la lectura alternativa no da ninguna cifra distinta."}
+]}

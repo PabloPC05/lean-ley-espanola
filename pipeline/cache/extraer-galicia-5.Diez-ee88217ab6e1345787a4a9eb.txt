@@ -1,0 +1,124 @@
+{
+  "articulo": "5.Diez",
+  "deducciones": [
+    {
+      "id": "inversionEntidadesNuevasRecienteCreacion",
+      "nombre": "Inversión en entidades nuevas o de reciente creación y préstamo o garantía a las mismas",
+      "apartados": ["5.Diez.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 20000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "euros invertidos en la adquisición de capital social, prestados o garantizados en el ejercicio, con un único límite conjunto para todas estas modalidades",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": "inversionEntidadesNuevas",
+      "variante_de": null,
+      "incompatible_con": ["5.Nueve", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La participación del contribuyente, computada junto con la del cónyuge o parientes en línea directa o colateral hasta el tercer grado, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+        "En caso de préstamo o garantía no se exige participación en el capital, pero si existe no puede ser superior al 40 %, con los mismos límites temporales.",
+        "El importe prestado o garantizado por el contribuyente debe ser superior al 1 % del patrimonio neto de la sociedad.",
+        "El límite máximo de participación no se aplica a sociedades laborales o cooperativas compuestas únicamente por dos personas socias mientras se mantenga esa circunstancia.",
+        "El préstamo debe otorgarse o la garantía constituirse en el ejercicio en que se constituye la sociedad o se amplía el capital.",
+        "La entidad debe tener el domicilio social y fiscal en Galicia y mantenerlo durante los tres años siguientes a la constitución o ampliación.",
+        "La entidad debe desempeñar una actividad económica durante los tres años siguientes a la constitución o ampliación y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "La entidad debe contar como mínimo con una persona ocupada con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y con residencia habitual en Galicia, con duración mínima de un año y formalizado dentro de los dos años siguientes a la constitución o ampliación, salvo sociedades laborales y cooperativas.",
+        "Si la inversión se realiza mediante ampliación de capital o el préstamo o garantía se realiza en el ejercicio de una ampliación, la sociedad debe haberse constituido en los tres años anteriores a la ampliación y, durante los veinticuatro meses siguientes a la fecha de inicio del periodo impositivo del Impuesto sobre Sociedades en que se realizó la ampliación, su plantilla media con residencia habitual en Galicia debe haberse incrementado al menos en una persona respecto a la plantilla media de los doce meses anteriores, manteniéndose dicho incremento durante otros doce meses, salvo sociedades laborales y cooperativas.",
+        "El contribuyente puede formar parte del consejo de administración de la sociedad, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad durante diez años, salvo sociedades laborales y cooperativas.",
+        "Las operaciones deben formalizarse en escritura pública en la que se especifique la identidad de los contribuyentes que aplican la deducción y el importe de la operación.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un mínimo de tres años siguientes a la constitución o ampliación; los préstamos deben tener plazo superior a cinco años sin amortizar más del 20 % anual del principal prestado; las garantías deben extenderse a toda la vigencia de la operación garantizada, no inferior a cinco años.",
+        "El límite de 20.000 euros es único y conjunto para la inversión y para el préstamo o garantía, no un límite separado para cada modalidad.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones de los números 9 y 11 de este artículo."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "El 30 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite conjunto de 20.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "el texto no aclara si el límite de 35.000 euros del número 2 se acumula al límite conjunto de 20.000 euros del número 1 o si lo sustituye",
+          "caso": "con 200.000 euros invertidos en una pyme innovadora, la deducción sería 55.000 euros si los límites se acumulan y 35.000 euros si el de 35.000 sustituye al de 20.000"
+        }
+      ]
+    },
+    {
+      "id": "inversionEntidadesInnovadoras",
+      "nombre": "Inversión en entidades innovadoras, de base tecnológica o participadas por universidades (45 %)",
+      "apartados": ["5.Diez.2"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 45,
+        "base_maxima": null,
+        "tope_individual": 55000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "euros invertidos en la constitución o ampliación de capital de la entidad que cumple las circunstancias del número 2",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": "inversionEntidadesNuevas",
+      "variante_de": "inversionEntidadesNuevasRecienteCreacion",
+      "incompatible_con": ["5.Nueve", "5.Once"],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "Deben cumplirse todos los requisitos del número 1 de este artículo.",
+        "La sociedad anónima, limitada, laboral o cooperativa debe acreditar ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio, con inscripción en el Registro de la Pequeña y Mediana Empresa Innovadora.",
+        "O bien la sociedad debe acreditar ser promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, inscrito en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica.",
+        "O bien la sociedad debe estar participada por universidades u organismos de investigación.",
+        "Basta con que concurra una de las tres circunstancias anteriores y se trate de adquisición de acciones o participaciones por constitución o ampliación de capital.",
+        "Esta variante y la del 30 % son alternativas para la misma inversión: el contribuyente aplica una u otra, nunca la suma."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán incrementarse en un 15 % adicional"},
+        {"campo": "cuantia.tope_individual", "literal": "con límite de 35.000 euros"}
+      ],
+      "dudas": [
+        {
+          "texto": "el texto fija un 15 % adicional y un límite de 35.000 euros, pero no dice expresamente que el tipo aplicable sea el 45 % ni que el límite total sea la suma de 20.000 y 35.000 euros",
+          "caso": "con 200.000 euros invertidos en una pyme innovadora el resultado es 55.000 euros si el 45 % se limita con la suma de ambos topes y 15.750 euros si los 35.000 se tratan como base máxima del 45 %"
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "limite_conjunto",
+      "motivo": "el «límite conjunto» de 20.000 euros es común a la inversión y al préstamo o garantía del mismo número, no un tope distinto para tributación individual y conjunta"
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "el artículo no distingue entre tributación individual y conjunta ni duplica ningún tope en conjunta"
+    },
+    {
+      "disparador": "ejercicios_siguientes",
+      "motivo": "los plazos de tres, cinco y diez años son requisitos de mantenimiento de la participación, del préstamo o de la garantía, no un arrastre de deducciones no aplicadas por insuficiencia de cuota"
+    },
+    {
+      "disparador": "familia_numerosa",
+      "motivo": "el artículo no contiene ninguna regla para familias numerosas ni para municipios con umbral de habitantes"
+    }
+  ]
+}

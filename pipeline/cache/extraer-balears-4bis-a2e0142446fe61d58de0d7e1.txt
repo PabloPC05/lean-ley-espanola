@@ -1,0 +1,55 @@
+{
+  "articulo": "4bis",
+  "deducciones": [
+    {
+      "id": "gastosAprendizajeExtraescolarIdiomasExtranjeros",
+      "nombre": "Aprendizaje extraescolar de idiomas extranjeros",
+      "apartados": ["4bis.1", "4bis.2", "4bis.3"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 110,
+        "unidad": "hijo que cursa los estudios del artículo 4 y da derecho al mínimo por descendientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "requisitos": [
+        "El gasto debe destinarse al aprendizaje extraescolar de idiomas extranjeros.",
+        "Los hijos deben cursar los estudios a que se refiere el artículo 4 anterior.",
+        "Solo se tienen en cuenta los hijos que den derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El gasto debe justificarse documentalmente mediante las facturas o los documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "El prorrateo por partes iguales entre los padres solo se aplica si los hijos conviven con ambos y estos optan por la tributación individual."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se deducirá el 15 %"},
+        {"campo": "cuantia.tope_por_unidad", "literal": "con el límite de 110 euros por hijo"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "no supere el importe de 52.800 euros en el caso de tributación conjunta y de 33.000 euros en el caso de tributación individual"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 110 euros por hijo se aplica también cuando la declaración es conjunta de ambos padres.",
+          "caso": "Matrimonio con dos hijos que cursen estudios de idiomas y que tribute conjuntamente: no se dice si el tope es 110 euros o 220 euros."
+        },
+        {
+          "texto": "El texto no regula el reparto cuando los hijos conviven con un solo progenitor o cuando, conviviendo con ambos, no hay opción por la tributación individual.",
+          "caso": "Padres separados con un hijo que cursa idiomas: no se indica si el progenitor que aplica la deducción puede tomar el límite íntegro de 110 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

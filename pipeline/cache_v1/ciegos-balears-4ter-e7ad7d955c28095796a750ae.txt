@@ -1,0 +1,8 @@
+```json
+{"casos": [
+  {"deduccion": "deduccionEstudiosSuperioresFueraDeLaIsla", "datos": {"unidades": 2, "base_imponible": 33000, "cuota_integra_autonomica": 8000}, "importe_esperado": 3600.00, "razonamiento": "Base justo en el umbral (no supera 33.000) => aplica: 1800 x 2 = 3600; tope 50% de 8000 = 4000; no recorta, 3600."},
+  {"deduccion": "deduccionEstudiosSuperioresFueraDeLaIsla", "datos": {"unidades": 1, "base_imponible": 33000.01, "cuota_integra_autonomica": 8000}, "importe_esperado": 0.00, "razonamiento": "Base 33.000,01 > 33.000 en tributación individual => deducción no aplicable, 0."},
+  {"deduccion": "deduccionEstudiosSuperioresFueraDeLaIsla", "datos": {"unidades": 3, "conjunta": true, "base_imponible": 52800, "cuota_integra_autonomica": 5000}, "importe_esperado": 2500.00, "razonamiento": "Conjunta con base justo en 52.800 (no supera) => aplica: 1800 x 3 = 5400; tope 50% de 5000 = 2500; recorta a 2500."},
+  {"deduccion": "deduccionEstudiosSuperioresFueraDeLaIsla", "datos": {"unidades": 1, "base_imponible": 30000, "compartida": true, "cuota_integra_autonomica": 4000}, "importe_esperado": 900.00, "razonamiento": "Dos ascendientes que tributan individualmente se prorratean por partes iguales: 1800 x 1 / 2 = 900; tope 50% de 4000 = 2000 por declaración; 900."}
+]}
+```

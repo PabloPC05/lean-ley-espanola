@@ -1,0 +1,62 @@
+{
+  "articulo": "5.Once",
+  "deducciones": [
+    {
+      "id": "inversionAccionesSegmentoEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones del segmento de empresas en expansión del mercado alternativo bolsista",
+      "apartados": ["5.Once.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 4000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "prorrateo_ejercicios": 4
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
+        "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años.",
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia y no tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento, contado desde la fecha de adquisición de la participación.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "Las acciones se adquieren como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones previstas en los apartados 9 y 10 anteriores.",
+        "La deducción total calculada se reparte por partes iguales entre el ejercicio de la inversión y los tres siguientes: cada año se consigna la cuarta parte de esa deducción total."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 15 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "y con un límite de 4.000 euros"},
+        {"campo": "cuantia.prorrateo_ejercicios", "literal": "se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 4.000 euros se aplica a la deducción total calculada antes de prorratear o a cada anualidad.",
+          "caso": "Inversión de 40.000 euros: el 15 % da 6.000 euros; si el tope opera sobre el total, la deducción es 4.000 euros y la cuantía anual 1.000 euros, mientras que si opera sobre cada anualidad serían 4.000 euros al año durante cuatro ejercicios."
+        },
+        {
+          "texto": "No se dice qué ocurre con las cuotas de los ejercicios siguientes si se incumple el requisito de mantenimiento o de participación dentro del periodo de tres años.",
+          "caso": "Inversión de 3.000 euros con 750 euros anuales: si el contribuyente vende las acciones en el segundo año, el texto no determina si pierde solo los 750 euros de ese año o debe devolver también los 750 ya deducidos."
+        },
+        {
+          "texto": "No se precisa si el prorrateo en cuatro ejercicios se mantiene aunque en algún ejercicio posterior el contribuyente no realice nuevas inversiones.",
+          "caso": "Contribuyente que solo invierte en 2024: el texto ordena deducir la cuarta parte en 2024, 2025, 2026 y 2027, pero no fija cómo declarar las anualidades si en esos años no hay inversión alguna."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Once.2", "motivo": "Solo enumera requisitos sin cifras de cuantía (participación máxima del 10 %, mantenimiento de tres años, domicilio y actividad de la sociedad, escritura pública); se recogen como requisitos de la ficha y no admiten regla de cálculo autónoma."},
+    {"apartado": "5.Once.3", "motivo": "Se limita a declarar la pérdida del beneficio fiscal por incumplimiento de requisitos, sin fijar cuantía ni límite comprobable."},
+    {"apartado": "5.Once.4", "motivo": "Establece una incompatibilidad con las deducciones de los apartados 9 y 10, que opera al integrar las fichas y no contiene cuantía propia."}
+  ]
+}

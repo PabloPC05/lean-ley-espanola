@@ -1,0 +1,76 @@
+{
+  "casos": [
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": { "gasto": 2400, "unidades": 1, "base_imponible": 18000 },
+      "importe_esperado": 240.00,
+      "razonamiento": "10% de 2.400 = 240, por debajo del tope de 300 por contrato; base 18.000 < 22.000"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": { "gasto": 5000, "unidades": 1, "base_imponible": 22000 },
+      "importe_esperado": 300.00,
+      "razonamiento": "10% de 5.000 = 500, limitado a 300; base exactamente 22.000 = «no superior a 22.000», sí cumple"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": { "gasto": 3000, "unidades": 1, "base_imponible": 22000.01 },
+      "importe_esperado": 0.00,
+      "razonamiento": "base 22.000,01 supera el umbral de 22.000 por un céntimo: no hay deducción aunque el alquiler sea 3.000"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitual",
+      "datos": { "gasto": 3200, "unidades": 1, "base_imponible": 19000, "compartida": true },
+      "importe_esperado": 150.00,
+      "razonamiento": "10% de 3.200 = 320, tope 300, prorrateado por partes iguales entre dos contribuyentes con derecho: 300/2 = 150"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosHijos",
+      "datos": { "gasto": 2500, "unidades": 1, "base_imponible": 20000 },
+      "importe_esperado": 500.00,
+      "razonamiento": "dos hijos menores: 20% de 2.500 = 500, por debajo del tope de 600 por contrato"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosHijos",
+      "datos": { "gasto": 4000, "unidades": 1, "base_imponible": 22000.01 },
+      "importe_esperado": 0.00,
+      "razonamiento": "cumple los dos hijos y el 20% daría 800, pero la base 22.000,01 excede el límite: deducción 0"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosHijos",
+      "datos": { "gasto": 4000, "unidades": 1, "base_imponible": 21000, "compartida": true },
+      "importe_esperado": 300.00,
+      "razonamiento": "20% de 4.000 = 800, tope 600, prorrateo por partes iguales entre dos contribuyentes: 600/2 = 300"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDosHijos",
+      "datos": { "gasto": 5000, "unidades": 1, "base_imponible": 21500, "conjunta": true },
+      "importe_esperado": 600.00,
+      "razonamiento": "declaración conjunta: 20% de 5.000 = 1.000, limitado a 600; el tope es por contrato y no se prorratea en conjunta"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDiscapacidad",
+      "datos": { "gasto": 2000, "unidades": 1, "base_imponible": 20000 },
+      "importe_esperado": 400.00,
+      "razonamiento": "cuantías duplicadas por discapacidad ≥ 33%: 20% de 2.000 = 400, por debajo del tope de 600"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDiscapacidad",
+      "datos": { "gasto": 4500, "unidades": 1, "base_imponible": 21000 },
+      "importe_esperado": 600.00,
+      "razonamiento": "20% de 4.500 = 900, limitado al tope duplicado de 600 por contrato"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDiscapacidad",
+      "datos": { "gasto": 2400, "unidades": 1, "base_imponible": 19000, "compartida": true },
+      "importe_esperado": 240.00,
+      "razonamiento": "20% de 2.400 = 480 (bajo el tope 600), prorrateado entre dos contribuyentes con derecho: 480/2 = 240"
+    },
+    {
+      "deduccion": "alquilerViviendaHabitualDiscapacidad",
+      "datos": { "gasto": 3000, "unidades": 1, "base_imponible": 20000, "requisitos": false },
+      "importe_esperado": 0.00,
+      "razonamiento": "grado de discapacidad reconocido del 30%, inferior al 33% exigido: no procede duplicar ni deducir, importe 0"
+    }
+  ]
+}

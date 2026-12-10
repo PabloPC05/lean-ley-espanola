@@ -1,0 +1,28 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "limitePropioDelIncrementoFrenteALimiteConjunto",
+      "pregunta": "El texto no aclara si los 9.000 euros limitan solo el 15 % adicional o la deducción ya incrementada en su conjunto.",
+      "lectura_adoptada": "Los 9.000 euros son el límite propio del incremento adicional, que se suma al 30 % con su límite de 6.000 euros.",
+      "lectura_alternativa": "Los 9.000 euros son el límite único de la deducción incrementada, de modo que el 15 % adicional solo puede elevar el total hasta 9.000 euros, es decir, 3.000 más que el tope de 6.000.",
+      "cambios": {
+        "cuantia.tope_individual": 3000
+      },
+      "caso": "Inversión de 30.000 euros en una PYME innovadora: el 30 % son 9.000 euros, que quedan en 6.000 por el límite, y el 15 % son 4.500; con la lectura de la ficha el total es 10.500 euros, y con la alternativa el total baja a 9.000 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "circunstanciasAlternativasNoAcumulables",
+      "pregunta": "El texto no dice expresamente si la concurrencia de varias circunstancias del apartado 2 sobre la misma sociedad acumula o multiplica el incremento.",
+      "lectura_adoptada": "Basta que concurra una de las tres circunstancias y el incremento es un único 15 % adicional, con su límite.",
+      "lectura_alternativa": "No hay lectura razonable que cambie el importe: «una de las siguientes circunstancias» y el singular «un 15 % adicional» excluyen sumar varios incrementos, y la concurrencia solo afecta a la acreditación documental.",
+      "cambios": null,
+      "caso": "Sociedad PYME innovadora participada además por una universidad: la deducción sigue siendo 30 % más 15 % adicional, no un 15 % por cada circunstancia; una inversión de 20.000 euros da 6.000 euros (30 %) más 1.500 euros (15 %) en ambos casos."
+    }
+  ]
+}
+```

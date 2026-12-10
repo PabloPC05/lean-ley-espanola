@@ -1,0 +1,133 @@
+{
+  "articulo": "5.Cinco",
+  "deducciones": [
+    {
+      "id": "cuidadoDeHijosMenores",
+      "nombre": "Deducción por cuidado de hijos menores de tres años",
+      "apartados": ["5.Cinco"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 400,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles por motivos de trabajo, por cuenta propia o ajena.",
+        "En la fecha de devengo del impuesto los hijos deben tener tres o menos años de edad.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con el límite máximo de 400 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no exceda 22.000 euros en tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "o 31.000 euros en tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 400 euros es un máximo por declarante y ejercicio o un máximo por cada hijo cuidado.",
+          "caso": "Dos hijos de tres o menos años en escuela infantil con 1.500 euros de gasto cada uno: con tope único la deducción es 400 euros; con tope por hijo, 800 euros."
+        },
+        {
+          "texto": "El texto no precisa qué partidas de las satisfechas a la escuela infantil o a la persona empleada del hogar son deducibles.",
+          "caso": "Un gasto de comedor o de matrícula facturado por la escuela infantil dentro del mismo periodo: se desconoce si entra en «las cantidades satisfechas»."
+        }
+      ]
+    },
+    {
+      "id": "cuidadoDeHijosMenoresDosOMasHijos",
+      "nombre": "Deducción por cuidado de hijos menores de tres años con dos o más hijos",
+      "apartados": ["5.Cinco"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 30,
+        "base_maxima": null,
+        "tope_individual": 600,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar para efectos del IRPF",
+        "individual": 22000,
+        "conjunta": 31000,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "Los contribuyentes deben tener dos o más hijos.",
+        "Los contribuyentes deben tener que dejar a sus hijos menores al cuidado de una persona empleada del hogar o en escuelas infantiles por motivos de trabajo, por cuenta propia o ajena.",
+        "En la fecha de devengo del impuesto los hijos deben tener tres o menos años de edad.",
+        "Ambos padres deben realizar una actividad por cuenta propia o ajena por la que estén dados de alta en el régimen correspondiente de la Seguridad Social o mutualidad.",
+        "Si la deducción se aplica por gastos de una persona empleada del hogar, esta debe estar dada de alta en el régimen correspondiente de la Seguridad Social."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "podrán deducir de la cuota íntegra autonómica el 30 % de las cantidades satisfechas en el período"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "y 600 euros si tienen dos o más hijos"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no exceda 22.000 euros en tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "o 31.000 euros en tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si los dos o más hijos deben ser todos menores de tres años o si basta con que existan dos hijos y uno de ellos sea el menor cuidado.",
+          "caso": "Un hijo de dos años en escuela infantil y otro de diez años: se desconoce si procede el tope de 600 euros o el de 400 euros."
+        },
+        {
+          "texto": "El texto no dice si el mayor tope de 600 euros se aplica una sola vez por ejercicio y declarante o por cada hijo cuidado.",
+          "caso": "Tres hijos de tres o menos años con 2.000 euros de gasto cada uno: con tope único la deducción es 600 euros; con tope por hijo, 1.800 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": []
+}

@@ -1,0 +1,10 @@
+{"casos": [
+  {"deduccion": "inversionEntidadesNuevas", "datos": {"gasto": 20000, "requisitos": true}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000 = 6.000, justo en el tope de 6.000 euros."},
+  {"deduccion": "inversionEntidadesNuevas", "datos": {"gasto": 20000.01}, "importe_esperado": 6000.00, "razonamiento": "30 % de 20.000,01 = 6.000,003, que excede el límite y queda topado en 6.000."},
+  {"deduccion": "inversionEntidadesNuevas", "datos": {"gasto": 15000, "conjunta": true}, "importe_esperado": 4500.00, "razonamiento": "30 % de 15.000 = 4.500, por debajo del tope; la tributación conjunta no altera la base ni el porcentaje."},
+  {"deduccion": "inversionEntidadesNuevas", "datos": {"gasto": 24000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "Contribuyente con el 45 % del capital (más del 40 % permitido): incumple el requisito de participación y no deduce nada aunque invierta 24.000."},
+  {"deduccion": "inversionEntidadesInnovadoras", "datos": {"gasto": 60000}, "importe_esperado": 9000.00, "razonamiento": "Incremento del 15 % sobre 60.000 = 9.000, justo en el tope adicional de 9.000 euros."},
+  {"deduccion": "inversionEntidadesInnovadoras", "datos": {"gasto": 60000.01}, "importe_esperado": 9000.00, "razonamiento": "15 % de 60.000,01 = 9.000,0015, topado en 9.000."},
+  {"deduccion": "inversionEntidadesInnovadoras", "datos": {"gasto": 50000, "conjunta": true}, "importe_esperado": 7500.00, "razonamiento": "15 % de 50.000 = 7.500, por debajo del tope; la conjunta no cambia el cálculo."},
+  {"deduccion": "inversionEntidadesInnovadoras", "datos": {"gasto": 60000, "requisitos": false}, "importe_esperado": 0.00, "razonamiento": "La sociedad no acredita ser pyme innovadora, IEBT ni estar participada por universidad: no pertenece al colectivo y el incremento del 15 % es 0."}
+]}

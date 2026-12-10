@@ -1,0 +1,18 @@
+{"casos": [
+{"deduccion": "seguroImpagoRentas", "datos": {"gasto": 400, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 300, "razonamiento": "400 x 75% = 300; base 52.800 = umbral individual, no lo supera"},
+{"deduccion": "seguroImpagoRentas", "datos": {"gasto": 800, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 440, "razonamiento": "800 x 75% = 600, topado al máximo de 440"},
+{"deduccion": "seguroImpagoRentas", "datos": {"gasto": 500, "unidades": 1, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "base 52.800,01 supera en un céntimo el umbral individual: deducción 0"},
+{"deduccion": "seguroImpagoRentas", "datos": {"gasto": 500, "unidades": 1, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 375, "razonamiento": "conjunta con base 84.480 = umbral: 500 x 75% = 375"},
+{"deduccion": "gastosPuestaEnAlquiler", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 1000, "razonamiento": "2000 x 50% = 1000; base 52.800 justo en el umbral"},
+{"deduccion": "gastosPuestaEnAlquiler", "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 1500, "razonamiento": "4000 x 50% = 2000, topado a 1.500"},
+{"deduccion": "gastosPuestaEnAlquiler", "datos": {"gasto": 5000, "unidades": 2, "conjunta": true, "base_imponible": 84480}, "importe_esperado": 1500, "razonamiento": "5000 x 50% = 2500 y el tope de 1.500 es único por contribuyente, no por vivienda: 1.500"},
+{"deduccion": "gastosPuestaEnAlquiler", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 52800.01}, "importe_esperado": 0, "razonamiento": "base 52.800,01 supera el umbral individual: deducción 0"},
+{"deduccion": "gastosPuestaEnAlquilerAdministracion", "datos": {"gasto": 3000, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 1500, "razonamiento": "3000 x 50% = 1500, justo en el límite (no llega al tope de 1.800)"},
+{"deduccion": "gastosPuestaEnAlquilerAdministracion", "datos": {"gasto": 4000, "unidades": 1, "base_imponible": 40000}, "importe_esperado": 1800, "razonamiento": "4000 x 50% = 2000, topado a 1.800 por cesión a la Administración"},
+{"deduccion": "gastosPuestaEnAlquilerAdministracion", "datos": {"gasto": 3600, "unidades": 1, "base_imponible": 30000}, "importe_esperado": 1800, "razonamiento": "3600 x 50% = 1800, coincide exactamente con el tope de 1.800"},
+{"deduccion": "gastosPuestaEnAlquilerAdministracion", "datos": {"gasto": 3000, "unidades": 1, "conjunta": true, "base_imponible": 84480.01}, "importe_esperado": 0, "razonamiento": "conjunta con base 84.480,01 supera el umbral en un céntimo: deducción 0"},
+{"deduccion": "renovacionArrendamientoSinIncrementoRenta", "datos": {"gasto": 1000, "unidades": 1, "base_imponible": 52800}, "importe_esperado": 500, "razonamiento": "rendimiento neto 1000 x 50% = 500, por debajo del tope de 800"},
+{"deduccion": "renovacionArrendamientoSinIncrementoRenta", "datos": {"gasto": 2000, "unidades": 1, "base_imponible": 30000}, "importe_esperado": 800, "razonamiento": "2000 x 50% = 1000, topado a 800 por vivienda"},
+{"deduccion": "renovacionArrendamientoSinIncrementoRenta", "datos": {"gasto": 5000, "unidades": 3, "base_imponible": 30000}, "importe_esperado": 2000, "razonamiento": "5000 x 50% = 2500; tope por vivienda 3 x 800 = 2400, pero manda el tope de 2.000 por contribuyente"},
+{"deduccion": "renovacionArrendamientoSinIncrementoRenta", "datos": {"gasto": 2000, "unidades": 1, "conjunta": true, "base_imponible": 84480.01}, "importe_esperado": 0, "razonamiento": "conjunta con base 84.480,01 supera el umbral en un céntimo: deducción 0"}
+]}

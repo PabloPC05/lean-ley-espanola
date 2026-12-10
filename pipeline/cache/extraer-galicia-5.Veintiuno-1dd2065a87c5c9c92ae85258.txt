@@ -1,0 +1,66 @@
+{
+  "articulo": "5.Veintiuno",
+  "deducciones": [
+    {
+      "id": "inversionAccionesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
+      "apartados": ["5.Veintiuno"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": 10000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": "entidad objeto de la inversión",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": 10000,
+      "reparto_ejercicios": 1,
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La inversión debe consistir en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "La entidad objeto de la inversión debe tener por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
+        "Los proyectos deben ser los referidos en los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
+        "La inversión debe realizarse durante el ejercicio.",
+        "La base máxima de 10.000 euros es para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "el 20 % de las cantidades invertidas durante el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "base máxima de 10.000 euros para cada entidad"},
+        {"campo": "base_maxima_por_unidad", "literal": "base máxima de 10.000 euros para cada entidad"}
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija una base máxima de 10.000 euros «para cada entidad» sin aclarar si ese límite es anual o se consume de forma acumulada entre ejercicios.",
+          "caso": "El contribuyente invierte 6.000 euros en la entidad A en 2025 y otros 6.000 en la misma entidad en 2026: no se resuelve si en 2026 la base deducible es 6.000 (tope anual) o 4.000 (tope acumulado de 10.000)."
+        },
+        {
+          "texto": "La incompatibilidad se predica de cualquier otra deducción «prevista en este artículo» por la misma inversión en capital, pero este artículo no forma parte de esta unidad del texto.",
+          "caso": "Un contribuyente que aplica esta deducción y otra deducción del mismo artículo por la misma inversión: no se puede identificar aquí el apartado concreto con el que es incompatible."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "la norma declara la incompatibilidad con cualquier otra deducción «prevista en este artículo», pero esas deducciones no están en esta unidad, por lo que no hay referencia citable que rellenar en incompatible_con"
+    },
+    {
+      "disparador": "ejercicios siguientes",
+      "motivo": "la mención a que la inversión se realice «en uno o en varios periodos impositivos» solo indica que la base máxima por entidad no se agota anualmente; no prevé arrastre de excesos ni reparto de la deducción entre ejercicios"
+    }
+  ]
+}

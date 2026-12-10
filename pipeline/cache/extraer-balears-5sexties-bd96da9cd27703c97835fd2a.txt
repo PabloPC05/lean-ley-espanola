@@ -1,0 +1,43 @@
+{
+  "articulo": "5sexties",
+  "deducciones": [
+    {
+      "id": "donacionesUcrania",
+      "nombre": "Donaciones para paliar los efectos de la invasión de Ucrania",
+      "apartados": ["5sexties.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": [2022],
+      "condiciones": [],
+      "incrementos": [],
+      "requisitos": [
+        "La donación se efectúa a entidades de las previstas en la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo.",
+        "Los bienes o cuantías dinerarias donados se destinan a actividades y programas para paliar los efectos sobre las personas generados por la invasión de Ucrania por parte del ejército ruso.",
+        "La efectividad de la donación se acredita mediante el certificado expedido por la entidad receptora de la donación."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "se establece una deducción del 50% del valor de los bienes"},
+        {"campo": "cuantia.tope_individual", "literal": "con el límite de 150 euros"},
+        {"campo": "ejercicios", "literal": "Durante el ejercicio fiscal de 2022"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 150 euros es por donación, por entidad receptora o por ejercicio y contribuyente.", "caso": "Dos donaciones de 400 euros cada una a la misma entidad: con tope por donación la deducción sería 150 + 150 = 300 euros; con tope por ejercicio, 150 euros."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5sexties.2", "motivo": "Solo regula la forma de acreditar la donación mediante certificado de la entidad receptora; no contiene cuantía ni límite comprobable."}
+  ]
+}

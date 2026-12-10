@@ -1,0 +1,34 @@
+```json
+{
+  "discrepancias": [
+    {
+      "ficha": "deduccionPorAcogimiento",
+      "que": "La ficha ciñe el colectivo a las modalidades que nombra la ley (simple, permanente, provisional, preadoptivo, administrativo o judicial) y deja fuera el acogimiento familiar de urgencia, que la guía sí incluye al remitir la deducción a cualquiera de las modalidades del artículo 173 bis del Código Civil.",
+      "cita_guia": "Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.",
+      "la_ley_apoya": "ficha"
+    },
+    {
+      "ficha": "deduccionPorAcogimiento",
+      "que": "La ficha condiciona el prorrateo entre los miembros de la pareja de hecho a que opten por la declaración individual, mientras que la guía lo prorratea sin condición alguna en la declaración de cada uno de sus miembros (el resultado es el mismo, 300 euros entre dos, porque la pareja de hecho no puede declarar conjuntamente).",
+      "cita_guia": "Si el acogimiento se realiza por parejas de hecho, de acuerdo con la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de sus miembros.",
+      "la_ley_apoya": "las_dos"
+    }
+  ],
+  "criterios": [
+    {
+      "ficha": "deduccionPorAcogimiento",
+      "criterio": "delegacionGuardaPreadoptiva",
+      "pregunta": "La ley sigue hablando de acogimiento familiar preadoptivo, modalidad que la Ley 26/2015 sustituyó, y no aclara si la deducción alcanza a la delegación de guarda para la convivencia preadoptiva del artículo 176 bis del Código Civil.",
+      "lectura_guia": "Sí la alcanza: el acogimiento preadoptivo es hoy la delegación de guarda para la convivencia preadoptiva, de modo que un menor en esa situación genera los 300 euros siempre que no se produzca la adopción en el período impositivo.",
+      "lectura_otra": "No la alcanza: la delegación de guarda no es una modalidad de acogimiento familiar y solo hay deducción si existe un acogimiento preadoptivo formalizado como tal.",
+      "cambios_para_guia": {
+        "cuantia.unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo —hoy delegación de guarda para la convivencia preadoptiva del artículo 176 bis del Código Civil—, administrativo o judicial"
+      },
+      "cambios_para_otra": {},
+      "caso": "Menor con delegación de guarda para la convivencia preadoptiva formalizada por la Xunta de Galicia que no da lugar a adopción en el período impositivo: con la guía la deducción es de 300 euros; con la lectura literal, 0 euros.",
+      "cita_guia": "Téngase en cuenta que el acogimiento familiar preadoptivo es actualmente la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil."
+    }
+  ],
+  "ejemplos": []
+}
+```

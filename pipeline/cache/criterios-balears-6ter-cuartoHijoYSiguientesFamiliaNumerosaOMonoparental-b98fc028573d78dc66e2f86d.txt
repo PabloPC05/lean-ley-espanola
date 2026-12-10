@@ -1,0 +1,29 @@
+```json
+{
+  "dudas": [
+    {
+      "duda": 0,
+      "cambia_resultado": true,
+      "criterio": "momentoValoracionFamiliaNumerosa",
+      "pregunta": "El texto no fija si la condición de familia numerosa o monoparental que activa el incremento del 20 % de los límites de renta se mide en la fecha de devengo o en la del nacimiento.",
+      "lectura_adoptada": "La condición se exige en la fecha de devengo (coherente con el apartado 2 para el cómputo de hijos), de modo que si la familia pierde esa condición dentro del periodo impositivo se aplican los límites sin incrementar, 52.800 euros en individual y 84.480 en conjunta, y al superarlos solo cabe el 50 % de la deducción.",
+      "lectura_alternativa": "Basta con que la familia fuera numerosa o monoparental en la fecha del nacimiento del hijo o hija, aunque no conserve la condición en la fecha de devengo, y por tanto se aplican los límites incrementados de 63.360 euros en individual y 101.376 en conjunta con el 100 % de la deducción.",
+      "cambios": {
+        "condiciones": [
+          "El incremento del 20 % de los límites de renta del apartado 3.b), hasta 63.360 euros en tributación individual y 101.376 en conjunta, se aplica si la familia era numerosa o monoparental en la fecha de nacimiento del hijo o hija, aunque haya perdido esa condición en la fecha de devengo."
+        ]
+      },
+      "caso": "Familia que deja de ser numerosa porque el hijo mayor alcanza la edad dentro del ejercicio, con base imponible total de 60.000 euros en tributación individual y un cuarto hijo nacido en el periodo: midiendo la condición en el devengo, supera los 52.800 euros y cobra 900 euros; midiéndola en el nacimiento, queda por debajo de 63.360 euros y cobra 1.800 euros."
+    },
+    {
+      "duda": 1,
+      "cambia_resultado": false,
+      "criterio": "porcentajeSobreLimitesIncrementados",
+      "pregunta": "El texto no dice expresamente si el 50 % del último párrafo del apartado 3 se calcula sobre los límites ya incrementados en un 20 % o sobre los límites base de la letra b).",
+      "lectura_adoptada": "El incremento del 20 % recae sobre los mismos límites a los que se refiere la letra b) y el párrafo del 50 % se anuda a esos límites ya incrementados, de modo que por encima de ellos la deducción es el 50 % y nunca cero: el precepto reconoce el derecho a aplicar el 50 % a quien supere los límites, no la pérdida total.",
+      "cambios": {},
+      "caso": "Familia numerosa con base imponible total de 101.376,01 euros en tributación conjunta y un cuarto hijo: al superar en un céntimo el límite incrementado de 101.376 euros la deducción es de 900 euros, no cero; y con 90.000 euros en conjunta la deducción es de 1.800 euros, no de 900, porque no se supera el límite incrementado."
+    }
+  ]
+}
+```

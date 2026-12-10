@@ -1,0 +1,24 @@
+```json
+{"dudas": [
+  {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "baseMaximaPorContribuyenteOVivienda",
+    "pregunta": "El precepto no dice si los 9.000 euros anuales de base máxima se aplican a cada contribuyente con derecho a la deducción o al conjunto de ellos por la misma vivienda.",
+    "lectura_adoptada": "El límite de 9.000 euros es individual, de modo que cada cónyuge calcula el 15 % sobre su propia base hasta 9.000 euros.",
+    "lectura_alternativa": "El límite de 9.000 euros es por vivienda, de modo que quienes tienen derecho a la deducción lo comparten y la base se prorratea entre ellos.",
+    "cambios": {"cuantia.tope_por_unidad": 9000},
+    "caso": "Matrimonio en gananciales que compra la vivienda habitual en un proyecto de aldea modelo y paga 18.000 euros entre los dos: con la lectura de la ficha cada cónyuge aplica el 15 % sobre 9.000 euros y deduce 1.350 euros (2.700 en total); si el tope es por vivienda, cada uno aplica el 15 % sobre 4.500 euros y deduce 675 euros (1.350 en total)."
+  },
+  {
+    "duda": 1,
+    "cambia_resultado": true,
+    "criterio": "baseMaximaHabitualFrenteAEsporadica",
+    "pregunta": "El precepto admite la residencia habitual y la esporádica pero no define cuándo concurre cada una, y de esa calificación depende que la base máxima sea de 9.000 o de 4.500 euros.",
+    "lectura_adoptada": "Toda vivienda destinada a residencia del contribuyente, aunque el uso sea de temporada, se calcula con la base máxima de 9.000 euros, único tramo que recoge la ficha.",
+    "lectura_alternativa": "La vivienda usada solo de forma esporádica no constituye la vivienda habitual y su base máxima baja a 4.500 euros.",
+    "cambios": {"cuantia.base_maxima": 4500},
+    "caso": "Casa en una aldea modelo usada solo en verano, con 9.000 euros satisfechos en el ejercicio: con la lectura de la ficha la deducción es de 1.350 euros (15 % de 9.000); si el uso se califica de esporádico, la deducción queda en 675 euros (15 % de 4.500)."
+  }
+]}
+```

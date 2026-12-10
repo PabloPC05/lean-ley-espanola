@@ -1,0 +1,173 @@
+Eres un revisor independiente (de otra familia de modelo) que audita el cierre de
+una deducción autonómica del IRPF antes de aprobarla. No uses herramientas: trabaja SOLO con el texto
+oficial de la ley y, si se adjunta, la guía de la AEAT.
+
+Motivo de esta revisión reforzada: el bloque llegó a segunda ronda de re-extracción del árbitro; Criterios sin fuente AEAT: aldeasModeloViviendaHabitual.limiteBasePorViviendaOPorContribuyente, aldeasModeloOtrasViviendas.limiteViviendaHabitualParteDelPeriodo; el Manual AEAT contradice la ley según el contraste
+
+FICHAS Y CRITERIOS GENERADOS:
+[
+ {
+  "id": "aldeasModeloViviendaHabitual",
+  "nombre": "Adquisición o rehabilitación de vivienda habitual en aldeas modelo",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": 9000,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [
+   {
+    "duda": 0,
+    "cambia_resultado": true,
+    "criterio": "limiteBasePorViviendaOPorContribuyente",
+    "pregunta": "El texto no dice si los 9.000 euros anuales de base máxima se aplican una sola vez a la construcción o a cada contribuyente que la adquiere.",
+    "lectura_adoptada": "El límite de 9.000 euros se ancla a la construcción («construcciones destinadas a constituir la vivienda habitual»), por lo que se agota una vez, sea cual sea el número de adquirentes o que tributen conjuntamente.",
+    "lectura_alternativa": "Al ser el IRPF un impuesto individual y no decir el precepto «por contribuyente» ni «por vivienda», cada contribuyente aplica su propio tope de 9.000 euros anuales sobre las cantidades que él haya satisfecho.",
+    "cambios": {
+     "cuantia.base_maxima": null,
+     "cuantia.tope_individual": 9000
+    },
+    "caso": "Dos cónyuges que adquieren y rehabilitan al 50 % la vivienda habitual en una aldea modelo y satisfacen 15.000 euros en el año: con la ficha la base se corta en 9.000 euros una sola vez y la deducción es 1.350 euros; con la lectura alternativa cada uno tiene su tope de 9.000 euros y la deducción total es 2.250 euros."
+   }
+  ],
+  "incompatible_con": [
+   "5.Trece",
+   "5.Dieciocho"
+  ],
+  "arrastre_ejercicios": null
+ },
+ {
+  "id": "aldeasModeloOtrasViviendas",
+  "nombre": "Adquisición o rehabilitación de otras viviendas en aldeas modelo",
+  "cuantia": {
+   "tipo": "porcentual",
+   "porcentaje": 15,
+   "base_maxima": 4500,
+   "tope_individual": null,
+   "tope_conjunta": null,
+   "tope_por_unidad": null,
+   "unidad": null,
+   "tope_cuota_porcentaje": null
+  },
+  "limite_renta": null,
+  "se_prorratea": false,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
+  "condiciones": [],
+  "incrementos": [],
+  "criterios": [
+   {
+    "duda": 1,
+    "cambia_resultado": true,
+    "criterio": "limiteViviendaHabitualParteDelPeriodo",
+    "pregunta": "El texto no dice qué límite, 9.000 o 4.500 euros, ni en qué proporción se aplica cuando la misma vivienda es residencia habitual una parte del año y esporádica el resto.",
+    "lectura_adoptada": "Si la vivienda no está destinada a constituir la vivienda habitual del contribuyente, la base máxima es 4.500 euros anuales para todo el ejercicio, sin prorrateo por meses de cada uso.",
+    "lectura_alternativa": "Si la vivienda llegó a estar destinada a constituir la vivienda habitual durante el año, se aplica la base máxima de 9.000 euros prevista para ese supuesto.",
+    "cambios": {
+     "cuantia.base_maxima": 9000
+    },
+    "caso": "Una vivienda en aldea modelo se usa como residencia habitual seis meses y de forma esporádica los otros seis, con 8.000 euros satisfechos en el año. Con la lectura de la ficha la base queda en 4.500 euros y la deducción es 675 euros; con la otra lectura la base es 8.000 euros y la deducción 1.200 euros."
+   }
+  ],
+  "incompatible_con": [
+   "5.Trece",
+   "5.Dieciocho"
+  ],
+  "arrastre_ejercicios": null
+ }
+]
+
+Revisa:
+1. ¿Las cifras, topes, umbrales, colectivos, incrementos y prorrateos de cada ficha siguen fielmente
+   la ley?
+2. Para cada `Criterio` sin fuente AEAT: ¿es una ambigüedad real de la ley, o está mal planteado o ya
+   resuelto por el texto? ¿Es correcta la lectura por defecto?
+
+Responde SOLO con JSON:
+{
+  "conforme": true,
+  "objeciones": [{"ficha": "id", "severidad": "alta|media", "motivo": "una o dos frases"}],
+  "criterios_revisados": [{"ficha": "id", "criterio": "nombre", "valido": true, "nota": "una frase"}]
+}
+
+TEXTO OFICIAL (5.Veinte):
+<<<
+Veinte. Deducción por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo.
+
+1\. Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas, siempre que:
+
+a) Las viviendas se sitúen en terrenos que se integren en proyectos de aldeas modelo, de conformidad con lo previsto en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+b) Las viviendas estén destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.
+
+La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes. En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales.
+
+La base de la deducción estará constituida por las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente, y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados. En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se aminorarán en las cantidades obtenidas por la aplicación del citado instrumento.
+
+2\. A los efectos de la presente deducción, tendrán la consideración de obras de rehabilitación aquellas que cumplan los siguientes requisitos:
+
+a) Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+b) Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al inicio de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+Esta deducción resultará incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho.
+>>>
+
+GUÍA DE LA AEAT (si existe):
+<<<
+[https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html]
+Manual práctico de Renta 2025. Parte 2. Deducciones autonómicas 
+
+Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo 
+Normativa: Art. 5.Veinte Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio
+
+Cuantía de la deducción
+
+El 15 por 100 de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas.
+
+Requisitos y otras condiciones para la aplicación de la deducción
+
+La deducción solo se puede aplicar por las cantidades satisfechas en el ejercicio:
+
+En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.
+
+En el caso de rehabilitación de vivienda, por obras de rehabilitación iniciadas a partir del 1 de enero de 2021.
+
+Que las viviendas se sitúen en terrenos que se integren en proyectos de aldeas modelo, de conformidad con lo previsto en la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.
+
+Que las viviendas estén destinadas a residencia de los contribuyentes que las adquieran o rehabiliten, ya sea con carácter habitual o esporádico.
+
+A los efectos de la deducción, tienen la consideración de obras de rehabilitación aquellas que cumplan los siguientes requisitos:
+
+Que dispongan de los permisos y autorizaciones administrativas correspondientes.
+
+Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición, si se efectuó esta durante los dos años inmediatamente anteriores al inicio de las obras de rehabilitación, o, en otro caso, del valor de mercado que tenga el inmueble en el momento de dicho inicio. A estos efectos, se descontará del precio de adquisición o del valor de mercado del inmueble la parte proporcional correspondiente al suelo. Cuando no se conozca el valor del suelo, este se calculará prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.
+
+Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio).
+
+Base de la deducción y base máxima de la deducción:
+
+Base de la deducción
+
+La base de la deducción estará constituida por las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados que hayan corrido a cargo del adquirente, y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos de ella derivados. En caso de aplicación de los citados instrumentos de cobertura, los intereses satisfechos por el contribuyente se minorarán en las cantidades obtenidas por la aplicación del citado instrumento.
+
+Base máxima de la deducción
+
+Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta.
+
+En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta.
+
+Incompatibilidad
+
+Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”.
+>>>

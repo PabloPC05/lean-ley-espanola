@@ -1,0 +1,144 @@
+Eres el árbitro de las dudas de una ficha que formaliza una deducción autonómica del IRPF. No
+uses herramientas: decide SOLO con el texto oficial.
+
+FICHA (lectura adoptada):
+{
+ "id": "gastosDescendientesMenoresSeisAniosIncrementada",
+ "cuantia": {
+  "tipo": "porcentual",
+  "porcentaje": 50,
+  "base_maxima": null,
+  "tope_individual": 900,
+  "tope_conjunta": null,
+  "tope_por_unidad": null,
+  "unidad": null,
+  "tope_cuota_porcentaje": null
+ },
+ "limite_renta": {
+  "magnitud": "base imponible total",
+  "individual": 33000,
+  "conjunta": 52800,
+  "incluye_umbral": true,
+  "incremento_porcentaje": null,
+  "incrementos": [
+   {
+    "si": [
+     {
+      "dato": "familia_numerosa_especial"
+     }
+    ],
+    "aumento_porcentaje": 30
+   },
+   {
+    "si": [
+     {
+      "dato": "familia_numerosa"
+     }
+    ],
+    "aumento_porcentaje": 20
+   },
+   {
+    "si": [
+     {
+      "dato": "monoparental"
+     }
+    ],
+    "aumento_porcentaje": 20
+   }
+  ],
+  "porcentaje_si_supera": null,
+  "desde": null,
+  "desde_incluido": true
+ },
+ "se_prorratea": true,
+ "condiciones": [
+  [
+   {
+    "dato": "edad",
+    "comparacion": "menor_que",
+    "valor": 36
+   },
+   {
+    "dato": "grado_discapacidad",
+    "comparacion": "desde",
+    "valor": 33
+   },
+   {
+    "dato": "familia_numerosa"
+   },
+   {
+    "dato": "familia_numerosa_especial"
+   },
+   {
+    "dato": "monoparental"
+   }
+  ]
+ ],
+ "incrementos": [],
+ "requisitos": [
+  "La edad menor de 36 años y el grado de discapacidad igual o superior al 33 % son los del contribuyente.",
+  "Se debe tener derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o ser el padre, la madre o los padres que convivan con el hijo o los hijos sometidos a la patria potestad.",
+  "La familia numerosa se entiende en los términos del artículo 6 de la Ley 8/2018, de 13 de julio, y la familia monoparental en los del artículo 7.7 de la misma ley.",
+  "En el caso de trabajador autónomo, debe estar de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social un mínimo de 183 días a lo largo del periodo impositivo.",
+  "Se deben cumplir los requisitos establecidos en los apartados 1 y 2 del artículo, y tener en cuenta lo establecido en los apartados 3, 4 y 5.",
+  "El descendiente o acogido debe ser menor de seis años; la edad no es un filtro aparte, va implícita en el tipo de gasto.",
+  "El pago de los gastos debe hacerse mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito."
+ ]
+}
+
+DUDAS anotadas por quien hizo la ficha:
+0. El apartado 6 dice que se aplica «sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5», pero no aclara si el 50 % con máximo de 900 euros sustituye al 40 % con máximo de 660 euros o se acumula a él. Caso: Contribuyente menor de 36 años con 2.000 euros de gasto: la ficha calcula 50 % x 2.000 = 1.000, limitado a 900, pero el texto no descarta que además proceda la deducción del 40 % con su tope de 660 euros.
+1. El supuesto de familia numerosa de categoría especial se recoge en la misma lista de alternativas que la familia numerosa, porque la categoría especial lo es de familia numerosa; el texto no dice si esa asimilación opera también a efectos de la condición de acceso. Caso: Familia numerosa de categoría especial con base imponible de 42.900 euros: la ficha la admite como colectivo y aplica el incremento del 30 % del límite, sin que el texto lo regule expresamente.
+
+Para cada duda decide si el texto admite de verdad otra lectura razonable que cambie el IMPORTE de la
+deducción en algún caso. Si no la admite, o solo afecta a requisitos documentales o a algo que la ficha
+no calcula, `cambia_resultado` es false.
+
+Si la admite, describe la lectura alternativa como cambios sobre la ficha: un objeto cuyas claves son
+rutas de campos de la ficha ("cuantia.tope_por_unidad", "cuantia.tope_individual",
+"limite_renta.incluye_umbral", "se_prorratea", "condiciones", "incrementos", …) y cuyos valores son
+los nuevos valores JSON. Usa solo cifras que estén en el texto.
+
+Responde SOLO con JSON:
+{"dudas": [{"duda": 0, "cambia_resultado": true,
+  "criterio": "nombreLowerCamelCaseSinTildes",
+  "pregunta": "qué no resuelve el texto, en una frase",
+  "lectura_adoptada": "la de la ficha, en una frase",
+  "lectura_alternativa": "la otra, en una frase",
+  "cambios": {"cuantia.tope_por_unidad": null, "cuantia.tope_individual": 660},
+  "caso": "un ejemplo concreto en español llano con las dos cifras resultantes"}]}
+
+Texto oficial (6bis):
+<<<
+1\. Se establece una deducción del 40 %, con un límite de 660 euros, del importe anual satisfecho por los gastos derivados de la prestación de los siguientes servicios a descendientes o acogidos menores de seis años:
+
+a) Estancias de niños y niñas de cero a tres años en escuelas infantiles o en guarderías.
+
+b) Servicio de custodia, servicio de comedor y actividades extraescolares de niños y niñas de tres a seis años en centros educativos.
+
+c) Contratación laboral de una persona para cuidar del menor.
+
+2\. Para poder aplicar esta deducción se tienen que cumplir los requisitos siguientes:
+
+a) Que los contribuyentes desarrollen actividades por cuenta ajena o por cuenta propia generadoras de rendimientos del trabajo o de rendimientos de actividades económicas.
+
+b) Que la base imponible total no supere el importe de 33.000 euros en el caso de tributación individual y de 52.800 euros en el de tributación conjunta.
+
+c) Que el pago de los gastos que dan derecho a la deducción se haga mediante tarjeta de crédito o de débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito.
+
+3\. En el supuesto de deducción de los gastos de la contratación de una persona empleada, esta tiene que estar dada de alta en el régimen especial para empleados del hogar de la Seguridad Social.
+
+4\. Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales.
+
+5\. Si todos los descendientes o acogidos dejan de ser menores de seis años a lo largo del año, el límite máximo de la deducción se tiene que prorratear por la suma del número de días en qué los descendientes o acogidos hayan sido menores de seis años durante el año natural. También se tiene que prorratear de la misma forma el límite máximo de la deducción si los descendientes han nacido o han sido adoptados a lo largo del año, o si los menores han sido acogidos a lo largo del año.
+
+6\. Cuando el contribuyente sea menor de 36 años, tenga reconocido un grado de discapacidad igual o superior al 33 %, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, o sea el padre, madre o padres que convivan con el hijo o hijos sometidos a la patria potestad y que integren una familia numerosa, en los términos que establece el artículo 6 de la Ley 8/2018, de 13 de julio, de apoyo a las familias, o una familia monoparental de las que prevé el artículo 7.7 de la citada Ley 8/2018, o un trabajador autónomo que esté de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que corresponda un mínimo de 183 días a lo largo del periodo impositivo correspondiente, se puede deducir el 50 % de los importes satisfechos en el periodo impositivo, con un máximo de 900 euros anuales, siempre que se cumplan los requisitos establecidos en los apartados 1 y 2 de este artículo, y sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5 anteriores.
+
+Sin embargo, en el supuesto de familias numerosas o monoparentales, los límites de renta a que se refiere la letra b) del apartado 2 de este artículo se incrementarán un 20 %, y, en el caso particular de familias numerosas de categoría especial, un 30 %.
+
+> <small>Se modifica el apartado 6 por la disposición final 3 de la Ley 3/2025, de 4 de julio. Ref. BOE-A-2025-15047#df-3</small>
+> <small>Se añade por el art. 6 de la Ley 11/2023, de 23 de noviembre. Ref. BOE-A-2023-24913</small>
+> <small>Se modifica el apartado 1 por la disposición final 4.14 de la Ley 11/2022, de 28 de diciembre. Ref. BOE-A-2023-2980</small>
+> <small>Se modifica la letra b) del apartado 2 por la disposición final 2.10 del Decreto-ley 4/2022, de 30 de marzo de 2022. Ref. BOE-A-2022-9389#df-2</small>
+> <small>Se añade por la disposición final 2.3 de la Ley 14/2018, de 28 de diciembre. Ref. BOE-A-2019-996</small>
+>>>

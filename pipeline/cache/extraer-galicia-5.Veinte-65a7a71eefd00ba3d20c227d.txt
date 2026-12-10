@@ -1,0 +1,76 @@
+{
+  "articulo": "5.Veinte",
+  "deducciones": [
+    {
+      "id": "aldeasModeloViviendaHabitual",
+      "nombre": "Aldeas modelo: adquisición o rehabilitación de vivienda habitual",
+      "apartados": ["5.Veinte.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 9000,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "La vivienda debe estar destinada a residencia habitual del contribuyente que la adquiere o rehabilita.",
+        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y demás gastos derivados.",
+        "La deducción es incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes."}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si el límite de 9.000 euros es por vivienda, por contribuyente o por declaración.", "caso": "Dos contribuyentes que adquieren dos viviendas en la misma aldea modelo: el máximo sería 9.000 euros si es por declaración, o 18.000 si es por vivienda."},
+        {"texto": "El texto no aclara cómo se reparte la base máxima entre varios adquirentes de una misma vivienda.", "caso": "Dos hermanos compran al 50 % una vivienda: no se sabe si cada uno aplica el 15 % sobre su parte con el límite de 9.000 euros o si el límite se comparte."}
+      ]
+    },
+    {
+      "id": "aldeasModeloViviendaNoHabitual",
+      "nombre": "Aldeas modelo: adquisición o rehabilitación de vivienda no habitual",
+      "apartados": ["5.Veinte.1"],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": 4500,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "La vivienda no debe estar destinada a constituir la vivienda habitual del contribuyente, sino a su residencia con carácter esporádico.",
+        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y demás gastos derivados.",
+        "La deducción es incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"},
+        {"campo": "cuantia.base_maxima", "literal": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales."}
+      ],
+      "dudas": [
+        {"texto": "El texto no dice si el límite de 4.500 euros es por vivienda, por contribuyente o por declaración.", "caso": "Un contribuyente que adquiere dos viviendas de uso esporádico en la misma aldea modelo: el máximo sería 4.500 euros si es por declaración, o 9.000 si es por vivienda."},
+        {"texto": "El texto admite expresamente el uso «esporádico» pero no fija qué grado de uso deja la vivienda fuera de la deducción.", "caso": "Una vivienda usada dos fines de semana al año frente a otra usada seis meses: el texto no permite decidir si ambas tienen el mismo derecho."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {"apartado": "5.Veinte.2", "motivo": "El apartado solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones administrativas, y que el coste global supere el 25 % del precio de adquisición o del valor de mercado), sin fijar cuantía, base ni límite de renta de la deducción; el 25 % es un umbral definitorio del concepto, no un importe ni un límite de renta expresable con las reglas de la ficha."}
+  ]
+}

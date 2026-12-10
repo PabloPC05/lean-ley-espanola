@@ -1,0 +1,20 @@
+```json
+{
+  "conforme": false,
+  "objeciones": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "severidad": "media",
+      "motivo": "La ficha deja 'condiciones' vacía pese a que el art. 5.Quince.2 de la ley impone requisitos explícitos: formalización en escritura pública con identidad de los contribuyentes e importe, mantenimiento de la inversión 5 años (vencimiento ≥5 años y amortización ≤20% anual en financiación, garantías mantenidas 5 años) y prohibición de funciones ejecutivas/dirección o relación laboral durante 10 años salvo sociedades laborales o cooperativas. Las cifras (20%, tope conjunto 20.000 €, incompatibilidad con 5.Nueve/5.Diez/5.Once, sin prorrateo ni límite de renta) sí son fieles a la ley."
+    }
+  ],
+  "criterios_revisados": [
+    {
+      "ficha": "inversionEmpresasActividadesAgrarias",
+      "criterio": "alcanceLimiteConjuntoUnidadFamiliar",
+      "valido": true,
+      "nota": "Es una ambigüedad real del texto legal ('límite conjunto de 20.000 euros' sin definir si es por unidad familiar o por contribuyente), pero la guía AEAT la resuelve expresamente ('con independencia del número de miembros de la unidad familiar que satisfagan los importes'), por lo que la lectura adoptada —único límite de 20.000 € por unidad familiar, con tope_conjunta=20.000 como tiene la ficha— es la correcta y está respaldada por fuente AEAT; el bloque 'cambios' recoge solo la lectura alternativa descartada y el caso (30.000+20.000=50.000 recortados a 20.000 frente a 40.000) está bien calculado."
+    }
+  ]
+}
+```

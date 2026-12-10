@@ -1,0 +1,21 @@
+```json
+{
+  "discrepancias": [],
+  "criterios": [
+    {
+      "ficha": "ayudasEsclerosisLateralAmiotrofica",
+      "criterio": "ejercicioDeLaDeduccion",
+      "pregunta": "La ley no aclara si la deducción se aplica de una vez por el importe total de la ayuda o solo por la parte que cada año se integra en la base imponible general.",
+      "lectura_guia": "La deducción se aplica en cada periodo por el importe de la ayuda que en ese mismo periodo se integra en la base imponible general, de modo que una ayuda imputada en varios ejercicios se deduce año a año.",
+      "lectura_otra": "La deducción se aplica íntegra en el ejercicio en que se recibe la ayuda, aplicando los tipos medios al importe total aunque la integración se reparta en ejercicios posteriores.",
+      "cambios_para_guia": {
+        "se_prorratea": true
+      },
+      "cambios_para_otra": {},
+      "caso": "Subvención de 30.000 € imputada por mitad en dos ejercicios con un tipo medio del 20 %: la guía deduce 3.000 € en cada ejercicio (20 % de los 15.000 € integrados ese año); la otra lectura deduce 6.000 € en el primer ejercicio (20 % de los 30.000 €) y nada en el segundo.",
+      "cita_guia": "La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a una subvención o cualquier otra ayuda pública destinadas a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos."
+    }
+  ],
+  "ejemplos": []
+}
+```

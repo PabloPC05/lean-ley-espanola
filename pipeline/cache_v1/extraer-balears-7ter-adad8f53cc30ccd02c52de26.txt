@@ -1,0 +1,55 @@
+```json
+{
+  "articulo": "7ter",
+  "deducciones": [
+    {
+      "id": "gastosViviendaOTransporteInterinsularDificilCobertura",
+      "nombre": "Gastos de vivienda o transporte interinsular por difícil cobertura",
+      "apartados": ["7ter.1", "7ter.2", "7ter.3", "7ter.4"],
+      "encaja": false,
+      "motivo_no_encaja": "El porcentaje es único (40 % de los gastos, sin base máxima), pero el límite máximo no lo es: 2.000 euros si la base imponible total no supera 33.000 euros individuales o 52.800 conjuntos, y 1.000 euros si no supera 52.800 euros individuales o 84.480 conjuntos. El esquema de cuantía solo admite un tope (individual y, si difiere, conjunto) y un par de umbrales de renta, no un tope escalonado en dos tramos; se formaliza el primer tramo y el segundo queda sin expresar.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "requisitos": [
+        "Percibir el complemento de difícil o de muy difícil cobertura conforme a la legislación del sector público autonómico durante todo el periodo impositivo o más de la mitad de este.",
+        "Alternativamente, ocupar un puesto de trabajo de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.",
+        "Destinar el gasto a la adquisición, construcción o alquiler de la vivienda en las Illes Balears, o al transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente y solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria."
+      ],
+      "evidencias": [
+        {"campo": "cuantia.porcentaje", "literal": "al 40 % de los gastos satisfechos durante el ejercicio"},
+        {"campo": "cuantia.tope_individual", "literal": "el límite máximo de la deducción es de 2.000 euros"},
+        {"campo": "limite_renta.individual", "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"},
+        {"campo": "limite_renta.conjunta", "literal": "de 52.800 euros en el de tributación conjunta"}
+      ],
+      "dudas": [
+        {"texto": "El texto no aclara si el límite de 1.000 euros del segundo párrafo del apartado 3 sustituye al de 2.000 euros para quien supera el primer umbral o si ambos párrafos se leen como tramos excluyentes.", "caso": "Contribuyente individual con base imponible total de 30.000 euros: cumple el umbral de 33.000 y también el de 52.800, y el texto no dice si su tope es de 2.000 o de 1.000 euros."},
+        {"texto": "No se aclara si el 40 % se aplica acumuladamente a los gastos de vivienda y a los de transporte interinsular cuando el contribuyente incurre en ambos.", "caso": "Contribuyente que paga el alquiler de su vivienda en Mallorca y además viaja en avión a Menorca durante el ejercicio: el texto no resuelve si deduce el 40 % de la suma de ambos gastos o solo de uno de ellos."}
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "7ter.5",
+      "motivo": "Modula los límites máximos de la deducción según la isla de destino efectivo del personal de Policía Nacional y Guardia Civil (reducción del 30 % en Mallorca e incremento del 30 % en Formentera) y prorratea esos límites por los días de destino en cada isla cuando hay destino en islas distintas en el mismo periodo impositivo. El esquema de cuantía no tiene campo para ajustar porcentualmente el tope ni para prorratearlo por días, y los importes resultantes no figuran en el texto."
+    }
+  ]
+}
+```
