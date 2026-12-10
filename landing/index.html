@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Las rutas son relativas: sin barra final se resolverían contra la carpeta padre. */
+if (/^https?:$/.test(location.protocol) && !/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quod — Legislación española verificada en Lean 4</title>
+<meta name="description" content="Quod (quod.ppardocotos.com): Constitución Española y Ley del IRPF formalizadas en Lean 4 con 2.442 teoremas, 5.833 casos comprobados, grafo interactivo de 65 módulos y hoja de ruta hacia ciudadanos, gestorías, API/MCP y ejecución 100 % local.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Newsreader Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/newsreader-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Newsreader Variable';font-style:italic;font-display:swap;font-weight:200 800;src:url(fonts/newsreader-latin-wght-italic.woff2) format('woff2-variations')}
+:root{
+  --bg:#f8f7f4;
+  --bg-subtle:#f1efe9;
+  --surface:#ffffff;
+  --rule:#dad6cc;
+  --rule-strong:#b8b2a4;
+  --text:#141413;
+  --muted:#57554e;
+  --faint:#7d7970;
+  --ink-blue:#1d3557;
+  --ink-blue-hover:#142640;
+  --ink-blue-soft:rgba(29,53,87,.08);
+  --forest:#245940;
+  --forest-soft:rgba(36,89,64,.09);
+  --slate:#46426e;
+  --slate-soft:rgba(70,66,110,.09);
+  --ochre:#8a5d0e;
+  --ochre-soft:rgba(138,93,14,.10);
+  --burgundy:#7d2935;
+  --burgundy-soft:rgba(125,41,53,.09);
+  --font-display:'Newsreader Variable',ui-serif,Georgia,serif;
+  --font-sans:'Inter Variable',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --max:74rem;
+  --gutter:24px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:15.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:500;letter-spacing:-.015em;line-height:1.15;text-wrap:balance;color:var(--text)}
+h1{font-size:clamp(2.4rem,4.8vw,3.85rem);line-height:1.08;letter-spacing:-.022em}
+h2{font-size:clamp(1.65rem,2.8vw,2.2rem)}
+h3{font-size:1.22rem;line-height:1.25}
+p{margin:0 0 1rem;text-wrap:pretty}
+a{color:inherit;text-decoration:none;transition:color 140ms,border-color 140ms,background-color 140ms}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink-blue);outline-offset:2px;border-radius:2px}
+::selection{background:var(--ink-blue-soft);color:var(--text)}
+.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;top:12px;left:12px;background:var(--surface);border:1px solid var(--ink-blue);padding:.5rem .9rem;z-index:50;border-radius:2px}
+.mono,code{font-family:var(--font-mono);font-size:.85em}
+code{background:var(--bg-subtle);border:1px solid var(--rule);padding:.05em .35em;border-radius:2px;color:var(--text);overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.kicker{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:0 0 .45rem}
+
+/* Cabecera independiente */
+.nav-bar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--rule);
+  background:rgba(248,247,244,.95);
+  backdrop-filter:blur(8px);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;flex-wrap:wrap;padding:.45rem 0}
+.brand-group{display:flex;align-items:center;gap:.65rem}
+.logo-mark{
+  width:26px;height:26px;border-radius:2px;
+  background:var(--ink-blue);color:#ffffff;
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1;
+}
+.brand-name{font-family:var(--font-display);font-size:1.22rem;font-weight:600;letter-spacing:-.01em}
+.domain-tag{
+  font-size:.72rem;color:var(--muted);
+  border:1px solid var(--rule);background:var(--surface);
+  padding:.14rem .5rem;border-radius:2px;
+}
+.nav-links{display:flex;align-items:center;gap:.25rem 1.35rem;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.nav-links a{padding:.2rem 0;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--text);border-bottom-color:var(--ink-blue)}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+
+/* Botones y etiquetas */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.58rem 1.1rem;border-radius:2px;font-size:.88rem;font-weight:500;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--text);cursor:pointer;
+}
+.btn:hover{border-color:var(--text);background:var(--bg-subtle)}
+.btn.sm{padding:.38rem .82rem;font-size:.82rem}
+.btn.primary{background:var(--ink-blue);border-color:var(--ink-blue);color:#ffffff;font-weight:500}
+.btn.primary:hover{background:var(--ink-blue-hover);border-color:var(--ink-blue-hover)}
+.pill{
+  display:inline-flex;align-items:center;gap:.38rem;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.02em;
+  padding:.18rem .56rem;border-radius:2px;
+  border:1px solid var(--rule);background:var(--bg-subtle);color:var(--muted);white-space:nowrap;
+}
+.pill.ok,.pill.forest{background:var(--forest-soft);border-color:rgba(36,89,64,.28);color:var(--forest)}
+.pill.blue{background:var(--ink-blue-soft);border-color:rgba(29,53,87,.28);color:var(--ink-blue)}
+.pill.slate{background:var(--slate-soft);border-color:rgba(70,66,110,.28);color:var(--slate)}
+.pill.ochre{background:var(--ochre-soft);border-color:rgba(138,93,14,.28);color:var(--ochre)}
+.pill.burgundy{background:var(--burgundy-soft);border-color:rgba(125,41,53,.28);color:var(--burgundy)}
+
+/* Hero formal */
+.hero{padding:3.8rem 0 3.2rem;border-bottom:1px solid var(--rule)}
+.hero-inner{max-width:56rem}
+.hero-seal{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.26rem .72rem;border:1px solid var(--rule);background:var(--surface);
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:1.35rem;
+}
+.hero-seal-dot{width:6px;height:6px;border-radius:1px;background:var(--ink-blue)}
+.hero h1 em{font-style:italic;color:var(--ink-blue)}
+.hero-sub{
+  font-size:1.06rem;line-height:1.68;color:var(--muted);
+  max-width:45rem;margin:1.25rem 0 1.85rem;
+}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:2.6rem}
+
+/* Cuadro de indicadores verificados */
+.telemetry{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+}
+.tel-cell{background:var(--surface);padding:1.1rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.tel-idx{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--faint);margin-bottom:.35rem}
+.tel-val{font-family:var(--font-display);font-size:2rem;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.08;color:var(--text)}
+.tel-val.accent{color:var(--ink-blue)}
+.tel-lbl{font-size:.8rem;color:var(--muted);margin-top:.42rem;line-height:1.38}
+
+/* Secciones numeradas */
+section.sec{padding:3.6rem 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:1.85rem}
+.sec-head-copy{max-width:46rem}
+.sec-num{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--font-mono);font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-blue);
+  margin-bottom:.55rem;
+}
+.sec-num-box{
+  display:inline-block;padding:.1rem .4rem;border:1px solid var(--ink-blue);background:var(--surface);font-weight:600;
+}
+.sec-head-copy p{color:var(--muted);margin:.55rem 0 0}
+
+/* Lámina del grafo interactivo */
+.graph-shell{
+  border:1px solid var(--rule);background:var(--surface);
+}
+.graph-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.8rem 1.05rem;border-bottom:1px solid var(--rule);background:var(--bg-subtle);
+}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:2px;gap:2px}
+.seg button{
+  font:inherit;font-size:.82rem;font-weight:500;color:var(--muted);
+  background:transparent;border:none;padding:.36rem .78rem;border-radius:1px;cursor:pointer;
+}
+.seg button[aria-pressed=true]{background:var(--ink-blue);color:#ffffff}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.fbtn{
+  font:inherit;font-size:.78rem;padding:.28rem .62rem;border-radius:2px;
+  border:1px solid var(--rule);background:var(--surface);color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.38rem;
+}
+.fbtn:hover{border-color:var(--rule-strong);color:var(--text)}
+.fbtn[aria-pressed=true]{color:var(--text);border-color:var(--text);background:var(--surface);font-weight:600}
+.swatch{width:8px;height:8px;border-radius:1px;display:inline-block}
+.g-search{
+  font:inherit;font-size:.82rem;color:var(--text);background:var(--surface);
+  border:1px solid var(--rule-strong);border-radius:2px;padding:.34rem .68rem;width:14rem;max-width:100%;
+}
+.g-search::placeholder{color:var(--faint)}
+.graph-main{display:grid;grid-template-columns:minmax(0,1fr) 20.5rem}
+.graph-left{display:flex;flex-direction:column;min-width:0;background:var(--surface)}
+.graph-stage{position:relative;background:var(--surface);padding:.45rem;overflow:hidden}
+.graph-svg{width:100%;height:auto;min-height:460px;display:block}
+.graph-svg .arch-zone{fill:#fcfbf9;stroke:var(--rule);stroke-width:1}
+.graph-svg .edge{fill:none;stroke:#c9c4b8;stroke-width:.95;transition:opacity 140ms,stroke 140ms,stroke-width 140ms}
+.graph-svg .edge.in{stroke:var(--ink-blue);stroke-width:1.85;opacity:1}
+.graph-svg .edge.out{stroke:var(--forest);stroke-width:1.85;opacity:1}
+.graph-svg.dimmed .edge:not(.in):not(.out){opacity:.18}
+.graph-svg .node{cursor:pointer;transition:opacity 140ms}
+.graph-svg.dimmed .node:not(.active):not(.neighbor){opacity:.24}
+.graph-svg .node circle{stroke-width:1.6;transition:stroke-width 120ms}
+.graph-svg .node.active circle{stroke:#141413 !important;stroke-width:2.2}
+.graph-svg .node text{
+  font-family:var(--font-sans);font-size:11.5px;font-weight:500;fill:var(--text);
+  paint-order:stroke;stroke:#fcfbf9;stroke-width:3px;stroke-linejoin:round;
+  user-select:none;
+}
+.graph-svg .node.active text{font-weight:700}
+.graph-svg .node.neighbor text{font-weight:600}
+.graph-svg .col-hdr{font-family:var(--font-mono);font-size:11px;font-weight:600;fill:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.graph-svg .sub-hdr{font-family:var(--font-mono);font-size:10px;font-weight:600;fill:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.graph-svg .flow-box{rx:2;ry:2;fill:#ffffff;stroke-width:1.3}
+.graph-svg .node.active .flow-box{fill:#eef2f7;stroke-width:2}
+.graph-svg .flow-box.future{stroke-dasharray:5 3;fill:rgba(36,89,64,.05)}
+.graph-legend{
+  border-top:1px solid var(--rule);background:var(--bg-subtle);
+  padding:.52rem 1rem;display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;
+  font-size:.76rem;color:var(--muted);align-items:center;
+}
+.leg-item{display:inline-flex;align-items:center;gap:.42rem}
+.leg-line{width:18px;height:2px;display:inline-block}
+
+.inspector{
+  border-left:1px solid var(--rule);background:#faf9f7;
+  padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.88rem;
+}
+.insp-head{border-bottom:1px solid var(--rule);padding-bottom:.8rem}
+.insp-title{font-family:var(--font-display);font-size:1.25rem;font-weight:500;word-break:break-word;margin-top:.5rem}
+.insp-path{font-size:.75rem;color:var(--faint);word-break:break-all;margin-top:.2rem}
+.insp-desc{font-size:.86rem;color:var(--muted);margin:0;line-height:1.52}
+.insp-stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0;
+}
+.insp-stats div{background:var(--surface);padding:.55rem .68rem}
+.insp-stats dt{font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.insp-stats dd{margin:.15rem 0 0;font-family:var(--font-display);font-size:1.22rem;font-weight:500;font-variant-numeric:tabular-nums}
+.dep-list{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.35rem}
+.dep-chip{
+  font-family:var(--font-mono);font-size:.71rem;padding:.18rem .46rem;border-radius:2px;
+  border:1px solid var(--rule);background:var(--surface);color:var(--muted);cursor:pointer;
+}
+.dep-chip:hover{border-color:var(--ink-blue);color:var(--ink-blue)}
+.insp-foot{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.82rem}
+.insp-foot a{color:var(--ink-blue);font-weight:500}
+.insp-foot a:hover{text-decoration:underline}
+
+/* Cuadro de aplicaciones (2x2 simétrico) */
+.apps-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+}
+.app-cell{
+  background:var(--surface);padding:1.55rem 1.65rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--rule);padding-bottom:.58rem}
+.app-kicker{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-blue);font-weight:600}
+.app-cell h3{font-size:1.28rem}
+.card-copy{font-size:.92rem;color:var(--muted);margin:0;line-height:1.6}
+.tag-row{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:auto;padding-top:.35rem}
+
+/* Hitos y Normas */
+.now-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:1.5rem;
+}
+.now-card{
+  background:var(--surface);padding:1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;
+}
+.now-card.active{background:#f4f6f9;box-shadow:inset 0 3px 0 var(--ink-blue)}
+.now-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.now-card h3{font-size:1.12rem}
+.now-card p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.48}
+
+.laws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.law-card{
+  background:var(--surface);border:1px solid var(--rule);
+  display:flex;flex-direction:column;
+}
+.law-card.accent-slate{border-top:3px solid var(--slate)}
+.law-card.accent-blue{border-top:3px solid var(--ink-blue)}
+.law-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;
+  padding:1.15rem 1.35rem;background:var(--bg-subtle);border-bottom:1px solid var(--rule);
+}
+.law-body{padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:1.05rem;flex:1}
+.progress-block{display:flex;flex-direction:column;gap:.42rem}
+.bar-track{height:8px;background:var(--bg-subtle);border:1px solid var(--rule);overflow:hidden;display:flex}
+.bar-track.thin{height:6px;margin-bottom:.9rem}
+.bar-fill{height:100%}
+.bar-fill.blue{background:var(--ink-blue)}
+.bar-fill.slate{background:var(--slate)}
+.bar-fill.forest{background:var(--forest)}
+.bar-fill.dim{background:var(--rule-strong)}
+.bar-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .7rem;font-size:.78rem;color:var(--muted)}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0;
+}
+.stat-grid div{background:var(--surface);padding:.62rem .75rem}
+.stat-grid dt{font-family:var(--font-mono);font-size:.66rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.stat-grid dd{margin:.12rem 0 0;font-family:var(--font-display);font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.law-links{
+  padding:.85rem 1.35rem;border-top:1px solid var(--rule);background:#faf9f7;
+  font-size:.86rem;color:var(--ink-blue);font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;
+}
+.law-links a:hover{text-decoration:underline}
+.sep{color:var(--faint)}
+
+.red-strip{
+  margin-top:1.25rem;border:1px solid var(--rule);background:var(--surface);
+  padding:1.1rem 1.35rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+}
+
+/* Hoja de ruta */
+.rm-summary{
+  background:var(--surface);border:1px solid var(--rule);
+  padding:1.15rem 1.35rem;margin-bottom:1.1rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+}
+.rm-bar{flex:1 1 16rem;min-width:14rem}
+.fases{display:flex;flex-direction:column;gap:.55rem}
+.fase{background:var(--surface);border:1px solid var(--rule);overflow:hidden}
+.fase-en_curso,.fase-proxima{border-left:3px solid var(--ink-blue)}
+.fase>summary{
+  cursor:pointer;list-style:none;padding:.92rem 1.2rem;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;
+}
+.fase>summary:hover{background:#faf9f7}
+.fase>summary::-webkit-details-marker{display:none}
+.fase>summary::before{content:"▸";color:var(--faint);font-size:.85rem}
+.fase[open]>summary::before{content:"▾";color:var(--ink-blue)}
+.fase-num{font-size:.74rem;color:var(--faint);min-width:4.4rem}
+.fase-title{font-family:var(--font-display);font-size:1.12rem;font-weight:500;flex:1 1 16rem}
+.fase-right{display:flex;align-items:center;gap:.65rem;margin-left:auto}
+.fase-count{font-size:.78rem;color:var(--muted)}
+.fase-body{padding:1rem 1.3rem 1.2rem;border-top:1px solid var(--rule);background:#faf9f7}
+.fase-desc{font-size:.9rem;color:var(--muted);margin:0 0 .85rem}
+.checks,.subchecks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.subchecks{margin-top:.4rem;padding-left:.25rem}
+.checks li{display:flex;gap:.58rem;align-items:flex-start;font-size:.9rem;line-height:1.52;color:var(--text)}
+.checks li.done{color:var(--muted)}
+.checks li.done .mark{color:var(--forest);font-weight:700}
+.checks li.todo .mark{color:var(--faint)}
+.chk-body{flex:1;min-width:0}
+.checks a{color:var(--ink-blue);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:2px}
+.checks a:hover{text-decoration-color:var(--ink-blue)}
+
+.ci-banner{
+  margin-top:1.25rem;border:1px solid var(--rule);border-left:3px solid var(--ink-blue);background:var(--surface);
+  padding:.95rem 1.25rem;font-size:.88rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+}
+.ci-banner strong{color:var(--text);font-weight:600}
+.ci-banner a{color:var(--ink-blue);font-weight:500}
+.ci-banner a:hover{text-decoration:underline}
+
+/* Pie independiente */
+.foot{background:var(--bg-subtle);padding:2.2rem 0 2.8rem;font-size:.84rem;color:var(--muted)}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;align-items:center}
+.foot a{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:2px}
+.foot a:hover{color:var(--text);text-decoration-color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}
+
+@media (max-width:1020px){
+  .telemetry{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .now-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+  .graph-main{grid-template-columns:1fr}
+  .graph-svg{min-height:360px}
+  .inspector{border-left:none;border-top:1px solid var(--rule)}
+  .laws{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .apps-grid{grid-template-columns:1fr}
+  .telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .hero{padding:2.6rem 0 2.2rem}
+  .now-grid,.telemetry{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fase-right{margin-left:0}
+  .domain-tag{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav-bar">
+  <div class="wrap nav-inner">
+    <a class="brand-group" href="#inicio" aria-label="Quod inicio">
+      <span class="logo-mark" aria-hidden="true">Q</span>
+      <span class="brand-name">Quod</span>
+      <span class="domain-tag mono">quod.ppardocotos.com</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#grafo">Grafo</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#leyes">Normas</a>
+      <a href="#roadmap">Hoja de ruta</a>
+      <a href="explorador/">Explorador CE</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn sm" href="https://github.com/PabloPC05/lean-ley-espanola" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-seal">
+          <span class="hero-seal-dot" aria-hidden="true"></span>
+          <span>Quod erat demonstrandum · Lean 4 · 0 sorry · Apache-2.0</span>
+        </div>
+        <h1>La ley española, <em>compilada y probada.</em></h1>
+        <p class="hero-sub">
+          <strong>Quod</strong> convierte la legislación española en software verificable por el
+          kernel de Lean 4: la <strong>Constitución</strong> y la <strong>Ley del IRPF</strong>
+          formalizadas al 100&nbsp;% con aritmética exacta al céntimo, <strong>80 criterios
+          interpretativos</strong> explícitos y una hoja de ruta hacia herramientas para
+          <strong>ciudadanos, gestorías, API/MCP y ejecución 100&nbsp;% privada en local</strong>.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#grafo">Explorar grafo (65 módulos)</a>
+          <a class="btn" href="#roadmap">Hoja de ruta (0/67)</a>
+          <a class="btn" href="explorador/">Abrir explorador CE →</a>
+        </div>
+      </div>
+
+      <div class="telemetry" aria-label="Cifras actuales verificadas por Lean">
+        <div class="tel-cell">
+          <span class="tel-idx">01 · KERNEL</span>
+          <div class="tel-val accent">2.442</div>
+          <div class="tel-lbl">teoremas probados sin axiomas ni <code>sorry</code></div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-idx">02 · CASOS</span>
+          <div class="tel-val">5.833</div>
+          <div class="tel-lbl">casos verificados mediante <code>decide</code></div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-idx">03 · GRAFO</span>
+          <div class="tel-val accent">65 · 279</div>
+          <div class="tel-lbl">módulos Lean e imports reales</div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-idx">04 · CRITERIOS</span>
+          <div class="tel-val">80</div>
+          <div class="tel-lbl">bifurcaciones interpretativas parametrizadas</div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-idx">05 · REDACCIÓN</span>
+          <div class="tel-val">7</div>
+          <div class="tel-lbl">errores del BOE certificados en Lean</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grafo" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-copy">
+          <div class="sec-num"><span class="sec-num-box">01</span><span>Lámina técnica · código fuente</span></div>
+          <h2>Arquitectura e imports verificados</h2>
+          <p>Explora los <strong>65 módulos Lean</strong> y sus <strong>279 dependencias <code>import</code> reales</strong>, o conmuta a <strong>Pipeline IRPF</strong> para seguir el flujo fiscal de los 20 bloques hacia el motor de liquidación.</p>
+        </div>
+        <span class="pill">Haz clic en cualquier nodo para inspeccionarlo</span>
+      </div>
+
+      <div class="graph-shell">
+        <div class="graph-bar">
+          <div class="seg" role="group" aria-label="Vista del grafo">
+            <button type="button" data-gmode="arch" aria-pressed="true">Arquitectura Lean (65 · 279)</button>
+            <button type="button" data-gmode="flow" aria-pressed="false">Pipeline IRPF (20 → Liquidación)</button>
+          </div>
+          <div id="graph-filters" class="filters" role="group" aria-label="Filtrar por capa">
+            <button type="button" class="fbtn" data-gfilter="todos" aria-pressed="true">Todos (65)</button>
+            <button type="button" class="fbtn" data-gfilter="nucleo" aria-pressed="false"><span class="swatch" style="background:var(--forest)"></span>Núcleo (13)</button>
+            <button type="button" class="fbtn" data-gfilter="ce" aria-pressed="false"><span class="swatch" style="background:var(--slate)"></span>CE (22)</button>
+            <button type="button" class="fbtn" data-gfilter="irpf" aria-pressed="false"><span class="swatch" style="background:var(--ink-blue)"></span>IRPF (21)</button>
+            <button type="button" class="fbtn" data-gfilter="redaccion" aria-pressed="false"><span class="swatch" style="background:var(--ochre)"></span>Redacción (6)</button>
+            <button type="button" class="fbtn" data-gfilter="pruebas" aria-pressed="false"><span class="swatch" style="background:var(--burgundy)"></span>Pruebas (3)</button>
+          </div>
+          <input id="graph-search" class="g-search" type="search" placeholder="Filtrar módulo: Cuota, TituloX…" aria-label="Filtrar módulo en el grafo">
+        </div>
+        <div class="graph-main">
+          <div class="graph-left">
+            <div class="graph-stage">
+              <svg id="graph-svg" class="graph-svg" role="img" aria-label="Lámina interactiva de módulos Lean de Quod"></svg>
+            </div>
+            <div class="graph-legend">
+              <span class="leg-item"><span class="leg-line" style="background:var(--ink-blue)"></span>Importa (entrada)</span>
+              <span class="leg-item"><span class="leg-line" style="background:var(--forest)"></span>Usado por (salida)</span>
+              <span class="leg-item">Radio proporcional a teoremas y casos <code>decide</code></span>
+            </div>
+          </div>
+          <aside id="graph-inspector" class="inspector" aria-live="polite"></aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicaciones" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-copy">
+          <div class="sec-num"><span class="sec-num-box">02</span><span>Aplicaciones del motor</span></div>
+          <h2>Un núcleo formal, cuatro ámbitos de uso</h2>
+          <p>El mismo motor compilado desde Lean 4 alimenta herramientas locales para ciudadanos, auditorías en lote para gestorías, API REST/MCP sin datos personales y vigilancia diaria del BOE.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-cell">
+          <div class="app-top">
+            <span class="app-kicker">01 · Ciudadanos · 100 % privado</span>
+            <span class="pill ok">Offline / 0 PII</span>
+          </div>
+          <h3>Renta sin caja negra ni servidores externos</h3>
+          <p class="card-copy">Verificador de obligación de declarar (art. 96), comparativa individual frente a conjunta, simulador antes del 31 de diciembre y exportación local del fichero oficial <code>.100</code>. Con opción de modelo pequeño (SLM de 1,5B–4B) ejecutado íntegramente en tu móvil u ordenador.</p>
+          <div class="tag-row">
+            <span class="pill">Ley Beckham &amp; DT 2.ª</span>
+            <span class="pill">Exportación .100</span>
+            <span class="pill">SLM en dispositivo</span>
+          </div>
+        </article>
+
+        <article class="app-cell">
+          <div class="app-top">
+            <span class="app-kicker">02 · Gestorías y asesorías</span>
+            <span class="pill blue">54 criterios IRPF</span>
+          </div>
+          <h3>Auditor en lote y semáforo de criterios</h3>
+          <p class="card-copy">Segunda opinión determinista frente a A3, Sage o Renta WEB mediante auditor local de ficheros <code>.100</code>. Señala qué expedientes tocan una zona gris de los 54 <code>Criterios</code>, cuantifica la diferencia exacta en euros frente al criterio AEAT y entrega base citable ante TEAR/TEAC.</p>
+          <div class="tag-row">
+            <span class="pill">Auditor .100 en local</span>
+            <span class="pill">Semáforo normativo</span>
+            <span class="pill">Defensa TEAR / TEAC</span>
+          </div>
+        </article>
+
+        <article class="app-cell">
+          <div class="app-top">
+            <span class="app-kicker">03 · Desarrolladores y agentes IA</span>
+            <span class="pill slate">Diseño 0-PII</span>
+          </div>
+          <h3>API REST y Servidor MCP respaldados por Lean 4</h3>
+          <p class="card-copy">Integra Claude, ChatGPT, Gemini, ERPs o plataformas de nóminas con cálculo formal: <code>simular_irpf</code>, <code>sensibilidad_criterios</code>, <code>comparar_escenarios</code> y <code>leer_articulo</code>. Cero alucinaciones aritméticas y bloque <code>vigencia</code> con estado del BOE en cada respuesta.</p>
+          <div class="tag-row">
+            <span class="pill">MCP Streamable HTTP &amp; stdio</span>
+            <span class="pill">JSON Schema exacto</span>
+            <span class="pill">4 ejercicios versionados</span>
+          </div>
+        </article>
+
+        <article class="app-cell">
+          <div class="app-top">
+            <span class="app-kicker">04 · Actualización continua</span>
+            <span class="pill ochre">BOE + 15 CCAA</span>
+          </div>
+          <h3>Radar normativo y sello de vigencia</h3>
+          <p class="card-copy">Monitorización diaria contra la API de Datos Abiertos del BOE, huellas por apartado (<code>norma.py desfase</code>), catálogo autonómico de 15 comunidades de régimen común, cotejo anual frente a Renta WEB y alertas tempranas ante reformas pendientes.</p>
+          <div class="tag-row">
+            <span class="pill">API BOE diaria</span>
+            <span class="pill">Diff semántico</span>
+            <span class="pill">15 CCAA + RIRPF</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="leyes" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-copy">
+          <div class="sec-num"><span class="sec-num-box">03</span><span>Estado actual y normas formalizadas</span></div>
+          <h2>Por dónde vamos y corpus verificado</h2>
+          <p>Todas las métricas se calculan de forma determinista desde los módulos Lean, los textos oficiales consolidados de <code>fuentes/es/</code> y los informes de auditoría.</p>
+        </div>
+      </div>
+
+      <div class="now-grid">
+        <article class="now-card">
+          <div class="now-top"><span class="mono muted">HITO 01</span><span class="pill ok">Completado</span></div>
+          <h3>Constitución Española</h3>
+          <p>425/425 apartados, 1.026 teoremas y explorador interactivo.</p>
+        </article>
+        <article class="now-card">
+          <div class="now-top"><span class="mono muted">HITO 02</span><span class="pill ok">Completado</span></div>
+          <h3>Ley 35/2006 del IRPF</h3>
+          <p>322/322 apartados, 1.416 teoremas y 54 criterios parametrizados.</p>
+        </article>
+        <article class="now-card">
+          <div class="now-top"><span class="mono muted">HITO 03</span><span class="pill ok">Completado</span></div>
+          <h3>Auditoría de redacción</h3>
+          <p>3.437 remisiones comprobadas en 18 normas: 7 errores certificados.</p>
+        </article>
+        <article class="now-card active">
+          <div class="now-top"><span class="mono muted">EN FOCO</span><span class="pill blue">Siguiente hito</span></div>
+          <h3>Fase 1: Motor de liquidación de extremo a extremo (cimientos)</h3>
+          <p>Roadmap de producto IRPF: 0/67 hitos (0&nbsp;%) en 7 fases.</p>
+        </article>
+      </div>
+
+      <div class="laws">
+      <article class="law-card accent-slate">
+        <div class="law-head">
+          <div>
+            <p class="kicker mono">BOE-A-1978-31229 · BOE 2026-05-20 (art. 69.3)</p>
+            <h3>Constitución Española</h3>
+          </div>
+          <span class="pill ok">100% cubierto</span>
+        </div>
+        <div class="law-body">
+          <p class="card-copy">Texto íntegro de la Constitución Española: títulos, disposiciones, flujos procedimentales de extremo a extremo, remisiones a leyes orgánicas y tests con votaciones reales del Diario de Sesiones.</p>
+          <div class="progress-block">
+            <div class="bar-track" aria-label="Cobertura de apartados">
+              <div class="bar-fill slate" style="width:92%"></div>
+              <div class="bar-fill dim" style="width:8%"></div>
+            </div>
+            <div class="bar-meta">
+              <span><strong>389</strong> formalizados íntegros</span>
+              <span>36 con nota «no formalizado»</span>
+              <span class="mono">425 aptdos.</span>
+            </div>
+          </div>
+          <dl class="stat-grid">
+            <div><dt>Teoremas</dt><dd>1.026</dd></div>
+            <div><dt>Casos <code>decide</code></dt><dd>2.980</dd></div>
+            <div><dt>Módulos</dt><dd>37</dd></div>
+            <div><dt>Criterios</dt><dd>26</dd></div>
+            <div><dt>Lagunas / Fric.</dt><dd>7 / 8</dd></div>
+            <div><dt>Notas auditadas</dt><dd>425</dd></div>
+          </dl>
+        </div>
+        <div class="law-links">
+          <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/auditoria/CE.md" target="_blank" rel="noopener">Auditoría CE ↗</a> <span class="sep">·</span> <a href="explorador/">Explorador interactivo →</a>
+        </div>
+      </article>
+      <article class="law-card accent-blue">
+        <div class="law-head">
+          <div>
+            <p class="kicker mono">BOE-A-2006-20764 · BOE 2026-11-25 (vigente 2027-01-01)</p>
+            <h3>Ley 35/2006, del IRPF</h3>
+          </div>
+          <span class="pill ok">100% cubierto</span>
+        </div>
+        <div class="law-body">
+          <p class="card-copy">Formalización completa del articulado (arts. 1–108 y disposiciones clave) en 22 módulos Lean con aritmética entera exacta en céntimos y puntos básicos: rendimientos, exenciones, bases, mínimos, escalas, deducciones, tributación conjunta, regímenes internacionales y gestión.</p>
+          <div class="progress-block">
+            <div class="bar-track" aria-label="Cobertura de apartados">
+              <div class="bar-fill blue" style="width:57%"></div>
+              <div class="bar-fill dim" style="width:43%"></div>
+            </div>
+            <div class="bar-meta">
+              <span><strong>183</strong> formalizados íntegros</span>
+              <span>139 con nota «no formalizado»</span>
+              <span class="mono">322 aptdos.</span>
+            </div>
+          </div>
+          <dl class="stat-grid">
+            <div><dt>Teoremas</dt><dd>1.416</dd></div>
+            <div><dt>Casos <code>decide</code></dt><dd>2.853</dd></div>
+            <div><dt>Módulos</dt><dd>22</dd></div>
+            <div><dt>Criterios</dt><dd>54</dd></div>
+            <div><dt>Lagunas / Fric.</dt><dd>5 / 7</dd></div>
+            <div><dt>Notas auditadas</dt><dd>221</dd></div>
+          </dl>
+        </div>
+        <div class="law-links">
+          <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/auditoria/IRPF.md" target="_blank" rel="noopener">Auditoría LIRPF ↗</a> <span class="sep">·</span> <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/LeyEspanola/IRPF.lean" target="_blank" rel="noopener">Módulos en GitHub ↗</a>
+        </div>
+      </article>
+      </div>
+
+      <div class="red-strip">
+        <div>
+          <p class="kicker mono" style="margin-bottom:.25rem">Auditoría de remisiones internas · estilo Lexifina</p>
+          <strong>3.437 remisiones comprobadas en 18 normas del BOE</strong>
+          <span class="muted"> · 97 candidatos triados · 7 errores certificados en Lean · 5 dudosos</span>
+        </div>
+        <a class="btn sm" href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/redaccion/INFORME.md" target="_blank" rel="noopener">Leer informe ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-copy">
+          <div class="sec-num"><span class="sec-num-box">04</span><span>Hoja de ruta viva · ROADMAP.md</span></div>
+          <h2>Del kernel a ciudadanos y gestorías</h2>
+          <p>Siete fases ordenadas por dependencias: orquestador y MCP, bloque estatal y capas territorial e internacional, puente AEAT, herramientas para ciudadanos y gestorías, radar continuo del BOE y ejecución offline en dispositivo.</p>
+        </div>
+      </div>
+
+      <div class="rm-summary">
+        <div>
+          <p class="kicker mono" style="margin-bottom:.15rem">Progreso global</p>
+          <strong>0 de 67 hitos completados (0&nbsp;%)</strong>
+          <span class="muted"> · 0/7 fases cerradas</span>
+        </div>
+        <div class="rm-bar">
+          <div class="bar-track" aria-label="Progreso global del roadmap">
+            <div class="bar-fill blue" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fases">
+      <details class="fase fase-proxima" open>
+        <summary>
+          <span class="fase-num mono">FASE 01</span>
+          <span class="fase-title">Motor de liquidación de extremo a extremo (cimientos)</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/8</span>
+            <span class="pill blue">Siguiente fase</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Conectar los 20 módulos temáticos actuales en un motor ejecutable único que sirva de base común para todas las herramientas posteriores.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Orquestador <code>Declaracion → Liquidacion</code> (<code>LeyEspanola/IRPF/Liquidacion.lean</code>):</strong> encadenar en un único flujo computable rendimientos, exenciones, integración y compensación de bases, reducciones, mínimos personal y familiar, cuotas estatal y autonómica, deducciones, pagos a cuenta y cuota diferencial.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Trazabilidad de cálculo por precepto:</strong> devolver junto con cada importe intermedio la lista de artículos aplicados (<code>[LIRPF …]</code>) y los <code>Criterios</code> interpretativos que han intervenido en esa liquidación.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>CLI y API JSON en Lean 4 (<code>irpf-cli</code>):</strong> ejecutable nativo que reciba una declaración y un conjunto de <code>Criterios</code> en JSON y devuelva la liquidación exacta, el árbol de explicación y los avisos aplicables.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>API REST + Servidor MCP (diseño 0-PII):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servicio HTTP/JSON sin datos identificativos (sin nombre, DNI ni IBAN; solo cifras, año de nacimiento, CCAA y situación familiar) para simulaciones online, integraciones B2B2C y gestión de cuotas/API keys.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Servidor <strong>MCP remoto</strong> (Streamable HTTP + OAuth/API key) para conectar directamente desde ChatGPT, Claude, Gemini o agentes corporativos sin instalar nada, y <strong>MCP local</strong> (<code>stdio</code>) para trabajar con datos reales offline.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Herramientas expuestas: <code>simular_irpf</code>, <code>sensibilidad_criterios</code>, <code>comparar_escenarios</code>, <code>verificar_obligacion_declarar</code> y <code>leer_articulo</code>.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Tests de integración de extremo a extremo:</strong> perfiles completos (asalariado, autónomo, pensionista, familia con descendientes, inversor, impatriado) comprobados por el kernel.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Integración del IRPF en el explorador web:</strong> añadir los módulos, la auditoría y las trazas de la LIRPF a <code>scripts/web.py</code> y <code>web-src/</code>.</span></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 02</span>
+          <span class="fase-title">Cobertura normativa real (bloque estatal, Reglamento y capas territorial e internacional)</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/17</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Cerrar el corpus normativo que en la práctica determina la cuota final y las retenciones reales: el resto del bloque estatal tributario y de Hacienda Pública (~99 % del sistema estatal), el Reglamento del IRPF y las capas territorial e internacional que se apoyan sobre los motores estatales.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Cierre del bloque estatal tributario y de Hacienda Pública (~99 % estatal):</strong> completar el mapa de figuras estatales que rodean a la LIRPF, con la misma disciplina de <code>Criterios</code>, casos y teoremas:</span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span><strong>Impuesto sobre Primas de Seguros (IPS, Ley 13/1996, art. 12) e IPSI de Ceuta y Melilla (Ley 8/1991):</strong> base, tipos y devengo de los dos tributos, con las particularidades fiscales de Ceuta y Melilla.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span><strong>Impuesto sobre Depósitos en Entidades de Crédito (IDEC, Ley 16/2012, art. 19) y tributos de la Ley 7/2024:</strong> IDEC y los gravámenes sobre el margen de intereses y comisiones de las entidades financieras y sobre los líquidos para cigarrillos electrónicos.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span><strong>Regímenes fiscales especiales estatales:</strong> Cooperativas (Ley 20/1990) y SOCIMIs (Ley 11/2009), con los requisitos de acceso, los tipos reducidos y las consecuencias de salir del régimen.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span><strong>Frontera penal-tributaria y Aduanas:</strong> delito contra la Hacienda Pública por encima de 120.000 €, regularización, fraude de subvenciones y delito contable (Código Penal, arts. 305–310 bis), y Código Aduanero de la Unión (Reglamento UE 952/2013).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span><strong>Hacienda Pública en sentido amplio:</strong> régimen del Patrimonio de las Administraciones Públicas (Ley 33/2003) y fiscalización del Tribunal de Cuentas (LO 2/1982).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Reglamento del IRPF (RD 439/2007, <code>fuentes/es/BOE-A-2007-6820.md</code>):</strong> formalizar los bloques operativos a los que remite la ley:</span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Dietas, asignaciones para gastos de locomoción y manutención (art. 9 RIRPF).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Límites y reglas reglamentarias de retribuciones en especie (vales-comida, transporte, guardería, acciones).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Algoritmo completo de cálculo del tipo de retención sobre rendimientos del trabajo (arts. 80–89 RIRPF).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Requisitos y plazos reglamentarios de reinversión en vivienda habitual, planes de pensiones y obligaciones formales.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Escalas y deducciones autonómicas (15 CCAA de régimen común):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Catálogo versionado por ejercicio fiscal de escalas autonómicas generales (art. 74.1.1.º), mínimos autonómicos y deducciones autonómicas (art. 77.1.b), con cita a la norma autonómica vigente.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Tipos de gravamen del ITP y del AJD por comunidad: tabla de parámetros sobre el motor estatal, versionada por ejercicio fiscal.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Bonificaciones autonómicas del ISD y del Impuesto sobre el Patrimonio (con el mínimo exento propio de cada comunidad): misma tabla de parámetros por comunidad.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Delimitación explícita y avisos de ámbito para contribuyentes de regímenes forales (País Vasco y Navarra).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Haciendas Forales (Navarra, Álava, Bizkaia y Gipuzkoa):</strong> formalizar las leyes forales sustantivas de IRPF, IS, IP e ISD sobre el marco del Concierto Económico (Ley 12/2002) y del Convenio (Ley 28/1990), dejando como parámetros la atribución de competencias y el cupo o aportación.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Ordenanzas fiscales municipales:</strong> parametrizar, ejercicio a ejercicio y municipio a municipio, los tipos concretos que fija cada ordenanza dentro de las horquillas del TRLRHL (RDL 2/2004).</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Capa internacional:</strong> la retención efectiva y las obligaciones de información que salen de nuestras fronteras:</span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Convenios de doble imposición (CDI): estructura común del Modelo OCDE (ámbito, establecimientos permanentes, rentas, métodos para eliminar la doble imposición e intercambio de información) y tabla de retenciones máximas por país para los ~95 convenios vigentes.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Directivas fiscales de la UE: Matriz-Filial, Intereses y Cánones y las obligaciones de información DAC6, DAC7 y DAC8.</span></li></ul></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 03</span>
+          <span class="fase-title">Puente con datos reales (AEAT y entrada guiada)</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/3</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Eliminar la fricción de introducir decenas de campos manualmente.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Importador de Datos Fiscales y Modelo 100 (AEAT):</strong> parsear ficheros estándar de la AEAT hacia el esquema <code>Declaracion</code> del motor, mapeando casillas a tipos de Lean y marcando los datos que requieran confirmación del contribuyente.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Entrada guiada por perfiles para ciudadanos:</strong> cuestionario progresivo que solo pregunta lo relevante según situación (asalariado, autónomo, alquiler, inversiones, familia, extranjero) y construye el JSON de entrada.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Exportación de informes auditables:</strong> salida estructurada en JSON y PDF/Markdown con el detalle de la liquidación, citas normativas y supuestos aplicados.</span></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 04</span>
+          <span class="fase-title">Aplicaciones para ciudadanos</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/11</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Herramientas orientadas a la campaña de la Renta y a decisiones fiscales durante el año.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Verificador de «¿estoy obligado a declarar y me conviene?»:</strong> evaluar el art. 96 (dos pagadores, prestaciones, alquileres, ganancias patrimoniales), comprobar si compensa declarar para obtener devolución y comparar <strong>tributación individual vs. conjunta</strong> con el motivo exacto.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Explicador transparente del borrador:</strong> desglosar paso a paso por qué sale a pagar o a devolver cada euro, en lenguaje llano y con enlace directo al artículo aplicable de la LIRPF/RIRPF.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Simulador «antes del 31 de diciembre» (planificación fiscal):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Impacto exacto de aportaciones a planes de pensiones y amortización de hipoteca pre-2013 (DT 18.ª).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Simulación de compensación de pérdidas y ganancias patrimoniales con el límite del 25 % entre compartimentos.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Comparativa salario dinerario vs. retribución en especie exenta (guardería, comida, seguro médico, transporte, coche).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Alertas preventivas de «precipicios fiscales» (p. ej. límite de 8.000 €/1.800 € en descendientes o saltos en la reducción del art. 20).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Asistentes para casos vitales complejos:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Expatriados e impatriados: régimen general vs. <strong>Ley Beckham</strong> (art. 93), regla de 183 días y deducción por doble imposición internacional (art. 80).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Divorcios y anualidades por alimentos a favor de los hijos (arts. 64 y 75).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Venta de vivienda habitual con reinversión o exención para mayores de 65 años.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Mutualistas y aplicación de la DT 2.ª.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Asistente conversacional neurosimbólico (LLM + Lean):</strong> el modelo de lenguaje interpreta la consulta y redacta explicaciones, pero toda operación, umbral y verificación jurídica la ejecuta el kernel/motor Lean, avisando explícitamente cuando el caso toca uno de los <code>Criterios</code> interpretativos.</span></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 05</span>
+          <span class="fase-title">Aplicaciones para gestorías y asesorías fiscales</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/8</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Herramientas diseñadas para integrarse junto a los programas de presentación existentes (A3, Sage, Wolters Kluwer, Renta WEB) atacando sus puntos de dolor reales: control de calidad, riesgo interpretativo y casos complejos.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Auditor en lote / segunda opinión pre-presentación:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Procesar remesas de declaraciones antes de su presentación y comparar el resultado del ERP de la gestoría contra el motor formal.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Emitir alertas de discrepancia apuntando al módulo, casilla y artículo exacto (exenciones omitidas, límites mal aplicados, arrastres de bases negativas).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Semáforo de riesgo interpretativo (los 54 <code>Criterios</code>):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Evaluar automáticamente qué criterios interpretativos de <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/auditoria/IRPF.md" target="_blank" rel="noopener"><code>auditoria/IRPF.md</code></a> afectan a cada expediente.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Cuantificar la diferencia exacta en euros entre el criterio conservador (criterio AEAT) y las lecturas alternativas, con citas de ley, reglamento y doctrina (DGT/TEAC).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Generar una ficha firmable para el cliente (<em>«riesgo cuantificado de optar por el criterio B»</em>) y base técnica para rectificaciones de autoliquidación o recursos ante TEAR/TEAC.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Simulador multi-escenario para clientes complejos:</strong> comparación rápida de escenarios para autónomos (estimación directa vs. objetiva), socios con retribuciones en especie, desplazados internacionales, ventas de múltiples inmuebles y regímenes transitorios (DT 2.ª y DT 9.ª).</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Verificador de retenciones y pagos fraccionados:</strong> comprobación automatizada de retenciones en nómina y pagos trimestrales de autónomos (Modelo 130) frente a la normativa vigente.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Copiloto interno para técnicos junior:</strong> herramienta interna de consulta respaldada por el motor formal para evitar errores por límites desactualizados o confusión entre reducciones, mínimos y deducciones durante los picos de campaña.</span></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 06</span>
+          <span class="fase-title">Verificación continua, actualización normativa automática y auditoría fiscal</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/9</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Capacidades transversales que garantizan que el motor, la API y el MCP estén siempre al día con el BOE, las CCAA y la doctrina vigente.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Radar automático del BOE (LIRPF y RIRPF):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Workflow programado (GitHub Action diario) contra la API oficial de Datos Abiertos del BOE (<code>BOE-A-2006-20764</code> y <code>BOE-A-2007-6820</code>) y <code>scripts/norma.py desfase</code>.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Apertura automática de Issue/PR ante cualquier reforma, incluyendo el <em>diff</em> del BOE, las declaraciones y teoremas Lean afectados y el «diff semántico» (impacto en euros sobre una batería fija de perfiles tipo).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Actualización continua de las 15 CCAA de régimen común:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Registro de los textos refundidos autonómicos en la API consolidada del BOE bajo el mismo esquema de manifiestos y alertas.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Hito anual automatizado (marzo–abril, antes de campaña) de cotejo contra el Manual Práctico de Renta de la AEAT.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Vigilancia de doctrina y jurisprudencia sobre los 54 <code>Criterios</code>:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Monitorización periódica de sentencias del TC (BOE), TS (CENDOJ) y resoluciones DGT/TEAC filtrando por los artículos que afectan a los 54 <code>Criterios</code> de <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/auditoria/IRPF.md" target="_blank" rel="noopener"><code>auditoria/IRPF.md</code></a> para detectar criterios ya zanjados o nuevas bifurcaciones.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Versionado por ejercicio fiscal y sello de vigencia:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Mantenimiento simultáneo de al menos 4 ejercicios fiscales anteriores (plazo de prescripción tributaria para rectificaciones e inspecciones).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Bloque <code>vigencia</code> obligatorio en cada respuesta de la API/MCP (<code>ejercicio</code>, fechas de consolidación de LIRPF/RIRPF/CCAA y campo <code>reformas_pendientes_en_articulos_usados</code> si el radar del BOE ha detectado un cambio todavía en revisión).</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Testing diferencial contra Renta WEB y simuladores oficiales:</strong> batería automatizada sobre miles de perfiles sintéticos y casos límite (ampliando <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/LeyEspanola/Pruebas/AdversarialesIRPF.lean" target="_blank" rel="noopener"><code>AdversarialesIRPF.lean</code></a>) para detectar bugs, criterios administrativos no publicados o matices reglamentarios.</span></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Mapa de «trampas fiscales» y propiedades globales:</strong> detección formal y visualización de tramos con tipo marginal efectivo superior al 100 % y comprobación de invariantes (incluyendo cruces con los principios del art. 31 de la Constitución en <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/LeyEspanola/CE/" target="_blank" rel="noopener"><code>LeyEspanola/CE/</code></a>).</span></div></li>
+          </ul>
+        </div>
+      </details>
+      <details class="fase fase-pendiente">
+        <summary>
+          <span class="fase-num mono">FASE 07</span>
+          <span class="fase-title">Ejecución 100 % local y privada (motor embebible + SLM en dispositivo)</span>
+          <span class="fase-right">
+            <span class="fase-count mono">0/11</span>
+            <span class="pill">Pendiente</span>
+          </span>
+        </summary>
+        <div class="fase-body">
+          <p class="fase-desc">Permitir que ciudadanos y gestorías hagan, simulen y verifiquen declaraciones completamente offline en sus propios móviles y ordenadores, sin subir datos fiscales a servidores externos.</p>
+          <div class="bar-track thin"><div class="bar-fill blue" style="width:0%"></div></div>
+          <ul class="checks">
+            <li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Motor Lean embebible multiplataforma:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Empaquetado de <code>irpf-cli</code> / librería C nativa compilada desde Lean 4 para escritorio (macOS, Linux, Windows).</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Bindings nativos para móvil (Swift/C FFI en iOS y JNI/NDK en Android) y evaluación de compilación del núcleo puro a WebAssembly para ejecución en navegador sin instalación.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Exportación directa del fichero oficial <strong><code>.100</code></strong> en local para subirlo a Renta WEB / Sede Electrónica de la AEAT.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Dataset sintético verificado por Lean para especialización del SLM:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Generador de miles de perfiles <code>Declaracion</code> (incluyendo los casos de prueba, casos límite de <code>AdversarialesIRPF.lean</code> y combinaciones de los 54 <code>Criterios</code>) emparejados con diálogos realistas en español coloquial.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Verificador automático con Lean como juez: validación de que el JSON extraído produce exactamente la misma <code>Liquidacion</code> y de que las explicaciones solo citan importes y artículos presentes en la traza.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Modelo pequeño especializado (SLM de 1,5B–4B cuantizado a 4 bits, ~1–2,5 GB):</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Fine-tuning (LoRA/QLoRA + optimización con recompensa determinista de Lean) enfocado en tres tareas acotadas: extracción conversacional hacia <code>Declaracion</code>, detección de datos faltantes y explicación en lenguaje llano de <code>Liquidacion.traza</code>.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Decodificación restringida por gramática (JSON Schema / GBNF) para impedir campos inventados o JSON inválido.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Integración de inferencia 100 % offline (<code>llama.cpp</code> / Apple MLX / ExecuTorch / WebGPU) con modo ligero sin IA (~10 MB, solo cuestionario guiado + motor Lean) para dispositivos antiguos.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Lectura local de documentos:</strong></span><ul class="subchecks"><li class="todo"><span class="mark" aria-hidden="true">○</span><span>Parsers deterministas locales para Datos Fiscales y certificados en TXT/PDF.</span></li><li class="todo"><span class="mark" aria-hidden="true">○</span><span>OCR local ligero (o VLM pequeño en dispositivo) opcional para fotografías de facturas y certificados en papel.</span></li></ul></div></li><li class="todo"><span class="mark" aria-hidden="true">○</span><div class="chk-body"><span><strong>Actualizaciones anuales desacopladas:</strong> distribuir los cambios de cada campaña fiscal (nuevas tablas estatales/autonómicas y reformas del BOE) actualizando únicamente el motor Lean (pocos MB), sin necesidad de reentrenar ni volver a descargar el SLM salvo nuevos campos en <code>Declaracion</code>.</span></div></li>
+          </ul>
+        </div>
+      </details>
+      </div>
+
+      <div class="ci-banner">
+        <div>
+          <strong>Landing verificada en cada <code>push</code>:</strong> generada automáticamente desde Lean, las auditorías y <code>ROADMAP.md</code>. GitHub Actions ejecuta <code>python3 scripts/landing.py --check</code> en cada rama.
+        </div>
+        <a class="mono" href="estado.json">estado.json →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <strong>Quod</strong> (<span class="mono">quod.ppardocotos.com</span>) ·
+      Un proyecto de <a href="https://ppardocotos.com/es/projects/lean-ley-espanola" target="_blank" rel="noopener">Pablo Pardo</a> ·
+      Licencia <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a> ·
+      Textos del BOE vía <a href="https://github.com/legalize-dev/legalize-es" target="_blank" rel="noopener">legalize-es</a>.
+    </div>
+    <div class="foot-links">
+      <a href="#grafo">Grafo</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#leyes">Normas</a>
+      <a href="explorador/">Explorador CE</a>
+      <a href="estado.json">estado.json</a>
+      <a href="https://github.com/PabloPC05/lean-ley-espanola/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+      <a href="https://github.com/PabloPC05/lean-ley-espanola" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script id="quod-graph-data" type="application/json">{"repo":"https://github.com/PabloPC05/lean-ley-espanola","irpf_criterios":54,"nodos":[{"id":"LeyEspanola.CE.Disposiciones","label":"Disposiciones","grupo":"ce","fichero":"LeyEspanola/CE/Disposiciones.lean","lineas":1185,"defs":76,"teoremas":46,"casos":92,"criterios":0,"notas":6,"resumen":"Disposiciones adicionales, transitorias, derogatoria y final","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Listas","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloIV"],"usado_por":["LeyEspanola.Pruebas.AdversarialesB"],"x":264.0,"y":137.5},{"id":"LeyEspanola.CE.Estructura","label":"Estructura","grupo":"ce","fichero":"LeyEspanola/CE/Estructura.lean","lineas":402,"defs":9,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Estructura de la Constitución","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Integracion","LeyEspanola.CE.Remisiones","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloX","LeyEspanola.Nucleo.Derechos","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":85.8},{"id":"LeyEspanola.CE.Flujos","label":"Flujos","grupo":"ce","fichero":"LeyEspanola/CE/Flujos.lean","lineas":1468,"defs":72,"teoremas":18,"casos":45,"criterios":0,"notas":11,"resumen":"Flujos completos: procedimientos encadenados","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.Nucleo.Derechos","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloX"],"usado_por":[],"x":264.0,"y":602.2},{"id":"LeyEspanola.CE.Integracion","label":"Integracion","grupo":"ce","fichero":"LeyEspanola/CE/Integracion.lean","lineas":562,"defs":11,"teoremas":24,"casos":12,"criterios":0,"notas":12,"resumen":"Integración: los teoremas que cruzan títulos","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.Nucleo.Derechos","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloX"],"usado_por":[],"x":428.0,"y":602.2},{"id":"LeyEspanola.CE.Remisiones","label":"Remisiones","grupo":"ce","fichero":"LeyEspanola/CE/Remisiones.lean","lineas":914,"defs":10,"teoremas":6,"casos":0,"criterios":0,"notas":0,"resumen":"Remisiones de la Constitución a normas externas","imports":["LeyEspanola.CE.Estructura"],"usado_por":[],"x":428.0,"y":85.8},{"id":"LeyEspanola.CE.TituloI.Capitulo1","label":"T.I · Capitulo1","grupo":"ce","fichero":"LeyEspanola/CE/TituloI/Capitulo1.lean","lineas":595,"defs":17,"teoremas":17,"casos":45,"criterios":1,"notas":17,"resumen":"Título I. Art. 10 y Capítulo primero. De los españoles y los extranjeros (arts. 10-13)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Personas","LeyEspanola.Nucleo.Sufragio","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.Pruebas.AdversarialesA"],"x":428.0,"y":137.5},{"id":"LeyEspanola.CE.TituloI.Capitulo2","label":"T.I · Capitulo2","grupo":"ce","fichero":"LeyEspanola/CE/TituloI/Capitulo2.lean","lineas":4012,"defs":199,"teoremas":125,"casos":281,"criterios":3,"notas":60,"resumen":"Título I. Capítulo segundo. Derechos y libertades (arts. 14-38)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloX"],"usado_por":["LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":189.1},{"id":"LeyEspanola.CE.TituloI.Capitulo3","label":"T.I · Capitulo3","grupo":"ce","fichero":"LeyEspanola/CE/TituloI/Capitulo3.lean","lineas":591,"defs":24,"teoremas":13,"casos":24,"criterios":2,"notas":11,"resumen":"Título I. Capítulo tercero. Principios rectores de la política social y económica (arts. 39-52)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloI.Capitulo2"],"usado_por":["LeyEspanola.Pruebas.AdversarialesA"],"x":428.0,"y":189.1},{"id":"LeyEspanola.CE.TituloI.Capitulo4","label":"T.I · Capitulo4","grupo":"ce","fichero":"LeyEspanola/CE/TituloI/Capitulo4.lean","lineas":749,"defs":25,"teoremas":24,"casos":41,"criterios":0,"notas":10,"resumen":"Título I. Capítulo cuarto. Garantías de las libertades y derechos fundamentales (arts. 53-54)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Derechos","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloIX"],"usado_por":["LeyEspanola.CE.Integracion","LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":240.7},{"id":"LeyEspanola.CE.TituloI.Capitulo5","label":"T.I · Capitulo5","grupo":"ce","fichero":"LeyEspanola/CE/TituloI/Capitulo5.lean","lineas":491,"defs":13,"teoremas":22,"casos":24,"criterios":0,"notas":6,"resumen":"Título I. Capítulo quinto. Suspensión de los derechos y libertades (art. 55)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Derechos","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloV"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":428.0,"y":240.7},{"id":"LeyEspanola.CE.TituloII","label":"TituloII","grupo":"ce","fichero":"LeyEspanola/CE/TituloII.lean","lineas":1934,"defs":107,"teoremas":78,"casos":143,"criterios":2,"notas":15,"resumen":"Título II. De la Corona (arts. 56-65)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.CE.Estructura","LeyEspanola.Nucleo.Personas","LeyEspanola.CE.TituloX","LeyEspanola.CE.TituloIII.Tratados"],"usado_por":["LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":292.4},{"id":"LeyEspanola.CE.TituloIII.Camaras","label":"T.III · Camaras","grupo":"ce","fichero":"LeyEspanola/CE/TituloIII/Camaras.lean","lineas":2819,"defs":146,"teoremas":118,"casos":178,"criterios":2,"notas":33,"resumen":"Título III. Capítulo primero. De las Cámaras (arts. 66-80)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Quorum","LeyEspanola.Nucleo.Sufragio","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVIII"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.Pruebas.AdversarialesA"],"x":428.0,"y":292.4},{"id":"LeyEspanola.CE.TituloIII.Leyes","label":"T.III · Leyes","grupo":"ce","fichero":"LeyEspanola/CE/TituloIII/Leyes.lean","lineas":1983,"defs":76,"teoremas":58,"casos":118,"criterios":1,"notas":33,"resumen":"Título III. Capítulo segundo. De la elaboración de las leyes (arts. 81-92)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Nucleo.Calendario","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloX"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":344.0},{"id":"LeyEspanola.CE.TituloIII.Tratados","label":"T.III · Tratados","grupo":"ce","fichero":"LeyEspanola/CE/TituloIII/Tratados.lean","lineas":605,"defs":24,"teoremas":21,"casos":36,"criterios":1,"notas":7,"resumen":"Título III. Capítulo tercero. De los Tratados Internacionales (arts. 93-96)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesA"],"x":428.0,"y":344.0},{"id":"LeyEspanola.CE.TituloIV","label":"TituloIV","grupo":"ce","fichero":"LeyEspanola/CE/TituloIV.lean","lineas":1907,"defs":88,"teoremas":36,"casos":125,"criterios":6,"notas":37,"resumen":"Título IV. Del Gobierno y de la Administración (arts. 97-107)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloV","LeyEspanola.Pruebas.AdversarialesB"],"x":264.0,"y":395.6},{"id":"LeyEspanola.CE.TituloIX","label":"TituloIX","grupo":"ce","fichero":"LeyEspanola/CE/TituloIX.lean","lineas":1396,"defs":61,"teoremas":56,"casos":111,"criterios":0,"notas":21,"resumen":"Título IX. Del Tribunal Constitucional (arts. 159-165)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.Nucleo.Derechos","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloVI","LeyEspanola.Pruebas.AdversarialesB"],"x":428.0,"y":395.6},{"id":"LeyEspanola.CE.TituloPreliminar","label":"TituloPreliminar","grupo":"ce","fichero":"LeyEspanola/CE/TituloPreliminar.lean","lineas":886,"defs":46,"teoremas":33,"casos":60,"criterios":0,"notas":15,"resumen":"Título preliminar (arts. 1-9)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloX"],"usado_por":["LeyEspanola.Pruebas.AdversarialesA"],"x":264.0,"y":447.3},{"id":"LeyEspanola.CE.TituloV","label":"TituloV","grupo":"ce","fichero":"LeyEspanola/CE/TituloV.lean","lineas":2092,"defs":81,"teoremas":45,"casos":113,"criterios":1,"notas":28,"resumen":"Título V. De las relaciones entre el Gobierno y las Cortes Generales (arts. 108-116)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloIV"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesB"],"x":428.0,"y":447.3},{"id":"LeyEspanola.CE.TituloVI","label":"TituloVI","grupo":"ce","fichero":"LeyEspanola/CE/TituloVI.lean","lineas":1718,"defs":77,"teoremas":58,"casos":112,"criterios":1,"notas":32,"resumen":"Título VI. Del Poder Judicial (arts. 117-127)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloIX"],"usado_por":["LeyEspanola.CE.TituloVII","LeyEspanola.Pruebas.AdversarialesB"],"x":264.0,"y":498.9},{"id":"LeyEspanola.CE.TituloVII","label":"TituloVII","grupo":"ce","fichero":"LeyEspanola/CE/TituloVII.lean","lineas":1879,"defs":97,"teoremas":63,"casos":144,"criterios":2,"notas":19,"resumen":"Título VII. Economía y Hacienda (arts. 128-136)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloVI"],"usado_por":["LeyEspanola.Pruebas.AdversarialesB"],"x":428.0,"y":498.9},{"id":"LeyEspanola.CE.TituloVIII","label":"TituloVIII","grupo":"ce","fichero":"LeyEspanola/CE/TituloVIII.lean","lineas":3543,"defs":158,"teoremas":104,"casos":234,"criterios":2,"notas":39,"resumen":"Título VIII. De la Organización Territorial del Estado (arts. 137-158)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Listas","LeyEspanola.Nucleo.Fuentes","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.Pruebas.AdversarialesB"],"x":264.0,"y":550.5},{"id":"LeyEspanola.CE.TituloX","label":"TituloX","grupo":"ce","fichero":"LeyEspanola/CE/TituloX.lean","lineas":372,"defs":17,"teoremas":12,"casos":14,"criterios":1,"notas":8,"resumen":"Título X. De la reforma constitucional (arts. 166-169)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Excepcion","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloPreliminar","LeyEspanola.Pruebas.AdversarialesA"],"x":428.0,"y":550.5},{"id":"LeyEspanola.IRPF","label":"IRPF","grupo":"irpf","fichero":"LeyEspanola/IRPF.lean","lineas":49,"defs":0,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)","imports":["LeyEspanola.IRPF.Tipos","LeyEspanola.IRPF.HechoImponible","LeyEspanola.IRPF.ImputacionTemporal","LeyEspanola.IRPF.Exenciones","LeyEspanola.IRPF.RendimientosTrabajo","LeyEspanola.IRPF.RentasEnEspecie","LeyEspanola.IRPF.CapitalInmobiliario","LeyEspanola.IRPF.CapitalMobiliario","LeyEspanola.IRPF.ActividadesEconomicas","LeyEspanola.IRPF.GananciasPatrimoniales","LeyEspanola.IRPF.ValoracionYLoterias","LeyEspanola.IRPF.BaseImponibleYLiquidable","LeyEspanola.IRPF.Minimos","LeyEspanola.IRPF.CuotaYEscalas","LeyEspanola.IRPF.Deducciones","LeyEspanola.IRPF.TributacionConjunta","LeyEspanola.IRPF.RegimenesInternacionales","LeyEspanola.IRPF.PagosACuenta","LeyEspanola.IRPF.Gestion","LeyEspanola.IRPF.RegimenesTransitorios"],"usado_por":["LeyEspanola.Pruebas.AdversarialesIRPF"],"x":626.0,"y":602.2},{"id":"LeyEspanola.IRPF.ActividadesEconomicas","label":"ActividadesEconomicas","grupo":"irpf","fichero":"LeyEspanola/IRPF/ActividadesEconomicas.lean","lineas":2216,"defs":129,"teoremas":80,"casos":184,"criterios":5,"notas":15,"resumen":"IRPF: rendimientos de actividades económicas (arts. 16 y 27 a 32 y DT 32.ª)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":85.8},{"id":"LeyEspanola.IRPF.BaseImponibleYLiquidable","label":"BaseImponibleYLiquidable","grupo":"irpf","fichero":"LeyEspanola/IRPF/BaseImponibleYLiquidable.lean","lineas":1988,"defs":110,"teoremas":75,"casos":145,"criterios":3,"notas":7,"resumen":"Base imponible y base liquidable del IRPF (Ley 35/2006)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":137.5},{"id":"LeyEspanola.IRPF.CapitalInmobiliario","label":"CapitalInmobiliario","grupo":"irpf","fichero":"LeyEspanola/IRPF/CapitalInmobiliario.lean","lineas":1678,"defs":91,"teoremas":24,"casos":129,"criterios":3,"notas":10,"resumen":"Rendimientos del capital inmobiliario e imputación de rentas inmobiliarias (arts. 21 a 24 y 85 de","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":137.5},{"id":"LeyEspanola.IRPF.CapitalMobiliario","label":"CapitalMobiliario","grupo":"irpf","fichero":"LeyEspanola/IRPF/CapitalMobiliario.lean","lineas":2326,"defs":101,"teoremas":77,"casos":195,"criterios":2,"notas":17,"resumen":"Rendimientos del capital mobiliario (arts. 25 y 26 LIRPF; DA 3.ª y DA 26.ª)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":189.1},{"id":"LeyEspanola.IRPF.CuotaYEscalas","label":"CuotaYEscalas","grupo":"irpf","fichero":"LeyEspanola/IRPF/CuotaYEscalas.lean","lineas":1695,"defs":81,"teoremas":92,"casos":101,"criterios":4,"notas":15,"resumen":"IRPF: cuota íntegra estatal y autonómica, escalas del Impuesto y cuota diferencial","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":189.1},{"id":"LeyEspanola.IRPF.Deducciones","label":"Deducciones","grupo":"irpf","fichero":"LeyEspanola/IRPF/Deducciones.lean","lineas":2905,"defs":173,"teoremas":87,"casos":227,"criterios":3,"notas":13,"resumen":"IRPF: cuota líquida estatal y deducciones estatales","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":240.7},{"id":"LeyEspanola.IRPF.Exenciones","label":"Exenciones","grupo":"irpf","fichero":"LeyEspanola/IRPF/Exenciones.lean","lineas":1967,"defs":74,"teoremas":56,"casos":127,"criterios":3,"notas":13,"resumen":"Rentas exentas del IRPF (art. 7 LIRPF y disposiciones adicionales 19.ª, 43.ª, 51.ª, 63.ª y 65.ª)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":240.7},{"id":"LeyEspanola.IRPF.GananciasPatrimoniales","label":"GananciasPatrimoniales","grupo":"irpf","fichero":"LeyEspanola/IRPF/GananciasPatrimoniales.lean","lineas":2398,"defs":134,"teoremas":81,"casos":152,"criterios":4,"notas":19,"resumen":"Ganancias y pérdidas patrimoniales (arts. 33 a 39 LIRPF)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":292.4},{"id":"LeyEspanola.IRPF.Gestion","label":"Gestion","grupo":"irpf","fichero":"LeyEspanola/IRPF/Gestion.lean","lineas":2784,"defs":214,"teoremas":98,"casos":267,"criterios":3,"notas":8,"resumen":"Regímenes especiales, gestión, responsabilidad y jurisdicción (arts. 86 a 108 LIRPF)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":292.4},{"id":"LeyEspanola.IRPF.HechoImponible","label":"HechoImponible","grupo":"irpf","fichero":"LeyEspanola/IRPF/HechoImponible.lean","lineas":1932,"defs":87,"teoremas":80,"casos":152,"criterios":4,"notas":16,"resumen":"Sujeción al Impuesto: Título Preliminar y Capítulos I y II del Título I (arts. 1 a 11 LIRPF)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":344.0},{"id":"LeyEspanola.IRPF.ImputacionTemporal","label":"ImputacionTemporal","grupo":"irpf","fichero":"LeyEspanola/IRPF/ImputacionTemporal.lean","lineas":1762,"defs":105,"teoremas":72,"casos":104,"criterios":3,"notas":12,"resumen":"Título I, Capítulo III de la LIRPF: período impositivo, devengo e imputación temporal","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":344.0},{"id":"LeyEspanola.IRPF.Minimos","label":"Minimos","grupo":"irpf","fichero":"LeyEspanola/IRPF/Minimos.lean","lineas":1595,"defs":83,"teoremas":71,"casos":148,"criterios":2,"notas":10,"resumen":"Título V de la LIRPF: adecuación del impuesto a las circunstancias personales y familiares del","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":395.6},{"id":"LeyEspanola.IRPF.PagosACuenta","label":"PagosACuenta","grupo":"irpf","fichero":"LeyEspanola/IRPF/PagosACuenta.lean","lineas":2042,"defs":109,"teoremas":89,"casos":169,"criterios":3,"notas":11,"resumen":"Pagos a cuenta: retenciones, ingresos a cuenta y pagos fraccionados (arts. 99 a 101 LIRPF)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":395.6},{"id":"LeyEspanola.IRPF.RegimenesInternacionales","label":"RegimenesInternacionales","grupo":"irpf","fichero":"LeyEspanola/IRPF/RegimenesInternacionales.lean","lineas":2551,"defs":137,"teoremas":154,"casos":118,"criterios":3,"notas":7,"resumen":"Título X de la LIRPF: regímenes especiales internacionales y financieros","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":447.3},{"id":"LeyEspanola.IRPF.RegimenesTransitorios","label":"RegimenesTransitorios","grupo":"irpf","fichero":"LeyEspanola/IRPF/RegimenesTransitorios.lean","lineas":1926,"defs":88,"teoremas":71,"casos":86,"criterios":2,"notas":10,"resumen":"Regímenes transitorios de la LIRPF: disposiciones transitorias 2.ª, 9.ª, 12.ª y 22.ª","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":447.3},{"id":"LeyEspanola.IRPF.RendimientosTrabajo","label":"RendimientosTrabajo","grupo":"irpf","fichero":"LeyEspanola/IRPF/RendimientosTrabajo.lean","lineas":1470,"defs":84,"teoremas":24,"casos":111,"criterios":1,"notas":7,"resumen":"Rendimientos del trabajo (arts. 17 a 20 y disposición adicional 53.ª LIRPF)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":498.9},{"id":"LeyEspanola.IRPF.RentasEnEspecie","label":"RentasEnEspecie","grupo":"irpf","fichero":"LeyEspanola/IRPF/RentasEnEspecie.lean","lineas":2062,"defs":95,"teoremas":58,"casos":113,"criterios":3,"notas":4,"resumen":"Rentas en especie: concepto, exclusiones, exenciones y valoración (arts. 42 y 43 LIRPF) y","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":498.9},{"id":"LeyEspanola.IRPF.Tipos","label":"Tipos","grupo":"irpf","fichero":"LeyEspanola/IRPF/Tipos.lean","lineas":188,"defs":20,"teoremas":4,"casos":7,"criterios":0,"notas":1,"resumen":"Tipos comunes del IRPF (Ley 35/2006)","imports":[],"usado_por":["LeyEspanola.IRPF.ActividadesEconomicas","LeyEspanola.IRPF.BaseImponibleYLiquidable","LeyEspanola.IRPF.CapitalInmobiliario","LeyEspanola.IRPF.CapitalMobiliario","LeyEspanola.IRPF.CuotaYEscalas","LeyEspanola.IRPF.Deducciones","LeyEspanola.IRPF.Exenciones","LeyEspanola.IRPF.GananciasPatrimoniales","LeyEspanola.IRPF.Gestion","LeyEspanola.IRPF.HechoImponible","LeyEspanola.IRPF.ImputacionTemporal","LeyEspanola.IRPF.Minimos","LeyEspanola.IRPF.PagosACuenta","LeyEspanola.IRPF.RegimenesInternacionales","LeyEspanola.IRPF.RegimenesTransitorios","LeyEspanola.IRPF.RendimientosTrabajo","LeyEspanola.IRPF.RentasEnEspecie","LeyEspanola.IRPF.TributacionConjunta","LeyEspanola.IRPF.ValoracionYLoterias","LeyEspanola.IRPF"],"x":626.0,"y":85.8},{"id":"LeyEspanola.IRPF.TributacionConjunta","label":"TributacionConjunta","grupo":"irpf","fichero":"LeyEspanola/IRPF/TributacionConjunta.lean","lineas":1170,"defs":71,"teoremas":36,"casos":49,"criterios":1,"notas":9,"resumen":"Título IX de la LIRPF: tributación familiar (arts. 82 a 84)","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":626.0,"y":550.5},{"id":"LeyEspanola.IRPF.ValoracionYLoterias","label":"ValoracionYLoterias","grupo":"irpf","fichero":"LeyEspanola/IRPF/ValoracionYLoterias.lean","lineas":1103,"defs":47,"teoremas":55,"casos":71,"criterios":2,"notas":17,"resumen":"Reglas especiales de valoración (arts. 40 y 41) y gravamen especial sobre premios de loterías","imports":["LeyEspanola.IRPF.Tipos"],"usado_por":["LeyEspanola.IRPF"],"x":836.0,"y":550.5},{"id":"LeyEspanola.Nucleo.Calendario","label":"Calendario","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Calendario.lean","lineas":104,"defs":7,"teoremas":2,"casos":7,"criterios":0,"notas":0,"resumen":"Calendario: días hábiles y meses de fecha a fecha","imports":["LeyEspanola.Nucleo.Tiempo"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloV","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":83.7},{"id":"LeyEspanola.Nucleo.Derechos","label":"Derechos","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Derechos.lean","lineas":57,"defs":6,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Derechos, preceptos y sus referencias","imports":["LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloIX","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":127.1},{"id":"LeyEspanola.Nucleo.Excepcion","label":"Excepcion","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Excepcion.lean","lineas":27,"defs":3,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Estados excepcionales y coyuntura","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloX","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":170.5},{"id":"LeyEspanola.Nucleo.Fuentes","label":"Fuentes","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Fuentes.lean","lineas":125,"defs":9,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Fuentes del Derecho: qué es ley y qué materia está reservada","imports":["LeyEspanola.Nucleo.Normas","LeyEspanola.CE.Estructura"],"usado_por":["LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":213.8},{"id":"LeyEspanola.Nucleo.Listas","label":"Listas","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Listas.lean","lineas":21,"defs":2,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Utilidades de listas","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.TituloVIII","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":257.2},{"id":"LeyEspanola.Nucleo.Normas","label":"Normas","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Normas.lean","lineas":103,"defs":4,"teoremas":2,"casos":5,"criterios":0,"notas":0,"resumen":"Tipos de norma","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":300.6},{"id":"LeyEspanola.Nucleo.Organos","label":"Organos","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Organos.lean","lineas":47,"defs":3,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Órganos y sujetos","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloX","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":344.0},{"id":"LeyEspanola.Nucleo.Personas","label":"Personas","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Personas.lean","lineas":52,"defs":5,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Personas: nacionalidad, sexo y mayoría de edad","imports":[],"usado_por":["LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloII","LeyEspanola.Nucleo.Sufragio","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":387.4},{"id":"LeyEspanola.Nucleo.Quorum","label":"Quorum","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Quorum.lean","lineas":114,"defs":4,"teoremas":2,"casos":4,"criterios":0,"notas":0,"resumen":"Quórum y mayoría de los presentes","imports":["LeyEspanola.Nucleo.Votacion"],"usado_por":["LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":430.8},{"id":"LeyEspanola.Nucleo.Sufragio","label":"Sufragio","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Sufragio.lean","lineas":97,"defs":7,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Sufragio","imports":["LeyEspanola.Nucleo.Personas"],"usado_por":["LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.Pruebas.AdversarialesA"],"x":44.0,"y":474.2},{"id":"LeyEspanola.Nucleo.Tiempo","label":"Tiempo","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Tiempo.lean","lineas":71,"defs":13,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Tiempo y plazos","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.Nucleo.Calendario","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":517.5},{"id":"LeyEspanola.Nucleo.TribunalConstitucional","label":"TribunalConstitucional","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/TribunalConstitucional.lean","lineas":124,"defs":8,"teoremas":0,"casos":2,"criterios":0,"notas":0,"resumen":"Tribunal Constitucional: composición y legitimación","imports":["LeyEspanola.Nucleo.Organos"],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloIX","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":560.9},{"id":"LeyEspanola.Nucleo.Votacion","label":"Votacion","grupo":"nucleo","fichero":"LeyEspanola/Nucleo/Votacion.lean","lineas":154,"defs":6,"teoremas":6,"casos":13,"criterios":0,"notas":0,"resumen":"Votaciones y mayorías","imports":[],"usado_por":["LeyEspanola.CE.Disposiciones","LeyEspanola.CE.Flujos","LeyEspanola.CE.Integracion","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloIX","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloX","LeyEspanola.Nucleo.Quorum","LeyEspanola.Pruebas.AdversarialesA","LeyEspanola.Pruebas.AdversarialesB"],"x":44.0,"y":604.3},{"id":"LeyEspanola.Pruebas.AdversarialesA","label":"AdversarialesA","grupo":"pruebas","fichero":"LeyEspanola/Pruebas/AdversarialesA.lean","lineas":1742,"defs":32,"teoremas":18,"casos":686,"criterios":0,"notas":0,"resumen":"Pruebas adversariales A (Título preliminar, Título I, Título II, Título III y Título X)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Organos","LeyEspanola.Nucleo.Normas","LeyEspanola.Nucleo.Excepcion","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.Nucleo.Listas","LeyEspanola.Nucleo.Personas","LeyEspanola.Nucleo.Derechos","LeyEspanola.Nucleo.Fuentes","LeyEspanola.Nucleo.Quorum","LeyEspanola.Nucleo.Sufragio","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.CE.Estructura","LeyEspanola.CE.TituloPreliminar","LeyEspanola.CE.TituloI.Capitulo1","LeyEspanola.CE.TituloI.Capitulo2","LeyEspanola.CE.TituloI.Capitulo3","LeyEspanola.CE.TituloI.Capitulo4","LeyEspanola.CE.TituloI.Capitulo5","LeyEspanola.CE.TituloII","LeyEspanola.CE.TituloIII.Camaras","LeyEspanola.CE.TituloIII.Leyes","LeyEspanola.CE.TituloIII.Tratados","LeyEspanola.CE.TituloX"],"usado_por":[],"x":1076.0,"y":497.7},{"id":"LeyEspanola.Pruebas.AdversarialesB","label":"AdversarialesB","grupo":"pruebas","fichero":"LeyEspanola/Pruebas/AdversarialesB.lean","lineas":903,"defs":33,"teoremas":19,"casos":311,"criterios":0,"notas":0,"resumen":"Pruebas adversariales B (Títulos IV a IX y disposiciones)","imports":["LeyEspanola.Nucleo.Votacion","LeyEspanola.Nucleo.Quorum","LeyEspanola.Nucleo.Tiempo","LeyEspanola.Nucleo.Calendario","LeyEspanola.Nucleo.TribunalConstitucional","LeyEspanola.Nucleo.Derechos","LeyEspanola.CE.TituloIV","LeyEspanola.CE.TituloV","LeyEspanola.CE.TituloVI","LeyEspanola.CE.TituloVII","LeyEspanola.CE.TituloVIII","LeyEspanola.CE.TituloIX","LeyEspanola.CE.Disposiciones","LeyEspanola.CE.TituloI.Capitulo5"],"usado_por":[],"x":1076.0,"y":549.0},{"id":"LeyEspanola.Pruebas.AdversarialesIRPF","label":"AdversarialesIRPF","grupo":"pruebas","fichero":"LeyEspanola/Pruebas/AdversarialesIRPF.lean","lineas":1562,"defs":0,"teoremas":32,"casos":198,"criterios":0,"notas":0,"resumen":"Pruebas adversariales del IRPF (Ley 35/2006)","imports":["LeyEspanola.IRPF"],"usado_por":[],"x":1076.0,"y":600.3},{"id":"LeyEspanola.Redaccion","label":"Redaccion","grupo":"redaccion","fichero":"LeyEspanola/Redaccion.lean","lineas":28,"defs":0,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"","imports":["LeyEspanola.Redaccion.LOTC","LeyEspanola.Redaccion.EOMF","LeyEspanola.Redaccion.LOPJ","LeyEspanola.Redaccion.RS"],"usado_por":[],"x":1076.0,"y":363.5},{"id":"LeyEspanola.Redaccion.EOMF","label":"EOMF","grupo":"redaccion","fichero":"LeyEspanola/Redaccion/EOMF.lean","lineas":48,"defs":1,"teoremas":1,"casos":1,"criterios":0,"notas":0,"resumen":"","imports":["LeyEspanola.Redaccion.Vocabulario"],"usado_por":["LeyEspanola.Redaccion"],"x":1076.0,"y":98.5},{"id":"LeyEspanola.Redaccion.LOPJ","label":"LOPJ","grupo":"redaccion","fichero":"LeyEspanola/Redaccion/LOPJ.lean","lineas":82,"defs":1,"teoremas":3,"casos":1,"criterios":0,"notas":0,"resumen":"","imports":["LeyEspanola.Redaccion.Vocabulario"],"usado_por":["LeyEspanola.Redaccion"],"x":1076.0,"y":151.5},{"id":"LeyEspanola.Redaccion.LOTC","label":"LOTC","grupo":"redaccion","fichero":"LeyEspanola/Redaccion/LOTC.lean","lineas":75,"defs":2,"teoremas":2,"casos":2,"criterios":0,"notas":0,"resumen":"","imports":["LeyEspanola.Redaccion.Vocabulario"],"usado_por":["LeyEspanola.Redaccion"],"x":1076.0,"y":204.5},{"id":"LeyEspanola.Redaccion.RS","label":"RS","grupo":"redaccion","fichero":"LeyEspanola/Redaccion/RS.lean","lineas":48,"defs":1,"teoremas":1,"casos":1,"criterios":0,"notas":0,"resumen":"","imports":["LeyEspanola.Redaccion.Vocabulario"],"usado_por":["LeyEspanola.Redaccion"],"x":1076.0,"y":257.5},{"id":"LeyEspanola.Redaccion.Vocabulario","label":"Vocabulario","grupo":"redaccion","fichero":"LeyEspanola/Redaccion/Vocabulario.lean","lineas":34,"defs":2,"teoremas":0,"casos":0,"criterios":0,"notas":0,"resumen":"Vocabulario de los errores de redacción","imports":[],"usado_por":["LeyEspanola.Redaccion.EOMF","LeyEspanola.Redaccion.LOPJ","LeyEspanola.Redaccion.LOTC","LeyEspanola.Redaccion.RS"],"x":1076.0,"y":310.5}],"aristas":[{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Listas","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.TribunalConstitucional","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.CE.TituloI.Capitulo1","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.CE.TituloIV","to":"LeyEspanola.CE.Disposiciones"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloI.Capitulo5","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloIII.Camaras","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloIII.Leyes","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloIII.Tratados","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloIV","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloV","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.Flujos"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.Nucleo.TribunalConstitucional","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloI.Capitulo4","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloI.Capitulo5","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloII","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloIII.Leyes","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloIV","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloV","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloIX","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.Integracion"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.Remisiones"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Personas","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Sufragio","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloI.Capitulo1"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.TituloI.Capitulo2"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.CE.TituloI.Capitulo2","to":"LeyEspanola.CE.TituloI.Capitulo3"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.CE.TituloIX","to":"LeyEspanola.CE.TituloI.Capitulo4"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.CE.TituloV","to":"LeyEspanola.CE.TituloI.Capitulo5"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Personas","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.CE.TituloIII.Tratados","to":"LeyEspanola.CE.TituloII"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Quorum","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Sufragio","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.TituloII","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.TituloIII.Leyes","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.TituloIII.Tratados","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.TituloV","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.CE.TituloIII.Camaras"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.TituloIII.Leyes"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloIII.Tratados"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloIV"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.TribunalConstitucional","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloIX"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.CE.TituloPreliminar"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.CE.TituloIV","to":"LeyEspanola.CE.TituloV"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.CE.TituloIX","to":"LeyEspanola.CE.TituloVI"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.CE.TituloVI","to":"LeyEspanola.CE.TituloVII"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Listas","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloVIII"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.CE.TituloX"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.CE.TituloX"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.CE.TituloX"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.CE.TituloX"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.ActividadesEconomicas"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.BaseImponibleYLiquidable"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.CapitalInmobiliario"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.CapitalMobiliario"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.CuotaYEscalas"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.Deducciones"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.Exenciones"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.GananciasPatrimoniales"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.Gestion"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.HechoImponible"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.ImputacionTemporal"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.Minimos"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.PagosACuenta"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.RegimenesInternacionales"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.RegimenesTransitorios"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.RendimientosTrabajo"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.RentasEnEspecie"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.TributacionConjunta"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF.ValoracionYLoterias"},{"from":"LeyEspanola.IRPF.Tipos","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.HechoImponible","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.ImputacionTemporal","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.Exenciones","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.RendimientosTrabajo","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.RentasEnEspecie","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.CapitalInmobiliario","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.CapitalMobiliario","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.ActividadesEconomicas","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.GananciasPatrimoniales","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.ValoracionYLoterias","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.BaseImponibleYLiquidable","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.Minimos","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.CuotaYEscalas","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.Deducciones","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.TributacionConjunta","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.RegimenesInternacionales","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.PagosACuenta","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.Gestion","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.IRPF.RegimenesTransitorios","to":"LeyEspanola.IRPF"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.Nucleo.Calendario"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.Nucleo.Derechos"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.Nucleo.Fuentes"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.Nucleo.Fuentes"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.Nucleo.Quorum"},{"from":"LeyEspanola.Nucleo.Personas","to":"LeyEspanola.Nucleo.Sufragio"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.Nucleo.TribunalConstitucional"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Organos","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Normas","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Excepcion","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Listas","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Personas","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Fuentes","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Quorum","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Sufragio","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.TribunalConstitucional","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.Estructura","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloPreliminar","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloI.Capitulo1","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloI.Capitulo2","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloI.Capitulo3","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloI.Capitulo4","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloI.Capitulo5","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloII","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloIII.Camaras","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloIII.Leyes","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloIII.Tratados","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.CE.TituloX","to":"LeyEspanola.Pruebas.AdversarialesA"},{"from":"LeyEspanola.Nucleo.Votacion","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.Nucleo.Quorum","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.Nucleo.Tiempo","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.Nucleo.Calendario","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.Nucleo.TribunalConstitucional","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.Nucleo.Derechos","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloIV","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloV","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloVI","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloVII","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloVIII","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloIX","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.Disposiciones","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.CE.TituloI.Capitulo5","to":"LeyEspanola.Pruebas.AdversarialesB"},{"from":"LeyEspanola.IRPF","to":"LeyEspanola.Pruebas.AdversarialesIRPF"},{"from":"LeyEspanola.Redaccion.Vocabulario","to":"LeyEspanola.Redaccion.EOMF"},{"from":"LeyEspanola.Redaccion.Vocabulario","to":"LeyEspanola.Redaccion.LOPJ"},{"from":"LeyEspanola.Redaccion.Vocabulario","to":"LeyEspanola.Redaccion.LOTC"},{"from":"LeyEspanola.Redaccion.Vocabulario","to":"LeyEspanola.Redaccion.RS"},{"from":"LeyEspanola.Redaccion.LOTC","to":"LeyEspanola.Redaccion"},{"from":"LeyEspanola.Redaccion.EOMF","to":"LeyEspanola.Redaccion"},{"from":"LeyEspanola.Redaccion.LOPJ","to":"LeyEspanola.Redaccion"},{"from":"LeyEspanola.Redaccion.RS","to":"LeyEspanola.Redaccion"}]}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('quod-graph-data').textContent);
+  const REPO = DATA.repo;
+  const COLORS = {
+    nucleo: '#245940',
+    ce: '#46426e',
+    irpf: '#1d3557',
+    redaccion: '#8a5d0e',
+    pruebas: '#7d2935'
+  };
+  const GROUP_NAMES = {
+    nucleo: 'Núcleo compartido',
+    ce: 'Constitución Española',
+    irpf: 'Ley del IRPF',
+    redaccion: 'Redacción BOE',
+    pruebas: 'Pruebas adversariales'
+  };
+
+  // Pipeline conceptual del IRPF (enlazado a los módulos reales de DATA.nodos)
+  const FLOW_NODES = [
+    {id:'LeyEspanola.IRPF.HechoImponible', col:0, row:0, title:'Hecho imponible', sub:'Residencia y ámbito'},
+    {id:'LeyEspanola.IRPF.ImputacionTemporal', col:0, row:1, title:'Imputación temporal', sub:'Ejercicio y devengo'},
+    {id:'LeyEspanola.IRPF.Exenciones', col:0, row:2, title:'Exenciones (art. 7)', sub:'Rentas exentas'},
+    {id:'LeyEspanola.IRPF.Tipos', col:0, row:3, title:'Tipos y céntimos', sub:'Aritmética exacta'},
+
+    {id:'LeyEspanola.IRPF.RendimientosTrabajo', col:1, row:0, title:'Trabajo', sub:'Arts. 17–20'},
+    {id:'LeyEspanola.IRPF.RentasEnEspecie', col:1, row:1, title:'Especie', sub:'Arts. 42–43'},
+    {id:'LeyEspanola.IRPF.CapitalInmobiliario', col:1, row:2, title:'Inmobiliario', sub:'Alquileres e imputación'},
+    {id:'LeyEspanola.IRPF.CapitalMobiliario', col:1, row:3, title:'Mobiliario', sub:'Intereses, dividendos'},
+    {id:'LeyEspanola.IRPF.ActividadesEconomicas', col:1, row:4, title:'Actividades econ.', sub:'Autónomos y módulos'},
+    {id:'LeyEspanola.IRPF.GananciasPatrimoniales', col:1, row:5, title:'Ganancias patrim.', sub:'Transmisiones y reinv.'},
+    {id:'LeyEspanola.IRPF.ValoracionYLoterias', col:1, row:6, title:'Valoración y loterías', sub:'Arts. 40–41 y DA 33'},
+
+    {id:'LeyEspanola.IRPF.BaseImponibleYLiquidable', col:2, row:1, title:'Bases general / ahorro', sub:'Compensación 25 % y red.'},
+    {id:'LeyEspanola.IRPF.Minimos', col:2, row:3, title:'Mínimos personal/fam.', sub:'Arts. 56–61'},
+    {id:'LeyEspanola.IRPF.TributacionConjunta', col:2, row:5, title:'Tributación conjunta', sub:'Arts. 82–84'},
+
+    {id:'LeyEspanola.IRPF.CuotaYEscalas', col:3, row:0.8, title:'Cuota y escalas', sub:'Estatal y autonómica'},
+    {id:'LeyEspanola.IRPF.Deducciones', col:3, row:2.4, title:'Deducciones', sub:'Estatal, maternidad, fam.'},
+    {id:'LeyEspanola.IRPF.RegimenesInternacionales', col:3, row:4.0, title:'Reg. internacionales', sub:'TFI, salida, doble imp.'},
+    {id:'LeyEspanola.IRPF.RegimenesTransitorios', col:3, row:5.6, title:'Transitorios', sub:'DT 2.ª, DT 9.ª, DT 12.ª'},
+
+    {id:'LeyEspanola.IRPF.PagosACuenta', col:4, row:1.2, title:'Pagos a cuenta', sub:'Retenciones y Mod. 130'},
+    {id:'LeyEspanola.IRPF.Gestion', col:4, row:3.0, title:'Gestión y art. 93', sub:'Obligación y Beckham'},
+    {id:'__LIQUIDACION__', col:4, row:4.8, title:'Liquidación E2E', sub:'Fase 1 · API / MCP / Local', future:true}
+  ];
+  const FLOW_EDGES = [
+    ['LeyEspanola.IRPF.HechoImponible','LeyEspanola.IRPF.RendimientosTrabajo'],
+    ['LeyEspanola.IRPF.Exenciones','LeyEspanola.IRPF.RendimientosTrabajo'],
+    ['LeyEspanola.IRPF.ImputacionTemporal','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.RendimientosTrabajo','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.RentasEnEspecie','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.CapitalInmobiliario','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.CapitalMobiliario','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.ActividadesEconomicas','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.GananciasPatrimoniales','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.ValoracionYLoterias','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.BaseImponibleYLiquidable','LeyEspanola.IRPF.CuotaYEscalas'],
+    ['LeyEspanola.IRPF.Minimos','LeyEspanola.IRPF.CuotaYEscalas'],
+    ['LeyEspanola.IRPF.TributacionConjunta','LeyEspanola.IRPF.BaseImponibleYLiquidable'],
+    ['LeyEspanola.IRPF.TributacionConjunta','LeyEspanola.IRPF.CuotaYEscalas'],
+    ['LeyEspanola.IRPF.CuotaYEscalas','LeyEspanola.IRPF.Deducciones'],
+    ['LeyEspanola.IRPF.RegimenesInternacionales','LeyEspanola.IRPF.CuotaYEscalas'],
+    ['LeyEspanola.IRPF.RegimenesTransitorios','LeyEspanola.IRPF.Deducciones'],
+    ['LeyEspanola.IRPF.Deducciones','LeyEspanola.IRPF.PagosACuenta'],
+    ['LeyEspanola.IRPF.PagosACuenta','__LIQUIDACION__'],
+    ['LeyEspanola.IRPF.Gestion','__LIQUIDACION__'],
+    ['LeyEspanola.IRPF.CuotaYEscalas','__LIQUIDACION__']
+  ];
+
+  const byId = Object.fromEntries(DATA.nodos.map(n => [n.id, n]));
+  const counts = DATA.nodos.reduce((acc, n) => { acc[n.grupo] = (acc[n.grupo] || 0) + 1; return acc; }, {});
+  const svg = document.getElementById('graph-svg');
+  const insp = document.getElementById('graph-inspector');
+  const searchEl = document.getElementById('graph-search');
+  const filterWrap = document.getElementById('graph-filters');
+  const modeBtns = Array.from(document.querySelectorAll('[data-gmode]'));
+  const filterBtns = Array.from(document.querySelectorAll('[data-gfilter]'));
+
+  let mode = 'arch';
+  let activeGroup = 'todos';
+  let query = '';
+  let selectedId = 'LeyEspanola.IRPF.CuotaYEscalas';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  function updateInspector(id) {
+    if (id === '__LIQUIDACION__') {
+      insp.innerHTML = `
+        <div class="insp-head">
+          <span class="pill forest">Fase 1 del Roadmap</span>
+          <h3 class="insp-title">Liquidacion.lean (Orquestador)</h3>
+          <div class="insp-path mono">LeyEspanola/IRPF/Liquidacion.lean</div>
+        </div>
+        <p class="insp-desc">Siguiente hito de Quod: encadenar los 20 módulos ya formalizados en una única función <code>Declaracion → Liquidacion</code>, exponer <code>irpf-cli</code>, API REST, servidor MCP sin PII y el binario embebible offline.</p>
+        <dl class="insp-stats">
+          <div><dt>Módulos fuente</dt><dd>20</dd></div>
+          <div><dt>Criterios IRPF</dt><dd>${DATA.irpf_criterios || 54}</dd></div>
+        </dl>
+        <div class="insp-foot">
+          <span class="muted">En planificación</span>
+          <a href="#roadmap">Ver Fase 1 ↓</a>
+        </div>`;
+      return;
+    }
+    const n = byId[id];
+    if (!n) return;
+    const pillCls = n.grupo === 'nucleo' ? 'forest' : n.grupo === 'ce' ? 'slate' : n.grupo === 'irpf' ? 'blue' : n.grupo === 'redaccion' ? 'ochre' : 'burgundy';
+    const mkDeps = (list, empty) => list.length
+      ? '<div class="dep-list">' + list.slice(0, 14).map(d => {
+          const t = byId[d];
+          return `<button type="button" class="dep-chip" data-jump="${d}">${t ? t.label : d}</button>`;
+        }).join('') + (list.length > 14 ? `<span class="dep-chip">+${list.length - 14}</span>` : '') + '</div>'
+      : `<p class="muted" style="font-size:.8rem;margin:.2rem 0 0">${empty}</p>`;
+
+    insp.innerHTML = `
+      <div class="insp-head">
+        <span class="pill ${pillCls}">${GROUP_NAMES[n.grupo] || n.grupo}</span>
+        <h3 class="insp-title">${n.label}</h3>
+        <div class="insp-path mono">${n.fichero}</div>
+      </div>
+      ${n.resumen ? `<p class="insp-desc">${n.resumen}</p>` : ''}
+      <dl class="insp-stats">
+        <div><dt>Teoremas</dt><dd>${n.teoremas}</dd></div>
+        <div><dt>Casos decide</dt><dd>${n.casos}</dd></div>
+        <div><dt>Criterios</dt><dd>${n.criterios}</dd></div>
+        <div><dt>Líneas Lean</dt><dd>${n.lineas}</dd></div>
+      </dl>
+      <div>
+        <div class="kicker" style="margin:0">Importa (${n.imports.length})</div>
+        ${mkDeps(n.imports, 'Módulo base sin imports locales.')}
+      </div>
+      <div>
+        <div class="kicker" style="margin:0">Usado por (${n.usado_por.length})</div>
+        ${mkDeps(n.usado_por, 'Módulo hoja o agregador.')}
+      </div>
+      <div class="insp-foot">
+        <span class="mono muted">${n.defs} defs</span>
+        <a href="${REPO}/blob/main/${n.fichero}" target="_blank" rel="noopener">Abrir en GitHub ↗</a>
+      </div>`;
+
+    insp.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedId = btn.dataset.jump;
+        if (mode === 'flow' && !FLOW_NODES.some(f => f.id === selectedId)) {
+          mode = 'arch';
+          syncControls();
+        }
+        render();
+      });
+    });
+  }
+
+  function renderArch() {
+    svg.setAttribute('viewBox', '0 0 1240 660');
+    svg.innerHTML = '';
+
+    // Cuadros de zona arquitectónica (lámina técnica)
+    const zones = [
+      {x: 16,   y: 42,  w: 210, h: 602, hx: 121,  hy: 26, title: `01 · NÚCLEO (${counts.nucleo || 0})`},
+      {x: 242,  y: 42,  w: 346, h: 602, hx: 415,  hy: 26, title: `02 · CONSTITUCIÓN (${counts.ce || 0})`},
+      {x: 604,  y: 42,  w: 434, h: 602, hx: 821,  hy: 26, title: `03 · LEY DEL IRPF (${counts.irpf || 0})`},
+      {x: 1054, y: 42,  w: 170, h: 366, hx: 1139, hy: 26, title: `04 · REDACCIÓN (${counts.redaccion || 0})`}
+    ];
+    zones.forEach(z => {
+      svg.appendChild(el('rect', {x: z.x, y: z.y, width: z.w, height: z.h, class: 'arch-zone'}));
+      svg.appendChild(el('text', {x: z.hx, y: z.hy, 'text-anchor': 'middle', class: 'col-hdr'}, z.title));
+    });
+    svg.appendChild(el('rect', {x: 1054, y: 424, width: 170, height: 220, class: 'arch-zone'}));
+    svg.appendChild(el('text', {x: 1139, y: 444, 'text-anchor': 'middle', class: 'sub-hdr'}, `05 · PRUEBAS (${counts.pruebas || 0})`));
+
+    const visibleSet = new Set(DATA.nodos.filter(n => {
+      if (activeGroup !== 'todos' && n.grupo !== activeGroup) return false;
+      if (query && !(n.label.toLowerCase().includes(query) || n.id.toLowerCase().includes(query))) return false;
+      return true;
+    }).map(n => n.id));
+
+    const sel = byId[selectedId];
+    const neighbors = new Set();
+    if (sel) {
+      sel.imports.forEach(i => neighbors.add(i));
+      sel.usado_por.forEach(u => neighbors.add(u));
+    }
+    const highlight = Boolean(sel && visibleSet.has(selectedId));
+    svg.classList.toggle('dimmed', highlight);
+
+    const gEdges = el('g');
+    DATA.aristas.forEach(a => {
+      if (!visibleSet.has(a.from) || !visibleSet.has(a.to)) return;
+      const p1 = byId[a.from], p2 = byId[a.to];
+      let d;
+      if (Math.abs(p2.x - p1.x) < 16) {
+        const arc = Math.min(26, 12 + Math.abs(p2.y - p1.y) * 0.12);
+        d = `M ${p1.x} ${p1.y} C ${p1.x - arc} ${p1.y}, ${p2.x - arc} ${p2.y}, ${p2.x} ${p2.y}`;
+      } else {
+        const dx = (p2.x - p1.x) * 0.42;
+        d = `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+      }
+      let cls = 'edge';
+      if (highlight && a.to === selectedId) cls += ' in';
+      else if (highlight && a.from === selectedId) cls += ' out';
+      gEdges.appendChild(el('path', {d, class: cls}));
+    });
+    svg.appendChild(gEdges);
+
+    const gNodes = el('g');
+    DATA.nodos.forEach(n => {
+      if (!visibleSet.has(n.id)) return;
+      const isAct = n.id === selectedId;
+      const isNei = neighbors.has(n.id);
+      const cls = 'node' + (isAct ? ' active' : isNei ? ' neighbor' : '');
+      const r = Math.max(5.5, Math.min(11.5, 5 + Math.sqrt(n.teoremas + n.casos * 0.35) * 0.38));
+      const g = el('g', {class: cls, transform: `translate(${n.x},${n.y})`, tabindex: 0, role: 'button', 'aria-label': n.id});
+      const hitW = Math.min(185, Math.max(90, n.label.length * 6.8 + 26));
+      g.appendChild(el('rect', {x: -14, y: -15, width: hitW, height: 30, fill: 'transparent'}));
+      const col = COLORS[n.grupo] || '#1d3557';
+      g.appendChild(el('circle', {r, fill: isAct ? col : '#ffffff', stroke: col}));
+      g.appendChild(el('text', {x: r + 7, y: 4}, n.label));
+      const pick = () => { selectedId = n.id; render(); };
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+      gNodes.appendChild(g);
+    });
+    svg.appendChild(gNodes);
+  }
+
+  function renderFlow() {
+    svg.setAttribute('viewBox', '0 0 1240 660');
+    svg.innerHTML = '';
+    const colX = [36, 278, 520, 762, 1004];
+    const colW = 200, boxH = 58;
+    const hdrs = ['01 · ÁMBITO', '02 · FUENTES DE RENTA', '03 · BASES Y MÍNIMOS', '04 · CUOTAS Y AJUSTES', '05 · RESULTADO'];
+    hdrs.forEach((h, i) => {
+      svg.appendChild(el('rect', {x: colX[i] - 8, y: 42, width: colW + 16, height: 602, class: 'arch-zone'}));
+      svg.appendChild(el('text', {x: colX[i] + colW/2, y: 26, 'text-anchor': 'middle', class: 'col-hdr'}, h));
+    });
+
+    const pos = {};
+    FLOW_NODES.forEach(fn => {
+      const yStep = fn.col === 0 ? 126 : 80;
+      const yOff = fn.col === 0 ? 104 : 68;
+      const y = yOff + fn.row * yStep;
+      pos[fn.id] = {x: colX[fn.col], y, cx: colX[fn.col] + colW/2, cy: y + boxH/2};
+    });
+
+    const neighbors = new Set();
+    FLOW_EDGES.forEach(([a, b]) => {
+      if (a === selectedId) neighbors.add(b);
+      if (b === selectedId) neighbors.add(a);
+    });
+    const highlight = Boolean(pos[selectedId]);
+    svg.classList.toggle('dimmed', highlight);
+
+    const gEdges = el('g');
+    FLOW_EDGES.forEach(([a, b]) => {
+      const p1 = pos[a], p2 = pos[b];
+      if (!p1 || !p2) return;
+      const x1 = p1.x + colW, y1 = p1.cy, x2 = p2.x, y2 = p2.cy;
+      const dx = Math.max(28, (x2 - x1) * 0.5);
+      const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      let cls = 'edge';
+      if (highlight && b === selectedId) cls += ' in';
+      else if (highlight && a === selectedId) cls += ' out';
+      gEdges.appendChild(el('path', {d, class: cls}));
+    });
+    svg.appendChild(gEdges);
+
+    const gNodes = el('g');
+    FLOW_NODES.forEach(fn => {
+      const p = pos[fn.id];
+      const real = byId[fn.id];
+      const isAct = fn.id === selectedId;
+      const isNei = neighbors.has(fn.id);
+      const cls = 'node' + (isAct ? ' active' : isNei ? ' neighbor' : '');
+      const g = el('g', {class: cls, transform: `translate(${p.x},${p.y})`, tabindex: 0, role: 'button', 'aria-label': fn.title});
+      const stroke = fn.future ? '#245940' : (isAct ? '#141413' : '#1d3557');
+      g.appendChild(el('rect', {width: colW, height: boxH, class: 'flow-box' + (fn.future ? ' future' : ''), stroke}));
+      g.appendChild(el('text', {x: 12, y: 23, style: 'font-size:12.5px;font-weight:600;fill:#141413;stroke:none'}, fn.title));
+      const meta = real ? `${real.teoremas} teo · ${real.criterios} crit` : fn.sub;
+      g.appendChild(el('text', {x: 12, y: 42, style: `font-size:10.5px;fill:${fn.future ? '#245940' : '#57554e'};stroke:none`}, meta));
+      const pick = () => { selectedId = fn.id; render(); };
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+      gNodes.appendChild(g);
+    });
+    svg.appendChild(gNodes);
+  }
+
+  function syncControls() {
+    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gmode === mode)));
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gfilter === activeGroup)));
+    filterWrap.style.display = mode === 'arch' ? 'flex' : 'none';
+    searchEl.style.display = mode === 'arch' ? 'block' : 'none';
+  }
+
+  function render() {
+    syncControls();
+    if (mode === 'arch') renderArch();
+    else renderFlow();
+    updateInspector(selectedId);
+  }
+
+  modeBtns.forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.gmode;
+    if (mode === 'flow' && !FLOW_NODES.some(f => f.id === selectedId)) selectedId = 'LeyEspanola.IRPF.CuotaYEscalas';
+    render();
+  }));
+  filterBtns.forEach(b => b.addEventListener('click', () => {
+    activeGroup = b.dataset.gfilter;
+    render();
+  }));
+  searchEl.addEventListener('input', () => {
+    query = searchEl.value.trim().toLowerCase();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

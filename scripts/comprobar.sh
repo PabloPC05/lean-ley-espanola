@@ -101,6 +101,9 @@ python3 -I scripts/redaccion.py candidatos || fallo=1
 python3 -I scripts/redaccion.py veredictos || fallo=1
 python3 -I scripts/redaccion.py lean --check || fallo=1
 
+echo "== Landing sincronizada con el estado actual (landing/index.html y landing/estado.json)"
+python3 -I scripts/landing.py --check || fallo=1
+
 echo "== Tests de los scripts"
 python3 -m unittest discover -s scripts/tests -q || fallo=1
 
