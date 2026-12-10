@@ -536,14 +536,20 @@ example :
       (Minimos.prorrateo (Minimos.minimoPorDiscapacidad {} Minimos.hijosDelEjemploDeLaAeat [])
         dosProgenitores).headD 0 = euros 11600 := by decide
 
-/-- Caso 17. Los incrementos por edad del art. 57.2: 5.550 de base, 1.150 por encima de 65 años y 1.400
-más por encima de 75, que es lo que publica el cuadro de mínimos de la AEAT («+ 1.150 euros anuales,
-mayor de 65 años»).
+/-- Caso 17. Los incrementos por edad del art. 57.2: 5.550 de base, 1.150 desde los 65 años y 1.400 más
+desde los 75, que es lo que publica el cuadro de mínimos de la AEAT («+ 1.150 euros anuales, mayor de 65
+años»). La frontera es la edad cumplida, la lectura de la AEAT que adopta
+`Minimos.Criterios.incrementoDesdeEdadCumplida`: con 65 años al devengo el mínimo ya es 6.700, mientras
+que con la lectura literal del «superior a 65 años» seguiría en 5.550 hasta los 66
+(`Minimos.edadDelIncremento`).
 
-Fuente: AEAT, Manual práctico de Renta 2024, «Cuadro comparativo de los importes de los mínimos
-personales y familiares»
-https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html -/
-example : Minimos.minimoDelContribuyente 65 = euros 5550 := by decide
+Fuente: LIRPF arts. 57.1 y 57.2 (BOE-A-2006-20764); AEAT, Manual práctico de Renta 2024, «Cuadro
+comparativo de los importes de los mínimos personales y familiares»
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/minimo-autonomico-personal-familiar/cuadro-minimos-personales-familiares-estatal-autonomicos.html
+y, para la frontera de edad, Manual práctico de Renta 2025, «Mínimo del contribuyente», que aplica los
+incrementos a los «contribuyentes de edad igual o superior a 65 años o a 75 años»
+https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html -/
+example : Minimos.minimoDelContribuyente 65 = euros 6700 := by decide
 
 /-- Caso 17: con 66 años, 6.700 euros. -/
 example : Minimos.minimoDelContribuyente 66 = euros 6700 := by decide

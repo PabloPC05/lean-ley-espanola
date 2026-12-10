@@ -33,10 +33,12 @@ import LeyEspanola.CE.Disposiciones
 import LeyEspanola.CE.TituloX
 import LeyEspanola.CE.Integracion
 import LeyEspanola.CE.Flujos
+import LeyEspanola.CE.Conceptos.Ciudadano
 import LeyEspanola.Pruebas.AdversarialesB
 import LeyEspanola.Pruebas.AdversarialesA
 import LeyEspanola.IRPF
 import LeyEspanola.Pruebas.AdversarialesIRPF
+import LeyEspanola.Pruebas.ValidacionExternaIRPF
 import LeyEspanola.Redaccion
 import LeyEspanola.Pruebas.AdversarialesRIRPF
 import LeyEspanola.LGT
