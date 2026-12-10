@@ -1,0 +1,1221 @@
+# Tareas reservadas por luffy
+
+Actualizado: 2026-12-10 00:58
+Rama en luffy: `luffy` (`~/Developer/lean-ley-espanola`)
+
+Bloques asignados a luffy: `a1-a8`, `f1-f4`, `s3`, `s5`.
+Total reservadas actualmente: **1157 tareas**.
+
+## a1.tareas.json (46 tareas)
+
+- `a1-001` — `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean` — Andalucía, arts. 2 y DA 1.ª: concepto de vivienda habitual y base máxima de 9.040 €
+- `a1-002` — `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean` — Andalucía, art. 3, art. 8 y DA 2.ª: persona con discapacidad y municipios con problemas de despoblación
+- `a1-003` — `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean` — Andalucía, arts. 4 a 7: familia monoparental, familia numerosa y víctimas de violencia doméstica y del terrorismo
+- `a1-004` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 9.1 a 9.3: 6 % por vivienda habitual protegida o del adquirente menor de 35 años
+- `a1-005` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 9.4 a 9.6: divorcio, viviendas anteriores y concepto de rehabilitación
+- `a1-006` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Andalucía, art. 10.3 y 10.4: requisito en tributación conjunta y reparto del alquiler
+- `a1-007` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Andalucía, art. 11.4 y 11.6: reparto por partes iguales y régimen del acogimiento familiar
+- `a1-008` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 12: deducción de 600 € por adopción internacional
+- `a1-009` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 13: familia monoparental y ascendientes mayores de 75 años
+- `a1-010` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Andalucía, art. 14.2 y 14.4: hermanos huérfanos y reparto de la deducción por familia numerosa
+- `a1-011` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Andalucía, art. 15.2, 2 bis, 3 y 5: qué gasto educativo es deducible y quién deduce
+- `a1-012` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 16: deducción de 150 € para contribuyentes con discapacidad
+- `a1-013` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 17: 100 € por cónyuge o pareja de hecho con discapacidad del 65 %
+- `a1-014` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean` — Andalucía, art. 18: asistencia a personas con discapacidad y cotización del empleado de hogar
+- `a1-015` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Andalucía, art. 19: requisitos de la ayuda doméstica e incompatibilidad con el art. 18.3
+- `a1-016` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean` — Andalucía, art. 20: inversión en acciones y participaciones sociales (20 % y 50 %)
+- `a1-017` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean` — Andalucía, art. 21: gastos de defensa jurídica de la relación laboral
+- `a1-018` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean` — Andalucía, art. 22: donativos con finalidad ecológica
+- `a1-019` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean` — Andalucía, art. 22 ter: gastos veterinarios y perros de asistencia
+- `a1-020` — `LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean` — Andalucía, art. 22 quater: familias con enfermedad celíaca diagnosticada
+- `a1-021` — `LeyEspanola/Territorial/MinimosAutonomicosCompletos.lean` — Andalucía, art. 23 bis 3 y 4: mínimos autonómicos por ascendientes y por discapacidad
+- `a1-022` — `LeyEspanola/Territorial/IntegracionIRPFAutonomico.lean` — Andalucía: total agregado del catálogo y cuota líquida autonómica del art. 77 LIRPF
+- `a1-023` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 000-2: tributos cedidos con facultades normativas
+- `a1-024` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-2: tercer hijo y sucesivos, con el umbral calculado tras restar los mínimos
+- `a1-025` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-3: 200 € por hijo con discapacidad igual o superior al 33 %
+- `a1-026` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-4: 600 € por adopción internacional
+- `a1-027` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-5: 150 € por el cuidado de personas dependientes
+- `a1-028` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-6: 20 % por donaciones ecológicas y de I+D, con el límite del 10 % de la cuota
+- `a1-029` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-7: 3 % por vivienda habitual de víctimas del terrorismo
+- `a1-030` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, arts. 110-8 y 110-9: inversión en el segmento de empresas en expansión del MAB y en entidades nuevas
+- `a1-031` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-10: 5 % por vivienda habitual en núcleos rurales o análogos
+- `a1-032` — `LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean` — Aragón, art. 110-11: libros de texto y material escolar con sus seis tramos
+- `a1-033` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-12: 10 % por arrendamiento vinculado a dación en pago (y corrección del módulo actual)
+- `a1-034` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-13: 30 % por arrendamiento de vivienda social (deducción del arrendador)
+- `a1-035` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-14: 75 € para mayores de 70 años
+- `a1-036` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, arts. 110-16 y 110-17: tramo reforzado, prorrateo, incompatibilidad y límite de 125 € de guardería
+- `a1-037` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-19: 20 % por inversión en entidades de la economía social
+- `a1-038` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-20: abonos de transporte público, condicionada al reglamento
+- `a1-039` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-21: 25 % por clases de apoyo o refuerzo
+- `a1-040` — `LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean` — Aragón, art. 110-22: 25 % por formación para la autonomía y la vida independiente
+- `a1-041` — `LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean` — Aragón, art. 160-1: régimen especial de fiscalidad diferenciada (rangos VIII, IX y X)
+- `a1-042` — `LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean` — Aragón, art. 160-2 apartados 1 a 7: incrementos del 20 %, 300 € y 7,5 % de las deducciones
+- `a1-043` — `LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean` — Aragón, art. 160-2 apartados 8 y 9: 600 € por residencia en asentamiento de rango X
+- `a1-044` — `LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean` — Aragón, DA 2.ª: medio de pago exigido a todas las deducciones
+- `a1-045` — `LeyEspanola/Territorial/IntegracionIRPFAutonomico.lean` — Aragón: total agregado del catálogo y cuota líquida autonómica del art. 77 LIRPF
+- `a1-046` — `LeyEspanola/Pruebas/AdversarialesAndaluciaAragon.lean` — Pruebas adversariales de la capa autonómica de Andalucía y Aragón
+
+## a2.tareas.json (29 tareas)
+
+- `a2-001` — `LeyEspanola/Territorial/MinimosIRPFAsturias.lean` — Estructura de mínimos autonómicos con ascendientes y discapacidad + arts. 2 quater y 2 quinquies de Asturias
+- `a2-002` — `LeyEspanola/Territorial/IRPFAutonomicoNorte.lean` — Art. 2 ter.2 asturiano: aumento de 3.080 € por menor de tres años en la adopción y el acogimiento
+- `a2-003` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Marco común de las deducciones asturianas + arts. 3 y 4 (acogimiento de mayores y vivienda de personas con discapacidad)
+- `a2-004` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 6 y 7.5 a 7.7 de Asturias: vivienda protegida con remanente de tres ejercicios y prorrateo del alquiler
+- `a2-005` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 9 a 13 de Asturias: adopción internacional, partos múltiples, familia numerosa completa, monoparental y acogimiento de menores
+- `a2-006` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 y 14 ter de Asturias: certificación forestal sostenible y libros de texto con tramos por base
+- `a2-007` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 bis y 14 quáter de Asturias: centros de 0 a 3 años y segundo hijo en concejos en riesgo de despoblamiento
+- `a2-008` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 quinquies y 14 sexies de Asturias: autónomos y transporte público en concejos en riesgo de despoblamiento
+- `a2-009` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 septies y 14 octies de Asturias: formación de trabajos cualificados y traslado del domicilio fiscal
+- `a2-010` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 decies y 14 undecies de Asturias: vivienda en concejos en riesgo de despoblamiento y vehículos eléctricos
+- `a2-011` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 duodecies, 14 terdecies y 14 septendecies de Asturias: cuidado de descendientes, emancipación y orfandad por accidente laboral
+- `a2-012` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 quaterdecies, 14 quindecies y 14 novodecies de Asturias: ELA, gastos de arrendamiento y celiaquía
+- `a2-013` — `LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean` — Arts. 14 sexdecies y 14 octodecies de Asturias: gastos vitales de los jóvenes e inversión en acciones de nuevas entidades
+- `a2-014` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — Completar el art. 7.3 asturiano: familias numerosas, monoparentales y víctimas de violencia de género
+- `a2-015` — `LeyEspanola/Territorial/LiquidacionIRPFAsturias.lean` — Integración de Asturias: cuota líquida autonómica con las 27 deducciones y su orden de aplicación
+- `a2-016` — `LeyEspanola/Territorial/MinimosIRPFIllesBalears.lean` — Art. 2.c y 2.d de Illes Balears: incremento del 10 % de los mínimos por ascendientes y por discapacidad
+- `a2-017` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Marco de las deducciones baleares + arts. 3 y 3 ter: sostenibilidad de la vivienda y subvenciones por emergencia
+- `a2-018` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Art. 3 bis balear completo: colectivos del tramo del 20 % y incremento del 20 % y 30 % de los límites de renta
+- `a2-019` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Arts. 4, 4 bis y 4 ter baleares: libros de texto, idiomas extranjeros y estudios superiores fuera de la isla
+- `a2-020` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Arts. 4 quater, 4 quinquies y 4 sexties baleares: deducciones del arrendador y de la vivienda
+- `a2-021` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Arts. 5, 5 bis, 5 ter, 5 quater y 5 quinquies baleares: donaciones y mecenazgo con topes sobre la cuota
+- `a2-022` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Arts. 6 y 6 quinquies baleares: declarantes con discapacidad y gastos de mayores o personas con discapacidad
+- `a2-023` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Art. 6 bis balear: tramo del 50 % con tope de 900 € y requisitos de actividad de los progenitores
+- `a2-024` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — Art. 6 ter balear: corregir las cuantías de 2025 y añadir los incrementos y el prorrateo entre progenitores
+- `a2-025` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Art. 6 quater balear: deducción por adopción
+- `a2-026` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Art. 6 sexties balear: deducción por gastos derivados de la ELA
+- `a2-027` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Arts. 7, 7 bis y 7 ter baleares: acciones de nuevas entidades, autoocupación y plazas de difícil cobertura
+- `a2-028` — `LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean` — Art. 3 sexties balear: ayudas a las personas afectadas por la talidomida, con efectos desde 2023
+- `a2-029` — `LeyEspanola/Territorial/LiquidacionIRPFIllesBalears.lean` — Integración de Illes Balears: cuota líquida autonómica, orden del art. 6 ter.7 e incompatibilidades
+
+## a3.tareas.json (24 tareas)
+
+- `a3-001` — `LeyEspanola/Territorial/MinimosIRPFCanarias.lean (nuevo)` — Canarias: mínimos por ascendientes y por discapacidad del art. 18 quater, apartados Tres y Cuatro
+- `a3-002` — `LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)` — Canarias: núcleo del sujeto autonómico y deducciones por donaciones (arts. 3 y 4)
+- `a3-003` — `LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)` — Canarias: donaciones culturales, deportivas y de investigación (art. 4 bis) y donaciones a entidades sin ánimo de lucro (art. 4 ter)
+- `a3-004` — `LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)` — Canarias: restauración de bienes de interés cultural (art. 6) y límite conjunto del art. 14 quater
+- `a3-005` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)` — Canarias: discapacidad del hijo nacido (art. 10.1.b), prorrateo y tope de guardería por hijo (arts. 10.1.c-e y 12.1-12.3)
+- `a3-006` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)` — Canarias: discapacidad y mayores de 65 (art. 11), acogimiento de menores (art. 11 bis) y familias monoparentales (art. 11 ter)
+- `a3-007` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)` — Canarias: familia numerosa con discapacidad (art. 13.1, párrafo segundo) y prorrateo del art. 13.2
+- `a3-008` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)` — Canarias: estudios superiores y no superiores (arts. 7 y 7 bis) y traslado de residencia a otra isla (art. 8)
+- `a3-009` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasVivienda.lean (nuevo)` — Canarias: inversión en vivienda habitual (art. 14) y rehabilitación energética (art. 14 bis)
+- `a3-010` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasVivienda.lean (nuevo)` — Canarias: obras de adecuación por discapacidad (art. 14 ter), arrendamiento por dación en pago (art. 15 bis) y adecuación de inmueble arrendado (art. 15 ter)
+- `a3-011` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasRentas.lean (nuevo)` — Canarias: inversión en acciones de nuevas entidades (art. 9) y primas de seguros de impago (art. 15 quater)
+- `a3-012` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasRentas.lean (nuevo)` — Canarias: puesta en arrendamiento (art. 16), desempleados (art. 16 bis), gasto de enfermedad (art. 16 ter), familiares con discapacidad (art. 16 quater) y empleados de hogar (art. 16 quinquies)
+- `a3-013` — `LeyEspanola/Territorial/DeduccionesIRPFCanariasLimites.lean (nuevo)` — Canarias: reglas de cierre del capítulo (arts. 2.3, 2.4, 17 y 18) e integración en la cuota líquida
+- `a3-014` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — Canarias: corregir el límite de la tributación conjunta del alquiler (art. 15.1.a)
+- `a3-015` — `LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)` — Cantabria: sujeto autonómico, cuarta variante del alquiler (art. 2.1.a) y deducción por nacimiento en los tres ejercicios (art. 2.10)
+- `a3-016` — `LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)` — Cantabria: cuidado de familiares (art. 2.2), acogimiento familiar (art. 2.5) y familias monoparentales (art. 2.9)
+- `a3-017` — `LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)` — Cantabria: gastos de educación (art. 2.13) y ayuda doméstica (art. 2.14)
+- `a3-018` — `LeyEspanola/Territorial/DeduccionesIRPFCantabriaVivienda.lean (nuevo)` — Cantabria: obras de mejora (art. 2.3), traslado por motivos laborales (art. 2.11.3), residencia en municipio en despoblamiento (art. 2.11.5) y viviendas vacías (art. 2.17)
+- `a3-019` — `LeyEspanola/Territorial/DeduccionesIRPFCantabriaFamiliaYDespoblamiento.lean (nuevo)` — Cantabria: guardería en municipio en despoblamiento (art. 2.11.2) y traslado por razón de estudios (art. 2.11.4)
+- `a3-020` — `LeyEspanola/Territorial/DeduccionesIRPFCantabriaPatrimonioYEmpresa.lean (nuevo)` — Cantabria: donativos (art. 2.4), inversión en nuevas entidades (art. 2.6), gastos de enfermedad (art. 2.7) y economía social (art. 2.12)
+- `a3-021` — `LeyEspanola/Territorial/DeduccionesIRPFCantabriaPatrimonioYEmpresa.lean (nuevo)` — Cantabria: inversiones de nuevos contribuyentes procedentes del extranjero (art. 2.15) y gastos de desplazamiento de nuevos residentes (art. 2.16)
+- `a3-022` — `LeyEspanola/Territorial/DeduccionesIRPFCantabriaLimites.lean (nuevo)` — Cantabria: incompatibilidades, tope de la cuota íntegra autonómica e integración en la cuota líquida
+- `a3-023` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — Canarias: citar el art. 17 en `Sujeto.baseImponible` y fijar el significado de «renta»
+- `a3-024` — `LeyEspanola/Pruebas/AdversarialesIRPFCanariasCantabria.lean (nuevo)` — Pruebas adversariales conjuntas de Canarias y Cantabria
+
+## a4.tareas.json (24 tareas)
+
+- `a4-001` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM: vocabulario de la capa de deducciones autonómicas (sujeto, base y orden de aplicación)
+- `a4-002` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM art. 2 bis: deducción por familia monoparental
+- `a4-003` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM art. 3: libros de texto, idiomas y otros gastos de educación con sus tramos de tope
+- `a4-004` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 4, 5 y 6: discapacidad del contribuyente y de ascendientes o descendientes, y mayores de 75 años
+- `a4-005` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 7 y 8: acogimiento familiar no remunerado de menores y de mayores de 65 o discapacitados
+- `a4-006` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 9 bis a 9 quinquies: las otras cuatro modalidades de deducción por arrendamiento
+- `a4-007` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 10, 11 y 11 bis: donaciones a la cooperación, a la I+D+i y al patrimonio cultural
+- `a4-008` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 12, 12 bis y 12 ter: intereses de primera vivienda, residencia rural y adquisición rural
+- `a4-009` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 12 quater, 12 sexies y 12 septies: traslado de residencia, inversión en sociedades y economía social
+- `a4-010` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM arts. 12 octies y 12 nonies: ahorro-inversión para la primera vivienda y perros de asistencia
+- `a4-011` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean` — CLM art. 13: límite de base del apartado 2, incompatibilidades del apartado 3 y prorrateo del apartado 4
+- `a4-012` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — CLM: cerrar el límite del art. 13.2 y la resta del mínimo por descendientes en la instancia ya formalizada
+- `a4-013` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL: vocabulario de la capa de deducciones y enumeración del art. 2
+- `a4-014` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 3: deducción por familia numerosa con escala por número de descendientes
+- `a4-015` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 4: deducciones por nacimiento o adopción en todas sus modalidades
+- `a4-016` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 5: cuidado de hijos menores, empleada del hogar y cuotas a la Seguridad Social
+- `a4-017` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 6: deducción por discapacidad del contribuyente
+- `a4-018` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 7.1 a 7.3: vivienda habitual de jóvenes en el medio rural, rehabilitación subvencionada y rehabilitación para alquiler
+- `a4-019` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 8: deducción para el fomento del emprendimiento
+- `a4-020` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 9: patrimonio cultural y natural, donaciones, I+D+i y movilidad sostenible
+- `a4-021` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL art. 10: normas comunes de las deducciones (límite de base, definiciones y regularización)
+- `a4-022` — `LeyEspanola/Territorial/MinimosAutonomicosCastillaYLeon.lean` — CyL art. 1 bis: mínimos personales y familiares completos de Castilla y León
+- `a4-023` — `LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean` — CyL DT 5.ª: deducción por adquisición de vivienda de nueva construcción para residencia habitual
+- `a4-024` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — CyL: cerrar el límite del art. 10.1 y la minoración del art. 7.5 en la instancia ya formalizada
+
+## a5.tareas.json (23 tareas)
+
+- `a5-000` — `fuentes/es/BOE-A-2024-6951.md y fuentes/es/BOE-A-2018-8159.md` — Incorporar a fuentes/ las dos normas autonómicas del IRPF de Cataluña y Extremadura
+- `a5-001` — `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` — Corregir el límite de base imponible de los arts. 6.f) y 9.1.f) y el tope por unidad familiar del art. 6 de Extremadura
+- `a5-002` — `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViolenciaMachista.lean` — Formalizar el art. 612-11 de Cataluña: alquiler de la vivienda habitual de víctimas de violencia machista
+- `a5-003` — `LeyEspanola/Territorial/DeduccionesIRPFCatalunaCooperativas.lean` — Formalizar el art. 612-12 de Cataluña: inversión en sociedades cooperativas agrarias y de vivienda
+- `a5-004` — `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean` — Formalizar el art. 613-1 de Cataluña: tramo autonómico de la deducción por inversión en vivienda habitual
+- `a5-005` — `LeyEspanola/Territorial/DeduccionesIRPFCatalunaPagadorMultiple.lean` — Formalizar el art. 612-10 de Cataluña: deducción por tener más de un pagador
+- `a5-006` — `LeyEspanola/Territorial/LiquidacionIRPFCataluna.lean` — Integrar las deducciones catalanas en la liquidación y en la casilla [0564]
+- `a5-007` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraConceptos.lean` — Formalizar el art. 13 de Extremadura: conceptos comunes de las deducciones
+- `a5-008` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraTrabajoYViudedad.lean` — Formalizar los arts. 2 y 7 de Extremadura: trabajo dependiente y viudedad
+- `a5-009` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraHijosYEscolar.lean` — Formalizar los arts. 3 y 10 de Extremadura: partos múltiples y material escolar
+- `a5-010` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraAcogimientoYDiscapacidad.lean` — Formalizar los arts. 4 y 5 de Extremadura: acogimiento de menores y cuidado de familiares con discapacidad
+- `a5-011` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraViviendaJovenes.lean` — Formalizar el art. 8 de Extremadura: adquisición de vivienda para jóvenes y víctimas del terrorismo
+- `a5-012` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraViviendaRuralEIntereses.lean` — Formalizar los arts. 11 bis y 11 quater de Extremadura: vivienda habitual en zonas rurales e intereses para jóvenes
+- `a5-013` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraInversionSocietaria.lean` — Formalizar el art. 11 de Extremadura: inversión en acciones y participaciones sociales
+- `a5-014` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraViviendasVacias.lean` — Formalizar el art. 9 bis de Extremadura: deducción para arrendadores de viviendas vacías
+- `a5-015` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraRehabilitacionRural.lean` — Formalizar los arts. 9 ter y 9 quater.3 de Extremadura: rehabilitación de viviendas rurales y concepto de núcleo de población
+- `a5-016` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraDonaciones.lean` — Formalizar el art. 11 quinquies de Extremadura: donaciones a entidades culturales y patrocinio de deportistas
+- `a5-017` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraTrasladoResidencia.lean` — Formalizar el art. 11 sexies de Extremadura: deducción por trasladar la residencia habitual
+- `a5-018` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraELA.lean` — Formalizar los arts. 11 septies y 11 octies de Extremadura: ayudas y enfermos de ELA
+- `a5-019` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraMunicipiosPequenos.lean` — Formalizar el art. 11 ter de Extremadura: deducción por residencia en municipios de menos de 3.000 habitantes
+- `a5-020` — `LeyEspanola/Territorial/DeduccionesIRPFExtremaduraLimitesYCompatibilidades.lean` — Formalizar los arts. 12 y 12 bis de Extremadura: incompatibilidades, cuota no negativa y elevación de límites
+- `a5-021` — `LeyEspanola/Territorial/LiquidacionIRPFExtremadura.lean` — Integrar las deducciones extremeñas en la liquidación y en la casilla [0564]
+- `a5-022` — `LeyEspanola/AEAT/CasillasModelo100AutonomicasCatalunaYExtremadura.lean` — Volcar las deducciones autonómicas de Cataluña y Extremadura a las casillas del anexo B del modelo 100
+
+## a6.tareas.json (25 tareas)
+
+- `a6-001` — `LeyEspanola/Territorial/IRPFAutonomico.lean` — Capa paramétrica: mínimos autonómicos por ascendientes y por discapacidad en ParametrosIRPFAutonomico
+- `a6-002` — `LeyEspanola/Territorial/MinimosIRPFGalicia.lean` — Galicia: mínimos propios por ascendientes (art. 4 bis.3) y por discapacidad (art. 4 bis.4)
+- `a6-003` — `LeyEspanola/Territorial/MinimosIRPFMadrid.lean` — Madrid: mínimos propios por ascendientes (art. 2 ter) y por discapacidad (art. 2 quater)
+- `a6-004` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaFamilia.lean` — Galicia art. 5.Cuatro (acogimiento) y art. 5.Seis (mayores de 65 con discapacidad que precisan ayuda de terceras personas)
+- `a6-005` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaInversiones.lean` — Galicia art. 5.Nueve y art. 5.Diez: inversión en entidades nuevas o de reciente creación y su financiación
+- `a6-006` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaInversionesBolsa.lean` — Galicia art. 5.Once (inversión en el MAB) y art. 5.Veintiuno (proyectos de especial interés público, social o económico)
+- `a6-007` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaEnergiaYCentrosHistoricos.lean` — Galicia art. 5.Trece (instalaciones de climatización y agua caliente con renovables) y art. 5.Catorce (rehabilitación en centros históricos)
+- `a6-008` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaViviendaVacuaYAldeas.lean` — Galicia art. 5.Veinte (aldeas modelo) y art. 5.Veintidós (adecuación de un inmueble vacío para arrendarlo)
+- `a6-009` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaArrendamientoVacio.lean` — Galicia art. 5.Veintitrés: deducción por el arrendamiento de viviendas vacías
+- `a6-010` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaActividadesAgrarias.lean` — Galicia art. 5.Quince: deducción por inversión en empresas que desarrollen actividades agrarias
+- `a6-011` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaSubvenciones.lean` — Galicia arts. 5.Dieciséis, 5.Diecinueve, 5.Veinticuatro y 5.Veintiséis: deducciones por subvenciones calculadas con los tipos medios de gravamen
+- `a6-012` — `LeyEspanola/Territorial/DeduccionesIRPFGaliciaLibrosDeTexto.lean` — Galicia art. 5.Veinticinco: deducción por libros de texto y material escolar, con la ventana de 2025 de la DA 5.ª de la Ley 5/2025
+- `a6-013` — `LeyEspanola/Territorial/DeduccionesIRPFGalicia.lean` — Actualizar el docstring de DeduccionesIRPFGalicia: qué queda formalizado y qué no, y la vigencia retroactiva de la Ley 5/2025
+- `a6-014` — `LeyEspanola/Territorial/DeduccionesIRPFMadrid.lean` — Madrid: extender el catálogo Precepto a las 23 deducciones de 2025 y corregir la lista de letras del docstring
+- `a6-015` — `LeyEspanola/Territorial/DeduccionesIRPFMadridFamilia.lean` — Madrid art. 5 (adopción internacional) y art. 7 bis (cuidado de ascendientes)
+- `a6-016` — `LeyEspanola/Territorial/DeduccionesIRPFMadridDespoblacion.lean` — Madrid arts. 10 bis y 10 ter: cambio de residencia y adquisición de vivienda en municipios en riesgo de despoblación, con el ayudante de prorrateo por décimas
+- `a6-017` — `LeyEspanola/Territorial/DeduccionesIRPFMadridViviendaPorNacimiento.lean` — Madrid art. 13: adquisición de vivienda habitual por nacimiento o adopción de hijos
+- `a6-018` — `LeyEspanola/Territorial/DeduccionesIRPFMadridArrendador.lean` — Madrid art. 8 bis (gastos del arrendador) y art. 8 ter (arrendamiento de viviendas vacías)
+- `a6-019` — `LeyEspanola/Territorial/DeduccionesIRPFMadridDonativos.lean` — Madrid art. 9 (donativos a fundaciones y clubes deportivos) con el límite del art. 18.3
+- `a6-020` — `LeyEspanola/Territorial/DeduccionesIRPFMadridIntereses.lean` — Madrid art. 10 (incremento de los costes de financiación ajena) y art. 12 (intereses de jóvenes menores de treinta años)
+- `a6-021` — `LeyEspanola/Territorial/DeduccionesIRPFMadridInteresesEstudios.lean` — Madrid art. 12 bis: intereses de préstamos a estudios de Grado, Máster y Doctorado
+- `a6-022` — `LeyEspanola/Territorial/DeduccionesIRPFMadridFamiliasConDosDescendientes.lean` — Madrid art. 14: familias con dos o más descendientes e ingresos reducidos
+- `a6-023` — `LeyEspanola/Territorial/DeduccionesIRPFMadridAutoempleoYMAB.lean` — Madrid art. 16 (autoempleo de jóvenes) y art. 17 (inversiones en entidades del MAB)
+- `a6-024` — `LeyEspanola/Territorial/DeduccionesIRPFMadridNuevosContribuyentes.lean` — Madrid art. 17 bis: inversiones de nuevos contribuyentes procedentes del extranjero
+- `a6-025` — `LeyEspanola/Territorial/DeduccionesAutonomicasIntegradas.lean` — Integración: conectar los catálogos de Galicia y Madrid con la liquidación y con el agregado del proyecto
+
+## a7.tareas.json (36 tareas)
+
+- `a7-001` — `LeyEspanola/Territorial/DeduccionesAutonomicasVocabulario.lean` — Vocabulario común: deducción porcentual con tope, tramos por base imponible, reparto por mitad y límite en la cuota
+- `a7-002` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean` — Murcia, art. 1.Uno y DT 1.ª: inversión en vivienda habitual de jóvenes y régimen transitorio
+- `a7-003` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean` — Murcia, art. 1.Quince: nueva vivienda habitual o ampliación por familias numerosas
+- `a7-004` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean` — Murcia, art. 1.Trece completo: arrendamiento con la base minorada en el mínimo personal y familiar y el tope por contrato
+- `a7-005` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaDonaciones.lean` — Murcia, art. 1.Dos: las tres deducciones por donaciones
+- `a7-006` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Ocho: material escolar y libros de texto con los dos juegos de límites
+- `a7-007` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Dieciséis: familia monoparental con descendientes a cargo
+- `a7-008` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Catorce: deducción para mujeres trabajadoras
+- `a7-009` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Once: conciliación con descendientes menores y con ascendientes mayores de 65 años
+- `a7-010` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Doce: acogimiento no remunerado, y art. 1.Diez: contribuyentes con discapacidad
+- `a7-011` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean` — Murcia, art. 1.Tres: guardería con el tope de 1.000 € por hijo y el límite de renta
+- `a7-012` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaInversiones.lean` — Murcia, arts. 1.Seis, 1.Siete y 1.Veinticuatro: inversión en acciones nuevas, MAB y entidades de economía social
+- `a7-013` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaEnergia.lean` — Murcia, art. 1.Cuatro: dispositivos domésticos de ahorro de agua
+- `a7-014` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaEnergia.lean` — Murcia, art. 1.Cinco: instalaciones de energías renovables con tramos por base imponible y remanente
+- `a7-015` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaMovilidad.lean` — Murcia, art. 1.Diecinueve: vehículos eléctricos con techos por categoría y tramos por base
+- `a7-016` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaMovilidad.lean` — Murcia, art. 1.Veinte: infraestructuras de recarga con tope de 4.000 € y remanente de tres años
+- `a7-017` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean` — Murcia, arts. 1.Diecisiete y 1.Dieciocho: enseñanza de idiomas y acceso a Internet
+- `a7-018` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean` — Murcia, arts. 1.Veintiuno, 1.Veinticinco y 1.Veintitrés: cristales graduados, veterinarios y enfermedades raras
+- `a7-019` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean` — Murcia, art. 1.Veintidós: práctica del deporte con tipo del 100 % para mayores de 65 años
+- `a7-020` — `LeyEspanola/Territorial/DeduccionesIRPFMurciaTotal.lean` — Murcia: agregado de las 28 deducciones del art. 1 y de la DT 1.ª y casilla [0564]
+- `a7-021` — `LeyEspanola/Territorial/MinimosAutonomicosLaRioja.lean` — La Rioja, art. 31 bis: incremento del 10 % del mínimo por discapacidad de descendientes
+- `a7-022` — `LeyEspanola/Territorial/MunicipiosLaRioja.lean` — La Rioja, anexo I: lista de pequeños municipios y su predicado decidible
+- `a7-023` — `LeyEspanola/Territorial/MunicipiosLaRioja.lean` — La Rioja, anexo II: municipios con derecho a la deducción por segunda vivienda en el medio rural
+- `a7-024` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean` — La Rioja, arts. 32.2 y 32.11: vivienda habitual en pequeños municipios y vivienda de jóvenes
+- `a7-025` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean` — La Rioja, DT 1.ª a), b) y d) y DT 2.ª: deducciones consolidadas de vivienda habitual
+- `a7-026` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean` — La Rioja, DT 1.ª c): segunda vivienda en el medio rural con el anexo II
+- `a7-027` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaFamilia.lean` — La Rioja, art. 32.1 completo y art. 32.4: nacimiento con partos múltiples y acogimiento familiar
+- `a7-028` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaFamilia.lean` — La Rioja, art. 32.5 (100 € mensuales por hijo de 0 a 3 años) y cierre de los arts. 32.3 y 32.6
+- `a7-029` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaJovenes.lean` — La Rioja, arts. 32.9 y 32.10 (jóvenes emancipados) y cierre del art. 32.12
+- `a7-030` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaPatrimonioCultural.lean` — La Rioja, arts. 32.14, 32.15 y 32.16: mecenazgo, patrimonio histórico y límite de la cuota líquida
+- `a7-031` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaConsumoSalud.lean` — La Rioja, arts. 32.13, 32.17, 32.18 y 32.20: bicicletas, deporte, ELA y celiaquía
+- `a7-032` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaMedioRural.lean` — La Rioja, arts. 32.7, 32.8 y 32.19 y DA 3.ª: vehículo eléctrico, medio rural y cuotas agrarias
+- `a7-033` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaIntereses.lean` — La Rioja, DA 2.ª: deducción por intereses de préstamos hipotecarios (2023-2025)
+- `a7-034` — `LeyEspanola/Territorial/DeduccionesIRPFLaRiojaTotal.lean` — La Rioja: agregado de las deducciones del art. 32, de las DAs y de las DT y casilla [0564]
+- `a7-035` — `LeyEspanola/Territorial.lean` — Enganchar los módulos autonómicos de Murcia y La Rioja al agregador territorial
+- `a7-036` — `LeyEspanola/Pruebas/AdversarialesMurciaYLaRioja.lean` — Pruebas adversariales de las deducciones y escalas de Murcia y La Rioja
+
+## a8.tareas.json (31 tareas)
+
+- `a8-001` — `LeyEspanola/Territorial/IRPFAutonomico.lean` — Corregir la escala autonómica valenciana de 2025 y todo lo que depende de ella
+- `a8-002` — `LeyEspanola/Territorial/IRPFAutonomicoValencia.lean` — Arts. 1, 5, 6 y 7: ámbito, opción por la conjunta, escala en conjunta y deducciones en conjunta
+- `a8-003` — `LeyEspanola/Territorial/IRPFAutonomico.lean` — Art. 2 bis.3 y 2 bis.4: mínimos autonómicos por ascendientes y por discapacidad
+- `a8-004` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Cuatro, párrafo 2, y Cinco.2: familia numerosa o monoparental de categoría especial
+- `a8-005` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Dos: requisito patrimonial y tope del 30 % de la base liquidable
+- `a8-006` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Tres, párrafo final: revocación de la donación
+- `a8-007` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Seis: municipio en riesgo de despoblamiento
+- `a8-008` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.b) y Uno.c): nacimiento múltiple y nacimiento con discapacidad
+- `a8-009` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.f): conciliación del trabajo con la vida familiar
+- `a8-010` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.g) y Uno.h): contribuyentes con discapacidad y ascendientes
+- `a8-011` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.i): contratación indefinida de empleados de hogar
+- `a8-012` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.j), k), l) y m): deducciones de vivienda
+- `a8-013` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.ñ): arrendamiento de vivienda por actividad en municipio distinto
+- `a8-014` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.o): instalaciones de autoconsumo y de energía renovable
+- `a8-015` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.p) y Uno.r): donaciones ecológicas y fomento del valenciano
+- `a8-016` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.q) y Uno.s): patrimonio cultural valenciano y comodatos culturales
+- `a8-017` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.t): contribuyentes con dos o más descendientes
+- `a8-018` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.u): incremento de los costes de la financiación ajena
+- `a8-019` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.w): obras de conservación o mejora de la vivienda habitual
+- `a8-020` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.x) y Uno.y): abonos culturales y vehículos nuevos
+- `a8-021` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.z): inversión en acciones o participaciones de entidades nuevas
+- `a8-022` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.aa) y Uno.ab): municipios en riesgo de despoblamiento y tratamientos de fertilidad
+- `a8-023` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Art. 4 Uno.ae): fomento y formación musicales (nueva, aplicable a 2025)
+- `a8-024` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Disposición adicional 16.ª: medios de pago exigidos y remisión a la lista cerrada
+- `a8-025` — `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` — Disposición adicional 17.ª, letras a) a d): deducciones Covid y ayudas públicas por el tipo medio de gravamen
+- `a8-026` — `LeyEspanola/Territorial/DeduccionesIRPFValencia.lean` — Casillas [1702] y [1704]: deducción por la DANA y por aportaciones a fondos propios
+- `a8-027` — `LeyEspanola/Territorial/DeduccionesIRPFValencia.lean` — Casillas [0564] y [1121]: total de deducciones autonómicas y remanente «otras deducciones»
+- `a8-028` — `LeyEspanola/FinanciacionCCAA/CesionTributos.lean` — Ley22/2009, art. 46.1.c), último párrafo: las cuatro sub-materias y la suplencia
+- `a8-029` — `LeyEspanola/IRPF/Deducciones.lean` — LIRPF 68.4.2.º, segundo párrafo: exclusiones de la deducción de Ceuta y Melilla
+- `a8-030` — `LeyEspanola/IRPF/Deducciones.lean` — LIRPF 68.4.3.º, letras a) a i): qué rentas se consideran obtenidas en Ceuta o Melilla
+- `a8-031` — `LeyEspanola/IRPF/Deducciones.lean` — LIRPF 68.4.1.º y 2.º: cuota imputable proporcional y su tope
+
+## f1.tareas.json (55 tareas)
+
+- `f1-001` — `LeyEspanola/IRPFNavarra/Comun.lean` — Vocabulario y escalas de Navarra de 2025
+- `f1-002` — `LeyEspanola/IRPFNavarra/HechoImponible.lean` — Hecho imponible, rentas no sujetas y ámbito (arts. 1 a 6)
+- `f1-003` — `LeyEspanola/IRPFNavarra/ExencionesI.lean` — Exenciones del art. 7, letras a) a j)
+- `f1-004` — `LeyEspanola/IRPFNavarra/ExencionesII.lean` — Exenciones del art. 7, letras k) a z)
+- `f1-005` — `LeyEspanola/IRPFNavarra/EstimacionDeRentas.lean` — Estimación de rentas y operaciones vinculadas (arts. 8 y 9)
+- `f1-006` — `LeyEspanola/IRPFNavarra/SujetosYAtribucion.lean` — Sujetos pasivos, atribución de rentas y entidades (arts. 10, 11, 47 a 49)
+- `f1-007` — `LeyEspanola/IRPFNavarra/BaseImponible.lean` — Base imponible y compartimentos (art. 12)
+- `f1-008` — `LeyEspanola/IRPFNavarra/RendimientosTrabajo.lean` — Rendimientos del trabajo: concepto y contraprestaciones (arts. 13 y 14)
+- `f1-009` — `LeyEspanola/IRPFNavarra/RendimientosTrabajoNeto.lean` — Rendimiento neto del trabajo, gastos e individualización (arts. 17 a 19)
+- `f1-010` — `LeyEspanola/IRPFNavarra/RentasEnEspecie.lean` — Retribuciones en especie y su valoración (arts. 15, 16 y DA 1.ª)
+- `f1-011` — `LeyEspanola/IRPFNavarra/CapitalInmobiliario.lean` — Capital inmobiliario: ingresos, gastos y reducciones (arts. 20, 24, 25 y 26)
+- `f1-012` — `LeyEspanola/IRPFNavarra/CapitalMobiliario.lean` — Capital mobiliario (arts. 21 a 23 y 27 a 32)
+- `f1-013` — `LeyEspanola/IRPFNavarra/ActividadesEconomicas.lean` — Actividades económicas: concepto y rendimiento neto (arts. 33 a 35)
+- `f1-014` — `LeyEspanola/IRPFNavarra/EstimacionDirectaEspecial.lean` — Estimación directa especial y estimación objetiva (art. 36)
+- `f1-015` — `LeyEspanola/IRPFNavarra/ElementosAfectos.lean` — Elementos afectos e individualización (arts. 37 y 38)
+- `f1-016` — `LeyEspanola/IRPFNavarra/IncrementosDePatrimonio.lean` — Incrementos y disminuciones de patrimonio: concepto e importe (arts. 39 a 42)
+- `f1-017` — `LeyEspanola/IRPFNavarra/IncrementosNormasEspecificas.lean` — Normas específicas de los incrementos (art. 43)
+- `f1-018` — `LeyEspanola/IRPFNavarra/ReinversionYNoJustificados.lean` — Exención por reinversión e incrementos no justificados (arts. 44 a 46)
+- `f1-019` — `LeyEspanola/IRPFNavarra/TransparenciaFiscal.lean` — Transparencia fiscal internacional (art. 51)
+- `f1-020` — `LeyEspanola/IRPFNavarra/InstitucionesDeInversion.lean` — Instituciones de inversión colectiva y derechos de imagen (arts. 52 y 52 bis)
+- `f1-021` — `LeyEspanola/IRPFNavarra/Desplazados.lean` — Personas trabajadoras desplazadas (art. 52 ter)
+- `f1-022` — `LeyEspanola/IRPFNavarra/IntegracionYCompensacion.lean` — Integración y compensación de rentas (arts. 53 y 54)
+- `f1-023` — `LeyEspanola/IRPFNavarra/ReduccionesBase.lean` — Reducciones de la parte general distintos del mínimo familiar (art. 55.1 a 55.3)
+- `f1-024` — `LeyEspanola/IRPFNavarra/MinimoFamiliar.lean` — Mínimo familiar como reducción de la base (art. 55.4)
+- `f1-025` — `LeyEspanola/IRPFNavarra/BaseLiquidable.lean` — Base liquidable y compensación de saldos negativos (arts. 55 encabezamiento, 56 y 57)
+- `f1-026` — `LeyEspanola/IRPFNavarra/CuotaIntegraGeneral.lean` — Cuota íntegra general y anualidades por alimentos (arts. 58 y 59)
+- `f1-027` — `LeyEspanola/IRPFNavarra/CuotaAhorro.lean` — Cuota del ahorro (art. 60)
+- `f1-028` — `LeyEspanola/IRPFNavarra/DeduccionesVivienda.lean` — Deducciones por vivienda habitual y alquiler (art. 62.1 y 62.2)
+- `f1-029` — `LeyEspanola/IRPFNavarra/DeduccionesActividadesYDonaciones.lean` — Deducciones por actividades, donaciones y obras (art. 62.3, 62.4 y DA 65.ª)
+- `f1-030` — `LeyEspanola/IRPFNavarra/DeduccionPorTrabajo.lean` — Deducción por trabajo (art. 62.5)
+- `f1-031` — `LeyEspanola/IRPFNavarra/DeduccionesCuotas.lean` — Cuotas sindicales, partidos y capital-riesgo (art. 62.6 a 62.8 y DT 19.ª)
+- `f1-032` — `LeyEspanola/IRPFNavarra/DeduccionesPersonalesFamiliares.lean` — Deducciones personales y familiares (art. 62.9)
+- `f1-033` — `LeyEspanola/IRPFNavarra/DeduccionActividades.lean` — Deducción por el ejercicio de actividades (art. 62.10)
+- `f1-034` — `LeyEspanola/IRPFNavarra/DeduccionParticipacion.lean` — Participación de las personas trabajadoras (art. 62.11 y DT 22.ª)
+- `f1-035` — `LeyEspanola/IRPFNavarra/DeduccionesEnergia.lean` — Energías renovables, vehículos eléctricos y recarga (art. 62.12 a 62.14)
+- `f1-036` — `LeyEspanola/IRPFNavarra/NormasDeAplicacion.lean` — Normas de aplicación de las deducciones (arts. 63 a 65)
+- `f1-037` — `LeyEspanola/IRPFNavarra/CuotaDiferencial.lean` — Cuota líquida y cuota diferencial (arts. 61 y 66)
+- `f1-038` — `LeyEspanola/IRPFNavarra/DobleImposicionInternacional.lean` — Deducción por doble imposición internacional (art. 67)
+- `f1-039` — `LeyEspanola/IRPFNavarra/DeduccionesPensiones.lean` — Deducción por pensiones de viudedad y jubilación (art. 68 y 68 bis)
+- `f1-040` — `LeyEspanola/IRPFNavarra/DeduccionesCuotaDiferencial.lean` — IVPEE y prestaciones por nacimiento (arts. 68 ter y 68 quater)
+- `f1-041` — `LeyEspanola/IRPFNavarra/DeduccionesAlquiler.lean` — Deducciones para facilitar el acceso a una vivienda en alquiler (art. 68 quinquies)
+- `f1-042` — `LeyEspanola/IRPFNavarra/TributacionConjunta.lean` — Tributación conjunta (arts. 70 a 75)
+- `f1-043` — `LeyEspanola/IRPFNavarra/PeriodoEImputacion.lean` — Período impositivo, devengo e imputación temporal (arts. 76 a 79)
+- `f1-044` — `LeyEspanola/IRPFNavarra/PagosACuenta.lean` — Pagos a cuenta: obligados y bases (art. 80 y 81)
+- `f1-045` — `LeyEspanola/IRPFNavarra/ReglamentoRetenciones.lean` — Retenciones del Reglamento (arts. 64 a 94)
+- `f1-046` — `LeyEspanola/IRPFNavarra/Gestion.lean` — Obligación de declarar y gestión (arts. 82 a 88 y DA 69.ª)
+- `f1-047` — `LeyEspanola/IRPFNavarra/AplicacionEstatal.lean` — Supletoriedad de la normativa estatal (DA 12.ª)
+- `f1-048` — `LeyEspanola/IRPFNavarra/RegimenesPrevisionSocial.lean` — Previsión social, discapacidad y ayudas no integradas (DA 5.ª a 8.ª, 13.ª a 15.ª y 57.ª)
+- `f1-049` — `LeyEspanola/IRPFNavarra/GravamenLoterias.lean` — Gravamen especial sobre premios de loterías (DA 37.ª y DT 26.ª)
+- `f1-050` — `LeyEspanola/IRPFNavarra/RegimenesTransitorios.lean` — Regímenes transitorios vigentes (DT 1.ª a 31.ª)
+- `f1-051` — `LeyEspanola/IRPFNavarra/ReglamentoVivienda.lean` — Reglamento: vivienda habitual, cuentas vivienda y límites (arts. 40, 51 a 55)
+- `f1-052` — `LeyEspanola/IRPFNavarra/ReglamentoEstimacionDirecta.lean` — Reglamento: estimación directa, amortizaciones y módulos (arts. 21 a 38)
+- `f1-053` — `LeyEspanola/IRPFNavarra/ModeloF90.lean` — Modelo F-90: casillas y cuadres de la liquidación
+- `f1-054` — `LeyEspanola/IRPFNavarra/Liquidacion.lean` — Liquidación completa de una declaración navarra (integración de extremo a extremo)
+- `f1-055` — `LeyEspanola/Pruebas/AdversarialesIRPFNavarra.lean` — Pruebas adversariales del IRPF navarro
+
+## f2.tareas.json (63 tareas)
+
+- `f2-001` — `LeyEspanola/Territorial/IRPFBizkaia/Parametros.lean` — Parámetros forales de Bizkaia: escalas, mínimo y deducciones
+- `f2-002` — `LeyEspanola/Territorial/IRPFBizkaia/Sujecion.lean` — Sujeción: naturaleza, ámbito, residencia habitual y supuestos especiales
+- `f2-003` — `LeyEspanola/Territorial/IRPFBizkaia/HechoImponible.lean` — Hecho imponible, rentas no sujetas y determinación de la base
+- `f2-004` — `LeyEspanola/Territorial/IRPFBizkaia/ExencionesI.lean` — Rentas exentas I: art. 9.1 a 9.9 (indemnizaciones, prestaciones y becas)
+- `f2-005` — `LeyEspanola/Territorial/IRPFBizkaia/ExencionesII.lean` — Rentas exentas II: art. 9.10 a 9.20 (seguros, anualidades y ayudas públicas)
+- `f2-006` — `LeyEspanola/Territorial/IRPFBizkaia/ExencionesIII.lean` — Rentas exentas III: art. 9.21 a 9.37 (plusvalías, discapacidad y límites)
+- `f2-007` — `LeyEspanola/Territorial/IRPFBizkaia/ContribuyentesYAtribucion.lean` — Contribuyentes, atribución e individualización de rentas
+- `f2-008` — `LeyEspanola/Territorial/IRPFBizkaia/TrabajoConcepto.lean` — Rendimientos del trabajo: concepto, dinerarios, especie y otros
+- `f2-009` — `LeyEspanola/Territorial/IRPFBizkaia/TrabajoIrregulares.lean` — Rendimiento íntegro irregular: art. 19 y opciones sobre acciones
+- `f2-010` — `LeyEspanola/Territorial/IRPFBizkaia/TrabajoNeto.lean` — Rendimiento neto del trabajo: gastos deducibles
+- `f2-011` — `LeyEspanola/Territorial/IRPFBizkaia/TrabajoBonificacion.lean` — Bonificación del rendimiento del trabajo: art. 23
+- `f2-012` — `LeyEspanola/Territorial/IRPFBizkaia/ActividadesConcepto.lean` — Actividades económicas: concepto, reglas generales y elementos afectos
+- `f2-013` — `LeyEspanola/Territorial/IRPFBizkaia/ActividadesNormal.lean` — Actividades económicas: estimación directa normal (art. 27, reglas 1.ª a 9.ª)
+- `f2-014` — `LeyEspanola/Territorial/IRPFBizkaia/ActividadesSimplificada.lean` — Actividades económicas: estimación directa simplificada (art. 28)
+- `f2-015` — `LeyEspanola/Territorial/IRPFBizkaia/CapitalInmobiliario.lean` — Capital inmobiliario: concepto, rendimiento neto y bonificación
+- `f2-016` — `LeyEspanola/Territorial/IRPFBizkaia/CapitalMobiliario.lean` — Capital mobiliario: concepto y rendimientos (arts. 33 a 39)
+- `f2-017` — `LeyEspanola/Territorial/IRPFBizkaia/GananciasConcepto.lean` — Ganancias y pérdidas patrimoniales: concepto, supuestos y exenciones
+- `f2-018` — `LeyEspanola/Territorial/IRPFBizkaia/GananciasValoracion.lean` — Ganancias y pérdidas patrimoniales: importe y valoración (arts. 44 a 47)
+- `f2-019` — `LeyEspanola/Territorial/IRPFBizkaia/GananciasReinversion.lean` — Reinversión y ganancias no justificadas (arts. 48 a 50)
+- `f2-020` — `LeyEspanola/Territorial/IRPFBizkaia/TransparenciaYAtribucion.lean` — Transparencia fiscal, IIC y entidades en atribución (arts. 51 a 56)
+- `f2-021` — `LeyEspanola/Territorial/IRPFBizkaia/RegimenesEspecialesTrabajo.lean` — Regímenes especiales: desplazados y emprendimiento (arts. 56 bis y 56 quater)
+- `f2-022` — `LeyEspanola/Territorial/IRPFBizkaia/ImputacionYValoracion.lean` — Imputación temporal, rentas estimadas, vinculadas y rentas en especie
+- `f2-023` — `LeyEspanola/Territorial/IRPFBizkaia/ClasesDeRenta.lean` — Clases de renta e integración: arts. 61 a 66
+- `f2-024` — `LeyEspanola/Territorial/IRPFBizkaia/BaseLiquidable.lean` — Base liquidable y compensación de bases negativas (arts. 67 a 69)
+- `f2-025` — `LeyEspanola/Territorial/IRPFBizkaia/PrevisionSocial.lean` — Previsión social: reducciones y límites (arts. 70 a 72)
+- `f2-026` — `LeyEspanola/Territorial/IRPFBizkaia/ReduccionConjunta.lean` — Reducción por tributación conjunta (art. 73)
+- `f2-027` — `LeyEspanola/Territorial/IRPFBizkaia/CuotaIntegra.lean` — Cuota íntegra: arts. 74 a 77
+- `f2-028` — `LeyEspanola/Territorial/IRPFBizkaia/CuotaLiquida.lean` — Cuota líquida y reglas de las deducciones (arts. 78, 93 ter y 94)
+- `f2-029` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesDescendientes.lean` — Deducción por descendientes y anualidades por alimentos (arts. 79 y 80)
+- `f2-030` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesAscendientes.lean` — Deducción por ascendientes y por discapacidad o dependencia (arts. 81 y 82)
+- `f2-031` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEdadYCuidados.lean` — Deducción por edad, cuidado de menores y reincorporación (arts. 83, 83 bis y 83 ter)
+- `f2-032` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesCeseYViudedad.lean` — Deducción por cese, viudedad y determinación de la situación personal (arts. 83 quater, 83 quinquies y 84)
+- `f2-033` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesVivienda.lean` — Deducción por vivienda habitual y por alquiler (arts. 86, 87 y 87 bis)
+- `f2-034` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEconomicas.lean` — Deducciones por inversiones y participación de los trabajadores (arts. 88, 89 y 90)
+- `f2-035` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesFondosYMecenazgo.lean` — Deducciones por fondos europeos, mecenazgo y previsión preferente (arts. 90 bis, 91, 91 bis y 91 ter)
+- `f2-036` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEficienciaYVehiculos.lean` — Deducciones por eficiencia energética, vehículos y puntos de recarga (arts. 91 quater a 91 sexies)
+- `f2-037` — `LeyEspanola/Territorial/IRPFBizkaia/DeduccionesGenerales.lean` — Deducción por doble imposición internacional y cuotas a sindicatos y partidos (arts. 92 y 93)
+- `f2-038` — `LeyEspanola/Territorial/IRPFBizkaia/GestionYObligacion.lean` — Gestión: obligación de declarar, periodo impositivo y opciones (arts. 100 a 107)
+- `f2-039` — `LeyEspanola/Territorial/IRPFBizkaia/Retenciones.lean` — Retenciones y pagos fraccionados: tipos y cuantías (arts. 108 a 110)
+- `f2-040` — `LeyEspanola/Territorial/IRPFBizkaia/CuotaDiferencialYDeuda.lean` — Cuota diferencial y deuda tributaria (arts. 95 y 96)
+- `f2-041` — `LeyEspanola/Territorial/IRPFBizkaia/TributacionConjunta.lean` — Tributación conjunta: opción, modalidades y reglas (arts. 97 a 99)
+- `f2-042` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesI.lean` — Disposiciones adicionales I (1 a 10)
+- `f2-043` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesII.lean` — Disposiciones adicionales II (11 a 19 y 23 a 29)
+- `f2-044` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesIII.lean` — Disposiciones adicionales III (30 a 35 y 37 a 44)
+- `f2-045` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasI.lean` — Disposiciones transitorias I (1 a 9)
+- `f2-046` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasII.lean` — Disposiciones transitorias II (10 a 20)
+- `f2-047` — `LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasIII.lean` — Disposiciones transitorias III (21 a 36)
+- `f2-048` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoExenciones.lean` — Reglamento foral: exenciones y régimen de desplazados (RFB 1 a 12 bis)
+- `f2-049` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoTrabajo.lean` — Reglamento foral: trabajo, dietas e irregularidad (RFB 13 a 17)
+- `f2-050` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoActividades.lean` — Reglamento foral: actividades económicas (RFB 18 a 31)
+- `f2-051` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoSectores.lean` — Reglamento foral: reglas especiales por sectores (RFB 32 a 35)
+- `f2-052` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoCapital.lean` — Reglamento foral: capital inmobiliario y mobiliario (RFB 36 a 45)
+- `f2-053` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoPatrimoniales.lean` — Reglamento foral: pérdidas, valoración y homogeneidad de valores (RFB 46 a 51)
+- `f2-054` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoImputacionYEspecie.lean` — Reglamento foral: imputación, rentas en especie y previsión social (RFB 52 a 66)
+- `f2-055` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoViviendaYGestion.lean` — Reglamento foral: vivienda habitual y gestión (RFB 67 a 77)
+- `f2-056` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesBase.lean` — Reglamento foral: opción por la conjunta y obligación de retener (RFB 78 a 86)
+- `f2-057` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesTrabajo.lean` — Reglamento foral: retenciones del trabajo y tabla de porcentajes (RFB 87 y 88)
+- `f2-058` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesRentas.lean` — Reglamento foral: retenciones por tipo de renta (RFB 89 a 100)
+- `f2-059` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoIngresosACuenta.lean` — Reglamento foral: ingresos a cuenta y obligaciones del retenedor (RFB 101 a 108)
+- `f2-060` — `LeyEspanola/Territorial/IRPFBizkaia/ReglamentoPagosFraccionados.lean` — Reglamento foral: pagos fraccionados y obligaciones formales (RFB 109 a 119)
+- `f2-061` — `LeyEspanola/Territorial/IRPFBizkaia/Modelo100Rentas.lean` — Modelo 100 de Bizkaia: bloques de rentas y bases
+- `f2-062` — `LeyEspanola/Territorial/IRPFBizkaia/Modelo100Deducciones.lean` — Modelo 100 de Bizkaia: bloques de deducciones y resultado
+- `f2-063` — `LeyEspanola/Territorial/RegimenesForales.lean` — Conectar los parámetros de Bizkaia con `RegimenesForales`
+
+## f3.tareas.json (34 tareas)
+
+- `f3-001` — `LeyEspanola/Territorial/IRPFGipuzkoa/Base.lean` — Esqueleto del módulo foral y enganche con la capa de Haciendas
+- `f3-002` — `LeyEspanola/Territorial/IRPFGipuzkoa/Parametros2025.lean` — Fijar los parámetros del ejercicio 2025 (escalas del art. 75 y 76 y minoración del art. 77)
+- `f3-003` — `LeyEspanola/Territorial/IRPFGipuzkoa/CuotaIntegra.lean` — Cuota íntegra general foral: escala única, tipo medio y límite del art. 75.3
+- `f3-004` — `LeyEspanola/Territorial/IRPFGipuzkoa/CuotaAhorro.lean` — Cuota íntegra del ahorro y comparación con el régimen común
+- `f3-005` — `LeyEspanola/Territorial/IRPFGipuzkoa/BonificacionTrabajo.lean` — Bonificación del rendimiento del trabajo (art. 23)
+- `f3-006` — `LeyEspanola/Territorial/IRPFGipuzkoa/RendimientosTrabajoGipuzkoa.lean` — Rendimientos del trabajo: del concepto al rendimiento neto (arts. 15-22)
+- `f3-007` — `LeyEspanola/Territorial/IRPFGipuzkoa/ExencionesGipuzkoa.lean` — Exenciones del art. 9 con equivalente estatal: contraste letra a letra
+- `f3-008` — `LeyEspanola/Territorial/IRPFGipuzkoa/ExencionesPropiasGipuzkoa.lean` — Exenciones propias del art. 9 y apartados derogados
+- `f3-009` — `LeyEspanola/Territorial/IRPFGipuzkoa/HechoImponibleGipuzkoa.lean` — Hecho imponible, rentas no sujetas e individualización (arts. 6-8 y 12)
+- `f3-010` — `LeyEspanola/Territorial/IRPFGipuzkoa/BaseImponibleGipuzkoa.lean` — Base imponible, clases de renta e integración (arts. 13-14 y 61-66)
+- `f3-011` — `LeyEspanola/Territorial/IRPFGipuzkoa/CapitalInmobiliarioGipuzkoa.lean` — Rendimientos del capital inmobiliario (arts. 29-32)
+- `f3-012` — `LeyEspanola/Territorial/IRPFGipuzkoa/CapitalMobiliarioGipuzkoa.lean` — Rendimientos del capital mobiliario (arts. 33-39)
+- `f3-013` — `LeyEspanola/Territorial/IRPFGipuzkoa/GananciasPatrimonialesGipuzkoa.lean` — Ganancias y pérdidas patrimoniales (arts. 40-50)
+- `f3-014` — `LeyEspanola/Territorial/IRPFGipuzkoa/ActividadesEconomicasGipuzkoa.lean` — Rendimientos de actividades económicas (arts. 24-28)
+- `f3-015` — `LeyEspanola/Territorial/IRPFGipuzkoa/AtribucionRentasGipuzkoa.lean` — Atribución de rentas, transparencia fiscal y regímenes especiales (arts. 51-56 ter)
+- `f3-016` — `LeyEspanola/Territorial/IRPFGipuzkoa/ImputacionYValoracionGipuzkoa.lean` — Imputación temporal y reglas especiales de valoración (arts. 57-60)
+- `f3-017` — `LeyEspanola/Territorial/IRPFGipuzkoa/BaseLiquidableGipuzkoa.lean` — Base liquidable y reducciones de la base imponible general (arts. 67-73)
+- `f3-018` — `LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesFamiliaresGipuzkoa.lean` — Deducciones familiares y personales de la cuota (arts. 79-84)
+- `f3-019` — `LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesViviendaGipuzkoa.lean` — Deducciones por vivienda habitual (arts. 86-87 bis)
+- `f3-020` — `LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesActividadGipuzkoa.lean` — Deducciones para el fomento de la actividad económica (arts. 88-89 quater)
+- `f3-021` — `LeyEspanola/Territorial/IRPFGipuzkoa/MecenazgoYPrevisionSocialGipuzkoa.lean` — Mecenazgo y deducciones por previsión social (arts. 90-90 sexies)
+- `f3-022` — `LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesOtrasGipuzkoa.lean` — Doble imposición internacional, sindicatos y régimen del art. 92 bis
+- `f3-023` — `LeyEspanola/Territorial/IRPFGipuzkoa/CuotaLiquidaYDiferencial.lean` — Cuota líquida, límites de las deducciones y cuota diferencial (arts. 78, 84 y 94-95)
+- `f3-024` — `LeyEspanola/Territorial/IRPFGipuzkoa/ResidenciaGipuzkoa.lean` — Residencia, competencia y reparto entre Territorios Históricos (arts. 2-3 y 10)
+- `f3-025` — `LeyEspanola/Territorial/IRPFGipuzkoa/TributacionConjuntaGipuzkoa.lean` — Tributación conjunta foral (arts. 96-98)
+- `f3-026` — `LeyEspanola/Territorial/IRPFGipuzkoa/PagosACuentaGipuzkoa.lean` — Pagos a cuenta, retenciones y pagos fraccionados (arts. 105-109 y DF 33/2014 arts. 91-125)
+- `f3-027` — `LeyEspanola/Territorial/IRPFGipuzkoa/GestionGipuzkoa.lean` — Gestión: obligación de autoliquidar y umbrales de exclusión (arts. 101-104 y 110-118)
+- `f3-028` — `LeyEspanola/Territorial/IRPFGipuzkoa/ReglamentoGipuzkoa.lean` — Reglamento: valoraciones, actividades y rendimientos del capital (DF 33/2014 arts. 7-48)
+- `f3-029` — `LeyEspanola/Territorial/IRPFGipuzkoa/ReglamentoDeduccionesGipuzkoa.lean` — Reglamento: previsión social, vivienda habitual y deducciones (DF 33/2014 arts. 49-71)
+- `f3-030` — `LeyEspanola/Territorial/IRPFGipuzkoa/Modelo109.lean` — Modelo 109: ensamblado de la autoliquidación y cuadre con la Norma Foral
+- `f3-031` — `LeyEspanola/Territorial/IRPFGipuzkoa/Modelo109Casillas.lean` — Modelo 109: correspondencia de casillas con la Orden Foral 112/2026
+- `f3-032` — `LeyEspanola/Territorial/RegimenesForales.lean` — Integrar los parámetros forales en `ParametrosForales.irpf`
+- `f3-033` — `LeyEspanola/Territorial/IRPFGipuzkoa/Contraste.lean` — Contraste estatal-foral: los teoremas diferenciales del IRPF vasco
+- `f3-034` — `LeyEspanola/Pruebas/AdversarialesGipuzkoa.lean` — Pruebas adversariales del IRPF de Gipuzkoa
+
+## f4.tareas.json (36 tareas)
+
+- `f4-001` — `fuentes/es/NFA-33-2013.md + fuentes/es/RDFA-40-2014.md` — Basar la NF 33/2013 y el RDFA 40/2014 en fuentes/ con su texto de 2025
+- `f4-002` — `LeyEspanola/Territorial/Alava/Tipos.lean` — Tipos y tablas de Álava: la escala de 2025 y sus parámetros
+- `f4-003` — `LeyEspanola/Territorial/Alava/Calificacion.lean` — Calificación foral de las rentas: qué va a la base general y qué al ahorro
+- `f4-004` — `LeyEspanola/Territorial/Alava/Integracion.lean` — Integración y compensación en las dos bases, con los plazos forales
+- `f4-005` — `LeyEspanola/Territorial/Alava/BaseLiquidable.lean` — Base liquidable foral y orden de las reducciones
+- `f4-006` — `LeyEspanola/Territorial/Alava/Exenciones.lean` — Exenciones forales del art. 9 y de las disposiciones adicionales
+- `f4-007` — `LeyEspanola/Territorial/Alava/RendimientosTrabajo.lean` — Gastos deducibles del trabajo y rendimiento neto foral
+- `f4-008` — `LeyEspanola/Territorial/Alava/BonificacionTrabajo.lean` — La bonificación del rendimiento del trabajo: los tres tramos y sus incrementos
+- `f4-009` — `LeyEspanola/Territorial/Alava/CapitalInmobiliario.lean` — Gastos y bonificación del capital inmobiliario de vivienda
+- `f4-010` — `LeyEspanola/Territorial/Alava/Reducciones.lean` — Reducciones por previsión social y los límites de 2025
+- `f4-011` — `LeyEspanola/Territorial/Alava/CuotaIntegraGeneral.lean` — Cuota íntegra general foral sin mínimo personal
+- `f4-012` — `LeyEspanola/Territorial/Alava/CuotaIntegraAhorro.lean` — Cuota íntegra del ahorro con la escala de 2025 y su tipo medio
+- `f4-013` — `LeyEspanola/Territorial/Alava/Minoraciones.lean` — Minoraciones de cuota: 1.583 € y los núcleos en riesgo de despoblación
+- `f4-014` — `LeyEspanola/Territorial/Alava/CuotaLiquida.lean` — Cuota líquida foral y su suelo en cero
+- `f4-015` — `LeyEspanola/Territorial/Alava/DeduccionesDescendientes.lean` — Deducción por descendientes y por anualidades por alimentos
+- `f4-016` — `LeyEspanola/Territorial/Alava/DeduccionesAscendientes.lean` — Deducción por ascendientes
+- `f4-017` — `LeyEspanola/Territorial/Alava/DeduccionesDiscapacidad.lean` — Deducción por discapacidad o dependencia y situación personal
+- `f4-018` — `LeyEspanola/Territorial/Alava/DeduccionEdad.lean` — Deducción por edad del contribuyente
+- `f4-019` — `LeyEspanola/Territorial/Alava/DeduccionAlquiler.lean` — Deducción por alquiler de vivienda habitual y su abono
+- `f4-020` — `LeyEspanola/Territorial/Alava/DeduccionVivienda.lean` — Deducción por adquisición de vivienda habitual
+- `f4-021` — `LeyEspanola/Territorial/Alava/DeduccionRehabilitacion.lean` — Deducción por rehabilitación protegida de la vivienda
+- `f4-022` — `LeyEspanola/Territorial/Alava/DeduccionesInversiones.lean` — Deducciones por inversiones y otras actividades del art. 88
+- `f4-023` — `LeyEspanola/Territorial/Alava/DeduccionesTrabajadores.lean` — Deducción por participación de las personas trabajadoras en su entidad
+- `f4-024` — `LeyEspanola/Territorial/Alava/DeduccionesPymes.lean` — Deducciones por microempresas, inicio de actividad y constitución de entidades
+- `f4-025` — `LeyEspanola/Territorial/Alava/OtrasDeducciones.lean` — Mecenazgo, doble imposición internacional y cuotas sindicales
+- `f4-026` — `LeyEspanola/Territorial/Alava/TributacionConjunta.lean` — Tributación conjunta foral: modalidades, opción y acumulación
+- `f4-027` — `LeyEspanola/Territorial/Alava/PagosACuenta.lean` — Pagos a cuenta forales: retenciones, ingresos a cuenta y pagos fraccionados
+- `f4-028` — `LeyEspanola/Territorial/Alava/Retenciones.lean` — Tabla de retenciones del RDFA 83 a 98
+- `f4-029` — `LeyEspanola/Territorial/Alava/RegimenDesplazados.lean` — Régimen especial de trabajadores desplazados a Álava
+- `f4-030` — `LeyEspanola/Territorial/Alava/RegimenesTransitorios.lean` — Régimen transitorio foral aplicable en 2025
+- `f4-031` — `LeyEspanola/Territorial/Alava/GravamenEspecial.lean` — Gravamen especial del 3 % sobre valores admitidos a negociación
+- `f4-032` — `LeyEspanola/Territorial/Alava/ObligacionDeDeclarar.lean` — Obligación de declarar y catálogo de opciones del modelo
+- `f4-033` — `LeyEspanola/Territorial/Alava/Modelo100.lean` — El modelo 100 de Álava: casillas y su mapeo a las reglas
+- `f4-034` — `LeyEspanola/Territorial/Alava/Liquidacion.lean` — Liquidación completa del IRPF de Álava, de la renta al resultado
+- `f4-035` — `LeyEspanola/Pruebas/AdversarialesAlava.lean` — Pruebas adversariales del IRPF de Álava
+- `f4-036` — `LeyEspanola/Territorial/RegimenesForales.lean` — Enlazar los parámetros de Álava con la capa foral existente
+
+## s3.tareas.json (444 tareas)
+
+- `s3-001` — `LeyEspanola/ISD/SucesionesYDonaciones.lean` — LISD DA 2ª (apartados 1 a 3): puntos de conexión detallados de no residentes
+- `s3-002` — `LeyEspanola/ISD/SucesionesYDonaciones.lean` — LISD disposiciones transitorias y finales (DT 1ª–6ª, DF 1ª–4ª): cierre de cobertura
+- `s3-003` — `LeyEspanola/ISD/ReglamentoISD.lean` — RISD arts. 60, 60.3 y 68 (2, 3, 5 §2): corrección de 5 defectos pendientes de auditoría
+- `s3-004` — `LeyEspanola/ISD/ReglamentoISD.lean` — RISD art. 85 bis: fraccionamiento de seguros de vida percibidos en forma de renta
+- `s3-005` — `LeyEspanola/ISD/ReglamentoISD.lean` — RISD art. 87 bis y disposiciones (DA 1ª–2ª, DT 1ª–10ª): acreditación y cierre
+- `s3-006` — `LeyEspanola/ISD/ReglamentoISD.lean` — RISD arts. 56–59: excesos de adjudicación, legítima viudal, renuncia y donación onerosa
+- `s3-007` — `LeyEspanola/ISD/ReglamentoISD.lean` — RISD arts. 82–85: aplazamiento y fraccionamiento por los órganos de gestión
+- `s3-008` — `LeyEspanola/ITPAJD/TransmisionesYActosJuridicos.lean` — LITPAJD: alinear AdversarialesITPAJD (umbral 150 %) y anotar vigencia 2027 del art. 45.I.B.38
+- `s3-009` — `LeyEspanola/ITPAJD/TransmisionesYActosJuridicos.lean` — LITPAJD disposiciones (DA 1ª–3ª, DT 1ª–7ª, DD 1ª–2ª, DF 1ª–3ª): cierre de cobertura
+- `s3-010` — `LeyEspanola/ITPAJD/ReglamentoITPAJD.lean` — RITPAJD arts. 12.1, 25.3 y 32.1–2: condición resolutoria expresa y préstamos con garantía
+- `s3-011` — `LeyEspanola/ITPAJD/ReglamentoITPAJD.lean` — RITPAJD arts. 2.2, 21 (derogado), 39 y 91.1: subasta pública y comprobación de valores
+- `s3-012` — `LeyEspanola/ITPAJD/ReglamentoITPAJD.lean` — RITPAJD arts. 107 bis, 122.2–3 y disposiciones (DA 1ª–3ª, DT 1ª–5ª, DD, DF)
+- `s3-013` — `LeyEspanola/Patrimonio/ImpuestoPatrimonio.lean` — LIP: corrección de defectos de auditoría y cierre de disposiciones (DA 1ª–3ª, DT, DF 1ª–2ª)
+- `s3-014` — `LeyEspanola/Territorial/CCAA/Comun/ISD.lean` — Transversal: motor de liquidación autonómica con tarifa y coeficientes propios por Comunidad
+- `s3-015` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 37: tarifa propia de Andalucía (11 tramos, 7 % a 26 %) y campo `escala` en `ParametrosISD`
+- `s3-016` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 38: coeficientes multiplicadores propios de Andalucía (1,0 / 1,5 / 1,9)
+- `s3-017` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 28.1.c): reducción propia del Grupo III de 10.000 € y corrección de `andaluciaSucesiones`
+- `s3-018` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 29: reducción por discapacidad (250.000 € y 500.000 €), compatible con la de parentesco
+- `s3-019` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 27: vivienda habitual del causante al 99 % (frente al 95 % estatal)
+- `s3-020` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 30: empresa individual y negocio profesional «mortis causa» al 99 %
+- `s3-021` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 31: participaciones en entidades «mortis causa» al 99 %
+- `s3-022` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 32: donación de dinero a descendientes para vivienda habitual (99 %, base máxima 150.000 € / 250.000 €)
+- `s3-023` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 33: donación de vivienda habitual a descendientes (99 %, base máxima 150.000 € / 250.000 €)
+- `s3-024` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 34: donación de dinero para constituir o ampliar empresa o negocio profesional (99 %, tope 1.000.000 €)
+- `s3-025` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 35: empresa individual y negocio profesional «inter vivos» al 99 %
+- `s3-026` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 36: participaciones en entidades «inter vivos» al 99 %
+- `s3-027` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 26: equiparaciones (parejas de hecho inscritas y acogimiento permanente) y su propagación
+- `s3-028` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 40: requisitos de la bonificación del 99 % en donaciones y corrección de `andaluciaDonaciones`
+- `s3-029` — `LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean` — Art. 68: plazo de autoliquidación de dos meses en donaciones
+- `s3-030` — `LeyEspanola/Territorial/CCAA/Andalucia/IP.lean` — Art. 25: escala propia del Impuesto sobre el Patrimonio (0,20 % a 2,50 %)
+- `s3-031` — `LeyEspanola/Territorial/CCAA/Andalucia/IP.lean` — Art. 24: mínimo exento del contribuyente con discapacidad (1.250.000 € y 1.500.000 €)
+- `s3-032` — `LeyEspanola/Territorial/CCAA/Andalucia/IP.lean` — DT quinta: régimen del IP mientras esté vigente el ITSGF (nivelación) frente al 100 % del art. 25 bis
+- `s3-033` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-1: hijos del causante menores de edad, 100 % de la base con tope de 3.000.000 €
+- `s3-034` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-2: reducción del 100 % para causahabientes con discapacidad ≥ 65 %, sin tope
+- `s3-035` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-5.2 a .7: especialidades del límite conjunto aragonés
+- `s3-036` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Arts. 131-3 y 131-4: empresa, negocio profesional y participaciones «mortis causa» al 99 %
+- `s3-037` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-6: el 99 % para causahabientes distintos del cónyuge y descendientes
+- `s3-038` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-7: reducción del 99 % por creación de empresas y empleo «mortis causa»
+- `s3-039` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-8: vivienda habitual del causante al 100 %, con límite de 200.000 €
+- `s3-040` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-10: bonificación del 65 % de la cuota por la vivienda habitual, si el valor no supera 300.000 €
+- `s3-041` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 131-11: reducción del 100 % para víctimas de terrorismo o violencia de género
+- `s3-042` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 132-2: donaciones al cónyuge y a los hijos, 100 % con tope de 100.000 € en cinco años
+- `s3-043` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 132-6: bonificación del 99 % para el Grupo II en donaciones con base imponible ≤ 500.000 €
+- `s3-044` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 132-8: donación de dinero o inmueble a los hijos para primera vivienda habitual (100 %, tope 300.000 €)
+- `s3-045` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 132-9: bonificación del 99 % en donaciones a descendientes menores de 21 años
+- `s3-046` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Arts. 132-1, 132-3, 132-4 y 132-5: reducciones del 99 % en donaciones de empresa y participaciones
+- `s3-047` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 133-1.3: plazos de autoliquidación (6 meses «mortis causa» y 1 mes en donaciones)
+- `s3-048` — `LeyEspanola/Territorial/CCAA/Aragon/ISD.lean` — Art. 133-4: opción expresa por el régimen de reducciones estatal o autonómico
+- `s3-049` — `LeyEspanola/Territorial/CCAA/Aragon/IP.lean` — Art. 150-1: bonificación del 99 % del patrimonio protegido de personas con discapacidad (límite 300.000 €)
+- `s3-050` — `LeyEspanola/Territorial/CCAA/Aragon/IP.lean` — Art. 150-2: mínimo exento de 700.000 € y su cita (hoy atribuido al Manual de la AEAT)
+- `s3-051` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 21.1: tarifa general propia de Asturias (7,65 % a 36,50 %)
+- `s3-052` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 21.2: tarifa reducida para las sucesiones de los Grupos I y II
+- `s3-053` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 21.3: tarifa de donaciones para los Grupos I y II
+- `s3-054` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 22: coeficientes propios del Grupo I (1,0000 / 1,0200 / 1,0300 / 1,0400)
+- `s3-055` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 17 bis: vivienda habitual del causante con escala por valor real (99 % a 95 %)
+- `s3-056` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Arts. 18, 18 bis, 18 ter y 18 quáter: empresa (4 % adicional), agraria (99 % y 95 %), participaciones (95 %) y creación de empresa (95 % y 4 %) «mortis causa»
+- `s3-057` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Arts. 19, 19 bis, 19 ter y 19 quáter: las mismas cuatro reducciones «inter vivos» (4 %, 99 % y 95 %)
+- `s3-058` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 20: donaciones dinerarias de ascendientes a descendientes para primera vivienda protegida (95 %)
+- `s3-059` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 23: bonificación del 100 % para contribuyentes con discapacidad ≥ 65 % en «mortis causa»
+- `s3-060` — `LeyEspanola/Territorial/CCAA/Asturias/ISD.lean` — Art. 24: equiparaciones (parejas estables y acogimiento) y su extensión a los coeficientes
+- `s3-061` — `LeyEspanola/Territorial/CCAA/Asturias/IP.lean` — Art. 15: escala propia del Impuesto sobre el Patrimonio (0,22 % a 3,00 %)
+- `s3-062` — `LeyEspanola/Territorial/CCAA/Asturias/IP.lean` — Art. 16: bonificación del 99 % del patrimonio protegido de personas con discapacidad, sin límite
+- `s3-063` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 33.1: tarifa general «mortis causa» de las Illes Balears (7,65 % a 34,00 %)
+- `s3-064` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 33.2: tarifa de los Grupos I y II (1 % hasta 700.000 € y 20 % en adelante)
+- `s3-065` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 34.1: cuota íntegra corregida — coeficientes propios y tramos 400.000 / 2.000.000 / 4.000.000
+- `s3-066` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 34.2: corrección del error de salto de la cuota íntegra corregida
+- `s3-067` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 21.d): reducción de 1.000 € para el Grupo IV y el hueco del Grupo IV en `Parentesco`
+- `s3-068` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 22: reducción por discapacidad
+- `s3-069` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 23: reducción por adquisición de la vivienda habitual
+- `s3-070` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 24: reducción por seguros sobre la vida
+- `s3-071` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Arts. 25, 26 y 27: actividades económicas, participaciones y regla de mantenimiento
+- `s3-072` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Arts. 28, 28 bis y 28 ter: creación de empresas, empresas culturales y empresas deportivas
+- `s3-073` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Arts. 29, 30, 31, 32 y 32 bis: patrimonio histórico, transmisión consecutiva, agraria y vehículos
+- `s3-074` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 51: tarifa de donaciones (idéntica a la del art. 33.1)
+- `s3-075` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 54: deducciones del 100 %, 60 % y 35 % de la cuota líquida en adquisiciones «inter vivos»
+- `s3-076` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 50: donaciones dinerarias a hijos para la primera vivienda habitual (100 %)
+- `s3-077` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Arts. 45, 45 bis y 45 ter: donaciones dinerarias para crear empresas (50 %)
+- `s3-078` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Arts. 48 y 49: vivienda habitual y patrimonios protegidos en donaciones
+- `s3-079` — `LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean` — Art. 60: tratamiento fiscal de las parejas estables
+- `s3-080` — `LeyEspanola/Territorial/CCAA/IllesBalears/IP.lean` — Art. 9: escala propia del Impuesto sobre el Patrimonio (0,28 % a 3,45 %)
+- `s3-081` — `LeyEspanola/Territorial/CCAA/IllesBalears/IP.lean` — Art. 9 bis: bonificación del 90 % de los bienes de consumo cultural
+- `s3-082` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 20 bis: reducción por discapacidad de 72.000 € y 400.000 €
+- `s3-083` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 20 ter: reducción por edad de 125.000 € para causahabientes de 75 años o más
+- `s3-084` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 21: reducción del 100 % de los seguros de vida con límite de 23.150 €
+- `s3-085` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Arts. 22 y 22 bis: empresa, negocio profesional y participaciones «mortis causa»
+- `s3-086` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 22 ter: vivienda habitual del causante al 99 %
+- `s3-087` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Arts. 23 y 23 bis: patrimonio histórico, cultural y natural
+- `s3-088` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 24: reducción por sobreimposición decenal
+- `s3-089` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 24 bis: disposiciones comunes a las reducciones del capítulo
+- `s3-090` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Arts. 26 ter y 26 quáter: donaciones de metálico para vivienda habitual y para empresa
+- `s3-091` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 26 sexies: bonificación del 99,9 % en donaciones a los Grupos I y II
+- `s3-092` — `LeyEspanola/Territorial/CCAA/Canarias/ISD.lean` — Art. 27: plazos de autoliquidación (6 meses «mortis causa» y 1 mes en los demás supuestos)
+- `s3-093` — `LeyEspanola/Territorial/CCAA/Canarias/IP.lean` — Art. 29 bis: exención de los bienes del patrimonio protegido de personas con discapacidad
+- `s3-094` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 5.A).2: mejora de la reducción por seguros de vida (100 %, límite 50.000 €)
+- `s3-095` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 5.A).3: mejora de 50.000 € por discapacidad, acumulable a la de parentesco
+- `s3-096` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 5.A).5: vivienda habitual al 95 % con límite de 125.000 € y el requisito de convivencia del colateral
+- `s3-097` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 5.A).4: empresa, negocio o participaciones «mortis causa»
+- `s3-098` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Arts. 5.A).6, 5.A).7 y 5.A).8: patrimonio histórico, reversión de patrimonios protegidos y mantenimiento
+- `s3-099` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 5.B).1 a .3: reducciones «inter vivos» (empresa, patrimonio histórico, patrimonios protegidos)
+- `s3-100` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 7: coeficientes del patrimonio preexistente con tramos propios (403.000 / 2.007.000 / 4.020.000) y error de salto
+- `s3-101` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Art. 8.3: bonificación del 100 % en las donaciones entre los Grupos I y II
+- `s3-102` — `LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean` — Arts. 5.A).1 *in fine* y 8.2: asimilación a descendientes del Grupo II de tutores, curadores y guardadores
+- `s3-103` — `LeyEspanola/Territorial/CCAA/Cantabria/IP.lean` — Art. 4: escala propia del Impuesto sobre el Patrimonio (0,24 % a 3,03 %)
+- `s3-104` — `LeyEspanola/Territorial/CCAA/Cantabria/IP.lean` — Arts. 3, 4 bis y DA tercera: mínimo de 700.000 €, bonificación del 100 % y su sustitución por la nivelación
+- `s3-105` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 15: reducción por discapacidad de 125.000 € y 225.000 €, adicional a la de parentesco
+- `s3-106` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 17.2: bonificación del 95 % para contribuyentes con discapacidad ≥ 65 %, compatible y posterior a la del art. 17.1
+- `s3-107` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 17 bis: bonificaciones escalonadas en adquisiciones «inter vivos» (95 %, 90 % y 85 %)
+- `s3-108` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 14: reducción propia del 4 % adicional en empresa, negocio o participaciones «mortis causa»
+- `s3-109` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 16: reducción propia del 4 % adicional en empresa, negocio o participaciones «inter vivos»
+- `s3-110` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 16 bis: reducción por cesión de bienes del Catálogo del Patrimonio Cultural de Castilla-La Mancha
+- `s3-111` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Art. 18: parejas de hecho y asimilaciones aplicables a las bonificaciones de los arts. 17 y 17 bis
+- `s3-112` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean` — Corrección del docstring de `bonificacionPorTramo`: el escalón es el primero cuyo límite superior **no** supera la base
+- `s3-113` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 12: reducción por discapacidad de 125.000 € y 225.000 €, con el carácter de mejora del art. 21
+- `s3-114` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 13.1.c): cómputo completo de la reducción variable (resta también los arts. 12, 14, 15, 16 y 17)
+- `s3-115` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 14: reducción por bienes muebles integrantes del patrimonio cultural
+- `s3-116` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 15: reducción por indemnizaciones y por adquisiciones de víctimas del terrorismo y de violencia de género
+- `s3-117` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 16: reducción en la adquisición de explotaciones agrarias
+- `s3-118` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 17: reducción en la adquisición de empresas individuales, negocios profesionales y participaciones
+- `s3-119` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 19: donaciones de dinero de ascendientes para la primera vivienda habitual (99 %)
+- `s3-120` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 20: donaciones para constituir o ampliar empresa o negocio profesional
+- `s3-121` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 20 bis: bonificación del 99 % en donaciones a cónyuge, descendientes, ascendientes y adoptados
+- `s3-122` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Arts. 18 y 18 bis: donaciones a patrimonios protegidos de personas con discapacidad y a víctimas del terrorismo
+- `s3-123` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 22: parejas de hecho y asimilaciones en la aplicación de reducciones y bonificaciones
+- `s3-124` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean` — Art. 23: cuota tributaria y su relación con los coeficientes estatales
+- `s3-125` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/IP.lean` — Art. 11: exención de los bienes del patrimonio protegido de contribuyentes con discapacidad
+- `s3-126` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-1: tarifa general del ISD catalán (7 % a 32 %)
+- `s3-127` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-2: tarifa reducida de donaciones entre vivos (5/7/9 %) y requisito de escritura pública
+- `s3-128` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-3: coeficientes multiplicadores propios con tramos 500.000/2.000.000/4.000.000
+- `s3-129` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-4.2.a): bonificación del Grupo I por porcentaje medio ponderado (99 % a 20 %)
+- `s3-130` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-4.2.b): bonificación del resto del Grupo II (60 % a 0 %) y regla de redondeo del 633-4.5
+- `s3-131` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-4.1 y 633-4.3: bonificación del cónyuge (99 %) y base imponible teórica en el desmembramiento
+- `s3-132` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-4.4 y 633-4.6: opción excluyente entre bonificación y reducciones rogadas
+- `s3-133` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 633-4.1 bis: bonificación del 99 % para causante víctima de violencia machista
+- `s3-134` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-3 y 631-4: reducción por discapacidad y reducción para personas mayores (275.000 cada una, incompatibles)
+- `s3-135` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-5: reducción por seguros de vida (100 % con límite 25.000)
+- `s3-136` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-6 a 631-9: reducción del 95 % por empresa individual y negocio profesional
+- `s3-137` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-10 a 631-14: reducción por participaciones en entidades (95 %, 97 % en sociedades laborales)
+- `s3-138` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-17 a 631-19: reducción del 95 % por la vivienda habitual del causante, con límite de 500.000
+- `s3-139` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-20/631-21 y 631-25/631-26: fincas forestales y bienes del patrimonio cultural
+- `s3-140` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-27/631-28 y 631-29: patrimonio natural y sobreimposición decenal
+- `s3-141` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 631-1: carácter de cada reducción (mejora, propia, sustitutiva) y regla de no acumulación
+- `s3-142` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 634-1 a 634-3: parejas estables, hijos del cónyuge y acogimiento
+- `s3-143` — `LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean` — CAT 632-1 a 632-29: reducciones de las adquisiciones inter vivos
+- `s3-144` — `LeyEspanola/Territorial/CCAA/Cataluna/IP.lean` — CAT 621-1 y 621-2: mínimo exento de 500.000 y escala propia del IP
+- `s3-145` — `LeyEspanola/Territorial/CCAA/Cataluna/IP.lean` — CAT-IP DT 1.ª: tramo del 3,480 % para bases de más de 20.000.000 mientras exista el ITSGF
+- `s3-146` — `LeyEspanola/Territorial/CCAA/Cataluna/IP.lean` — CAT 622-1 y 622-2: bonificaciones del 99 % (patrimonio protegido) y del 95 % (propiedades forestales)
+- `s3-147` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 17: reducción de 500.000 € para los Grupos I y II y su carácter sustitutivo
+- `s3-148` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 18: reducción por discapacidad (60.000 / 120.000 / 180.000)
+- `s3-149` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 19: reducción del 99 % por empresa individual y negocio profesional
+- `s3-150` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 19 bis: reducción del 99 % por participaciones en entidades societarias
+- `s3-151` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 20: bonificación del 99 % en mortis causa y requisito de presentar en plazo
+- `s3-152` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 21 a 23: donaciones a descendientes para vivienda, de vivienda y de solar
+- `s3-153` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 24 a 26: donaciones de dinero para empresa, de empresa y de inmuebles para actividad
+- `s3-154` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 27 a 29: empresa, explotaciones agrarias y donaciones para formación
+- `s3-155` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 30 y 31: reglas comunes de las donaciones y equiparaciones
+- `s3-156` — `LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean` — EXT 32 y 33: incompatibilidad entre reducciones y asignación de la cuota a la inversión en pymes
+- `s3-157` — `LeyEspanola/Territorial/CCAA/Extremadura/IP.lean` — EXT 14: mínimo exento del IP de 500.000 € y sus tres tramos por discapacidad
+- `s3-158` — `LeyEspanola/Territorial/CCAA/Extremadura/IP.lean` — EXT 15: escala propia del IP (0,30 % a 3,75 %)
+- `s3-159` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 6.Dos.a): reducción del Grupo I (1.000.000 + 100.000 por año menor de 21, tope 1.500.000)
+- `s3-160` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 6.Dos.c) y 6.Dos.d): Grupo III de 25.000 € y Grupo IV sin reducción
+- `s3-161` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 6.Tres: reducción por discapacidad (150.000, 100 % de la base y 300.000)
+- `s3-162` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 6.Cuatro: reducción del 99 % por síndrome tóxico y actos de terrorismo
+- `s3-163` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 9.a): tarifa propia de los Grupos I y II (5/7/9/11/15/18 %)
+- `s3-164` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 9.b): tarifa reducida de donaciones en escritura pública (5/7/9 %)
+- `s3-165` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 9.c): tarifa de los Grupos III y IV
+- `s3-166` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 10: coeficientes multiplicadores propios (Grupos I y II al 1,0000)
+- `s3-167` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 7.Tres: reducción por la vivienda habitual del causante (99 % con límite 600.000)
+- `s3-168` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 7.Cuatro: reducción del 99 % por empresa y participaciones
+- `s3-169` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 7.Cinco a 7.Nueve: explotaciones agrarias, rústicas, forestales y creación de empresa
+- `s3-170` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 8.Tres y 8.Ocho: donación de dinero para vivienda (60.000) y para crear empresa
+- `s3-171` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 8.Cuatro a 8.Nueve: donaciones de empresa, agrarias, pactos sucesorios y rústicas
+- `s3-172` — `LeyEspanola/Territorial/CCAA/Galicia/ISD.lean` — GAL 12 y 3 bis: uniones estables de pareja y tratamiento fiscal
+- `s3-173` — `LeyEspanola/Territorial/CCAA/Galicia/IP.lean` — GAL 13 bis y 13 ter: escala del IP y deducciones de la cuota
+- `s3-174` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 21.Uno.1: reducciones propias por parentesco (16.000 / 16.000 + 4.000 por año / 8.000)
+- `s3-175` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 21.Uno.1: reducción por discapacidad (55.000 y 153.000)
+- `s3-176` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 21.Uno.2: reducción del 100 % por seguros de vida con límite de 9.200
+- `s3-177` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 21.Uno.3: reducción del 95 % por empresa, negocio y participaciones
+- `s3-178` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 21.Uno.3: vivienda habitual (95 %, límite 123.000) y patrimonio histórico (95 %)
+- `s3-179` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 22: reducción propia del 99 % por síndrome tóxico y terrorismo
+- `s3-180` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 22 bis: reducción del 100 % de las donaciones en metálico con límite 250.000
+- `s3-181` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 24: coeficientes multiplicadores propios y corrección del error de salto
+- `s3-182` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 25.1 y 25.2.b: bonificaciones del 99 % y del 50 % con el umbral de 10.000 €
+- `s3-183` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 25.2.a): bonificación del 100 % en donaciones de base imponible no superior a 1.000 €
+- `s3-184` — `LeyEspanola/Territorial/CCAA/Madrid/ISD.lean` — MAD 26: equiparación de las uniones de hecho al cónyuge
+- `s3-185` — `LeyEspanola/Territorial/CCAA/Madrid/IP.lean` — MAD 19 y 20: verificación explícita del mínimo exento de 700.000 y de la bonificación del 100 % del IP
+- `s3-186` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 3.Uno: reducción propia del 99 % por empresa, negocio y participaciones
+- `s3-187` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 3.Dos: reducción por patrimonio cultural cedido (100 / 99 / 50 %)
+- `s3-188` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 3.Tres: reducción del 99 % por fincas rústicas transmitidas a un agricultor profesional
+- `s3-189` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 3.Cuatro y 3.Seis: documento público en plazo y equiparación de las parejas de hecho
+- `s3-190` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 4.Uno y 4.Dos: reducciones del 99 % (empresa) y del patrimonio cultural en donaciones
+- `s3-191` — `LeyEspanola/Territorial/CCAA/Murcia/ISD.lean` — MUR 4.Tres: donaciones dinerarias para empresa con límite de 300.000 (450.000 con discapacidad)
+- `s3-192` — `LeyEspanola/Territorial/CCAA/Murcia/IP.lean` — MUR DT 2.ª: bonificación del IP por nivelación con el ITSGF y sus límites conjuntos
+- `s3-193` — `LeyEspanola/Territorial/CCAA/Murcia/IP.lean` — MUR DA 8.ª: dejar constancia de que el mínimo exento de 3.700.000 no rige en 2025
+- `s3-194` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 35.1 y 35.2: reducciones del 99 % (y 99,5 % cultural) por empresa y participaciones
+- `s3-195` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 35.3: reducción del 99 % por explotaciones agrarias y fincas rústicas
+- `s3-196` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 35.4: reducción del 95 % por la vivienda habitual con límite 122.606,47
+- `s3-197` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 35.5: incumplimiento de los requisitos de permanencia
+- `s3-198` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 37.1 y 33 ter: deducciones del 25 % por aportaciones a fundaciones riojanas
+- `s3-199` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 37 bis: extensión de las deducciones a los convivientes de quince años
+- `s3-200` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 38 y 39: reducciones de las adquisiciones inter vivos
+- `s3-201` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 41: deducción del 99 % de la cuota en las adquisiciones inter vivos
+- `s3-202` — `LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean` — RIO 42 y 58 bis: parejas de hecho y concepto de vivienda habitual
+- `s3-203` — `LeyEspanola/Territorial/CCAA/LaRioja/IP.lean` — RIO 33, 33 bis y DA 4.ª: mínimo exento, bonificación del 100 % y su suspensión
+- `s3-204` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 10.Uno.b): reducción por discapacidad (120.000 y 240.000)
+- `s3-205` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 10.Uno.c): reducción del 95 % por la vivienda habitual del causante con límite 150.000
+- `s3-206` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 10.Dos: reducciones propias por empresa agrícola, patrimonio cultural, empresa y participaciones
+- `s3-207` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 10 bis: reducciones de las adquisiciones inter vivos
+- `s3-208` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 11: tarifa propia del ISD (7,65 % a 34 %, tramos de 7.993,46)
+- `s3-209` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 12: coeficientes multiplicadores propios (tramos 390.657,87 / 1.965.309,58 / 3.936.629,28)
+- `s3-210` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 12 bis: bonificación del 99 %, la del Grupo III y la de discapacidad, con su calendario
+- `s3-211` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 12 ter: plazos propios de presentación
+- `s3-212` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean` — VAL 12 quáter: equiparación de las parejas de hecho al cónyuge
+- `s3-213` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/IP.lean` — VAL 8: mínimo exento del IP de 1.000.000 € para el devengo de 2025
+- `s3-214` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/IP.lean` — VAL 9 y 9 bis: verificación de la escala del IP y de las deducciones de la cuota
+- `s3-215` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 43.1.f y 43.1.g: tipos reducidos del 3,5 % para víctimas del terrorismo y para municipios con problemas de despoblación
+- `s3-216` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 43.2 y 43.3: cómputo del valor al 100 % del pleno dominio, prorrateo por cuota de participación, regla del cónyuge y garajes anejos
+- `s3-217` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 42: tipo del 0,3 % en los arrendamientos de inmuebles
+- `s3-218` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 46: tipo reducido del 1 % para vehículos «0 emisiones», bicicletas, VMP y embarcaciones eléctricas o de energía solar y eólica
+- `s3-219` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 47: tipo incrementado del 8 % para turismos y todoterreno de más de 15 CV fiscales, embarcaciones de recreo de más de 8 m y objetos de arte y antigüedades
+- `s3-220` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 44: tipo del 2 % en la adquisición de vivienda para reventa por profesionales inmobiliarios
+- `s3-221` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, arts. 45 y 51: tipos del 1 % y del 0,1 % en operaciones con sociedades de garantía recíproca o sociedades públicas de garantía
+- `s3-222` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 48: bonificación del 100 % en la constitución y el ejercicio de la opción de compra vinculados a la dación en pago
+- `s3-223` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, arts. 68, 69 y 66: plazo de dos meses desde el devengo para autoliquidar y de un mes para la complementaria
+- `s3-224` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, arts. 61, 62 y 63: comprobación de valores, valor de referencia y valoración vinculante a efectos del ITP
+- `s3-225` — `LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean` — Andalucía, art. 2: concepto autonómico de vivienda habitual con ocupación efectiva en doce meses y residencia de tres años
+- `s3-226` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 121-2: concesiones administrativas y actos asimilados al tipo general de operaciones inmobiliarias
+- `s3-227` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 121-3: tipo del 3 % en transmisiones de inmuebles con exención de IVA de los núms. 20.º y 22.º sin renuncia
+- `s3-228` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 121-6 y 123-2: cuotas fijas de 0, 20 y 30 € en vehículos de más de diez años y dispensa de autoliquidar
+- `s3-229` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 121-4: bonificación del 12,5 % de la cuota de TPO a menores de 35 años, discapacidad ≥ 65 % y mujeres víctimas de violencia
+- `s3-230` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 121-5 y 122-3: bonificación del 50 % en TPO y del 60 % en AJD a familias numerosas
+- `s3-231` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 121-7: bonificación del 100 % en arrendamientos de vivienda y de fincas rústicas con renta anual de hasta 9.000 €
+- `s3-232` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 121-8, 121-10 y 122-6: bonificaciones del 100 % en la cesión de derechos sobre VPO en construcción, la dación en pago y la novación hipotecaria
+- `s3-233` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 122-2: tipo del 2 % en las escrituras de transmisión con renuncia a la exención del IVA
+- `s3-234` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 122-5, 122-7 y 122-8: tipos reducidos de AJD en rehabilitación protegida, préstamos a microempresas y barreras arquitectónicas
+- `s3-235` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 122-4 y 122-10: tipo del 0,1 % para sociedades de garantía recíproca y bonificación del 30 % de AJD a los colectivos del art. 121-4
+- `s3-236` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 122-11: bonificación del 75 % de la cuota de AJD en los pactos sucesorios para después de los días
+- `s3-237` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, art. 121-11: tipo del 1 % en la adquisición de inmuebles para iniciar una actividad económica
+- `s3-238` — `LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean` — Aragón, arts. 123-1 y 123-5: presentación de autoliquidaciones y autoliquidación mensual de metales preciosos
+- `s3-239` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 31 bis: tipo del 20 % para grandes tenedores y para edificios de viviendas de uso turístico
+- `s3-240` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 27: tipo del 3 % en la segunda o ulterior transmisión de vivienda protegida del Principado
+- `s3-241` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 29: tipo del 2 % en las transmisiones de inmuebles con exención de IVA de los núms. 20.º, 21.º y 22.º
+- `s3-242` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 32: tipos del 4 % en bienes muebles y del 8 % en vehículos de más de 15 CV fiscales, embarcaciones y objetos de arte
+- `s3-243` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, arts. 28 y 30: tipo del 3 % en la transmisión global de empresa y en la explotación agraria prioritaria
+- `s3-244` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, arts. 34 bis, 36 y 39: tipos de AJD del 1,5 % en préstamos hipotecarios y renuncia al IVA y del 0,1 % para sociedades de garantía recíproca
+- `s3-245` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, arts. 37 y 38: tipo del 0,3 % en obra nueva y división horizontal para alquiler y en la segunda transmisión destinada a arrendamiento
+- `s3-246` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 35: requisito de ser beneficiario de ayudas económicas en el tipo del 0,3 % de vivienda protegida
+- `s3-247` — `LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean` — Asturias, art. 32 bis: condición de segunda o ulterior transmisión en las zonas rurales en riesgo de despoblación
+- `s3-248` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 10.d).3.ª: tope de 350.000 € del tipo del 2 % de las familias numerosas y monoparentales (corrección de la cifra del repo)
+- `s3-249` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 17: tipo del 1,2 % del AJD de la primera vivienda habitual (corrección del registro)
+- `s3-250` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 14 quater: bonificación del 100 % de la primera vivienda habitual de menores de 30 años y personas con discapacidad ≥ 33 %
+- `s3-251` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 14: tipos del 0 % para ciclomotores y vehículos cero emisiones, del 2 % para ECO y del 8 % para más de 15 CV fiscales
+- `s3-252` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 10.b): tarifa propia de las plazas de garaje no anexas (8 % hasta 30.000 € y 9 % en adelante)
+- `s3-253` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 17 bis: tipo incrementado del 2 % en documentos notariales de inmuebles de valor igual o superior a 1.000.000 €
+- `s3-254` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, arts. 11, 12 y 13: tipos del 3,5 % para empresas de nueva creación, del 0,5 % para el Parque Balear de Innovación Tecnológica y del 4 % con exención de IVA sin renuncia
+- `s3-255` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, arts. 16, 18 y 19: tipos del 0,1 % para SGR y para hipotecas unilaterales a favor de la Administración, y del 2,5 % con renuncia al IVA
+- `s3-256` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, arts. 14 quinquies, 14 sexties y 19 ter: deducción del 100 % de los excesos de adjudicación y bonificaciones del 99 % en suelo rústico
+- `s3-257` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, DA quinta y DA tercera: el tope de valor como parámetro por isla y la remisión al valor de referencia
+- `s3-258` — `LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean` — Illes Balears, art. 10.a): la tarifa de tipo medio y las transmisiones de cuota indivisa
+- `s3-259` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 31.1.a): el requisito de no ser titular de otra vivienda en el tipo del 5 % (corrección del modelo)
+- `s3-260` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 31.1.b) y 31.1.c): tipos del 7 % y del 5,5 % en concesiones y del 1 % (o 0 %) en la opción de compra
+- `s3-261` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 31.1.d), 31.1.e) y 31.1.f): tipos del 5,5 % en muebles, del 7 % en expedientes de dominio y del 7 % (o 5 %) en subasta
+- `s3-262` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 38 ter: cuotas fijas de 40, 70 y 115 € en vehículos de turismo con más de diez años
+- `s3-263` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 35: bonificación del 20 % de la cuota del 5 % para menores de 40 años y mujeres víctimas de violencia
+- `s3-264` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 35-bis: bonificaciones del 100 % en la dación en pago con arrendamiento con opción de compra
+- `s3-265` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, arts. 32, 33 y 33-bis: límites de renta de los tipos del 1 % de familias numerosas, discapacidad y monoparentales
+- `s3-266` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 36: tipo del 1 % en documentos relativos a operaciones sujetas al IGIC o al IVA
+- `s3-267` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, arts. 37.2 y 38 bis: tipo del 0,1 % para SGR y del 0 % en la novación de créditos hipotecarios
+- `s3-268` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 39: plazo de un mes desde el devengo y régimen de la autoliquidación complementaria
+- `s3-269` — `LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean` — Canarias, art. 38: requisitos formales, periodo de la base imponible y concepto de vivienda habitual
+- `s3-270` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, art. 9.2: escalón de 200.000 € en el tipo del 7 % de la vivienda habitual (corrección de la escala del repo)
+- `s3-271` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, art. 9.3: umbral de edad de 36 años y ámbito de la vivienda protegida (corrección del registro)
+- `s3-272` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, art. 9.4: tipo del 5 % en la adquisición de viviendas para inmediata rehabilitación
+- `s3-273` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, arts. 9.6 y 13.6: tipos del 3 % y del 0,05 % para personas con discapacidad del 65 % o más
+- `s3-274` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, arts. 9.5, 9.8, 9.10, 13.8 y 13.10: exención de IVA, sociedades de jóvenes empresarios, sector público y polígonos industriales
+- `s3-275` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, arts. 13.3 y 13.7: tipos del 1 % (vivienda habitual), 2 % (préstamos hipotecarios) y 2 % (renuncia al IVA) en AJD
+- `s3-276` — `LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean` — Cantabria, art. 9.9: solicitud expresa del tipo reducido y plazo de tres meses para la rectificación
+- `s3-277` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, arts. 19.2 y 19.6: tope de 180.000 € y condiciones de financiación, tasación y valor de referencia (corrección del registro)
+- `s3-278` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, art. 19.2, párrafo segundo: tipos del 5, 4 y 3 % en las zonas de despoblación
+- `s3-279` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, art. 21.2: tipos del 0,75 y 0,50 % con tope de 180.000 € (corrección del registro)
+- `s3-280` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, arts. 19.3 y 21.3: tipos del 6 % y del 0,75 % en la promesa u opción de compra de vivienda habitual de menores de 36 años
+- `s3-281` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, arts. 19.4, 19.7 y 19.8: tipos del 4 % con exención de IVA, y del 5 % para empresas inmobiliarias y unidades económicas autónomas
+- `s3-282` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, art. 20: tipo del 6 % en la transmisión de bienes muebles y semovientes
+- `s3-283` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, art. 21.4: tipo del 2,50 % en las escrituras con renuncia a la exención del IVA
+- `s3-284` — `LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean` — Castilla-La Mancha, arts. 23 y 24: deducciones del 100 % en explotaciones agrarias (límite 5.000 €) y en la adquisición de local de negocios (límite 3.000 €)
+- `s3-285` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, art. 28.2: límite de base imponible del IRPF de 31.500 € que condiciona todos los tipos reducidos (corrección)
+- `s3-286` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, arts. 25.3 y 26.2: exigencia de que **todos** los adquirentes cumplan la edad y la condición de primera vivienda
+- `s3-287` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, arts. 24.1.b), 24.1.c) y 25.2: tipos del 5 % en muebles, del 7 % en concesiones y del 8 % en vehículos de más de 15 CV fiscales
+- `s3-288` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, arts. 26.1 y 26.4: tipos del 2 % con renuncia al IVA y del 0,5 % para sociedades de garantía recíproca
+- `s3-289` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, arts. 25.5, 25.6 y 26.5: tipos del 4 %, 2 % y 0,5 % en la adquisición de sede social o centro de trabajo
+- `s3-290` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, art. 25.7: tipo del 4 % sobre la base liquidable de las explotaciones agrarias de la Ley 19/1995
+- `s3-291` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, art. 27: bonificación del 100 % de la cuota de las comunidades de regantes
+- `s3-292` — `LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean` — Castilla y León, arts. 28.1 y 28.3: conceptos del art. 10 y autoliquidación complementaria por incumplimiento posterior
+- `s3-293` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tarifa de TPO de inmuebles catalana y su lectura como «tipo medio»
+- `s3-294` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tipo del 7 % de la vivienda con protección oficial en TPO
+- `s3-295` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Bienes muebles al 5 % y vehículos de cero emisiones al 0 %
+- `s3-296` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tipo del 20 % de los grandes tenedores y de los edificios enteros de viviendas
+- `s3-297` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tipos del 5 % de vivienda habitual: familia numerosa, monoparental, discapacidad, jóvenes y víctimas de violencia machista
+- `s3-298` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tipo del 0,5 % de los arrendamientos de inmuebles
+- `s3-299` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Bonificación del 100 % a promotores públicos y sociales
+- `s3-300` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Las nueve bonificaciones de TPO de los arts. 641-9 a 641-17
+- `s3-301` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Tipos de AJD: 3,5 % por renuncia al IVA, 2 % por hipotecas, 0,1 % SGR y 1,5 % general
+- `s3-302` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Bonificaciones de AJD, incluida la del 100 % para jóvenes del art. 642-6
+- `s3-303` — `LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean` — Plazos de autoliquidación y supuestos de no obligación de presentar
+- `s3-304` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo incrementado del 8 % de las concesiones administrativas extremeñas
+- `s3-305` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo del 6 % de los bienes muebles y semovientes
+- `s3-306` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo del 4 % de la vivienda de protección oficial con precio máximo legal, sin tope de valor
+- `s3-307` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo reducido del 7 % de la vivienda habitual libre
+- `s3-308` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipos del 4 % de menores de 36, familia numerosa, monoparental asimilada y discapacidad ≥ 65 %
+- `s3-309` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipos del 6 % y del 5 % por destino empresarial del inmueble
+- `s3-310` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipos del 4 % en zonas rurales y en municipios de menos de 3.000 habitantes
+- `s3-311` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo del 4 % de vehículos comerciales e industriales ligeros usados
+- `s3-312` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Tipo del 0,75 % de AJD para escrituras de vivienda habitual con tope de 122.000 €
+- `s3-313` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — AJD del 0,1 % para SGR y del 2 % para préstamos hipotecarios
+- `s3-314` — `LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean` — Plazo de un mes y regularización por pérdida del beneficio
+- `s3-315` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipo del 8 % de los bienes muebles gallegos
+- `s3-316` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipo del 7 % de vivienda habitual con el tope de patrimonio de 200.000 €
+- `s3-317` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipos del 3 % de discapacidad, familia numerosa, menores de 36 y víctimas de violencia de género
+- `s3-318` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Vehículos, embarcaciones y sus cuotas fijas en Galicia
+- `s3-319` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipos del 6 % y del 5 % en parroquias de zonas poco pobladas
+- `s3-320` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipos del 6 % y del 4 % para inmuebles de rehabilitación inmediata
+- `s3-321` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Tipos de AJD gallegos: 1,5 % general, 1 % vivienda habitual y préstamo, 0,5 % colectivos
+- `s3-322` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — AJD del 0,1 % para SGR y del 2 % por renuncia a la exención del IVA
+- `s3-323` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — Bonificaciones y deducciones gallegas de TPO: los ocho apartados del art. 16
+- `s3-324` — `LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean` — AJD gallego: bonificación del 75 % de edificios para alquiler y deducciones del 100 %
+- `s3-325` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Tarifa de AJD madrileña de adquisición de vivienda por persona física
+- `s3-326` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Tarifa de AJD madrileña de hipotecas para adquisición de vivienda
+- `s3-327` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Regla del exceso del art. 37: límite al salto de las tarifas planas
+- `s3-328` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Tipo del 2 % de las viviendas adquiridas por empresas inmobiliarias
+- `s3-329` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Bonificación del 10 % —y del 100 % en municipios pequeños— por vivienda habitual en TPO
+- `s3-330` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Bonificaciones madrileñas en cuota: muebles de escaso valor, subrogación, vivienda habitual y familia numerosa en AJD
+- `s3-331` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — AJD del 0,1 % para SGR y del 1,5 % por renuncia a la exención del IVA
+- `s3-332` — `LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean` — Dispensa de autoliquidar los arrendamientos de vivienda exentos
+- `s3-333` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Tipos murcianos del 2 %, del 3 % por exención del IVA y del 1 % para SGR
+- `s3-334` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Tipos murcianos del 3 % de familia numerosa, menores de 40 y discapacidad ≥ 65 %
+- `s3-335` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Tipo murciano del 5 % para jóvenes empresarios y sociedades participadas por ellos
+- `s3-336` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Cuotas fijas murcianas por cilindrada de vehículos de más de doce años
+- `s3-337` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Tipos murcianos de AJD distintos del 1,5 %: SGR, Plan de Vivienda Joven, domicilio fiscal, inmuebles con IVA y renuncia
+- `s3-338` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — AJD murciano del 0,1 % para menores de 40, familia numerosa y discapacidad
+- `s3-339` — `LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean` — Bonificaciones murcianas en cuota: aguas, fincas rústicas, permutas y agrupaciones
+- `s3-340` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipo del 4 % de muebles y del 7 % de concesiones en La Rioja
+- `s3-341` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Escala de cuota fija de los arrendamientos riojanos
+- `s3-342` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipos riojanos de familia numerosa: 5 % general y 3 % con los cuatro requisitos
+- `s3-343` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipo riojano del 5 % de la vivienda de protección oficial como primera vivienda habitual
+- `s3-344` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipos riojanos del 4 % y del 3 % para la primera vivienda de menores de 40 años
+- `s3-345` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipo riojano del 5 % para personas con discapacidad ≥ 33 %
+- `s3-346` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipos riojanos del 5 % y del 3 % de los bienes culturales
+- `s3-347` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Tipo del 2 % de explotaciones agrarias y rústicas, y bonificación del 100 % de los arrendamientos rústicos
+- `s3-348` — `LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean` — Deducción del 100 % en subrogación, AJD del 0,3 % para SGR y autoliquidación mensual de metales preciosos
+- `s3-349` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Tipos generales valencianos del 10 % y del 11 % de 2025
+- `s3-350` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Vivienda de protección oficial valenciana: 6 % y 8 % la de régimen general, 3 % y 4 % la de régimen especial
+- `s3-351` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Tipos valencianos del 6 % y del 8 % para la primera vivienda de menores de 35 años
+- `s3-352` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Tipos valencianos del 8 % por destino empresarial del inmueble
+- `s3-353` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Bienes muebles, vehículos y concesiones valencianas: 6 %, 8 %, 2 % y cuotas por cilindrada
+- `s3-354` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Tipos valencianos del 3 % y del 4 % de familia numerosa, monoparental, discapacidad y víctimas de violencia de género
+- `s3-355` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Tipos valencianos del 4 % por área industrial avanzada, despoblación y parcelas con vocación agraria
+- `s3-356` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Documento público y acumulación trienal de adquisiciones en la Comunitat Valenciana
+- `s3-357` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — AJD valenciano: 0,1 % de la vivienda habitual y 1,5 % general
+- `s3-358` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — AJD valenciano del 2 % por renuncia al IVA y por hipotecas, y del 0,1 % para SGR e IVF
+- `s3-359` — `LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean` — Bonificaciones valencianas del 100 % en novación y modificación hipotecaria
+- `s3-360` — `LeyEspanola/Territorial/ITPAJD/BeneficiosEnCuota.lean` — Vocabulario común de bonificaciones y deducciones en cuota de la capa autonómica
+- `s3-361` — `LeyEspanola/Territorial/ITPAJD/Vehiculos.lean` — Vocabulario común de vehículos y cuotas fijas por cilindrada y antigüedad
+- `s3-362` — `LeyEspanola/Territorial/ITPAJDAutonomico.lean` — Corregir las discrepancias D1, D2, D4, D7, D8, D9, D10, D11 y D12 en la capa autonómica
+- `s3-363` — `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean` — Corregir las discrepancias D3, D5 y D6 en la parametrización extremeña
+- `s3-364` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: exenciones mortis causa (empresa individual, negocio profesional, participaciones, vivienda habitual)
+- `s3-365` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: reducciones de la base (95 % espacios naturales, seguros pre-1992, discapacidad)
+- `s3-366` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: grupos de parentesco y título de la adquisición
+- `s3-367` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: tarifa del cónyuge o pareja estable (mortis causa y donación)
+- `s3-368` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: tarifa de ascendientes y descendientes en línea recta (mortis causa y donación)
+- `s3-369` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: tarifa de colaterales de segundo y tercer grado
+- `s3-370` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: tarifas de afinidad, colaterales de cuarto grado y extraños
+- `s3-371` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: seguros de vida (casos del art. 8 y regla de liquidación)
+- `s3-372` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: devengo y plazo de autoliquidación
+- `s3-373` — `LeyEspanola/Territorial/Foral/Navarra/ISD.lean` — Navarra ISD: presentador del documento, liquidaciones parciales y aplazamiento
+- `s3-374` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: tipo general de TPO sobre inmuebles (6 %)
+- `s3-375` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: tipo reducido del 5 % para vivienda de unidad familiar con dos o más hijos
+- `s3-376` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: tipo del 4 % para vivienda habitual en municipio en riesgo de despoblación
+- `s3-377` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: cuota de actos jurídicos documentados (0,5 % y 0,50 %)
+- `s3-378` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: beneficios fiscales y exenciones subjetivas
+- `s3-379` — `LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean` — Navarra ITPAJD: gestión, presentador del documento y plazos
+- `s3-380` — `LeyEspanola/Territorial/Foral/Navarra/IP.lean` — Navarra IP: base liquidable con mínimo exento de 550.000 €
+- `s3-381` — `LeyEspanola/Territorial/Foral/Navarra/IP.lean` — Navarra IP: escala del ejercicio (DA 1.ª, versión 2025)
+- `s3-382` — `LeyEspanola/Territorial/Foral/Navarra/IP.lean` — Navarra IP: límite conjunto con el IRPF y deducción por impuestos extranjeros
+- `s3-383` — `LeyEspanola/Territorial/Foral/Navarra/IP.lean` — Navarra IP: exenciones y reglas de valoración de la base imponible
+- `s3-384` — `LeyEspanola/Territorial/Foral/Navarra/ISGF.lean` — Navarra ISGF: modelo paramétrico del impuesto ante la ausencia de norma foral
+- `s3-385` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: reducción por parentesco del grupo 0 (400.000 €, solo título sucesorio)
+- `s3-386` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: reducciones de los grupos I y II
+- `s3-387` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: tipo fijo del 1,5 % del grupo 0
+- `s3-388` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: tarifas I y II de los grupos I y II
+- `s3-389` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: reducciones en seguros de vida
+- `s3-390` — `LeyEspanola/Territorial/Foral/Alava/ISD.lean` — Álava ISD: plazo de autoliquidación de donaciones (30 días hábiles)
+- `s3-391` — `LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean` — Álava ITPAJD: tipos de TPO (7 %, 4 %, 6 %, 2,5 %, 1,5 %)
+- `s3-392` — `LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean` — Álava ITPAJD: cuota de AJD (0,5 % y 0,50 %)
+- `s3-393` — `LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean` — Álava ITPAJD: beneficios fiscales y exenciones
+- `s3-394` — `LeyEspanola/Territorial/Foral/Alava/IP.lean` — Álava IP: base liquidable con mínimo exento de 800.000 €
+- `s3-395` — `LeyEspanola/Territorial/Foral/Alava/IP.lean` — Álava IP: escala de la cuota íntegra
+- `s3-396` — `LeyEspanola/Territorial/Foral/Alava/IP.lean` — Álava IP: plazo de presentación del modelo 714 de 2025
+- `s3-397` — `LeyEspanola/Territorial/Foral/Alava/ISGF.lean` — Álava ISGF: hecho imponible (>3.000.000 €) y mínimo exento de 800.000 €
+- `s3-398` — `LeyEspanola/Territorial/Foral/Alava/ISGF.lean` — Álava ISGF: escala (1,70 / 2,10 / 2,50 / 3,50)
+- `s3-399` — `LeyEspanola/Territorial/Foral/Alava/ISGF.lean` — Álava ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)
+- `s3-400` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: reducciones por parentesco de los grupos I a IV y por discapacidad
+- `s3-401` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: reducciones en seguros de vida
+- `s3-402` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: reducción del 95 % por empresa individual, negocio profesional o participaciones
+- `s3-403` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: tipo único del 1,5 % del grupo I
+- `s3-404` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: tarifas I y II de los grupos II, III y IV
+- `s3-405` — `LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean` — Bizkaia ISD: plazo de un año en las adquisiciones mortis causa
+- `s3-406` — `LeyEspanola/Territorial/Foral/Bizkaia/ITPAJD.lean` — Bizkaia ITPAJD: tipos de TPO (7 %, 4 %, 6 %, 2,5 %, 1 %, 0 %)
+- `s3-407` — `LeyEspanola/Territorial/Foral/Bizkaia/ITPAJD.lean` — Bizkaia ITPAJD: cuota de AJD (0,50 %)
+- `s3-408` — `LeyEspanola/Territorial/Foral/Bizkaia/IP.lean` — Bizkaia IP: mínimo exento de 800.000 € y escala de la cuota íntegra
+- `s3-409` — `LeyEspanola/Territorial/Foral/Bizkaia/IP.lean` — Bizkaia IP: límite conjunto con el IRPF (65 % y 75 %)
+- `s3-410` — `LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean` — Bizkaia ISGF: hecho imponible (>3.000.000 €) y mínimo exento de 800.000 €
+- `s3-411` — `LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean` — Bizkaia ISGF: escala (1,50 / 1,75 / 2,00 / 3,50)
+- `s3-412` — `LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean` — Bizkaia ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)
+- `s3-413` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: reducciones por parentesco de los grupos I, II y III y por discapacidad
+- `s3-414` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: reducciones en seguros de vida
+- `s3-415` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: reducción del 95 % por empresa individual, negocio profesional o participaciones
+- `s3-416` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: reducción del 95 % por vivienda habitual con límite de 220.000 €
+- `s3-417` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: reducción por donaciones para la vivienda habitual de menores de 36 años
+- `s3-418` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean` — Gipuzkoa ISD: tarifa del 1,5 % del grupo I y tarifas II y III
+- `s3-419` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ITPAJD.lean` — Gipuzkoa ITPAJD: tipos de TPO tras la NF 1/2025 (7 %, 4 %, 6 %, 2,5 %)
+- `s3-420` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ITPAJD.lean` — Gipuzkoa ITPAJD: cuota de AJD (0,5 % y 0,50 %)
+- `s3-421` — `LeyEspanola/Territorial/Foral/Gipuzkoa/IP.lean` — Gipuzkoa IP: mínimo exento de 700.000 € y escala (0,20 %-2,50 %)
+- `s3-422` — `LeyEspanola/Territorial/Foral/Gipuzkoa/IP.lean` — Gipuzkoa IP: límite conjunto con el IRPF (65 % y 75 %)
+- `s3-423` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean` — Gipuzkoa ISGF: hecho imponible (>3.000.000 €), base liquidable por remisión al IP y ámbito
+- `s3-424` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean` — Gipuzkoa ISGF: escala (1,70 / 2,10 / 2,50 / 3,50)
+- `s3-425` — `LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean` — Gipuzkoa ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)
+- `s3-426` — `LeyEspanola/AEAT/CasillasModelo714.lean` — 714: estructura del modelo y bloques de inmuebles (A1 vivienda habitual, A2 urbanos, B rústicos)
+- `s3-427` — `LeyEspanola/AEAT/CasillasModelo714.lean` — 714: bloques de bienes afectos, depósitos y valores (C, D, E, F1, F2, G1 a G4)
+- `s3-428` — `LeyEspanola/AEAT/CasillasModelo714.lean` — 714: bloques de valores exentos, seguros, rentas, bienes muebles, derechos y opciones (H1, H2, I, J, K, L, M, N, O, P)
+- `s3-429` — `LeyEspanola/AEAT/CasillasModelo714.lean` — 714: resumen del patrimonio, base liquidable y liquidación completa ([23] a [57])
+- `s3-430` — `LeyEspanola/AEAT/CasillasModelo714.lean` — 714: proyección completa `aModelo714` y pruebas de ida y vuelta con los flujos del patrimonio
+- `s3-431` — `LeyEspanola/AEAT/CasillasModelo718.lean` — 718: estructura del modelo, página de identificación y justificante del patrimonio ([51] a [55] y [100])
+- `s3-432` — `LeyEspanola/AEAT/CasillasModelo718.lean` — 718: bloques de bienes y derechos y deudas ([101] a [122])
+- `s3-433` — `LeyEspanola/AEAT/CasillasModelo718.lean` — 718: bases, mínimo exento, patrimonio exento con progresividad y cuota íntegra ([125] a [129] y [128])
+- `s3-434` — `LeyEspanola/AEAT/CasillasModelo718.lean` — 718: límite conjunto de los tres impuestos, cuota a ingresar y cierre del módulo ([142] a [147], [210] y [212])
+- `s3-435` — `LeyEspanola/AEAT/CasillasModelo650.lean` — 650: relación de bienes del caudal relicto y partidas deducibles (casillas 01 a 14)
+- `s3-436` — `LeyEspanola/AEAT/CasillasModelo650.lean` — 650: caudal relicto, caudal hereditario neto y base imponible (casillas 15 a 22)
+- `s3-437` — `LeyEspanola/AEAT/CasillasModelo650.lean` — 650: reducciones estatales, total de reducciones y base liquidable (casillas 23 a 37)
+- `s3-438` — `LeyEspanola/AEAT/CasillasModelo650.lean` — 650: tarifa, coeficiente multiplicador, error de salto y cuota tributaria (casillas 38 a 49)
+- `s3-439` — `LeyEspanola/AEAT/CasillasModelo650.lean` — 650: bonificación de Ceuta y Melilla, doble imposición, cuotas anteriores y total a ingresar (casillas 50 a 63)
+- `s3-440` — `LeyEspanola/AEAT/CasillasModelo651.lean` — 651: bienes donados, base imponible, reducciones y base liquidable (casillas 01 a 17)
+- `s3-441` — `LeyEspanola/AEAT/CasillasModelo651.lean` — 651: cuota, coeficiente, tipo medio, bonificaciones y total a ingresar (casillas 18 a 44)
+- `s3-442` — `LeyEspanola/AEAT/CasillasModelo600.lean` — 600: recuadros de identificación y liquidación de las tres modalidades (recuadros (1) a (24) y corchetes [1] a [12])
+- `s3-443` — `LeyEspanola/AEAT/CasillasModelo620.lean` — 620: recuadros y liquidación de la transmisión de medios de transporte usados
+- `s3-444` — `LeyEspanola/AEAT/CasillasModelo630.lean` — 630: letras de cambio y documentos que hacen sus veces
+
+## s5.parcial-informativos.tareas.json (20 tareas)
+
+- `tmp-001` — `LeyEspanola/AEAT/Modelo347ExclusionesDeDeclarar.lean` — 347: personas y entidades excluidas de presentar la declaración (art. 32)
+- `tmp-002` — `LeyEspanola/AEAT/Modelo347OperacionesExcluidas.lean` — 347: operaciones excluidas del contenido (nueve letras del art. 33.2 y las adquisiciones del 33.3)
+- `tmp-003` — `LeyEspanola/AEAT/CasillasModelo347Claves.lean` — 347: claves de operación A a G del registro de declarado
+- `tmp-004` — `LeyEspanola/AEAT/CasillasModelo347BloquesSeparados.lean` — 347: bloques que se declaran separados (seguros, arrendamientos, criterio de caja e inversión del sujeto pasivo)
+- `tmp-005` — `LeyEspanola/AEAT/ImporteOperacion347.lean` — 347: importe de la operación (contraprestación con IVA, mediación, neto de devoluciones) y umbral de las subvenciones
+- `tmp-006` — `LeyEspanola/AEAT/DesgloseTrimestral347.lean` — 347: desglose trimestral del importe y de las transmisiones de inmuebles
+- `tmp-007` — `LeyEspanola/AEAT/ImputacionTemporal347.lean` — 347: criterios de imputación temporal (arts. 35.1 a 35.4)
+- `tmp-008` — `LeyEspanola/AEAT/PresentacionModelo347.lean` — 347: plazo de febrero, forma de presentación, complementarias y sustitutivas y prórroga técnica
+- `tmp-009` — `LeyEspanola/AEAT/Modelo349Obligados.lean` — 349: sujetos obligados, cinco clases de operaciones y sus exclusiones
+- `tmp-010` — `LeyEspanola/AEAT/ContenidoModelo349.lean` — 349: contenido (base imponible por operador), triangulares y ventas en consigna, y rectificaciones
+- `tmp-011` — `LeyEspanola/AEAT/CasillasModelo349.lean` — 349: claves de operación E, M, H, A, T, S, I, R, D y C
+- `tmp-012` — `LeyEspanola/AEAT/PeriodicidadModelo349.lean` — 349: período de declaración, umbral de 50.000 €, trimestre truncado y plazos
+- `tmp-013` — `LeyEspanola/Autonomos/CensalObligados036.lean` — 036: obligados a la declaración de alta, no obligados y relación con el IAE
+- `tmp-014` — `LeyEspanola/Autonomos/CensalContenido036.lean` — 036: contenido del censo (doce extremos de la situación tributaria) y fines de la declaración de alta
+- `tmp-015` — `LeyEspanola/Autonomos/PlazosYOpcionesCensales036.lean` — 036: excepciones al plazo de un mes, y las opciones y comunicaciones que se hacen por el modelo
+- `tmp-016` — `LeyEspanola/Autonomos/Retenciones111Y115.lean` — Calendario: plazos de 111 y 115 y el disparador del régimen mensual
+- `tmp-017` — `LeyEspanola/Autonomos/ResumenesAnuales180Y190Y390.lean` — Calendario: resúmenes anuales 180, 190 y 390 y su doble plazo por canal
+- `tmp-018` — `LeyEspanola/Autonomos/VencimientoYTrasladoDePlazos.lean` — Calendario: traslado del vencimiento al primer día hábil siguiente y prórroga técnica de cuatro días
+- `tmp-019` — `LeyEspanola/Autonomos/DomiciliacionDePago.lean` — Calendario: domiciliación bancaria del pago y su plazo anticipado
+- `tmp-020` — `LeyEspanola/Autonomos/CalendarioPresentaciones.lean` — Calendario unificado de presentaciones: modelo y período a fecha límite
+
+## s5.parcial-leta-foral.tareas.json (30 tareas)
+
+- `tmp-001` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 1 y 2: concepto de trabajador autónomo y supuestos incluidos y excluidos
+- `tmp-002` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 3, 6 y 7: fuentes, nulidad de cláusulas discriminatorias y forma del contrato
+- `tmp-003` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 8, 9 y 10: prevención de riesgos, menores y garantías económicas (con los dos años del embargo de vivienda habitual)
+- `tmp-004` — `LeyEspanola/Autonomos/TRADE.lean` — LETA art. 11: concepto de TRADE, umbral del 75 % y las cinco condiciones del apartado 2
+- `tmp-005` — `LeyEspanola/Autonomos/TRADEAsalariados.lean` — LETA art. 11.2.a): prohibición de asalariados y los cinco supuestos de contratación de un único trabajador
+- `tmp-006` — `LeyEspanola/Autonomos/TRADEReconocimiento.lean` — LETA arts. 11 bis, 17 y 18: reconocimiento de la condición, orden jurisdiccional y conciliación previa
+- `tmp-007` — `LeyEspanola/Autonomos/TRADEContrato.lean` — LETA arts. 12 y 13: contrato escrito registrado y acuerdos de interés profesional
+- `tmp-008` — `LeyEspanola/Autonomos/TRADEJornada.lean` — LETA art. 14: jornada del TRADE, 18 días hábiles de interrupción anual y tope del 30 %
+- `tmp-009` — `LeyEspanola/Autonomos/TRADEExtincion.lean` — LETA arts. 15 y 16: causas de extinción, indemnización e interrupciones justificadas
+- `tmp-010` — `LeyEspanola/Autonomos/RepresentacionAutonomos.lean` — LETA art. 20: asociaciones profesionales de autónomos (registro especial y disolución judicial)
+- `tmp-011` — `LeyEspanola/Autonomos/TRADEIngresos.lean` — RD 197/2009 arts. 1 a 3: base de cálculo del 75 % y comunicación de la condición de TRADE
+- `tmp-012` — `LeyEspanola/Autonomos/TRADEContratoYRegistro.lean` — RD 197/2009 arts. 4 a 7: contenido del contrato, registro con sus tres plazos e información a los representantes
+- `tmp-013` — `LeyEspanola/Autonomos/TRADESeguros.lean` — RD 197/2009 arts. 8 a 11 y LETA DA 17.ª: los agentes de seguros como TRADE
+- `tmp-014` — `LeyEspanola/Autonomos/RepresentatividadAutonomos.lean` — LETA art. 21: determinación de la representatividad de las asociaciones de autónomos
+- `tmp-015` — `LeyEspanola/Autonomos/ConsejoTrabajoAutonomo.lean` — LETA art. 22: el Consejo del Trabajo Autónomo como órgano consultivo
+- `tmp-016` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — LETA arts. 23 y 24, con la DA 5.ª: derecho a la Seguridad Social, régimen único, afiliación obligatoria y mutualistas alternativos
+- `tmp-017` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 27 a 29: registrar como no formalizado el fomento del trabajo autónomo, con su motivo
+- `tmp-018` — `LeyEspanola/Autonomos/EstatutoDisposiciones.lean` — LETA DA 10.ª, DA 11.ª, DA 12.ª y DA 19.ª: hijos contratados, transporte, formación preventiva y agentes comerciales
+- `tmp-019` — `LeyEspanola/Autonomos/EstatutoDisposiciones.lean` — LETA DF 1.ª a DF 6.ª, DD y las adicionales sin regla: título competencial y cierre del módulo
+- `tmp-020` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — RGISS arts. 27.2, 28.1 y 32.3: plazos de afiliación, alta, baja y variación de datos del autónomo
+- `tmp-021` — `LeyEspanola/Autonomos/AltaBajaRETADatos.lean` — RGISS art. 30.2.b): datos de la solicitud de alta del autónomo y declaración de rendimientos previstos
+- `tmp-022` — `LeyEspanola/Autonomos/EfectosAltaRETA.lean` — RGISS art. 46.2: efectos de las altas del RETA (tres al año, día frente a primero de mes y fuera de plazo)
+- `tmp-023` — `LeyEspanola/Autonomos/EfectosBajaRETA.lean` — RGISS art. 46.4: efectos de las bajas del RETA y el alta mantenida que cotiza sin proteger
+- `tmp-024` — `LeyEspanola/Autonomos/AltaBajaRETADocumentos.lean` — RGISS art. 46.5: documentación exigible en el alta y en la baja del autónomo
+- `tmp-025` — `LeyEspanola/Autonomos/CoberturaMutuaRETA.lean` — RGISS art. 47.1: cobertura de las contingencias del RETA con la mutua y sus fechas de opción
+- `tmp-026` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — Trazabilidad del RD 504/2022 y del Real Decreto-ley 13/2022 sobre los artículos 30 y 46 del RGISS
+- `tmp-027` — `LeyEspanola/Territorial/ModelosForalesAutonomos.lean` — Modelos forales equivalentes al 110, 115 y 130: a quién se presentan y con qué forma
+- `tmp-028` — `LeyEspanola/Territorial/RegimenesForales.lean` — La Seguridad Social del autónomo no es materia foral: formalizar el límite del Concierto y del Convenio
+- `tmp-029` — `LeyEspanola/FinanciacionCCAA/RegimenesEspecialesIGIC.lean` — IGIC: regímenes especiales simplificado y de la agricultura y ganadería que sustituyen a los del IVA
+- `tmp-030` — `LeyEspanola/FinanciacionCCAA/RegimenesEspecialesIGIC.lean` — IGIC: periodo de liquidación y modelo 420 — verificar la fuente antes de afirmar la periodicidad trimestral
+
+## s5.parcial-retenciones.tareas.json (25 tareas)
+
+- `tmp-001` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 74: la obligación de retener, la de ingresar a cuenta y la equiparación retenedor / obligado
+- `tmp-002` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 76: obligados a retener, con la simple mediación de pago y sus cuatro excepciones
+- `tmp-003` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.1 y 75.2: qué rentas están sujetas a retención o ingreso a cuenta
+- `tmp-004` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.3, letras a a f y h a k: las rentas excluidas de retención
+- `tmp-005` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.3.g): los tres arrendamientos que no soportan retención (900 euros, vivienda de empleados, grupo 861 del IAE)
+- `tmp-006` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 77, 78 y 79: base de retención, importe, nacimiento e imputación temporal
+- `tmp-007` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 100: el 19 % del arrendamiento, sobre todo lo satisfecho y excluido el IVA, con la reducción del 60 % en Ceuta y Melilla
+- `tmp-008` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 95.2 a 95.6: concepto de rendimiento profesional y tipos agrario, forestal y de estimación objetiva
+- `tmp-009` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 103 a 107: los ingresos a cuenta distintos del de trabajo y actividades económicas
+- `tmp-010` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 108.1: plazo trimestral y mensual, caso de julio, pago directo del Estado y declaración negativa
+- `tmp-011` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 108.2: el resumen anual y los diez datos de la relación nominativa
+- `tmp-012` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 108.3 a 108.6: el certificado de retenciones, la comunicación al perceptor y los modelos del Ministro
+- `tmp-013` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: la estructura `Modelo111` y las casillas 01 a 12 (trabajo y actividades económicas)
+- `tmp-014` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 13 a 18, los premios, con la exclusión de los que son capital mobiliario
+- `tmp-015` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 19 a 27, aprovechamientos forestales de los vecinos y derechos de imagen
+- `tmp-016` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 28 a 30, el cuadre `Cuadre111` y los escenarios de la complementaria
+- `tmp-017` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: los obligados del art. 2 de la orden, con la remisión al art. 76 RIRPF
+- `tmp-018` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 115: la estructura `Modelo115`, las casillas 01 a 05 y el cuadre del resultado 03 − 04
+- `tmp-019` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 115: obligados, exclusiones y la acreditación de la obligación de tributar por el IAE
+- `tmp-020` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 180: los dos registros, los tres totales del declarante y el cuadre con el detalle de perceptores
+- `tmp-021` — `LeyEspanola/AEAT/CasillasModelo190.lean` — Modelo 190: los dos registros, los totales del declarante y el código de provincia
+- `tmp-022` — `LeyEspanola/AEAT/CasillasModelo190.lean` — Modelo 190: el registro de perceptor y las doce claves de percepción A a L con sus subclaves
+- `tmp-023` — `LeyEspanola/AEAT/PlazosRetenciones.lean` — Tabla decidible de plazos de los modelos 111, 115, 180 y 190, con domiciliación y traslado por día inhábil
+- `tmp-024` — `LeyEspanola/AEAT/CuadreAnualRetenciones.lean` — Reconciliación anual: la suma de las autoliquidaciones del ejercicio tiene que igualar los totales del resumen anual
+- `tmp-025` — `LeyEspanola/IRPF/Gestion.lean` — LIRPF art. 105.1: sustituir el `Bool := true` por una regla con estructura, y enlazar la certificación con el art. 108.3 RIRPF
+
+## s5.tareas.json (143 tareas)
+
+- `s5-001` — `LeyEspanola/Autonomos/ParametrosCotizacion.lean` — Parámetros anuales de cotización: estructura y ejercicio 2025
+- `s5-002` — `LeyEspanola/Autonomos/CotizacionRETA.lean` — Refactor de CotizacionRETA para consumir los parámetros y distinguir el colectivo
+- `s5-003` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Promedio mensual por días naturales de alta (regla del ×30)
+- `s5-004` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Regularización completa: reglas 3.ª a 7.ª del art. 46 RGCot
+- `s5-005` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Supuestos excluidos de la regularización anual (cuatro capas)
+- `s5-006` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Cambios de base: seis al año y tabla de efectos por fecha de solicitud
+- `s5-007` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Base mínima de societarios, colaboradores y regla 5.ª con los noventa días
+- `s5-008` — `LeyEspanola/Autonomos/EncuadramientoRETA.lean` — Encuadramiento en el RETA: campo de aplicación, letras del 305.2 y control efectivo
+- `s5-009` — `LeyEspanola/Autonomos/PluriactividadRETA.lean` — Pluriactividad: reintegro del 50 % del exceso con tope y plazo de cuatro meses
+- `s5-010` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida reforzada: discapacidad, violencia de género y terrorismo (24 y 36 meses)
+- `s5-011` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por conciliación vinculada a la contratación (art. 30 LETA)
+- `s5-012` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación de familiares colaboradores (art. 35 LETA)
+- `s5-013` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por descanso (art. 38) y por reincorporación de la trabajadora autónoma (art. 38 bis)
+- `s5-014` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Plazo reglamentario de ingreso del RETA y medios de pago
+- `s5-015` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Recargos por ingreso fuera de plazo en el RETA: las dos ramas del art. 30
+- `s5-016` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Intereses de demora: devengo, exigibilidad y tipo
+- `s5-017` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 74: la obligación de retener, la de ingresar a cuenta y la equiparación retenedor / obligado
+- `s5-018` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 76: obligados a retener, con la simple mediación de pago y sus cuatro excepciones
+- `s5-019` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 100: el 19 % del arrendamiento, sobre todo lo satisfecho y excluido el IVA, con la reducción del 60 % en Ceuta y Melilla
+- `s5-020` — `LeyEspanola/Autonomos/ParametrosProteccion.lean` — Parámetros de protección del autónomo de 2025: complemento de los parámetros de cotización (IPREM con pagas, SMI sin pagas, edad de jubilación)
+- `s5-021` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Arts. 327 y 330: objeto del cese de actividad, modalidades y los seis requisitos de acceso
+- `s5-022` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).1.º a 3.º: pérdidas superiores al 10 %, ejecuciones del 30 % y concurso
+- `s5-023` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).4.º: cese parcial con asalariados (60 % de jornada o plantilla, caída del 75 % y rendimientos bajo el SMI)
+- `s5-024` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).5.º: cese parcial sin asalariados (deudas superiores al 150 % y caída del 75 %)
+- `s5-025` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.b): fuerza mayor total y parcial, con la definición del RD 1541/2011 y la declaración de emergencia
+- `s5-026` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.c) a e) y 331.2: licencia, violencia de género o sexual, divorcio y exclusiones con reintegro
+- `s5-027` — `LeyEspanola/Autonomos/CeseActividadDuracion.lean` — Art. 338: escala de duración de 4 a 24 meses y regla de los 48 y 24 meses
+- `s5-028` — `LeyEspanola/Autonomos/CeseActividadCuantia.lean` — Art. 339.1-2: base reguladora de los doce meses y porcentaje del 70 % o del 50 % en el cese parcial
+- `s5-029` — `LeyEspanola/Autonomos/CeseActividadCuantia.lean` — Art. 339.3-4: topes del 175/200/225 % y mínimos del 80/107 % del IPREM mensual más un sexto, y sus excepciones
+- `s5-030` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Arts. 340 a 342: suspensión, extinción e incompatibilidades con la compatibilidad del cese parcial
+- `s5-031` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Arts. 169 y 174: duración de 365 más 180 días, situaciones especiales y extinción con la prórroga de 545
+- `s5-032` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Arts. 172, 173 y 321: carencia de 180 días en cinco años, ausencia de carencia en AT/EP y nacimiento el día 4
+- `s5-033` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Art. 171.2 y RD 1273/2003 arts. 6.2 y 11: base reguladora de la IT del autónomo y el 60 %/75 %
+- `s5-034` — `LeyEspanola/AEAT/CasillasModelo347Claves.lean` — 347: claves de operación A a G del registro de declarado
+- `s5-035` — `LeyEspanola/AEAT/PresentacionModelo347.lean` — 347: plazo de febrero, forma de presentación, complementarias y sustitutivas y prórroga técnica
+- `s5-036` — `LeyEspanola/AEAT/Modelo349Obligados.lean` — 349: sujetos obligados, cinco clases de operaciones y sus exclusiones
+- `s5-037` — `LeyEspanola/AEAT/CasillasModelo349.lean` — 349: claves de operación E, M, H, A, T, S, I, R, D y C
+- `s5-038` — `LeyEspanola/AEAT/PeriodicidadModelo349.lean` — 349: período de declaración, umbral de 50.000 €, trimestre truncado y plazos
+- `s5-039` — `LeyEspanola/Autonomos/VencimientoYTrasladoDePlazos.lean` — Calendario: traslado del vencimiento al primer día hábil siguiente y prórroga técnica de cuatro días
+- `s5-040` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 1 y 2: concepto de trabajador autónomo y supuestos incluidos y excluidos
+- `s5-041` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 8, 9 y 10: prevención de riesgos, menores y garantías económicas (con los dos años del embargo de vivienda habitual)
+- `s5-042` — `LeyEspanola/Autonomos/TRADE.lean` — LETA art. 11: concepto de TRADE, umbral del 75 % y las cinco condiciones del apartado 2
+- `s5-043` — `LeyEspanola/Autonomos/TRADEContrato.lean` — LETA arts. 12 y 13: contrato escrito registrado y acuerdos de interés profesional
+- `s5-044` — `LeyEspanola/Autonomos/TRADEJornada.lean` — LETA art. 14: jornada del TRADE, 18 días hábiles de interrupción anual y tope del 30 %
+- `s5-045` — `LeyEspanola/Autonomos/TRADEExtincion.lean` — LETA arts. 15 y 16: causas de extinción, indemnización e interrupciones justificadas
+- `s5-046` — `LeyEspanola/Autonomos/TRADEIngresos.lean` — RD 197/2009 arts. 1 a 3: base de cálculo del 75 % y comunicación de la condición de TRADE
+- `s5-047` — `LeyEspanola/Autonomos/TRADEContratoYRegistro.lean` — RD 197/2009 arts. 4 a 7: contenido del contrato, registro con sus tres plazos e información a los representantes
+- `s5-048` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — LETA arts. 23 y 24, con la DA 5.ª: derecho a la Seguridad Social, régimen único, afiliación obligatoria y mutualistas alternativos
+- `s5-049` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — RGISS arts. 27.2, 28.1 y 32.3: plazos de afiliación, alta, baja y variación de datos del autónomo
+- `s5-050` — `LeyEspanola/Autonomos/AltaBajaRETADatos.lean` — RGISS art. 30.2.b): datos de la solicitud de alta del autónomo y declaración de rendimientos previstos
+- `s5-051` — `LeyEspanola/Autonomos/EfectosAltaRETA.lean` — RGISS art. 46.2: efectos de las altas del RETA (tres al año, día frente a primero de mes y fuera de plazo)
+- `s5-052` — `LeyEspanola/Autonomos/EfectosBajaRETA.lean` — RGISS art. 46.4: efectos de las bajas del RETA y el alta mantenida que cotiza sin proteger
+- `s5-053` — `LeyEspanola/Autonomos/CoberturaMutuaRETA.lean` — RGISS art. 47.1: cobertura de las contingencias del RETA con la mutua y sus fechas de opción
+- `s5-054` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Base definitiva sin declaración del IRPF dentro del flujo de regularización
+- `s5-055` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Cuotas no ingresadas en plazo: no devolución y no devolución de recargos
+- `s5-056` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Declaración de previsión de rendimientos y elección de base al alta
+- `s5-057` — `LeyEspanola/Autonomos/EncuadramientoRETA.lean` — Exclusiones del RETA y obligaciones de afiliación, alta, baja y variación
+- `s5-058` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar, grupo primero: aplicación del art. 308 y de los tipos de la Orden
+- `s5-059` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar: grupos segundo A y B y tercero, bases y coeficientes correctores
+- `s5-060` — `LeyEspanola/Autonomos/ParametrosCotizacion.lean` — MEI: escala de la DT 43.ª, tipo del ejercicio y no bonificabilidad
+- `s5-061` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida: extinción por baja, renuncia, vuelta a la ordinaria y exoneración de cese y FP
+- `s5-062` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida: ámbito subjetivo (Mar, socios) y exclusiones de familiares e IVC
+- `s5-063` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación de Ceuta y Melilla (art. 36 LETA)
+- `s5-064` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por cuidado de menor con cáncer (art. 38 quater) y de empresas emergentes (art. 38 quinquies)
+- `s5-065` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Compatibilidad con la jubilación, cotización tras la edad de jubilación y artistas perceptores
+- `s5-066` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Artistas de bajos ingresos y venta ambulante: bases especiales y no regularización
+- `s5-067` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Cobertura de IT y de contingencias profesionales y reducción del 0,055
+- `s5-068` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.1 y 75.2: qué rentas están sujetas a retención o ingreso a cuenta
+- `s5-069` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.3.g): los tres arrendamientos que no soportan retención (900 euros, vivienda de empleados, grupo 861 del IAE)
+- `s5-070` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 75.3, letras a a f y h a k: las rentas excluidas de retención
+- `s5-071` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 77, 78 y 79: base de retención, importe, nacimiento e imputación temporal
+- `s5-072` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 108.1: plazo trimestral y mensual, caso de julio, pago directo del Estado y declaración negativa
+- `s5-073` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF art. 108.2: el resumen anual y los diez datos de la relación nominativa
+- `s5-074` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 115: la estructura `Modelo115`, las casillas 01 a 05 y el cuadre del resultado 03 − 04
+- `s5-075` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 95.2 a 95.6: concepto de rendimiento profesional y tipos agrario, forestal y de estimación objetiva
+- `s5-076` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: la estructura `Modelo111` y las casillas 01 a 12 (trabajo y actividades económicas)
+- `s5-077` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 108.3 a 108.6: el certificado de retenciones, la comunicación al perceptor y los modelos del Ministro
+- `s5-078` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 13 a 18, los premios, con la exclusión de los que son capital mobiliario
+- `s5-079` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 19 a 27, aprovechamientos forestales de los vecinos y derechos de imagen
+- `s5-080` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: casillas 28 a 30, el cuadre `Cuadre111` y los escenarios de la complementaria
+- `s5-081` — `LeyEspanola/AEAT/CasillasModelo190.lean` — Modelo 190: los dos registros, los totales del declarante y el código de provincia
+- `s5-082` — `LeyEspanola/AEAT/CasillasModelo190.lean` — Modelo 190: el registro de perceptor y las doce claves de percepción A a L con sus subclaves
+- `s5-083` — `LeyEspanola/AEAT/CasillasModelo111.lean` — Modelo 111: los obligados del art. 2 de la orden, con la remisión al art. 76 RIRPF
+- `s5-084` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 115: obligados, exclusiones y la acreditación de la obligación de tributar por el IAE
+- `s5-085` — `LeyEspanola/AEAT/CasillasModelo115Y180.lean` — Modelo 180: los dos registros, los tres totales del declarante y el cuadre con el detalle de perceptores
+- `s5-086` — `LeyEspanola/AEAT/PlazosRetenciones.lean` — Tabla decidible de plazos de los modelos 111, 115, 180 y 190, con domiciliación y traslado por día inhábil
+- `s5-087` — `LeyEspanola/AEAT/CuadreAnualRetenciones.lean` — Reconciliación anual: la suma de las autoliquidaciones del ejercicio tiene que igualar los totales del resumen anual
+- `s5-088` — `LeyEspanola/IRPF/Gestion.lean` — LIRPF art. 105.1: sustituir el `Bool := true` por una regla con estructura, y enlazar la certificación con el art. 108.3 RIRPF
+- `s5-089` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 332: acreditación de la situación legal y regla de que en los epígrafes 4.º y 5.º no procede la baja
+- `s5-090` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Art. 333: el TRADE, sus cinco causas de cese y la extensión a quien cumple el art. 11 LETA
+- `s5-091` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Art. 337: nacimiento del derecho por causa, plazo de solicitud, descuento por retraso y cuota del órgano gestor
+- `s5-092` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Arts. 334 a 336: socios de sociedades de capital, socios de cooperativas y actividad profesional conjunta
+- `s5-093` — `LeyEspanola/Autonomos/CeseActividadDuracion.lean` — RD 1541/2011 arts. 12.2-4 y 13.2: consumo por meses y días, cómputo no recíproco con el desempleo y reglas de los hijos a cargo
+- `s5-094` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Arts. 344 a 348: financiación con la fórmula del tipo, reserva de estabilización, órgano gestor, obligaciones y reintegro
+- `s5-095` — `LeyEspanola/Autonomos/MecanismoREDAutonomos.lean` — DA 48.ª: prestación para la sostenibilidad de la actividad del autónomo en el Mecanismo RED cíclico
+- `s5-096` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Art. 309.2 y RD 1273/2003 art. 12: pago de cuotas desde el día 61 y declaración de situación de la actividad
+- `s5-097` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Art. 343: concurrencia del cese con la incapacidad temporal y con el nacimiento y cuidado de menor
+- `s5-098` — `LeyEspanola/Autonomos/CoberturaRETA.lean` — Arts. 314, 316.2, 316.3 y 317: alcance de la acción protectora, accidente de trabajo del autónomo y TRADE
+- `s5-099` — `LeyEspanola/Autonomos/CoberturaRETA.lean` — Arts. 319, 320 y 322: cotizaciones anteriores al alta, base reguladora con cuota reducida y cuantía de la jubilación
+- `s5-100` — `LeyEspanola/Autonomos/NacimientoRETA.lean` — Arts. 178, 181 y 318.a) párr. 1: carencias del nacimiento por edad, alta al inicio de cada descanso y subsidio no contributivo
+- `s5-101` — `LeyEspanola/Autonomos/NacimientoRETA.lean` — Art. 318.a) párr. 2-4 y art. 182: base reguladora del nacimiento en el RETA, duración y subsidio no contributivo
+- `s5-102` — `LeyEspanola/Autonomos/RiesgoEmbarazoLactancia.lean` — Arts. 186 a 189 y 318.b): riesgo durante el embarazo y riesgo durante la lactancia natural
+- `s5-103` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.1 con el art. 205 y la DT 7.ª: requisitos de la jubilación activa y la edad ordinaria de 2025
+- `s5-104` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.2-3: escala del 45/55/65/80/100 %, incremento de 5 puntos por año y el 75 % con trabajador indefinido
+- `s5-105` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.4 a 214.9: lo que no se incrementa, exclusión del complemento de mínimos, sector público y restablecimiento
+- `s5-106` — `LeyEspanola/Autonomos/ReglamentoCeseActividad.lean` — RD 1541/2011 arts. 3, 11, 14, 15 y 16: reglas especiales, abono de cuota, reanudación y opción o reapertura
+- `s5-107` — `LeyEspanola/AEAT/Modelo347ExclusionesDeDeclarar.lean` — 347: personas y entidades excluidas de presentar la declaración (art. 32)
+- `s5-108` — `LeyEspanola/AEAT/Modelo347OperacionesExcluidas.lean` — 347: operaciones excluidas del contenido (nueve letras del art. 33.2 y las adquisiciones del 33.3)
+- `s5-109` — `LeyEspanola/AEAT/CasillasModelo347BloquesSeparados.lean` — 347: bloques que se declaran separados (seguros, arrendamientos, criterio de caja e inversión del sujeto pasivo)
+- `s5-110` — `LeyEspanola/AEAT/ImporteOperacion347.lean` — 347: importe de la operación (contraprestación con IVA, mediación, neto de devoluciones) y umbral de las subvenciones
+- `s5-111` — `LeyEspanola/AEAT/DesgloseTrimestral347.lean` — 347: desglose trimestral del importe y de las transmisiones de inmuebles
+- `s5-112` — `LeyEspanola/AEAT/ImputacionTemporal347.lean` — 347: criterios de imputación temporal (arts. 35.1 a 35.4)
+- `s5-113` — `LeyEspanola/AEAT/ContenidoModelo349.lean` — 349: contenido (base imponible por operador), triangulares y ventas en consigna, y rectificaciones
+- `s5-114` — `LeyEspanola/Autonomos/CensalObligados036.lean` — 036: obligados a la declaración de alta, no obligados y relación con el IAE
+- `s5-115` — `LeyEspanola/Autonomos/CensalContenido036.lean` — 036: contenido del censo (doce extremos de la situación tributaria) y fines de la declaración de alta
+- `s5-116` — `LeyEspanola/Autonomos/PlazosYOpcionesCensales036.lean` — 036: excepciones al plazo de un mes, y las opciones y comunicaciones que se hacen por el modelo
+- `s5-117` — `LeyEspanola/Autonomos/ResumenAnual390.lean` — Calendario: resumen anual del IVA (modelo 390), exonerados y plazo
+- `s5-118` — `LeyEspanola/Autonomos/DomiciliacionDePago.lean` — Calendario: domiciliación bancaria del pago y su plazo anticipado
+- `s5-119` — `LeyEspanola/Autonomos/CalendarioPresentaciones.lean` — Calendario unificado de presentaciones: modelo y período a fecha límite
+- `s5-120` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 3, 6 y 7: fuentes, nulidad de cláusulas discriminatorias y forma del contrato
+- `s5-121` — `LeyEspanola/Autonomos/TRADEAsalariados.lean` — LETA art. 11.2.a): prohibición de asalariados y los cinco supuestos de contratación de un único trabajador
+- `s5-122` — `LeyEspanola/Autonomos/TRADEReconocimiento.lean` — LETA arts. 11 bis, 17 y 18: reconocimiento de la condición, orden jurisdiccional y conciliación previa
+- `s5-123` — `LeyEspanola/Autonomos/RepresentacionAutonomos.lean` — LETA art. 20: asociaciones profesionales de autónomos (registro especial y disolución judicial)
+- `s5-124` — `LeyEspanola/Autonomos/TRADESeguros.lean` — RD 197/2009 arts. 8 a 11 y LETA DA 17.ª: los agentes de seguros como TRADE
+- `s5-125` — `LeyEspanola/Autonomos/RepresentatividadAutonomos.lean` — LETA art. 21: determinación de la representatividad de las asociaciones de autónomos
+- `s5-126` — `LeyEspanola/Autonomos/ConsejoTrabajoAutonomo.lean` — LETA art. 22: el Consejo del Trabajo Autónomo como órgano consultivo
+- `s5-127` — `LeyEspanola/Autonomos/EstatutoDisposiciones.lean` — LETA DA 10.ª, DA 11.ª, DA 12.ª y DA 19.ª: hijos contratados, transporte, formación preventiva y agentes comerciales
+- `s5-128` — `LeyEspanola/Autonomos/AltaBajaRETADocumentos.lean` — RGISS art. 46.5: documentación exigible en el alta y en la baja del autónomo
+- `s5-129` — `LeyEspanola/Territorial/ModelosForalesAutonomos.lean` — Modelos forales equivalentes al 110, 115 y 130: a quién se presentan y con qué forma
+- `s5-130` — `LeyEspanola/FinanciacionCCAA/RegimenesEspecialesIGIC.lean` — IGIC: regímenes especiales simplificado y de la agricultura y ganadería que sustituyen a los del IVA
+- `s5-131` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar: encuadramiento de los trabajadores por cuenta propia y familiares colaboradores
+- `s5-132` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Familiares del titular agrario (art. 37) y beneficios residuales de los arts. 31, 31 bis, 32 y 32 bis
+- `s5-133` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Prescripción de cuotas y devolución de ingresos indebidos
+- `s5-134` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Modificación posterior de rendimientos y devolución de lo ingresado indebidamente
+- `s5-135` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Aplazamiento y moratoria de cuotas del RETA
+- `s5-136` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Institutos de vida consagrada y cooperativas con sistema intercooperativo
+- `s5-137` — `LeyEspanola/IRPF/ReglamentoRetenciones.lean` — RIRPF arts. 103 a 107: los ingresos a cuenta distintos del de trabajo y actividades económicas
+- `s5-138` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Art. 350: jurisdicción social, reclamación previa e informe vinculante de la comisión paritaria
+- `s5-139` — `LeyEspanola/Autonomos/EstatutoTrabajoAutonomo.lean` — LETA arts. 27 a 29: registrar como no formalizado el fomento del trabajo autónomo, con su motivo
+- `s5-140` — `LeyEspanola/Autonomos/EstatutoDisposiciones.lean` — LETA DF 1.ª a DF 6.ª, DD y las adicionales sin regla: título competencial y cierre del módulo
+- `s5-141` — `LeyEspanola/Autonomos/AltaBajaRETA.lean` — Trazabilidad del RD 504/2022 y del Real Decreto-ley 13/2022 sobre los artículos 30 y 46 del RGISS
+- `s5-142` — `LeyEspanola/Territorial/RegimenesForales.lean` — La Seguridad Social del autónomo no es materia foral: formalizar el límite del Concierto y del Convenio
+- `s5-143` — `LeyEspanola/FinanciacionCCAA/RegimenesEspecialesIGIC.lean` — IGIC: periodo de liquidación y modelo 420 — verificar la fuente antes de afirmar la periodicidad trimestral
+
+## s5_reta_cot.tareas.json (36 tareas)
+
+- `s5-cot-001` — `LeyEspanola/Autonomos/ParametrosCotizacion.lean` — Parámetros anuales de cotización: estructura y ejercicio 2025
+- `s5-cot-002` — `LeyEspanola/Autonomos/CotizacionRETA.lean` — Refactor de CotizacionRETA para consumir los parámetros y distinguir el colectivo
+- `s5-cot-003` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Promedio mensual por días naturales de alta (regla del ×30)
+- `s5-cot-004` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Regularización completa: reglas 3.ª a 7.ª del art. 46 RGCot
+- `s5-cot-005` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Supuestos excluidos de la regularización anual (cuatro capas)
+- `s5-cot-006` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Base definitiva sin declaración del IRPF dentro del flujo de regularización
+- `s5-cot-007` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Cuotas no ingresadas en plazo: no devolución y no devolución de recargos
+- `s5-cot-008` — `LeyEspanola/Autonomos/RegularizacionRETA.lean` — Modificación posterior de rendimientos y devolución de lo ingresado indebidamente
+- `s5-cot-009` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Cambios de base: seis al año y tabla de efectos por fecha de solicitud
+- `s5-cot-010` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Declaración de previsión de rendimientos y elección de base al alta
+- `s5-cot-011` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Base mínima de societarios, colaboradores y regla 5.ª con los noventa días
+- `s5-cot-012` — `LeyEspanola/Autonomos/EncuadramientoRETA.lean` — Encuadramiento en el RETA: campo de aplicación, letras del 305.2 y control efectivo
+- `s5-cot-013` — `LeyEspanola/Autonomos/EncuadramientoRETA.lean` — Exclusiones del RETA y obligaciones de afiliación, alta, baja y variación
+- `s5-cot-014` — `LeyEspanola/Autonomos/PluriactividadRETA.lean` — Pluriactividad: reintegro del 50 % del exceso con tope y plazo de cuatro meses
+- `s5-cot-015` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar, grupo primero: aplicación del art. 308 y de los tipos de la Orden
+- `s5-cot-016` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar: grupos segundo A y B y tercero, bases y coeficientes correctores
+- `s5-cot-017` — `LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean` — Mar: encuadramiento de los trabajadores por cuenta propia y familiares colaboradores
+- `s5-cot-018` — `LeyEspanola/Autonomos/ParametrosCotizacion.lean` — MEI: escala de la DT 43.ª, tipo del ejercicio y no bonificabilidad
+- `s5-cot-019` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida reforzada: discapacidad, violencia de género y terrorismo (24 y 36 meses)
+- `s5-cot-020` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida: extinción por baja, renuncia, vuelta a la ordinaria y exoneración de cese y FP
+- `s5-cot-021` — `LeyEspanola/Autonomos/TarifaPlanaRETA.lean` — Cuota reducida: ámbito subjetivo (Mar, socios) y exclusiones de familiares e IVC
+- `s5-cot-022` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por conciliación vinculada a la contratación (art. 30 LETA)
+- `s5-cot-023` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación de familiares colaboradores (art. 35 LETA)
+- `s5-cot-024` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación de Ceuta y Melilla (art. 36 LETA)
+- `s5-cot-025` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por descanso (art. 38) y por reincorporación de la trabajadora autónoma (art. 38 bis)
+- `s5-cot-026` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Bonificación por cuidado de menor con cáncer (art. 38 quater) y de empresas emergentes (art. 38 quinquies)
+- `s5-cot-027` — `LeyEspanola/Autonomos/BonificacionesRETA.lean` — Familiares del titular agrario (art. 37) y beneficios residuales de los arts. 31, 31 bis, 32 y 32 bis
+- `s5-cot-028` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Recargos por ingreso fuera de plazo en el RETA: las dos ramas del art. 30
+- `s5-cot-029` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Intereses de demora: devengo, exigibilidad y tipo
+- `s5-cot-030` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Plazo reglamentario de ingreso del RETA y medios de pago
+- `s5-cot-031` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Prescripción de cuotas y devolución de ingresos indebidos
+- `s5-cot-032` — `LeyEspanola/Autonomos/RecaudacionRETA.lean` — Aplazamiento y moratoria de cuotas del RETA
+- `s5-cot-033` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Compatibilidad con la jubilación, cotización tras la edad de jubilación y artistas perceptores
+- `s5-cot-034` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Artistas de bajos ingresos y venta ambulante: bases especiales y no regularización
+- `s5-cot-035` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Institutos de vida consagrada y cooperativas con sistema intercooperativo
+- `s5-cot-036` — `LeyEspanola/Autonomos/BaseCotizacionRETA.lean` — Cobertura de IT y de contingencias profesionales y reducción del 0,055
+
+## s5_reta_prest.tareas.json (33 tareas)
+
+- `s5-prest-001` — `LeyEspanola/Autonomos/ParametrosProteccion.lean` — Parámetros de protección del autónomo de 2025: complemento de los parámetros de cotización (IPREM con pagas, SMI sin pagas, edad de jubilación)
+- `s5-prest-002` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Arts. 327 y 330: objeto del cese de actividad, modalidades y los seis requisitos de acceso
+- `s5-prest-003` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).1.º a 3.º: pérdidas superiores al 10 %, ejecuciones del 30 % y concurso
+- `s5-prest-004` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).4.º: cese parcial con asalariados (60 % de jornada o plantilla, caída del 75 % y rendimientos bajo el SMI)
+- `s5-prest-005` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.a).5.º: cese parcial sin asalariados (deudas superiores al 150 % y caída del 75 %)
+- `s5-prest-006` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.b): fuerza mayor total y parcial, con la definición del RD 1541/2011 y la declaración de emergencia
+- `s5-prest-007` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 331.1.c) a e) y 331.2: licencia, violencia de género o sexual, divorcio y exclusiones con reintegro
+- `s5-prest-008` — `LeyEspanola/Autonomos/CeseActividadSituacion.lean` — Art. 332: acreditación de la situación legal y regla de que en los epígrafes 4.º y 5.º no procede la baja
+- `s5-prest-009` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Art. 333: el TRADE, sus cinco causas de cese y la extensión a quien cumple el art. 11 LETA
+- `s5-prest-010` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Arts. 334 a 336: socios de sociedades de capital, socios de cooperativas y actividad profesional conjunta
+- `s5-prest-011` — `LeyEspanola/Autonomos/CeseActividadSolicitud.lean` — Art. 337: nacimiento del derecho por causa, plazo de solicitud, descuento por retraso y cuota del órgano gestor
+- `s5-prest-012` — `LeyEspanola/Autonomos/CeseActividadDuracion.lean` — Art. 338: escala de duración de 4 a 24 meses y regla de los 48 y 24 meses
+- `s5-prest-013` — `LeyEspanola/Autonomos/CeseActividadCuantia.lean` — Art. 339.1-2: base reguladora de los doce meses y porcentaje del 70 % o del 50 % en el cese parcial
+- `s5-prest-014` — `LeyEspanola/Autonomos/CeseActividadCuantia.lean` — Art. 339.3-4: topes del 175/200/225 % y mínimos del 80/107 % del IPREM mensual más un sexto, y sus excepciones
+- `s5-prest-015` — `LeyEspanola/Autonomos/CeseActividadDuracion.lean` — RD 1541/2011 arts. 12.2-4 y 13.2: consumo por meses y días, cómputo no recíproco con el desempleo y reglas de los hijos a cargo
+- `s5-prest-016` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Arts. 340 a 342: suspensión, extinción e incompatibilidades con la compatibilidad del cese parcial
+- `s5-prest-017` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Art. 343: concurrencia del cese con la incapacidad temporal y con el nacimiento y cuidado de menor
+- `s5-prest-018` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Arts. 344 a 348: financiación con la fórmula del tipo, reserva de estabilización, órgano gestor, obligaciones y reintegro
+- `s5-prest-019` — `LeyEspanola/Autonomos/CeseActividadGestion.lean` — Art. 350: jurisdicción social, reclamación previa e informe vinculante de la comisión paritaria
+- `s5-prest-020` — `LeyEspanola/Autonomos/MecanismoREDAutonomos.lean` — DA 48.ª: prestación para la sostenibilidad de la actividad del autónomo en el Mecanismo RED cíclico
+- `s5-prest-021` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Arts. 169 y 174: duración de 365 más 180 días, situaciones especiales y extinción con la prórroga de 545
+- `s5-prest-022` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Arts. 172, 173 y 321: carencia de 180 días en cinco años, ausencia de carencia en AT/EP y nacimiento el día 4
+- `s5-prest-023` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Art. 171.2 y RD 1273/2003 arts. 6.2 y 11: base reguladora de la IT del autónomo y el 60 %/75 %
+- `s5-prest-024` — `LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean` — Art. 309.2 y RD 1273/2003 art. 12: pago de cuotas desde el día 61 y declaración de situación de la actividad
+- `s5-prest-025` — `LeyEspanola/Autonomos/CoberturaRETA.lean` — Arts. 314, 316.2, 316.3 y 317: alcance de la acción protectora, accidente de trabajo del autónomo y TRADE
+- `s5-prest-026` — `LeyEspanola/Autonomos/CoberturaRETA.lean` — Arts. 319, 320 y 322: cotizaciones anteriores al alta, base reguladora con cuota reducida y cuantía de la jubilación
+- `s5-prest-027` — `LeyEspanola/Autonomos/NacimientoRETA.lean` — Arts. 178, 181 y 318.a) párr. 1: carencias del nacimiento por edad, alta al inicio de cada descanso y subsidio no contributivo
+- `s5-prest-028` — `LeyEspanola/Autonomos/NacimientoRETA.lean` — Art. 318.a) párr. 2-4 y art. 182: base reguladora del nacimiento en el RETA, duración y subsidio no contributivo
+- `s5-prest-029` — `LeyEspanola/Autonomos/RiesgoEmbarazoLactancia.lean` — Arts. 186 a 189 y 318.b): riesgo durante el embarazo y riesgo durante la lactancia natural
+- `s5-prest-030` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.1 con el art. 205 y la DT 7.ª: requisitos de la jubilación activa y la edad ordinaria de 2025
+- `s5-prest-031` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.2-3: escala del 45/55/65/80/100 %, incremento de 5 puntos por año y el 75 % con trabajador indefinido
+- `s5-prest-032` — `LeyEspanola/Autonomos/JubilacionActiva.lean` — Art. 214.4 a 214.9: lo que no se incrementa, exclusión del complemento de mínimos, sector público y restablecimiento
+- `s5-prest-033` — `LeyEspanola/Autonomos/ReglamentoCeseActividad.lean` — RD 1541/2011 arts. 3, 11, 14, 15 y 16: reglas especiales, abono de cuota, reanudación y opción o reapertura

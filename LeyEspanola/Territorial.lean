@@ -2,14 +2,21 @@ import LeyEspanola.Territorial.IRPFAutonomico
 import LeyEspanola.Territorial.ISDyIPAutonomico
 import LeyEspanola.Territorial.ITPAJDAutonomico
 import LeyEspanola.Territorial.RegimenesForales
+import LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario
 import LeyEspanola.Territorial.DeduccionesIRPFAndaluciaYValencia
 import LeyEspanola.Territorial.DeduccionesIRPFCataluna
+import LeyEspanola.Territorial.DeduccionesIRPFCatalunaCooperativas
+import LeyEspanola.Territorial.DeduccionesIRPFCatalunaViolenciaMachista
 import LeyEspanola.Territorial.DeduccionesIRPFGalicia
 import LeyEspanola.Territorial.DeduccionesIRPFMadrid
+import LeyEspanola.Territorial.DeduccionesIRPFMurciaVivienda
 import LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA
+import LeyEspanola.Territorial.IRPFAndaluciaConceptos
 import LeyEspanola.Territorial.IRPFAutonomicoSurEspanaInsular
 import LeyEspanola.Territorial.ISDyIPAutonomicoResto
 import LeyEspanola.Territorial.ITPAJDAutonomicoResto
+import LeyEspanola.Territorial.MinimosIRPFGalicia
+import LeyEspanola.Territorial.MinimosIRPFMadrid
 
 /-!
 # Capa territorial: parámetros autonómicos y forales

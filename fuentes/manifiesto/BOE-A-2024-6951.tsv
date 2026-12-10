@@ -1,0 +1,393 @@
+# Huella (sha256 normalizado, 16 hex) del texto de cada apartado de BOE-A-2024-6951.md
+# tal como estaba cuando se formalizó. Generado por scripts/norma.py manifiesto.
+# Tras revisar los .lean de un apartado reformado: scripts/norma.py manifiesto --aceptar 69.3
+único	b8e964108135dd7a
+DD.1	8c2db667ae1e5527
+DD.2	3b1133ce8146e35a
+DD.3	8140dea00784745c
+DD.4	f787021b3af95941
+DD.5	e87382374cd32304
+DD.6	1ef7ff4fc1761c31
+DD.7	a82ce7076b5b399b
+DD.8	039d4f7c1a89de6a
+DD.9	59c286cf2f5a0bbe
+DD.10	f92932a1cc463683
+DD.11	0d3580d7d02a79b4
+DD.12	088d515238f39b38
+DD.13	24cae2c34b912503
+DD.14	177ff0cac2ffe697
+DD.15	2baefbb4ccad8b48
+DD.16	1fd216f3d78f5da2
+DD.17	b5ad07f0f63653a5
+DD.18	e968a58b575a47d8
+DD.19	0550362640f4f83f
+DD.20	0b12957627d6985d
+DD.21	7da34ca947db48c9
+DD.22	90312e4be02a63a8
+DD.23	1587a516c2df097b
+DD.24	d9e32a7ab072b750
+DD.25	7f2419ea1faf0895
+DD.26	53d0e27e67d13535
+DD.27	2bd0cd315eae6d9f
+DF	006ef403d10c61ac
+611-1. escala autonómica	c7cb87e338254e6e
+611-2. mínimo del contribuyente	c4f3563848f5e984
+612-1. deducción por nacimiento o adopción de un hijo o de una hija o por acogimiento.1	3f75e2101716d1bb
+612-1. deducción por nacimiento o adopción de un hijo o de una hija o por acogimiento.2	edda7974e77abd3e
+612-1. deducción por nacimiento o adopción de un hijo o de una hija o por acogimiento.3	99f9e1f5fd4361b5
+612-2. deducción para los contribuyentes que queden viudos.1	397f2a000f9f7f75
+612-2. deducción para los contribuyentes que queden viudos.2	cba8b4e4fbeca39c
+612-3. deducción por alquiler de la vivienda habitual.1	2253e294a216350a
+612-3. deducción por alquiler de la vivienda habitual.2	b3f310cd551f5e78
+612-3. deducción por alquiler de la vivienda habitual.3	cbec3e274882fdb2
+612-3. deducción por alquiler de la vivienda habitual.4	744143fc4e9070c9
+612-3. deducción por alquiler de la vivienda habitual.5	2729ba681fdfe382
+612-3. deducción por alquiler de la vivienda habitual.6	0fb4bcd68ac29908
+612-3. deducción por alquiler de la vivienda habitual.7	53a6031ec3420af4
+612-3. deducción por alquiler de la vivienda habitual.8	0ca79c49557886b7
+612-3. deducción por alquiler de la vivienda habitual.9	0d5b159b9e784d86
+612-4. deducción por rehabilitación de la vivienda habitual.1	5a0c345c3c7cec0c
+612-4. deducción por rehabilitación de la vivienda habitual.2	868d18f9dea371b7
+612-5. deducción por el pago de intereses de préstamos para los estudios de máster y de doctorado.1	72b1d3211bec0afa
+612-5. deducción por el pago de intereses de préstamos para los estudios de máster y de doctorado.2	26afaadc4eec9415
+612-6. deducción por donaciones a entidades que fomentan el uso de la lengua catalana o de la occitana.1	92187504d80a76bd
+612-6. deducción por donaciones a entidades que fomentan el uso de la lengua catalana o de la occitana.2	0440993ddd7f9a97
+612-6. deducción por donaciones a entidades que fomentan el uso de la lengua catalana o de la occitana.3	091c5d8bd15eab5b
+612-7. deducción por donaciones a entidades que fomenten la investigación científica y el desarrollo y la innovación tecnológicos.1	3930b3edfe3588f3
+612-7. deducción por donaciones a entidades que fomenten la investigación científica y el desarrollo y la innovación tecnológicos.2	6a9fcf170104712e
+612-7. deducción por donaciones a entidades que fomenten la investigación científica y el desarrollo y la innovación tecnológicos.3	091c5d8bd15eab5b
+612-8. deducción por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio.1	ae1c11bd3bd925dd
+612-8. deducción por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio.2	92677b77117adfc6
+612-8. deducción por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio.3	091c5d8bd15eab5b
+612-9. deducción en concepto de inversión por un ángel inversor por la adquisición de acciones o participaciones sociales de entidades nuevas o de creación reciente.1	09ba633c3bdfd892
+612-9. deducción en concepto de inversión por un ángel inversor por la adquisición de acciones o participaciones sociales de entidades nuevas o de creación reciente.2	3e6e68021ffb3965
+612-9. deducción en concepto de inversión por un ángel inversor por la adquisición de acciones o participaciones sociales de entidades nuevas o de creación reciente.3	ab0881ae7d9a3fe4
+612-9. deducción en concepto de inversión por un ángel inversor por la adquisición de acciones o participaciones sociales de entidades nuevas o de creación reciente.4	c61b8b9199aea924
+612-10. deducción por obligación de presentar la declaración del impuesto sobre la renta de las personas físicas por razón de tener más de un pagador.1	a124b46b9fcdedbe
+612-10. deducción por obligación de presentar la declaración del impuesto sobre la renta de las personas físicas por razón de tener más de un pagador.2	1bf1647c4b1f5ff2
+612-11. deducción por alquiler de la vivienda habitual de víctimas de violencia machista.1	a6ef17b225aac200
+612-11. deducción por alquiler de la vivienda habitual de víctimas de violencia machista.2	5536be612d334ca7
+612-12. deducción por inversión en sociedades cooperativas agrarias y de vivienda.1	a051a0060a945f62
+612-12. deducción por inversión en sociedades cooperativas agrarias y de vivienda.2	68ad3c4cab0c5cc6
+612-12. deducción por inversión en sociedades cooperativas agrarias y de vivienda.3	56daed7d09a97ef5
+612-13. deducción por las ayudas recibidas por las personas afectadas por la talidomida en españa durante el periodo 1950-1985.1	246992a7635ebe27
+612-13. deducción por las ayudas recibidas por las personas afectadas por la talidomida en españa durante el periodo 1950-1985.2	8bc03382b3802393
+612-13. deducción por las ayudas recibidas por las personas afectadas por la talidomida en españa durante el periodo 1950-1985.3	462be4aac18a8327
+612-13. deducción por las ayudas recibidas por las personas afectadas por la talidomida en españa durante el periodo 1950-1985.4	9c65e46506e64dba
+612-14. deducción por inversiones no productivas y por prevención de incendios a titulares de terrenos forestales con un instrumento de ordenación forestal aprobado y vigente.1	7a54176a66bed01e
+612-14. deducción por inversiones no productivas y por prevención de incendios a titulares de terrenos forestales con un instrumento de ordenación forestal aprobado y vigente.2	adbc729ccf18bfef
+612-15. deducción por enfermedad celiaca.1	259fac72ae8ee700
+612-15. deducción por enfermedad celiaca.2	d6a33fe9819af74e
+612-15. deducción por enfermedad celiaca.3	4f79667ceb59960e
+612-15. deducción por enfermedad celiaca.4	a24982c29cd76187
+613-1. deducción por inversión en la vivienda habitual.1	71bc21fba076cb52
+613-1. deducción por inversión en la vivienda habitual.2	ddd4d18f27c69c12
+621-1. mínimo exento	175ce058e88e6feb
+621-2. tarifa	0264e10a786a47f1
+622-1. bonificación de los patrimonios especialmente protegidos de contribuyentes con discapacidad.1	6f18d451ffd7dfb5
+622-1. bonificación de los patrimonios especialmente protegidos de contribuyentes con discapacidad.2	f49f4fe98cf27ce0
+622-2. bonificación de las propiedades forestales.1	d9debe2b00f6e625
+622-2. bonificación de las propiedades forestales.2	92de0812c57ab225
+631-1. base liquidable.1	ebe8db04d44352fc
+631-1. base liquidable.2	2972e95a41c8f28f
+631-1. base liquidable.3	f9375adcbcd701a6
+631-1. base liquidable.4	b30405885a52db8b
+631-2. reducción por parentesco	b4a9fae2aba03e14
+631-3. reducción por discapacidad	9fb0e36a9a51ae8e
+631-4. reducción para personas mayores.1	2b90d3d1815f483a
+631-4. reducción para personas mayores.2	5d7e3b7cf3bcaa09
+631-5. reducciones por seguros de vida.1	e439aa713b619801
+631-5. reducciones por seguros de vida.2	fec465fbe68179de
+631-6. supuestos de aplicación.1	8ca70e83efacf79c
+631-6. supuestos de aplicación.2	92fe4ffc532e0c20
+631-6. supuestos de aplicación.3	2d32843b36ebda7a
+631-7. concepto de actividad empresarial o profesional.1	4f61c1718acdb7c7
+631-7. concepto de actividad empresarial o profesional.2	d1c66b8a7e7a10fc
+631-7. concepto de actividad empresarial o profesional.3	50954c8441934753
+631-8. bienes afectos.1	3963fbbe1b344d73
+631-8. bienes afectos.2	eb7baf47789cf2ee
+631-8. bienes afectos.3	9ee02a5919df5ac7
+631-9. regla de mantenimiento	1381b5a4715064c4
+631-10. supuesto de aplicación.1	3cfe24331e1c825d
+631-10. supuesto de aplicación.2	4a653ce6a1b8b4dd
+631-10. supuesto de aplicación.3	8dc769da261df2ef
+631-11. requisitos.1	07ccd02d6d4256d7
+631-11. requisitos.2	2f8566bcbae9959a
+631-11. requisitos.3	6ac4cc531f26d65b
+631-12. concepto de entidad que gestiona un patrimonio mobiliario o inmobiliario.1	2a1d78fd0b6f2a5e
+631-12. concepto de entidad que gestiona un patrimonio mobiliario o inmobiliario.2	a122d28e42f15896
+631-12. concepto de entidad que gestiona un patrimonio mobiliario o inmobiliario.3	491a8bde740fd06c
+631-13. actividad económica y bienes afectos	9c992f174ff50d72
+631-14. regla de mantenimiento	708c661851aa660f
+631-15. supuesto de aplicación.1	dcd2cf71fe598daf
+631-15. supuesto de aplicación.2	74077ee8ae7727c3
+631-16. requisitos.1	0fde332d4c5f2a95
+631-16. requisitos.2	c4a492efb9912825
+631-17. supuesto de aplicación	6b86df18d2af8bf2
+631-18. requisitos.1	8faee0d651c1bfb6
+631-18. requisitos.2	f6f5f54630392db2
+631-18. requisitos.3	d385055633f7381b
+631-19. regla de mantenimiento.1	897603ff81cdbe14
+631-19. regla de mantenimiento.2	6da56853a9f2cff5
+631-20. supuesto de aplicación.1	8f9c74880edafcea
+631-20. supuesto de aplicación.2	5962bf082efeeed1
+631-21. regla de mantenimiento	9eb5419509154d38
+631-22. supuesto de aplicación.1	9d96e6df93c51c41
+631-22. supuesto de aplicación.2	bc75c9e60937cb58
+631-22. supuesto de aplicación.3	fece316854cdeffe
+631-23. requisitos.1	fa542c51d8699ac1
+631-23. requisitos.2	b831138bee68b048
+631-23. requisitos.3	1638eac69c3aed0d
+631-23. requisitos.4	319c692b0523bb9f
+631-24. regla de mantenimiento.1	5c0bca722a83d60d
+631-24. regla de mantenimiento.2	41a15f9f059c463a
+631-24. regla de mantenimiento.3	f616bbc18f17b87d
+631-25. supuestos de aplicación	931845a9476cdc16
+631-26. regla de mantenimiento	d81fff32b738a833
+631-27. supuestos de aplicación	eb6bda2c35229ab9
+631-28. regla de mantenimiento	933c4cae6ae9c988
+631-29. supuestos y régimen de aplicación.1	0681b130d288c74f
+631-29. supuestos y régimen de aplicación.2	c090d706fbf8d619
+631-29. supuestos y régimen de aplicación.3	a82979b469678d62
+631-30. ámbito de aplicación	2f561605d78653d5
+631-31. base de las reducciones	7189fde1bf6bbc2f
+631-32. bienes comunes de los cónyuges	22b116ece1a98033
+631-33. regla de mantenimiento de los bienes o derechos adquiridos.1	4054c3e7cb2d8ad1
+631-33. regla de mantenimiento de los bienes o derechos adquiridos.2	eda09a3270565129
+631-33. regla de mantenimiento de los bienes o derechos adquiridos.3	1e5807104ac52f74
+631-34. relaciones de convivencia de ayuda mutua.1	7892d869ad89c30e
+631-34. relaciones de convivencia de ayuda mutua.2	f9d0b91b73ab4f84
+632-1. base liquidable.1	cd658405a22be6ce
+632-1. base liquidable.2	2991c3950a53c2a1
+632-1. base liquidable.3	8b2ed755f30af959
+632-2. supuestos de aplicación.1	fa7b1991950e8f33
+632-2. supuestos de aplicación.2	6066630638a33296
+632-3. requisitos.1	1eb227536d1e9357
+632-3. requisitos.2	79bd8ed9ca111b08
+632-3. requisitos.3	664d3c3f35feb989
+632-3. requisitos.4	37403f6ebd915d87
+632-3. requisitos.5	3afc246afa210843
+632-4. regla de mantenimiento	2b0ad3dbe6c51ac4
+632-5. supuesto de aplicación.1	e89c0603b078dc24
+632-5. supuesto de aplicación.2	8a71238367b5d052
+632-5. supuesto de aplicación.3	8dc769da261df2ef
+632-6. requisitos.1	9efd44448a94a2b7
+632-6. requisitos.2	30a1ff99730d804a
+632-6. requisitos.3	923486bfe33ee15d
+632-7. regla de mantenimiento	ef052ad03b2028d6
+632-8. supuesto de aplicación.1	849a1d8465eb926c
+632-8. supuesto de aplicación.2	74077ee8ae7727c3
+632-9. requisitos	a65c965ac3565a89
+632-10. regla de mantenimiento	800d31b8e3117d17
+632-11. supuesto de aplicación.1	3066126d153440fd
+632-11. supuesto de aplicación.2	10e0d1b54ff4f541
+632-12. requisitos	e08544fd6a083497
+632-13. regla de mantenimiento	3717e6bebe2f695f
+632-14. supuestos de aplicación	a44e41afa237592f
+632-15. regla de mantenimiento	9457e449622eeed2
+632-16. supuesto de aplicación.1	744cc34cc0e8d50d
+632-16. supuesto de aplicación.2	2b6a632f7aaf8687
+632-17. regla de mantenimiento	17987726852c496e
+632-18. ámbito de aplicación	f601283c37547bc0
+632-19. regla de mantenimiento de los bienes o derechos objeto de la donación.1	3edc4b9e7ea12544
+632-19. regla de mantenimiento de los bienes o derechos objeto de la donación.2	c8632b0dbda404cf
+632-19. regla de mantenimiento de los bienes o derechos objeto de la donación.3	d22ff6f069dc3187
+632-20. supuesto de aplicación.1	721048a830c0340e
+632-20. supuesto de aplicación.2	36409adf7f45bea7
+632-21. requisitos.1	8d40e3fdeb5716e3
+632-21. requisitos.2	08297d4253693124
+632-21. requisitos.3	bd4308e3795e0b16
+632-21. requisitos.4	6ce6c6e6403e20e8
+632-22. supuesto de aplicación.1	12faa52bd84557c1
+632-22. supuesto de aplicación.2	d9e1237a449bc394
+632-23. supuesto de aplicación.1	9e12d3cebfb853c2
+632-23. supuesto de aplicación.2	4f57d5e9fed5a3b3
+632-24. requisitos.1	2acbcbab69eaf283
+632-24. requisitos.2	bfef5809ace89f2f
+632-24. requisitos.3	5675d2f4df2677c8
+632-25. supuesto de aplicación.1	6576045a08ba6373
+632-25. supuesto de aplicación.2	e6bc5400d726c9a6
+632-26. requisitos.1	72f42d8f95d7a17f
+632-26. requisitos.2	aec21e9643c80049
+632-26. requisitos.3	53c32fe1b0f9dbaa
+632-26. requisitos.4	e28c6c9c7d37db4f
+632-27. supuesto de aplicación.1	9a9ccc215f2b4e61
+632-27. supuesto de aplicación.2	3cfee6900d1f19cf
+632-27. supuesto de aplicación.3	31ba5ac189b06f63
+632-28. requisitos.1	11cf45584a2f503a
+632-28. requisitos.2	b831138bee68b048
+632-28. requisitos.3	b97298ed30f9d460
+632-28. requisitos.4	beb5435ef036ddcb
+632-29. regla de mantenimiento.1	b6f9ae9c705a2a3d
+632-29. regla de mantenimiento.2	41a15f9f059c463a
+632-29. regla de mantenimiento.3	55804a4035adf77e
+632-29. regla de mantenimiento.4	a59ec55531d1c2cd
+633-1. tarifa general	70a9b34633452fb6
+633-2. tarifa reducida.1	9890d0d757c70c60
+633-2. tarifa reducida.2	ae6a9709a1c74947
+633-3. cuota tributaria	8b2158318281cf20
+633-4. bonificación de la cuota tributaria.1	e82afb23a2e61ae9
+633-4. bonificación de la cuota tributaria.2	da6506f1ee26dad8
+633-4. bonificación de la cuota tributaria.3	2f2b01c5d54a77c0
+633-4. bonificación de la cuota tributaria.4	5fc198e4c6f226e1
+633-4. bonificación de la cuota tributaria.5	071e2a63ee4d984f
+633-4. bonificación de la cuota tributaria.6	3b264ef8400f8e13
+634-1. tratamiento fiscal de las parejas estables.1	670dc846a726b09d
+634-1. tratamiento fiscal de las parejas estables.2	4dcf9949ffc9ca4a
+634-2. relaciones entre un cónyuge o un conviviente en pareja estable y los hijos de su cónyuge o del otro miembro de la pareja	be59f779a5dc83f2
+634-3. acogimiento.1	78b611e91d58a56e
+634-3. acogimiento.2	9c387b2abcf427e8
+634-4. tratamiento del género en las denominaciones referidas a personas	72b8fb0cd99272d6
+634-5. alcance de los conceptos de ascendientes y descendientes	7dfe21830788d886
+641-1. tipo de gravamen en negocios sobre bienes y derechos.1	a38dee4872d69bcb
+641-1. tipo de gravamen en negocios sobre bienes y derechos.2	46d13400e6dfa600
+641-1. tipo de gravamen en negocios sobre bienes y derechos.3	40e6d29cf515d312
+641-1. tipo de gravamen en negocios sobre bienes y derechos.4	797403610158f574
+641-1. tipo de gravamen en negocios sobre bienes y derechos.5	dddca94d249b791d
+641-1. tipo de gravamen en negocios sobre bienes y derechos.6	b3e00918926f5a16
+641-2. tipo de gravamen en la adquisición de la vivienda habitual por familias numerosas.1	7095a5080b66544b
+641-2. tipo de gravamen en la adquisición de la vivienda habitual por familias numerosas.2	93f4c12196cb6e38
+641-2. tipo de gravamen en la adquisición de la vivienda habitual por familias numerosas.3	901b841654d5901e
+641-3. tipo de gravamen en la adquisición de la vivienda habitual por familias monoparentales.1	e29832c4b2e322ad
+641-3. tipo de gravamen en la adquisición de la vivienda habitual por familias monoparentales.2	c1488584be967a57
+641-3. tipo de gravamen en la adquisición de la vivienda habitual por familias monoparentales.3	901b841654d5901e
+641-4. tipo de gravamen en la adquisición de la vivienda habitual para personas con discapacidad física, psíquica o sensorial.1	35362ca2c8e8f602
+641-4. tipo de gravamen en la adquisición de la vivienda habitual para personas con discapacidad física, psíquica o sensorial.2	152a35eb3f4eb6af
+641-4. tipo de gravamen en la adquisición de la vivienda habitual para personas con discapacidad física, psíquica o sensorial.3	576c3f640f22535a
+641-4. tipo de gravamen en la adquisición de la vivienda habitual para personas con discapacidad física, psíquica o sensorial.4	34d486859d03fe37
+641-4. tipo de gravamen en la adquisición de la vivienda habitual para personas con discapacidad física, psíquica o sensorial.5	9166c46d68b6f4f8
+641-5. tipo de gravamen en la adquisición de la vivienda habitual por jóvenes.1	d09918e73cf79028
+641-5. tipo de gravamen en la adquisición de la vivienda habitual por jóvenes.2	8ba7cea38a83fdce
+641-5. tipo de gravamen en la adquisición de la vivienda habitual por jóvenes.3	4c05fa4a0dc1dbf7
+641-5 bis. tipo de gravamen reducido en la adquisición de la vivienda habitual para las víctimas de violencia machista.1	a92c97b9f493ae6e
+641-5 bis. tipo de gravamen reducido en la adquisición de la vivienda habitual para las víctimas de violencia machista.2	0e012bee1f922914
+641-5 bis. tipo de gravamen reducido en la adquisición de la vivienda habitual para las víctimas de violencia machista.3	f72ac2beeb0006ba
+641-6. tipo de gravamen de los arrendamientos de inmuebles	be93018c3f8ca2d6
+641-7. bonificación de la cuota por la transmisión de viviendas a promotores públicos y sociales.1	a9fdca234f08935b
+641-7. bonificación de la cuota por la transmisión de viviendas a promotores públicos y sociales.2	8e716aa0db87fa44
+641-8. bonificación de la cuota para la transmisión de viviendas a empresas inmobiliarias	d92b977a39150f70
+641-9. bonificación de los arrendamientos de viviendas del parque público destinado a alquiler social.1	9c4925d1278da694
+641-9. bonificación de los arrendamientos de viviendas del parque público destinado a alquiler social.2	5a80bd24d4c72073
+641-10. bonificación por la transmisión de viviendas a entidades financieras.1	1539deee3234fa85
+641-10. bonificación por la transmisión de viviendas a entidades financieras.2	2feab7d19e458ce7
+641-10. bonificación por la transmisión de viviendas a entidades financieras.3	7559043799c14edd
+641-11. bonificación en la transmisión de obras de arte y antigüedades para revenderlas.1	d46eb4f56b0ff81e
+641-11. bonificación en la transmisión de obras de arte y antigüedades para revenderlas.2	29f0b86df9bcaea0
+641-11. bonificación en la transmisión de obras de arte y antigüedades para revenderlas.3	db336a503b152175
+641-11. bonificación en la transmisión de obras de arte y antigüedades para revenderlas.4	e6fa6cd7c1c99bb6
+641-11. bonificación en la transmisión de obras de arte y antigüedades para revenderlas.5	7f289fc30379c3a7
+641-12. régimen de bonificación de las cooperativas de vivienda sin ánimo de lucro	f2f35686532bdef3
+641-13. bonificación para la transmisión de edificios de oficinas o de edificios de estructura no finalizada para su transformación en viviendas en régimen de protección oficial.1	909349662de9a700
+641-13. bonificación para la transmisión de edificios de oficinas o de edificios de estructura no finalizada para su transformación en viviendas en régimen de protección oficial.2	ac0e6855ebcb4f0b
+641-13. bonificación para la transmisión de edificios de oficinas o de edificios de estructura no finalizada para su transformación en viviendas en régimen de protección oficial.3	a0465318aef7c92d
+641-14. bonificación para la transmisión de inmuebles que tengan que constituir la sede social o centro de trabajo de empresas o negocios profesionales.1	b7370ba69f2461ec
+641-14. bonificación para la transmisión de inmuebles que tengan que constituir la sede social o centro de trabajo de empresas o negocios profesionales.2	c3f6cd49a064933c
+641-15. bonificación por la transmisión de bienes inmuebles de naturaleza rústica integrados en una explotación agraria cuando el adquirente es un agricultor profesional.1	c0cbfc785b381632
+641-15. bonificación por la transmisión de bienes inmuebles de naturaleza rústica integrados en una explotación agraria cuando el adquirente es un agricultor profesional.2	6d9c7cd12d11da1f
+641-15. bonificación por la transmisión de bienes inmuebles de naturaleza rústica integrados en una explotación agraria cuando el adquirente es un agricultor profesional.3	544336673e964ac2
+641-15. bonificación por la transmisión de bienes inmuebles de naturaleza rústica integrados en una explotación agraria cuando el adquirente es un agricultor profesional.4	ea64a02e6c6af2ce
+641-16. bonificación por expedientes de dominio, actas de notoriedad y actas complementarias de documentos públicos referidos a fincas integradas en explotaciones agrarias	af583ef6728a9b87
+641-17. bonificación de la cuota en las escrituras públicas relativas a la promoción y explotación de viviendas en régimen de cesión de uso	c944041fc03678c5
+642-1. tipo de gravamen de los documentos notariales	1b364a74e6d53ec6
+642-2. bonificación de la cuota tributaria en la novación de los créditos hipotecarios.1	29a5f8ca7b0589c0
+642-2. bonificación de la cuota tributaria en la novación de los créditos hipotecarios.2	b701df571b7582db
+642-2. bonificación de la cuota tributaria en la novación de los créditos hipotecarios.3	0c06ed922043b517
+642-3. bonificación por la escritura pública de separación y divorcio y de extinción de pareja estable.1	ac47aea172f63b5d
+642-3. bonificación por la escritura pública de separación y divorcio y de extinción de pareja estable.2	8b2b6b0d9b8a01b6
+642-4. bonificación de las escrituras de subrogación de préstamo o crédito hipotecarios otorgado por la sección de crédito de una cooperativa.1	24ffff60c00ffec0
+642-4. bonificación de las escrituras de subrogación de préstamo o crédito hipotecarios otorgado por la sección de crédito de una cooperativa.2	f712208eb2e5d07b
+642-4. bonificación de las escrituras de subrogación de préstamo o crédito hipotecarios otorgado por la sección de crédito de una cooperativa.3	340ec16df69996d4
+642-5. bonificación de los actos notariales en que se formalizan los depósitos de arras penitenciales y demás documentos notariales que se puedan otorgar para su cancelación registral	a3ccf34206459ef6
+642-6. bonificación por adquisición de la vivienda habitual para jóvenes	64d0333d061b08d4
+642-7. bonificación para las escrituras públicas relacionadas con la transmisión de edificios de oficinas o de edificios de estructura no finalizada para su transformación en viviendas en régimen de protección oficial.1	098358f0d5ce8e8c
+642-7. bonificación para las escrituras públicas relacionadas con la transmisión de edificios de oficinas o de edificios de estructura no finalizada para su transformación en viviendas en régimen de protección oficial.2	247fc8caf22d4017
+642-8. bonificación para la escritura pública que documenta la transmisión de inmuebles que vayan a constituir la sede social o centro de trabajo de empresas o negocios profesionales.1	c907e91de54135da
+642-8. bonificación para la escritura pública que documenta la transmisión de inmuebles que vayan a constituir la sede social o centro de trabajo de empresas o negocios profesionales.2	48329284f95a2a5e
+642-9. bonificación de las escrituras públicas de división, segregación, agregación y agrupación de fincas integradas en explotaciones agrarias	6c92c649e0e787d9
+642-10. bonificación de las escrituras públicas de división, segregación, agregación y agrupación de fincas de dedicación forestal.1	e057fdb345592a49
+642-10. bonificación de las escrituras públicas de división, segregación, agregación y agrupación de fincas de dedicación forestal.2	88895fbb8fcda0a1
+651-1. devengo.1	47f1078e3f3b35b0
+651-1. devengo.2	319983b538f14508
+651-1. devengo.3	6691807e1d4f4425
+651-1. devengo.4	aae125a98a8446f9
+651-1. devengo.5	53bf809538d14a9e
+651-1. devengo.6	0d2e2a7f11d4c525
+652-1. base imponible y tipos de gravamen general, juego del bingo y casinos.1	bf8d41b82031d2f4
+652-1. base imponible y tipos de gravamen general, juego del bingo y casinos.2	689a9a87d317fd80
+652-2. base imponible y tipos de gravamen de las apuestas.1	4f39680236d41c35
+652-2. base imponible y tipos de gravamen de las apuestas.2	305503accc0e1f48
+652-3. base imponible y tipo de gravamen de las rifas y las tómbolas.1	51ac70431ad7abb5
+652-3. base imponible y tipo de gravamen de las rifas y las tómbolas.2	07c4e34730db637f
+652-4. base imponible y tipos de gravamen de las combinaciones aleatorias.1	9df49eae9c6cca83
+652-4. base imponible y tipos de gravamen de las combinaciones aleatorias.2	dbe8a8591f9747f2
+652-5. cuotas fijas de las máquinas recreativas y de azar.1	9efaa54aed2e0fc0
+652-5. cuotas fijas de las máquinas recreativas y de azar.2	875c5bab2f7b6a03
+653-1. plazos y requisitos	706c43591749239a
+661-1. tipo de gravamen	7116ce957b9f0c55
+671-1. medidas de adaptación al impuesto sobre el depósito de residuos en depósitos controlados, la incineración y la coincineración.1	cfcc2d21d9777226
+671-1. medidas de adaptación al impuesto sobre el depósito de residuos en depósitos controlados, la incineración y la coincineración.2	0368e7ab24829d6c
+681-1. obligación de envío telemático de los documentos autorizados por los notarios	57f3f308936fd938
+681-2. envío telemático de los documentos autorizados por los notarios.1	79f5c8693af3d148
+681-2. envío telemático de los documentos autorizados por los notarios.2	f8862f28eb915ac8
+681-3. acuerdos de valoración previa vinculante.1	218915ccf0727d65
+681-3. acuerdos de valoración previa vinculante.2	5aa8096dfb93b618
+681-3. acuerdos de valoración previa vinculante.3	4f2d3029e54677ed
+681-3. acuerdos de valoración previa vinculante.4	0e244da176bb0e97
+681-3. acuerdos de valoración previa vinculante.5	6fcf079860c664ab
+681-3. acuerdos de valoración previa vinculante.6	6a1373f4277a57b9
+681-3. acuerdos de valoración previa vinculante.7	b07db29a988447ac
+681-3. acuerdos de valoración previa vinculante.8	31327e74d2486987
+682-1. obligación de declarar y autoliquidar.1	b3a81152ddb22797
+682-1. obligación de declarar y autoliquidar.2	545e121f45e3298c
+682-1. obligación de declarar y autoliquidar.3	3a07759d21e434d9
+682-2. obligación de presentar otros documentos en las transmisiones por causa de muerte.1	faf81c3e51f40786
+682-2. obligación de presentar otros documentos en las transmisiones por causa de muerte.2	b9e3a4ac7ef57249
+682-3. obligación de presentar otros documentos en las transmisiones lucrativas entre vivos.1	e3c346914c46c305
+682-3. obligación de presentar otros documentos en las transmisiones lucrativas entre vivos.2	e00b71d521fb7f55
+682-4. incumplimiento de la obligación de presentar documentos	5d9e9dcc08632202
+682-5. régimen supletorio	33a40ab4a0b42d4e
+682-6. competencia	7ec7c8f3b5072288
+682-7. plazo de resolución en los procedimientos de gestión tributaria propios.1	ea42e65dcbe2d5fd
+682-7. plazo de resolución en los procedimientos de gestión tributaria propios.2	84a0b2e020f36255
+682-7. plazo de resolución en los procedimientos de gestión tributaria propios.3	49ee288ef1e32bb5
+682-7. plazo de resolución en los procedimientos de gestión tributaria propios.4	19e9d4edacce90a1
+682-7. plazo de resolución en los procedimientos de gestión tributaria propios.5	73d32a398765f5b0
+682-8. autoliquidaciones parciales a cuenta.1	fe4ed5429103d2a6
+682-8. autoliquidaciones parciales a cuenta.2	6dc203042a4446dc
+682-9. pago del impuesto mediante la entrega de bienes culturales	17b3d6861f3d84f7
+682-10. aplazamiento y fraccionamiento del pago. norma general	f397e29d7a7d5c8d
+682-11. aplazamiento y fraccionamiento por los órganos de gestión.1	6599e91b58fc1fe8
+682-11. aplazamiento y fraccionamiento por los órganos de gestión.2	e3626bd30ff63786
+682-11. aplazamiento y fraccionamiento por los órganos de gestión.3	d8c1c296ed0c9891
+682-12. fraccionamiento de la liquidación por seguros que se perciben en forma de renta.1	e6e38b4929302420
+682-12. fraccionamiento de la liquidación por seguros que se perciben en forma de renta.2	f131ee04a1064abc
+682-12. fraccionamiento de la liquidación por seguros que se perciben en forma de renta.3	c0e5634021064734
+682-12. fraccionamiento de la liquidación por seguros que se perciben en forma de renta.4	e3388ab32589a975
+682-13. otros supuestos especiales	e34593454106a600
+683-1. autoliquidación del impuesto en los arrendamientos de inmuebles	0d49d523b35a8529
+683-2. obligaciones formales de las personas físicas o jurídicas que hacen subastas de bienes	b9ed47ce3a4b082f
+683-3. identificación de suscriptores de acciones o participaciones en la autoliquidación de operaciones societarias	e03ddd916edd55be
+683-4. suministro de información por las empresas dedicadas a la reventa de bienes muebles	dc60f5353eb52a59
+683-5. plazo de presentación de la autoliquidación para los hechos imponibles sujetos al impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	69871323ab0fb1c5
+683-5. plazo de presentación de la autoliquidación para los hechos imponibles sujetos al impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	a6873c1a20e1dec2
+683-5. plazo de presentación de la autoliquidación para los hechos imponibles sujetos al impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.3	483ff242c05e7479
+683-5. plazo de presentación de la autoliquidación para los hechos imponibles sujetos al impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.4	c0ec47f5d5a0ae45
+683-6. no obligación de presentación.1	da3b6bd9486be9b0
+683-6. no obligación de presentación.2	520028281bbc02dd
+683-7. plazo de presentación de las autoliquidaciones complementarias en caso de pérdida del derecho a aplicar un beneficio fiscal	f021a0b32bd75afb
+684-1. obligaciones formales de los notarios en relación con los tributos sobre el juego.1	a4f0e99c477747f0
+684-1. obligaciones formales de los notarios en relación con los tributos sobre el juego.2	f4258d67c0a62665
+684-2. obligación de suministro de datos por parte de loteries de catalunya, sau respecto a los cartones de bingo adquiridos por los jugadores en las salas de bingo	d92b977a39150f70
+DT1	0cf56dc4eb2bc371
+DT2.1	a30244d234aac578
+DT2.2	cbe015fce86893eb
+DT3	0bc5e1452dfa3a91
+DT4.1	cbdf943acbd9e75d
+DT4.2	1e17147fff29cd54
+DT4.3	24d6056f97df06df
+DT5	fc178daf888c76a3
+DT6.1	8162228d4fc8d6e2
+DT6.2	4a2e198a131bce37
+DT7.1	2cbf2a82d358e319
+DT7.2	be0fb7793b4826a8
+DT7.3	1967d68861d86c6b
