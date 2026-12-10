@@ -80,6 +80,12 @@ else
   echo "ninguno"
 fi
 
+echo "== Módulos huérfanos (fuera del cierre de imports de LeyEspanola.lean, que lake build no compila)"
+# `lean_lib "LeyEspanola"` no tiene `globs`: lake solo compila lo que se alcanza por imports desde
+# LeyEspanola.lean. Un .lean suelto no se compila nunca; las excepciones, en
+# scripts/huerfanos-permitidos.txt.
+python3 -I scripts/huerfanos.py || fallo=1
+
 for i in "${!claves[@]}"; do
   l="${claves[$i]}"
   echo "== [$l] Cobertura"

@@ -1,0 +1,6 @@
+# Módulos de LeyEspanola/ que pueden quedar fuera del cierre de imports de LeyEspanola.lean (y por
+# tanto fuera de `lake build`). Uno por línea, con puntos; `#` empieza un comentario. Lo comprueba
+# scripts/huerfanos.py desde scripts/comprobar.sh. Cada entrada lleva al lado por qué; una entrada
+# que ya no hace falta hace fallar la comprobación, así que se quita al cablear el módulo.
+LeyEspanola.CE.Conceptos.Ciudadano          # temporal: se cablean en la rama de arreglos Lean
+LeyEspanola.Pruebas.ValidacionExternaIRPF   # temporal: se cablean en la rama de arreglos Lean
