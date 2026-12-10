@@ -44,8 +44,8 @@ colectivo dentro de la misma ficha, dudas → `Criterios`):
 Primera versión (sin condiciones): Baleares 62 fichas, 248/248 ciegos, 664/664 mutantes; Galicia
 42 fichas con 8 a mano. Con Mistral Large como segundo modelo de tests ciegos, Baleares dio 243/248.
 
-Las 8 discrepancias que quedan en Galicia están en los tres puntos difíciles conocidos y llegan a la
-cola de revisión en vez de quedarse en silencio: la familia numerosa «en el resto de los casos» (la
+En aquella versión, las 8 discrepancias que quedaban en Galicia estaban en los tres puntos difíciles
+conocidos y llegaban a la cola de revisión en vez de quedarse en silencio: la familia numerosa «en el resto de los casos» (la
 referencia a mano lo resuelve con un `Criterio`; el pipeline adopta la otra lectura y el árbitro lo
 señala), la deducción que se reparte entre cuatro ejercicios (5.Once) y la base máxima anual por
 vivienda (5.Veintidós).
@@ -69,6 +69,39 @@ validador solo no basta):
 **Primera vuelta frente a la final** en Baleares: 171/222 casos ciegos coincidentes (77 %) con los
 prompts iniciales → 248/248 tras incorporar lo aprendido. Las mejoras están en los prompts y la
 plantilla, no en las fichas a mano.
+
+## Estado actual y criterio de adopción (10-12-2026)
+
+Después del piloto se añadieron el blindaje v1 (`47ad706`), la ronda de corrección con el segundo
+modelo, que solo adopta una re-extracción si pasa la validación (`eecc579`), la re-ejecución de
+Galicia con esa ronda (`292e21c`), la preparación de Asturias (`a92aec8`) y el candado `flock`
+(`18621dd`).
+
+**Galicia, última ejecución** (`pipeline/informes/galicia-revision.md`):
+
+- Casos ciegos: **163/172** coinciden. De las 9 discrepancias, el árbitro atribuye **6 a la ficha** y
+  **3 al caso**.
+- Mutación: **346/348** mutantes detectados.
+- Control del segundo modelo (mistral-large-4): **18 objeciones de severidad alta**.
+- **64 avisos de prioridad alta** del control del segundo modelo y **72 dudas** anotadas.
+- Discrepancias abiertas: familia numerosa, cuidado de hijos, eficiencia energética, el reparto de
+  una deducción entre ejercicios y la base máxima por vivienda.
+
+**Otras comunidades:** Illes Balears sigue con la versión anterior del pipeline. Asturias está
+preparada (fuente del BOE, contraste del Manual de la AEAT y entrada en `normas.py`), pero no se ha
+ejecutado.
+
+**Criterio de adopción (decisión de Pablo, 10-12-2026):** las versiones hechas a mano de las
+deducciones autonómicas (p. ej. `DeduccionesIRPFGalicia.lean`) son las oficiales. El pipeline solo se
+adopta si funciona bien, es decir, si reproduce la versión a mano: Galicia con 172/172 casos ciegos
+sin discrepancias. Mientras tanto esta rama no entra en `main`, y las dos versiones tienen que
+funcionar.
+
+**Candado `flock` (`18621dd`):** `pipeline/ejecutar.sh` toma un candado **global por worktree**
+(no por comunidad), porque todas las normas comparten `pipeline/cache`, el test diferencial y los
+artefactos de `lake build`. Si ya hay una ejecución en curso, la nueva aborta con código **75**; si
+no se encuentra `flock`, aborta con código 69. El fichero del candado vive en el `.git` del
+worktree, fuera de git.
 
 ## Reglas que deja el piloto
 
