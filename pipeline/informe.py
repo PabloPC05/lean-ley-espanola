@@ -6,10 +6,18 @@
 Una persona solo mira esto. Lo que no aparece aquí ha pasado todas las comprobaciones.
 Incluye cobertura total del cruce N-a-M con AEAT, alertas de disparadores léxicos, alertas de
 vigencia 2025 (menciones a 2026) y control de segundo modelo / `Criterios` sin fuente.
+
+La cola se ordena por prioridad: arriba los avisos y dudas que pueden cambiar lo que calcula la
+ficha (`Ficha.importe`: una rama de `condiciones`, un importe, un porcentaje, un tope, la base o la
+incompatibilidad) y debajo, sin borrarse, los que solo dicen cómo se acredita o se formaliza
+(factura, certificado, justificante, plazo, medios de pago, registro, escritura pública, alta en la
+Seguridad Social) y los `Criterio` sin fuente AEAT verificable, que son un problema de procedencia
+documental. El criterio y el reparto están en `afecta_al_resultado`.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 from aeat import cruce_aeat
@@ -20,8 +28,84 @@ from normas import NORMAS
 from validar import detectar_disparadores_lexicos, detectar_vigencia_2025
 
 
-def main() -> int:
-    clave = sys.argv[1]
+# --- Prioridad: lo que cambia un número frente a lo que solo se acredita ---
+#
+# Sube a prioridad alta todo lo que puede cambiar el resultado del evaluador
+# (`LeyEspanola/Territorial/FichaDeduccion.lean`, `Ficha.importe`): cifras, topes, límites,
+# umbrales, porcentajes, prorrateos, arrastres e incompatibilidades, y los datos del supuesto con
+# los que decide (`modelo.Situacion`: edad, hijos, convivencia, renta, unidad familiar,
+# cotitulares) o que delimitan la base (destinatarios, donativos monetarios o en especie,
+# participación). Baja a prioridad baja lo que solo dice cómo se justifica o se formaliza
+# (factura, certificado, justificante, plazo, medios de pago, registro, escritura pública, alta en
+# la Seguridad Social) y la falta de fuente documental. No se borra nada: cada grupo sale listado.
+CIFRAS = [
+    r"\d[\d.,]*\s*(?:€|euros?|%)",
+    r"\b(?:importe|cuant[ií]a|tope|topes|l[ií]mite|l[ií]mites|umbral|porcentaje|prorrate\w*|"
+    r"base\s*m[aá]xima|tramo|arrastre\w*)\b",
+    r"\bincompatib\w*",
+    r"\bse_prorratea\b",
+]
+SUPUESTOS = [
+    r"\b(?:edad|a[nñ]os|hijos?|hijas?|descendient\w*|convive\w*|convivencia|c[oó]nyuges?|"
+    r"progenitor\w*|unidad familiar|familia numerosa|monoparental|discapacidad|habitantes|"
+    r"municipio\w*|renta|base imponible|cotitular\w*)\b",
+    r"\b(?:destinatari\w*|monetari\w*|en especie|participaci[oó]n)\b",
+]
+PROCEDIMENTALES = [
+    r"\bfactura\w*",
+    r"\bcertificad\w*",
+    r"\bjustific\w*",
+    r"\bacredit\w*",
+    r"\bdocumental\w*",
+    r"\bplazo\b",
+    r"\bpago\b",
+    r"\bmedios de pago\b",
+    r"\befectivo\b",
+    r"\bbancari\w*",
+    r"\btransferencia\w*",
+    r"\bregistro\b",
+    r"\bescritura p[uú]blica\b",
+    r"\bsello\b",
+    r"\bseguridad social\b",
+    r"\bcompulsad\w*",
+    r"\binforme t[eé]cnico\b",
+    r"\bpresentaci[oó]n\b",
+]
+_CIFRAS = tuple(re.compile(p) for p in CIFRAS)
+_SUPUESTOS = tuple(re.compile(p) for p in SUPUESTOS)
+_PROCEDIMENTALES = tuple(re.compile(p) for p in PROCEDIMENTALES)
+# Un `Criterio` sin fuente AEAT es un problema de procedencia documental, no una cifra, aunque su
+# nombre hable de prorrateos o de límites (`prorrateoEntreCotitulares`, `limiteRecaeSobreLa
+# Deduccion`): el aviso no dice que la ficha calcule otra cosa.
+_SOLO_PROCEDENCIA = re.compile(r"^criterios?\(s\)?\s+sin\s+fuente")
+# Si el propio aviso dice que no toca cifras, se le cree: el segundo modelo a veces lo escribe
+# («no afecta a cifras ni topes, pero el cierre no puede ignorarlos»).
+_NO_TOCA_CIFRAS = re.compile(r"\bno afecta a (?:las )?cifras\b|\bsin afectar a (?:las )?cifras\b")
+# Los identificadores de ficha y de criterio van en `backticks` y son lowerCamelCase: dentro de
+# `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` no hay ningún certificado que acreditar.
+_IDENTIFICADOR = re.compile(r"`[^`]*`")
+
+
+def afecta_al_resultado(texto: str) -> bool:
+    """`True` si el aviso o la duda puede cambiar lo que calcula la ficha; `False` si solo habla de
+    acreditación, formalización o procedencia documental.
+
+    Sin marcas se queda en prioridad alta: la cola no debe esconder lo que no sabe clasificar.
+    """
+    t = _IDENTIFICADOR.sub(" ", texto or "").lower()
+    if _SOLO_PROCEDENCIA.match(t) or _NO_TOCA_CIFRAS.search(t):
+        return False
+    if any(p.search(t) for p in _CIFRAS) or any(p.search(t) for p in _SUPUESTOS):
+        return True
+    return not any(p.search(t) for p in _PROCEDIMENTALES)
+
+
+def construir_informe(clave: str) -> tuple[list[str], dict[str, int]]:
+    """Devuelve las líneas del informe de `clave` y los contadores que resume `main`.
+
+    No escribe nada: separado de la escritura para poder comprobar el reparto de prioridades en los
+    tests sin tocar `pipeline/informes/`.
+    """
     n = NORMAS[clave]
     sigla = n["sigla"]
     carpeta = RAIZ / "pipeline" / "fichas" / clave
@@ -51,6 +135,10 @@ def main() -> int:
     alertas_2026 = [(a["articulo"], als) for a in arts
                     if (als := detectar_vigencia_2025(clave, a))]
     prio_alta = [(a["articulo"], msg) for a in arts for msg in (a.get("prioridad_alta") or [])]
+    avisos_alta = [(art, msg) for art, msg in prio_alta if afecta_al_resultado(msg)]
+    avisos_baja = [(art, msg) for art, msg in prio_alta if not afecta_al_resultado(msg)]
+    dudas_alta = [x for x in dudas if afecta_al_resultado(x[2]["texto"])]
+    dudas_baja = [x for x in dudas if not afecta_al_resultado(x[2]["texto"])]
     ctrl_2m = [(a["articulo"], a["control_segundo_modelo"]) for a in arts
                if a.get("control_segundo_modelo")]
 
@@ -92,7 +180,9 @@ def main() -> int:
         f"({100 * coinc / max(casos, 1):.1f} %). Re-extracciones por el árbitro: {rextr}.",
         f"- Ejemplos de la guía de la AEAT reproducidos y compilados en Lean: {ej_ok}/{ej_tot}. "
         f"`Criterios` con fuente AEAT: {con_fuente}; sin fuente AEAT: {sin_fuente}.",
-        f"- Control de segundo modelo: {len(ctrl_2m)} bloques revisados; {len(prio_alta)} avisos de prioridad alta.",
+        f"- Control de segundo modelo: {len(ctrl_2m)} bloques revisados; {len(avisos_alta)} avisos de "
+        f"prioridad alta y {len(avisos_baja)} de prioridad baja (acreditación o procedencia).",
+        f"- Dudas anotadas: {len(dudas_alta)} de prioridad alta y {len(dudas_baja)} de prioridad baja.",
         f"- Alertas deterministas: {len(alertas_lex)} disparadores léxicos sin cubrir; "
         f"{len(alertas_2026)} unidades con menciones a 2026.",
     ]
@@ -150,8 +240,8 @@ def main() -> int:
 
     # --- 1 ter. Control de segundo modelo y prioridad alta ---
     lineas += ["", "## 1 ter. Control de segundo modelo y `Criterios` sin fuente (prioridad alta)", ""]
-    if prio_alta:
-        lineas += [f"- {c(a)} {msg}" for a, msg in prio_alta]
+    if avisos_alta:
+        lineas += [f"- {c(a)} {msg}" for a, msg in avisos_alta]
     else:
         lineas.append("- Ninguna alerta de prioridad alta.")
     if ctrl_2m:
@@ -160,6 +250,12 @@ def main() -> int:
         for a, ctrl in ctrl_2m:
             lineas.append(f"- {c(a)} (`{ctrl.get('modelo') or 'sin modelo'}`, "
                           f"conforme={ctrl.get('conforme')}): disparo={'; '.join(ctrl.get('motivos_disparo') or [])}")
+    if avisos_baja:
+        lineas += ["",
+                   "### Prioridad baja: solo acreditación, formalización o procedencia documental "
+                   "(se listan, no se borran)",
+                   ""]
+        lineas += [f"- {c(a)} {msg}" for a, msg in avisos_baja]
 
     # --- 1 quater. Disparadores léxicos ---
     lineas += ["", "## 1 quater. Disparadores léxicos sin campo estructurado ni justificación", ""]
@@ -179,16 +275,42 @@ def main() -> int:
     lineas += ["", "## 4. Fichas con vigencia limitada a ciertos ejercicios", ""]
     lineas += [f"- {c(a)} `{d['id']}`: {d['ejercicios']}" for a, d in vigencia] or ["- Ninguna."]
     lineas += ["", "## 5. Dudas anotadas (posibles `Criterios`)", ""]
-    lineas += [f"- {c(a)} `{i}`: {du['texto']} Caso: {du['caso']}" for a, i, du in dudas] or ["- Ninguna."]
+    lineas += [f"- {c(a)} `{i}`: {du['texto']} Caso: {du['caso']}" for a, i, du in dudas_alta] \
+        or ["- Ninguna."]
+    if dudas_baja:
+        lineas += ["",
+                   "### Dudas de prioridad baja: acreditación o formalización (no se borran)",
+                   ""]
+        lineas += [f"- {c(a)} `{i}`: {du['texto']} Caso: {du['caso']}" for a, i, du in dudas_baja]
     if sin_caso:
         lineas += ["", "## 6. Mutantes sin caso que los detecte", ""] + [f"- {s}" for s in sin_caso]
 
+    resumen = {
+        "discrepancias": len(pendientes),
+        "avisos_alta": len(avisos_alta),
+        "avisos_baja": len(avisos_baja),
+        "alertas_lexicas": len(alertas_lex),
+        "alertas_2026": len(alertas_2026),
+        "paginas_perdidas": len(cruce.paginas_sin_emparejar),
+        "cifras_sin_efecto": len(sin_efecto),
+        "a_mano": len(no_encaja),
+        "dudas_alta": len(dudas_alta),
+        "dudas_baja": len(dudas_baja),
+    }
+    return lineas, resumen
+
+
+def main() -> int:
+    clave = sys.argv[1]
+    lineas, r = construir_informe(clave)
     destino = RAIZ / "pipeline" / "informes" / f"{clave}-revision.md"
     destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")
-    print(f"{destino.relative_to(RAIZ)}: {len(pendientes)} discrepancias, {len(prio_alta)} prioridad alta, "
-          f"{len(alertas_lex)} alertas léxicas, {len(alertas_2026)} alertas 2026, "
-          f"{len(cruce.paginas_sin_emparejar)} páginas AEAT perdidas, {len(sin_efecto)} cifras sin efecto, "
-          f"{len(no_encaja)} a mano, {len(dudas)} dudas")
+    print(f"{destino.relative_to(RAIZ)}: {r['discrepancias']} discrepancias, "
+          f"{r['avisos_alta']} prioridad alta ({r['avisos_baja']} documentales), "
+          f"{r['dudas_alta']} dudas altas ({r['dudas_baja']} documentales), "
+          f"{r['alertas_lexicas']} alertas léxicas, {r['alertas_2026']} alertas 2026, "
+          f"{r['paginas_perdidas']} páginas AEAT perdidas, {r['cifras_sin_efecto']} cifras sin efecto, "
+          f"{r['a_mano']} a mano")
     return 0
 
 
