@@ -1,0 +1,753 @@
+[
+  {
+    "id": "l6-001",
+    "titulo": "Corregir citas [LIRPF …] que no existen en el texto de la LIRPF",
+    "fichero": "LeyEspanola/IRPF/RegresionesCitasLIRPF.lean",
+    "citas": [
+      "[LIRPF DT38.3]",
+      "[LIRPF DT9.3]",
+      "[LIRPF DA26.ª]",
+      "[LIRPF DA60.ª]",
+      "[LIRPF DA61.ª]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [],
+    "descripcion": "Hay citas a apartados inexistentes: la DT 38.ª tiene dos apartados y la DT 9.ª dos, no tres; y cinco citas llevan punto final dentro del corchete. Añadir un módulo de comprobación que enumere las citas del rango 96-108 y DA/DT y las contraste con los apartados que el texto de `fuentes/es/BOE-A-2006-20764.md` declara; probar con `decide` que la lista de apartados de la DT 9.ª y de la DT 38.ª no contiene el 3.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-002",
+    "titulo": "Art. 98.5: borrador que no refleja la situación y rectificación",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 98.5]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a98",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar: si el borrador no refleja la situación, el contribuyente debe presentar declaración (art. 97) y sólo en los supuestos reglamentarios puede instar la rectificación. Casos: borrador que omite 2.000 € de capital mobiliario → debe presentar declaración; borrador con un dato catastral erróneo y supuesto reglamentario habilitado → cabe rectificación en vez de declaración.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-003",
+    "titulo": "Art. 99.9 y 99.10: retención por resolución judicial y comunicación al pagador",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 99.9]",
+      "[LIRPF 99.10]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a99",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar 99.9 (la retención se practica sobre la cantidad íntegra que se deba satisfacer en virtud de resolución judicial o administrativa) y 99.10 (deber de comunicar al pagador las circunstancias determinantes del tipo). Casos: condena a pagar una renta cuyo neto es 8.500 € con retención del 15 % → el íntegro es 10.000 € y la retención 1.500 €, no 1.275 € sobre el neto; contribuyente que no comunica su situación familiar al pagador → el tipo se calcula sin ella.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-004",
+    "titulo": "Art. 97.6: efectos que faltan de la suspensión entre cónyuges",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 97.6]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a97",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Añadir: (a) la renuncia a la devolución no es transmisión lucrativa entre cónyuges; (b) el resto de la deuda puede fraccionarse conforme al apartado 2; (c) si no procede la suspensión se practica liquidación provisional por la deuda más interés de demora. Casos: cónyuge A a ingresar 3.000 € y cónyuge B a devolver 2.000 € → suspensión de 2.000 € y fraccionamiento de 1.000 €; sin renuncia de B → liquidación por 3.000 € más intereses.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-005",
+    "titulo": "Arts. 97.2 y 97.3: fraccionamiento reglamentario y pago en bienes del Patrimonio Histórico",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 97.2]",
+      "[LIRPF 97.3]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a97",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Sustituir las definiciones que sólo devuelven su parámetro por reglas con contenido: el fraccionamiento exige habilitación reglamentaria y, en su defecto, no cabe; el pago en especie exige bien inscrito en el Inventario General de Bienes Muebles o en el Registro General de Bienes de Interés Cultural y la valoración del art. 73 de la Ley 16/1985. Casos: contribuyente que pide fraccionar sin cobertura reglamentaria → no procede; bien inscrito en el Registro → admite pago en especie.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-006",
+    "titulo": "Art. 100.1: obligados a retener en IIC y en derechos de suscripción",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 100.1]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a100",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el párrafo 1.º (gestoras, administradoras, depositarias, comercializadoras y representante designado del art. 55.7 de la Ley 35/2003) y el párrafo 3.º (depositaria y, en su defecto, intermediario financiero o fedatario en la transmisión de derechos de suscripción). Casos: reembolso de un fondo con depositario en España → retiene la gestora; transmisión de derechos de suscripción con fedatario → retiene el fedatario.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-007",
+    "titulo": "Art. 100.2 y 100.3: rendimientos implícitos (retenedor y acreditación)",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 100.2]",
+      "[LIRPF 100.3]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a100",
+    "depende_de": [
+      "l6-006"
+    ],
+    "descripcion": "Formalizar quién retiene en los supuestos a) emisor o instituciones financieras, b) banco o entidad que actúa por cuenta del transmitente, c) fedatario público; y el requisito de acreditar la adquisición previa y el precio, con el depósito a disposición judicial cuando no proceda el reembolso. Casos: activo financiero con rendimiento implícito transmitido ante fedatario → retiene el fedatario; sin acreditación de la adquisición previa → no procede la enajenación.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-008",
+    "titulo": "Arts. 104.3 y 105.2: libros o registros y supuestos de suministro de información",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 104.3]",
+      "[LIRPF 105.2]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a104",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Ligar el deber de llevar libros o registros a la clase de renta y al método de determinación (art. 104.3, en relación con el art. 68 RIRPF), y ligar cada supuesto a)-h) del art. 105.2 al sujeto obligado y al contenido de la información. Casos: contribuyente en estimación objetiva → libros registro de ventas e ingresos e ingresos, no contabilidad; entidad que paga premios exentos → obligada a informar; entidad que sólo paga rendimientos del trabajo con retención → no está en el supuesto b).",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-009",
+    "titulo": "Art. 99.2: aseguradoras del EEE y fondos de pensiones de la UE",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 99.2]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a99",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar los dos párrafos que la cabecera del módulo deja fuera: deber de retener de las aseguradoras domiciliadas en otro Estado del EEE que operen en libre prestación de servicios y de los fondos de pensión de la UE que desarrollen en España planes de empleo sujetos a la legislación española (o sus gestoras). Casos: aseguradora luxemburguesa que opera en España en libre prestación → debe retener por las operaciones realizadas en España; fondo de pensiones irlandés con plan de empleo español → retiene él o su gestora.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-010",
+    "titulo": "Art. 99.8, número 2.º: comunicación del trabajador desplazado y documento acreditativo",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 99.8]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a99",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el 2.º: el trabajador no contribuyente que va a adquirir la condición puede comunicar la fecha de entrada y la Administración expide un documento acreditativo que se entrega al pagador para que retenga por IRPF desde esa fecha. Casos: comunicación con fecha 1 de julio → el pagador retiene por IRPF desde julio; sin comunicación → sigue reteniendo por el IRNR.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-011",
+    "titulo": "Art. 101.11: fijar la redacción de 2025 de los pagos fraccionados",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 101.11]"
+    ],
+    "fuente": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "El texto de `fuentes/` es el vigente desde 1-1-2027 (RDL 43/2026). Recuperar la redacción de 2025 con el block de la API del BOE y dejarla como parámetro por ejercicio, con las cifras de 2025 fijadas y probadas. Casos: cifra de negocios de 200.000 € en 2025 → 20 %; 250.000 € exactos → 20 % (el texto exige «inferior a»); pago fraccionado de actividad agrícola → 2 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-012",
+    "titulo": "Reformas de 2026/2027 en DA 55.ª, 57.ª, 58.ª, 62.ª, DT 15.ª, 32.ª y 38.ª: separar la redacción de 2025",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DA55]",
+      "[LIRPF DA57]",
+      "[LIRPF DA58.5]",
+      "[LIRPF DA62.6]",
+      "[LIRPF DT15.3]",
+      "[LIRPF DT32]",
+      "[LIRPF DT38]"
+    ],
+    "fuente": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20266",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Siete unidades tienen hoy en `fuentes/` la redacción posterior a 2025. Parametrizar el ejercicio en las definiciones afectadas y añadir los casos de 2025: imputación del 1,1 % en 2025 con revisión catastral de 2014; La Palma 2025; vehículo eléctrico adquirido en 2025; límites de módulos 2025 (250.000/125.000) y reducción del art. 23.2 aplicable a un contrato de 2025.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-013",
+    "titulo": "DA 61.ª: deducción por obtención de rendimientos del trabajo en 2025",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF DA61]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-012"
+    ],
+    "descripcion": "La DA 61.ª se añadió con efectos 1-1-2025 (Ley 5/2025) y se reformó para 2026 y 2027; el texto de `fuentes/` ya es el de 2027. Fijar la redacción de 2025 y contrastarla con la del Manual de Renta 2025. Casos: rendimientos del trabajo de 19.000 € → cuantía de la deducción de 2025; 19.748 € → cero; comprobar que no se cuela la cuantía de 2026.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-014",
+    "titulo": "DA 1.ª y DA 2.ª: rescate de seguros colectivos y préstamos anteriores a 1992",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "[LIRPF DA1]",
+      "[LIRPF DA2]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "DA 1.ª: régimen de la renta del rescate de seguros colectivos de compromisos por pensiones en los términos de la DA 1.ª del TR de Planes y Fondos de Pensiones. DA 2.ª: los préstamos con interés inferior al legal concertados antes de 1-1-1992 no son retribución en especie. Casos: préstamo de la empresa al 0 % firmado en 1990 → no es renta en especie; firmado en 2020 → sí.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-015",
+    "titulo": "DA 4.ª y DA 5.ª: subvenciones forestales y ayudas de la PAC",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "[LIRPF DA4]",
+      "[LIRPF DA5]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-014"
+    ],
+    "descripcion": "Formalizar el catálogo de ayudas que no se integran en la base (DA 5.ª, apartados 1 a 6) y la no integración de las subvenciones a titulares de fincas forestales con plan técnico aprobado (DA 4.ª). Ojo: los apartados 5 y 6 de la DA 5.ª se añadieron con efectos 1-1-2025 y alcanzan al ejercicio. Casos: ayuda a la prima al arranque de plantaciones de viñedo → no se integra; subvención de la CCAA para un plan de repoblación forestal → no se integra; ayuda que no figura en el catálogo → se integra.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-016",
+    "titulo": "DA 6.ª y DA 7.ª: jóvenes agricultores y autotaxi",
+    "fichero": "LeyEspanola/IRPF/ActividadesEconomicas.lean",
+    "citas": [
+      "[LIRPF DA6]",
+      "[LIRPF DA7]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "DA 6.ª: reducción del 25 % del rendimiento neto de la actividad agraria en estimación objetiva durante los cinco años siguientes a la primera instalación como titular de la explotación, con las condiciones del texto. DA 7.ª: reducción del rendimiento del autotaxi del epígrafe 721.2 en estimación objetiva, con los requisitos y los límites del apartado 2. Casos: agricultor instalado en 2023 con rendimiento de 20.000 € → reducción de 5.000 € en 2025; agricultor que supera el límite de rentas del apartado 2 → sin reducción; autotaxi con el 30 % de sus ingresos por publicidad → no procede.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-017",
+    "titulo": "DA 8.ª: valores no admitidos a negociación tras una reducción de capital",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "[LIRPF DA8]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el valor de adquisición cuando una reducción de capital con devolución de aportaciones no afectó por igual a todos los valores: el importe de la devolución minora el valor de adquisición de los valores afectados y, si se transmite después, la ganancia se calcula con ese valor. Casos: valor adquirido por 10.000 € y devolución de 2.000 € que sólo afectó a la mitad de los valores → valor de adquisición de los afectados 4.000 € y de los no afectados 5.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-018",
+    "titulo": "DA 9.ª, 10.ª y 11.ª: mutualidades y previsión social con especialidades",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "[LIRPF DA9]",
+      "[LIRPF DA10]",
+      "[LIRPF DA11]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "DA 9.ª: reducción de la base por las cantidades abonadas a mutualidades de trabajadores por cuenta ajena, con la regla temporal y el límite de los arts. 51 y 52. DA 10.ª: aportaciones a favor de personas con discapacidad (65 % sensorial/física, 33 % psíquica o incapacidad judicial) y de sus familiares. DA 11.ª: mutualidad de deportistas profesionales, ámbito subjetivo y límites. Casos: mutualista con 4.000 € aportados y 1.500 € de reducción ya aplicada en 2011 → límite restante; padre que aporta 8.000 € a favor de un hijo con el 65 % → límite propio y límite del conjunto.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-019",
+    "titulo": "DA 15.ª: disposición de la vivienda habitual por mayores de 65 años",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "[LIRPF DA15]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-014"
+    ],
+    "descripcion": "Formalizar que las cantidades percibidas por mayores de 65 años o dependientes al disponer de su vivienda habitual (venta, hipoteca inversa, seguro de rentas vitalicias) no tienen la consideración de renta. Casos: renta vitalicia de 900 € al mes constituida por un mayor de 65 con su vivienda → no tributa; la misma operación con 64 años → sí.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-020",
+    "titulo": "DA 16.ª y DA 18.ª: límite financiero y patrimonios protegidos",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "[LIRPF DA16]",
+      "[LIRPF DA18]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-018"
+    ],
+    "descripcion": "Añadir la cita y la regla propias: DA 16.ª (importe anual máximo conjunto de aportaciones y contribuciones: 10.000 €, y 12.500 € con primas empresariales) y DA 18.ª (aportaciones al patrimonio protegido y límites de la reducción). Casos: 10.000 € de aportación propia → límite alcanzado; 12.500 € con 2.500 € de prima empresarial → cabe; aportación al patrimonio protegido del cónyuge → límite de 10.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-021",
+    "titulo": "DA 20.ª: rentas exentas con progresividad",
+    "fichero": "LeyEspanola/IRPF/CuotaYEscalas.lean",
+    "citas": [
+      "[LIRPF DA20]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a96",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el catálogo de rentas que, sin tributar, se computan para el tipo de gravamen (exención de los arts. 7.p), 7.t), 33.4.b), 38.2 y las exenciones con progresividad declaradas por convenio). Hoy no hay ninguna definición que las ligue al cálculo del tipo medio, y sí un uso indirecto en el art. 98.2.a). Casos: ganancia exenta por reinversión de 20.000 € → computa para el tipo; ganancia exenta por reinversión que no se declara → el tipo medio baja y la cuota también.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-022",
+    "titulo": "DA 21.ª y DA 23.ª: créditos vencidos y concepto de vivienda habitual",
+    "fichero": "LeyEspanola/IRPF/ImputacionTemporal.lean",
+    "citas": [
+      "[LIRPF DA21]",
+      "[LIRPF DA23]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "DA 21.ª: la circunstancia del número 3.º del art. 14.2.k) sólo se tiene en cuenta si el plazo de un año finaliza a partir de 1-1-2015. DA 23.ª: vivienda habitual para los arts. 7.t), 33.4.b) y 38 (residencia continuada de tres años, con las excepciones del apartado 2). Casos: crédito vencido en 2010 → no computa; vivienda ocupada 2 años y 11 meses antes de vender → no es habitual; 3 años → sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-023",
+    "titulo": "DA 22.ª: movilización de derechos económicos",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "[LIRPF DA22]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-018"
+    ],
+    "descripcion": "Formalizar que los sistemas de previsión social del art. 51 y 53 pueden movilizar derechos económicos entre sí y las condiciones reglamentarias de la movilización. Casos: traspaso de un plan de pensiones a un PPA sin disposición → no tributa; traspaso con rescate parcial → sí.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-024",
+    "titulo": "DA 28.ª: reparto de la escala del ahorro entre el Estado y las CCAA",
+    "fichero": "LeyEspanola/IRPF/CuotaYEscalas.lean",
+    "citas": [
+      "[LIRPF DA28]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-021"
+    ],
+    "descripcion": "Formalizar la regla: la escala del ahorro estatal y la autonómica resultan de multiplicar por 0,5 los importes de la escala del art. 66.1, con la cita de la DA 28.ª y el caso que hoy sólo se aplica de hecho. Casos: base del ahorro de 6.000 € → mitad estatal (3.000 €) y mitad autonómica; comprobar que el céntimo impar no se duplica.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-025",
+    "titulo": "DA 37.ª y DA 38.ª: exención del 50 % de 2012 y ámbito de los incentivos",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "[LIRPF DA37]",
+      "[LIRPF DA38]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-017"
+    ],
+    "descripcion": "DA 37.ª: están exentas en un 50 % las ganancias de inmuebles urbanos adquiridos entre la entrada en vigor del RDL 18/2012 y el 31-12-2012 (sigue aplicándose a transmisiones de 2025). DA 38.ª: ámbito temporal subjetivo de los arts. 32.3, 38.2 y 68.1. Casos: piso comprado en junio de 2012 y vendido en 2025 con 40.000 € de ganancia → 20.000 € exentos; piso comprado en 2013 → sin exención; actividad iniciada en diciembre de 2012 → sin la reducción del art. 32.3.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-026",
+    "titulo": "DA 39.ª, 44.ª y 45.ª: deuda subordinada, preferentes y cláusulas suelo",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliario.lean",
+    "citas": [
+      "[LIRPF DA39]",
+      "[LIRPF DA44]",
+      "[LIRPF DA45]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "DA 39.ª: compensación e integración de rentas negativas de deuda subordinada y preferentes generadas antes de 2015. DA 44.ª: reglas de cuantificación de esas rentas. DA 45.ª: la devolución derivada de acuerdos o sentencias sobre cláusulas de limitación de tipos no se integra en la base. Casos: 5.000 € de rendimientos negativos de preferentes de 2012 → compensación con el saldo de 2015; devolución de 1.200 € por cláusula suelo → no tributa.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-027",
+    "titulo": "DA 40.ª: seguros cuyo beneficiario es el acreedor hipotecario",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliario.lean",
+    "citas": [
+      "[LIRPF DA40]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-026"
+    ],
+    "descripcion": "Formalizar que las rentas de la prestación por incapacidad cubierta en un seguro cuyo beneficiario es el acreedor hipotecario se imputan al tomador del seguro como rendimiento del capital mobiliario, con el límite de los intereses. Casos: seguro de 60.000 € que cobra el banco → tributa el tomador; seguro cuyo beneficiario es el propio asegurado → no aplica.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-028",
+    "titulo": "DA 41.ª: tripulantes de buques de pesca de túnidos",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajo.lean",
+    "citas": [
+      "[LIRPF DA41]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la reducción del rendimiento neto de los tripulantes de buques que enarbolen pabellón español, inscritos en el registro de la flota pesquera comunitaria y en el Registro Especial de Empresas, que pesquen exclusivamente túnidos fuera de aguas comunitarias a más de 200 millas. Casos: tripulante de un atunero en el Índico → reducción; tripulante de un buque que pesca en aguas comunitarias → no.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-029",
+    "titulo": "DA 42.ª: abono anticipado de la deducción del art. 81 bis",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF DA42]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el procedimiento por el que los perceptores de las prestaciones del sexto párrafo del art. 81 bis pueden aplicar la deducción y percibirla de forma anticipada, con las condiciones de la solicitud. Casos: solicitante que percibe la prestación por hijo a cargo → abono anticipado de 1.200 €; solicitante que no la percibe → deducción sólo en la declaración.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-030",
+    "titulo": "DA 52.ª: productos paneuropeos de pensiones individuales",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "[LIRPF DA52]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-018"
+    ],
+    "descripcion": "Formalizar la equiparación del PEPP del Reglamento (UE) 2019/1238 con los planes de pensiones individuales a efectos de reducción y de tributación. Casos: aportación de 1.500 € a un PEPP → reduce igual que un plan individual, con el límite del art. 52.1; rescate del PEPP → tributa como prestación.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-031",
+    "titulo": "DA 59.ª: libertad de amortización de vehículos e infraestructuras de recarga",
+    "fichero": "LeyEspanola/IRPF/ActividadesEconomicas.lean",
+    "citas": [
+      "[LIRPF DA59]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-016"
+    ],
+    "descripcion": "Formalizar la remisión a la DA 18.ª de la LIS y, sobre todo, la regla del apartado 2: al transmitir un vehículo que gozó de libertad de amortización no se minora el valor de adquisición en las amortizaciones que excedan de las fiscalmente deducibles, y ese exceso es rendimiento íntegro. Casos: vehículo adquirido por 30.000 € amortizado libremente y vendido por 12.000 € → el exceso de amortización es rendimiento; comprobar la vigencia temporal de la DA 18.ª LIS para 2025.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-032",
+    "titulo": "DA 60.ª: rendimientos de actividades artísticas excepcionales",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100.lean",
+    "citas": [
+      "[LIRPF DA60]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Completar la formalización: rendimientos del art. 17.2.d) que no pueden acogerse a la reducción del art. 18.2, con la reducción propia, su cuantía y el límite de rendimientos íntegros del ejercicio; y la relación con la casilla 0022 del modelo 100. Casos: 100.000 € de un premio literario → reducción y límite; 200.000 € → no procede por superar el límite.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-033",
+    "titulo": "DA 63.ª: cantidades satisfechas por la Iglesia católica por daños personales",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "[LIRPF DA63]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-014"
+    ],
+    "descripcion": "Formalizar la exención, con su ámbito temporal (añadida en 2026 con efectos 30-4-2026) y su aplicación a ejercicios anteriores no prescritos, que alcanza a 2025. Casos: indemnización de la Iglesia por daños personales percibida en 2025 declarada en 2026 → exenta; la misma cantidad por daños materiales → no.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-034",
+    "titulo": "DT 1.ª: prestaciones de seguros de ERE",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT1]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la regla de imputación temporal de las cantidades percibidas desde 1-1-2001 por beneficiarios de los contratos de seguro de la DT 4.ª del TR de Planes y Fondos de Pensiones que instrumentan prestaciones de ERE. Casos: prestación de 30.000 € cobrada en 2025 de un ERE de 2003 → se imputa al período de percepción.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-035",
+    "titulo": "DT 3.ª: arrendamientos anteriores al 9 de mayo de 1985",
+    "fichero": "LeyEspanola/IRPF/ArrendamientoDetallado.lean",
+    "citas": [
+      "[LIRPF DT3]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el régimen del arrendador en los contratos de 9-5-1985 o anteriores (reducción aplicable y su diferencia con el art. 23.2). Casos: alquiler de un contrato de 1980 con rendimiento neto de 6.000 € → reducción de la DT 3.ª y no la del art. 23.2; contrato de 1986 → art. 23.2.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-036",
+    "titulo": "DT 4.ª: seguros de vida anteriores a 1 de enero de 1999",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT4]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar los números 1.º a 6.º del capital diferido: parte del rendimiento generada antes de 31-12-1994, coeficientes por años, régimen de las prestaciones y de los seguros mixtos. Hoy sólo hay una cita a nivel de artículo. Casos: seguro contratado en 1990 con capital de 50.000 € y prima única de 10.000 € → reducción por años de permanencia anterior a 1995; seguro de 2001 → no aplica.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-037",
+    "titulo": "DT 5.ª: rentas vitalicias y temporales",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliario.lean",
+    "citas": [
+      "[LIRPF DT5]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la determinación de la parte de las rentas vitalicias y temporales inmediatas o diferidas que se imputa a cada período impositivo cuando el contrato es anterior a 1999, con los porcentajes según la edad del perceptor. Casos: renta vitalicia de 12.000 €/año constituida a los 60 años → 40 % imputable; a los 70 → 50 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-038",
+    "titulo": "DT 7.ª: partidas pendientes de compensación",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT7]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la compensación de las pérdidas patrimoniales del art. 39.b) del TR de 2004 pendientes a 31-12-2006 y su plazo de cuatro ejercicios. Casos: pérdidas de 2005 pendientes por 3.000 € → compensables en 2007-2010 y no en 2025; comprobar que el modelo rechaza compensarlas fuera de plazo.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-039",
+    "titulo": "DT 8.ª: valor fiscal de las IIC constituidas en paraísos fiscales",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT8]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el valor fiscal de las participaciones en IIC de paraísos fiscales a 1-1-1999 a efectos de calcular el exceso del art. 95.2. Casos: valor liquidativo de 1999 de 10.000 € y valor de transmisión de 30.000 € → exceso de 20.000 €; sin valor a 1999 → no hay exceso que imputar.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-040",
+    "titulo": "DT 11.ª: seguros colectivos con contingencias anteriores a 2007",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT11]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la opción por el régimen financiero y fiscal vigente a 31-12-2006 para las prestaciones de contingencias acaecidas antes de 1-1-2007, y el régimen de las prestaciones de seguros colectivos posteriores. Casos: jubilación en 2006 cobrada en 2025 → régimen de 2006; jubilación en 2008 → régimen actual.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-041",
+    "titulo": "DT 14.ª: transformación de seguros de vida en PIAS",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT14]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la conversión de contratos de seguro de vida formalizados antes de 1-1-2007 en PIAS y la dispensa del requisito de antigüedad de cinco años de la primera prima. Casos: seguro de 2005 convertido en PIAS en 2025 → renta vitalicia exenta sin esperar cinco años; seguro de 2010 → exige antigüedad.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-042",
+    "titulo": "DT 17.ª: trabajadores desplazados antes de 2015",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT17]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la aplicación del régimen del art. 93 en su redacción anterior a los contribuyentes desplazados antes de 1-1-2015 (cinco ejercicios y porcentajes anteriores). Casos: desplazado en 2013 que opta en 2015 → régimen anterior; desplazado en 2016 → régimen actual.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-043",
+    "titulo": "DT 19.ª: disolución y liquidación de sociedades civiles",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT19]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el derecho de las sociedades civiles con régimen de atribución a disolverse y liquidarse con el régimen fiscal de la disposición, con el plazo y los efectos (14 apartados de estructura compleja; formalizar requisitos, plazo y tributación de la liquidación). Casos: sociedad civil que acuerda disolverse dentro del plazo → régimen de la DT 19.ª; fuera de plazo → régimen general.",
+    "tamano": "M"
+  },
+  {
+    "id": "l6-044",
+    "titulo": "DT 21.ª: deducción por obras de mejora anteriores al RDL 5/2011",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF DT21]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la deducción por obras de mejora satisfechas con anterioridad a la entrada en vigor del RDL 5/2011, con las obras y el período a que se refiere. Casos: obra pagada en 2010 → deducción de la DT 21.ª; obra pagada en 2011 → DA 29.ª (no aplicable en 2025).",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-045",
+    "titulo": "DT 25.ª: reducciones de los arts. 18.2 y 26.1 en su redacción anterior",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajo.lean",
+    "citas": [
+      "[LIRPF DT25]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el régimen transitorio: el límite del art. 18.2 no se aplica a las extinciones anteriores a 1-1-2013 y las indemnizaciones por extinción anteriores a esa fecha se rigen por la redacción anterior. Casos: despido de 2011 cobrado en 2025 → sin el límite de 180.000 €; despido de 2015 → con el límite.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-046",
+    "titulo": "DT 26.ª: primas de seguros colectivos anteriores a 1-12-2012",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajo.lean",
+    "citas": [
+      "[LIRPF DT26]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-045"
+    ],
+    "descripcion": "Formalizar la imputación de las primas de seguros colectivos contratados antes de 1-12-2012 conforme al segundo párrafo de la letra f) del art. 17.1. Casos: prima de 2010 imputada en 2025 → regla de la DT 26.ª; prima de 2015 → régimen actual.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-047",
+    "titulo": "DT 27.ª y DT 28.ª: acciones de nueva empresa y cuentas ahorro-empresa",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "[LIRPF DT27]",
+      "[LIRPF DT28]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-025"
+    ],
+    "descripcion": "DT 27.ª: régimen de las acciones de entidades de nueva o reciente creación adquiridas antes de la Ley 14/2013 (exención por reinversión y deducción del art. 68.1). DT 28.ª: las acciones adquiridas con el saldo de cuentas ahorro-empresa no forman parte de la base de la deducción. Casos: acciones de 2012 con saldo de cuenta ahorro-empresa → sin deducción; acciones de 2014 → deducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-048",
+    "titulo": "DT 29.ª: derechos de suscripción anteriores a 1-1-2017",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "[LIRPF DT29]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-017"
+    ],
+    "descripcion": "Formalizar el valor de adquisición de los valores cuando se transmitieron derechos de suscripción antes de 1-1-2017 y el importe minoró el valor de adquisición, con la regla de la DT 29.ª y su interacción con el art. 37.1. Casos: derechos cobrados en 2015 por 500 € y acciones vendidas en 2025 → valor de adquisición minorado; derechos de 2018 → ganancia autónoma.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-049",
+    "titulo": "DT 30.ª: socios de sociedades civiles que pasaron a tributar por Sociedades",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT30]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar el régimen de los socios de sociedades civiles que a 1-1-2016 pasaron a ser contribuyentes del Impuesto sobre Sociedades: reparto de bases, pagos a cuenta y obligaciones formales. Casos: sociedad civil con actividad mercantil en 2016 → los socios no tributan por atribución en 2025.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-050",
+    "titulo": "DT 31.ª: PIAS formalizados antes de 1-1-2015",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT31]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-041"
+    ],
+    "descripcion": "Formalizar la dispensa del requisito de antigüedad de cinco años de la primera prima (DA 3.ª.g) para los PIAS formalizados antes de 1-1-2015. Casos: PIAS de 2013 con renta constituida en 2016 → exento sin los cinco años; PIAS de 2016 → exige antigüedad.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-051",
+    "titulo": "DT 36.ª: diferimiento de participaciones de IIC no cotizadas",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT36]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-001"
+    ],
+    "descripcion": "Formalizar la dispensa del requisito del número 3.º de la letra a) del art. 94.2 para las participaciones no cotizadas adquiridas antes de 1-1-2022, a efectos del diferimiento por reinversión. Casos: fondo no cotizado adquirido en 2020 y reembolsado en 2025 con reinversión → diferimiento; adquirido en 2022 → sin dispensa.",
+    "tamano": "S"
+  },
+  {
+    "id": "l6-052",
+    "titulo": "DT 38.ª: mover la regla a RegimenesTransitorios y cubrir las tres reglas",
+    "fichero": "LeyEspanola/IRPF/RegimenesTransitorios.lean",
+    "citas": [
+      "[LIRPF DT38]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": [
+      "l6-012"
+    ],
+    "descripcion": "La regla de la DT 38.ª vive hoy en `LeyEspanola/API/ContratosJSON.lean`, fuera del módulo de transitorias. Llevarla a RegimenesTransitorios con las tres reglas (contratos anteriores a la Ley 12/2023; contratos entre esa fecha y 1-12-2026; prórroga tácita del 80 %) parametrizando el ejercicio, y dejar en el módulo de API sólo el uso. Casos: contrato de 2022 → reducción de la redacción de 2021; contrato de 2024 → reducción de la redacción de 2025.",
+    "tamano": "S"
+  }
+]

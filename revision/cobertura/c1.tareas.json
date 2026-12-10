@@ -1,0 +1,182 @@
+[
+  {
+    "id": "c1-001",
+    "titulo": "DA 60.ª: reducción del 30 % de los rendimientos de actividades artísticas excepcionales (casilla [0058])",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajoArtisticos.lean",
+    "citas": ["LIRPF DA60", "LIRPF DA60.1", "LIRPF DA60.2", "LIRPF 17.2.d)", "LIRPF 17.2.j)", "LIRPF 17.3", "LIRPF 18.2"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (DA 60.ª, añadida con efectos 1-1-2025 por la df 7.4 de la Ley 7/2024)",
+    "depende_de": ["LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "Formalizar la DA 60.ª apartado 1 —la única que toca la casilla [0058] del apartado A—: cuando los rendimientos íntegros del trabajo del art. 17.2.d) a los que NO se aplicó la reducción del art. 18.2 y los de la relación laboral especial de artistas (art. 17.2.j) y del personal técnico o auxiliar excedan del 130 % de la cuantía media de los mismos rendimientos imputados en los tres períodos impositivos anteriores, se reduce el 30 % de ese exceso, con base máxima de 150.000 euros anuales. Definir: (1) una estructura con los rendimientos de los tres ejercicios anteriores, el importe del ejercicio y si se aplicó la reducción del 18.2; (2) la cuantía media de los tres ejercicios; (3) el exceso sobre el 130 % con truncamiento en cero; (4) la base acotada a 150.000 euros; (5) la reducción. Comprobar con decide: sin exceso no hay reducción; un exceso de 6.000 euros da 1.800; el límite de 150.000 deja sin reducir el exceso sobre esa cifra; un rendimiento al que se aplicó el 18.2 no entra en la media ni en el exceso; la frontera exacta del 130 %. Documentar que el apartado 2 (actividades económicas) queda fuera de esta unidad y que la media histórica se recibe como dato. Teorema reconocible por un jurista: la reducción nunca supera 45.000 euros (el 30 % de 150.000) ni el propio exceso.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-002",
+    "titulo": "DF 36.ª Ley 31/2022: reducción del 65 % del régimen «XXXVII Copa América Barcelona» (casilla [0057])",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajoCopaAmerica.lean",
+    "citas": ["LEY31/2022 DF36.Dos.3", "LIRPF 20", "LIRPF 19.1"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2022-22128/texto/bloque/df-36",
+    "depende_de": ["LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "Formalizar el apartado Dos.3, párrafo segundo, de la DF 36.ª de la Ley 31/2022: las personas físicas que adquieran la condición de contribuyentes del IRPF como consecuencia de su desplazamiento a España por el acontecimiento aplican una reducción del 65 % sobre la cuantía NETA de los rendimientos que perciban de la entidad organizadora o de los equipos participantes, durante la celebración y en la medida en que estén directamente relacionados. Modelar: (1) la condición de contribuyente sobrevenida por el desplazamiento; (2) la relación directa con el acontecimiento; (3) la ventana temporal —desde la entrada en vigor de la ley hasta el 31-12-2025, que es lo que hace la casilla relevante en 2025 y no después—; (4) la reducción como 65 % de la cuantía neta, entendiendo «neta» como la del art. 19.1 una vez restados los gastos de las letras a) a e). Comprobar con decide: 100.000 euros netos dan 65.000 de reducción; un rendimiento fuera de la ventana temporal no reduce; un rendimiento no relacionado con el acontecimiento no reduce; la reducción nunca supera la cuantía neta. Documentar la interpretación de que «cuantía neta» no descuenta la reducción del art. 20, porque el diccionario del modelo aplica [0057] antes de [0023] en la fórmula de [0025].",
+    "tamano": "S"
+  },
+  {
+    "id": "c1-003",
+    "titulo": "DT 11.ª y DT 25.ª: reducciones transitorias que entran en la casilla [0011]",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajoTransitorio.lean",
+    "citas": ["LIRPF DT11", "LIRPF DT11.1", "LIRPF DT11.2", "LIRPF DT11.3", "LIRPF DT25", "LIRPF DT25.1", "LIRPF DT25.2", "LIRPF DT25.3", "LIRPF DT25.4", "LIRPF 18.2", "LIRPF 26.2"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (DT 11.ª y DT 25.ª)",
+    "depende_de": ["LeyEspanola.IRPF.RegimenesTransitorios", "LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.CapitalMobiliario"],
+    "descripcion": "La casilla [0011] del modelo remite a las reducciones de los arts. 18.2 y 18.3 y de las DT 11.ª, 12.ª y 25.ª. El art. 18.2, el 18.3 y la DT 12.ª ya están formalizados (RegimenesTransitorios.lean:1202); faltan las otras dos. Formalizar: (1) DT 11.ª —prestaciones de seguros colectivos que instrumentan compromisos por pensiones: régimen de 31-12-2006 para contingencias anteriores al 1-1-2007 (ap. 1) y, para las posteriores, solo la parte de primas hasta 31-12-2006 más las primas ordinarias de la póliza original (ap. 2), con la ventana del ap. 3 (el ejercicio de la contingencia y los dos siguientes; ocho ejercicios para 2011-2014; hasta 31-12-2018 para 2010 y anteriores); (2) DT 25.ª —ap. 1: el límite del art. 18.2 para extinciones no se aplica a las anteriores al 1-1-2013; ap. 2: la relación mercantil del art. 17.2.e) extinguida antes del 1-8-2014 con cociente de años de generación entre períodos de fraccionamiento superior a dos; ap. 3: rendimientos percibidos fraccionadamente antes del 1-1-2015 con derecho a la reducción en la redacción de 31-12-2014, y la regla de que pasar a percepción única no altera el inicio del período de generación; ap. 4: opciones de compra concedidas antes del 1-1-2015. Comprobar con decide cada frontera de fecha y cada cociente, con un caso que cumpla y otro que no: extinción el 31-12-2012 frente al 1-1-2013; cociente 2,0 frente a 2,01; contingencia en 2010 frente a 2012. Exponer una función que dé la reducción aplicable a cada prestación para que [0011] sume.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-004",
+    "titulo": "RIRPF art. 7.3: opción de imputar el anticipo de derechos de autor (casillas [0002] y [0049])",
+    "fichero": "LeyEspanola/IRPF/AnticipoDerechosAutor.lean",
+    "citas": ["RIRPF 7.3", "LIRPF 14.1.a)", "LIRPF 17.2.d)", "LIRPF 25.4.a)"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820 (art. 7.3, en fuentes/es/BOE-A-2007-6820.md:625)",
+    "depende_de": ["LeyEspanola.IRPF.ImputacionTemporal", "LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.CapitalMobiliario", "LeyEspanola.IRPF.ReglamentoIRPF"],
+    "descripcion": "Formalizar el art. 7.3 del Reglamento: «en el caso de los rendimientos derivados de la cesión de la explotación de los derechos de autor que se devenguen a lo largo de varios años, el contribuyente podrá optar por imputar el anticipo a cuenta de los mismos a medida que vayan devengándose los derechos». Es la base legal de las dos marcas del formulario, [0002] en el trabajo y [0049] en el capital mobiliario, que hoy se declaran sin cita. Modelar: (1) un rendimiento con anticipo, número de años de devengo y opción ejercida; (2) la imputación por la regla general del art. 14.1.a) —exigibilidad, todo el anticipo en el período del cobro— frente a la fraccionada cuando se ejerce la opción; (3) la marca de la casilla, que solo se activa si se ejerce la opción. Comprobar con decide: un anticipo de 60.000 euros por tres años imputa 60.000 en el primer período sin opción y 20.000 cada año con opción; sin opción la marca es falsa; con un solo año de devengo el importe coincide en las dos lecturas y hay que decidir y documentar si la marca se permite. Teorema: con la opción, la suma imputada en los años de devengo es igual al anticipo.",
+    "tamano": "S"
+  },
+  {
+    "id": "c1-005",
+    "titulo": "DA 18.ª: rendimiento del trabajo del titular del patrimonio protegido (casilla [0010])",
+    "fichero": "LeyEspanola/IRPF/PatrimonioProtegidoRendimiento.lean",
+    "citas": ["LIRPF DA18", "LIRPF DA18.a)", "LIRPF DA18.b)", "LIRPF DA18.c)", "LIRPF 17.2.k)", "LIRPF 7.w)", "LIRPF 54"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (DA 18.ª)",
+    "depende_de": ["LeyEspanola.IRPF.BaseImponibleYLiquidable", "LeyEspanola.IRPF.Exenciones", "LeyEspanola.IRPF.RendimientosTrabajo"],
+    "descripcion": "[0010] es el lado del BENEFICIARIO de las aportaciones al patrimonio protegido; el lado del aportante (art. 54, con los límites de 10.000 y 24.250 euros de reducción) ya está en BaseImponibleYLiquidable.lean:2032-2065. Formalizar la DA 18.ª: (1) letra a) —las aportaciones de aportantes que sean contribuyentes del IRPF son rendimiento del trabajo del titular hasta 10.000 euros anuales por cada aportante y 24.250 anuales en conjunto; las de sujetos pasivos del IS, solo si fueron gasto deducible en el IS y hasta 10.000 anuales; y las que hagan sujetos pasivos del IS a favor de patrimonios de parientes, cónyuges o personas a cargo de sus empleados son rendimiento solo para el titular del patrimonio; (2) la aplicación de la exención del art. 7.w), ya formalizada en Exenciones.lean, que hay que enganchar; (3) la no sujeción a retención; (4) letra c): no sujeción al ISD de la parte que sea rendimiento del trabajo. Comprobar con decide: dos aportantes de 12.000 euros dan 10.000 del primero, 10.000 del segundo y el resto no es rendimiento; un conjunto de 30.000 queda en 24.250 aunque ningún aportante llegue a 10.000; una aportación no dineraria no altera el límite; la parte exenta del art. 7.w) no computa. Frontera con la tarea c4-014 de otro agente: la DA 10.ª y el art. 53 regulan quién puede aportar y con qué grado; aquí solo se formaliza el rendimiento del trabajo del titular. Si c4-014 ya declara el tipo de parentesco y el grado, reutilizarlo en lugar de duplicarlo. Documentar con un Criterio el reparto cuando el conjunto excede de 24.250 y hay varios aportantes, si el texto no lo fija.",
+    "tamano": "S"
+  },
+  {
+    "id": "c1-006",
+    "titulo": "Contribuciones de la empresa a la previsión social: casillas [0008], [0024] y [0009]",
+    "fichero": "LeyEspanola/IRPF/ContribucionesEmpresariales.lean",
+    "citas": ["LIRPF 17.1.f)", "LIRPF 43.1.1.º.e)", "LIRPF 52.1", "LIRPF DA11.1.a)", "LIRPF DT26"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (art. 17.1.f, art. 52.1, DA 11.ª.1.a y DT 26.ª)",
+    "depende_de": ["LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.RentasEnEspecie", "LeyEspanola.IRPF.BaseImponibleYLiquidable"],
+    "descripcion": "Las tres casillas de contribuciones empresariales que hoy se declaran a cero con una cita en el docstring y ninguna definición detrás. Es el lado del INGRESO: qué parte de lo que la empresa aporta es rendimiento del trabajo del trabajador. Formalizar: (1) [0008] —importe imputado al contribuyente de las contribuciones a planes de pensiones, planes de previsión social empresarial y mutualidades, igual a ImputacionDePrimas.importeDeImputacionObligatoria más lo que el contribuyente decida imputar voluntariamente, con la nota de que la decisión se mantiene hasta la extinción del contrato; (2) [0024] —cantidades aportadas por la empresa que deriven de una decisión del trabajador, con la única frase del art. 52.1 que las califica («tendrán la consideración de aportaciones del trabajador»), repetida en la DA 11.ª.1.a), que es lo que las convierte en renta del propio trabajador; (3) [0009] —contribuciones empresariales a seguros colectivos de dependencia, con la valoración del art. 43.1.1.º.e) y la no obligación de imputar el exceso de primas de seguros colectivos contratados antes del 1-12-2012 (DT 26.ª). Comprobar con decide: una prima de 150.000 euros imputa 150.000 por el umbral de 100.000; una de 60.000 sin decisión del trabajador no imputa y con decisión imputa 60.000; en un seguro de riesgo la imputación es obligatoria desde 50 euros de capital en riesgo; un seguro colectivo de 2011 con prima de importe determinado y por encima del límite no imputa el exceso. Teorema: el importe de [0008] nunca es negativo ni excede la prima satisfecha. Frontera con las tareas c4-007 a c4-010 de otro agente: allí los arts. 51 y 52.2 fijan qué aportaciones son REDUCIBLES en la base; aquí solo se decide qué es RENTA del trabajador. No formalizar los límites del art. 52.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-007",
+    "titulo": "RdtoTrabajoDetalle: una fila por pagador, con lo dinerario separado de lo que va en especie (casillas [0003] a [0007])",
+    "fichero": "LeyEspanola/IRPF/RdtoTrabajoDetalle.lean",
+    "citas": ["LIRPF 17.1", "LIRPF 43.1", "LIRPF 43.2", "LIRPF 19.1"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+    "depende_de": ["LeyEspanola.IRPF.RendimientosTrabajo", "LeyEspanola.IRPF.RentasEnEspecie", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "Sustituir el agregado único trabajoIntegro por la estructura que el formulario pide: una fila por pagador con retribuciones dinerarias, bienes en especie (para que RentasEnEspecie.valoracionEnEspecie calcule la valoración), ingreso a cuenta e ingreso a cuenta repercutido. Definir RdtoTrabajoDetalle con la lista de pagadores y las funciones que dan [0003] (suma de lo dinerario), [0004] (suma de valoraciones), [0005] (suma de ingresos a cuenta), [0006] (suma de los repercutidos) y [0007] (suma de rentaEnEspecieComputableDe), de modo que [0007] = [0004] + [0005] - [0006] salga por construcción. Comprobar con decide: 30.000 dinerarios y nada en especie dan [0003]=30.000 y [0004] a [0007] en cero; 24.000 dinerarios más un coche valorado en 6.000 con 1.200 de ingreso a cuenta no repercutido dan [0007]=7.200 y un total de 31.200; el mismo coche con el ingreso repercutido da [0007]=6.000; con dos pagadores cada casilla suma. Teorema: [0007] = [0004]+[0005]-[0006] para cualquier lista, y [0007] nunca es negativo cuando lo repercutido no excede de lo practicado.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-008",
+    "titulo": "Varios pagadores: [0012], [0017], [0018] y el límite agregado de los gastos del art. 19.2.f)",
+    "fichero": "LeyEspanola/IRPF/RdtoTrabajoMultiplesPagadores.lean",
+    "citas": ["LIRPF 19.1", "LIRPF 19.2.f)", "LIRPF 20", "LIRPF 18.2"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (arts. 19 y 20)",
+    "depende_de": ["LeyEspanola.IRPF.RdtoTrabajoDetalle", "LeyEspanola.IRPF.RendimientosTrabajo"],
+    "descripcion": "La casilla [0018] es hoy c0018 := c0017 (un solo pagador), y con ella faltan las consecuencias de tener varios: el límite de la letra f) del art. 19.2 y la base del art. 20 se miden sobre el CONJUNTO. Formalizar: (1) [0012] como suma de los ingresos íntegros computables de todos los pagadores, con las reducciones [0011] y [0058] restadas una sola vez y no por pagador; (2) [0017] por pagador y [0018] como su suma; (3) [0019], [0020] y [0021] una sola vez sobre el conjunto, con el límite del último párrafo del art. 19.2.f) aplicado a la suma de los tres; (4) [0022] = [0018] menos los tres de la letra f) con su límite; (5) [0023] con la base del art. 20 medida sobre el conjunto. Comprobar con decide: dos pagadores de 10.000 euros con 2.000 de cotizaciones cada uno dan [0018]=16.000, [0019]=2.000 y [0022]=14.000, no 2.000 de otros gastos por pagador; con 1.500 de rendimiento neto previo la letra f) se limita a 1.500 y [0022]=0, no negativo; la reducción del art. 20 se calcula una vez sobre el neto agregado. Teorema: [0022] nunca es negativo por el límite y [0022] ≤ [0018].",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-009",
+    "titulo": "Proyección del apartado A a casillas [0001]–[0025], [0057] y [0058]",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100Trabajo.lean",
+    "citas": ["LIRPF 17", "LIRPF 18", "LIRPF 19", "LIRPF 20", "LIRPF 43", "LIRPF DA60", "LEY31/2022 DF36"],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties (campos TITA, AUTORTP, TPDIN a TPTOTAL, TPRAME, TPRART)",
+    "depende_de": ["LeyEspanola.AEAT.CasillasModelo100", "LeyEspanola.IRPF.RdtoTrabajoMultiplesPagadores", "LeyEspanola.IRPF.RendimientosTrabajoArtisticos", "LeyEspanola.IRPF.RendimientosTrabajoCopaAmerica", "LeyEspanola.IRPF.RendimientosTrabajoTransitorio", "LeyEspanola.IRPF.AnticipoDerechosAutor", "LeyEspanola.IRPF.PatrimonioProtegidoRendimiento", "LeyEspanola.IRPF.ContribucionesEmpresariales"],
+    "descripcion": "Módulo de proyección del apartado A completo, sin tocar la estructura Modelo100 existente: definir CasillasTrabajo con un campo por casilla —tipo según el esquema del diccionario, N102 donde admite signo, LGC donde es marca— y aCasillasTrabajo, que llene [0003] a [0007] desde el detalle por pagador, [0008], [0024] y [0009] desde ContribucionesEmpresariales, [0010] desde la DA 18.ª, [0011] desde el art. 18 y las DT 11.ª, 12.ª y 25.ª, [0058] desde la DA 60.ª, [0057] desde la DF 36.ª de la Ley 31/2022 y el resto con las definiciones ya existentes. [0002] es un Bool que solo se marca si se ejerció la opción del art. 7.3 del Reglamento. Comprobar con decide las ocho fórmulas del diccionario ([0007], [0012], [0017], [0018], [0019], [0022], [0023], [0025]) sobre un caso con todos los conceptos no nulos; un caso con reducción del 18.2 y otro con la DA 60.ª; un caso con la Copa América. Teorema por fórmula: la casilla calculada iguala el miembro derecho que publica el diccionario, y [0025] nunca es negativo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-010",
+    "titulo": "Art. 14.2.m): imputación diferida de las acciones de empresa emergente entregadas en especie",
+    "fichero": "LeyEspanola/IRPF/ImputacionEmergentesEspecie.lean",
+    "citas": ["LIRPF 14.2.m)", "LIRPF 42.3.f)", "LIRPF 43.1", "LIRPF 14.3", "LIRPF 14.4"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (art. 14.2.m), añadido por la df 3.1 de la Ley 28/2022)",
+    "depende_de": ["LeyEspanola.IRPF.ImputacionTemporal", "LeyEspanola.IRPF.RentasEnEspecie"],
+    "descripcion": "La regla que sostiene el anexo C.1 del modelo. Formalizar el art. 14.2.m): los rendimientos del trabajo en especie por entrega de acciones o participaciones de una empresa emergente de la Ley 28/2022 que, cumpliendo los requisitos del art. 42.3.f), no estén exentos por superar su cuantía, se imputan al período en que ocurra alguna de dos circunstancias —admisión a negociación del capital de la sociedad en bolsa o en un sistema multilateral, o salida del patrimonio del contribuyente de la acción o participación— y, si no ocurre ninguna, al período en que se cumplan diez años desde la entrega. Enganchar con RentasEnEspecie el cálculo del exceso sobre el límite del art. 42.3.f) (12.000 euros, o 50.000 para empresas emergentes) para saber qué parte queda pendiente. Comprobar con decide: 20.000 euros de acciones entregadas en 2025 sin salida ni admisión no se imputan en 2025 y sí en 2035; la salida del patrimonio en 2028 las imputa en 2028; la admisión a bolsa en 2027 las imputa en 2027; si la acción está exenta por no superar el límite no hay nada que imputar; las rentas pendientes se integran en el último período al perder la condición de contribuyente (art. 14.3) o al fallecer (art. 14.4). Teorema: el importe imputado en el ejercicio de la circunstancia es exactamente el exceso no exento.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-011",
+    "titulo": "Anexo C.1 del modelo 100: casillas [1966] a [1971]",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100AnexoC1.lean",
+    "citas": ["LIRPF 14.2.m)", "LIRPF 42.3.f)", "LIRPF 43.2"],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties (campos C1REME a C1IMEME)",
+    "depende_de": ["LeyEspanola.IRPF.ImputacionEmergentesEspecie", "LeyEspanola.AEAT.CasillasModelo100"],
+    "descripcion": "Definir la estructura del anexo C.1 con una fila por entrega pendiente de imputación y los campos de las seis casillas: titular [1966], año en que se percibe [1967], valoración [1968], ingresos a cuenta [1969], ingresos a cuenta repercutidos [1970] e importe íntegro [1971] = [1968] + [1969] - [1970]. La función debe listar solo las entregas que el art. 14.2.m) deja pendientes en el ejercicio, con su año de percepción, y sumar en [1971] las que se imputan. Comprobar con decide: una entrega de 2025 sin circunstancia aparece con año 2025 y no suma en [1971] del ejercicio; la misma entrega imputada en 2028 sí suma; el total del anexo coincide con la parte del exceso del art. 42.3.f) que se imputa; con dos entregas de años distintos hay dos filas y [1971] suma solo la que corresponde.",
+    "tamano": "S"
+  },
+  {
+    "id": "c1-012",
+    "titulo": "DT 4.ª: reducción de los capitales diferidos con primas anteriores al 31-12-1994 (casillas [0039], [0043] y [0044])",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliarioDT4.lean",
+    "citas": ["LIRPF DT4", "LIRPF DT4.1.º", "LIRPF DT4.2.º", "LIRPF DT4.3.º", "LIRPF DT4.4.º", "LIRPF DT4.5.º", "LIRPF DT4.6.º", "LIRPF 25.3.a.1.º"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (DT 4.ª)",
+    "depende_de": ["LeyEspanola.IRPF.CapitalMobiliario", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "Formalizar la DT 4.ª, que hoy solo se cita en un docstring. El régimen: para un capital diferido, la parte del rendimiento neto del art. 25 correspondiente a primas satisfechas antes del 31-12-1994 y generada antes del 20-1-2006 se reduce así: 1.º repartir el rendimiento total entre las primas por el coeficiente (prima × años hasta el cobro) / (suma de prima × años); 2.º de cada parte, separar la generada antes del 20-1-2006 por el coeficiente (tiempo entre la prima y el 20-1-2006) / (tiempo entre la prima y el cobro); 3.º sumar los capitales diferidos a los que se aplicó la DT 4.ª percibidos desde el 1-1-2015 hasta la imputación; 4.º si capital diferido más esa suma es inferior a 400.000 euros, reducir cada parte con el 14,28 % por año entre la prima y el 31-12-1994, con el 100 % si pasaron más de seis años; 5.º si la suma supera 400.000 pero el apartado 3.º no, reducir solo la parte proporcional hasta 400.000; 6.º si el apartado 3.º supera 400.000, no reducir nada. Comprobar con decide un caso completo con dos primas de fechas distintas y los tramos 4.º a 6.º; la frontera de los seis años; el reparto por coeficientes cuando dos primas dan el mismo producto; el tope de 400.000. Es la base de [0039] (la reducción), [0043] (el acumulado desde 2015) y [0044] (los capitales de 2024), que reciben la serie histórica como dato.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-013",
+    "titulo": "Perímetro de los intereses con derecho a la bonificación de la DT 6.ª LIS (casilla [0028])",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliarioBonificacion.lean",
+    "citas": ["LIS DT6", "LIRPF 25.2"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328 (DT 6.ª, en fuentes/es/BOE-A-2014-12328.md:4262)",
+    "depende_de": ["LeyEspanola.IRPF.CapitalMobiliario"],
+    "descripcion": "La casilla [0028] separa los intereses de activos financieros con derecho a la bonificación de la DT 6.ª de la Ley 27/2014, que es el régimen transitorio de los beneficios sobre operaciones financieras: derechos adquiridos al 1-1-1979 por las sociedades concesionarias de autopistas de peaje, y los que disfrutasen de la bonificación del art. 25.c) de la Ley 61/1978, del art. 1 del RDL 5/1980, de los arts. 6.5.º y 20 de la Ley 12/1988 y del art. 6.5 de la Ley 30/1990. Formalizar un tipo inductivo con esas cinco clases de título y un predicado que diga si el activo cae en el perímetro, más una función que separe la lista de rendimientos entre los que van a [0028] y los que van a [0027]. Comprobar con decide: cada una de las cinco clases cae dentro; un bono ordinario del Tesoro cae fuera; un préstamo a una corporación local suscrito en 2025 cae fuera porque no hay derecho adquirido. Documentar que la casilla no altera la cuota —el importe entra en [0036] igual— y que por eso solo se formaliza el perímetro, no una reducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "c1-014",
+    "titulo": "RdtoCapitalMobiliario: los catorce conceptos del formulario y el reparto entre la base del ahorro y la general",
+    "fichero": "LeyEspanola/IRPF/CapitalMobiliarioConceptos.lean",
+    "citas": ["LIRPF 25.1", "LIRPF 25.2", "LIRPF 25.3", "LIRPF 25.4", "LIRPF 26.1.a)", "LIRPF 26.1.b)", "LIRPF 26.2", "LIRPF 45", "LIRPF 46.a)", "LIRPF DA26"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 (arts. 25, 26 y 46)",
+    "depende_de": ["LeyEspanola.IRPF.CapitalMobiliario", "LeyEspanola.IRPF.BaseImponibleYLiquidable"],
+    "descripcion": "Sustituir el agregado capitalMobiliarioIntegros por los catorce conceptos que el formulario pide: nueve del bloque del ahorro ([0027] intereses de cuentas y depósitos, [0028] con bonificación de la DT 6.ª LIS, [0029] dividendos, [0030] Letras del Tesoro, [0031] otros activos financieros, [0032] seguros de vida o invalidez y capitalización, [0033] rentas por imposición de capitales, [0034] deuda subordinada y preferentes, [0035] planes de ahorro a largo plazo) y cinco del bloque general ([0046] arrendamiento de muebles, negocios o minas y subarrendamiento, [0047] asistencia técnica, [0048] propiedad intelectual cuando el contribuyente no es el autor, [0050] propiedad industrial no afecta, [0051] otros del art. 25.4, con el derecho a la imagen). Definir el tipo de concepto con su precepto, las dos listas por bloque y las funciones que dan [0036] y [0052] (sumas de íntegros), [0037] y [0053] (gastos repartidos por clase con importeGastosDeducibles), [0038] y [0054] (netos), [0055] (reducción del 26.2 solo sobre los rendimientos del 25.4), [0040], [0056], [0041] y [0060]. El reparto ahorro/general sigue el art. 46.a): los conceptos del 25.1 a 25.3 al ahorro, los del 25.4 a la general, y el exceso sobre el triple de los fondos propios de la entidad vinculada que el párrafo segundo del art. 46.a) aparta del ahorro, reutilizando umbralCapitalesPropios de BaseImponibleYLiquidable. Comprobar con decide: 1.000 de dividendos dan [0029]=1.000 y [0036]=1.000; 20.000 de arrendamiento de un camión con 3.000 de gastos necesarios dan [0052]=20.000, [0053]=3.000 y [0060]=17.000; 100 de comisión de custodia no son gasto en el bloque general; un rendimiento del 25.4 de cuatro años reduce el 30 % en [0055] y no toca [0040]; 10.000 cedidos a una vinculada con 8.000 de fondos propios imputables llevan a la general solo la parte del exceso sobre 24.000. Teorema: [0041] + [0060] = [0040] + [0056], sin duplicar ni perder ningún rendimiento.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-015",
+    "titulo": "Anexo C.2: saldos negativos de rendimientos del capital mobiliario por ejercicio de origen (casillas [1271]–[1283])",
+    "fichero": "LeyEspanola/IRPF/AnexoC2CapitalMobiliario.lean",
+    "citas": ["LIRPF 49.1", "LIRPF 49.2", "LIRPF 25.2.a.2.º"],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties (campos C2RCPT, C2RCPEM4 a C2RCPFEM0)",
+    "depende_de": ["LeyEspanola.IRPF.BaseImponibleYLiquidable", "LeyEspanola.IRPF.CapitalMobiliarioConceptos"],
+    "descripcion": "El cuadro del anexo C.2 lleva el saldo negativo de capital mobiliario POR EJERCICIO DE ORIGEN: cuatro columnas (2021 a 2024 en la declaración de 2025) con pendiente al principio del período, aplicado en esta declaración y pendiente para ejercicios futuros, más el saldo generado en 2025. Definir el tipo SaldoNegativoCM con ejercicio de origen e importe pendiente, la función que produce el cuadro a partir de BaseImponibleYLiquidable (reutilizando su regla de los cuatro años y su función de liquidación del ahorro, sin reimplementar la compensación) y la estructura CasillasAnexoC2 con un campo por casilla: [1271] titular; [1272] y [1273] para 2021; [1274] a [1276] para 2022; [1277] a [1279] para 2023; [1280] a [1282] para 2024; [1283] el saldo de 2025 pendiente. Incluir la regla del art. 25.2.a), párrafo cuarto, sobre los rendimientos negativos de activos financieros homogéneos, que no se integran hasta que se transmitan los que permanecen. Comprobar con decide: con saldos de 2021, 2022 y 2023 y un positivo de 1.500 se aplican 1.000 al de 2021 y 500 al de 2022, y quedan 500 del de 2022 para ejercicios futuros; un saldo de 2020 no aparece en el anexo de 2025 porque caducó; con positivo cero todo aplicado es cero; el saldo de 2025 pendiente coincide con el que no se pudo compensar. Teorema: en cada ejercicio de origen, pendiente al principio = aplicado + pendiente para ejercicios futuros, y lo aplicado nunca excede del saldo positivo del ejercicio. Frontera con la tarea c4-029 de otro agente: allí se proyectan las casillas [0429] a [0455] de la base imponible; aquí solo el cuadro del anexo C.2, que este módulo lee sin redefinirlo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-016",
+    "titulo": "Proyección del apartado B a casillas [0026]–[0056] y [0060]",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100CapitalMobiliario.lean",
+    "citas": ["LIRPF 25", "LIRPF 26", "LIRPF 45", "LIRPF 46", "LIRPF DA26", "LIRPF DT4", "LIS DT6"],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties (campos TITBIH, B11 a SUMB1RNR, TITDT4, BDT4, B16B, TITBIG, B21 a SUMB2RNR)",
+    "depende_de": ["LeyEspanola.AEAT.CasillasModelo100", "LeyEspanola.IRPF.CapitalMobiliarioConceptos", "LeyEspanola.IRPF.CapitalMobiliarioDT4", "LeyEspanola.IRPF.CapitalMobiliarioBonificacion"],
+    "descripcion": "Módulo de proyección del apartado B completo, sin tocar la estructura Modelo100 existente: definir CasillasCapitalMobiliario con un campo por casilla y aCasillasCapitalMobiliario, que llene [0027] a [0036], [0037] a [0041], [0043] y [0044], [0046] a [0056] y [0060] desde CapitalMobiliarioConceptos, [0039] desde la DT 4.ª y [0028] desde el perímetro de la LIS DT 6.ª. [0042] y [0045] son identificadores del titular. Comprobar con decide las diez fórmulas del diccionario: [0036] suma de [0027] a [0035]; [0038] = [0036] - [0037]; [0040] = [0038] - [0039]; [0052] suma de [0046] a [0051]; [0054] = [0052] - [0053]; [0056] = [0054] - [0055]. Casos: solo dividendos; solo arrendamiento de muebles con gastos; un capital diferido con DT 4.ª; un rendimiento del 25.4 de tres años con la reducción del 30 %. Teorema por fórmula y, además, [0041] + [0060] igual al neto reducido total del capital mobiliario.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-017",
+    "titulo": "Integración de A y B en la estructura Modelo100 y teoremas de las fórmulas del diccionario",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100.lean",
+    "citas": ["LIRPF 17", "LIRPF 18", "LIRPF 19", "LIRPF 20", "LIRPF 25", "LIRPF 26", "LIRPF 46", "LIRPF DA60", "LIRPF DT4"],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": ["LeyEspanola.AEAT.CasillasModelo100Trabajo", "LeyEspanola.AEAT.CasillasModelo100CapitalMobiliario", "LeyEspanola.AEAT.CasillasModelo100AnexoC1", "LeyEspanola.IRPF.AnexoC2CapitalMobiliario"],
+    "descripcion": "Única tarea que edita un fichero existente, y por eso va al final: la estructura Modelo100 no se puede extender desde otro módulo. Añadir los campos que faltan de A y B ([0001], [0002], [0042], [0043], [0044], [0045], [0046] a [0056], [1966] a [1971], [1271] a [1283]), sustituir las proyecciones que hoy ponen cero o un agregado por las funciones de c1-009, c1-016, c1-011 y c1-015, y retirar del docstring la simplificación de [0057] y [0058] y la del reparto de [0027] a [0035], que dejan de ser ciertas. Mantener los teoremas existentes (c0025_esElRendimientoNetoReducidoDelTrabajo, c0022_esElRendimientoNetoDelArt19, c0012_esLaFormulaOficial, c0025_descuentaLaReduccionDel0057) y borrar c0057_y_c0058_quedanACero, que queda falsa. Comprobar con decide que los ejemplos existentes (asalariadoSimple, minimoQueNoEncuentraBase) conservan sus valores y añadir uno con A y B completos. ATENCIÓN, coordinación obligatoria: las tareas c2-013 y c2-020 del agente c2 también editan este mismo fichero para las casillas del capital inmobiliario, y los demás agentes harán lo mismo con las suyas. Esta tarea debe ejecutarse en un turno propio, sobre el fichero ya actualizado por los demás, y no en paralelo con ellas.",
+    "tamano": "M"
+  },
+  {
+    "id": "c1-018",
+    "titulo": "Pruebas adversariales de los apartados A y B del modelo 100",
+    "fichero": "LeyEspanola/Pruebas/AdversarialesModelo100AB.lean",
+    "citas": ["LIRPF 17", "LIRPF 18", "LIRPF 19", "LIRPF 20", "LIRPF 25", "LIRPF 26", "LIRPF 43", "LIRPF 46", "LIRPF DA18", "LIRPF DA60", "LIRPF DT4"],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764 y el diccionario del modelo 100 de 2025",
+    "depende_de": ["LeyEspanola.AEAT.CasillasModelo100"],
+    "descripcion": "Batería independiente que intente romper la proyección de A y B, con el estilo de LeyEspanola/Pruebas/AdversarialesIRPF.lean. Casos que deben fallar si el modelo está mal: (1) dos pagadores donde aplicar el límite de la letra f) por pagador cambia [0022]; (2) una retribución en especie con ingreso a cuenta repercutido, donde sumarlo infla [0007]; (3) un rendimiento de actividades artísticas que ya aplicó la reducción del 18.2, que no debe entrar en la DA 60.ª; (4) un capital diferido fuera de la ventana de la Copa América; (5) un rendimiento del art. 25.4 con gastos necesarios que no se pueden deducir en el bloque del ahorro; (6) el exceso sobre el triple de los fondos propios, que debe ir a [0060] y no a [0041]; (7) un saldo negativo de capital mobiliario de 2021, que en 2026 ya caducó y no puede aplicarse; (8) una entrega de acciones de empresa emergente que no se imputa hasta la salida del patrimonio. Cada caso con su valor esperado en céntimos y con un gemelo que sí cumple la regla, para que la prueba no pase por casualidad. Comprobar con decide que [0041] + [0060] nunca duplica ni pierde un rendimiento y que [0025] nunca es negativo.",
+    "tamano": "M"
+  }
+]

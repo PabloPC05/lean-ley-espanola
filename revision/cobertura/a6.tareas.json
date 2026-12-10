@@ -1,0 +1,471 @@
+[
+  {
+    "id": "a6-001",
+    "titulo": "Capa paramétrica: mínimos autonómicos por ascendientes y por discapacidad en ParametrosIRPFAutonomico",
+    "fichero": "LeyEspanola/Territorial/IRPFAutonomico.lean",
+    "citas": [
+      "LIRPF 59",
+      "LIRPF 60",
+      "LIRPF 61",
+      "Ley22/2009 46.1.a)",
+      "Ley22/2009 46.2.e)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a59",
+    "depende_de": [
+      "LeyEspanola.IRPF.Minimos",
+      "LeyEspanola.IRPF.CuotaYEscalas"
+    ],
+    "descripcion": "La estructura ParametrosIRPFAutonomico (línea 210) tiene mínimo del contribuyente, incrementos por edad, mínimos por descendientes por orden e incremento por menor de tres años, pero no ascendientes ni discapacidad, de modo que el mínimo autonómico de un contribuyente con su madre de 80 años a cargo sale 0 euros donde el art. 2 ter de Madrid manda sumar 2.736,84 y el art. 4 bis.3 de Galicia 2.659. Añadir los campos con valor por defecto 0 (para no romper las cinco parametrizaciones existentes): minimoPorAscendientes, incrementoAscendienteMayorDe75, minimoDiscapacidadContribuyente, minimoDiscapacidadContribuyente65, incrementoGastosDeAsistencia, minimoDiscapacidadFamiliar, minimoDiscapacidadFamiliar65; y las funciones minimoPorAscendientesAutonomico (número de ascendientes y cuántos superan 75 años) y minimoPorDiscapacidadAutonomico (grado del contribuyente, si precisa ayuda de terceras personas, número de ascendientes o descendientes con discapacidad y cuántos de ellos con grado igual o superior al 65 por ciento). Extender minimoPersonalYFamiliarAutonomico con un segundo parámetro de datos familiares empaquetado en una estructura nueva con valor por defecto vacío, de forma que las llamadas actuales sigan compilando sin cambios. Mantener la regla del art. 46.2.e) de la Ley 22/2009: la comunidad solo mueve cuantías, no conceptos ni las reglas del art. 61, de modo que el umbral de edad de 65 y 75 años se hereda de Minimos.edadDelIncrementoCon. Comprobar con decide: Madrid con un ascendiente de 80 años suma 2.736,84; con uno de 70 suma 1.234,26; sin ascendientes 0; Galicia con contribuyente de discapacidad del 70 por ciento y ayuda de terceras personas suma 12.516; el mínimo de un contribuyente sin cargas familiares no cambia respecto de las parametrizaciones actuales (5.956,65 en Madrid y 5.789 en Galicia). Coordinar con las demás unidades autonómicas: es un fichero compartido y la edición debe ser única.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-002",
+    "titulo": "Galicia: mínimos propios por ascendientes (art. 4 bis.3) y por discapacidad (art. 4 bis.4)",
+    "fichero": "LeyEspanola/Territorial/MinimosIRPFGalicia.lean",
+    "citas": [
+      "Galicia 4 bis.3",
+      "Galicia 4 bis.4",
+      "Galicia 3.Tres",
+      "LIRPF 59",
+      "LIRPF 60"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a4-2",
+    "depende_de": [
+      "LeyEspanola.Territorial.IRPFAutonomico",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Formalizar los dos apartados del art. 4 bis que el módulo no cubre, sin reescribir el fichero compartido: definir parametrosGalicia2025 como { parametrosGalicia with ... } rellenando los campos que añade a6-001 con las cuantías gallegas —ascendientes 1.199 euros y 1.460 más si el ascendiente es mayor de 75 años; discapacidad del contribuyente 3.129 euros, 9.387 si el grado es igual o superior al 65 por ciento, y 3.129 más en concepto de gastos de asistencia; las mismas cuantías por cada ascendiente o descendiente con discapacidad que genere derecho al mínimo de los arts. 58 y 59 LIRPF, con el incremento adicional del párrafo segundo del art. 60.1 LIRPF—. Añadir el predicado de acreditación del art. 3.Tres (pensión de incapacidad permanente total, absoluta o gran invalidez de la Seguridad Social o de clases pasivas acredita el 33 por ciento; incapacidad declarada judicialmente, dependencia severa o gran dependencia acreditan el 65 por ciento) como función decidible sobre un dato de pensión o resolución. Comprobar con decide: contribuyente con discapacidad del 40 por ciento suma 3.129; con el 70 por ciento 9.387; con el 70 por ciento y ayuda de terceras personas 12.516; un ascendiente de 80 años suma 2.659; dos ascendientes, uno de 80 y otro de 60, suman 2.659 más 1.199; el mínimo por descendientes del art. 4 bis.2 no cambia respecto de parametrosGalicia; el mínimo de quien solo tiene la pensión de gran invalidez es el del 65 por ciento aunque su certificado diga 33. Comparar en un teorema con las cuantías estatales que ya modela LeyEspanola.IRPF.Minimos, citando el art. 60 LIRPF sin repetir sus cifras.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-003",
+    "titulo": "Madrid: mínimos propios por ascendientes (art. 2 ter) y por discapacidad (art. 2 quater)",
+    "fichero": "LeyEspanola/Territorial/MinimosIRPFMadrid.lean",
+    "citas": [
+      "Madrid 2 ter",
+      "Madrid 2 quater",
+      "LIRPF 59",
+      "LIRPF 60"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a2-5",
+    "depende_de": [
+      "LeyEspanola.Territorial.IRPFAutonomico",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Definir parametrosMadrid2025 como extensión de parametrosMadrid con los arts. 2 ter y 2 quater, que hoy valen cero en el modelo: mínimo por ascendientes de 1.234,26 euros, más 1.502,58 si el ascendiente es mayor de 75 años; mínimo por discapacidad del contribuyente de 3.219,81 euros y 9.659,44 si acredita un grado igual o superior al 65 por ciento; incremento de 3.219,81 euros en concepto de gastos de asistencia cuando necesite ayuda de terceras personas, tenga movilidad reducida o acredite el 65 por ciento; y las mismas cuantías por cada descendiente o ascendiente con discapacidad que genere derecho a los mínimos de los arts. 58 y 59 LIRPF, cualquiera que sea su edad. Comprobar con decide: un matrimonio con una madre de 80 años a cargo suma 2.736,84 por ella; con dos ascendientes, uno de 70 y otro de 80, suma 3.971,10 (1.234,26 más 1.234,26 más 1.502,58); contribuyente con discapacidad del 40 por ciento suma 3.219,81; con el 70 por ciento 9.659,44; con el 70 por ciento y movilidad reducida 12.879,25; un hijo con discapacidad del 33 por ciento suma 3.219,81 por él; el mínimo del contribuyente sin cargas sigue siendo 5.956,65 y el de descendientes del art. 2 bis no cambia. Teorema reconocible: el mínimo autonómico madrileño de un contribuyente con un hijo menor de tres años y una madre de 80 años supera en 2.736,84 euros al que calcula hoy parametrosMadrid.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-004",
+    "titulo": "Galicia art. 5.Cuatro (acogimiento) y art. 5.Seis (mayores de 65 con discapacidad que precisan ayuda de terceras personas)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaFamilia.lean",
+    "citas": [
+      "Galicia 5.Cuatro",
+      "Galicia 5.Seis",
+      "Galicia 3.Cuatro",
+      "Galicia 5.Uno"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Formalizar dos deducciones de cuantía fija que el módulo descarta por motivos de vocabulario. Art. 5.Cuatro: 300 euros por cada menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial formalizado por el órgano competente de la Xunta; no da derecho cuando el acogimiento preadoptivo termina en adopción en el período; prorrateo por partes iguales entre los miembros de matrimonios y parejas de hecho. Modelar la modalidad de acogimiento como tipo inductivo, la adopción en el período como campo y el número de menores como lista, y prorratear con la función prorratear que ya existe. Art. 5.Seis: 10 por ciento de las cantidades satisfechas a terceros, con tope de 600 euros, para contribuyentes de 65 años o más con discapacidad igual o superior al 65 por ciento que precisen ayuda de terceras personas, siempre que la base imponible menos los mínimos no exceda 22.000 euros en individual o 31.000 en conjunta, se acredite la necesidad y el contribuyente no sea usuario de residencias públicas o concertadas. Comprobar con decide: dos menores acogidos dan 600 euros; un menor que pasa de preadoptivo a adoptado en el período da 0; dos titulares prorratean 300 y 150; 8.000 euros de ayuda a terceros dan 600 por el tope; 3.000 euros dan 300; base de 23.000 en individual da 0; usuario de residencia pública da 0. Documentar la interpretación de que el requisito de edad del acogido del art. 5.Cuatro no existe y por eso no se modela.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-005",
+    "titulo": "Galicia art. 5.Nueve y art. 5.Diez: inversión en entidades nuevas o de reciente creación y su financiación",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaInversiones.lean",
+    "citas": [
+      "Galicia 5.Nueve",
+      "Galicia 5.Diez",
+      "Galicia 5.Once",
+      "Galicia 5.Veintiuno"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Formalizar las dos deducciones por inversión en capital social, que son porcentaje con tope y por eso decidibles. Art. 5.Nueve: 30 por ciento de las cantidades invertidas en constitución o ampliación de capital, con tope de 6.000 euros, más un 15 por ciento adicional con tope de 9.000 euros cuando la entidad sea PYME innovadora con sello, iniciativa de empleo de base tecnológica o esté participada por universidades u organismos de investigación; requisitos de participación entre el 1 y el 40 por ciento, permanencia de tres años, domicilio en Galicia, una persona contratada a jornada completa y escritura pública. Art. 5.Diez: 30 por ciento de capital, préstamos y garantías con tope conjunto de 20.000 euros, más un 15 por ciento adicional con tope de 35.000 cuando concurra alguna de las tres circunstancias; en préstamos y garantías no se exige participación mínima, aunque si existe no puede superar el 40 por ciento; incompatibilidad con los apartados 9 y 11 por la misma inversión. Modelar los requisitos societarios como campos booleanos del perfil de la entidad y las incompatibilidades como un predicado entre apartados. Comprobar con decide: 20.000 euros invertidos dan 6.000 en el apartado 9; 40.000 dan 6.000 por el tope; 20.000 en una PYME innovadora dan 9.000 (6.000 más 3.000); en el apartado 10, 50.000 entre capital y préstamo dan 15.000; 100.000 dan 20.000 por el tope conjunto; con la circunstancia adicional de PYME innovadora, 100.000 dan 20.000 más 15.000, topado a 35.000; una inversión en el apartado 9 impide la del 11 por la misma inversión y no la del 10 si es otra inversión. Teorema reconocible: ninguna de las dos deducciones supera el 45 por ciento de lo invertido.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-006",
+    "titulo": "Galicia art. 5.Once (inversión en el MAB) y art. 5.Veintiuno (proyectos de especial interés público, social o económico)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaInversionesBolsa.lean",
+    "citas": [
+      "Galicia 5.Once",
+      "Galicia 5.Veintiuno",
+      "Galicia 5.Quince"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 5.Once: 15 por ciento de las cantidades invertidas en ampliaciones de capital suscritas por el segmento de empresas en expansión del mercado alternativo bursátil, con tope de 4.000 euros, con la regla propia de que la deducción total se prorratea por partes iguales en el ejercicio de la inversión y los tres siguientes (no es un tope anual, sino un reparto de una deducción ya calculada); requisitos de participación no superior al 10 por ciento, permanencia de tres años, domicilio en Galicia y escritura pública; pérdida del beneficio por incumplimiento; incompatibilidad con los apartados 9 y 10. Art. 5.Veintiuno: 20 por ciento de la inversión en entidades cuyo objeto social exclusivo sea la ejecución de proyectos declarados de especial interés público, social o económico, incompatible con cualquier otra deducción del artículo por la misma inversión en capital. Modelar el reparto cuatrienal como función que devuelve la parte del ejercicio a partir del año de la inversión. Comprobar con decide: 30.000 euros invertidos dan 4.500 en el apartado 11, topados a 4.000, que se reparten en 1.000 euros al año durante cuatro años; en el cuarto ejercicio posterior ya no hay deducción; 10.000 euros dan 1.500 repartidos en 375 al año; la pérdida del beneficio por venta antes de los tres años devuelve 0 a partir de la venta; en el apartado 21, 50.000 euros de inversión dan 10.000 y la misma inversión no admite además el apartado 9.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-007",
+    "titulo": "Galicia art. 5.Trece (instalaciones de climatización y agua caliente con renovables) y art. 5.Catorce (rehabilitación en centros históricos)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaEnergiaYCentrosHistoricos.lean",
+    "citas": [
+      "Galicia 5.Trece",
+      "Galicia 5.Catorce",
+      "Galicia 5.Dieciocho",
+      "Galicia 5.Veinte"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Dos deducciones de obra sobre inmueble, ambas porcentaje con tope. Art. 5.Trece: 5 por ciento de las cantidades satisfechas por la instalación de climatización o agua caliente sanitaria con fuentes renovables en la vivienda habitual, con tope de 280 euros por sujeto pasivo; base = importe íntegro de la instalación pagada al instalador habilitado, incluidos generación, emisión térmica y captación; en propiedad horizontal cada propietario aplica su porcentaje de participación; requisitos de registro en la OVI, código de instalación en la declaración y pago por medios distintos del efectivo. Art. 5.Catorce: 15 por ciento de lo invertido en rehabilitación de inmuebles en centros históricos delimitados por orden, con tope de 9.000 euros, con el concepto de rehabilitación del apartado siguiente (permisos, reconstrucción de estructuras, fachadas o cubiertas, y coste superior al 25 por ciento del precio de adquisición si la compra fue en los dos años anteriores). Comprobar con decide: 4.000 euros de instalación dan 200; 10.000 dan 280 por el tope; una instalación de 4.000 en un edificio con participación del 30 por ciento da 60; sin código de la OVI no hay deducción; rehabilitación de 60.000 euros da 9.000 por el tope; 20.000 dan 3.000; una obra que no alcanza el 25 por ciento del precio de adquisición no es rehabilitación. Documentar en Criterios la incompatibilidad entre los apartados 13 y 18 que el texto afirma en el 18.5 pero no resuelve cuando la instalación es la misma.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-008",
+    "titulo": "Galicia art. 5.Veinte (aldeas modelo) y art. 5.Veintidós (adecuación de un inmueble vacío para arrendarlo)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaViviendaVacuaYAldeas.lean",
+    "citas": [
+      "Galicia 5.Veinte",
+      "Galicia 5.Veintidós",
+      "Galicia 5.Trece",
+      "Galicia 5.Dieciocho"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 5.Veinte: 15 por ciento de lo satisfecho en la adquisición o rehabilitación de viviendas integradas en proyectos de aldea modelo, destinadas a residencia habitual o esporádica del contribuyente, con base máxima de 9.000 euros anuales si es vivienda habitual y de 4.500 en otro caso; la base incluye gastos, amortización, intereses y coste de instrumentos de cobertura; exige los requisitos de rehabilitación del apartado 2. Art. 5.Veintidós: 15 por ciento de las obras de reparación y conservación y demás gastos necesarios para poner en condiciones de arrendamiento un inmueble radicado en Galicia, incluidos el certificado de eficiencia energética y la formalización del contrato, en el período en que se finalicen las obras; base máxima de 9.000 euros por vivienda y base máxima anual de 3.000 euros (6.000 si concurren dos o tres viviendas), con arrastre a los dos ejercicios siguientes por lo que exceda de la base anual y a los cuatro ejercicios siguientes por lo que no quepa en la cuota; siete requisitos, entre ellos un año vacío, obras que concluyan en dos años, arrendamiento en seis meses, valor de referencia no superior a 250.000 euros, arrendatario no pariente hasta el tercer grado y máximo tres viviendas; la deducción no puede dar cuota negativa. Modelar el arrastre como función que reparte el excedente en los ejercicios siguientes y comprobar que la suma de las partes es el total. Comprobar con decide: 9.000 euros de base en aldea modelo dan 1.350; 20.000 dan 1.350 por el tope; una vivienda no habitual con 8.000 de base da 675 por el tope de 4.500; en el apartado 22, 9.000 de base dan 1.350, pero la base anual de 3.000 limita el ejercicio a 450 y deja 450 para cada uno de los dos ejercicios siguientes; dos viviendas con 5.000 cada una dan 450 más 450 en el ejercicio y el resto a los dos siguientes; un inmueble de valor de referencia 260.000 euros no da derecho; una factura pagada en efectivo no computa.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-009",
+    "titulo": "Galicia art. 5.Veintitrés: deducción por el arrendamiento de viviendas vacías",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaArrendamientoVacio.lean",
+    "citas": [
+      "Galicia 5.Veintitrés",
+      "Galicia 5.Veintidós"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Formalizar la deducción de cuantía fija por poner en arrendamiento una vivienda vacía: 500 euros por vivienda en el primer período impositivo en que se arrienda, por cada inmueble radicado en Galicia destinado a ese fin; prorrateo en función del porcentaje de participación en la propiedad; requisitos de un año vacío previo, precio mensual del alquiler no superior a 700 euros incluidos anexos, arrendatario no cónyuge ni pariente hasta el tercer grado por consanguinidad o afinidad, y titularidad o usufructo de un máximo de tres viviendas; no se pierde el derecho si el contrato dura menos de tres años y la vivienda vuelve a arrendarse en seis meses; la deducción no puede generar cuota negativa y lo no aplicado se arrastra cuatro ejercicios. Comprobar con decide: una vivienda da 500; tres viviendas dan 1.500; una vivienda al 50 por ciento da 250; un alquiler de 750 euros mensuales no da derecho; un arrendatario que es hermano del contribuyente no da derecho; cuatro viviendas en propiedad excluyen la deducción; con cuota íntegra de 300 euros la deducción aplicada es 300 y quedan 200 de arrastre; la vivienda en que el contribuyente tiene su residencia habitual no cuenta para el límite de tres.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-010",
+    "titulo": "Galicia art. 5.Quince: deducción por inversión en empresas que desarrollen actividades agrarias",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaActividadesAgrarias.lean",
+    "citas": [
+      "Galicia 5.Quince",
+      "Galicia 3.Cinco",
+      "Galicia 5.Nueve",
+      "Galicia 5.Diez",
+      "Galicia 5.Once"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Formalizar el 20 por ciento, con tope conjunto de 20.000 euros, de las cantidades destinadas a capital social, reservas, préstamos, garantías y aportaciones a cuentas en participación de sociedades de fomento forestal de la Ley 7/2012, entidades agrarias y cooperativas agrarias o de explotación comunitaria de la tierra con objeto exclusivo agrario y entidades de movilización o recuperación de tierras de la Ley 11/2021; requisitos de escritura pública, permanencia de cinco años, vencimiento del préstamo no inferior a cinco años con amortización máxima del 20 por ciento anual, mantenimiento de las garantías, prohibición de funciones ejecutivas o relación laboral durante diez años salvo en sociedades laborales y cooperativas; incompatibilidad con los apartados 9, 10 y 11. Comprobar con decide: 50.000 euros en capital de una sociedad de fomento forestal dan 10.000; 150.000 dan 20.000 por el tope conjunto; una aportación de 50.000 repartida entre capital y préstamo da también 10.000 sobre el total; un préstamo a cuatro años no da derecho; una garantía amortizada en el tercer año obliga a regularizar; participar en el consejo de administración está permitido y llevar funciones ejecutivas no; la misma aportación no puede acogerse al apartado 9 y a este. Teorema reconocible: el tope conjunto del apartado 15 (20.000) es la mitad del del apartado 10 incrementado (35.000) y la deducción nunca excede del 20 por ciento de lo aportado.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-011",
+    "titulo": "Galicia arts. 5.Dieciséis, 5.Diecinueve, 5.Veinticuatro y 5.Veintiséis: deducciones por subvenciones calculadas con los tipos medios de gravamen",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaSubvenciones.lean",
+    "citas": [
+      "Galicia 5.Dieciséis",
+      "Galicia 5.Diecinueve",
+      "Galicia 5.Veinticuatro",
+      "Galicia 5.Veintiséis",
+      "LIRPF 74.1.2.º"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2026-3385/texto/bloque/da-5",
+    "depende_de": [
+      "LeyEspanola.Territorial.IRPFAutonomico",
+      "LeyEspanola.IRPF.CuotaYEscalas"
+    ],
+    "descripcion": "Las cuatro deducciones que el texto cuantifica con «el resultado de aplicar los tipos medios de gravamen al importe de la subvención en la base liquidable»: subvenciones por los incendios forestales de 2025 del Decreto 76/2025 (apartado 16, con efectos 1-1-2025 por la DF 3.ª.2.a) de la Ley 5/2025), ayudas a deportistas de alto nivel con resolución de reconocimiento (apartado 19), ayudas a personas con diagnóstico de ELA o sus fenotipos (apartado 24) y ayuda a las personas afectadas por la talidomida (apartado 26, con efectos 1-1-2023). Definir un ayudante único deduccionPorTipoMedio que reciba el importe de la subvención, el tipo medio en puntos básicos y devuelva el producto truncado a céntimos, reutilizando CuotaYEscalas.tipoMedio y tipoMedioGeneralAutonomico en vez de reimplementar el reparto. El texto dice «los tipos medios» en plural y no aclara si es el estatal, el autonómico o el conjunto: dejarlo en Criterios.tipoMedioDeLaDeduccion (autonómico por defecto, que es el que corresponde a una deducción de la cuota íntegra autonómica) con Caso y Fuente. Comprobar con decide: base liquidable de 30.000 euros con cuota autonómica de 4.215,96 da un tipo medio del 14,05 por ciento y una subvención de 3.000 euros da 421,50; con el criterio del tipo conjunto la deducción es mayor y nunca supera la cuota íntegra; una ayuda de 1.000 euros con tipo medio del 0 por ciento da 0; el apartado 19 sin resolución de deportista de alto nivel da 0; el apartado 26 aplica sus efectos desde 2023 y el 16 solo a las ayudas del Decreto 76/2025, de modo que una ayuda de otra causa no da derecho. Añadir al final la sección «Propuestas para el núcleo»: el ayudante por tipo medio sirve a cualquier comunidad que lo use.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-012",
+    "titulo": "Galicia art. 5.Veinticinco: deducción por libros de texto y material escolar, con la ventana de 2025 de la DA 5.ª de la Ley 5/2025",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaLibrosDeTexto.lean",
+    "citas": [
+      "Galicia 5.Veinticinco",
+      "Galicia 5.Veinticinco.1",
+      "Galicia 5.Veinticinco.4",
+      "Galicia 5.Veinticinco.5",
+      "GALICIA LEY5/2025 DA5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2026-3385/texto/bloque/da-5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Formalizar el 15 por ciento de las cantidades satisfechas en libros de texto de primaria, secundaria obligatoria y educación especial y del material escolar de esos niveles, para descendientes matriculados en centros sostenidos con fondos públicos, con tope de 105 euros por descendiente matriculado; solo computan los descendientes que generen derecho al mínimo por descendientes, salvo que pague las facturas el progenitor que no lo tiene; prorrateo con las reglas estatales; renta per cápita de la unidad familiar del ejercicio anterior no superior a 30.000 euros, con los miembros con discapacidad igual o superior al 33 por ciento o pensión de incapacidad permanente computando por dos; incompatibilidad con becas o ayudas públicas del mismo curso, en particular el fondo solidario de libros. La regla que hace esta deducción distinta en 2025 es la DA 5.ª de la Ley 5/2025: en la declaración del período 2025 solo se computan las facturas emitidas entre el 1 de julio y el 31 de diciembre de 2025, y se admiten excepcionalmente los pagos en efectivo que el art. 5.Veinticinco.6 prohíbe con carácter general. Modelar la ventana como campo con valor por defecto y las facturas como lista con fecha. Comprobar con decide: 600 euros en libros de dos descendientes dan 90; 2.000 euros en tres descendientes dan 300, que no agota el tope de 315; 1.000 euros en un descendiente dan 105 por el tope; un vale de 200 euros de una factura de junio de 2025 no computa y uno de julio sí; una renta per cápita de 31.000 euros deja la deducción en 0; una beca del mismo curso que cubre los libros deja la base a cero; un descendiente sin derecho al mínimo no computa salvo que la factura la pague el otro progenitor.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-013",
+    "titulo": "Actualizar el docstring de DeduccionesIRPFGalicia: qué queda formalizado y qué no, y la vigencia retroactiva de la Ley 5/2025",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGalicia.lean",
+    "citas": [
+      "Galicia 5",
+      "Galicia 5.Veinticinco",
+      "Galicia 5.Dieciséis",
+      "Galicia 5.Diecisiete"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.DeduccionesIRPFGaliciaFamilia",
+      "LeyEspanola.Territorial.DeduccionesIRPFGaliciaInversiones",
+      "LeyEspanola.Territorial.DeduccionesIRPFGaliciaSubvenciones",
+      "LeyEspanola.Territorial.DeduccionesIRPFGaliciaLibrosDeTexto"
+    ],
+    "descripcion": "Solo texto y citas, sin tocar definiciones. Mover de la lista «No formalizado» a la de «Formalizado» las citas de los apartados que formalizan a6-004 a a6-012, con la ubicación de cada uno, y reescribir los motivos que quedan: corregir la nota del art. 5.Veinticinco, que hoy lo agrupa con las deducciones que «dependen del importe de la ayuda o subvención recibida» cuando es un 15 por ciento con tope de 105 euros por descendiente; quitar de los motivos de no formalización la invocación a «los tipos medios de gravamen» como obstáculo, porque el módulo de a6-011 los modela; y dejar el art. 5.Uno como no formalizable por requisito de prueba. Rehacer la nota de vigencia: la redacción aplicable al período 2025 no es solo la de la Ley 5/2024, sino la de la Ley 5/2024 con las adiciones de la Ley 5/2025 con efectos 1-1-2025, con el enlace al bloque da-5 de BOE-A-2026-3385. Actualizar también la tabla de «Formalizado» del encabezado, que hoy describe solo ocho apartados.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-014",
+    "titulo": "Madrid: extender el catálogo Precepto a las 23 deducciones de 2025 y corregir la lista de letras del docstring",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadrid.lean",
+    "citas": [
+      "Madrid 3",
+      "Madrid 12 ter"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a3",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid"
+    ],
+    "descripcion": "Ampliar el inductive Precepto (línea 1114) con los quince constructores que faltan —adopcionInternacional (art. 5), cuidadoDeAscendientes (art. 7 bis), gastosDelArrendador (art. 8 bis), arrendamientoDeViviendasVacias (art. 8 ter), donativosAFundacionesYClubes (art. 9), incrementoDeCostesDeFinanciacion (art. 10), cambioDeResidenciaADespoblacion (art. 10 bis), adquisicionDeViviendaEnDespoblacion (art. 10 ter), interesesDeJovenesMenoresDeTreinta (art. 12), interesesDeEstudios (art. 12 bis), adquisicionDeViviendaPorNacimientoOAdopcion (art. 13), familiasConDosDescendientes (art. 14), autoempleoDeJovenes (art. 16), inversionesEnElMAB (art. 17) y nuevosContribuyentesDelExtranjero (art. 17 bis)— y sus quince entradas en Precepto.cita, sin tocar deduccionesMadrid para no chocar con las tareas que añaden los importes. Corregir la lista «No formalizado» del docstring, que hoy enumera «b, e, g, h, i, j, k, l, ñ, o, p, q, s, u, v y x»: quitar q (art. 13 bis) y s (art. 15), que sí están formalizadas, quitar la letra x, que no existe, y añadir r (art. 14) y t (art. 16); quitar el art. 12 ter de la lista de pendientes y dejarlo en el apartado de vigencia como precepto de 2026 añadido por la Ley 6/2025 (BOE-A-2026-3218), con el enlace a la guía de la AEAT de Renta 2025 que no lo recoge. Comprobar con decide que la lista de preceptos del catálogo de 2025 tiene 23 elementos, que Precepto.cita .familiasConDosDescendientes es \"[Madrid 14]\" y que ningún precepto del catálogo corresponde al art. 12 ter.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-015",
+    "titulo": "Madrid art. 5 (adopción internacional) y art. 7 bis (cuidado de ascendientes)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridFamilia.lean",
+    "citas": [
+      "Madrid 5",
+      "Madrid 5.1",
+      "Madrid 5.2",
+      "Madrid 5.3",
+      "Madrid 7 bis",
+      "Madrid 18.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 5: 721,70 euros por cada hijo adoptado en el período cuando la adopción tenga carácter internacional según las normas y convenios aplicables; compatible con la deducción del art. 4; cuando el niño convive con ambos adoptantes el importe se incrementa en un 50 por ciento y se prorratea por partes iguales si tributan individualmente. El incremento del 50 por ciento crea una duda que el texto no resuelve y que hay que dejar en Criterios: si el 50 por ciento se aplica sobre la cuantía individual antes de prorratear (721,70 × 1,5 / 2 = 541,28) o después (721,70 / 2 × 1,5 = 541,28, mismo resultado con dos titulares, pero distinto por céntimos cuando hay más). Art. 7 bis: 515,50 euros por cada ascendiente mayor de 65 años o con discapacidad por el que el contribuyente pueda aplicar el mínimo del art. 59 LIRPF, prorrateado por partes iguales cuando sean varios los contribuyentes con derecho. Comprobar con decide: un hijo adoptado internacionalmente que convive con ambos progenitores da 1.082,55 al matrimonio, o 541,28 a cada uno en tributación individual; dos hijos en las mismas circunstancias dan 1.082,55 a cada progenitor; sin convivencia de ambos, 1.443,40 a quien adopta; un ascendiente de 70 años da 515,50; dos ascendientes, uno de 66 y otro de 80, dan 1.031; dos hermanos que se reparten el cuidado de la madre dan 257,75 cada uno; una adopción nacional no da derecho al art. 5 pero sí al art. 4. Documentar en el docstring del módulo que el art. 18.1 solo limita las deducciones de los arts. 6, 7 y 8 y que el art. 7 bis no está en esa lista: por eso el módulo no le aplica límite de base imponible, y hay que dejarlo escrito porque es una laguna del texto (la deducción por cuidado de ascendientes se aplica sin umbral de renta mientras la de acogimiento de mayores del art. 7 sí lo tiene).",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-016",
+    "titulo": "Madrid arts. 10 bis y 10 ter: cambio de residencia y adquisición de vivienda en municipios en riesgo de despoblación, con el ayudante de prorrateo por décimas",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridDespoblacion.lean",
+    "citas": [
+      "Madrid 10 bis",
+      "Madrid 10 ter",
+      "Madrid 10 ter.1",
+      "Madrid 10 ter.2",
+      "Madrid 18.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a1-6",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 10 bis: 1.000 euros para los menores de 35 años que trasladen su residencia habitual a un municipio de la Comunidad de Madrid de menos de 2.500 habitantes, por adquisición onerosa de vivienda o por arrendamiento cuyo arrendador no sea cónyuge ni pariente hasta el tercer grado, aplicable en el período del cambio y en el siguiente siempre que mantenga la residencia tres períodos más; pérdida del derecho y regularización por incumplimiento; compatible con el art. 10 ter. Art. 10 ter: 10 por ciento del precio de adquisición de la vivienda habitual en esos municipios, también para menores de 35 años, prorrateado por décimas partes en el ejercicio de la adquisición y los nueve siguientes, con tope anual de 1.546,50 euros; el precio incluye gastos y tributos inherentes, excluidos intereses. Implementar aquí el ayudante general de prorrateo por décimas (parte del ejercicio n de 10, con el redondeo que fije el criterio) que reutiliza a6-017 para el art. 13, y la comprobación de la población con el dato del INE a 1 de enero del ejercicio anterior al devengo como campo, no como constante. Comprobar con decide: un municipio de 3.000 habitantes deja las dos deducciones en 0; 34 años cumplidos en el devengo da derecho y 35 no, porque la norma dice «menores de treinta y cinco»; 10 por ciento de 100.000 euros son 10.000 repartidos en diez años de 1.000, sin alcanzar el tope; 10 por ciento de 200.000 son 20.000 repartidos en 2.000 anuales, topados a 1.546,50; el art. 10 bis da 1.000 en el período del traslado y 1.000 en el siguiente y nada en el tercero; quien vuelve a Madrid al segundo año pierde la deducción del art. 10 bis y regulariza; el arrendador que es cuñado excluye la deducción del 10 bis.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-017",
+    "titulo": "Madrid art. 13: adquisición de vivienda habitual por nacimiento o adopción de hijos",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridViviendaPorNacimiento.lean",
+    "citas": [
+      "Madrid 13",
+      "Madrid 13.1",
+      "Madrid 13.2",
+      "Madrid 13.3",
+      "Madrid 13.4",
+      "Madrid 10 ter"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a1-3",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.DeduccionesIRPFMadridDespoblacion",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "10 por ciento del precio de adquisición de la vivienda que pasa a ser habitual de la unidad familiar como consecuencia del nacimiento o adopción de un hijo, prorrateado por décimas partes en el ejercicio de la adquisición y los nueve siguientes, con tope anual de 1.546,50 euros; precio = importe real más gastos y tributos inherentes; requisitos: vivienda adquirida dentro de los tres años siguientes, de fecha a fecha, al nacimiento o adopción de un hijo por el que se tenga derecho al mínimo por descendientes, y habitada efectivamente en los doce meses siguientes; pérdida del derecho y regularización si no se habita o no se habita tres años continuados, salvo las circunstancias de la DA 23.ª LIRPF; pérdida de la deducción restante si se transmite la vivienda antes de los diez años. Reutilizar el ayudante de prorrateo por décimas de a6-016 en vez de duplicarlo. Comprobar con decide: 10 por ciento de 150.000 euros son 15.000 repartidos en 1.500 anuales; 10 por ciento de 200.000 son 2.000 anuales topados a 1.546,50, de modo que la deducción total efectiva es 15.465 y no 20.000; una vivienda comprada cuatro años después del nacimiento no da derecho; la compra el mismo día del nacimiento sí; quien transmite en el quinto año pierde los cinco restantes pero conserva lo aplicado; el precio incluye los gastos de notaría y el ITP y excluye los intereses del préstamo. Teorema reconocible: la deducción anual del art. 13 nunca supera 1.546,50 euros por vivienda.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-018",
+    "titulo": "Madrid art. 8 bis (gastos del arrendador) y art. 8 ter (arrendamiento de viviendas vacías)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridArrendador.lean",
+    "citas": [
+      "Madrid 8 bis",
+      "Madrid 8 ter",
+      "Madrid 8 ter.4",
+      "Madrid 18.4.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a8-2",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 8 bis: 10 por ciento de las cantidades satisfechas en el ejercicio por conservación y reparación, formalización de contratos de arrendamiento, primas de seguros por daños e impagos y obtención de certificados de eficiencia energética vinculados a inmuebles arrendados como vivienda, con tope de 154,65 euros anuales. Art. 8 ter: 1.000 euros por cada inmueble destinado al arrendamiento de vivienda que haya estado vacío al menos un año antes del contrato, en el ejercicio en que se formaliza, con prorrateo por el porcentaje de participación en la propiedad; concepto de vivienda vacía (no habitada, arrendada, en uso ni afecta a actividad económica); requisitos de duración efectiva de tres años con la válvula de expectativa de alquiler y nuevo contrato en seis meses, arrendatario no cónyuge ni pariente hasta el tercer grado y titularidad de un máximo de cinco inmuebles destinados a vivienda excluidos garajes y trasteros; pérdida del derecho y regularización; compatible con el art. 8 bis. Modelar la fianza depositada en la Agencia de Vivienda Social (art. 18.4.c) como requisito booleano de acceso. Comprobar con decide: 2.000 euros de gastos dan 200, topados a 154,65; 1.000 euros dan 100; una vivienda vacía da 1.000; tres viviendas dan 3.000; una vivienda al 50 por ciento da 500; seis inmuebles en propiedad excluyen la deducción; un arrendatario que es la hermana del contribuyente no da derecho; un contrato de dos años sin nuevo contrato en seis meses obliga a devolver; un contrato de dos años con relevo a los cuatro meses y suma de tres años conserva el derecho; sin resguardo de la fianza no hay deducción de los arts. 8, 8 bis ni 8 ter.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-019",
+    "titulo": "Madrid art. 9 (donativos a fundaciones y clubes deportivos) con el límite del art. 18.3",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridDonativos.lean",
+    "citas": [
+      "Madrid 9",
+      "Madrid 9.1",
+      "Madrid 9.2",
+      "Madrid 18.3"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a9",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "15 por ciento de las cantidades donadas a fundaciones inscritas en el Registro de Fundaciones de la Comunidad de Madrid que persigan fines culturales, asistenciales, educativos o sanitarios o análogos, que rindan cuentas al protectorado y tengan ordenado su depósito, y 15 por ciento de lo donado a clubes deportivos elementales y básicos de los arts. 29 y 30 de la Ley 15/1994 del Deporte de la Comunidad de Madrid inscritos en el Registro de Asociaciones Deportivas; la deducción no tiene tope propio, pero el art. 18.3 limita la base al 10 por ciento de la suma de la base liquidable general y del ahorro. Modelar el tipo de entidad donataria como tipo inductivo con el requisito de inscripción y depósito como campo, y aplicar el límite del 18.3 dentro de la misma función, porque sin él la deducción es incorrecta. Comprobar con decide: una donación de 1.000 euros a una fundación da 150; la misma donación a un club deportivo elemental da 150 y a un club profesional da 0; una fundación no inscrita da 0; con base liquidable de 5.000 euros el límite de base es 500 y una donación de 3.000 euros da 15 por ciento de 500, es decir 75; con base liquidable de 800 euros el límite es 80 y una donación de 1.000 euros da 12; donar a una fundación sanitaria y a un club elemental en el mismo año suma las dos deducciones con el límite del 18.3 aplicado a la suma.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-020",
+    "titulo": "Madrid art. 10 (incremento de los costes de financiación ajena) y art. 12 (intereses de jóvenes menores de treinta años)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridIntereses.lean",
+    "citas": [
+      "Madrid 10",
+      "Madrid 10.2",
+      "Madrid 10.3",
+      "Madrid 10.4",
+      "Madrid 12",
+      "Madrid 12.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a10",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 10: 25 por ciento del exceso de los intereses satisfechos en el período sobre los que se habrían satisfecho aplicando a las condiciones del préstamo el euríbor de diciembre de 2022, con tope de 300 euros; requiere préstamo hipotecario a tipo variable concertado antes del inicio del período, que el inmueble siga siendo vivienda habitual y precio de adquisición sin gastos ni tributos no superior a 390.000 euros; incompatible con el art. 12. El euríbor de diciembre de 2022 entra como parámetro en puntos básicos (no como constante inventada) y el cálculo del diferencial se recibe como dato o se deriva con una función que compare los dos escenarios. Art. 12: 25 por ciento de los intereses de préstamos hipotecarios para la adquisición de la primera vivienda de menores de 30 años, con tope de 1.031 euros, aplicable solo a los intereses devengados hasta el mes anterior a aquel en que el contribuyente cumple los treinta años, con el concepto de vivienda habitual de la DA 23.ª LIRPF en su redacción vigente desde 1-1-2013. Comprobar con decide: un exceso de 500 euros da 125; un exceso de 2.000 da 500, topado a 300; un precio de adquisición de 400.000 euros deja la deducción en 0; un préstamo a tipo fijo no da derecho; 2.000 euros de intereses de un joven de 28 años dan 500; 5.000 dan 1.031 por el tope; los intereses del mes del trigésimo cumpleaños ya no se deducen; quien aplica el art. 10 no puede aplicar el art. 12 por el mismo préstamo; el art. 12 no exige límite de base imponible del art. 18.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-021",
+    "titulo": "Madrid art. 12 bis: intereses de préstamos a estudios de Grado, Máster y Doctorado",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridInteresesEstudios.lean",
+    "citas": [
+      "Madrid 12 bis",
+      "Madrid 12 bis.1",
+      "Madrid 12 bis.2",
+      "Madrid 12 bis.3",
+      "Madrid 18.4.e)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a1-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Deducción del importe íntegro de los intereses pagados en el período por préstamos para estudios universitarios de los tres ciclos del art. 37 de la LO 6/2001 y por títulos propios de Máster de entidades que impartan también títulos oficiales del art. 35; aplicable a quien esté obligado a satisfacer los intereses cuando el préstamo se concedió para estudios del propio contribuyente, de su cónyuge, de los descendientes por los que tenga derecho al mínimo del art. 58 LIRPF o de los descendientes a los que satisfaga anualidades por alimentos de los arts. 64 y 75; solo préstamos de entidades de crédito del art. 1 de la Ley 10/2014, sin perjuicio de que la concesión se gestione por organismos públicos; requisito de acreditación del destino en el contrato y con justificantes (art. 18.4.e). No es porcentaje ni tope: la deducción es el 100 por ciento de los intereses. Comprobar con decide: 900 euros de intereses dan 900; un préstamo de un particular da 0; un préstamo de una entidad de crédito gestionado por el ICO da derecho; intereses de un máster propio de una escuela que no imparte títulos oficiales dan 0; intereses de estudios del cónyuge dan derecho; sin cláusula de destino en el contrato la deducción es 0; el importe no puede exceder la cuota íntegra autonómica del contribuyente.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-022",
+    "titulo": "Madrid art. 14: familias con dos o más descendientes e ingresos reducidos",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridFamiliasConDosDescendientes.lean",
+    "citas": [
+      "Madrid 14",
+      "Madrid 14.a)",
+      "Madrid 14.b)",
+      "Madrid 13 bis",
+      "LIRPF 77",
+      "LIRPF 79"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a14",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "10 por ciento del importe que resulte de minorar la cuota íntegra autonómica en el resto de deducciones autonómicas aplicables en Madrid y en la parte de las deducciones estatales que se aplican sobre esa cuota íntegra autonómica (arts. 77 y 79 LIRPF); requiere dos o más descendientes que generen derecho al mínimo y que la suma de bases imponibles —la del contribuyente y las de los demás contribuyentes con derecho al mínimo por los mismos descendientes, más las de los propios descendientes— no supere 24.744 euros; cada base imponible es la suma de la general y la del ahorro. La función recibe como parámetros la cuota íntegra autonómica, el resto de deducciones autonómicas ya calculadas y la parte autonómica de las deducciones estatales, de modo que no depende de que el catálogo esté completo: eso evita el solape con a6-025 y permite probarla aislada. Comprobar con decide: cuota de 3.000, otras autonómicas de 500 y estatales sobre la autonómica de 300 dan base de 2.200 y deducción de 220; bases de 25.000 euros dejan la deducción en 0; un solo descendiente la deja en 0; dos descendientes que no generan mínimo no cuentan; una base negativa tras las deducciones da 0 y no una deducción negativa; la suma incluye la base del ex cónyuge que aplica el mínimo por los mismos hijos. Teorema reconocible: el art. 14 nunca puede superar el 10 por ciento del resto de la cuota íntegra autonómica tras las demás deducciones.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-023",
+    "titulo": "Madrid art. 16 (autoempleo de jóvenes) y art. 17 (inversiones en entidades del MAB)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridAutoempleoYMAB.lean",
+    "citas": [
+      "Madrid 16",
+      "Madrid 17",
+      "Madrid 17.1",
+      "Madrid 17.2",
+      "Madrid 17.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a16",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Art. 16: 1.031 euros para los menores de 35 años que causen alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores, en el período del alta, con los requisitos de que la actividad se desarrolle principalmente en la Comunidad de Madrid y de que el contribuyente se mantenga en el censo al menos un año desde el alta. Art. 17: 20 por ciento de las cantidades invertidas en acciones en ampliaciones de capital u ofertas públicas del segmento de empresas en expansión del MAB, con tope de 10.310 euros; requisitos de permanencia de dos años, participación no superior al 10 por ciento del capital, domicilio social y fiscal en Madrid y actividad que no sea gestión de patrimonio mobiliario o inmobiliario, con los tres requisitos vigentes durante todo el plazo de mantenimiento; incompatible con el art. 15 por las mismas inversiones. Comprobar con decide: un alta censal de un joven de 30 años da 1.031; con 36 años da 0; si la actividad principal está en Toledo da 0; si abandona el censo a los ocho meses debe regularizar; 20 por ciento de 100.000 euros de inversión en el MAB son 20.000 topados a 10.310; una inversión de 40.000 da 8.000; una participación del 12 por ciento del capital deja la deducción en 0; quien vende a los dieciocho meses pierde la deducción; la misma inversión no puede acogerse al art. 15 y al 17.",
+    "tamano": "S"
+  },
+  {
+    "id": "a6-024",
+    "titulo": "Madrid art. 17 bis: inversiones de nuevos contribuyentes procedentes del extranjero",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridNuevosContribuyentes.lean",
+    "citas": [
+      "Madrid 17 bis",
+      "Madrid 17 bis.1",
+      "Madrid 17 bis.2",
+      "Madrid 17 bis.3",
+      "Madrid 17 bis.4",
+      "Madrid 17 bis.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a1-5",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "20 por ciento del valor de adquisición, con gastos y tributos inherentes y sin intereses, de valores representativos de la cesión a terceros de capitales propios y de la participación en fondos propios, negociados o no, para las personas físicas no residentes que pasen a ser contribuyentes del IRPF en Madrid a partir del 1 de enero de 2024. Requisitos: en valores no negociados, entidad no domiciliada en paraíso fiscal, participación propia y de parientes hasta el segundo grado no superior al 40 por ciento del capital, sin funciones ejecutivas ni de dirección ni relación laboral; inversión en el ejercicio de adquisición de la residencia o el siguiente, y también el anterior cuando sean valores españoles; mantenimiento de seis años con reinversión total en un mes; cinco años sin ser residente en España antes del cambio; mantenimiento de la condición de contribuyente en Madrid; aplicación en el ejercicio de la inversión y los cinco siguientes por insuficiencia de cuota, y después del resto de deducciones autonómicas; incompatibilidad con los arts. 15 y 17. Comprobar con decide: 500.000 euros invertidos dan 100.000, aplicables en seis ejercicios con 16.666,67 anuales y sin superar la cuota de cada año; quien fue residente en España hace tres años no tiene derecho; una inversión en el ejercicio anterior solo vale para valores españoles; la venta sin reinversión en un mes obliga a devolver la deducción aplicada; el contribuyente que traslada su residencia a otra comunidad pierde la deducción; la misma inversión en una sociedad nueva no puede acogerse a los arts. 15, 17 y 17 bis a la vez. Documentar la interpretación del cómputo del plazo de seis años cuando la inversión se hace antes de adquirir la residencia.",
+    "tamano": "M"
+  },
+  {
+    "id": "a6-025",
+    "titulo": "Integración: conectar los catálogos de Galicia y Madrid con la liquidación y con el agregado del proyecto",
+    "fichero": "LeyEspanola/Territorial/DeduccionesAutonomicasIntegradas.lean",
+    "citas": [
+      "Ley22/2009 46.1",
+      "LIRPF 77",
+      "Galicia 5",
+      "Madrid 3",
+      "Madrid 18"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a3",
+    "depende_de": [
+      "LeyEspanola.Territorial",
+      "LeyEspanola.IRPF.Liquidacion",
+      "LeyEspanola.Territorial.DeduccionesIRPFGalicia",
+      "LeyEspanola.Territorial.DeduccionesIRPFMadrid"
+    ],
+    "descripcion": "Cerrar el hueco que hoy impide calcular una declaración de Galicia o de Madrid sin teclear las deducciones. (1) Añadir a LeyEspanola/Territorial.lean los siete imports que faltan: DeduccionesIRPFGalicia, DeduccionesIRPFMadrid, DeduccionesIRPFCataluna, DeduccionesIRPFAndaluciaYValencia, DeduccionesIRPFRestoCCAA, IRPFAutonomicoNorte e IRPFAutonomicoSurEspanaInsular, con una línea en el docstring del agregado por cada uno. (2) En el módulo nuevo, una función deduccionesAutonomicasDeLaComunidad que reciba la comunidad, el perfil de la unidad familiar y los importes de la cuota íntegra autonómica y del resto de deducciones, y devuelva el total de deducciones autonómicas: para Galicia suma el catálogo de totalDeduccionesGalicia ampliado, para Madrid el de totalDeduccionesMadrid ampliado, aplicando el orden que impone el art. 17 bis.3 (última) y el art. 14 (necesita el resto), y devolviendo 0 para las comunidades no cubiertas; más una función que rellene Liquidacion.Datos.deduccionesDeLaComunidad a partir de ella. (3) Extender catalogo (Galicia) y deduccionesMadrid con las funciones que añaden a6-004 a a6-012 y a6-015 a a6-024, sin tocar sus cuerpos. Comprobar con decide: dos liquidaciones idénticas, una con la conexión y otra con deduccionesDeLaComunidad a cero, difieren exactamente en el total autonómico y no en la cuota íntegra; una declaración de Madrid con un hijo nacido en el período y alquiler de 5.000 euros suma 1.958,90 de deducciones (721,70 más 1.237,20); una de Galicia con dos hijos y un nacimiento suma 550, cifra que el módulo ya verifica en deduccionesDeGalicia; la cuota líquida autonómica nunca es negativa; una comunidad sin catálogo formalizado no rompe la compilación y devuelve 0. Este módulo es el único que edita LeyEspanola/Territorial.lean, el catálogo de Madrid y el de Galicia: va después de todas las demás tareas de la unidad.",
+    "tamano": "M"
+  }
+]

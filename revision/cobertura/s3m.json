@@ -1,0 +1,444 @@
+[
+  {
+    "id": "s3m-001",
+    "titulo": "714: estructura del modelo y bloques de inmuebles (A1 vivienda habitual, A2 urbanos, B rústicos)",
+    "norma": "Orden HAC/277/2026 (BOE-A-2026-7041) y Ley 19/1991 (BOE-A-1991-14392)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo714.lean",
+    "citas": [
+      "LIP 4.Nueve",
+      "LIP 7",
+      "LIP 10.Uno",
+      "LIP 10.Dos",
+      "LIP 10.Tres",
+      "LIP 29",
+      "LIP 37"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/DR714_2025.xls",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio",
+      "LeyEspanola.Patrimonio.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Crear la estructura `Modelo714` del ejercicio 2025 y proyectar los tres primeros bloques: `A1` (vivienda habitual, con las casillas [60] valor total susceptible de exención, [61] valor exento y [62] valor no exento = [60] - [61]), `A2` (otros inmuebles urbanos, casilla [01]) y `B` (rústicos, casilla [02]). La valoración de cada inmueble es la del art. 10.Uno (el mayor de valor catastral, valor administrativo y precio de adquisición), la exención la del art. 4.Nueve (300.000 €) y la titularidad la del art. 7 (por mitad si es ganancial, salvo cuota justificada). Importes en céntimos; los valores catastrales son dato externo del Catastro, no de la ley. Casos con decide: (a) vivienda de 420.000 € en gananciales: [60] = 210.000 €, [61] = 210.000 € y [62] = 0; (b) vivienda privativa de 420.000 €: [61] = 300.000 € y [62] = 120.000 €; (c) inmueble con catastral 90.000 €, administrativo 95.000 € y precio de adquisición 120.000 €: [01] = 120.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-002",
+    "titulo": "714: bloques de bienes afectos, depósitos y valores (C, D, E, F1, F2, G1 a G4)",
+    "norma": "Ley 19/1991 (BOE-A-1991-14392)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo714.lean",
+    "citas": [
+      "LIP 4.Ocho",
+      "LIP 11",
+      "LIP 12",
+      "LIP 13",
+      "LIP 14",
+      "LIP 15.Uno",
+      "LIP 16.Uno",
+      "LIP 16.Dos",
+      "LIP 16.Tres"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/DR714_2025.xls",
+    "depende_de": [
+      "s3m-001",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar los bloques C1/C2 y su total [03] (bienes afectos no exentos, con los subtotales [a] y [b]), D [04] (afectos exentos, neto de deudas), E [05] (depósitos por el mayor del saldo al devengo y el saldo medio del último trimestre, art. 12), F1 [06] y F2 [07] (valores de cesión a terceros, negociados por el art. 13 y no negociados por el nominal del art. 14) y G1 [08], G2 [09], G3 [10] y G4 [11] (fondos propios, con el valor teórico del art. 16.Uno, las IIC del art. 16.Dos y las cooperativas del art. 16.Tres). Casos con decide: (a) depósito con saldo al devengo de 30.000 € y saldo medio de 42.000 €: [05] = 42.000 €; (b) acción no negociada con nominal 10.000 €, valor teórico 8.000 € y capitalización 9.500 €: [11] = 10.000 €; (c) participación en empresa familiar que cumple los tres requisitos del art. 4.Ocho: va a [04], no a [03].",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-003",
+    "titulo": "714: bloques de valores exentos, seguros, rentas, bienes muebles, derechos y opciones (H1, H2, I, J, K, L, M, N, O, P)",
+    "norma": "Ley 19/1991 (BOE-A-1991-14392)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo714.lean",
+    "citas": [
+      "LIP 4.Tres",
+      "LIP 4.Seis",
+      "LIP 17.Uno",
+      "LIP 17.Dos",
+      "LIP 18",
+      "LIP 19.Uno",
+      "LIP 20",
+      "LIP 21",
+      "LIP 22",
+      "LIP 23"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/DR714_2025.xls",
+    "depende_de": [
+      "s3m-002",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Proyectar H1 [12] y H2 [13] (valores exentos de participaciones, netos de deudas), I [14] (seguros de vida por el valor de rescate o la provisión matemática, con la exclusión de los temporales de riesgo del art. 17.Uno), J [15] (rentas temporales o vitalicias), K [16] (vehículos de dos o tres ruedas de 125 cc o más, joyas, pieles, embarcaciones y aeronaves del art. 18), L [17] (objetos de arte y antigüedades del art. 19, con la exención del art. 4.Tres), M [18] (derechos reales de uso y disfrute del art. 20), N [19] (concesiones del art. 21), O [20] (propiedad intelectual e industrial adquirida de terceros, art. 22, con la exención del art. 4.Seis) y P [21] (opciones contractuales, art. 23). No crear casillas [22], Q ni R: no existen en el diseño de 2025 (ver la discrepancia 1 del informe). Casos con decide: (a) seguro temporal de riesgo de 50.000 €: [14] = 0; (b) seguro con valor de rescate de 8.000 €: [14] = 8.000 €; (c) joyas de 12.000 €: [16] = 12.000 € y no forman parte del ajuar exento del art. 4.Cuatro.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-004",
+    "titulo": "714: resumen del patrimonio, base liquidable y liquidación completa ([23] a [57])",
+    "norma": "Ley 19/1991 (BOE-A-1991-14392)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo714.lean",
+    "citas": [
+      "LIP 9.Uno",
+      "LIP 9.Dos",
+      "LIP 25.Uno",
+      "LIP 28.Uno",
+      "LIP 28.Dos",
+      "LIP 28.Tres",
+      "LIP 30.Uno",
+      "LIP 30.Dos",
+      "LIP 31.Uno",
+      "LIP 31.Uno.c",
+      "LIP 32.1",
+      "LIP 33.Uno",
+      "LIP 36.Uno"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/DR714_2025.xls",
+    "depende_de": [
+      "s3m-003",
+      "LeyEspanola.Patrimonio.FlujosPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar el bloque (3) resumen y la liquidación: [23] total de bienes no exentos, [24] deudas, [25] base imponible, [26] mínimo exento (autonómico o 700.000 €, con la regla del art. 28.Tres para no residentes y obligación real), [27] base liquidable, [28] patrimonio exento con progresividad, [29] cuota íntegra con la escala del art. 30, [30] a [40] el límite del 60 % con el tope del 80 % del art. 31.Uno.c y la exclusión de los elementos improductivos, [TM], [a], [b] y [41] la deducción del art. 32, [42] a [44] la bonificación del 75 % del art. 33.Uno, [45] cuota minorada, [55] cuota a ingresar y [57] la diferencia de la complementaria. La casilla [28] se modela como criterio con la fuente «ayuda del modelo 714, apartado 4.3.3.10», no con un artículo de la LIP: no tiene texto legal expreso. Casos con decide: (a) base imponible de 1.000.000 € y mínimo estatal: [27] = 300.000 €; (b) cuota íntegra de 4.140,36 €, 1.000 € deducibles en el extranjero y 471,05 € de bonificación: [45] = 2.669,31 €; (c) base imponible de 690.000 €: [27] = 0 y no hay cuota.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-005",
+    "titulo": "714: proyección completa `aModelo714` y pruebas de ida y vuelta con los flujos del patrimonio",
+    "norma": "Ley 19/1991 (BOE-A-1991-14392) y Orden HAC/277/2026 (BOE-A-2026-7041)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo714.lean",
+    "citas": [
+      "LIP 9.Dos",
+      "LIP 28",
+      "LIP 30",
+      "LIP 31.Uno",
+      "LIP 32.1",
+      "LIP 33.Uno",
+      "LIP 36.Uno"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/DR714_2025.xls",
+    "depende_de": [
+      "s3m-004"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cerrar el módulo con `aModelo714 : FlujosPatrimonio.Escenario → Modelo714`, que llene todas las casillas de importe a partir de las definiciones del motor, y con los teoremas de integración: que [23] = suma de los bloques no exentos, que [25] = [23] - [24], que [27] = [25] - [26] sin bajar de cero, que [55] = [45] - deducciones autonómicas y que la cuota a ingresar del modelo coincide con `FlujosPatrimonio.cuotaAIngresar`. Añadir el escenario de la vivienda habitual y el de Ceuta y Melilla completos, y comprobar con decide que el modelo no cambia si se reordenan los bloques. El objetivo es que un contribuyente concreto del flujo produzca exactamente las mismas casillas que el formulario.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-006",
+    "titulo": "718: estructura del modelo, página de identificación y justificante del patrimonio ([51] a [55] y [100])",
+    "norma": "Orden HFP/587/2023 (BOE-A-2023-13800), Orden HAC/652/2026 (BOE-A-2026-14011) y Ley 38/2022 (BOE-A-2022-22684)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo718.lean",
+    "citas": [
+      "ITSGF 3.Dos.2",
+      "ITSGF 3.Cinco",
+      "ITSGF 3.Quince",
+      "LIP 5.Uno",
+      "LIP 5.Dos"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/archivos/DR718_2025.xlsx",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.GrandesFortunas"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Crear la estructura `Modelo718` del ejercicio 2025 con las tres modalidades especiales de la página 1 ([51] obligación real, [52] no residente que sigue tributando por obligación personal, [53] opción del art. 93 de la LIRPF), la clave de Comunidad Autónoma [54] —que no altera la cuota, porque el impuesto no es cedible ([ITSGF 3.Dos.2])—, la marca de complementaria [55] y el número de justificante del patrimonio [100]. El tipo de declaración solo admite tres valores: ingreso, domiciliación y negativa. Casos con decide: (a) sujeto pasivo por obligación real con [51] marcado no puede aplicar el mínimo exento autonómico; (b) dos contribuyentes con el mismo patrimonio en Comunidades distintas dan la misma cuota; (c) [55] marcado exige que [212] sea distinto de cero.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3m-007",
+    "titulo": "718: bloques de bienes y derechos y deudas ([101] a [122])",
+    "norma": "Ley 38/2022 (BOE-A-2022-22684)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo718.lean",
+    "citas": [
+      "ITSGF 3.Cuatro",
+      "ITSGF 3.Ocho.1",
+      "ITSGF 3.Ocho.2",
+      "LIP 10.Uno",
+      "LIP 11",
+      "LIP 12",
+      "LIP 13",
+      "LIP 14",
+      "LIP 15.Uno",
+      "LIP 16.Uno",
+      "LIP 17",
+      "LIP 18",
+      "LIP 19",
+      "LIP 20",
+      "LIP 21",
+      "LIP 22",
+      "LIP 23",
+      "LIP 24",
+      "LIP 25.Uno"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/archivos/DR718_2025.xlsx",
+    "depende_de": [
+      "s3m-006",
+      "LeyEspanola.Patrimonio.GrandesFortunas",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar las veinte casillas de bienes del 718 con la misma numeración del diseño: [101] y [102] inmuebles urbanos y rústicos, [103] afectos a actividades económicas, [104] depósitos, [105] y [106] valores de cesión negociados y no negociados, [107] a [110] fondos propios (IIC y otras, negociadas y no), [111] y [112] seguros y rentas, [113] y [114] vehículos y objetos de arte, [115] a [118] derechos reales, concesiones, propiedad intelectual y opciones, [119] monedas virtuales y [120] demás bienes, con los totales [121] y [122]. Ojo: el 718 **no** tiene bloques D ni H (los bienes exentos no se relacionan por bloques; van a [128]) y **sí** tiene Q y R, al revés que el 714 de 2025. La valoración se toma de la LIP por remisión del [ITSGF 3.Ocho.1]. Casos con decide: (a) 500.000 € de inmuebles, 100.000 € de depósitos y 50.000 € de deudas: [121] = 600.000 € y [125] = 550.000 €; (b) 40.000 € en monedas virtuales van a [119] y no a [120]; (c) una participación exenta del art. 4.Ocho de la LIP no entra en [107] a [110].",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-008",
+    "titulo": "718: bases, mínimo exento, patrimonio exento con progresividad y cuota íntegra ([125] a [129] y [128])",
+    "norma": "Ley 38/2022 (BOE-A-2022-22684)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo718.lean",
+    "citas": [
+      "ITSGF 3.Nueve",
+      "ITSGF 3.Once",
+      "ITSGF 3.Cuatro",
+      "LIP 28.Dos"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/archivos/DR718_2025.xlsx",
+    "depende_de": [
+      "s3m-007"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar [125] base imponible ([121] - [122]), [126] el mínimo exento de 700.000 € del [ITSGF 3.Nueve], [127] base liquidable sin bajar de cero, [128] patrimonio exento con progresividad y [129] cuota íntegra con la escala propia del [ITSGF 3.Once] —que no es la de la LIP—. La casilla [128] no tiene texto legal expreso, igual que la [28] del 714: se modela como criterio con la fuente «ayuda del modelo 718». Casos con decide: (a) patrimonio neto de 3.000.000 €: [127] = 2.300.000 € y [129] con la escala del ITSGF; (b) patrimonio neto de 690.000 €: [127] = 0 y [129] = 0; (c) 2.000.000 € de bienes exentos del art. 4 de la LIP no suman en [125] pero sí elevan el tipo aplicable a [127] a través de [128].",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-009",
+    "titulo": "718: límite conjunto de los tres impuestos, cuota a ingresar y cierre del módulo ([142] a [147], [210] y [212])",
+    "norma": "Ley 38/2022 (BOE-A-2022-22684)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo718.lean",
+    "citas": [
+      "ITSGF 3.Doce.1",
+      "ITSGF 3.Quince",
+      "LIP 31.Uno"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_Resto_Mod/archivos/DR718_2025.xlsx",
+    "depende_de": [
+      "s3m-008",
+      "s3m-004"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar el bloque del límite conjunto: [142] valor neto de los elementos improductivos, [143] base imponible general del IRPF, [144] base del ahorro, [145] marca de que ambas son cero, [146] dividendos de la disposición transitoria décima de la LIS y [147] parte de la base del ahorro con ganancias de más de un año, y calcular con ellos el límite del 60 % del [ITSGF 3.Doce.1] y la cuota a ingresar [210] con la deducción de la cuota del patrimonio del [ITSGF 3.Quince]. El formulario no desglosa ni la deducción ni el tope del 80 % en casillas: van implícitos en [210]. Cerrar con `aModelo718` y los teoremas de integración con `GrandesFortunas.cuotaAIngresar`. Casos con decide: (a) cuota íntegra de 100.000 € y cuota del patrimonio satisfecha de 30.000 €: [210] = 70.000 €; (b) 1.000.000 € de bases del IRPF con 200.000 € de cuota íntegra del ITSGF: el límite deja la cuota en 600.000 € menos las otras dos cuotas; (c) [143] y [144] a cero obligan a marcar [145].",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-010",
+    "titulo": "650: relación de bienes del caudal relicto y partidas deducibles (casillas 01 a 14)",
+    "norma": "Orden HAP/2488/2014 (BOE-A-2014-13677) y Ley 29/1987 (BOE-A-1987-28141)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo650.lean",
+    "citas": [
+      "LISD 9.1",
+      "LISD 11.1",
+      "LISD 11.2",
+      "LISD 12",
+      "LISD 13",
+      "LISD 14",
+      "LISD 15",
+      "LISD 27",
+      "RISD 18",
+      "RISD 19",
+      "RISD 20"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G702/Instrucciones_mod650_es_es.pdf",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones",
+      "LeyEspanola.ISD.Tipos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Crear la estructura `Modelo650` y proyectar las casillas 01 a 07 (inmuebles, bienes afectos, depósitos, valores de cesión, participaciones, joyas y vehículos, y demás bienes), 08 cargas y gravámenes deducibles, 09 ajuar doméstico con el desglose entre valor estimado, valor calculado del 3 % del caudal relicto y la minoración del 3 % del valor catastral de la vivienda del art. 1.321 del Código Civil, 10 deudas, 11 gastos deducibles (litigio, última enfermedad, entierro y funeral, que fija el Reglamento y no la ley), 12 bienes adicionables con las claves A1 a A4 del art. 11, 13 exenciones comunes y 14 legados. Casos con decide: (a) caudal de 300.000 € sin ajuar declarado: casilla 09 = 9.000 €; (b) ajuar probado inexistente: casilla 09 = 0; (c) un bien legado a un tercero va a la casilla 14 y no a la 01.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-011",
+    "titulo": "650: caudal relicto, caudal hereditario neto y base imponible (casillas 15 a 22)",
+    "norma": "Ley 29/1987 (BOE-A-1987-28141) y Orden HAP/2488/2014 (BOE-A-2014-13677)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo650.lean",
+    "citas": [
+      "LISD 9.1",
+      "LISD 9.1.c",
+      "LISD 15",
+      "LISD 27",
+      "RISD 20"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G702/Instrucciones_mod650_es_es.pdf",
+    "depende_de": [
+      "s3m-010"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar la cadena de magnitudes que el formulario separa y la ley no: casilla 15 suma de 01 a 07, 16 caudal relicto = 15 - 08, 17 caudal hereditario neto = 16 - 10 - 11 - 13 + 09 + 12 (con el ajuar y las adiciones sumando, y las deudas, gastos y exenciones restando), 18 caudal neto a repartir = 17 - 14, 19 valor de la porción del sujeto pasivo conforme al art. 27, 20 valor del legado, 21 seguros de vida percibidos y 22 base imponible = 19 + 20 + 21. Documentar la discrepancia 3 del informe: el módulo del repo calcula la base imponible directamente como valor menos cargas y deudas, sin el paso 17. Casos con decide: (a) caudal relicto de 300.000 €, cargas de 0, ajuar de 9.000 € y deudas de 20.000 €: 16 = 300.000 €, 17 = 289.000 € y 22 = 289.000 € para el heredero único; (b) con un legado de 60.000 € a un tercero: 18 = 229.000 € y el legatario liquida por la casilla 20; (c) 50.000 € de seguro de vida: 21 = 50.000 € y eleva la base imponible.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-012",
+    "titulo": "650: reducciones estatales, total de reducciones y base liquidable (casillas 23 a 37)",
+    "norma": "Ley 29/1987 (BOE-A-1987-28141)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo650.lean",
+    "citas": [
+      "LISD 20.1",
+      "LISD 20.2.a",
+      "LISD 20.2.b",
+      "LISD 20.2.c",
+      "LISD 20.3",
+      "LISD 20.4",
+      "LISD DT4"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G702/Instrucciones_mod650_es_es.pdf",
+    "depende_de": [
+      "s3m-011",
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar una casilla por reducción estatal: 23 parentesco (15.956,87 € para el grupo I más 3.990,72 € por año menor de 21 con tope de 47.858,59 €, 15.956,87 € para el grupo II, 7.993,46 € para el III y nada para el IV), 24 discapacidad (47.858,59 € y 150.253,03 €), 25 seguros de la disposición transitoria cuarta, 26 empresa familiar del 95 %, 27 vivienda habitual con el límite de 122.606,47 €, 28 explotaciones agrarias (porcentajes de la Ley 19/1995, dato externo), 29 patrimonio histórico del 95 % y 30 transmisión consecutiva, dejando 31 a 35 como huecos autonómicos, 36 el total y 37 la base liquidable = 22 - 36 sin bajar de cero. Casos con decide: (a) hijo de 19 años: casilla 23 = 15.956,87 + 2 x 3.990,72 = 23.938,31 €; (b) hijo de 30 años: 15.956,87 €; (c) sobrino: 7.993,46 €; (d) base imponible de 100.000 € con reducciones de 120.000 €: casilla 37 = 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-013",
+    "titulo": "650: tarifa, coeficiente multiplicador, error de salto y cuota tributaria (casillas 38 a 49)",
+    "norma": "Ley 29/1987 (BOE-A-1987-28141)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo650.lean",
+    "citas": [
+      "LISD 21.1",
+      "LISD 21.2",
+      "LISD 22.1",
+      "LISD 22.2",
+      "LISD 22.3",
+      "RISD 51",
+      "RISD 61"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G702/Instrucciones_mod650_es_es.pdf",
+    "depende_de": [
+      "s3m-012"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Proyectar las casillas 38 a 49: cuota íntegra con la escala de dieciséis tramos del art. 21.2 (las dos casillas a y b que el formulario usa para el cálculo), coeficiente multiplicador del art. 22.2 según tramo de patrimonio preexistente y grupo (1,0000 a 2,4000), cuota tributaria, la reducción por exceso de cuota del art. 22.2 (error de salto) y la cuota ajustada. Incluir además el bloque del tipo medio (casillas 41 a 46) para la nuda propiedad del art. 51 del Reglamento y la acumulación de donaciones del art. 61: base liquidable teórica, cuota íntegra teórica, coeficiente teórico, cuota tributaria teórica, tipo medio con dos decimales y cuota resultante. Ese bloque del tipo medio no está hoy en el repo. Casos con decide: (a) base liquidable de 100.000 € del grupo II con patrimonio preexistente de 300.000 €: coeficiente 1,0000; (b) el mismo con 500.000 € de patrimonio: 1,0500; (c) sobrino con 300.000 €: 1,5882; (d) nuda propiedad de 200.000 € sobre un pleno dominio de 400.000 €: el tipo medio se calcula sobre la base teórica, no sobre la del sujeto pasivo.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-014",
+    "titulo": "650: bonificación de Ceuta y Melilla, doble imposición, cuotas anteriores y total a ingresar (casillas 50 a 63)",
+    "norma": "Ley 29/1987 (BOE-A-1987-28141) y Ley 58/2003 (LGT)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo650.lean",
+    "citas": [
+      "LISD 23.1",
+      "LISD 23.2",
+      "LISD 23 bis.1",
+      "LISD 23 bis.4",
+      "LGT 26.4",
+      "LGT 122.2"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G702/Instrucciones_mod650_es_es.pdf",
+    "depende_de": [
+      "s3m-013"
+    ],
+    "prioridad": "media",
+    "descripcion": "Proyectar el cierre del 650: casilla 50 bonificación de Ceuta y Melilla (50 % de la cuota ajustada, elevada al 99 % para los grupos I y II, con la residencia del causante en Ceuta o Melilla durante los cinco años anteriores al devengo), 51 a 54 y 56 a 58 como huecos autonómicos, 55 la deducción por doble imposición internacional con el límite de la menor de las dos cantidades del art. 23, 59 otras deducciones, 60 las cuotas de liquidaciones anteriores y parciales, 61 su total, 62 los intereses de demora del art. 26.4 de la LGT y 63 el total a ingresar = 49 - 61 + 62. Casos con decide: (a) cuota ajustada de 20.000 € de un hijo con causante residente en Ceuta: bonificación del 99 % = 19.800 €; (b) la misma cuota de un sobrino: 50 % = 10.000 €; (c) cuota ajustada de 20.000 €, cuota anterior de 5.000 € e intereses de 400 €: casilla 63 = 15.400 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-015",
+    "titulo": "651: bienes donados, base imponible, reducciones y base liquidable (casillas 01 a 17)",
+    "norma": "Orden HAP/2488/2014 (BOE-A-2014-13677) y Ley 29/1987 (BOE-A-1987-28141)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo651.lean",
+    "citas": [
+      "LISD 9.1",
+      "LISD 16",
+      "LISD 17",
+      "LISD 20.5",
+      "LISD 20.6",
+      "LISD 20.7",
+      "LISD 26"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G703/Instrucciones_mod651.pdf",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones",
+      "LeyEspanola.ISD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Crear la estructura `Modelo651` y proyectar las casillas 01 y 02 (relación de bienes con las claves de bien A1 a G y de adquisición P, N, U y H, con la valoración del usufructo temporal al 2 % por año sin pasar del 70 %, el vitalicio del 70 % minorado un 1 % por año con el mínimo del 10 %, y el uso y habitación sobre el 75 %), 03 la base imponible, 04 la reducción del 95 % por empresa individual o participaciones, 05 la de explotación agraria (porcentajes de la Ley 19/1995), 06 la del 95 % por patrimonio histórico, 07 a 15 los huecos autonómicos, 16 el total y 17 la base liquidable. En la donación la base liquidable coincide con la imponible salvo las reducciones de los apartados 6 y 7 del art. 20. Casos con decide: (a) donación de un piso de 200.000 € en pleno dominio: 03 = 17 = 200.000 €; (b) usufructo vitalicio de 60 años sobre 500.000 €: el derecho vale el 30 % del valor; (c) donación de una empresa familiar que cumple el art. 20.6.a: 04 = 95 % del valor y la base liquidable baja en esa cantidad.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-016",
+    "titulo": "651: cuota, coeficiente, tipo medio, bonificaciones y total a ingresar (casillas 18 a 44)",
+    "norma": "Ley 29/1987 (BOE-A-1987-28141) y Ley 58/2003 (LGT)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo651.lean",
+    "citas": [
+      "LISD 21.1",
+      "LISD 22.1",
+      "LISD 22.2",
+      "LISD 23.1",
+      "LISD 23 bis.1",
+      "LGT 26.4"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/G703/Instrucciones_mod651.pdf",
+    "depende_de": [
+      "s3m-015",
+      "s3m-013"
+    ],
+    "prioridad": "media",
+    "descripcion": "Proyectar las casillas 18 a 44 del 651 reutilizando la tarifa y los coeficientes del módulo del 650: 18 cuota íntegra, 19 coeficiente, 20 cuota tributaria, 21 a 26 el bloque del tipo medio con la acumulación de donaciones del mismo donante en los tres años anteriores (art. 61 del Reglamento), 27 cuota tributaria, 28 reducción por exceso de cuota, 30 bonificación de Ceuta y Melilla, 37 doble imposición internacional, 38 cuotas anteriores, 41 otras, 42 total y 44 total a ingresar. Las casillas 18, 24, 25, 26 y 29 no se han podido leer literalmente en las instrucciones (ver SIN VERIFICAR 4 del informe): documentar en el docstring del módulo qué se ha supuesto y no inventar su contenido. Casos con decide: (a) base liquidable de 100.000 € del grupo II sin acumulación: cuota del art. 22.1; (b) dos donaciones de 50.000 € en dos años del mismo donante: la segunda acumula la primera solo a efectos del tipo medio; (c) donación de 100.000 € con cuota anterior de 3.000 €: casilla 44 = cuota - 3.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-017",
+    "titulo": "600: recuadros de identificación y liquidación de las tres modalidades (recuadros (1) a (24) y corchetes [1] a [12])",
+    "norma": "Orden de 4 de julio de 2001 (BOE-A-2001-13169), Orden HAC/1927/2002 (BOE-A-2002-15340) y RDLeg 1/1993 (BOE-A-1993-25359)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo600.lean",
+    "citas": [
+      "LITPAJD 1.2",
+      "LITPAJD 2.1",
+      "LITPAJD 7",
+      "LITPAJD 8",
+      "LITPAJD 10",
+      "LITPAJD 11.1",
+      "LITPAJD 12.1",
+      "LITPAJD 31.2",
+      "LITPAJD 45",
+      "LITPAJD 46"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Impuestos_Tasas/ITPAJD_CyM/Instrucciones_600CM.pdf",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Crear la estructura `Modelo600` con la clave de concepto del recuadro (3) —las tres letras que deciden la modalidad y el tipo: TU0, TU1, TR0, TM0, PO0, AU0, AD0, TV0, DN0, AP0, SX0, SO0 y las demás del cuadro oficial— y la liquidación: [1] base imponible (valor real menos cargas, no deudas), [2] a [4] reducción y base liquidable, [5] tipo (6 %, 4 % y 1 % supletorios del art. 11.1, 0,50 % supletorio del AJD notarial del art. 31.2, o en blanco si se aplica escala), [6] cuota por tipo, por escala o cantidad fija, [7] a [9] bonificación y cuota minorada, [10] y [11] disponible para la primera declaración, el recargo del art. 27 de la LGT y los intereses, y [12] total a ingresar. La clave decide también la incompatibilidad del art. 1.2 y la sujeción del art. 7. Casos con decide: (a) clave DN0 con base de 300.000 €: cuota = 1.500 € al 0,50 %; (b) clave TU1 con base de 300.000 € y tipo autonómico del 6 %: 18.000 €; (c) un mismo acto marcado como TU1 y SX1 es incompatible y no se liquida; (d) arrendamiento de 1.200 €: la cuota sale de la escala del art. 12.1, no de un tipo.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3m-018",
+    "titulo": "620: recuadros y liquidación de la transmisión de medios de transporte usados",
+    "norma": "Orden de 4 de julio de 2001 (BOE-A-2001-13169) y RDLeg 1/1993 (BOE-A-1993-25359)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo620.lean",
+    "citas": [
+      "LITPAJD 8",
+      "LITPAJD 10",
+      "LITPAJD 11.1",
+      "LITPAJD 45",
+      "LITPAJD 46"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/GC12/620/instrucciones620.pdf",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Crear la estructura `Modelo620` con los recuadros (1) a (15) y la liquidación [1] a [6]: [1] el valor real del medio de transporte, que potestativamente se puede calcular como precio medio de venta de la Orden ministerial anual menos el porcentaje de deducción por años de uso (dato externo, no legal, que debe entrar como parámetro `preciosMediosYCoeficientes`), [2] el tipo, [3] la cuota, [4] y [5] disponibles para la primera declaración, el recargo del art. 27.2 y 5 de la LGT y los intereses, y [6] el total. Documentar en el docstring que la comprobación por precios medios del art. 46 admite tasación pericial contradictoria y que el modelo solo se usa cuando la gestión es del Estado (Ceuta y Melilla, no residentes). Casos con decide: (a) vehículo con precio medio de 12.000 € y coeficiente del 30 %: [1] = 8.400 € y, al 4 %, [3] = 336 €; (b) valor de contrato de 9.000 €: [1] = 9.000 €; (c) sin [2] no hay cuota y el modelo no se presenta.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3m-019",
+    "titulo": "630: letras de cambio y documentos que hacen sus veces",
+    "norma": "Orden de 4 de julio de 2001 (BOE-A-2001-13169) y RDLeg 1/1993 (BOE-A-1993-25359)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo630.lean",
+    "citas": [
+      "LITPAJD 37.1",
+      "LITPAJD 37.2",
+      "LITPAJD 41",
+      "LITPAJD 49"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/GC12/630/ayu630e.htm",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Crear la estructura `Modelo630` con los recuadros (1) a (5) y la liquidación: sujeto pasivo (el librador, o el primer tenedor en España si se emitió en el extranjero), fecha de emisión, importe y moneda, cantidad girada —con el duplo si el vencimiento excede de seis meses— y la cuota de la escala del art. 37.1, que el módulo del ITP y AJD ya calcula en `CuotaDeLetraDeCambio` con el exceso a 0,018 € por cada 6,01 € o fracción. Añadir el total a ingresar y las casillas disponibles. Casos con decide: (a) letra de 100.000 €: cuota = 538,51 €; (b) letra de 200.000 €: 538,51 € más el exceso por encima de 192.323,87 € a 0,018 € por cada 6,01 €; (c) letra de 100.000 € con vencimiento a nueve meses: la cantidad girada se duplica.",
+    "tamano": "S"
+  }
+]

@@ -18,6 +18,12 @@ import LeyEspanola.IRPF.RegimenesInternacionales
 import LeyEspanola.IRPF.PagosACuenta
 import LeyEspanola.IRPF.Gestion
 import LeyEspanola.IRPF.RegimenesTransitorios
+import LeyEspanola.IRPF.ReglamentoIRPF
+import LeyEspanola.IRPF.Liquidacion
+import LeyEspanola.IRPF.LiquidacionAutonomo
+import LeyEspanola.IRPF.ArrendamientoDetallado
+import LeyEspanola.IRPF.FIFOValoresYCripto
+import LeyEspanola.IRPF.HerenciasYTransmisionesComplejas
 
 /-!
 # Ley del Impuesto sobre la Renta de las Personas Físicas (Ley 35/2006)
@@ -46,4 +52,14 @@ Comprende los 20 módulos temáticos bajo `LeyEspanola/IRPF/`:
 * `PagosACuenta`: arts. 99–101.
 * `Gestion`: arts. 86–108 (regímenes especiales, obligación de declarar, autoliquidación, devolución, sanciones y jurisdicción).
 * `RegimenesTransitorios`: DT 2.ª, DT 9.ª, DT 12.ª y DT 22.ª.
+
+Y el desarrollo reglamentario:
+* `ReglamentoIRPF`: Reglamento del IRPF (RD 439/2007).
+
+Y los módulos de liquidación encadenada y motores de detalle:
+* `Liquidacion`: liquidación completa del IRPF de extremo a extremo.
+* `LiquidacionAutonomo`: liquidación anual de un autónomo de extremo a extremo.
+* `ArrendamientoDetallado`: amortización, gastos, límite del art. 23.1.a).1.º, reducción por vivienda e imputación de rentas.
+* `FIFOValoresYCripto`: motor FIFO de valores, criptomonedas y fondos (arts. 33.5, 34.1, 35, 37 y 94 LIRPF).
+* `HerenciasYTransmisionesComplejas`: transmisiones patrimoniales complejas, herencias, desmembración y reinversión.
 -/

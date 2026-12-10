@@ -1,0 +1,585 @@
+[
+  {
+    "id": "f4-001",
+    "titulo": "Basar la NF 33/2013 y el RDFA 40/2014 en fuentes/ con su texto de 2025",
+    "fichero": "fuentes/es/NFA-33-2013.md + fuentes/es/RDFA-40-2014.md",
+    "citas": [
+      "[Álava DF1]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [],
+    "descripcion": "Copiar a fuentes/es/ el texto consolidado de la NF 33/2013 y del Decreto Foral 40/2014 en la redacción aplicable a 2025 y añadirlos a fuentes/FUENTES.md. El consolidado de la Diputación está actualizado a 2026: hay que sustituir en los arts. 73, 75.1, 76.1 y 77.1 la redacción de la NF 21/2025 y de la NF 3/2025 (DF 1.ª, apartado cuatro del art. 11, efectos 1-1-2026) por la de 2025 que reproduce el Manual. Sin este paso `scripts/norma.py cobertura` y `desfase` no ven la norma y ningún módulo puede citarse contra ella. Supuestos a comprobar con grep: el art. 75 de 2025 empieza en 17.720 € y el de 2026 en 18.080 €; el art. 73 dice 4.800 € en 2025 y 4.896 € en 2026; el art. 77.1 dice 1.583 € en 2025 y 1.615 € en 2026. Tamaño: son 12.245 líneas de texto, ningún Lean.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-002",
+    "titulo": "Tipos y tablas de Álava: la escala de 2025 y sus parámetros",
+    "fichero": "LeyEspanola/Territorial/Alava/Tipos.lean",
+    "citas": [
+      "[Álava 75.1]",
+      "[Álava 76.1]",
+      "[Álava 77.1]",
+      "[Álava 73]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/Tipos"
+    ],
+    "descripcion": "Módulo de parámetros, sin lógica de liquidación. Definir `escalaGeneralAlava2025 : List TramoEscala` con los ocho tramos (0/17.720/35.440/53.160/75.910/105.130/140.130/204.270 y tipos 23/28/35/40/45/46/47/49) y `escalaAhorroAlava2025` con los cinco tramos (0/2.500/10.000/15.000/30.000 y tipos 20/21/22/23/25), ambas en céntimos y puntos básicos con las cuotas íntegras de la tabla (4.075,60 / 9.037,20 / 15.239,20 / 24.339,20 / 37.488,20 / 53.588,20 / 83.734,00). Constantes `minoracionGeneral2025 = 158.300`, `minoracionDespoblacion2025 = 20.000`, `reduccionConjunta2025 = 480.000`. Comprobar con `decide` que `escalaCoherente` da `true` y que la cuota de 17.720 € es 4.075,60 € y la de 204.270 € es 83.734,00 €; que 30.000 € de base del ahorro dan 6.225,00 € + 0 % del tramo siguiente; y que las dos escalas son distintas de las estatales (caso: 17.720 € al 23 % foral frente a la estatal).",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-003",
+    "titulo": "Calificación foral de las rentas: qué va a la base general y qué al ahorro",
+    "fichero": "LeyEspanola/Territorial/Alava/Calificacion.lean",
+    "citas": [
+      "[Álava 61]",
+      "[Álava 62]",
+      "[Álava 63]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/BaseImponibleYLiquidable",
+      "LeyEspanola/Territorial/Alava/Tipos"
+    ],
+    "descripcion": "Formalizar los arts. 61 a 63: el tipo inductivo `ClaseRentaForal` (general / ahorro) y la función `claseDeRenta` que reproduce las tres letras del art. 63, con la especialidad que no existe en el régimen común: el rendimiento del capital inmobiliario de vivienda de los arts. 32.1 y 32.2 es renta del ahorro (letra a), y el capital mobiliario del art. 35 procedente de entidades vinculadas vuelve a la renta general (letra b, segundo párrafo). Casos con `decide`: un alquiler de vivienda de 9.000 € es ahorro; el mismo alquiler de un local es general; los intereses de un préstamo a una sociedad vinculada son general; una ganancia por venta de acciones es ahorro. Teorema: ninguna renta es a la vez general y del ahorro.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-004",
+    "titulo": "Integración y compensación en las dos bases, con los plazos forales",
+    "fichero": "LeyEspanola/Territorial/Alava/Integracion.lean",
+    "citas": [
+      "[Álava 64]",
+      "[Álava 65]",
+      "[Álava 66]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Calificacion"
+    ],
+    "descripcion": "Arts. 64 a 66: la base imponible general suma el saldo de rendimientos (sin actividades), el de actividades —con arrastre de 30 años si es negativo, no 4— y el de ganancias patrimoniales; la base del ahorro suma dos compartimentos con arrastre de cuatro años cada uno. Modelar `SaldoForal` con años de origen y `compensarForal (plazo : Nat)`, y comprobar con `decide`: una base general de -5.000 € con renta de actividades de 3.000 € da 0 y arrastra 2.000 €; el mismo saldo de actividades negativas se compensa 20 años después (dentro de los 30) y no 31; el saldo negativo del ahorro de rendimientos no se compensa con ganancias del ahorro. Teorema: el arrastre de actividades (30) es mayor que el del ahorro (4).",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-005",
+    "titulo": "Base liquidable foral y orden de las reducciones",
+    "fichero": "LeyEspanola/Territorial/Alava/BaseLiquidable.lean",
+    "citas": [
+      "[Álava 67]",
+      "[Álava 68]",
+      "[Álava 69]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Integracion"
+    ],
+    "descripcion": "Arts. 67 a 69: `baseLiquidableGeneralForal` aplica, por este orden, pensiones compensatorias y anualidades, previsión social y tributación conjunta, sin que el resultado pueda ser negativo ni incrementar la base; `baseLiquidableAhorroForal` resta el remanente del art. 69 y no baja de cero. Casos con `decide`: base 50.000 € con reducciones de 10.000 + 8.000 + 4.800 da 27.200 €; base 1.000 € con reducciones de 12.000 da 0 y no -11.000; el remanente que no cabe en la general no se traslada al ahorro (art. 67.3 solo admite el del art. 69). Teorema: la base liquidable nunca supera la base imponible.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-006",
+    "titulo": "Exenciones forales del art. 9 y de las disposiciones adicionales",
+    "fichero": "LeyEspanola/Territorial/Alava/Exenciones.lean",
+    "citas": [
+      "[Álava 9]",
+      "[Álava 42]",
+      "[Álava DA2]",
+      "[Álava DA3]",
+      "[Álava DA7]",
+      "[Álava DA35]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Tipos"
+    ],
+    "descripcion": "Formalizar el catálogo de exenciones con regla comprobable: las 47 entradas del art. 9 como tipo inductivo `ExencionForal` con su importe límite cuando lo tiene, las siete letras del art. 42 de ganancias patrimoniales exentas que no coinciden con [LIRPF 33.4], y las adicionales 2.ª (operaciones de paz), 3.ª (50 % de tripulantes de buques), 7.ª y 35.ª (ayuda a personas de bajo nivel de ingresos). Reutilizar `LeyEspanola.IRPF.Exenciones` en las entradas que coinciden con [LIRPF 7] y marcar en el docstring cuáles son propias. Casos con `decide`: una beca pública de 3.000 € está exenta y una privada de 3.000 € no; el 50 % de 40.000 € de un tripulante deja 20.000 € sujetos; la indemnización por despido de 20.000 € con cuantía obligatoria de 12.000 € deja 8.000 € sujetos. No transcribir el art. 9 entero de una vez: si no cabe en 150 líneas, dejar las entradas 1 a 25 y abrir f4-006b.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-007",
+    "titulo": "Gastos deducibles del trabajo y rendimiento neto foral",
+    "fichero": "LeyEspanola/Territorial/Alava/RendimientosTrabajo.lean",
+    "citas": [
+      "[Álava 21]",
+      "[Álava 22]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/RendimientosTrabajo",
+      "LeyEspanola/Territorial/Alava/Tipos"
+    ],
+    "descripcion": "Arts. 21 y 22: `rendimientoNetoTrabajoForal` = íntegro − gastos, con la lista foral de gastos (cotizaciones y cuotas, 2.000 € de otros gastos con su prorrateo, colegios profesionales con el tope, defensa jurídica) y sus porcentajes de incremento por movilidad geográfica y por discapacidad. Casos con `decide`: 30.000 € de íntegro con 1.800 € de cotizaciones y 2.000 € de otros gastos da 26.200 €; el rendimiento neto no puede ser negativo; un contribuyente con discapacidad del 33 % suma el incremento que fije el art. 22. Teorema: el incremento por discapacidad nunca reduce el neto.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-008",
+    "titulo": "La bonificación del rendimiento del trabajo: los tres tramos y sus incrementos",
+    "fichero": "LeyEspanola/Territorial/Alava/BonificacionTrabajo.lean",
+    "citas": [
+      "[Álava 23]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/044/2025_044_01182_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/RendimientosTrabajo"
+    ],
+    "descripcion": "Art. 23 completo, con la redacción de la NF 3/2025 (efectos 1-1-2025): bonificación de 8.000 € si la diferencia es ≤ 14.800 €; de 8.000 − 0,6098 × (diferencia − 14.800) entre 14.800,01 y 23.000; de 3.000 € si supera 23.000; de 3.000 € si otras rentas de la base superan 7.500 €; e incrementos del 100 % (grado de discapacidad del 33 al 65 %) y del 250 % (movilidad reducida con BLAM ≥ 25 % o grado ≥ 65 %) del art. 23.3. Calcular con enteros: 0,6098 sobre céntimos exige un coeficiente en diezmilésimas. Casos con `decide`: 14.800 € dan 8.000 €; 20.000 € dan 8.000 − 0,6098 × 5.200 = 4.829,04 €; **23.000 € justos dan 2.999,64 €** por la letra b) y 23.000,01 € dan 3.000 € por la letra c) (el corte no es continuo); 30.000 € con 8.000 € de rentas del capital dan 3.000 €. Teorema: la bonificación no crece con la diferencia en el tramo b).",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-009",
+    "titulo": "Gastos y bonificación del capital inmobiliario de vivienda",
+    "fichero": "LeyEspanola/Territorial/Alava/CapitalInmobiliario.lean",
+    "citas": [
+      "[Álava 32]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/ArrendamientoDetallado"
+    ],
+    "descripcion": "Art. 32: el 3 % de amortización del inmueble, el 10 % del mobiliario, los gastos de la letra a) a d) y la bonificación por arrendamiento de vivienda con su porcentaje y sus requisitos. Casos con `decide`: un alquiler de 9.000 € con 2.000 € de gastos y un inmueble de 180.000 € (3 % = 5.400 €) da 1.600 € antes de la bonificación; la bonificación no puede dejar el rendimiento negativo; sin contrato de arrendamiento de vivienda no hay bonificación. Teorema: el 3 % de amortización nunca supera el rendimiento íntegro.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-010",
+    "titulo": "Reducciones por previsión social y los límites de 2025",
+    "fichero": "LeyEspanola/Territorial/Alava/Reducciones.lean",
+    "citas": [
+      "[Álava 70]",
+      "[Álava 71]",
+      "[Álava 72]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/145/2025_145_03675_C.pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/BaseImponibleYLiquidable",
+      "LeyEspanola/Territorial/Alava/BaseLiquidable"
+    ],
+    "descripcion": "Arts. 70 a 72 con los límites que la NF 17/2025 fija **solo para 2025**: 5.000 € anuales de aportaciones individuales y 8.000 € de contribuciones empresariales (frente a los 1.500 € y 8.500 € estatales). Modelar `limitesPrevisionSocial2025` y la reducción como mínimo entre lo aportado y el límite, con el reparto entre aportaciones y contribuciones. Casos con `decide`: 6.000 € individuales reducen 5.000 €; 9.000 € de contribuciones empresariales reducen 8.000 €; 4.000 + 8.000 reducen 12.000 €; el mismo contribuyente en 2026 tiene otro límite. Teorema: el límite de 2025 es mayor que el estatal de 1.500 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-011",
+    "titulo": "Cuota íntegra general foral sin mínimo personal",
+    "fichero": "LeyEspanola/Territorial/Alava/CuotaIntegraGeneral.lean",
+    "citas": [
+      "[Álava 74]",
+      "[Álava 75]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Tipos",
+      "LeyEspanola/IRPF/CuotaYEscalas"
+    ],
+    "descripcion": "Arts. 74 y 75: `cuotaIntegraGeneralForal` aplica la escala de 2025 sobre la base liquidable general sin restar mínimo personal —Álava no tiene mínimo, tiene deducciones—, a diferencia de `ParametrosIRPF.cuotaGeneral`, que sí lo resta. Añadir el tipo medio de gravamen con dos decimales y la corrección del art. 75.3 cuando el tipo medio supera el general del IS. Casos con `decide`: 20.000 € dan 4.075,60 + 28 % × 2.280 = 4.714,00 €; 300.000 € dan 83.734 + 49 % × 95.730 = 130.641,70 €; un tipo medio de 34,75 % con IS al 20 % sobre 10.000 € de ganancias afectas reduce la cuota en 1.475 €. Teorema: la cuota foral de una base es menor que la estatal más la autonómica cuando la autonómica es la estatal.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-012",
+    "titulo": "Cuota íntegra del ahorro con la escala de 2025 y su tipo medio",
+    "fichero": "LeyEspanola/Territorial/Alava/CuotaIntegraAhorro.lean",
+    "citas": [
+      "[Álava 76]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/044/2025_044_01182_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Tipos",
+      "LeyEspanola/Territorial/Alava/CuotaIntegraGeneral"
+    ],
+    "descripcion": "Art. 76: `cuotaIntegraAhorroForal` con los cinco tramos de 2025 y el tipo medio con dos decimales. Atención a la trampa: la tabla del consolidado (19 % a 28 %, con cortes en 7.500/15.000/30.000/50.000/…/300.000) rige desde 1-1-2026 por la DF 1.ª de la NF 3/2025; la de 2025 es la del Manual (20/21/22/23/25 % con cortes en 2.500/10.000/15.000/30.000). Dejar constancia en el docstring de las dos redacciones. Casos con `decide`: 2.000 € dan 400 €; 10.000 € dan 500 + 1.575 = 2.075 €; 40.000 € dan 6.225 + 25 % × 10.000 = 8.725 €; con la tabla de 2026 los mismos 40.000 € darían otra cifra. Teorema: la cuota de 2025 es mayor que la de 2026 para bases altas.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-013",
+    "titulo": "Minoraciones de cuota: 1.583 € y los núcleos en riesgo de despoblación",
+    "fichero": "LeyEspanola/Territorial/Alava/Minoraciones.lean",
+    "citas": [
+      "[Álava 77]",
+      "[Álava DA34]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaIntegraGeneral"
+    ],
+    "descripcion": "Art. 77 y DA 34.ª: `minoracionGeneral` de 158.300 céntimos por autoliquidación (161.500 desde 2026) y `minoracionDespoblacion` de 20.000 céntimos si la vivienda habitual está en un núcleo de población igual o menor de 500 habitantes, con el predicado `esNucleoEnRiesgo` que reproduce la DA 34.ª. La minoración no puede dejar la cuota negativa. Casos con `decide`: una cuota de 1.000 € con la minoración general da 0 y no -583 €; un contribuyente en núcleo de 500 habitantes minora 200 € más y en uno de 501 no; dos autoliquidaciones (individual y conjunta) no se acumulan. Teorema: la minoración por despoblación exige la general.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-014",
+    "titulo": "Cuota líquida foral y su suelo en cero",
+    "fichero": "LeyEspanola/Territorial/Alava/CuotaLiquida.lean",
+    "citas": [
+      "[Álava 78]",
+      "[Álava 94]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaIntegraAhorro",
+      "LeyEspanola/Territorial/Alava/Minoraciones"
+    ],
+    "descripcion": "Art. 78 y 94: `cuotaLiquidaForal` = cuota íntegra general + del ahorro + gravamen especial − minoraciones − deducciones, nunca negativa; y la justificación documental como campo obligatorio de cada deducción aplicada. Casos con `decide`: cuota íntegra 10.000 € con deducciones de 12.000 € da 0; con 9.000 € da 1.000 €; una deducción sin justificante no se aplica. Teorema: la cuota líquida es menor o igual que la cuota íntegra.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-015",
+    "titulo": "Deducción por descendientes y por anualidades por alimentos",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesDescendientes.lean",
+    "citas": [
+      "[Álava 79]",
+      "[Álava 80]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Arts. 79 y 80 con la redacción de la NF 3/2025: deducción por ordinal —734,80 / 909,70 / 1.532,30 / 1.811,70 / 2.366,10 €—, complementaria de 424,60 € por descendiente menor de 6 años y de 68,20 € por el de 6 a 16 (incompatibles entre sí), incremento del 15 % si la unidad familiar tiene su centro de intereses en un municipio de menos de 4.000 habitantes, requisitos de rentas (≤ 16.576 €), convivencia y no presentar autoliquidación, prorrateo por partes iguales, y deducción del 15 % de las anualidades por alimentos con el límite del 30 % de la deducción que corresponda al hijo. Casos con `decide`: el primer descendiente da 734,80 €; el segundo 909,70 €; dos con el menor de 6 años dan 909,70 + 424,60 + 734,80; un municipio de 4.000 habitantes no da el 15 % y uno de 3.999 sí; el prorrateo entre dos progenitores da la mitad; 3.000 € de anualidades dan 450 € pero el límite lo rebaja a 220,44 € por el primer hijo. Teorema: la deducción por alimentos nunca supera el 30 % de la de descendientes.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-016",
+    "titulo": "Deducción por ascendientes",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesAscendientes.lean",
+    "citas": [
+      "[Álava 81]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Art. 81 completo (16 apartados, 8 letras): importe por ascendiente, requisitos de convivencia y de rentas, incrementos por edad y por discapacidad, prorrateo y pérdida del derecho. Casos con `decide`: un ascendiente de 70 años con rentas de 7.000 € da el importe base; con rentas de 9.000 € no da derecho; dos ascendientes y dos hermanos que declaran prorratean; el ascendiente que presenta autoliquidación lo pierde. Teorema: no hay deducción por ascendiente que tenga rentas por encima del umbral.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-017",
+    "titulo": "Deducción por discapacidad o dependencia y situación personal",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesDiscapacidad.lean",
+    "citas": [
+      "[Álava 81 bis]",
+      "[Álava 82]",
+      "[Álava 84]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/Minimos",
+      "LeyEspanola/Territorial/Alava/DeduccionesDescendientes"
+    ],
+    "descripcion": "Arts. 81 bis, 82 y 84: la tabla de importes por grado de discapacidad (33-65 %, ≥ 65 %, ≥ 75 % con movilidad reducida) y por grado de dependencia, los gastos de asistencia y el concepto de convivencia y rentas. Ojo: la tabla del consolidado ya es la de 2026 (NF 21/2025, apartado seis). Casos con `decide`: un grado del 30 % no da deducción; 33 % da el primer escalón; 65 % da el segundo; dos personas con discapacidad en la unidad suman; el grado se acredita con el documento del RDFA 60. Teorema: la deducción crece con el grado.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-018",
+    "titulo": "Deducción por edad del contribuyente",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionEdad.lean",
+    "citas": [
+      "[Álava 83]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/147/2025_147_03861_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Art. 83 (15 apartados, 3 letras): deducción por edad del contribuyente con sus tramos (65 y 75 años), incrementos y requisitos de rentas, más los cambios que la NF 21/2025 introduce para 2026 en los ap. 1 a 3. Casos con `decide`: 64 años no dan derecho; 65 dan el primer importe; 75 dan el segundo; el contribuyente con rentas por encima del umbral no deduce. Teorema: los tramos de edad son acumulativos y no alternativos.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-019",
+    "titulo": "Deducción por alquiler de vivienda habitual y su abono",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionAlquiler.lean",
+    "citas": [
+      "[Álava 86]",
+      "[Álava DA42]",
+      "[Álava DA43]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Art. 86 (8 apartados, 2 letras) con los porcentajes, la base máxima y los límites por rentas, más la DA 42.ª (abono por insuficiencia de cuota íntegra) y la DA 43.ª (tensionamiento del mercado). Casos con `decide`: 6.000 € de alquiler dan el porcentaje con el tope; con base imponible por encima del umbral no hay deducción; si la cuota íntegra es 0, la DA 42.ª abona el importe en lugar de deducirlo; en zona tensionada el límite es otro. Teorema: la deducción más el abono nunca superan el importe de la deducción teórica.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-020",
+    "titulo": "Deducción por adquisición de vivienda habitual",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionVivienda.lean",
+    "citas": [
+      "[Álava 87]",
+      "[Álava 87 bis]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/147/2025_147_03861_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida",
+      "LeyEspanola/IRPF/HerenciasYTransmisionesComplejas"
+    ],
+    "descripcion": "Art. 87 (30 apartados, 23 letras): porcentaje y base máxima de la deducción, requisitos de la vivienda habitual, obras e instalaciones, y las reglas de la DA 37.ª. Empezar por los ap. 1 a 5 —el núcleo cuantitativo— y dejar el resto para f4-020b si no cabe. Casos con `decide`: 9.000 € invertidos dan el porcentaje con el tope de base; 20.000 € se cortan en la base máxima; quien ya dedujo por otra vivienda antes de 2013 no vuelve a deducir; el cambio de vivienda por obras no pierde la deducción. Teorema: la deducción no supera el porcentaje por la base máxima.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-021",
+    "titulo": "Deducción por rehabilitación protegida de la vivienda",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionRehabilitacion.lean",
+    "citas": [
+      "[Álava 87 bis]",
+      "[Álava DA37]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/DeduccionVivienda"
+    ],
+    "descripcion": "Art. 87 bis y DA 37.ª: la deducción por rehabilitación protegida (Manual §12.3.3) con su porcentaje, su base y las obras que la generan. Casos con `decide`: una obra de rehabilitación protegida de 8.000 € da el porcentaje; una obra no protegida no da nada; la misma obra no puede deducirse dos veces por el art. 87 y por el 87 bis. Teorema: las dos deducciones de vivienda son incompatibles sobre el mismo importe.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-022",
+    "titulo": "Deducciones por inversiones y otras actividades del art. 88",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesInversiones.lean",
+    "citas": [
+      "[Álava 88]",
+      "[Álava 66]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/Deducciones",
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Art. 88 y sus 16 deducciones (activos no corrientes nuevos, bicicletas, puntos de recarga, I+D, innovación tecnológica, creación de empleo, conciliación, contribuciones empresariales a planes), con la remisión al Impuesto sobre Sociedades y los límites conjuntos del Manual §12.5.1.16. Formalizar el tipo `DeduccionActividad` con porcentaje, base máxima y límite conjunto, y la función que aplica los límites. Casos con `decide`: 10.000 € de activos nuevos al porcentaje foral; la suma de deducciones no supera el límite conjunto sobre la cuota; sin actividad económica no hay deducción. Teorema: ninguna deducción de este bloque supera su base máxima por su porcentaje.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-023",
+    "titulo": "Deducción por participación de las personas trabajadoras en su entidad",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesTrabajadores.lean",
+    "citas": [
+      "[Álava 89]",
+      "[Álava 89 bis]",
+      "[Álava DA41]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2025/147/2025_147_03861_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Arts. 89 y 89 bis (7 y 5 apartados): las dos modalidades de la deducción por participación de los trabajadores, con los requisitos de antigüedad, el porcentaje, el límite por retribución y el concepto de salario bruto anual de la DA 41.ª. Casos con `decide`: una entidad que cumple la antigüedad da el porcentaje; si no la cumple, 0 €; el límite por retribución recorta la deducción; las dos modalidades son alternativas y no se suman. Teorema: la deducción no supera el porcentaje de la retribución anual.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-024",
+    "titulo": "Deducciones por microempresas, inicio de actividad y constitución de entidades",
+    "fichero": "LeyEspanola/Territorial/Alava/DeduccionesPymes.lean",
+    "citas": [
+      "[Álava 90]",
+      "[Álava 90 bis]",
+      "[Álava 90 quater]",
+      "[Álava 66 bis]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/DeduccionesInversiones"
+    ],
+    "descripcion": "Arts. 90 (microempresas y pymes), 90 bis (inicio de actividad) y 90 quater (constitución de entidades por personas trabajadoras), con los conceptos de microempresa y pyme del RDFA 23 y la acreditación del RDFA 47. Casos con `decide`: una aportación de 100.000 € a una pyme da el porcentaje con su base máxima; una entidad de 11 millones de euros de volumen no es pyme; el inicio de actividad exige que no se haya ejercido antes la misma actividad; la deducción del 90 quater exige constituir la entidad. Teorema: las tres deducciones no se aplican a la misma inversión.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-025",
+    "titulo": "Mecenazgo, doble imposición internacional y cuotas sindicales",
+    "fichero": "LeyEspanola/Territorial/Alava/OtrasDeducciones.lean",
+    "citas": [
+      "[Álava 91]",
+      "[Álava 92]",
+      "[Álava 93]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/Deducciones",
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Arts. 91 a 93: donativos por remisión a la NF 16/2004 y a la Ley 49/2002, deducción por doble imposición internacional con el límite del menor de dos cantidades, y cuotas a sindicatos y colegios con el tope de 500 € y el prorrateo. Casos con `decide`: un donativo de 1.000 € da el porcentaje con la base máxima; el impuesto pagado en el extranjero de 2.000 € con cuota foral de 1.500 € deduce 1.500 €; 700 € de cuota sindical deducen 500 €; dos cotitulares prorratean. Teorema: la doble imposición nunca genera cuota negativa.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-026",
+    "titulo": "Tributación conjunta foral: modalidades, opción y acumulación",
+    "fichero": "LeyEspanola/Territorial/Alava/TributacionConjunta.lean",
+    "citas": [
+      "[Álava 97]",
+      "[Álava 98]",
+      "[Álava 99]",
+      "[Álava 73]"
+    ],
+    "fuente": "https://www.araba.eus/botha/Boletines/2024/147/2024_147_04143_C.pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/TributacionConjunta",
+      "LeyEspanola/Territorial/Alava/BaseLiquidable"
+    ],
+    "descripcion": "Arts. 97 a 99: las modalidades de unidad familiar, la opción y su plazo, la acumulación de rentas y la reducción de 4.800 € del art. 73 (4.896 € desde 2026 por la NF 21/2025). Reutilizar `LeyEspanola.IRPF.TributacionConjunta` para las modalidades y añadir la reducción foral. Casos con `decide`: matrimonio con dos hijos puede optar y suma 4.800 € de reducción; la misma unidad sin optar tributa individual y no reduce; el progenitor solo con un hijo forma la modalidad 2.ª; quien optó no puede revocar. Teorema: la reducción por conjunta solo existe si se ejerce la opción.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-027",
+    "titulo": "Pagos a cuenta forales: retenciones, ingresos a cuenta y pagos fraccionados",
+    "fichero": "LeyEspanola/Territorial/Alava/PagosACuenta.lean",
+    "citas": [
+      "[Álava 106]",
+      "[Álava 107]",
+      "[Álava 108]",
+      "[Álava 110]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/PagosACuenta",
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "Arts. 106 a 110 y RDFA 105 a 108: clases de pago a cuenta, obligados, nacimiento de la obligación y la cuota diferencial = cuota líquida − retenciones − ingresos a cuenta − pagos fraccionados. Los tipos son parámetros de la Hacienda. Casos con `decide`: una cuota líquida de 10.000 € con 9.500 € retenidos da 500 € a ingresar; con 11.000 € retenidos da 1.000 € a devolver; el pago fraccionado del 5 % de 20.000 € da 1.000 €. Teorema: la cuota diferencial es la cuota líquida menos los pagos a cuenta, sin cambiar de signo por el redondeo.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-028",
+    "titulo": "Tabla de retenciones del RDFA 83 a 98",
+    "fichero": "LeyEspanola/Territorial/Alava/Retenciones.lean",
+    "citas": [
+      "[RDFA 83]",
+      "[RDFA 84]",
+      "[RDFA 87]",
+      "[RDFA 92]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/PagosACuenta"
+    ],
+    "descripcion": "Tablas del RDFA: la tabla de porcentajes de retención sobre rendimientos del trabajo del art. 84 (con la cuota de pega y el tipo mínimo), los tipos del capital mobiliario (19 %), de actividades (15 %/7 %/2 %/1 %), de arrendamientos (19 %) y de ganancias patrimoniales (19 %). Formalizar `tipoRetencionTrabajo : Centimos → PuntosBasicos` con la tabla y comprobar con `decide`: 20.000 € de retribución dan el tipo de la tabla; un contrato de menos de un año usa la regla del 2 %; el tipo nunca baja del mínimo legal. Teorema: el tipo de retención crece con la retribución.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-029",
+    "titulo": "Régimen especial de trabajadores desplazados a Álava",
+    "fichero": "LeyEspanola/Territorial/Alava/RegimenDesplazados.lean",
+    "citas": [
+      "[RDFA 1]",
+      "[RDFA 2]",
+      "[RDFA 3]",
+      "[RDFA 4]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice-reglamento_irpf_cas-5-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/Gestion"
+    ],
+    "descripcion": "RDFA 1 a 6: contenido del régimen (15 % durante el período impositivo de la desplazamiento y los cinco siguientes), acreditación, ejercicio de la opción, retribuciones específicas del emprendimiento y renuncias. Casos con `decide`: quien se desplaza en 2025 aplica el régimen en 2025-2030; quien no lo comunica en plazo no lo aplica; la renuncia impide volver a optar; los rendimientos obtenidos antes del desplazamiento no entran. Teorema: el régimen dura cinco períodos más el del desplazamiento.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-030",
+    "titulo": "Régimen transitorio foral aplicable en 2025",
+    "fichero": "LeyEspanola/Territorial/Alava/RegimenesTransitorios.lean",
+    "citas": [
+      "[Álava DT1]",
+      "[Álava DT3]",
+      "[Álava DT7]",
+      "[Álava DT17]",
+      "[Álava DT18]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/IRPF/RegimenesTransitorios",
+      "LeyEspanola/Territorial/Alava/DeduccionVivienda"
+    ],
+    "descripcion": "Disposiciones transitorias que siguen produciendo efectos en 2025: 1.ª (coeficientes de abatimiento de elementos anteriores a 1994), 3.ª y 4.ª (deducciones por vivienda de períodos anteriores), 7.ª (mutualidades), 17.ª y 19.ª (indemnizaciones por despido) y 18.ª (excesos de aportaciones). Formalizar el predicado `aplicaEn2025` y reutilizar los módulos estatales cambiando parámetros. Casos con `decide`: un inmueble comprado en 1990 aplica abatimiento y uno de 1995 no; una indemnización de un despido de 2011 aplica el tramo transitorio y una de 2016 no; la deducción por vivienda de 2012 se mantiene en 2025. Teorema: el régimen transitorio no crea derechos para hechos posteriores a su fecha de corte.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-031",
+    "titulo": "Gravamen especial del 3 % sobre valores admitidos a negociación",
+    "fichero": "LeyEspanola/Territorial/Alava/GravamenEspecial.lean",
+    "citas": [
+      "[Álava DA20]",
+      "[RDFA 45]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida"
+    ],
+    "descripcion": "DA 20.ª y RDFA 45: régimen opcional por el que se paga el 3 % del valor de transmisión cuando ese valor es inferior a 10.000 € en el ejercicio, sin integrar la ganancia en la base del ahorro y sumando el importe a la cuota íntegra. Casos con `decide`: una transmisión de 9.000 € con ganancia de 2.000 € puede optar y pagar 270 €, o no optar e integrar 2.000 €; con 10.000 € justos no se puede optar (el límite es inferior); dos transmisiones del mismo ejercicio suman para el límite. Teorema: el gravamen especial nunca se integra en la base del ahorro.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-032",
+    "titulo": "Obligación de declarar y catálogo de opciones del modelo",
+    "fichero": "LeyEspanola/Territorial/Alava/ObligacionDeDeclarar.lean",
+    "citas": [
+      "[Álava 102]",
+      "[Álava 105]",
+      "[RDFA 67]",
+      "[RDFA 68]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2026/032/2026_032_00613_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/PagosACuenta"
+    ],
+    "descripcion": "Arts. 102 y 105 y RDFA 67 y 68: los umbrales forales de obligación de autoliquidar (rendimientos del trabajo, capital mobiliario, ganancias) y el catálogo de las 12 opciones que se ejercitan al presentar. Casos con `decide`: dos rentas del trabajo a cada lado del umbral del art. 102.1 (Manual §1.2-1.3), una que obliga y otra que no; una ganancia patrimonial por encima del umbral que obliga sin rentas del trabajo; quien solo tiene rendimientos del ahorro por debajo del umbral, que no está obligado. Teorema: la obligación de declarar es independiente del resultado.",
+    "tamano": "S"
+  },
+  {
+    "id": "f4-033",
+    "titulo": "El modelo 100 de Álava: casillas y su mapeo a las reglas",
+    "fichero": "LeyEspanola/Territorial/Alava/Modelo100.lean",
+    "citas": [
+      "[Álava 103]",
+      "[Álava 105]",
+      "[Álava 113]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2026/032/2026_032_00613_C.pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/ObligacionDeDeclarar"
+    ],
+    "descripcion": "Estructura `Declaracion100` con un campo por bloque del modelo (trabajo, capital inmobiliario, capital mobiliario, actividades, ganancias, bases, cuota íntegra, minoraciones, deducciones, pagos a cuenta, resultado) y la función `casillas : Declaracion100 → List (Casilla × Centimos)` que devuelve el número de casilla y su importe. La numeración de casillas del modelo 100 de Álava no se ha podido verificar: usar identificadores simbólicos y dejar una nota con la Orden Foral 101/2026 y la sede de la Hacienda como fuente para completarlos. Casos con `decide`: una declaración de un asalariado produce una lista de casillas con importes y suma cero en las vacías; el resultado del modelo coincide con `Liquidacion.resultado` de f4-034.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-034",
+    "titulo": "Liquidación completa del IRPF de Álava, de la renta al resultado",
+    "fichero": "LeyEspanola/Territorial/Alava/Liquidacion.lean",
+    "citas": [
+      "[Álava 13]",
+      "[Álava 74]",
+      "[Álava 78]",
+      "[Álava 95]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/CuotaLiquida",
+      "LeyEspanola/Territorial/Alava/TributacionConjunta",
+      "LeyEspanola/Territorial/Alava/DeduccionesDescendientes",
+      "LeyEspanola/Territorial/Alava/PagosACuenta"
+    ],
+    "descripcion": "Agregador: `structure DatosForales` con la renta por clases y las circunstancias personales, y `liquidar : DatosForales → Liquidacion` que va de la calificación de rentas a la cuota diferencial pasando por base imponible, reducciones, base liquidable, las dos escalas, minoraciones y deducciones. Es el módulo que cierra el objetivo del proyecto para Álava. Casos con `decide`: asalariado soltero con 30.000 € de rendimientos y 3.000 € retenidos; matrimonio que opta por conjunta con dos hijos; un arrendador de vivienda cuyo rendimiento va al ahorro; contribuyente con base del ahorro de 40.000 €. Comprobar que el resultado coincide con los ejemplos del Manual (§11 y §12).",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-035",
+    "titulo": "Pruebas adversariales del IRPF de Álava",
+    "fichero": "LeyEspanola/Pruebas/AdversarialesAlava.lean",
+    "citas": [
+      "[Álava 75]",
+      "[Álava 23]",
+      "[Álava 77]",
+      "[Álava 79]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Liquidacion"
+    ],
+    "descripcion": "Batería de casos límite que intenten romper el modelo: base liquidable general de 0 €, de 17.720 € y de 204.270 € justos; bonificación del art. 23 en los tres cortes; minoración mayor que la cuota; dos deducciones por el mismo descendiente reclamadas por ambos progenitores; base del ahorro negativa; contribuyente que reside en un núcleo de 500 habitantes. Cada caso con su `example ... := by decide` y el resultado que la NF impone. Incluir un teorema de coherencia: el resultado de la liquidación es igual a la cuota líquida menos los pagos a cuenta.",
+    "tamano": "M"
+  },
+  {
+    "id": "f4-036",
+    "titulo": "Enlazar los parámetros de Álava con la capa foral existente",
+    "fichero": "LeyEspanola/Territorial/RegimenesForales.lean",
+    "citas": [
+      "[CEPV 6.Uno]",
+      "[CEPV 14.Uno]",
+      "[Álava 75]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf",
+    "depende_de": [
+      "LeyEspanola/Territorial/Alava/Tipos"
+    ],
+    "descripcion": "Sustituir `parametrosAlava.irpf := none` por la escala y los parámetros reales de f4-002 y añadir el `import LeyEspanola.Territorial.Alava` a `LeyEspanola/Territorial.lean` y a `LeyEspanola.lean`. Ojo: `ParametrosIRPF` resta un mínimo personal (`cuotaGeneral`), y Álava no tiene mínimo; hay que añadir a la estructura un campo `conMinimoPersonal : Bool` o una función `cuotaGeneralSinMinimo` antes de enlazar. Casos con `decide`: `parametrosAlava.irpf` deja de ser `none`; la cuota de 20.000 € con los parámetros reales es 4.714,00 € y no la que daba la escala estatal; el teorema `la_cuota_foral_no_lleva_la_parte_autonomica` sigue valiendo.",
+    "tamano": "S"
+  }
+]

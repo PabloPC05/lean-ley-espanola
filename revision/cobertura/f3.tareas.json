@@ -1,0 +1,638 @@
+[
+ {
+  "id": "f3-001",
+  "titulo": "Esqueleto del módulo foral y enganche con la capa de Haciendas",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/Base.lean",
+  "citas": [
+   "[NFG 1]",
+   "[CEPV 6.Uno]",
+   "[CEPV 14.Uno]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [],
+  "descripcion": "Crear el namespace LeyEspanola.Territorial.IRPFGipuzkoa y el módulo raíz del directorio, con la cabecera /-! ... -/ al estilo de RegimenesForales y un import de LeyEspanola.IRPF.CuotaYEscalas y LeyEspanola.Territorial.RegimenesForales. Definir `hacienda : HaciendaForal := .gipuzkoa` y los alias de tipos que usarán las tareas siguientes (BaseLiquidable, Cuota, PuntosBasicos). Sin cifras todavía. Casos a probar con decide: `hacienda.regimen = .conciertoVasco`, `hacienda.comunidadAutonoma = .paisVasco`, y que `hacienda ≠ .navarra`.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-002",
+  "titulo": "Fijar los parámetros del ejercicio 2025 (escalas del art. 75 y 76 y minoración del art. 77)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/Parametros2025.lean",
+  "citas": [
+   "[NFG 75.1]",
+   "[NFG 76.1]",
+   "[NFG 77]",
+   "[NFG 74]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc ; https://www.gipuzkoa.eus/documents/2456431/87018191/Principales+aspectos+RENTA+2025.pdf/e7cf0a48-b7cb-9a91-0c0c-4c11b801e595",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Transcribir la escala de la base liquidable general (23/28/35/40/45/46/47/49 % con cortes en 18.080, 36.160, 54.240, 77.450, 107.260, 142.960 y 208.390) y la del ahorro (19/20/22/24/25,5/26/26,5/27/28 % hasta 7.500, 15.000, 30.000, 50.000, 90.000, 120.000, 240.000 y 300.000) como `List TramoEscala`, y la minoración de cuota del art. 77 por autoliquidación. ATENCIÓN: la consolidada inserta en el art. 75 la nota de la NF 6/2025 (efectos 1/1/2026) y en el art. 76 la de la NF 1/2025 (efectos 1/1/2026), y la cifra del art. 77 es 1.615 € frente a los 1.583 € de «Principales aspectos RENTA 2025»: fijar la redacción vigente para el período 2025 contra el BOG antes de escribir los números y dejar constancia de la fuente en el docstring. Casos con decide: cuota general de 18.080 € = 4.158,40 €; de 30.000 € = 7.496,00 €; cuota del ahorro de 15.000 € = 2.925,00 €; tipo medio general de 30.000 € = 24,99 %.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-003",
+  "titulo": "Cuota íntegra general foral: escala única, tipo medio y límite del art. 75.3",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/CuotaIntegra.lean",
+  "citas": [
+   "[NFG 74]",
+   "[NFG 75.1]",
+   "[NFG 75.2]",
+   "[NFG 75.3]",
+   "[CEPV 6.Uno]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-002"
+  ],
+  "descripcion": "Formalizar la cuota íntegra general como UNA sola escala aplicada a la base liquidable general y minorada con la escala aplicada a la parte de base que corresponde al mínimo personal, reutilizando `LeyEspanola.IRPF.CuotaYEscalas.cuotaEscala` y el hook `ParametrosIRPF.cuotaGeneral` de RegimenesForales. Añadir el tipo medio de gravamen con dos decimales (art. 75.2) y la reducción del art. 75.3 cuando el tipo medio supera el tipo general del IS, aplicada a las ganancias patrimoniales del rendimiento neto de actividades económicas, incluida la regla de compensación de saldos negativos. Casos con decide: con una base de 30.000 € y un mínimo de 0 € el tipo medio es 24,99 %; con tipo general del IS del 24 % la reducción se activa y con el 26 % no; la reducción solo alcanza a las ganancias patrimoniales, no a todo el rendimiento.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-004",
+  "titulo": "Cuota íntegra del ahorro y comparación con el régimen común",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/CuotaAhorro.lean",
+  "citas": [
+   "[NFG 76.1]",
+   "[NFG 76.2]",
+   "[NFG 63]",
+   "[NFG 66]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-002"
+  ],
+  "descripcion": "Escala del ahorro foral (una sola, sin tramo autonómico) aplicada a la base liquidable del ahorro, con el tipo medio del art. 76.2 a dos decimales. Comparar con `escalaAhorroEstatal` de CuotaYEscalas: el modelo debe poder afirmar que la cuota foral no se desdobla. Casos con decide: base del ahorro de 7.500 € = 1.425,00 €; de 50.000 € = 11.025,00 €; de 300.000 € = 77.025,00 €; tipo medio de 50.000 € = 22,05 %.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-005",
+  "titulo": "Bonificación del rendimiento del trabajo (art. 23)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/BonificacionTrabajo.lean",
+  "citas": [
+   "[NFG 23.1.a)]",
+   "[NFG 23.1.b)]",
+   "[NFG 23.1.c)]",
+   "[NFG 23.2]",
+   "[NFG 23.3.a)]",
+   "[NFG 23.3.b)]",
+   "[NFG 23.4]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Formalizar la bonificación foral: 8.000 € si la diferencia entre rendimiento íntegro y gastos deducibles es ≤ 14.800 €; 8.000 − 0,6098 × (diferencia − 14.800) entre 14.800,01 y 23.000 €; 3.000 € por encima de 23.000 €; 3.000 € si en la base se computan rentas no del trabajo por más de 7.500 €; incrementos del 100 % y del 250 % por discapacidad y por estado carencial de movilidad reducida. Usar PuntosBasicos para el 0,6098 y truncar al céntimo como el resto del repo. Casos con decide: 14.800 € → 8.000; 18.900 € → 5.499,82 (8.000 − 0,6098 × 4.100 = 2.500,18 de minoración); 23.000 € → 2.999,64 por la letra b) y 23.000,01 € → 3.000 por la letra c): la discontinuidad de 0,36 € es del texto foral y el test debe fijarla; rentas no del trabajo de 7.500 € no recortan y 7.500,01 € sí; discapacidad del 33 % duplica y del 65 % multiplica por 3,5.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-006",
+  "titulo": "Rendimientos del trabajo: del concepto al rendimiento neto (arts. 15-22)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/RendimientosTrabajoGipuzkoa.lean",
+  "citas": [
+   "[NFG 15]",
+   "[NFG 16]",
+   "[NFG 17]",
+   "[NFG 18]",
+   "[NFG 19]",
+   "[NFG 21]",
+   "[NFG 22]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Transcribir los supuestos de los arts. 15-18 que difieren de los del [LIRPF 17], el rendimiento íntegro del art. 19 con sus porcentajes de integración, y los gastos deducibles del art. 22 (cotizaciones, 2.000 € y el incremento por movilidad geográfica y discapacidad). Reutilizar `LeyEspanola.IRPF.RendimientosTrabajo` para la aritmética. Casos con decide: un sueldo de 30.000 € con 2.000 € de gastos deja 30.000 € de rendimiento íntegro y 28.000 € antes de la bonificación; un rendimiento irregular con dos años de generación aplica el 50 %; el incremento por movilidad no supera el límite foral.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-007",
+  "titulo": "Exenciones del art. 9 con equivalente estatal: contraste letra a letra",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ExencionesGipuzkoa.lean",
+  "citas": [
+   "[NFG 9]",
+   "[LIRPF 7]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Recorrer los apartados del art. 9 que reproducen una letra del [LIRPF 7] (indemnizaciones por despido, prestaciones públicas, becas, anualidades por alimentos, premios, ayudas a discapacitados, seguros de enfermedad) y declarar por cada uno si el texto foral coincide o se separa, con un teorema que fije la coincidencia o la diferencia. El módulo estatal `LeyEspanola.IRPF.Exenciones` sirve de referencia; el foral debe quedar explícito. Casos con decide: la indemnización del art. 56 del Estatuto dentro del límite foral queda exenta y el exceso no; una beca de estudios general queda exenta y una de investigación con contraprestación no.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-008",
+  "titulo": "Exenciones propias del art. 9 y apartados derogados",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ExencionesPropiasGipuzkoa.lean",
+  "citas": [
+   "[NFG 9]",
+   "[NFG 9 (apartados derogados por NF 1/2025 y NF 2/2025)]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-007"
+  ],
+  "descripcion": "Transcribir las letras del art. 9 sin equivalente estatal y las que la consolidada marca como derogadas o añadidas por la NF 1/2025 y la NF 2/2025, dejando cada una con su nota de vigencia. Modelar la exención como predicado más importe exento, no como etiqueta. Casos con decide: una ayuda pública foral exenta no suma a la base; un apartado derogado no exime en 2025 y el mismo hecho declarado con el texto anterior sí, de modo que el teorema de vigencia tenga contenido.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-009",
+  "titulo": "Hecho imponible, rentas no sujetas e individualización (arts. 6-8 y 12)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/HechoImponibleGipuzkoa.lean",
+  "citas": [
+   "[NFG 6]",
+   "[NFG 7]",
+   "[NFG 8]",
+   "[NFG 12]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Formalizar el hecho imponible foral, la presunción de retribución del art. 7, las rentas no sujetas del art. 8 (las sujetas al IS y al ISD, y las de los entes locales) y las reglas de individualización del art. 12. Casos con decide: un dividendo sujeto al IS no entra en la base del IRPF; una renta atribuida a una comunidad de bienes se imputa a los comuneros según su cuota; el rendimiento del trabajo se imputa a quien lo genera y no a quien lo cobra.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-010",
+  "titulo": "Base imponible, clases de renta e integración (arts. 13-14 y 61-66)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/BaseImponibleGipuzkoa.lean",
+  "citas": [
+   "[NFG 13]",
+   "[NFG 14]",
+   "[NFG 61]",
+   "[NFG 62]",
+   "[NFG 63]",
+   "[NFG 64]",
+   "[NFG 65]",
+   "[NFG 66]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-009"
+  ],
+  "descripcion": "Definir la base imponible como suma de rentas, la separación entre renta general y del ahorro con la enumeración foral del art. 63, y las reglas de integración y compensación de los arts. 64-66 (compensación cruzada dentro de cada base y límites del 25 % de las ganancias que se integran en la base general). Casos con decide: una pérdida patrimonial de la base general compensa solo rentas generales; el exceso no se traslada a la base del ahorro; el límite del 25 % recorta la integración de las ganancias del art. 63.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-011",
+  "titulo": "Rendimientos del capital inmobiliario (arts. 29-32)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/CapitalInmobiliarioGipuzkoa.lean",
+  "citas": [
+   "[NFG 29]",
+   "[NFG 30]",
+   "[NFG 31]",
+   "[NFG 32]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-010"
+  ],
+  "descripcion": "Transcribir el concepto, el rendimiento neto, los gastos deducibles y la bonificación del art. 32 (con su porcentaje foral), más la imputación de rentas inmobiliarias cuando el inmueble no está alquilado. Reutilizar `LeyEspanola.IRPF.CapitalInmobiliario`. Casos con decide: un alquiler de 12.000 € con 3.000 € de gastos y una bonificación del porcentaje foral; el inmueble vacío imputa el porcentaje foral sobre el valor catastral; el rendimiento neto nunca es negativo por la bonificación.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-012",
+  "titulo": "Rendimientos del capital mobiliario (arts. 33-39)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/CapitalMobiliarioGipuzkoa.lean",
+  "citas": [
+   "[NFG 33]",
+   "[NFG 34]",
+   "[NFG 35]",
+   "[NFG 36]",
+   "[NFG 37]",
+   "[NFG 39]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-010"
+  ],
+  "descripcion": "Formalizar los rendimientos del capital mobiliario con las particularidades forales de los arts. 34-37 (dividendos, intereses, operaciones de capitalización y seguros de vida o invalidez) y el rendimiento neto del art. 39, incluidos los gastos de administración y depósito y la reducción por rendimientos irregulares. Casos con decide: 6.000 € de dividendos sin gastos; 1.000 € de intereses con 50 € de custodia; un seguro de capitalización con prestación de 20.000 € y primas de 15.000 €; el rendimiento neto del capital mobiliario no admite gastos distintos de los tasados.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-013",
+  "titulo": "Ganancias y pérdidas patrimoniales (arts. 40-50)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/GananciasPatrimonialesGipuzkoa.lean",
+  "citas": [
+   "[NFG 40]",
+   "[NFG 41]",
+   "[NFG 42]",
+   "[NFG 43]",
+   "[NFG 44]",
+   "[NFG 45]",
+   "[NFG 46]",
+   "[NFG 47]",
+   "[NFG 48]",
+   "[NFG 49]",
+   "[NFG 50]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-010"
+  ],
+  "descripcion": "Formalizar el concepto, los supuestos especiales del art. 41, las exenciones del art. 42 (reinversión en vivienda habitual con su plazo foral, mayores de 65 años, dación en pago), las pérdidas no computables del art. 43, las normas de valoración de los arts. 45-47 con los coeficientes de actualización que fije el reglamento, y las ganancias no justificadas. Los valores de mercado entran como dato del sujeto, nunca se estiman. Casos con decide: venta de 20.000 € de acciones compradas por 15.000 €; transmisión lucrativa con valor de mercado recibido; reinversión parcial en vivienda habitual con el plazo foral y sin él; venta de vivienda por mayor de 65 años exenta.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-014",
+  "titulo": "Rendimientos de actividades económicas (arts. 24-28)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ActividadesEconomicasGipuzkoa.lean",
+  "citas": [
+   "[NFG 24]",
+   "[NFG 25]",
+   "[NFG 26]",
+   "[NFG 27]",
+   "[NFG 28]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-010"
+  ],
+  "descripcion": "Formalizar el concepto, las reglas generales de cálculo, la afectación de elementos patrimoniales, la estimación directa del art. 27 (amortizaciones, libertad de amortización, vehículos afectos y su regla 5.ª) y la estimación objetiva del art. 28 con los módulos forales como parámetro. Casos con decide: un rendimiento de 40.000 € con 10.000 € de gastos y un 30 % de amortización; el vehículo afecto solo admite la parte deducible de la regla 5.ª; la estimación objetiva con módulos forales frente a los estatales da cuotas distintas.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-015",
+  "titulo": "Atribución de rentas, transparencia fiscal y regímenes especiales (arts. 51-56 ter)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/AtribucionRentasGipuzkoa.lean",
+  "citas": [
+   "[NFG 51]",
+   "[NFG 52]",
+   "[NFG 53]",
+   "[NFG 54]",
+   "[NFG 55]",
+   "[NFG 56]",
+   "[NFG 56 bis]",
+   "[NFG 56 ter]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-009"
+  ],
+  "descripcion": "Formalizar el régimen de atribución de rentas (arts. 53-56), la calificación de la renta atribuida, el cálculo de la renta atribuible con sus pagos a cuenta y las obligaciones de información, más la transparencia fiscal internacional del art. 51 y los regímenes especiales de los arts. 56 bis y 56 ter, que no tienen equivalente estatal en el repo. Casos con decide: una comunidad de bienes con dos comuneros al 50 % atribuye la mitad de la renta a cada uno; la sociedad patrimonial atribuye a sus socios; el régimen de personas socias fundadoras exige el porcentaje y el plazo forales.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-016",
+  "titulo": "Imputación temporal y reglas especiales de valoración (arts. 57-60)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ImputacionYValoracionGipuzkoa.lean",
+  "citas": [
+   "[NFG 57]",
+   "[NFG 58]",
+   "[NFG 59]",
+   "[NFG 60]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-009"
+  ],
+  "descripcion": "Formalizar la imputación temporal del art. 57 (criterio de devengo y sus excepciones), la valoración de rentas estimadas del art. 58, las operaciones vinculadas del art. 59 (valor de mercado como dato) y la valoración de las rentas en especie del art. 60 con sus siete apartados (intereses, seguros, vivienda, vehículos). Casos con decide: una renta aplazada se imputa al período del devengo; la vivienda cedida al 10 % del valor catastral; el vehículo en especie con el porcentaje foral; el préstamo sin interés a una parte vinculada se valora al tipo legal.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-017",
+  "titulo": "Base liquidable y reducciones de la base imponible general (arts. 67-73)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/BaseLiquidableGipuzkoa.lean",
+  "citas": [
+   "[NFG 67]",
+   "[NFG 68]",
+   "[NFG 69]",
+   "[NFG 70]",
+   "[NFG 71]",
+   "[NFG 72]",
+   "[NFG 73]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-010"
+  ],
+  "descripcion": "Formalizar la base liquidable general y del ahorro, la compensación de bases liquidables generales negativas con su plazo y su límite, las reducciones por pensiones compensatorias y anualidades por alimentos, las aportaciones a sistemas de previsión social con los límites forales (5.000, 8.000, 12.000 y 4.000 € y el límite conjunto), las aportaciones a favor de la pareja y a patrimonios protegidos, y la reducción por tributación conjunta. Casos con decide: una aportación de 5.000 € reduce íntegra y 8.000 € solo hasta el límite; el límite conjunto de 12.000 € se aplica en el orden legal; la base liquidable nunca es negativa y el exceso se traslada con el plazo foral.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-018",
+  "titulo": "Deducciones familiares y personales de la cuota (arts. 79-84)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesFamiliaresGipuzkoa.lean",
+  "citas": [
+   "[NFG 79]",
+   "[NFG 80]",
+   "[NFG 81]",
+   "[NFG 82]",
+   "[NFG 82 bis]",
+   "[NFG 83]",
+   "[NFG 83 bis]",
+   "[NFG 83 ter]",
+   "[NFG 83 quater]",
+   "[NFG 84]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017"
+  ],
+  "descripcion": "Formalizar las deducciones por descendientes, ascendientes, discapacidad o dependencia, viudedad, edad, cuidado de menores y personas con discapacidad, paralización o cese y reincorporación al mercado laboral, con sus escalones y su prorrateo, y las reglas de cómputo de la situación personal y familiar del art. 84. Casos con decide: dos descendientes con prorrateo al 50 % entre progenitores; el incremento por discapacidad del descendiente; la deducción por viudedad y la de edad son incompatibles o acumulables según el texto; la deducción por paralización se prorratea por días.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-019",
+  "titulo": "Deducciones por vivienda habitual (arts. 86-87 bis)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesViviendaGipuzkoa.lean",
+  "citas": [
+   "[NFG 86]",
+   "[NFG 87]",
+   "[NFG 87 bis]",
+   "[NFG DT 24]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017"
+  ],
+  "descripcion": "Formalizar la deducción por alquiler de vivienda habitual (20 % con límite de 1.600 € y 35 % con límite de 2.800 € para menores de 36 años, familia numerosa y unidades monoparentales), la deducción por adquisición de vivienda habitual en su régimen transitorio y la deducción por rehabilitación protegida. Casos con decide: un alquiler de 6.000 € da 1.200 €; el mismo alquiler para un menor de 36 años da 2.100 €; el límite de 2.800 € se alcanza con 8.000 € de alquiler; quien compró después de 2012 no deduce adquisición.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-020",
+  "titulo": "Deducciones para el fomento de la actividad económica (arts. 88-89 quater)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesActividadGipuzkoa.lean",
+  "citas": [
+   "[NFG 88]",
+   "[NFG 89]",
+   "[NFG 89 bis]",
+   "[NFG 89 ter]",
+   "[NFG 89 quater]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017"
+  ],
+  "descripcion": "Formalizar las deducciones por inversiones y otras actividades, por participación de las personas trabajadoras, por inversión en empresas de nueva o reciente creación, por financiación de entidades con alto potencial de crecimiento y por constitución de entidades por personas socias fundadoras, con sus porcentajes, límites y bases. Casos con decide: una inversión de 10.000 € al porcentaje foral con el límite de la cuota líquida; el exceso no aplicado con su plazo de arrastre; la deducción por participación exige el porcentaje mínimo de la plantilla y lo no cumplido no deduce.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-021",
+  "titulo": "Mecenazgo y deducciones por previsión social (arts. 90-90 sexies)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/MecenazgoYPrevisionSocialGipuzkoa.lean",
+  "citas": [
+   "[NFG 90]",
+   "[NFG 90 bis]",
+   "[NFG 90 ter]",
+   "[NFG 90 quater]",
+   "[NFG 90 quinquies]",
+   "[NFG 90 sexies]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017"
+  ],
+  "descripcion": "Formalizar las deducciones por mecenazgo con los porcentajes forales (y la remisión a la Ley 49/2002), por aportaciones a planes de previsión social y a sistemas de previsión del empleo, por obras de mejora de la eficiencia energética, por adquisición de vehículos y por instalación de puntos de recarga, con sus límites y su base de deducción. Casos con decide: un donativo de 1.000 € al porcentaje foral; la deducción por obras exige el certificado y el plazo; el límite sobre la cuota líquida y el arrastre del exceso.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-022",
+  "titulo": "Doble imposición internacional, sindicatos y régimen del art. 92 bis",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/DeduccionesOtrasGipuzkoa.lean",
+  "citas": [
+   "[NFG 91]",
+   "[NFG 92]",
+   "[NFG 92 bis]",
+   "[NFG 93]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017"
+  ],
+  "descripcion": "Formalizar la deducción por doble imposición internacional (con el límite del tipo medio efectivo), la deducción por cuotas a sindicatos y colegios profesionales y el régimen especial de aplicación de determinadas deducciones del art. 92 bis. El art. 93 se declara no formalizable y se deja constancia. Casos con decide: un impuesto extranjero de 3.000 € sobre una renta de 20.000 € con tipo medio foral del 25 % deduce 3.000 €; con 6.000 € deduce solo 5.000 €; la cuota sindical deduce con su límite.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-023",
+  "titulo": "Cuota líquida, límites de las deducciones y cuota diferencial (arts. 78, 84 y 94-95)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/CuotaLiquidaYDiferencial.lean",
+  "citas": [
+   "[NFG 78]",
+   "[NFG 84]",
+   "[NFG 94]",
+   "[NFG 95]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-018",
+   "f3-019",
+   "f3-020",
+   "f3-021",
+   "f3-022"
+  ],
+  "descripcion": "Formalizar la cuota líquida como cuota íntegra menos deducciones, con el límite de la cuota líquida y el arrastre de los excesos, y la cuota diferencial como cuota líquida menos retenciones, ingresos a cuenta y pagos fraccionados, con el interés de demora del art. 95 cuando el resultado es un ingreso fuera de plazo. Casos con decide: deducciones que superan la cuota líquida; retenciones que superan la cuota líquida y dan devolución; el redondeo al céntimo del resultado.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-024",
+  "titulo": "Residencia, competencia y reparto entre Territorios Históricos (arts. 2-3 y 10)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ResidenciaGipuzkoa.lean",
+  "citas": [
+   "[NFG 2]",
+   "[NFG 3]",
+   "[NFG 10]",
+   "[CEPV 6.Uno]",
+   "[CEPV 6.Dos]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-001"
+  ],
+  "descripcion": "Formalizar la residencia habitual en Gipuzkoa (permanencia más de la mitad del período y, dentro de la CAV, más tiempo en Gipuzkoa que en cada una de las otras dos provincias), los supuestos especiales del art. 4 y la regla de la unidad familiar con residencias distintas del art. 2.1.a), que atribuye la competencia a quien tenga mayor base liquidable. Casos con decide: 183 días en Gipuzkoa y 182 en Bizkaia; 200 días en la CAV repartidos 100/60/40 entre Gipuzkoa, Bizkaia y Álava; una unidad familiar conyugal con residencias distintas que tributa en Gipuzkoa porque el mayor base liquidable está allí.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-025",
+  "titulo": "Tributación conjunta foral (arts. 96-98)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/TributacionConjuntaGipuzkoa.lean",
+  "citas": [
+   "[NFG 96]",
+   "[NFG 97]",
+   "[NFG 98]",
+   "[NFG 73]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-017",
+   "f3-024"
+  ],
+  "descripcion": "Formalizar la opción por la tributación conjunta, las modalidades de unidad familiar del art. 97 (modificado por la NF 1/2025) y las normas del art. 98, con la reducción del art. 73 que depende de ellas. Casos con decide: la unidad familiar de dos cónyuges con rentas de 20.000 € y 10.000 € compara conjunta e individual y elige la menor; la reducción del art. 73 no se aplica a la modalidad monoparental si el texto no la prevé; los miembros con residencia en otros territorios no se integran.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-026",
+  "titulo": "Pagos a cuenta, retenciones y pagos fraccionados (arts. 105-109 y DF 33/2014 arts. 91-125)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/PagosACuentaGipuzkoa.lean",
+  "citas": [
+   "[NFG 105]",
+   "[NFG 106]",
+   "[NFG 107]",
+   "[NFG 108]",
+   "[NFG 109]",
+   "[NFGDF 92]",
+   "[NFGDF 96]",
+   "[NFGDF 100]",
+   "[NFGDF 122]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc ; https://www.gipuzkoa.eus/documents/2456431/6150830/DF+33-2014+(2-2018).pdf/8a554458-dd89-7894-880f-527c56cb8af3",
+  "depende_de": [
+   "f3-006"
+  ],
+  "descripcion": "Formalizar la mecánica de retenciones e ingresos a cuenta (obligados, rentas sujetas, excepciones, base y momento) y los pagos fraccionados del art. 109, dejando los tipos y la tabla de porcentajes como parámetros del ejercicio; el porcentaje del pago fraccionado del art. 122 del Reglamento entra como dato. Casos con decide: una retención del 15 % sobre 3.000 €; el pago fraccionado del 20 % del rendimiento neto del trimestre; la retención sobre un premio con el tipo foral.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-027",
+  "titulo": "Gestión: obligación de autoliquidar y umbrales de exclusión (arts. 101-104 y 110-118)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/GestionGipuzkoa.lean",
+  "citas": [
+   "[NFG 101]",
+   "[NFG 102]",
+   "[NFG 103]",
+   "[NFG 104]",
+   "[NFG 110]",
+   "[NFG 111]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc ; https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/20/c2601821.pdf",
+  "depende_de": [
+   "f3-023"
+  ],
+  "descripcion": "Formalizar la obligación de autoliquidar con los umbrales forales de exclusión (rentas del trabajo, capital mobiliario, ganancias, rendimientos de actividades y las rentas exentas que no cuentan), la determinación de la deuda al presentar y el derecho a la devolución de oficio, remitiendo el resto a la LGT. Las potestades de la Administración (arts. 103 y 110) se declaran no formalizables. Casos con decide: 22.000 € de rendimientos del trabajo sin otras rentas —¿obligado o no según el límite foral?—; dos pagadores con 15.000 €; rentas del ahorro de 1.700 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-028",
+  "titulo": "Reglamento: valoraciones, actividades y rendimientos del capital (DF 33/2014 arts. 7-48)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ReglamentoGipuzkoa.lean",
+  "citas": [
+   "[NFGDF 13]",
+   "[NFGDF 14]",
+   "[NFGDF 17]",
+   "[NFGDF 19]",
+   "[NFGDF 21]",
+   "[NFGDF 27]",
+   "[NFGDF 35]",
+   "[NFGDF 43]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/6150830/DF+33-2014+(2-2018).pdf/8a554458-dd89-7894-880f-527c56cb8af3",
+  "depende_de": [
+   "f3-006",
+   "f3-013"
+  ],
+  "descripcion": "Transcribir las cuantías y porcentajes reglamentarios que alimentan los cálculos ya formalizados: dietas y gastos de locomoción (art. 13), rendimientos en forma no dineraria (14), porcentajes de integración (15), libertad y aceleración de amortizaciones (19), volumen de operaciones (20), coeficientes de actualización y valores homogéneos (43). Cada cifra con su año de vigencia explícito en el docstring. Casos con decide: una dieta de 1.500 € frente al límite foral; la amortización acelerada no supera el coeficiente; el coeficiente de actualización aplicado a un inmueble.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-029",
+  "titulo": "Reglamento: previsión social, vivienda habitual y deducciones (DF 33/2014 arts. 49-71)",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/ReglamentoDeduccionesGipuzkoa.lean",
+  "citas": [
+   "[NFGDF 49]",
+   "[NFGDF 55]",
+   "[NFGDF 57]",
+   "[NFGDF 60]",
+   "[NFGDF 64]",
+   "[NFGDF 68]",
+   "[NFGDF 70]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/6150830/DF+33-2014+(2-2018).pdf/8a554458-dd89-7894-880f-527c56cb8af3",
+  "depende_de": [
+   "f3-017",
+   "f3-019"
+  ],
+  "descripcion": "Transcribir el concepto reglamentario de vivienda habitual y de los supuestos asimilados (arts. 64-67), la base y las condiciones de la deducción por adquisición (arts. 68-71), las reglas de los planes de previsión asegurados (arts. 57-58) y el tratamiento de los excesos de aportaciones (arts. 60-61). Casos con decide: una vivienda adquirida con obra nueva inacabada cuenta desde su terminación; la ampliación de capital de una EPSV no reduce; el exceso de aportación trasladado a los ejercicios siguientes con su límite.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-030",
+  "titulo": "Modelo 109: ensamblado de la autoliquidación y cuadre con la Norma Foral",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/Modelo109.lean",
+  "citas": [
+   "[NFG 67]",
+   "[NFG 74]",
+   "[NFG 78]",
+   "[NFG 94]",
+   "[NFG 95]",
+   "[OF112/2026 1]",
+   "[OF112/2026 3]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/es/web/ogasuna/impuestos/modelo/109/2025 ; https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/20/c2601821.pdf",
+  "depende_de": [
+   "f3-023",
+   "f3-027"
+  ],
+  "descripcion": "Definir el registro de entrada de una autoliquidación del modelo 109 (identificación, clase de declaración, rentas por fuente, reducciones, deducciones, pagos a cuenta) y la función que devuelve el resultado, de modo que cada campo del modelo corresponda a un cálculo ya formalizado. Añadir los teoremas de cuadre: la suma de las rentas por fuente es la base imponible; la cuota líquida menos los pagos a cuenta es la cuota diferencial; el resultado es una devolución o un ingreso, nunca los dos. Casos con decide: una declaración individual solo de trabajo, una conjunta con dos rentas y una con ganancia patrimonial y pérdida compensable dan el resultado esperado a mano.",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-031",
+  "titulo": "Modelo 109: correspondencia de casillas con la Orden Foral 112/2026",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/Modelo109Casillas.lean",
+  "citas": [
+   "[OF112/2026 1]",
+   "[OF112/2026 2]",
+   "[NFG 101]"
+  ],
+  "fuente": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/20/c2601821.pdf",
+  "depende_de": [
+   "f3-030"
+  ],
+  "descripcion": "Fijar la lista de conceptos del modelo 109 del período 2025 en el orden de la autoliquidación y asociar cada uno a su campo de `Modelo109`, con la numeración de casillas de la Orden Foral 112/2026 si se consigue el formulario oficial. Si la numeración no se puede verificar, declararla como dato documental pendiente y no inventarla. Casos con decide: la lista de conceptos es la misma que la de las tablas del módulo; ningún campo del registro queda sin concepto asociado.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-032",
+  "titulo": "Integrar los parámetros forales en `ParametrosForales.irpf`",
+  "fichero": "LeyEspanola/Territorial/RegimenesForales.lean",
+  "citas": [
+   "[CEPV 14.Uno]",
+   "[NFG 75]",
+   "[NFG 76]",
+   "[NFG 77]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-002"
+  ],
+  "descripcion": "Sustituir `irpf := none` de `parametrosGipuzkoa` por `some parametrosIRPFGipuzkoa`, mantener `parametrosAlava` y `parametrosBizkaia` sin irpf mientras no se transcriban sus normas, y ajustar los teoremas existentes que hoy afirman que el IRPF foral queda sin transcribir. Añadir el teorema que separa Gipuzkoa de los otros dos territorios por su escala. Crear además el agregador `LeyEspanola/Territorial/IRPFGipuzkoa.lean` que importe los módulos del directorio e importarlo desde `LeyEspanola/Territorial.lean`, como hacen IRPF.lean y Territorial.lean. Casos con decide: `parametrosDe {} .gipuzkoa).irpf = some ...`; `parametrosAlava.irpf = none`; la cuota general de 30.000 € con los parámetros de Gipuzkoa difiere de la del régimen común.",
+  "tamano": "S"
+ },
+ {
+  "id": "f3-033",
+  "titulo": "Contraste estatal-foral: los teoremas diferenciales del IRPF vasco",
+  "fichero": "LeyEspanola/Territorial/IRPFGipuzkoa/Contraste.lean",
+  "citas": [
+   "[CEPV 6.Uno]",
+   "[LIRPF 63.1]",
+   "[LIRPF 74.1]",
+   "[NFG 75.1]",
+   "[NFG 23]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-032"
+  ],
+  "descripcion": "Formalizar las diferencias que el proyecto debe poder afirmar: una escala frente a dos, la bonificación del trabajo frente a la reducción del [LIRPF 20], el mínimo personal foral frente al del [LIRPF 57] y la minoración de cuota del art. 77 frente al tramo estatal. Cada teorema con sus dos lados numéricos, no como etiqueta. Casos con decide: con la misma base y el mismo mínimo, la cuota foral es la mitad de la del régimen común solo si la escala autonómica fuera igual a la estatal; la bonificación foral de 8.000 € no equivale a la reducción estatal del [LIRPF 20].",
+  "tamano": "M"
+ },
+ {
+  "id": "f3-034",
+  "titulo": "Pruebas adversariales del IRPF de Gipuzkoa",
+  "fichero": "LeyEspanola/Pruebas/AdversarialesGipuzkoa.lean",
+  "citas": [
+   "[NFG 23]",
+   "[NFG 75.3]",
+   "[NFG 77]",
+   "[NFG 84]",
+   "[NFG 96]"
+  ],
+  "fuente": "https://www.gipuzkoa.eus/documents/2456431/80760262/NF+3-2014+(2025-3).pdf/8ab5c95c-3f89-8fdf-5cb8-01950e3983cc",
+  "depende_de": [
+   "f3-030",
+   "f3-033"
+  ],
+  "descripcion": "Casos límite con decide: base liquidable general exactamente en un corte de la escala y un céntimo por encima; bonificación del trabajo en el punto en que se desactiva por rentas no del trabajo; mínimo personal mayor que la base; deducciones que agotan la cuota líquida; base liquidable del ahorro negativa; tipo medio del art. 75.3 que iguala el tipo del IS; declaración conjunta con residencias en dos territorios; declaración sin rentas. Cada prueba con su resultado esperado calculado a mano en el comentario.",
+  "tamano": "M"
+ }
+]

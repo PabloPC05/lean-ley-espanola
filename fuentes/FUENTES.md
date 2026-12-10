@@ -20,6 +20,8 @@ Los textos vienen de [legalize-dev/legalize-es](https://github.com/legalize-dev/
 | LO 8/1980, de Financiación de las CCAA (LOFCA) | `es/BOE-A-1980-21166.md` | `b8d18522…` | 2022-08-29 |
 | Ley 35/2006, del Impuesto sobre la Renta de las Personas Físicas (LIRPF) | `es/BOE-A-2006-20764.md` | `b8d18522…` | 2026-11-25 (vigente 2027-01-01) |
 | RD 439/2007, Reglamento del IRPF (RIRPF) | `es/BOE-A-2007-6820.md` | `b8d18522…` | 2026 |
+| Ley 58/2003, General Tributaria (LGT) | `es/BOE-A-2003-23186.md` | `b8d18522…` | 2026-11-26 (vigente 2027-01-01) |
+| Ley 37/1992, del Impuesto sobre el Valor Añadido (LIVA) | `es/BOE-A-1992-28740.md` | `b8d18522…` | 2026-11-25 (vigente 2027-01-01) |
 
 Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), reutilizados
 conforme a sus condiciones de reutilización.
@@ -33,3 +35,50 @@ Las leyes de desarrollo sirven para contrastar las interpretaciones (ver `AGENTS
 `scripts/norma.py articulo 90 --norma fuentes/es/BOE-A-1982-5196.md`. Para la doctrina, la
 Sinopsis de cada artículo del Congreso: https://constitucion.congreso.es/detalle-articulo?numero=N
 (no se descarga con `curl`: el servidor la bloquea; se consulta con un lector web).
+| `BOE-A-2014-12328` | Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades | 2026-11-21 | `fuentes/es/BOE-A-2014-12328.md` |
+| `BOE-A-1991-14392` | Ley 19/1991, de 6 de junio, del Impuesto sobre el Patrimonio | 2023-12-28 | `fuentes/es/BOE-A-1991-14392.md` |
+| `BOE-A-2022-22684` | Ley 38/2022, de 27 de diciembre (art. 3: Impuesto Temporal de Solidaridad de las Grandes Fortunas) | 2023-12-28 | `fuentes/es/BOE-A-2022-22684.md` |
+| `BOE-A-1987-28141` | Ley 29/1987, de 18 de diciembre, del Impuesto sobre Sucesiones y Donaciones | 2022-12-28 | `fuentes/es/BOE-A-1987-28141.md` |
+| `BOE-A-1993-25359` | Real Decreto Legislativo 1/1993, de 24 de septiembre (ITP y AJD) | 2026-11-25 | `fuentes/es/BOE-A-1993-25359.md` |
+| `BOE-A-2004-4527` | Real Decreto Legislativo 5/2004, de 5 de marzo (IRNR) | 2023-05-25 | `fuentes/es/BOE-A-2004-4527.md` |
+| `BOE-A-2003-20977` | Ley 38/2003, de 17 de noviembre, General de Subvenciones | 2026-10-03 | `fuentes/es/BOE-A-2003-20977.md` |
+| `BOE-A-2004-4214` | Real Decreto Legislativo 2/2004, de 5 de marzo, Texto Refundido de la Ley Reguladora de las Haciendas Locales | 2026-10-07 | `fuentes/es/BOE-A-2004-4214.md` |
+| `BOE-A-2009-20375` | Ley 22/2009, de 18 de diciembre, sistema de financiación de las Comunidades Autónomas de régimen común y cesión de tributos | 2022-07-29 | `fuentes/es/BOE-A-2009-20375.md` |
+| `BOE-A-1992-28741` | Ley 38/1992, de 28 de diciembre, de Impuestos Especiales | 2026-09-30 | `fuentes/es/BOE-A-1992-28741.md` |
+| `BOE-A-2002-9969` | Ley 12/2002, de 23 de mayo, por la que se aprueba el Concierto Económico con la Comunidad Autónoma del País Vasco | 2025-04-30 | `fuentes/es/BOE-A-2002-9969.md` |
+| `BOE-A-1990-31117` | Ley 28/1990, de 26 de diciembre, por la que se aprueba el Convenio Económico entre el Estado y la Comunidad Foral de Navarra | 2025-07-25 | `fuentes/es/BOE-A-1990-31117.md` |
+| `BOE-A-1980-21166` | Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas (LOFCA) | 2022-07-29 | `fuentes/es/BOE-A-1980-21166.md` |
+| `BOE-A-2020-12355` | Ley 4/2020, de 15 de octubre, del Impuesto sobre Determinados Servicios Digitales | 2021-01-16 | `fuentes/es/BOE-A-2020-12355.md` |
+| `BOE-A-2020-12356` | Ley 5/2020, de 15 de octubre, del Impuesto sobre las Transacciones Financieras | 2022-07-01 | `fuentes/es/BOE-A-2020-12356.md` |
+| `BOE-A-2003-21614` | Ley 47/2003, de 26 de noviembre, General Presupuestaria | 2022-12-24 | `fuentes/es/BOE-A-2003-21614.md` |
+| `BOE-A-2012-5730` | Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera | 2026-11-18 | `fuentes/es/BOE-A-2012-5730.md` |
+| `BOE-A-2024-26694` | Ley 7/2024, de 20 de diciembre, por la que se establece un Impuesto Complementario (Pilar 2 OCDE/UE) y otras medidas tributarias | 2026-11-25 | `fuentes/es/BOE-A-2024-26694.md` |
+| `BOE-A-2002-25039` | Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo | 2023-12-20 | `fuentes/es/BOE-A-2002-25039.md` |
+| `BOE-A-2011-18161` | Decreto Legislativo 1/2011, de 28 de julio, texto refundido de las disposiciones legales de Galicia en materia de tributos cedidos por el Estado | 2026-05-04 | `fuentes/es/BOE-A-2011-18161.md` |
+| `BOE-A-2014-6925` | Decreto Legislativo 1/2014, de 6 de junio, texto refundido de las disposiciones legales de las Illes Balears en materia de tributos cedidos por el Estado | 2026-07-24 | `fuentes/es/BOE-A-2014-6925.md` |
+
+## Normas autonómicas
+
+Las dos normas autonómicas anteriores no vienen de legalize-es —que solo publica el Boletín Oficial del
+Estado— sino de la **API de legislación consolidada del BOE**, que sí consolida los textos autonómicos
+publicados en el BOE. Se descargaron el 9 de diciembre de 2026 y se convirtieron al mismo Markdown:
+
+| Norma | Bloques que usa el repositorio | Redacción aplicable a 2025 | URL de la API |
+|---|---|---|---|
+| Decreto Legislativo 1/2011 de Galicia (texto refundido de tributos cedidos) | art. 5 (Deducciones de la cuota íntegra autonómica del IRPF); art. 4 para la escala | la consolidada con vigencia de 1 de enero de 2025 (`BOE-A-2025-2145`); los apartados Dos, Cinco y Ocho vienen de la Ley 12/2014, de 22 de diciembre (`BOE-A-2015-2606`), y no cambian después. El apartado Dieciséis se suprime con efectos de 1 de enero de 2025 y se reañade por la Ley 5/2025, de 23 de diciembre, con efectos también desde el 1 de enero de 2025 | https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a5 |
+| Decreto Legislativo 1/2014 de las Illes Balears (texto refundido de tributos cedidos) | art. 1 (escala) y art. 2 (incremento del mínimo personal y familiar) | el art. 2, en la redacción del art. 1 de la Ley 11/2023, de 23 de noviembre (`BOE-A-2023-24913`), sin reforma posterior; el art. 1, en la de la disposición final 2.1 de la Ley 12/2023 (`BOE-A-2024-1569`) | https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a2 |
+
+El fichero de cada norma recoge el texto consolidado **a la fecha de actualización de la tabla** —no
+solo la redacción de 2025—, con las notas de modificación del BOE al pie de cada artículo, que son las
+que documentan desde cuándo rige cada redacción: en Galicia, la nota del art. 5 que da efectos desde el 1
+de enero de 2025 a los apartados Dieciséis, Veinticuatro y Veinticinco. Para leer una redacción
+concreta, la API devuelve todas las versiones de cada bloque en
+`.../id/<ID>/texto/bloque/<bloque>` (la última es la vigente; las anteriores llevan su
+`fecha_vigencia`).
+
+El criterio administrativo que completa estas dos normas cuando el texto deja margen —o cuando la
+Agencia publica una cifra que el texto no respalda— está citado en los docstrings de
+`LeyEspanola/Territorial/DeduccionesIRPFGalicia.lean` y
+`LeyEspanola/Territorial/IRPFAutonomicoSurEspanaInsular.lean`: Manual práctico de Renta 2025 de la AEAT,
+parte 2 (deducciones autonómicas de Galicia) y capítulos 8.3.2 y 14 (mínimos), consultado el 9 de
+diciembre de 2026.

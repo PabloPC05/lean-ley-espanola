@@ -1,0 +1,462 @@
+[
+  {
+    "id": "a1-001",
+    "titulo": "Andalucía, arts. 2 y DA 1.ª: concepto de vivienda habitual y base máxima de 9.040 €",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean",
+    "citas": ["Andalucía 2", "Andalucía 2.1", "Andalucía 2.2", "Andalucía 2.3", "Andalucía DA1"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2",
+    "depende_de": ["LeyEspanola.IRPF.Deducciones", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "Formalizar el concepto autonómico de vivienda habitual: residencia continuada de tres años con las dos excepciones del art. 2.1 (fallecimiento y circunstancias que obliguen al cambio de domicilio), ocupación efectiva de doce meses continuados del art. 2.2 con sus letras a) y b), y asimilación de anexos y de hasta dos plazas de garaje del art. 2.3. Añadir la remisión de la DA 1.ª a los arts. 54.1 y 2, 55.1.1.º y 55.2.c) del RIRPF vigente a 31-12-2012 para la base y el límite de 9.040 €, reutilizando la DT 18.ª de LeyEspanola.IRPF.Deducciones. Casos que deben comprobarse con decide: una vivienda ocupada 11 meses y 29 días no es habitual y con 12 meses sí; dos plazas de garaje compradas con la vivienda computan y una tercera no; el fallecimiento a los dos años conserva el carácter de habitual.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-002",
+    "titulo": "Andalucía, art. 3, art. 8 y DA 2.ª: persona con discapacidad y municipios con problemas de despoblación",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean",
+    "citas": ["Andalucía 3", "Andalucía 3.1", "Andalucía 3.2", "Andalucía 8", "Andalucía 8.1", "Andalucía 8.2", "Andalucía DA2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a3",
+    "depende_de": ["LeyEspanola.IRPF.Tipos", "LeyEspanola.IRPF.Minimos"],
+    "descripcion": "Convertir el grado del 33 % del art. 3.1 en el GradoDiscapacidad de IRPF/Tipos y añadir el apartado 2 como caso asimilado: pensionistas de la Seguridad Social con incapacidad permanente total, absoluta o gran invalidez y pensionistas de clases pasivas con jubilación o retiro por incapacidad permanente para el servicio o inutilidad. Formalizar el umbral de 3.000 habitantes del art. 8.1 con el concepto de cifra de población de la Ley 6/2010, art. 10.4.b), y dejar la acreditación documental de la DA 2.ª y del art. 3 como dato del modelo. Casos con decide: 2.999 habitantes dan derecho a los 400 € del art. 11.2 y 3.000 no; un grado del 32 % no es discapacidad y uno del 66 % sí; un gran inválido lo es sin certificado de grado.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-003",
+    "titulo": "Andalucía, arts. 4 a 7: familia monoparental, familia numerosa y víctimas de violencia doméstica y del terrorismo",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean",
+    "citas": ["Andalucía 4", "Andalucía 4.a)", "Andalucía 4.b)", "Andalucía 5", "Andalucía 5.1", "Andalucía 5.2", "Andalucía 6", "Andalucía 7", "Andalucía 7.1", "Andalucía 7.2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a4",
+    "depende_de": ["a1-002", "LeyEspanola.Territorial.DeduccionesIRPFAndaluciaYValencia"],
+    "descripcion": "Formalizar los cuatro conceptos personales que habilitan deducciones, todos como predicados decidibles sobre datos del contribuyente: familia monoparental del art. 4 con las letras a) (hijos menores que no vivan independientes) y b) (hijos mayores con discapacidad y curador judicial); familia numerosa del art. 5 con el título exigido por el apartado 2 a la fecha del devengo, reutilizando CategoriaFamiliaNumerosa; víctima de violencia doméstica del art. 6 (orden de protección en vigor inscrita en el Registro Central o sentencia firme en los últimos diez años); y víctima del terrorismo del art. 7 con la remisión a los arts. 3.a) y 4.a) de la Ley 10/2010 andaluza. Casos: un hijo mayor de edad sin discapacidad no hace monoparental a la familia; una sentencia de hace once años ya no acredita violencia doméstica y una de hace diez sí; sin título de familia numerosa no hay deducción aunque la unidad familiar tenga cuatro hijos.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-004",
+    "titulo": "Andalucía, art. 9.1 a 9.3: 6 % por vivienda habitual protegida o del adquirente menor de 35 años",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 9.1", "Andalucía 9.1.a)", "Andalucía 9.1.b)", "Andalucía 9.2", "Andalucía 9.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a9",
+    "depende_de": ["a1-001", "LeyEspanola.IRPF.Deducciones"],
+    "descripcion": "Deducción del 6 % de las cantidades satisfechas por adquisición o rehabilitación de vivienda habitual —porcentaje de la redacción de la Ley 7/2024, disposición final 5.1, con efectos desde 1-1-2025—, con base máxima de 9.040 € y límite de suma de bases imponibles de 25.000 € individual y 30.000 € conjunta. Las dos condiciones del apartado 1 son alternativas: calificación de vivienda protegida o adquirente menor de 35 años, y en tributación conjunta basta que la edad la cumpla uno de los cónyuges o el padre o la madre en las familias monoparentales. Casos con decide: 10.000 € satisfechos dan 542,40 € (6 % de 9.040); quien cumple 35 años en el período impositivo no deduce y quien los cumple al año siguiente sí; 25.000,01 € de base dejan la deducción en cero y 30.000 € exactos en conjunta la mantienen.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-005",
+    "titulo": "Andalucía, art. 9.4 a 9.6: divorcio, viviendas anteriores y concepto de rehabilitación",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 9.4", "Andalucía 9.5", "Andalucía 9.6", "Andalucía 9.6.a)", "Andalucía 9.6.b)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a9",
+    "depende_de": ["a1-004"],
+    "descripcion": "Tres reglas de continuidad de la deducción del art. 9: seguir deduciendo tras la nulidad matrimonial, el divorcio o la separación judicial cuando la vivienda siga siendo habitual para los hijos comunes y el progenitor conviviente (apartado 4); no deducir por la vivienda nueva hasta superar lo invertido en las anteriores ya deducidas, y descontar del umbral la ganancia patrimonial exenta por reinversión (apartado 5); y qué obras cuentan como rehabilitación, con las actuaciones subvencionadas del Real Decreto 106/2018 y la reconstrucción cuyo coste supere el 25 % del precio de adquisición o del valor de mercado, descontada la parte del suelo (apartado 6, letras a y b). Casos: una segunda vivienda de 30.000 € tras haber deducido 40.000 € en la anterior no genera deducción y a partir de 40.000,01 € sí; una ganancia exenta por reinversión de 12.000 € retrasa el umbral en 12.000 €; un coste de rehabilitación del 24,9 % no cumple y del 25 % sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-006",
+    "titulo": "Andalucía, art. 10.3 y 10.4: requisito en tributación conjunta y reparto del alquiler",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": ["Andalucía 10.3", "Andalucía 10.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-2",
+    "depende_de": ["LeyEspanola.Territorial.DeduccionesIRPFAndaluciaYValencia", "LeyEspanola.IRPF.TributacionConjunta"],
+    "descripcion": "Completar la deducción por alquiler: en tributación conjunta el requisito de edad, discapacidad o condición de víctima debe cumplirlo al menos uno de los cónyuges o el padre o la madre de la familia monoparental (apartado 3), y cuando hay más de un contribuyente con derecho la deducción se aplica sobre las cantidades que cada uno haya satisfecho, con el límite de 1.200 € o de 1.500 € para cada declarante (apartado 4). Casos con decide: dos arrendatarios que satisfacen 6.000 € cada uno deducen 900 € cada uno y no 1.200 € uno solo; en conjunta, un cónyuge de 40 años y otro de 30 años sí deducen; dos personas con discapacidad que pagan 10.000 € cada una deducen 1.500 € cada una.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-007",
+    "titulo": "Andalucía, art. 11.4 y 11.6: reparto por partes iguales y régimen del acogimiento familiar",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": ["Andalucía 11.4", "Andalucía 11.6"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-3",
+    "depende_de": ["LeyEspanola.Territorial.DeduccionesIRPFAndaluciaYValencia"],
+    "descripcion": "Añadir al módulo actual el reparto por partes iguales entre los dos contribuyentes con derecho (apartado 4, que era el 5 antes de la Ley 8/2025) y el régimen del acogimiento del apartado 6 (antes 7): solo deduce quien no haya recibido ayudas de la Junta de Andalucía vinculadas al acogimiento, el menor debe convivir al menos 90 días en el período impositivo y el acogimiento preadoptivo no da deducción cuando en el mismo período se produce la adopción. Casos con decide: dos progenitores deducen 100 € cada uno por un nacimiento; 89 días de convivencia no dan derecho y 90 sí; acogimiento preadoptivo con adopción en el período da los 600 € del art. 12 y no los 200 € del art. 11.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-008",
+    "titulo": "Andalucía, art. 12: deducción de 600 € por adopción internacional",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 12.1", "Andalucía 12.2", "Andalucía 12.3", "Andalucía 12.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-4",
+    "depende_de": ["a1-003"],
+    "descripcion": "600 € por cada hijo adoptado en el período impositivo en que se inscribe la adopción en el Registro Civil, con límite de 80.000 € de base individual y 100.000 € conjunta, concepto de adopción internacional del apartado 3 y reparto por partes iguales del apartado 4. Casos con decide: dos hijos adoptados en el mismo período dan 1.200 €; 80.000,01 € de base dejan la deducción en cero y 80.000 € la mantienen; una adopción nacional no da derecho.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-009",
+    "titulo": "Andalucía, art. 13: familia monoparental y ascendientes mayores de 75 años",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 13.1", "Andalucía 13.2", "Andalucía 13.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-5",
+    "depende_de": ["a1-003"],
+    "descripcion": "100 € para la madre o el padre de familia monoparental a la fecha del devengo, con límite de 80.000 € individual y 100.000 € conjunta, más 100 € por cada ascendiente que conviva con la familia y genere el mínimo por ascendientes mayores de 75 años del art. 59 LIRPF, con las reglas de prorrateo y convivencia estatales del apartado 3. Casos con decide: una familia monoparental con dos ascendientes de 80 años deduce 300 €; un ascendiente de 70 años no suma; 90.000 € de base en individual dejan la deducción en cero y en conjunta la mantienen.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-010",
+    "titulo": "Andalucía, art. 14.2 y 14.4: hermanos huérfanos y reparto de la deducción por familia numerosa",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": ["Andalucía 14.2", "Andalucía 14.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-6",
+    "depende_de": ["a1-003"],
+    "descripcion": "Añadir al módulo actual el supuesto de los hermanos huérfanos de los párrafos d) y e) del art. 2.2 de la Ley 40/2003, que no son ascendientes de una familia numerosa sino hermanos con título propio, y el reparto por partes iguales del apartado 4 cuando varios contribuyentes tienen derecho. Casos con decide: dos hermanos huérfanos con título de categoría general deducen 100 € cada uno; un hijo que no es huérfano no entra por esta vía; una familia numerosa especial repartida entre dos declarantes da 200 € a cada uno.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-011",
+    "titulo": "Andalucía, art. 15.2, 2 bis, 3 y 5: qué gasto educativo es deducible y quién deduce",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": ["Andalucía 15.2", "Andalucía 15.2 bis", "Andalucía 15.3", "Andalucía 15.5"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-7",
+    "depende_de": ["LeyEspanola.Territorial.DeduccionesIRPFAndaluciaYValencia"],
+    "descripcion": "Formalizar la definición de gasto deducible: enseñanza escolar de idiomas, informática o ambas con la proporción por horas lectivas del apartado 2 y enseñanza extraescolar en academias, escuelas oficiales de idiomas o clases particulares de personas dadas de alta en el IAE del apartado 2 bis. Limitar la deducción a los descendientes con derecho al mínimo del art. 58 LIRPF (apartado 3) y a quien satisface efectivamente el gasto, con reparto por cantidades satisfechas y el tope de 150 € por descendiente (apartado 5). Casos con decide: 1.000 € de gasto dan 150 € por el tope; un descendiente sin derecho al mínimo no computa aunque se hayan pagado clases; dos progenitores que pagan 500 € cada uno deducen 75 € cada uno.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-012",
+    "titulo": "Andalucía, art. 16: deducción de 150 € para contribuyentes con discapacidad",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 16.1", "Andalucía 16.2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-8",
+    "depende_de": ["a1-002"],
+    "descripcion": "150 € para el contribuyente que tenga la consideración de persona con discapacidad del art. 3, con límite de suma de bases imponibles de 25.000 € individual y 30.000 € conjunta. Casos con decide: un grado del 33 % o una pensión de gran invalidez dan 150 €; 25.000,01 € de base no dan nada y 25.000 € sí; el límite en conjunta es 30.000 € y no 25.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-013",
+    "titulo": "Andalucía, art. 17: 100 € por cónyuge o pareja de hecho con discapacidad del 65 %",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 17.1", "Andalucía 17.2", "Andalucía 17.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-9",
+    "depende_de": ["a1-012"],
+    "descripcion": "100 € cuando el cónyuge o la pareja inscrita en el Registro de Parejas de Hecho de Andalucía o en registro análogo tiene un grado igual o superior al 65 % y no es declarante por tributación individual, con límite de 25.000 €/30.000 € y la incompatibilidad del apartado 3 con la deducción del art. 16. Casos con decide: un grado del 64 % no da derecho; si el cónyuge declara por separado tampoco; quien tiene derecho a las dos deducciones aplica una sola y el modelo debe permitir elegir la mayor (150 € frente a 100 €).",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-014",
+    "titulo": "Andalucía, art. 18: asistencia a personas con discapacidad y cotización del empleado de hogar",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesII.lean",
+    "citas": ["Andalucía 18.1", "Andalucía 18.2", "Andalucía 18.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-10",
+    "depende_de": ["a1-002", "LeyEspanola.IRPF.Minimos"],
+    "descripcion": "100 € por cada descendiente o ascendiente con derecho al mínimo por discapacidad del art. 60 LIRPF, con límite de 80.000 € individual y 100.000 € conjunta y las reglas de prorrateo y convivencia estatales (apartados 1 y 2), más el 20 % de la cuota fija a cargo del empleador del Sistema Especial del Régimen General de Empleados del Hogar, con tope de 500 € anuales y solo para el titular del hogar familiar que conste en la Tesorería General de la Seguridad Social por afiliación en Andalucía (apartado 3). Casos con decide: dos hijos con discapacidad del 33 % dan 200 €; el 20 % de 3.000 € de cotización da 500 € por el tope y el de 2.000 € da 400 €; un ascendiente con derecho al mínimo y sin grado reconocido no computa.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-015",
+    "titulo": "Andalucía, art. 19: requisitos de la ayuda doméstica e incompatibilidad con el art. 18.3",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": ["Andalucía 19.1.a)", "Andalucía 19.1.b)", "Andalucía 19.3", "Andalucía 19.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a1-11",
+    "depende_de": ["a1-014"],
+    "descripcion": "Añadir al módulo actual los requisitos que habilitan la deducción del 20 % con tope de 500 €: ser titular del hogar familiar con vivienda habitual y afiliación en Andalucía al Sistema Especial de Empleados del Hogar, y que el titular o su cónyuge o pareja sea madre o padre de hijos con derecho al mínimo por descendientes percibiendo rendimientos del trabajo o de actividades económicas —ambos cónyuges en ese caso— o tenga 75 años o más (letras a y b del apartado 1); la incompatibilidad del apartado 3 con el art. 18.3 cuando la misma persona empleada da derecho a las dos deducciones; y la posibilidad del apartado 4 de aplicarla indistintamente el titular o su cónyuge o pareja. Casos con decide: un titular sin hijos y de 74 años no deduce y con 75 sí; si la misma empleada genera las dos deducciones se aplica una sola; dos cónyuges con rentas del trabajo pueden aplicarla cualquiera de los dos.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-016",
+    "titulo": "Andalucía, art. 20: inversión en acciones y participaciones sociales (20 % y 50 %)",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean",
+    "citas": ["Andalucía 20.1", "Andalucía 20.2", "Andalucía 20.3", "Andalucía 20.3.a)", "Andalucía 20.3.b)", "Andalucía 20.3.c)", "Andalucía 20.3.d)", "Andalucía 20.3.e)", "Andalucía 20.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-2",
+    "depende_de": ["a1-002"],
+    "descripcion": "20 % de lo invertido en la constitución o ampliación de capital de sociedades anónimas, laborales, limitadas, limitadas laborales y cooperativas, con tope de 4.000 € anuales, y 50 % con tope de 12.000 € cuando la sociedad la crean o participan universidades o centros de investigación (apartado 4). Requisitos del apartado 3: participación no superior al 40 % computada con cónyuge y parientes hasta el tercer grado, mantenimiento de tres años, ausencia de funciones ejecutivas y de relación laboral, escritura pública, y letra e) con domicilio social y fiscal en Andalucía, actividad económica —no gestión de patrimonio conforme al art. 4.Ocho.Dos.a) de la Ley 19/1991—, una persona contratada a jornada completa durante 24 meses si es constitución y el incremento de plantilla del subapartado 4.º si es ampliación. Casos con decide: 25.000 € invertidos dan 4.000 € por el tope; una participación del 41 % no da derecho y del 40 % sí; una ampliación de capital de una sociedad constituida hace cuatro años no cumple el subapartado 4.º.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-017",
+    "titulo": "Andalucía, art. 21: gastos de defensa jurídica de la relación laboral",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean",
+    "citas": ["Andalucía 21.1", "Andalucía 21.2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-3",
+    "depende_de": ["a1-016"],
+    "descripcion": "Deducción por el importe satisfecho en concepto de defensa jurídica en procedimientos judiciales de despido, extinción de contrato y reclamación de cantidades, con tope de 200 € y la justificación del art. 60. Casos con decide: 350 € de honorarios dan 200 €; 180 € dan 180 €; el gasto de un procedimiento que no sea de los tres tipos enumerados no da derecho.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-018",
+    "titulo": "Andalucía, art. 22: donativos con finalidad ecológica",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean",
+    "citas": ["Andalucía 22.1", "Andalucía 22.1.a)", "Andalucía 22.1.b)", "Andalucía 22.2", "Andalucía 22.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-4",
+    "depende_de": ["a1-017"],
+    "descripcion": "10 % de las donaciones del período a entidades públicas dependientes de la Junta o de corporaciones locales andaluzas cuya finalidad sea la defensa del medio ambiente, o a entidades sin fines lucrativos y beneficiarias del mecenazgo de los arts. 2 y 16 de la Ley 49/2002 cuyo fin exclusivo sea la defensa del medio ambiente y estén inscritas en los registros andaluces, con tope de 150 €. Casos con decide: 2.000 € donados dan 150 €; 1.000 € dan 100 €; una donación a una entidad cuyo fin no sea exclusivamente ambiental no da derecho.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-019",
+    "titulo": "Andalucía, art. 22 ter: gastos veterinarios y perros de asistencia",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean",
+    "citas": ["Andalucía 22 ter.1", "Andalucía 22 ter.2", "Andalucía 22 ter.2.a)", "Andalucía 22 ter.2.b)", "Andalucía 22 ter.2.c)", "Andalucía 22 ter.3", "Andalucía 22 ter.4", "Andalucía 22 ter.5", "Andalucía 22 ter.6"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-15",
+    "depende_de": ["a1-016"],
+    "descripcion": "30 % de los gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia, con tope de 100 € anuales por contribuyente y tres ventanas temporales del apartado 2: el año siguiente a la adquisición, los tres años siguientes si es adopción y todo el período de tenencia en el perro de asistencia. Añadir las definiciones del apartado 3 (Ley 7/2023 y Real Decreto 409/2025), qué gastos computan del apartado 4 (vacunación, desparasitación, tratamientos y esterilización), los requisitos del apartado 5 (adquisición conforme a los arts. 55 a 58 de la Ley 7/2023, factura y base imponible de 80.000 €/100.000 €) y la regla del apartado 6: solo adquisiciones formalizadas desde 1-1-2025, salvo los perros de asistencia. Casos con decide: 400 € de gastos dan 100 € por el tope; un gasto satisfecho a los trece meses de una compra ya no deducible; una adopción permite deducir hasta el tercer año.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-020",
+    "titulo": "Andalucía, art. 22 quater: familias con enfermedad celíaca diagnosticada",
+    "fichero": "LeyEspanola/Territorial/IRPFAndaluciaDeduccionesIII.lean",
+    "citas": ["Andalucía 22 quater.1", "Andalucía 22 quater.2", "Andalucía 22 quater.3", "Andalucía 22 quater.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-16",
+    "depende_de": ["a1-018"],
+    "descripcion": "100 € por cada persona del núcleo familiar con enfermedad celíaca diagnosticada, con la definición de núcleo familiar del apartado 2 —el contribuyente, su cónyuge o pareja inscrita y las personas con derecho al mínimo por ascendientes o descendientes—, el reparto por partes iguales del apartado 3 y la acreditación por informe médico del apartado 4. Casos con decide: un núcleo con dos celíacos da 200 €; el mismo hijo diagnosticado para dos contribuyentes da 50 € a cada uno; un conviviente sin derecho al mínimo por ascendientes ni descendientes no computa.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-021",
+    "titulo": "Andalucía, art. 23 bis 3 y 4: mínimos autonómicos por ascendientes y por discapacidad",
+    "fichero": "LeyEspanola/Territorial/MinimosAutonomicosCompletos.lean",
+    "citas": ["Andalucía 23 bis.3", "Andalucía 23 bis.3.a)", "Andalucía 23 bis.3.b)", "Andalucía 23 bis.4", "Andalucía 23 bis.4.a)", "Andalucía 23 bis.4.b)", "Ley22/2009 46.1.a)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/bloque/a2-12",
+    "depende_de": ["a1-002", "LeyEspanola.Territorial.IRPFAutonomico", "LeyEspanola.IRPF.Minimos"],
+    "descripcion": "Extender la estructura ParametrosIRPFAutonomico, que hoy solo lleva mínimo del contribuyente y por descendientes, con los mínimos propios andaluces del art. 23 bis apartados 3 y 4: ascendientes 1.200 € con 1.460 € más a partir de 75 años; discapacidad del contribuyente 3.130 € y 9.390 € desde el 65 %, con 3.130 € más por gastos de asistencia; y los mismos importes por cada ascendiente o descendiente con discapacidad, con su incremento de 3.130 € por asistencia. Comprobar con decide que cada cuantía respeta el límite del 10 % del art. 46.1.a) frente a la estatal (1.150 €, 1.400 €, 3.000 €, 9.000 €, 3.000 €). Casos: un ascendiente de 80 años suma 2.660 €; un hijo con grado del 70 % que necesita ayuda suma 12.520 €; una cuantía de 9.391 € vulneraría el límite y 9.390 € no.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-022",
+    "titulo": "Andalucía: total agregado del catálogo y cuota líquida autonómica del art. 77 LIRPF",
+    "fichero": "LeyEspanola/Territorial/IntegracionIRPFAutonomico.lean",
+    "citas": ["Andalucía 9", "Andalucía 10", "Andalucía 11", "Andalucía 12", "Andalucía 13", "Andalucía 14", "Andalucía 15", "Andalucía 16", "Andalucía 17", "Andalucía 18", "Andalucía 19", "Andalucía 20", "Andalucía 21", "Andalucía 22", "Andalucía 22 bis", "Andalucía 22 ter", "Andalucía 22 quater", "LIRPF 77.1.b)", "LIRPF 77.2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/indice",
+    "depende_de": ["a1-004", "a1-005", "a1-008", "a1-009", "a1-012", "a1-013", "a1-014", "a1-016", "a1-017", "a1-018", "a1-019", "a1-020", "a1-021"],
+    "descripcion": "Reunir las quince deducciones andaluzas en un único desglose con subtotal, resolviendo las tres incompatibilidades (arts. 11 con 12 y 14, arts. 16 y 17 entre sí y arts. 18.3 y 19 con la misma empleada), y aplicarlo sobre la cuota íntegra autonómica del art. 74 LIRPF para obtener la cuota líquida del art. 77, que no puede ser negativa. Es la pieza que hoy falta: ningún módulo de LeyEspanola/IRPF/ importa la capa territorial. Casos con decide: una cuota íntegra de 500 € con 1.520 € de deducciones da cuota líquida 0 y no -1.020 €; un contribuyente con nacimiento y familia numerosa especial aplica los 400 € del art. 14 y no los 200 € del art. 11; el total es siempre la suma del desglose.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-023",
+    "titulo": "Aragón, art. 000-2: tributos cedidos con facultades normativas",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 000-2", "Aragón 000-2.1", "Aragón 000-2.2", "Ley22/2009 46"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a0002",
+    "depende_de": ["LeyEspanola.FinanciacionCCAA.CesionTributos"],
+    "descripcion": "Formalizar la lista de los siete tributos cedidos con facultades normativas (IRPF, patrimonio, sucesiones y donaciones, transmisiones patrimoniales y actos jurídicos documentados, tributos sobre el juego, medios de transporte e hidrocarburos) y la regla del apartado 2: el ejercicio de esas facultades se ajusta en cada caso a los puntos de conexión de las leyes de cesión. Enlazar con las materias del art. 46 de la Ley 22/2009 ya formalizadas en CesionTributos. Casos con decide: el IRPF es tributo cedido con facultades normativas; una materia no listada no lo es; el impuesto sobre el depósito de residuos no figura en la lista aragonesa.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-024",
+    "titulo": "Aragón, art. 110-2: tercer hijo y sucesivos, con el umbral calculado tras restar los mínimos",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-2.a)", "Aragón 110-2.b)", "Aragón 110-2.c)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1-2",
+    "depende_de": ["LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA", "LeyEspanola.IRPF.Minimos"],
+    "descripcion": "Completar la deducción que el módulo actual solo tiene parametrizada: 500 € por cada nacimiento o adopción del tercer hijo o sucesivos en el período del hecho, que pasan a 600 € cuando la base imponible general más la del ahorro, menos el mínimo del contribuyente y el mínimo por descendientes, no supera 35.000 € en conjunta ni 21.000 € en individual (letra b), con atribución al contribuyente con quien conviven los hijos y prorrateo entre varios (letra c). Casos con decide: 30.000 € de base con dos descendientes restan 10.950 € y alcanzan los 600 €; 25.000 € en individual con un descendiente restan 7.950 € y superan los 21.000 €, luego 500 €; dos contribuyentes con los mismos hijos deducen 250 € cada uno.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-025",
+    "titulo": "Aragón, art. 110-3: 200 € por hijo con discapacidad igual o superior al 33 %",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1-3",
+    "depende_de": ["a1-024", "LeyEspanola.IRPF.Tipos"],
+    "descripcion": "200 € por el nacimiento o adopción de un hijo con grado de discapacidad igual o superior al 33 %, referido a la fecha del devengo y reconocido por resolución del órgano competente en servicios sociales, compatible con la deducción del art. 110-2 y con prorrateo por partes iguales entre los contribuyentes con quienes convivan los hijos. Casos con decide: un hijo con grado del 33 % suma 200 € a los 500 € del art. 110-2; un grado del 32 % no da derecho y uno del 66 % sí; con dos contribuyentes cada uno deduce 100 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-026",
+    "titulo": "Aragón, art. 110-4: 600 € por adopción internacional",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-4.1", "Aragón 110-4.2", "Aragón 110-4.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1104",
+    "depende_de": ["a1-025"],
+    "descripcion": "600 € por cada hijo adoptado, imputados al período impositivo en que se dicta la resolución judicial que constituye la adopción, compatible con las deducciones de los arts. 110-2, 110-3 y 110-16 y con prorrateo entre varios contribuyentes. Casos con decide: la adopción internacional de dos hermanos da 1.200 €; una adopción nacional no da derecho; el hijo adoptado acumula los 600 € con los 100 € del art. 110-16 y con los 200 € del art. 110-3.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-027",
+    "titulo": "Aragón, art. 110-5: 150 € por el cuidado de personas dependientes",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-5.a)", "Aragón 110-5.b)", "Aragón 110-5.c)", "Aragón 110-5.d)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1105",
+    "depende_de": ["a1-024"],
+    "descripcion": "150 € —300 € cuando se aplica el régimen de fiscalidad diferenciada del art. 160-2.4, tarea a1-042— por el cuidado de personas dependientes que convivan con el contribuyente al menos la mitad del período impositivo, con la definición de la letra a) (ascendiente mayor de 75 años o ascendiente o descendiente con grado igual o superior al 65 %), el límite de rentas de la persona dependiente de 8.000 € de la letra b), el umbral de base de la letra c) (35.000 € conjunta y 21.000 € individual tras restar el mínimo del contribuyente y el de descendientes) y el orden de parentesco de la letra d). Casos con decide: un ascendiente de 80 años con 8.500 € de rentas no da derecho y con 8.000 € sí; con dos contribuyentes de distinto parentesco solo deduce el de grado más cercano, salvo que no tenga rentas; 22.000 € de base en individual con un descendiente quedan por encima del umbral.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-028",
+    "titulo": "Aragón, art. 110-6: 20 % por donaciones ecológicas y de I+D, con el límite del 10 % de la cuota",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-6", "Aragón 110-6.a)", "Aragón 110-6.b)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1106",
+    "depende_de": ["a1-024"],
+    "descripcion": "20 % de las donaciones dinerarias puras y simples a la Comunidad Autónoma de Aragón y sus organismos y entidades públicas de defensa del medio ambiente o de investigación y desarrollo, y a las entidades sin fines lucrativos de los arts. 2 y 3 de la Ley 49/2002 con fin exclusivo o principal ambiental o de I+D inscritas en los registros aragoneses, con el límite del 10 % de la cuota íntegra autonómica. Es la única deducción aragonesa cuyo tope es un porcentaje de la cuota y no un importe. Casos con decide: 1.000 € donados con cuota íntegra de 2.000 € dan 200 €; con cuota íntegra de 1.500 € el tope del 10 % deja 150 €; una donación a una entidad no inscrita no da derecho.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-029",
+    "titulo": "Aragón, art. 110-7: 3 % por vivienda habitual de víctimas del terrorismo",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-7.1", "Aragón 110-7.2", "Aragón 110-7.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1107",
+    "depende_de": ["a1-024", "LeyEspanola.IRPF.Deducciones"],
+    "descripcion": "3 % de las cantidades satisfechas por la adquisición de una vivienda nueva situada en Aragón, acogida a alguna modalidad de protección pública y que constituya o vaya a constituir la primera residencia habitual, para la víctima del terrorismo y, en su defecto y por ese orden, su cónyuge o pareja de hecho o los hijos que vinieran conviviendo. La base máxima y el límite máximo son los de la normativa estatal vigente a 31-12-2012 (9.040 € y el 15 % de la deducción por inversión en vivienda habitual) y se aplica la comprobación de la situación patrimonial del apartado 3. Casos con decide: 9.040 € de base dan 271,20 €; una vivienda libre no da derecho; el cónyuge solo deduce si la víctima no lo hace.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-030",
+    "titulo": "Aragón, arts. 110-8 y 110-9: inversión en el segmento de empresas en expansión del MAB y en entidades nuevas",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-8.1", "Aragón 110-8.2", "Aragón 110-8.3", "Aragón 110-9.1", "Aragón 110-9.2", "Aragón 110-9.3", "Aragón 110-9.4", "Aragón 110-9.5", "Aragón 110-9.6"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1108",
+    "depende_de": ["a1-024", "LeyEspanola.IRPF.Deducciones"],
+    "descripcion": "Formalizar las dos deducciones por inversión en acciones y su incompatibilidad mutua y con el art. 110-19.4. La del art. 110-8: 20 % de lo suscrito en ampliaciones de capital del segmento de empresas en expansión del Mercado Alternativo Bursátil, con tope de 10.000 €, participación máxima del 10 % del capital, mantenimiento de dos años y domicilio social y fiscal en Aragón sin gestión de patrimonio conforme al art. 4.8.2.a) de la Ley 19/1991. La del art. 110-9: 20 % con tope de 4.000 € que se aplica solo sobre la cuantía que exceda de la base máxima del art. 68.1 LIRPF, con la regla de reinversión del apartado 3, los requisitos estatales más los dos aragoneses del apartado 4 (domicilio en Aragón y posibilidad de estar en el consejo sin funciones ejecutivas) y la pérdida del beneficio con intereses del apartado 5. Casos con decide: 60.000 € invertidos en el MAB dan 10.000 € por el tope; una inversión de 10.000 € en una entidad nueva cuando la base estatal ya usada fue de 8.000 € da el 20 % de 2.000 € = 400 €; con la base estatal entera consumida por 10.000 €, la deducción es 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-031",
+    "titulo": "Aragón, art. 110-10: 5 % por vivienda habitual en núcleos rurales o análogos",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-10.1", "Aragón 110-10.1.a)", "Aragón 110-10.1.b)", "Aragón 110-10.1.c)", "Aragón 110-10.1.d)", "Aragón 110-10.2", "Aragón 110-10.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11010",
+    "depende_de": ["a1-024", "LeyEspanola.IRPF.Deducciones"],
+    "descripcion": "5 % —7,5 % con fiscalidad diferenciada, tarea a1-042— de las cantidades satisfechas por adquisición o rehabilitación de la vivienda habitual, para contribuyentes con residencia habitual en Aragón y menos de 36 años a la fecha del devengo, primera vivienda, situada en municipio de población de derecho inferior a 3.000 habitantes o en entidad local menor o entidad singular de población separada de la capitalidad, y con el umbral de la letra d): base imponible general más la del ahorro menos el mínimo del contribuyente y el de descendientes no superior a 35.000 € en conjunta ni 21.000 € en individual. La base y el límite son los estatales de 2012 y se aplica la comprobación patrimonial del apartado 3. Casos con decide: 9.040 € de base dan 452 €; un municipio de 3.000 habitantes exactos no entra y uno de 2.999 sí; un contribuyente de 36 años no entra y uno de 35 sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-032",
+    "titulo": "Aragón, art. 110-11: libros de texto y material escolar con sus seis tramos",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesI.lean",
+    "citas": ["Aragón 110-11.1", "Aragón 110-11.2.1", "Aragón 110-11.2.1.a)", "Aragón 110-11.2.1.b)", "Aragón 110-11.2.2", "Aragón 110-11.2.2.a)", "Aragón 110-11.2.2.b)", "Aragón 110-11.3", "Aragón 110-11.4", "Aragón 110-11.5", "Aragón 110-11.6"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11011",
+    "depende_de": ["a1-024"],
+    "descripcion": "Cuantías por descendiente en libros de texto y material escolar de Educación Primaria y Secundaria Obligatoria: en conjunta, 100 € hasta 12.000 € de base, 50 € entre 12.000,01 y 20.000 € y 37,50 € entre 20.000,01 y 25.000 €, y 150 € fijos para familia numerosa; en individual, 50 € hasta 6.500 €, 37,50 € entre 6.500,01 y 10.000 € y 25 € entre 10.000,01 y 12.500 €, y 75 € fijos para familia numerosa. Añadir la minoración por becas y ayudas del apartado 3, la exigencia de descendientes con derecho al mínimo del apartado 4 y los límites del apartado 5: 25.000 €/12.500 € con carácter general y 40.000 €/30.000 € para familia numerosa. Casos con decide: 12.000 € de base conjunta con dos descendientes dan 200 € y con 12.000,01 € dan 100 €; una beca de 60 € reduce a cero la deducción de ese descendiente; con familia numerosa y 39.000 € en conjunta se aplican los 150 € fijos.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-033",
+    "titulo": "Aragón, art. 110-12: 10 % por arrendamiento vinculado a dación en pago (y corrección del módulo actual)",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-12.1", "Aragón 110-12.1.a)", "Aragón 110-12.1.b)", "Aragón 110-12.2", "Aragón 121-10"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11012",
+    "depende_de": ["a1-024"],
+    "descripcion": "Formalizar la deducción del arrendatario: 10 % de las cantidades satisfechas por el arrendamiento de la vivienda habitual cuando el contrato está vinculado a las operaciones de dación en pago del art. 121-10, con base máxima de 4.800 €, límite de base imponible de 15.000 € individual y 25.000 € conjunta y exigencia de depósito de la fianza ante el órgano autonómico de vivienda. Incluye corregir el módulo actual, que en DeduccionesIRPFRestoCCAA.lean:900-907 deja alquiler := [] y el teorema aragon_no_deduce_alquiler: el texto dice «los arrendatarios podrán deducirse el 10 por 100». Casos con decide: 6.000 € de alquiler dan 480 € por la base máxima; sin fianza depositada no hay deducción; 15.000,01 € de base dejan la deducción en cero.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-034",
+    "titulo": "Aragón, art. 110-13: 30 % por arrendamiento de vivienda social (deducción del arrendador)",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-13.1", "Aragón 110-13.2", "LIRPF 23.2", "LIRPF 23.3"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11013",
+    "depende_de": ["a1-033", "LeyEspanola.IRPF.CapitalInmobiliario"],
+    "descripcion": "30 % de la cuota íntegra autonómica que corresponda a la base liquidable general derivada de los rendimientos netos de capital inmobiliario, reducidos conforme a los apartados 2 y 3 del art. 23 LIRPF, de las viviendas puestas a disposición de la Administración aragonesa o de las entidades gestoras del Plan de Vivienda Social de Aragón. Es la única deducción aragonesa calculada sobre una porción de cuota y no sobre un gasto. Casos con decide: una cuota íntegra de 1.000 € imputable a esas viviendas da 300 €; sin rendimientos netos positivos la deducción es 0 €; una vivienda no puesta a disposición no computa.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-035",
+    "titulo": "Aragón, art. 110-14: 75 € para mayores de 70 años",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-14.1", "Aragón 110-14.1.a)", "Aragón 110-14.1.b)"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11014",
+    "depende_de": ["a1-033"],
+    "descripcion": "75 € para el contribuyente de 70 o más años que obtenga rendimientos integrables en la base imponible general que no procedan exclusivamente del capital, con el umbral de la letra b): base imponible general más la del ahorro no superior a 35.000 € en conjunta ni 23.000 € en individual. Casos con decide: un pensionista de 70 años con 20.000 € de base deduce 75 €; uno de 69 años no; quien solo tiene rendimientos del capital inmobiliario no entra aunque tenga 80 años.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-036",
+    "titulo": "Aragón, arts. 110-16 y 110-17: tramo reforzado, prorrateo, incompatibilidad y límite de 125 € de guardería",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-16.1.a)", "Aragón 110-16.1.b)", "Aragón 110-16.2", "Aragón 110-16.3", "Aragón 110-17.1", "Aragón 110-17.2", "Aragón 110-17.3", "Aragón 110-17.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11016",
+    "depende_de": ["a1-025"],
+    "descripcion": "Completar las dos deducciones que el módulo solo parametriza. En el art. 110-16: 100 € por el primer hijo y 150 € por el segundo, que suben a 200 € y 300 € cuando la base imponible —sin restar mínimos, a diferencia del art. 110-2— no supera 35.000 € en conjunta ni 23.000 € en individual, con residencia en el año del nacimiento y el anterior en municipios de menos de 10.000 habitantes, prorrateo de la letra b) e incompatibilidad del apartado 3 con el art. 110-3 por el mismo hijo. En el art. 110-17: 15 % con tope de 250 € por hijo, 125 € en el período en que el niño cumple tres años (apartado 3) y exigencia de centro autorizado (apartado 4). Casos con decide: 250 € de guardería en el año en que el niño cumple tres años dan 37,50 € y el tope de 125 € se respeta; un segundo hijo en un municipio de 9.999 habitantes da 150 € y en uno de 10.000, 0 €; un hijo con grado del 33 % no acumula el art. 110-16 y el art. 110-3 por la incompatibilidad del apartado 3.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-037",
+    "titulo": "Aragón, art. 110-19: 20 % por inversión en entidades de la economía social",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-19.1", "Aragón 110-19.2.1", "Aragón 110-19.2.2", "Aragón 110-19.2.3", "Aragón 110-19.2.4", "Aragón 110-19.2.5", "Aragón 110-19.3", "Aragón 110-19.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11019",
+    "depende_de": ["a1-030"],
+    "descripcion": "20 % de las aportaciones realizadas para ser socio de entidades de la economía social, con tope de 4.000 €, y con los requisitos 2.1 (participación máxima del 40 % computada con cónyuge y parientes hasta el tercer grado), 2.2 a) a c) (economía social de la Ley 5/2011, domicilio social y fiscal en Aragón y una persona ocupada a jornada completa en el régimen general), 2.3 (escritura pública), 2.4 (mantenimiento de cinco años) y 2.5 (cinco años de los requisitos de la entidad), la regularización del apartado 3 con intereses de demora y la incompatibilidad del apartado 4 con los arts. 110-8 y 110-9. Casos con decide: 25.000 € aportados dan 4.000 € por el tope; una entidad con dos socios al 45 % cada uno no permite la deducción y al 40 % sí; el incumplimiento a los cuatro años obliga a ingresar la cuota dejada de pagar con intereses.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-038",
+    "titulo": "Aragón, art. 110-20: abonos de transporte público, condicionada al reglamento",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-20"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a11020",
+    "depende_de": ["a1-037"],
+    "descripcion": "Formalizar la deducción del importe de los abonos de transporte público de carácter unipersonal y nominal, incluidas las cuotas de los sistemas públicos de alquiler de bicicletas, con tope de 50 €, con una bandera reglamentoEnVigor : Bool cuyo valor por defecto para el ejercicio 2025 es false, porque el precepto solo se aplica «una vez entre en vigor el reglamento que establezca las condiciones de su acceso, control y comprobación» y la guía de la AEAT para 2025 no la incluye. Así la deducción es 0 € en 2025 y queda lista para el ejercicio en que se dicte. Casos con decide: 40 € de abonos con la bandera a false dan 0 €; con la bandera a true, 40 €; con 80 € de abonos y la bandera a true, 50 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-039",
+    "titulo": "Aragón, art. 110-21: 25 % por clases de apoyo o refuerzo",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-21.1", "Aragón 110-21.2.1", "Aragón 110-21.2.1.a)", "Aragón 110-21.2.1.b)", "Aragón 110-21.2.2", "Aragón 110-21.2.2.a)", "Aragón 110-21.2.2.b)", "Aragón 110-21.3", "Aragón 110-21.4", "Aragón 110-21.5", "Aragón 110-21.6", "Aragón 110-21.7"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1-35",
+    "depende_de": ["a1-037"],
+    "descripcion": "25 % de las cantidades destinadas a clases de apoyo o refuerzo en horario extraescolar de materias de Educación Infantil, Educación Básica Obligatoria y Formación Profesional Básica, con la rejilla de topes por descendiente: en conjunta 300 € para familia numerosa con base hasta 40.000 €, y 200 € hasta 12.000 €, 100 € entre 12.000,01 y 20.000 € y 80 € entre 20.000,01 y 25.000 € para el resto; en individual 300 € hasta 30.000 € para familia numerosa y 100, 80 y 50 € hasta 6.500, 10.000 y 12.500 €. Añadir la minoración por ayudas del apartado 3, los requisitos de los apartados 4 y 5, la atribución del apartado 6 —con la regla del consorcio conyugal aragonés, que reparte las cantidades por partes iguales— y la acreditación del apartado 7. Casos con decide: 1.000 € de clases con base de 10.000 € en individual dan 100 €; con 13.000 € en individual y sin familia numerosa, 0 €; en consorcio conyugal cada cónyuge deduce la mitad.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-040",
+    "titulo": "Aragón, art. 110-22: 25 % por formación para la autonomía y la vida independiente",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonDeduccionesII.lean",
+    "citas": ["Aragón 110-22.1", "Aragón 110-22.2.1", "Aragón 110-22.2.2", "Aragón 110-22.3", "Aragón 110-22.4", "Aragón 110-22.5", "Aragón 110-22.6", "Aragón 110-22.7"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1-38",
+    "depende_de": ["a1-039"],
+    "descripcion": "25 % de las cantidades destinadas a actividades de formación para el fomento de la autonomía y la vida independiente de descendientes menores de edad con discapacidad igual o superior al 65 %, con la misma rejilla de topes que el art. 110-21 (300 € para familia numerosa con 40.000 € en conjunta y 30.000 € en individual; 200, 100 y 80 € en conjunta y 100, 80 y 50 € en individual por tramos de base), la minoración por ayudas del apartado 3, la exigencia de descendientes con derecho al mínimo del apartado 4, el concepto de familia numerosa de la Ley 40/2003 del apartado 5, la atribución del apartado 6 y la factura del apartado 7. Casos con decide: 800 € de gasto con 30.000 € de base conjunta y familia numerosa dan 200 €; un descendiente con grado del 64 % no entra; con 41.000 € de base conjunta y familia numerosa la deducción es 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-041",
+    "titulo": "Aragón, art. 160-1: régimen especial de fiscalidad diferenciada (rangos VIII, IX y X)",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean",
+    "citas": ["Aragón 160-1.1", "Aragón 160-1.2", "Aragón 160-1.3", "Aragón 160-1.3.1.º", "Aragón 160-1.3.2.º", "Aragón 160-1.4"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1601",
+    "depende_de": ["a1-023"],
+    "descripcion": "Formalizar el régimen que habilita los beneficios del art. 160-2: dos categorías de asentamientos —alto riesgo de despoblación con los rangos VIII y IX y riesgo extremo con el rango X del sistema de asentamientos de Aragón— con el requisito de un valor inferior a 100 en el Índice Sintético de Desarrollo Territorial; la residencia habitual durante el año del devengo y los cuatro siguientes del apartado 3, con la regla de que en tributación conjunta basta que concurra en uno de los cónyuges; las condiciones 1.º y 2.º del apartado 3 (radicación del inmueble o de la mayor parte del inmovilizado) y la del apartado 4 (traslado de residencia con mantenimiento de cuatro años). Casos con decide: un residente en rango X con ISDT 120 no entra y con 80 sí; un municipio de rango VII no entra en ninguna categoría; en conjunta entra si solo uno de los cónyuges reside en el asentamiento.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-042",
+    "titulo": "Aragón, art. 160-2 apartados 1 a 7: incrementos del 20 %, 300 € y 7,5 % de las deducciones",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean",
+    "citas": ["Aragón 160-2.1", "Aragón 160-2.2", "Aragón 160-2.3", "Aragón 160-2.4", "Aragón 160-2.5", "Aragón 160-2.6", "Aragón 160-2.7"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1602",
+    "depende_de": ["a1-024", "a1-025", "a1-026", "a1-027", "a1-031", "a1-032", "a1-036", "a1-041"],
+    "descripcion": "Aplicar los siete incrementos del régimen a las deducciones ya formalizadas: 20 % más en los arts. 110-2, 110-3 y 110-4; 300 € en lugar de 150 € en el art. 110-5; 7,5 % en lugar de 5 % en el art. 110-10; 20 % más en los dos tramos del art. 110-11 (apartados 6.1 y 6.2); y 20 % más en los límites del art. 110-17. La regla se aplica como modificación del importe ya calculado, no como una deducción nueva. Casos con decide: el tercer hijo da 500 € y con fiscalidad diferenciada 600 €, y el tramo reforzado de 600 € pasa a 720 €; el cuidado de dependientes da 150 € y en régimen 300 €; la vivienda rural da 452 € (5 % de 9.040) y en régimen 678 € (7,5 %); el tope de guardería de 250 € pasa a 300 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-043",
+    "titulo": "Aragón, art. 160-2 apartados 8 y 9: 600 € por residencia en asentamiento de rango X",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean",
+    "citas": ["Aragón 160-2.8", "Aragón 160-2.9"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/a1602",
+    "depende_de": ["a1-041"],
+    "descripcion": "Formalizar la deducción de 600 € por residencia en asentamientos rurales de riesgo extremo de despoblación (rango X), con el límite de base liquidable general más la del ahorro inferior a 35.000 € en individual y 50.000 € en conjunta, la base imponible del ahorro máxima de 4.000 € y la aplicación por cada contribuyente que cumpla los requisitos en tributación conjunta (apartado 8), más la fecha de efectos del apartado 9 (1 de enero de 2023). Es la deducción que la guía de la AEAT para 2025 rotula «por residencia en determinados municipios». Casos con decide: dos cónyuges en rango X en conjunta deducen 1.200 € y en individual 600 € cada uno; 35.000 € de base liquidable entran y 35.000,01 € no; una base del ahorro de 4.001 € deja la deducción en cero.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-044",
+    "titulo": "Aragón, DA 2.ª: medio de pago exigido a todas las deducciones",
+    "fichero": "LeyEspanola/Territorial/IRPFAragonFiscalidadDiferenciada.lean",
+    "citas": ["Aragón DA2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/bloque/da-4",
+    "depende_de": ["a1-041"],
+    "descripcion": "Formalizar la condición transversal de la disposición adicional segunda: las deducciones por cantidades satisfechas quedan condicionadas a que el pago se realice mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades financieras. Modelarla como campo del sujeto que, si es false, anula el importe de la deducción, y aplicarla en el desglose del art. 77. Casos con decide: 1.000 € de guardería pagados en efectivo dan 0 € y con tarjeta 150 €; el pago con cheque al portador no cumple; el pago por transferencia sí.",
+    "tamano": "S"
+  },
+  {
+    "id": "a1-045",
+    "titulo": "Aragón: total agregado del catálogo y cuota líquida autonómica del art. 77 LIRPF",
+    "fichero": "LeyEspanola/Territorial/IntegracionIRPFAutonomico.lean",
+    "citas": ["Aragón 110-2", "Aragón 110-3", "Aragón 110-4", "Aragón 110-5", "Aragón 110-6", "Aragón 110-7", "Aragón 110-8", "Aragón 110-9", "Aragón 110-10", "Aragón 110-11", "Aragón 110-12", "Aragón 110-13", "Aragón 110-14", "Aragón 110-16", "Aragón 110-17", "Aragón 110-19", "Aragón 110-20", "Aragón 110-21", "Aragón 110-22", "Aragón 160-2", "Aragón DA2", "LIRPF 77.1.b)", "LIRPF 77.2"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOA-d-2005-90006/texto/indice",
+    "depende_de": ["a1-024", "a1-025", "a1-026", "a1-027", "a1-028", "a1-029", "a1-030", "a1-031", "a1-032", "a1-033", "a1-034", "a1-035", "a1-036", "a1-037", "a1-038", "a1-039", "a1-040", "a1-041", "a1-042", "a1-043", "a1-044"],
+    "descripcion": "Aplicar a Aragón la misma integración que la tarea a1-022: desglose de las diecinueve deducciones vigentes con subtotal, resolución de las incompatibilidades (arts. 110-8, 110-9 y 110-19.4 entre sí; art. 110-16.3 con el 110-3 por el mismo hijo; art. 110-12 con la dación en pago) y aplicación del régimen de fiscalidad diferenciada y del medio de pago antes de restar de la cuota íntegra autonómica del art. 74 LIRPF. Debe cubrir también el caso de cuota líquida autonómica no negativa del art. 77.2. Casos con decide: una declaración aragonesa de 30.000 € de base con dos hijos y 250 € de guardería da el total del desglose; un contribuyente de rango X con base del ahorro de 5.000 € pierde los 600 € del art. 160-2.8; la cuota líquida nunca es negativa.",
+    "tamano": "M"
+  },
+  {
+    "id": "a1-046",
+    "titulo": "Pruebas adversariales de la capa autonómica de Andalucía y Aragón",
+    "fichero": "LeyEspanola/Pruebas/AdversarialesAndaluciaAragon.lean",
+    "citas": ["Andalucía 9", "Andalucía 10", "Andalucía 11", "Andalucía 16", "Andalucía 23", "Andalucía 23 bis", "Aragón 110-1", "Aragón 110-2", "Aragón 110-16", "Aragón 110-17", "Aragón 160-2.8"],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2021-17915/texto/indice",
+    "depende_de": ["a1-022", "a1-045"],
+    "descripcion": "Pruebas independientes de la unidad, al estilo de LeyEspanola/Pruebas/AdversarialesCCAA.lean, que hoy no menciona ninguna de las dos comunidades. Cubrir los bordes exactos de cada umbral de base (25.000/30.000, 80.000/100.000, 15.000/25.000, 23.000/35.000, 35.000/50.000 y 12.000/20.000/25.000 de la rejilla de libros de texto), los topes al céntimo, las incompatibilidades (arts. 11-12, 11-14, 16-17, 18.3-19 y 110-8/110-9/110-19.4), el efecto del régimen de fiscalidad diferenciada sobre cada deducción afectada y dos liquidaciones completas —una andaluza y otra aragonesa— calculadas a mano y comprobadas con decide. Casos: 25.000 € y 25.000,01 € de base en el art. 16; 1.200 € y 1.200,01 € de alquiler en el art. 10; 4.000 € y 4.001 € de base del ahorro en el art. 160-2.8; 12.000 € y 12.000,01 € de base conjunta en el art. 110-11.",
+    "tamano": "M"
+  }
+]

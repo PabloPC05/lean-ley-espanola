@@ -1,0 +1,457 @@
+[
+  {
+    "id": "a3-001",
+    "titulo": "Canarias: mínimos por ascendientes y por discapacidad del art. 18 quater, apartados Tres y Cuatro",
+    "fichero": "LeyEspanola/Territorial/MinimosIRPFCanarias.lean (nuevo)",
+    "citas": [
+      "[Canarias 18 quater Tres]",
+      "[Canarias 18 quater Cuatro]",
+      "[Canarias 18 quater Dos]",
+      "[LIRPF 59]",
+      "[LIRPF 60]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a1-11",
+    "depende_de": [],
+    "descripcion": "Definir `MinimosCanarias` con los dos apartados que hoy no se modelan: ascendientes (1.162 euros por ascendiente y 1.414 euros más si es mayor de 75) y discapacidad (3.030 y 9.090 euros del contribuyente, 3.030 por asistencia, y las mismas cuantías por ascendientes y descendientes con discapacidad, con su incremento de 3.030 por asistencia). Anadir `minimoPorAscendientes`, `minimoPorDiscapacidad` y `minimoPersonalYFamiliarCompleto`, que suma los cuatro apartados del art. 18 quater reutilizando `ParametrosIRPFAutonomico.minimoPersonalYFamiliarAutonomico` (IRPFAutonomico.lean:277) sin tocar el registro compartido. Casos con decide: contribuyente de 80 años con dos ascendientes de 80 y 50 años (1.162 + 1.414 + 1.162); discapacidad del 33 % frente al 65 % frente al 65 % con asistencia (3.030 / 9.090 / 12.120); descendiente con discapacidad del 65 % que además es menor de 3 años (se acumulan 2.828 y 9.090); y teorema de conservación: sin ascendientes ni discapacidad el mínimo completo coincide con el que ya calcula el modulo actual.",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-002",
+    "titulo": "Canarias: núcleo del sujeto autonómico y deducciones por donaciones (arts. 3 y 4)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)",
+    "citas": [
+      "[Canarias 3.1]",
+      "[Canarias 3.2]",
+      "[Canarias 4.1]",
+      "[Canarias 4.2]",
+      "[Ley22/2009 46.1.c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a3",
+    "depende_de": [],
+    "descripcion": "Crear el fichero con el sujeto propio de la capa canaria (`SujetoCanarias`: edad, base imponible general y del ahorro, tributación conjunta, importes de gasto por concepto, número de descendientes y banderas de hecho) y las dos piezas que faltan en el motor comun: `LimiteDeCuota` (porcentaje de la cuota integra autonómica, declarado en puntos basicos) e `importeConLimiteDeCuota`, que toma el mínimo entre el importe de la deducción, su tope absoluto y el porcentaje de la cuota. Formalizar el art. 3 (10 % de donaciones ecologicas, límite del 10 % de la cuota y tope de 150 euros, con las letras a y b como tipo inductivo `EntidadDonatariaEcologica`) y el art. 4 (20 %, límite del 10 % y tope de 150 euros, con las tres clases de donatario de las letras a, b y c). Casos con decide: donación de 1.000 euros con cuota integra de 2.000 euros del art. 3 (150, tope absoluto); la misma donación con cuota de 800 euros (80, límite de cuota); donación de 2.000 euros al patrimonio histórico con cuota de 1.000 euros (150); donación a una entidad no inscrita en el Registro Canario de BIC (0).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-003",
+    "titulo": "Canarias: donaciones culturales, deportivas y de investigación (art. 4 bis) y donaciones a entidades sin ánimo de lucro (art. 4 ter)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)",
+    "citas": [
+      "[Canarias 4 bis]",
+      "[Canarias 4 ter.1]",
+      "[Canarias 4 ter.2]",
+      "[Canarias 4 ter.3]",
+      "[Canarias 5 c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a4-2",
+    "depende_de": [
+      "a3-002"
+    ],
+    "descripcion": "Anadir al fichero de a3-002: el art. 4 bis con el 15 % y el límite del 5 % de la cuota integra, y con la base maxima propia de cada letra (50.000 euros en a, d, e y f; 3.000 en b y c), de modo que el importe se calcule sobre la base acotada; y el art. 4 ter con la escala 20 % hasta 150 euros, 15 % del resto y 17,5 % del resto cuando se repite el donativo en los dos periodos anteriores con la misma entidad, la base limitada al 10 % de la base liquidable y la incompatibilidad con los arts. 3 y 4 bis. Formalizar además la regularización del art. 5.c) (revocación de la donación: ingreso de las cuotas disfrutadas en el ejercicio de la revocación). Casos con decide: donativo de 1.000 euros sin recurrencia (157,50: 30 + 127,50) y con recurrencia (178,75: 30 + 148,75); donativo de 80.000 euros del art. 4 bis letra a) (base acotada a 50.000, deducción 7.500, recortada al 5 % de la cuota si esta es menor); donativo de 1.000 euros con base liquidable de 5.000 euros (base limitada a 500, deducción 120); revocación de un donativo de 1.000 euros (ingreso de 157,50).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-004",
+    "titulo": "Canarias: restauración de bienes de interés cultural (art. 6) y límite conjunto del art. 14 quater",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean (nuevo)",
+    "citas": [
+      "[Canarias 6]",
+      "[Canarias 6 a)]",
+      "[Canarias 6 b)]",
+      "[Canarias 14 quater]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a6",
+    "depende_de": [
+      "a3-002"
+    ],
+    "descripcion": "Formalizar el 10 % de las cantidades destinadas a restauración, rehabilitación o reparación de bienes de interes cultural, con el límite del 10 % de la cuota integra y las dos condiciones del artículo como predicados (inscripción en el Registro Canario de BIC y autorización de las obras por el organo competente), y el art. 14 quater, que limita al 15 % de la cuota integra la suma de las deducciones de los arts. 6, 14, 14 bis y 14 ter. Casos con decide: 20.000 euros de obras con cuota integra de 10.000 (1.000, límite de cuota); 20.000 euros con cuota de 4.000 (400); obras sin autorización (0); suma de 8.000 euros de deducciones de los cuatro artículos con cuota de 10.000 (recorte a 1.500).",
+    "tamano": "S"
+  },
+  {
+    "id": "a3-005",
+    "titulo": "Canarias: discapacidad del hijo nacido (art. 10.1.b), prorrateo y tope de guardería por hijo (arts. 10.1.c-e y 12.1-12.3)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)",
+    "citas": [
+      "[Canarias 10.1.b)]",
+      "[Canarias 10.1.c)]",
+      "[Canarias 10.1.d)]",
+      "[Canarias 10.1.e)]",
+      "[Canarias 12.1]",
+      "[Canarias 12.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a10",
+    "depende_de": [
+      "a3-002"
+    ],
+    "descripcion": "Completar el art. 10: escala paralela por discapacidad del hijo nacido o adoptado (600 euros por el primero y segundo con discapacidad igual o superior al 65 % y 1.100 euros por el tercero y posteriores, con la condición de que sobrevivan los anteriores con discapacidad), con los campos `hijosNacidosConDiscapacidad` y `ordenDelPrimerNacidoConDiscapacidad`; prorrateo por partes iguales entre progenitores del art. 10.1.c); y las reglas de cómputo del orden (10.1.d) y de convivencia de los hijos internados (10.1.e) como predicados. Completar el art. 12: aplicar el tope de 530 euros a cada descendiente menor de tres años y no a la deducción entera, y prorratear por meses cuando el niño cumple los tres años dentro del periodo. Casos con decide: dos hijos, el segundo con discapacidad del 65 % (265 + 265 + 600); parto de mellizos con discapacidad del 65 % (1.200); guardería de dos hijos con 3.000 euros cada uno (1.060, frente a los 530 que da hoy el modelo); niño que cumple tres años el 30 de septiembre (9/12 del tope); declaración individual con dos progenitores con derecho (mitad).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-006",
+    "titulo": "Canarias: discapacidad y mayores de 65 (art. 11), acogimiento de menores (art. 11 bis) y familias monoparentales (art. 11 ter)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)",
+    "citas": [
+      "[Canarias 11.1.a)]",
+      "[Canarias 11.1.b)]",
+      "[Canarias 11.2]",
+      "[Canarias 11 bis.1]",
+      "[Canarias 11 bis.2]",
+      "[Canarias 11 bis.3]",
+      "[Canarias 11 ter.1]",
+      "[Canarias 11 ter.2]",
+      "[Canarias 11 ter.3]",
+      "[Canarias 11 ter.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a11",
+    "depende_de": [
+      "a3-005"
+    ],
+    "descripcion": "Formalizar el art. 11 (400 euros por contribuyente con discapacidad igual o superior al 33 % y 160 euros por mayor de 65, compatibles entre si, con el límite de rentas de 46.455 y 61.770 euros), el art. 11 bis (330 euros por menor en acogimiento familiar de urgencia, temporal o permanente, prorrateado por meses si la convivencia es inferior al periodo, sin deducción si hay adopción en el ejercicio y prorrateo entre contribuyentes con derecho) y el art. 11 ter (133 euros para el titular de familia monoparental, con el concepto de descendiente de las letras a, b y c, la asimilación de tutela y acogimiento, el umbral de 8.000 euros de rentas del descendiente, la regla de convivencia con descendientes que no dan derecho y la alteración de la situación familiar en el periodo). Casos con decide: contribuyente de 70 años con discapacidad del 40 % (560); con rentas de 46.456 euros (0); dos menores acogidos seis meses (330); menor adoptado en el ejercicio (0); monoparental con un hijo de 25 años con rentas de 9.000 euros (0); monoparental que convive con un ascendiente que genera mínimo (133).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-007",
+    "titulo": "Canarias: familia numerosa con discapacidad (art. 13.1, párrafo segundo) y prorrateo del art. 13.2",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)",
+    "citas": [
+      "[Canarias 13.1]",
+      "[Canarias 13.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a13",
+    "depende_de": [
+      "a3-005"
+    ],
+    "descripcion": "Anadir las cuantías reforzadas del art. 13.1 cuando un cónyuge o un descendiente a quien se aplique el mínimo personal y familiar tenga discapacidad igual o superior al 65 % (1.326 euros en categoría general y 1.459 en especial, frente a 597 y 796), el prorrateo del segundo parrafo del art. 13.2 entre los contribuyentes con quienes conviva la familia numerosa y un teorema de compatibilidad con la deducción por nacimiento o adopción. Casos con decide: familia numerosa especial con un hijo del 65 % (1.459); general sin discapacidad (597); dos contribuyentes que conviven con la familia numerosa (298,50 cada uno); familia numerosa especial con dos hijos del 65 % (1.459, no 2.918: la cuantía no se multiplica).",
+    "tamano": "S"
+  },
+  {
+    "id": "a3-008",
+    "titulo": "Canarias: estudios superiores y no superiores (arts. 7 y 7 bis) y traslado de residencia a otra isla (art. 8)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasFamilia.lean (nuevo)",
+    "citas": [
+      "[Canarias 7.1.a)]",
+      "[Canarias 7.1.b)]",
+      "[Canarias 7.2]",
+      "[Canarias 7.3]",
+      "[Canarias 7.4]",
+      "[Canarias 7 bis]",
+      "[Canarias 8.1]",
+      "[Canarias 8.2]",
+      "[Canarias 8.3]",
+      "[Canarias 8.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a7",
+    "depende_de": [
+      "a3-005"
+    ],
+    "descripcion": "Formalizar el art. 7 (1.800 euros por descendiente menor de 25 años que curse estudios superiores fuera de la isla y 900 euros si cursa en la misma isla trasladando el domicilio, con el ejercicio de inicio del curso, las cuatro exclusiones del art. 7.3 y la preferencia del art. 7.4), el art. 7 bis (133 euros por el primer descendiente y 66 por cada uno de los restantes, con el límite de rentas de 46.455 y 61.770 euros) y el art. 8 (300 euros por trasladar la residencia a otra isla para trabajar, en el ejercicio del traslado y en el siguiente, con la integración del art. 8.3 y el límite de rentas del art. 8.4). Casos con decide: dos hijos estudiando fuera de la isla (3.600); hijo en la misma isla sin traslado de domicilio (0); contribuyente con rentas de 47.000 euros (0 en los tres artículos); descendiente con rentas de 8.500 euros (0); traslado de isla en 2025 con permanencia de un año (300 en 2025 y 300 en 2026, 0 en 2027).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-009",
+    "titulo": "Canarias: inversión en vivienda habitual (art. 14) y rehabilitación energética (art. 14 bis)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasVivienda.lean (nuevo)",
+    "citas": [
+      "[Canarias 14]",
+      "[Canarias 14 bis.1]",
+      "[Canarias 14 bis.2]",
+      "[Canarias 14 bis.3]",
+      "[Canarias 14 bis.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a14",
+    "depende_de": [
+      "a3-002"
+    ],
+    "descripcion": "Formalizar el art. 14 con los tramos por renta (5 % si la renta es inferior a 26.035 euros, 3,5 % si es igual o superior a 26.035 e inferior a 46.455) y las dos escalas paralelas para menores de 40 años (5,5 % y 4 %), sobre una base maxima de 6.000 euros, con la remisión a los requisitos del art. 68.1 de la LIRPF en la redacción vigente el 1 de enero de 2012 como campo del sujeto; y el art. 14 bis con el 12 %, el límite del 10 % de la cuota integra, la acreditación por certificados de calificación energetica y la exclusión de mobiliario y electrodomesticos. Casos con decide: renta de 30.000 euros y base de 6.000 (210); el mismo contribuyente con 39 años (240); renta de 26.035 euros exactos (210, tramo superior); base de 9.000 euros (se acota a 6.000: 210); obras de 20.000 euros del art. 14 bis con cuota de 30.000 (2.400) y con cuota de 5.000 (500, límite de cuota).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-010",
+    "titulo": "Canarias: obras de adecuación por discapacidad (art. 14 ter), arrendamiento por dación en pago (art. 15 bis) y adecuación de inmueble arrendado (art. 15 ter)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasVivienda.lean (nuevo)",
+    "citas": [
+      "[Canarias 14 ter.1]",
+      "[Canarias 14 ter.2]",
+      "[Canarias 14 ter.3]",
+      "[Canarias 14 ter.4]",
+      "[Canarias 14 ter.5]",
+      "[Canarias 14 ter.6]",
+      "[Canarias 15 bis]",
+      "[Canarias 15 ter.1]",
+      "[Canarias 15 ter.3]",
+      "[Canarias 15 ter.6]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a14ter",
+    "depende_de": [
+      "a3-009"
+    ],
+    "descripcion": "Formalizar el art. 14 ter (14 % de las obras estrictamente necesarias de adecuación de la vivienda habitual, 18 % si el contribuyente o el familiar con discapacidad es mayor de 65 años, con el umbral de 35.735 euros de rentas del familiar, base maxima de 15.000 euros y prorrateo del apartado 6), el art. 15 bis (25 % del alquiler vinculado a operaciones de dación en pago, con tope de 1.200 euros y renta no superior a 46.455 euros) y el art. 15 ter (10 % de los gastos de adecuación del inmueble arrendado, con tope de 150 euros por inmueble y contribuyente, prorrateo por cuota de propiedad e incompatibilidad con el art. 15 quater). Casos con decide: obras de 20.000 euros con contribuyente de 70 años (2.700: 15.000 al 18 %); con 45 años y discapacidad del 65 % (2.100); familiar con rentas de 36.000 euros (0); alquiler de dación de 6.000 euros (1.200); alquiler de dación con renta de 47.000 euros (0); gastos de adecuación de 2.000 euros (150).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-011",
+    "titulo": "Canarias: inversión en acciones de nuevas entidades (art. 9) y primas de seguros de impago (art. 15 quater)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasRentas.lean (nuevo)",
+    "citas": [
+      "[Canarias 9.1]",
+      "[Canarias 9.2]",
+      "[Canarias 9.3]",
+      "[Canarias 9.4]",
+      "[Canarias 9.5]",
+      "[Canarias 15 quater]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a9",
+    "depende_de": [
+      "a3-002"
+    ],
+    "descripcion": "Formalizar el art. 9 (20 % de las cantidades invertidas en acciones o participaciones de nuevas entidades con tope de 4.000 euros, 30 % con tope de 6.000 en sociedades creadas o participadas por universidades o centros de investigación, y la extensión del apartado 5 a las sociedades creadas a partir de patentes, ambas de la redacción de la Ley 9/2025 con efectos desde el 1 de enero de 2025), con las diez condiciones del apartado 3 como predicados del sujeto; y el art. 15 quater (75 % de las primas de seguros de credito con tope de 150 euros y las cinco condiciones de las letras a a e, entre ellas que el importe mensual no supere 800 euros). Casos con decide: inversión de 25.000 euros (4.000); inversión de 25.000 en una sociedad de base tecnológica universitaria (6.000); inversión de 10.000 euros sin actividad económica (0); prima de 400 euros (150); arrendamiento de 900 euros mensuales (0); contrato de once meses (0).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-012",
+    "titulo": "Canarias: puesta en arrendamiento (art. 16), desempleados (art. 16 bis), gasto de enfermedad (art. 16 ter), familiares con discapacidad (art. 16 quater) y empleados de hogar (art. 16 quinquies)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasRentas.lean (nuevo)",
+    "citas": [
+      "[Canarias 16]",
+      "[Canarias 16 bis]",
+      "[Canarias 16 ter]",
+      "[Canarias 16 quater]",
+      "[Canarias 16 quinquies]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a16",
+    "depende_de": [
+      "a3-011"
+    ],
+    "descripcion": "Formalizar las cinco deducciones que faltan del capítulo: art. 16 (1.000 euros por inmueble que estaba vacío o imputado como renta inmobiliaria el periodo anterior y se arrienda, con los requisitos de duración de tres años, arrendatario no pariente y máximo de cinco inmuebles), art. 16 bis (120 euros por desempleo de más de seis meses con rendimientos del trabajo entre 11.200 y 22.000 euros), art. 16 ter (12 % de honorarios sanitarios y de aparatos y complementos, con topes de 500 y 700 euros, 100 más con discapacidad, y límite de rentas), art. 16 quater (600 euros por descendiente o ascendiente con discapacidad igual o superior al 65 % que genere mínimo por discapacidad, con límite de rentas) y art. 16 quinquies (20 % de las cuotas de la Seguridad Social de un empleado de hogar, con un máximo de 500 euros anuales con independencia del número de personas contratadas, los tres supuestos de acceso de las letras a, b y c y la atribución del apartado 3). Casos con decide: un inmueble vacío arrendado (1.000); seis inmuebles (0); inmueble que ya estuvo arrendado el periodo anterior (0); desempleado ocho meses con 15.000 euros de rendimientos (120); desempleado con 23.000 euros (0); gastos médicos de 6.000 euros (500 individual, 700 conjunta); dos familiares con discapacidad del 65 % (1.200); cuotas de 1.800 euros de empleado de hogar (360); cuotas de 3.000 euros (500 por el tope anual, que no depende del número de personas contratadas); dos empleados de hogar con 3.000 euros de cuotas cada uno (500, no 1.000).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-013",
+    "titulo": "Canarias: reglas de cierre del capítulo (arts. 2.3, 2.4, 17 y 18) e integración en la cuota líquida",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanariasLimites.lean (nuevo)",
+    "citas": [
+      "[Canarias 2.3]",
+      "[Canarias 2.4]",
+      "[Canarias 17]",
+      "[Canarias 18.1]",
+      "[Canarias 18.2]",
+      "[Canarias 18.3]",
+      "[LIRPF 73]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a18",
+    "depende_de": [
+      "a3-001",
+      "a3-004",
+      "a3-005",
+      "a3-006",
+      "a3-007",
+      "a3-008",
+      "a3-009",
+      "a3-010",
+      "a3-011",
+      "a3-012"
+    ],
+    "descripcion": "Definir `deduccionesCanarias` (lista de las deducciones aplicables al sujeto) y `cuotaTrasDeduccionesCanarias`, que aplica el tope del art. 18.1 (la suma no puede superar la cuota integra autonómica), el límite conjunto del art. 14 quater (15 % de la cuota para los arts. 6, 14, 14 bis y 14 ter) y la minoración de bases del art. 18.3 (ayudas públicas); el predicado de exclusividad del art. 18.2 (un bien, una sola deducción del capitulo); las reglas de tributación conjunta del art. 2.3 (se imputan las deducciones de cada contribuyente como si fuera individual y los límites se refieren a la cuota conjunta); y la del art. 2.4 (unidad familiar con un miembro en otra comunidad: se aplica el TR canario si el residente en Canarias tiene la mayor base liquidable). Casos con decide: cuota de 1.000 euros y deducciones de 1.200 (cuota liquida 0, no negativa); dos contribuyentes en conjunta que deducen 300 cada uno con cuota conjunta de 400 (recorte a 400); matrimonio con un cónyuge residente en Madrid y mayor base liquidable (0 de deducciones canarias); el mismo matrimonio con la mayor base liquidable en el cónyuge canario (deducciones integras).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-014",
+    "titulo": "Canarias: corregir el límite de la tributación conjunta del alquiler (art. 15.1.a)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "[Canarias 15.1.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a15",
+    "depende_de": [],
+    "descripcion": "El art. 15.1.a) fija el límite de rentas en 46.455 euros y anade que ese importe se incrementa en 15.000 euros en tributación conjunta: 61.455 euros. La instancia `canarias` del fichero pone 61.770 euros en las tres variantes del campo `alquiler` (lineas 1095, 1099 y 1103), que es el límite de los arts. 10.2 y 12.2 y no el del art. 15. Sustituir los tres literales por `eurosConCentimos 61455 0`, anadir el caso con decide que separa 61.455 de 61.770 (base imponible de 61.600 euros en conjunta: hoy deduce 740 y debe deducir 0) y citar el artículo en el docstring de la instancia. Solo se tocan esos tres literales y el docstring: coordinar con quien este editando el fichero.",
+    "tamano": "S"
+  },
+  {
+    "id": "a3-015",
+    "titulo": "Cantabria: sujeto autonómico, cuarta variante del alquiler (art. 2.1.a) y deducción por nacimiento en los tres ejercicios (art. 2.10)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.1.a)]",
+      "[Cantabria 2.1.b)]",
+      "[Cantabria 2.10]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [],
+    "descripcion": "Crear el fichero con `SujetoCantabria` (base liquidable tras el mínimo personal y familiar, base imponible, año del nacimiento y del traslado, hijos en el mínimo familiar, banderas de discapacidad y de municipio en riesgo de despoblamiento) y formalizar: la cuarta variante del art. 2.1.a) («menos de cuarenta años y con dos o más hijos incluidos en su mínimo familiar»), con el campo `hijosEnMinimoFamiliar`; y el art. 2.10 en los tres ejercicios (1.400 euros en el año del nacimiento y en los dos siguientes, prorrateado por mitad en declaración individual). Casos con decide: cantabro de 38 años con dos hijos en el mínimo familiar y 4.000 euros de alquiler (300, hoy 0); el mismo con un solo hijo (0); nacido en 2023 (1.400 en 2025); nacido en 2022 (0 en 2025); nacimiento en 2025 con dos progenitores que declaran individualmente (700 cada uno).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-016",
+    "titulo": "Cantabria: cuidado de familiares (art. 2.2), acogimiento familiar (art. 2.5) y familias monoparentales (art. 2.9)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.2]",
+      "[Cantabria 2.2.a)]",
+      "[Cantabria 2.2.b)]",
+      "[Cantabria 2.5]",
+      "[Cantabria 2.9]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-015"
+    ],
+    "descripcion": "Formalizar el art. 2.2 (100 euros por cada descendiente menor de tres años, ascendiente mayor de setenta y familiar con discapacidad igual o superior al 65 %, con la convivencia de más de 183 días -excepto para los menores de tres años-, el límite de 6.000 euros de rentas brutas o 1,5 veces el IPREM con discapacidad, y la incompatibilidad con el art. 2.10 que no alcanza a los ascendientes ni a los familiares con discapacidad), el art. 2.5 (acogimiento familiar de menores previamente seleccionados por la entidad pública de protección, sin parentesco y sin adopción en el periodo) y el art. 2.9 (200 euros para el titular de familia monoparental, con el concepto de las letras a y b y el umbral de 31.485 euros de base liquidable tras el mínimo). El importe del art. 2.5 no lo pública el bloque consolidado del BOE: verificar la cuantía en el BOC de Cantabria antes de fijarla y, hasta entonces, dejarla como parametro con la nota SIN VERIFICAR. Casos con decide: dos descendientes menores de tres años (200); ascendiente de 80 años que convive 200 días y tiene rentas de 5.000 euros (100); familiar con discapacidad del 70 % con rentas de 10.000 euros (100, por el 1,5 del IPREM); descendiente menor de tres años que también genera la deducción del art. 2.10 (solo una de las dos); monoparental con base liquidable de 31.486 euros (0).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-017",
+    "titulo": "Cantabria: gastos de educación (art. 2.13) y ayuda doméstica (art. 2.14)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.13]",
+      "[Cantabria 2.14]",
+      "[Cantabria 2.14.a)]",
+      "[Cantabria 2.14.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-015"
+    ],
+    "descripcion": "Formalizar el art. 2.13 en su redacción de la Ley de Cantabria 3/2024 (100 % de las cantidades satisfechas por libros de texto de las ensenanzas obligatorias y 15 % de la ensenanza de idiomas como actividad extraescolar, con un máximo de 200 euros por unidad familiar y prorrateo por mitad en declaración individual, con la base acreditada por factura y medios de pago tasados) y el art. 2.14 (20 % de las cuotas a la Seguridad Social de un empleado de hogar, con tope de 300 euros y los dos requisitos de las letras a y b sobre titularidad del hogar familiar y alta en el sistema especial). Casos con decide: 180 euros de libros y 200 de idiomas (30 + 180 = 210, recortado a 200); declaración individual del mismo caso (100); solo 100 euros de idiomas (15); cuotas de 1.800 euros (300 por el tope); contribuyente que no es el titular del hogar (0).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-018",
+    "titulo": "Cantabria: obras de mejora (art. 2.3), traslado por motivos laborales (art. 2.11.3), residencia en municipio en despoblamiento (art. 2.11.5) y viviendas vacías (art. 2.17)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabriaVivienda.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.3]",
+      "[Cantabria 2.11.3]",
+      "[Cantabria 2.11.5]",
+      "[Cantabria 2.17]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-015"
+    ],
+    "descripcion": "Formalizar el art. 2.3 (15 % de las cantidades satisfechas en obras de mejora, con las cuatro clases de obra de las letras a a d como tipo inductivo `ClaseDeObra`), el art. 2.11.3 (500 euros por trasladar la residencia a un municipio en riesgo de despoblamiento por motivos laborales, en el ejercicio del cambio y en el siguiente, con integración si se incumple la permanencia), el art. 2.11.5 (20 % de la cuota integra autonómica hasta 500 euros para el menor de 40 años con residencia habitual todo el año en esos municipios, aplicable por cada contribuyente en conjunta) y el art. 2.17 (500 euros por cada vivienda vacia al menos un año que se destine al arrendamiento, con prorrateo por cuota de propiedad y los requisitos de las letras a a d: duración de tres años, arrendatario no pariente hasta el tercer grado, precio no superior a 1.000 euros y máximo de tres viviendas). Casos con decide: obras de 10.000 euros (1.500); obra de la letra d) con certificado de telecomunicaciones (1.500); traslado en 2025 (500 en 2025 y 500 en 2026); menor de 40 años con cuota de 3.000 euros (500); cuatro viviendas vacias arrendadas (1.500, tope de tres); vivienda arrendada a un hermano (0).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-019",
+    "titulo": "Cantabria: guardería en municipio en despoblamiento (art. 2.11.2) y traslado por razón de estudios (art. 2.11.4)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabriaFamiliaYDespoblamiento.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.11.2]",
+      "[Cantabria 2.11.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-018"
+    ],
+    "descripcion": "Formalizar el art. 2.11.2 (30 % de los gastos de guardería con tope de 600 euros por hijo menor de tres años cuando la vivienda habitual esta en un municipio en riesgo de despoblamiento, incompatible con el art. 2.8) y el art. 2.11.4 (200 euros por cada hijo estudiante menor de 25 años con rentas inferiores a 8.000 euros que curse bachillerato, formación profesional o ensenanzas universitarias fuera del municipio, prorrateado por mitad en declaración individual). Casos con decide: dos hijos en guardería con 3.000 euros cada uno en municipio despoblado (1.200); el mismo caso fuera de esos municipios (600, por el art. 2.8); un hijo en guardería en municipio despoblado con gasto de 1.500 euros (450); dos hijos estudiando fuera del municipio (400); tres hijos estudiantes (600); hijo con rentas de 8.000 euros (0).",
+    "tamano": "S"
+  },
+  {
+    "id": "a3-020",
+    "titulo": "Cantabria: donativos (art. 2.4), inversión en nuevas entidades (art. 2.6), gastos de enfermedad (art. 2.7) y economía social (art. 2.12)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabriaPatrimonioYEmpresa.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.4]",
+      "[Cantabria 2.6]",
+      "[Cantabria 2.7]",
+      "[Cantabria 2.12]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-015"
+    ],
+    "descripcion": "Formalizar el art. 2.4 (15 % de los donativos a fundaciones domiciliadas en Cantabria que cumplan la Ley 50/2002, al Fondo Cantabria Coopera y a asociaciones de apoyo a personas con discapacidad), el art. 2.6 (15 % de la inversión en acciones de nuevas entidades con tope de 1.000 euros, las seis condiciones de las letras a a f del apartado 3 y la perdida del beneficio del apartado 4), el art. 2.7 (10 % de honorarios profesionales sanitarios con topes de 500 y 700 euros, 100 más con discapacidad igual o superior al 65 %) y el art. 2.12 (20 % de aportaciones a entidades de la economía social, 50 % de donaciones para actividad económica y 25 % para fomento y difusión, con límite conjunto de 3.000 euros y las incompatibilidades del apartado 9 con los arts. 2.4 y 2.6). Casos con decide: donativo de 1.000 euros (150); inversión de 8.000 euros (1.000 por el tope); inversión sin incremento de plantilla (0); gastos médicos de 6.000 euros (500) y el mismo caso con discapacidad del 65 % (600); economía social de 20.000 euros al 20 % (3.000 por el tope conjunto); donación de 1.000 euros que también se deduce por el art. 2.4 (solo una).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-021",
+    "titulo": "Cantabria: inversiones de nuevos contribuyentes procedentes del extranjero (art. 2.15) y gastos de desplazamiento de nuevos residentes (art. 2.16)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabriaPatrimonioYEmpresa.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2.15]",
+      "[Cantabria 2.16]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-020"
+    ],
+    "descripcion": "Formalizar el art. 2.15 (20 % del valor de adquisición de inmuebles no destinados a vivienda o vivienda turistica, valores de renta fija y participaciones, para quien se convierta en contribuyente en Cantabria, con los requisitos de las letras a a d del apartado 2 -incluidos el mantenimiento de seis años, con reinversión en el mes siguiente, y la residencia fiscal en Cantabria hasta el ultimo ejercicio del periodo-, la aplicación en el ejercicio y los cinco siguientes y la incompatibilidad con el art. 2.6) y el art. 2.16 (10 % de los gastos de desplazamiento con tope de 1.000 euros o 25 % con tope de 1.500 si el traslado es por motivos laborales, con los gastos de viaje, escolarización y arrendamiento del apartado 5, el requisito de no haber residido en Cantabria los cuatro años anteriores y la permanencia de tres). Casos con decide: inmueble de 200.000 euros (40.000, acotado a la cuota integra autonómica); valores de una entidad sin domicilio en Cantabria (0); gastos de 6.000 euros por motivos laborales (1.500); los mismos gastos sin motivo laboral (600); traslado con residencia previa en Cantabria hace dos años (0); perdida de la residencia en el tercer año (regularización integra).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-022",
+    "titulo": "Cantabria: incompatibilidades, tope de la cuota íntegra autonómica e integración en la cuota líquida",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabriaLimites.lean (nuevo)",
+    "citas": [
+      "[Cantabria 2]",
+      "[Cantabria 2.11]",
+      "[Ley22/2009 46.1.c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCT-c-2008-90028/texto/bloque/a2",
+    "depende_de": [
+      "a3-015",
+      "a3-016",
+      "a3-017",
+      "a3-018",
+      "a3-019",
+      "a3-020",
+      "a3-021"
+    ],
+    "descripcion": "Definir `deduccionesCantabria` y `cuotaTrasDeduccionesCantabria`, que suman las deducciones del art. 2 aplicando sus incompatibilidades (2.1 con 2.11.1, 2.8 con 2.11.2, 2.2 con 2.10 salvo ascendientes y discapacidad, 2.12 con 2.4 y 2.6, 2.15 con 2.6) por la regla del primer tramo que cumple, y acotan la suma a la cuota integra autonómica. Docstring con la cita [Cantabria 2] y la estructura del artículo; casos con decide: cuota de 1.000 euros con deducciones de 1.500 (minoración de 1.000, cuota liquida 0); familia con guardería en municipio despoblado (solo el 30 % del art. 2.11.2); pareja con acogimiento y nacimiento del mismo menor (solo una); contribuyente con economía social y donativo a la misma entidad (solo una).",
+    "tamano": "M"
+  },
+  {
+    "id": "a3-023",
+    "titulo": "Canarias: citar el art. 17 en `Sujeto.baseImponible` y fijar el significado de «renta»",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "[Canarias 17]",
+      "[LIRPF 47.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a17",
+    "depende_de": [],
+    "descripcion": "El art. 17 del TR canario define «renta» a efectos de las deducciones autonómicas como la base imponible general más la del ahorro. La definición esta implementada en `Sujeto.baseImponible` (linea 346) pero la declaración no la cita. Anadir la cita [Canarias 17] al docstring, un teorema que fije que restar el mínimo personal y familiar no altera esa magnitud y un caso con decide con base general de 20.000 y del ahorro de 6.000 (26.000). Solo docstring, cita y teoremas: no cambiar la definición.",
+    "tamano": "S"
+  },
+  {
+    "id": "a3-024",
+    "titulo": "Pruebas adversariales conjuntas de Canarias y Cantabria",
+    "fichero": "LeyEspanola/Pruebas/AdversarialesIRPFCanariasCantabria.lean (nuevo)",
+    "citas": [
+      "[Canarias 18]",
+      "[Canarias 18 bis]",
+      "[Canarias 18 quater]",
+      "[Canarias 10]",
+      "[Cantabria 1]",
+      "[Cantabria 2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOC-j-2009-90008/texto/bloque/a18bis",
+    "depende_de": [
+      "a3-001",
+      "a3-002",
+      "a3-003",
+      "a3-004",
+      "a3-005",
+      "a3-006",
+      "a3-007",
+      "a3-008",
+      "a3-009",
+      "a3-010",
+      "a3-011",
+      "a3-012",
+      "a3-013",
+      "a3-014",
+      "a3-015",
+      "a3-016",
+      "a3-017",
+      "a3-018",
+      "a3-019",
+      "a3-020",
+      "a3-021",
+      "a3-022",
+      "a3-023"
+    ],
+    "descripcion": "Fichero de pruebas que cruce escala, mínimos y deducciones de las dos comunidades: 60 a 80 `example ... := by decide` y 6 a 10 teoremas. Casos de frontera: 13.748 y 123.745 euros en la escala canaria, 13.000 y 90.000 en la cantabra; límites de renta exactos y un centimo por encima (46.455, 46.456, 61.455, 61.770); topes por hijo de guardería; discapacidad del 32, 33, 64 y 65 por ciento; incompatibilidades del art. 2 de Cantabria y del art. 18.2 canario. Teoremas: la cuota liquida autonómica nunca es negativa; subir la base imponible no aumenta la cuota liquida; la suma de deducciones aplicadas nunca supera la cuota integra; y la cuota de Canarias con la escala de 2025 es menor que con la tabla de 2024 para las mismas bases (17,08 euros de diferencia con 30.000 euros y un descendiente).",
+    "tamano": "M"
+  }
+]

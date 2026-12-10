@@ -1,0 +1,211 @@
+[
+  {
+    "id": "l1-001",
+    "titulo": "Art. 7: redacción aplicable en 2025 (LO 1/2025) y letra k)",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "LIRPF 7.k)",
+      "LIRPF 7.k), párrafo 2.º"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a7",
+    "depende_de": [],
+    "descripcion": "Añadir a `Criterios` un campo que seleccione la redacción del art. 7 aplicable al período: la anterior a la LO 1/2025 y la vigente desde el 3-4-2025 (DF 38.1 LO 1/2025), con la lectura alternativa de que el art. 10.2 LGT la difiere a los períodos que se inicien después. Aplicarlo en `importeExentoAnualidadAlimentos`: con la redacción anterior sólo está exenta la anualidad por decisión judicial; con la nueva, también la del convenio regulador del art. 90 CC aprobado judicialmente, formalizado ante el letrado de la Administración de Justicia o en escritura pública. Casos con `decide`: anualidad de 12.000 € por convenio en escritura pública de marzo de 2025 → 0 con la redacción anterior y 12.000 con la vigente; anualidad por decisión judicial → 12.000 con las dos. Docstring con `Interpretación:` y `Fuente:` (LO 1/2025, DF 38.1; LGT art. 10.2; BOE-A-2025-76).",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-002",
+    "titulo": "Art. 7.d) y 7.e): convivencia de las dos redacciones de 2025",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "LIRPF 7.d)",
+      "LIRPF 7.d), párrafo 2.º",
+      "LIRPF 7.d), párrafo 3.º",
+      "LIRPF 7.e)",
+      "LIRPF 7.e), párrafo 2.º"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a7",
+    "depende_de": [
+      "l1-001"
+    ],
+    "descripcion": "Aplicar el criterio de redacción de l1-001 a las letras d) y e): con la redacción anterior a la LO 1/2025 no hay exención del acuerdo de mediación ni del párrafo de conciliación del art. 63 LRJS, y el párrafo del despido colectivo se remite al art. 51 ET y al art. 52.c) ET con la redacción entonces vigente. Mantener el tope de 180.000 € y la exclusión de lo pactado en convenio en las dos redacciones. Casos con `decide`: indemnización de 10.000 € por acuerdo de mediación con tercero neutral y escritura pública de febrero de 2025 → 0 con la redacción anterior, 8.000 con la vigente si la valoración del anexo es 8.000; indemnización por despido de 100.000 € con límite obligatorio de 33.000 € → 180.000 sólo si el límite del improcedente lo permite. `Fuente:` LO 1/2025 DF 14.1 y DF 38.1.",
+    "tamano": "M"
+  },
+  {
+    "id": "l1-003",
+    "titulo": "Puente de sujeción: contribuyente, residencia y hecho imponible",
+    "fichero": "LeyEspanola/IRPF/IntegracionSujecion.lean",
+    "citas": [
+      "LIRPF 6.1",
+      "LIRPF 8.1.a)",
+      "LIRPF 8.1.b)",
+      "LIRPF 8.2",
+      "LIRPF 8.3",
+      "LIRPF 9.1.a)",
+      "LIRPF 9.1.b)",
+      "LIRPF 9.2",
+      "LIRPF 10.1",
+      "LIRPF 10.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a6",
+    "depende_de": [],
+    "descripcion": "Fichero nuevo que importa `HechoImponible` y expone una única función `hayHechoImponible (p : Persona) (r : Renta) : Bool` que encadena `esContribuyenteArt81` (arts. 8.1, 8.2 y 9.2), `resideHabitualmenteEnEspana` (art. 9.1) y `esContribuyentePorResidenciaEnElExtranjero` (art. 10) con `hechoImponible` (art. 6.1). Escenarios con `decide`: residente con 184 días y renta de 1.000 € → sí; 183 días → no; residente en paraíso fiscal en el año del cambio y los cuatro siguientes → sí; extranjero residente por el art. 10.1 con reciprocidad → no; entidad del art. 8.3 → no. Teoremas: la sujeción no depende de la cuantía de la renta y la cuarentena no se extiende al sexto período. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "M"
+  },
+  {
+    "id": "l1-004",
+    "titulo": "Puente de exenciones: del art. 7 a la base imponible",
+    "fichero": "LeyEspanola/IRPF/IntegracionExenciones.lean",
+    "citas": [
+      "LIRPF 6.2",
+      "LIRPF 7",
+      "LIRPF 15.2.1.º"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a7",
+    "depende_de": [
+      "l1-001",
+      "l1-002"
+    ],
+    "descripcion": "Fichero nuevo que importa `Exenciones` y `BaseImponibleYLiquidable` y aplica `importeExento` a una lista de rentas brutas, separando por componente del art. 6.2 la parte exenta y la integrable, y devolviendo el total exento y el total integrable que alimenta el paso 1.º del art. 15.2. Escenarios con `decide`: renta del trabajo de 30.000 € con 5.000 € exentos del art. 7.p → 25.000 integrables; una renta del art. 7.a) íntegramente exenta no entra en la base; una ayuda del art. 7.y) de 12.000 € con IPREM de 6.000 → 9.000 exentos y 3.000 integrables. Teorema: el importe exento nunca supera el bruto de la renta y la suma de exento e integrable es el bruto. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "M"
+  },
+  {
+    "id": "l1-005",
+    "titulo": "Puente de imputación temporal: cada renta a su período",
+    "fichero": "LeyEspanola/IRPF/IntegracionPeriodo.lean",
+    "citas": [
+      "LIRPF 12.1",
+      "LIRPF 12.2",
+      "LIRPF 13.1",
+      "LIRPF 13.2",
+      "LIRPF 14.1.a)",
+      "LIRPF 14.1.b)",
+      "LIRPF 14.1.c)",
+      "LIRPF 14.2",
+      "LIRPF 14.3",
+      "LIRPF 14.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a14",
+    "depende_de": [
+      "l1-003"
+    ],
+    "descripcion": "Fichero nuevo que importa `ImputacionTemporal` y asigna cada renta a la lista de períodos que le corresponden, con el período impositivo del art. 12, el abreviado por fallecimiento del art. 13 y las reglas especiales del art. 14.2. Escenarios con `decide`: renta exigible en 2025 y cobrada en 2027 sin circunstancias justificadas → 2025; atraso con circunstancias justificadas → período de exigibilidad y complementaria sin sanción; operación a plazos en tres anualidades → tres períodos; fallecimiento el 30-6-2025 → período 2025 abreviado con devengo ese día; ayuda por cuartas partes → cuatro períodos. Teorema: para toda renta la suma de los importes imputados es el importe total. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "M"
+  },
+  {
+    "id": "l1-006",
+    "titulo": "Art. 8.1: citas y teoremas por letra a) y b)",
+    "fichero": "LeyEspanola/IRPF/HechoImponible.lean",
+    "citas": [
+      "LIRPF 8.1.a)",
+      "LIRPF 8.1.b)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a8",
+    "depende_de": [],
+    "descripcion": "Desglosar la cita del apartado en las letras a) y b) en el docstring de `esContribuyenteArt81` y añadir dos teoremas que aíslen cada vía: con `resideHabitualmenteEnEspana = true` la letra a) basta; con `condicion ≠ .ninguna` la letra b) basta aunque no se alcancen los 183 días ni haya arraigo. Casos con `decide`: funcionario en misión diplomática destinado en el extranjero → contribuyente por la letra b); residente en España sin condición del art. 10 → contribuyente por la letra a); ninguno de los dos → no contribuyente.",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-007",
+    "titulo": "Art. 15.2: citas de los pasos 2.º y 3.º y del párrafo 2.º",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 15.2.2.º",
+      "LIRPF 15.2.3.º",
+      "LIRPF 15.2, párrafo 2.º"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a15",
+    "depende_de": [],
+    "descripcion": "Citar `[LIRPF 15.2.2.º]` y `[LIRPF 15.2.3.º]` en los constructores `reducciones` e `integracion` de `PasoArt15` y `[LIRPF 15.2, párrafo 2.º]` en `BaseImponible`, con un teorema que afirme que la base general y la del ahorro son el resultado de aplicar los tres pasos en orden. Casos con `decide`: lista con los tres pasos → `true`; lista sin el paso 2.º → `false`.",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-008",
+    "titulo": "Art. 16.3: enlace de la estimación indirecta con el art. 53 LGT",
+    "fichero": "LeyEspanola/IRPF/EstimacionIndirectaEnlace.lean",
+    "citas": [
+      "LIRPF 16.2.b)",
+      "LIRPF 16.3",
+      "LGT 53.1",
+      "LGT 53.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a16",
+    "depende_de": [],
+    "descripcion": "Fichero nuevo que importa `ActividadesEconomicas` y `LGT.CuantificacionYDeuda` y conecta las circunstancias habilitantes del art. 53.1 LGT con `MetodoDeterminacion.estimacionIndirecta` del art. 16.3, más el uso preferente de los módulos de la objetiva del art. 16.2.b). Casos con `decide`: con una circunstancia del art. 53.1 → método indirecto; sin ninguna → no procede; con módulos disponibles y renuncia a la objetiva → los módulos son el criterio preferente. Teorema: la estimación indirecta nunca se aplica sin una circunstancia del art. 53.1 LGT. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-009",
+    "titulo": "Arts. 4.2 y 4.3: enlace con los regímenes forales y las especialidades",
+    "fichero": "LeyEspanola/IRPF/AmbitoTerritorial.lean",
+    "citas": [
+      "LIRPF 4.1",
+      "LIRPF 4.2",
+      "LIRPF 4.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a4",
+    "depende_de": [],
+    "descripcion": "Fichero nuevo que importa `HechoImponible`, `Territorial/RegimenesForales.lean` y `FinanciacionCCAA/CesionTributos.lean` y cruza la declaración de prevalencia foral del art. 4.2 con la competencia foral: quien tiene normativa foral aplica sus parámetros y queda fuera de la aplicación directa de la LIRPF, pero sigue en su ámbito. Añadir la deducción del art. 68.4 (Ceuta y Melilla) como la única especialidad del art. 4.3 que esta Ley cuantifica, con `Deducciones.lean:251`. Casos con `decide`: sujeto con régimen foral → `aplicacionDirecta = false` y `enElAmbitoDelImpuesto = true`; residente en Ceuta con rentas → base con la deducción del 50 %. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-010",
+    "titulo": "Art. 9.2: reciprocidad y normas específicas de los tratados",
+    "fichero": "LeyEspanola/IRPF/ResidenciaYTratados.lean",
+    "citas": [
+      "LIRPF 9.2",
+      "LIRPF 10.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a9",
+    "depende_de": [
+      "l1-003"
+    ],
+    "descripcion": "Fichero nuevo que importa `HechoImponible` e `Internacional/` y deriva el dato `normasEspecificasDeTratado` del art. 9.2 de la existencia de un convenio que atribuya la residencia exclusiva al otro Estado, en lugar de recibirlo como booleano suelto. Casos con `decide`: diplomático extranjero con CDI que le atribuye la residencia al otro Estado → no contribuyente aunque su residencia sea consecuencia del art. 10.1; sin CDI → contribuyente excluido por reciprocidad; nacional español → contribuyente siempre. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-011",
+    "titulo": "Arts. 11.2 y 11.3: enlaces con el art. 17.2.a) y con la titularidad civil",
+    "fichero": "LeyEspanola/IRPF/HechoImponible.lean",
+    "citas": [
+      "LIRPF 11.2, párrafo 2.º",
+      "LIRPF 11.3, párrafo 1.º",
+      "LIRPF 11.3, párrafo 2.º"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a11",
+    "depende_de": [],
+    "descripcion": "Sustituir el dato booleano de calificación por el tipo del art. 17.2.a) que ya define `RendimientosTrabajo.lean`, de modo que la atribución al beneficiario reconocido del art. 11.2, párrafo 2.º, se compruebe contra la clase de prestación, y documentar en `Criterios` las normas civiles de titularidad del art. 11.3 con un caso por régimen económico (gananciales, separación, participación). Casos con `decide`: pensión del art. 17.2.a).1.ª reconocida a la madre → se atribuye a la madre; rendimiento del trabajo de un cónyuge en gananciales → no se reparte; inmueble privativo → entero al titular.",
+    "tamano": "S"
+  },
+  {
+    "id": "l1-012",
+    "titulo": "Extremo a extremo: de rentas brutas a base imponible con el art. 7 aplicado",
+    "fichero": "LeyEspanola/IRPF/LiquidacionConExenciones.lean",
+    "citas": [
+      "LIRPF 7",
+      "LIRPF 15.2",
+      "LIRPF 48",
+      "LIRPF 50"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a7",
+    "depende_de": [
+      "l1-004",
+      "l1-005"
+    ],
+    "descripcion": "Fichero nuevo que importa `IntegracionSujecion`, `IntegracionExenciones`, `IntegracionPeriodo` y `Liquidacion` y compone un escenario de extremo a extremo: rentas brutas con sus datos del art. 7 → contribuyente y residencia → importes exentos → rentas integrables por período → base imponible general y del ahorro de los arts. 48 y 49 → base liquidable del art. 50. Escenarios con `decide`: asalariado con 60.100 € de renta exenta del art. 7.p y 20.000 € no exentos; contribuyente con una anualidad por alimentos exenta y otra no exenta; no residente por el art. 9.2 → sin sujeción. Teorema: la base imponible resultante no incluye ninguna renta exenta del art. 7 y coincide con la que se obtendría integrando sólo las rentas no exentas. Registrar el módulo en `LeyEspanola/IRPF.lean` (import y recuento del docstring).",
+    "tamano": "M"
+  },
+  {
+    "id": "l1-013",
+    "titulo": "Citas agregadas [LIRPF 7], [LIRPF 14.1] y [LIRPF 14.2]",
+    "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+    "citas": [
+      "LIRPF 7",
+      "LIRPF 14.1",
+      "LIRPF 14.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20251231&tn=1#a7",
+    "depende_de": [],
+    "descripcion": "Añadir la cita agregada del precepto en las definiciones de cabecera que hoy sólo citan letra por letra: `[LIRPF 7]` en `importeExento` (Exenciones.lean:1467), `[LIRPF 14.1]` en `hitoDeImputacion` (ImputacionTemporal.lean:295) y `[LIRPF 14.2]` en la sección de reglas especiales de ese mismo módulo. Sin cambio de código: sólo docstrings. Motivo: `scripts/norma.py cobertura` compara claves `artículo.apartado` exactas, y el art. 7 y los apartados 14.1 y 14.2 no tienen apartados numerados, de modo que hoy saldrían como huecos si el script se generalizara a la LIRPF. Comprobación: que tras el cambio las tres claves aparezcan en el cruce y el resto de la tabla no se mueva.",
+    "tamano": "S"
+  }
+]

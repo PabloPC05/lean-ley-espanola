@@ -1,0 +1,1239 @@
+[
+  {
+    "id": "s3d-001",
+    "titulo": "Tarifa de TPO de inmuebles catalana y su lectura como «tipo medio»",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-1.1",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[LITPAJD 11.1.a)]",
+      "[ITPAJD Cat 641-1.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la tarifa del art. 641-1.1 —600.000 € al 10 %, hasta 900.000 al 11 %, hasta 1.500.000 al 12 %, en adelante al 13 %, con cuota íntegra acumulada 60.000, 93.000 y 165.000 €— y las dos lecturas que el texto permite: escala progresiva sobre la base y «tipo medio» del valor total aplicado a la base. Probar con decide: (a) 1.000.000 € dan 105.000 € por los dos caminos; (b) una cuota indivisa del 50 % de un inmueble de 1.000.000 € da 50.000 € con la escala y 52.500 € con el tipo medio, que es la lectura del texto. La bifurcación va en `Criterios` y la adopción por defecto es el tipo medio.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-002",
+    "titulo": "Tipo del 7 % de la vivienda con protección oficial en TPO",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-1.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-1.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 7 % se aplica por la calificación del inmueble y no por el destino: no exige que sea vivienda habitual ni pertenencia a colectivo. Probar con decide: (a) VPO de 200.000 € como segunda residencia da 14.000 €; (b) la misma vivienda con un adquirente menor de 35 años que cumple la renta del art. 641-5 puede bajar al 5 % —10.000 €— si el modelo ordena el 641-5 antes que el 641-1.2, y esa precedencia hay que declararla porque la norma no la fija.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-003",
+    "titulo": "Bienes muebles al 5 % y vehículos de cero emisiones al 0 %",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-1.3 y .4",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-1.3]",
+      "[ITPAJD Cat 641-1.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-001",
+      "s3d-069"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cataluña separa el tipo de los muebles del supletorio estatal: 5 % frente al 4 % del art. 11.1. Formalizar el tipo y la excepción del vehículo con distintivo ambiental «0 emisiones», que tributa al 0 % sin perder la obligación de autoliquidar. Probar con decide: (a) un mueble de 10.000 € da 500 € y no los 400 € del supletorio; (b) un eléctrico de 30.000 € da 0 € de cuota y sigue obligado a autoliquidar; (c) un diésel de 30.000 € cae en el 5 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-004",
+    "titulo": "Tipo del 20 % de los grandes tenedores y de los edificios enteros de viviendas",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-1.5 y .6",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-1.5]",
+      "[ITPAJD Cat 641-1.6]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-001"
+    ],
+    "prioridad": "media",
+    "descripcion": "Umbral del gran tenedor como predicado decidible —más de 10 inmuebles residenciales en Cataluña, o más de 1.500 m², o 5 inmuebles en zona de mercado tensionado, sin contar garajes ni trasteros— y sus dos exclusiones (promotor social y entidad sin ánimo de lucro; sede social o centro de trabajo). Formalizar también el 20 % del edificio entero con su regularización: las autoliquidaciones parciales se giran al tipo del 641-1.1 y se regularizan en la última. Probar con decide: (a) 8 inmuebles fuera de zona tensionada no son gran tenedor y una vivienda de 300.000 € tributa 30.000 €, no 60.000 €; (b) 11 inmuebles sí, y tributa 60.000 €; (c) un edificio de 4 viviendas comprado por una persona física para sus familiares hasta el 2.º grado queda fuera del 20 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-005",
+    "titulo": "Tipos del 5 % de vivienda habitual: familia numerosa, monoparental, discapacidad, jóvenes y víctimas de violencia machista",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), arts. 641-2, 641-3, 641-4, 641-5 y 641-5 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-2]",
+      "[ITPAJD Cat 641-3]",
+      "[ITPAJD Cat 641-4]",
+      "[ITPAJD Cat 641-5]",
+      "[ITPAJD Cat 641-5 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Los cinco tipos son el 5 % y comparten un tope que no es del inmueble sino de la renta: bases general y del ahorro menos mínimos ≤ 36.000 €, más 14.000 € por hijo en numerosa y en monoparental de categoría especial. Formalizar el tope de renta como campo nuevo de la entrada (no `valorMaximoDelInmueble`) y la edad de los jóvenes con su fecha: 32 años hasta el 26-6-2025 y 35 desde el 27-6-2025. Probar con decide: (a) renta de 35.000 € y vivienda de 200.000 € dan 10.000 €; (b) renta de 40.000 € dan 20.000 €; (c) devengo 2025-05-01 con 34 años no accede y devengo 2025-07-01 con 34 sí; (d) grado del 60 % no accede y del 65 % sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-006",
+    "titulo": "Tipo del 0,5 % de los arrendamientos de inmuebles",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-6",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-6]",
+      "[LITPAJD 12.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cataluña sustituye la escala de cuotas fijas del art. 12.1 LITPAJD por un tipo proporcional del 0,5 % sobre la base del arrendamiento (importe total del contrato, art. 10.5.e). Probar con decide: (a) un alquiler de 12.000 € por cinco años da 300 € con el 0,5 % y 46,16 € con la escala estatal; (b) un alquiler de 600 € anuales da 3 € y no la cuota fija de 0,09 € del primer tramo estatal.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-007",
+    "titulo": "Bonificación del 100 % a promotores públicos y sociales",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 641-7",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-7]",
+      "[LITPAJD 58]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 100 % de la cuota de TPO en dos supuestos: transmisión de viviendas a promotores públicos beneficiarios del tanteo y retracto de la Agència de l'Habitatge, y a promotores sociales sin ánimo de lucro homologados para destinarlas a vivienda protegida de alquiler o cesión de uso. Probar con decide: (a) 200.000 € al 10 % con la bonificación dan 0 €; (b) la misma compra por un particular da 20.000 €; (c) una promotora privada no homologada no accede.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-008",
+    "titulo": "Las nueve bonificaciones de TPO de los arts. 641-9 a 641-17",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), arts. 641-9 a 641-17",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 641-9]",
+      "[ITPAJD Cat 641-10]",
+      "[ITPAJD Cat 641-12]",
+      "[ITPAJD Cat 641-13]",
+      "[ITPAJD Cat 641-15]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Nueve bonificaciones con supuesto y porcentaje propios: alquiler social 99 %, transmisión a entidades financieras 100 %, obras de arte y antigüedades para revender 100 %, cooperativas de vivienda sin ánimo de lucro 100 %, edificios de oficinas para transformar en vivienda protegida 50 %, sede social o centro de trabajo 50 %, fincas rústicas integradas en explotación agraria 95 % y 99 %, expedientes de dominio 95 % y escrituras de cesión de uso 100 %. Modelarlas como lista de `BeneficioEnCuota` con su supuesto, no como tipos. Probar con decide: un edificio de oficinas de 1.000.000 € al 10 % paga 50.000 € con el 50 % y 100.000 € sin él; un expediente de dominio de 60.000 € paga 2.850 € con el 95 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-009",
+    "titulo": "Tipos de AJD: 3,5 % por renuncia al IVA, 2 % por hipotecas, 0,1 % SGR y 1,5 % general",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), art. 642-1",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 642-1]",
+      "[LITPAJD 31.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuatro tipos que el módulo autonómico no distingue porque solo selecciona reducidos por colectivo: 3,5 % en la renuncia a la exención del IVA —2,5 % hasta el 26-6-2025—, 2 % en préstamos y créditos hipotecarios con sujeto pasivo prestador, 0,1 % en derechos reales a favor de una SGR domiciliada en Cataluña y 1,5 % en los demás documentos. Probar con decide: (a) renuncia al IVA de 200.000 € el 1-7-2025 da 7.000 € y el 1-6-2025 da 5.000 €; (b) un préstamo hipotecario de 200.000 € da 4.000 €; (c) una escritura de cuantía ordinaria de 200.000 € da 3.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-010",
+    "titulo": "Bonificaciones de AJD, incluida la del 100 % para jóvenes del art. 642-6",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), arts. 642-2 a 642-10",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 642-2]",
+      "[ITPAJD Cat 642-6]",
+      "[ITPAJD Cat 642-9]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "s3d-009",
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Nueve bonificaciones de cuota gradual: novación hipotecaria 100 %, separación y divorcio 100 %, subrogación de cooperativas 99 %, arras penitenciales 100 %, vivienda habitual de jóvenes de 35 años o menos con renta ≤ 36.000 € 100 %, edificios de oficinas 50 %, sede social 50 %, fincas agrarias 90 % y fincas forestales 100 %. El 642-6 se añadió por el Decreto-ley 5/2025 con efectos 27-6-2025. Probar con decide: (a) un joven de 34 años con renta de 30.000 € que compra su vivienda por 200.000 € no paga AJD —0 € frente a los 3.000 € del 1,5 %— si el devengo es posterior al 26-6-2025; (b) con renta de 40.000 € paga 3.000 €; (c) una novación de 150.000 € al 2 % paga 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-011",
+    "titulo": "Plazos de autoliquidación y supuestos de no obligación de presentar",
+    "norma": "Decreto Legislativo 1/2024 (BOE-A-2024-6951), arts. 683-5, 683-6 y 683-7",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Cat 683-5]",
+      "[ITPAJD Cat 683-6]",
+      "[ITPAJD Cat 683-7]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto",
+    "depende_de": [
+      "LeyEspanola.Nucleo.Tiempo"
+    ],
+    "prioridad": "media",
+    "descripcion": "Plazo general de un mes desde el acto o contrato, con la variante del mes natural siguiente para metales preciosos y reventa de muebles usados, y plazo de un mes para las complementarias por pérdida de un beneficio. Formalizar los dos supuestos sin obligación de autoliquidar —ciclomotores y vehículos de 10 años o más— con sus dos excepciones: históricos y valor sin depreciación ≥ 40.000 €. Probar con decide: un acto del 3 de febrero vence el 3 de marzo; un vehículo de 12 años con valor de 45.000 € sí obliga y uno con 30.000 € no.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-012",
+    "titulo": "Tipo incrementado del 8 % de las concesiones administrativas extremeñas",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 37",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 37]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Las concesiones administrativas y los actos asimilados que lleven aparejada una concesión demanial o facultades de uso sobre inmuebles tributan al 8 %, igual que su ulterior transmisión onerosa, que sube desde el 4 % supletorio. Probar con decide: (a) una concesión sobre un inmueble valorada en 500.000 € da 40.000 € y no los 20.000 € del supletorio; (b) la ulterior transmisión de esa concesión por 500.000 € también da 40.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-013",
+    "titulo": "Tipo del 6 % de los bienes muebles y semovientes",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 38",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 38]",
+      "[LITPAJD 11.1.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Extremadura eleva al 6 % el tipo de muebles y semovientes (y de los derechos reales sobre ellos, salvo garantía) frente al 4 % supletorio. Probar con decide: (a) un mueble de 20.000 € da 1.200 € y no 800 €; (b) un semoviente de 5.000 € da 300 €; (c) un derecho de garantía sobre el mismo bien no entra por aquí.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-014",
+    "titulo": "Tipo del 4 % de la vivienda de protección oficial con precio máximo legal, sin tope de valor",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 39",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 39]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El art. 39 no fija tope de valor: exige calificación de protección oficial con precio máximo legal y destino a vivienda habitual. El parámetro actual de 200.000 € es una importación indebida del art. 40. Probar con decide: (a) una VPO de 250.000 € da 10.000 € con el 4 % y no los 20.000 € de la escala; (b) la misma vivienda adquirida como segunda residencia tributa la escala —20.000 €—; (c) una VPO de 150.000 € da 6.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-015",
+    "titulo": "Tipo reducido del 7 % de la vivienda habitual libre",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 40",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 40]",
+      "[LITPAJD 10.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 7 % para cualquier adquirente de vivienda habitual no protegida con valor ≤ 200.000 € —valor calculado con el art. 10.2 LITPAJD, es decir con el valor de referencia— y renta ≤ 30.000 € individual o 55.000 € conjunta. Hoy no está en el código: el mismo hecho tributa al 8 %. Probar con decide: (a) vivienda escriturada por 200.000 € con valor de referencia de 190.000 € da 14.000 €; (b) escriturada por 190.000 € con valor de referencia de 210.000 € no cumple el tope y paga 16.800 €; (c) renta de 32.000 € en tributación individual paga 16.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-016",
+    "titulo": "Tipos del 4 % de menores de 36, familia numerosa, monoparental asimilada y discapacidad ≥ 65 %",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 40 bis y 41",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 40 bis]",
+      "[ITPAJD Ext 41]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "s3d-015"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 4 % se aplica al menor de 36 años (art. 40 bis, «menos de 36» en la fecha de devengo) y a los colectivos del art. 41: menor de 36, familia numerosa o ascendiente separado o sin vínculo con dos hijos a cargo —que es el supuesto monoparental que el código no recoge— y discapacidad ≥ 65 %, ayuda de terceros, movilidad reducida o curatela representativa. Todos exigen los requisitos del art. 40 (valor ≤ 200.000 € y renta). Probar con decide: (a) 200.000 € dan 8.000 € con el 4 % y 16.000 € con el 8 %; (b) 210.000 € no acceden y tributan 16.800 €; (c) un ascendiente separado con dos hijos a cargo accede aunque el modelo no lo califique como familia numerosa.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-017",
+    "titulo": "Tipos del 6 % y del 5 % por destino empresarial del inmueble",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 42, 43 y 44",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 42]",
+      "[ITPAJD Ext 43]",
+      "[ITPAJD Ext 44]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Tres tipos por destino: 6 % para el inmueble que constituirá o continuará una actividad empresarial o profesional —excluido el arrendamiento— con alta censal, seis meses para iniciar la actividad y tres años de permanencia; 5 % para los inmuebles incluidos en la transmisión de la totalidad de un patrimonio empresarial; y 5 % para sede o centro de trabajo de sociedades de nueva creación. Probar con decide: (a) 300.000 € al 6 % dan 18.000 € y no 24.000 €; (b) 400.000 € al 5 % dan 20.000 €; (c) si el adquirente es sociedad patrimonial, ninguno de los tres aplica.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-018",
+    "titulo": "Tipos del 4 % en zonas rurales y en municipios de menos de 3.000 habitantes",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 44 bis y 44 ter",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 44 bis]",
+      "[ITPAJD Ext 44 ter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Dos reducciones del 4 % con ámbito territorial: vivienda habitual en zonas rurales, valor ≤ 180.000 € y rentas 19.000 € individual / 24.000 € conjunta / 30.000 € familiares con 3.000 € por hijo, y cualquier inmueble en municipios de menos de 3.000 habitantes, sin tope de valor. Probar con decide: (a) 180.000 € en zona rural dan 7.200 € y 190.000 € dan 15.200 € por la escala; (b) 300.000 € en un municipio de 2.500 habitantes dan 12.000 € con el 4 % y en uno de 3.500 dan 24.000 €. La población es dato del INE: entrada, no constante.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-019",
+    "titulo": "Tipo del 4 % de vehículos comerciales e industriales ligeros usados",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 45",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 45]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "s3d-069"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Los vehículos comerciales e industriales ligeros usados de hasta 3.500 kg de masa máxima autorizada tributan al 4 % y no al 6 % del art. 38. Probar con decide: (a) una furgoneta de 3.500 kg y 15.000 € da 600 € con el 4 %; (b) un turismo de 15.000 € da 900 € con el 6 %; (c) un camión de 4.000 kg no es vehículo ligero y tributa el 6 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-020",
+    "titulo": "Tipo del 0,75 % de AJD para escrituras de vivienda habitual con tope de 122.000 €",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 47",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 47]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El tipo reducido de AJD de la vivienda habitual es el 0,75 % —no el 0,5 % que hoy figura en el código— con valor real ≤ 122.000 € y rentas 19.000 € individual / 24.000 € conjunta / 30.000 € familiares más 3.000 € por hijo. Probar con decide: (a) 100.000 € dan 750 €; (b) 122.000 € dan 915 €; (c) 130.000 € dan 1.950 € con el 1,5 % general.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-021",
+    "titulo": "AJD del 0,1 % para SGR y del 2 % para préstamos hipotecarios",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 48 y 49",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 48]",
+      "[ITPAJD Ext 49]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Dos tipos que no dependen de colectivo: 0,1 % en los documentos notariales de constitución y cancelación de derechos reales de garantía con sujeto pasivo SGR, y 2 % —por encima del 1,5 % general— en las escrituras de formalización de préstamos o créditos hipotecarios con sujeto pasivo prestamista. Probar con decide: (a) una garantía de 150.000 € a favor de una SGR da 150 €; (b) una hipoteca de 150.000 € da 3.000 €; (c) una escritura de cuantía sin hipoteca de 150.000 € da 2.250 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-022",
+    "titulo": "Plazo de un mes y regularización por pérdida del beneficio",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 70 y 69.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Ext 70]",
+      "[ITPAJD Ext 69.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "LeyEspanola.Nucleo.Tiempo"
+    ],
+    "prioridad": "media",
+    "descripcion": "El plazo de presentación de las autoliquidaciones de ITP y AJD es de un mes desde que se causa el acto o contrato, contado conforme al art. 30 de la Ley 39/2015, y el incumplimiento de los requisitos de un tipo reducido obliga a autoliquidación complementaria al tipo general. Probar con decide: un acto del 30 de enero vence el 28 de febrero; y un inmueble de 200.000 € al 4 % que no se habita en 12 meses regulariza a 16.000 € con 8.000 € ya ingresados, sin incluir aquí los intereses.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-023",
+    "titulo": "Tipo del 8 % de los bienes muebles gallegos",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Uno.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Uno.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Galicia aplica a muebles y semovientes el mismo 8 % que a los inmuebles desde la Ley 10/2023, el doble del supletorio. Probar con decide: (a) un mueble de 10.000 € da 800 € y no 400 €; (b) un semoviente de 2.500 € da 200 €; (c) el derecho real de garantía sobre ese mueble sigue en el tipo estatal.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-024",
+    "titulo": "Tipo del 7 % de vivienda habitual con el tope de patrimonio de 200.000 €",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Dos",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Dos]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 7 % exige que el patrimonio de los adquirentes —valorado con las reglas del impuesto sobre el patrimonio, tomando el inmueble por su valor de adquisición y sin descontar deudas— no exceda de 200.000 €, más 30.000 € por cada miembro de la unidad familiar que exceda del primero; el código usa 240.000 € como si fuera un tope del valor del inmueble. Formalizar el tope como patrimonio. Probar con decide: (a) vivienda de 300.000 € con patrimonio de 190.000 € da 21.000 €; (b) el mismo inmueble con patrimonio de 210.000 € da 24.000 €; (c) un matrimonio con patrimonio de 230.000 € cumple.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-025",
+    "titulo": "Tipos del 3 % de discapacidad, familia numerosa, menores de 36 y víctimas de violencia de género",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Tres, .Cuatro, .Cinco y .Ocho",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Tres]",
+      "[ITPAJD Gal 14.Cuatro]",
+      "[ITPAJD Gal 14.Cinco]",
+      "[ITPAJD Gal 14.Ocho]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-024"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Los cuatro tipos son el 3 % pero los topes no coinciden: discapacidad ≥ 65 % sin tope; familia numerosa con patrimonio ≤ 400.000 € más 50.000 € por miembro superior al mínimo; menores de 36 años con patrimonio ≤ 200.000 € más 30.000 €; y víctimas de violencia de género con precio de la vivienda ≤ 150.000 € —el código pone 240.000 €—. Probar con decide: (a) vivienda de 200.000 € de un menor de 36 años con patrimonio de 205.000 € da 6.000 €; (b) con 215.000 € y un miembro más en la unidad familiar también cumple; (c) una víctima de violencia de género que compra por 160.000 € no accede y paga 12.800 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-026",
+    "titulo": "Vehículos, embarcaciones y sus cuotas fijas en Galicia",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Seis",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Seis.1]",
+      "[ITPAJD Gal 14.Seis.2]",
+      "[ITPAJD Gal 14.Seis.3]",
+      "[ITPAJD Gal 14.Seis.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-069"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuatro reglas: 3 % general para medios de transporte terrestre usados; 0 % para vehículos con categoría ambiental «0 emisiones» y para bicicletas, bicicletas asistidas y vehículos de movilidad personal; cuota fija para turismos y todoterrenos de 15 años o más —la tabla del art. 14.Seis.3 que he leído da 22 € hasta 1.199 cc y 38 € de 1.200 a 1.599 cc, y el XML no trae más filas, así que el resto de la tabla queda SIN VERIFICAR—; y 1 % para embarcaciones de recreo y motores marinos. Probar con decide: (a) un turismo usado de 20.000 € da 600 €; (b) un eléctrico de 25.000 € da 0 €; (c) una moto de 800 cc con 18 años da 22 €; (d) una embarcación de 60.000 € da 600 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-027",
+    "titulo": "Tipos del 6 % y del 5 % en parroquias de zonas poco pobladas",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Siete",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Siete]",
+      "[ITPAJD Gal 16.Siete]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-024"
+    ],
+    "prioridad": "media",
+    "descripcion": "Inmuebles de uso vivienda en parroquias incluidas en la lista del art. 16.Siete: 6 %, y 5 % si además es la vivienda habitual con los requisitos del art. 14.Dos. La lista de parroquias es dato territorial que conviene parametrizar. Probar con decide: (a) 200.000 € en parroquia incluida y como segunda residencia dan 12.000 €; (b) la misma compra como vivienda habitual con patrimonio de 150.000 € da 10.000 €; (c) fuera de la lista, 200.000 € dan 16.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-028",
+    "titulo": "Tipos del 6 % y del 4 % para inmuebles de rehabilitación inmediata",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 14.Nueve",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Nueve]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "El 6 % (4 % en zonas poco pobladas) exige que el inmueble vaya a ser objeto de rehabilitación en el sentido del art. 20.Uno.22.ºB) de la Ley 37/1992, que las obras terminen en menos de 36 meses y que se presenten licencia y facturas en los 30 días siguientes; el incumplimiento hace perder el tipo. Probar con decide: (a) 200.000 € con obras terminadas a los 30 meses dan 12.000 €; (b) a los 40 meses obligan a regularizar a 16.000 €; (c) 200.000 € en zona poco poblada con obras en plazo dan 8.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-029",
+    "titulo": "Tipos de AJD gallegos: 1,5 % general, 1 % vivienda habitual y préstamo, 0,5 % colectivos",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 15.Uno a .Cinco y .Ocho",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 15.Uno]",
+      "[ITPAJD Gal 15.Dos]",
+      "[ITPAJD Gal 15.Tres]",
+      "[ITPAJD Gal 15.Cinco]",
+      "[ITPAJD Gal 15.Ocho]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cinco tipos con dos magnitudes distintas: el 1 % del art. 15.Dos alcanza tanto la escritura de adquisición de vivienda habitual como la de constitución del préstamo hipotecario que la financia —con patrimonio ≤ 200.000 €, no 240.000 €—, y el 0,5 % de discapacidad, familia numerosa, menores de 36 y víctimas de violencia de género tiene topes distintos (sin tope, 400.000 € de patrimonio y 150.000 € de precio). Probar con decide: (a) una compra de 200.000 € con patrimonio de 190.000 € da 2.000 €; (b) la hipoteca de 180.000 € para esa vivienda da 1.800 €; (c) una víctima de violencia de género con precio de 160.000 € paga 2.400 € y con 150.000 € paga 750 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-030",
+    "titulo": "AJD del 0,1 % para SGR y del 2 % por renuncia a la exención del IVA",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), arts. 15.Seis y 15.Siete",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 15.Seis]",
+      "[ITPAJD Gal 15.Siete]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-029"
+    ],
+    "prioridad": "media",
+    "descripcion": "Dos tipos que el módulo no puede seleccionar hoy porque su lista de reducidos va por colectivo: 0,1 % en constitución, modificación y cancelación de garantías con sujeto pasivo SGR domiciliada en Galicia, y 2 % en las escrituras con renuncia a la exención del IVA del art. 20.Dos de la Ley 37/1992. Probar con decide: (a) 150.000 € de garantía a favor de una SGR dan 150 €; (b) 150.000 € con renuncia al IVA dan 3.000 €; (c) 150.000 € sin renuncia dan 2.250 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-031",
+    "titulo": "Bonificaciones y deducciones gallegas de TPO: los ocho apartados del art. 16",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 16.Uno a .Ocho",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 16.Uno]",
+      "[ITPAJD Gal 16.Dos]",
+      "[ITPAJD Gal 16.Tres]",
+      "[ITPAJD Gal 16.Cinco]",
+      "[ITPAJD Gal 16.Siete]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-068",
+      "s3d-025"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 100 % en arrendamientos de vivienda con intermediación de la administración; deducciones del 100 % en arrendamiento de fincas rústicas, terrenos del Banco de Tierras (con cinco años de destino agrario), fincas forestales en gestión conjunta, suelo rústico, explotaciones agrarias prioritarias y promoción de suelo industrial; y una deducción del 10 % de la cuota para quien aplica los tipos del 3 % del art. 14.Tres, Cuatro, Cinco y Ocho en áreas rurales. Probar con decide: (a) un arrendamiento de 12.000 € con intermediación paga 0 €; (b) una vivienda de 200.000 € al 3 % en área rural da 5.400 € (6.000 € menos el 10 %); (c) fuera del área rural da 6.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-032",
+    "titulo": "AJD gallego: bonificación del 75 % de edificios para alquiler y deducciones del 100 %",
+    "norma": "Decreto Legislativo 1/2011 (BOE-A-2011-18161), art. 17.Uno a .Cuatro",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Gal 17.Uno]",
+      "[ITPAJD Gal 17.Dos]",
+      "[ITPAJD Gal 17.Tres]",
+      "[ITPAJD Gal 17.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto",
+    "depende_de": [
+      "s3d-030"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 75 % de la cuota gradual en las escrituras de adquisición, declaración de obra nueva, división horizontal y garantías de edificios destinados a alquiler, con cinco causas de pérdida (vivienda tres años sin arrendar, transmisión, contratos de menos de cuatro meses, vivienda amueblada con servicios, arrendamiento a parientes hasta el tercer grado), y deducciones del 100 % en fincas forestales, en el préstamo que cancela otro hipotecario de vivienda habitual y en subrogación o modificación. Probar con decide: (a) una obra nueva de 1.000.000 € al 1,5 % paga 3.750 € con el 75 %; (b) si una vivienda queda tres años sin arrendar, se regularizan los 11.250 € restantes; (c) la subrogación de una hipoteca de 200.000 € paga 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-033",
+    "titulo": "Tarifa de AJD madrileña de adquisición de vivienda por persona física",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 32",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 32.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuatro escalones por valor real —con anejos y garajes— cuando el adquirente es persona física: 0,2 % para VPO de hasta 90 m² útiles que no gocen de exención (con el límite incrementado de superficie si el adquirente es familia numerosa), 0,4 % hasta 120.000 €, 0,5 % hasta 180.000 € y 0,75 % por encima. Probar con decide: (a) una vivienda de 110.000 € da 440 €; (b) de 150.000 € da 750 €; (c) de 200.000 € da 1.500 €; (d) una VPO de 85 m² y 150.000 € da 300 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-034",
+    "titulo": "Tarifa de AJD madrileña de hipotecas para adquisición de vivienda",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 33",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 33.1]",
+      "[LITPAJD 10.2.c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "s3d-033"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Mismos tres escalones pero sobre el valor real del derecho que se constituye cuando el prestatario es persona física y el préstamo financia la adquisición de vivienda: 0,4 % hasta 120.000 €, 0,5 % hasta 180.000 € y 0,75 % por encima. Probar con decide: (a) una hipoteca de 120.000 € da 480 €; (b) de 180.000 € da 900 €; (c) de 200.000 € da 1.500 €; (d) si el prestatario es una sociedad, rige el 0,75 % del art. 36 cualquiera que sea el importe.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-035",
+    "titulo": "Regla del exceso del art. 37: límite al salto de las tarifas planas",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 37",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 37]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "s3d-033",
+      "s3d-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Si al pasar de un escalón al siguiente la cuota crece más que la base, la cuota se reduce en el exceso: es lo que hace continuas las tarifas del 0,4/0,5/0,75 % y evita que declarar 1 € más cueste 120 € más. Formalizar la función que aplica la tarifa con el límite del exceso. Probar con decide: (a) 120.010 € dan 490 € —la cuota de 120.000 €, 480 €, más los 10 € de incremento— y no 600,05 €; (b) 180.010 € dan 900,05 €; (c) por debajo de 120.000 € la regla no altera la cuota.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-036",
+    "titulo": "Tipo del 2 % de las viviendas adquiridas por empresas inmobiliarias",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 30",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 30]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "El 2 % se aplica a la transmisión de la totalidad o parte de una o más viviendas y anexos a una empresa sujeta a las normas del PGC del sector inmobiliario, con incorporación al activo circulante y venta en tres años; el incumplimiento obliga a complementaria al 6 %. Probar con decide: (a) un edificio de 1.000.000 € da 20.000 € con el 2 % y 60.000 € sin la reducción; (b) una promotora que no vende en plazo regulariza 40.000 € más intereses; (c) un particular no accede.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-037",
+    "titulo": "Bonificación del 10 % —y del 100 % en municipios pequeños— por vivienda habitual en TPO",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 30 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 30 bis]",
+      "[LITPAJD 58]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Bonificación del 10 % de la cuota de TPO para la vivienda habitual de una persona física con valor —anejos incluidos— igual o inferior a 250.000 €, que pasa al 100 % si el adquirente es menor de 35 años y la vivienda está en un municipio de menos de 2.500 habitantes a 1 de enero del año anterior; es incompatible con el 4 % del art. 29. Probar con decide: (a) 200.000 € al 6 % dan 12.000 € de cuota y 10.800 € con la bonificación; (b) 260.000 € no la admiten; (c) un menor de 35 años en un municipio de 2.000 habitantes paga 0 €; (d) una familia numerosa no puede acumular el 4 % y la bonificación.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-038",
+    "titulo": "Bonificaciones madrileñas en cuota: muebles de escaso valor, subrogación, vivienda habitual y familia numerosa en AJD",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), arts. 30 ter, 38, 38 bis y 38 ter",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 30 ter]",
+      "[ITPAJD M 38]",
+      "[ITPAJD M 38 bis]",
+      "[ITPAJD M 38 ter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "s3d-068",
+      "s3d-037"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cuatro beneficios de cuota: 100 % en muebles y semovientes de valor real inferior a 500 € adquiridos por personas físicas (con las exclusiones de empresarios, metales preciosos y vehículos); 100 % en novación y subrogación de préstamos hipotecarios; 10 % de AJD por vivienda habitual con valor ≤ 250.000 € —100 % en el mismo supuesto de municipio pequeño y menor de 35 años—; y 95 % de AJD por vivienda habitual de familia numerosa. Probar con decide: (a) un mueble de 400 € paga 0 € y uno de 600 € paga 24 €; (b) una subrogación de 180.000 € al 0,5 % paga 0 €; (c) un AJD de 200.000 € al 0,75 % —1.500 €— baja a 1.350 € con el 10 % y a 75 € con el 95 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-039",
+    "titulo": "AJD del 0,1 % para SGR y del 1,5 % por renuncia a la exención del IVA",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), arts. 34 y 35",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 34]",
+      "[ITPAJD M 35]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Madrid grava al 0,1 % las garantías a favor de SGR con domicilio fiscal en la Comunidad y al 1,5 % —el doble del 0,75 % general— la renuncia a la exención del IVA, sin distinguir el tipo por colectivo. Probar con decide: (a) 200.000 € de garantía a favor de una SGR dan 200 €; (b) 200.000 € con renuncia al IVA dan 3.000 €; (c) 200.000 € de una escritura ordinaria dan 1.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-040",
+    "titulo": "Dispensa de autoliquidar los arrendamientos de vivienda exentos",
+    "norma": "Decreto Legislativo 1/2010 (BOCM-m-2010-90068), art. 30 quáter",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD M 30 quáter]",
+      "[LITPAJD 45.I.B.26]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "baja",
+    "descripcion": "El arrendamiento de vivienda exento por el art. 45.I.B.26) LITPAJD no obliga a presentar autoliquidación: formalizar la dispensa como predicado y enlazarla con la exención del motor estatal. Probar con decide: un arrendamiento de vivienda de 12.000 € está exento y no obliga, mientras un arrendamiento de local de 12.000 € ni está exento ni queda dispensado.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-041",
+    "titulo": "Tipos murcianos del 2 %, del 3 % por exención del IVA y del 1 % para SGR",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.3, 6.4 y 6.8",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 6.3]",
+      "[ITPAJD Mu 6.4]",
+      "[ITPAJD Mu 6.8]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Tres tipos por la naturaleza de la operación y no por el colectivo: 2 % en la segunda o ulterior transmisión de vivienda a una empresa inmobiliaria como parte del pago de obra nueva (permuta en escritura pública, activo circulante y venta en dos años, con complementaria al 7,75 %); 3 % en las transmisiones que gocen de las exenciones del art. 20.1.20.ª/21.ª/22.ª de la Ley 37/1992 cuando el adquirente tenga derecho a deducir; y 1 % en las adquisiciones y transmisiones de SGR derivadas de dación en pago, concurso o ejecución hipotecaria. Probar con decide: (a) 300.000 € dan 6.000 € con el 2 %; (b) con el 3 % dan 9.000 €; (c) con el 1 % dan 3.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-042",
+    "titulo": "Tipos murcianos del 3 % de familia numerosa, menores de 40 y discapacidad ≥ 65 %",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.5, 6.6 y 6.9",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 6.5]",
+      "[ITPAJD Mu 6.6]",
+      "[ITPAJD Mu 6.9]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Los tres tipos son el 3 % y todos exigen vivienda habitual, pero los umbrales de renta difieren: familia numerosa con base general menos mínimo inferior a 44.000 € más 6.000 € por hijo que exceda del mínimo; y menores de 40 años y discapacidad ≥ 65 % con base general inferior a 40.000 € y base del ahorro ≤ 1.800 €. Probar con decide: (a) 200.000 € al 3 % dan 6.000 € y no los 15.500 € del 7,75 %; (b) una familia numerosa con base de 45.000 € y un hijo de exceso cumple; (c) un comprador de 41 años no accede.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-043",
+    "titulo": "Tipo murciano del 5 % para jóvenes empresarios y sociedades participadas por ellos",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.7",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 6.7]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Añadido por la Ley 3/2025: 5 % para inmuebles adquiridos por empresarios o profesionales de edad ≤ 40 años o por sociedades participadas íntegramente por ellos, destinados a domicilio fiscal o centro de trabajo, con mención en escritura, cinco años de permanencia y exclusión de entidades patrimoniales; no se aplica si procede el 2 % del art. 6.3. Probar con decide: (a) 400.000 € dan 20.000 €; (b) sin la mención en la escritura dan 31.000 €; (c) una sociedad con un socio de 45 años no accede.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-044",
+    "titulo": "Cuotas fijas murcianas por cilindrada de vehículos de más de doce años",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.10",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 6.10]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "s3d-069"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Sustitución del tipo por una cuota fija según cilindrada para turismos, todoterrenos, motocicletas y demás vehículos de más de doce años: 0 € hasta 1.000 cc —con dispensa de autoliquidar—, 30 € hasta 1.500 cc, 50 € hasta 2.000 cc y 75 € por encima. Probar con decide: (a) un utilitario de 1.400 cc con 13 años paga 30 €; (b) uno de 2.500 cc paga 75 €; (c) uno de 900 cc paga 0 € y no está obligado a presentar; (d) uno de 11 años no entra y tributa el 7,75 % de su valor.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-045",
+    "titulo": "Tipos murcianos de AJD distintos del 1,5 %: SGR, Plan de Vivienda Joven, domicilio fiscal, inmuebles con IVA y renuncia",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 7.2, 7.3, 7.7, 7.8 y 7.9",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 7.2]",
+      "[ITPAJD Mu 7.3]",
+      "[ITPAJD Mu 7.7]",
+      "[ITPAJD Mu 7.8]",
+      "[ITPAJD Mu 7.9]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cinco tipos que no dependen de colectivo: 0,1 % en garantías a favor de SGR y en las de entidades financieras que concurran con ellas si garantizan al menos el 50 %; 0,1 % en la primera transmisión de viviendas del Plan de Vivienda Joven para adquirentes ≤ 40 años; 0,5 % en inmuebles para domicilio fiscal o centro de trabajo con financiación ajena y mención en escritura; 1,5 % en la transmisión de inmuebles sujeta y no exenta al IVA; y 2,5 % en la renuncia a la exención. Probar con decide: (a) 200.000 € con renuncia al IVA dan 5.000 €; (b) 200.000 € de inmueble con IVA dan 3.000 €; (c) 200.000 € de domicilio fiscal dan 1.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-046",
+    "titulo": "AJD murciano del 0,1 % para menores de 40, familia numerosa y discapacidad",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 7.4, 7.5 y 7.6",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 7.4]",
+      "[ITPAJD Mu 7.5]",
+      "[ITPAJD Mu 7.6]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "s3d-042"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Los tres reducidos de AJD son el 0,1 % con los mismos requisitos de renta que sus homólogos de TPO (40.000 € de base general y 1.800 € de ahorro para menores de 40 y discapacidad; 44.000 € más 6.000 € por hijo para familia numerosa). Probar con decide: (a) 200.000 € dan 200 € y no los 3.000 € del 1,5 %; (b) con base general de 41.000 € dan 3.000 €; (c) un menor de 40 años que no destina la vivienda a residencia habitual no accede.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-047",
+    "titulo": "Bonificaciones murcianas en cuota: aguas, fincas rústicas, permutas y agrupaciones",
+    "norma": "Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 8",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD Mu 8.Uno]",
+      "[ITPAJD Mu 8.Dos]",
+      "[ITPAJD Mu 8.Tres]",
+      "[ITPAJD Mu 8.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cuatro bonificaciones: 100 % en la cesión temporal de derechos al uso privativo de aguas públicas para riego —y en las obras y adquisiciones de las comunidades de usuarios—; 99 % en la transmisión o cesión temporal de fincas rústicas; 99 % en las permutas voluntarias de fincas rústicas; y 99 % en las agrupaciones de fincas rústicas en la cuota gradual de AJD. Probar con decide: (a) una finca rústica de 100.000 € al 7,75 % paga 775 € con el 99 % y 7.750 € sin él; (b) una cesión de aguas de 50.000 € paga 0 €; (c) una agrupación de 80.000 € al 1,5 % paga 12 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-048",
+    "titulo": "Tipo del 4 % de muebles y del 7 % de concesiones en La Rioja",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 44.1 y 44.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 44.1]",
+      "[ITPAJD LR 44.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "La Rioja fija en el mismo artículo el 7 % de inmuebles y concesiones administrativas —incluidas las transmisiones y constituciones de derechos sobre ellas— y el 4 % de muebles y semovientes, que coincide con el supletorio pero es tipo propio. Probar con decide: (a) una concesión de 200.000 € da 14.000 €; (b) un mueble de 20.000 € da 800 €; (c) un derecho real de garantía sobre la concesión no entra en el 7 % (art. 44.4).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-049",
+    "titulo": "Escala de cuota fija de los arrendamientos riojanos",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 44.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 44.3]",
+      "[LITPAJD 12.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "La escala riojana reproduce la supletoria del art. 12.1 LITPAJD con diez tramos de cuota fija —0,09 €, 0,18 €, 0,39 €, 0,78 €, 1,68 €, 3,37 €, 7,21 €, 14,42 € y 30,77 €— y el módulo de 0,024040 € por cada 6,01 € o fracción desde 7.692,96 €, a diferencia del tipo proporcional catalán. Formalizarla como tipo propio y comprobar con decide: (a) 30,05 € dan 0,09 €; (b) 1.000 € dan 3,37 €; (c) 9.000 € dan 30,77 € más 0,024040 € por cada 6,01 € del exceso —217 tramos—, que son 36,01 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-050",
+    "titulo": "Tipos riojanos de familia numerosa: 5 % general y 3 % con los cuatro requisitos",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 45.1",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 45.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 5 % es el tipo general de la familia numerosa y el 3 % se reserva a quien además adquiere dentro de los cinco años siguientes a alcanzar la condición o al nacimiento de cada hijo, vende la vivienda anterior en el mismo plazo, aumenta la superficie útil más del 10 % y tiene una renta —tras mínimos— de hasta 30.600 €. El código solo registra el 5 %. Probar con decide: (a) 200.000 € dan 10.000 € con el 5 % y 6.000 € con el 3 %; (b) renta de 31.000 € deja el tipo en el 5 %; (c) sin venta de la vivienda anterior queda en el 5 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-051",
+    "titulo": "Tipo riojano del 5 % de la vivienda de protección oficial como primera vivienda habitual",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 45.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 45.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 5 % de la VPO exige que sea o vaya a ser la primera vivienda habitual y que la base liquidable general del ejercicio anterior no exceda de 18.030 € individual o 30.050 € conjunta, con ahorro ≤ 1.800 €; en solidaridad y en gananciales el tipo se aplica solo a la parte del que cumple. Probar con decide: (a) 150.000 € dan 7.500 €; (b) con base de 19.000 € en individual dan 10.500 € por el 7 %; (c) en gananciales con un cónyuge que cumple, solo la mitad de la base va al 5 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-052",
+    "titulo": "Tipos riojanos del 4 % y del 3 % para la primera vivienda de menores de 40 años",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 45.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 45.3]",
+      "[ITPAJD LR anexo I]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 4 % para la primera vivienda habitual de menores de 40 años baja al 3 % si la vivienda está en un municipio del anexo I; la edad se enuncia una vez para los dos tipos, de modo que el 3 % también exige ser menor de 40. El anexo I es una lista cerrada de municipios: formalizarla como dato. Probar con decide: (a) 200.000 € dan 8.000 € al 4 %; (b) en un municipio del anexo dan 6.000 € al 3 %; (c) un comprador de 40 años no accede y paga 14.000 € al 7 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-053",
+    "titulo": "Tipo riojano del 5 % para personas con discapacidad ≥ 33 %",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 45.4",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 45.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "El grado riojano es el 33 % —no el 65 % de otras comunidades—, con el baremo del art. 367 del TRLGSS y vivienda habitual; en gananciales con un solo cónyuge con discapacidad el 5 % se aplica al 50 % de la base. Probar con decide: (a) 200.000 € dan 10.000 €; (b) un grado del 30 % no accede y paga 14.000 €; (c) en gananciales con un cónyuge con grado 40 %, la cuota es 5.000 € al 5 % más 7.000 € al 7 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-054",
+    "titulo": "Tipos riojanos del 5 % y del 3 % de los bienes culturales",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), art. 46",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 46]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "5 % para inmuebles inscritos en el Registro General del Patrimonio Cultural, Histórico y Artístico de La Rioja incorporados a una empresa, actividad o proyecto cultural, con cinco años de permanencia y pérdida del tipo si se incumple; 3 % para bienes muebles inscritos en el Catálogo General del Patrimonio Histórico en el mismo destino. Probar con decide: (a) un inmueble cultural de 200.000 € da 10.000 €; (b) un mueble del Catálogo de 60.000 € da 1.800 €; (c) si se vende a los tres años, se regulariza al 7 % y al 4 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-055",
+    "titulo": "Tipo del 2 % de explotaciones agrarias y rústicas, y bonificación del 100 % de los arrendamientos rústicos",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), arts. 47 y 47 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 47]",
+      "[ITPAJD LR 47 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Añadidos por la Ley 5/2025: el 2 % —no el 5 % del art. 44— alcanza la explotación agraria prioritaria, la finca rústica adquirida por titular de explotación prioritaria y la finca rústica entre agricultores profesionales con cinco años de afectación, siempre sobre la parte de base no sujeta a reducción de la Ley 19/1995; y el 100 % bonifica los arrendamientos amparados por la Ley 49/2003. Probar con decide: (a) 300.000 € de explotación prioritaria sin reducción dan 6.000 €; (b) la misma finca sin ser prioritaria da 21.000 €; (c) un arrendamiento rústico de 6.000 € paga 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-056",
+    "titulo": "Deducción del 100 % en subrogación, AJD del 0,3 % para SGR y autoliquidación mensual de metales preciosos",
+    "norma": "Ley 10/2017 (BOE-A-2017-13750), arts. 50, 51 y 54",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD LR 50]",
+      "[ITPAJD LR 51]",
+      "[ITPAJD LR 54]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Deducción del 100 % de la cuota en las operaciones de subrogación y modificación de préstamos hipotecarios (se aplica después de los beneficios estatales y autonómicos), tipo del 0,3 % en las garantías a favor de SGR con domicilio fiscal en La Rioja —más alto que el 0,1 % de otras comunidades— y autoliquidación mensual de los empresarios de metales preciosos, con plazo del mes natural siguiente. Probar con decide: (a) una subrogación de 200.000 € al 1 % paga 0 €; (b) una garantía de 100.000 € a favor de una SGR paga 300 €; (c) una operación de metales de enero se presenta en febrero.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-057",
+    "titulo": "Tipos generales valencianos del 10 % y del 11 % de 2025",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Uno",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Uno]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El tipo de 2025 es el 10 % para inmuebles y derechos reales hasta 1.000.000 € y el 11 % por encima; el 9 % que hoy aplica el código es la redacción que el art. 33 de la Ley 5/2025 aprueba con efectos para los devengos desde el 1-6-2026. Formalizar los dos tipos con su fecha de eficacia para que el módulo pueda liquidar 2025 y 2026. Probar con decide: (a) 200.000 € dan 20.000 € en 2025; (b) 1.200.000 € dan 132.000 € —100.000 € hasta el millón y 22.000 € del exceso—; (c) en 2026, 200.000 € dan 18.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-058",
+    "titulo": "Vivienda de protección oficial valenciana: 6 % y 8 % la de régimen general, 3 % y 4 % la de régimen especial",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Dos.1, 13.Tres.2, 13.Cuatro.1 y 13.Cinco.1",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Dos.1]",
+      "[ITPAJD V 13.Tres.2]",
+      "[ITPAJD V 13.Cuatro.1.1]",
+      "[ITPAJD V 13.Cinco.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "La norma separa dos regímenes que el código confunde en un solo colectivo: la VPO de régimen general va al 6 % hasta 180.000 € y al 8 % por encima, y la de régimen especial al 3 % hasta 180.000 € y al 4 % por encima; las cuatro exigen que sea o vaya a ser la primera vivienda habitual, cosa que el código hoy niega. Probar con decide: (a) 150.000 € de régimen general dan 9.000 € y de régimen especial 4.500 €; (b) 200.000 € dan 16.000 € y 8.000 €; (c) como segunda residencia tributan el 10 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-059",
+    "titulo": "Tipos valencianos del 6 % y del 8 % para la primera vivienda de menores de 35 años",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Tres.1 y 13.Dos.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Tres.1]",
+      "[ITPAJD V 13.Dos.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 6 % se aplica a la primera vivienda habitual de menores de 35 años con valor ≤ 180.000 € y el 8 % a la que supera ese umbral —tipo por escalón de valor, aplicado a la base entera, no escala—, con los límites de renta del art. 4.Cuatro y aplicación solo a la parte que adquiera el que cumple. Probar con decide: (a) 180.000 € dan 10.800 €; (b) 180.001 € dan 14.400,08 € por el escalón del 8 % y no 10.800,06 € de una escala; (c) un comprador de 36 años paga el 10 %, 18.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-060",
+    "titulo": "Tipos valencianos del 8 % por destino empresarial del inmueble",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Dos.3 y 13.Dos.4",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Dos.3]",
+      "[ITPAJD V 13.Dos.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "El 8 % alcanza los inmuebles incluidos en la transmisión de la totalidad de un patrimonio empresarial que constituya unidad económica autónoma —con tres años de permanencia, plantilla media y cifra de negocios ≤ 10 millones— y los que adquieren jóvenes menores de 35 empresarios o sociedades participadas íntegramente por ellos para domicilio fiscal o centro de trabajo. Probar con decide: (a) 500.000 € al 8 % dan 40.000 € y no 50.000 €; (b) una cifra de negocios de 12 millones deja la operación en el 10 %; (c) una sociedad con un socio de 40 años no accede al 8 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-061",
+    "titulo": "Bienes muebles, vehículos y concesiones valencianas: 6 %, 8 %, 2 % y cuotas por cilindrada",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Tres.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Tres.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "s3d-069"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El apartado más detallado de las siete comunidades: 6 % para muebles, semovientes, derechos sobre ellos y concesiones administrativas, incluidos los vehículos eléctricos o de pila de combustible y los híbridos de menos de 2.000 cc; cuotas fijas para vehículos de más de 12 años y valor < 20.000 € —turismos 40 € hasta 1.500 cc, 60 € hasta 2.000 cc y 140 € por encima; motocicletas 10/20/35/55 €— y para los de 5 a 12 años —120/180/280 € y 30/60/90/140 €—; 8 % para vehículos de hasta 5 años con más de 2.000 cc o valor ≥ 20.000 €, embarcaciones de más de 8 m y obras de arte; 2 % para vehículos al final de su vida útil. Probar con decide: (a) un turismo de 1.600 cc con 13 años y 15.000 € paga 60 €; (b) una moto de 600 cc con 6 años paga 90 €; (c) un coche de 2.500 cc con 3 años paga el 8 % de su valor; (d) un mueble de 10.000 € paga 600 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-062",
+    "titulo": "Tipos valencianos del 3 % y del 4 % de familia numerosa, monoparental, discapacidad y víctimas de violencia de género",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Cinco y 13.Cuatro.1",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Cinco.2]",
+      "[ITPAJD V 13.Cinco.3]",
+      "[ITPAJD V 13.Cinco.4]",
+      "[ITPAJD V 13.Cuatro.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Los cuatro colectivos van al 3 % si el valor no excede de 180.000 € y al 4 % si lo excede, y las condiciones son distintas en cada uno: renta del art. 4.Cuatro para familia numerosa, monoparental y víctimas de violencia de género; grado ≥ 65 % o 33 % intelectual o mental permanente para la discapacidad, sin tope de renta. Probar con decide: (a) 150.000 € de una familia numerosa dan 4.500 € y 200.000 € dan 8.000 €; (b) una víctima de violencia de género con renta por encima del límite paga el 10 %; (c) un grado del 60 % sin carácter intelectual no accede.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-063",
+    "titulo": "Tipos valencianos del 4 % por área industrial avanzada, despoblación y parcelas con vocación agraria",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Cuatro.2, .3 y .4",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Cuatro.2]",
+      "[ITPAJD V 13.Cuatro.3]",
+      "[ITPAJD V 13.Cuatro.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Tres supuestos del 4 %: inmuebles en zona declarada área industrial avanzada —con tres años de permanencia, cifra ≤ 10 millones y mención en escritura—; sede social o centro de trabajo en municipios en riesgo de despoblamiento, con una persona ocupada a jornada completa durante tres años; y terrenos adquiridos por personas físicas que sean parcelas con vocación agraria, con cinco años de afectación agraria e inscripción en el Registro de Explotaciones Agrícolas —añadido por la Ley 5/2025—. Probar con decide: (a) 300.000 € dan 12.000 € en los tres; (b) sin la nota marginal de afección, la parcela agraria tributa el 10 %; (c) una entidad patrimonial queda fuera.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-064",
+    "titulo": "Documento público y acumulación trienal de adquisiciones en la Comunitat Valenciana",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 13.Siete y 13.Ocho",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 13.Siete]",
+      "[ITPAJD V 13.Ocho]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "s3d-057"
+    ],
+    "prioridad": "media",
+    "descripcion": "Dos reglas que cambian la base y el tipo de todo el apartado Uno: los tipos reducidos exigen documento público o formalización dentro del plazo de declaración, y las adquisiciones de una misma finca registral al mismo transmitente en tres años se consideran una sola transmisión a efectos del tipo general —lo que activa el escalón del 11 %—. Probar con decide: (a) tres compras de 400.000 € al mismo vendedor en 24 meses suman 1.200.000 € y la última regulariza al 11 %; (b) la misma compra a tres vendedores distintos no se acumula; (c) una compra en documento privado no formalizada en plazo pierde el 3 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-065",
+    "titulo": "AJD valenciano: 0,1 % de la vivienda habitual y 1,5 % general",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 14.Uno.a y 14.Cuatro",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 14.Uno.a]",
+      "[ITPAJD V 14.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 0,1 % de las primeras copias de adquisición de vivienda habitual no tiene tope de valor —a diferencia de las comunidades que lo ligan a renta o a precio— y el tipo general de 2025 es el 1,5 %, no el 1,4 % que el código aplica (el 1,4 % entra el 1-6-2026). Probar con decide: (a) una escritura de 200.000 € de vivienda habitual da 200 €; (b) la misma escritura de un local da 3.000 €; (c) en 2026 el local da 2.800 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-066",
+    "titulo": "AJD valenciano del 2 % por renuncia al IVA y por hipotecas, y del 0,1 % para SGR e IVF",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 14.Uno.b, 14.Dos y 14.Tres",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 14.Uno.b]",
+      "[ITPAJD V 14.Dos]",
+      "[ITPAJD V 14.Tres]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "s3d-065"
+    ],
+    "prioridad": "media",
+    "descripcion": "Tres tipos especiales: 2 % en las escrituras de transmisión de inmuebles con renuncia a la exención del IVA; 2 % en préstamos y créditos hipotecarios con sujeto pasivo prestamista; y 0,1 % en garantías a favor de SGR con domicilio social en la Comunitat, del Institut Valencià de Finances y de los fondos sin personalidad del art. 2.4 de la Ley 1/2015. Probar con decide: (a) 200.000 € con renuncia al IVA dan 4.000 €; (b) 200.000 € de hipoteca dan 4.000 €; (c) 200.000 € de garantía a favor del IVF dan 200 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-067",
+    "titulo": "Bonificaciones valencianas del 100 % en novación y modificación hipotecaria",
+    "norma": "Ley 13/1997 (BOE-A-1998-8202), art. 14 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ITPAJD.lean",
+    "citas": [
+      "[ITPAJD V 14 bis.Uno]",
+      "[ITPAJD V 14 bis.Dos]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "s3d-068"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 100 % de la cuota gradual en las novaciones modificativas pactadas con entidades de la Ley 2/1994 que cambien tipo de interés o plazo, y en las que cambien el método de amortización u otras condiciones financieras de préstamos para vivienda habitual, con exclusión expresa de la ampliación o reducción de capital y de la modificación de garantías personales. Probar con decide: (a) una novación de 150.000 € al 2 % que baja el tipo paga 0 €; (b) una ampliación de capital de 20.000 € paga 400 €; (c) una novación de un préstamo de local paga 3.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3d-068",
+    "titulo": "Vocabulario común de bonificaciones y deducciones en cuota de la capa autonómica",
+    "norma": "Ley 22/2009 (BOE-A-2009-20375), art. 49.1.b); LITPAJD art. 58",
+    "fichero": "LeyEspanola/Territorial/ITPAJD/BeneficiosEnCuota.lean",
+    "citas": [
+      "[LITPAJD 58]",
+      "[Ley 22/2009 49.1.b)]"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-20375",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tipo `BeneficioEnCuota` con modalidad (TPO o AJD), porcentaje, supuesto decidible, incompatibilidades y causas de pérdida, más la función que lo aplica después de `cuotaTPO`/`cuotaAJD`. Es el prerrequisito de las 40 bonificaciones del bloque y evita repetir en siete ficheros la misma resta. Probar con decide: (a) una cuota de 12.000 € con un 10 % da 10.800 €; (b) con un 100 % da 0 €; (c) dos bonificaciones incompatibles no se suman: 10 % y 95 % sobre 1.500 € dan 75 €, no 1.425 € de ahorro acumulado.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-069",
+    "titulo": "Vocabulario común de vehículos y cuotas fijas por cilindrada y antigüedad",
+    "norma": "LITPAJD art. 11.1.b) y normas autonómicas de Murcia (6.10), Galicia (14.Seis) y Comunitat Valenciana (13.Tres.3)",
+    "fichero": "LeyEspanola/Territorial/ITPAJD/Vehiculos.lean",
+    "citas": [
+      "[LITPAJD 11.1.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tipo `Vehiculo` con clase (turismo, todoterreno, motocicleta, ciclomotor, vehículo comercial ligero, embarcación), cilindrada en cc, años de antigüedad, valor y distintivo ambiental, más las funciones de cuota fija por tramos de cilindrada que usan Murcia, Galicia y la Comunitat Valenciana. Probar con decide: (a) un turismo de 1.400 cc y 13 años cae en el tramo 1.001-1.500 y da 30 € en Murcia y 40 € en la Comunitat Valenciana; (b) una moto de 200 cc da 10 € en la Comunitat Valenciana; (c) un vehículo con distintivo «0 emisiones» da 0 € en Galicia y en Cataluña.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-070",
+    "titulo": "Corregir las discrepancias D1, D2, D4, D7, D8, D9, D10, D11 y D12 en la capa autonómica",
+    "norma": "Decreto Legislativo 1/2011, Decreto Legislativo 1/2024 y Ley 13/1997 según los textos de 2025",
+    "fichero": "LeyEspanola/Territorial/ITPAJDAutonomico.lean",
+    "citas": [
+      "[ITPAJD Gal 14.Dos]",
+      "[ITPAJD Gal 14.Ocho]",
+      "[ITPAJD Cat 641-5]",
+      "[ITPAJD V 13.Uno]",
+      "[ITPAJD V 14.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto",
+    "depende_de": [
+      "s3d-001",
+      "s3d-024",
+      "s3d-058"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Nueve correcciones puntuales en las instancias existentes: Galicia pasa los topes de 240.000 € a 200.000 € de patrimonio y los 240.000 € de las víctimas de violencia de género a 150.000 € de precio; retira los tipos de familia monoparental (14.Diez y 15.Nueve), que son de 2026; Cataluña deja la edad de los jóvenes en 32 hasta el 26-6-2025 y 35 después y retira el 0,1 % de AJD de la VPO, que el art. 642-1 no contempla; la Comunitat Valenciana pasa al 10 % y al 1,5 %, modela la VPO de régimen especial al 3 %/4 %, exige primera vivienda habitual en la VPO y corrige la fecha de la ley a 23 de diciembre de 1997. Cada corrección se acompaña de su `example` con la cifra oficial y de la cita del bloque con su `fecha_vigencia`.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3d-071",
+    "titulo": "Corregir las discrepancias D3, D5 y D6 en la parametrización extremeña",
+    "norma": "Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 39, 47 y 47 bis",
+    "fichero": "LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean",
+    "citas": [
+      "[ITPAJD Ext 39]",
+      "[ITPAJD Ext 47]",
+      "[ITPAJD Ext 47 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto",
+    "depende_de": [
+      "s3d-014",
+      "s3d-020"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tres correcciones en la instancia extremeña: el tipo de la VPO del art. 39 pierde el tope de 200.000 € que no está en la norma; el AJD de vivienda habitual pasa del 0,5 % con tope de 200.000 € al 0,75 % con tope de 122.000 € del art. 47; y se retira el 0,1 % de AJD de VPO del art. 47 bis, que no existe en 2025 (vigente desde el 5-8-2026). Comprobaciones nuevas con decide: VPO de 250.000 € al 4 % —10.000 €—; AJD de 130.000 € al 1,5 % —1.950 €—; y 0 € de reducción del 0,1 % en 2025.",
+    "tamano": "S"
+  }
+]

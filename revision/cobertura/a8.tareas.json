@@ -1,0 +1,420 @@
+[
+  {
+    "id": "a8-001",
+    "titulo": "Corregir la escala autonómica valenciana de 2025 y todo lo que depende de ella",
+    "fichero": "LeyEspanola/Territorial/IRPFAutonomico.lean",
+    "citas": [
+      "[Valencia 2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a2",
+    "depende_de": [],
+    "descripcion": "La tabla de `escalaAutonomicaValencia` no es la vigente. Sustituirla por la de la Ley 9/2022 (DF 1.1), aplicable a los períodos concluidos desde el 1-1-2023: tramos 0/12.000/22.000/32.000/42.000/52.000/62.000/72.000/100.000/150.000/200.000 con cuotas 0/1.080,00/2.280,00/3.780,00/5.530,00/7.530,00/9.780,00/12.280,00/19.700,00/33.450,00/47.700,00 y tipos 9,00/12,00/15,00/17,50/20,00/22,50/25,00/26,50/27,50/28,50/29,50. Actualizar `tiposDeLaEscalaValencia` (hoy afirma [880, 1170, …]) y revisar `maximosMarginales` (el marginal máximo valenciano pasa a 29,50 %, que sigue siendo el más alto de los cinco), `desviacionDeLaEscalaValencia` (sigue siendo 0: la tabla nueva también es exacta), `minimoDeValencia`, `incrementoPorMenoresDeTresEnValencia` y las comparaciones `madridTributaMenosQueValencia`. Casos con decide: base liquidable general de 12.000 € → 1.080,00 €; de 30.000 € → 3.480,00 €; de 250.000 € → 62.450,00 €; y con mínimo autonómico de 6.105 €, base de 6.105 € → cuota 0. Teorema: la cuota valenciana de una base positiva es estrictamente mayor que la que resulta de aplicar la tabla antigua, tramo a tramo.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-002",
+    "titulo": "Arts. 1, 5, 6 y 7: ámbito, opción por la conjunta, escala en conjunta y deducciones en conjunta",
+    "fichero": "LeyEspanola/Territorial/IRPFAutonomicoValencia.lean",
+    "citas": [
+      "[Valencia 1]",
+      "[Valencia 5]",
+      "[Valencia 6]",
+      "[Valencia 7]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a1",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "Módulo nuevo para el capítulo III del título I. (1) [Valencia 1] Uno: predicado que dice que el contribuyente con residencia habitual en la Comunitat liquida el tramo autonómico con la Hacienda valenciana, tomando el concepto de residencia de [Ley22/2009 28.1] con una `-- ENLACE` o, si no hay ciclo, importando `LeyEspanola.FinanciacionCCAA.CesionTributos`. Dos: la unidad familiar que opta por la conjunta se rige por el capítulo. Tres: con residencias distintas, manda el miembro de mayor base liquidable individualizada, con caso de dos residentes y bases 40.000/25.000 €. (2) [Valencia 5]: la opción por la conjunta de la normativa estatal activa el capítulo. (3) [Valencia 6]: la escala de la conjunta es la del art. 2, con comparación `escalaConjunta = escalaAutonomicaValencia`. (4) [Valencia 7]: los importes y límites de las deducciones de la conjunta son los mismos que en la individual, sin elevación ni multiplicación, con la lista de excepciones del precepto como `List` de subapartados exceptuados y un teorema de que una deducción no exceptuada vale lo mismo en las dos modalidades. Casos con decide: matrimonio en conjunta con base 47.000 € no duplica los 330 € de la letra d); el miembro con 40.000 € residente en la Comunitat atrae la aplicación de las normas valencianas; y sin miembro residente en la Comunitat no se aplica el capítulo.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-003",
+    "titulo": "Art. 2 bis.3 y 2 bis.4: mínimos autonómicos por ascendientes y por discapacidad",
+    "fichero": "LeyEspanola/Territorial/IRPFAutonomico.lean",
+    "citas": [
+      "[Valencia 2 bis] 3",
+      "[Valencia 2 bis] 4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a2-2",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "Añadir a `ParametrosIRPFAutonomico` los campos que faltan para que el mínimo autonómico no sea parcial: mínimo por ascendientes (1.265 €), incremento por ascendiente mayor de 75 años (1.540 €), mínimo por discapacidad del contribuyente (3.300 € y 9.900 € desde el 65 %) y su incremento de 3.300 € por ayuda de terceras personas, más los mismos importes para ascendientes y descendientes. Reutilizar `Minimos.Discapacidad` y `Minimos.Ascendiente` en vez de duplicar tipos. Rellenar `parametrosValencia`. Casos con decide: contribuyente con un ascendiente de 68 años → 1.265 €; ascendiente de 78 → 2.805 €; contribuyente con grado 33 % → 3.300 €; con grado 65 % → 9.900 €; con grado 33 % y ayuda de terceras personas → 6.600 €. Teorema: cada cuantía valenciana está dentro del ±10 % de la estatal del art. 46.1.a) de la Ley 22/2009, que es lo que las hace admisibles.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-004",
+    "titulo": "Art. 4 Cuatro, párrafo 2, y Cinco.2: familia numerosa o monoparental de categoría especial",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Cuatro",
+      "[Valencia 4] Cinco.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "Segundo tramo de reducción para la letra d) en categoría especial: umbral de 31.000 € (54.000 en conjunta), tramo de 4.000 € hasta 35.000 (58.000) y techo en 35.000/58.000. Añadir a la letra d) un parámetro de categoría y una función `porcentajeDeReduccionCategoriaEspecialValencia` paralela a la del Cinco.1, sin tocar la general. Casos con decide: base de 30.000 € con título especial → 660 € íntegros; base de 33.000 € → 330 € (50 %); base de 35.000 € → 0; base de 34.000 € en conjunta con 54.000-58.000 → el porcentaje correspondiente. Teorema: el tramo de la categoría especial nunca deja la deducción por debajo de la que daría el tramo general a la misma base.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-005",
+    "titulo": "Art. 4 Dos: requisito patrimonial y tope del 30 % de la base liquidable",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Dos"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "Dos predicados. (1) Para j, k, l, m y o: el patrimonio comprobado al final del período debe exceder al del inicio en, al menos, la cuantía de las inversiones, sin computar los incrementos o disminuciones de valor de los bienes que siguen en el patrimonio; modelar con dos importes (patrimonio inicial y final) y el importe de la inversión, y una función `cumpleRequisitoPatrimonial`. (2) Para q.2, q.3, r y s: la base de la deducción no puede superar el 30 % de la base liquidable; devolver la base recortada. Casos con decide: patrimonio 100.000 → 105.000 con inversión de 6.000 € → no cumple; 100.000 → 106.000 → cumple; base liquidable de 10.000 € con donación de 4.000 € → base deducible 3.000 €. Teorema: el tope del 30 % nunca aumenta la base de la deducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-006",
+    "titulo": "Art. 4 Tres, párrafo final: revocación de la donación",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Tres"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-015",
+      "a8-016"
+    ],
+    "descripcion": "Regla de consecuencia: revocada la donación, se ingresan las cuotas correspondientes a los beneficios disfrutados en el período en que la revocación se produce más los intereses de demora. Modelar la estructura `DonacionRevocada` con los ejercicios en que se aplicó la deducción y el importe de cada uno, y una función que devuelva lo que se ingresa; enlazar con `LeyEspanola.LGT` para los intereses de demora (o dejarlos como parámetro con `-- ENLACE` si el importe no se puede calcular sin el tipo vigente de cada año). Casos con decide: donación de 1.000 € con deducción de 200 € aplicada en 2023 y revocada en 2025 → se ingresan 200 € más intereses; revocación en el mismo ejercicio en que se aplicó → solo los 200 €. Teorema: sin donación previa la revocación no genera ingreso.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-007",
+    "titulo": "Art. 4 Seis: municipio en riesgo de despoblamiento",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Seis"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "Predicado `esMunicipioEnRiesgoDeDespoblamiento`: es beneficiario del Fondo de Cooperación Municipal para la lucha contra el despoblamiento en el ejercicio presupuestario. Modelarlo como dato (lista de municipios por ejercicio, o booleano certificado) y documentar que la lista la fija la resolución anual de la Presidencia de la Generalitat. Casos con decide: municipio de la lista de 2025 → verdadero; municipio que solo figura en la de 2024 → falso para 2025. Teorema: el predicado es decidible y no depende del importe de la deducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-008",
+    "titulo": "Art. 4 Uno.b) y Uno.c): nacimiento múltiple y nacimiento con discapacidad",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.b)",
+      "[Valencia 4] Uno.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-007"
+    ],
+    "descripcion": "b) 246 € por parto múltiple o dos o más adopciones constituidas en la misma fecha, con el requisito de que los hijos generen el mínimo por descendientes y el umbral del apartado Cuatro, prorrateo entre declarantes y compatibilidad con a), c) y d). c) 246 € cuando el hijo con discapacidad (≥ 65 %, o intelectual o mental permanente ≥ 33 %) es el único, y 303 € cuando convive con otra persona que da derecho a la deducción; incompatibilidad con nada, compatibilidad con a), b) y d). Ojo con la redacción aplicable a 2025: la del Decreto-ley 14/2025, que exige que la discapacidad intelectual o mental sea «reconocida de manera permanente». Casos con decide: gemelos en parto múltiple → 246 €; trillizos → 246 € (no 492); hijo único con grado 70 % → 246 €; dos hijos, uno con grado 70 % → 303 €; con base liquidable de 48.000 € en individual → 0. Teorema: las cuantías de b) y c) no dependen del orden del hijo.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-009",
+    "titulo": "Art. 4 Uno.f): conciliación del trabajo con la vida familiar",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.f)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "460 € por cada hijo o persona acogida de más de tres y menos de cinco años, atribuidos exclusivamente a la madre o acogedora, con tres requisitos (mínimo por descendientes, alta en la Seguridad Social o mutualidad, umbral del apartado Cuatro), cálculo proporcional al número de meses en que se cumplen los requisitos con las dos reglas de cómputo (situación el último día del mes para las personas; alta en cualquier día del mes) y límite en las cotizaciones y cuotas totales a la Seguridad Social. Casos con decide: un hijo de 4 años con los tres requisitos los doce meses y cotizaciones de 600 € → 460 €; el mismo caso con 6 meses → 230 €; con cotizaciones de 200 € → 200 €; con madre de alta solo en el mes de marzo → 1/12 de 460. Teorema: la deducción nunca supera ni los 460 € por hijo ni las cotizaciones satisfechas.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-010",
+    "titulo": "Art. 4 Uno.g) y Uno.h): contribuyentes con discapacidad y ascendientes",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.g)",
+      "[Valencia 4] Uno.h)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "g) 197 € por contribuyente con grado ≥ 33 % y edad ≥ 65 años, con el umbral del apartado Cuatro y la exclusión cuando percibe una prestación exenta por la misma discapacidad; la situación se determina en la fecha del devengo. h) 197 € por ascendiente mayor de 75 años, o mayor de 65 con grado ≥ 65 % o intelectual o mental permanente ≥ 33 %, con convivencia, rentas anuales no superiores a 8.000 € (excluidas las exentas), umbral del apartado Cuatro, prorrateo entre declarantes y regla del grado de parentesco más cercano. Casos con decide: contribuyente de 66 años con grado 40 % → 197 €; de 64 años → 0; con prestación exenta → 0; dos ascendientes de 78 y 80 años con rentas de 7.000 € → 394 €; ascendiente con 8.001 € → 0. Teorema: la deducción de h) es lineal en el número de ascendientes que cumplen los requisitos.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-011",
+    "titulo": "Art. 4 Uno.i): contratación indefinida de empleados de hogar",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.i)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "El 50 % de las cuotas satisfechas por los meses en cuyo último día se cumplen los requisitos: personas a cargo (menores de 5 años que generen el mínimo por descendientes, o ascendientes mayores de 75, o de 65 con discapacidad ≥ 65 % / intelectual o mental ≥ 33 %, con convivencia y renta), que el contribuyente obtenga rendimientos del trabajo o de actividades económicas y el umbral del apartado Cuatro. Modelar el cómputo mes a mes y la base máxima. Casos con decide: cuotas de 1.200 € con requisitos los doce meses → 600 €; requisitos solo en seis meses → 300 €; sin rendimientos del trabajo ni de actividades → 0. Teorema: la deducción nunca supera el 50 % de las cuotas de los meses computables.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-012",
+    "titulo": "Art. 4 Uno.j), k), l) y m): deducciones de vivienda",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.j)",
+      "[Valencia 4] Uno.k)",
+      "[Valencia 4] Uno.l)",
+      "[Valencia 4] Uno.m)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-005"
+    ],
+    "descripcion": "j) 5 % de los rendimientos íntegros del arrendamiento de vivienda con renta mensual que no supere el precio de referencia de los alquileres privados (dato), contratos iniciados en el período, cambio de inquilino si el anterior duró menos de tres años y fianza depositada ante la Generalitat; base máxima 3.300 €. k) 5 % de las cantidades satisfechas por la primera adquisición de vivienda habitual por menores de 35 años, sin intereses, con el umbral del apartado Cuatro y compatibilidad con j) y l). l) 5 % de las cantidades de adquisición por personas con discapacidad ≥ 65 % o intelectual o mental ≥ 33 %, con la misma estructura. m) 112 € por contribuyente, o el tipo medio de gravamen general autonómico sobre la ayuda pública, con prorrateo por imputación temporal. Casos con decide: 40.000 € de rendimientos de alquiler → 3.300 € de base y 165 € de deducción; 30.000 € satisfechos por un menor de 34 años → 1.500 €; el mismo con 36 años → 0; ayuda de 10.000 € con tipo medio del 12 % → 1.200 € frente a los 112 € de la otra opción (se toma la mayor, según el texto: «la cantidad que proceda de entre las siguientes»). Teorema: ninguna de las cuatro deducciones supera el 5 % de la base o la cuantía fija que fija el precepto.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-013",
+    "titulo": "Art. 4 Uno.ñ): arrendamiento de vivienda por actividad en municipio distinto",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.ñ)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "El 10 % de las cantidades satisfechas, con tope de 224 €, para quien se traslada por cuenta propia o ajena a un municipio distinto y alquila una vivienda en la Comunitat a más de 50 km de la anterior; sin retribución del empleador y con el umbral del apartado Cuatro. El tope se prorratea por los días de vigencia del arrendamiento y entre cotitulares. Casos con decide: 2.500 € de renta con el contrato todo el año → 224 €; con el contrato vigente 182 días → 112 €; dos cotitulares → 112 € cada uno; cantidad retribuida por el empleador → 0. Teorema: el tope prorrateado nunca supera los 224 € por vivienda y año.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-014",
+    "titulo": "Art. 4 Uno.o): instalaciones de autoconsumo y de energía renovable",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.o)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "El 40 % de las cantidades invertidas en las tres modalidades (autoconsumo conectado a red e inscrito en el registro, fotovoltaica o eólica para viviendas aisladas con certificado, y térmica solar, biomasa o geotermia), con base máxima de 8.800 € por vivienda y ejercicio, el 20 % si es segunda residencia, exclusión de las instalaciones obligatorias por el CTE y de la parte subvencionada, remisión a la DA 16.ª para el medio de pago y reserva de cuatro ejercicios. Casos con decide: 5.000 € en primera residencia → 2.000 €; 30.000 € → 3.520 € (40 % de 8.800); segunda residencia con 5.000 € → 1.000 €; instalación obligatoria por el CTE → 0. Teorema: la deducción nunca supera el tope del 40 % de 8.800 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-015",
+    "titulo": "Art. 4 Uno.p) y Uno.r): donaciones ecológicas y fomento del valenciano",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.p)",
+      "[Valencia 4] Uno.r)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "Estructura de dos tramos idéntica en las dos letras: 20 % de los primeros 250 € y 25 % del resto. Modelar una sola función de tramos parametrizada por la base y reutilizarla, con el catálogo de donatarias como dato. Casos con decide: donación de 100 € → 20 €; de 250 € → 50 €; de 1.000 € → 50 + 187,50 = 237,50 €; donación en especie excluida en r) (solo importes dinerarios). Teorema: el tipo efectivo de la deducción es creciente con la base y nunca baja del 20 % ni pasa del 25 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-016",
+    "titulo": "Art. 4 Uno.q) y Uno.s): patrimonio cultural valenciano y comodatos culturales",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.q)",
+      "[Valencia 4] Uno.s)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-005",
+      "a8-015"
+    ],
+    "descripcion": "q) 20 % de los primeros 250 € y 25 % del resto, con tres bases distintas: q.1 donaciones puras y simples de bienes inscritos en el Inventario General del Patrimonio Cultural Valenciano, q.2 cantidades dinerarias para conservación, reparación y restauración, y q.3 cantidades destinadas por los propios titulares. s) el 25 % de las cuantías en que se valoren las donaciones y los comodatos, con las seis reglas de valoración del párrafo segundo (importe en las dinerarias, valor contable en las de bienes, usufructo de inmuebles, usufructo de valores, interés legal, bienes de interés cultural) y la regla de los primeros 250 € cuando se aplica también la deducción estatal del art. 68.3.a). Ambas con el tope del 30 % de la base liquidable del apartado Dos. Casos con decide: donación de bienes tasada en 10.000 € → 50 + 2.437,50 = 2.487,50 €; comodato de un local con valoración de 3.000 € → 750 €; base liquidable de 2.000 € con donación de 1.000 € → base recortada a 600 €. Teorema: la base de q.2, q.3, r y s nunca supera el 30 % de la base liquidable.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-017",
+    "titulo": "Art. 4 Uno.t): contribuyentes con dos o más descendientes",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.t)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "El 10 % de la cuota íntegra autonómica ya minorada por las deducciones estatales (excluida esta), con dos requisitos: que los descendientes generen el mínimo por descendientes y que la suma de las bases imponibles de los contribuyentes, los descendientes y los demás miembros de la unidad familiar que tributen conjuntamente no supere 30.000 €. Modelar la suma de bases como dato de entrada con sus tres componentes y aplicar el porcentaje sobre la cuota líquida previa. Casos con decide: cuota íntegra autonómica de 5.000 € con dos descendientes y bases de 10.000 + 8.000 € → 500 €; bases de 20.000 + 11.000 € → 0; un solo descendiente → 0. Teorema: la deducción de t) es proporcional a la cuota íntegra autonómica y no la puede dejar negativa por sí sola.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-018",
+    "titulo": "Art. 4 Uno.u): incremento de los costes de la financiación ajena",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.u)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "El 50 % de la diferencia positiva entre los intereses satisfechos en el período y los del año anterior, con tope de 100 €, solo para quien no aplicó la deducción estatal por inversión en vivienda habitual y con la regla de prorrateo por días cuando el préstamo se constituyó el año anterior (cociente entre los días transcurridos desde el día siguiente a la concesión y el último día del año, sobre 360, sin que el resultado supere lo efectivamente satisfecho). Casos con decide: intereses de 1.000 € frente a 800 € → 100 € (tope); de 400 € frente a 300 € → 50 €; de 400 € frente a 500 € → 0; préstamo constituido el 1 de diciembre de 2024 con 100 € de intereses en 2024 → base prorrateada de 30/360. Teorema: la deducción nunca supera los 100 € ni el 50 % de la diferencia.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-019",
+    "titulo": "Art. 4 Uno.w): obras de conservación o mejora de la vivienda habitual",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.w)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-014"
+    ],
+    "descripcion": "El 20 % de las cantidades satisfechas en obras de conservación o mejora de la calidad, sostenibilidad y accesibilidad de la vivienda habitual o del edificio, y hasta el 50 % cuando las obras van dirigidas a la accesibilidad de personas con grado ≥ 33 %, con base máxima de 5.500 €, exclusión de garajes, jardines, parques, piscinas e instalaciones deportivas, de las inversiones en renovables que ya cubre la letra o) y de la parte subvencionada, y el umbral del apartado Cuatro. Ojo: la DA 13.ª cubre las obras de 2014-2015 con la misma técnica y casilla propia ([1108]); esta letra cubre las del período. Casos con decide: 3.000 € de obras → 600 €; 30.000 € → 1.100 € (20 % de 5.500); obras de accesibilidad con 3.000 € y grado 40 % → 1.500 €; obras en la piscina → 0. Teorema: ninguna de las dos variantes supera el 50 % de 5.500 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-020",
+    "titulo": "Art. 4 Uno.x) y Uno.y): abonos culturales y vehículos nuevos",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.x)",
+      "[Valencia 4] Uno.y)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "x) el 21 % de las cantidades satisfechas en abonos culturales del convenio con Culturarts, solo para rentas inferiores a 50.000 € (suma de base liquidable general y del ahorro) y con base máxima de 165 €. y) el 10 % de las cantidades destinadas a vehículos nuevos de las categorías de la Orden 5/2020, con base máxima igual al importe máximo subvencionable de cada tipo incrementado en un 10 %, excluida la parte subvencionada, un solo vehículo por ejercicio y el umbral del apartado Cuatro. Casos con decide: 500 € de abonos con renta de 40.000 € → 34,65 €; con renta de 50.000 € → 0; vehículo con importe subvencionable de 4.000 € y precio de 6.000 € → base 4.400 € y deducción 440 €; dos vehículos en el año → solo uno computa. Teorema: la deducción por abonos culturales nunca supera 34,65 € (21 % de 165 €).",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-021",
+    "titulo": "Art. 4 Uno.z): inversión en acciones o participaciones de entidades nuevas",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.z)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [],
+    "descripcion": "El 30 % de las cantidades invertidas en la suscripción y desembolso de acciones o participaciones, con tope de 6.600 €, y los cuatro requisitos (que no se ejerza la misma actividad que antes por otra titularidad, domicilio social y fiscal en la Comunitat con permanencia, forma societaria admitida, escritura pública con identificación de los intervinientes y permanencia de tres años). El número 2 añade un 15 % adicional con tope de 15.000 € cuando la entidad es PYME innovadora, está participada por universidades u organismos de investigación, tiene domicilio en municipio en riesgo de despoblamiento o es Empresa Emergente. El número 3 permite aplicar el importe no deducido en los tres períodos siguientes. Casos con decide: inversión de 10.000 € → 3.000 €; de 30.000 € → 6.600 € (tope); con el supuesto del número 2 y 30.000 € → 4.500 € adicionales con tope de 15.000; venta de las participaciones a los dos años → pierde la deducción. Teorema: la suma de los dos tramos no supera el 45 % de la inversión.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-022",
+    "titulo": "Art. 4 Uno.aa) y Uno.ab): municipios en riesgo de despoblamiento y tratamientos de fertilidad",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.aa)",
+      "[Valencia 4] Uno.ab)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-007"
+    ],
+    "descripcion": "aa) 330 € por residir habitualmente en un municipio en riesgo de despoblamiento, incrementados en 132, 198 o 264 € según uno, dos o tres o más descendientes con derecho al mínimo, con incompatibilidad por el mismo descendiente con las letras a), b) y c) y prorrateo entre declarantes. ab) 100 € para mujeres de 40 a 45 años por tratamientos de fertilidad en clínicas autorizadas, con el umbral del apartado Cuatro. Casos con decide: residente en municipio de la lista sin descendientes → 330 €; con dos descendientes → 528 €; con tres → 594 €; con tres descendientes y además la letra a) aplicada por el mismo hijo → el incremento no se suma; mujer de 39 años → 0. Teorema: los tres incrementos de aa) son crecientes y el total no supera 594 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-023",
+    "titulo": "Art. 4 Uno.ae): fomento y formación musicales (nueva, aplicable a 2025)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] Uno.ae)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a4",
+    "depende_de": [
+      "a8-002"
+    ],
+    "descripcion": "Letra añadida por el Decreto-ley 2/2026, de 6 de marzo, «con efectos para los devengos producidos a partir del 1 de enero de 2025», de modo que entra en el ejercicio 2025 aunque no esté en el texto consolidado a 31-12-2025. Cinco conceptos deducibles (tasas y cuotas de conservatorios y escuelas de música y danza inscritos, cuotas de sociedades musicales federadas, formación y perfeccionamiento en centros oficiales, instrumentos y partituras, y entradas de conciertos), límite de 150 €, umbral de 60.000 € individual y 78.000 € conjunta con reducción lineal entre 54.000-60.000 y 72.000-78.000 €, límite por contribuyente con extensión a cónyuge y descendientes, prorrateo entre declarantes y remisión a la DA 16.ª. Casos con decide: 200 € de cuotas de conservatorio → 150 € (tope); base liquidable de 57.000 € en individual → 75 €; de 60.000 € → 0; compra de instrumento subvencionada → excluida la parte subvencionada. Teorema: la deducción de ae) nunca supera los 150 € por contribuyente.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-024",
+    "titulo": "Disposición adicional 16.ª: medios de pago exigidos y remisión a la lista cerrada",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] DA16"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/dadecimosexta",
+    "depende_de": [],
+    "descripcion": "La DA 16.ª condiciona la deducción de las letras e, k, l, m, n, ñ, o, p, q, r, s, v, w, x, y y z a que el gasto se pague por tarjeta, transferencia, cheque nominativo o ingreso en cuenta, y enumera las entregas de importes dinerarios admitidas. Formalizar el predicado `medioDePagoAdmitido` sobre un tipo inductivo de medios de pago (efectivo, tarjeta, transferencia, cheque nominativo, cheque al portador, ingreso en cuenta), la lista de letras afectadas y una función que devuelva cero cuando el medio no es admitido. Casos con decide: cuota de guardería pagada en efectivo → 0; pagada por transferencia → la deducción de la letra e); donación por cheque nominativo → admitida; cheque al portador → 0. Teorema: un gasto pagado en efectivo no da derecho a ninguna de las deducciones afectadas, sea cual sea su importe.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-025",
+    "titulo": "Disposición adicional 17.ª, letras a) a d): deducciones Covid y ayudas públicas por el tipo medio de gravamen",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean",
+    "citas": [
+      "[Valencia 4] DA17"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/da",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "a) y b): el tipo medio de gravamen general autonómico aplicado a la ayuda percibida (Decreto ley 3/2020 para ERTE y Orden 5/2020) e integrada en la base; c) y d): 20 % de los primeros 150 € y 25 % del resto en las donaciones para investigación de la Covid-19 y para la crisis sanitaria, en metálico o en especie. Hace falta definir el tipo medio de gravamen general autonómico (cuota íntegra dividida por la base liquidable general, con la escala de a8-001) y reutilizar la función de tramos de a8-015. Casos con decide: ayuda de 3.000 € con un tipo medio del 12 % → 360 €; ayuda de 3.000 € sin base liquidable general → 0; donación de 150 € → 30 €; de 1.000 € → 30 + 212,50 = 242,50 €. Teorema: la deducción por el tipo medio nunca supera la ayuda percibida.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-026",
+    "titulo": "Casillas [1702] y [1704]: deducción por la DANA y por aportaciones a fondos propios",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFValencia.lean",
+    "citas": [
+      "[Valencia 4] DANA",
+      "[Valencia 4] fondos propios"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "a8-001"
+    ],
+    "descripcion": "Dos deducciones que el registro oficial del modelo 100 de 2025 incluye para la Comunitat Valenciana y que no están en el texto consolidado de la Ley 13/1997: VA42 [1702] por destinar cantidades a paliar los daños materiales en la vivienda habitual derivados del temporal de 29-10-2024 (100 % de los gastos no cubiertos por seguro ni ayudas, con tope de 2.000 €, con remanentes [1185] y [1703]) y VA43 [1704] por aportaciones a los fondos propios de entidades que desarrollan actividades económicas (45 %, con remanentes [2012] y [1705] y remisión a la casilla [2148] del anexo B.11). Antes de formalizar hay que localizar y descargar la norma autonómica que las crea —es un decreto-ley de la Generalitat de 2024-2025, no consolidado en el BOE— y anotar el enlace en `fuentes/`: hoy su texto está SIN VERIFICAR y el importe y el tope se conocen solo por el manual de Renta 2025. Casos con decide (con los datos del manual): gastos de reparación de 3.000 € sin cobertura → 2.000 € (tope); gastos de 1.500 € con 500 € de seguro → 1.000 €; aportación de 10.000 € a fondos propios → 4.500 €. Teorema: ninguna de las dos supera su tope.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-027",
+    "titulo": "Casillas [0564] y [1121]: total de deducciones autonómicas y remanente «otras deducciones»",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFValencia.lean",
+    "citas": [
+      "[Valencia 4] total"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "a8-007"
+    ],
+    "descripcion": "Cerrar el modelo contra la declaración: `DEDAUTVA` [0564] es la suma de una lista cerrada de casillas que el registro detalla, y `VAOD` [1121] recoge las deducciones sin casilla propia (entre ellas la de la DA 17.ª b). Definir la estructura `DeduccionesValencia` con un campo por casilla del registro, la función `totalDeduccionesValencia` que suma exactamente la lista de [0564] y un teorema de que el total es la suma del desglose. Casos con decide: solo la letra a) con 600 € → 600 € de total; a) 600 € y ac) 100 € → 700 €; una casilla fuera de la lista de [0564] no suma. Teorema: el total de [0564] nunca es negativo y es monótono en cada casilla.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-028",
+    "titulo": "Ley22/2009, art. 46.1.c), último párrafo: las cuatro sub-materias y la suplencia",
+    "fichero": "LeyEspanola/FinanciacionCCAA/CesionTributos.lean",
+    "citas": [
+      "[Ley22/2009 46.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2009-20375/texto/bloque/a46",
+    "depende_de": [],
+    "descripcion": "El párrafo final del art. 46.1.c) atribuye a la comunidad, además de las deducciones, la determinación de la justificación exigible, los límites de deducción, su sometimiento o no a comprobación de la situación patrimonial y las reglas especiales de la tributación conjunta, el período inferior al año y la determinación de la situación familiar, con suplencia por la LIRPF si la comunidad no regula alguna. Añadir a `DeduccionAutonomica` o a una estructura paralela los cuatro booleanos de regulación autonómica y una función `materiaAplicable` que devuelva la norma autonómica o, en su defecto, la estatal (apoyándose en `[Ley22/2009 53]`, ya formalizado). Casos con decide: comunidad que regula la comprobación patrimonial → se aplica su regla; que no la regula → se aplica la LIRPF; y las cuatro materias son independientes entre sí. Teorema: la falta de regulación autonómica nunca deja la materia sin norma aplicable.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-029",
+    "titulo": "LIRPF 68.4.2.º, segundo párrafo: exclusiones de la deducción de Ceuta y Melilla",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF 68.4.2.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a68",
+    "depende_de": [],
+    "descripcion": "Modelar qué rentas quedan excluidas para el contribuyente que no reside en Ceuta o Melilla: las procedentes de instituciones de inversión colectiva —salvo cuando la totalidad de sus activos esté invertida en Ceuta o Melilla, en las condiciones que reglamentariamente se determinen— y las de las letras a), e) e i) del 3.º. Hoy la exclusión entra como un único importe `cuotaImputableExcluida`, de modo que la excepción de las IIC se pierde. Introducir un tipo inductivo de renta con su letra del 3.º y un predicado `excluidaParaNoResidente`, más la condición de activos íntegramente invertidos. Casos con decide: fondo con el 100 % de activos en Ceuta → renta computable; fondo con el 90 % → excluida; dividendo de una cuenta en Melilla (letra i) → excluido; rendimiento de un inmueble (letra b) → computable. Teorema: una renta excluida no aumenta la cuota imputable de la deducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "a8-030",
+    "titulo": "LIRPF 68.4.3.º, letras a) a i): qué rentas se consideran obtenidas en Ceuta o Melilla",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF 68.4.3.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a68",
+    "depende_de": [],
+    "descripcion": "La lista del 3.º es la que decide qué rentas entran en la base de la deducción y no está modelada: `Deducciones.lean` recibe la cuota imputable ya calculada. Definir un tipo inductivo `RentaEnTerritorioEspecial` con las nueve letras, sus predicados de localización (trabajo realizado allí, inmueble radicado allí, actividad efectivamente realizada, ganancia de inmueble o de mueble situado allí, capital invertido allí, arrendamiento de bienes muebles, rentas de sociedades de la letra h con sus dos supuestos, depósitos en instituciones financieras) y una función que, dada una renta con sus datos de localización, diga si computa. Enlazar con `deduccionCeutaMelilla` sustituyendo el dato por la suma de las rentas computables. Casos con decide: sueldo por trabajo presencial en Melilla → computa; sueldo de trabajo teletrabajado desde la península → no; alquiler de un piso en Ceuta → computa; plusvalía de acciones de una sociedad no residente → no; depósito en una sucursal de Ceuta → computa; sociedad con domicilio y objeto social exclusivo allí (h.1.º) → computa. Teorema: toda renta computable pertenece a una de las nueve letras y ninguna de las letras a), e) e i) computa para el no residente.",
+    "tamano": "M"
+  },
+  {
+    "id": "a8-031",
+    "titulo": "LIRPF 68.4.1.º y 2.º: cuota imputable proporcional y su tope",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "[LIRPF 68.4.1.º]",
+      "[LIRPF 68.4.2.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a68",
+    "depende_de": [],
+    "descripcion": "El precepto dice «la parte de la suma de las cuotas íntegras estatal y autonómica que proporcionalmente corresponda a las rentas computadas», y el módulo recibe esa parte como dato `cuotaImputable`. Formalizar el reparto: con las rentas computables, las rentas totales del período y la suma de las cuotas íntegras estatal y autonómica, calcular la cuota imputable por regla de tres, con truncamiento al céntimo, y comprobar que nunca excede la cuota íntegra total. Casos con decide: rentas de 10.000 € sobre 40.000 € y cuotas íntegras de 8.000 € → 2.000 €; rentas computables iguales al total → la cuota íntegra entera; rentas computables cero → 0. Teorema: la cuota imputable es monótona en las rentas computables y nunca supera la cuota íntegra de la suma.",
+    "tamano": "S"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "l5-001",
+    "titulo": "Art. 51.6, párrafo 2.º: la prestación se integra íntegra y no se minora en los excesos no reducidos",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 51.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [],
+    "descripcion": "Junto a `LimitesAportaciones` (línea 1753) añadir la regla del párrafo 2.º del art. 51.6: `structure PrestacionPrevisionSocial` con `importe`, `aportacionesReducidas`, `excesosNoReducidos` y `def importeIntegrable (p) := p.importe`, más `theorem el_exceso_no_minora_la_prestacion (p) : importeIntegrable p = p.importe` y un teorema que lo contrasta con `excesoTrasladableArt522` (lo que excede del tope del art. 51.6 tampoco minora la prestación). Casos con decide: prestación de 10.000 € con 2.000 € de exceso no reducido integra 10.000 y no 8.000; prestación de 5.000 € sin excesos integra 5.000; prestación de 1.000 € con exceso de 3.000 integra 1.000. Añadir [LIRPF 51.6] en el docstring y dejar en «No formalizado» sólo el tope remitido al art. 5.3 TRLPFP.",
+    "tamano": "S"
+  },
+  {
+    "id": "l5-002",
+    "titulo": "Art. 51.8, segunda oración: el exceso percibido tributa como rendimiento del trabajo (y art. 53.4)",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 51.8",
+      "LIRPF 53.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [
+      "l5-001"
+    ],
+    "descripcion": "Junto a `exigeReposicionArt518` (línea 1807) definir `excesoComoRendimientoDelTrabajo (importePercibido aportacionesRealizadas contribucionesImputadas : Centimos) : Centimos := restarSinNegativo importePercibido (aportacionesRealizadas + contribucionesImputadas)`, con la nota de que se integra en el período impositivo de la percepción (art. 45). Casos con decide: percibir 12.000 € con 10.000 aportados y 500 de contribuciones imputadas da 1.500; percibir 10.000 con 10.000 da 0; percibir 8.000 con 10.000 da 0. Teorema: el exceso nunca supera lo percibido. Al tener contenido propio, [LIRPF 53.4] pasa de «no formalizado» a declaración que reutiliza los arts. 51.8 y 51.9 para los sistemas del art. 53.",
+    "tamano": "S"
+  },
+  {
+    "id": "l5-003",
+    "titulo": "Art. 54.5.b): integración en la base del titular del patrimonio protegido y responsable del art. 43.2 LIS",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 54.5",
+      "LIRPF 54.5.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a54",
+    "depende_de": [],
+    "descripcion": "Extender `ObligaReponerArt545` (línea 2122) con la letra b): `def importeAIntegrarPorElTitular (aportacion : Centimos) (parteExentaNoIntegrada : Centimos) : Centimos` y la marca `aportanteSujetoPasivoIS : Bool`, que traslada la obligación al trabajador. Casos con decide: aportación de 8.000 € exenta por el art. 7.w) dispuesta en el año siguiente → integra 8.000; disposición en el quinto año → 0; aportación hecha por una empresa (IS) → mismo importe, obligado el trabajador. Enlazar con `LeyEspanola/IRPF/Exenciones.lean` (art. 7.w) mediante nota «ENLACE» y un parámetro, sin importar el módulo, para no crear ciclo ni enlazar la LIRPF consigo misma.",
+    "tamano": "S"
+  },
+  {
+    "id": "l5-004",
+    "titulo": "Vigencia por ejercicio: el art. 67.1.a) de 2025 no alcanza al art. 68.6 (alquiler, añadido en 2026)",
+    "fichero": "LeyEspanola/IRPF/Vigencia.lean",
+    "citas": [
+      "LIRPF 67.1.a)",
+      "LIRPF 68.1",
+      "LIRPF 68.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a67",
+    "depende_de": [],
+    "descripcion": "Módulo nuevo `LeyEspanola/IRPF/Vigencia.lean` que importa `Tipos` y `Deducciones`: `structure Vigencia` con `ejercicio : Nat`, `def aplica686 (v) : Bool := 2026 ≤ v.ejercicio` y `def parteIntegra68 (v) (d : DeduccionesArt68) : Centimos`, que en 2025 suma sólo `nuevaEmpresa` y desde 2026 suma también `alquiler`; `cuotaLiquidaEstatal` recibe la vigencia. Casos con decide: 2025 con 1.000 € de alquiler no altera la cuota líquida; 2026 la baja 1.000 €; 2025 y 2026 con 500 € de nueva empresa dan lo mismo. Docstring: el art. 68.6 se añadió por el RDL 29/2026 (BOE-A-2026-20823) y el texto de `fuentes/` está consolidado a 2027; el art. 67.1.a) de 2025 sólo menciona el apartado 1 del art. 68.",
+    "tamano": "M"
+  },
+  {
+    "id": "l5-005",
+    "titulo": "Art. 81bis.4: cesión del derecho con cómputo conjunto de meses y cotizaciones",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "LIRPF 81bis.4",
+      "LIRPF 81bis.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a81bis",
+    "depende_de": [],
+    "descripcion": "Junto a `prorrateo81bis` (línea 1681) añadir la cesión: `structure Cesion81bis` con `mesesConjuntos`, `cotizacionesConjuntas`, `contribuyentesConDerecho : Nat` y `transmisionLucrativa : Bool := false`; `def deduccionConCesion` aplica el cómputo del art. 81bis.2 sobre la suma conjunta y reparte por partes iguales. Casos con decide: dos contribuyentes, 12 meses y 1.200 € de cotizaciones conjuntas → 600 € cada uno; sin cesión, cada uno por su lado da 400 y 500; con meses conjuntos 6 → la mitad del importe. Teorema: la suma de las partes no supera el importe conjunto. Mantener en «No formalizado» sólo el procedimiento reglamentario de la cesión.",
+    "tamano": "S"
+  },
+  {
+    "id": "l5-006",
+    "titulo": "Arts. 51.3 y 51.4: requisitos de los planes de previsión asegurados y de los planes de previsión social empresarial",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 51.3",
+      "LIRPF 51.4",
+      "LIRPF 51.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [],
+    "descripcion": "Completar `PlanPrevisionAsegurado` (línea 1848) con las marcas que el texto exige y hoy faltan —`contingenciasDelArt86` (art. 8.6 TRLPFP), `garantiaDeInteres`, `tecnicasActuariales`, `condicionadoConLaDenominacion` (51.3.b a d)— y un `computa` que exija titularidad triple más garantía y técnicas actuariales; añadir `PlanPrevisionSocialEmpresarial` con las letras a) a c) del 51.4; y en el 51.5 exigir que el seguro de dependencia cumpla las letras a) y c) del 51.3. Casos con decide: plan sin garantía de interés no computa; PPSE sin el condicionado no computa; seguro de dependencia que cumple a) y c) computa. Retirar del «No formalizado» lo que quede cubierto y mantener las remisiones al TRLPFP. No tocar el límite de las primas (es l5-007).",
+    "tamano": "M"
+  },
+  {
+    "id": "l5-007",
+    "titulo": "Art. 51.5: las primas de dependencia individuales compiten por el límite del art. 52.1",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 51.5",
+      "LIRPF 52.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [
+      "l5-006"
+    ],
+    "descripcion": "Añadir `primasDependenciaIndividuales : Centimos` a `AportacionesPrevisionSocial` (línea 1504) y computarlas en `totalAportacionesPrevisionSocial` y en `limiteArt52`, de modo que consuman el límite general (30 % con tope de 1.500 € más incrementos), mientras las primas de seguros colectivos de empresa conservan su límite propio e independiente de 5.000 €. Casos con decide: 20.000 € de rendimientos netos, 1.000 € de prima individual y 1.000 € de aportación propia → reducción 1.500 y no 2.000; 3.000 € de rendimientos netos con 500 € de prima → 900 (el 30 %); empresa con 8.000 € de primas colectivas y 1.000 € individuales → 5.000 de límite propio más el general ya agotado. Teorema: la prima individual no amplía el tope de 1.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "l5-008",
+    "titulo": "Consistencia de citas: `[LIRPF 61 bis]` escrito con espacio no es distinguible de `[LIRPF 61]`",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 61bis"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a61bis",
+    "depende_de": [],
+    "descripcion": "Cambiar la cita del «No formalizado» (línea 170) de `[LIRPF 61 bis]` a `[LIRPF 61bis]`, que es la forma que usan el resto de artículos con bis (`[LIRPF 81bis.1]`, `[LIRPF 80bis]`), y comprobar que ninguna otra cita del repositorio usa un espacio antes de `bis`. El objetivo es que un cruce automático pueda distinguir el art. 61 bis del art. 61: hoy cuenta como si el art. 61 estuviera citado y deja el 61 bis fuera del recuento.",
+    "tamano": "S"
+  }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "l4-001",
+  "titulo": "Corregir el tipo del art. 85.1 cuando el inmueble no tiene valor catastral",
+  "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+  "citas": [
+   "LIRPF 85.1",
+   "LIRPF DA55"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a85",
+  "depende_de": [],
+  "descripcion": "El párrafo tercero del art. 85.1 fija el tipo en el 1,1 por ciento («el porcentaje será del 1,1 por ciento») cuando el inmueble carece de valor catastral o no se ha notificado al titular, y lo aplica sobre el 50 por ciento del mayor entre el valor comprobado y el de adquisición. Hoy `rentaImputada` usa `tipoUnicoDeImputacion`, que sólo mira la revisión catastral del municipio y el año, y devuelve 200 puntos básicos si no hay revisión ni alcanza la DA 55.ª. Añadir `tipoDeLaImputacion (i : Inmueble) (revision : AnioDeRevisionCatastral) (anio : Nat) : PuntosBasicos` que devuelva 110 si `i.valorCatastral = none` para los períodos de la redacción de tipo único (hasta 2026) y delegue en `tipoUnicoDeImputacion` cuando hay valor catastral; usarla en `rentaImputada` y en `rentaImputadaConjunta`. Casos con decide: (a) urbano sin valor catastral, municipio sin revisión, 2025, 50 por ciento de 300.000 € y 365 días → 3.300 € y no 6.000 €; (b) el mismo inmueble con 73 días → 660 €; (c) con revisión de 2020 en 2025 → 110 puntos básicos por las dos vías, el resultado no cambia; (d) urbano con valor catastral de 200.000 € y sin revisión en 2025 → sigue al 2 por ciento; (e) 2027: la escala se aplica sobre el 50 por ciento del mayor, sin tipo fijo. Corregir el ejemplo de la línea 1518 (hoy afirma 600 € donde el texto da 330 €) y el docstring del módulo. No tocar `rentaImputadaAlTitularDelAprovechamientoPorTurno`: el art. 85.3 no fija porcentaje.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-002",
+  "titulo": "Atribución de rentas: renta de los miembros sujetos pasivos del IS o del IRNR (art. 89.1.1.ª a-c y 2.ª)",
+  "fichero": "LeyEspanola/IRPF/AtribucionRentasMiembros.lean",
+  "citas": [
+   "LIRPF 89.1.1.ª.a",
+   "LIRPF 89.1.1.ª.b",
+   "LIRPF 89.1.1.ª.c",
+   "LIRPF 89.1.2.ª"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a89",
+  "depende_de": [],
+  "descripcion": "Módulo nuevo que importa `LeyEspanola.IRPF.Tipos` y `LeyEspanola.IRPF.Gestion`. Definir `ClaseDeMiembro` (contribuyente del IRPF; sujeto pasivo del IS; contribuyente del IRNR con establecimiento permanente; contribuyente del IRNR sin establecimiento permanente, persona física o jurídica) y `NormaDeDeterminacion` (normas del IRPF sin las reducciones de los arts. 23.2, 23.3, 26.2 y 32; normativa del IS; capítulo IV del TRLIRNR; regla 1.ª para entidades constituidas en el extranjero). Función `normaDe (miembros : List ClaseDeMiembro) (m : ClaseDeMiembro) : NormaDeDeterminacion` que aplique: 1.ª.a) cuando todos los miembros son sujetos pasivos del IS o contribuyentes del IRNR con establecimiento permanente; 1.ª.b) al miembro sin establecimiento permanente; 1.ª.c) para las ganancias por transmisión de elementos no afectos de un miembro que no es persona física (no se aplica la DT 9.ª); 2.ª) a los miembros de una entidad constituida en el extranjero, que se determinan como en 1.ª. Casos con decide: (a) dos socios, ambos sujetos pasivos del IS → IS para los dos; (b) socio IRPF y socio IS en una entidad con actividad → IRPF para el primero, IS para el segundo; (c) miembro sin establecimiento permanente → capítulo IV; (d) miembro IS con ganancia por un inmueble no afecto → no se aplica la DT 9.ª; (e) entidad extranjera → regla 1.ª. Teorema: ningún miembro de una entidad con todos los miembros sujetos pasivos del IS se determina por las normas del IRPF. Declarar en el docstring que la cuantificación concreta del IS y del IRNR es una remisión que no se reproduce.",
+  "tamano": "M"
+ },
+ {
+  "id": "l4-003",
+  "titulo": "Art. 89.5: rentas de IIC y de capitales propios que integran los miembros sujetos pasivos del IS",
+  "fichero": "LeyEspanola/IRPF/AtribucionRentasMiembros.lean",
+  "citas": [
+   "LIRPF 89.5",
+   "LIRPF 94.1"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a89",
+  "depende_de": [
+   "l4-002"
+  ],
+  "descripcion": "En el mismo módulo nuevo, formalizar que los sujetos pasivos del IS y los contribuyentes del IRNR con establecimiento permanente que sean miembros de una entidad en atribución que adquiera acciones o participaciones en IIC integran en su base imponible las rentas contabilizadas o que deban contabilizarse de esas participaciones, y también los rendimientos del capital mobiliario por cesión a terceros de capitales propios devengados a favor de la entidad. Definir `TipoDeRentaAtribuida` (renta de IIC; rendimiento de capitales propios; resto) e `integraEnSuBaseImponible (m : ClaseDeMiembro) (r : TipoDeRentaAtribuida) : Bool`. Casos con decide: (a) miembro sujeto pasivo del IS con renta de IIC → true; (b) miembro del IRPF con la misma renta → false, porque la imputa como renta del ahorro del art. 94; (c) miembro del IRNR con establecimiento permanente y rendimiento de capitales propios → true; (d) miembro del IRNR sin establecimiento permanente → false. Teorema: la integración en la base del IS y la imputación por el art. 94 son excluyentes. Remitir desde el docstring a `Gestion` y a `RegimenesInternacionales`, que hoy declaran el apartado fuera.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-004",
+  "titulo": "Art. 93.2.c: acumulación de las rentas del régimen de desplazados sin compensación",
+  "fichero": "LeyEspanola/IRPF/RegimenDesplazadosDetalle.lean",
+  "citas": [
+   "LIRPF 93.2.c",
+   "LIRPF 93.2.e.1.º"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a93",
+  "depende_de": [],
+  "descripcion": "Módulo nuevo que importa `LeyEspanola.IRPF.Tipos` y `LeyEspanola.IRPF.Gestion`. El art. 93.2.c) ordena gravar acumuladamente las rentas obtenidas en territorio español «sin que sea posible compensación alguna entre aquellas». Definir `baseAcumuladaDelRegimen (rentas : List (OrigenRenta × Centimos)) : Centimos`, que sume sólo las cuantías positivas y no compense entre fuentes ni con pérdidas de ejercicios anteriores, frente a la regla general de los arts. 48 y 49. Casos con decide: (a) 30.000 € de trabajo y −5.000 € de ganancia patrimonial → 30.000 €; (b) dos ganancias de 10.000 € y una pérdida de 4.000 € → 20.000 €; (c) renta negativa de fuente extranjera → no se computa; (d) renta nula → base 0. Teorema: la base acumulada es mayor o igual que la base con compensación del art. 49 para la misma lista. Enlazar con `Gestion.escalaDesplazados` y `Gestion.cuotaDesplazados` pasando la base acumulada.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-005",
+  "titulo": "Art. 93.2.d: base liquidable del régimen y distinción de las rentas del art. 25.1.f) del TRLIRNR",
+  "fichero": "LeyEspanola/IRPF/RegimenDesplazadosDetalle.lean",
+  "citas": [
+   "LIRPF 93.2.d",
+   "LIRPF 93.2.e.2.º"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a93",
+  "depende_de": [
+   "l4-004"
+  ],
+  "descripcion": "En el módulo nuevo, formalizar que la base liquidable del régimen especial es la totalidad de las rentas del art. 93.2.c) distinguiendo dos bloques: las rentas del art. 25.1.f) del TRLIRNR (ganancias patrimoniales) y el resto. Definir `BaseLiquidableDesplazado` con los campos `restoDeRentas` y `rentasDelAhorro` y `reparto (rentas : List (OrigenRenta × Centimos)) : BaseLiquidableDesplazado`, que clasifique por origen truncando en cero las cuantías negativas. Casos con decide: (a) 100.000 € de trabajo y 20.000 € de ganancia por transmisión de acciones → resto 100.000, ahorro 20.000; (b) sólo ganancia → resto 0; (c) renta de trabajo negativa → se trunca en 0 y no reduce el bloque del ahorro. Teoremas: ningún bloque es negativo y la suma de los dos coincide con `baseAcumuladaDelRegimen`. Enlazar con `Gestion.cuotaAhorroDesplazados` para el segundo bloque. Hoy la distinción existe sólo de hecho, porque hay dos escalas y ninguna definición que las conecte.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-006",
+  "titulo": "Art. 93.2.a: preceptos del TRLIRNR excluidos y exención del art. 14.1.a)",
+  "fichero": "LeyEspanola/IRPF/RegimenDesplazadosDetalle.lean",
+  "citas": [
+   "LIRPF 93.2.a"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a93",
+  "depende_de": [
+   "l4-004"
+  ],
+  "descripcion": "En el módulo nuevo, formalizar que la aplicación del régimen implica determinar la deuda con las normas del TRLIRNR «con las siguientes especialidades» y que la primera es que no resultan de aplicación los arts. 5, 6, 8, 9, 10, 11 y 14 del capítulo I, salvo la exención de los rendimientos del trabajo en especie de la letra a) del art. 14.1. Definir `preceptosExcluidos : List Nat` con su comprobación de contenido (`= [5, 6, 8, 9, 10, 11, 14]`), `seAplicaElPrecepto (n : Nat) : Bool` y `exentoEnEspecie (s : SupuestoEnEspecie) : Bool` con la salvedad de la letra a). Casos con decide: (a) art. 14 como bloque → false; (b) la letra a) del 14.1, entrega de acciones a precio rebajado → exenta; (c) art. 25.1.f) → se aplica; (d) art. 15 → se aplica. Teorema: ninguno de los siete preceptos excluidos pertenece al capítulo de bases del TRLIRNR (se modelan como números, no como referencias).",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-007",
+  "titulo": "Art. 91.3.b: los cuatro ordinales de activos financieros excluidos",
+  "fichero": "LeyEspanola/IRPF/RegimenesInternacionales.lean",
+  "citas": [
+   "LIRPF 91.3.b.1.º",
+   "LIRPF 91.3.b.2.º",
+   "LIRPF 91.3.b.3.º",
+   "LIRPF 91.3.b.4.º"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a91",
+  "depende_de": [],
+  "descripcion": "Hoy los ordinales 1.º a 4.º del art. 91.3.b) se colapsan en un único dato booleano de activo excluido (RegimenesInternacionales, campo «el activo financiero es uno de los excluidos por los ordinales 1.º a 4.º»). Sustituirlo por un tipo inductivo `ActivoFinancieroExcluido` con los cuatro supuestos (los tenidos para cumplir obligaciones legales y reglamentarias de la actividad económica; los que incorporen derechos de crédito nacidos de relaciones contractuales de la actividad; los tenidos por intermediación en mercados oficiales de valores; los de entidades de crédito y aseguradoras) y una función de pertenencia con Decidable. Conservar el párrafo final sobre la cesión de capitales propios dentro del grupo (85 por ciento de los ingresos del cesionario) y la remisión a la letra i). Casos con decide: (a) tesorería afecta a reservas legales → 1.º; (b) crédito comercial nacido de un contrato de la actividad → 2.º; (c) cartera de intermediación → 3.º; (d) activo de una aseguradora → 4.º; (e) depósito en un banco del grupo con el 84 por ciento de ingresos de actividad → no se traslada a la letra i), y con el 85 por ciento sí. Teorema: ningún activo excluido genera renta imputable por la letra b).",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-008",
+  "titulo": "Art. 37.1.c: valor de transmisión de las participaciones en instituciones de inversión colectiva",
+  "fichero": "LeyEspanola/IRPF/ValoracionIIC.lean",
+  "citas": [
+   "LIRPF 37.1.c",
+   "LIRPF 94.1.a"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a37",
+  "depende_de": [],
+  "descripcion": "Módulo nuevo que importa `LeyEspanola.IRPF.Tipos`. Formalizar las reglas de sustitución que hoy se reciben como datos: valor liquidativo aplicable en la fecha de la transmisión o reembolso; en su defecto, el último valor liquidativo publicado; si no existe ninguno, el valor del patrimonio neto del último balance cerrado. Para los supuestos distintos del reembolso, el valor de transmisión no puede ser inferior al mayor entre el precio pactado y la cotización en mercados secundarios oficiales. Definir `ValorDeTransmisionIIC` con los campos `valorLiquidativoDeLaFecha`, `ultimoValorLiquidativoPublicado`, `valorDelPatrimonioNeto`, `precioPactado`, `cotizacion` y `esReembolso`, y la función `valorDeTransmision : ValorDeTransmisionIIC → Centimos`. Casos con decide: (a) reembolso con valor liquidativo de 12.000 € → 12.000 €; (b) transmisión sin valor liquidativo de la fecha y último publicado de 11.500 € → 11.500 €; (c) sin ningún valor liquidativo, patrimonio neto de 10.800 € → 10.800 €; (d) venta pactada a 9.000 € con cotización de 10.000 € → 10.000 €; (e) reembolso de 12.000 € con cotización mayor → prevalece el valor liquidativo. Teoremas: el valor de transmisión nunca es inferior a la cotización cuando la hay y el reembolso no admite el suelo de la cotización.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-009",
+  "titulo": "Art. 95.4: renta de la transmisión de participaciones en IIC de paraísos fiscales",
+  "fichero": "LeyEspanola/IRPF/ValoracionIIC.lean",
+  "citas": [
+   "LIRPF 95.4",
+   "LIRPF 37.1.c",
+   "LIRPF 95.1",
+   "LIRPF 95.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a95",
+  "depende_de": [
+   "l4-008"
+  ],
+  "descripcion": "En el módulo nuevo, aplicar la regla del art. 37.1.c) a las participaciones de IIC constituidas en paraísos fiscales tomando como valor de adquisición el actualizado por los apartados 1 y 2 del art. 95: la renta imputada se considera mayor valor de adquisición y los beneficios distribuidos lo minoran. Definir `valorDeAdquisicionActualizado95 (valorAdquisicion rentaImputada beneficiosDistribuidos : Centimos) : Centimos` y `rentaDeLaTransmision95 (valorDeTransmision valorAdquisicion rentaImputada beneficiosDistribuidos : Centimos) : Int`, reutilizando `valorDeTransmision` del módulo para el caso del reembolso. Casos con decide: (a) adquisición de 10.000 €, 1.500 € imputados y 300 € distribuidos, transmisión a 13.000 € → valor de adquisición 11.200 € y renta 1.800 €; (b) sin imputaciones ni beneficios → diferencia directa; (c) transmisión a 9.000 € → pérdida de 2.200 €. Teorema: la renta de la transmisión más la imputada en los períodos anteriores iguala la variación total de valor, sin duplicar la renta del art. 95.1. Enlazar con `Gestion.rentaImputableIICParaiso`.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-010",
+  "titulo": "Art. 33.3.a: remisión al art. 25.1.a) cuando la reducción de capital procede de beneficios no distribuidos",
+  "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+  "citas": [
+   "LIRPF 33.3.a",
+   "LIRPF 25.1.a"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a33",
+  "depende_de": [],
+  "descripcion": "Cerrar la parte que el módulo declara fuera en su lista de no formalizados: cuando la reducción de capital con devolución de aportaciones procede de beneficios no distribuidos, la totalidad de lo percibido tributa como rendimiento del capital mobiliario del art. 25.1.a), y las reducciones afectan en primer lugar al capital que no procede de beneficios no distribuidos hasta su anulación. Modelar `DevolucionDeAportaciones` con `importeDevuelto`, `capitalNoProcedenteDeBeneficios` y `beneficiosNoDistribuidos`, y la función `repartoDeLaDevolucion` que devuelva (minoración del valor de adquisición, rendimiento del art. 25.1.a), exceso). Casos con decide: (a) 10.000 € devueltos, 20.000 € de capital ordinario y 4.000 € de beneficios → los 10.000 € minoran el valor de adquisición y no hay rendimiento; (b) 10.000 € devueltos con 3.000 € de capital ordinario y 7.000 € de beneficios → 3.000 € minoran y 7.000 € son rendimiento; (c) anulación total del valor de adquisición → todo el exceso es rendimiento. Teorema: la minoración más el rendimiento igualan el importe devuelto. Mantener intacto el criterio `derechosDeSuscripcionReducenValorDeAdquisicion`.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-011",
+  "titulo": "Art. 33.5.e: integración de la pérdida diferida en la posterior transmisión",
+  "fichero": "LeyEspanola/IRPF/FIFOValoresYCripto.lean",
+  "citas": [
+   "LIRPF 33.5.e"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a33",
+  "depende_de": [],
+  "descripcion": "Formalizar el segundo párrafo de la letra e), que el módulo declara no formalizado: la pérdida no computada por recompra dentro del año «se integrará cuando se produzca la posterior transmisión del elemento patrimonial». Añadir al registro de pérdidas diferidas la fecha de la recompra y una función `perdidasQueSeIntegran (perdidas : List PerdidaDiferida) (anio : Nat) : Centimos` que libere cada pérdida en el período de la transmisión posterior, en el orden de antigüedad de los valores. Casos con decide: (a) venta con pérdida el 10-1-2024, recompra el 1-6-2024 y segunda venta el 2-1-2025 → la pérdida se integra en 2025; (b) recompra el 1-3-2025, fuera del año → la pérdida se computa en 2024; (c) dos recompras parciales y dos ventas posteriores → liberación proporcional en orden FIFO; (d) pérdida diferida que nunca se libera porque no hay segunda venta → 0 € en todos los períodos. Teorema: la suma de las pérdidas computadas más las diferidas iguala la pérdida total, sin duplicarla.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-012",
+  "titulo": "Art. 41: valoración de operaciones vinculadas con los métodos del art. 16 del TRLIS",
+  "fichero": "LeyEspanola/IRPF/ValoracionYLoterias.lean",
+  "citas": [
+   "LIRPF 41",
+   "LIS 16"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a41",
+  "depende_de": [],
+  "descripcion": "Cerrar la remisión que el módulo declara fuera: el art. 41 valora por el valor normal de mercado «en los términos previstos en el artículo 16» del TRLIS. Definir `MetodoValoracionVinculada` (precio comparable, coste incrementado, precio de reventa, reparto del resultado, margen neto, otro admitido) y `valorNormalDeMercadoVinculada (m : MetodoValoracionVinculada) (importe : Centimos) (rango : Option (Centimos × Centimos)) : Centimos`, con el ajuste al rango recibido como dato, más `procedeAjusteSecundario`. Casos con decide: (a) préstamo a un socio al 0 por ciento con interés de mercado del 3 por ciento → la diferencia es renta; (b) método no admitido → no hay valor normal; (c) el precio pactado cae dentro del rango → no hay ajuste; (d) sin rango y con un único comparable → se toma el comparable. Declarar en el docstring que la cuantificación de cada método es dato de la operación y que el rango intercuartil se recibe, no se calcula.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-013",
+  "titulo": "Art. 87.3: la excepción del art. 15 bis.12 del TRLIS a la no sujeción al Impuesto sobre Sociedades",
+  "fichero": "LeyEspanola/IRPF/Gestion.lean",
+  "citas": [
+   "LIRPF 87.3",
+   "LIS 15 bis.12"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a87",
+  "depende_de": [],
+  "descripcion": "Formalizar la excepción a la no sujeción: las entidades en régimen de atribución de rentas no están sujetas al Impuesto sobre Sociedades «a excepción de lo dispuesto en el apartado 12 del artículo 15 bis» del TRLIS. Definir `Supuesto15bis12` (rentas de establecimientos permanentes imputadas, con sus dos casos) y `sujetaAlImpuestoSobreSociedades (e : EntidadAtribucion) (s : Option Supuesto15bis12) : Bool`. Casos con decide: (a) entidad con rentas de fuente española y sin supuesto del 15 bis.12 → false; (b) con una renta del supuesto → true; (c) entidad extranjera sin establecimiento permanente → false. Teorema: la no sujeción no alcanza ningún supuesto del 15 bis.12. No duplicar la definición de entidad: reutilizar la de `Gestion` y dejar la remisión al TRLIS en el docstring.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-014",
+  "titulo": "Art. 94.3: determinación del número de socios y del porcentaje máximo de participación",
+  "fichero": "LeyEspanola/IRPF/RegimenesInternacionales.lean",
+  "citas": [
+   "LIRPF 94.3"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a94",
+  "depende_de": [],
+  "descripcion": "Formalizar lo que hoy es un dato: el número de socios y el porcentaje máximo de participación se determinan «de acuerdo con el procedimiento que reglamentariamente se establezca» (art. 52 del RD 1082/2012) y esa información no tiene la consideración de hecho relevante. Definir `determinaNumeroDeSocios (ps : List Participacion) : Nat` (socios distintos, sin duplicar) y `porcentajeMaximoEnLosDoceMeses (ps : List Participacion) : PuntosBasicos` (máximo por socio, no suma). Casos con decide: (a) tres socios con 4, 4 y 92 por ciento → 3 socios y máximo de 9.200 puntos básicos; (b) un socio con dos altas en el período → cuenta una vez; (c) participación del 5 por ciento exacto → cumple el requisito del art. 94.1.a.2.º; (d) matriz vacía → 0 socios. Teorema: el máximo es monótono al añadir participaciones. Enlazar con `TraspasoIIC.cumpleLasCondicionesDeLaSociedad`.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-015",
+  "titulo": "Corregir citas a apartados inexistentes y citas que sólo están en prosa",
+  "fichero": "LeyEspanola/Pruebas/AdversarialesIRPF.lean",
+  "citas": [
+   "LIRPF 43.2",
+   "LIRPF 41",
+   "LIRPF 46.b",
+   "LIRPF 93.3.a",
+   "LIRPF 93.3.b",
+   "LIRPF 93.3.c"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a43",
+  "depende_de": [],
+  "descripcion": "Cuatro correcciones de forma con efecto directo en cualquier medida de cobertura: (a) `[LIRPF 43.1.3.º]` en `Pruebas/AdversarialesIRPF.lean:623` y `:630` → el art. 43.1 sólo tiene los números 1.º y 2.º y el ingreso a cuenta es el art. 43.2, así que la cita correcta es `[LIRPF 43.2]`; (b) `[LIRPF 41.1]` en `Pruebas/AdversarialesIRPF.lean:1000` → el art. 41 no tiene apartados, la cita es `[LIRPF 41]`; (c) `BaseImponibleYLiquidable.lean:488` y `:492` citan «art. 46.b)» en prosa y deben llevar `[LIRPF 46.b)]`; (d) `Gestion.lean:1052`, `:1055` y `:1057` citan «Art. 93.3.a)», «b)» y «c)» en prosa y deben llevar `[LIRPF 93.3.a)]`, `[LIRPF 93.3.b)]` y `[LIRPF 93.3.c)]`. Sin cambios de semántica. Comprobar con grep que no queda ninguna cita `[LIRPF 43.1.3.º]` ni `[LIRPF 41.1]` en el árbol y que las seis claves nuevas aparecen en los ficheros indicados.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-016",
+  "titulo": "Podar las marcas «no formalizado» que ya no lo están y sustituirlas por remisiones cruzadas",
+  "fichero": "LeyEspanola/IRPF/FIFOValoresYCripto.lean",
+  "citas": [
+   "LIRPF 94.1.b",
+   "LIRPF 94.1.c",
+   "LIRPF 91.8",
+   "LIRPF 91.9",
+   "LIRPF 92.4"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a94",
+  "depende_de": [],
+  "descripcion": "Marcas obsoletas que restan cobertura: `FIFOValoresYCripto.lean:186` declara no formalizado el art. 94.1.b) y `:189` el 94.1.c), pero el 94.1.b) está en `RegimenesInternacionales.lean:1523` y el 94.1.c) en `Gestion.lean:1162-1182`; `Gestion.lean:137-139` declara fuera el 91.8) y el 91.9) y `:142` el 92.4), que están en `RegimenesInternacionales.lean:983-1060` y `1346-1395`. Sustituir cada marca por una remisión («formalizado en X:línea; aquí sólo se recibe el dato Y») y dejar dicho qué falta de verdad: para el 92.4, el importe de cada una de las cinco deducciones; para el 91.9, el importe del impuesto extranjero; para el 94.1.b), la naturaleza del resultado distribuido. No tocar definiciones ni teoremas. Verificar con grep que cada una de las cinco claves queda citada en el docstring de la declaración que la formaliza y no en una lista de no formalizados.",
+  "tamano": "S"
+ },
+ {
+  "id": "l4-017",
+  "titulo": "Art. 94.2.b: equiparación de los organismos equivalentes a las SICAV registrados en otro Estado",
+  "fichero": "LeyEspanola/IRPF/RegimenesInternacionales.lean",
+  "citas": [
+   "LIRPF 94.2.b",
+   "LIRPF 94.1.c",
+   "LIRPF 94.1.d"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a94",
+  "depende_de": [],
+  "descripcion": "La letra b) del apartado 2 extiende las letras c) y d) del apartado 1 (reducción de capital de una sociedad de inversión de capital variable y distribución de la prima de emisión) a los organismos de inversión colectiva equivalentes a las SICAV que estén registrados en otro Estado, con independencia de las limitaciones a grupos restringidos de inversores, y en todo caso a las sociedades amparadas por la Directiva 2009/65/CE. Hoy la regla sólo aparece en el docstring del módulo, sin declaración, y `Gestion` la declara fuera. Definir `TipoDeOrganismo` (SICAV española; organismo equivalente registrado en otro Estado; sociedad de la Directiva 2009/65/CE) y `accedeALasLetrasCyD (t : TipoDeOrganismo) : Bool`, y reutilizar `Gestion.limiteDevolucionAportacionesSICAV` y `Gestion.excesoQueMinoraElValorDeAdquisicion` para el cálculo. Casos con decide: (a) fondo de inversión no societario → false; (b) SICAV española → true; (c) organismo equivalente registrado en Luxemburgo con un solo socio → true, porque la limitación a grupos restringidos no excluye; (d) sociedad de la Directiva 2009/65/CE → true. Teorema: la equiparación no altera el límite del art. 94.1.c), que se calcula igual en los tres casos.",
+  "tamano": "S"
+ }
+]

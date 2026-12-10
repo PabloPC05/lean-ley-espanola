@@ -1,0 +1,479 @@
+[
+  {
+    "id": "c4-001",
+    "titulo": "Art. 37.1.e), párrafo 2: escisión, fusión y absorción de sociedades",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "LIRPF 37.1.e"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "Formalizar el segundo párrafo de la letra e) del art. 37.1, que hoy no tiene ninguna declaración ni cita: en la escisión, fusión o absorción la ganancia o pérdida se computa por la diferencia entre el valor de adquisición de los títulos, derechos o valores representativos de la participación del socio y el valor de mercado de los títulos, numerario o derechos recibidos «o el valor del mercado de los entregados». Modelar un tipo inductivo ClaseOperacionSocietaria (fusión, escisión total, escisión parcial, absorción, canje) y una función gananciaEnReestructuracion : la diferencia con signo, reutilizando Saldo y la resta de GananciasPatrimoniales. Interpretación pendiente de documentar con Caso y Fuente: el texto admite leer que se toma el mayor de los dos valores de mercado (recibidos/entregados) o que se resta el que corresponda según la operación. Casos con decide: (1) títulos adquiridos por 10.000 € y títulos recibidos con valor de mercado 15.000 € dan ganancia de 5.000 €; (2) títulos adquiridos por 10.000 € y recibidos de 8.000 € dan pérdida de 2.000 €; (3) escisión parcial de una rama con numerario de 3.000 € y títulos de 7.000 € computa 10.000 € como valor de transmisión. Declarar la remisión del art. 37.3 como dependencia (no es cicla: el régimen de canje del TRLIS no se reproduce).",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-002",
+    "titulo": "Art. 33.3.a), párrafos 4.º a 6.º: reservas indisponibles, beneficios repartidos y dividendo posterior",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "LIRPF 33.3.a"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a33",
+    "depende_de": [],
+    "descripcion": "Completar la formalización de la reducción de capital, que hoy llega al límite de la diferencia positiva de los fondos propios (rendimientoLimitadoPorFondosPropios) pero se para ahí. Falta: (a) el párrafo 4.º, que minora el valor de los fondos propios en los beneficios repartidos con anterioridad procedentes de reservas incluidas en esos fondos y en las reservas legalmente indisponibles generadas después de la adquisición: funciones fondosPropiosAjustados (fondosPropios, beneficiosRepartidosDeReservas, reservasIndisponiblesPosteriores) con resta truncada en cero y su teorema de monotonía; (b) el párrafo 5.º, que manda que el exceso sobre ese límite minore el valor de adquisición, encadenando con valorAdquisicionTrasDevolucion; (c) el párrafo 6.º, que hace que los dividendos del art. 25.1.a) percibidos después de la reducción minoren el valor de adquisición «con el límite de los rendimientos del capital mobiliario previamente computados»: dividendoPosteriorMinoraValorAdquisicion. Casos con decide: fondos propios de 50.000 € con 5.000 € de beneficios repartidos y 2.000 € de reservas indisponibles posteriores dan un límite de 43.000 €; un dividendo posterior de 4.000 € con 3.000 € previamente computados solo minora 3.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-003",
+    "titulo": "Art. 37.1.i): extinción de rentas vitalicias o temporales",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "LIRPF 37.1.i"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "La unidad está declarada «no formalizada» en el docstring del módulo, pero tiene regla aritmética completa: para el obligado al pago, la ganancia o pérdida es la diferencia entre el valor de adquisición del capital recibido y la suma de las rentas efectivamente satisfechas. Formalizar gananciaPorExtincionDeRenta (valorAdquisicionCapital, rentasSatisfechas) : Saldo, con su cita propia [LIRPF 37.1.i], y retirar la unidad de la lista «No formalizado». Casos con decide: capital de 60.000 € y rentas satisfechas de 45.000 € dan ganancia de 15.000 €; rentas de 70.000 € dan pérdida de 10.000 €; sin rentas satisfechas la ganancia es el capital íntegro. Teorema: la ganancia más las rentas satisfechas reconstruyen el valor de adquisición (sin signo negativo).",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-004",
+    "titulo": "Art. 37.1.k): derecho real de goce, minoración proporcional al tiempo sin rendimientos",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "LIRPF 37.1.k"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "Formalizar el prorrateo que hoy está declarado no formalizado: en la transmisión o extinción de un derecho real de goce sobre inmuebles, el importe real del art. 35.1.a) se minora «de forma proporcional al tiempo durante el cual el titular no hubiese percibido rendimientos del capital inmobiliario». Función importeRealMinoradoPorTiempoSinRendimientos (importeReal, mesesSinRendimientos, mesesTotalesDelDerecho) con división entera truncada como el resto del módulo, y comentario de Simplificación con Caso y Fuente (art. 37.1.k) más la regla de cómputo de plazos del art. 5.1 CC). Casos con decide: importe real de 120.000 €, 24 meses sin rendimientos sobre 120 meses de derecho dan 96.000 €; 0 meses sin rendimientos devuelven el importe íntegro; 120 de 120 dan 0. Teorema: la minoración nunca aumenta el importe real.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-005",
+    "titulo": "Arts. 37.1.j) y 37.1.m): renta vitalicia a cambio de bienes y futuros y opciones",
+    "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+    "citas": [
+      "LIRPF 37.1.j",
+      "LIRPF 37.1.m"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "Dos reglas de cualificación y cuantificación que el módulo deja fuera. (1) Art. 37.1.j): la ganancia o pérdida en la transmisión de elementos patrimoniales a cambio de una renta temporal o vitalicia es la diferencia entre el valor actual financiero actuarial de la renta (dato) y el valor de adquisición; formalizar gananciaPorRentaA cambio con un tipo RentaVitalicia que lleve el VAFA y la adquisición, con casos de ganancia y de pérdida. (2) Art. 37.1.m): en los mercados de futuros y opciones el rendimiento obtenido es ganancia patrimonial «cuando la operación no suponga la cobertura de una operación principal concertada en el desarrollo de las actividades económicas», en cuyo caso tributa por la sección 3.ª; formalizar un predicado esOperacionDeCobertura y la función calificacionDeFuturos que devuelve GananciaPatrimonial o RendimientoDeActividadEconomica, con caso positivo y negativo. Ambos con Caso y Fuente en el docstring y saliendo de la lista «No formalizado».",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-006",
+    "titulo": "Art. 37.1.c), párrafos 2.º y 3.º: valor sustitutivo y suelo de la transmisión de IIC",
+    "fichero": "LeyEspanola/IRPF/FIFOValoresYCripto.lean",
+    "citas": [
+      "LIRPF 37.1.c"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "El módulo de FIFO formaliza el valor liquidativo como dato pero declara no formalizados los dos suelos que el párrafo 2.º del art. 37.1.c) fija para los supuestos distintos del reembolso: el mayor entre el precio efectivamente pactado y el valor de cotización en mercados secundarios oficiales, y, cuando no hay valor liquidativo, el valor del patrimonio neto del último balance. Formalizar valorDeTransmisionIIC (valorLiquidativo : Option Centimos) (precioPactado : Centimos) (cotizacion : Option Centimos) (patrimonioNeto : Option Centimos) : Centimos con la cascada del texto, sus casos con decide (con liquidativo, sin liquidativo con patrimonio neto, sin ninguno de los dos) y el teorema de que el valor nunca baja del precio pactado. Actualizar el «No formalizado» del módulo.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-007",
+    "titulo": "Texto refundido de planes y fondos de pensiones: art. 5.3, 8.6, 8.8, DA 1.ª y art. 67.1",
+    "fichero": "LeyEspanola/IRPF/PrevisionSocialTRLPFP.lean (nuevo)",
+    "citas": [
+      "TRLPFP 5.3",
+      "TRLPFP 8.6",
+      "TRLPFP 8.8",
+      "TRLPFP DA1",
+      "TRLPFP 67.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2002-24252/texto/bloque/a5",
+    "depende_de": [],
+    "descripcion": "Primero traer la norma a fuentes/ (`scripts/traer_norma.sh es/xx/BOE-A-2002-24252.md`) y añadirla a fuentes/FUENTES.md; después formalizar lo que la LIRPF remite: art. 5.3 (aportaciones anuales máximas: 1.500 €, incremento de 8.500 € con el cuadro de la contribución empresarial, 4.250 € para planes sectoriales y de empleo simplificados de autónomos, tope conjunto de 8.500 €), art. 8.6 (lista de contingencias: jubilación, incapacidad, fallecimiento, dependencia, desempleo de larga duración, enfermedad grave), art. 8.8 (supuestos de disposición anticipada de derechos consolidados) como tipo inductivo con Decidable, DA 1.ª (planes de previsión social empresarial) y art. 67.1.a) y c) (planes sectoriales y de empleo simplificados) como predicados. Todo con example … := by decide de un caso que cumple y otro que no por cada contingencia y por cada límite. Sin este módulo, los arts. 51.1 a 51.6 y la DA 11.ª no pueden decidir si una aportación es reducible.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-008",
+    "titulo": "Art. 51.1 y 51.2: requisitos de planes de pensiones, PPE europeos y mutualidades",
+    "fichero": "LeyEspanola/IRPF/PrevisionSocialSistemas.lean (nuevo)",
+    "citas": [
+      "LIRPF 51.1",
+      "LIRPF 51.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [
+      "c4-007"
+    ],
+    "descripcion": "Formalizar los requisitos que hoy solo se citan para incluirlos en el límite del art. 52. Art. 51.1.2.º: para los planes de pensiones de la Directiva 2003/41/CE, las cuatro condiciones a) imputación fiscal al partícipe, b) transmisión irrevocable del derecho a la prestación, c) transmisión de la titularidad de los recursos y d) contingencias del art. 8.6 TRLPFP. Art. 51.2: los tres requisitos subjetivos (1.º profesionales no integrados en la Seguridad Social y su entorno familiar, 2.º profesionales o empresarios individuales integrados, 3.º trabajadores por cuenta ajena y socios trabajadores con la DA 1.ª TRLPFP, con el requisito de no ser gasto deducible del art. 30.2 regla 1.ª párrafo 2.º cuando se ejerzan actividades económicas) y la indisponibilidad del art. 8.8 TRLPFP. Modelar un structure InstrumentoPrevisionSocial con sus Bool y una función reducibleArt51 que devuelva Prop, con Decidable, y casos con decide: un PPE europeo sin imputación fiscal no reduce; una mutualidad cuyos derechos consolidados se pueden rescatar en un supuesto distinto del art. 8.8 no reduce.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-009",
+    "titulo": "Art. 51.3, 51.4 y 51.5: planes de previsión asegurados, PPSE y seguros de dependencia",
+    "fichero": "LeyEspanola/IRPF/PrevisionSocialSistemas.lean (nuevo)",
+    "citas": [
+      "LIRPF 51.3",
+      "LIRPF 51.4",
+      "LIRPF 51.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [
+      "c4-007",
+      "c4-008"
+    ],
+    "descripcion": "Completar los requisitos de los otros tres instrumentos. Art. 51.3: a) tomador, asegurado y beneficiario (ya formalizado), b) contingencias del art. 8.6 con la jubilación como cobertura principal y disposición anticipada solo en los supuestos del art. 8.8, c) garantía de interés y técnicas actuariales, d) mención expresa en la póliza. Art. 51.4: a) principios de no discriminación, capitalización, irrevocabilidad y atribución de derechos del art. 5.1 TRLPFP, b) primas imputadas a los asegurados, c) denominación, d) movilización, e) las letras b) y c) del apartado 3. Art. 51.5: que el contrato cumpla las letras a) y c) del apartado 3 y que en los seguros colectivos de dependencia el tomador sea exclusivamente la empresa y el asegurado y beneficiario el trabajador. Un predicado por instrumento con Decidable y casos: un seguro que cubre además el desempleo parcial no es PPA; un PPSE del que el trabajador no es asegurado no reduce; un seguro colectivo con tomador distinto de la empresa no reduce.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-010",
+    "titulo": "Art. 51.6: tope conjunto de aportaciones y tributación íntegra de las prestaciones",
+    "fichero": "LeyEspanola/IRPF/PrevisionSocialSistemas.lean (nuevo)",
+    "citas": [
+      "LIRPF 51.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a51",
+    "depende_de": [
+      "c4-007",
+      "c4-008",
+      "c4-009"
+    ],
+    "descripcion": "Sustituir el parámetro LimitesAportaciones de BaseImponibleYLiquidable por la regla del art. 5.3 del TRLPFP ya formalizada: el conjunto de aportaciones y contribuciones de los apartados 1 a 5 del art. 51 no puede exceder de 1.500 € más los incrementos aplicables (8.500 € y 4.250 €, con el tope conjunto de 8.500 €), y el exceso sobre ese máximo no es reducible ni trasladable (art. 52.2, párrafo final). Formalizar topeConjuntoArt516 y su relación con limiteArt52, con el teorema de que el tope del 51.6 nunca es menor que el del 52.1 (porque este añade los 5.000 € de dependencia) y casos con decide: 1.400 € de aportaciones individuales más 9.000 € de contribución empresarial dejan 10.400 €, de los que solo 10.000 € son reducibles; y el párrafo 2.º, que las prestaciones tributan íntegras sin minorarse en los excesos no reducidos.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-011",
+    "titulo": "Art. 52.1.b): declaración propia del tope de 1.500 euros anuales",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 52.1.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a52",
+    "depende_de": [],
+    "descripcion": "La letra b) del art. 52.1 es la única unidad del artículo que no tiene cita propia: el tope de 1.500 € está aplicado en limiteRendimientosArt52 pero citado siempre como [LIRPF 52.1.a)]. Extraer la constante topeAnualArt521b : Centimos := 150000 con su cita [LIRPF 52.1.b)], usarla en las dos funciones que hoy la llevan embebida y añadir un example con decide que compruebe que la menor de las dos cantidades del precepto se elige bien cuando el 30 % de los rendimientos netos supera los 1.500 € y cuando no.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-012",
+    "titulo": "Art. 54.3: valoración de las aportaciones no dinerarias al patrimonio protegido",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 54.3",
+      "Ley 49/2002 18"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a18",
+    "depende_de": [],
+    "descripcion": "El apartado se declara no formalizado por remitir al art. 18 de la Ley 49/2002, que sí está en fuentes/ (BOE-A-2002-25039). Formalizar valoracionDeAportacionNoDineraria según ese artículo (valor contable o valor de mercado de los bienes, con los límites del art. 18) como función que recibe los tres datos y decide, citando las dos normas, y enlazarla con el importe de la aportación que ya consume la reducción del art. 54.1. Casos con decide: una aportación de un inmueble con valor de mercado 120.000 € y valor contable 90.000 € entra por el valor que fija el art. 18; una aportación de dinero entra por su importe. Si el art. 18 remite a su vez a una comprobación administrativa, dejarlo como parámetro con Caso y Fuente.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-013",
+    "titulo": "Art. 53.4: declaración propia de la remisión a los apartados 8 y 9 del art. 51",
+    "fichero": "LeyEspanola/IRPF/BaseImponibleYLiquidable.lean",
+    "citas": [
+      "LIRPF 53.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a53",
+    "depende_de": [],
+    "descripcion": "El apartado figura solo en la lista «No formalizado» con el argumento de que la remisión se resuelve reutilizando las definiciones del módulo. Convertirlo en declaración: un teorema que aplique a los sistemas del art. 53 la reposición del art. 51.8 y la forma de percepción del art. 51.9, con la cita [LIRPF 53.4], y un example con decide de una disposición anticipada de un plan a favor de persona con discapacidad que obliga a reponer y de una prestación en forma de renta vitalicia que no. Retirar la unidad de la lista «No formalizado».",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-014",
+    "titulo": "DA 10.ª: concepto de persona con discapacidad y requisitos de sus sistemas de previsión social",
+    "fichero": "LeyEspanola/IRPF/DiscapacidadPrevisionSocial.lean (nuevo)",
+    "citas": [
+      "LIRPF DA10"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/dadecima",
+    "depende_de": [
+      "c4-007"
+    ],
+    "descripcion": "Formalizar la disposición a la que remiten el art. 53.1 y el 53.2 y que hoy no tiene cita ni declaración: los grados de discapacidad que abren el régimen (los que ya usa el art. 53), el límite de 24.250 € anuales por aportante y en conjunto, las personas que pueden aportar (la propia persona con discapacidad, sus parientes en línea directa o colateral hasta el tercer grado, el cónyuge y quienes la tengan en tutela o acogimiento) y las contingencias y supuestos de disposición aplicables. Estructurar PersonaConDiscapacidad con grado y tipo, reutilizando el tipo del art. 53, y un predicado puedeAportar que decida el parentesco con un tipo inductivo Parentesco (cónyuge, línea directa, colateral 2.º, colateral 3.º, colateral 4.º, tutor). Casos con decide: un tío (tercer grado colateral) puede aportar y un primo hermano (cuarto grado) no; una persona con discapacidad del 33 % física queda fuera del régimen y con el 65 % entra.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-015",
+    "titulo": "DA 11.ª, apartado uno.1 a uno.4: ámbito, aportaciones, contingencias y disposición de la mutualidad de deportistas",
+    "fichero": "LeyEspanola/IRPF/MutualidadDeportistas.lean (nuevo)",
+    "citas": [
+      "LIRPF DA11.uno.1",
+      "LIRPF DA11.uno.2",
+      "LIRPF DA11.uno.3",
+      "LIRPF DA11.uno.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/daundecima",
+    "depende_de": [
+      "c4-007"
+    ],
+    "descripcion": "Crear el módulo de la DA 11.ª, que hoy no tiene ninguna cita propia en Lean (solo se menciona en prosa). Formalizar: uno.1, condición de deportista profesional (RD 1006/1985) o de alto nivel (RD 1467/1997) como tipo inductivo Deportista con Decidable, y la exigencia de que la condición de mutualista y asegurado recaiga en el deportista; uno.2, tope de aportaciones igual al máximo de los sistemas a favor de personas con discapacidad (24.250 €, reutilizando la DA 10.ª) y prohibición de aportar tras el fin de la vida laboral o la pérdida de la condición; uno.3, contingencias del art. 8.6 TRLPFP; uno.4, disposición de derechos consolidados en los supuestos del art. 8.8 más el año transcurrido desde el cese. Casos con decide: un deportista de alto nivel que sigue en activo puede aportar y uno que cesó hace seis meses ya no; la disposición a los once meses del cese no procede y a los trece sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-016",
+    "titulo": "DA 11.ª, apartado uno.5 y apartado dos: régimen fiscal de la mutualidad de deportistas",
+    "fichero": "LeyEspanola/IRPF/MutualidadDeportistas.lean (nuevo)",
+    "citas": [
+      "LIRPF DA11.uno.5",
+      "LIRPF DA11.dos"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/daundecima",
+    "depende_de": [
+      "c4-015"
+    ],
+    "descripcion": "Formalizar el régimen fiscal que hoy se reduce a un campo de importe en BaseImponibleYLiquidable.Reducciones.mutualidadDeportistas: uno.5.a) el límite es la suma de los rendimientos netos del trabajo y de actividades económicas con un máximo de 24.250 €; uno.5.b) traslado a los cinco ejercicios siguientes, sin que la regla alcance a lo que excede del tope del número 2; uno.5.c) reposición con intereses de demora si se dispone en supuestos distintos; uno.5.d) las prestaciones y los derechos consolidados tributan íntegramente como rendimientos del trabajo; uno.5.e) remisión a los apartados 8 y 9 del art. 51; y el apartado dos, aportaciones después del cese sujetas al límite del art. 51.6. Casos con decide: 30.000 € de rendimientos netos y 25.000 € de aportaciones dan una reducción de 24.250 €; con 12.000 € de rendimientos la reducción es 12.000 €; el exceso trasladable se corta en el tope del número 2.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-017",
+    "titulo": "Casillas de ganancias y pérdidas patrimoniales no derivadas de transmisiones",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasNoTransmision.lean (nuevo)",
+    "citas": [
+      "LIRPF 33.1",
+      "LIRPF 33.2",
+      "LIRPF 33.3"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar a casilla las ganancias y pérdidas que se ponen de manifiesto sin transmisión: [0266] ayudas al Patrimonio Histórico, [0279] ayudas a la primera instalación de jóvenes agricultores, [0299] subvenciones a la vivienda de protección oficial, [0300] otras subvenciones a la vivienda habitual, [0301] demás ayudas públicas, [0302] aprovechamientos forestales de los vecinos, [0303] ayudas públicas al alquiler, [0304] otras ganancias y [0305] otras pérdidas imputables a 2025, con las sumas [0306] y [0307]; y las tres casillas de rentas singulares [0323] Bono Cultural Joven, [0356] ayuda de 200 € y [0362] Bono Social Térmico. Declarar la estructura con los tipos del diccionario ([0306] y [0307] son P102), la función que las llena desde los datos y los teoremas [0306] = suma de las ganancias y [0307] = suma de las pérdidas, con examples de decide: dos subvenciones de 600 € dan [0306] = 60.000 céntimos; una pérdida de consumo no puede entrar en [0305].",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-018",
+    "titulo": "Casillas de premios y juegos ([0281]-[0297], [0360], [0361])",
+    "fichero": "LeyEspanola/AEAT/CasillasPremiosYJuegos.lean (nuevo)",
+    "citas": [
+      "LIRPF DA33",
+      "LIRPF 33.5.d"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar los premios: bloque de juegos [0281]-[0290] (metálico [0282], valoración en especie [0283]-[0286], pérdidas [0287], sumas [0288]-[0290]) y bloque de premios de loterías y apuestas públicas [0291]-[0297], con las valoraciones [0360] y [0361] y los importes computables. Debe cubrir tres reglas que el diccionario explica en la propia descripción: [0286] = [0283] + [0284] − [0285]; [0288] = [0282] + [0286] + [0360]; [0290] = [0288] − [0289]; y la exclusión de las pérdidas de los juegos de la DA 33.ª que ya calcula GananciasPatrimoniales.perdidaJuegoComputable. Casos con decide: un premio en especie de 10.000 € con ingreso a cuenta de 1.900 € da [0286] = 11.900 €; una pérdida de 300 € con 100 € de ganancias netas del mismo juego deja [0289] en 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-019",
+    "titulo": "Casillas de transmisión de acciones negociadas y de derechos de suscripción",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasValores.lean (nuevo)",
+    "citas": [
+      "LIRPF 37.1.a",
+      "LIRPF 37.1.b",
+      "LIRPF 37.2"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar el bloque de acciones admitidas a negociación [0326]-[0340] y el de derechos de suscripción [0341]-[0355]: importes globales de transmisión y adquisición, valor destinado a renta vitalicia, valor con DT 9.ª, ganancias, ganancias exentas por reinversión, reducción de la DT 9.ª, ganancias reducidas no exentas y pérdidas, con las sumas [0339], [0340], [0354] y [0355]. Respetar las fórmulas del diccionario ([0336] = [0332] − [0333] − [0335], [0351] = [0347] − [0348] − [0350]) y encadenar con GananciasPatrimoniales.valorDeTransmisionNoCotizado cuando el valor no venga de cotización. Casos con decide: 5.000 € de transmisión y 3.000 € de adquisición con 500 € de reducción DT 9.ª dan [0336] = 1.500 €; una pérdida de 800 € con recompra a los dos meses queda en [0338] = 0 por la regla del art. 33.5.f).",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-020",
+    "titulo": "Casillas de transmisión y reembolso de instituciones de inversión colectiva",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasIIC.lean (nuevo)",
+    "citas": [
+      "LIRPF 37.1.c",
+      "LIRPF 94.1"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-006"
+    ],
+    "descripcion": "Dos bloques: fondos y sociedades de inversión no cotizados [0310]-[0325] y fondos de inversión cotizados y SICAV índice [2225]-[2236]. Mismas magnitudes que el bloque de acciones pero con el valor liquidativo del art. 37.1.c) y sin reducción de la DT 9.ª en las cotizadas (el diccionario no la recoge). Encadenar con FIFOValoresYCripto para el traspaso del art. 94.1, que no computa, y con valorDeTransmisionIIC de la tarea c4-006. Casos con decide: un reembolso de 12.000 € con adquisición de 10.000 € da [0320] = 2.000 €; un traspaso entre dos fondos deja [0316] y [0321] en cero y conserva la fecha de adquisición.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-021",
+    "titulo": "Casillas de otros elementos patrimoniales y su detalle por elemento ([0357]-[0387], [1612]-[1654])",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasOtrosElementos.lean (nuevo)",
+    "citas": [
+      "LIRPF 34",
+      "LIRPF 35",
+      "LIRPF 37.1",
+      "LIRPF 33.4"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar el bloque general de transmisiones de elementos que no son valores ni inmuebles: el detalle por elemento [1612]-[1654] (clave del elemento, fechas, valores de transmisión y adquisición por componentes, mejoras, gastos, ganancia obtenida [1640], ganancia exenta por reinversión [1644], ganancia reducida no exenta [1649], pérdidas [1639]) y las sumas [0385], [0386] y [0387], además de los apartados de imputación plurianual [0357]-[0381] (números de años de cobro, ganancias y pérdidas pendientes). Debe reutilizar HerenciasYTransmisionesComplejas.Tramo para el reparto por mejoras del art. 34.2. Casos con decide: un elemento transmitido por 8.000 € adquirido por 5.000 € con 500 € de gastos da [1640] = 3.000 € y ganancia no exenta 2.500 €; [0386] suma solo los elementos no afectos y [0387] los afectos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-022",
+    "titulo": "Casillas de monedas virtuales ([1801]-[1814]) y de su imputación diferida ([1858]-[1879])",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasCripto.lean (nuevo)",
+    "citas": [
+      "LIRPF 37.1.h",
+      "LIRPF 37.2",
+      "LIRPF 33.5.e"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Llevar el motor de FIFOValoresYCripto a las casillas del diccionario: detalle por moneda virtual [1801]-[1812] (denominación, imputación temporal [1801], fecha y valor de adquisición [1806], fecha y valor de transmisión [1804], valor destinado a renta vitalicia [1805], pérdida obtenida [1807] e imputable [1808], ganancia obtenida [1809], ganancia exenta por reinversión [1810], ganancia no exenta [1811] e imputable [1812]), sumas de pérdidas [1813] y de ganancias [1814], y el bloque de imputación plurianual [1858]-[1879] (años de cobro pendientes, importe a percibir y ganancia o pérdida pendiente por año). Respetar del diccionario que [1809] = ([1804] − [1806]) cuando sea positiva, [1807] la misma diferencia negativa y [1811] = [1804] − [1806] − [1810]. Casos con decide: venta de 1 BTC adquirido por 30.000 € a 40.000 € con 100 € de gastos da [1809] = 9.900 €; una permuta cripto-cripto del art. 37.1.h) computa por el mayor de los dos valores de mercado y anota el lote recibido con esa fecha.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-023",
+    "titulo": "Casillas de otros inmuebles y derechos reales ([0413], [1815]-[1846], [1880]-[1915])",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasInmuebles.lean (nuevo)",
+    "citas": [
+      "LIRPF 33.4.b",
+      "LIRPF 35",
+      "LIRPF 37.1.k",
+      "LIRPF 38.1",
+      "LIRPF DT9"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-026",
+      "c4-027"
+    ],
+    "descripcion": "Proyectar el bloque de inmuebles distintos de los afectos y de la vivienda habitual del anexo C.1: clave del tipo de elemento [1817] (inmueble en propiedad o derecho real de goce), situación [1818], referencias catastrales [1819]-[1821] y [0413], marcas de transmisión onerosa [1822] y lucrativa [1823], fechas [1824] y [1825], valor de transmisión [1826], valor destinado a renta vitalicia [1827], valor de la vivienda habitual susceptible de reinversión [1828], valor susceptible de reducción de la DT 9.ª [1829], valor de adquisición [1830], pérdida [1831] e imputable [1832], ganancia [1833] e imputable más exenciones ([1826] − [1830] − [1641] − [1834] − [1835]) en [1836], reducción de la DT 9.ª en [1839] y ganancia reducida no exenta en [1840], con las sumas de pérdidas [1844] y de ganancias [1845] y [1846]; y el bloque [1880]-[1915] de imputación plurianual. Debe usar la minoración del art. 37.1.k) para los derechos reales de goce. Casos con decide: un piso transmitido por 200.000 € adquirido por 150.000 € con 5.000 € de gastos da [1833] = 45.000 €; un derecho real de goce con 24 meses sin rendimientos sobre 120 minora el valor de adquisición en un 20 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-024",
+    "titulo": "Casillas de ganancias diferidas y de ejercicios anteriores ([0388]-[0396], [0398]-[0400])",
+    "fichero": "LeyEspanola/AEAT/CasillasGananciasDiferidas.lean (nuevo)",
+    "citas": [
+      "LIRPF 14.2",
+      "LIRPF 38.1",
+      "LIRPF 38.3",
+      "RIRPF 41"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-027"
+    ],
+    "descripcion": "Tres bloques de rentas que se imputan en un ejercicio distinto del de la operación: [0388]-[0390] otras ganancias a integrar en la base del ahorro; [0391]-[0396] ganancias y pérdidas de transmisiones de ejercicios anteriores imputables a 2025 (con el importe por año y las sumas [0393] y [0396]); y [0398]-[0400] imputación de ganancias acogidas a diferimiento por reinversión, con la suma [0400]. Encadenar con ImputacionTemporal (art. 14.2) y con la reinversión del art. 38 y el art. 41 del RIRPF. Casos con decide: un cobro aplazado en cinco anualidades del que este año toca 6.000 € llena [0392] con 6.000 € y [0393] con la suma de todos los elementos; una ganancia de 3.000 € acogida a diferimiento en 2025 no computa hasta 2026.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-025",
+    "titulo": "Casillas de ganancias por cambio de residencia fuera de España ([0401]-[0412])",
+    "fichero": "LeyEspanola/AEAT/CasillasCambioResidencia.lean (nuevo)",
+    "citas": [
+      "LIRPF 95bis"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar el bloque del art. 95 bis, ya formalizado en LeyEspanola/IRPF/Gestion.lean pero sin casillas: la marca [0401] de transmisión inter vivos, NIF [0403], valor de mercado [0404], valor de transmisión [0405], valor con DT 9.ª [0406], valor de adquisición [0407], ganancia [0408], parte reducible [0409], reducción [0410], ganancia reducida [0411] y suma [0412]. Debe respetar la regla del art. 95 bis de que sin transmisión inter vivos el valor de transmisión es el de mercado. Casos con decide: valores con valor de mercado 100.000 € y adquisición 60.000 € sin transmisión dan [0408] = 40.000 €; con transmisión inter vivos por 90.000 € el valor de transmisión es 90.000 € y la ganancia 30.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-026",
+    "titulo": "Casillas del acumulado y de las reducciones de la DT 9.ª",
+    "fichero": "LeyEspanola/AEAT/CasillasDT9.lean (nuevo)",
+    "citas": [
+      "LIRPF DT9.1.1.b)",
+      "LIRPF DT9.1.1.c)",
+      "LIRPF DT9.1.1.d)",
+      "LIRPF DT9.1.1.e)"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar la DT 9.ª a casilla: el acumulado [0309] (valor total de transmisiones a las que se aplicó la DT 9.ª en 2015 a 2024, que es el dato de la letra b) de la regla 1.ª) y el test de los 400.000 € de las letras c), d) y e); y, por cada bloque de transmisiones, la terna parte de la ganancia susceptible de reducción, reducción aplicable y ganancia reducida no exenta: [0318]/[0319]/[0320] en fondos, [0334]/[0335]/[0336] en acciones, [0349]/[0350]/[0351] en derechos de suscripción, [0406]/[0410]/[0411] en cambio de residencia y las equivalentes de otros elementos. Debe consumir RegimenesTransitorios.reduccionDT9 y comprobar con decide los tres tramos de las letras c), d) y e): acumulado de 300.000 € con transmisión de 50.000 € reduce; acumulado de 390.000 € con transmisión de 20.000 € reduce solo la parte proporcional a 10.000 €; acumulado de 410.000 € no reduce nada.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-027",
+    "titulo": "Casillas del anexo C.1 de reinversiones ([1225]-[1243])",
+    "fichero": "LeyEspanola/AEAT/CasillasAnexoC1Reinversion.lean (nuevo)",
+    "citas": [
+      "LIRPF 38.1",
+      "LIRPF 38.2",
+      "LIRPF 38.3"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Proyectar los tres bloques del anexo C.1: vivienda habitual [1225]-[1230], entidades de nueva o reciente creación [1231]-[1236] y renta vitalicia [1237]-[1243], cada uno con el importe total obtenido, la ganancia obtenida, lo reinvertido hasta 31-12-2025, lo que se compromete a reinvertir en 2026 (dos años, un año o seis meses según el bloque), la retención comprometida del bloque de renta vitalicia y la ganancia exenta. Debe encadenar con GananciasPatrimoniales (parteExcluidaDeLaGanancia y el límite de 240.000 € del art. 38.3 con el reparto del art. 42.4 RIRPF) y respetar que la ganancia exenta nunca supera la obtenida. Casos con decide: 180.000 € percibidos y 90.000 € reinvertidos sobre una ganancia de 40.000 € dan ganancia exenta de 20.000 €; dos reinversiones en renta vitalicia de 150.000 € dejan la segunda limitada a 90.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-028",
+    "titulo": "Casillas de integración de ganancias y pérdidas ([0418]-[0425])",
+    "fichero": "LeyEspanola/AEAT/CasillasIntegracionGanancias.lean (nuevo)",
+    "citas": [
+      "LIRPF 48.b)",
+      "LIRPF 49.1.b)"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-017",
+      "c4-018",
+      "c4-019",
+      "c4-020",
+      "c4-021",
+      "c4-022",
+      "c4-023",
+      "c4-024"
+    ],
+    "descripcion": "Cerrar la integración de las ganancias y pérdidas: por el compartimento general, [0418] suma de ganancias ([1606] + [0290] + [0297] + [0306] + [0400]), [0419] suma de pérdidas ([1607] + [0307]), [0420] el saldo si es positivo y [0421] si es negativo; por el compartimento del ahorro, [0422] y [0423] con sus once y nueve sumandos del diccionario, [0424] y [0425]. Las sumas deben ser exactamente las del diccionario (comprobar los sumandos uno a uno contra la descripción oficial) y encadenar con BaseImponibleYLiquidable.SaldosGenerales y SaldosAhorro. Casos con decide: [0418] = 5.000 € y [0419] = 2.000 € dan [0420] = 3.000 € y [0421] = 0; con [0418] = 1.000 € y [0419] = 4.000 € dan [0420] = 0 y [0421] = 3.000 €, que es el saldo que se compensa al 25 % del art. 48.",
+    "tamano": "S"
+  },
+  {
+    "id": "c4-029",
+    "titulo": "Casillas de compensaciones plurianuales ([0431]-[0455]) y de bases liquidables negativas ([1379]-[1391])",
+    "fichero": "LeyEspanola/AEAT/CasillasCompensaciones.lean (nuevo)",
+    "citas": [
+      "LIRPF 48",
+      "LIRPF 49.1",
+      "LIRPF 49.2",
+      "LIRPF 50.3"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-030"
+    ],
+    "descripcion": "Proyectar el arrastre de saldos negativos: por la base general, [0431] pendientes de 2021 a 2024 de ganancias y pérdidas no derivadas de transmisiones, [0432] saldo neto de rendimientos e imputaciones, [0433] saldo negativo del ejercicio y [0434] resto; por la base del ahorro, [0436], [0439]-[0442], [0443]-[0445], [0447], [0449]-[0452] (rendimientos del capital mobiliario por año) y [0446], [0448], [0453]-[0455] (ganancias y pérdidas por año); y el anexo C.3 de bases liquidables generales negativas [1379]-[1391] con pendiente, aplicado y pendiente futuro por ejercicio. Debe usar BaseImponibleYLiquidable.liquidarEjercicio y liquidarEjercicioAhorro para que los pendientes que devuelven coincidan con las casillas del ejercicio siguiente. Casos con decide: una pérdida de 2021 de 1.000 € ya no aparece en [0439] en 2026 (cuatro años); un saldo negativo de 2024 de 700 € se aplica en 2025 y deja [0442] en cero.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-030",
+    "titulo": "Casillas de las reducciones de la base imponible ([0426]-[0428], [0437]-[0438], [0461]-[0499])",
+    "fichero": "LeyEspanola/AEAT/CasillasReduccionesBase.lean (nuevo)",
+    "citas": [
+      "LIRPF 51",
+      "LIRPF 52",
+      "LIRPF 53",
+      "LIRPF 54",
+      "LIRPF 55",
+      "LIRPF DA11"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-010",
+      "c4-014",
+      "c4-016"
+    ],
+    "descripcion": "Proyectar las reducciones a sus casillas: régimen general [0462]-[0469] (aportaciones individuales y contribuciones [0463], excesos de seguros colectivos de dependencia [0464], aportaciones del trabajador [0465], primas de dependencia [0466], totales con derecho a reducción [0467]-[0469]) con la aportación del cónyuge [0437]-[0438] y las aportaciones en especie del trabajo [0426]-[0428]; discapacidad [0471]-[0476]; patrimonios protegidos [0477]-[0481]; pensiones compensatorias y anualidades [0482]-[0486]; mutualidad de deportistas [0487]-[0490]; reducción por tributación conjunta [0461] con su reparto por contribuyente [0491]-[0497]; y [0499]. Cada casilla con la cita del artículo que la llena y el reparto del art. 84 en tributación conjunta. Casos con decide: 800 € por el cónyuge y 900 € propios dejan [0467] en 1.700 €; 12.000 € de pensiones compensatorias con una base general de 9.000 € dan [0486] = 12.000 € y [0507] = 3.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-031",
+    "titulo": "Casillas de los anexos C.2 y C.3 de excesos ([1290]-[1378])",
+    "fichero": "LeyEspanola/AEAT/CasillasAnexoExcesos.lean (nuevo)",
+    "citas": [
+      "LIRPF 52.2",
+      "LIRPF 53.1.c)",
+      "LIRPF 54.2",
+      "LIRPF DA11.uno.5.b)"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-029",
+      "c4-030"
+    ],
+    "descripcion": "Proyectar el detalle plurianual de los excesos no aplicados: previsión social del régimen general y del cónyuge [1290]-[1331], sistemas a favor de personas con discapacidad [1332]-[1348], patrimonios protegidos [1349]-[1362] y mutualidad de deportistas [1363]-[1378], cada uno con «pendiente al principio del periodo», «aplicado en esta declaración» y «pendiente en ejercicios futuros» por ejercicio. El número de ejercicios de arrastre es 5 para la previsión social y la mutualidad de deportistas y 4 para los patrimonios protegidos: comprobarlo con decide en cada bloque. Casos con decide: un exceso de 2020 de 1.000 € ya no se aplica en 2025 (quinto año) en previsión social; en patrimonios protegidos un exceso de 2021 sí se aplica en 2025.",
+    "tamano": "M"
+  },
+  {
+    "id": "c4-032",
+    "titulo": "Casillas de la base liquidable ([0500], [0501], [0505], [0506], [0507], [0510])",
+    "fichero": "LeyEspanola/AEAT/CasillasBaseLiquidable.lean (nuevo)",
+    "citas": [
+      "LIRPF 50.1",
+      "LIRPF 50.2",
+      "LIRPF 50.3",
+      "LIRPF 55"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c4-030"
+    ],
+    "descripcion": "Completar la proyección de la base liquidable, que hoy solo llena [0500], [0505] y [0510]: añadir [0501] compensación de bases liquidables generales negativas de ejercicios anteriores, [0506] remanente de la reducción por tributación conjunta y [0507] remanente de la pensión compensatoria que pasa a la base del ahorro, con el teorema de que [0505] = [0500] − [0501] y de que [0510] = [0460] − [0507] sin bajar de cero. Debe reutilizar BaseImponibleYLiquidable.baseLiquidable, que ya calcula el remanente del art. 55. Casos con decide: base imponible general de 10.000 € con 15.000 € de pensión compensatoria dan [0500] = 0, [0507] = 5.000 € y [0510] = [0460] − 5.000 €; con una base liquidable general negativa de 2.000 € en 2024 y [0500] = 9.000 € en 2025, [0501] = 2.000 € y [0505] = 7.000 €.",
+    "tamano": "S"
+  }
+]

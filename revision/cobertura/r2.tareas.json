@@ -1,0 +1,519 @@
+[
+ {
+  "id": "r2-001",
+  "titulo": "Art. 61: obligación de declarar, umbral de 1.000 euros y supuestos en todo caso",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 61.1",
+   "RIRPF 61.2",
+   "RIRPF 61.3",
+   "RIRPF 61.4",
+   "RIRPF 61.6"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a61",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar los umbrales que no están en la LIRPF y que el Reglamento añade al art. 96: (a) 61.1, obligados a declarar «en todo caso» (doble imposición internacional, movilidad geográfica del art. 18.2 LIRPF y rentas con retención no obligatoria); (b) 61.2, 1.000 euros de rentas y 500 de pérdidas patrimoniales; (c) 61.3, los límites de 22.000 y 15.000 euros con las letras A)-C) y la regla de la renta exenta de 1.500 euros con el límite de 14.000; (d) 61.4, la declaración como condición de la devolución; (e) 61.6, firma de la conjunta por los mayores de edad. Probar con decide: trabajo de 22.000 con un pagador no obliga a declarar y 22.001 sí; 15.000 con dos pagadores y segundo pagador de 1.501 obliga; rentas de 1.000 euros con pérdidas de 499 no obligan; renta exenta de 1.500 con 14.000 de trabajo y 14.001 obliga. Debe reutilizar `obligadoADeclarar` de `Gestion.lean:1747` sin duplicar los límites que ya están modelados allí bajo [LIRPF 96.3] (ver r2-011).",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-002",
+  "titulo": "Arts. 62 y 63: autoliquidación, pago en dos plazos del 60/40 y fraccionamiento por fallecimiento o cambio de residencia",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 62.1",
+   "RIRPF 62.2",
+   "RIRPF 62.3",
+   "RIRPF 63.1",
+   "RIRPF 63.2",
+   "RIRPF 63.3",
+   "RIRPF 63.4"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a62",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar: (a) deber de determinar e ingresar la deuda al presentar la declaración y suspensión del ingreso cuando se solicita la suspensión (62.1); (b) regla del art. 65 LGT: el 60 por ciento al presentar y el 40 por ciento en el plazo que fije el Ministro, con interés de demora y sin recargos (62.2); (c) pago con bienes del Patrimonio Histórico (62.3); (d) fallecimiento y pérdida de residencia: sucesores legitimados, plazo de seis meses ampliable a dos años (63.1-63.2), solicitud y efectos (63.3-63.4). Probar con decide: 10.000 euros a ingresar dan 6.000 en plazo y 4.000 en el segundo; el segundo plazo vencido con un día de retraso devenga interés de demora; heredero que presenta a los siete meses pierde el fraccionamiento. Depende de las reglas de plazo de `Tipos.lean` (fecha a fecha) y de la cita [LGT ...] de los recargos.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-003",
+  "titulo": "Arts. 64-66: borrador de declaración, devoluciones y liquidación provisional a no obligados",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 64.1",
+   "RIRPF 64.2",
+   "RIRPF 65.1",
+   "RIRPF 65.2",
+   "RIRPF 65.3",
+   "RIRPF 66.1",
+   "RIRPF 66.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a64",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar: (a) solicitud del borrador y deber de aportar información (64.1); (b) obligación de presentar declaración si el borrador no refleja la situación y posibilidad de instar la rectificación (64.2); (c) la solicitud de devolución se hace mediante la declaración, por transferencia bancaria, con autorización excepcional de cheque nominativo (65.1-65.3); (d) la liquidación provisional a no obligados solo procede si los datos al pagador son falsos o inexactos (66.1) y sin perjuicio de la comprobación (66.2). Probar con decide: borrador con datos correctos y no obligado a declarar no genera liquidación provisional; datos falsos sí; devolución de 1.200 euros va siempre por transferencia salvo autorización expresa.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-004",
+  "titulo": "Art. 67: colaboración externa en la presentación y gestión de declaraciones",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 67.1",
+   "RIRPF 67.2.a",
+   "RIRPF 67.2.b",
+   "RIRPF 67.2.c",
+   "RIRPF 67.2.d",
+   "RIRPF 67.2.e",
+   "RIRPF 67.3",
+   "RIRPF 67.4"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a67",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar el marco de los convenios de colaboración social: sujetos con los que se celebra (CCAA, entidades representativas), los contenidos del 67.2 (letras a)-e): campañas, asistencia, remisión, subsanación y otros), la asistencia técnica de la AEAT (67.3) y la habilitación por Orden para presentar por medios telemáticos en representación de terceros (67.4). Es un catálogo: modelar como inductivo de contenidos admisibles y predicado `convenioAdmite`. Probar con decide: un convenio que permita «suscribir declaraciones en nombre del contribuyente» sin Orden habilitante no es conforme al 67.4; la mera campaña informativa sí.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-005",
+  "titulo": "Art. 67 bis: autoliquidaciones rectificativas",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 67 bis.1",
+   "RIRPF 67 bis.2",
+   "RIRPF 67 bis.3",
+   "RIRPF 67 bis.4",
+   "RIRPF 67 bis.5"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a6-2",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar el régimen de la autoliquidación rectificativa: (a) 67 bis.1, deber de rectificar por ese modelo, con la excepción del párrafo segundo; (b) 67 bis.2, plazo antes de la prescripción y carácter de extemporánea cuando se presenta fuera del plazo de declaración; (c) 67 bis.3, menciones obligatorias (circunstancia, obligación y período, totalidad de datos); (d) 67 bis.4, régimen del resultado (a ingresar con recargo del art. 27 LGT, a devolver con el art. 32 LGT) y de la rectificación de elementos ya regularizados; (e) 67 bis.5, límite frente a liquidaciones provisionales o definitivas. Probar con decide: rectificativa presentada dentro de plazo y con resultado a ingresar no lleva recargo; fuera de plazo con 1.000 euros a ingresar lleva el recargo por extemporaneidad; una rectificativa que reduce una cuota ya regularizada por liquidación definitiva no produce efectos. Depende de [LGT 27] y [LGT 32] ya formalizados en `LGT/`.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-006",
+  "titulo": "Art. 69: declaraciones informativas de operaciones, préstamos y subvenciones (apartados vigentes)",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 69.2",
+   "RIRPF 69.2.a",
+   "RIRPF 69.2.b",
+   "RIRPF 69.2.c",
+   "RIRPF 69.2.d",
+   "RIRPF 69.4",
+   "RIRPF 69.4.a",
+   "RIRPF 69.4.b",
+   "RIRPF 69.4.c",
+   "RIRPF 69.7",
+   "RIRPF 69.8",
+   "RIRPF 69.9",
+   "RIRPF 69.10"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a69",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar las obligaciones de información vigentes del art. 69, dejando constancia de que los apartados 1, 3, 5 y 6 están derogados por el RD 1065/2007: (a) 69.2, declaración de préstamos y operaciones de capitales ajenos con los datos de las letras a)-d); (b) 69.4, declaración de operaciones con contenido económico; (c) 69.7-69.9, subvenciones y ayudas satisfechas por entidades privadas; (d) 69.10, contenido adicional de la informativa anual de retenciones. Modelar el sujeto obligado y el supuesto de hecho de cada declaración, no el modelo. Probar con decide: quien concede un préstamo de 6.000 euros sin interés está obligado a informar y quien concede 5.000 no; una subvención pública no activa el 69.9 (solo las privadas).",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-007",
+  "titulo": "Arts. 70 y 71: información de las entidades en atribución y de los patrimonios protegidos",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 70.1",
+   "RIRPF 70.1.a",
+   "RIRPF 70.1.b",
+   "RIRPF 70.1.c",
+   "RIRPF 70.1.d",
+   "RIRPF 70.1.e",
+   "RIRPF 70.2",
+   "RIRPF 70.3",
+   "RIRPF 71"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a70",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar: (a) art. 70, declaración informativa anual de la entidad en régimen de atribución de rentas con los datos del 70.1 (identificación, rentas por naturaleza, base, deducciones y datos para la atribución), el plazo (70.2) y la exención de informar cuando la entidad tribute por el IS (70.3); (b) art. 71, declaración informativa del titular de patrimonios protegidos con el contenido del precepto. Probar con decide: una entidad con rentas de 3.000 euros por socio está obligada y la que no supera el umbral de 90 euros por socio no; el titular de un patrimonio protegido con aportación de 10.000 euros informa y sin aportaciones no.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-008",
+  "titulo": "Arts. 72 y 73: acreditación de la discapacidad y plazo de las autoliquidaciones complementarias",
+  "fichero": "LeyEspanola/IRPF/Reglamento/GestionReglamentaria.lean",
+  "citas": [
+   "RIRPF 72.1",
+   "RIRPF 72.2",
+   "RIRPF 73.1",
+   "RIRPF 73.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a72",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Formalizar: (a) 72.1, acreditación de la discapacidad con el certificado del órgano competente y el reconocimiento del grado, y de la ayuda de tercera persona; (b) 72.2, acreditación por el IMSERSO o el órgano autonómico y valoración por los equipos multiprofesionales; (c) 73.1, si se pierde la exención por despido, autoliquidación complementaria con intereses en el plazo entre la reincorporación y el fin del plazo reglamentario; (d) 73.2, plazo de tres meses para las adquisiciones posteriores del art. 33.5.e) y g) LIRPF. Probar con decide: el grado de 32 por ciento acredita y el 33 no; reincorporación el 10 de marzo con plazo de declaración hasta el 30 de junio: la complementaria presentada el 1 de julio es extemporánea.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-009",
+  "titulo": "Art. 89.B.3 a 89.B.5: comunicación del trabajador no contribuyente y sus efectos en el pagador",
+  "fichero": "LeyEspanola/IRPF/Reglamento/RetencionesEspeciales.lean",
+  "citas": [
+   "RIRPF 89.B.3",
+   "RIRPF 89.B.4",
+   "RIRPF 89.B.5"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a89",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.PagosACuenta"
+  ],
+  "descripcion": "Completar el procedimiento especial del art. 89.B: (a) B.3, entrega al pagador del ejemplar de la comunicación y práctica de la retención conforme al tipo que resulte; (b) B.4, obligaciones del pagador que recibe la comunicación y plazo desde el que aplica el nuevo tipo; (c) B.5, pérdida de la condición de contribuyente y regularización de las retenciones. Reutilizar las estructuras de [RIRPF 89.B.1] y [RIRPF 89.B.2] ya formalizadas en `ReglamentoIRPF.lean` (no duplicarlas) y añadir la cita al docstring del módulo existente. Probar con decide: comunicación entregada el 15 de enero aplica desde el primer pago; si el trabajador pierde la condición en julio, la regularización se practica en el pago siguiente.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-010",
+  "titulo": "Art. 112: pago fraccionado de las entidades en régimen de atribución de rentas",
+  "fichero": "LeyEspanola/IRPF/Reglamento/RetencionesEspeciales.lean",
+  "citas": [
+   "RIRPF 112"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a112",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.PagosACuenta"
+  ],
+  "descripcion": "Formalizar que el pago fraccionado de las actividades económicas de una entidad en atribución lo efectúa cada socio, comunero o partícipe en proporción a su participación en el beneficio, con la aritmética de reparto de `Centimos` y la comprobación de que la suma de las cuotas coincide con el 20 por ciento del beneficio (art. 110). Probar con decide: dos socios al 50 por ciento de un beneficio de 10.000 euros pagan 1.000 cada uno; con participaciones de 70/30 pagan 1.400 y 600; si la participación no consta, por partes iguales.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-011",
+  "titulo": "Citas [RIRPF 1] y [RIRPF 61]: formalizaciones ya existentes sin cita reglamentaria",
+  "fichero": "LeyEspanola/IRPF/Exenciones.lean",
+  "citas": [
+   "RIRPF 1",
+   "RIRPF 61.1",
+   "RIRPF 61.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a1",
+  "depende_de": [
+   "LeyEspanola.IRPF.Exenciones",
+   "LeyEspanola.IRPF.Gestion"
+  ],
+  "descripcion": "Cerrar dos huecos de cita detectados al inventariar: (a) la regla del art. 1 del Reglamento (desvinculación efectiva y presunción de los tres años) ya está modelada en `Exenciones.lean:493` con los campos `vuelveEnTresAnios` y `pruebaEnContrarioDesvinculacion`, pero solo se cita [LIRPF 7.e]: añadir [RIRPF 1] al docstring y a los `example`; (b) los umbrales del art. 61.1-61.2 en `Gestion.lean:1747` (`obligadoADeclarar`) citan [LIRPF 96] pero no [RIRPF 61]. No crear módulo nuevo: la tarea es de cita y de un `example` por umbral (1.000 euros de rentas, 500 de pérdidas, 22.000 y 15.000 con 1.500 exentos). Probar con decide que 1.000 euros sin pérdidas no obligan y 1.001 sí.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-012",
+  "titulo": "Arts. 113 a 115: ámbito, contenido y duración del régimen de trabajadores desplazados",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DesplazadosReglamentario.lean",
+  "citas": [
+   "RIRPF 113.1",
+   "RIRPF 113.2",
+   "RIRPF 113.3",
+   "RIRPF 114.1",
+   "RIRPF 114.2.a",
+   "RIRPF 114.2.b",
+   "RIRPF 114.3",
+   "RIRPF 114.4",
+   "RIRPF 114.5",
+   "RIRPF 114.6",
+   "RIRPF 115"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a113",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.RegimenesInternacionales"
+  ],
+  "descripcion": "Formalizar las condiciones del régimen del art. 93 LIRPF: (a) 113.1, desplazamiento a España, contrato de trabajo, no residencia en los diez años anteriores y rendimientos no obtenidos por establecimiento permanente; (b) 113.2, actividad emprendedora con informe de ENISA y los criterios del precepto; (c) 113.3, trabajadores del art. 93.3 (desplazamiento a un centro de trabajo español); (d) 114, contenido: tributación por el IRNR sin establecimiento permanente, reglas del 114.2 (letras a), b) y bis), retenciones del 114.3, modelo especial (114.4), inmuebles (114.5) y obligaciones del RIRNR (114.6); (e) 115, duración: el período de llegada y los cinco siguientes. Probar con decide: haber residido en España nueve años no impide la opción y diez sí; la sexta declaración ya no puede acogerse al régimen salvo la especialidad del 93.3; con rentas de inmuebles españoles se aplica el art. 25.2 del IRNR.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-013",
+  "titulo": "Arts. 116 a 118: ejercicio de la opción, renuncia y exclusión del régimen de desplazados",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DesplazadosReglamentario.lean",
+  "citas": [
+   "RIRPF 116.1",
+   "RIRPF 116.2",
+   "RIRPF 116.3",
+   "RIRPF 117.1",
+   "RIRPF 117.2",
+   "RIRPF 117.3",
+   "RIRPF 117.4",
+   "RIRPF 118.1",
+   "RIRPF 118.2",
+   "RIRPF 118.3",
+   "RIRPF 118.4",
+   "RIRPF 118.5"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a116",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.RegimenesInternacionales"
+  ],
+  "descripcion": "Completar lo ya formalizado de los arts. 116-118: (a) 116.2 y 116.3, opción del art. 93.3 LIRPF, comunicación y efectos; (b) 117.2 y 117.3, forma y plazo de la renuncia (irrevocable, antes de acabar el plazo de declaración) y efectos en el período siguiente; (c) 118.1 y 118.3-118.5, causas de exclusión por incumplimiento, regularización de los períodos anteriores y comunicación por la Administración. Probar con decide: renuncia presentada el último día del plazo de declaración vale y un día después no; incumplir el límite de rentas del 93.1.c) excluye el régimen desde el período en que se incumple; el incumplimiento parcial obliga a regularizar todos los años.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-014",
+  "titulo": "Arts. 119 y 120: comunicaciones a la Administración y certificado de residencia",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DesplazadosReglamentario.lean",
+  "citas": [
+   "RIRPF 119.1",
+   "RIRPF 119.2",
+   "RIRPF 119.3",
+   "RIRPF 119.4",
+   "RIRPF 119.5",
+   "RIRPF 120.1",
+   "RIRPF 120.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a119",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.RegimenesInternacionales"
+  ],
+  "descripcion": "Formalizar: (a) 119.1, comunicación de la opción por el modelo del Ministro; (b) 119.2 y 119.3, datos de las comunicaciones (identificación, NIF, nacionalidad, empleador, entidad, contribuyente del 93.3); (c) 119.4, documento acreditativo en el plazo de diez días hábiles; (d) 119.5, finalización del desplazamiento sin perder la residencia; (e) 120.1-120.2, solicitud del certificado de residencia fiscal del anexo 9 de la Orden HAC/3626/2003 y supuestos de reciprocidad. Probar con decide: comunicación presentada el 1 de marzo, documento emitido el 15 de marzo (10 hábiles) en plazo y el 16 no; con salida antes del quinto año sin perder residencia, la opción no se consolida.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-015",
+  "titulo": "Arts. 121 a 123: ganancias patrimoniales por cambio de residencia (art. 95 bis LIRPF)",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DesplazadosReglamentario.lean",
+  "citas": [
+   "RIRPF 121",
+   "RIRPF 122.1.a",
+   "RIRPF 122.1.b",
+   "RIRPF 122.1.c",
+   "RIRPF 122.1.d",
+   "RIRPF 122.2",
+   "RIRPF 123.1",
+   "RIRPF 123.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a121",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.RegimenesInternacionales"
+  ],
+  "descripcion": "Formalizar: (a) 121, plazo de la autoliquidación complementaria de las ganancias del art. 95 bis, sin sanción ni intereses ni recargo, en el plazo del último período que deba declararse; (b) 122.1, especialidades del aplazamiento (solicitud en el plazo de declaración, garantías y plazos de las letras a)-d)); (c) 122.2, desplazamiento laboral temporal de duración inferior a cinco ejercicios; (d) 123.1-123.2, opción por las especialidades del art. 95 bis.6 en cambios a la UE o al EEE con intercambio efectivo y plazo de la autoliquidación. Probar con decide: con cambio de residencia a Portugal se puede optar y con cambio a un país sin intercambio no; la complementaria presentada en el plazo del ejercicio del cambio no devenga intereses.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-016",
+  "titulo": "DA 1.ª: indemnizaciones por daños personales pagadas por aseguradoras",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DA1"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/daprimera",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar la calificación: las indemnizaciones del art. 1.2 del texto refundido de la Ley de responsabilidad civil y seguro en la circulación de vehículos a motor (RD Leg. 8/2004) se tienen por «cuantía legalmente reconocida» a efectos del art. 7.d) LIRPF, y solo mientras las abone una aseguradora por la responsabilidad civil de su asegurado. Modelar dos ejes: entidad pagadora (aseguradora o no) y causa (responsabilidad civil de circulación o no). Probar con decide: 50.000 euros de indemnización por lesiones pagados por la aseguradora del causante están exentos; los mismos pagados voluntariamente por el particular no se califican como cuantía legalmente reconocida.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-017",
+  "titulo": "DA 2.ª: acuerdos previos de valoración de retribuciones en especie del trabajo",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DA2.1",
+   "RIRPF DA2.2",
+   "RIRPF DA2.3",
+   "RIRPF DA2.4",
+   "RIRPF DA2.5",
+   "RIRPF DA2.6",
+   "RIRPF DA2.7"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dasegunda",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar el procedimiento: legitimación del obligado a ingresar a cuenta (1), solicitud escrita antes de la entrega con propuesta de valoración y datos de las letras a)-c) (2), instrucción con requerimientos y alegaciones antes de la audiencia (3), resolución que aprueba la propuesta, otra alternativa o desestima, con motivación (4), irrecurribilidad salvo recursos contra las liquidaciones (5), obligación de aplicar la valoración durante su vigencia mientras no cambie la norma o las circunstancias (6) y órgano competente (7). Probar con decide: solicitud presentada después de la entrega del vehículo se inadmite; la resolución aprobada se aplica al ingreso a cuenta del ejercicio en curso y deja de aplicarse si cambia el reglamento.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-018",
+  "titulo": "DAs 5.ª, 7.ª y 8.ª: movilización de PIAS y de PALP y rendimientos de entidades vinculadas",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DA5",
+   "RIRPF DA7",
+   "RIRPF DA8"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/daquinta",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar: (a) DA 5.ª, movilización unilateral de la provisión matemática de un PIAS a otro PIAS del mismo tomador, con el procedimiento del art. 49.3; (b) DA 7.ª, los rendimientos del art. 25.2 LIRPF de entidades de crédito se entienden no procedentes de entidades vinculadas cuando no difieren de los ofertados a colectivos similares (predicado con `difiereDelOfertado`); (c) DA 8.ª, movilización íntegra de los derechos del SIALP y de la cuenta individual a otro PALP. Probar con decide: una movilización parcial de un PIAS a otro PIAS es conforme a la DA 5.ª pero no al art. 49.3; un tipo de interés 0,5 puntos mejor que el ofertado al público revela vinculación y tributa en la base general.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-019",
+  "titulo": "DTs 1.ª a 3.ª: elementos afectos anteriores a 1998, reinversión extraordinaria y regularización de deducciones",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DT1.1",
+   "RIRPF DT1.2",
+   "RIRPF DT1.3",
+   "RIRPF DT2",
+   "RIRPF DT3.1",
+   "RIRPF DT3.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dtprimera",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar los tres regímenes transitorios que siguen produciendo efectos: (a) DT 1.ª, transmisiones anteriores a 1998 de elementos afectos con las reducciones del art. 21.3 de la Ley 43/1995, el plazo de permanencia del art. 21.4 y el mantenimiento de la afectación del art. 127; (b) DT 2.ª, reinversión de beneficios extraordinarios de períodos iniciados antes de 2002; (c) DT 3.ª, regularización de deducciones de períodos iniciados antes de 2009 y de la cuenta ahorro-empresa. Probar con decide: un inmueble afecto comprado en 1995 y transmitido en 2025 aplica los coeficientes reductores de la DT 1.ª y uno comprado en 1999 no; la regularización de una deducción de 2008 suma a la cuota líquida del ejercicio del incumplimiento.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-020",
+  "titulo": "DTs 4.ª a 8.ª: dividendos de sociedades transparentes, activos financieros, EO y previsión social",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DT4.1",
+   "RIRPF DT4.2",
+   "RIRPF DT5.1",
+   "RIRPF DT5.2",
+   "RIRPF DT6",
+   "RIRPF DT7",
+   "RIRPF DT8"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dtcuarta",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar: (a) DT 4.ª, exclusión de retención de dividendos de períodos con transparencia fiscal (1) y de los del art. 25.1.a) y b) LIRPF (2); (b) DT 5.ª, retención de activos financieros formalizados desde 1999 y regularización de los ingresos a cuenta con liquidaciones superiores a doce meses (2); (c) DT 6.ª, la retención del 1 por ciento del art. 95.6 no procede hasta que acabe el plazo de la DT 2.ª del RD; (d) DT 7.ª, separación contable de aportaciones anteriores y posteriores a 31/12/2006; (e) DT 8.ª, movilizaciones entre PPA anteriores a la entrada en vigor del art. 49.3. Probar con decide: un dividendo de 2010 de una sociedad transparente no soporta retención; un activo emitido en 1998 con rendimiento explícito no soporta retención si se acredita la adquisición.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-021",
+  "titulo": "DTs 9.ª a 11.ª: plazo de reinversión, cuentas vivienda y minoración del tipo de retención",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DT9",
+   "RIRPF DT10.1",
+   "RIRPF DT10.2",
+   "RIRPF DT11"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dtnovena",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar: (a) DT 9.ª, ampliación en dos años del plazo del art. 41.2 cuando la nueva vivienda se adquirió antes de la transmisión en 2006, 2007 o 2008; (b) DT 10.ª, saldos de cuentas vivienda al vencer los cuatro años y cantidades depositadas después (2, sin derecho a deducción); (c) DT 11.ª, no hace falta reiterar la comunicación del art. 88.1 al mismo pagador para la reducción de dos enteros del tipo. Probar con decide: vivienda comprada en 2007 y transmitida en 2025 con reinversión en 2027 (cuatro años) sigue exenta y en 2028 no; un depósito en cuenta vivienda en el quinto año no deduce.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-022",
+  "titulo": "DTs 16.ª a 19.ª: opciones de compra, excesos de previsión social y rentas vitalicias anteriores a 2019",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DT16",
+   "RIRPF DT17",
+   "RIRPF DT18",
+   "RIRPF DT19"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dtdecimosexta",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar: (a) DT 16.ª, salario medio anual de 22.100 euros a efectos del límite del art. 18.2.b).1.º LIRPF en la redacción a 31/12/2014; (b) DT 17.ª, incumplimiento del mantenimiento de tres años en los planes generales de opciones y obligación de regularizar; (c) DT 18.ª, la DA 9.ª no se aplica a rentas vitalicias contratadas antes del 1 de abril de 2019; (d) DT 19.ª, excesos de aportaciones pendientes a 1/1/2007 y su reducción con el régimen del art. 51. Probar con decide: opciones de 2025 de un plan de 2013 con 30.000 euros aplican el límite de 22.100; una renta vitalicia de 2015 con reversión del 20 por ciento no se somete a la DA 9.ª; un exceso de 2006 de 3.000 euros se reduce en los cinco ejercicios siguientes.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-023",
+  "titulo": "DT 12.ª y arts. 54 a 57 en su redacción a 31/12/2012: deducción por inversión en vivienda habitual",
+  "fichero": "LeyEspanola/IRPF/Reglamento/DisposicionesReglamentarias.lean",
+  "citas": [
+   "RIRPF DT12.1",
+   "RIRPF DT12.2",
+   "RIRPF 54-57"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/dtduodecima",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.ReglamentoIRPF"
+  ],
+  "descripcion": "Formalizar el régimen transitorio que sigue vivo para quien compró vivienda antes del 1 de enero de 2013: (a) DT 12.ª.1, aplicación del capítulo I del título IV del Reglamento en la redacción vigente a 31/12/2012 —porcentajes de deducción, base máxima de 9.040 euros y límites de la base liquidable— y de la DT 18.ª LIRPF; (b) DT 12.ª.2, obligación de declarar de quien ejercite la deducción. Hay que incorporar al módulo el texto de los arts. 54 a 57 suprimidos (dos copias del Reglamento: la vigente a 2012 y la actual) y marcar la bifurcación con `Criterios`. Probar con decide: base de 9.040 euros al 15 por ciento da 1.356; base de 10.000 da 1.356 y no 1.500; con base liquidable de 20.000 euros la deducción se limita al 10,05 por ciento de la base.",
+  "tamano": "M"
+ },
+ {
+  "id": "r2-024",
+  "titulo": "Art. 41 bis.2: residencia habitual de tres años y sus excepciones",
+  "fichero": "LeyEspanola/IRPF/GananciasPatrimoniales.lean",
+  "citas": [
+   "RIRPF 41 bis.2"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a41bis",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos"
+  ],
+  "descripcion": "Formalizar la regla que hoy es un dato: para que la vivienda constituya residencia habitual hay que habitarla durante al menos tres años, salvo traslado de domicilio por razones laborales, fallecimiento, separación judicial o divorcio y las demás excepciones del precepto. Añadir un predicado `esResidenciaHabitual` con el cómputo de tres años de fecha a fecha (reutilizar `dentroDeMesesEnAmbosSentidos` y el tipo `Fecha` de `Tipos.lean`) y la lista de excepciones como inductivo. Probar con decide: dos años y once meses sin excepción no consolidan la residencia y tres años sí; con traslado laboral a otra provincia el año tercero no se exige; con fallecimiento del titular antes de los tres años la vivienda sigue siendo habitual. El inventario r1 da este apartado por formalizado: al formalizarlo, mover la cita [RIRPF 41 bis.2] al docstring nuevo.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-025",
+  "titulo": "Art. 43.2.1.º: la oferta de acciones debe hacerse en las mismas condiciones a todos los trabajadores",
+  "fichero": "LeyEspanola/IRPF/RentasEnEspecie.lean",
+  "citas": [
+   "RIRPF 43.2.1.º"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a43",
+  "depende_de": [
+   "LeyEspanola.IRPF.Tipos",
+   "LeyEspanola.IRPF.RentasEnEspecie"
+  ],
+  "descripcion": "Formalizar el requisito que condiciona la exención del art. 42.3.f) LIRPF y que no está en el módulo: la oferta de acciones o participaciones debe realizarse en las mismas condiciones a todos los trabajadores de la empresa. Modelar la oferta como estructura (colectivo destinatario, condiciones, criterios objetivos de exclusión) y un predicado `mismasCondiciones` que admita exclusiones por criterios objetivos y generales. Probar con decide: oferta solo a los directivos no es conforme y pierde la exención; la que excluye a quien lleve menos de un año sí lo es si el criterio es objetivo; la que fija un número de acciones por categoría profesional es conforme si el criterio es general.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-026",
+  "titulo": "Infraestructura: registrar el RIRPF en `LEYES` de `scripts/norma.py`",
+  "fichero": "scripts/norma.py",
+  "citas": [
+   "RIRPF 1"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/indice",
+  "depende_de": [],
+  "descripcion": "El registro `LEYES` de `scripts/norma.py` solo tiene CE e IRPF, así que `scripts/comprobar.sh --ley RIRPF` no existe y el Reglamento, que sí está formalizado en `LeyEspanola/IRPF/ReglamentoIRPF.lean`, nunca se comprueba. Añadir la entrada con: norma `fuentes/es/BOE-A-2007-6820.md`, sigla `RIRPF`, módulo `LeyEspanola/IRPF`, `cita=re.compile(r\"\\[RIRPF (\\d+(?:\\s?(?:bis|ter))?|D[ATDF]\\d*)(?:\\.(\\d+))?[^\\]]*\\]\")`, rango por defecto `1-123,D`, ejemplo `13.1`, articulos=127 y `remisiones=\"validar\"`. Comprobar después que `python3 -I scripts/norma.py leyes --detalle` la lista y que `cobertura --ley RIRPF` da 114/409 (el 28 % de partida de este informe). No toca Lean.",
+  "tamano": "S"
+ },
+ {
+  "id": "r2-027",
+  "titulo": "Infraestructura: `Precepto.apartados()` debe ver los apartados con ordinal (1.ª, 2.ª, 1.º, 2.º)",
+  "fichero": "scripts/norma.py",
+  "citas": [
+   "RIRPF 30.1.ª",
+   "RIRPF 82.1.ª",
+   "RIRPF 84.1.º"
+  ],
+  "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/indice",
+  "depende_de": [
+   "r2-026"
+  ],
+  "descripcion": "`apartados()` solo reconoce líneas `^N.`, de modo que los artículos que numeran con ordinal no tienen apartados para el medidor: 30 (1.ª y 2.ª), 48 bis (1.º-3.º), 60.2 (1.ª-3.ª), 81.1 (1.ª-3.ª), 82 (1.ª-5.ª), 84 (1.º y 2.º), 85.1, 87.2 (1.º-11.º), 95.4-95.6, 110.3, 111, 119, 122 y 123. Consecuencia doble: el denominador se queda en 409 apartados (faltan los ordinales) y el cruce denuncia seis citas correctas como inexistentes —`30.1`, `30.2`, `48bis.3`, `82.1` a `82.5`, `84.1` y `84.2`—, con lo que `comprobar.sh` fallaría en un módulo correcto. Extender la expresión a `^(\\d+)\\[.\\.\\]?(?:\\.)?(?:ª|º)?` manteniendo el resto del contrato (`textos_por_apartado`, manifiesto y `desfase`). Verificar con decide manual sobre el texto: `apartados()` de los arts. 30, 82 y 84 debe devolver 2, 5 y 2 claves y el cruce no debe listar ninguna cita inexistente.",
+  "tamano": "S"
+ }
+]
