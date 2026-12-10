@@ -37,10 +37,19 @@ Build completo tras cablear los nuevos módulos en `LeyEspanola/Territorial.lean
   - Corregida `escalaAutonomicaValencia` a la redacción vigente en 2025 (DF 1.1 de la Ley 9/2022, 9,00 %–29,50 %) frente a la tabla de 2026.
 - `LeyEspanola/Territorial/IRPFAutonomicoSurEspanaInsular.lean` (`a8-001`): actualizadas las cifras valencianas dependientes (32.662,95 € con 150.000 € + 1 descendiente; 292,95 € con 12.000 € + 1 descendiente) y la nota de simplificación de Canarias.
 - `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` (`a5-001`): corregidos los límites de base de Extremadura en 2025 (28.000 € individual / 45.000 € conjunta), añadido `topePorUnidadFamiliar` (400 € en guardería) y corregida `Variante.cumple` (el límite individual solo rige en tributación individual).
-- `LeyEspanola/Territorial.lean`: cableados los 7 nuevos módulos de la Tanda 1.
+- `LeyEspanola/Territorial.lean`: cableados los 7 nuevos módulos de la Tanda 1 (y los 3 de la Tanda 2).
 
-## Tanda 2 (en curso en este momento)
+## Tanda 2 (completada, auditada y en verde)
 
-- `a7-005` (`LeyEspanola/Territorial/DeduccionesIRPFMurciaDonaciones.lean`): en ejecución.
-- `a5-004` (`LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean`): en ejecución.
-- `f4-002` (`LeyEspanola/Territorial/Alava/Tipos.lean`): en ejecución.
+Build completo tras cablear los 3 nuevos módulos en `LeyEspanola/Territorial.lean` (verificado con `lake build`, cero atajos prohibidos y `desfase` limpio):
+
+### Ficheros nuevos
+
+- `LeyEspanola/Territorial/DeduccionesIRPFMurciaDonaciones.lean` (`a7-005`): Murcia art. 1.Dos (mecenazgo cultural 50 %, investigación biosanitaria 50 %, bienes del patrimonio cultural 15 %, minoración estatal solo en 1.Dos.1-2 e incompatibilidad con crédito fiscal del 1.Dos.4).
+- `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean` (`a5-004`): Cataluña art. 613-1 (tramo autonómico del régimen transitorio de vivienda habitual: 7,5 %, 9 % y 15 % para obras de adecuación con base máxima propia de 12.080 € según art. 68.1.4.º LIRPF a 31-12-2012).
+- `LeyEspanola/Territorial/Alava/Tipos.lean` (`f4-002`): Álava NF 33/2013 arts. 73, 75.1, 76.1, 77.1 y 77.2 (escala general de 8 tramos, escala del ahorro de 5 tramos de 2025 con 6.625,00 € a 30.000 €, minoraciones de 1.583 € y 200 € y reducción conjunta de 4.800 €; añade `escalaContinua` porque `CuotaYEscalas.escalaCoherente` es vacua).
+
+## Pendiente (reservado en `RESERVADAS-luffy.md`)
+
+- Quedan 1.143 tareas reservadas en `a1-a8`, `f1-f4`, `s3`, `s5` listas para las siguientes tandas.
+- Sigue sin cablear `LeyEspanola/Territorial/IRPFAutonomicoNorte.lean` por el fallo preexistente documentado en `revision/luffy-build.md` (`minimoPorEdadEnAsturias`, línea 626).
