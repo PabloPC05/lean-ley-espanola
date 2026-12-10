@@ -1,0 +1,302 @@
+# Huella (sha256 normalizado, 16 hex) del texto de cada apartado de BOE-A-2018-8159.md
+# tal como estaba cuando se formalizó. Generado por scripts/norma.py manifiesto.
+# Tras revisar los .lean de un apartado reformado: scripts/norma.py manifiesto --aceptar 69.3
+único. aprobación del texto refundido de las disposiciones legales de la comunidad autónoma de extremadura en materia de tributos cedidos por el estado	76e79ddd06219bba
+DA1.1	cd1f062a9d899524
+DA1.2	8832bfe9cd3128cc
+DA2	3c1dfbc8f290cf85
+DA3	977ac9d51d8d6e78
+DA4	650f0eedf4b4f97a
+DD.1	d4b5c1b84ea1b277
+DD.2	4addf6453b46e5af
+DF	3ce32de4b51edc90
+1. escala autonómica del impuesto sobre la renta de las personas físicas	589f765453ec345c
+2. deducción autonómica por trabajo dependiente	08dbd3d545fc2b0b
+3. deducción autonómica por parto o adopción múltiple.1	64eb0887b7f115ba
+3. deducción autonómica por parto o adopción múltiple.2	0871963c1876187d
+3 bis. deducción en la cuota íntegra autonómica por nacimiento o adopción de descendientes.1	aa91a26d452fcab3
+3 bis. deducción en la cuota íntegra autonómica por nacimiento o adopción de descendientes.2	a9df4021f61ea44a
+3 bis. deducción en la cuota íntegra autonómica por nacimiento o adopción de descendientes.3	ceaa6d5dff77621b
+3 bis. deducción en la cuota íntegra autonómica por nacimiento o adopción de descendientes.4	ad4b00e208955178
+4. deducción autonómica por acogimiento de menores	11cdedac1a50b336
+5. deducción autonómica por cuidado de familiares con discapacidad.1	a6807070aa688bab
+5. deducción autonómica por cuidado de familiares con discapacidad.2	011bfb191991df8e
+6. deducción autonómica por cuidado de hijos menores de hasta 14 años inclusive	6390445865045ec3
+7. deducción autonómica para los contribuyentes viudos.1	1d695ff665102b59
+7. deducción autonómica para los contribuyentes viudos.2	d8d507c8c591f84c
+7. deducción autonómica para los contribuyentes viudos.3	3dfdaf61c2d3ab58
+7. deducción autonómica para los contribuyentes viudos.4	17096d338f1388f1
+8. deducción autonómica por adquisición de vivienda para jóvenes y para víctimas del terrorismo con residencia en la comunidad autónoma de extremadura.1	56d90e1329871083
+8. deducción autonómica por adquisición de vivienda para jóvenes y para víctimas del terrorismo con residencia en la comunidad autónoma de extremadura.2	5cf39a8c719bba78
+8. deducción autonómica por adquisición de vivienda para jóvenes y para víctimas del terrorismo con residencia en la comunidad autónoma de extremadura.3	b34485be5509277b
+8. deducción autonómica por adquisición de vivienda para jóvenes y para víctimas del terrorismo con residencia en la comunidad autónoma de extremadura.4	b7d4fd7938dee090
+8. deducción autonómica por adquisición de vivienda para jóvenes y para víctimas del terrorismo con residencia en la comunidad autónoma de extremadura.5	d527b9772c24697a
+9. deducción autonómica por arrendamiento de vivienda habitual.1	abe159b4ece782b7
+9. deducción autonómica por arrendamiento de vivienda habitual.2	01df9975a8539475
+9. deducción autonómica por arrendamiento de vivienda habitual.3	5fc8b68c8c130b49
+9 bis. deducción autonómica para arrendadores de viviendas vacías.1	1de16efb14482141
+9 bis. deducción autonómica para arrendadores de viviendas vacías.2	d8eb58a667fced1d
+9 bis. deducción autonómica para arrendadores de viviendas vacías.3	5bf481128d718805
+9 bis. deducción autonómica para arrendadores de viviendas vacías.4	332d3f6708c9eb73
+9 ter. deducción autonómica por inversiones en la rehabilitación de viviendas en zonas rurales para ser destinadas a su alquiler.1	944e80f01c2389fb
+9 ter. deducción autonómica por inversiones en la rehabilitación de viviendas en zonas rurales para ser destinadas a su alquiler.2	26b97d97cc7ed863
+9 ter. deducción autonómica por inversiones en la rehabilitación de viviendas en zonas rurales para ser destinadas a su alquiler.3	5bf481128d718805
+9 ter. deducción autonómica por inversiones en la rehabilitación de viviendas en zonas rurales para ser destinadas a su alquiler.4	6affe71d4a30d70a
+9 quater. censo de núcleos de población diferenciados.1	88e5f502e6385744
+9 quater. censo de núcleos de población diferenciados.2	c6442483486b9547
+9 quater. censo de núcleos de población diferenciados.3	a9f0843cfc7b8f80
+9 quater. censo de núcleos de población diferenciados.4	7d9b20e30e59545c
+10. deducción autonómica por la compra de material escolar	9cfc064830f10e67
+11. deducción autonómica por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles.1	63537a5a11fe2b41
+11. deducción autonómica por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles.2	2c330810fe92e84b
+11. deducción autonómica por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles.3	c133af4dc53cb185
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.1	8c5c56a240413b76
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.2	70fc3b06a0ef6bd2
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.3	4541d1698b342b67
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.4	5b1b21ea04b3484b
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.5	1615efed6d6d580b
+11 bis. deducción por adquisición o rehabilitación de la vivienda habitual en zonas rurales.6	ab2ed94e1e55566b
+11 ter. deducción en la cuota íntegra autonómica para los contribuyentes con residencia habitual en municipios y entidades locales menores de extremadura con población inferior a 3.000 habitantes.1	1f76be1628de391d
+11 ter. deducción en la cuota íntegra autonómica para los contribuyentes con residencia habitual en municipios y entidades locales menores de extremadura con población inferior a 3.000 habitantes.2	e3c1edc753b8596a
+11 quater. deducción autonómica por intereses de financiación ajena para la inversión en vivienda habitual para jóvenes.1	002f4b8f9e33f56a
+11 quater. deducción autonómica por intereses de financiación ajena para la inversión en vivienda habitual para jóvenes.2	87de789d2aef123c
+11 quater. deducción autonómica por intereses de financiación ajena para la inversión en vivienda habitual para jóvenes.3	b34485be5509277b
+11 quater. deducción autonómica por intereses de financiación ajena para la inversión en vivienda habitual para jóvenes.4	2ab74f51020cf687
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.1	c4554dc627464b6c
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.2	aa8cb2af70a05807
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.3	0c58386d28fafb6e
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.4	67039c6e3361d92c
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.5	80ce2238f3add61b
+11 quinquies. deducción en la cuota íntegra autonómica por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas.6	408b5178a120622b
+11 sexies. deducción autonómica para contribuyentes que trasladen su residencia habitual a extremadura.1	a8c8434fb15279d6
+11 sexies. deducción autonómica para contribuyentes que trasladen su residencia habitual a extremadura.2	781b0485632bff35
+11 sexies. deducción autonómica para contribuyentes que trasladen su residencia habitual a extremadura.3	5bf481128d718805
+11 septies. deducción por la obtención de ayudas o subvenciones otorgadas por la comunidad autónoma de extremadura a las personas con enfermedad de esclerosis lateral amiotrófica	6f2df4a3403d60c0
+11 octies. deducción destinada a los enfermos de esclerosis lateral amiotrófica y sus familiares.1	f99433aef79e7f74
+11 octies. deducción destinada a los enfermos de esclerosis lateral amiotrófica y sus familiares.2	b9f4b911d34f545c
+11 octies. deducción destinada a los enfermos de esclerosis lateral amiotrófica y sus familiares.3	ad974b7e84f4f79b
+11 nonies. deducción en la cuota íntegra autonómica por gastos veterinarios.1	6ba3efcabb2eb5e6
+11 nonies. deducción en la cuota íntegra autonómica por gastos veterinarios.2	6f34829736fbd26e
+11 nonies. deducción en la cuota íntegra autonómica por gastos veterinarios.3	e4ed7954f7be0a19
+11 nonies. deducción en la cuota íntegra autonómica por gastos veterinarios.4	f51a8ddd389445bc
+12. incompatibilidades e importe máximo de las deducciones.1	d55ca07a7c5582fb
+12. incompatibilidades e importe máximo de las deducciones.2	c16921e834e09eac
+12 bis. exclusión de los límites de renta para contribuyentes residentes en municipios y entidades locales menores de extremadura con población inferior a 3.000 habitantes a efectos de la aplicación de determinadas deducciones autonómicas	57c39b091d6384c8
+13. aplicación de las deducciones.1	b35d0d6d5436058b
+13. aplicación de las deducciones.2	d468179dbe14e6f8
+14. mínimo exento general y para personas con discapacidad.1	d84c328b642362eb
+14. mínimo exento general y para personas con discapacidad.2	ed3401544f94db97
+14. mínimo exento general y para personas con discapacidad.3	d1d30e3fc9449837
+15. tipo de gravamen	fccf0bc91d87ed30
+15 bis. bonificación general	974cbda4db0fbfa9
+16. reducciones en la base imponible	a362f937ffdd32b4
+17. mejora de la reducción personal en las adquisiciones por causa de muerte para los causahabientes incluidos en los grupos i y ii de parentesco	5920006cdcf60edd
+18. mejora de la reducción de la base imponible para las personas con discapacidad en las adquisiciones por causa de muerte.1	779e893f0845de21
+18. mejora de la reducción de la base imponible para las personas con discapacidad en las adquisiciones por causa de muerte.2	8c3e8c954be4eaee
+19. reducción por adquisición por causa de muerte de empresas individuales o negocios profesionales.1	be72b9a3d6c87c84
+19. reducción por adquisición por causa de muerte de empresas individuales o negocios profesionales.2	b35163ac87b51e88
+19. reducción por adquisición por causa de muerte de empresas individuales o negocios profesionales.3	eaaba5135de2879d
+19. reducción por adquisición por causa de muerte de empresas individuales o negocios profesionales.4	930556108d750b25
+19 bis. reducción por adquisición por causa de muerte de participaciones en entidades societarias.1	b005b2078f600661
+19 bis. reducción por adquisición por causa de muerte de participaciones en entidades societarias.2	cafbb400d5b11df9
+19 bis. reducción por adquisición por causa de muerte de participaciones en entidades societarias.3	e02edebdc18bbd16
+19 bis. reducción por adquisición por causa de muerte de participaciones en entidades societarias.4	102f43dc08ab3a06
+20. bonificación en la cuota en las adquisiciones «mortis causa».1	32958db727cea628
+20. bonificación en la cuota en las adquisiciones «mortis causa».2	c52691162a8a2d8c
+20 bis. registro autonómico de personas con especial vinculación.1	7605e741483343e3
+20 bis. registro autonómico de personas con especial vinculación.2	6fcc4b7197c824e8
+20 ter. personas con especial vinculación.1	b306046dfc4ef639
+20 ter. personas con especial vinculación.2	1b246321d4637fae
+20 quater. beneficios fiscales en las adquisiciones por causa de muerte para los causahabientes incluidos en el registro autonómico de personas con especial vinculación.1	467642ee6136f503
+20 quater. beneficios fiscales en las adquisiciones por causa de muerte para los causahabientes incluidos en el registro autonómico de personas con especial vinculación.2	aaf08a99cfe63b95
+21. reducción en las donaciones a descendientes de cantidades destinadas a la adquisición de la primera vivienda que vaya a constituir su residencia habitual.1	b4b53572892a9cd4
+21. reducción en las donaciones a descendientes de cantidades destinadas a la adquisición de la primera vivienda que vaya a constituir su residencia habitual.2	0de9a4e3a83b31d3
+22. reducción en la donación de vivienda habitual a descendientes.1	d52b065237be9220
+22. reducción en la donación de vivienda habitual a descendientes.2	e15e58f1773b1ed2
+22. reducción en la donación de vivienda habitual a descendientes.3	475963e7db937464
+22. reducción en la donación de vivienda habitual a descendientes.4	3c6fb3b1dd0cad78
+23. reducción en la donación a descendientes de un solar o del derecho de sobreedificación destinado a la construcción de la vivienda habitual.1	ddda99589e240252
+23. reducción en la donación a descendientes de un solar o del derecho de sobreedificación destinado a la construcción de la vivienda habitual.2	f5efbe098dbbf689
+23. reducción en la donación a descendientes de un solar o del derecho de sobreedificación destinado a la construcción de la vivienda habitual.3	a933f7ca8e2b4d1d
+23. reducción en la donación a descendientes de un solar o del derecho de sobreedificación destinado a la construcción de la vivienda habitual.4	3c6fb3b1dd0cad78
+24. reducción por donación de dinero a parientes colaterales hasta el tercer grado para la constitución o ampliación de una empresa individual, negocio profesional o para adquirir participaciones en entidades.1	1ca0655cadc2a70d
+24. reducción por donación de dinero a parientes colaterales hasta el tercer grado para la constitución o ampliación de una empresa individual, negocio profesional o para adquirir participaciones en entidades.2	e0709d8c9805238b
+25. reducción en las donaciones de empresas individuales o negocios profesionales.1	a6dcdc694120b6a3
+25. reducción en las donaciones de empresas individuales o negocios profesionales.2	b35163ac87b51e88
+25. reducción en las donaciones de empresas individuales o negocios profesionales.3	0e9d5977acbe4553
+25. reducción en las donaciones de empresas individuales o negocios profesionales.4	930556108d750b25
+26. reducción en las donaciones a descendientes de inmuebles destinados a desarrollar una actividad empresarial o un negocio profesional	d92b977a39150f70
+27. reducción en las donaciones de participaciones en entidades societarias.1	73f6126dc6499d85
+27. reducción en las donaciones de participaciones en entidades societarias.2	cafbb400d5b11df9
+27. reducción en las donaciones de participaciones en entidades societarias.3	12e0ff2620ac3737
+28. mejora de la reducción en las donaciones de explotaciones agrarias	b677e29f54a1ab1a
+29. reducción en las donaciones de dinero para patrocinio a deportistas.1	1fe2da19ba602004
+29. reducción en las donaciones de dinero para patrocinio a deportistas.2	99ac46be61726908
+30. bonificación en la cuota en las adquisiciones inter vivos.1	13b7ae7377efa926
+30. bonificación en la cuota en las adquisiciones inter vivos.2	dac4d25846eb9c4c
+30. bonificación en la cuota en las adquisiciones inter vivos.3	1c4b3436510d730d
+30. bonificación en la cuota en las adquisiciones inter vivos.4	c1a901561d303a0d
+30. bonificación en la cuota en las adquisiciones inter vivos.5	9a1b55ce82efa268
+30. bonificación en la cuota en las adquisiciones inter vivos.6	d087d42f227d7ea1
+31. equiparaciones	b66e94d2af34a217
+32. reducciones en la base imponible.1	8112f06774fafa54
+32. reducciones en la base imponible.2	41c0946a9e014388
+33. asignación de la cuota tributaria por el impuesto sobre sucesiones a la inversión en pequeñas y medianas empresas.1	0af32463e9df7eb9
+33. asignación de la cuota tributaria por el impuesto sobre sucesiones a la inversión en pequeñas y medianas empresas.2	d203dfdb5df7f2f3
+33. asignación de la cuota tributaria por el impuesto sobre sucesiones a la inversión en pequeñas y medianas empresas.3	bc6558466dad7c51
+33. asignación de la cuota tributaria por el impuesto sobre sucesiones a la inversión en pequeñas y medianas empresas.4	108ade8c10bd0121
+33. asignación de la cuota tributaria por el impuesto sobre sucesiones a la inversión en pequeñas y medianas empresas.5	5f8cdf8ca76785b4
+34. tasación pericial contradictoria en el impuesto sobre sucesiones y donaciones.1	b164f97032fae629
+34. tasación pericial contradictoria en el impuesto sobre sucesiones y donaciones.2	25b18517a49d98f6
+35. obligaciones formales del sujeto pasivo en el impuesto sobre sucesiones y donaciones	dae4be6e7fd30be6
+36. tipos de gravámenes generales para operaciones inmobiliarias.1	1da8a18ad77c6223
+36. tipos de gravámenes generales para operaciones inmobiliarias.2	c2f989debdf100a3
+37. tipo de gravamen incrementado de las concesiones administrativas y actos administrativos asimilados.1	36d41abf5d81b2da
+37. tipo de gravamen incrementado de las concesiones administrativas y actos administrativos asimilados.2	4550018036c4195e
+38. tipo de gravamen incrementado en la transmisión de bienes muebles y semovientes	e73ebe5c2d2fca98
+39. tipo de gravamen reducido en las adquisiciones de viviendas protegidas con precio máximo legal destinadas a vivienda habitual.1	1c98197cb38feec8
+39. tipo de gravamen reducido en las adquisiciones de viviendas protegidas con precio máximo legal destinadas a vivienda habitual.2	e3892553ba33dc18
+40. tipo de gravamen reducido en la adquisición de inmuebles destinados a vivienda habitual.1	13aeb2a76bfa816b
+40. tipo de gravamen reducido en la adquisición de inmuebles destinados a vivienda habitual.2	01d415476b66927b
+40 bis. tipo de gravamen reducido en las adquisiciones de viviendas habituales que no tengan la consideración de viviendas de protección oficial de precio máximo legal por contribuyentes que tengan menos de treinta y seis años	d92b977a39150f70
+41. tipo de gravamen reducido en la adquisición de vivienda destinadas a ser la vivienda habitual por determinados colectivos.1	8d7cc70e24e4516a
+41. tipo de gravamen reducido en la adquisición de vivienda destinadas a ser la vivienda habitual por determinados colectivos.2	46471688631beed6
+42. tipo de gravamen reducido en las adquisiciones de inmuebles destinados a desarrollar una actividad empresarial o un negocio profesional.1	b31976314985fa03
+42. tipo de gravamen reducido en las adquisiciones de inmuebles destinados a desarrollar una actividad empresarial o un negocio profesional.2	248e693093399c2f
+42. tipo de gravamen reducido en las adquisiciones de inmuebles destinados a desarrollar una actividad empresarial o un negocio profesional.3	03312f1243c50394
+43. tipo de gravamen reducido aplicable a la transmisión de inmuebles incluidos en la transmisión de la totalidad del patrimonio empresarial en empresas individuales o negocios profesionales.1	4482b1d744923494
+43. tipo de gravamen reducido aplicable a la transmisión de inmuebles incluidos en la transmisión de la totalidad del patrimonio empresarial en empresas individuales o negocios profesionales.2	e93caedc0119cd4c
+44. tipo de gravamen reducido aplicable a la transmisión de inmuebles que tengan que constituir la sede del domicilio fiscal o un centro de trabajo de sociedades o empresas de nueva creación.1	f87d5343f58bb1d5
+44. tipo de gravamen reducido aplicable a la transmisión de inmuebles que tengan que constituir la sede del domicilio fiscal o un centro de trabajo de sociedades o empresas de nueva creación.2	c3cfaa5688d44230
+44 bis. tipo de gravamen reducido en las adquisiciones de viviendas habituales ubicadas en zonas rurales	7799d3f5567bbb48
+44 ter. tipo de gravamen reducido en las adquisiciones de inmuebles ubicados en zonas rurales.1	880921528b2dc8ab
+44 ter. tipo de gravamen reducido en las adquisiciones de inmuebles ubicados en zonas rurales.2	7497c8aa426ded02
+44 ter. tipo de gravamen reducido en las adquisiciones de inmuebles ubicados en zonas rurales.3	73dd7e95553c802e
+45. tipo de gravamen reducido para las transmisiones patrimoniales onerosas de determinados bienes muebles	21b5d56f8c5dbd42
+46. tipo de gravamen general para los documentos notariales	4b65d68d94ed1a2f
+47. tipo de gravamen reducido para las escrituras públicas que documenten la adquisición de vivienda habitual	388973ff2e02b795
+47 bis. tipo de gravamen reducido para la adquisición de viviendas protegidas con precio máximo legal.1	61e0feae8347be11
+47 bis. tipo de gravamen reducido para la adquisición de viviendas protegidas con precio máximo legal.2	e3892553ba33dc18
+48. tipo de gravamen reducido para las sociedades de garantía recíproca	e03ee398de032903
+49. tipo de gravamen incrementado aplicable a las escrituras públicas que documenten la formalización de préstamos o créditos hipotecarios	3d2ca9305778f3ba
+50. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas de nueva creación.1	1efe8fa04cbe2af0
+50. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas de nueva creación.2	c19f00b53bca3296
+50. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas de nueva creación.3	f41b2a2e3738a212
+50 bis. tipo de gravamen reducido para las escrituras públicas que documenten la adquisición de viviendas habituales ubicadas en zonas rurales	d92b977a39150f70
+50 ter. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas en zonas rurales.1	9a949f7f94fb3c3c
+50 ter. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas en zonas rurales.2	21b57d4366616fc1
+50 ter. tipo de gravamen reducido aplicable a las escrituras notariales que documenten la adquisición de inmuebles que vayan a constituir el domicilio fiscal o un centro de trabajo de sociedades o empresas en zonas rurales.3	73dd7e95553c802e
+51. tipo de gravamen incrementado aplicable a las escrituras públicas que formalicen transmisiones de inmuebles en que se realiza la renuncia a la exención del impuesto sobre el valor añadido	6040311c30c69e82
+52. determinación de los conceptos en la aplicación de los impuestos sobre sucesiones y donaciones y transmisiones patrimoniales y actos jurídicos documentados.1	66f2ee927ae5ab02
+52. determinación de los conceptos en la aplicación de los impuestos sobre sucesiones y donaciones y transmisiones patrimoniales y actos jurídicos documentados.2	563e469af43ae8f6
+52. determinación de los conceptos en la aplicación de los impuestos sobre sucesiones y donaciones y transmisiones patrimoniales y actos jurídicos documentados.3	f063357b2373d65e
+52. determinación de los conceptos en la aplicación de los impuestos sobre sucesiones y donaciones y transmisiones patrimoniales y actos jurídicos documentados.4	65c9d38a15bd0379
+53. base imponible.1	b01fda19a3259fbe
+53. base imponible.2	3882a9e58bc4e752
+54. determinación de la base imponible.1	20c24575322e1062
+54. determinación de la base imponible.2	16fbb54ed8765fd7
+55. tipos tributarios y cuotas fijas.1	d2320e5678623f7a
+55. tipos tributarios y cuotas fijas.2	ca652ee9df4466be
+55. tipos tributarios y cuotas fijas.3	befa2f8ea1b0c0e8
+55. tipos tributarios y cuotas fijas.4	52e40c96e5a1febd
+56. devengo.1	53d69350a6527fbf
+56. devengo.2	6ddcf15f9a10c281
+56. devengo.3	8cfa3bede78e0b64
+57. gestión censal de la tasa.1	c3947f06d5ba56f1
+57. gestión censal de la tasa.2	f9271631ea139cda
+57. gestión censal de la tasa.3	e0b5400ab432da9a
+57. gestión censal de la tasa.4	94c9b37684e013da
+57. gestión censal de la tasa.5	ea5e8f7f67e6e243
+58. gestión y recaudación de tasas por máquinas de nueva autorización o restituidas.1	9b27ba5bbadef988
+58. gestión y recaudación de tasas por máquinas de nueva autorización o restituidas.2	25ba45b29b7a5824
+58. gestión y recaudación de tasas por máquinas de nueva autorización o restituidas.3	613c0ce892588e8d
+58. gestión y recaudación de tasas por máquinas de nueva autorización o restituidas.4	57862438f4aed811
+59. lugar, forma y plazo del ingreso.1	5993af36f10fe168
+59. lugar, forma y plazo del ingreso.2	cc9ad12a405b2e30
+59. lugar, forma y plazo del ingreso.3	7cb38f97d57b4fc1
+59. lugar, forma y plazo del ingreso.4	717ee1a35e4e05c8
+59. lugar, forma y plazo del ingreso.5	af10444936e928a7
+60. base imponible.1	bfa1730d073479c9
+60. base imponible.2	c7c1468a3b7b9696
+60. base imponible.3	c94071b13c1bcd9c
+61. tipos tributarios.1	0fe1b9101ca8c885
+61. tipos tributarios.2	b43db3804cd4486e
+61. tipos tributarios.3	01e921c3bc47ee46
+62. exenciones	58adb33969a70482
+63. devengo.1	d085434e5dd9c3f9
+63. devengo.2	76cc93f40aa4f115
+64. pago.1	0fe6fb192cd47ec3
+64. pago.2	8b193abd8d27a1a2
+65. tipo impositivo aplicable a los epígrafes 4.º y 9.º del artículo 70.1 de la ley 38/1992, de 28 de diciembre	46fabf9d4e8203db
+66. tipos impositivos autonómicos del impuesto sobre hidrocarburos	46fabf9d4e8203db
+67. tipo de devolución del gasóleo de uso profesional del impuesto sobre hidrocarburos	46fabf9d4e8203db
+68. requisitos para la acreditación de la presentación y el pago	851fc2004083ef51
+69. normas procedimentales relativas a la aplicación de beneficios fiscales en los impuestos cedidos.1	4ec5822606b441ab
+69. normas procedimentales relativas a la aplicación de beneficios fiscales en los impuestos cedidos.2	736e027a43722c95
+70. plazo de presentación de las declaraciones o autoliquidaciones en el impuesto sobre sucesiones y donaciones y en el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	e11399835fa535d4
+70. plazo de presentación de las declaraciones o autoliquidaciones en el impuesto sobre sucesiones y donaciones y en el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	16a97657d84b5a38
+70. plazo de presentación de las declaraciones o autoliquidaciones en el impuesto sobre sucesiones y donaciones y en el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.3	31169eff93511e8f
+70. plazo de presentación de las declaraciones o autoliquidaciones en el impuesto sobre sucesiones y donaciones y en el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.4	355133a33b900886
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.1	0dc3554f876b2a1f
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.2	16ead8d0d78e62cd
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.3	98f11abbd2afd64c
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.4	627f9c12f102272e
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.5	d45f6c85a188b9b3
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.6	37cc54c4178411a8
+71. notificaciones tributarias en el régimen del sistema de dirección electrónica.7	0a4a0515304c077a
+72. obligaciones formales de los notarios y de los registradores de la propiedad y mercantiles.1	7abc9b2a79227fe8
+72. obligaciones formales de los notarios y de los registradores de la propiedad y mercantiles.2	b1632f53d4874edb
+73. suministro de información con trascendencia tributaria a la administración tributaria de la comunidad autónoma de extremadura.1	e020a84f9b4c8869
+73. suministro de información con trascendencia tributaria a la administración tributaria de la comunidad autónoma de extremadura.2	7adc6b664805e20f
+74. obligaciones formales en el impuesto sobre la renta de las personas físicas.1	26d0d1dec1ebff49
+74. obligaciones formales en el impuesto sobre la renta de las personas físicas.2	c3433774cf5d5f22
+75. obligaciones formales de empresarios dedicados a la compraventa de vehículos	75c2e1357b0a162d
+76. obligaciones formales de empresarios dedicados a la compraventa de objetos fabricados con metales preciosos.1	723c5086b5894d64
+76. obligaciones formales de empresarios dedicados a la compraventa de objetos fabricados con metales preciosos.2	674fabeaa85a65a0
+76. obligaciones formales de empresarios dedicados a la compraventa de objetos fabricados con metales preciosos.3	84342c4bbe3bd0e4
+77. suministro de información por las entidades que realicen subastas de bienes muebles.1	ddd24af1d1125676
+77. suministro de información por las entidades que realicen subastas de bienes muebles.2	7dfb5505a31c1599
+78. obligaciones formales de empresarios dedicados a la reventa de bienes muebles usados.1	1103df20e91178a5
+78. obligaciones formales de empresarios dedicados a la reventa de bienes muebles usados.2	acd540a95f99c521
+79. obligaciones formales de las entidades de crédito colaboradoras que negocien documentos gravados por el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	ac3d956c0f04f1b2
+79. obligaciones formales de las entidades de crédito colaboradoras que negocien documentos gravados por el impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	a07f214edd6efb96
+80. obligaciones formales de los operadores que presten servicios de tarificación adicional y de los operadores de red de servicios de tarificación adicional.1	ea4b4f7441d6c596
+80. obligaciones formales de los operadores que presten servicios de tarificación adicional y de los operadores de red de servicios de tarificación adicional.2	a07f214edd6efb96
+81. obligación de suministro de información sobre otorgamiento de concesiones.1	c8a19c6c56d5a654
+81. obligación de suministro de información sobre otorgamiento de concesiones.2	e25419461cba959e
+82. obligaciones formales de los notarios en relación con los tributos sobre el juego.1	1ac50fff01bc8077
+82. obligaciones formales de los notarios en relación con los tributos sobre el juego.2	0315bd6df9c47cdf
+83. obligaciones formales de los operadores que presten servicios de comunicaciones electrónicas.1	7447ba21b1f8831b
+83. obligaciones formales de los operadores que presten servicios de comunicaciones electrónicas.2	102da93735e4769e
+84. censo de empresarios y entidades dedicados a la realización de subastas de bienes muebles e inmuebles que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	66dec8b336bad6d7
+84. censo de empresarios y entidades dedicados a la realización de subastas de bienes muebles e inmuebles que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	900242a770a8cccf
+85. censo de empresarios dedicados a la compraventa de vehículos que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	a79c3c8bfbe93348
+85. censo de empresarios dedicados a la compraventa de vehículos que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	900242a770a8cccf
+86. censo de empresarios dedicados a la compraventa de objetos fabricados con metales preciosos que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	3ff0677784e6be2c
+86. censo de empresarios dedicados a la compraventa de objetos fabricados con metales preciosos que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	900242a770a8cccf
+87. censo de empresarios dedicados a la compraventa de bienes muebles usados que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.1	59a1cb4d133e6961
+87. censo de empresarios dedicados a la compraventa de bienes muebles usados que sean contribuyentes del impuesto sobre transmisiones patrimoniales y actos jurídicos documentados.2	900242a770a8cccf
+88. comprobación de valores. norma general	fbf51b7f557280bd
+89. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.b) de la ley 58/2003, de 17 de diciembre, general tributaria.1	d389b18a8bcdeeca
+89. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.b) de la ley 58/2003, de 17 de diciembre, general tributaria.2	ac9c42402fc41b66
+89. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.b) de la ley 58/2003, de 17 de diciembre, general tributaria.3	a18bf0e70d48428b
+90. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.c) de la ley 58/2003, de 17 de diciembre, general tributaria.1	83b8060374dbddde
+90. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.c) de la ley 58/2003, de 17 de diciembre, general tributaria.2	0c0a29f69aa42b3b
+90. valores publicados por la administración autonómica en aplicación del medio de comprobación regulado en el artículo 57.1.c) de la ley 58/2003, de 17 de diciembre, general tributaria.3	8aff7dffa84912cf
+91. valoración de inmuebles situados en otras comunidades autónomas	6cf6b74d336c2964
+92. dictamen de peritos	6a582c4dcc505a6d
+93. tramitación de la tasación pericial contradictoria.1	be9a35292d964b53
+93. tramitación de la tasación pericial contradictoria.2	e081856ee0b83e2e
+93. tramitación de la tasación pericial contradictoria.3	459de37203416760
+93. tramitación de la tasación pericial contradictoria.4	213625679d6c05e0
+93. tramitación de la tasación pericial contradictoria.5	fafd06237a93692d
+94. efectos de la inactividad y renuncia en la tasación pericial contradictoria.1	7f8850e8e92fa3be
+94. efectos de la inactividad y renuncia en la tasación pericial contradictoria.2	fd8fe7aef1fc5cb1
+95. información sobre valores	600b3030430184cf
+DA	f6d9b60f65daace2
+DF1	5b657266d6345ba5
+DF2	7502681f20b136d6
+DF3	bc4aaebd942d75f8
+DF4	47b60f18bcde8286
+DF5	677044160015fd27
+DF6	3ea546863f760e27

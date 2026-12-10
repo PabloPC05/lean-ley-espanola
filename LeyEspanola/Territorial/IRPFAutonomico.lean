@@ -17,9 +17,10 @@ Citas que se abrevian en los docstrings ([LIRPF] y [Ley22/2009] son las del repo
 
 * [Madrid] Decreto Legislativo 1/2010, de 21 de octubre, del Consejo de Gobierno, por el que se
   aprueba el Texto Refundido de las Disposiciones Legales de la Comunidad de Madrid en materia de
-  tributos cedidos por el Estado (`BOCM-m-2010-90068`), arts. 1, 2, 2 bis y 4, en la redacción de la
-  Ley 13/2023, de 15 de diciembre (`BOCM` de 21 de diciembre de 2023), aplicable a los períodos
-  impositivos iniciados desde el 1 de enero de 2023.
+  tributos cedidos por el Estado (`BOCM-m-2010-90068`), arts. 1, 2, 2 bis, 2 ter, 2 quáter y 4, en la
+  redacción de la Ley 13/2023, de 15 de diciembre (`BOCM` de 21 de diciembre de 2023; `BOE-A-2024-5610`
+  para los arts. 2 ter y 2 quáter), aplicable a los períodos impositivos iniciados desde el 1 de enero
+  de 2023.
 * [Galicia] Decreto Legislativo 1/2011, de 28 de julio, por el que se aprueba el texto refundido de
   las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el
   Estado (`BOE-A-2011-18161`), arts. 4, 4 bis y 5, el 4 bis en la redacción de la Ley 7/2022
@@ -32,7 +33,10 @@ Citas que se abrevian en los docstrings ([LIRPF] y [Ley22/2009] son las del repo
   (`BOE-A-2021-17915`), arts. 11, 23 y 23 bis; la escala y los mínimos vigentes son los del
   Decreto-ley 7/2022, de 20 de septiembre (`BOJA-b-2022-90287`), con efectos de 1 de enero de 2022.
 * [Valencia] Ley 13/1997, de 23 de diciembre, por la que se regula el tramo autonómico del IRPF y
-  restantes tributos cedidos (`BOE-A-1998-8202`), arts. 2, 2 bis y 4.
+  restantes tributos cedidos (`BOE-A-1998-8202`), arts. 2, 2 bis y 4; el 2 en la redacción de la
+  disposición final 1.1 de la Ley 9/2022, de 30 de diciembre (`BOE-A-2023-5483`), vigente desde el 1 de
+  enero de 2023 y aplicable a los ejercicios 2023, 2024 y 2025, y el 2 bis en la redacción del art. 3
+  del Decreto-ley 14/2022, de 24 de octubre (`BOE-A-2022-90328`).
 
 Formalizado:
 
@@ -41,17 +45,36 @@ Formalizado:
   porcentaje sobre el gasto y límite;
 * la estructura `ParametrosIRPFAutonomico`: comunidad, ejercicio, escala autonómica general
   (una `List TramoEscala`), mínimo del contribuyente, incrementos por edad, mínimos por descendientes
-  por orden, incremento por menor de tres años y deducciones típicas. Los incrementos por edad entran
-  con la regla de edad compartida con el gravamen estatal (`Minimos.edadDelIncrementoCon`), porque el
-  art. 46.2.e) de la Ley 22/2009 veda a la comunidad regular los conceptos ni las normas de aplicación
-  de los mínimos del art. 61 de la LIRPF: solo puede mover las cuantías (art. 46.1.a);
-* el mínimo personal y familiar autonómico que resulta de esos parámetros y la cuota íntegra
-  autonómica en la doble operación del art. 74.1.2.º de la LIRPF —escala sobre la base y escala sobre
-  la parte de la base que corresponde al mínimo—, con la escala del ahorro del art. 76;
-* las cinco parametrizaciones verificadas: Madrid ([Madrid 1], [Madrid 2], [Madrid 2 bis], [Madrid 4]),
-  Galicia ([Galicia 4], [Galicia 4 bis], [Galicia 5]), Cataluña ([Cataluña 611-1], [Cataluña 611-2],
-  [Cataluña 612-1]), Andalucía ([Andalucía 11], [Andalucía 23], [Andalucía 23 bis]) y Comunidad
-  Valenciana ([Valencia 2], [Valencia 2 bis], [Valencia 4]), con la comunidad y el ejercicio 2025;
+  por orden, incremento por menor de tres años, mínimo por ascendientes con su incremento por edad,
+  mínimos por discapacidad del contribuyente y de los familiares con sus dos incrementos por gastos de
+  asistencia y deducciones típicas. Los incrementos por edad entran con la regla de edad compartida con
+  el gravamen estatal (`Minimos.edadDelIncrementoCon`), porque el art. 46.2.e) de la Ley 22/2009 veda a
+  la comunidad regular los conceptos ni las normas de aplicación de los mínimos del art. 61 de la
+  LIRPF: solo puede mover las cuantías, y con el límite del 10 por ciento de cada una (art. 46.1.a);
+* los mínimos por ascendientes ([LIRPF 59]) y por discapacidad ([LIRPF 60]) del gravamen autonómico
+  con las cuantías de cada comunidad (`minimoPorAscendientesAutonomico`,
+  `minimoPorDiscapacidadAutonomico`, `ascendientesMayoresDe75`), con el incremento por gastos de
+  asistencia del contribuyente y con el que corresponde a cada ascendiente o descendiente que los
+  acredita, y su entrada en el mínimo personal y familiar a través de
+  `DatosFamiliaresAutonomicos`, cuya instancia vacía deja el mínimo como estaba;
+* el límite del 10 por ciento que el art. 46.1.a) de la Ley 22/2009 pone a cada una de las cuantías de
+  los mínimos que la comunidad sustituye: `dentroDelLimiteDelDiezPorCiento` compara la cuantía
+  autonómica con la estatal y `respetaElLimiteDelDiezPorCiento` lo comprueba en las cinco
+  parametrizaciones, con la Comunidad Valenciana exactamente en el tope en todas ellas;
+* el mínimo personal y familiar autonómico que resulta de esos parámetros —el del contribuyente, el
+  de descendientes, el de ascendientes y los de discapacidad— y la cuota íntegra autonómica en la
+  doble operación del art. 74.1.2.º de la LIRPF —escala sobre la base y escala sobre la parte de la
+  base que corresponde al mínimo—, con la escala del ahorro del art. 76;
+* las cinco parametrizaciones verificadas: Madrid ([Madrid 1], [Madrid 2], [Madrid 2 bis],
+  [Madrid 2 ter], [Madrid 2 quáter], [Madrid 4]), Galicia ([Galicia 4], [Galicia 4 bis], [Galicia 5]),
+  Cataluña ([Cataluña 611-1], [Cataluña 611-2], [Cataluña 612-1]), Andalucía ([Andalucía 11],
+  [Andalucía 23], [Andalucía 23 bis]) y Comunidad Valenciana ([Valencia 2], [Valencia 2 bis],
+  [Valencia 4]), con la comunidad y el ejercicio 2025 y con los cuatro mínimos del art. 46.1.a) de la
+  Ley 22/2009 allí donde la comunidad los sustituye, gastos de asistencia incluidos;
+* la escala valenciana del ejercicio 2025 (art. 2.1 de la Ley 13/1997 en la redacción de la Ley 9/2022)
+  y su comparación tramo a tramo con la redacción posterior, la de 2026, que el módulo transcribía antes
+  de esta corrección (`MasGravosaQue`, `aplicarEscala_go_masGravosa`): cada tipo de la de 2025 supera
+  al de su tramo homólogo de la de 2026 y, desde el segundo, la cuota es mayor en toda base;
 * la comprobación de que las cuotas íntegras acumuladas que publica cada tabla son las que resulta de
   aplicar los tipos de los tramos anteriores (`desviacionesDeLaTabla`, `desviacionMaxima`) y la
   comparación entre comunidades autónomas para una misma base (`comparaCuotaGeneral`,
@@ -81,13 +104,19 @@ Simplificaciones:
   Fuente: Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (redondeo al céntimo
   más próximo) y las tablas publicadas en [Madrid 1], [Galicia 4], [Cataluña 611-1], [Andalucía 23] y
   [Valencia 2].
-* Los mínimos por ascendientes y por discapacidad que Madrid ([Madrid 2 ter] y [Madrid 2 quáter]) y la
-  Comunidad Valenciana ([Valencia 2 bis] 3 y 4) también sustituyen no se parametrizan: el mínimo
-  personal y familiar autonómico de este módulo es el del contribuyente más el de descendientes.
-  Caso: un contribuyente de 80 años con un ascendiente a su cargo se modela con el incremento por
-  edad (no con el mínimo por ascendientes valenciano de 1.265 € más 1.540 €).
-  Fuente: [Madrid 2 ter] y [Madrid 2 quáter], que regulan esos dos mínimos en el texto refundido
-  madrileño, y [Valencia 2 bis], apartados 3 y 4.
+* Los requisitos del mínimo por ascendientes y del mínimo por discapacidad —convivencia al menos la
+  mitad del período, rentas del ascendiente, prorrateo entre contribuyentes, fallecimiento e
+  internamiento en centro especializado, grado acreditado y necesidad de ayuda— no se rehacen aquí: el
+  art. 46.2.e) de la Ley 22/2009 los hace comunes a las dos capas y los formaliza
+  `LeyEspanola.IRPF.Minimos` con las normas del art. 61 de la LIRPF, de modo que estas funciones reciben
+  ya contados los ascendientes y los familiares que generan derecho, cuántos superan la edad del
+  incremento, cuántos alcanzan el grado del 65 por ciento y cuántos acreditan los gastos de asistencia.
+  Caso: un ascendiente con 9.000 € de rentas no genera mínimo por ascendientes y este módulo no puede
+  sumarlo, porque la función recibe el número de los que sí lo generan; y un hijo con el grado del 33
+  por ciento y movilidad reducida cuenta en `familiaresConGastosDeAsistencia` aunque no cuente en
+  `familiaresConDiscapacidad65`.
+  Fuente: LIRPF arts. 59.1, 60.2 y 61 (`BOE-A-2006-20764`), y Ley 22/2009, art. 46.2.e)
+  (`BOE-A-2009-20375`).
 * Las deducciones autonómicas se reciben como cuantía por unidad (o porcentaje con límite) y no se
   comprueban sus requisitos de renta, patrimonio, edad o empadronamiento, ni el prorrateo entre los
   dos progenitores que las normas ordenan cuando los hijos conviven con ambos.
@@ -103,9 +132,6 @@ Simplificaciones:
 
 No formalizado:
 
-- [Madrid 2 ter], [Madrid 2 quáter], [Valencia 2 bis] 3 y 4 no formalizados: los mínimos por
-  ascendientes y por discapacidad autonómicos se citan en la simplificación anterior y quedan fuera
-  del mínimo personal y familiar que aquí se calcula.
 - Los requisitos no cuantitativos de las deducciones autonómicas (límites de base imponible y de
   patrimonio, umbrales de renta, edad máxima, municipio de residencia, prorrateo entre progenitores)
   no formalizados: cada norma los regula en el mismo artículo de la deducción y el modelo recibe la
@@ -227,8 +253,11 @@ example :
 /-! ## Parámetros autonómicos del IRPF -/
 
 /-- Capa paramétrica del gravamen autonómico del IRPF para una comunidad autónoma y un ejercicio: la
-escala autonómica general del art. 74.1.1.º de la LIRPF, los mínimos con los que el art. 46.1.a) de la
-Ley 22/2009 permite sustituir los estatales y las deducciones típicas de la comunidad. -/
+escala autonómica general del art. 74.1.1.º de la LIRPF, los cuatro mínimos de los arts. 57 a 60 de la
+LIRPF con los que el art. 46.1.a) de la Ley 22/2009 permite sustituir los estatales —con el límite del
+10 por ciento de cada cuantía que fija ese mismo precepto— y las deducciones típicas de la comunidad. Todos los importes de mínimos tienen cero por defecto, de modo que una
+parametrización solo escribe los que su norma fija o, cuando la comunidad no sustituye los estatales,
+los transcribe; la capa no inventa cuantías. -/
 structure ParametrosIRPFAutonomico where
   /-- Comunidad autónoma cuyos parámetros se recogen. -/
   comunidad : ComunidadAutonoma
@@ -248,6 +277,31 @@ structure ParametrosIRPFAutonomico where
   minimoPorDescendientesPorOrden : List Centimos := []
   /-- Aumento del mínimo por descendiente menor de tres años (art. 58.2 LIRPF). -/
   incrementoMenorDeTres : Centimos := 0
+  /-- Mínimo por ascendientes con carácter general, en sustitución del del art. 59.1 de la LIRPF; el
+  concepto y los requisitos de quién genera derecho no son de la comunidad (art. 46.2.e de la Ley
+  22/2009). -/
+  minimoPorAscendientes : Centimos := 0
+  /-- Incremento del mínimo por ascendientes por edad superior a 75 años (art. 59.2 LIRPF), en la
+  cuantía que fija la comunidad. -/
+  incrementoAscendienteMayorDe75 : Centimos := 0
+  /-- Mínimo por discapacidad del contribuyente que no alcanza el grado igual o superior al 65 por
+  ciento, en sustitución del del art. 60.1 de la LIRPF. -/
+  minimoDiscapacidadContribuyente : Centimos := 0
+  /-- Mínimo por discapacidad del contribuyente con grado igual o superior al 65 por ciento
+  (art. 60.1 LIRPF). -/
+  minimoDiscapacidadContribuyente65 : Centimos := 0
+  /-- Incremento del mínimo por discapacidad del contribuyente en concepto de gastos de asistencia
+  (art. 60.1, párrafo segundo, LIRPF). -/
+  incrementoGastosDeAsistencia : Centimos := 0
+  /-- Incremento del mínimo por discapacidad de cada ascendiente o descendiente en concepto de gastos de
+  asistencia (art. 60.2, párrafo segundo, LIRPF). -/
+  incrementoGastosDeAsistenciaFamiliar : Centimos := 0
+  /-- Mínimo por discapacidad de cada ascendiente o descendiente que no alcanza el grado igual o
+  superior al 65 por ciento (art. 60.2 LIRPF). -/
+  minimoDiscapacidadFamiliar : Centimos := 0
+  /-- Mínimo por discapacidad de cada ascendiente o descendiente con grado igual o superior al 65 por
+  ciento (art. 60.2 LIRPF). -/
+  minimoDiscapacidadFamiliar65 : Centimos := 0
   /-- Deducciones autonómicas típicas de la comunidad, parametrizadas. -/
   deducciones : List DeduccionAutonomica := []
   deriving Repr, DecidableEq
@@ -272,11 +326,178 @@ def ParametrosIRPFAutonomico.minimoPorDescendientesAutonomico (p : ParametrosIRP
     (descendientes menoresDeTres : Nat) : Centimos :=
   p.sumaPorOrden descendientes + p.incrementoMenorDeTres * menoresDeTres
 
-/-- Mínimo personal y familiar del gravamen autonómico: el del contribuyente más el de descendientes,
-con el que el art. 74.1.2.º de la LIRPF minora la escala aplicada a la base. -/
+/-! ## Mínimos por ascendientes y por discapacidad (arts. 59 y 60 LIRPF)
+
+Los arts. 46.1.a) y 46.2.e) de la Ley 22/2009 dejan a la comunidad mover las cuantías de los cuatro
+mínimos —contribuyente, descendientes, ascendientes y discapacidad—, pero no los conceptos, las
+situaciones personales y familiares ni las normas de aplicación del art. 61 de la LIRPF. Las dos
+funciones siguientes parametrizan las cuantías de los arts. 59 y 60 y reciben ya contados los sujetos
+que generan derecho. -/
+
+/-- [LIRPF 59.2] [LIRPF 61] [Ley22/2009 46.2.e)] Número de ascendientes a los que la comunidad suma el
+incremento por edad: los que superan la edad del art. 59.2 de la LIRPF, contada con la misma regla que
+el gravamen estatal. El umbral no es una constante de este módulo: sale de
+`Minimos.edadDelIncrementoCon`, y con la lectura literal que `Minimos.importePorAscendiente` aplica al
+art. 59.2 —el ascendiente de 75 años justos no suma el incremento y el de 76 sí—, porque el art. 46.2.e)
+de la Ley 22/2009 veda a la comunidad cambiar las normas de aplicación de los mínimos.
+
+Interpretación: se hereda la frontera del gravamen estatal en vez de fijar una propia, porque la
+comunidad no puede desplazarla; el criterio de la edad cumplida que la AEAT aplica al art. 57.2
+(`Minimos.Criterios.incrementoDesdeEdadCumplida`) no se extiende al art. 59.2, como tampoco lo extiende
+`LeyEspanola.IRPF.Minimos`.
+Caso: un ascendiente de 75 años justos no suma el incremento ni en Madrid ni en el mínimo estatal; uno
+de 76 suma 1.502,58 € en Madrid y 1.400 € en el estatal.
+Fuente: LIRPF arts. 59.2 y 61 norma 3.ª (`BOE-A-2006-20764`); Ley 22/2009, art. 46.2.e)
+(`BOE-A-2009-20375`); [Madrid 2 ter] b) y [Galicia 4 bis] 3.b). -/
+def ascendientesMayoresDe75 (edades : List Nat) : Nat :=
+  (edades.filter (fun edad => Minimos.edadDelIncrementoCon false 75 ≤ edad)).length
+
+example : ascendientesMayoresDe75 [] = 0 := by decide
+example : ascendientesMayoresDe75 [80] = 1 := by decide
+example : ascendientesMayoresDe75 [80, 70] = 1 := by decide
+example : ascendientesMayoresDe75 [75] = 0 := by decide
+example : ascendientesMayoresDe75 [76] = 1 := by decide
+
+/-- [LIRPF 59.1] [LIRPF 59.2] [Ley22/2009 46.1.a)] [Ley22/2009 46.2.e)] Mínimo por ascendientes
+autonómico: la cuantía que la comunidad fija por cada ascendiente que genera derecho más el incremento
+por cada uno de los que superan la edad del art. 59.2, contados con `ascendientesMayoresDe75`.
+
+La comunidad mueve la cuantía, no el concepto: qué ascendiente genera derecho —mayor de 65 años o con
+discapacidad cualquiera que sea su edad, convivencia al menos la mitad del período y rentas anuales no
+superiores a 8.000 €— y cómo se cuenta lo fijan los arts. 59 y 61 de la LIRPF y lo formaliza
+`LeyEspanola.IRPF.Minimos`, de modo que la función recibe ya el número de ascendientes y el de los que
+superan la edad.
+Caso: un contribuyente madrileño con su madre de 80 años a cargo suma 1.234,26 € más 1.502,58 €, y con
+una de 70 años solo los 1.234,26 €.
+Fuente: LIRPF arts. 59.1, 59.2 y 61 (`BOE-A-2006-20764`); Ley 22/2009, arts. 46.1.a) y 46.2.e)
+(`BOE-A-2009-20375`); [Madrid 2 ter] y [Galicia 4 bis] 3. -/
+def ParametrosIRPFAutonomico.minimoPorAscendientesAutonomico (p : ParametrosIRPFAutonomico)
+    (ascendientes mayoresDe75 : Nat) : Centimos :=
+  ascendientes * p.minimoPorAscendientes + mayoresDe75 * p.incrementoAscendienteMayorDe75
+
+/-- [LIRPF 60.1] [LIRPF 60.2] [LIRPF 60.3] [Ley22/2009 46.1.a)] [Ley22/2009 46.2.e)] Mínimo por
+discapacidad autonómico: el del contribuyente —con la cuantía del grado igual o superior al 65 por
+ciento si lo acredita— más el incremento por gastos de asistencia, más el de cada ascendiente o
+descendiente con discapacidad, también con la cuantía del 65 por ciento para los que lo acreditan y con
+su incremento por gastos de asistencia por cada uno de los que lo acreditan.
+
+Los hechos que dan derecho son los del art. 60.3 y las cuantías se eligen con las mismas pruebas que
+el gravamen estatal (`Minimos.Discapacidad.esPersonaConDiscapacidad`, `alcanzaElSesentaYCinco` y
+`gastosDeAsistencia`), porque el art. 46.2.e) de la Ley 22/2009 no deja a la comunidad redefinir quién
+es persona con discapacidad ni cuándo proceden los gastos de asistencia: solo mover las cuantías.
+
+Interpretación: el número de familiares se parte en dos —los que acreditan el grado del 65 por ciento y
+el resto—, de modo que cada uno aporta la cuantía que le corresponde; la cuenta del resto usa la
+diferencia, que en `Nat` se queda en cero si el número de los del 65 supera al total. Los gastos de
+asistencia se cuentan aparte del grado, porque el párrafo segundo de los apartados 1 y 2 del art. 60 los
+reconoce también a quien solo acredita ayuda de terceras personas o movilidad reducida.
+Caso: en Galicia dos hijos con discapacidad —uno con el grado del 70 por ciento y otro con el del 40—
+suman 9.387 € más 3.129 €; con solo el total, sin saber cuántos alcanzan el 65 por ciento, no se podría
+repartir. Y en Madrid un hijo con el grado del 33 por ciento y movilidad reducida aporta 3.219,81 € más
+los 3.219,81 € de gastos de asistencia.
+Fuente: LIRPF arts. 60.1, 60.2 y 60.3 (`BOE-A-2006-20764`); Ley 22/2009, arts. 46.1.a) y 46.2.e)
+(`BOE-A-2009-20375`); [Galicia 4 bis] 4, [Madrid 2 quáter] letras c) y d), [Andalucía 23 bis] 4 y
+[Valencia 2 bis] 4. -/
+def ParametrosIRPFAutonomico.minimoPorDiscapacidadAutonomico (p : ParametrosIRPFAutonomico)
+    (contribuyente : Minimos.Discapacidad)
+    (familiaresConDiscapacidad familiaresConDiscapacidad65 : Nat)
+    (familiaresConGastosDeAsistencia : Nat := 0) : Centimos :=
+  (if contribuyente.esPersonaConDiscapacidad then
+      (if contribuyente.alcanzaElSesentaYCinco then p.minimoDiscapacidadContribuyente65
+        else p.minimoDiscapacidadContribuyente) +
+        (if contribuyente.gastosDeAsistencia then p.incrementoGastosDeAsistencia else 0)
+    else 0) +
+    familiaresConDiscapacidad65 * p.minimoDiscapacidadFamiliar65 +
+    (familiaresConDiscapacidad - familiaresConDiscapacidad65) * p.minimoDiscapacidadFamiliar +
+    familiaresConGastosDeAsistencia * p.incrementoGastosDeAsistenciaFamiliar
+
+/-- Datos familiares que entran en el mínimo personal y familiar autonómico además del número de
+descendientes y de los menores de tres años. La instancia vacía no añade nada: sin ascendientes ni
+discapacidad el mínimo sigue siendo el del contribuyente más el de descendientes, como antes de
+parametrizar los arts. 59 y 60 de la LIRPF. -/
+structure DatosFamiliaresAutonomicos where
+  /-- Ascendientes a cargo que generan derecho al mínimo por ascendientes (art. 59.1 LIRPF). -/
+  ascendientes : Nat := 0
+  /-- De ellos, los que superan la edad del incremento del art. 59.2, contados como en
+  `ascendientesMayoresDe75`. -/
+  ascendientesMayoresDe75 : Nat := 0
+  /-- Discapacidad acreditada del contribuyente (arts. 60.1 y 60.3 LIRPF). -/
+  discapacidadDelContribuyente : Minimos.Discapacidad := {}
+  /-- Ascendientes o descendientes con discapacidad que generan derecho al mínimo del art. 60.2. -/
+  familiaresConDiscapacidad : Nat := 0
+  /-- De ellos, los que acreditan un grado igual o superior al 65 por ciento (art. 60.2). -/
+  familiaresConDiscapacidad65 : Nat := 0
+  /-- De ellos, los que acreditan necesitar ayuda de terceras personas, movilidad reducida o el grado
+  igual o superior al 65 por ciento y generan el incremento por gastos de asistencia del art. 60.2,
+  párrafo segundo. -/
+  familiaresConGastosDeAsistencia : Nat := 0
+  deriving Repr, DecidableEq
+
+/-- [LIRPF 56.3] [LIRPF 74.1.2.º] [Ley22/2009 46.1.a)] Mínimo personal y familiar del gravamen
+autonómico: el del contribuyente más el de descendientes, el de ascendientes y los de discapacidad, con
+el que el art. 74.1.2.º de la LIRPF minora la escala aplicada a la base. Los datos familiares distintos
+de los descendientes entran por `datos`, cuya instancia vacía deja el mínimo como estaba.
+
+Interpretación: el mínimo se compone con las cuantías autonómicas de los cuatro mínimos que el
+art. 46.1.a) de la Ley 22/2009 deja mover a la comunidad y con los conceptos y las normas del art. 61 de
+la LIRPF, que no puede mover (art. 46.2.e); el ajuste autonómico del art. 56.3 que ya formaliza
+`LeyEspanola.IRPF.Minimos` no se suma aquí porque este módulo sustituye los importes, no los añade.
+Caso: un contribuyente madrileño con su madre de 80 años a cargo tiene un mínimo de 5.956,65 € más
+2.736,84 €, y no los 5.956,65 € que daba el modelo antes de parametrizar el art. 2 ter.
+Fuente: LIRPF arts. 56.3 y 74.1.2.º (`BOE-A-2006-20764`); Ley 22/2009, arts. 46.1.a) y 46.2.e)
+(`BOE-A-2009-20375`); [Madrid 2 ter] y [Galicia 4 bis] 3. -/
 def ParametrosIRPFAutonomico.minimoPersonalYFamiliarAutonomico (p : ParametrosIRPFAutonomico)
-    (descendientes menoresDeTres : Nat) : Centimos :=
+    (descendientes menoresDeTres : Nat) (datos : DatosFamiliaresAutonomicos := {}) : Centimos :=
   p.minimoContribuyente + p.minimoPorDescendientesAutonomico descendientes menoresDeTres
+    + p.minimoPorAscendientesAutonomico datos.ascendientes datos.ascendientesMayoresDe75
+    + p.minimoPorDiscapacidadAutonomico datos.discapacidadDelContribuyente
+        datos.familiaresConDiscapacidad datos.familiaresConDiscapacidad65
+        datos.familiaresConGastosDeAsistencia
+
+/-- [LIRPF 59.2] El umbral del incremento por ascendiente es el del gravamen estatal: 76 años. -/
+theorem elUmbralDelAscendienteEsElDelGravamenEstatal :
+    Minimos.edadDelIncrementoCon false 75 = 76 := by decide
+
+/-- [LIRPF 59.2] [LIRPF 61] La frontera de los 75 años del ascendiente es la misma en las dos capas: el
+ascendiente de 75 años justos no suma el incremento ni en el gravamen autonómico ni en el estatal, y el
+de 76 lo suma en los dos. -/
+theorem elAscendienteDeSetentaYCincoNoSuma :
+    ascendientesMayoresDe75 [75] = 0 ∧ ascendientesMayoresDe75 [76] = 1
+      ∧ Minimos.importePorAscendiente { edad := 75 } = Minimos.importeGeneralArt59
+      ∧ Minimos.importePorAscendiente { edad := 76 } =
+          Minimos.importeGeneralArt59 + Minimos.incrementoMayorDe75Art592 := by decide
+
+/-- [LIRPF 56.3] Sin cargas familiares el mínimo personal y familiar autonómico es el del contribuyente,
+sea cual sea la comunidad: las cuantías por ascendientes y por discapacidad solo suman si hay
+ascendientes o discapacidad que las generen. -/
+theorem sinCargasElMinimoEsElDelContribuyente (p : ParametrosIRPFAutonomico) :
+    p.minimoPersonalYFamiliarAutonomico 0 0 = p.minimoContribuyente := by
+  have hsinDiscapacidad : ({} : Minimos.Discapacidad).esPersonaConDiscapacidad = false := by decide
+  simp [ParametrosIRPFAutonomico.minimoPersonalYFamiliarAutonomico,
+    ParametrosIRPFAutonomico.minimoPorDescendientesAutonomico,
+    ParametrosIRPFAutonomico.sumaPorOrden,
+    ParametrosIRPFAutonomico.minimoPorAscendientesAutonomico,
+    ParametrosIRPFAutonomico.minimoPorDiscapacidadAutonomico, hsinDiscapacidad]
+
+/-- [LIRPF 59.1] Un ascendiente más nunca rebaja el mínimo por ascendientes autonómico. -/
+theorem elMinimoPorAscendientesNoDisminuye (p : ParametrosIRPFAutonomico) (m n n' : Nat)
+    (h : n ≤ n') :
+    p.minimoPorAscendientesAutonomico n m ≤ p.minimoPorAscendientesAutonomico n' m := by
+  unfold ParametrosIRPFAutonomico.minimoPorAscendientesAutonomico
+  exact Nat.add_le_add_right (Nat.mul_le_mul_right p.minimoPorAscendientes h)
+    (m * p.incrementoAscendienteMayorDe75)
+
+/-- [LIRPF 60.1] [LIRPF 60.2] Un familiar con discapacidad más nunca rebaja el mínimo por discapacidad
+autonómico, porque las dos cuantías —la del grado del 65 por ciento y la del resto— se suman. -/
+theorem elMinimoPorDiscapacidadCreceConLosFamiliares (p : ParametrosIRPFAutonomico)
+    (d : Minimos.Discapacidad) (f f65 : Nat) :
+    p.minimoPorDiscapacidadAutonomico d f f65 ≤
+      p.minimoPorDiscapacidadAutonomico d (f + 1) f65 := by
+  unfold ParametrosIRPFAutonomico.minimoPorDiscapacidadAutonomico
+  simp only [Nat.zero_mul, Nat.add_zero]
+  exact Nat.add_le_add_left
+    (Nat.mul_le_mul_right p.minimoDiscapacidadFamiliar
+      (Nat.sub_le_sub_right (Nat.le_succ f) f65)) _
 
 /-- Mínimo del contribuyente autonómico de una persona de `edad` años —los cumplidos en la fecha de
 devengo, art. 61 norma 3.ª de la LIRPF— con los incrementos del art. 57.2 en las cuantías que fija la
@@ -305,14 +526,6 @@ def ParametrosIRPFAutonomico.minimoDelContribuyenteDeEdad (p : ParametrosIRPFAut
   p.minimoContribuyente +
     Minimos.incrementoPorEdadCon p.incrementoMayorDe65 p.incrementoMayorDe75
       c.incrementoDesdeEdadCumplida edad
-
-/-- [Ley22/2009 46.2.e)] [LIRPF 57.2] El umbral de edad es el mismo en las dos capas: el que da la regla
-compartida de `Minimos`, sin que la comunidad pueda desplazarlo, porque el art. 46.2.e) de la Ley 22/2009
-le veda regular las normas de aplicación del art. 61. -/
-theorem elUmbralDeEdadEsElMismoEnLasDosCapas (umbral : Nat) (c : Minimos.Criterios := {}) :
-    Minimos.edadDelIncremento umbral c =
-      Minimos.edadDelIncrementoCon c.incrementoDesdeEdadCumplida umbral :=
-  rfl
 
 /-! ## Escalas autonómicas generales (art. 74.1.1.º LIRPF) -/
 
@@ -397,45 +610,59 @@ def escalaAutonomicaAndalucia : List TramoEscala :=
   , ⟨eurosConCentimos 60000 00, eurosConCentimos 8910 00, 2250⟩
   ]
 
-/-- [Valencia 2] Escala autonómica de la Comunidad Valenciana aplicable a la base liquidable general
-(art. 2 de la Ley 13/1997, vigente desde el ejercicio 2003): once tramos del 8,80 % al 29,35 %, que es
-la escala autonómica con el tipo marginal máximo más alto de las cinco.
+/-- [Valencia 2] Escala autonómica de la Comunidad Valenciana aplicable a la base liquidable general en
+el ejercicio 2025 (art. 2.1 de la Ley 13/1997, en la redacción de la disposición final 1.1 de la Ley
+9/2022, de 30 de diciembre, vigente desde el 1 de enero de 2023): once tramos del 9,00 % al 29,50 %, que
+es la escala autonómica con el tipo marginal máximo más alto de las cinco.
+
+El apartado 2 del artículo ordena minorar la cuota que resulta de la escala en la que resulta de aplicar
+la misma escala a la parte de la base liquidable general que corresponde al mínimo personal y familiar:
+es la doble operación del art. 74.1.2.º de la LIRPF que aplica `cuotaIntegraGeneralAutonomicaCCAA`.
 
 | Base liquidable hasta (€) | Cuota íntegra (€) | Resto base liquidable hasta (€) | Tipo (%) |
 | --- | --- | --- | --- |
-| 0 | 0 | 12.000 | 8,80 |
-| 12.000 | 1.056 | 10.000 | 11,70 |
-| 22.000 | 2.226 | 10.000 | 14,60 |
-| 32.000 | 3.686 | 10.000 | 17,00 |
-| 42.000 | 5.386 | 10.000 | 19,40 |
-| 52.000 | 7.326 | 10.000 | 21,90 |
-| 62.000 | 9.516 | 10.000 | 24,40 |
-| 72.000 | 11.956 | 28.000 | 26,10 |
-| 100.000 | 19.264 | 50.000 | 27,35 |
-| 150.000 | 32.939 | 50.000 | 28,35 |
-| 200.000 | 47.114 | En adelante | 29,35 | -/
+| 0 | 0 | 12.000 | 9,00 |
+| 12.000 | 1.080,00 | 10.000 | 12,00 |
+| 22.000 | 2.280,00 | 10.000 | 15,00 |
+| 32.000 | 3.780,00 | 10.000 | 17,50 |
+| 42.000 | 5.530,00 | 10.000 | 20,00 |
+| 52.000 | 7.530,00 | 10.000 | 22,50 |
+| 62.000 | 9.780,00 | 10.000 | 25,00 |
+| 72.000 | 12.280,00 | 28.000 | 26,50 |
+| 100.000 | 19.700,00 | 50.000 | 27,50 |
+| 150.000 | 33.450,00 | 50.000 | 28,50 |
+| 200.000 | 47.700,00 | En adelante | 29,50 | -/
 def escalaAutonomicaValencia : List TramoEscala :=
-  [ ⟨euros 0, euros 0, 880⟩
-  , ⟨euros 12000, euros 1056, 1170⟩
-  , ⟨euros 22000, euros 2226, 1460⟩
-  , ⟨euros 32000, euros 3686, 1700⟩
-  , ⟨euros 42000, euros 5386, 1940⟩
-  , ⟨euros 52000, euros 7326, 2190⟩
-  , ⟨euros 62000, euros 9516, 2440⟩
-  , ⟨euros 72000, euros 11956, 2610⟩
-  , ⟨euros 100000, euros 19264, 2735⟩
-  , ⟨euros 150000, euros 32939, 2835⟩
-  , ⟨euros 200000, euros 47114, 2935⟩
+  [ ⟨euros 0, euros 0, 900⟩
+  , ⟨euros 12000, euros 1080, 1200⟩
+  , ⟨euros 22000, euros 2280, 1500⟩
+  , ⟨euros 32000, euros 3780, 1750⟩
+  , ⟨euros 42000, euros 5530, 2000⟩
+  , ⟨euros 52000, euros 7530, 2250⟩
+  , ⟨euros 62000, euros 9780, 2500⟩
+  , ⟨euros 72000, euros 12280, 2650⟩
+  , ⟨euros 100000, euros 19700, 2750⟩
+  , ⟨euros 150000, euros 33450, 2850⟩
+  , ⟨euros 200000, euros 47700, 2950⟩
   ]
 
 /-! ## Parametrizaciones verificadas (ejercicio 2025) -/
 
-/-- [Madrid 1], [Madrid 2], [Madrid 2 bis], [Madrid 4] Parámetros de la Comunidad de Madrid para 2025,
-con el texto refundido madrileño en la redacción de la Ley 13/2023, de 15 de diciembre: escala del
-8,50 % al 20,50 %, mínimo del contribuyente de 5.956,65 € (1.234,26 € más a partir de 65 años y otros
-1.502,58 € a partir de 75), mínimos por descendientes de 2.575,85 €, 2.897,83 €, 4.400 € y 4.950 €, con
-3.005,16 € más por menor de tres años, y deducción por nacimiento o adopción de 721,70 € por hijo
-durante el período impositivo y los dos siguientes. -/
+/-- [Madrid 1], [Madrid 2], [Madrid 2 bis], [Madrid 2 ter], [Madrid 2 quáter], [Madrid 4] Parámetros de
+la Comunidad de Madrid para 2025, con el texto refundido madrileño en la redacción de la Ley 13/2023, de
+15 de diciembre: escala del 8,50 % al 20,50 %, mínimo del contribuyente de 5.956,65 € (1.234,26 € más a
+partir de 65 años y otros 1.502,58 € a partir de 75), mínimos por descendientes de 2.575,85 €,
+2.897,83 €, 4.400 € y 4.950 €, con 3.005,16 € más por menor de tres años, mínimo por ascendientes de
+1.234,26 € más 1.502,58 € si el ascendiente es mayor de 75 años, mínimo por discapacidad de 3.219,81 €
+—9.659,44 € con grado igual o superior al 65 por ciento— más 3.219,81 € en concepto de gastos de
+asistencia, también para cada ascendiente o descendiente que los acredite, y deducción por nacimiento o
+adopción de 721,70 € por hijo durante el período impositivo y los dos siguientes.
+
+[LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] El art. 2 ter sustituye la cuantía del mínimo por
+ascendientes del art. 59 de la LIRPF y el art. 2 quáter las del art. 60, contribuyente y familiares; son
+las mismas cuantías para el contribuyente y para sus ascendientes y descendientes. La comunidad mueve
+los importes, no los conceptos ni las normas del art. 61 (art. 46.2.e) de la Ley 22/2009), de modo que
+las edades, el grado y los requisitos siguen siendo los del gravamen estatal. -/
 def parametrosMadrid : ParametrosIRPFAutonomico :=
   { comunidad := .madrid
     ejercicio := 2025
@@ -446,15 +673,30 @@ def parametrosMadrid : ParametrosIRPFAutonomico :=
     minimoPorDescendientesPorOrden :=
       [ eurosConCentimos 2575 85, eurosConCentimos 2897 83, euros 4400, euros 4950 ]
     incrementoMenorDeTres := eurosConCentimos 3005 16
+    minimoPorAscendientes := eurosConCentimos 1234 26
+    incrementoAscendienteMayorDe75 := eurosConCentimos 1502 58
+    minimoDiscapacidadContribuyente := eurosConCentimos 3219 81
+    minimoDiscapacidadContribuyente65 := eurosConCentimos 9659 44
+    incrementoGastosDeAsistencia := eurosConCentimos 3219 81
+    incrementoGastosDeAsistenciaFamiliar := eurosConCentimos 3219 81
+    minimoDiscapacidadFamiliar := eurosConCentimos 3219 81
+    minimoDiscapacidadFamiliar65 := eurosConCentimos 9659 44
     deducciones :=
       [ { clase := .nacimientoOAdopcion, importePorUnidad := eurosConCentimos 721 70 } ] }
 
 /-- [Galicia 4], [Galicia 4 bis], [Galicia 5] Parámetros de Galicia para 2025: escala del 9 % al
 22,50 %, mínimo del contribuyente de 5.789 € (1.199 € más a partir de 65 años y otros 1.460 € a partir
 de 75), mínimos por descendientes de 2.503 €, 2.816 €, 4.172 € y 4.694 €, con 2.920 € más por menor de
-tres años, y deducción por nacimiento o adopción de 300 € (360 € si la base imponible menos los mínimos
-no pasa de 22.000 €, 1.200 € por el segundo hijo y 2.400 € por el tercero y siguientes) más la deducción
-de 250 € por dos descendientes o por familia numerosa de hasta dos hijos. -/
+tres años, mínimo por ascendientes de 1.199 € más 1.460 € si el ascendiente es mayor de 75 años, mínimo
+por discapacidad de 3.129 € —9.387 € con grado igual o superior al 65 por ciento— más 3.129 € en
+concepto de gastos de asistencia, también para cada ascendiente o descendiente que los acredite, y
+deducción por nacimiento o adopción de 300 € (360 € si la base imponible menos los mínimos no pasa de
+22.000 €, 1.200 € por el segundo hijo y 2.400 € por el tercero y siguientes) más la deducción de 250 €
+por dos descendientes o por familia numerosa de hasta dos hijos.
+
+[LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] Los apartados 3 y 4 del art. 4 bis fijan las cuantías de los
+mínimos por ascendientes y por discapacidad en sustitución de las de los arts. 59 y 60 de la LIRPF, con
+las mismas cuantías para el contribuyente y para los familiares con discapacidad. -/
 def parametrosGalicia : ParametrosIRPFAutonomico :=
   { comunidad := .galicia
     ejercicio := 2025
@@ -464,6 +706,14 @@ def parametrosGalicia : ParametrosIRPFAutonomico :=
     incrementoMayorDe75 := euros 1460
     minimoPorDescendientesPorOrden := [euros 2503, euros 2816, euros 4172, euros 4694]
     incrementoMenorDeTres := euros 2920
+    minimoPorAscendientes := euros 1199
+    incrementoAscendienteMayorDe75 := euros 1460
+    minimoDiscapacidadContribuyente := euros 3129
+    minimoDiscapacidadContribuyente65 := euros 9387
+    incrementoGastosDeAsistencia := euros 3129
+    incrementoGastosDeAsistenciaFamiliar := euros 3129
+    minimoDiscapacidadFamiliar := euros 3129
+    minimoDiscapacidadFamiliar65 := euros 9387
     deducciones :=
       [ { clase := .nacimientoOAdopcion, importePorUnidad := euros 300 }
       , { clase := .familiaNumerosa, importePorUnidad := euros 250 } ] }
@@ -472,7 +722,13 @@ def parametrosGalicia : ParametrosIRPFAutonomico :=
 2025: escala del 9,50 % al 25,50 %, mínimo del contribuyente de 5.550 € —el art. 611-2 no lo eleva—,
 mínimos por descendientes del art. 58 de la LIRPF sin especialidad, deducción por nacimiento o adopción
 de 300 € en declaración conjunta o de familia monoparental y 150 € por progenitor en individual, y
-deducción por viudedad de 150 €. -/
+deducción por viudedad de 150 €.
+
+[LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] El libro sexto solo fija la escala (art. 611-1) y el mínimo
+del contribuyente (art. 611-2): no sustituye los mínimos por ascendientes ni por discapacidad, de modo
+que el modelo aplica los importes del gravamen estatal —3.000 €, 9.000 € con el grado del 65 por ciento
+y 3.000 € de gastos de asistencia, también por cada familiar—, como ya hacía con los descendientes y
+con los incrementos por edad. -/
 def parametrosCataluna : ParametrosIRPFAutonomico :=
   { comunidad := .cataluna
     ejercicio := 2025
@@ -486,6 +742,14 @@ def parametrosCataluna : ParametrosIRPFAutonomico :=
       , LeyEspanola.IRPF.Minimos.importePorOrdenDescendiente 3
       , LeyEspanola.IRPF.Minimos.importePorOrdenDescendiente 4 ]
     incrementoMenorDeTres := LeyEspanola.IRPF.Minimos.incrementoMenorDeTres
+    minimoPorAscendientes := Minimos.importeGeneralArt59
+    incrementoAscendienteMayorDe75 := Minimos.incrementoMayorDe75Art592
+    minimoDiscapacidadContribuyente := euros 3000
+    minimoDiscapacidadContribuyente65 := euros 9000
+    incrementoGastosDeAsistencia := Minimos.importeGastosDeAsistencia
+    incrementoGastosDeAsistenciaFamiliar := Minimos.importeGastosDeAsistencia
+    minimoDiscapacidadFamiliar := euros 3000
+    minimoDiscapacidadFamiliar65 := euros 9000
     deducciones :=
       [ { clase := .nacimientoOAdopcion, importePorUnidad := euros 300 }
       , { clase := .viudedad, importePorUnidad := euros 150 } ] }
@@ -493,8 +757,14 @@ def parametrosCataluna : ParametrosIRPFAutonomico :=
 /-- [Andalucía 11], [Andalucía 23], [Andalucía 23 bis] Parámetros de Andalucía para 2025, con la escala
 y los mínimos del Decreto-ley 7/2022: escala del 9,50 % al 22,50 %, mínimo del contribuyente de
 5.790 € (1.200 € más a partir de 65 años y otros 1.460 € a partir de 75), mínimos por descendientes de
-2.510 €, 2.820 €, 4.170 € y 4.700 €, con 2.920 € más por menor de tres años, y deducción por nacimiento
-o adopción de 200 € por hijo (400 € en municipios con problemas de despoblación). -/
+2.510 €, 2.820 €, 4.170 € y 4.700 €, con 2.920 € más por menor de tres años, mínimo por ascendientes de
+1.200 € más 1.460 € si es mayor de 75 años, mínimo por discapacidad de 3.130 € —9.390 € con grado igual
+o superior al 65 por ciento— más 3.130 € en concepto de gastos de asistencia, también para cada
+ascendiente o descendiente que los acredite, y deducción por nacimiento o adopción de 200 € por hijo
+(400 € en municipios con problemas de despoblación).
+
+[LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] Los apartados 3 y 4 del art. 23 bis fijan las cuantías de los
+mínimos por ascendientes y por discapacidad en sustitución de las de los arts. 59 y 60 de la LIRPF. -/
 def parametrosAndalucia : ParametrosIRPFAutonomico :=
   { comunidad := .andalucia
     ejercicio := 2025
@@ -504,14 +774,29 @@ def parametrosAndalucia : ParametrosIRPFAutonomico :=
     incrementoMayorDe75 := euros 1460
     minimoPorDescendientesPorOrden := [euros 2510, euros 2820, euros 4170, euros 4700]
     incrementoMenorDeTres := euros 2920
+    minimoPorAscendientes := euros 1200
+    incrementoAscendienteMayorDe75 := euros 1460
+    minimoDiscapacidadContribuyente := euros 3130
+    minimoDiscapacidadContribuyente65 := euros 9390
+    incrementoGastosDeAsistencia := euros 3130
+    incrementoGastosDeAsistenciaFamiliar := euros 3130
+    minimoDiscapacidadFamiliar := euros 3130
+    minimoDiscapacidadFamiliar65 := euros 9390
     deducciones :=
       [ { clase := .nacimientoOAdopcion, importePorUnidad := euros 200 } ] }
 
 /-- [Valencia 2], [Valencia 2 bis], [Valencia 4] Parámetros de la Comunidad Valenciana para 2025:
-escala del 8,80 % al 29,35 %, mínimo del contribuyente de 6.105 € (1.265 € más a partir de 65 años y
-otros 1.540 € a partir de 75), mínimos por descendientes de 2.640 €, 2.970 €, 4.400 € y 4.950 €, con
-3.080 € más por menor de tres años, y deducción por nacimiento o adopción de 600 € por el primer hijo,
-750 € por el segundo y 900 € por el tercero y siguientes. -/
+escala del 9,00 % al 29,50 % (art. 2 en la redacción de la Ley 9/2022), mínimo del contribuyente de
+6.105 € (1.265 € más a partir de 65 años y otros 1.540 € a partir de 75), mínimos por descendientes de
+2.640 €, 2.970 €, 4.400 € y 4.950 €, con 3.080 € más por menor de tres años, mínimo por ascendientes de
+1.265 € más 1.540 € si es mayor de 75 años, mínimo por discapacidad de 3.300 € —9.900 € con grado igual
+o superior al 65 por ciento— más 3.300 € en concepto de gastos de asistencia, también para cada
+ascendiente o descendiente que los acredite, y deducción por nacimiento o adopción de 600 € por el primer
+hijo, 750 € por el segundo y 900 € por el tercero y siguientes.
+
+[LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] Los apartados 3 y 4 del art. 2 bis fijan las cuantías de los
+mínimos por ascendientes y por discapacidad en sustitución de las de los arts. 59 y 60 de la LIRPF, con
+las mismas cuantías para el contribuyente y para los familiares con discapacidad. -/
 def parametrosValencia : ParametrosIRPFAutonomico :=
   { comunidad := .comunitatValenciana
     ejercicio := 2025
@@ -521,12 +806,97 @@ def parametrosValencia : ParametrosIRPFAutonomico :=
     incrementoMayorDe75 := euros 1540
     minimoPorDescendientesPorOrden := [euros 2640, euros 2970, euros 4400, euros 4950]
     incrementoMenorDeTres := euros 3080
+    minimoPorAscendientes := euros 1265
+    incrementoAscendienteMayorDe75 := euros 1540
+    minimoDiscapacidadContribuyente := euros 3300
+    minimoDiscapacidadContribuyente65 := euros 9900
+    incrementoGastosDeAsistencia := euros 3300
+    incrementoGastosDeAsistenciaFamiliar := euros 3300
+    minimoDiscapacidadFamiliar := euros 3300
+    minimoDiscapacidadFamiliar65 := euros 9900
     deducciones :=
       [ { clase := .nacimientoOAdopcion, importePorUnidad := euros 600 } ] }
 
 /-- Las cinco comunidades parametrizadas, en el orden en que las compara el módulo. -/
 def lasCincoComunidades : List ParametrosIRPFAutonomico :=
   [parametrosMadrid, parametrosGalicia, parametrosCataluna, parametrosAndalucia, parametrosValencia]
+
+/-! ## El límite del 10 por ciento de cada cuantía (art. 46.1.a) de la Ley 22/2009)
+
+El art. 46.1.a) de la Ley 22/2009 deja a la comunidad establecer incrementos o disminuciones en las
+cuantías del mínimo del contribuyente y de los mínimos por descendientes, ascendientes y discapacidad
+«con el límite del 10 por ciento para cada una de las cuantías», de modo que la competencia no alcanza
+a fijar un mínimo de cualquier importe. Las definiciones siguientes comparan cuantía por cuantía la
+parametrización de cada comunidad con el importe estatal que sustituye. -/
+
+/-- [Ley22/2009 46.1.a)] Una cuantía autonómica respeta el límite del 10 por ciento sobre la estatal
+cuando no baja de nueve décimas ni pasa de once décimas de ella. Se compara multiplicando, para no
+perder céntimos con una división. -/
+def dentroDelLimiteDelDiezPorCiento (autonomica estatal : Centimos) : Bool :=
+  estatal * 9 ≤ autonomica * 10 && autonomica * 10 ≤ estatal * 11
+
+/-- [Ley22/2009 46.1.a)] Cada cuantía del mínimo personal y familiar de la parametrización emparejada
+con el importe estatal que sustituye, en el orden de los arts. 57 a 60 de la LIRPF: el mínimo del
+contribuyente, sus dos incrementos por edad, los cuatro mínimos por descendientes y el del menor de tres
+años, los dos del mínimo por ascendientes y los seis del mínimo por discapacidad. -/
+def cuantiasDelMinimoConSuImporteEstatal (p : ParametrosIRPFAutonomico) :
+    List (Centimos × Centimos) :=
+  [ (p.minimoContribuyente, Minimos.importeGeneralArt57)
+  , (p.incrementoMayorDe65, Minimos.incrementoMayorDe65)
+  , (p.incrementoMayorDe75, Minimos.incrementoMayorDe75)
+  , (p.minimoDescendienteDeOrden 1, Minimos.importePorOrdenDescendiente 1)
+  , (p.minimoDescendienteDeOrden 2, Minimos.importePorOrdenDescendiente 2)
+  , (p.minimoDescendienteDeOrden 3, Minimos.importePorOrdenDescendiente 3)
+  , (p.minimoDescendienteDeOrden 4, Minimos.importePorOrdenDescendiente 4)
+  , (p.incrementoMenorDeTres, Minimos.incrementoMenorDeTres)
+  , (p.minimoPorAscendientes, Minimos.importeGeneralArt59)
+  , (p.incrementoAscendienteMayorDe75, Minimos.incrementoMayorDe75Art592)
+  , (p.minimoDiscapacidadContribuyente, Minimos.importeBasicoDiscapacidad { grado := .grado33 })
+  , (p.minimoDiscapacidadContribuyente65, Minimos.importeBasicoDiscapacidad { grado := .grado65OMas })
+  , (p.incrementoGastosDeAsistencia, Minimos.importeGastosDeAsistencia)
+  , (p.minimoDiscapacidadFamiliar, Minimos.importeBasicoDiscapacidad { grado := .grado33 })
+  , (p.minimoDiscapacidadFamiliar65, Minimos.importeBasicoDiscapacidad { grado := .grado65OMas })
+  , (p.incrementoGastosDeAsistenciaFamiliar, Minimos.importeGastosDeAsistencia)
+  ]
+
+/-- [Ley22/2009 46.1.a)] La parametrización respeta el límite del 10 por ciento en las dieciséis
+cuantías de los mínimos que sustituye. -/
+def respetaElLimiteDelDiezPorCiento (p : ParametrosIRPFAutonomico) : Bool :=
+  (cuantiasDelMinimoConSuImporteEstatal p).all (fun (autonomica, estatal) =>
+    dentroDelLimiteDelDiezPorCiento autonomica estatal)
+
+/-- [Ley22/2009 46.1.a)] Las cinco parametrizaciones se quedan dentro del límite del 10 por ciento en
+las dieciséis cuantías: la competencia del art. 46.1.a) está bien ejercida en las cinco normas. -/
+theorem lasCincoRespetanElLimiteDelDiezPorCiento :
+    lasCincoComunidades.all respetaElLimiteDelDiezPorCiento = true := by decide
+
+/-- [Ley22/2009 46.1.a)] [Valencia 2 bis] La Comunidad Valenciana llega justo al tope —sus cuantías son
+el 110 por ciento de las estatales— y un euro más la saca del límite: 1.266 € por ascendiente frente a
+los 1.150 € del art. 59.1 de la LIRPF rebasa el 10 por ciento. -/
+theorem valenciaEstaEnElTopeDelDiezPorCiento :
+    respetaElLimiteDelDiezPorCiento parametrosValencia = true
+      ∧ (cuantiasDelMinimoConSuImporteEstatal parametrosValencia).all
+          (fun (autonomica, estatal) => autonomica * 10 == estatal * 11) = true
+      ∧ respetaElLimiteDelDiezPorCiento
+          { parametrosValencia with minimoPorAscendientes := euros 1266 } = false := by decide
+
+/-- [Ley22/2009 46.1.a)] [Madrid 2 bis] Madrid toca el tope en el cuarto descendiente —4.950 € sobre
+los 4.500 € del art. 58.1 de la LIRPF— y un céntimo más lo rebasa, mientras que en los tres primeros
+órdenes se queda en el 7,33 por ciento. -/
+theorem madridTocaElTopeEnElCuartoDescendiente :
+    respetaElLimiteDelDiezPorCiento parametrosMadrid = true
+      ∧ respetaElLimiteDelDiezPorCiento
+          { parametrosMadrid with
+              minimoPorDescendientesPorOrden := [eurosConCentimos 2575 85, eurosConCentimos 2897 83,
+                euros 4400, eurosConCentimos 4950 01] } = false := by decide
+
+/-- [Ley22/2009 46.1.a)] [Cataluña 611-2] Cataluña no mueve ninguna cuantía, de modo que el límite se
+cumple con holgura: sus importes son los estatales. -/
+theorem catalunaEstaHolgadaEnElLimite :
+    respetaElLimiteDelDiezPorCiento parametrosCataluna = true
+      ∧ cuantiasDelMinimoConSuImporteEstatal parametrosCataluna =
+          (cuantiasDelMinimoConSuImporteEstatal parametrosCataluna).map (fun (_, e) => (e, e)) := by
+  decide
 
 /-! ## Cuota íntegra autonómica (arts. 73, 74 y 76 LIRPF) -/
 
@@ -552,7 +922,10 @@ def cuotaIntegraAutonomicaCCAA (p : ParametrosIRPFAutonomico) (bl : BasesLiquida
 
 /-- [LIRPF 74.1.2.º] Cuota íntegra autonómica de la base liquidable general de una unidad familiar, con
 el mínimo personal y familiar que resulta de los parámetros de la comunidad: el del contribuyente más
-el de sus descendientes. -/
+el de sus descendientes. Es la unidad familiar sin ascendientes ni discapacidad —la instancia vacía de
+`DatosFamiliaresAutonomicos`—; con esas cargas, el mínimo se construye con
+`minimoPersonalYFamiliarAutonomico`, que recibe los datos familiares, y se pasa a
+`cuotaIntegraGeneralAutonomicaCCAA`. -/
 def cuotaGeneralDeLaUnidadFamiliar (p : ParametrosIRPFAutonomico) (blg : Centimos)
     (descendientes menoresDeTres : Nat) : Centimos :=
   cuotaIntegraGeneralAutonomicaCCAA p blg
@@ -650,7 +1023,9 @@ theorem desviacionDeLaEscalaCataluna :
 theorem desviacionDeLaEscalaAndalucia :
     desviacionMaxima (desviacionesDeLaTabla escalaAutonomicaAndalucia) = 0 := by decide
 
-/-- [Valencia 2] La tabla valenciana coincide exactamente con la aritmética de sus tramos. -/
+/-- [Valencia 2] La tabla valenciana coincide exactamente con la aritmética de sus tramos: las once
+cuotas íntegras acumuladas que publica el art. 2.1 son las que resultan de aplicar los tipos de los
+tramos anteriores, sin céntimo de redondeo. -/
 theorem desviacionDeLaEscalaValencia :
     desviacionMaxima (desviacionesDeLaTabla escalaAutonomicaValencia) = 0 := by decide
 
@@ -689,19 +1064,192 @@ theorem tiposDeLaEscalaCataluna :
 theorem tiposDeLaEscalaAndalucia :
     tiposMarginales escalaAutonomicaAndalucia = [950, 1200, 1500, 1850, 2250] := by decide
 
-/-- [Valencia 2] Los tipos marginales de la escala valenciana son el 8,80 %, el 11,70 %, el 14,60 %, el
-17 %, el 19,40 %, el 21,90 %, el 24,40 %, el 26,10 %, el 27,35 %, el 28,35 % y el 29,35 %. -/
+/-- [Valencia 2] Los tipos marginales de la escala valenciana de 2025 son el 9,00 %, el 12,00 %, el
+15,00 %, el 17,50 %, el 20,00 %, el 22,50 %, el 25,00 %, el 26,50 %, el 27,50 %, el 28,50 % y el
+29,50 %. -/
 theorem tiposDeLaEscalaValencia :
-    tiposMarginales escalaAutonomicaValencia = [880, 1170, 1460, 1700, 1940, 2190, 2440, 2610, 2735, 2835, 2935] := by
+    tiposMarginales escalaAutonomicaValencia =
+      [900, 1200, 1500, 1750, 2000, 2250, 2500, 2650, 2750, 2850, 2950] := by
   decide
 
 /-- Madrid tiene el tipo marginal mínimo más bajo de las cinco escalas (8,50 %) y también el máximo
-más bajo (20,50 %), mientras que la Comunidad Valenciana tiene el más alto (29,35 %); Andalucía y
+más bajo (20,50 %), mientras que la Comunidad Valenciana tiene el más alto (29,50 %); Andalucía y
 Cataluña comparten el 9,50 % de su primer tramo. -/
 theorem maximosMarginales :
     (tiposMarginales escalaAutonomicaMadrid).getLast? = some 2050
-      ∧ (tiposMarginales escalaAutonomicaValencia).getLast? = some 2935
+      ∧ (tiposMarginales escalaAutonomicaValencia).getLast? = some 2950
       ∧ (tiposMarginales escalaAutonomicaMadrid).head? = some 850 := by decide
+
+/-! ## La escala valenciana de 2025 y la redacción posterior de 2026
+
+La tabla que este módulo transcribía antes de esta corrección no era la de 2025: era la redacción que el
+art. 18 de la Ley 5/2026, de 31 de julio (`BOE-A-2026-19331`), dio al art. 2, vigente desde el 11 de
+agosto de 2026 y con efectos para los hechos imponibles devengados desde el 1 de enero de 2026, con cada
+tipo entre quince y sesenta centésimas de punto por debajo del de 2025. Se conserva aquí como tabla de
+contraste, solo para comparar, y el teorema
+`laCuotaValencianaDeUnaBasePositivaSuperaLaDeLaTablaSustituida` comprueba que la de 2025 grava más desde
+el segundo tramo. -/
+
+/-- Tabla de contraste: la escala valenciana que el módulo transcribía antes de esta corrección, es
+decir, la redacción del art. 2 de la Ley 13/1997 por la Ley 5/2026 (`BOE-A-2026-19331`), con tipos del
+8,80 % al 29,35 %, que no se aplica al ejercicio 2025. Ninguna parametrización la usa: solo contrasta
+con `escalaAutonomicaValencia`. -/
+def escalaValenciaDeLaTablaSustituida : List TramoEscala :=
+  [ ⟨euros 0, euros 0, 880⟩
+  , ⟨euros 12000, euros 1056, 1170⟩
+  , ⟨euros 22000, euros 2226, 1460⟩
+  , ⟨euros 32000, euros 3686, 1700⟩
+  , ⟨euros 42000, euros 5386, 1940⟩
+  , ⟨euros 52000, euros 7326, 2190⟩
+  , ⟨euros 62000, euros 9516, 2440⟩
+  , ⟨euros 72000, euros 11956, 2610⟩
+  , ⟨euros 100000, euros 19264, 2735⟩
+  , ⟨euros 150000, euros 32939, 2835⟩
+  , ⟨euros 200000, euros 47114, 2935⟩
+  ]
+
+/-- [Valencia 2] Con una base liquidable general de 12.000 € la escala de 2025 da 1.080,00 €: el 9,00 %
+del primer tramo. -/
+example : cuotaEscala escalaAutonomicaValencia (euros 12000) 0 = euros 1080 := by decide
+
+/-- [Valencia 2] Con 30.000 € la cuota son 3.480,00 €: los 1.080,00 € del primer tramo, el 12,00 % de
+10.000 € y el 15,00 % de los 8.000 € que quedan. -/
+example : cuotaEscala escalaAutonomicaValencia (euros 30000) 0 = euros 3480 := by decide
+
+/-- [Valencia 2] Con 250.000 € la cuota son 62.450,00 €: los 47.700,00 € acumulados hasta 200.000 €
+más el 29,50 % de los 50.000 € que quedan. -/
+example : cuotaEscala escalaAutonomicaValencia (euros 250000) 0 = euros 62450 := by decide
+
+/-- [Valencia 2] [Valencia 2 bis] [LIRPF 74.1.2.º] Con un mínimo personal y familiar autonómico de
+6.105 € —el del art. 2 bis— y una base liquidable general igual al mínimo, la cuota es cero: la
+escala aplicada a la base y la aplicada al mínimo coinciden. -/
+example : cuotaIntegraGeneralAutonomicaCCAA parametrosValencia (euros 6105) (euros 6105) = 0 := by decide
+
+/-- Relación tramo a tramo entre dos tablas escalonadas con las mismas bases de arranque: cada tramo de
+la primera arranca en la misma base que su homólogo de la segunda, acumula una cuota estrictamente mayor
+y aplica un tipo no menor. -/
+inductive MasGravosaQue : List TramoEscala → List TramoEscala → Prop
+  | /-- Dos tablas vacías se comparan trivialmente. -/
+    nulas : MasGravosaQue [] []
+  | /-- La relación pasa del primer tramo al resto de la tabla. -/
+    paso (nueva anterior : TramoEscala) (ns as : List TramoEscala) :
+      anterior.hasta = nueva.hasta →
+      anterior.cuotaPrevia < nueva.cuotaPrevia →
+      anterior.tipoPB ≤ nueva.tipoPB →
+      MasGravosaQue ns as → MasGravosaQue (nueva :: ns) (anterior :: as)
+
+/-- Si una tabla es tramo a tramo más gravosa que otra, su cuota supera la de la otra en toda base que
+alcance el tramo en que se detiene el recorrido: las dos se detienen en el mismo tramo —las bases de
+arranque coinciden— y la cuota acumulada de ese tramo es estrictamente mayor en la primera, con un tipo
+que no es menor. -/
+theorem aplicarEscala_go_masGravosa (b : Centimos) :
+    ∀ (ns as : List TramoEscala) (n a : TramoEscala), MasGravosaQue ns as →
+      a.hasta = n.hasta → a.cuotaPrevia < n.cuotaPrevia → a.tipoPB ≤ n.tipoPB →
+      aplicarEscala.go b (some a) as < aplicarEscala.go b (some n) ns := by
+  intro ns
+  induction ns with
+  | nil =>
+    intro as n a hmas hh hcuota htipo
+    cases hmas with
+    | nulas =>
+      rw [aplicarEscala.go]
+      rw [aplicarEscala.go]
+      rw [← hh]
+      have hpb : aplicarPB (b - a.hasta) a.tipoPB ≤ aplicarPB (b - a.hasta) n.tipoPB :=
+        Nat.div_le_div_right (Nat.mul_le_mul_left _ htipo)
+      exact Nat.add_lt_add_of_lt_of_le hcuota hpb
+  | cons n' ns' ih =>
+    intro as n a hmas hh hcuota htipo
+    cases hmas with
+    | paso _nv an _nr arest h1 h2 h3 htail =>
+      rw [aplicarEscala.go]
+      rw [aplicarEscala.go]
+      rw [← h1]
+      by_cases hcond : an.hasta ≤ b
+      · rw [ite_eq_left hcond, ite_eq_left hcond]
+        exact ih arest n' an htail h1 h2 h3
+      · rw [ite_eq_right hcond, ite_eq_right hcond]
+        rw [← hh]
+        have hpb : aplicarPB (b - a.hasta) a.tipoPB ≤ aplicarPB (b - a.hasta) n.tipoPB :=
+          Nat.div_le_div_right (Nat.mul_le_mul_left _ htipo)
+        exact Nat.add_lt_add_of_lt_of_le hcuota hpb
+
+/-- Reducción de `aplicarEscala` cuando la base alcanza el segundo tramo: el recorrido deja atrás el
+primer tramo y arranca del segundo con su cuota acumulada. -/
+theorem aplicarEscala_desdeElSegundoTramo (e : List TramoEscala) (b : Centimos)
+    (t u : TramoEscala) (r : List TramoEscala) (he : e = t :: u :: r) (ht : t.hasta = 0)
+    (hu : u.hasta = euros 12000) (hb : euros 12000 ≤ b) :
+    aplicarEscala e b = aplicarEscala.go b (some u) r := by
+  rw [he]
+  show aplicarEscala.go b none (t :: u :: r) = aplicarEscala.go b (some u) r
+  rw [aplicarEscala.go]
+  rw [ite_eq_left (by rw [ht]; exact Nat.zero_le b)]
+  rw [aplicarEscala.go]
+  rw [ite_eq_left (by rw [hu]; exact hb)]
+
+/-- [Valencia 2] La escala de 2025 es tramo a tramo más gravosa que la de la tabla sustituida desde el
+segundo tramo: cada cuota íntegra acumulada supera la suya —2.280,00 € frente a 2.226 € en el segundo
+tramo, 47.700,00 € frente a 47.114 € en el último— y los tipos de esos nueve tramos también son
+mayores, que es lo que necesita `laCuotaValencianaDeUnaBasePositivaSuperaLaDeLaTablaSustituida`. -/
+theorem tramosComparadosDeValencia :
+    MasGravosaQue
+      [ ⟨euros 22000, euros 2280, 1500⟩, ⟨euros 32000, euros 3780, 1750⟩
+      , ⟨euros 42000, euros 5530, 2000⟩, ⟨euros 52000, euros 7530, 2250⟩
+      , ⟨euros 62000, euros 9780, 2500⟩, ⟨euros 72000, euros 12280, 2650⟩
+      , ⟨euros 100000, euros 19700, 2750⟩, ⟨euros 150000, euros 33450, 2850⟩
+      , ⟨euros 200000, euros 47700, 2950⟩ ]
+      [ ⟨euros 22000, euros 2226, 1460⟩, ⟨euros 32000, euros 3686, 1700⟩
+      , ⟨euros 42000, euros 5386, 1940⟩, ⟨euros 52000, euros 7326, 2190⟩
+      , ⟨euros 62000, euros 9516, 2440⟩, ⟨euros 72000, euros 11956, 2610⟩
+      , ⟨euros 100000, euros 19264, 2735⟩, ⟨euros 150000, euros 32939, 2835⟩
+      , ⟨euros 200000, euros 47114, 2935⟩ ] := by
+  refine .paso _ _ _ _ (by decide) (by decide) (by decide)
+    (.paso _ _ _ _ (by decide) (by decide) (by decide)
+      (.paso _ _ _ _ (by decide) (by decide) (by decide)
+        (.paso _ _ _ _ (by decide) (by decide) (by decide)
+          (.paso _ _ _ _ (by decide) (by decide) (by decide)
+            (.paso _ _ _ _ (by decide) (by decide) (by decide)
+              (.paso _ _ _ _ (by decide) (by decide) (by decide)
+                (.paso _ _ _ _ (by decide) (by decide) (by decide)
+                  (.paso _ _ _ _ (by decide) (by decide) (by decide) .nulas))))))))
+
+/-- [Valencia 2] Los once tipos de la escala de 2025 superan a los de la tabla sustituida: 900 frente a
+880 en el primer tramo y 2950 frente a 2935 en el último, con diferencias de quince a sesenta centésimas
+de punto. Es la comparación que `MasGravosaQue` no alcanza en el primer tramo, donde las dos cuotas
+íntegras previas son cero y la relación exige que una supere a la otra. -/
+example : (escalaAutonomicaValencia.zip escalaValenciaDeLaTablaSustituida).all
+    (fun (n, a) => a.tipoPB < n.tipoPB) = true := by decide
+
+/-- [Valencia 2] La cuota valenciana de una base liquidable general de al menos 12.000 € es estrictamente
+mayor con la escala de 2025 que con la tabla de contraste de 2026 que el módulo transcribía: la reforma
+de la Ley 9/2022 sube la cuota en todos los tramos a partir del segundo, que es donde se detiene el
+recorrido de una base de 12.000 € o más.
+
+La hipótesis de los 12.000 € no es un límite de la norma, sino del truncamiento al céntimo del modelo:
+en el primer tramo la diferencia es de veinte centésimas de punto y puede no llegar a un céntimo. Caso:
+una base de 1,50 € da 13 céntimos con las dos tablas —150 × 900 y 150 × 880, los dos divididos por
+10.000 dan 13—, mientras que una base de 6.000 € da 540,00 € con la escala de 2025 y 528,00 € con la de
+contraste. -/
+theorem laCuotaValencianaDeUnaBasePositivaSuperaLaDeLaTablaSustituida (b : Centimos)
+    (h : euros 12000 ≤ b) :
+    cuotaEscala escalaValenciaDeLaTablaSustituida b 0 < cuotaEscala escalaAutonomicaValencia b 0 := by
+  have hSustituida : aplicarEscala escalaValenciaDeLaTablaSustituida 0 = 0 := by decide
+  have hVigente : aplicarEscala escalaAutonomicaValencia 0 = 0 := by decide
+  have hSustituida' := aplicarEscala_desdeElSegundoTramo escalaValenciaDeLaTablaSustituida b
+    ⟨euros 0, euros 0, 880⟩ ⟨euros 12000, euros 1056, 1170⟩ _ rfl rfl rfl h
+  have hVigente' := aplicarEscala_desdeElSegundoTramo escalaAutonomicaValencia b
+    ⟨euros 0, euros 0, 900⟩ ⟨euros 12000, euros 1080, 1200⟩ _ rfl rfl rfl h
+  unfold cuotaEscala
+  rw [hSustituida, hVigente, Nat.sub_zero, Nat.sub_zero]
+  rw [hSustituida', hVigente']
+  exact aplicarEscala_go_masGravosa b _ _ _ _ tramosComparadosDeValencia
+    (by decide) (by decide) (by decide)
+
+/-- [Valencia 2] El truncamiento al céntimo deja las dos tablas iguales en una base de 1,50 €: 13
+céntimos con el 9,00 % y con el 8,80 %. Es el caso que obliga a la hipótesis del teorema anterior y
+no una diferencia de la norma. -/
+example : cuotaEscala escalaValenciaDeLaTablaSustituida (eurosConCentimos 1 50) 0 =
+    cuotaEscala escalaAutonomicaValencia (eurosConCentimos 1 50) 0 := by decide
 
 /-! ## Mínimos y deducciones de las parametrizaciones -/
 
@@ -739,7 +1287,9 @@ theorem minimosDeAndalucia :
 
 /-- [Valencia 2 bis] El mínimo del contribuyente valenciano es 6.105 €, un 10 % sobre el mínimo estatal
 de 5.550 €, en uso de la competencia que el art. 46.1.a) de la Ley 22/2009 atribuye a las comunidades
-sobre el importe del mínimo personal y familiar. -/
+sobre el importe del mínimo personal y familiar. El importe no sale de la escala del art. 2 —que cambió
+en 2023— sino del art. 2 bis, añadido por el Decreto-ley 14/2022, de modo que la reforma de la escala no
+lo altera. -/
 theorem minimoDeValencia :
     parametrosValencia.minimoContribuyente = euros 6105
       ∧ parametrosValencia.minimoContribuyente = euros 5550 + euros 555 := by decide
@@ -807,6 +1357,145 @@ theorem deduccionDeValencia :
 250 €. -/
 theorem deduccionesDeGalicia :
     (parametrosGalicia.deducciones.map (·.importe)).sum = euros 550 := by decide
+
+/-! ### Mínimos por ascendientes y por discapacidad de las cinco parametrizaciones
+
+Los casos siguientes comprueban con el kernel las cuantías autonómicas de los arts. 59 y 60 de la LIRPF
+en las cinco comunidades: las que los sustituyen y las que no. -/
+
+/-- [LIRPF 59] [Ley22/2009 46.1.a)] [Madrid 2 ter] Madrid suma 1.234,26 € por cada ascendiente a cargo y
+1.502,58 € más por cada uno que supera los 75 años: con una madre de 80 años son 2.736,84 €, con una de
+70 años solo 1.234,26 € y sin ascendientes no suma nada. -/
+theorem ascendientesDeMadrid :
+    parametrosMadrid.minimoPorAscendientesAutonomico 1 (ascendientesMayoresDe75 [80]) =
+        eurosConCentimos 2736 84
+      ∧ parametrosMadrid.minimoPorAscendientesAutonomico 1 (ascendientesMayoresDe75 [70]) =
+          eurosConCentimos 1234 26
+      ∧ parametrosMadrid.minimoPorAscendientesAutonomico 0 0 = 0 := by decide
+
+/-- [LIRPF 59] [LIRPF 74.1.2.º] La madre de 80 años entra en el mínimo personal y familiar con sus
+2.736,84 €, de modo que el mínimo madrileño pasa de 5.956,65 € a 8.693,49 €. -/
+theorem laMadreDeOchentaEnMadrid :
+    parametrosMadrid.minimoPersonalYFamiliarAutonomico 0 0
+        { ascendientes := 1, ascendientesMayoresDe75 := ascendientesMayoresDe75 [80] } =
+      eurosConCentimos 8693 49 := by decide
+
+/-- [LIRPF 60] [Ley22/2009 46.1.a)] [Galicia 4 bis] Galicia con un contribuyente de discapacidad del 70
+por ciento —grado igual o superior al 65— y ayuda de terceras personas suma 9.387 € más 3.129 €, es
+decir 12.516 €. -/
+theorem discapacidadDelContribuyenteEnGalicia :
+    parametrosGalicia.minimoPorDiscapacidadAutonomico
+        { grado := .grado65OMas, ayudaDeTercerasPersonas := true } 0 0 = euros 12516 := by decide
+
+/-- [LIRPF 60.2] [Galicia 4 bis] Los familiares con discapacidad se cuentan aparte del contribuyente: en
+Galicia dos ascendientes o descendientes con discapacidad, uno de ellos con el grado del 65 por ciento,
+suman 9.387 € más 3.129 €. -/
+theorem familiaresConDiscapacidadEnGalicia :
+    parametrosGalicia.minimoPorDiscapacidadAutonomico {} 2 1 = euros 9387 + euros 3129 := by decide
+
+/-- [LIRPF 60.1] [LIRPF 60.3] [Ley22/2009 46.2.e)] [Madrid 2 quáter] La condición de persona con
+discapacidad y el grado del 65 por ciento son los del gravamen estatal: sin discapacidad Madrid no suma
+nada, con el grado del 33 por ciento suma 3.219,81 € y con el del 70, 9.659,44 € más los 3.219,81 € de
+gastos de asistencia. -/
+theorem laDiscapacidadSeMideConLaReglaEstatal :
+    parametrosMadrid.minimoPorDiscapacidadAutonomico {} 0 0 = 0
+      ∧ parametrosMadrid.minimoPorDiscapacidadAutonomico { grado := .grado33 } 0 0 =
+          eurosConCentimos 3219 81
+      ∧ parametrosMadrid.minimoPorDiscapacidadAutonomico { grado := .grado65OMas } 0 0 =
+          eurosConCentimos 12879 25 := by decide
+
+/-- [LIRPF 56.3] El mínimo de un contribuyente sin cargas familiares no cambia respecto de las
+parametrizaciones anteriores a este cambio: 5.956,65 € en Madrid y 5.789 € en Galicia, con la instancia
+vacía de `DatosFamiliaresAutonomicos` implícita y explícita. -/
+theorem elMinimoSinCargasNoCambia :
+    parametrosMadrid.minimoPersonalYFamiliarAutonomico 0 0 = eurosConCentimos 5956 65
+      ∧ parametrosGalicia.minimoPersonalYFamiliarAutonomico 0 0 = euros 5789
+      ∧ parametrosMadrid.minimoPersonalYFamiliarAutonomico 0 0 (datos := {}) =
+          eurosConCentimos 5956 65 := by decide
+
+/-- [LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] [Valencia 2 bis] La Comunidad Valenciana también sustituye
+los dos mínimos: 1.265 € por ascendiente con 1.540 € más si supera los 75 años y 3.300 € por
+discapacidad, 9.900 € con el grado del 65 por ciento más los 3.300 € de gastos de asistencia. -/
+theorem ascendientesYDiscapacidadEnValencia :
+    parametrosValencia.minimoPorAscendientesAutonomico 1 1 = euros 1265 + euros 1540
+      ∧ parametrosValencia.minimoPorAscendientesAutonomico 1 (ascendientesMayoresDe75 [75]) =
+          euros 1265
+      ∧ parametrosValencia.minimoPorDiscapacidadAutonomico { grado := .grado65OMas } 0 0 =
+          euros 9900 + euros 3300 := by decide
+
+/-- [LIRPF 59] [LIRPF 60] [Ley22/2009 46.1.a)] [Andalucía 23 bis] Andalucía sustituye los dos mínimos con
+1.200 € por ascendiente —1.460 € más si supera los 75 años— y 3.130 € por discapacidad, también para
+cada familiar. -/
+theorem ascendientesYDiscapacidadEnAndalucia :
+    parametrosAndalucia.minimoPorAscendientesAutonomico 1 1 = euros 1200 + euros 1460
+      ∧ parametrosAndalucia.minimoPorDiscapacidadAutonomico { grado := .grado33 } 1 0 =
+          euros 3130 + euros 3130 := by decide
+
+/-- [Ley22/2009 46.1.a)] [LIRPF 59] [LIRPF 60] [Cataluña 611-2] Cataluña no sustituye los mínimos por
+ascendientes ni por discapacidad, de modo que el modelo aplica los importes del gravamen estatal. -/
+theorem catalunaAplicaLosMinimosEstatales :
+    parametrosCataluna.minimoPorAscendientesAutonomico 2 1 =
+        Minimos.minimoPorAscendientes [{ edad := 70 }, { edad := 80 }]
+      ∧ parametrosCataluna.minimoPorDiscapacidadAutonomico { grado := .grado65OMas } 0 0 =
+          Minimos.minimoPorDiscapacidadDelContribuyente { grado := .grado65OMas } := by decide
+
+/-- [LIRPF 60.2] [Ley22/2009 46.1.a)] [Madrid 2 quáter] El incremento por gastos de asistencia de los
+familiares se suma por cada uno que lo acredita, con la misma cuantía que el del contribuyente: en Madrid
+un hijo con el grado del 70 por ciento y ayuda de terceras personas aporta 9.659,44 € más 3.219,81 €, y
+sin ayuda de terceras personas los 9.659,44 €. -/
+theorem losGastosDeAsistenciaDeLosFamiliaresEnMadrid :
+    parametrosMadrid.minimoPorDiscapacidadAutonomico {} 1 1 1 = eurosConCentimos 12879 25
+      ∧ parametrosMadrid.minimoPorDiscapacidadAutonomico {} 1 1 0 = eurosConCentimos 9659 44 := by
+  decide
+
+/-- [LIRPF 60.2] [Ley22/2009 46.1.a)] [Galicia 4 bis] El gasto de asistencia de los familiares no depende
+del grado del 65 por ciento: en Galicia dos hijos con discapacidad —uno con el grado del 70 por ciento y
+ayuda de terceras personas, otro con el grado del 40 por ciento y movilidad reducida— suman 9.387 € más
+3.129 € del primero y 3.129 € más 3.129 € del segundo. -/
+theorem losGastosDeAsistenciaDeLosFamiliaresEnGalicia :
+    parametrosGalicia.minimoPorDiscapacidadAutonomico {} 2 1 2 = euros 18774 := by decide
+
+/-- [LIRPF 60.2] [Andalucía 23 bis] Un familiar con el grado del 33 por ciento y movilidad reducida
+aporta su mínima de 3.130 € más los 3.130 € de gastos de asistencia, sin llegar a la cuantía del 65 por
+ciento. -/
+theorem elGradoDelTreintaYTresConMovilidadSumaElGasto :
+    parametrosAndalucia.minimoPorDiscapacidadAutonomico {} 1 0 1 = euros 6260
+      ∧ parametrosAndalucia.minimoPorDiscapacidadAutonomico {} 1 0 0 = euros 3130 := by decide
+
+/-- [LIRPF 60.1] [LIRPF 60.2] [LIRPF 74.1.2.º] [Madrid 2 quáter] Los gastos de asistencia de los
+familiares entran en el mínimo personal y familiar: un contribuyente madrileño con un hijo con
+discapacidad del 33 por ciento y movilidad reducida suma 5.956,65 € del mínimo del contribuyente, más
+2.575,85 € por el hijo, más 3.219,81 € de su mínimo por discapacidad y 3.219,81 € de gastos de
+asistencia. -/
+theorem elHijoConMovilidadEnElMinimoMadrileno :
+    parametrosMadrid.minimoPersonalYFamiliarAutonomico 1 0
+        { familiaresConDiscapacidad := 1, familiaresConGastosDeAsistencia := 1 } =
+      eurosConCentimos 14972 12 := by decide
+
+/-- [Ley22/2009 46.2.e)] [LIRPF 57.2] [LIRPF 61] El umbral de edad es el mismo en las dos capas: la
+edad que fija la regla compartida de `Minimos` es la que enciende el incremento del mínimo del
+contribuyente en las cinco comunidades —65 años, y 75 para el segundo— y un año antes no lo enciende, sin
+que ninguna parametrización pueda desplazarlo, porque el art. 46.2.e) de la Ley 22/2009 veda a la
+comunidad regular las normas de aplicación del art. 61. -/
+theorem elUmbralDeEdadEsElMismoEnLasDosCapas :
+    lasCincoComunidades.all (fun p =>
+      (p.minimoDelContribuyenteDeEdad (Minimos.edadDelIncremento 65) ==
+          p.minimoContribuyente + p.incrementoMayorDe65) &&
+      (p.minimoDelContribuyenteDeEdad (Minimos.edadDelIncremento 65 - 1) ==
+        p.minimoContribuyente) &&
+      (p.minimoDelContribuyenteDeEdad (Minimos.edadDelIncremento 75) ==
+          p.minimoContribuyente + p.incrementoMayorDe65 + p.incrementoMayorDe75)) = true := by
+  decide
+
+/-- [LIRPF 60.2] Un familiar más que acredita gastos de asistencia nunca rebaja el mínimo por
+discapacidad autonómico. -/
+theorem elGastoDeAsistenciaNoRebajaElMinimo (p : ParametrosIRPFAutonomico)
+    (d : Minimos.Discapacidad) (f f65 g : Nat) :
+    p.minimoPorDiscapacidadAutonomico d f f65 g
+      ≤ p.minimoPorDiscapacidadAutonomico d f f65 (g + 1) := by
+  unfold ParametrosIRPFAutonomico.minimoPorDiscapacidadAutonomico
+  exact Nat.add_le_add_left
+    (Nat.mul_le_mul (Nat.le_succ g) (Nat.le_refl p.incrementoGastosDeAsistenciaFamiliar)) _
 
 example : parametrosMadrid.ejercicio = 2025 := by decide
 example : parametrosValencia.comunidad = ComunidadAutonoma.comunitatValenciana := by decide
@@ -1029,7 +1718,7 @@ theorem madridTributaMenosQueCataluna :
     LaCuotaEsMenorQue parametrosMadrid parametrosCataluna (euros 30000) 1 0 := by decide
 
 /-- [LIRPF 74.1.2.º], [Madrid 1], [Valencia 2] Con 30.000 € de base general y un descendiente, Madrid
-tributa menos que la Comunidad Valenciana, cuya escala llega al 29,35 %. -/
+tributa menos que la Comunidad Valenciana, cuya escala llega al 29,50 %: 2.421,67 € frente a 2.692,95 €. -/
 theorem madridTributaMenosQueValencia :
     LaCuotaEsMenorQue parametrosMadrid parametrosValencia (euros 30000) 1 0 := by decide
 
@@ -1084,12 +1773,12 @@ theorem madridEsLaMasBarataConSesentaMil :
       some (ComunidadAutonoma.madrid, eurosConCentimos 7475 15) := by decide
 
 /-- [LIRPF 74.1.2.º] Con 150.000 € de base general y un descendiente, la comunidad más barata de las
-cinco sigue siendo Madrid, con 25.925,15 €, y la más cara es la Comunidad Valenciana. -/
+cinco sigue siendo Madrid, con 25.925,15 €, y la más cara es la Comunidad Valenciana, con 32.662,95 €. -/
 theorem madridEsLaMasBarataYValenciaLaMasCara :
     comunidadConLaCuotaMenor lasCincoComunidades (euros 150000) 1 0 =
         some (ComunidadAutonoma.madrid, eurosConCentimos 25925 15)
       ∧ cuotaGeneralDeLaUnidadFamiliar parametrosValencia (euros 150000) 1 0 =
-          eurosConCentimos 32169 44 := by decide
+          eurosConCentimos 32662 95 := by decide
 
 /-- [LIRPF 74.1.2.º] La comunidad más barata de las cinco no cambia al aumentar de un descendiente a
 dos: el orden de las cuotas es el mismo con las dos unidades familiares. -/
@@ -1119,6 +1808,12 @@ módulos. Como ya lo usan dos árboles (`FinanciacionCCAA/` y `Territorial/`), e
 corresponde según la regla 7 de `AGENTS.md` es `Nucleo/`: conviene moverlo a un `Nucleo/CCAA.lean` del
 que importen los dos. Mientras no se haga, este módulo mantiene la dependencia de
 `LeyEspanola.FinanciacionCCAA.Tipos`, que no crea ciclo de imports.
+
+`MasGravosaQue` y `aplicarEscala_go_masGravosa` no dicen nada de una comunidad concreta: comparan dos
+tablas escalonadas cualesquiera y son, por tanto, lemas sobre `aplicarEscala`. Su sitio es
+`LeyEspanola/IRPF/CuotaYEscalas.lean`, junto a `aplicarEscala_en_tramo` y `escalaCoherente`, del que este
+módulo ya importa. Se dejan aquí porque la regla 1 de `AGENTS.md` no permite editar ese árbol desde esta
+tarea; cuando se muevan, la comparación de la escala valenciana los importará sin cambiar de significado.
 -/
 
 end LeyEspanola.Territorial.IRPFAutonomico

@@ -136,8 +136,9 @@ Simplificaciones:
   arts. 1 a 13 de la Ley 8/2013 castellano-manchega ([Castilla-La Mancha 13 bis]), arts. 2 y siguientes
   del texto refundido extremeño ([Extremadura 1]) y art. 1 del murciano ([Murcia 2]).
 * Los mínimos por ascendientes y por discapacidad de Canarias no se modelan: el mínimo personal y
-  familiar que aquí se calcula es el del contribuyente más el de descendientes, igual que en el módulo
-  base, que tampoco los parametriza en Madrid ni en la Comunidad Valenciana.
+  familiar que aquí se calcula es el del contribuyente más el de descendientes, porque los campos de
+  ascendientes y de discapacidad de la parametrización canaria se dejan en cero, aunque el módulo base
+  ya los parametrice para las cinco comunidades que cubre.
   Caso: un contribuyente canario con un ascendiente de 80 años a su cargo no suma los 1.162 € más
   1.414 € que el apartado tres del art. 18 quater fija para ese ascendiente.
   Fuente: [Canarias 18 quater], apartados 3 y 4.
@@ -945,20 +946,21 @@ theorem madridEsLaMasBarataDeLasDiez :
   decide
 
 /-- [LIRPF 74.1.2.º] Con 150.000 € y un descendiente, Madrid es la más barata de las diez
-—25.925,15 €— y la Comunidad Valenciana la más cara, con 32.169,44 €. -/
+—25.925,15 €— y la Comunidad Valenciana la más cara, con 32.662,95 €. -/
 theorem madridYValenciaSonLosExtremosDeLasDiez :
     comunidadConLaCuotaMenor lasDiezComunidades (euros 150000) 1 0 =
         some (ComunidadAutonoma.madrid, eurosConCentimos 25925 15)
       ∧ comunidadConLaCuotaMayor lasDiezComunidades (euros 150000) 1 0 =
-          some (ComunidadAutonoma.comunitatValenciana, eurosConCentimos 32169 44) := by
+          some (ComunidadAutonoma.comunitatValenciana, eurosConCentimos 32662 95) := by
   decide
 
 /-- [LIRPF 74.1.2.º] Con 12.000 € y un descendiente, la más barata de las diez es la Comunidad
-Valenciana, con 286,44 €, y la más cara Balears, con 409,50 €: en las bases bajas manda el primer
-tramo y no el tipo máximo. -/
+Valenciana, con 292,95 €, y la más cara Balears, con 409,50 €: en las bases bajas manda el primer
+tramo y no el tipo máximo, y con el 9,00 % de la escala de 2025 Valencia queda 1,79 € por debajo de
+Madrid. -/
 theorem valenciaEsLaMasBarataConDoceMilYBalearsLaMasCara :
     comunidadConLaCuotaMenor lasDiezComunidades (euros 12000) 1 0 =
-        some (ComunidadAutonoma.comunitatValenciana, eurosConCentimos 286 44)
+        some (ComunidadAutonoma.comunitatValenciana, eurosConCentimos 292 95)
       ∧ comunidadConLaCuotaMayor lasDiezComunidades (euros 12000) 1 0 =
           some (ComunidadAutonoma.illesBalears, eurosConCentimos 409 50) := by
   decide

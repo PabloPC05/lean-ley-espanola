@@ -53,13 +53,14 @@ Formalizado:
 
 * el vocabulario común de la capa autonómica de deducciones: la clase de deducción
   (`ClaseDeduccion`), la categoría de familia numerosa (`CategoriaFamiliaNumerosa`), los datos del
-  contribuyente que las normas comprueban (`Sujeto`) y la **variante** de una deducción (`Variante`):
-  el porcentaje sobre el gasto acreditado, la cuantía por unidad, el tope anual —con el tope propio de
-  la tributación conjunta—, la edad mínima y máxima, los límites de base imponible total, de base
-  imponible general y de base imponible del ahorro, el mínimo de gasto sobre la base, la categoría de
-  familia numerosa exigida y las demás condiciones subjetivas (residencia en municipio pequeño o en
-  concejo en riesgo de despoblamiento, progenitores que trabajan, grado de discapacidad, ausencia de
-  actividad laboral y edad de los descendientes a cargo);
+  contribuyente que las normas comprueban (`Sujeto`, con los contribuyentes que comparten la deducción
+  cuando el tope es de la unidad familiar) y la **variante** de una deducción (`Variante`): el
+  porcentaje sobre el gasto acreditado, la cuantía por unidad, el tope anual —con el tope propio de la
+  tributación conjunta y la marca de si es un tope por unidad familiar—, la edad mínima y máxima, los
+  límites de base imponible total, de base imponible general y de base imponible del ahorro, el mínimo
+  de gasto sobre la base, la categoría de familia numerosa exigida y las demás condiciones subjetivas
+  (residencia en municipio pequeño o en concejo en riesgo de despoblamiento, progenitores que trabajan,
+  grado de discapacidad, ausencia de actividad laboral y edad de los descendientes a cargo);
 * la aplicabilidad de una variante (`Variante.cumple`, con su predicado `Variante.Cumple` y su
   instancia `Decidable`) y su importe (`Variante.importe`), con el tope aplicado sobre el bruto
   —cuantía por unidad más porcentaje del gasto—;
@@ -85,20 +86,25 @@ Simplificaciones:
 
 * Las deducciones se reciben ya parametrizadas y **no se comprueban los requisitos documentales**
   (empadronamiento, contrato de arrendamiento, inscripción en guardería autorizada, título de familia
-  numerosa expedido por la autoridad competente, prorrateo entre los dos progenitores cuando los hijos
-  conviven con ambos).
+  numerosa expedido por la autoridad competente, reparto del gasto entre los dos progenitores cuando
+  los hijos conviven con ambos; el tope que se fija por unidad familiar sí se reparte, como explica la
+  simplificación de los topes).
   Caso: la deducción canaria por gastos de custodia del art. 12 exige guardería «autorizada para su
   apertura y funcionamiento»; el modelo aplica el 18 por 100 sobre el gasto que se le pasa en
   `gastosGuarderia` sin comprobar la autorización.
   Fuente: [Canarias] arts. 10 a 15 y las demás normas autonómicas citadas en cada instancia.
-* El tope anual se aplica a la **deducción entera del contribuyente** y no por cada hijo, porque el
-  sujeto lleva un único importe de gasto. Las normas que fijan el tope por hijo —la guardería de Illes
-  Balears, Canarias y La Rioja— y las que lo fijan por unidad familiar —la de Extremadura— se modelan
-  igual.
+* El tope anual que la norma fija **por hijo** se aplica a la **deducción entera del contribuyente** y
+  no por cada hijo, porque el sujeto lleva un único importe de gasto; el que la norma fija **por unidad
+  familiar** se reparte entre los contribuyentes con derecho a la deducción
+  (`Variante.topePorUnidadFamiliar` y `Sujeto.contribuyentesConDerecho`), porque el sujeto representa a
+  uno solo de ellos, y no se reparte en tributación conjunta, que es una sola declaración.
   Caso: dos hijos en guardería con 1.000 € de gasto cada uno en La Rioja dan 400 € con el tope
-  modelado —el 20 por 100 de los 2.000 €— y 800 € si el tope de 600 € se aplicara a cada hijo.
+  modelado —el 20 por 100 de los 2.000 €— y 800 € si el tope de 600 € se aplicara a cada hijo; los dos
+  progenitores extremeños que declaran por separado con 3.000 € de guardería deducen 200 € cada uno y
+  400 € entre los dos, no 400 € cada uno.
   Fuente: [La Rioja] (deducción por gastos en escuelas infantiles de hijos de 0 a 3 años, con el límite
-  de 600 € anuales por hijo) y [Extremadura] (límite de 400 € por unidad familiar).
+  de 600 € anuales por hijo) y [Extremadura 6] (límite de 400 € «por unidad familiar», prorrateado
+  entre los contribuyentes con derecho a la deducción por los mismos descendientes).
 * La edad que comprueban las normas es la del **devengo** (31 de diciembre) y el modelo la recibe en
   `Sujeto.edad`; el campo `Variante.edadMaxima` es la edad máxima **cumplida** —35 para «menores de 36
   años», 29 para «menores de 30»—, y `Variante.edadMinima` la mínima cumplida.
@@ -196,8 +202,8 @@ Duda:
 No formalizado:
 
 - Los requisitos no cuantitativos de las deducciones (empadronamiento, contrato de arrendamiento,
-  guardería autorizada, título de familia numerosa, prorrateo entre progenitores) no formalizados: se
-  citan en la primera simplificación y el modelo recibe el sujeto ya calificado.
+  guardería autorizada, título de familia numerosa, reparto del gasto entre los dos progenitores) no
+  formalizados: se citan en la primera simplificación y el modelo recibe el sujeto ya calificado.
 - Las deducciones autonómicas de estas diez comunidades distintas de las cuatro familias modeladas
   (vivienda habitual, material escolar, libros de texto, donativos, obras de rehabilitación,
   discapacidad, acogimiento, cuidados de ascendientes, traslado de residencia, municipios en riesgo de
@@ -243,14 +249,23 @@ No formalizado:
   concede igualmente porque el sujeto no declara la ayuda.
   Fuente: [Illes Balears] art. 6 ter.8.
 - Los colectivos de las deducciones por arrendamiento que no se reducen a la edad ni a la categoría de
-  familia numerosa —familias monoparentales y mujeres víctimas de violencia de género en [Asturias]
-  art. 7.3, personas con discapacidad y trabajadores autónomos en [Illes Balears] arts. 3 bis.3 y 6 bis.6,
-  y «menos de cuarenta años y con dos o más hijos incluidos en su mínimo familiar» en [Cantabria]
-  art. 2.1.a)— no formalizados: `Sujeto` no lleva esas condiciones y añadirlas exigiría un campo por
-  colectivo en cada instancia.
+  familia numerosa —la familia monoparental de [Extremadura] art. 9.1.a) 2.ª, las familias monoparentales y
+  las mujeres víctimas de violencia de género en [Asturias] art. 7.3, personas con discapacidad y
+  trabajadores autónomos en [Illes Balears] arts. 3 bis.3 y 6 bis.6, y «menos de cuarenta años y con dos o
+  más hijos incluidos en su mínimo familiar» en [Cantabria] art. 2.1.a)— no formalizados: `Sujeto` no lleva
+  esas condiciones y añadirlas exigiría un campo por colectivo en cada instancia.
   Caso: una familia monoparental asturiana de 45 años no residente en concejo en riesgo de
   despoblamiento deduce 1.500 € por el art. 7.3; el modelo le concede 500 €, el tramo general del 7.1.
-  Fuente: [Asturias] art. 7.3, [Illes Balears] art. 3 bis.3 y [Cantabria] art. 2.1.a).
+  Fuente: [Extremadura] art. 9.1.a) 2.ª, [Asturias] art. 7.3, [Illes Balears] art. 3 bis.3 y [Cantabria]
+  art. 2.1.a).
+- El reparto del importe de la deducción entre los contribuyentes con derecho sobre los mismos bienes
+  ([Extremadura 9.3]: «su importe se prorrateará entre ellos por partes iguales») no formalizado más allá
+  del tope por unidad familiar del art. 6: el modelo reparte el tope (`Variante.topePorUnidadFamiliar`) y
+  recibe en `Sujeto.gastoAlquiler` el alquiler que acredita cada declarante.
+  Caso: dos hermanos extremeños que alquilan juntos su vivienda habitual por 5.000 € y declaran por
+  separado se reparten el tope de 1.000 € y deducen 500 € cada uno; el modelo da 1.000 € a quien declara
+  el gasto y 0 al otro.
+  Fuente: [Extremadura 9.3].
 - La aplicación de las deducciones sobre la cuota íntegra autonómica en el orden y con los límites del
   art. 77.1.b) y 77.2 de la LIRPF no formalizada más allá de `cuotaTrasDeducciones`: la comprobación del
   límite conjunto de las deducciones de los arts. 68 y 69 corresponde a `LeyEspanola.IRPF.Deducciones`.
@@ -307,6 +322,12 @@ structure Sujeto where
   baseImponibleAhorro : Centimos := 0
   /-- El contribuyente tributa conjuntamente con su unidad familiar (art. 82 LIRPF). -/
   tributacionConjunta : Bool := false
+  /-- Contribuyentes de la misma unidad familiar que tienen derecho a la deducción por los mismos
+  descendientes y que la aplican cada uno en su declaración: `2` cuando los dos progenitores declaran
+  por separado el gasto de los mismos hijos, `1` cuando la unidad familiar presenta una sola declaración.
+  Reparte los topes que la norma fija por unidad familiar ([Extremadura 6]: 400 €); el reparto del
+  importe entre los cotitulares de los mismos bienes ([Extremadura 9.3]) no se modela. -/
+  contribuyentesConDerecho : Nat := 1
   /-- Cantidades satisfechas en el período por el arrendamiento de la vivienda habitual. -/
   gastoAlquiler : Centimos := 0
   /-- Cantidades satisfechas en el período por la custodia del hijo en guardería o centro infantil. -/
@@ -358,6 +379,10 @@ structure Variante where
   limite : Option Centimos := none
   /-- Tope anual propio de la tributación conjunta, si la norma lo eleva; `none` = rige `limite`. -/
   limiteConjunta : Option Centimos := none
+  /-- El tope se fija por unidad familiar y no por contribuyente: cuando más de un contribuyente tiene
+  derecho a la deducción por los mismos descendientes o bienes, el tope se reparte entre ellos
+  ([Extremadura 6]: 400 € por unidad familiar). -/
+  topePorUnidadFamiliar : Bool := false
   /-- Edad máxima cumplida del contribuyente al devengo; `none` = sin límite de edad. -/
   edadMaxima : Option Nat := none
   /-- Edad mínima cumplida del contribuyente al devengo; `none` = sin mínimo de edad. -/
@@ -459,9 +484,11 @@ example : minCentimos (euros 600) (euros 459) = euros 459 := by decide
 /-- ¿Cumple la variante sus requisitos para este gasto y este contribuyente? Se comprueban el gasto
 acreditado, la edad, la base imponible —con su límite propio en tributación conjunta, y por separado su
 parte general y su parte del ahorro cuando la norma las limita por separado—, el mínimo de gasto sobre la
-base, la categoría de familia numerosa y las demás condiciones subjetivas. La conjunción se ordena de modo
-que la primera condición sea la del gasto, para que un alquiler o una guardería no acreditados descarten
-la variante sin mirar el resto. -/
+base, la categoría de familia numerosa y las demás condiciones subjetivas. El límite de base imponible
+individual solo rige en declaración individual: en conjunta rige el que la norma fija para esa
+modalidad, aunque la base supere el individual, como hace `TablaNacimiento.cumpleBaseMaxima`. La
+conjunción se ordena de modo que la primera condición sea la del gasto, para que un alquiler o una
+guardería no acreditados descarten la variante sin mirar el resto. -/
 def Variante.cumple (v : Variante) (gasto : Centimos) (s : Sujeto) : Bool :=
   (!v.exigeGasto || decide (0 < gasto)) &&
     (match v.edadMaxima with
@@ -471,7 +498,7 @@ def Variante.cumple (v : Variante) (gasto : Centimos) (s : Sujeto) : Bool :=
      | some m => decide (m ≤ s.edad)
      | none => true) &&
     (match v.baseMaximaIndividual with
-     | some b => decide (s.baseImponible ≤ b)
+     | some b => if s.tributacionConjunta then true else decide (s.baseImponible ≤ b)
      | none => true) &&
     (match v.baseMaximaConjunta with
      | some b => if s.tributacionConjunta then decide (s.baseImponible ≤ b) else true
@@ -517,27 +544,90 @@ def Variante.limiteAplicable (v : Variante) (s : Sujeto) : Option Centimos :=
     | none => v.limite
   else v.limite
 
+/-- Contribuyentes entre los que se reparte un tope fijado por unidad familiar: los que declaran el
+sujeto, nunca menos de uno, y uno solo en tributación conjunta, que es una sola declaración y no reparte
+el tope aunque el sujeto declare varios contribuyentes con derecho. -/
+def Sujeto.contribuyentesQueCompartenElTope (s : Sujeto) : Nat :=
+  if s.tributacionConjunta then 1 else max 1 s.contribuyentesConDerecho
+
+/-- Tope que corresponde a este contribuyente: el que la norma fija para su modalidad de declaración
+—`Variante.limiteAplicable`— y, si es un tope por unidad familiar, la parte que le toca cuando son
+varios los contribuyentes con derecho a la deducción ([Extremadura 6]: 400 € por unidad familiar,
+prorrateados entre los contribuyentes con derecho por los mismos descendientes). La parte se trunca al
+céntimo: con 400 € entre tres, cada uno deduce 133,33 € y el céntimo que sobra no se reparte. -/
+def Variante.limitePorContribuyente (v : Variante) (s : Sujeto) : Option Centimos :=
+  match v.limiteAplicable s with
+  | some l =>
+      some (if v.topePorUnidadFamiliar then l / s.contribuyentesQueCompartenElTope else l)
+  | none => none
+
+/-- Repartir por unidad familiar no aumenta el tope: la parte del contribuyente no supera el que la
+norma fija para su modalidad de declaración. -/
+theorem Variante.limitePorContribuyente_le_limiteAplicable (v : Variante) (s : Sujeto)
+    {l m : Centimos} (h : v.limiteAplicable s = some l)
+    (hm : v.limitePorContribuyente s = some m) : m ≤ l := by
+  have hm' : (if v.topePorUnidadFamiliar then l / s.contribuyentesQueCompartenElTope else l) = m := by
+    simpa only [Variante.limitePorContribuyente, h, Option.some.injEq] using hm
+  rw [← hm']
+  split
+  · exact Nat.div_le_self l _
+  · exact Nat.le_refl l
+
+/-- En tributación conjunta el tope por unidad familiar no se reparte: la unidad familiar presenta una
+sola declaración, de modo que el tope entero queda para ella aunque el sujeto declare varios
+contribuyentes con derecho. -/
+theorem Variante.limitePorContribuyente_conjunta (v : Variante) (s : Sujeto)
+    (h : s.tributacionConjunta = true) : v.limitePorContribuyente s = v.limiteAplicable s := by
+  have hn : s.contribuyentesQueCompartenElTope = 1 := by
+    simp only [Sujeto.contribuyentesQueCompartenElTope, h, ite_true]
+  unfold Variante.limitePorContribuyente
+  rw [hn]
+  cases v.limiteAplicable s with
+  | none => rfl
+  | some l => simp only [Nat.div_one, ite_self]
+
 /-- Importe de la variante: la cuantía por unidad más el porcentaje sobre el gasto acreditado, sin
-rebasar el tope anual que corresponda. No comprueba la aplicabilidad: la decide `Variante.cumple`. -/
+rebasar el tope que corresponde al contribuyente. No comprueba la aplicabilidad: la decide
+`Variante.cumple`. -/
 def Variante.importe (v : Variante) (gasto : Centimos) (s : Sujeto) : Centimos :=
   let bruto := v.importePorUnidad + aplicarPB gasto v.porcentajePB
-  match v.limiteAplicable s with
+  match v.limitePorContribuyente s with
   | some l => minCentimos bruto l
   | none => bruto
 
-/-- Una variante con tope nunca deduce por encima de ese tope. -/
+/-- Una variante con tope nunca deduce por encima del tope que corresponde al contribuyente. -/
 theorem Variante.importe_le_limite (v : Variante) (gasto : Centimos) (s : Sujeto) (l : Centimos)
-    (h : v.limiteAplicable s = some l) : v.importe gasto s ≤ l := by
+    (h : v.limitePorContribuyente s = some l) : v.importe gasto s ≤ l := by
   simp only [Variante.importe, h]
   exact minCentimos_le_derecha _ l
 
 /-- Un porcentaje nulo no descuenta nada del gasto: la deducción se queda en la cuantía por unidad. -/
 theorem Variante.importe_sinPorcentaje (v : Variante) (gasto : Centimos) (s : Sujeto)
     (h : v.porcentajePB = 0) :
-    v.importe gasto s = (match v.limiteAplicable s with
+    v.importe gasto s = (match v.limitePorContribuyente s with
       | some l => minCentimos v.importePorUnidad l
       | none => v.importePorUnidad) := by
   simp only [Variante.importe, h, aplicarPB, Nat.mul_zero, Nat.zero_div, Nat.add_zero]
+
+/-- Un tope por unidad familiar no se multiplica al repartirse: las partes de los contribuyentes con
+derecho, sumadas, no superan el tope que la norma fija a la familia, sea cual sea el gasto de cada uno.
+-/
+theorem Variante.importe_repartido_noSuperaElTope (v : Variante) (gasto : Centimos) (s : Sujeto)
+    (l : Centimos) (h : v.limiteAplicable s = some l) (ht : v.topePorUnidadFamiliar = true) :
+    s.contribuyentesQueCompartenElTope * v.importe gasto s ≤ l := by
+  have hparte : v.limitePorContribuyente s =
+      some (l / s.contribuyentesQueCompartenElTope) := by
+    unfold Variante.limitePorContribuyente
+    rw [h, ht]
+    simp only [ite_true]
+  have hle : v.importe gasto s ≤ l / s.contribuyentesQueCompartenElTope :=
+    Variante.importe_le_limite v gasto s _ hparte
+  calc s.contribuyentesQueCompartenElTope * v.importe gasto s
+      ≤ s.contribuyentesQueCompartenElTope * (l / s.contribuyentesQueCompartenElTope) :=
+        Nat.mul_le_mul_left _ hle
+    _ = (l / s.contribuyentesQueCompartenElTope) * s.contribuyentesQueCompartenElTope :=
+        Nat.mul_comm _ _
+    _ ≤ l := Nat.div_mul_le_self l _
 
 /-- Aumentar el gasto acreditado no rebaja el importe de la deducción: el porcentaje crece con la base
 y el tope amortigua el exceso sin recortarlo. -/
@@ -572,6 +662,25 @@ example : Variante.limiteAplicable
        exigeGasto := true } : Variante) ({ } : Sujeto) = some (euros 300) := by decide
 example : Variante.Cumple ({ exigeGasto := true } : Variante) (euros 100) ({ } : Sujeto) :=
   by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true } : Variante)
+    (euros 3000) ({ contribuyentesConDerecho := 2 } : Sujeto) = euros 200 := by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true } : Variante)
+    (euros 3000) ({ } : Sujeto) = euros 300 := by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400) } : Variante)
+    (euros 3000) ({ contribuyentesConDerecho := 2 } : Sujeto) = euros 300 := by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true } : Variante)
+    (euros 6000) ({ tributacionConjunta := true, contribuyentesConDerecho := 2 } : Sujeto) =
+      euros 400 := by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true } : Variante)
+    (euros 6000) ({ contribuyentesConDerecho := 0 } : Sujeto) = euros 400 := by decide
+example : Variante.importe
+    ({ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true } : Variante)
+    (euros 6000) ({ contribuyentesConDerecho := 3 } : Sujeto) = eurosConCentimos 133 33 := by decide
 
 /-! ## Preferencia entre variantes -/
 
@@ -1298,12 +1407,14 @@ def castillaYLeon : ParametrosDeduccionesCCAA where
                   exigeHijosMenoresDeCuatro := true, exigeAmbosProgenitoresTrabajan := true }]
 
 /-- **Extremadura**: 30 por 100 del alquiler de la vivienda habitual en el medio rural con el tope de
-1.500 € (art. 9.2) y 30 por 100 con el tope de 1.000 € anuales en el resto (art. 9.1), en ambos casos para
-los menores de 36 años, las familias numerosas o monoparentales y los contribuyentes con discapacidad, con
-la suma de las bases imponibles general y del ahorro sin superar 30.000 € individuales ni 55.000 €
-conjuntas (art. 9.1.a y 9.1.f); y 10 por 100 de los gastos de cuidado de los hijos de catorce años o menos
-en guardería o al cuidado de una persona empleada del hogar, con el tope de 400 € por unidad familiar,
-cuando ambos padres trabajan y con el mismo límite de base imponible (art. 6).
+1.500 € ([Extremadura 9.2]) y 30 por 100 con el tope de 1.000 € anuales en el resto ([Extremadura 9.1]),
+en ambos casos para los menores de 36 años, las familias numerosas y los contribuyentes con discapacidad
+—la familia monoparental del art. 9.1.a) 2.ª no se comprueba, como explica la simplificación—, con la
+suma de las bases imponibles general y del ahorro sin superar 28.000 € individuales ni 45.000 € conjuntas
+([Extremadura 9.1.a) y 9.1.f)]); y 10 por 100 de los gastos de cuidado de los hijos de catorce años o
+menos en guardería o al cuidado de una persona empleada del hogar, con el tope de 400 € por unidad
+familiar, cuando ambos padres trabajan y con el mismo límite de base imponible ([Extremadura 6] y
+[Extremadura 6.f)]).
 
 Norma: [Extremadura] arts. 6 y 9.
 
@@ -1311,10 +1422,11 @@ Interpretación: el art. 6 se titula «por cuidado de hijos menores de hasta 14 
 exige que a la fecha de devengo los hijos tengan 14 o menos años; no es, por tanto, una deducción de
 guardería limitada a los menores de tres años, y su base es el gasto en guarderías, centros de ocio,
 campamentos urbanos, centros deportivos, ludotecas o similares y en una persona empleada del hogar.
-Caso: una familia extremeña en la que trabajan los dos padres y que paga 3.000 € de campamento urbano por
-un hijo de 10 años deduce 300 €; el modelo se lo concede con `hijosHastaCatorce := 1`.
-Fuente: [Extremadura] art. 6 y art. 6.a) («que en la fecha de devengo del impuesto los hijos tengan 14 o
-menos años de edad»).
+Caso: una familia extremeña en la que trabajan los dos padres y que presenta una sola declaración deduce
+300 € por 3.000 € de campamento urbano de un hijo de 10 años; el modelo se lo concede con
+`hijosHastaCatorce := 1`.
+Fuente: [Extremadura 6] y [Extremadura 6.a)] («que en la fecha de devengo del impuesto los hijos tengan 14
+o menos años de edad»).
 
 Interpretación: el art. 9.1.a) exige que concurra alguna de tres circunstancias —tener menos de treinta y
 seis años cumplidos, formar parte de una familia numerosa o ser ascendiente separado legalmente con dos
@@ -1323,25 +1435,54 @@ tres variantes con el mismo tipo y el mismo tope; el art. 9.2 eleva el tope a 1.
 el medio rural, de modo que las tres circunstancias se repiten para ese tramo.
 Caso: un extremeño de 50 años sin familia numerosa ni discapacidad, con 5.000 € de alquiler, no deduce
 nada; de 30 años, deduce 1.000 €.
-Fuente: [Extremadura] art. 9.1.a) y 9.2 («el porcentaje de deducción será también del 30 % con el límite
-de 1.500 euros, en caso de alquiler de vivienda habitual en el medio rural»).
+Fuente: [Extremadura 9.1.a)] y [Extremadura 9.2] («el porcentaje de deducción será también del 30 % con el
+límite de 1.500 euros, en caso de alquiler de vivienda habitual en el medio rural»).
 
-Interpretación: el art. 9.1.f) y el art. 6.f) fijan el límite de renta en 30.000 € en tributación
-individual y 55.000 € en conjunta. El art. 2.8 de la Ley 2/2026 los rebaja a 28.000 € y 45.000 € con
-efectos desde el 1 de enero de 2026, de modo que **no** rigen en el ejercicio 2025 que este módulo
-parametriza.
-Caso: un matrimonio extremeño con 40.000 € de base imponible conjunta deduce el alquiler en 2025 —está por
-debajo de 55.000 €— y no lo deducirá en 2026, cuando el límite baje a 45.000 €.
-Fuente: [Extremadura] art. 9.1.f) y art. 6.f) en su redacción vigente en 2025, y el art. 2.5 y 2.8 de la
-Ley 2/2026, de 3 de agosto (`BOE-A-2026-17839`), con efectos desde el 1 de enero de 2026 según su
-disposición final 7.
+Interpretación: el art. 9.1.f) y el art. 6.f) fijan el límite de renta en 28.000 € en tributación
+individual y 45.000 € en conjunta en la redacción vigente en 2025 —la del art. 3 del Decreto-ley 11/2020,
+de 29 de mayo (`BOE-A-2020-7442`), para el art. 6.f), y la del art. 1.2 del Decreto-ley 4/2023, de 12 de
+septiembre (`BOE-A-2023-21669`), para el 9.1.f)—, y los apartados 5 y 8 de la disposición final 2 de la
+Ley 2/2026, de 3 de agosto (`BOE-A-2026-17839`), los **elevan** a 30.000 € y 55.000 € con efectos desde el
+1 de enero de 2026: esas cifras no rigen en el ejercicio 2025 que este módulo parametriza.
+Caso: un matrimonio extremeño con 48.000 € de base imponible conjunta no deduce el alquiler en 2025
+—supera los 45.000 €— y sí lo deducirá en 2026, cuando el límite suba a 55.000 €; con 40.000 € lo deduce
+en los dos ejercicios.
+Fuente: [Extremadura 6.f)] y [Extremadura 9.1.f)] en la redacción vigente en 2025, y los apartados 5 y 8
+de la disposición final 2 de la Ley 2/2026, de 3 de agosto (`BOE-A-2026-17839`), con efectos desde el 1 de
+enero de 2026 según su disposición final 7.
+
+Interpretación: el art. 6 fija el tope en 400 € «por unidad familiar» y su último párrafo prorratea entre
+los contribuyentes con derecho a la deducción por los mismos descendientes; el modelo reparte el tope
+—cada contribuyente se queda con su parte— y `Sujeto.gastosGuarderia` es el gasto que acredita el
+declarante, de modo que los dos progenitores que declaran por separado se reparten esos 400 € en lugar de
+cobrarlos cada uno. Para ello la variante lleva `topePorUnidadFamiliar := true` y
+`Sujeto.contribuyentesConDerecho` dice entre cuántos se reparte: `2` cuando los dos progenitores presentan
+declaración individual y `1` en tributación conjunta, que es una sola unidad familiar.
+Caso: dos progenitores extremeños que trabajan y acreditan 3.000 € de guardería cada uno en declaraciones
+individuales deducen 200 € cada uno —400 € entre los dos—, mientras que el mismo progenitor solo deduce
+300 €.
+Fuente: [Extremadura 6] («con el límite máximo de 400 euros por unidad familiar» y «cuando más de un
+contribuyente tenga derecho a la aplicación de esa deducción con respecto a los mismos descendientes, su
+importe será prorrateado entre ellos»).
+
+Simplificación: la letra a) del art. 9.1 admite como segunda circunstancia formar parte de una familia
+numerosa **o** ser ascendiente separado legalmente, o sin vínculo matrimonial, con dos hijos sin derecho a
+percibir anualidades por alimentos y por los que se tenga la totalidad del mínimo por descendientes; la
+instancia modela solo la primera, con `categoriaMinima := .general` en el tramo general y en el del medio
+rural, porque `Sujeto` no lleva la condición de familia monoparental.
+Caso: un extremeño separado legalmente con dos hijos a su cargo, de 50 años y sin título de familia
+numerosa, con 5.000 € de alquiler y 20.000 € de base imponible deduce 1.000 € por el art. 9.1.a) 2.ª y el
+modelo le concede 0.
+Fuente: [Extremadura 9.1.a) 2.ª] («o sea ascendiente separado legalmente, o sin vínculo matrimonial, con
+dos hijos sin derecho a percibir anualidades por alimentos y por los que tenga derecho a la totalidad del
+mínimo por descendientes»).
 
 Simplificación: el art. 9.2 considera vivienda en el medio rural la situada en municipios y entidades
 locales menores con población inferior a 3.000 habitantes, umbral que la instancia reduce a la bandera
 `resideEnMunicipioPequeno`.
 Caso: un extremeño de 30 años de un municipio de 2.000 habitantes con 5.000 € de alquiler deduce 1.500 € y
 uno de Badajoz 1.000 €.
-Fuente: [Extremadura] art. 9.2. -/
+Fuente: [Extremadura 9.2]. -/
 def extremadura : ParametrosDeduccionesCCAA where
   comunidad := .extremadura
   ejercicio := 2025
@@ -1349,31 +1490,32 @@ def extremadura : ParametrosDeduccionesCCAA where
   alquiler :=
     [{ porcentajePB := 3000, limite := some (euros 1500), exigeGasto := true,
        exigeMunicipioPequeno := true, edadMaxima := some 35,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) },
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) },
      { porcentajePB := 3000, limite := some (euros 1500), exigeGasto := true,
        exigeMunicipioPequeno := true, categoriaMinima := .general,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) },
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) },
      { porcentajePB := 3000, limite := some (euros 1500), exigeGasto := true,
        exigeMunicipioPequeno := true, exigeDiscapacidad := true,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) },
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) },
      { porcentajePB := 3000, limite := some (euros 1000), exigeGasto := true, edadMaxima := some 35,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) },
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) },
      { porcentajePB := 3000, limite := some (euros 1000), exigeGasto := true,
        categoriaMinima := .general,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) },
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) },
      { porcentajePB := 3000, limite := some (euros 1000), exigeGasto := true,
        exigeDiscapacidad := true,
-       baseMaximaIndividual := some (euros 30000),
-       baseMaximaConjunta := some (euros 55000) }]
-  guarderia := [{ porcentajePB := 1000, limite := some (euros 400), exigeGasto := true,
-                  exigeHijosHastaCatorce := true, exigeAmbosProgenitoresTrabajan := true,
-                  baseMaximaIndividual := some (euros 30000),
-                  baseMaximaConjunta := some (euros 55000) }]
+       baseMaximaIndividual := some (euros 28000),
+       baseMaximaConjunta := some (euros 45000) }]
+  guarderia := [{ porcentajePB := 1000, limite := some (euros 400), topePorUnidadFamiliar := true,
+                  exigeGasto := true, exigeHijosHastaCatorce := true,
+                  exigeAmbosProgenitoresTrabajan := true,
+                  baseMaximaIndividual := some (euros 28000),
+                  baseMaximaConjunta := some (euros 45000) }]
 
 /-- **Región de Murcia**: 10 por 100 del alquiler de la vivienda habitual con el tope de 300 € anuales por
 contrato, para los menores de 41 años, las familias numerosas y los contribuyentes con discapacidad, y con
@@ -1585,15 +1727,19 @@ example : asturias.importeAlquiler
 example : asturias.importeAlquiler
     { gastoAlquiler := euros 1000, baseImponibleGeneral := euros 20000, edad := 50 } = euros 100 :=
   by decide
+example : asturias.importeAlquiler
+    { gastoAlquiler := euros 6000, baseImponibleGeneral := euros 40000, edad := 50,
+      tributacionConjunta := true } = euros 500 := by decide
 example : asturias.importeFamiliaNumerosa { categoriaFamiliaNumerosa := .especial } = euros 2000 :=
   by decide
 example : asturias.importeFamiliaNumerosa { categoriaFamiliaNumerosa := .general } = euros 1000 :=
   by decide
 example : asturias.importeFamiliaNumerosa {} = 0 := by decide
 
-/-- [Asturias] art. 7.1 El límite de base imponible de 35.000 € es un requisito general del art. 7: con
-los mismos 6.000 € de alquiler, quien no pasa del límite deduce 500 € y quien lo supera no deduce nada,
-aunque no resida en un concejo en riesgo de despoblamiento. -/
+/-- [Asturias] art. 7.1 El límite de base imponible de 35.000 € es un requisito general del art. 7 en la
+declaración individual: con los mismos 6.000 € de alquiler, quien no pasa del límite deduce 500 € y quien
+lo supera no deduce nada, aunque no resida en un concejo en riesgo de despoblamiento. En conjunta rige el
+de 45.000 €, de modo que una unidad familiar con 40.000 € sí deduce. -/
 theorem asturias_alquiler_superaLaBaseMaxima :
     asturias.importeAlquiler
         { gastoAlquiler := euros 6000, baseImponibleGeneral := euros 20000, edad := 50 } =
@@ -1879,7 +2025,7 @@ example : extremadura.importeGuarderia
 example : extremadura.importeNacimiento { hijosNacidos := 1, ordenDelPrimerNacido := 1 } = 0 :=
   by decide
 
-/-- [Extremadura] art. 9.1.a) La deducción por alquiler exige una de tres circunstancias —menos de 36
+/-- [Extremadura 9.1.a)] La deducción por alquiler exige una de tres circunstancias —menos de 36
 años, familia numerosa o discapacidad igual o superior al 65 por 100—: con los mismos 5.000 € de
 alquiler, 30 años dan 1.000 €, 50 años ninguno y 50 años con familia numerosa 1.000 €. -/
 theorem extremadura_alquiler_exigeLaCircunstanciaSubjetiva :
@@ -1890,17 +2036,102 @@ theorem extremadura_alquiler_exigeLaCircunstanciaSubjetiva :
           euros 1000 :=
   by decide
 
-/-- [Extremadura] art. 9.1.f) y art. 9.2 La deducción por alquiler exige una base imponible de 30.000 €
-como máximo en tributación individual y sube el tope a 1.500 € en el medio rural. -/
-theorem extremadura_alquiler_tramoRuralYLimiteDeBase :
+/-- [Extremadura 9.1.f)] El límite de base imponible es el de la redacción vigente en 2025 —28.000 € en
+declaración individual y 45.000 € en conjunta—, no el de 30.000 € y 55.000 € que fija la Ley 2/2026 con
+efectos de 2026: con 5.000 € de alquiler y 30 años, 28.000 € individuales dan 1.000 € y 28.001 € nada, y
+45.000 € conjuntos dan 1.000 € y 45.001 € nada. -/
+theorem extremadura_alquiler_limiteDeBaseDe2025 :
     extremadura.importeAlquiler
-        { gastoAlquiler := euros 5000, edad := 30, resideEnMunicipioPequeno := true } =
-        euros 1500 ∧
+        { gastoAlquiler := euros 5000, edad := 30, baseImponibleGeneral := euros 28000 } =
+        euros 1000 ∧
       extremadura.importeAlquiler
-        { gastoAlquiler := euros 5000, edad := 30, baseImponibleGeneral := euros 30001 } = 0 :=
+          { gastoAlquiler := euros 5000, edad := 30, baseImponibleGeneral := euros 28001 } = 0 ∧
+        extremadura.importeAlquiler
+            { gastoAlquiler := euros 5000, edad := 30, tributacionConjunta := true,
+              baseImponibleGeneral := euros 45000 } = euros 1000 ∧
+          extremadura.importeAlquiler
+              { gastoAlquiler := euros 5000, edad := 30, tributacionConjunta := true,
+                baseImponibleGeneral := euros 45001 } = 0 :=
   by decide
 
-/-- [Extremadura] art. 6 La deducción por cuidado de hijos alcanza a los hijos de catorce años o menos y
+/-- [Extremadura 9.1.f)] El límite individual no rige en tributación conjunta, que tiene el suyo: un
+matrimonio con 40.000 € de base imponible conjunta —por encima de los 28.000 € individuales y por debajo
+de los 45.000 € conjuntos— deduce el alquiler, mientras que con 55.000 € conjuntos no lo deduce porque el
+límite de 2025 es de 45.000 € y no el de 2026. -/
+theorem extremadura_alquiler_limiteIndividualNoRigeEnConjunta :
+    extremadura.importeAlquiler
+        { gastoAlquiler := euros 5000, edad := 30, tributacionConjunta := true,
+          baseImponibleGeneral := euros 40000 } = euros 1000 ∧
+      extremadura.importeAlquiler
+          { gastoAlquiler := euros 5000, edad := 30, tributacionConjunta := true,
+            baseImponibleGeneral := euros 55000 } = 0 :=
+  by decide
+
+/-- [Extremadura 9.2] El tramo del medio rural eleva el tope a 1.500 € y comparte el límite de base
+imponible del apartado 1: el mismo extremeño de 30 años de un municipio de menos de 3.000 habitantes
+deduce 1.500 € con 28.000 € de base y nada con 28.001 €. -/
+theorem extremadura_alquiler_tramoRuralYLimiteDeBase :
+    extremadura.importeAlquiler
+        { gastoAlquiler := euros 5000, edad := 30, resideEnMunicipioPequeno := true,
+          baseImponibleGeneral := euros 28000 } = euros 1500 ∧
+      extremadura.importeAlquiler
+          { gastoAlquiler := euros 5000, edad := 30, resideEnMunicipioPequeno := true,
+            baseImponibleGeneral := euros 28001 } = 0 :=
+  by decide
+
+/-- [Extremadura 6.f)] La deducción por cuidado de hijos lleva el mismo límite de base imponible que la
+del alquiler: 28.000 € en declaración individual y 45.000 € en conjunta, con el tope de 400 € de la
+unidad familiar. -/
+theorem extremadura_guarderia_limiteDeBase :
+    extremadura.importeGuarderia
+        { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+          ambosProgenitoresTrabajan := true, baseImponibleGeneral := euros 28000 } = euros 300 ∧
+      extremadura.importeGuarderia
+          { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+            ambosProgenitoresTrabajan := true, baseImponibleGeneral := euros 28001 } = 0 ∧
+        extremadura.importeGuarderia
+            { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+              ambosProgenitoresTrabajan := true, tributacionConjunta := true,
+              baseImponibleGeneral := euros 45000 } = euros 300 ∧
+          extremadura.importeGuarderia
+              { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+                ambosProgenitoresTrabajan := true, tributacionConjunta := true,
+                baseImponibleGeneral := euros 45001 } = 0 :=
+  by decide
+
+/-- [Extremadura 6] El tope de 400 € es por unidad familiar: dos progenitores que declaran por separado
+con 3.000 € de guardería deducen 200 € cada uno —400 € entre los dos— y no 400 € cada uno. -/
+theorem extremadura_guarderia_elTopeEsDeLaUnidadFamiliar :
+    extremadura.importeGuarderia
+        { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+          ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } = euros 200 ∧
+      extremadura.importeGuarderia
+          { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+            ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } +
+        extremadura.importeGuarderia
+          { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+            ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } = euros 400 ∧
+        extremadura.importeGuarderia
+            { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+              ambosProgenitoresTrabajan := true } = euros 300 :=
+  by decide
+
+/-- [Extremadura 6] El tope por unidad familiar no se duplica por el número de contribuyentes: cada
+progenitor que declara por separado se queda en su parte de 200 € con 2.000, 3.000 o 6.000 € de
+guardería. -/
+theorem extremadura_guarderia_elTopeNoSeDuplica :
+    extremadura.importeGuarderia
+        { gastosGuarderia := euros 2000, hijosHastaCatorce := 1,
+          ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } = euros 200 ∧
+      extremadura.importeGuarderia
+          { gastosGuarderia := euros 3000, hijosHastaCatorce := 1,
+            ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } = euros 200 ∧
+        extremadura.importeGuarderia
+            { gastosGuarderia := euros 6000, hijosHastaCatorce := 1,
+              ambosProgenitoresTrabajan := true, contribuyentesConDerecho := 2 } = euros 200 :=
+  by decide
+
+/-- [Extremadura 6] La deducción por cuidado de hijos alcanza a los hijos de catorce años o menos y
 exige que trabajen los dos padres: no es una deducción de guardería limitada a los menores de tres años. -/
 theorem extremadura_cuidadoDeHijos_hastaCatorceAnios :
     extremadura.importeGuarderia
