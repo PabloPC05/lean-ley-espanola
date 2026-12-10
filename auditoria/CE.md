@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 14488. Casos (`example`): 29304.
+Estado de `lake build`: **NO COMPILA**. Teoremas: 14488. Casos (`example`): 29305.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -247,7 +247,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Territorial/Alava/Tipos.lean` | 46 | 5 |
 | `LeyEspanola/Territorial/DeduccionesAutonomicasVocabulario.lean` | 27 | 32 |
 | `LeyEspanola/Territorial/DeduccionesIRPFAndaluciaYValencia.lean` | 67 | 109 |
-| `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean` | 43 | 90 |
+| `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean` | 43 | 91 |
 | `LeyEspanola/Territorial/DeduccionesIRPFCatalunaCooperativas.lean` | 19 | 41 |
 | `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViolenciaMachista.lean` | 11 | 19 |
 | `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean` | 30 | 30 |
@@ -6557,14 +6557,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 #### Criterio · [CE 61] · `Criterios.condicionConjuntaExigeAmbasCircunstancias`
 
 - **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:189`
-- **Bifurcación:** Art. 612-3.3: «si alguno de los declarantes se encuentra en alguna de las circunstancias especificadas por la letra a del apartado 1 y por el apartado 2, el importe máximo de la deducción es de 1.000 euros, y el de la suma de la base imponible general y del ahorro, menos el mínimo personal y familiar, de la unidad familiar es de 45.000 euros». El texto no aclara si la «y» exige que concurran una circunstancia de la letra a) y otra del apartado 2, o si solo enumera las dos fuentes de circunstancias. `false` = basta una de las dos (lectura adoptada); `true` = exige que concurran ambas. Caso: matrimonio en declaración conjunta, un cónyuge de 34 años, sin familia numerosa ni monoparental y con una base imponible menos el mínimo de 40.000 €: con `false` el límite de base es el de 45.000 € de la unidad familiar y la deducción alcanza el 10 % del alquiler con el tope de 1.000 €; con `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la deducción es cero. Fuente: [Cataluña 612-3.3] y [Cataluña 612-3.1.b)] (BOE-A-2024-6951).
+- **Bifurcación:** Art. 612-3.3: «si alguno de los declarantes se encuentra en alguna de las circunstancias especificadas por la letra a del apartado 1 y por el apartado 2, el importe máximo de la deducción es de 1.000 euros, y el de la suma de la base imponible general y del ahorro, menos el mínimo personal y familiar, de la unidad familiar es de 45.000 euros». La «y» no dice si exige que concurran una circunstancia de la letra a) y otra del apartado 2 o si solo enumera las dos fuentes de circunstancias. `false` = basta una de las dos (lectura adoptada, que es la de la AEAT y la de la Agència Tributària de Catalunya); `true` = exige que concurran ambas. Caso: matrimonio en declaración conjunta, un cónyuge de 34 años, sin familia numerosa ni monoparental, con 12.000 € de alquiler y una base imponible menos el mínimo de 40.000 €: con `false` el límite de base es el de 45.000 € de la unidad familiar y la deducción es de 1.000 €; con `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la deducción es cero. Fuente: [Cataluña 612-3.3] (BOE-A-2024-6951); Manual práctico de Renta 2025 de la AEAT, Cataluña, «Por alquiler de la vivienda habitual»: «En el caso de tributación conjunta, si alguno de los declarantes se encuentra en alguna de las situaciones anteriores, el límite máximo de la deducción será de 1.000 euros anuales»; Agència Tributària de Catalunya, «Deduccions del tram autonòmic de l'IRPF», «3.1 Règim general»: «fins a un màxim de 500 euros anuals (1.000 euros en cas de declaració conjunta)».
 - **Lectura por defecto:** `false`
-- **Caso:** matrimonio en declaración conjunta, un cónyuge de 34 años, sin familia numerosa ni monoparental y con una base imponible menos el mínimo de 40.000 €: con `false` el límite de base es el de 45.000 € de la unidad familiar y la deducción alcanza el 10 % del alquiler con el tope de 1.000 €; con `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la deducción es cero.
-- **Fuente:** [Cataluña 612-3.3] y [Cataluña 612-3.1.b)] (BOE-A-2024-6951).
+- **Caso:** matrimonio en declaración conjunta, un cónyuge de 34 años, sin familia numerosa ni monoparental, con 12.000 € de alquiler y una base imponible menos el mínimo de 40.000 €: con `false` el límite de base es el de 45.000 € de la unidad familiar y la deducción es de 1.000 €; con `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la deducción es cero.
+- **Fuente:** [Cataluña 612-3.3] (BOE-A-2024-6951); Manual práctico de Renta 2025 de la AEAT, Cataluña, «Por alquiler de la vivienda habitual»: «En el caso de tributación conjunta, si alguno de los declarantes se encuentra en alguna de las situaciones anteriores, el límite máximo de la deducción será de 1.000 euros anuales»; Agència Tributària de Catalunya, «Deduccions del tram autonòmic de l'IRPF», «3.1 Règim general»: «fins a un màxim de 500 euros anuals (1.000 euros en cas de declaració conjunta)».
 
 #### Criterio · [CE 61] · `Criterios.incompatibilidadAdopcionAcogimientoNoAnula`
 
-- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:203`
+- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:207`
 - **Bifurcación:** Art. 612-1.3: «La deducción por adopción es incompatible con la deducción por acogimiento». El precepto no dice qué ocurre cuando en el período concurren un hijo adoptado y otro acogido. `true` = la incompatibilidad impide sumar y la deducción se calcula sobre un solo concepto, el de mayor número de unidades (lectura adoptada); `false` = la concurrencia de los dos conceptos anula la deducción. Caso: un hijo adoptado y otro acogido en el mismo período impositivo, declaración individual: con `true` la deducción es de 150 €; con `false`, de 0 €. Fuente: [Cataluña 612-1.1.b)] y [Cataluña 612-1.3] (BOE-A-2024-6951).
 - **Lectura por defecto:** `true`
 - **Caso:** un hijo adoptado y otro acogido en el mismo período impositivo, declaración individual: con `true` la deducción es de 150 €; con `false`, de 0 €.
@@ -12261,28 +12261,28 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · — · `def importeAlquiler`
 
-- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:373`
+- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:382`
 - **Decisión:** el apartado 4 impide aplicar la deducción más de una vez cuando concurren varias circunstancias de la letra a), de modo que el importe no se multiplica por el número de ellas.
 - **Caso:** contribuyente de 30 años, 200 días en paro y discapacidad del 70 %, con 4.000 € de alquiler y una base de 15.000 €: la deducción es de 400 €, no de 1.200 €.
 - **Fuente:** [Cataluña 612-3.4] (BOE-A-2024-6951).
 
 #### Simplificación · — · `def importeNacimientoAdopcionAcogimiento`
 
-- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:568`
+- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:589`
 - **Decisión:** el acogimiento del apartado 2 es el de personas menores de edad «acordado de conformidad con» la Ley 14/2010, de 27 de mayo, de los derechos y las oportunidades en la infancia y la adolescencia; el modelo recibe el número de menores acogidos como un dato ya acreditado y no comprueba la forma del acogimiento.
 - **Caso:** un menor acogido por resolución administrativa que no se ha formalizado conforme a la Ley 14/2010 cuenta en el modelo igual que uno acogido en debida forma, y el texto solo permite el segundo.
 - **Fuente:** [Cataluña 612-1.2] (BOE-A-2024-6951), que remite a la Ley 14/2010, de 27 de mayo, de los derechos y las oportunidades en la infancia y la adolescencia.
 
 #### Interpretación · — · `def importeNacimientoAdopcionAcogimiento`
 
-- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:568`
+- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:589`
 - **Decisión:** el apartado 3 declara incompatibles las dos deducciones pero no dice cómo se liquida la concurrencia; `Criterios.incompatibilidadAdopcionAcogimientoNoAnula` decide entre calcular la deducción sobre el concepto con más unidades y anularla.
 - **Caso:** un hijo adoptado y dos acogidos en el período, declaración conjunta: con la lectura adoptada la deducción es de 600 € (dos unidades acogidas) y con la contraria, de 0 €.
 - **Fuente:** [Cataluña 612-1.3] (BOE-A-2024-6951).
 
 #### Simplificación · — · `def importeAngelInversor`
 
-- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:951`
+- **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCataluna.lean:972`
 - **Decisión:** el modelo liquida la deducción con el período de tres años de los apartados 2.e) y 2.f) ya resuelto, recibiendo los dos mantenimientos como hechos, de modo que no hay un momento distinto para la deducción concedida en el ejercicio de la inversión y perdida después: ese supuesto se liquida con `importeARecuperarPorIncumplimiento`.
 - **Caso:** inversión de 10.000 € en una sociedad que traslada su domicilio social fuera de Cataluña al segundo año: con `requisitosMantenidosTresAnios := false` el modelo no reconoce los 4.000 € del 40 % y, si se hubieran practicado, la regularización del apartado 3 añade los intereses de demora.
 - **Fuente:** [Cataluña 612-9.2.f)] y [Cataluña 612-9.3] (BOE-A-2024-6951).

@@ -189,16 +189,20 @@ structure Criterios where
   /-- Art. 612-3.3: «si alguno de los declarantes se encuentra en alguna de las circunstancias
   especificadas por la letra a del apartado 1 y por el apartado 2, el importe máximo de la deducción
   es de 1.000 euros, y el de la suma de la base imponible general y del ahorro, menos el mínimo
-  personal y familiar, de la unidad familiar es de 45.000 euros». El texto no aclara si la «y» exige
-  que concurran una circunstancia de la letra a) y otra del apartado 2, o si solo enumera las dos
-  fuentes de circunstancias. `false` = basta una de las dos (lectura adoptada); `true` = exige que
-  concurran ambas.
+  personal y familiar, de la unidad familiar es de 45.000 euros». La «y» no dice si exige que
+  concurran una circunstancia de la letra a) y otra del apartado 2 o si solo enumera las dos fuentes
+  de circunstancias. `false` = basta una de las dos (lectura adoptada, que es la de la AEAT y la de la
+  Agència Tributària de Catalunya); `true` = exige que concurran ambas.
   Caso: matrimonio en declaración conjunta, un cónyuge de 34 años, sin familia numerosa ni
-  monoparental y con una base imponible menos el mínimo de 40.000 €: con `false` el límite de base es
-  el de 45.000 € de la unidad familiar y la deducción alcanza el 10 % del alquiler con el tope de
-  1.000 €; con `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la
-  deducción es cero.
-  Fuente: [Cataluña 612-3.3] y [Cataluña 612-3.1.b)] (BOE-A-2024-6951). -/
+  monoparental, con 12.000 € de alquiler y una base imponible menos el mínimo de 40.000 €: con
+  `false` el límite de base es el de 45.000 € de la unidad familiar y la deducción es de 1.000 €; con
+  `true` el límite sigue siendo el individual de 30.000 €, la base lo supera y la deducción es cero.
+  Fuente: [Cataluña 612-3.3] (BOE-A-2024-6951); Manual práctico de Renta 2025 de la AEAT, Cataluña,
+  «Por alquiler de la vivienda habitual»: «En el caso de tributación conjunta, si alguno de los
+  declarantes se encuentra en alguna de las situaciones anteriores, el límite máximo de la deducción
+  será de 1.000 euros anuales»; Agència Tributària de Catalunya, «Deduccions del tram autonòmic de
+  l'IRPF», «3.1 Règim general»: «fins a un màxim de 500 euros anuals (1.000 euros en cas de declaració
+  conjunta)». -/
   condicionConjuntaExigeAmbasCircunstancias : Bool := false
   /-- Art. 612-1.3: «La deducción por adopción es incompatible con la deducción por acogimiento». El
   precepto no dice qué ocurre cuando en el período concurren un hijo adoptado y otro acogido.
@@ -346,7 +350,12 @@ def DatosAlquiler.tieneDerecho (d : DatosAlquiler) (p : ParametrosAlquiler) : Bo
 
 /-- [Cataluña 612-3.3] ¿Concurre en la unidad familiar alguna de las circunstancias que elevan el tope
 y el límite de base en la tributación conjunta? La «y» del precepto se resuelve con
-`Criterios.condicionConjuntaExigeAmbasCircunstancias`. -/
+`Criterios.condicionConjuntaExigeAmbasCircunstancias`, y en la lectura adoptada basta una de las dos
+fuentes de circunstancias: el Manual práctico de Renta 2025 de la AEAT sitúa la frase «si alguno de
+los declarantes se encuentra en alguna de las situaciones anteriores» en el régimen general de la
+letra a) del apartado 1, y la Agència Tributària de Catalunya da el tope de 1.000 € y la base de
+45.000 € como el régimen de esa misma letra en la declaración conjunta, con el apartado 2 en un
+apartado propio para las familias numerosas y monoparentales. -/
 def DatosAlquiler.circunstanciaConjunta (d : DatosAlquiler) (c : Criterios)
     (p : ParametrosAlquiler) : Bool :=
   if c.condicionConjuntaExigeAmbasCircunstancias then
@@ -444,6 +453,18 @@ example :
       { edad := 34, gastoAlquiler := euros 4500, baseImponibleMenosMinimo := euros 40000,
         tributacionConjunta := true } { condicionConjuntaExigeAmbasCircunstancias := true } =
       0 := by decide
+
+/-- [Cataluña 612-3.3] En la declaración conjunta basta con que uno de los declarantes esté en alguna
+de las circunstancias de la letra a) del apartado 1: el matrimonio de 40.000 € de base imponible menos
+el mínimo, con un cónyuge de 34 años y 12.000 € de alquiler, tiene el límite de base de 45.000 € de la
+unidad familiar y deduce el tope de 1.000 €, sin pertenecer a una familia numerosa ni monoparental.
+Fuente: [Cataluña 612-3.3] (BOE-A-2024-6951); Manual práctico de Renta 2025 de la AEAT, Cataluña, «Por
+alquiler de la vivienda habitual»; Agència Tributària de Catalunya, «Deduccions del tram autonòmic de
+l'IRPF», «3.1 Règim general». -/
+example :
+    importeAlquiler
+      { edad := 34, gastoAlquiler := euros 12000, baseImponibleMenosMinimo := euros 40000,
+        tributacionConjunta := true } = euros 1000 := by decide
 
 /-- [Cataluña 612-3] La reforma de 2025 elevó los topes: con 8.000 € de alquiler y familia numerosa,
 la redacción de 2024 se queda en 600 € y la vigente da los 800 € del 10 %. -/
