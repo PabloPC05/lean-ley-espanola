@@ -827,19 +827,60 @@ precepto. -/
 def cuotaIntegra (baseLiquidableDelSujeto : Centimos) : Centimos :=
   aplicarTarifa tarifa baseLiquidableDelSujeto
 
-/-- Coherencia de una tarifa: la cuota acumulada que declara cada tramo es la que resulta de aplicarla hasta
-la base en la que el tramo arranca. -/
-def tarifaCoherente (tramos : List Tramo) : Bool :=
-  tramos.all (fun t => aplicarTarifa tramos t.hasta == t.cuotaAcumulada)
-
-/-- [ITSGF 3.Once] Las cuotas acumuladas de la tabla son coherentes: 0 €, 39.915,97 € y 152.223,93 € son las
-que resultan de aplicar la escala hasta la base en la que arranca cada tramo, sin cifra transcrita de más. -/
-theorem tarifa_coherente : tarifaCoherente tarifa = true := by decide
-
 /-- Redondeo al céntimo más próximo: `exacto` es la cuota exacta en diezmilésimas de céntimo (importe por
 tipo en puntos básicos) y `declarado` la cuota en céntimos. -/
 def esRedondeoAlCentimo (exacto : Nat) (declarado : Centimos) : Bool :=
   decide (exacto + 5000 ≥ declarado * 10000 ∧ declarado * 10000 + 5000 ≥ exacto)
+
+/-- Coherencia de una tarifa: el primer tramo arranca en 0 € con cuota 0, las bases de arranque crecen
+estrictamente y lo que la cuota acumulada aumenta de un tramo al siguiente es el redondeo al céntimo del tipo
+del tramo anterior aplicado a su anchura.
+
+No basta con comprobar que `aplicarTarifa tramos t.hasta = t.cuotaAcumulada` en cada tramo `t`: en su base de
+arranque la tarifa elige ese mismo tramo con exceso cero y devuelve su propia cuota acumulada
+(`aplicarTarifa_ultimo`, `aplicarTarifa_detiene`), de modo que esa comprobación sale `true` en cualquier
+tabla con bases crecientes (`comprobacionPorAplicacion_noDistingue`).
+
+Simplificación: cada incremento se compara con el redondeo al céntimo más próximo del cálculo exacto, y no
+con el truncamiento de `aplicarPuntosBasicos`, porque la tabla del BOE publica cuotas redondeadas.
+Caso: del segundo al tercer tramo la cuota sube 39.915,97 €, redondeo de 2.347.998,03 € × 1,7 % =
+39.915,9665 €; con truncamiento el modelo esperaría 39.915,96 € y rechazaría la tabla oficial.
+Fuente: [ITSGF 3.Once] (BOE-A-2022-22684), columna «Cuota – Euros» de la tarifa; Ley 46/1998, de 17 de
+diciembre, sobre introducción del euro, art. 11 (redondeo al céntimo más próximo). -/
+def tarifaCoherente (tramos : List Tramo) : Bool :=
+  (match tramos with
+   | [] => true
+   | t :: _ => t.hasta == 0 && t.cuotaAcumulada == 0) &&
+    (tramos.zip (tramos.drop 1)).all fun (t, tSig) =>
+      decide (t.hasta < tSig.hasta) && decide (t.cuotaAcumulada ≤ tSig.cuotaAcumulada) &&
+        esRedondeoAlCentimo ((tSig.hasta - t.hasta) * t.tipoRestoPB)
+          (tSig.cuotaAcumulada - t.cuotaAcumulada)
+
+/-- [ITSGF 3.Once] Las cuotas acumuladas de la tabla son coherentes: 0 €, 39.915,97 € y 152.223,93 € son las
+que resultan de acumular, tramo a tramo y redondeando al céntimo, el tipo de cada tramo sobre su anchura. -/
+theorem tarifa_coherente : tarifaCoherente tarifa = true := by decide
+
+/-- La tarifa con la cuota acumulada del tercer tramo mal transcrita (39.915 € en lugar de 39.915,97 €). -/
+def tarifaMalTranscrita : List Tramo :=
+  [ ⟨0, 0, 0⟩
+  , ⟨euros 3000000, 0, 170⟩
+  , ⟨eurosC 5347998 03, euros 39915, 210⟩
+  , ⟨eurosC 10695996 06, eurosC 152223 93, 350⟩
+  ]
+
+example : tarifaCoherente tarifaMalTranscrita = false := by decide
+
+/-- La comprobación que `tarifaCoherente` sustituye: aplicar la tarifa hasta la base en la que arranca cada
+tramo y compararla con la cuota acumulada que declara. Se conserva solo para dejar probado que no distingue
+una tabla de otra. -/
+def comprobacionPorAplicacion (tramos : List Tramo) : Bool :=
+  tramos.all (fun t => aplicarTarifa tramos t.hasta == t.cuotaAcumulada)
+
+/-- La comprobación por aplicación acepta la tarifa mal transcrita que `tarifaCoherente` rechaza. -/
+theorem comprobacionPorAplicacion_noDistingue :
+    comprobacionPorAplicacion tarifaMalTranscrita = true ∧
+      tarifaCoherente tarifaMalTranscrita = false := by
+  decide
 
 /-- [ITSGF 3.Once] La cuota acumulada del segundo tramo, 39.915,97 €, es el redondeo al céntimo de
 2.347.998,03 € × 1,7 % = 39.915,9665 €. -/

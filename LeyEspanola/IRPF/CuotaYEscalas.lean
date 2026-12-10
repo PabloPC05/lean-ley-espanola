@@ -256,10 +256,72 @@ theorem aplicarEscala_append_inalcanzable (l1 l2 : List TramoEscala) (base : Cen
     (h : ∀ u ∈ l2, base < u.hasta) : aplicarEscala (l1 ++ l2) base = aplicarEscala l1 base :=
   go_append_inalcanzable base none l1 l2 h
 
-/-- Coherencia de una tabla de escala: aplicar la escala hasta la base en la que arranca un tramo reproduce
-la cuota íntegra acumulada que la tabla declara para ese tramo. -/
+/-- Continuidad de las cuotas acumuladas de una tabla: las bases de arranque crecen estrictamente y la
+cuota íntegra acumulada de cada tramo es la del tramo anterior más el tipo del anterior aplicado al tramo
+de base que cubre. Es la operación con la que la ley construye cada fila de sus tablas: en el art. 63.1,
+2.112,75 € = 1.182,75 € + 12 % de (20.200 − 12.450) €. -/
+def escalaContinua : List TramoEscala → Bool
+  | [] => true
+  | [_] => true
+  | t :: u :: ts =>
+      (decide (t.hasta < u.hasta) &&
+        t.cuotaPrevia + aplicarPB (u.hasta - t.hasta) t.tipoPB == u.cuotaPrevia) &&
+        escalaContinua (u :: ts)
+
+/-- Coherencia de una tabla de escala: el primer tramo arranca en una base de 0 € con una cuota acumulada
+de 0 € y las cuotas acumuladas de los demás son continuas con los tipos (`escalaContinua`).
+
+No basta con comprobar que `aplicarEscala escala t.hasta = t.cuotaPrevia` en cada tramo `t`: en la base de
+arranque de un tramo `aplicarEscala` elige ese mismo tramo con exceso cero y devuelve su propia
+`cuotaPrevia` (`aplicarEscala_en_tramo`), de modo que esa comprobación sale `true` en cualquier tabla con
+bases crecientes, también en una con las cuotas mal transcritas (`escalaCoherente_rechaza_tablaMalTranscrita`
+y `comprobacionPorAplicacion_noDistingue`).
+
+La comparación es exacta, sin tolerancia de un céntimo: en las escalas de los arts. 63.1, 65, 66 y 76 las
+bases de arranque son euros enteros y los tipos múltiplos de 0,50 %, de modo que cada cuota acumulada es
+un número exacto de céntimos y el truncamiento de `aplicarPB` no pierde nada.
+Caso: 9,50 % de 12.450 € son 1.182,75 € exactos (`aplicarPB 1245000 950 = 118275`), mientras que en la
+tabla del art. 30.2 de la Ley del Impuesto sobre el Patrimonio el 0,20 % de 167.129,45 € da 334,2589 € y
+la tabla publica 334,26 €, por lo que allí `escalaCoherenteAlCentimo` admite un céntimo.
+Fuente: LIRPF arts. 63.1, 65, 66 y 76 (BOE-A-2006-20764), tablas con bases en euros enteros y tipos del
+9,50 % al 30 %; LIP art. 30.2 (BOE-A-1991-14392). -/
 def escalaCoherente (escala : List TramoEscala) : Bool :=
+  (match escala with
+   | [] => true
+   | t :: _ => t.hasta == 0 && t.cuotaPrevia == 0) &&
+    escalaContinua escala
+
+/-- La comprobación que `escalaCoherente` sustituye: aplicar la escala hasta la base en la que arranca cada
+tramo y compararla con la cuota acumulada que declara. Se conserva solo para dejar probado que no distingue
+una tabla de otra. -/
+def comprobacionPorAplicacion (escala : List TramoEscala) : Bool :=
   escala.all (fun t => aplicarEscala escala t.hasta == t.cuotaPrevia)
+
+/-- Tabla de dos tramos del art. 63.1 con la cuota acumulada del segundo mal transcrita: el 9,50 % de
+12.450 € son 1.182,75 € y la tabla declara 1.000 €. -/
+def tablaMalTranscrita : List TramoEscala :=
+  [⟨euros 0, 0, 950⟩, ⟨euros 12450, euros 1000, 1200⟩]
+
+/-- Una tabla con la cuota acumulada mal transcrita no es coherente. -/
+example : escalaCoherente tablaMalTranscrita = false := by decide
+/-- Tampoco lo es una que no arranca en cero, ni una con las bases desordenadas. -/
+example : escalaCoherente [⟨euros 100, 0, 950⟩, ⟨euros 12450, 118275, 1200⟩] = false := by decide
+example : escalaCoherente [⟨euros 0, 0, 950⟩, ⟨euros 12450, 118275, 1200⟩,
+    ⟨euros 12000, 118275, 1500⟩] = false := by decide
+/-- La misma tabla con la cuota bien transcrita sí lo es. -/
+example : escalaCoherente [⟨euros 0, 0, 950⟩, ⟨euros 12450, 118275, 1200⟩] = true := by decide
+
+/-- `escalaCoherente` rechaza la tabla mal transcrita que la comprobación por aplicación acepta. -/
+theorem escalaCoherente_rechaza_tablaMalTranscrita :
+    escalaCoherente tablaMalTranscrita = false ∧ comprobacionPorAplicacion tablaMalTranscrita = true := by
+  decide
+
+/-- La comprobación por aplicación sale `true` en cualquier tramo único, cualquiera que sea la cuota que
+declare: en su propia base de arranque la escala devuelve esa cuota más el tipo aplicado a un exceso nulo. -/
+theorem comprobacionPorAplicacion_noDistingue (t : TramoEscala) : comprobacionPorAplicacion [t] = true := by
+  have h := aplicarEscala_en_tramo t [] t.hasta (Nat.le_refl _) (by simp)
+  simp only [comprobacionPorAplicacion, List.all_cons, List.all_nil, Bool.and_true, h, Nat.sub_self,
+    aplicarPB, Nat.zero_mul, Nat.zero_div, Nat.add_zero, beq_self_eq_true]
 
 /-- Tipos marginales de una escala, en puntos básicos. -/
 def tiposMarginales (escala : List TramoEscala) : List PuntosBasicos :=

@@ -40,10 +40,9 @@ Citas que se abrevian en los docstrings (todas de la Norma Foral 33/2013, de 27 
 * Las tres cifras de 2025: `minoracionGeneral2025` (1.583 €, [Álava 77.1]), `minoracionDespoblacion2025`
   (200 €, [Álava 77.2]) y `reduccionConjunta2025` (4.800 €, [Álava 73]).
 * Las comprobaciones de cada tabla: la continuidad de las cuotas acumuladas con los tipos
-  (`escalaContinua`, porque `escalaCoherente` de `LeyEspanola.IRPF.CuotaYEscalas` da `true` en
-  cualquier tabla), los importes en los dos extremos de cada escala, el ejemplo del manual y el
-  contraste con las escalas estatales de los arts. 63.1 y 66.1 de la LIRPF, con las dos paráfrasis
-  decidibles `EscalaContinua` y `EscalaCoherente`.
+  (`escalaCoherente` de `LeyEspanola.IRPF.CuotaYEscalas`, con su paráfrasis decidible
+  `EscalaCoherente`), los importes en los dos extremos de cada escala, el ejemplo del manual y el
+  contraste con las escalas estatales de los arts. 63.1 y 66.1 de la LIRPF.
 
 ## Ejercicio de referencia
 
@@ -76,7 +75,7 @@ Foral 33/2013 en el texto consolidado a 2026 que publica la Diputación
   más próximo); el truncamiento no altera ningún tramo, umbral ni requisito del texto.
 * El art. 76.1 de 2025 publica los tipos por partes de la base y no las cuotas íntegras acumuladas: el
   módulo declara las que resultan de esos tipos —0, 500, 2.075, 3.175 y 6.625 €— y las verifica con
-  `escalaContinua`, de modo que una cuota mal transcrita rompe la comprobación.
+  `escalaCoherente`, de modo que una cuota mal transcrita rompe la comprobación.
   Caso: 30.000 € de base del ahorro dan 6.625,00 € con la tabla de 2025 (500 + 1.575 + 1.100 + 3.450);
   los 6.225,00 € que figuran en el art. 76.1 del texto consolidado a 2026 son la cuota acumulada de la
   escala de nueve tramos de ese año y, emparejados con los tipos de 2025, dejarían la tabla incoherente
@@ -135,12 +134,9 @@ open LeyEspanola.Territorial.IRPFAutonomico (eurosConCentimos)
 
 /-! ## Comprobación de una tabla de escala
 
-`LeyEspanola.IRPF.CuotaYEscalas.escalaCoherente` no comprueba la coherencia de una tabla: para cada
-tramo `t`, `aplicarEscala escala t.hasta` elige el propio `t` y el exceso es cero, de modo que devuelve
-su `cuotaPrevia` y la comprobación sale `true` en cualquier lista de tramos con bases de arranque
-crecientes, también en una cuyas cuotas acumuladas sean todas cero (`escalaCoherente_noDistingue`). La
-comprobación que sí distingue es `escalaContinua`, que encadena cada cuota acumulada con la del tramo
-anterior. -/
+Las tablas se comprueban con `LeyEspanola.IRPF.CuotaYEscalas.escalaCoherente`: la primera fila arranca en
+0 € con cuota 0 y la cuota íntegra acumulada de cada tramo es la del anterior más el tipo del anterior
+aplicado al tramo de base que cubre, de modo que una cuota mal transcrita rompe la comprobación. -/
 
 /-- Coherencia de una tabla según `LeyEspanola.IRPF.CuotaYEscalas.escalaCoherente`, como proposición
 decidible. -/
@@ -150,39 +146,17 @@ def EscalaCoherente (escala : List TramoEscala) : Prop :=
 instance (escala : List TramoEscala) : Decidable (EscalaCoherente escala) :=
   inferInstanceAs (Decidable (escalaCoherente escala = true))
 
-/-- Continuidad de las cuotas acumuladas de una tabla: la de cada tramo es la del tramo anterior más el
-tipo del anterior aplicado al tramo de base que cubre. -/
-def escalaContinua : List TramoEscala → Bool
-  | [] => true
-  | [_] => true
-  | t :: u :: ts =>
-      (t.cuotaPrevia + aplicarPB (u.hasta - t.hasta) t.tipoPB == u.cuotaPrevia) &&
-        escalaContinua (u :: ts)
-
-/-- Continuidad de las cuotas acumuladas de una tabla, como proposición decidible. -/
-def EscalaContinua (escala : List TramoEscala) : Prop :=
-  escalaContinua escala = true
-
-instance (escala : List TramoEscala) : Decidable (EscalaContinua escala) :=
-  inferInstanceAs (Decidable (escalaContinua escala = true))
-
 /-- Tabla de dos tramos con la cuota acumulada del segundo sin escribir: el 23 % de 17.720 € son
 4.075,60 € y la tabla declara cero. -/
 def tablaMalTranscrita : List TramoEscala :=
   [⟨euros 0, 0, 2300⟩, ⟨euros 17720, 0, 2800⟩]
 
-/-- [Álava 75.1] `escalaCoherente` da `true` en la tabla mal transcrita: no distingue una tabla de otra
-y por eso el módulo no la usa como comprobación de las cuotas acumuladas. -/
-theorem escalaCoherente_noDistingue : escalaCoherente tablaMalTranscrita = true := by decide
-
-/-- La comprobación con contenido rechaza la tabla mal transcrita que la del IRPF acepta: sin
-`escalaContinua`, las cuotas acumuladas de 2025 podrían estar inventadas y las comprobaciones saldrían
-igual. -/
-theorem tablaMalTranscrita_noEsContinua :
-    escalaContinua tablaMalTranscrita = false ∧ escalaCoherente tablaMalTranscrita = true := by
+/-- [Álava 75.1] `escalaCoherente` rechaza la tabla mal transcrita: si las cuotas acumuladas de 2025
+estuvieran inventadas, las comprobaciones de las tablas de este módulo fallarían. -/
+theorem escalaCoherente_rechaza_tablaMalTranscrita : escalaCoherente tablaMalTranscrita = false := by
   decide
 
-example : ¬ EscalaContinua tablaMalTranscrita := by decide
+example : ¬ EscalaCoherente tablaMalTranscrita := by decide
 
 /-! ## Escala general (art. 75.1) -/
 
@@ -238,17 +212,11 @@ el 45 %, el 46 %, el 47 % y el 49 %. -/
 theorem tiposDeLaEscalaGeneralAlava2025_valores :
     tiposDeLaEscalaGeneralAlava2025 = [2300, 2800, 3500, 4000, 4500, 4600, 4700, 4900] := by decide
 
-/-- [Álava 75.1] La tabla pasa la comprobación `escalaCoherente` del IRPF, que es la que se enuncia en
-los demás módulos de escalas del repositorio y sale `true` en cualquier tabla (ver
-`escalaCoherente_noDistingue`). -/
-theorem escalaGeneralAlava2025_coherente : escalaCoherente escalaGeneralAlava2025 = true := by decide
-
 /-- [Álava 75.1] Las cuotas íntegras acumuladas de la tabla son las que resultan de aplicar los tipos de
 los tramos anteriores: ninguna está transcrita de más ni de menos. -/
-theorem escalaGeneralAlava2025_continua : escalaContinua escalaGeneralAlava2025 = true := by decide
+theorem escalaGeneralAlava2025_coherente : escalaCoherente escalaGeneralAlava2025 = true := by decide
 
 example : EscalaCoherente escalaGeneralAlava2025 := by decide
-example : EscalaContinua escalaGeneralAlava2025 := by decide
 
 /-- [Álava 75.1] Cuota íntegra acumulada hasta 17.720 €: el 23 % de 17.720 € son 4.075,60 €. -/
 theorem cuotaGeneralHasta17720 :
@@ -369,16 +337,11 @@ el 25 %. -/
 theorem tiposDeLaEscalaAhorroAlava2025_valores :
     tiposDeLaEscalaAhorroAlava2025 = [2000, 2100, 2200, 2300, 2500] := by decide
 
-/-- [Álava 76.1] La tabla del ahorro pasa la comprobación `escalaCoherente` del IRPF, que sale `true` en
-cualquier tabla (ver `escalaCoherente_noDistingue`). -/
-theorem escalaAhorroAlava2025_coherente : escalaCoherente escalaAhorroAlava2025 = true := by decide
-
 /-- [Álava 76.1] Cada cuota íntegra acumulada de la tabla del ahorro es la que resulta de aplicar los
 tipos de los tramos anteriores, incluidas las tres que la redacción de 2025 no publica. -/
-theorem escalaAhorroAlava2025_continua : escalaContinua escalaAhorroAlava2025 = true := by decide
+theorem escalaAhorroAlava2025_coherente : escalaCoherente escalaAhorroAlava2025 = true := by decide
 
 example : EscalaCoherente escalaAhorroAlava2025 := by decide
-example : EscalaContinua escalaAhorroAlava2025 := by decide
 
 /-- [Álava 76.1] Cuota íntegra acumulada hasta 2.500 €: el 20 % de 2.500 € son 500 €. -/
 theorem cuotaAhorroHasta2500 :
@@ -518,21 +481,5 @@ los primeros 12.450 € de base soportan 2.863,50 € en Álava y 1.182,75 € e
 theorem el_primer_tramo_foral_grava_mas_que_el_estatal :
     aplicarEscala escalaGeneralAlava2025 (euros 12450) = eurosConCentimos 2863 50 ∧
       aplicarEscala escalaGeneralEstatal (euros 12450) = eurosConCentimos 1182 75 := by decide
-
-/-! ## Propuestas para el núcleo
-
-`LeyEspanola.IRPF.CuotaYEscalas.escalaCoherente` no comprueba nada: en la base de arranque de un tramo,
-`aplicarEscala` devuelve su propia `cuotaPrevia` porque el exceso es cero, de modo que la comprobación
-sale `true` para cualquier lista de tramos (`escalaCoherente_noDistingue`). La comprobación que sí
-distingue es `escalaContinua`, definida en este módulo: la cuota acumulada de cada tramo es la del
-tramo anterior más el tipo del anterior aplicado al tramo de base que cubre.
-
-Debería vivir en `Nucleo/` —o sustituir a `escalaCoherente` en `IRPF/CuotaYEscalas`— porque la
-necesitan todas las escalas del repositorio: la general estatal, las cinco autonómicas del norte, las
-del ahorro y las de los territorios forales. Su forma es la de una lista de `TramoEscala`, sin
-dependencia de ninguna norma, así que encaja en `Nucleo/` junto a `TramoEscala` y `aplicarEscala`, que
-hoy viven en `LeyEspanola.IRPF.Tipos`. Mientras no se mueva, cada módulo que transcriba una tabla
-tendrá que repetirla o quedarse sin comprobación de sus cuotas acumuladas.
--/
 
 end LeyEspanola.Territorial.Alava.Tipos
