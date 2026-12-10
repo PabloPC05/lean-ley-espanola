@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Comprobación completa: compila, busca atajos prohibidos, mide la cobertura, valida los registros de
-# remisiones y comprueba que su mapa tipado en Lean está regenerado, comprueba que las auditorías
-# están al día, pasa los tests de los scripts, comprueba que no queda ningún candidato de error de
-# redacción sin triar y detecta apartados reformados desde que se formalizaron (manifiesto de
-# huellas).
+# Comprobación completa: compila, busca atajos prohibidos, comprueba que no queda ningún módulo de
+# LeyEspanola/ fuera del cierre de imports (huérfano, y por tanto sin compilar), mide la cobertura,
+# valida los registros de remisiones y comprueba que su mapa tipado en Lean está regenerado, comprueba
+# que las auditorías están al día, pasa los tests de los scripts, comprueba que no queda ningún
+# candidato de error de redacción sin triar y detecta apartados reformados desde que se formalizaron
+# (manifiesto de huellas).
 #
 # Uso: scripts/comprobar.sh [módulo de lake] [--rango 66-80] [--ley LEY]
 #
@@ -79,6 +80,12 @@ if grep -rnE '\bsorry\b|\badmit\b|^\s*(private\s+)?axiom\b|native_decide|impleme
 else
   echo "ninguno"
 fi
+
+echo "== Módulos huérfanos (fuera del cierre de imports de LeyEspanola.lean, que lake build no compila)"
+# `lean_lib "LeyEspanola"` no tiene `globs`: lake solo compila lo que se alcanza por imports desde
+# LeyEspanola.lean. Un .lean suelto no se compila nunca, y un arreglo suyo no lo comprueba nadie. Las
+# excepciones, si alguna vez hacen falta, van en `EXCEPCIONES` de scripts/huerfanos.py.
+python3 -I scripts/huerfanos.py || fallo=1
 
 for i in "${!claves[@]}"; do
   l="${claves[$i]}"
