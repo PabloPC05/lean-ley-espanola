@@ -18,6 +18,21 @@ if [ "${1:-}" = "--sin-llm" ]; then
 fi
 
 norma="$1"; shift
+
+# Candado global del worktree: impide que dos agentes ejecuten el pipeline a la vez.
+# Es global y no por norma porque todas las normas comparten pipeline/cache (que además es el
+# --workdir de vibe), el test diferencial (LeyEspanola/Pruebas/DiferencialFichaDeduccion.lean)
+# y los artefactos de lake build. El fichero vive en el .git de este worktree, fuera de git.
+if ! command -v flock >/dev/null 2>&1; then
+  echo "No se encuentra flock (util-linux); no se puede impedir una ejecución simultánea. Abortando." >&2
+  exit 69
+fi
+LOCK="$(git rev-parse --absolute-git-dir)/pipeline-ejecutar.lock"
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  echo "Ya hay una ejecución del pipeline en curso (lock: $LOCK). Abortando." >&2
+  exit 75
+fi
 modulo=$(python3 -c "import sys; sys.path.insert(0, 'pipeline'); from normas import NORMAS; print(NORMAS['$norma']['modulo'])")
 
 echo "== 0. test diferencial Python↔Lean"
