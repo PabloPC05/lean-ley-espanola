@@ -5,7 +5,10 @@ Por cada unidad de texto, un encargo al modelo con la ley, la guía (todas las s
 citan) y las fichas devuelve:
   - discrepancias entre ficha y guía (→ observaciones para re-extraer la ficha);
   - criterios: puntos donde la guía fija una lectura que el texto deja abierta. La lectura de la AEAT
-    pasa a ser la adoptada por defecto y se cita como `Fuente:` con URL exacta y fecha de descarga;
+    pasa a ser la adoptada por defecto y se cita como `Fuente:` con URL exacta y fecha de descarga. Si
+    el punto no es que el texto lo deje abierto sino que no lo dice en absoluto, el criterio se marca
+    `solo_en_guia`: queda documentado con esa etiqueta y su cita, en vez de como discrepancia sin dueño
+    en la cola de re-extracción;
   - ejemplos numéricos de la guía, que se evalúan con la ficha y, si coinciden, se guardan para ser
     compilados en Lean (`example ... := by decide`) citando la URL del Manual.
 
@@ -39,6 +42,7 @@ Devuelve SOLO JSON:
                  "pregunta": "qué deja abierto la ley, en una frase",
                  "lectura_guia": "la de la guía, en una frase",
                  "lectura_otra": "la otra lectura razonable de la ley, en una frase",
+                 "solo_en_guia": false,
                  "cambios_para_guia": {{"ruta.del.campo": "valor nuevo"}},
                  "cambios_para_otra": {{"ruta.del.campo": "valor nuevo"}},
                  "caso": "ejemplo concreto con los dos importes",
@@ -49,7 +53,8 @@ Devuelve SOLO JSON:
 
 Reglas:
 - Una discrepancia es una cifra, umbral, tope, colectivo o regla de cálculo en que la ficha y la guía
-  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley.
+  difieren. Di con `la_ley_apoya` cuál de las dos sigue el texto de la ley. Lo que la guía afirma y el
+  artículo NI dice NI contradice no es una discrepancia: va en `criterios` con `solo_en_guia: true`.
 - Un criterio es un punto que la LEY deja abierto y la guía resuelve (por ejemplo: si un incremento
   del apartado 1 alcanza o no a los ejercicios siguientes del apartado 2, si un «incremento adicional
   por hijo» suma o no una cuantía base inicial, si un tope elevado cuenta solo hijos menores de cierta
@@ -59,6 +64,14 @@ Reglas:
   "cuantia.tope_individual", "cuantia.tope_por_unidad", "condiciones", "incrementos",
   "limite_renta.incrementos", "limite_renta.individual", "se_prorratea", "base_maxima_por_unidad",
   "reparto_ejercicios"… Usa solo cifras que estén en la ley.
+- `solo_en_guia`: true cuando el artículo no dice nada del punto y solo la guía lo fija (un supuesto o
+  una regla que el texto no menciona: prorrateo entre cónyuges, un colectivo que la ley no nombra, un
+  requisito que solo añade la guía). `false` cuando la ley regula el punto y admite dos lecturas.
+  `lectura_otra` describe entonces lo que dice hoy la ficha con el silencio del artículo, y
+  `cambios_para_otra` lo que la deja así. No es una cifra nueva: no inventes ninguna que la ley no
+  diga; si el punto exige una cifra que no está en el texto, no lo propongas.
+- En FICHAS, las `dudas` marcadas `solo_en_guia: true` ya constan como de la guía: confírmalas con su
+  cita literal o ignóralas si la guía no las dice; no las repitas como discrepancia.
 - `ejemplos`: si la guía trae un ejemplo numérico con importe o una tabla que fije el importe de un
   caso concreto, extráelo. `datos` usa las claves: gasto, unidades, conjunta, base_imponible,
   requisitos, compartida, cotitulares, cuota_integra_autonomica, tipo_medio, edad,
@@ -93,11 +106,11 @@ def _seccion_de_cita(secs: list[SeccionAEAT], cita: str) -> SeccionAEAT | None:
     """Devuelve la sección AEAT exacta que contiene `cita` literalmente (normalizando espacios)."""
     if not cita:
         return None
-    cn = normalizar(cita)
+    cn = _texto_guia(cita)
     if not cn:
         return None
     for s in secs:
-        if cn in normalizar(s.texto):
+        if cn in _texto_guia(s.texto):
             return s
     return None
 
@@ -105,6 +118,45 @@ def _seccion_de_cita(secs: list[SeccionAEAT], cita: str) -> SeccionAEAT | None:
 def poner(d: dict, ruta: str, valor) -> None:
     from criterios import poner as p
     p(d, ruta, valor)
+
+
+def _borde_izquierdo(texto: str, i: int) -> int:
+    """Inicio de la palabra en la que cae `i`: el primer carácter tras el espacio anterior."""
+    while i > 0 and texto[i - 1] != " ":
+        i -= 1
+    return i
+
+
+def _borde_derecho(texto: str, i: int) -> int:
+    """Fin de la palabra en la que cae `i`: el primer espacio posterior."""
+    while i < len(texto) and texto[i] != " ":
+        i += 1
+    return i
+
+
+ANCHO_CITA = 160
+
+
+def recortar_cita(cita: str, limite: int = ANCHO_CITA) -> str:
+    """Recorta una cita a `limite` caracteres sin acabar a mitad de palabra.
+
+    El texto completo sigue en la guía descargada (con su SHA-256 en la trazabilidad), así que aquí
+    solo se recorta lo que se copia al docstring Lean y al informe: los espacios de la maquetación se
+    unifican, se quitan los guiones blandos de la AEAT y, si se corta, se cierra con «…» para que se
+    vea que falta texto. Nunca deja una palabra partida y lo que queda sigue siendo un prefijo literal
+    de la guía.
+    """
+    texto = " ".join((cita or "").replace("\u00ad", "").split())
+    if len(texto) <= limite:
+        return texto
+    corte = _borde_izquierdo(texto, limite) or limite
+    return texto[:corte].rstrip() + "…"
+
+
+def _texto_guia(texto: str) -> str:
+    """Texto de la guía listo para comprobar citas: sin los guiones blandos (U+00AD) que mete la
+    maquetación del Manual y que el modelo nunca reproduce, y con los espacios unificados."""
+    return normalizar((texto or "").replace("\u00ad", ""))
 
 
 def _fragmento_con_numero(texto_norm: str, valor: float, porcentaje: bool) -> str | None:
@@ -119,13 +171,9 @@ def _fragmento_con_numero(texto_norm: str, valor: float, porcentaje: bool) -> st
         else:
             m = re.search(rf"(?<![a-záéíóúñ])(?<!y ){re.escape(f)}(?![a-záéíóúñ])(?! y )", low)
         if m:
-            ini = max(0, m.start() - 45)
-            fin = min(len(texto_norm), m.end() + 65)
             # Ajusta a bordes de palabra para que sea una cita limpia y contigua
-            while ini > 0 and texto_norm[ini - 1] != " ":
-                ini -= 1
-            while fin < len(texto_norm) and texto_norm[fin] != " ":
-                fin += 1
+            ini = _borde_izquierdo(texto_norm, max(0, m.start() - 45))
+            fin = _borde_derecho(texto_norm, min(len(texto_norm), m.end() + 65))
             return texto_norm[ini:fin].strip()
     return None
 
@@ -157,8 +205,9 @@ def _completar_evidencias(d: dict, texto_unidad: str, por_ap: dict[str, str] | N
 
 
 def contrastar(clave: str, art: dict) -> dict:
-    """Añade a `art` el contraste con la guía: `contraste` (discrepancias, ejemplos) y criterios con
-    fuente (URL + fecha) en las fichas. Devuelve el dict de contraste."""
+    """Añade a `art` el contraste con la guía: `contraste` (discrepancias, ejemplos, criterios que
+    constan solo en la guía) y criterios con fuente (URL + fecha) en las fichas. Devuelve el dict de
+    contraste."""
     from criterios import situaciones_amplias
     from ciegos import situacion
     from validar import campos_numericos, contiene_numero
@@ -170,6 +219,7 @@ def contrastar(clave: str, art: dict) -> dict:
         "guia_fechas": {s.url: s.fecha for s in secs},
         "discrepancias": [],
         "ejemplos": [],
+        "solo_en_guia": [],
         "rechazados": [],
     }
     if not secs or not deds:
@@ -182,7 +232,7 @@ def contrastar(clave: str, art: dict) -> dict:
     ley_n = normalizar(ley)
     fichas = [{k: d.get(k) for k in ("id", "nombre", "cuantia", "limite_renta", "se_prorratea",
                                      "base_maxima_por_unidad", "reparto_ejercicios",
-                                     "condiciones", "incrementos", "requisitos")} for d in deds]
+                                     "condiciones", "incrementos", "requisitos", "dudas")} for d in deds]
     prompt = PROMPT.format(
         FICHAS=json.dumps(fichas, ensure_ascii=False, indent=1),
         ARTICULO=art["articulo"],
@@ -233,6 +283,10 @@ def contrastar(clave: str, art: dict) -> dict:
         if d is None or sec is None:
             art["contraste"]["rechazados"].append({"criterio": x, "motivo": "ficha o cita no válidas"})
             continue
+        # El artículo no dice nada del punto y solo lo fija la guía: el criterio nace marcado.
+        # Solo el booleano explícito cuenta: si llega cualquier otra cosa, el criterio se trata como
+        # de la ley, que es lo que no añade ninguna afirmación sobre el silencio del artículo.
+        solo = x.get("solo_en_guia") is True
         guia_d = copy.deepcopy(d)
         otra_d = copy.deepcopy(d)
         try:
@@ -247,7 +301,9 @@ def contrastar(clave: str, art: dict) -> dict:
         nuevas = [(ruta, v) for f_ in (guia_d, otra_d) for ruta, v, pct in campos_numericos(f_)
                   if not contiene_numero(ley_n, v, pct)]
         if nuevas:
-            art["contraste"]["rechazados"].append({"criterio": x, "motivo": f"cifras fuera de la ley: {nuevas}"})
+            motivo = ("criterio solo en la guía: la cifra no está en la ley y no se adopta"
+                      if solo else f"cifras fuera de la ley: {nuevas}")
+            art["contraste"]["rechazados"].append({"criterio": x, "motivo": motivo})
             continue
         if not any(fg.importe(s) != fo.importe(s) for s in situaciones_amplias(fg)):
             art["contraste"]["rechazados"].append({"criterio": x, "motivo": "no cambia el importe"})
@@ -291,27 +347,42 @@ def contrastar(clave: str, art: dict) -> dict:
                     existentes.append(r_)
             except (ValueError, KeyError, TypeError, IndexError, AttributeError):
                 continue
+        fuente_criterio = (f"AEAT, Manual práctico de Renta 2025, «{recortar_cita(x.get('cita_guia'))}» "
+                           f"({sec.url}, consultado el {sec.fecha})")
+        if solo:
+            fuente_criterio += (f"; solo en la guía: el artículo {art['articulo']} no dice nada de "
+                                "este punto y la lectura adoptada es la del Manual")
         d["criterios"] = [{
             "criterio": nombre,
             "pregunta": x.get("pregunta", ""),
             "lectura_adoptada": x.get("lectura_guia", "") + " (la de la AEAT)",
             "lectura_alternativa": x.get("lectura_otra", ""),
+            "solo_en_guia": solo,
             "cambios": alternativa,
             "caso": x.get("caso", ""),
-            "fuente": (f"AEAT, Manual práctico de Renta 2025, «{x['cita_guia'][:160]}» "
-                       f"({sec.url}, consultado el {sec.fecha})"),
+            "fuente": fuente_criterio,
             "fuente_url": sec.url,
             "fuente_fecha": sec.fecha,
         }] + existentes
         d["criterios"] = d["criterios"][:3]
+        if solo:
+            art["contraste"]["solo_en_guia"].append({
+                "ficha": d["id"], "criterio": nombre, "cita_guia": x.get("cita_guia", ""),
+                "url": sec.url,
+            })
     return art["contraste"]
 
 
 def observaciones(contraste: dict) -> list[str]:
     """Lo que el contraste obliga a revisar en la ficha: discrepancias en las que la ley apoya a la
-    guía y ejemplos de la guía que la ficha no reproduce."""
+    guía y ejemplos de la guía que la ficha no reproduce. Una discrepancia cuya cita ya está
+    documentada como criterio «solo en la guía» de esa misma ficha no se repite: tiene dueño."""
+    ya_documentadas = {(x.get("ficha"), _texto_guia(x.get("cita_guia", "")))
+                       for x in contraste.get("solo_en_guia") or []}
     obs = [f"- Ficha `{x['ficha']}`: {x['que']} La guía dice: «{x['cita_guia']}»."
-           for x in contraste.get("discrepancias", []) if x.get("la_ley_apoya") in ("guia", "las_dos")]
+           for x in contraste.get("discrepancias", [])
+           if x.get("la_ley_apoya") in ("guia", "las_dos")
+           and (x.get("ficha"), _texto_guia(x.get("cita_guia", ""))) not in ya_documentadas]
     obs += [f"- Ficha `{x['ficha']}`: el ejemplo de la guía da {x['importe']} € y la ficha "
             f"{x['obtenido']} € con {x.get('datos')} («{x['cita_guia']}»)."
             for x in contraste.get("ejemplos", []) if x.get("estado") == "DISCREPA"]

@@ -2,6 +2,10 @@
 """Paso 1 del pipeline: el modelo extrae una ficha JSON por deducción de cada artículo.
 
   python3 pipeline/extraer.py balears 3 3bis 4 4bis ...
+
+Lo que la guía de la AEAT afirma y el artículo no dice no se convierte en una cifra de la ficha (su
+evidencia sería una frase del BOE que no existe): se declara en `dudas` con `solo_en_guia: true` y el
+contraste lo formaliza como criterio documentado «solo en la guía».
 """
 from __future__ import annotations
 
@@ -26,7 +30,8 @@ asegúrate de que cada campo numérico tiene su propia evidencia con esa ruta ex
 de cuantía incompatibles con el tipo, añade los apartados que faltan, rellena los campos de
 integración o explica en `disparadores_no_aplicables` por qué un disparador léxico no aplica, y pon
 `encaja: false` con su motivo si la cifra no está en el texto) y devuelve el JSON completo corregido,
-sin nada más."""
+sin nada más. Si un extremo solo lo dice la guía de la AEAT y no este artículo, no inventes su
+evidencia: anótalo en `dudas` con `solo_en_guia: true` (regla 11 bis del encargo)."""
 
 PROMPT = (RAIZ / "pipeline" / "prompts" / "extraer.md").read_text(encoding="utf-8")
 
@@ -34,7 +39,24 @@ PROMPT = (RAIZ / "pipeline" / "prompts" / "extraer.md").read_text(encoding="utf-
 OBSERVAR = """Un árbitro que comparó tu ficha anterior con casos calculados a mano o con la guía de la AEAT ha visto estos errores.
 Tenlos en cuenta al hacer la ficha de nuevo:
 
-{OBS}"""
+{OBS}
+
+Si una observación viene de la guía de la AEAT y este artículo no dice nada de ese extremo, no la
+conviertas en cifra, requisito ni evidencia del BOE: anótala en `dudas` con `solo_en_guia: true` y el
+`texto` empezando por «Solo en la guía de la AEAT:»."""
+
+
+def declarar_solo_en_guia(ficha: dict) -> dict:
+    """Deja cada duda con su marca booleana `solo_en_guia`: el extremo que afirma la guía de la AEAT y
+    el artículo no dice se declara ahí (el contraste lo formaliza como criterio documentado) en vez de
+    acabar como cifra sin evidencia o como aviso sin dueño."""
+    for du in ficha.get("dudas") or []:
+        if not isinstance(du, dict):
+            continue
+        texto = (du.get("texto") or "").strip().lower()
+        du["solo_en_guia"] = (du.get("solo_en_guia") is True
+                              or texto.startswith("solo en la guía"))
+    return ficha
 
 
 def extraer(clave_norma: str, articulo: str, usar_cache: bool = True, thinking: str = "low",
@@ -52,6 +74,7 @@ def extraer(clave_norma: str, articulo: str, usar_cache: bool = True, thinking: 
     ficha = json_de(resp)
     ficha["articulo"] = articulo
     ficha["reparaciones"] = 0
+    declarar_solo_en_guia(ficha)
     for intento in range(2):
         fallos = validar_articulo(clave_norma, ficha, set())
         lex = detectar_disparadores_lexicos(clave_norma, ficha) if intento == 0 else []
@@ -73,6 +96,7 @@ def extraer(clave_norma: str, articulo: str, usar_cache: bool = True, thinking: 
         ficha = json_de(resp)
         ficha["articulo"] = articulo
         ficha["reparaciones"] = n_rep
+        declarar_solo_en_guia(ficha)
     return ficha
 
 
