@@ -4,7 +4,10 @@ modelo en cierre y trazabilidad (schema_version + hashes SHA-256):
 
   1 extraer (+ reparación por el validador determinista y disparadores léxicos)
   2 tests ciegos (otro encargo, sin ver la ficha)
-  3 adjudicar cada discrepancia + contrastar con el Manual práctico de la AEAT (N-a-M)
+  3 adjudicar cada discrepancia + contrastar con el Manual práctico de la AEAT (N-a-M). El árbitro es
+    un modelo de familia distinta a la del extractor (`PIPELINE_MODELO_ARBITRO`, por defecto uno que
+    no es DeepSeek ni Mistral); sin árbitro, la discrepancia va a revisión rápida humana en vez de
+    que se ratifique a sí misma la familia que extrajo
   4 tras como mucho 2 rondas, triar dudas → `Criterios`, contrastar AEAT y, si el bloque pasó por
     segunda ronda del árbitro o genera un `Criterio` sin fuente verificable de la AEAT, pasarlo por
     un segundo modelo distinto a DeepSeek (`MODELO_SECUNDARIO`) o marcarlo como prioridad alta. Si ese
@@ -17,6 +20,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -42,6 +46,59 @@ from extraer import extraer
 from modelo import SCHEMA_VERSION
 from normas import NORMAS
 from validar import detectar_disparadores_lexicos, detectar_vigencia_2025, validar_articulo
+
+# ------------------------------------------------------------------ modelo árbitro
+# El extractor y el revisor son modelos de familias distintas a propósito; el árbitro de sus
+# desacuerdos no puede ser ninguno de los dos: el que extrajo la ficha se ratificaría a sí mismo
+# (sesgo de autopreferencia). Por eso el árbitro por defecto es de una tercera familia y, si no hay
+# ninguna disponible, las discrepancias se marcan para revisión rápida humana en vez de arbitrarse
+# con el extractor.
+def familia_de(modelo: str) -> str:
+    """Familia de un modelo por su prefijo (`deepseek-v4-1-flash-1017` → «deepseek»)."""
+    return (modelo or "").strip().split("-")[0].lower()
+
+
+FAMILIA_EXTRACTOR = familia_de(MODELO)
+FAMILIA_REVISOR = familia_de(MODELO_SECUNDARIO)
+FAMILIAS_YA_EN_JUEGO = tuple(dict.fromkeys((FAMILIA_EXTRACTOR, FAMILIA_REVISOR)))
+# Modelos que el entorno de este repositorio puede llamar con `vibe` y que no son ni DeepSeek ni
+# Mistral (catálogo de `vibe`: Z.ai GLM). El primero de la lista arbitra. Para elegir otro:
+# `PIPELINE_MODELO_ARBITRO=<modelo>`; para fijar los disponibles sin tocar el código:
+# `PIPELINE_MODELOS_DISPONIBLES=a,b`; para no arbitrar: `PIPELINE_MODELO_ARBITRO=none`.
+ARBITROS_DISPONIBLES = ("zai-glm-5-3", "zai-glm-5-3-flash")
+
+_AVISADOS_ARBITRO: set[str] = set()
+
+
+def modelos_disponibles() -> list[str]:
+    """Los modelos que este entorno puede llamar: `PIPELINE_MODELOS_DISPONIBLES` si está puesto, y si
+    no la lista del repo (`ARBITROS_DISPONIBLES`)."""
+    env = [m.strip() for m in os.environ.get("PIPELINE_MODELOS_DISPONIBLES", "").split(",")]
+    return [m for m in env if m] or list(ARBITROS_DISPONIBLES)
+
+
+def modelo_arbitro() -> str | None:
+    """El modelo que arbitra las discrepancias entre el extractor y el revisor, o `None` si no hay
+    ninguno de una familia distinta a la del extractor.
+
+    `PIPELINE_MODELO_ARBITRO` manda; `none|off|false|ninguno` lo desactiva. Sin variable, se elige el
+    primer modelo disponible cuya familia no sea la del extractor ni la del revisor. Un árbitro de la
+    familia del extractor se rechaza siempre: es el sesgo de autopreferencia que este átomo corrige."""
+    explicito = os.environ.get("PIPELINE_MODELO_ARBITRO", "").strip()
+    if explicito.lower() in ("none", "off", "false", "ninguno"):
+        return None
+    if not explicito:
+        candidatos = [m for m in modelos_disponibles() if familia_de(m) not in FAMILIAS_YA_EN_JUEGO]
+        return candidatos[0] if candidatos else None
+    if familia_de(explicito) == FAMILIA_EXTRACTOR:
+        if explicito not in _AVISADOS_ARBITRO:
+            _AVISADOS_ARBITRO.add(explicito)
+            print(f"  [árbitro] `{explicito}` es de la familia del extractor "
+                  f"({FAMILIA_EXTRACTOR}): no arbitra; las discrepancias van a revisión rápida "
+                  "humana", file=sys.stderr)
+        return None
+    return explicito
+
 
 ADJUDICAR = """Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
 decide SOLO con el texto oficial.
@@ -115,7 +172,16 @@ GUÍA DE LA AEAT (si existe):
 """
 
 
-def adjudicar(clave: str, art: dict, caso: dict) -> dict:
+def adjudicar(clave: str, art: dict, caso: dict, modelo: str | None = None) -> dict:
+    """Veredicto del árbitro sobre una discrepancia entre la ficha y el caso ciego. Arbitra el modelo
+    de `modelo_arbitro()` (o el que se pase en `modelo`); si no hay ninguno de otra familia que la del
+    extractor, la discrepancia se marca para revisión rápida humana en vez de adjudicarla con el mismo
+    modelo que extrajo la ficha."""
+    arbitro = modelo if modelo is not None else modelo_arbitro()
+    if arbitro is None:
+        return {"veredicto": "revision_humana", "modelo": None,
+                "motivo": f"sin árbitro de familia distinta a la del extractor ({FAMILIA_EXTRACTOR})",
+                "correccion": ""}
     n = NORMAS[clave]
     p = precepto(RAIZ / n["fuente"], art["articulo"])
     ficha = next(d for d in art["deducciones"] if d["id"] == caso["deduccion"])
@@ -130,9 +196,10 @@ def adjudicar(clave: str, art: dict, caso: dict) -> dict:
         ARTICULO=art["articulo"], TEXTO=p.texto)
     clave_cache = f"adjudicar-{clave}-{art['articulo']}-{caso['deduccion']}"
     try:
-        return json_de(preguntar(prompt, clave_cache, thinking="high"))
+        return {**json_de(preguntar(prompt, clave_cache, modelo=arbitro, thinking="high")),
+                "modelo": arbitro}
     except (ValueError, json.JSONDecodeError):
-        return {"veredicto": "ambiguo", "motivo": "el árbitro no devolvió JSON"}
+        return {"veredicto": "ambiguo", "modelo": arbitro, "motivo": "el árbitro no devolvió JSON"}
 
 
 def revisar_segundo_modelo(clave: str, art: dict, motivos: list[str]) -> dict:
@@ -314,12 +381,17 @@ def escribir_manifiesto(clave: str, resultados: list[dict]) -> None:
 def ciclo_articulo(clave: str, articulo: str, rondas: int = 2) -> dict:
     observaciones: list[str] = []
     historial = []
+    a_revisar: list[tuple[dict, dict]] = []
     art = extraer(clave, articulo)
     for ronda in range(rondas + 1):
         casos = ciegos_articulo(clave, art)
         discrepan = [c for c in casos if c["estado"] == "DISCREPA"]
         veredictos = [(c, adjudicar(clave, art, c)) for c in discrepan]
         ficha_mal = [(c, v) for c, v in veredictos if v.get("veredicto") == "ficha"]
+        a_revisar = [(c, v) for c, v in veredictos if v.get("veredicto") == "revision_humana"]
+        if a_revisar:
+            print(f"  {articulo}: {len(a_revisar)} discrepancias sin árbitro de otra familia → "
+                  "revisión rápida humana", file=sys.stderr)
         historial.append({"ronda": ronda, "casos": len(casos),
                           "coinciden": sum(c["estado"] == "coincide" for c in casos),
                           "discrepan": len(discrepan),
@@ -381,6 +453,13 @@ def ciclo_articulo(clave: str, articulo: str, rondas: int = 2) -> dict:
             )
     else:
         art["control_segundo_modelo"] = None
+    # Discrepancias que se quedaron sin árbitro de otra familia: a la cola de revisión humana, con el
+    # importe de la ficha y el del caso para que la revisión rápida sea mirar y decidir.
+    for c, v in a_revisar:
+        prioridad_alta.append(
+            f"[revisión rápida] `{c['deduccion']}` sin árbitro de otra familia: la ficha da "
+            f"{c.get('obtenido')} € y el caso espera {c.get('importe_esperado')} € "
+            f"({v.get('motivo')})")
     art["prioridad_alta"] = prioridad_alta
 
     fallos = validar_articulo(clave, art, set())
@@ -454,7 +533,7 @@ def main() -> int:
             (destino / f"{r['articulo']}.json").write_text(
                 json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     escribir_manifiesto(clave, resultados)
-    tot = coinc = fichas_mal = caso_mal = ambiguo = 0
+    tot = coinc = fichas_mal = caso_mal = ambiguo = revisar = 0
     for r in resultados:
         ult = r["ciclo"][-1]
         tot += ult["casos"]
@@ -463,11 +542,12 @@ def main() -> int:
             fichas_mal += v.get("veredicto") == "ficha"
             caso_mal += v.get("veredicto") == "caso"
             ambiguo += v.get("veredicto") == "ambiguo"
+            revisar += v.get("veredicto") == "revision_humana"
     rondas = sum(len(r["ciclo"]) - 1 for r in resultados)
     seg = sum(1 for r in resultados if r.get("control_segundo_modelo"))
     prio = sum(1 for r in resultados if r.get("prioridad_alta"))
     print(f"casos ciegos (última ronda): {coinc}/{tot} coinciden; discrepancias: "
-          f"{fichas_mal} ficha mal, {caso_mal} caso mal, {ambiguo} ambiguas; "
+          f"{fichas_mal} ficha mal, {caso_mal} caso mal, {ambiguo} ambiguas, {revisar} sin árbitro; "
           f"re-extracciones: {rondas}; control 2º modelo: {seg} bloques ({prio} prioridad alta); "
           f"validación: {sum(bool(r['validacion']) for r in resultados)} artículos con fallos")
     (RAIZ / "pipeline" / "informes" / f"{clave}-ciclo.json").write_text(
