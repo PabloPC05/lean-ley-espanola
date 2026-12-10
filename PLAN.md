@@ -3,8 +3,8 @@
 Memoria maestra del proyecto: qué está hecho, qué queda y cómo se reparte entre agentes en
 paralelo. Se actualiza al cerrar cada tanda (ver [Cómo se mantiene](#cómo-se-mantiene)).
 
-Fecha del corte: **10 de diciembre de 2026**. Todo lo hecho en las dos máquinas de trabajo
-(dev-machine y luffy) está en `main`.
+Fecha del corte: **10 de diciembre de 2026**. Todo lo hecho está en `main`, y todo el trabajo
+pendiente se hace en dev-machine.
 
 ## Qué está hecho
 
@@ -55,7 +55,7 @@ Los huecos más grandes por norma:
 
 ## Qué queda
 
-El backlog maestro tiene **1.781 tareas pendientes** (14 hechas en las tandas 1 y 2 de luffy,
+El backlog maestro tiene **1.781 tareas pendientes** (14 hechas en las tandas 1 y 2 del 10-12-2026,
 listadas en `revision/cobertura/hechas.txt`).
 
 Las horas suponen unos 0,4 h·agente por tarea S y 0,7 por tarea M, auditoría incluida. Sale de la
@@ -88,13 +88,13 @@ Sin inventariar todavía:
 
 Fuera del bloque tributario:
 
-- **Estatuto de los Trabajadores:** borrador sin compilar en la rama `estatuto-trabajadores`
-  (7 módulos, 11.000 líneas).
+- **Estatuto de los Trabajadores:** **aparcado** desde el 10-12-2026 (rama
+  `estatuto-trabajadores`, sin cablear). Borrador sin compilar (7 módulos, 11.000 líneas).
 - **Aplicaciones del IRPF:** fases de [`ROADMAP.md`](ROADMAP.md).
 
 ## Gantt
 
-Hecho y pendiente, con 13 agentes en paralelo: 10 en dev-machine y 3 en luffy. Un día es una
+Hecho y pendiente, con 13 agentes en paralelo, todos en dev-machine. Un día es una
 jornada de unas 8 h de trabajo de los agentes. Los bloques en rojo son la ruta crítica.
 
 ```mermaid
@@ -108,7 +108,7 @@ gantt
     IRPF, Ley 35/2006 (641 apartados)                  :done, h2, 2026-12-08, 2d
     Bloque tributario estatal (LGT, IS, IVA, IRNR…)    :done, h3, 2026-12-09, 1d
     Inventario de cobertura (1.795 tareas)             :done, h4, 2026-12-09, 2d
-    Flota 2 y tandas 1-2 de luffy                      :done, h5, 2026-12-09, 2d
+    Flota 2 y tandas 1-2 del 10-12-2026                :done, h5, 2026-12-09, 2d
     Limpieza e integración en main                     :done, h6, 2026-12-10, 1d
 
     section 0 · Cierre (1 agente, dev)
@@ -120,7 +120,7 @@ gantt
     l1-l6 y r1-r2: LIRPF y Reglamento (169)            :irpf, 2026-12-11, 6d
     c1-c5: casillas del Modelo 100 (153)               :crit, m100, after irpf, 6d
 
-    section Territorial (3 agentes, luffy)
+    section Territorial (3 agentes, dev)
     a1-a8: IRPF autonómico (225)                       :aut, 2026-12-11, 6d
     f1-f4: IRPF foral (187)                            :for, after aut, 5d
 
