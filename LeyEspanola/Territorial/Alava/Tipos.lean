@@ -13,20 +13,34 @@ las tablas y las cifras para que los módulos de cálculo de este territorio las
 transcribirlas, y comprueba con `decide` que las cuotas acumuladas de cada escala encajan con sus
 tipos.
 
-Citas que se abrevian en los docstrings (todas de la Norma Foral 33/2013, de 27 de noviembre):
+Citas que se abrevian en los docstrings. Los cinco preceptos son de la Norma Foral 33/2013, de 27 de
+noviembre, del Impuesto sobre la Renta de las Personas Físicas (B.O.T.H.A. nº 140, de 9 de diciembre de
+2013); al lado de cada uno se indica la norma foral que fija esa redacción y el número del B.O.T.H.A.
+donde se publica.
 
 * [Álava 73] El art. 73, «Reducción por tributación conjunta»: la base imponible general se reduce en
-  4.800 € anuales por autoliquidación cuando se opta por la tributación conjunta del art. 97.
+  4.800 € anuales por autoliquidación cuando se opta por la tributación conjunta del art. 97, en la
+  redacción del apartado Tres del artículo 1 de la Norma Foral 3/2025, de 9 de abril, para la revisión
+  de determinados impuestos del sistema tributario del Territorio Histórico de Álava y de otras normas
+  forales tributarias (B.O.T.H.A. nº 44, de 16 de abril de 2025), con efectos desde el 1 de enero de
+  2025.
 * [Álava 75.1] El art. 75, «Escala aplicable a la base liquidable general», apartado 1: ocho tramos del
-  23 % al 49 %; los apartados 2 y 3 del mismo artículo fijan el tipo medio de gravamen general y el
-  ajuste por ganancias patrimoniales afectas.
+  23 % al 49 %, en la redacción del número Diez del apartado Segundo del artículo 2 de la Norma Foral
+  26/2023, de 22 de diciembre, de medidas tributarias para el año 2024 (B.O.T.H.A. nº 150, de 29 de
+  diciembre de 2023), que es la vigente en 2024 y 2025; los apartados 2 y 3 del mismo artículo fijan el
+  tipo medio de gravamen general y el ajuste por ganancias patrimoniales afectas.
 * [Álava 76.1] El art. 76, «Escala aplicable a la base liquidable del ahorro», apartado 1: cinco tramos
-  del 20 % al 25 %; el apartado 2 fija el tipo medio de gravamen del ahorro.
+  del 20 % al 25 %, en la redacción original de la Norma Foral 33/2013 (B.O.T.H.A. nº 140, de 9 de
+  diciembre de 2013), que sigue siendo la de 2025; el apartado 2 fija el tipo medio de gravamen del
+  ahorro.
 * [Álava 77.1] El art. 77, «Minoración general de cuota y minoración por residencia en núcleos o zonas
   en riesgo de despoblación», apartado 1: 1.583 € por cada autoliquidación, sin que la cuota pueda
-  resultar negativa.
+  resultar negativa, en la redacción del número Diez del apartado Tercero del artículo 2 de la Norma
+  Foral 19/2024, de 20 de diciembre, de medidas tributarias para el año 2025 (B.O.T.H.A. nº 147, de 30
+  de diciembre de 2024).
 * [Álava 77.2] El apartado 2 del mismo artículo: 200 € más por cada autoliquidación para quien tiene su
-  residencia habitual en las zonas o núcleos rurales con población igual o menor a 500 habitantes.
+  residencia habitual en las zonas o núcleos rurales con población igual o menor a 500 habitantes, en la
+  misma redacción de 2025.
 
 ## Lo que se formaliza
 
@@ -51,6 +65,31 @@ Las cifras son las del ejercicio 2025, el mismo de las escalas autonómicas que 
 `LeyEspanola.Territorial.IRPFAutonomico` y `LeyEspanola.Territorial.IRPFAutonomicoNorte`, para que los
 parámetros de Álava se puedan comparar con los del régimen común sin mezclar años.
 
+## Normas que fijan la redacción de 2025
+
+Las cifras de 2025 no están en un solo texto:
+
+* El artículo 75.1, en la redacción del número Diez del apartado Segundo del artículo 2 de la Norma
+  Foral 26/2023, de 22 de diciembre, de medidas tributarias para el año 2024 (B.O.T.H.A. nº 150, de 29
+  de diciembre de 2023), que se mantiene en 2025.
+* El artículo 76.1, en su redacción original (B.O.T.H.A. nº 140, de 9 de diciembre de 2013), que el
+  manual de Renta 2025 reproduce y que no se sustituye hasta la Norma Foral 3/2025, de 9 de abril, para
+  la revisión de determinados impuestos del sistema tributario del Territorio Histórico de Álava y de
+  otras normas forales tributarias (B.O.T.H.A. nº 44, de 16 de abril de 2025): su apartado Cuatro del
+  artículo 11 le da la tabla de nueve tramos del 19 % al 28 %, con efectos desde el 1 de enero de 2026
+  por la disposición final primera.
+* El artículo 73, en la redacción del apartado Tres del artículo 1 de esa misma Norma Foral 3/2025, con
+  efectos desde el 1 de enero de 2025, que deja una sola cifra de 4.800 € y suprime los 4.169 € que el
+  apartado 2 reconocía a las unidades familiares del artículo 98.2.
+* Los artículos 77.1 y 77.2, en la redacción del número Diez del apartado Tercero del artículo 2 de la
+  Norma Foral 19/2024, de 20 de diciembre, de medidas tributarias para el año 2025 (B.O.T.H.A. nº 147,
+  de 30 de diciembre de 2024).
+* Las cifras de 2026 con las que se contrasta, en los números del apartado Cuarto del artículo 2 de la
+  Norma Foral 21/2025, de 19 de diciembre, de medidas tributarias para el año 2026 (B.O.T.H.A. nº 147,
+  de 29 de diciembre de 2025): número Tres (art. 73, 4.896 €), número Cuatro (art. 75.1, primer tramo
+  hasta 18.080 €) y número Cinco (art. 77.1, 1.615 €), más la tabla del ahorro del artículo 76.1 de la
+  Norma Foral 3/2025.
+
 Interpretación: las tablas son las de 2025 y no las del texto consolidado que la Diputación publica
 hoy —actualizado a 2026—, porque el período impositivo de referencia es 2025 y porque las cifras de
 2026 no son una simple actualización de las de este módulo: la escala general arranca allí en 18.080 €,
@@ -61,7 +100,10 @@ tabla de 2026 esos 17.720 € ni siquiera son una base de arranque, porque el pr
 18.080 € y devenga 4.158,40 €.
 Fuente: Manual para la declaración del IRPF, ejercicio 2025, de la Diputación Foral de Álava
 (https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf), cap. 11, pp. 189-193; Norma
-Foral 33/2013 en el texto consolidado a 2026 que publica la Diputación
+Foral 21/2025, de 19 de diciembre, de medidas tributarias para el año 2026 (B.O.T.H.A. nº 147, de 29 de
+diciembre de 2025) y Norma Foral 3/2025, de 9 de abril (B.O.T.H.A. nº 44, de 16 de abril de 2025) con su
+disposición final primera, detalladas en «Normas que fijan la redacción de 2025»; Norma Foral 33/2013 en
+el texto consolidado a 2026 que publica la Diputación
 (https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf), arts. 73, 75.1, 76.1,
 77.1 y 77.2.
 
@@ -82,7 +124,10 @@ Foral 33/2013 en el texto consolidado a 2026 que publica la Diputación
   escala de nueve tramos de ese año y, emparejados con los tipos de 2025, dejarían la tabla incoherente
   con sus propios tipos.
   Fuente: Manual de Renta 2025 de Álava, cap. 11.3, p. 191 (tabla de tipos y ejemplo del capítulo);
-  Norma Foral 33/2013, art. 76.1 en el texto consolidado a 2026.
+  Norma Foral 33/2013, art. 76.1 (B.O.T.H.A. nº 140, de 9 de diciembre de 2013); Norma Foral 3/2025, de
+  9 de abril (B.O.T.H.A. nº 44, de 16 de abril de 2025) y su disposición final primera, para la tabla de
+  nueve tramos que rige desde el 1 de enero de 2026, detallada en «Normas que fijan la redacción de
+  2025».
 * La minoración por residencia en núcleos o zonas en riesgo de despoblación se modela como una cifra
   más de 200 € por autoliquidación; el requisito de residencia del art. 77.2 —zonas o núcleos rurales
   con población igual o menor a 500 habitantes— se recibe como dato y no se formaliza aquí.
@@ -102,19 +147,24 @@ Foral 33/2013 en el texto consolidado a 2026 que publica la Diputación
   Caso: el art. 77.1 pasó de 1.583 € a 1.615 € y el art. 73 de 4.800 € a 4.896 € con efectos de 1 de
   enero de 2026; el módulo, que solo conoce 2025, sigue siendo correcto para su ejercicio y ninguna
   comprobación automática avisaría de que hay una redacción posterior.
-  Fuente: Norma Foral 33/2013, arts. 73 y 77.1 en el texto consolidado a 2026 que publica la Diputación
-  Foral de Álava (https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf); `fuentes/`
-  no contiene ninguna norma foral.
+  Fuente: Norma Foral 21/2025, de 19 de diciembre, de medidas tributarias para el año 2026 (B.O.T.H.A.
+  nº 147, de 29 de diciembre de 2025), detallada en «Normas que fijan la redacción de 2025»; Norma Foral
+  33/2013, arts. 73 y 77.1 en el texto consolidado a 2026 que publica la Diputación Foral de Álava
+  (https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf); `fuentes/` no contiene
+  ninguna norma foral.
 * El cap. 11.2 del manual de Renta 2025 (p. 190) describe la minoración por despoblación con una
   redacción del art. 77.2 que no es la vigente: remite el requisito a las zonas de la disposición
   adicional trigésima cuarta, mientras que la Norma Foral pide residencia habitual en zonas o núcleos
-  rurales con población igual o menor a 500 habitantes. El módulo sigue la Norma Foral, y la diferencia
-  no alcanza a la única cifra que formaliza —los 200 €— sino a quién los aplica.
+  rurales con población igual o menor a 500 habitantes. El módulo sigue la Norma Foral —la redacción de
+  2025 del artículo 77.2, detallada en «Normas que fijan la redacción de 2025»—, y la diferencia no
+  alcanza a la única cifra que formaliza —los 200 €— sino a quién los aplica.
   Caso: un contribuyente con residencia habitual en un núcleo de 400 habitantes que no figura en el
   listado de la disposición adicional trigésima cuarta minora 1.783 € con el texto de la Norma Foral y
   1.583 € con el del manual.
-  Fuente: Norma Foral 33/2013, art. 77.2 en el texto consolidado que publica la Diputación Foral de
-  Álava (https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf); Manual para la
+  Fuente: Norma Foral 19/2024, de 20 de diciembre (B.O.T.H.A. nº 147, de 30 de diciembre de 2024),
+  detallada en «Normas que fijan la redacción de 2025»; Norma Foral 33/2013, art. 77.2 en el texto
+  consolidado que publica la Diputación Foral de Álava
+  (https://web.araba.eus/documents/d/araba/indice_norma-foral_irpf_cas-8-pdf); Manual para la
   declaración del IRPF, ejercicio 2025, de la Diputación Foral de Álava
   (https://web.araba.eus/documents/d/araba/manual_renta_renta2025_es-pdf), cap. 11.2, p. 190.
 
@@ -139,8 +189,9 @@ open LeyEspanola.Territorial.IRPFAutonomico (eurosConCentimos)
 tramo `t`, `aplicarEscala escala t.hasta` elige el propio `t` y el exceso es cero, de modo que devuelve
 su `cuotaPrevia` y la comprobación sale `true` en cualquier lista de tramos con bases de arranque
 crecientes, también en una cuyas cuotas acumuladas sean todas cero (`escalaCoherente_noDistingue`). La
-comprobación que sí distingue es `escalaContinua`, que encadena cada cuota acumulada con la del tramo
-anterior. -/
+comprobación que sí distingue es `escalaContinua`, que exige que las bases de arranque crezcan y que
+cada cuota acumulada sea la del tramo anterior más el tipo del anterior aplicado al tramo de base que
+cubre. -/
 
 /-- Coherencia de una tabla según `LeyEspanola.IRPF.CuotaYEscalas.escalaCoherente`, como proposición
 decidible. -/
@@ -150,13 +201,15 @@ def EscalaCoherente (escala : List TramoEscala) : Prop :=
 instance (escala : List TramoEscala) : Decidable (EscalaCoherente escala) :=
   inferInstanceAs (Decidable (escalaCoherente escala = true))
 
-/-- Continuidad de las cuotas acumuladas de una tabla: la de cada tramo es la del tramo anterior más el
-tipo del anterior aplicado al tramo de base que cubre. -/
+/-- Continuidad de una tabla de escala: las bases de arranque crecen estrictamente y la cuota íntegra
+acumulada de cada tramo es la del tramo anterior más el tipo del anterior aplicado al tramo de base que
+cubre. -/
 def escalaContinua : List TramoEscala → Bool
   | [] => true
   | [_] => true
   | t :: u :: ts =>
-      (t.cuotaPrevia + aplicarPB (u.hasta - t.hasta) t.tipoPB == u.cuotaPrevia) &&
+      (decide (t.hasta < u.hasta) &&
+        t.cuotaPrevia + aplicarPB (u.hasta - t.hasta) t.tipoPB == u.cuotaPrevia) &&
         escalaContinua (u :: ts)
 
 /-- Continuidad de las cuotas acumuladas de una tabla, como proposición decidible. -/
@@ -183,6 +236,19 @@ theorem tablaMalTranscrita_noEsContinua :
   decide
 
 example : ¬ EscalaContinua tablaMalTranscrita := by decide
+
+/-- Tabla con el segundo tramo repetido: el tercero arranca en la misma base que el segundo y declara su
+misma cuota, de modo que encadena sin error pero duplica un tramo que la ley no tiene. -/
+def tablaConTramoRepetido : List TramoEscala :=
+  [⟨euros 0, 0, 2300⟩, ⟨euros 17720, eurosConCentimos 4075 60, 2800⟩,
+    ⟨euros 17720, eurosConCentimos 4075 60, 2800⟩]
+
+/-- La tabla con un tramo repetido no es continua: las bases de arranque tienen que crecer, y sin esa
+condición la cuota duplicada encadenaría con la del tramo anterior. -/
+theorem tablaConTramoRepetido_noEsContinua : escalaContinua tablaConTramoRepetido = false := by
+  decide
+
+example : ¬ EscalaContinua tablaConTramoRepetido := by decide
 
 /-! ## Escala general (art. 75.1) -/
 
@@ -430,7 +496,9 @@ theorem cuotaAhorroHasta16300_delManual :
 /-! ## Reducción por tributación conjunta y minoraciones de cuota (arts. 73 y 77) -/
 
 /-- [Álava 73] Reducción de la base imponible general por optar por la tributación conjunta en 2025:
-4.800 € anuales por autoliquidación. -/
+4.800 € anuales por autoliquidación. La redacción de 2025 —apartado Tres del artículo 1 de la Norma
+Foral 3/2025 (B.O.T.H.A. nº 44, de 16 de abril de 2025)— deja una sola cifra y suprime los 4.169 € que
+el apartado 2 reconocía a las unidades familiares del artículo 98.2. -/
 def reduccionConjunta2025 : Centimos := 480000
 
 /-- [Álava 77.1] Minoración general de la cuota íntegra de 2025: 1.583 € por cada autoliquidación, una
@@ -533,6 +601,13 @@ del ahorro y las de los territorios forales. Su forma es la de una lista de `Tra
 dependencia de ninguna norma, así que encaja en `Nucleo/` junto a `TramoEscala` y `aplicarEscala`, que
 hoy viven en `LeyEspanola.IRPF.Tipos`. Mientras no se mueva, cada módulo que transcriba una tabla
 tendrá que repetirla o quedarse sin comprobación de sus cuotas acumuladas.
+
+La forma propuesta para esa comprobación es la de `escalaContinua` de este módulo —las bases de
+arranque crecen estrictamente y la cuota acumulada de cada tramo es la del anterior más el tipo del
+anterior aplicado al tramo de base que cubre— más la condición de que la primera fila arranque en 0 €
+con cuota 0, que es la que rechaza una tabla que empieza a gravar más arriba de cero. Cambiarla en
+`IRPF/CuotaYEscalas.lean` obliga a revisar las tablas de todos los módulos que hoy llaman a
+`escalaCoherente` y queda fuera del alcance de este fichero.
 -/
 
 end LeyEspanola.Territorial.Alava.Tipos
