@@ -149,6 +149,16 @@ def ordinal_de(texto: str) -> str | None:
         return ""
     if t == "unica":
         return ""
+    # «decimocuarta bis», «cuarta bis»: el ordinal y el sufijo latino pegado, como en los artículos.
+    if m := re.fullmatch(r"(.+?) (bis|ter|quater)", t):
+        base = ordinal_de(m.group(1))
+        return None if base is None else base + m.group(2)
+    # Variantes que trae el BOE para el 11 al 19: «decimoprimera», «décima tercera».
+    if m := re.fullmatch(r"decimo(primera|segunda)", t):
+        return str(10 + ORDINALES_LLANOS[m.group(1)])
+    partes = t.split()
+    if len(partes) == 2 and partes[0] == "decima" and ORDINALES_LLANOS.get(partes[1], 10) < 10:
+        return str(10 + ORDINALES_LLANOS[partes[1]])
     if t in ORDINALES_LLANOS:
         return str(ORDINALES_LLANOS[t])
     if t in DECENAS_LLANAS:
