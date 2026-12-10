@@ -46,6 +46,52 @@ class Situacion:
     compartida: bool = False
     cuotaIntegraAutonomica: int = 0
     tipoMedioPB: int = 0
+    edad: int = 40
+    gradoDiscapacidad: int = 0
+    hijos: int = 0
+    habitantesMunicipio: int = 100000
+    familiaNumerosa: bool = False
+    familiaNumerosaEspecial: bool = False
+    monoparental: bool = False
+
+
+# dato JSON → campo de Situacion / constructor Lean
+DATOS = {
+    "edad": "edad", "grado_discapacidad": "gradoDiscapacidad", "hijos": "hijos",
+    "habitantes_municipio": "habitantesMunicipio", "familia_numerosa": "familiaNumerosa",
+    "familia_numerosa_especial": "familiaNumerosaEspecial", "monoparental": "monoparental",
+}
+BANDERAS = {"familia_numerosa", "familia_numerosa_especial", "monoparental"}
+COMPARACIONES = {"menor_que": "menorQue", "hasta": "hasta", "desde": "desde",
+                 "mayor_que": "mayorQue"}
+
+
+@dataclass
+class Condicion:
+    dato: str          # clave JSON
+    comparacion: str   # clave JSON
+    valor: int
+
+    def cumple(self, s: "Situacion") -> bool:
+        v = int(getattr(s, DATOS[self.dato]))
+        return {"menor_que": v < self.valor, "hasta": v <= self.valor,
+                "desde": self.valor <= v, "mayor_que": self.valor < v}[self.comparacion]
+
+    def valor_que(self, cumple: bool) -> int:
+        """Un valor del dato en el borde: el primero que cumple o el primero que no."""
+        c, v = self.comparacion, self.valor
+        if c == "menor_que":
+            return v - 1 if cumple else v
+        if c == "hasta":
+            return v if cumple else v + 1
+        if c == "desde":
+            return v if cumple else v - 1
+        return v + 1 if cumple else v
+
+    def aplicar(self, s: "Situacion", cumple: bool) -> None:
+        val = max(self.valor_que(cumple), 0)
+        campo = DATOS[self.dato]
+        setattr(s, campo, bool(val) if self.dato in BANDERAS else val)
 
 
 @dataclass
@@ -68,6 +114,9 @@ class Ficha:
     desde: int | None = None
     desdeIncluido: bool = True
     prorratea: bool = False
+    condiciones: list[list[Condicion]] = field(default_factory=list)
+    incrementos: list[tuple[list[Condicion], int]] = field(default_factory=list)
+    incLimite: list[tuple[list[Condicion], int]] = field(default_factory=list)
 
     def bruta(self, s: Situacion) -> int:
         if self.tipo == "porcentual":
@@ -100,6 +149,10 @@ class Ficha:
         u = self.limConj if (s.conjunta and self.limConj is not None) else self.limInd
         if u is None:
             return True
+        for si, p in self.incLimite:
+            if any(c.cumple(s) for c in si):
+                u = aplicar_pb(u, p)
+                break
         return s.baseImponible <= u if self.incluye else s.baseImponible < u
 
     def alcanza(self, s: Situacion) -> bool:
@@ -107,10 +160,20 @@ class Ficha:
             return True
         return self.desde <= s.baseImponible if self.desdeIncluido else self.desde < s.baseImponible
 
+    def cumple_condiciones(self, s: Situacion) -> bool:
+        return all(any(c.cumple(s) for c in g) for g in self.condiciones)
+
+    def con_incrementos(self, s: Situacion) -> int:
+        acc = self.bruta(s)
+        for si, p in self.incrementos:
+            if any(c.cumple(s) for c in si):
+                acc = aplicar_pb(acc, p)
+        return acc
+
     def importe(self, s: Situacion) -> int:
-        if not s.requisitos or not self.alcanza(s):
+        if not s.requisitos or not self.cumple_condiciones(s) or not self.alcanza(s):
             return 0
-        con_tope = limitar(self.bruta(s), None if self.topeCuota is None
+        con_tope = limitar(self.con_incrementos(s), None if self.topeCuota is None
                            else aplicar_pb(s.cuotaIntegraAutonomica, self.topeCuota))
         if self.cumple(s):
             antes = con_tope
@@ -130,8 +193,25 @@ def incrementado(c: int | None, inc: float | None) -> int | None:
     return int(v)
 
 
+def condicion_de_json(c: dict) -> Condicion:
+    dato = c["dato"]
+    if dato not in DATOS:
+        raise ValueError(f"dato desconocido {dato!r}")
+    if dato in BANDERAS:
+        return Condicion(dato, "desde", 1)
+    comp = c.get("comparacion")
+    if comp not in COMPARACIONES:
+        raise ValueError(f"comparación desconocida {comp!r}")
+    v = Fraction(str(c["valor"]))
+    if v.denominator != 1:
+        raise ValueError(f"valor no entero en una condición: {c['valor']}")
+    return Condicion(dato, comp, int(v))
+
+
 def de_json(d: dict) -> Ficha:
     c = d["cuantia"]
+    if c.get("tipo") not in ("porcentual", "fija", "escala", "tipo_medio"):
+        raise ValueError(f"tipo de cuantía desconocido {c.get('tipo')!r}")
     lr = d.get("limite_renta") or {}
     inc = lr.get("incremento_porcentaje")
     return Ficha(
@@ -153,6 +233,13 @@ def de_json(d: dict) -> Ficha:
         desde=cent(lr.get("desde")),
         desdeIncluido=bool(lr.get("desde_incluido", True)),
         prorratea=bool(d.get("se_prorratea")),
+        condiciones=[[condicion_de_json(c) for c in g] for g in d.get("condiciones") or [] if g],
+        incrementos=[([condicion_de_json(c) for c in i.get("si") or []],
+                      pb(100 + Fraction(str(i["aumento_porcentaje"]))))
+                     for i in d.get("incrementos") or []],
+        incLimite=[([condicion_de_json(c) for c in i.get("si") or []],
+                    pb(100 + Fraction(str(i["aumento_porcentaje"]))))
+                   for i in lr.get("incrementos") or []],
     )
 
 
@@ -204,6 +291,10 @@ def lean_ficha(f: Ficha) -> str:
         lim.append("incluyeElUmbral := false")
     if f.siSupera is not None:
         lim.append(f"porcentajeSiSupera := some {f.siSupera}")
+    if f.incLimite:
+        lim.append("incrementos := [" + ", ".join(
+            "{ si := [" + ", ".join(lean_condicion(c) for c in si) + f"], porcentajePB := {p} }}"
+            for si, p in f.incLimite) + "]")
     if f.desde is not None:
         lim.append(f"desde := {lean_cent(f.desde)}")
         if not f.desdeIncluido:
@@ -212,6 +303,13 @@ def lean_ficha(f: Ficha) -> str:
         partes.append("limite := { " + ", ".join(lim) + " }")
     if f.prorratea:
         partes.append("seProrratea := true")
+    if f.condiciones:
+        partes.append("condiciones := [" + ",\n      ".join(
+            "[" + ", ".join(lean_condicion(c) for c in g) + "]" for g in f.condiciones) + "]")
+    if f.incrementos:
+        partes.append("incrementos := [" + ",\n      ".join(
+            "{ si := [" + ", ".join(lean_condicion(c) for c in si) + f"], porcentajePB := {p} }}"
+            for si, p in f.incrementos) + "]")
     return "{ " + "\n    ".join(partes) + " }"
 
 
@@ -219,9 +317,23 @@ def paren(x: str) -> str:
     return x if x == "none" else f"({x})"
 
 
+def lean_condicion(c: Condicion) -> str:
+    dato = DATOS[c.dato]
+    return (f"{{ dato := .{dato}, comparacion := .{COMPARACIONES[c.comparacion]}, "
+            f"valor := {c.valor} }}")
+
+
 def lean_situacion(s: Situacion) -> str:
     d = Situacion()
     campos = []
+    for k in ("edad", "gradoDiscapacidad", "hijos", "habitantesMunicipio"):
+        v = getattr(s, k)
+        if v != getattr(d, k):
+            campos.append(f"{k} := {v}")
+    for k in ("familiaNumerosa", "familiaNumerosaEspecial", "monoparental"):
+        v = getattr(s, k)
+        if v != getattr(d, k):
+            campos.append(f"{k} := {'true' if v else 'false'}")
     for k in ("gasto", "baseImponible", "cuotaIntegraAutonomica"):
         v = getattr(s, k)
         if v != getattr(d, k):

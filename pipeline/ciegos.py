@@ -23,7 +23,8 @@ from normas import NORMAS
 PROMPT = """Eres un asesor fiscal que comprueba deducciones autonómicas del IRPF. No uses herramientas:
 trabaja SOLO con el texto oficial de abajo.
 
-Para cada deducción de la lista, inventa {N} casos concretos y calcula a mano el importe de la
+Para cada deducción de la lista, inventa {N} casos concretos (al menos uno de alguien que NO pertenece
+al colectivo de esa deducción, si la deducción es para un colectivo) y calcula a mano el importe de la
 deducción que corresponde según el texto. Busca casos que pongan a prueba los límites: renta justo en
 el umbral y un céntimo por encima, gasto que supera el tope, varios hijos, tributación conjunta, dos
 progenitores que se reparten la deducción.
@@ -43,6 +44,11 @@ con estos datos (los que no uses déjalos fuera):
 - "cuota_integra_autonomica": euros de cuota íntegra autonómica (solo importa si la deducción tiene un
   límite en porcentaje de la cuota).
 - "tipo_medio": tipo medio de gravamen en % (por ejemplo 15.5).
+- "edad": años cumplidos de la persona que la deducción mira (por defecto 40).
+- "grado_discapacidad": % de discapacidad de la persona que la deducción mira (por defecto 0).
+- "hijos": número de hijos que la norma cuenta (por defecto 0).
+- "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
+- "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
 
 No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
 deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
@@ -72,6 +78,13 @@ def situacion(datos: dict) -> Situacion:
         compartida=bool(datos.get("compartida", False)),
         cuotaIntegraAutonomica=cent(round(float(datos.get("cuota_integra_autonomica", 0)), 2)),
         tipoMedioPB=pb(round(float(datos.get("tipo_medio", 0)), 2)),
+        edad=int(datos.get("edad", 40)),
+        gradoDiscapacidad=int(datos.get("grado_discapacidad", 0)),
+        hijos=int(datos.get("hijos", 0)),
+        habitantesMunicipio=int(datos.get("habitantes_municipio", 100000)),
+        familiaNumerosa=bool(datos.get("familia_numerosa", False)),
+        familiaNumerosaEspecial=bool(datos.get("familia_numerosa_especial", False)),
+        monoparental=bool(datos.get("monoparental", False)),
     )
 
 

@@ -2,8 +2,8 @@
   "articulo": "5.Veinticuatro",
   "deducciones": [
     {
-      "id": "subvencionesEsclerosisLateralAmiotrofica",
-      "nombre": "Ayudas y subvenciones a personas con ELA o sus fenotipos",
+      "id": "ayudasSubvencionesElaFenotipos",
+      "nombre": "Deducción por ayudas y subvenciones a personas con diagnóstico de ELA o sus fenotipos",
       "apartados": [
         "5.Veinticuatro"
       ],
@@ -13,34 +13,49 @@
         "tipo": "tipo_medio",
         "porcentaje": null,
         "base_maxima": null,
+        "tope": null,
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": null,
         "unidad": null,
-        "tope_cuota_porcentaje": null,
-        "tope": null
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El contribuyente debe integrar en la base imponible general el importe de una subvención o de cualquier otra ayuda pública.",
-        "La subvención o ayuda pública debe estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con alguno de sus fenotipos."
+        "El contribuyente debe tener diagnóstico de esclerosis lateral amiotrófica o de alguno de sus fenotipos.",
+        "La ayuda o subvención debe ser pública y estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.",
+        "El importe de la subvención o ayuda debe integrarse en la base imponible general del contribuyente.",
+        "La deducción se aplica sobre el importe de la subvención o ayuda pública en la base liquidable."
       ],
-      "evidencias": [
-        {
-          "campo": "cuantia.tipo",
-          "literal": "el importe resultante de aplicar los tipos medios de gravamen al importe de la subvención o ayuda pública en la base liquidable"
-        }
-      ],
+      "evidencias": [],
       "dudas": [
         {
-          "texto": "El texto no precisa si los tipos medios de gravamen que se aplican son los de la escala autonómica o los del gravamen total del impuesto.",
-          "caso": "Con una ayuda de 6.000 euros, si el tipo medio autonómico es el 9 % la deducción es 540 euros; si se aplica el tipo medio conjunto (estatal y autonómico) del 18 %, la deducción es 1.080 euros."
+          "texto": "No concreta cuáles son «los tipos medios de gravamen» que deben aplicarse: el tipo medio estatal, el autonómico o el agregado de la escala general.",
+          "caso": "Una ayuda de 6.000 euros deducible al 18 % de tipo medio autonómico da 1.080 euros, y al 30 % de tipo medio agregado da 1.800 euros."
         },
         {
-          "texto": "El texto no aclara si el tipo medio se aplica sobre el importe íntegro de la ayuda o solo sobre la parte de ese importe efectivamente integrada en la base liquidable cuando esta es menor.",
-          "caso": "Con una ayuda de 12.000 euros y una base liquidable general de 9.000 euros, no se sabe si la deducción se calcula sobre 12.000 o sobre 9.000 euros."
+          "texto": "No aclara si el tipo medio se aplica sobre el importe íntegro de la subvención o sobre la parte de ese importe efectivamente integrada en la base liquidable.",
+          "caso": "Una subvención de 10.000 euros integrada en la base imponible general con una reducción del 30 % da 2.100 euros al 30 % sobre 7.000, o 3.000 euros al 30 % sobre 10.000."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "tiposMediosAgregadoEstatalYAutonomico",
+          "pregunta": "El texto dice «los tipos medios de gravamen» en plural, pero no aclara si son los dos tipos medios de la base liquidable general (estatal y autonómico) o solo el autonómico, que es la cuota donde se aplica la deducción.",
+          "lectura_adoptada": "Se aplica un único tipo medio, el autonómico, porque la deducción se practica en la cuota íntegra autonómica y esa es la escala que le corresponde.",
+          "lectura_alternativa": "Se aplican «los tipos medios» en plural, es decir, la suma del tipo medio estatal y el autonómico (tipo medio agregado), porque la base liquidable general se grava con las dos escalas.",
+          "cambios": {
+            "cuantia.tipo": "tipo_medio_agregado"
+          },
+          "caso": "Una ayuda de 6.000 euros: con el tipo medio autonómico del 18 % la deducción es de 1.080 euros; con el tipo medio agregado del 30 % (estatal más autonómico) es de 1.800 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
@@ -48,16 +63,17 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : subvencionesEsclerosisLateralAmiotrofica.importe { gasto := euros 3000, baseImponible := euros 24000, tipoMedioPB := 1450 } = euros 435 := by decide",
-    "example : subvencionesEsclerosisLateralAmiotrofica.importe { gasto := eurosConCentimos 12500 75, baseImponible := euros 41000, tipoMedioPB := 2135 } = eurosConCentimos 2668 91 := by decide",
-    "example : subvencionesEsclerosisLateralAmiotrofica.importe { gasto := euros 5000, baseImponible := euros 30000, tipoMedioPB := 1800, requisitos := false } = euros 0 := by decide",
-    "example : subvencionesEsclerosisLateralAmiotrofica.importe { gasto := euros 8000, baseImponible := euros 52000, tipoMedioPB := 1975, conjunta := true } = euros 1580 := by decide"
+    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 6000, baseImponible := euros 32000, tipoMedioPB := 1550 } = euros 930 := by decide",
+    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 12500, baseImponible := euros 68000, tipoMedioPB := 2450 } = eurosConCentimos 3062 50 := by decide",
+    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 6000, baseImponible := euros 32000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
+    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 9000, baseImponible := euros 45000, tipoMedioPB := 1820, conjunta := true } = euros 1638 := by decide",
+    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 1500, baseImponible := euros 12000, tipoMedioPB := 900 } = euros 135 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 4,
-      "coinciden": 4,
+      "casos": 5,
+      "coinciden": 5,
       "discrepan": 0,
       "veredictos": []
     }

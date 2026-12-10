@@ -2,8 +2,8 @@
   "articulo": "5.Seis",
   "deducciones": [
     {
-      "id": "discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas",
-      "nombre": "Deducción por sujetos pasivos discapacitados de edad igual o superior a sesenta y cinco años que precisen ayuda de terceras personas",
+      "id": "discapacitadosMayores65AyudaTercerasPersonas",
+      "nombre": "Deducción por discapacidad igual o superior al 65 % y edad igual o superior a 65 años con ayuda de terceras personas",
       "apartados": [
         "5.Seis"
       ],
@@ -25,18 +25,36 @@
         "conjunta": 31000,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
+        "incrementos": [],
         "porcentaje_si_supera": null,
         "desde": null,
         "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "edad",
+            "comparacion": "desde",
+            "valor": 65
+          }
+        ],
+        [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 65
+          }
+        ]
+      ],
+      "incrementos": [],
       "requisitos": [
-        "El contribuyente debe tener una edad igual o superior a sesenta y cinco años.",
-        "El contribuyente debe estar afectado por un grado de discapacidad igual o superior al 65 %.",
+        "La edad y el grado de discapacidad son los del propio contribuyente que deduce.",
         "El contribuyente debe precisar ayuda de terceras personas.",
-        "Debe acreditarse la necesidad de la ayuda de terceras personas.",
-        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia."
+        "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+        "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
+        "Las cantidades deducibles son las satisfechas a los terceros que prestan la ayuda."
       ],
       "evidencias": [
         {
@@ -49,21 +67,40 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta"
+          "literal": "no exceda de 22.000 euros en tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "no exceda de 22.000 euros en tributación individual o de 31.000 euros en tributación conjunta"
+          "literal": "o de 31.000 euros en tributación conjunta"
+        },
+        {
+          "campo": "condiciones[0][0].valor",
+          "literal": "Los contribuyentes de edad igual o superior a sesenta y cinco años"
+        },
+        {
+          "campo": "condiciones[1][0].valor",
+          "literal": "afectados por un grado de discapacidad igual o superior al 65 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite máximo de 600 euros es por contribuyente o por unidad familiar en tributación conjunta.",
-          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges cumplen los requisitos y satisfacen cantidades a terceros: el resultado es una deducción de 600 euros o de hasta 1.200 euros."
-        },
+          "texto": "El texto fija un límite máximo de 600 euros sin decir si en tributación conjunta se aplica por contribuyente que cumpla los requisitos o una sola vez para la unidad familiar.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges tienen 67 años y un grado de discapacidad del 65 % y cada uno satisface 5.000 euros a una tercera persona: no se sabe si la deducción máxima es de 600 o de 1.200 euros."
+        }
+      ],
+      "criterios": [
         {
-          "texto": "El texto no indica si las cantidades satisfechas a los terceros deben corresponder al periodo impositivo completo o prorratearse por días o meses.",
-          "caso": "Contribuyente que cumple los requisitos y empieza a precisar la ayuda en septiembre: no se sabe si la base de deducción es el gasto anual o solo la parte proporcional."
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "topeIndividualPorContribuyenteFrenteATopeUnicoFamiliar",
+          "pregunta": "El texto no dice si el límite máximo de 600 euros se aplica a cada contribuyente que cumpla los requisitos o una sola vez para la unidad familiar cuando se tributa conjuntamente.",
+          "lectura_adoptada": "El límite de 600 euros es individual, de modo que cada cónyuge que cumpla los requisitos (65 años, 65 % de discapacidad) puede deducir hasta 600 euros y la unidad familiar conjunta hasta 1.200 euros.",
+          "lectura_alternativa": "El límite de 600 euros opera una sola vez para la unidad familiar, también en tributación conjunta, sin multiplicarse por el número de contribuyentes que cumplan los requisitos.",
+          "cambios": {
+            "cuantia.tope_individual": null,
+            "cuantia.tope_conjunta": 600
+          },
+          "caso": "Matrimonio en tributación conjunta: cada cónyuge tiene 67 años, un 65 % de discapacidad y satisface 8.000 euros a una tercera persona. El 10 % de cada uno son 800 euros, así que con el tope por contribuyente la deducción es de 1.200 euros (600 + 600) y con el tope único por unidad familiar, de 600 euros. En el caso de los 5.000 euros por cónyuge del enunciado ambas lecturas coinciden (500 + 500 = 1.000 euros), porque el tope ni siquiera llega a operar."
         }
       ]
     }
@@ -71,10 +108,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas.importe { gasto := euros 6500, baseImponible := euros 22000 } = euros 600 := by decide",
-    "example : discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas.importe { gasto := euros 6500, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas.importe { gasto := euros 5999, baseImponible := euros 31000, conjunta := true } = eurosConCentimos 599 90 := by decide",
-    "example : discapacitadosMayoresDeSesentaYCincoConAyudaDeTercerasPersonas.importe { gasto := euros 8000, baseImponible := eurosConCentimos 31000 1, conjunta := true } = euros 0 := by decide"
+    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 5000, baseImponible := euros 22000 } = euros 500 := by decide",
+    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 70, gradoDiscapacidad := 80, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 68, gradoDiscapacidad := 70, hijos := 3, gasto := euros 6500, baseImponible := euros 31000, conjunta := true } = euros 600 := by decide",
+    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 80, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide"
   ],
   "ciclo": [
     {

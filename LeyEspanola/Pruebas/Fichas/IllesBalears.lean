@@ -6,7 +6,7 @@ import LeyEspanola.Territorial.Fichas.IllesBalears
 Casos calculados por un modelo que NO vio las fichas, solo el texto oficial, y en los que su cuenta
 coincide con la de la ficha. Los generan `pipeline/ciclo.py` y `pipeline/generar.py`; las
 discrepancias no están aquí: se adjudicaron y corrigieron, o están en el informe de revisión.
-248 casos.
+184 casos.
 -/
 
 namespace LeyEspanola.Pruebas.Fichas.IllesBalears
@@ -17,500 +17,372 @@ open LeyEspanola.Territorial.Fichas.IllesBalears
 open LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA (eurosConCentimos)
 
 -- [Illes Balears 3]
-example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 3000 := by decide
+example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 12000, baseImponible := euros 33000 } = euros 5000 := by decide
 -- [Illes Balears 3]
-example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 14000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 6000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 3]
-example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 12000, baseImponible := euros 52800, conjunta := true } = euros 5000 := by decide
+example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 3200, baseImponible := euros 52800, conjunta := true } = euros 1600 := by decide
 -- [Illes Balears 3]
-example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 8000, baseImponible := euros 45000, conjunta := true, requisitos := false } = euros 0 := by decide
+example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 9000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitual.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide
+example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 3000, baseImponible := euros 33000 } = euros 450 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitual.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitual.importe { gasto := euros 4000, baseImponible := euros 25000 } = euros 530 := by decide
+example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 4500, baseImponible := euros 52800, conjunta := true } = euros 530 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 450 := by decide
+example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 0 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := euros 33000 } = euros 600 := by decide
+example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gradoDiscapacidad := 40, gasto := euros 3000, baseImponible := euros 33000 } = euros 600 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gradoDiscapacidad := 33, gasto := euros 3500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3500, baseImponible := euros 28000 } = euros 650 := by decide
+example : arrendamientoViviendaHabitualColectivosEspecificos.importe { hijos := 5, familiaNumerosa := true, familiaNumerosaEspecial := true, gasto := euros 4000, baseImponible := euros 68640, conjunta := true } = euros 650 := by decide
 -- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := euros 40000, conjunta := true, requisitos := false } = euros 0 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 2000, baseImponible := euros 39600 } = euros 400 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 2000, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 4000, baseImponible := euros 25000 } = euros 650 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 3200, baseImponible := euros 63360, conjunta := true } = euros 640 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2000, baseImponible := euros 42900 } = euros 400 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2000, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 5000, baseImponible := euros 30000 } = euros 650 := by decide
--- [Illes Balears 3bis]
-example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 3100, baseImponible := euros 68640, conjunta := true } = euros 620 := by decide
+example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 0 := by decide
 -- [Illes Balears 3ter]
-example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 3200, baseImponible := euros 28000, tipoMedioPB := 1550 } = euros 496 := by decide
+example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 6000, baseImponible := euros 24000, tipoMedioPB := 1550 } = euros 930 := by decide
 -- [Illes Balears 3ter]
-example : subvencionesEmergenciasProteccionCivil.importe { gasto := eurosConCentimos 3333 33, baseImponible := euros 30000, tipoMedioPB := 1500 } = eurosConCentimos 499 99 := by decide
+example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 4000, baseImponible := euros 18000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 3ter]
-example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 5000, baseImponible := euros 22000, tipoMedioPB := 2000, requisitos := false } = euros 0 := by decide
+example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 9500, baseImponible := euros 46000, tipoMedioPB := 1725, conjunta := true } = eurosConCentimos 1638 75 := by decide
 -- [Illes Balears 3ter]
-example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 9000, baseImponible := euros 45000, tipoMedioPB := 2150, conjunta := true } = euros 1935 := by decide
+example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 12000, baseImponible := euros 310000, tipoMedioPB := 2450 } = euros 2940 := by decide
 -- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 1500, tipoMedioPB := 1550 } = eurosConCentimos 232 50 := by decide
+example : subvencionesGuerraOrienteMedio.importe { gasto := euros 1500, baseImponible := euros 24000, tipoMedioPB := 1550 } = eurosConCentimos 232 50 := by decide
 -- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 2400, tipoMedioPB := 1875, conjunta := true } = euros 450 := by decide
+example : subvencionesGuerraOrienteMedio.importe { gasto := euros 3200, baseImponible := euros 61000, tipoMedioPB := 2140 } = eurosConCentimos 684 80 := by decide
 -- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 6000, tipoMedioPB := 2000 } = euros 1200 := by decide
+example : subvencionesGuerraOrienteMedio.importe { gasto := euros 1200, baseImponible := euros 18000, tipoMedioPB := 1420, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 3000, tipoMedioPB := 1600, requisitos := false } = euros 0 := by decide
--- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 2000, tipoMedioPB := 1550 } = euros 310 := by decide
--- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 4500, tipoMedioPB := 2100 } = euros 945 := by decide
--- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 1800, tipoMedioPB := 1250, conjunta := true } = euros 225 := by decide
--- [Illes Balears 3quinquies]
-example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 7000, tipoMedioPB := 1700, requisitos := false } = euros 0 := by decide
+example : subvencionesGuerraOrienteMedio.importe { gasto := euros 250, baseImponible := euros 8000 } = euros 0 := by decide
 -- [Illes Balears 3sexties]
-example : ayudaTalidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide
+example : talidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide
 -- [Illes Balears 3sexties]
-example : ayudaTalidomida.importe { gasto := euros 20000, tipoMedioPB := 1800, conjunta := true } = euros 3600 := by decide
+example : talidomida.importe { gasto := eurosConCentimos 7345 60, tipoMedioPB := 1730, conjunta := true } = eurosConCentimos 1270 78 := by decide
 -- [Illes Balears 3sexties]
-example : ayudaTalidomida.importe { gasto := euros 9500, tipoMedioPB := 1875 } = eurosConCentimos 1781 25 := by decide
+example : talidomida.importe { gasto := euros 9000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 3sexties]
-example : ayudaTalidomida.importe { gasto := euros 30000, tipoMedioPB := 2200, conjunta := true, requisitos := false } = euros 0 := by decide
+example : talidomida.importe { gasto := euros 48000, tipoMedioPB := 2450 } = euros 11760 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTexto.importe { gasto := euros 300, baseImponible := euros 33000 } = euros 220 := by decide
+example : librosDeTexto.importe { hijos := 1, gasto := euros 300, baseImponible := euros 33000 } = euros 220 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTexto.importe { gasto := euros 300, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : librosDeTexto.importe { hijos := 1, gasto := euros 300, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTexto.importe { gasto := euros 500, baseImponible := euros 30000, unidades := 3, compartida := true } = euros 250 := by decide
+example : librosDeTexto.importe { hijos := 3, gasto := euros 800, baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 660 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTexto.importe { gasto := euros 600, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 440 := by decide
+example : librosDeTexto.importe { hijos := 2, gasto := euros 500, baseImponible := euros 30000, unidades := 2, compartida := true } = euros 220 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 400, baseImponible := euros 33000 } = euros 350 := by decide
+example : librosDeTextoLimiteIncrementado.importe { hijos := 1, gasto := euros 500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 800, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
+example : librosDeTextoLimiteIncrementado.importe { edad := 29, hijos := 1, gasto := euros 500, baseImponible := euros 33000 } = euros 350 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 500, baseImponible := euros 25000, unidades := 2, compartida := true } = euros 250 := by decide
+example : librosDeTextoLimiteIncrementado.importe { hijos := 3, familiaNumerosa := true, gasto := euros 1200, baseImponible := eurosConCentimos 63360 1, unidades := 3, conjunta := true } = euros 0 := by decide
 -- [Illes Balears 4]
-example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 700, baseImponible := euros 20000, unidades := 2, requisitos := false } = euros 0 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 1200, baseImponible := euros 39600, unidades := 3 } = euros 1050 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 600, baseImponible := eurosConCentimos 39600 1, unidades := 2 } = euros 0 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 400, baseImponible := euros 63360, unidades := 2, conjunta := true } = euros 400 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 900, baseImponible := euros 30000, unidades := 3, compartida := true } = euros 450 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 2000, baseImponible := euros 42900, unidades := 4 } = euros 1400 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 500, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 900, baseImponible := euros 68640, unidades := 3, conjunta := true } = euros 900 := by decide
--- [Illes Balears 4]
-example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 1000, baseImponible := euros 35000, unidades := 2, compartida := true } = euros 350 := by decide
+example : librosDeTextoLimiteIncrementado.importe { hijos := 2, familiaNumerosa := true, familiaNumerosaEspecial := true, gasto := euros 800, baseImponible := euros 42900, unidades := 2 } = euros 700 := by decide
 -- [Illes Balears 4bis]
-example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 500, baseImponible := euros 33000 } = euros 75 := by decide
+example : aprendizajeExtraescolarIdiomasExtranjeros.importe { gasto := euros 800, baseImponible := euros 33000 } = euros 110 := by decide
 -- [Illes Balears 4bis]
-example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : aprendizajeExtraescolarIdiomasExtranjeros.importe { gasto := euros 800, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 4bis]
-example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 3000, baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 330 := by decide
+example : aprendizajeExtraescolarIdiomasExtranjeros.importe { gasto := euros 1600, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 220 := by decide
 -- [Illes Balears 4bis]
-example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 1000, baseImponible := euros 30000, unidades := 2, compartida := true } = euros 75 := by decide
+example : aprendizajeExtraescolarIdiomasExtranjeros.importe { gasto := euros 400, baseImponible := euros 30000, compartida := true } = euros 30 := by decide
 -- [Illes Balears 4ter]
-example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 10000, unidades := 2 } = euros 3600 := by decide
+example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 10000 } = euros 1800 := by decide
 -- [Illes Balears 4ter]
-example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 52800 1, cuotaIntegraAutonomica := euros 20000, unidades := 2, conjunta := true } = euros 0 := by decide
+example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 33000 1, cuotaIntegraAutonomica := euros 10000 } = euros 0 := by decide
 -- [Illes Balears 4ter]
-example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 22000, cuotaIntegraAutonomica := euros 3000 } = euros 1500 := by decide
+example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 52800, cuotaIntegraAutonomica := euros 8000, unidades := 3, conjunta := true } = euros 4000 := by decide
 -- [Illes Balears 4ter]
-example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 6000, compartida := true } = euros 900 := by decide
+example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 9000, unidades := 2, compartida := true } = euros 1800 := by decide
 -- [Illes Balears 4quater]
-example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := euros 30000 } = euros 300 := by decide
+example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := euros 52800 } = euros 300 := by decide
 -- [Illes Balears 4quater]
-example : seguroImpagoRentasArrendamiento.importe { gasto := euros 700, baseImponible := euros 45000 } = euros 440 := by decide
+example : seguroImpagoRentasArrendamiento.importe { gasto := euros 600, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
 -- [Illes Balears 4quater]
-example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
+example : seguroImpagoRentasArrendamiento.importe { gasto := euros 1000, baseImponible := euros 84480, conjunta := true } = euros 440 := by decide
 -- [Illes Balears 4quater]
-example : seguroImpagoRentasArrendamiento.importe { gasto := euros 500, baseImponible := euros 84480, conjunta := true } = euros 375 := by decide
+example : seguroImpagoRentasArrendamiento.importe { gasto := euros 500, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 2000, baseImponible := euros 45000 } = euros 1000 := by decide
+example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 2000, baseImponible := euros 52800 } = euros 1000 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 3600, baseImponible := euros 52800 } = euros 1500 := by decide
+example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 4000, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 4000, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide
+example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 4000, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 0 := by decide
+example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 3600, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3000, baseImponible := euros 40000 } = euros 1500 := by decide
+example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 1000, baseImponible := euros 52800 } = euros 500 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 4000, baseImponible := euros 45000 } = euros 1800 := by decide
+example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 2000, baseImponible := euros 40000 } = euros 800 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3600, baseImponible := euros 52800 } = euros 1800 := by decide
+example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 4500, baseImponible := euros 52800, unidades := 3 } = euros 2000 := by decide
 -- [Illes Balears 4quater]
-example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3600, baseImponible := euros 84481, conjunta := true } = euros 0 := by decide
--- [Illes Balears 4quater]
-example : renovacionArrendamientoVivienda.importe { gasto := euros 1000, baseImponible := euros 84480, conjunta := true } = euros 500 := by decide
--- [Illes Balears 4quater]
-example : renovacionArrendamientoVivienda.importe { gasto := euros 2000, baseImponible := euros 52800 } = euros 800 := by decide
--- [Illes Balears 4quater]
-example : renovacionArrendamientoVivienda.importe { gasto := euros 4000, baseImponible := euros 45000, unidades := 2 } = euros 1600 := by decide
--- [Illes Balears 4quater]
-example : renovacionArrendamientoVivienda.importe { gasto := euros 9000, baseImponible := euros 45000, unidades := 3 } = euros 2000 := by decide
+example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 0 := by decide
 -- [Illes Balears 4quinquies]
-example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide
+example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 2400, baseImponible := euros 33000 } = euros 360 := by decide
 -- [Illes Balears 4quinquies]
-example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 2400, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 4quinquies]
-example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 5000, baseImponible := euros 20000 } = euros 440 := by decide
+example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 3600, baseImponible := euros 30000 } = euros 440 := by decide
 -- [Illes Balears 4quinquies]
-example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 4000, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 600 := by decide
+example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 440 := by decide
 -- [Illes Balears 4sexties]
-example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 1250, baseImponible := euros 33000 } = euros 500 := by decide
+example : propietarioInmuebleOcupadoIlegalmente.importe { gasto := euros 1500, baseImponible := euros 33000 } = euros 500 := by decide
 -- [Illes Balears 4sexties]
-example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 1250, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : propietarioInmuebleOcupadoIlegalmente.importe { gasto := euros 1500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 4sexties]
-example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 500 := by decide
+example : propietarioInmuebleOcupadoIlegalmente.importe { gasto := euros 800, baseImponible := euros 52800, conjunta := true } = euros 320 := by decide
 -- [Illes Balears 4sexties]
-example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 900, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
+example : propietarioInmuebleOcupadoIlegalmente.importe { gasto := euros 2000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 5]
-example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 6000, cuotaIntegraAutonomica := euros 10000 } = euros 1500 := by decide
+example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 1000, cuotaIntegraAutonomica := euros 10000 } = euros 250 := by decide
 -- [Illes Balears 5]
-example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := eurosConCentimos 6000 4, cuotaIntegraAutonomica := euros 10000 } = euros 1500 := by decide
+example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 600, cuotaIntegraAutonomica := euros 1000, conjunta := true } = euros 150 := by decide
 -- [Illes Balears 5]
-example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 24000, cuotaIntegraAutonomica := euros 8000, conjunta := true } = euros 1200 := by decide
+example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := eurosConCentimos 600 4, cuotaIntegraAutonomica := euros 1000 } = euros 150 := by decide
 -- [Illes Balears 5]
-example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 5000, cuotaIntegraAutonomica := euros 30000, requisitos := false } = euros 0 := by decide
+example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 10000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoCultural.importe { gasto := euros 4000, baseImponible := euros 33000 } = euros 600 := by decide
+example : donacionesMecenazgoCultural.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 450 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoCultural.importe { gasto := euros 4000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := euros 33000 } = euros 660 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide
+example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide
+example : donacionesMecenazgoCultural.importe { gasto := euros 1000, baseImponible := euros 52800, conjunta := true } = euros 150 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 3000, baseImponible := euros 100000 } = euros 750 := by decide
+example : donacionesAdministracionMecenazgoCultural.importe { gasto := euros 2000, baseImponible := euros 40000 } = euros 500 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 6000, baseImponible := euros 40000 } = euros 1200 := by decide
+example : donacionesAdministracionMecenazgoCultural.importe { gasto := euros 4800, baseImponible := euros 100000 } = euros 1200 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 4800, baseImponible := euros 60000 } = euros 1200 := by decide
+example : donacionesAdministracionMecenazgoCultural.importe { gasto := euros 10000, baseImponible := euros 200000, conjunta := true } = euros 1200 := by decide
 -- [Illes Balears 5bis]
-example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 5000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
+example : donacionesAdministracionMecenazgoCultural.importe { gasto := euros 5000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 5ter]
-example : mecenazgoDeportivo.importe { gasto := euros 3000, baseImponible := euros 33000, tipoMedioPB := 1500 } = euros 450 := by decide
+example : mecenazgoDeportivo.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide
 -- [Illes Balears 5ter]
-example : mecenazgoDeportivo.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : mecenazgoDeportivo.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 5ter]
-example : mecenazgoDeportivo.importe { gasto := eurosConCentimos 4400 1, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide
+example : mecenazgoDeportivo.importe { gasto := euros 10000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide
 -- [Illes Balears 5ter]
-example : mecenazgoDeportivo.importe { gasto := euros 1500, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
+example : mecenazgoDeportivo.importe { gasto := euros 5000, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 5quater]
-example : donacionesFomentoLenguaCatalana.importe { gasto := euros 1000, baseImponible := euros 30000, cuotaIntegraAutonomica := euros 2000 } = euros 150 := by decide
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 1000, cuotaIntegraAutonomica := euros 20000 } = euros 150 := by decide
 -- [Illes Balears 5quater]
-example : donacionesFomentoLenguaCatalana.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 3000 } = euros 300 := by decide
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 20000, cuotaIntegraAutonomica := euros 20000 } = euros 2000 := by decide
 -- [Illes Balears 5quater]
-example : donacionesFomentoLenguaCatalana.importe { gasto := eurosConCentimos 2000 1, cuotaIntegraAutonomica := euros 3000 } = euros 300 := by decide
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 10000, cuotaIntegraAutonomica := euros 15000 } = euros 1500 := by decide
 -- [Illes Balears 5quater]
-example : donacionesFomentoLenguaCatalana.importe { gasto := euros 12000, cuotaIntegraAutonomica := euros 15000, conjunta := true } = euros 1500 := by decide
+example : donacionesFomentoLenguaCatalana.importe { gasto := eurosConCentimos 10000 1, cuotaIntegraAutonomica := euros 15000 } = euros 1500 := by decide
+-- [Illes Balears 5quater]
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 5000, cuotaIntegraAutonomica := euros 20000, requisitos := false } = euros 0 := by decide
+-- [Illes Balears 5quater]
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 3000, cuotaIntegraAutonomica := euros 12000, conjunta := true } = euros 450 := by decide
+-- [Illes Balears 5quater]
+example : donacionesFomentoLenguaCatalana.importe { gasto := euros 800, cuotaIntegraAutonomica := euros 10000 } = euros 120 := by decide
 -- [Illes Balears 5quinquies]
-example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 165 } = eurosConCentimos 41 25 := by decide
+example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 100, baseImponible := euros 28000 } = euros 25 := by decide
 -- [Illes Balears 5quinquies]
-example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := eurosConCentimos 165 1 } = eurosConCentimos 41 25 := by decide
+example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 165, baseImponible := euros 45000 } = eurosConCentimos 41 25 := by decide
 -- [Illes Balears 5quinquies]
-example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := eurosConCentimos 82 40, conjunta := true } = eurosConCentimos 20 60 := by decide
+example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := eurosConCentimos 165 1, baseImponible := euros 52000, conjunta := true } = eurosConCentimos 41 25 := by decide
 -- [Illes Balears 5quinquies]
-example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 300, requisitos := false } = euros 0 := by decide
+example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 1000, baseImponible := euros 70000 } = eurosConCentimos 41 25 := by decide
+-- [Illes Balears 5quinquies]
+example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 200, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 5sexties]
 example : donacionesUcrania.importe { gasto := euros 200 } = euros 100 := by decide
 -- [Illes Balears 5sexties]
-example : donacionesUcrania.importe { gasto := euros 300, conjunta := true } = euros 150 := by decide
+example : donacionesUcrania.importe { gasto := euros 300 } = euros 150 := by decide
 -- [Illes Balears 5sexties]
-example : donacionesUcrania.importe { gasto := eurosConCentimos 300 2 } = euros 150 := by decide
+example : donacionesUcrania.importe { gasto := eurosConCentimos 300 2, conjunta := true } = euros 150 := by decide
 -- [Illes Balears 5sexties]
-example : donacionesUcrania.importe { gasto := euros 1200, requisitos := false } = euros 0 := by decide
+example : donacionesUcrania.importe { gasto := euros 500, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 33000 } = euros 88 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 33, baseImponible := euros 33000 } = euros 88 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial33a65.importe { baseImponible := eurosConCentimos 33000 1, unidades := 2 } = euros 0 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 45, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 264 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 64, baseImponible := euros 20000 } = euros 88 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 25000 } = euros 88 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 32, baseImponible := euros 20000 } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 40, hijos := 1, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 176 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial65.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 55, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial65.importe { baseImponible := eurosConCentimos 32999 99, unidades := 3 } = euros 495 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 40, hijos := 2, baseImponible := euros 25000 } = euros 88 := by decide
 -- [Illes Balears 6]
-example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
+example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 50, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaPsiquica33.importe { baseImponible := euros 33000 } = euros 165 := by decide
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 65, baseImponible := euros 33000 } = euros 165 := by decide
 -- [Illes Balears 6]
-example : minusvaliaPsiquica33.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 90, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaPsiquica33.importe { baseImponible := euros 52800, unidades := 4, conjunta := true } = euros 660 := by decide
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 64, baseImponible := euros 20000 } = euros 0 := by decide
 -- [Illes Balears 6]
-example : minusvaliaPsiquica33.importe { baseImponible := euros 30000, unidades := 2 } = euros 330 := by decide
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 70, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide
+-- [Illes Balears 6]
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 70, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
+-- [Illes Balears 6]
+example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 80, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 33, baseImponible := euros 33000 } = euros 165 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 33, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 32, baseImponible := euros 20000 } = euros 0 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 65, hijos := 1, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 65, baseImponible := euros 52801, unidades := 2, conjunta := true } = euros 0 := by decide
+-- [Illes Balears 6]
+example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 45, hijos := 2, baseImponible := euros 30000 } = euros 165 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 1000, baseImponible := euros 33000 } = euros 400 := by decide
+example : gastosDescendientesMenoresSeisAnios.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 660 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 1000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : gastosDescendientesMenoresSeisAnios.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 2000, baseImponible := euros 30000 } = euros 660 := by decide
+example : gastosDescendientesMenoresSeisAnios.importe { gasto := euros 1000, baseImponible := euros 52800, conjunta := true } = euros 400 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 2000, baseImponible := euros 28000, compartida := true } = euros 330 := by decide
+example : gastosDescendientesMenoresSeisAnios.importe { gasto := euros 1800, baseImponible := euros 30000, compartida := true } = euros 330 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 1500, baseImponible := euros 33000 } = euros 750 := by decide
+example : gastosDescendientesMenoresSeisAniosIncrementada.importe { edad := 33, gasto := euros 2000, baseImponible := euros 33000 } = euros 900 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 2000, baseImponible := euros 20000 } = euros 900 := by decide
+example : gastosDescendientesMenoresSeisAniosIncrementada.importe { edad := 45, gasto := euros 1800, baseImponible := euros 25000 } = euros 0 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 1500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : gastosDescendientesMenoresSeisAniosIncrementada.importe { familiaNumerosa := true, familiaNumerosaEspecial := true, gasto := euros 1800, baseImponible := euros 68640, conjunta := true } = euros 900 := by decide
 -- [Illes Balears 6bis]
-example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 1800, baseImponible := euros 25000 } = euros 900 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 1000, baseImponible := euros 39600 } = euros 500 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 1000, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 2000, baseImponible := euros 63360, conjunta := true } = euros 900 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 1600, baseImponible := euros 30000, compartida := true } = euros 400 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 1200, baseImponible := euros 42900 } = euros 600 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 1200, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2400, baseImponible := euros 68640, conjunta := true } = euros 900 := by decide
--- [Illes Balears 6bis]
-example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 1200, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
+example : gastosDescendientesMenoresSeisAniosIncrementada.importe { edad := 34, familiaNumerosa := true, gasto := euros 1900, baseImponible := euros 30000, compartida := true } = euros 450 := by decide
 -- [Illes Balears 6ter]
-example : primerHijo.importe { baseImponible := euros 52800 } = euros 900 := by decide
+example : primerHijo.importe { hijos := 1, baseImponible := euros 52800 } = euros 900 := by decide
 -- [Illes Balears 6ter]
-example : primerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 450 := by decide
+example : primerHijo.importe { hijos := 1, baseImponible := eurosConCentimos 52800 1 } = euros 450 := by decide
 -- [Illes Balears 6ter]
-example : primerHijo.importe { baseImponible := euros 84480, conjunta := true } = euros 900 := by decide
+example : primerHijo.importe { hijos := 1, baseImponible := euros 40000, compartida := true } = euros 450 := by decide
 -- [Illes Balears 6ter]
-example : primerHijo.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide
+example : primerHijo.importe { hijos := 1, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6ter]
-example : segundoHijo.importe { baseImponible := euros 52800 } = euros 1200 := by decide
+example : segundoHijo.importe { hijos := 2, monoparental := true, baseImponible := euros 63360 } = euros 1200 := by decide
 -- [Illes Balears 6ter]
-example : segundoHijo.importe { baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 600 := by decide
+example : segundoHijo.importe { hijos := 2, monoparental := true, baseImponible := eurosConCentimos 63360 1 } = euros 600 := by decide
 -- [Illes Balears 6ter]
-example : segundoHijo.importe { baseImponible := euros 40000, compartida := true } = euros 600 := by decide
+example : segundoHijo.importe { hijos := 2, baseImponible := euros 60000 } = euros 600 := by decide
 -- [Illes Balears 6ter]
-example : segundoHijo.importe { baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
+example : segundoHijo.importe { hijos := 2, baseImponible := euros 30000, compartida := true } = euros 600 := by decide
 -- [Illes Balears 6ter]
-example : tercerHijo.importe { baseImponible := euros 52800 } = euros 1500 := by decide
+example : tercerHijo.importe { hijos := 3, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide
 -- [Illes Balears 6ter]
-example : tercerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 750 := by decide
+example : tercerHijo.importe { hijos := 3, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 750 := by decide
 -- [Illes Balears 6ter]
-example : tercerHijo.importe { baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide
+example : tercerHijo.importe { hijos := 3, familiaNumerosa := true, baseImponible := euros 63360 } = euros 1500 := by decide
 -- [Illes Balears 6ter]
-example : tercerHijo.importe { baseImponible := euros 35000, compartida := true } = euros 750 := by decide
+example : tercerHijo.importe { hijos := 3, baseImponible := euros 30000, compartida := true } = euros 750 := by decide
 -- [Illes Balears 6ter]
-example : cuartoHijoYSiguientes.importe { baseImponible := euros 52800 } = euros 1800 := by decide
+example : cuartoHijoYSiguientes.importe { hijos := 4, baseImponible := eurosConCentimos 52800 1 } = euros 900 := by decide
 -- [Illes Balears 6ter]
-example : cuartoHijoYSiguientes.importe { baseImponible := euros 52800, unidades := 3 } = euros 5400 := by decide
+example : cuartoHijoYSiguientes.importe { hijos := 4, familiaNumerosa := true, baseImponible := euros 101376, conjunta := true } = euros 1800 := by decide
 -- [Illes Balears 6ter]
-example : cuartoHijoYSiguientes.importe { baseImponible := euros 84480, unidades := 2, conjunta := true } = euros 3600 := by decide
+example : cuartoHijoYSiguientes.importe { hijos := 5, baseImponible := euros 50000, unidades := 2, conjunta := true } = euros 3600 := by decide
 -- [Illes Balears 6ter]
-example : cuartoHijoYSiguientes.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2 } = euros 1800 := by decide
--- [Illes Balears 6ter]
-example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 900 := by decide
--- [Illes Balears 6ter]
-example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 450 := by decide
--- [Illes Balears 6ter]
-example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 60000 } = euros 900 := by decide
--- [Illes Balears 6ter]
-example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide
--- [Illes Balears 6ter]
-example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 1200 := by decide
--- [Illes Balears 6ter]
-example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 600 := by decide
--- [Illes Balears 6ter]
-example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, conjunta := true } = euros 1200 := by decide
--- [Illes Balears 6ter]
-example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 70000, compartida := true } = euros 300 := by decide
--- [Illes Balears 6ter]
-example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, conjunta := true } = euros 1500 := by decide
--- [Illes Balears 6ter]
-example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 750 := by decide
--- [Illes Balears 6ter]
-example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 60000, compartida := true } = euros 750 := by decide
--- [Illes Balears 6ter]
-example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
--- [Illes Balears 6ter]
-example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 1800 := by decide
--- [Illes Balears 6ter]
-example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, unidades := 2, conjunta := true } = euros 3600 := by decide
--- [Illes Balears 6ter]
-example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1, unidades := 2 } = euros 1800 := by decide
--- [Illes Balears 6ter]
-example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 40000, compartida := true } = euros 900 := by decide
+example : cuartoHijoYSiguientes.importe { hijos := 4, baseImponible := euros 45000, compartida := true } = euros 900 := by decide
 -- [Illes Balears 6quater]
-example : adopcionPrimerHijo.importe { baseImponible := euros 33000 } = euros 900 := by decide
+example : primerHijoAdoptado.importe { hijos := 1, baseImponible := euros 33000 } = euros 900 := by decide
 -- [Illes Balears 6quater]
-example : adopcionPrimerHijo.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : primerHijoAdoptado.importe { hijos := 1, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionPrimerHijo.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide
+example : primerHijoAdoptado.importe { hijos := 1, baseImponible := euros 28000, compartida := true } = euros 450 := by decide
 -- [Illes Balears 6quater]
-example : adopcionPrimerHijo.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
+example : primerHijoAdoptado.importe { hijos := 1, baseImponible := euros 22000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionSegundoHijo.importe { baseImponible := euros 52800, conjunta := true } = euros 1200 := by decide
+example : segundoHijoAdoptado.importe { hijos := 2, baseImponible := euros 52800, conjunta := true } = euros 1200 := by decide
 -- [Illes Balears 6quater]
-example : adopcionSegundoHijo.importe { baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide
+example : segundoHijoAdoptado.importe { hijos := 2, baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionSegundoHijo.importe { baseImponible := euros 26000, compartida := true } = euros 600 := by decide
+example : segundoHijoAdoptado.importe { hijos := 2, baseImponible := euros 30000, compartida := true } = euros 600 := by decide
 -- [Illes Balears 6quater]
-example : adopcionSegundoHijo.importe { baseImponible := euros 32000 } = euros 1200 := by decide
+example : segundoHijoAdoptado.importe { hijos := 2, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionTercerHijo.importe { baseImponible := euros 33000 } = euros 1500 := by decide
+example : tercerHijoAdoptado.importe { hijos := 3, familiaNumerosa := true, baseImponible := euros 39600 } = euros 1500 := by decide
 -- [Illes Balears 6quater]
-example : adopcionTercerHijo.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : tercerHijoAdoptado.importe { hijos := 3, familiaNumerosa := true, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionTercerHijo.importe { baseImponible := euros 18000, compartida := true } = euros 750 := by decide
+example : tercerHijoAdoptado.importe { hijos := 3, monoparental := true, baseImponible := euros 38000 } = euros 1500 := by decide
 -- [Illes Balears 6quater]
-example : adopcionTercerHijo.importe { baseImponible := euros 50000, conjunta := true } = euros 1500 := by decide
+example : tercerHijoAdoptado.importe { hijos := 3, baseImponible := euros 28000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6quater]
-example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 33000 } = euros 1800 := by decide
+example : cuartoYSiguientesHijosAdoptados.importe { hijos := 5, baseImponible := euros 33000, unidades := 2 } = euros 3600 := by decide
 -- [Illes Balears 6quater]
-example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 40000 } = euros 0 := by decide
+example : cuartoYSiguientesHijosAdoptados.importe { hijos := 4, baseImponible := euros 31000, compartida := true } = euros 900 := by decide
 -- [Illes Balears 6quater]
-example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 52800, conjunta := true } = euros 1800 := by decide
+example : cuartoYSiguientesHijosAdoptados.importe { hijos := 4, monoparental := true, baseImponible := euros 63360, conjunta := true } = euros 1800 := by decide
 -- [Illes Balears 6quater]
-example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 30000, compartida := true } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 39600 } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 38000, compartida := true } = euros 450 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 63360, conjunta := true } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := euros 39600 } = euros 1200 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := euros 35000, compartida := true } = euros 600 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 39000 } = euros 1500 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 60000, conjunta := true } = euros 1500 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 28000, compartida := true } = euros 750 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 33900 } = euros 1800 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 39600 } = euros 1800 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 30000, compartida := true } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := euros 39600 } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := euros 63360, conjunta := true } = euros 900 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 39600 } = euros 1200 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 63360, conjunta := true } = euros 1200 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 39600 } = euros 1500 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 45000, conjunta := true } = euros 1500 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 25000 } = euros 1500 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 39600 } = euros 1800 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 33900 } = euros 1800 := by decide
--- [Illes Balears 6quater]
-example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 63360, conjunta := true } = euros 1800 := by decide
+example : cuartoYSiguientesHijosAdoptados.importe { hijos := 4, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 6quinquies]
-example : gastosServiciosAscendientesMayores65.importe { gasto := euros 1200, baseImponible := euros 33000 } = euros 480 := by decide
+example : gastosAscendientesMayores65ODiscapacidad.importe { edad := 68, gasto := euros 1650, baseImponible := euros 33000 } = euros 660 := by decide
 -- [Illes Balears 6quinquies]
-example : gastosServiciosAscendientesMayores65.importe { gasto := euros 1200, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : gastosAscendientesMayores65ODiscapacidad.importe { edad := 58, gasto := euros 2000, baseImponible := euros 25000 } = euros 0 := by decide
 -- [Illes Balears 6quinquies]
-example : gastosServiciosAscendientesMayores65.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide
+example : gastosAscendientesMayores65ODiscapacidad.importe { edad := 75, gasto := euros 4000, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
 -- [Illes Balears 6quinquies]
-example : gastosServiciosAscendientesMayores65.importe { gasto := euros 1500, baseImponible := euros 25000 } = euros 600 := by decide
+example : gastosAscendientesMayores65ODiscapacidad.importe { gradoDiscapacidad := 40, gasto := euros 1800, baseImponible := euros 30000, compartida := true } = euros 330 := by decide
 -- [Illes Balears 6sexties]
-example : esclerosisLateralAmiotrofica.importe { gasto := euros 3500, baseImponible := euros 52800 } = euros 3500 := by decide
+example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 4200, baseImponible := euros 52800 } = euros 3500 := by decide
 -- [Illes Balears 6sexties]
-example : esclerosisLateralAmiotrofica.importe { gasto := euros 4000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
+example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
 -- [Illes Balears 6sexties]
-example : esclerosisLateralAmiotrofica.importe { gasto := euros 5000, baseImponible := euros 84480, conjunta := true } = euros 3500 := by decide
+example : gastosEsclerosisLateralAmiotrofica.importe { hijos := 2, gasto := euros 5000, baseImponible := euros 84480, conjunta := true } = euros 3500 := by decide
 -- [Illes Balears 6sexties]
-example : esclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
+example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 1500, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 15000 } = euros 4500 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 15000 } = euros 4500 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 20000 } = euros 6000 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 20000 } = euros 6000 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 20001 } = euros 6000 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := eurosConCentimos 20000 1 } = euros 6000 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 44000, unidades := 2, conjunta := true } = euros 12000 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 40000 } = euros 6000 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 20000 } = euros 10000 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 40000, unidades := 2, conjunta := true } = euros 12000 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 24000 } = euros 12000 := by decide
+example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 50000, unidades := 2, conjunta := true } = euros 24000 := by decide
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 12000 } = euros 6000 := by decide
 -- [Illes Balears 7]
-example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 24000 } = euros 12000 := by decide
+-- [Illes Balears 7]
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := eurosConCentimos 24000 2 } = euros 12000 := by decide
+-- [Illes Balears 7]
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 30000, conjunta := true } = euros 12000 := by decide
+-- [Illes Balears 7]
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 50000, unidades := 2, conjunta := true } = euros 24000 := by decide
+-- [Illes Balears 7]
+example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 7bis]
-example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 33000 } = euros 1000 := by decide
+example : altaCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 33000 } = euros 1000 := by decide
 -- [Illes Balears 7bis]
-example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
+example : altaCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 7bis]
-example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 2000 := by decide
+example : altaCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 2000 := by decide
 -- [Illes Balears 7bis]
-example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide
+example : altaCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope2000.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 2000 := by decide
+example : gastosViviendaTransporteInterinsular.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 1200 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope2000.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 1200 := by decide
+example : gastosViviendaTransporteInterinsular.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 2000 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope2000.importe { gasto := euros 5500, baseImponible := euros 52800, conjunta := true } = euros 2000 := by decide
+example : gastosViviendaTransporteInterinsular.importe { gasto := euros 6000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope2000.importe { gasto := euros 8000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
+example : gastosViviendaTransporteInterinsular.importe { gasto := euros 6000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 1000 := by decide
+example : gastosViviendaTransporteInterinsularTramoSuperior.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 1000 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope1000.importe { gasto := euros 2000, baseImponible := euros 40000 } = euros 800 := by decide
+example : gastosViviendaTransporteInterinsularTramoSuperior.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := euros 84480, conjunta := true } = euros 1000 := by decide
+example : gastosViviendaTransporteInterinsularTramoSuperior.importe { gasto := euros 2000, baseImponible := euros 84480, conjunta := true } = euros 800 := by decide
 -- [Illes Balears 7ter]
-example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide
+example : gastosViviendaTransporteInterinsularTramoSuperior.importe { gasto := euros 5000, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide
 
 end LeyEspanola.Pruebas.Fichas.IllesBalears

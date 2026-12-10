@@ -2,22 +2,24 @@
   "articulo": "3quater",
   "deducciones": [
     {
-      "id": "incrementoInteresesHipotecariosTipoVariableViviendaHabitual",
-      "nombre": "Incremento de intereses de préstamo hipotecario a tipo variable para vivienda habitual",
+      "id": "interesesHipotecaTipoVariableViviendaHabitual",
+      "nombre": "Intereses de préstamos hipotecarios a tipo variable para vivienda habitual",
       "apartados": [
         "3quater.1",
+        "3quater.2",
+        "3quater.3",
         "3quater.4"
       ],
       "encaja": false,
-      "motivo_no_encaja": "La cuantía es la diferencia entre los intereses abonados en 2026 y los intereses abonados en 2025, es decir, una diferencia entre dos importes variables que no se puede expresar como porcentaje, importe fijo, escala ni tipo medio; sólo el tope de 400 euros por contribuyente es una cifra cerrada.",
+      "motivo_no_encaja": "La cuantía no es un porcentaje, un importe fijo, una escala ni un tipo medio: es la diferencia entre los intereses abonados en 2026 y los abonados en 2025, es decir, una diferencia entre dos importes, con el solo tope de 400 euros por contribuyente. Solo se formaliza el tope y el límite de renta.",
       "cuantia": {
         "tipo": "fija",
         "porcentaje": null,
         "base_maxima": null,
-        "tope_individual": null,
+        "tope_individual": 400,
         "tope_conjunta": null,
-        "tope_por_unidad": 400,
-        "unidad": "contribuyente",
+        "tope_por_unidad": null,
+        "unidad": "contribuyente que cumple los requisitos",
         "por_unidad": null,
         "tope": null,
         "tope_cuota_porcentaje": null
@@ -28,31 +30,36 @@
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": [
         2026
       ],
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El inmueble cuya adquisición se financió con la hipoteca es la vivienda habitual del contribuyente.",
-        "El préstamo o crédito está garantizado con hipoteca y se suscribió para financiar la adquisición de la vivienda.",
-        "El préstamo o crédito tiene tipo de interés variable.",
+        "El préstamo o crédito con garantía hipotecaria se suscribió con tipo de interés variable para financiar la adquisición de vivienda.",
+        "El inmueble para cuya adquisición se constituyó la hipoteca es la vivienda habitual del contribuyente.",
         "El incremento del coste debe justificarse mediante un certificado bancario, que debe mantenerse a disposición de la administración tributaria.",
-        "La aplicación de la deducción exige justificación documental mediante las facturas o los documentos equivalentes correspondientes, que deben mantenerse a disposición de la administración tributaria."
+        "La aplicación de la deducción exige justificación documental mediante facturas o documentos equivalentes, que deben mantenerse a disposición de la administración tributaria.",
+        "La deducción es incompatible con la deducción estatal por inversión en vivienda habitual de la disposición transitoria decimoctava de la Ley 35/2006, de 28 de noviembre."
       ],
       "evidencias": [
         {
-          "campo": "cuantia.tope_por_unidad",
+          "campo": "cuantia.tope_individual",
           "literal": "con el límite máximo de 400 euros por contribuyente"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "la base imponible total no supere el importe de 52.800 euros en el caso de tributación conjunta"
         },
         {
           "campo": "limite_renta.individual",
           "literal": "de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "el importe de 52.800 euros en el caso de tributación conjunta"
         },
         {
           "campo": "ejercicios",
@@ -61,26 +68,18 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no dice qué ocurre si los intereses abonados en 2026 son inferiores a los abonados en 2025; no aclara si no hay deducción o si el resultado negativo se compensa.",
-          "caso": "Contribuyente cuyos intereses pasan de 4.000 euros en 2025 a 3.500 euros en 2026: el texto no determina si la deducción es 0 euros o un importe negativo de -500 euros."
+          "texto": "El texto no aclara si los 400 euros son un tope por cada cónyuge o un tope único de la unidad familiar en tributación conjunta, ni cómo se reparte la deducción entre cónyuges.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges han abonado intereses del mismo préstamo hipotecario: con un tope único la deducción es de 400 euros; con tope por contribuyente, de 800 euros."
         },
         {
-          "texto": "El texto no concreta si el límite de 400 euros por contribuyente se aplica a cada cónyuge en tributación conjunta sumando hasta 800 euros o si es un único tope para la unidad familiar.",
-          "caso": "Matrimonio en tributación conjunta en el que ambos son titulares del préstamo hipotecario y cada uno ha abonado intereses: el texto no permite decidir entre 400 euros y 800 euros de deducción."
+          "texto": "El texto no dice qué ocurre si los intereses abonados en 2026 son inferiores o iguales a los de 2025, ya que la cuantía es una diferencia y no fija un importe mínimo.",
+          "caso": "Contribuyente cuyos intereses de 2026 son 3.000 euros y los de 2025 fueron 3.500 euros: la diferencia es negativa y el texto no aclara si hay deducción de 0 euros o si no se puede aplicar la deducción."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
-  "apartados_no_formalizados": [
-    {
-      "apartado": "3quater.2",
-      "motivo": "Establece una incompatibilidad con la deducción estatal por inversión en vivienda habitual de la disposición transitoria decimoctava de la Ley 35/2006, sin ninguna cifra ni umbral propio; no es una regla de cuantía ni de límite de renta comprobable con las reglas de esta ficha y su aplicación depende de otra norma."
-    },
-    {
-      "apartado": "3quater.3",
-      "motivo": "Sólo impone la justificación del incremento del coste mediante certificado bancario y su conservación a disposición de la administración tributaria, sin ninguna magnitud cifrada; queda recogido como requisito de la ficha, no como regla de cálculo."
-    }
-  ],
+  "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [],
   "ciclo": [

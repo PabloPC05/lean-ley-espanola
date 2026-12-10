@@ -15,7 +15,11 @@ import re
 import sys
 from pathlib import Path
 
+import copy
+import itertools
+
 from comun import RAIZ
+from criterios import poner, situaciones_amplias
 from modelo import Situacion, de_json, lean_cent_val, lean_ficha, lean_situacion
 from normas import NORMAS
 
@@ -40,9 +44,43 @@ def casos(f, d: dict) -> list[Situacion]:
     hastas = [h for h, _, _ in f.tramos if h is not None]
     if hastas:
         base_renta = min(base_renta, hastas[0] // 2)
-    b = dict(gasto=1000_00, baseImponible=base_renta, cuotaIntegraAutonomica=5000_00,
-             tipoMedioPB=1500)
-    out = [Situacion(**b),
+    sb = Situacion(gasto=1000_00, baseImponible=base_renta, cuotaIntegraAutonomica=5000_00,
+                   tipoMedioPB=1500)
+    for g in f.condiciones:  # la situación base pertenece al colectivo
+        if not any(c.cumple(sb) for c in g):
+            g[0].aplicar(sb, True)
+    b = dict(vars(sb))
+    bordes = []
+    for g in f.condiciones:  # cada condición, sola en su grupo, justo dentro y justo fuera
+        for c in g:
+            for dentro in (True, False):
+                x = Situacion(**b)
+                for otra in g:
+                    otra.aplicar(x, False)
+                c.aplicar(x, dentro)
+                bordes.append(x)
+    for si, p in f.incLimite:  # el umbral incrementado, justo en el borde, dentro y fuera del colectivo
+        for c in si:
+            for lim, conj in ((f.limInd, False), (f.limConj, True)):
+                if lim is None:
+                    continue
+                u = lim * p // 10000
+                for dentro in (True, False):
+                    for renta in (u, u + 1):
+                        x = Situacion(**{**b, "conjunta": conj, "baseImponible": renta})
+                        for otra in si:
+                            otra.aplicar(x, False)
+                        c.aplicar(x, dentro)
+                        bordes.append(x)
+    for si, _ in f.incrementos:  # cada incremento, con y sin su condición
+        for c in si:
+            for dentro in (True, False):
+                x = Situacion(**b)
+                for otra in si:
+                    otra.aplicar(x, False)
+                c.aplicar(x, dentro)
+                bordes.append(x)
+    out = bordes + [Situacion(**b),
            Situacion(**{**b, "gasto": 1_000_000_00, "unidades": 2}),
            Situacion(**{**b, "requisitos": False})]
     if f.topePorUnidad is not None or f.tipo == "fija":
@@ -73,19 +111,46 @@ def casos(f, d: dict) -> list[Situacion]:
     return unicos
 
 
+def condicion_texto(c: dict) -> str:
+    nombre = c["dato"].replace("_", " ")
+    if c["dato"] in ("familia_numerosa", "familia_numerosa_especial", "monoparental"):
+        return nombre
+    comp = {"menor_que": "menor que", "hasta": "como mucho", "desde": "al menos",
+            "mayor_que": "mayor que"}.get(c.get("comparacion"), c.get("comparacion"))
+    return f"{nombre} {comp} {c['valor']}"
+
+
 def docstring_ficha(sigla: str, d: dict) -> str:
     citas = " ".join(cita(sigla, a) for a in d["apartados"])
     partes = [f"{citas} {limpiar(d['nombre'])}."]
     if d.get("ejercicios"):
         partes.append(f"\n\nSolo para los ejercicios {', '.join(map(str, d['ejercicios']))}: "
                       "fuera de ellos no se aplica (la ficha no lo comprueba).")
+    if d.get("condiciones"):
+        partes.append("\n\nCondiciones del colectivo que comprueba el kernel (todas las líneas; en "
+                      "cada línea basta una):\n" + "\n".join(
+                          "* " + " o ".join(condicion_texto(c) for c in g)
+                          for g in d["condiciones"] if g))
+    if (d.get("limite_renta") or {}).get("incrementos"):
+        partes.append("\n\nLímite de renta incrementado para colectivos (se aplica el primero que se "
+                      "cumple):\n" + "\n".join(
+                          f"* +{i['aumento_porcentaje']} % si " +
+                          " o ".join(condicion_texto(c) for c in i["si"])
+                          for i in d["limite_renta"]["incrementos"]))
+    if d.get("incrementos"):
+        partes.append("\n\nIncrementos de la cuantía:\n" + "\n".join(
+            f"* +{i['aumento_porcentaje']} % si " + " o ".join(condicion_texto(c) for c in i["si"])
+            for i in d["incrementos"]))
     if d.get("requisitos"):
         partes.append("\n\nRequisitos que se dan por acreditados en `Situacion.requisitos`:\n" +
                       "\n".join(f"* {limpiar(r)}" for r in d["requisitos"]))
     if d.get("evidencias"):
         partes.append("\n\nCifras y su texto literal:\n" + "\n".join(
             f"* `{e['campo']}`: «{limpiar(e['literal'])}»" for e in d["evidencias"]))
-    for du in d.get("dudas") or []:
+    en_criterio = {r.get("duda") for r in d.get("criterios") or []}
+    for i, du in enumerate(d.get("dudas") or []):
+        if i in en_criterio:
+            continue
         partes.append(f"\n\nDuda: {limpiar(du['texto'])}\nCaso: {limpiar(du['caso'])}\n"
                       f"Fuente: {citas}.")
     return "/-- " + "".join(partes) + " -/"
@@ -98,6 +163,8 @@ def generar(clave: str) -> tuple[Path, Path, int, int]:
               for p in sorted((RAIZ / "pipeline" / "fichas" / clave).glob("*.json"),
                               key=lambda p: clave_orden(p.stem))]
     defs, manual, no_form, ejemplos = [], [], [], 0
+    campos_criterios: list[str] = []
+    usados: set[str] = set()
     for art in fichas:
         for nf in art.get("apartados_no_formalizados") or []:
             no_form.append(f"- {cita(sigla, nf['apartado'])} no formalizado: "
@@ -108,7 +175,49 @@ def generar(clave: str) -> tuple[Path, Path, int, int]:
                 continue
             f = de_json(d)
             nombre = d["id"]
-            bloque = [docstring_ficha(sigla, d), f"def {nombre} : Ficha :=\n  {lean_ficha(f)}", ""]
+            crits = d.get("criterios") or []
+            if not crits:
+                bloque = [docstring_ficha(sigla, d), f"def {nombre} : Ficha :=\n  {lean_ficha(f)}", ""]
+            else:
+                citas = " ".join(cita(sigla, a) for a in d["apartados"])
+                nombres = []
+                for r in crits:
+                    nc = r["criterio"]
+                    if nc in usados:
+                        nc = nombre + nc[0].upper() + nc[1:]
+                    usados.add(nc)
+                    nombres.append(nc)
+                    campos_criterios.append(
+                        f"  /-- {citas} `{nombre}`: {limpiar(r.get('pregunta', ''))} `true` = "
+                        f"{limpiar(r.get('lectura_adoptada', ''))} (adoptada por defecto); `false` = "
+                        f"{limpiar(r.get('lectura_alternativa', ''))}\n"
+                        f"  Caso: {limpiar(r.get('caso', ''))}\n  Fuente: {citas}. -/\n"
+                        f"  {nc} : Bool := true")
+                ramas = []
+                for combo in itertools.product([True, False], repeat=len(crits)):
+                    alt = copy.deepcopy(d)
+                    for r, adoptada in zip(crits, combo):
+                        if not adoptada:
+                            for ruta, v in r["cambios"].items():
+                                poner(alt, ruta, v)
+                    patron = ", ".join("true" if x else "false" for x in combo)
+                    ramas.append(f"  | {patron} =>\n    {lean_ficha(de_json(alt)).replace(chr(10), chr(10) + '  ')}")
+                cabeza = ", ".join(f"c.{x}" for x in nombres)
+                bloque = [docstring_ficha(sigla, d),
+                          f"def {nombre} (c : Criterios := {{}}) : Ficha :=\n  match {cabeza} with\n"
+                          + "\n".join(ramas), ""]
+                # un caso por criterio en el que las dos lecturas dan importes distintos
+                for r, nc in zip(crits, nombres):
+                    alt = copy.deepcopy(d)
+                    for ruta, v in r["cambios"].items():
+                        poner(alt, ruta, v)
+                    falt = de_json(alt)
+                    dif = next((x for x in situaciones_amplias(f) if f.importe(x) != falt.importe(x)))
+                    bloque.append(f"example : ({nombre} {{ {nc} := false }}).importe "
+                                  f"{lean_situacion(dif)} = {lean_cent_val(falt.importe(dif))} := by decide")
+                    bloque.append(f"example : {nombre}.importe {lean_situacion(dif)} = "
+                                  f"{lean_cent_val(f.importe(dif))} := by decide")
+                    ejemplos += 2
             for s in casos(f, d):
                 bloque.append(f"example : {nombre}.importe {lean_situacion(s)} = "
                               f"{lean_cent_val(f.importe(s))} := by decide")
@@ -152,6 +261,11 @@ open LeyEspanola.Territorial.FichaDeduccion
 open LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA (eurosConCentimos)
 
 """
+    if campos_criterios:
+        defs.insert(0, "/-- Bifurcaciones interpretativas de este módulo que el texto no resuelve. "
+                       "Las propone el árbitro del pipeline a partir de las dudas de cada ficha, y se "
+                       "aceptan solo si la lectura alternativa usa cifras del texto y cambia el "
+                       "importe. -/\nstructure Criterios where\n" + "\n".join(campos_criterios))
     cuerpo = "\n\n".join(defs)
     destino = RAIZ / "LeyEspanola" / "Territorial" / "Fichas" / f"{modulo}.lean"
     destino.parent.mkdir(parents=True, exist_ok=True)

@@ -2,8 +2,8 @@
   "articulo": "4ter",
   "deducciones": [
     {
-      "id": "descendientesEstudiosSuperioresFueraDeLaIsla",
-      "nombre": "Deducción por descendientes que cursan estudios superiores fuera de la isla de residencia",
+      "id": "deduccionEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Estudios superiores fuera de la isla de residencia",
       "apartados": [
         "4ter.1",
         "4ter.2",
@@ -15,7 +15,7 @@
         "tipo": "fija",
         "por_unidad": 1800,
         "tope": null,
-        "unidad": "descendente que depende económicamente del contribuyente y cursa estudios superiores fuera de la isla del archipiélago balear en que está su residencia habitual",
+        "unidad": "descendiente que depende económicamente del contribuyente y cursa estudios superiores fuera de la isla del archipiélago balear en que está su residencia habitual",
         "tope_cuota_porcentaje": 50
       },
       "limite_renta": {
@@ -24,17 +24,24 @@
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El descendiente debe depender económicamente del contribuyente.",
-        "El descendiente debe cursar estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio considerado educación superior por la legislación orgánica estatal en materia de educación.",
-        "Los estudios deben cursarse fuera de la isla del archipiélago balear en la que se encuentra la residencia habitual del contribuyente.",
+        "El descendiente depende económicamente del contribuyente.",
+        "El descendiente cursa los estudios fuera de la isla del archipiélago balear en que se encuentra la residencia habitual del contribuyente.",
+        "Los estudios son universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro que la legislación orgánica estatal en materia de educación considere educación superior.",
+        "La deducción se aplica en la declaración del ejercicio en el que se empieza el curso académico.",
         "Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
         "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
-        "El descendiente que genera el derecho no debe obtener durante el ejercicio rentas superiores a 8.000 euros."
+        "El descendiente que genera el derecho a la deducción no puede obtener durante el ejercicio rentas superiores a 8.000 euros.",
+        "Si los descendientes conviven con dos o más ascendientes y estos tributan de manera individual, la deducción se prorratea por partes iguales en la declaración de cada uno."
       ],
       "evidencias": [
         {
@@ -47,21 +54,49 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "sea superior a 33.000 euros en el caso de tributación individual"
+          "literal": "la base imponible total del contribuyente sea superior a 33.000 euros en el caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
           "literal": "o a 52.800 en el caso de tributación conjunta"
+        },
+        {
+          "campo": "apartados",
+          "literal": "Esta deducción no será aplicable en los siguientes casos"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si los 8.000 euros de rentas del descendiente se refieren a rentas brutas o netas, ni si incluyen rendimientos exentos.",
-          "caso": "Descendiente con 7.500 euros de rendimientos netos y 9.000 brutos: según el criterio, se pierde o se mantiene la deducción."
+          "texto": "El texto no aclara si basta con completar un curso académico o si además hacen falta treinta créditos, al negar la deducción cuando los estudios «no completen un curso académico o un mínimo de treinta créditos».",
+          "caso": "Descendiente que cursa un curso completo de 24 créditos: si basta el curso, deduce 1.800 euros; si se exigen treinta créditos, no deduce nada."
         },
         {
-          "texto": "El texto no aclara cómo se reparte la deducción cuando los ascendientes tributan de forma conjunta, ya que el prorrateo solo se prevé para tributación individual.",
-          "caso": "Dos ascendientes que conviven con el descendiente y tributan conjuntamente: no se sabe si la deducción es única o duplicada."
+          "texto": "El texto no aclara si la deducción se aplica en todos los ejercicios en que se curse el estudio o solo en el del inicio del curso académico.",
+          "caso": "Grado empezado en 2021: si solo cuenta el ejercicio de inicio, en la declaración de 2022 (segundo curso) no hay deducción."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "cursoAcademicoO30CreditosComoAlternativa",
+          "pregunta": "No queda claro si la letra a) del apartado 3 exige solo completar un curso académico, o bien completar además un mínimo de treinta créditos, al negar la deducción «cuando los estudios no completen un curso académico o un mínimo de treinta créditos».",
+          "lectura_adoptada": "Los dos requisitos son alternativos: basta con completar un curso académico, aunque tenga menos de treinta créditos, o con cursar un mínimo de treinta créditos.",
+          "lectura_alternativa": "Los dos requisitos son acumulativos: los estudios deben completar un curso académico y, además, un mínimo de treinta créditos, de modo que un curso completo de 24 créditos no daría derecho a nada.",
+          "cambios": {
+            "condiciones": [
+              {
+                "tipo": "minimo_creditos",
+                "magnitud": "creditos_cursados",
+                "operador": "minimo",
+                "valor": 30,
+                "acumulativa_a_curso_completo": true
+              }
+            ]
+          },
+          "caso": "Descendiente que cursa primero con 24 créditos y completa el curso: con la ficha se deducen 1.800 euros (con el tope del 50 % de la cuota íntegra autonómica); con la lectura alternativa se deducen 0 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
@@ -69,10 +104,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 10000, unidades := 2 } = euros 3600 := by decide",
-    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 52800 1, cuotaIntegraAutonomica := euros 20000, unidades := 2, conjunta := true } = euros 0 := by decide",
-    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 22000, cuotaIntegraAutonomica := euros 3000 } = euros 1500 := by decide",
-    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 6000, compartida := true } = euros 900 := by decide"
+    "example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 10000 } = euros 1800 := by decide",
+    "example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 33000 1, cuotaIntegraAutonomica := euros 10000 } = euros 0 := by decide",
+    "example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 52800, cuotaIntegraAutonomica := euros 8000, unidades := 3, conjunta := true } = euros 4000 := by decide",
+    "example : deduccionEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 9000, unidades := 2, compartida := true } = euros 1800 := by decide"
   ],
   "ciclo": [
     {

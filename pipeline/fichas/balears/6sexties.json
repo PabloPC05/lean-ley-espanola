@@ -2,7 +2,7 @@
   "articulo": "6sexties",
   "deducciones": [
     {
-      "id": "esclerosisLateralAmiotrofica",
+      "id": "gastosEsclerosisLateralAmiotrofica",
       "nombre": "Gastos por esclerosis lateral amiotrófica",
       "apartados": [
         "6sexties.1",
@@ -28,16 +28,21 @@
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "Los gastos deben derivarse de la esclerosis lateral amiotrófica del propio contribuyente o de sus descendientes o ascendientes a cargo.",
-        "Solo cuentan los descendientes y ascendientes que den derecho a aplicar el mínimo por descendientes o por ascendientes.",
-        "Los gastos deben justificarse mediante facturas o documentos equivalentes que se mantengan a disposición de la administración tributaria.",
+        "Los gastos deben haberse satisfecho durante el ejercicio y derivar de la esclerosis lateral amiotrófica del contribuyente, o de sus descendientes o ascendientes a cargo de este.",
+        "Solo se tienen en cuenta los descendientes y ascendientes del contribuyente que den derecho a aplicar el mínimo por descendientes o por ascendientes de los artículos 58 y 59 de la Ley 35/2006.",
+        "Los gastos se justifican mediante las facturas o los documentos equivalentes correspondientes, que se mantendrán a disposición de la administración tributaria.",
         "No se integran en la base de la deducción las primas de seguros de salud ni el resto de gastos que no lleven causa de la esclerosis lateral amiotrófica.",
-        "La deducción es compatible con la deducción por determinados gastos relativos a personas mayores de 65 años o con discapacidad."
+        "La deducción es compatible con la deducción del artículo 6 quinquies de este texto refundido respecto de determinados gastos relativos a personas mayores de 65 años o a personas con discapacidad."
       ],
       "evidencias": [
         {
@@ -54,28 +59,29 @@
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "el importe de 84.480 euros en el caso de tributación conjunta"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto fija un límite máximo de 3.500 euros sin decir si es por unidad familiar, por contribuyente o por cada persona con esclerosis lateral amiotrófica.",
-          "caso": "Dos hijos a cargo con esclerosis lateral amiotrófica y 3.000 euros de gasto por cada uno: no se sabe si la deducción es de 3.500 euros en total o de 6.000 euros."
+          "texto": "El texto fija un límite máximo de 3.500 euros sin decir si es por contribuyente, por ejercicio ni por cada persona afectada, ni si en tributación conjunta se multiplica por el número de personas con derecho.",
+          "caso": "Matrimonio en tributación conjunta con dos descendientes a cargo afectados por ELA y 5.000 euros de gastos: el texto no aclara si la deducción es de 3.500 euros o de 7.000 euros."
         },
         {
-          "texto": "El texto exige que los gastos los satisfaga el contribuyente pero no ordena prorrateo ni aclara qué parte corresponde a cada uno cuando varios contribuyentes comparten el gasto.",
-          "caso": "Dos hermanos que conviven y pagan a medias los 4.000 euros de gastos de la madre con esclerosis lateral amiotrófica: no hay regla para repartir la deducción entre ambos."
+          "texto": "No se precisa si el límite de renta se compara con la base imponible total de cada contribuyente o con la de la unidad familiar en tributación individual, ni si los gastos de varios descendientes o ascendientes se acumulan en una sola base.",
+          "caso": "Contribuyente cuyos padres, ambos a cargo con ELA y con mínimos por ascendientes, generan 4.000 euros de gastos: el texto no dice si el tope de 3.500 euros se aplica una sola vez o por cada ascendiente."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 3500, baseImponible := euros 52800 } = euros 3500 := by decide",
-    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 4000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
-    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 5000, baseImponible := euros 84480, conjunta := true } = euros 3500 := by decide",
-    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+    "example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 4200, baseImponible := euros 52800 } = euros 3500 := by decide",
+    "example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
+    "example : gastosEsclerosisLateralAmiotrofica.importe { hijos := 2, gasto := euros 5000, baseImponible := euros 84480, conjunta := true } = euros 3500 := by decide",
+    "example : gastosEsclerosisLateralAmiotrofica.importe { gasto := euros 1500, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

@@ -2,8 +2,8 @@
   "articulo": "5.Trece",
   "deducciones": [
     {
-      "id": "climatizacionYACSrenovablesViviendaHabitual",
-      "nombre": "Inversión en climatización y agua caliente sanitaria con energías renovables en la vivienda habitual",
+      "id": "instalacionesClimatizacionAguaCalienteRenovables",
+      "nombre": "Instalación de climatización y agua caliente sanitaria con energías renovables",
       "apartados": [
         "5.Trece.1",
         "5.Trece.2",
@@ -25,20 +25,19 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "La instalación debe realizarse en la vivienda habitual del contribuyente.",
-        "Los sistemas de climatización y/o agua caliente sanitaria deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
-        "La instalación debe destinarse exclusivamente al autoconsumo.",
+        "Los sistemas de climatización y/o agua caliente sanitaria instalados deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
         "La base son las cantidades efectivamente satisfechas en el ejercicio por la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
-        "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito a instaladores habilitados que realicen la instalación.",
-        "No dan derecho a deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
-        "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007.",
-        "El titular o empresa que registró la instalación recibe un código de verificación de la instalación.",
+        "El pago debe realizarse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, a los instaladores habilitados que realicen la instalación.",
+        "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas aprobado por Real decreto 1027/2007.",
         "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que se sufragó la instalación debe aportarse a través de la OVI el presupuesto analizado, la factura o facturas del instalador habilitado y los justificantes de pago por la totalidad del coste.",
-        "En las inversiones de comunidades de propietarios debe aportarse además un certificado del representante legal de la comunidad con las aportaciones económicas de cada comunero.",
-        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo y en edificios en propiedad horizontal el representante legal de la comunidad o persona autorizada.",
-        "En edificios de viviendas en propiedad horizontal de nueva construcción o con sustitución de equipos de generación térmica por otros renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios.",
-        "Debe constar en la declaración tributaria la referencia al código de la instalación proporcionado por la OVI en el certificado de registro."
+        "Si la inversión la efectúa una comunidad de propietarios, debe aportarse un certificado de su representante legal con las aportaciones económicas de cada comunero; en propiedad horizontal la documentación la aporta el representante legal o persona autorizada y en vivienda unifamiliar el sujeto pasivo.",
+        "Debe constar en la declaración tributaria la referencia al código de la instalación proporcionado por la OVI en el certificado de registro.",
+        "En edificios de viviendas en propiedad horizontal de nueva construcción o en los que se sustituyan los equipos de generación térmica por otros que empleen energías renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios."
       ],
       "evidencias": [
         {
@@ -47,21 +46,33 @@
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "con un límite de 280 euros por sujeto pasivo"
+          "literal": "y con un límite de 280 euros por sujeto pasivo"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto limita la deducción a 280 euros «por sujeto pasivo» pero no aclara si en tributación conjunta ese límite se aplica una sola vez a la unidad familiar o una vez por cada cónyuge que sea sujeto pasivo.",
-          "caso": "Matrimonio en declaración conjunta que instala paneles solares y paga 12.000 euros: si el tope es único la deducción es de 280 euros; si es por sujeto pasivo, podría llegar a 560 euros."
+          "texto": "El texto no aclara si el límite de 280 euros por sujeto pasivo se aplica una sola vez por declaración o por cada miembro de la unidad familiar en tributación conjunta.",
+          "caso": "Matrimonio que tributa conjuntamente, instala el sistema en su vivienda habitual y satisface 11.200 euros: si el tope es por declaración la deducción es 280 euros; si es por cada cónyuge, 560 euros."
         },
         {
-          "texto": "En propiedad horizontal el texto atribuye a cada propietario la deducción «en el porcentaje que le corresponda en la comunidad de propietarios», sin decir si ese porcentaje es el coeficiente de participación ni cómo se coordina con el certificado de aportaciones de cada comunero.",
-          "caso": "Comunidad con dos vecinos que aportan 3.000 y 1.000 euros pero cuyo coeficiente de participación es 50 %/50 %: según se use la aportación certificada o el coeficiente, la base de cada uno cambia y con ella la deducción."
-        },
+          "texto": "El texto no aclara cómo se combina el límite de 280 euros por sujeto pasivo con la aplicación individual de cada propietario de un edificio en propiedad horizontal.",
+          "caso": "Tres propietarios de un edificio que sustituyen los equipos térmicos por 30.000 euros y a uno le corresponde el 50 % del coste: no se precisa si su base es 15.000 euros con su propio tope de 280 euros o si el tope se reparte entre los comuneros."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
         {
-          "texto": "La base se define por las cantidades satisfechas «en el ejercicio», sin precisar el tratamiento de instalaciones cuyo pago se fracciona entre varios períodos impositivos.",
-          "caso": "Instalación de 6.000 euros pagada 3.000 euros en 2024 y 3.000 euros en 2025: el texto no aclara si se deduce en cada año lo pagado en él o si la deducción se difiere al ejercicio de finalización."
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "tope280PorSujetoPasivoEnTributacionConjunta",
+          "pregunta": "Si el límite de 280 euros por sujeto pasivo se agota una sola vez en la declaración conjunta o se aplica a cada miembro de la unidad familiar.",
+          "lectura_adoptada": "El tope de 280 euros opera una sola vez por declaración, también en tributación conjunta.",
+          "lectura_alternativa": "Cada cónyuge es un sujeto pasivo distinto y el tope de 280 euros se aplica a cada uno, hasta 560 euros en la declaración conjunta.",
+          "cambios": {
+            "cuantia.tope_conjunta": 560
+          },
+          "caso": "Matrimonio que tributa conjuntamente e instala el sistema en su vivienda habitual pagando 11.200 euros: el 5 % son 560 euros, así que con el tope de la ficha la deducción es 280 euros; si el tope se aplica a cada cónyuge, la deducción es 560 euros.",
+          "rechazo": "cifras que no están en el texto: [('cuantia.tope_conjunta', 560)]"
         }
       ]
     }
@@ -69,10 +80,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 3200 } = euros 160 := by decide",
-    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := eurosConCentimos 5600 20 } = euros 280 := by decide",
-    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 2500, conjunta := true } = euros 125 := by decide",
-    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 4800, requisitos := false } = euros 0 := by decide"
+    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5000 } = euros 250 := by decide",
+    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5600 } = euros 280 := by decide",
+    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5601 } = euros 280 := by decide",
+    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 4000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

@@ -27,16 +27,28 @@ La plantilla Lean es `LeyEspanola/Territorial/FichaDeduccion.lean`: un único ev
 
 ## Resultados del piloto
 
+Segunda versión de la plantilla (condiciones con cifra, incrementos, límite de renta incrementado por
+colectivo dentro de la misma ficha, dudas → `Criterios`):
+
 | | Illes Balears | Galicia |
 |---|---|---|
 | Unidades de texto | 27 | 25 |
-| Fichas / caben en la plantilla | 63 / 62 (98 %) | 50 / 42 (84 %) |
-| Casos de borde en Lean | 489 | 231 |
-| Casos ciegos coincidentes (DeepSeek) | 248/248 | 167/171 |
-| Casos ciegos coincidentes (Mistral Large, otro modelo) | 243/248 | — |
-| Mutantes detectados | 664/664 | 267/273 |
-| Tiempo de una vuelta completa (8 en paralelo) | 4,5 min | 4,6 min |
+| Deducciones generadas / a mano | 43 / 1 | 42 / 1 |
+| Casos de borde en Lean | 569 | 305 |
+| Casos ciegos coincidentes (DeepSeek) | 184/184 | 175/183 |
+| `Criterios` generados (aceptados por las comprobaciones) | 12 | 11 |
+| Mutantes detectados | 531/535 (99,3 %) | 349/352 (99,1 %) |
+| Tiempo de una vuelta completa (8 en paralelo, sin caché) | ~14 min | ~15 min |
 | Coste de modelo | 0 $ (DeepSeek alojado en Mistral) | 0 $ |
+
+Primera versión (sin condiciones): Baleares 62 fichas, 248/248 ciegos, 664/664 mutantes; Galicia
+42 fichas con 8 a mano. Con Mistral Large como segundo modelo de tests ciegos, Baleares dio 243/248.
+
+Las 8 discrepancias que quedan en Galicia están en los tres puntos difíciles conocidos y llegan a la
+cola de revisión en vez de quedarse en silencio: la familia numerosa «en el resto de los casos» (la
+referencia a mano lo resuelve con un `Criterio`; el pipeline adopta la otra lectura y el árbitro lo
+señala), la deducción que se reparte entre cuatro ejercicios (5.Once) y la base máxima anual por
+vivienda (5.Veintidós).
 
 **Contra la referencia hecha a mano y auditada** (`DeduccionesIRPFGalicia.lean`): en las
 deducciones que cubren las dos, todas las cifras, umbrales, tramos y prorrateos coinciden. Lo que la
@@ -76,9 +88,10 @@ plantilla, no en las fichas a mano.
 
 ## Límites conocidos y siguiente extensión de la plantilla
 
-- Galicia: 5 de las 8 fichas «a mano» son multiplicadores sobre la propia deducción («se duplicará si
-  hay discapacidad», «+20 % en municipios de menos de 5.000 habitantes»). Una `Ficha.multiplicador`
-  las haría caber.
+- Hecho en la segunda versión: condiciones con cifra, incrementos («se duplicará», «+20 %»), límite
+  de renta incrementado por colectivo y `Criterios` generados (Galicia pasó de 8 fichas a mano a 1).
+- Las variantes de una misma deducción (por ejemplo, la general y la de un colectivo con más
+  cuantía) son fichas separadas: el módulo de integración tiene que elegir una, no sumarlas.
 - Bases máximas por unidad y por ejercicio con arrastre a ejercicios siguientes, y prorrateos de una
   deducción entre varios ejercicios (Galicia 5.Once, 5.Veintidós): hoy van a revisión.
 - Las dudas salen demasiadas (81 en Baleares): hay que pasarlas por el árbitro para separar las que

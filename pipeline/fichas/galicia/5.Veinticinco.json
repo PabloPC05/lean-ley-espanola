@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "librosDeTextoYMaterialEscolar",
-      "nombre": "Deducción por adquisición de libros de texto y material escolar",
+      "nombre": "Adquisición de libros de texto y material escolar",
       "apartados": [
         "5.Veinticinco.1",
         "5.Veinticinco.2",
@@ -25,26 +25,31 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "renta per cápita de la unidad familiar, resultado de dividir la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables (computando por dos los miembros con discapacidad igual o superior al 33 % o con pensión por incapacidad permanente en grados de total, absoluta o gran invalidez, o equivalente de clases pasivas)",
+        "magnitud": "renta per cápita de la unidad familiar, entendida como la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior dividida entre el número de miembros computables",
         "individual": 30000,
         "conjunta": null,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
+        "incrementos": [],
         "porcentaje_si_supera": null,
         "desde": null,
         "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "Los gastos deben corresponder a libros de texto editados para educación primaria, educación secundaria obligatoria y educación especial, o a material escolar de dichos niveles.",
+        "Los libros de texto y el material escolar deben destinarse a educación primaria, educación secundaria obligatoria o educación especial.",
         "Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.",
-        "Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
-        "El gasto debe estar destinado a ser utilizado por el alumnado para el desarrollo y la aplicación de los contenidos determinados por el currículo de las enseñanzas de régimen general establecidas por la normativa académica vigente.",
-        "La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra la adquisición de libros de texto y material escolar del mismo curso escolar.",
-        "Quienes participen en el fondo solidario de libros de texto o perciban ayudas para la adquisición de libros de texto y material escolar de la consejería competente en materia de educación no pueden aplicar la deducción por los gastos del mismo curso escolar.",
-        "El gasto se acredita mediante factura detallada de los bienes adquiridos y justificante del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pagos electrónicos instantáneos autorizadas en España.",
-        "Las cantidades satisfechas mediante entregas de dinero de curso legal no dan derecho a la deducción."
+        "Solo se tienen en cuenta los descendientes que den derecho al mínimo por descendientes, salvo que el pago de las facturas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
+        "El gasto debe acreditarse con factura detallada de los bienes adquiridos y justificante del pago efectuado por tarjeta de crédito o débito, transferencia, cheque nominativo, ingreso en cuenta o plataforma de pagos electrónicos instantáneos autorizada en España.",
+        "No dan derecho a la deducción las cantidades satisfechas en efectivo.",
+        "La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra los mismos libros de texto y material escolar y se refiera al mismo curso escolar.",
+        "Quienes participen en el fondo solidario de libros de texto o perciban ayudas de la consejería competente en educación no pueden deducir los gastos del mismo curso escolar.",
+        "El número de miembros computables a efectos de la renta per cápita cuenta por dos los miembros con discapacidad igual o superior al 33 % o con pensión de incapacidad permanente total, absoluta o gran invalidez, o su equivalente de clases pasivas; el dato de discapacidad es el del miembro de la unidad familiar, no necesariamente el contribuyente.",
+        "En caso de que más de un contribuyente tenga derecho, se aplican las reglas de prorrateo, convivencia y demás límites de la normativa estatal del impuesto.",
+        "Las categorías o elementos de material escolar incluibles y sus límites se concretarán por orden de la consejería competente en materia de hacienda."
       ],
       "evidencias": [
         {
@@ -62,33 +67,37 @@
       ],
       "dudas": [
         {
-          "texto": "El texto remite a una orden de la consejería competente en materia de hacienda la concreción de las categorías o elementos de material escolar y de los límites aplicables que podrán incluirse en la deducción, sin fijarlos.",
-          "caso": "Un contribuyente que gasta 300 euros en ropa y calzado deportivo para educación física: el texto los define como material escolar, pero la orden podría excluirlos o limitar su importe, y la deducción resultante cambia."
+          "texto": "El texto no fija la cifra de renta de la unidad familiar ni el número de miembros computables: los fija el contribuyente y el cómputo doble por discapacidad o pensión de incapacidad permanente no es expresable en la ficha.",
+          "caso": "Familia de cuatro miembros con un hijo con discapacidad del 33 %: dividir entre 4 o entre 5 cambia el resultado de 32.000 euros de renta (8.000 frente a 6.400 de renta per cápita) y, con el primero, se pierde la deducción."
         },
         {
-          "texto": "El prorrateo entre varios contribuyentes con derecho se remite a las reglas de la normativa estatal del IRPF, sin fijar en este texto la proporción.",
-          "caso": "Dos progenitores con derecho a la deducción por el mismo descendiente: el texto no dice si van al 50 % ni si el límite de 105 euros se divide entre ambos."
+          "texto": "El apartado 3 remite al prorrateo de la normativa estatal sin decir si el reparto es por partes iguales ni en qué proporción.",
+          "caso": "Dos progenitores separados que conviven con el descendiente en periodos distintos: el texto no permite saber qué parte de los 105 euros corresponde a cada uno."
         },
         {
-          "texto": "El límite de 105 euros se fija por descendiente matriculado, sin precisar si se refiere a cada curso escolar ni si se multiplica cuando el descendiente se matricula en varios niveles en el mismo periodo impositivo.",
-          "caso": "Un descendiente matriculado simultáneamente en enseñanzas de un mismo nivel en dos centros: el texto no aclara si el tope es 105 euros en total o por cada matrícula."
+          "texto": "El alcance del material escolar deducible y sus límites quedan remitidos a una orden de la consejería competente en materia de hacienda.",
+          "caso": "Si la orden fija un límite propio para ropa y calzado deportivo, la base de la deducción cambia respecto de lo que resulta del apartado 1."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 500, baseImponible := euros 30000 } = euros 75 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 500, baseImponible := eurosConCentimos 30000 1 } = euros 0 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 2000, baseImponible := euros 24500, unidades := 2 } = euros 210 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1200, baseImponible := euros 29500, unidades := 3, conjunta := true } = euros 180 := by decide"
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 700, baseImponible := euros 30000 } = euros 105 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 500, baseImponible := eurosConCentimos 30000 1 } = euros 0 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 2, gasto := euros 1600, baseImponible := euros 24000, unidades := 2 } = euros 210 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 900, baseImponible := euros 15000, requisitos := false } = euros 0 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 800, baseImponible := euros 20000, compartida := true } = eurosConCentimos 52 50 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 2, gasto := euros 1200, baseImponible := euros 28000, unidades := 2, conjunta := true } = euros 180 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 3, gasto := euros 400, baseImponible := euros 21000, unidades := 3 } = euros 60 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 4,
-      "coinciden": 4,
+      "casos": 7,
+      "coinciden": 7,
       "discrepan": 0,
       "veredictos": []
     }

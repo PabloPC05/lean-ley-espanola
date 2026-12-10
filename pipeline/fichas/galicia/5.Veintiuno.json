@@ -2,8 +2,8 @@
   "articulo": "5.Veintiuno",
   "deducciones": [
     {
-      "id": "inversionAccionesEntidadesProyectosInteresPublico",
-      "nombre": "Inversión en acciones o participaciones de entidades que realizan proyectos de especial interés público, social o económico",
+      "id": "inversionEntidadesProyectosInteresPublico",
+      "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
       "apartados": [
         "5.Veintiuno"
       ],
@@ -12,133 +12,62 @@
       "cuantia": {
         "tipo": "porcentual",
         "porcentaje": 20,
-        "base_maxima": null,
+        "base_maxima": 10000,
         "tope_individual": null,
         "tope_conjunta": null,
-        "tope_por_unidad": 10000,
-        "unidad": "entidad en la que se invierte (base máxima de 10.000 euros por cada entidad, con independencia de que la inversión se realice en uno o varios periodos impositivos)",
+        "tope_por_unidad": null,
+        "unidad": null,
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "La inversión consiste en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
-        "La entidad participada tiene por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico.",
-        "El proyecto debe ser uno de los declarados de especial interés público, social o económico a que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia.",
-        "La inversión debe realizarse durante el ejercicio.",
-        "La deducción resulta incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
+        "La entidad debe tener por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico a los que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre.",
+        "La base máxima de 10.000 euros se aplica a cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.",
+        "La deducción es incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio"
+          "literal": "el 20 % de las cantidades invertidas durante el ejercicio"
         },
         {
-          "campo": "cuantia.tope_por_unidad",
-          "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos"
+          "campo": "cuantia.base_maxima",
+          "literal": "base máxima de 10.000 euros para cada entidad"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto dice que la base máxima de 10.000 euros opera «con independencia de que la inversión se realice en uno o en varios periodos impositivos», pero no aclara cómo se reparte ese límite entre ejercicios cuando se invierte en la misma entidad en varios años.",
-          "caso": "Inversión de 8.000 euros en una entidad en un ejercicio y otros 8.000 euros en la misma entidad al año siguiente: el texto no dice si la base del segundo año queda limitada a los 2.000 euros restantes ni cómo se acredita el consumo del límite."
+          "texto": "El texto fija una base máxima de 10.000 euros «para cada entidad» y dice que se aplica «con independencia de que la inversión se realice en uno o en varios periodos impositivos», pero no aclara si el límite opera por entidad y por ejercicio o de forma acumulada entre ejercicios.",
+          "caso": "Un contribuyente invierte 6.000 euros en la entidad A en 2024 y 6.000 euros en la misma entidad A en 2025: si el límite es por ejercicio deduce 20 % sobre 6.000 cada año; si es acumulado, en 2025 solo podría deducir sobre 4.000."
         },
         {
-          "texto": "El texto remite a los artículos 17 y 20 de la Ley 2/2024 para identificar los proyectos, sin enumerarlos ni decir en qué momento debe existir la declaración.",
-          "caso": "Si la declaración de especial interés se publica después del cierre del ejercicio en que se realizó la inversión, el texto no resuelve si esa inversión ya es deducible en ese ejercicio."
+          "texto": "El texto no aclara si el límite de 10.000 euros se suma por cada entidad distinta o constituye un máximo conjunto para todas ellas.",
+          "caso": "Un contribuyente invierte 8.000 euros en la entidad A y 8.000 euros en la entidad B en el mismo ejercicio: si el límite es por entidad la base es 16.000; si es conjunto, 10.000."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : inversionAccionesEntidadesProyectosInteresPublico.importe { gasto := euros 10000 } = euros 2000 := by decide",
-    "example : inversionAccionesEntidadesProyectosInteresPublico.importe { gasto := euros 16000, unidades := 2 } = euros 3200 := by decide",
-    "example : inversionAccionesEntidadesProyectosInteresPublico.importe { gasto := euros 9000, requisitos := false } = euros 0 := by decide"
+    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := euros 10000 } = euros 2000 := by decide",
+    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := eurosConCentimos 10000 1, conjunta := true } = euros 2000 := by decide",
+    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := eurosConCentimos 6250 50, baseImponible := euros 48000, tipoMedioPB := 1850 } = eurosConCentimos 1250 10 := by decide",
+    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := euros 8000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
       "casos": 4,
-      "coinciden": 3,
-      "discrepan": 1,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
-          "datos": {
-            "gasto": 25000,
-            "unidades": 2,
-            "conjunta": true
-          },
-          "esperado": 4000,
-          "obtenido": 2000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto limita la base máxima a 10.000 euros «para cada entidad», no a una cifra global; con dos entidades la base computable es 20.000 euros (los 5.000 de exceso por entidad no computan) y el 20 % da 4.000 euros, no 2.000. El asesor leyó bien el texto; la ficha está aplicando el tope de 10.000 una sola vez.",
-          "correccion": "El campo `base_maxima` (10.000) debe aplicarse por entidad, es decir, por unidad: 10.000 € × 2 entidades = 20.000 € de base, con el exceso de cada entidad excluido. Hay que hacer que el cálculo consuma `base_maxima` junto con `unidades` (o reflejarlo como `tope_por_unidad`: 10.000 € por entidad) en lugar de tratar los 10.000 € como límite único de la inversión; `se_prorratea` sigue en false y no hay tope de cuota."
-        }
-      ]
-    },
-    {
-      "ronda": 1,
-      "casos": 4,
-      "coinciden": 2,
-      "discrepan": 2,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
-          "datos": {
-            "gasto": 32000,
-            "unidades": 3,
-            "base_imponible": 60000,
-            "cuota_integra_autonomica": 14000,
-            "tipo_medio": 23.33
-          },
-          "esperado": 5600,
-          "obtenido": 2000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto limita la base máxima a 10.000 euros «para cada entidad», no al conjunto de la inversión: el límite es por entidad y por contribuyente, con independencia de los periodos impositivos. La ficha recoge ese tope por unidad en su descripción pero al calcular lo aplica una sola vez sobre el total (10.000 x 20 % = 2.000), cuando debía trocear el gasto por entidad, limitar cada tramo a 10.000 y sumar las bases.",
-          "correccion": "En `cuantia`, la `base_maxima` de 10.000 debe aplicarse por cada entidad (por `unidad`), no sobre el total invertido: base = suma de min(inversión en cada entidad, 10.000). Con 32.000 euros en 3 entidades la base máxima alcanzable es 10.000 + 10.000 + 8.000 = 28.000 y la deducción 28.000 x 20 % = 5.600. Mantener `porcentaje` 20, `tope_por_unidad` 10.000 y `unidad` tal cual, y eliminar el tratamiento de base máxima como tope único global (`base_maxima` debe leerse por entidad o suprimirse en favor del tope por unidad)."
-        },
-        {
-          "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
-          "datos": {
-            "gasto": 15000,
-            "unidades": 2,
-            "conjunta": true,
-            "base_imponible": 52000,
-            "cuota_integra_autonomica": 11000,
-            "tipo_medio": 21.15
-          },
-          "esperado": 3000,
-          "obtenido": 2000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto dice «base máxima de 10.000 euros para cada entidad», no 10.000 para el total: con dos entidades distintas la base deducible puede llegar a 20.000, y el gasto de 15.000 (10.000 + 5.000) cabe entero, luego 20 % × 15.000 = 3.000. La ficha aplica su base_maxima de 10.000 al gasto agregado en vez de por entidad e ignora `unidades` = 2.",
-          "correccion": "En cuantia, la base máxima debe operar por unidad: base_maxima = 10.000 × unidades (aquí 20.000) y base deducible = min(gasto, 10.000 × unidades) = 15.000; o bien dejar base_maxima como límite por entidad y calcularla como suma de min(inversión en cada entidad, 10.000). Con ello la cuantía pasa de 2.000 a 3.000 €; el resto de la ficha (porcentaje 20, sin limite_renta, se_prorratea false) es correcto."
-        }
-      ]
-    },
-    {
-      "ronda": 2,
-      "casos": 4,
-      "coinciden": 3,
-      "discrepan": 1,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
-          "datos": {
-            "gasto": 15000,
-            "unidades": 1,
-            "conjunta": true
-          },
-          "esperado": 2000,
-          "obtenido": 3000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto limita la base, no la deducción: «se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos», de modo que 20 % × 10.000 = 2.000 (los 5.000 de exceso no deducen) y el tope opera igual en tributación conjunta porque es por entidad y no por declarante. La ficha coloca el límite en `tope_por_unidad` en lugar de en la base, por eso su motor calcula 20 % × 15.000 = 3.000.",
-          "correccion": "Poner `cuantia.base_maxima` = 10000 por entidad (límite sobre las cantidades invertidas, acumulable entre ejercicios por la misma entidad) y dejar `tope_por_unidad` en null; el resto —porcentaje 20, sin tope de cuota, sin límite de renta, sin prorrateo— queda como está."
-        }
-      ]
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
     }
   ],
   "validacion": []

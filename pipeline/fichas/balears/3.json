@@ -2,8 +2,8 @@
   "articulo": "3",
   "deducciones": [
     {
-      "id": "mejoraCalidadSostenibilidadVivienda",
-      "nombre": "Mejora de la calidad y sostenibilidad de la vivienda",
+      "id": "inversionesMejoraCalidadSostenibilidadVivienda",
+      "nombre": "Inversiones en mejora de la calidad y sostenibilidad de la vivienda",
       "apartados": [
         "3.1",
         "3.2",
@@ -28,25 +28,31 @@
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El inmueble debe estar situado en las Illes Balears y constituir o ir a constituir la vivienda habitual del contribuyente o de un arrendatario con contrato de alquiler suscrito con el contribuyente sometido a la legislación de arrendamientos urbanos.",
-        "La inversión debe consistir en la instalación de equipos de generación o que permitan utilizar energías renovables que reduzcan el consumo de energía convencional térmica o eléctrica del edificio.",
-        "La inversión debe consistir en la mejora de las instalaciones de suministro e instalación de mecanismos que favorezcan el ahorro de agua, en redes de saneamiento separativas u otros sistemas de reutilización de aguas grises y pluviales en el edificio o en la parcela, o en sistemas que reduzcan el volumen de vertido al alcantarillado.",
-        "La inversión debe mejorar como mínimo en un nivel la calificación de eficiencia energética de la vivienda habitual.",
-        "Se requiere el registro de los certificados de eficiencia energética de la vivienda conforme al Real decreto 235/2013, antes y después de realizar las inversiones.",
-        "Si el contribuyente es el arrendador, la duración del contrato de arrendamiento con un mismo arrendatario debe ser igual o superior a un año.",
+        "Las inversiones deben realizarse en un inmueble situado en las Illes Balears.",
+        "El inmueble debe constituir o vaya a constituir la vivienda habitual del contribuyente o de un arrendatario que tenga suscrito con el contribuyente un contrato de alquiler sometido a la legislación de arrendamientos urbanos.",
+        "Las inversiones deben ser de instalación de equipos de generación o que permitan utilizar energías renovables que reduzcan el consumo de energía convencional térmica o eléctrica del edificio, o de mejora de las instalaciones de suministro e instalación de mecanismos que favorezcan el ahorro de agua, redes de saneamiento separativas y sistemas de reutilización de aguas grises y pluviales o de reducción del volumen de vertido al alcantarillado.",
+        "La inversión debe mejorar como mínimo en un nivel la calificación de la eficiencia energética de la vivienda habitual.",
+        "Deben registrarse los certificados de eficiencia energética de la vivienda conforme al Real decreto 235/2013, antes y después de realizar las inversiones.",
+        "La base de la deducción es el importe realmente satisfecho por el contribuyente para realizar las inversiones.",
+        "Si el contribuyente es el arrendador de la vivienda, la duración del contrato de arrendamiento con un mismo arrendatario debe ser igual o superior a un año.",
         "Si el contribuyente es el arrendador, debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 a favor del Instituto Balear de la Vivienda.",
-        "Si el contribuyente es el arrendador, debe declarar en el IRPF el rendimiento del arrendamiento como rendimientos del capital inmobiliario.",
+        "Si el contribuyente es el arrendador, debe declarar el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.",
         "Si el contribuyente es el arrendador, no debe repercutir en el arrendatario el coste de las inversiones."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "Se establece una deducción del 50% del importe de las inversiones"
+          "literal": "Se establece una deducción del 50% del importe de las inversiones que mejoren la calidad y la sostenibilidad de las viviendas"
         },
         {
           "campo": "cuantia.base_maxima",
@@ -63,16 +69,23 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 10.000 euros de base es por contribuyente o por vivienda cuando la inversión la satisfacen varios titulares.",
-          "caso": "Dos cotitulares de la misma vivienda que satisfacen 10.000 euros cada uno: si el límite es por vivienda, la base conjunta es 10.000 euros; si es por contribuyente, la base alcanza 20.000 euros."
-        },
+          "texto": "El texto no dice si el límite de 10.000 euros de base es por contribuyente, por vivienda o por inmueble cuando la vivienda pertenece a varios titulares, ni ordena el prorrateo entre ellos.",
+          "caso": "Dos cotitulares de la misma vivienda habitual que satisfacen 18.000 euros de inversión: con un límite por vivienda la base deducible total es 10.000 euros, y con un límite por contribuyente sería 10.000 euros para cada uno."
+        }
+      ],
+      "criterios": [
         {
-          "texto": "El texto no precisa en qué periodo impositivo se entiende realizada la inversión cuando el pago se fracciona entre años, ni si cabe aplicar la parte proporcional.",
-          "caso": "Obra contratada en diciembre de 2024 y pagada en un 40 % en 2024 y un 60 % en 2025: el texto no dice si se deduce en 2024 el importe pagado ese año o el total."
-        },
-        {
-          "texto": "El texto no indica qué certificado sirve de referencia para acreditar la mejora de un nivel cuando la vivienda no disponía de certificado de eficiencia energética antes de la inversión.",
-          "caso": "Vivienda sin certificado previo que tras la obra obtiene calificación B: el texto no resuelve si se cumple el requisito de mejora de nivel."
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "limitePorContribuyenteYNoPorVivienda",
+          "pregunta": "El apartado 2 fija el máximo de 10.000 euros «por periodo impositivo» sin decir si ese tope se agota una sola vez por vivienda o inmueble cuando hay varios cotitulares, ni si debe prorratearse entre ellos.",
+          "lectura_adoptada": "Los 10.000 euros son un tope único sobre la base de la deducción correspondiente a la vivienda, sin prorrateo, de modo que la inversión conjunta de todos los cotitulares se computa contra un solo límite de 10.000 euros.",
+          "lectura_alternativa": "Los 10.000 euros son un tope por contribuyente y periodo impositivo, aplicable al importe que cada cotitular haya satisfecho realmente, sin que el límite se consuma por los demás titulares.",
+          "cambios": {
+            "cuantia.base_maxima": null,
+            "cuantia.tope_individual": 10000
+          },
+          "caso": "Dos cotitulares de su vivienda habitual en Palma invierten 18.000 euros y paga 9.000 cada uno. Con la lectura de la ficha la base deducible total es 10.000 euros y la deducción conjunta 5.000 euros; con la lectura alternativa cada uno deduce el 50% de sus 9.000 euros, 4.500 cada uno, y la deducción total son 9.000 euros."
         }
       ]
     }
@@ -80,10 +93,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 3000 := by decide",
-    "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 14000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
-    "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 12000, baseImponible := euros 52800, conjunta := true } = euros 5000 := by decide",
-    "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 8000, baseImponible := euros 45000, conjunta := true, requisitos := false } = euros 0 := by decide"
+    "example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 12000, baseImponible := euros 33000 } = euros 5000 := by decide",
+    "example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 6000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 3200, baseImponible := euros 52800, conjunta := true } = euros 1600 := by decide",
+    "example : inversionesMejoraCalidadSostenibilidadVivienda.importe { gasto := euros 9000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

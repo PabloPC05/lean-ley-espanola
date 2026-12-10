@@ -2,8 +2,8 @@
   "articulo": "5.Veinte",
   "deducciones": [
     {
-      "id": "aldeasModeloViviendaHabitual",
-      "nombre": "Aldeas modelo: adquisición o rehabilitación de vivienda habitual",
+      "id": "adquisicionRehabilitacionViviendaHabitualAldeaModelo",
+      "nombre": "Adquisición o rehabilitación de vivienda habitual en aldea modelo",
       "apartados": [
         "5.Veinte.1"
       ],
@@ -22,36 +22,56 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
         "La vivienda debe estar destinada a residencia habitual del contribuyente que la adquiere o rehabilita.",
-        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y demás gastos derivados.",
-        "La deducción es incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."
+        "La base está constituida por las cantidades satisfechas para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios del artículo décimo noveno de la Ley 36/2003 y los demás gastos derivados.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por su aplicación.",
+        "En el caso de rehabilitación, las obras deben disponer de los permisos y autorizaciones administrativas correspondientes y tener por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones de los números trece y dieciocho."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"
+          "literal": "el 15 % de las cantidades satisfechas en el ejercicio"
         },
         {
           "campo": "cuantia.base_maxima",
-          "literal": "La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes."
+          "literal": "no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si el límite de 9.000 euros es por vivienda, por contribuyente o por declaración.",
-          "caso": "Dos contribuyentes que adquieren dos viviendas en la misma aldea modelo: el máximo sería 9.000 euros si es por declaración, o 18.000 si es por vivienda."
+          "texto": "El texto no aclara si la base máxima de 9.000 euros anuales se aplica por vivienda o por contribuyente cuando la vivienda se adquiere o rehabilita por varios contribuyentes.",
+          "caso": "Dos cónyuges que adquieren conjuntamente una vivienda habitual en una aldea modelo y satisfacen 12.000 euros: la base sería 9.000 euros en total o 9.000 euros para cada uno."
         },
         {
-          "texto": "El texto no aclara cómo se reparte la base máxima entre varios adquirentes de una misma vivienda.",
-          "caso": "Dos hermanos compran al 50 % una vivienda: no se sabe si cada uno aplica el 15 % sobre su parte con el límite de 9.000 euros o si el límite se comparte."
+          "texto": "El texto no dice si la base máxima se prorratea por días o meses cuando la adquisición o rehabilitación no abarca todo el año.",
+          "caso": "Adquisición de la vivienda habitual en aldea modelo en octubre, con 8.000 euros satisfechos: no se aclara si la base máxima anual se reduce o se aplica íntegra."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "limiteBasePorContribuyente",
+          "pregunta": "El texto no aclara si el límite de 9.000 euros se aplica una sola vez por vivienda o a cada contribuyente que la adquiere.",
+          "lectura_adoptada": "El límite de 9.000 euros se aplica una sola vez por vivienda, con independencia del número de contribuyentes.",
+          "lectura_alternativa": "El límite de 9.000 euros se aplica a cada contribuyente, de modo que cada uno puede aplicar su propio límite.",
+          "cambios": {
+            "cuantia.tope_individual": 9000
+          },
+          "caso": "Dos cónyuges adquieren la vivienda y pagan 6.000 euros cada uno: con la lectura adoptada la base conjunta se limita a 9.000 euros y la deducción total es de 1.350 euros; con la alternativa cada cónyuge parte de 6.000 euros, deduce 900 euros y el total es de 1.800 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     },
     {
-      "id": "aldeasModeloViviendaNoHabitual",
-      "nombre": "Aldeas modelo: adquisición o rehabilitación de vivienda no habitual",
+      "id": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo",
+      "nombre": "Adquisición o rehabilitación de vivienda no habitual en aldea modelo",
       "apartados": [
         "5.Veinte.1"
       ],
@@ -70,16 +90,20 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
-        "La vivienda no debe estar destinada a constituir la vivienda habitual del contribuyente, sino a su residencia con carácter esporádico.",
-        "La base son las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable y demás gastos derivados.",
-        "La deducción es incompatible, para las mismas inversiones, con las previstas en los números trece y dieciocho."
+        "La vivienda debe estar destinada a residencia del contribuyente que la adquiere o rehabilita con carácter esporádico, es decir, sin constituir su vivienda habitual.",
+        "La base está constituida por las cantidades satisfechas para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios del artículo décimo noveno de la Ley 36/2003 y los demás gastos derivados.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por su aplicación.",
+        "En el caso de rehabilitación, las obras deben disponer de los permisos y autorizaciones administrativas correspondientes y tener por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
+        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones de los números trece y dieciocho."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio"
+          "literal": "el 15 % de las cantidades satisfechas en el ejercicio"
         },
         {
           "campo": "cuantia.base_maxima",
@@ -88,12 +112,27 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si el límite de 4.500 euros es por vivienda, por contribuyente o por declaración.",
-          "caso": "Un contribuyente que adquiere dos viviendas de uso esporádico en la misma aldea modelo: el máximo sería 4.500 euros si es por declaración, o 9.000 si es por vivienda."
+          "texto": "El texto no aclara si la base máxima de 4.500 euros anuales se aplica por vivienda o por contribuyente cuando la adquiere o rehabilita más de uno.",
+          "caso": "Dos hermanos que adquieren conjuntamente una vivienda de uso esporádico en una aldea modelo satisfaciendo 6.000 euros cada uno: la base sería 4.500 euros en total o 4.500 euros para cada uno."
         },
         {
-          "texto": "El texto admite expresamente el uso «esporádico» pero no fija qué grado de uso deja la vivienda fuera de la deducción.",
-          "caso": "Una vivienda usada dos fines de semana al año frente a otra usada seis meses: el texto no permite decidir si ambas tienen el mismo derecho."
+          "texto": "El texto no precisa el criterio para determinar cuándo la residencia es esporádica y no habitual, ni exige un número mínimo de días de uso.",
+          "caso": "Contribuyente que usa la vivienda dos meses al año: no se aclara si su base máxima es la de 4.500 euros o la de 9.000 euros."
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "baseMaximaPorContribuyente",
+          "pregunta": "El texto fija la base máxima en 4.500 euros anuales sin decir si ese límite se agota por vivienda o se aplica a cada contribuyente que la adquiere o rehabilita.",
+          "lectura_adoptada": "Los 4.500 euros son un tope único de la vivienda, con independencia de cuántos contribuyentes la adquieran, de modo que la base conjunta no pasa de 4.500 euros.",
+          "lectura_alternativa": "Los 4.500 euros son un tope por contribuyente, de modo que cada uno de los que adquiere la vivienda aplica su propio límite de 4.500 euros.",
+          "cambios": {
+            "cuantia.base_maxima": null,
+            "cuantia.tope_individual": 4500
+          },
+          "caso": "Dos hermanos adquieren conjuntamente una vivienda de uso esporádico en una aldea modelo y satisfacen 6.000 euros cada uno: con la lectura adoptada la base es 4.500 euros y la deducción 675 euros en total; con la alternativa cada hermano deduce el 15 % de 4.500 euros, 675 euros cada uno, 1.350 euros entre los dos."
         }
       ]
     }
@@ -101,21 +140,21 @@
   "apartados_no_formalizados": [
     {
       "apartado": "5.Veinte.2",
-      "motivo": "El apartado solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones administrativas, y que el coste global supere el 25 % del precio de adquisición o del valor de mercado), sin fijar cuantía, base ni límite de renta de la deducción; el 25 % es un umbral definitorio del concepto, no un importe ni un límite de renta expresable con las reglas de la ficha."
+      "motivo": "Solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones, objeto principal y superación del 25 % del precio de adquisición o del valor de mercado descontado el suelo, con regla de cálculo del valor del suelo), sin fijar ninguna cuantía ni límite de la deducción que pueda expresarse como porcentaje, importe o tramo."
     }
   ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 6800, baseImponible := euros 27000 } = euros 1020 := by decide",
-    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 9000 } = euros 1350 := by decide",
-    "example : aldeasModeloViviendaHabitual.importe { gasto := eurosConCentimos 9000 1 } = euros 1350 := by decide",
-    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 14000, conjunta := true } = euros 1350 := by decide",
-    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 8000, requisitos := false } = euros 0 := by decide",
-    "example : aldeasModeloViviendaNoHabitual.importe { gasto := euros 3200 } = euros 480 := by decide",
-    "example : aldeasModeloViviendaNoHabitual.importe { gasto := euros 4500 } = euros 675 := by decide",
-    "example : aldeasModeloViviendaNoHabitual.importe { gasto := eurosConCentimos 4500 1 } = euros 675 := by decide",
-    "example : aldeasModeloViviendaNoHabitual.importe { gasto := euros 9000, conjunta := true } = euros 675 := by decide",
-    "example : aldeasModeloViviendaNoHabitual.importe { gasto := euros 4200, requisitos := false } = euros 0 := by decide"
+    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 6000 } = euros 900 := by decide",
+    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 9000 } = euros 1350 := by decide",
+    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := eurosConCentimos 9000 1 } = euros 1350 := by decide",
+    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 25000, conjunta := true } = euros 1350 := by decide",
+    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 7000, requisitos := false } = euros 0 := by decide",
+    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 3000 } = euros 450 := by decide",
+    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 4500 } = euros 675 := by decide",
+    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := eurosConCentimos 4500 1 } = euros 675 := by decide",
+    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 12000, conjunta := true } = euros 675 := by decide",
+    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 4000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

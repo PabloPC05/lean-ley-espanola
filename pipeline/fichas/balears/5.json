@@ -2,7 +2,7 @@
   "articulo": "5",
   "deducciones": [
     {
-      "id": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+      "id": "donacionesInvestigacionDesarrolloCientificoOtecnologico",
       "nombre": "Donaciones para investigación, desarrollo científico o tecnológico e innovación",
       "apartados": [
         "5.1"
@@ -16,21 +16,22 @@
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": "donación dineraria realizada en el periodo impositivo",
+        "unidad": null,
         "tope_cuota_porcentaje": 15
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "La donación debe ser dineraria y realizarse durante el periodo impositivo.",
+        "La donación debe ser dineraria.",
+        "La donación debe realizarse durante el periodo impositivo.",
         "La donación debe destinarse a financiar la investigación, el desarrollo científico o tecnológico, o la innovación.",
-        "La donación debe hacerse a favor de la Administración de la comunidad autónoma de las Illes Balears o de las entidades instrumentales que dependen de ella cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico, o la innovación.",
-        "La donación también puede hacerse a favor de la Universidad de las Illes Balears.",
-        "También se admite la donación a entidades sin finalidad lucrativa de los artículos 2 y 3 de la Ley 49/2002, de 23 de diciembre, siempre que su fin exclusivo o principal sea la investigación, el desarrollo científico o tecnológico, o la innovación en el territorio de las Illes Balears y estén inscritas en el Registro Único de Fundaciones de las Illes Balears.",
-        "También se admite la donación a entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014, de 27 de noviembre.",
+        "La donataria debe ser la Administración de la comunidad autónoma de las Illes Balears o una entidad instrumental que dependa de ella cuya finalidad esencial sea la investigación, el desarrollo científico o tecnológico, o la innovación.",
+        "También encajan como donatarias la Universidad de las Illes Balears, las entidades sin finalidad lucrativa de los artículos 2 y 3 de la Ley 49/2002 cuyo fin exclusivo o principal sea la investigación, el desarrollo científico o tecnológico, o la innovación en el territorio de las Illes Balears y que estén inscritas en el Registro Único de Fundaciones de las Illes Balears, y las entidades parcialmente exentas del impuesto sobre sociedades del artículo 9.3 de la Ley 27/2014.",
         "La efectividad de la donación en cada periodo impositivo debe acreditarse mediante un certificado de la entidad donataria.",
-        "En el caso de entidades sin finalidad lucrativa, se exige además que la consejería competente en materia de investigación, desarrollo científico o tecnológico, o innovación declare mediante resolución que la entidad donataria verifica los requisitos."
+        "En el caso de las entidades sin finalidad lucrativa, la consejería competente en materia de investigación, desarrollo científico o tecnológico, o innovación debe declarar mediante resolución que la entidad donataria verifica los requisitos exigidos."
       ],
       "evidencias": [
         {
@@ -42,26 +43,22 @@
           "literal": "hasta el límite del 15% de la cuota íntegra autonómica"
         }
       ],
-      "dudas": [
-        {
-          "texto": "El texto no aclara si el límite del 15 % de la cuota íntegra autonómica se aplica al conjunto de todas las donaciones del periodo o donación a donación.",
-          "caso": "Donaciones de 4.000 euros a la Universidad de las Illes Balears y de 4.000 euros a una fundación inscrita: con el 25 % salen 1.000 euros de deducción; si la cuota íntegra autonómica es 5.000 euros, el límite conjunto es 750 euros y la deducción se recorta, mientras que aplicado por separado cada donación no llegaría al límite."
-        }
-      ]
+      "dudas": [],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [
     {
       "apartado": "5.2",
-      "motivo": "Solo regula la acreditación documental de la donación (certificado de la entidad donataria y resolución de la consejería en el caso de entidades sin finalidad lucrativa), sin fijar ninguna cuantía ni límite comprobable; sus exigencias se recogen como requisitos de la ficha."
+      "motivo": "Solo regula la acreditación documental de la donación y la resolución de la consejería competente; no contiene cuantía ni límite comprobable, sus exigencias quedan recogidas como requisitos de la ficha del apartado 5.1."
     }
   ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 6000, cuotaIntegraAutonomica := euros 10000 } = euros 1500 := by decide",
-    "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := eurosConCentimos 6000 4, cuotaIntegraAutonomica := euros 10000 } = euros 1500 := by decide",
-    "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 24000, cuotaIntegraAutonomica := euros 8000, conjunta := true } = euros 1200 := by decide",
-    "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 5000, cuotaIntegraAutonomica := euros 30000, requisitos := false } = euros 0 := by decide"
+    "example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 1000, cuotaIntegraAutonomica := euros 10000 } = euros 250 := by decide",
+    "example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 600, cuotaIntegraAutonomica := euros 1000, conjunta := true } = euros 150 := by decide",
+    "example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := eurosConCentimos 600 4, cuotaIntegraAutonomica := euros 1000 } = euros 150 := by decide",
+    "example : donacionesInvestigacionDesarrolloCientificoOtecnologico.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 10000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

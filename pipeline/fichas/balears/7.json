@@ -2,8 +2,8 @@
   "articulo": "7",
   "deducciones": [
     {
-      "id": "inversionSociedadesNuevasIllesBalears",
-      "nombre": "Deducción por inversión en la constitución o ampliación de capital de sociedades",
+      "id": "inversionEnAccionesOParticipacionesDeSociedades",
+      "nombre": "Inversión en acciones o participaciones sociales de sociedades constituidas o ampliadas",
       "apartados": [
         "7.1",
         "7.2"
@@ -17,47 +17,50 @@
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": 6000,
-        "unidad": "contribuyente que haya efectuado la inversión, por ejercicio (en declaración conjunta, cada contribuyente de la unidad familiar que haya efectuado la inversión)",
+        "unidad": "contribuyente de la unidad familiar que ha efectuado la inversión",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "La inversión consiste en la adquisición de acciones, participaciones sociales o aportaciones obligatorias o voluntarias efectuadas por los socios como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
-        "La participación conseguida por el contribuyente, computada con la del cónyuge o las personas unidas por parentesco en línea directa o colateral hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
-        "La entidad debe tener naturaleza de sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La participación conseguida por el contribuyente, computada con la del cónyuge o parientes hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
         "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
-        "La entidad debe desarrollar una actividad económica, sin tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
-        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
-        "Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora en materia de investigación y desarrollo con el sello vigente e inscrita en el registro correspondiente.",
-        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total en los términos de la normativa laboral.",
-        "La cifra anual de negocio de la entidad no puede superar los 2.000.000 de euros.",
-        "El contribuyente puede formar parte del consejo de administración, pero no puede llevar a cabo funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad objeto de la inversión.",
-        "Las operaciones deben formalizarse en escritura pública, con especificación de la identidad de los inversores y del importe de la inversión respectiva.",
-        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cuatro años.",
-        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite máximo de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un período mínimo de cuatro años desde la fecha de efectividad del acuerdo de ampliación de capital o de constitución de la entidad."
+        "La entidad debe desarrollar una actividad económica y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, alta en el régimen general y que no sea socia ni partícipe.",
+        "En caso de ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total.",
+        "La cifra anual de negocio de la entidad no puede superar el límite de 2.000.000 de euros.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente un mínimo de cuatro años.",
+        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un mínimo de cuatro años desde la efectividad del acuerdo.",
+        "La inversión debe proceder de acuerdos de constitución de sociedades o de ampliación de capital, mediante aportaciones obligatorias o voluntarias de los socios."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "Se establece una deducción del 30 % de las cuantías invertidas"
+          "literal": "Se establece una deducción del 30 % de las cuantías invertidas durante el ejercicio"
         },
         {
           "campo": "cuantia.tope_por_unidad",
-          "literal": "En el caso de declaración conjunta, el importe máximo de deducción es de 6.000 euros por cada contribuyente de la unidad familiar que haya efectuado la inversión."
+          "literal": "el importe máximo de deducción es de 6.000 euros por cada contribuyente de la unidad familiar que haya efectuado la inversión"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 6.000 euros se aplica a cada uno de los tres ejercicios en que puede practicarse la deducción o al conjunto de la inversión.",
-          "caso": "Una inversión de 30.000 euros con deducción de 9.000 euros: si es anual, se deducen 6.000 en el ejercicio de la inversión y 3.000 en los dos siguientes; si es conjunto, el exceso se pierde."
+          "texto": "El texto no aclara si el límite de 6.000 euros anuales es un tope que se repite en cada uno de los tres ejercicios de aplicación o si la inversión se reparte entre ellos.",
+          "caso": "Inversión de 40.000 euros: ¿se deducen 6.000 euros en el ejercicio de la inversión y 6.000 en cada uno de los dos siguientes hasta agotar los 12.000 que resultan del 30 %, o solo cabe deducir una vez con el tope de 6.000?"
         }
-      ]
+      ],
+      "criterios": []
     },
     {
-      "id": "inversionSociedadesInvestigacionUniversidades",
-      "nombre": "Deducción por inversión en sociedades participadas por centros de investigación o universidades",
+      "id": "inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades",
+      "nombre": "Inversión en sociedades participadas por centros de investigación o universidades",
       "apartados": [
         "7.1",
         "7.2"
@@ -71,27 +74,28 @@
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": 12000,
-        "unidad": "contribuyente que haya efectuado la inversión en sociedad participada por centros de investigación o universidades, por ejercicio",
+        "unidad": "contribuyente de la unidad familiar que ha efectuado la inversión, por ejercicio",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "La inversión debe llevarse a cabo en sociedades participadas por centros de investigación o universidades.",
-        "La inversión consiste en la adquisición de acciones, participaciones sociales o aportaciones obligatorias o voluntarias efectuadas por los socios como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
-        "La participación conseguida por el contribuyente, computada con la del cónyuge o las personas unidas por parentesco en línea directa o colateral hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
-        "La entidad debe tener naturaleza de sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
+        "La participación conseguida por el contribuyente, computada con la del cónyuge o parientes hasta el tercer grado, no puede ser superior al 40 % del capital social ni de los derechos de voto de la sociedad.",
+        "La entidad debe ser sociedad anónima, sociedad limitada, sociedad anónima laboral, sociedad limitada laboral o sociedad cooperativa.",
         "La entidad debe tener el domicilio social y fiscal en las Illes Balears.",
-        "La entidad debe desarrollar una actividad económica, sin tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
-        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears con contrato laboral a jornada completa, dada de alta en el régimen general de la Seguridad Social y que no sea socia ni partícipe.",
-        "Si la inversión se realiza mediante ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora en materia de investigación y desarrollo con el sello vigente e inscrita en el registro correspondiente.",
-        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total en los términos de la normativa laboral.",
-        "La cifra anual de negocio de la entidad no puede superar los 2.000.000 de euros.",
-        "El contribuyente puede formar parte del consejo de administración, pero no puede llevar a cabo funciones ejecutivas ni de dirección ni mantener una relación laboral con la entidad objeto de la inversión.",
-        "Las operaciones deben formalizarse en escritura pública, con especificación de la identidad de los inversores y del importe de la inversión respectiva.",
-        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un período mínimo de cuatro años.",
-        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite máximo de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un período mínimo de cuatro años desde la fecha de efectividad del acuerdo de ampliación de capital o de constitución de la entidad."
+        "La entidad debe desarrollar una actividad económica y no tener por actividad principal la gestión de un patrimonio mobiliario o inmobiliario ni dedicarse al arrendamiento de inmuebles.",
+        "La entidad debe ocupar como mínimo a una persona domiciliada fiscalmente en las Illes Balears, con contrato laboral a jornada completa, alta en el régimen general y que no sea socia ni partícipe.",
+        "En caso de ampliación de capital, la sociedad debe haberse constituido en los dos años anteriores, salvo que sea empresa innovadora con el sello vigente e inscrita en el registro correspondiente.",
+        "La entidad debe mantener los puestos de trabajo, conservando la plantilla media total.",
+        "La cifra anual de negocio de la entidad no puede superar el límite de 2.000.000 de euros.",
+        "El contribuyente puede formar parte del consejo de administración, pero no puede desempeñar funciones ejecutivas ni de dirección ni mantener relación laboral con la entidad.",
+        "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión.",
+        "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente un mínimo de cuatro años.",
+        "Los requisitos de los puntos 2.º, 3.º, 4.º, 6.º y 7.º de la letra b), el límite de participación de la letra a) y la prohibición de la letra c) deben cumplirse durante un mínimo de cuatro años desde la efectividad del acuerdo."
       ],
       "evidencias": [
         {
@@ -105,8 +109,23 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no precisa si el tope de 12.000 euros se repite en cada uno de los ejercicios en que la deducción puede aplicarse ni si el régimen agravado desplaza al general.",
-          "caso": "Una inversión de 40.000 euros en una sociedad universitaria: con el 50 % la deducción sería de 20.000 euros y el texto no aclara si el exceso sobre 12.000 se traslada al ejercicio siguiente."
+          "texto": "El texto no fija qué grado de participación de un centro de investigación o de una universidad en la sociedad da acceso al porcentaje del 50 %.",
+          "caso": "Sociedad en la que una universidad pública tiene el 5 % del capital: ¿se aplica el 50 % con tope de 12.000 euros o el 30 % con tope de 6.000?"
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "sinMinimoDeParticipacionDelCentroOUniversidad",
+          "pregunta": "El texto exige que la sociedad esté «participada por centros de investigación o universidades», pero no fija qué porcentaje mínimo de participación de esos centros o universidades en el capital da acceso al tipo incrementado del 50 %.",
+          "lectura_adoptada": "Basta con que exista cualquier participación de un centro de investigación o de una universidad en la sociedad, sin mínimo cuantificado, para aplicar el 50 % con tope de 12.000 euros por ejercicio y contribuyente.",
+          "lectura_alternativa": "Se exige una participación significativa del centro o universidad (no cuantificada en el texto), de modo que una participación meramente simbólica como el 5 % no abre el tipo incrementado y se aplica el régimen general del 30 % con tope de 6.000 euros por ejercicio.",
+          "cambios": {
+            "cuantia.porcentaje": 30,
+            "cuantia.tope_por_unidad": 6000
+          },
+          "caso": "Inversión de 20.000 euros en una sociedad cuyo 5 % del capital pertenece a una universidad pública: con la lectura adoptada la deducción es el 50 % de 20.000 = 10.000 euros (cabe en el tope de 12.000); con la alternativa es el 30 % de 20.000 = 6.000 euros, que además agota el tope de 6.000."
         }
       ]
     }
@@ -114,25 +133,29 @@
   "apartados_no_formalizados": [
     {
       "apartado": "7.3",
-      "motivo": "Regula la pérdida del beneficio fiscal por incumplimiento de los requisitos de las letras a), c), e) y f) del apartado 2, con inclusión de la cuota dejada de ingresar e intereses de demora; es una regla de regularización sin cuantía ni límite propio expresable en la ficha."
+      "motivo": "Regula la pérdida del beneficio fiscal por incumplimiento de los requisitos de las letras a), c), e) y f) del apartado 2 y la regularización mediante ingreso de la parte del impuesto no pagada más intereses de demora; no contiene cuantía, base ni límite de renta que se pueda expresar como regla comprobable."
     }
   ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 15000 } = euros 4500 := by decide",
-    "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 20000 } = euros 6000 := by decide",
-    "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 20001 } = euros 6000 := by decide",
-    "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 44000, unidades := 2, conjunta := true } = euros 12000 := by decide",
-    "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 20000 } = euros 10000 := by decide",
-    "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 24000 } = euros 12000 := by decide",
-    "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 50000, unidades := 2, conjunta := true } = euros 24000 := by decide",
-    "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide"
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 15000 } = euros 4500 := by decide",
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 20000 } = euros 6000 := by decide",
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := eurosConCentimos 20000 1 } = euros 6000 := by decide",
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 40000 } = euros 6000 := by decide",
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 40000, unidades := 2, conjunta := true } = euros 12000 := by decide",
+    "example : inversionEnAccionesOParticipacionesDeSociedades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 12000 } = euros 6000 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 24000 } = euros 12000 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := eurosConCentimos 24000 2 } = euros 12000 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 30000, conjunta := true } = euros 12000 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 50000, unidades := 2, conjunta := true } = euros 24000 := by decide",
+    "example : inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades.importe { gasto := euros 30000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 8,
-      "coinciden": 8,
+      "casos": 12,
+      "coinciden": 12,
       "discrepan": 0,
       "veredictos": []
     }

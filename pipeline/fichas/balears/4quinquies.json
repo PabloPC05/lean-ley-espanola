@@ -2,8 +2,8 @@
   "articulo": "4quinquies",
   "deducciones": [
     {
-      "id": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
-      "nombre": "Alquiler de vivienda por traslado temporal de isla de residencia",
+      "id": "alquilerPorTrasladoTemporalOtraIsla",
+      "nombre": "Alquiler de vivienda por traslado temporal a otra isla",
       "apartados": [
         "4quinquies.1",
         "4quinquies.2"
@@ -17,32 +17,36 @@
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": 440,
-        "unidad": "contribuyente que traslada temporalmente su isla de residencia a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena",
+        "unidad": "contribuyente que traslada temporalmente su residencia a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total del contribuyente",
         "individual": 33000,
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El traslado debe producirse de la isla de residencia del contribuyente a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena.",
-        "El arrendamiento debe recaer sobre un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por este.",
-        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.",
-        "El contribuyente debe identificar al arrendador en la autoliquidación del impuesto.",
-        "El contribuyente debe poder justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles.",
-        "El traslado temporal no puede superar los tres años de duración.",
-        "En tributación conjunta la deducción se aplica a cada uno de los contribuyentes que trasladen su residencia en los términos del apartado 1."
+        "El traslado se produce de la isla de residencia del contribuyente a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena.",
+        "El arrendamiento recae sobre un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por este.",
+        "Se ha constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de 24 de noviembre, a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente identifica al arrendador en la autoliquidación del impuesto.",
+        "El contribuyente puede justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles.",
+        "El traslado temporal no supera los tres años de duración."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "Se establece una deducción del 15 % de los gastos satisfechos por el contribuyente durante el ejercicio"
+          "literal": "una deducción del 15 % de los gastos satisfechos"
         },
         {
           "campo": "cuantia.tope_por_unidad",
@@ -50,7 +54,7 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "no supere la cuantía de 33.000 euros en el caso de tributación individual"
+          "literal": "la base imponible total del contribuyente no supere la cuantía de 33.000 euros en el caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
@@ -59,12 +63,23 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el máximo de 440 euros se aplica íntegro cuando el traslado y el alquiler solo cubren parte del ejercicio, ni si la deducción debe proporcionalizarse por días o meses.",
-          "caso": "Contribuyente que traslada su residencia el 1 de noviembre y paga 1.000 euros de renta en noviembre y diciembre: con el máximo íntegro deduce 150 euros; prorrateada por meses deduciría 25 euros."
-        },
+          "texto": "El texto no aclara si el máximo de 440 euros anuales se aplica a cada contribuyente que traslada su residencia o al conjunto de la unidad familiar en tributación conjunta.",
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges trasladan su residencia y suman 4.000 euros de renta de alquiler: al 15 % serían 600 euros; no se sabe si la deducción es de 440 euros o de 880 euros."
+        }
+      ],
+      "criterios": [
         {
-          "texto": "El texto no precisa si el arrendamiento debe ser la vivienda habitual ni si cabe cuando el contribuyente mantiene otra vivienda en la isla de origen.",
-          "caso": "Contribuyente que conserva su vivienda familiar en la isla de origen y alquila un inmueble en la isla de destino: el texto solo exige que el inmueble esté destinado a vivienda y ocupado efectivamente, sin aclarar la coexistencia de ambas."
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "topeAnualPorContribuyenteOTopeUnicoEnTributacionConjunta",
+          "pregunta": "El texto fija el máximo de 440 euros anuales sin decir si ese tope es por cada contribuyente que traslada su residencia o por el conjunto de la declaración conjunta.",
+          "lectura_adoptada": "El apartado 2 extiende la deducción, con su tope de 440 euros, a cada cónyuge que traslada su residencia, de modo que en conjunta el límite se multiplica por el número de contribuyentes que cumplen los requisitos.",
+          "lectura_alternativa": "El apartado 2 solo aclara que cada cónyuge puede acceder a la deducción, pero el máximo de 440 euros anuales opera una sola vez sobre el conjunto de la tributación conjunta.",
+          "cambios": {
+            "cuantia.tope_por_unidad": null,
+            "cuantia.tope_conjunta": 440
+          },
+          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges trasladan su residencia y pagan 4.000 euros de alquiler en total: el 15 % son 600 euros. Con la lectura adoptada el tope se aplica a cada uno y la deducción es de 880 euros (440 + 440); con la alternativa el tope se aplica una sola vez y la deducción queda en 440 euros."
         }
       ]
     }
@@ -72,10 +87,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide",
-    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
-    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 5000, baseImponible := euros 20000 } = euros 440 := by decide",
-    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 4000, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 600 := by decide"
+    "example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 2400, baseImponible := euros 33000 } = euros 360 := by decide",
+    "example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 2400, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 3600, baseImponible := euros 30000 } = euros 440 := by decide",
+    "example : alquilerPorTrasladoTemporalOtraIsla.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 440 := by decide"
   ],
   "ciclo": [
     {

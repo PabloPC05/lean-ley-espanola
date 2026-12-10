@@ -17,8 +17,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 16,
-        "coinciden": 16,
+        "casos": 8,
+        "coinciden": 8,
         "discrepan": 0,
         "veredictos": []
       }
@@ -43,8 +43,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 8,
-        "coinciden": 8,
+        "casos": 4,
+        "coinciden": 4,
         "discrepan": 0,
         "veredictos": []
       }
@@ -82,8 +82,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 16,
-        "coinciden": 16,
+        "casos": 8,
+        "coinciden": 8,
         "discrepan": 0,
         "veredictos": []
       }
@@ -108,8 +108,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 16,
-        "coinciden": 16,
+        "casos": 12,
+        "coinciden": 12,
         "discrepan": 0,
         "veredictos": []
       }
@@ -186,8 +186,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
+        "casos": 7,
+        "coinciden": 7,
         "discrepan": 0,
         "veredictos": []
       }
@@ -199,8 +199,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
+        "casos": 5,
+        "coinciden": 5,
         "discrepan": 0,
         "veredictos": []
       }
@@ -238,8 +238,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 12,
-        "coinciden": 12,
+        "casos": 20,
+        "coinciden": 20,
         "discrepan": 0,
         "veredictos": []
       }
@@ -251,8 +251,84 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 16,
-        "coinciden": 16,
+        "casos": 14,
+        "coinciden": 9,
+        "discrepan": 5,
+        "veredictos": [
+          {
+            "deduccion": "gastosDescendientesMenoresSeisAnios",
+            "datos": {
+              "gasto": 1000.0,
+              "unidades": 1,
+              "base_imponible": 33000.0
+            },
+            "esperado": 400.0,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El umbral no es el problema: el texto dice «no supere 33.000» y la ficha ya lo tiene bien (`incluye_umbral: true`), así que con 33.000 la deducción pasa. El 0 sale de `condiciones`, que exige un dato autónomo `edad < 6` inexistente en el caso; en el texto la edad no es un filtro separado, va implícita en el tipo de gasto (apartado 1: estancias de 0 a 3 años, custodia/comedor/extraescolares de 3 a 6 años), por lo que esa condición mal puesta anula una deducción que el artículo concede (40 % × 1.000 = 400, por debajo del tope de 660).",
+            "correccion": "Dejar `condiciones` vacía (la edad queda en `requisitos`/descripción del gasto, no como dato evaluable) y, además, separar el incremento del 20 % en dos entradas porque el texto dice «familias numerosas o monoparentales» (hoy exige ambos datos en un mismo `si`): `{\"si\":[{\"dato\":\"familia_numerosa\"}],\"aumento_porcentaje\":20}` y `{\"si\":[{\"dato\":\"monoparental\"}],\"aumento_porcentaje\":20}`, manteniendo el 30 % para `familia_numerosa_especial`."
+          },
+          {
+            "deduccion": "gastosDescendientesMenoresSeisAnios",
+            "datos": {
+              "gasto": 2000.0,
+              "unidades": 1,
+              "base_imponible": 28000.0
+            },
+            "esperado": 660.0,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "Con los datos del caso la ficha debe dar 660 €: el 40 % de 2.000 son 800 y actúa el tope de 660, y la base imponible de 28.000 no supera los 33.000 del apartado 2.b) (tampoco los 52.800 de conjunta), así que el 0 solo puede venir de la condición de edad. El apartado 1 exige que sean los descendientes o acogidos quienes sean menores de seis años, pero la ficha la pide sobre el dato genérico `edad` (el del contribuyente), que el caso no aporta y que no es el que la norma exige.",
+            "correccion": "En `condiciones`, sustituir `{\"dato\": \"edad\", \"comparacion\": \"menor_que\", \"valor\": 6}` por la edad del descendiente o acogido (`edad_descendiente`, `menor_que`, 6), de modo que la condición se evalúe sobre el menor y no anule la deducción."
+          },
+          {
+            "deduccion": "gastosDescendientesMenoresSeisAnios",
+            "datos": {
+              "gasto": 1200.0,
+              "unidades": 1,
+              "conjunta": true,
+              "base_imponible": 52800.0
+            },
+            "esperado": 480.0,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El texto solo permite la deducción por descendientes o acogidos menores de seis años (art. 1), y el caso no aporta ese dato: sin la edad del menor la condición del colectivo no se puede verificar y la ficha devuelve 0 con razón. El límite de 52.800 € en conjunta sí está bien aplicado por el asesor (la base coincide con el umbral pero no lo supera, y la ficha lo recoge con incluye_umbral: true), pero 480 € exige dar por hecho, sin dato, que el descendiente tiene menos de seis años.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "gastosDescendientesMenoresSeisAnios",
+            "datos": {
+              "gasto": 1600.0,
+              "unidades": 1,
+              "base_imponible": 30000.0,
+              "compartida": true
+            },
+            "esperado": 320.0,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El texto exige que el descendiente o acogido sea menor de seis años (apartado 1), y el caso no aporta la edad: con los datos dados la condición del colectivo no se acredita, por eso la ficha devuelve 0. La aritmética del asesor (40 % de 1.600 = 640, por debajo del tope de 660, y mitad por el prorrateo del apartado 4 = 320) solo valdría si se acreditara ese dato y que el gasto corresponde a los servicios del apartado 1.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "gastosDescendientesMenoresSeisAniosIncrementada",
+            "datos": {
+              "gasto": 800.0,
+              "unidades": 1,
+              "base_imponible": 42900.0,
+              "familia_numerosa_especial": true
+            },
+            "esperado": 400.0,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El texto trata la «familia numerosa de categoría especial» como una familia numerosa (solo le aplica el incremento del 30 % en lugar del 20 %), de modo que el dato familia_numerosa_especial=true también cumple la condición de colectivo; la ficha solo admite el dato familia_numerosa y por eso da 0. En cambio, el límite y el umbral están bien: 33.000 x 1,30 = 42.900 y, con incluye_umbral=true («no supere»), una base de 42.900 no lo excede, así que la cuantía habría sido 50 % x 800 = 400 €, por debajo del tope de 900 €.",
+            "correccion": "En condiciones[0] añadir {\"dato\": \"familia_numerosa_especial\"} como alternativa (o hacer que familia_numerosa se satisfaga con familia_numerosa_especial=true), ya que la categoría especial es un supuesto de familia numerosa; el resto de la ficha (porcentaje 50, tope 900, límite 33.000/52.800 con incrementos 30 %/20 % e incluye_umbral=true) es correcto y con esos datos resulta 400 €."
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
         "discrepan": 0,
         "veredictos": []
       }
@@ -264,8 +340,54 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 48,
-        "coinciden": 48,
+        "casos": 16,
+        "coinciden": 13,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "primerHijoAdoptado",
+            "datos": {
+              "base_imponible": 33000,
+              "unidades": 1
+            },
+            "esperado": 900.0,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El texto solo exige que la base imponible total «no supere» 33.000 € (límite incluido, como bien recoge `incluye_umbral: true`, con los 52.800 € conjuntos) y que el adoptado ocupe el primer lugar entre los hijos computables; no exige que el número de hijos sea exactamente uno. La ficha da 0 porque sus `condiciones` sobre `hijos` (grupo «hasta 1», inexistente en el texto) no se cumplen al no constar ese dato, mientras que la cuantía y el límite están bien puestos.",
+            "correccion": "Quitar las `condiciones` de `hijos` (ambos grupos: «desde 1» y «hasta 1»); la selección del primer hijo ya la expresa `cuantia.unidad` («ocupa el primer lugar entre los hijos computables») y el número de orden solo determina el importe, no la elegibilidad. Con eso, base 33.000 € = límite exacto no superado → 900 € × 1 adopción (prorrateo solo si `compartida`). No tocar `limite_renta` (33.000/52.800, umbral incluido, +20 % familia numerosa/monoparental)."
+          },
+          {
+            "deduccion": "primerHijoAdoptado",
+            "datos": {
+              "conjunta": true,
+              "base_imponible": 52800,
+              "unidades": 1
+            },
+            "esperado": 900.0,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El asesor tiene razón en el texto: el apartado 5 dice «no supere ... 52.800» en conjunta, de modo que 52.800 entra, y el prorrateo del apartado 3 solo opera cuando no hay tributación conjunta, así que el primer hijo adoptado son 900 € íntegros. El 0 de la ficha nace de `condiciones`, que exige el dato `hijos` (≥1 y ≤1) que el caso no aporta, cuando el carácter de «primer hijo» ya está incorporado en la unidad de la cuantía (`unidades = 1`); el texto (apartados 1.a y 2) no añade ningún requisito adicional en ese supuesto.",
+            "correccion": "Cambiar `condiciones`: sustituir las dos condiciones sobre `dato: \"hijos\"` por una condición sobre el número de hijos adoptados en primer lugar (el mismo dato que cuenta `unidades`, p. ej. `{\"dato\": \"unidades\", \"comparacion\": \"desde\", \"valor\": 1}`), o eliminar el grupo `hijos hasta 1` y dejar la restricción al primer hijo únicamente en la definición de la unidad de la cuantía. No tocar `limite_renta` (33.000 / 52.800 con `incluye_umbral: true` ni los incrementos del 20 %), ni `se_prorratea`."
+          },
+          {
+            "deduccion": "primerHijoAdoptado",
+            "datos": {
+              "compartida": true,
+              "base_imponible": 30000,
+              "unidades": 1
+            },
+            "esperado": 450.0,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El importe de 900 € es el del primer hijo, y el número de orden se determina contando todos los hijos computables que convivan con el contribuyente (apartados 1.a y 2), no el número de adopciones del año: el asesor solo aportó `unidades: 1` y nunca acreditó `hijos`, que es el dato del que dependen las condiciones de la ficha, por lo que esta no puede confirmar el tramo del primer hijo y devuelve 0. Con `hijos: 1` (y base 30.000 ≤ 33.000) la ficha sí da 900/2 = 450, de modo que el prorrateo del apartado 3 está bien recogido en `se_prorratea: true` y el error está en los datos, no en la ficha.",
+            "correccion": ""
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 16,
+        "coinciden": 16,
         "discrepan": 0,
         "veredictos": []
       }
@@ -303,8 +425,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 32,
-        "coinciden": 32,
+        "casos": 16,
+        "coinciden": 16,
         "discrepan": 0,
         "veredictos": []
       }
@@ -316,8 +438,8 @@
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 8,
-        "coinciden": 8,
+        "casos": 12,
+        "coinciden": 12,
         "discrepan": 0,
         "veredictos": []
       }

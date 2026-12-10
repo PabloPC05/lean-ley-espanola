@@ -2,8 +2,8 @@
   "articulo": "3sexties",
   "deducciones": [
     {
-      "id": "ayudaTalidomida",
-      "nombre": "Ayuda pública a personas afectadas por la talidomida",
+      "id": "talidomida",
+      "nombre": "Deducción por ayudas públicas a afectados por la talidomida",
       "apartados": [
         "3sexties"
       ],
@@ -11,35 +11,57 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "tipo_medio",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
-        "tope_cuota_porcentaje": null,
-        "tope": null
+        "tope": null,
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El contribuyente debe integrar en la base imponible general del IRPF el importe de la ayuda pública destinada a las personas afectadas por la talidomida en España.",
-        "La ayuda debe ser la percibida por los afectados por la talidomida en España en el periodo que delimita la norma."
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe correspondiente a la ayuda pública.",
+        "La ayuda pública debe estar destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción se aplica en la cuota íntegra autonómica."
       ],
       "evidencias": [],
       "dudas": [
         {
-          "texto": "El texto fija el año de inicio pero no un año final de vigencia de la deducción.",
-          "caso": "Un contribuyente que integre la ayuda en la base imponible general del ejercicio 2027: el texto no permite saber si la deducción sigue vigente ese año."
+          "texto": "El texto no aclara a qué importe se aplica el tipo medio: dice «al importe de la ayuda pública a la base liquidable», sin determinar si la base es el importe de la ayuda o la base liquidable del contribuyente.",
+          "caso": "Contribuyente con una ayuda de 6.000 euros y una base liquidable general de 40.000 euros: aplicar el tipo medio a 6.000 euros o a 40.000 euros da resultados muy distintos."
         },
         {
-          "texto": "No se precisa qué tipo medio de gravamen debe aplicarse ni cómo se determina la base liquidable sobre la que se calcula.",
-          "caso": "Un contribuyente con base liquidable general y base liquidable del ahorro que integra la ayuda en la base general: el importe deducible cambia según se aplique el tipo medio de la base general o el tipo medio de la base del ahorro."
+          "texto": "El texto no precisa si el tipo medio de gravamen es el autonómico o el tipo medio resultante de la suma de la escala estatal y la autonómica.",
+          "caso": "Con el mismo importe de ayuda, el tipo medio autonómico y el tipo medio total difieren, y la deducción cambia según cuál se use."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "baseDeAplicacionDelTipoMedio",
+          "pregunta": "La frase «aplicar el tipo medio de gravamen al importe de la ayuda pública a la base liquidable» deja colgado el complemento «a la base liquidable» y no fija si el tipo medio se multiplica por la ayuda o por la base liquidable del contribuyente.",
+          "lectura_adoptada": "El tipo medio se aplica al importe de la ayuda pública integrada en la base, y «a la base liquidable» solo sirve para tomar el tipo medio de esa base.",
+          "lectura_alternativa": "El tipo medio se aplica a la base liquidable general del contribuyente, y el importe de la ayuda solo sirve para delimitar el supuesto de hecho.",
+          "cambios": {
+            "cuantia.base_calculo": "base_liquidable_general"
+          },
+          "caso": "Ayuda de 6.000 euros y base liquidable general de 40.000 euros, con un tipo medio del 25 %: la ficha da 1.500 euros (25 % de 6.000); la lectura alternativa daría 10.000 euros (25 % de 40.000), una cifra que se come entera la cuota íntegra autonómica.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         },
         {
-          "texto": "El texto no dice cómo se aplica la deducción en tributación conjunta ni si se reparte entre los contribuyentes de la unidad familiar.",
-          "caso": "Matrimonio en tributación conjunta en el que solo uno de los cónyuges es afectado por la talidomida: el texto no aclara si la deducción se calcula una sola vez ni si se prorratea."
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "tipoMedioDeGravamenAplicable",
+          "pregunta": "El texto dice «tipo medio de gravamen» sin aclarar si es el tipo medio autonómico o el tipo medio resultante de sumar la escala estatal y la autonómica.",
+          "lectura_adoptada": "Se usa el tipo medio de gravamen autonómico, coherente con que la deducción se aplica en la cuota íntegra autonómica.",
+          "lectura_alternativa": "Se usa el tipo medio de gravamen conjunto, sumando la escala estatal y la autonómica.",
+          "cambios": {
+            "cuantia.tipo": "tipo_medio_estatal_mas_autonomico"
+          },
+          "caso": "Con una ayuda de 6.000 euros y un tipo medio autonómico del 12 %, la ficha da 720 euros; si se toma el tipo medio conjunto, por ejemplo el 20 %, saldrían 1.200 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
@@ -47,10 +69,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : ayudaTalidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide",
-    "example : ayudaTalidomida.importe { gasto := euros 20000, tipoMedioPB := 1800, conjunta := true } = euros 3600 := by decide",
-    "example : ayudaTalidomida.importe { gasto := euros 9500, tipoMedioPB := 1875 } = eurosConCentimos 1781 25 := by decide",
-    "example : ayudaTalidomida.importe { gasto := euros 30000, tipoMedioPB := 2200, conjunta := true, requisitos := false } = euros 0 := by decide"
+    "example : talidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide",
+    "example : talidomida.importe { gasto := eurosConCentimos 7345 60, tipoMedioPB := 1730, conjunta := true } = eurosConCentimos 1270 78 := by decide",
+    "example : talidomida.importe { gasto := euros 9000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
+    "example : talidomida.importe { gasto := euros 48000, tipoMedioPB := 2450 } = euros 11760 := by decide"
   ],
   "ciclo": [
     {

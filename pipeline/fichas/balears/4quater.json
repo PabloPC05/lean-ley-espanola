@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "seguroImpagoRentasArrendamiento",
-      "nombre": "Seguro de impago de rentas de viviendas arrendadas",
+      "nombre": "Seguro de impago de rentas de vivienda arrendada",
       "apartados": [
         "4quater.1",
         "4quater.4"
@@ -21,27 +21,32 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total del contribuyente",
         "individual": 52800,
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "Que las primas aseguren total o parcialmente el impago de las rentas del arrendamiento a terceros de inmuebles destinados a vivienda situados en las Illes Balears.",
-        "Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
-        "Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
-        "Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.",
-        "Que se arriende la totalidad de la vivienda en un único contrato.",
-        "Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria."
+        "El inmueble arrendado está situado en las Illes Balears y destinado a vivienda.",
+        "La duración inicial del contrato de arrendamiento con un mismo arrendatario es igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
+        "Se ha constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente declara el rendimiento del arrendamiento como rendimiento del capital inmobiliario en el IRPF.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "correspondiente al 75 % de los gastos satisfechos por el contribuyente"
+          "literal": "la cuantía correspondiente al 75 % de los gastos satisfechos"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -49,23 +54,24 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "de 52.800 euros en el caso de tributación individual"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el caso de tributación conjunta"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el máximo de 440 euros es por cada inmueble arrendado o el límite conjunto del contribuyente, pese a referirse a uno o varios inmuebles.",
-          "caso": "Contribuyente con tres viviendas arrendadas y 400 euros de primas por cada una: 440 euros si el tope es conjunto y 1.320 euros si es por inmueble."
+          "texto": "El texto no dice si el máximo de 440 euros es por vivienda arrendada, por contrato o por contribuyente.",
+          "caso": "Contribuyente con tres viviendas arrendadas y 800 euros de primas por cada una: el tope de la deducción es 440 euros en total o 1.320 euros sumando cada vivienda."
         }
-      ]
+      ],
+      "criterios": []
     },
     {
-      "id": "seguroDanosConservacionViviendaArrendada",
-      "nombre": "Seguros de daños, conservación y gastos de la vivienda arrendada",
+      "id": "gastosPrimerArrendamientoVivienda",
+      "nombre": "Gastos de puesta en alquiler de una vivienda que llevaba dos ejercicios sin arrendarse",
       "apartados": [
         "4quater.2",
         "4quater.4"
@@ -83,32 +89,35 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total del contribuyente",
         "individual": 52800,
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "Que los gastos sean primas de seguros de daños, gastos de conservación y reparación, resto de gastos inherentes a la comunidad de propietarios, gastos tributarios, gastos de formalización de los contratos de arrendamiento o gastos para obtener certificados de eficiencia energética, relacionados con las viviendas arrendadas.",
-        "Que se trate de viviendas situadas en las Illes Balears.",
-        "Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.",
-        "Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.",
-        "Que los gastos se satisfagan en el mismo periodo impositivo.",
-        "Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
-        "Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
-        "Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.",
-        "Que la deducción se aplique por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos.",
-        "Que se arriende la totalidad de la vivienda en un único contrato.",
-        "Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria."
+        "La deducción se aplica por una sola vez, en el primer ejercicio fiscal en que se verifiquen todos sus requisitos.",
+        "El contribuyente satisface durante el ejercicio primas de seguros de daños, gastos de conservación y reparación y, si procede, el resto de gastos inherentes a la comunidad de propietarios, gastos tributarios, gastos vinculados a la formalización de los contratos de arrendamiento y gastos para obtener certificados de eficiencia energética relacionados con las viviendas arrendadas.",
+        "La vivienda está situada en las Illes Balears.",
+        "La vivienda no se ha arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.",
+        "El importe de la renta del arrendamiento para cada arrendatario no es superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.",
+        "Los gastos se satisfacen en el mismo periodo impositivo.",
+        "Se cumplen los requisitos de las letras a), b) y c) del apartado 1: duración inicial igual o superior a un año, fianza depositada a favor del Instituto Balear de la Vivienda y declaración de las rentas como rendimientos del capital inmobiliario.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "correspondiente al 50 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros de daños"
+          "literal": "por la cuantía correspondiente al 50 % de los gastos satisfechos"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -116,87 +125,41 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "de 52.800 euros en el caso de tributación individual"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el caso de tributación conjunta"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si el máximo de 1.500 euros es por vivienda arrendada o el límite conjunto del contribuyente.",
-          "caso": "Contribuyente con dos viviendas y 2.000 euros de gastos en cada una: 1.500 euros si el tope es conjunto y 3.000 euros si es por vivienda."
+          "texto": "El texto eleva el tope de 1.500 a 1.800 euros si se arrienda a la Administración de la comunidad autónoma o a un ente de su sector público instrumental para subarrendamiento en los programas de Alquiler Seguro; ese colectivo no se puede expresar con las condiciones del kernel, por lo que la ficha recoge solo el tope general.",
+          "caso": "Contribuyente que arrienda la vivienda al Instituto Balear de la Vivienda y satisface 4.000 euros de gastos: con esta ficha el tope aplicado es 1.500 euros y no los 1.800 euros que permite el texto."
+        },
+        {
+          "texto": "El texto no concreta cómo se acredita el requisito de que la vivienda no se arrendó en los dos ejercicios anteriores.",
+          "caso": "Vivienda arrendada dieciocho meses antes: el texto no aclara si basta la declaración del contribuyente o hace falta prueba de la desocupación."
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "topeElevadoAlquilerAdministracion",
+          "pregunta": "El texto no aclara si el arrendamiento al Instituto Balear de la Vivienda para subarrendamiento en Alquiler Seguro queda dentro del tope de 1.800 euros.",
+          "lectura_adoptada": "Se aplica el tope general de 1.500 euros porque la ficha no puede expresar el colectivo del tope elevado.",
+          "lectura_alternativa": "Se aplica el tope de 1.800 euros cuando la vivienda se arrienda al Instituto Balear de la Vivienda para subarrendamiento en Alquiler Seguro.",
+          "cambios": {
+            "cuantia.tope_individual": 1800
+          },
+          "caso": "Con 4.000 euros de gastos, el 50 % son 2.000 euros: la ficha limita la deducción a 1.500 euros y la lectura alternativa a 1.800 euros."
         }
       ]
     },
     {
-      "id": "seguroDanosConservacionArrendamientoAdministracion",
-      "nombre": "Seguros de daños y gastos de la vivienda arrendada a la Administración autonómica",
-      "apartados": [
-        "4quater.2",
-        "4quater.4"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "porcentual",
-        "porcentaje": 50,
-        "base_maxima": null,
-        "tope_individual": 1800,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 52800,
-        "conjunta": 84480,
-        "incluye_umbral": true,
-        "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
-      },
-      "se_prorratea": false,
-      "ejercicios": null,
-      "requisitos": [
-        "Que la vivienda se arriende a la Administración de la comunidad autónoma de las Illes Balears o a un ente integrante del sector público instrumental de esta administración para su subarrendamiento a los beneficiarios correspondientes en el marco de los programas de Alquiler Seguro u otros específicos aprobados al efecto por la comunidad autónoma.",
-        "Que se cumplan todos los requisitos aplicables a la deducción del apartado 2, incluidos los de las letras a), b) y c) del apartado 1.",
-        "Que la vivienda no se haya arrendado durante, como mínimo, los dos ejercicios fiscales inmediatamente anteriores al ejercicio fiscal en que se aplique la deducción.",
-        "Que el importe de la renta del arrendamiento para cada arrendatario no sea superior a 15 euros mensuales por metro cuadrado de superficie útil de la vivienda arrendada.",
-        "Que los gastos se satisfagan en el mismo periodo impositivo.",
-        "Que la deducción se aplique por una sola vez en el primer ejercicio fiscal en que se verifiquen todos los requisitos.",
-        "Que se arriende la totalidad de la vivienda en un único contrato.",
-        "Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.porcentaje",
-          "literal": "correspondiente al 50 % de los gastos satisfechos por el contribuyente durante el ejercicio en concepto de primas de seguros de daños"
-        },
-        {
-          "campo": "cuantia.tope_individual",
-          "literal": "se tiene que incrementar hasta los 1.800 euros"
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "de 52.800 euros en el caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el caso de tributación conjunta"
-        }
-      ],
-      "dudas": [
-        {
-          "texto": "El texto no aclara si el tope de 1.800 euros sustituye al de 1.500 euros solo respecto de la vivienda arrendada a la Administración o si eleva el límite de toda la deducción del contribuyente.",
-          "caso": "Contribuyente con una vivienda arrendada a la Administración y otra a un particular, con 2.000 euros de gastos en cada una: 1.500 + 1.800 si el incremento es por vivienda, frente a un único tope de 1.800 para el conjunto."
-        }
-      ]
-    },
-    {
-      "id": "renovacionArrendamientoVivienda",
-      "nombre": "Renovación o nuevo arrendamiento de vivienda sin incremento de renta",
+      "id": "renovacionArrendamientoSinIncrementoRenta",
+      "nombre": "Renovación o nuevo arrendamiento de vivienda sin incremento de la renta",
       "apartados": [
         "4quater.3",
         "4quater.4"
@@ -210,30 +173,34 @@
         "tope_individual": 2000,
         "tope_conjunta": null,
         "tope_por_unidad": 800,
-        "unidad": "vivienda arrendada (máximo anual, o la parte proporcional correspondiente al periodo impositivo)",
+        "unidad": "vivienda arrendada cuya renta no se incrementa o se incrementa como máximo según el índice de referencia",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total del contribuyente",
         "individual": 52800,
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "Que se trate de renovación temporal de arrendamientos de viviendas o de nuevos arrendamientos producidos antes del transcurso de seis meses desde la finalización del anterior.",
-        "Que la renta exigible al arrendatario no se incremente, o se incremente como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento.",
-        "Que se trate de viviendas situadas en las Illes Balears.",
-        "Que la duración inicial del contrato de arrendamiento con un mismo arrendatario sea igual o superior a un año, sin perjuicio de las prórrogas obligatorias para el arrendador.",
-        "Que se haya constituido el depósito de la fianza a favor del Instituto Balear de la Vivienda.",
-        "Que el contribuyente declare el rendimiento de las rentas del arrendamiento como rendimientos del capital inmobiliario.",
-        "Que la deducción se aplique por una sola vez.",
-        "Que la cuantía se ajuste a la parte proporcional correspondiente al periodo impositivo cuando este no comprenda el año completo.",
-        "Que se arriende la totalidad de la vivienda en un único contrato.",
-        "Que se justifique documentalmente mediante los contratos, facturas o documentos equivalentes, que se deben mantener a disposición de la administración tributaria."
+        "La deducción se aplica por una sola vez.",
+        "Se trata de la renovación temporal de arrendamientos de viviendas o de nuevos arrendamientos que se produzcan antes del transcurso de seis meses desde la finalización del anterior.",
+        "La renta exigible al arrendatario no se incrementa, o se incrementa como máximo de acuerdo con el índice de referencia para la actualización anual de los contratos de arrendamiento.",
+        "La vivienda está situada en las Illes Balears.",
+        "Se cumplen los requisitos de las letras a), b) y c) del apartado 1: duración inicial igual o superior a un año, fianza depositada a favor del Instituto Balear de la Vivienda y declaración de las rentas como rendimientos del capital inmobiliario.",
+        "La deducción es incompatible con la del apartado 2 y compatible con la del apartado 1.",
+        "Se arrienda la totalidad de la vivienda en un único contrato.",
+        "Se justifica documentalmente mediante los contratos, las facturas o los documentos equivalentes, que se mantienen a disposición de la administración tributaria.",
+        "La base de la deducción es el rendimiento neto y la cuantía se reduce a la parte proporcional correspondiente al periodo impositivo cuando este es inferior al año."
       ],
       "evidencias": [
         {
@@ -241,26 +208,44 @@
           "literal": "equivalente al 50 % del rendimiento neto"
         },
         {
+          "campo": "cuantia.tope_individual",
+          "literal": "y de 2.000 euros por contribuyente"
+        },
+        {
           "campo": "cuantia.tope_por_unidad",
           "literal": "con un máximo anual de 800 euros o la parte proporcional correspondiente al periodo impositivo por vivienda"
         },
         {
-          "campo": "cuantia.tope_individual",
-          "literal": "de 2.000 euros por contribuyente"
-        },
-        {
           "campo": "limite_renta.individual",
-          "literal": "de 52.800 euros en el caso de tributación individual"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el caso de tributación conjunta"
+          "literal": "no supere el importe de 84.480 euros en el caso de tributación conjunta y de 52.800 euros en el caso de tributación individual"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no indica cómo se calcula la parte proporcional al periodo impositivo ni si el tope de 800 euros se refiere a cada vivienda y a cada ejercicio.",
-          "caso": "Renovación que solo genera rentas durante seis meses del periodo: 400 euros si se prorratea el tope de 800 y 800 euros si el tope es íntegro por vivienda."
+          "texto": "El texto no aclara si el máximo de 800 euros por vivienda se acumula por cada vivienda renovada hasta el límite de 2.000 euros por contribuyente, ni cómo se combinan ambos topes.",
+          "caso": "Contribuyente que renueva tres viviendas con rendimiento neto de 3.000 euros cada una: el resultado puede ser 800 euros por vivienda (2.000 con el tope por contribuyente) o un único tope global de 2.000 euros."
+        },
+        {
+          "texto": "El texto no precisa cómo se calcula la parte proporcional al periodo impositivo cuando la renovación se produce a mitad de año.",
+          "caso": "Renovación firmada el 1 de octubre: el texto no dice si la parte proporcional se prorratea por días o por meses."
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "prorrateoDeLaParteProporcionalAlPeriodoImpositivo",
+          "pregunta": "El texto manda aplicar «la parte proporcional correspondiente al periodo impositivo» pero no dice si esa parte se mide en días o en meses del ejercicio.",
+          "lectura_adoptada": "La ficha no reduce el tope en ningún caso: mantiene el máximo anual íntegro de 800 € por vivienda (se_prorratea: false).",
+          "lectura_alternativa": "El tope de 800 € por vivienda se reduce a la parte proporcional del periodo impositivo, calculada por días transcurridos desde la renovación (por meses daría una cifra distinta).",
+          "cambios": {
+            "se_prorratea": true
+          },
+          "caso": "Renovación firmada el 1 de octubre con 3.000 € de rendimiento neto: sin prorrateo la deducción es 800 € (el 50 % son 1.500 €, topados); prorrateando por días son 201,64 € (92/365 de 800 €) y prorrateando por meses 200 € (3/12 de 800 €)."
         }
       ]
     }
@@ -268,28 +253,24 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := euros 30000 } = euros 300 := by decide",
-    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 700, baseImponible := euros 45000 } = euros 440 := by decide",
-    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
-    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 500, baseImponible := euros 84480, conjunta := true } = euros 375 := by decide",
-    "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 2000, baseImponible := euros 45000 } = euros 1000 := by decide",
-    "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 3600, baseImponible := euros 52800 } = euros 1500 := by decide",
-    "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 4000, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide",
-    "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 4000, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 0 := by decide",
-    "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3000, baseImponible := euros 40000 } = euros 1500 := by decide",
-    "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 4000, baseImponible := euros 45000 } = euros 1800 := by decide",
-    "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3600, baseImponible := euros 52800 } = euros 1800 := by decide",
-    "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3600, baseImponible := euros 84481, conjunta := true } = euros 0 := by decide",
-    "example : renovacionArrendamientoVivienda.importe { gasto := euros 1000, baseImponible := euros 84480, conjunta := true } = euros 500 := by decide",
-    "example : renovacionArrendamientoVivienda.importe { gasto := euros 2000, baseImponible := euros 52800 } = euros 800 := by decide",
-    "example : renovacionArrendamientoVivienda.importe { gasto := euros 4000, baseImponible := euros 45000, unidades := 2 } = euros 1600 := by decide",
-    "example : renovacionArrendamientoVivienda.importe { gasto := euros 9000, baseImponible := euros 45000, unidades := 3 } = euros 2000 := by decide"
+    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 400, baseImponible := euros 52800 } = euros 300 := by decide",
+    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 600, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
+    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 1000, baseImponible := euros 84480, conjunta := true } = euros 440 := by decide",
+    "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 500, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide",
+    "example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 2000, baseImponible := euros 52800 } = euros 1000 := by decide",
+    "example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 4000, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide",
+    "example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
+    "example : gastosPrimerArrendamientoVivienda.importe { gasto := euros 3600, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide",
+    "example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 1000, baseImponible := euros 52800 } = euros 500 := by decide",
+    "example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 2000, baseImponible := euros 40000 } = euros 800 := by decide",
+    "example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 4500, baseImponible := euros 52800, unidades := 3 } = euros 2000 := by decide",
+    "example : renovacionArrendamientoSinIncrementoRenta.importe { gasto := euros 1000, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 16,
-      "coinciden": 16,
+      "casos": 12,
+      "coinciden": 12,
       "discrepan": 0,
       "veredictos": []
     }

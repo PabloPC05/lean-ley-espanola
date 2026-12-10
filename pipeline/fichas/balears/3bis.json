@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "arrendamientoViviendaHabitual",
-      "nombre": "Arrendamiento de vivienda habitual en Illes Balears (menores de 36 y mayores de 65 años)",
+      "nombre": "Alquiler de vivienda habitual en Illes Balears",
       "apartados": [
         "3bis.1",
         "3bis.2"
@@ -26,29 +26,57 @@
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "edad",
+            "comparacion": "menor_que",
+            "valor": 36
+          },
+          {
+            "dato": "edad",
+            "comparacion": "mayor_que",
+            "valor": 65
+          }
+        ]
+      ],
+      "incrementos": [],
       "requisitos": [
-        "Ser arrendatario de una vivienda habitual situada en el territorio de las Illes Balears.",
-        "Tener menos de treinta y seis años o, siendo mayor de sesenta y cinco años, no ejercer ninguna actividad laboral o profesional.",
-        "Que se trate de la vivienda habitual del contribuyente, ocupada efectivamente por él, y que la duración del contrato de arrendamiento sea igual o superior a un año.",
-        "Que, durante al menos la mitad del periodo impositivo, ni el contribuyente ni los miembros de su unidad familiar sean titulares del pleno dominio o de un derecho real de uso o disfrute de otra vivienda próxima a la arrendada, salvo que esté ubicada fuera de las Illes Balears o en otra isla, o que genere rendimientos del capital inmobiliario para ellos en el mismo periodo impositivo.",
-        "Que el contribuyente no tenga derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual."
+        "El contribuyente debe ser arrendatario de una vivienda habitual situada en el territorio de las Illes Balears.",
+        "La vivienda arrendada debe estar ocupada efectivamente por el contribuyente.",
+        "La duración del contrato de arrendamiento debe ser igual o superior a un año.",
+        "Durante al menos la mitad del periodo impositivo, ni el contribuyente ni ninguno de los miembros de su unidad familiar pueden ser titulares del pleno dominio o de un derecho real de uso o disfrute de otra vivienda distante a menos de 70 quilómetros de la vivienda arrendada, salvo que la otra vivienda esté ubicada fuera de las Illes Balears o en otra isla, o que genere rendimientos del capital inmobiliario para el contribuyente o su unidad familiar en el mismo periodo impositivo.",
+        "El contribuyente no puede tener derecho en el mismo periodo impositivo a ninguna deducción por inversión en vivienda habitual.",
+        "Si el contribuyente es mayor de sesenta y cinco años, no debe ejercer ninguna actividad laboral o profesional.",
+        "En tributación conjunta solo pueden aplicar la deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones, y por el importe de las cuantías efectivamente satisfechas por ellos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 15 % de los importes satisfechos en el periodo impositivo"
+          "literal": "el 15 % de los importes satisfechos"
         },
         {
           "campo": "cuantia.tope_individual",
           "literal": "con un máximo de 530 euros anuales"
         },
         {
+          "campo": "condiciones[0][0].valor",
+          "literal": "menores de treinta y seis años"
+        },
+        {
+          "campo": "condiciones[0][1].valor",
+          "literal": "mayores de sesenta y cinco años"
+        },
+        {
           "campo": "limite_renta.individual",
-          "literal": "de 33.000 euros en el de tributación individual"
+          "literal": "33.000 euros en el de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
@@ -57,15 +85,32 @@
       ],
       "dudas": [
         {
-          "texto": "En tributación conjunta el texto limita el beneficio a los miembros que cumplan las condiciones y por las cuantías efectivamente satisfechas por estos, pero no aclara si el máximo anual se aplica una sola vez por declaración o a cada miembro que cumpla los requisitos.",
-          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges son arrendatarios menores de 36 años y han pagado 4.000 euros cada uno: con un tope único la deducción sería de 530 euros; con tope por miembro, de 1.060 euros."
+          "texto": "El texto no aclara si el máximo de 530 euros anuales se aplica a cada contribuyente con derecho o al conjunto de la unidad familiar en tributación conjunta.",
+          "caso": "Matrimonio en tributación conjunta, ambos menores de 36 años y arrendatarios de la misma vivienda, que satisfacen 8.000 euros de alquiler: con tope por contribuyente la deducción sería 1.060 euros; con tope único de unidad, 530 euros."
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "ambitoDelTopeAnualDe530",
+          "pregunta": "El precepto no dice si el máximo de 530 euros anuales opera para cada contribuyente con derecho a la deducción o una sola vez para el conjunto de la unidad familiar cuando se tributa conjuntamente.",
+          "lectura_adoptada": "El tope de 530 euros anuales se aplica a cada contribuyente que cumpla los requisitos, de modo que en tributación conjunta cada uno deduce el 15 % de lo que efectivamente ha satisfecho con su propio límite de 530 euros.",
+          "lectura_alternativa": "El tope de 530 euros anuales es único para la declaración, de forma que en tributación conjunta la suma de las deducciones de todos los miembros que cumplan los requisitos no puede exceder de 530 euros.",
+          "cambios": {
+            "cuantia.tope_por_unidad": 530
+          },
+          "caso": "Matrimonio en tributación conjunta, ambos menores de 36 años y arrendatarios de la misma vivienda, con 8.000 euros de alquiler satisfechos: con la lectura adoptada cada cónyuge deduce 530 euros y la deducción conjunta es de 1.060 euros; con la lectura alternativa la deducción total se queda en 530 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     },
     {
-      "id": "arrendamientoViviendaHabitualColectivos",
-      "nombre": "Arrendamiento de vivienda habitual para menores de 30, personas con discapacidad, familias numerosas o monoparentales y autónomos",
+      "id": "arrendamientoViviendaHabitualColectivosEspecificos",
+      "nombre": "Alquiler de vivienda habitual para jóvenes, personas con discapacidad, familias numerosas y monoparentales y autónomos",
       "apartados": [
+        "3bis.2",
         "3bis.3"
       ],
       "encaja": true,
@@ -86,175 +131,173 @@
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa_especial"
+              }
+            ],
+            "aumento_porcentaje": 30
+          },
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa"
+              },
+              {
+                "dato": "monoparental"
+              }
+            ],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "edad",
+            "comparacion": "menor_que",
+            "valor": 30
+          },
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 33
+          },
+          {
+            "dato": "familia_numerosa"
+          },
+          {
+            "dato": "monoparental"
+          }
+        ]
+      ],
+      "incrementos": [],
       "requisitos": [
-        "Que el contribuyente sea menor de treinta años.",
-        "Alternativamente, que tenga reconocido un grado de discapacidad, tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas, integre una familia numerosa o una familia monoparental de las previstas en la Ley 8/2018, o sea trabajador autónomo dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social durante un mínimo de días del periodo impositivo.",
-        "Que se cumplan los requisitos establecidos en el apartado 1 del artículo, relativos a la vivienda habitual arrendada, a la ausencia de otra vivienda próxima y a no tener derecho a deducción por inversión en vivienda habitual."
+        "Deben cumplirse los requisitos del apartado 1 de este artículo y respetarse los límites de renta del apartado 2.",
+        "También queda incluido quien tenga derecho al mínimo por discapacidad de ascendientes o descendientes en el impuesto sobre la renta de las personas físicas.",
+        "También queda incluido el trabajador autónomo dado de alta en el régimen especial de trabajadores autónomos o por cuenta propia de la Seguridad Social que proceda durante un mínimo de 183 días a lo largo del periodo impositivo.",
+        "La familia numerosa y la familia monoparental son las definidas en los artículos 6 y 7.7 de la Ley 8/2018, de 31 de julio.",
+        "En tributación conjunta solo pueden aplicar la deducción los contribuyentes integrados en la unidad familiar que cumplan las condiciones, y por el importe de las cuantías efectivamente satisfechas por ellos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"
+          "literal": "el 20 % de los importes satisfechos"
         },
         {
           "campo": "cuantia.tope_individual",
           "literal": "con un máximo de 650 euros anuales"
         },
         {
-          "campo": "limite_renta.individual",
-          "literal": "de 33.000 euros en el de tributación individual"
+          "campo": "condiciones[0][0].valor",
+          "literal": "Cuando el contribuyente sea menor de treinta años"
         },
         {
-          "campo": "limite_renta.conjunta",
-          "literal": "52.800 euros en el caso de tributación conjunta"
-        }
-      ],
-      "dudas": []
-    },
-    {
-      "id": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
-      "nombre": "Arrendamiento de vivienda habitual con límites de renta incrementados para familias numerosas y monoparentales",
-      "apartados": [
-        "3bis.3"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "porcentual",
-        "porcentaje": 20,
-        "base_maxima": null,
-        "tope_individual": 650,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 33000,
-        "conjunta": 52800,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 20,
-        "porcentaje_si_supera": null
-      },
-      "se_prorratea": false,
-      "ejercicios": null,
-      "requisitos": [
-        "Que el contribuyente sea arrendatario de su vivienda habitual en las Illes Balears en las condiciones del apartado 1 del artículo.",
-        "Que el contribuyente integre una familia numerosa en los términos de la Ley 8/2018 o una familia monoparental de las previstas en el artículo 7.7 de esa ley.",
-        "Que la base imponible total no supere los límites del apartado 2 incrementados en el porcentaje previsto para este colectivo."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.porcentaje",
-          "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"
-        },
-        {
-          "campo": "cuantia.tope_individual",
-          "literal": "con un máximo de 650 euros anuales"
+          "campo": "condiciones[0][1].valor",
+          "literal": "grado de discapacidad igual o superior al 33 %"
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "de 33.000 euros en el de tributación individual"
+          "literal": "33.000 euros en el de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
           "literal": "52.800 euros en el caso de tributación conjunta"
         },
         {
-          "campo": "limite_renta.incremento_porcentaje",
+          "campo": "limite_renta.incrementos[0].aumento_porcentaje",
+          "literal": "en el caso particular de familias numerosas de categoría especial, en un 30 %"
+        },
+        {
+          "campo": "limite_renta.incrementos[1].aumento_porcentaje",
           "literal": "los límites de renta a que se refiere el apartado 2 de este artículo se incrementarán en un 20 %"
         }
       ],
-      "dudas": []
-    },
-    {
-      "id": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
-      "nombre": "Arrendamiento de vivienda habitual con límites de renta incrementados para familias numerosas de categoría especial",
-      "apartados": [
-        "3bis.3"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "porcentual",
-        "porcentaje": 20,
-        "base_maxima": null,
-        "tope_individual": 650,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 33000,
-        "conjunta": 52800,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 30,
-        "porcentaje_si_supera": null
-      },
-      "se_prorratea": false,
-      "ejercicios": null,
-      "requisitos": [
-        "Que el contribuyente sea arrendatario de su vivienda habitual en las Illes Balears en las condiciones del apartado 1 del artículo.",
-        "Que el contribuyente integre una familia numerosa de categoría especial en los términos de la Ley 8/2018.",
-        "Que la base imponible total no supere los límites del apartado 2 incrementados en el porcentaje previsto para este colectivo."
-      ],
-      "evidencias": [
+      "dudas": [
         {
-          "campo": "cuantia.porcentaje",
-          "literal": "se podrá deducir el 20 % de los importes satisfechos en el periodo impositivo"
+          "texto": "El texto no precisa si el incremento del 30 % de las familias numerosas de categoría especial se suma al 20 % o lo sustituye.",
+          "caso": "Familia numerosa de categoría especial con base imponible de 38.000 euros en tributación individual: si el 30 % sustituye al 20 %, el límite es 42.900 euros y hay derecho; si se acumulan (50 %), el límite es 49.500 euros, también con derecho, pero el resultado difiere en el cálculo del margen."
         },
         {
-          "campo": "cuantia.tope_individual",
-          "literal": "con un máximo de 650 euros anuales"
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "de 33.000 euros en el de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "52.800 euros en el caso de tributación conjunta"
-        },
-        {
-          "campo": "limite_renta.incremento_porcentaje",
-          "literal": "en el caso particular de familias numerosas de categoría especial, en un 30 %"
+          "texto": "El texto no fija el grado de discapacidad exigido para el supuesto de tener derecho al mínimo por discapacidad de ascendientes o descendientes, ni a quién debe referirse ese mínimo.",
+          "caso": "Contribuyente de 40 años sin grado de discapacidad reconocido propio pero con un descendiente con discapacidad del 20 %: no se puede determinar con el texto si entra en la deducción del 20 %."
         }
       ],
-      "dudas": []
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "acumulacionDelIncrementoPorCategoriaEspecial",
+          "pregunta": "El precepto dice que los límites se incrementan «en un 20 % y, en el caso particular de familias numerosas de categoría especial, en un 30 %», sin precisar si el 30 % sustituye al 20 % o se añade a él.",
+          "lectura_adoptada": "El 30 % del supuesto particular sustituye al 20 % general, de modo que el límite individual queda en 42.900 euros y el conjunto en 68.640.",
+          "lectura_alternativa": "Una familia de categoría especial es también familia numerosa, así que se cumplen las dos previsiones y el 30 % se acumula al 20 %: límite individual de 49.500 euros y conjunto de 79.200.",
+          "cambios": {
+            "limite_renta.incrementos": [
+              {
+                "si": [
+                  {
+                    "dato": "familia_numerosa_especial"
+                  }
+                ],
+                "aumento_porcentaje": 30
+              },
+              {
+                "si": [
+                  {
+                    "dato": "familia_numerosa_especial"
+                  }
+                ],
+                "aumento_porcentaje": 20
+              },
+              {
+                "si": [
+                  {
+                    "dato": "familia_numerosa"
+                  }
+                ],
+                "aumento_porcentaje": 20
+              },
+              {
+                "si": [
+                  {
+                    "dato": "monoparental"
+                  }
+                ],
+                "aumento_porcentaje": 20
+              }
+            ]
+          },
+          "caso": "Familia numerosa de categoría especial, tributación individual, base imponible total de 45.000 euros: si el 30 % sustituye al 20 %, el límite es 42.900 euros, se supera y la deducción es de 0 euros; si se acumulan (límite 49.500 euros), no se supera y deduce el 20 % de lo satisfecho hasta 650 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : arrendamientoViviendaHabitual.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide",
-    "example : arrendamientoViviendaHabitual.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
-    "example : arrendamientoViviendaHabitual.importe { gasto := euros 4000, baseImponible := euros 25000 } = euros 530 := by decide",
-    "example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 450 := by decide",
-    "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := euros 33000 } = euros 600 := by decide",
-    "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
-    "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3500, baseImponible := euros 28000 } = euros 650 := by decide",
-    "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := euros 40000, conjunta := true, requisitos := false } = euros 0 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 2000, baseImponible := euros 39600 } = euros 400 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 2000, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 4000, baseImponible := euros 25000 } = euros 650 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 3200, baseImponible := euros 63360, conjunta := true } = euros 640 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2000, baseImponible := euros 42900 } = euros 400 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2000, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 5000, baseImponible := euros 30000 } = euros 650 := by decide",
-    "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 3100, baseImponible := euros 68640, conjunta := true } = euros 620 := by decide"
+    "example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 3000, baseImponible := euros 33000 } = euros 450 := by decide",
+    "example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : arrendamientoViviendaHabitual.importe { edad := 30, gasto := euros 4500, baseImponible := euros 52800, conjunta := true } = euros 530 := by decide",
+    "example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 0 := by decide",
+    "example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gradoDiscapacidad := 40, gasto := euros 3000, baseImponible := euros 33000 } = euros 600 := by decide",
+    "example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gradoDiscapacidad := 33, gasto := euros 3500, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : arrendamientoViviendaHabitualColectivosEspecificos.importe { hijos := 5, familiaNumerosa := true, familiaNumerosaEspecial := true, gasto := euros 4000, baseImponible := euros 68640, conjunta := true } = euros 650 := by decide",
+    "example : arrendamientoViviendaHabitualColectivosEspecificos.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 16,
-      "coinciden": 16,
+      "casos": 8,
+      "coinciden": 8,
       "discrepan": 0,
       "veredictos": []
     }

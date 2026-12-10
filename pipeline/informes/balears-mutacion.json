@@ -1,5 +1,10 @@
 {
-  "total": 664,
-  "detectados": 664,
-  "sobreviven": []
+  "total": 535,
+  "detectados": 531,
+  "sobreviven": [
+    "4/librosDeTexto: porcentajePB+1pt (falta un caso que lo pruebe)",
+    "4/librosDeTexto: porcentajePB-1pt (falta un caso que lo pruebe)",
+    "4/librosDeTextoLimiteIncrementado: porcentajePB+1pt (falta un caso que lo pruebe)",
+    "4/librosDeTextoLimiteIncrementado: porcentajePB-1pt (falta un caso que lo pruebe)"
+  ]
 }

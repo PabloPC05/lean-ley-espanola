@@ -28,9 +28,16 @@ Formalizado:
   mínima del tramo (`LimiteDeRenta.alcanzaElMinimo`) para las cuantías que cambian con la renta;
 * la **cuantía** (`Cuantia`): porcentual sobre `DeduccionPorcentual`, fija por unidad con tope,
   escalonada por renta sobre `TramoPorBaseImponible`, y el tipo medio de gravamen sobre un importe;
+* las **condiciones con cifra** que definen el colectivo (`Condicion`, `Condicion.cumple`): edad,
+  grado de discapacidad, hijos, habitantes del municipio y los títulos de familia numerosa o
+  monoparental, agrupadas en conjunción de disyunciones («menor de 30 años, o discapacidad igual o
+  superior al 33 %, o familia numerosa»);
+* los **incrementos** de la cuantía bajo condición (`Incremento`): «se duplicará», «se incrementará
+  en un 20 %»;
 * la **ficha** (`Ficha`), el derecho a la deducción (`Ficha.TieneDerecho`, decidible) y su importe
-  (`Ficha.importe`), en este orden: cuantía, tope sobre la cuota íntegra autonómica, límite de renta
-  (que anula o reduce) y prorrateo por mitad de `repartoPorMitad`.
+  (`Ficha.importe`), en este orden: condiciones y requisitos, cuantía, incrementos, tope sobre la
+  cuota íntegra autonómica, límite de renta (que anula o reduce) y prorrateo por mitad de
+  `repartoPorMitad`.
 
 Simplificaciones:
 
@@ -40,9 +47,10 @@ Simplificaciones:
   Caso: el 25 % de 2.000 € donados con el límite del 15 % de una cuota de 3.000 € da 450 €, sin
   límite de renta ni prorrateo que cambien el orden.
   Fuente: [Illes Balears 5.1].
-* Los requisitos que no son cifras (convivencia, inscripción, justificación documental, destino del
-  gasto) entran como un solo booleano ya comprobado, `Situacion.requisitos`. Cada ficha generada los
-  enumera en su docstring para que se sepa qué se da por acreditado.
+* Los requisitos que no son cifras ni títulos familiares (convivencia, inscripción, justificación
+  documental, destino del gasto) entran como un solo booleano ya comprobado, `Situacion.requisitos`.
+  Cada ficha generada los enumera en su docstring para que se sepa qué se da por acreditado. Los que
+  tienen cifra (edad, discapacidad, hijos, habitantes) son `Condicion`es y los comprueba el kernel.
   Caso: la deducción balear por aprendizaje de idiomas exige que el hijo dé derecho al mínimo por
   descendientes y factura; el modelo no lo comprueba y, con `requisitos := false`, da 0 €.
   Fuente: [Illes Balears 4bis.2] y [Illes Balears 4bis.3].
@@ -87,6 +95,85 @@ structure Situacion where
   /-- Tipo medio de gravamen que corresponde al contribuyente, en puntos básicos, para las
   deducciones que lo aplican a un importe (art. 74 LIRPF lo define; aquí es un dato). -/
   tipoMedioPB : PuntosBasicos := 0
+  /-- Edad, en años cumplidos, de la persona que la deducción mira (ver el docstring de la ficha). -/
+  edad : Nat := 40
+  /-- Grado de discapacidad reconocido, en %, de la persona que la deducción mira. -/
+  gradoDiscapacidad : Nat := 0
+  /-- Número de hijos que la norma cuenta para el colectivo. -/
+  hijos : Nat := 0
+  /-- Habitantes del municipio de residencia. -/
+  habitantesMunicipio : Nat := 100000
+  /-- ¿Tiene título de familia numerosa? -/
+  familiaNumerosa : Bool := false
+  /-- ¿Es la familia numerosa de categoría especial? -/
+  familiaNumerosaEspecial : Bool := false
+  /-- ¿Es familia monoparental en el sentido de la norma? -/
+  monoparental : Bool := false
+  deriving Repr, DecidableEq
+
+/-! ## Condiciones con cifra -/
+
+/-- Datos con los que las normas definen colectivos. Los de sí o no valen 1 o 0. -/
+inductive Dato where
+  | edad
+  | gradoDiscapacidad
+  | hijos
+  | habitantesMunicipio
+  | familiaNumerosa
+  | familiaNumerosaEspecial
+  | monoparental
+  deriving Repr, DecidableEq
+
+/-- Valor del dato en la situación. -/
+def Situacion.valor (s : Situacion) : Dato → Nat
+  | .edad => s.edad
+  | .gradoDiscapacidad => s.gradoDiscapacidad
+  | .hijos => s.hijos
+  | .habitantesMunicipio => s.habitantesMunicipio
+  | .familiaNumerosa => if s.familiaNumerosa then 1 else 0
+  | .familiaNumerosaEspecial => if s.familiaNumerosaEspecial then 1 else 0
+  | .monoparental => if s.monoparental then 1 else 0
+
+/-- Cómo compara la norma: «menor de» (`menorQue`), «hasta», «igual o superior» (`desde`) y
+«superior a» (`mayorQue`). -/
+inductive Comparacion where
+  | menorQue
+  | hasta
+  | desde
+  | mayorQue
+  deriving Repr, DecidableEq
+
+/-- Una condición con cifra: «edad menor de 36 años», «discapacidad igual o superior al 33 %». -/
+structure Condicion where
+  /-- Qué dato se mira. -/
+  dato : Dato
+  /-- Cómo se compara. -/
+  comparacion : Comparacion
+  /-- Con qué cifra (1 para los títulos de familia). -/
+  valor : Nat
+  deriving Repr, DecidableEq
+
+/-- ¿Cumple la situación la condición? -/
+def Condicion.cumple (c : Condicion) (s : Situacion) : Bool :=
+  match c.comparacion with
+  | .menorQue => decide (s.valor c.dato < c.valor)
+  | .hasta => decide (s.valor c.dato ≤ c.valor)
+  | .desde => decide (c.valor ≤ s.valor c.dato)
+  | .mayorQue => decide (c.valor < s.valor c.dato)
+
+/-- «Menor de 36» y «hasta 35» dicen lo mismo en años cumplidos. -/
+theorem Condicion.menorQue_eq_hasta (d : Dato) (v : Nat) (s : Situacion) :
+    ({ dato := d, comparacion := .menorQue, valor := v + 1 } : Condicion).cumple s =
+    ({ dato := d, comparacion := .hasta, valor := v } : Condicion).cumple s := by
+  simp [Condicion.cumple, Nat.lt_succ_iff]
+
+/-- Un incremento de la cuantía bajo condición: si se cumple alguna de las condiciones, la cuantía
+pasa al `porcentajePB` de sí misma (12000 = +20 %, 20000 = se duplica). -/
+structure Incremento where
+  /-- Basta con que se cumpla una. -/
+  si : List Condicion
+  /-- Porcentaje resultante sobre la cuantía, en puntos básicos. -/
+  porcentajePB : PuntosBasicos
   deriving Repr, DecidableEq
 
 /-! ## Límite de renta -/
@@ -110,6 +197,10 @@ structure LimiteDeRenta where
   /-- `true`: la renta igual a `desde` está en el tramo («mayor o igual»); `false`: no lo está
   («superior a»). -/
   desdeIncluido : Bool := true
+  /-- Incrementos del umbral para un colectivo («los límites de renta se incrementarán un 20 % para
+  las familias numerosas y un 30 % para las de categoría especial»): se aplica el primero cuya
+  condición se cumple, así que el más específico va primero. -/
+  incrementos : List Incremento := []
   deriving Repr, DecidableEq
 
 /-- Umbral que corresponde a la modalidad de tributación. -/
@@ -119,6 +210,20 @@ def LimiteDeRenta.umbral (l : LimiteDeRenta) (conjunta : Bool) : Option Centimos
     | some c => some c
     | none => l.individual
   else l.individual
+
+/-- Umbral que corresponde a la situación: el de su modalidad de tributación, incrementado si la
+situación pertenece a un colectivo con límite más alto. -/
+def LimiteDeRenta.umbralPara (l : LimiteDeRenta) (s : Situacion) : Option Centimos :=
+  (l.umbral s.conjunta).map fun u =>
+    match l.incrementos.find? (fun i => i.si.any (fun c => c.cumple s)) with
+    | some i => aplicarPB u i.porcentajePB
+    | none => u
+
+/-- ¿Está la renta de la situación dentro de su límite? -/
+def LimiteDeRenta.cumpleEn (l : LimiteDeRenta) (s : Situacion) : Bool :=
+  match l.umbralPara s with
+  | none => true
+  | some u => if l.incluyeElUmbral then decide (s.baseImponible ≤ u) else decide (s.baseImponible < u)
 
 /-- ¿Está la renta dentro del límite superior? -/
 def LimiteDeRenta.cumple (l : LimiteDeRenta) (base : Centimos) (conjunta : Bool) : Bool :=
@@ -131,6 +236,12 @@ def LimiteDeRenta.alcanzaElMinimo (l : LimiteDeRenta) (base : Centimos) : Bool :
   match l.desde with
   | none => true
   | some d => if l.desdeIncluido then decide (d ≤ base) else decide (d < base)
+
+/-- Sin incrementos, el límite de la situación es el de su modalidad. -/
+theorem LimiteDeRenta.cumpleEn_sinIncrementos (l : LimiteDeRenta) (s : Situacion)
+    (h : l.incrementos = []) : l.cumpleEn s = l.cumple s.baseImponible s.conjunta := by
+  unfold LimiteDeRenta.cumpleEn LimiteDeRenta.umbralPara LimiteDeRenta.cumple
+  cases l.umbral s.conjunta <;> simp [h]
 
 /-- Quien cumple el límite con más renta lo cumple también con menos. -/
 theorem LimiteDeRenta.cumple_antitono (l : LimiteDeRenta) (conjunta : Bool) {b b' : Centimos}
@@ -188,13 +299,25 @@ structure Ficha where
   limite : LimiteDeRenta := {}
   /-- ¿Se prorratea por partes iguales cuando dos contribuyentes tienen derecho? -/
   seProrratea : Bool := false
+  /-- Condiciones con cifra del colectivo: se cumplen todos los grupos, y en cada grupo basta una. -/
+  condiciones : List (List Condicion) := []
+  /-- Incrementos de la cuantía bajo condición, en el orden en que se aplican. -/
+  incrementos : List Incremento := []
   deriving Repr
 
-/-- ¿Tiene derecho el contribuyente? Requisitos cualitativos acreditados y renta dentro del límite,
-o fuera de él cuando la norma conserva un porcentaje a quien lo supera. -/
+/-- ¿Cumple la situación las condiciones del colectivo? -/
+def Ficha.cumpleCondiciones (f : Ficha) (s : Situacion) : Bool :=
+  f.condiciones.all (fun g => g.any (fun c => c.cumple s))
+
+/-- La puerta de la deducción: requisitos sin cifra acreditados, condiciones del colectivo y renta
+mínima del tramo. -/
+def Ficha.admitida (f : Ficha) (s : Situacion) : Bool :=
+  s.requisitos && f.cumpleCondiciones s && f.limite.alcanzaElMinimo s.baseImponible
+
+/-- ¿Tiene derecho el contribuyente? Admitido y con la renta dentro del límite, o fuera de él cuando
+la norma conserva un porcentaje a quien lo supera. -/
 def Ficha.tieneDerecho (f : Ficha) (s : Situacion) : Bool :=
-  s.requisitos && f.limite.alcanzaElMinimo s.baseImponible &&
-    (f.limite.cumple s.baseImponible s.conjunta || f.limite.porcentajeSiSupera.isSome)
+  f.admitida s && (f.limite.cumpleEn s || f.limite.porcentajeSiSupera.isSome)
 
 /-- Predicado del derecho a la deducción, con la lectura de `Ficha.tieneDerecho`. -/
 def Ficha.TieneDerecho (f : Ficha) (s : Situacion) : Prop :=
@@ -204,14 +327,20 @@ instance Ficha.instDecidableTieneDerecho (f : Ficha) (s : Situacion) :
     Decidable (f.TieneDerecho s) :=
   inferInstanceAs (Decidable (f.tieneDerecho s = true))
 
-/-- La cuantía con el tope en porcentaje de la cuota íntegra autonómica, si la norma lo fija. -/
+/-- La cuantía con los incrementos cuyas condiciones se cumplen, en orden. -/
+def Ficha.conIncrementos (f : Ficha) (s : Situacion) : Centimos :=
+  f.incrementos.foldl
+    (fun acc i => if i.si.any (fun c => c.cumple s) then aplicarPB acc i.porcentajePB else acc)
+    (f.cuantia.bruta s)
+
+/-- La cuantía incrementada con el tope en porcentaje de la cuota íntegra autonómica. -/
 def Ficha.conTopeDeCuota (f : Ficha) (s : Situacion) : Centimos :=
-  limitarBase (f.cuantia.bruta s) (f.topeCuota.map (aplicarPB s.cuotaIntegraAutonomica))
+  limitarBase (f.conIncrementos s) (f.topeCuota.map (aplicarPB s.cuotaIntegraAutonomica))
 
 /-- La deducción antes del prorrateo: entera dentro del límite de renta, reducida al porcentaje que
 conserva quien lo supera, o cero. -/
 def Ficha.antesDelReparto (f : Ficha) (s : Situacion) : Centimos :=
-  if f.limite.cumple s.baseImponible s.conjunta then f.conTopeDeCuota s
+  if f.limite.cumpleEn s then f.conTopeDeCuota s
   else match f.limite.porcentajeSiSupera with
     | some pb => aplicarPB (f.conTopeDeCuota s) pb
     | none => 0
@@ -219,7 +348,7 @@ def Ficha.antesDelReparto (f : Ficha) (s : Situacion) : Centimos :=
 /-- Importe de la deducción: cero sin los requisitos; si no, la deducción antes del reparto, partida
 por la mitad cuando se prorratea entre dos contribuyentes. -/
 def Ficha.importe (f : Ficha) (s : Situacion) : Centimos :=
-  if s.requisitos && f.limite.alcanzaElMinimo s.baseImponible then
+  if f.admitida s then
     if f.seProrratea && s.compartida then repartoPorMitad (f.antesDelReparto s)
     else f.antesDelReparto s
   else 0
@@ -227,31 +356,34 @@ def Ficha.importe (f : Ficha) (s : Situacion) : Centimos :=
 /-- Con requisitos sin acreditar, la deducción es cero aunque la renta esté dentro del límite. -/
 theorem Ficha.importe_sinRequisitos (f : Ficha) (s : Situacion) (h : s.requisitos = false) :
     f.importe s = 0 := by
-  simp [Ficha.importe, h]
+  simp [Ficha.importe, Ficha.admitida, h]
+
+/-- Fuera del colectivo, la deducción es cero: las condiciones con cifra cierran el paso. -/
+theorem Ficha.importe_fueraDelColectivo (f : Ficha) (s : Situacion)
+    (h : f.cumpleCondiciones s = false) : f.importe s = 0 := by
+  simp [Ficha.importe, Ficha.admitida, h]
 
 /-- Fuera del límite de renta, y sin porcentaje que se conserve, la deducción es cero. -/
 theorem Ficha.importe_fueraDelLimite (f : Ficha) (s : Situacion)
-    (h : f.limite.cumple s.baseImponible s.conjunta = false)
+    (h : f.limite.cumpleEn s = false)
     (hp : f.limite.porcentajeSiSupera = none) : f.importe s = 0 := by
   simp [Ficha.importe, Ficha.antesDelReparto, h, hp, repartoPorMitad]
 
 /-- Por debajo de la renta mínima del tramo, la deducción es cero. -/
 theorem Ficha.importe_bajoElMinimo (f : Ficha) (s : Situacion)
     (h : f.limite.alcanzaElMinimo s.baseImponible = false) : f.importe s = 0 := by
-  simp [Ficha.importe, h]
+  simp [Ficha.importe, Ficha.admitida, h]
 
 /-- Sin derecho no hay deducción. -/
 theorem Ficha.importe_sinDerecho (f : Ficha) (s : Situacion) (h : ¬ f.TieneDerecho s) :
     f.importe s = 0 := by
   simp only [Ficha.TieneDerecho, Ficha.tieneDerecho, Bool.and_eq_true, Bool.or_eq_true,
     not_and, not_or] at h
-  cases hr : s.requisitos
-  · exact f.importe_sinRequisitos s hr
-  · cases hm : f.limite.alcanzaElMinimo s.baseImponible
-    · exact f.importe_bajoElMinimo s hm
-    · have ⟨h1, h2⟩ := h ⟨hr, hm⟩
-      apply f.importe_fueraDelLimite s (by simpa using h1)
-      cases hp : f.limite.porcentajeSiSupera <;> simp_all
+  cases ha : f.admitida s
+  · simp [Ficha.importe, ha]
+  · have ⟨h1, h2⟩ := h ha
+    apply f.importe_fueraDelLimite s (by simpa using h1)
+    cases hp : f.limite.porcentajeSiSupera <;> simp_all
 
 /-- La deducción nunca supera la cuantía con el tope de cuota cuando quien supera el límite pierde
 el derecho: el límite y el prorrateo solo la reducen. -/
@@ -336,5 +468,47 @@ private def pruebaTramo : Ficha :=
 
 example : pruebaTramo.importe { baseImponible := euros 22000 } = 0 := by decide
 example : pruebaTramo.importe { baseImponible := eurosConCentimos 22000 1 } = euros 300 := by decide
+
+/-- Ficha de prueba con colectivo: 20 % con tope de 650 € para menores de 30 años o con discapacidad
+igual o superior al 33 %. -/
+private def pruebaColectivo : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 2000, topeIndividual := some (euros 650) }
+    condiciones := [[{ dato := .edad, comparacion := .menorQue, valor := 30 },
+                     { dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }]] }
+
+example : pruebaColectivo.importe { gasto := euros 1000, edad := 29 } = euros 200 := by decide
+example : pruebaColectivo.importe { gasto := euros 1000, edad := 30 } = 0 := by decide
+example : pruebaColectivo.importe { gasto := euros 1000, edad := 45, gradoDiscapacidad := 33 }
+    = euros 200 := by decide
+
+/-- Ficha de prueba con incrementos: 300 €, +20 % en municipios de menos de 5.000 habitantes y el
+doble con discapacidad igual o superior al 33 %. -/
+private def pruebaIncrementos : Ficha :=
+  { cuantia := .fija (euros 300) none
+    incrementos := [
+      { si := [{ dato := .habitantesMunicipio, comparacion := .menorQue, valor := 5000 }],
+        porcentajePB := 12000 },
+      { si := [{ dato := .gradoDiscapacidad, comparacion := .desde, valor := 33 }],
+        porcentajePB := 20000 }] }
+
+example : pruebaIncrementos.importe {} = euros 300 := by decide
+example : pruebaIncrementos.importe { habitantesMunicipio := 4999 } = euros 360 := by decide
+example : pruebaIncrementos.importe { habitantesMunicipio := 4999, gradoDiscapacidad := 33 }
+    = euros 720 := by decide
+
+/-- Ficha de prueba con límite incrementado para un colectivo: 900 € con base que no supere 52.800 €,
+un 20 % más (63.360 €) para familias numerosas o monoparentales. -/
+private def pruebaLimiteColectivo : Ficha :=
+  { cuantia := .fija (euros 900) none
+    limite := { individual := some (euros 52800),
+                incrementos := [{ si := [{ dato := .familiaNumerosa, comparacion := .desde, valor := 1 },
+                                         { dato := .monoparental, comparacion := .desde, valor := 1 }],
+                                  porcentajePB := 12000 }] } }
+
+example : pruebaLimiteColectivo.importe { baseImponible := euros 60000 } = 0 := by decide
+example : pruebaLimiteColectivo.importe { baseImponible := euros 60000, familiaNumerosa := true }
+    = euros 900 := by decide
+example : pruebaLimiteColectivo.importe { baseImponible := euros 63361, monoparental := true }
+    = 0 := by decide
 
 end LeyEspanola.Territorial.FichaDeduccion

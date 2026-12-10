@@ -2,7 +2,7 @@
   "articulo": "5.Catorce",
   "deducciones": [
     {
-      "id": "rehabilitacionBienesInmueblesCentrosHistoricos",
+      "id": "rehabilitacionCentrosHistoricos",
       "nombre": "Rehabilitación de bienes inmuebles en centros históricos",
       "apartados": [
         "5.Catorce"
@@ -22,18 +22,21 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El inmueble rehabilitado debe estar situado en un centro histórico de los que se determinen mediante orden.",
+        "El inmueble rehabilitado debe estar situado en un centro histórico de los que se delimiten mediante orden.",
         "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
         "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
-        "El coste global de las operaciones de rehabilitación debe exceder del porcentaje del precio de adquisición o del valor de mercado del inmueble que fija el precepto, descontada la parte proporcional correspondiente al suelo.",
-        "Debe justificarse documentalmente la pertenencia del bien al centro histórico en los términos que establezca la orden de delimitación.",
-        "Las cantidades deben invertirse en el ejercicio para el que se aplica la deducción."
+        "El coste global de las operaciones de rehabilitación debe exceder del 25 % del precio de adquisición, si la adquisición se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o del valor de mercado del inmueble en el momento de ese inicio en otro caso.",
+        "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si no se conoce el valor del suelo, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
+        "Debe justificarse documentalmente la pertenencia del bien al centro histórico conforme a lo que establezca la orden que lo delimite.",
+        "Las cantidades invertidas son las del ejercicio en que se realiza la inversión."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio"
+          "literal": "el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -42,23 +45,20 @@
       ],
       "dudas": [
         {
-          "texto": "No se aclara si el límite de 9.000 euros es por contribuyente o por unidad familiar cuando la tributación es conjunta.",
-          "caso": "Un matrimonio en gananciales que invierte 120.000 euros en la rehabilitación: el texto no permite saber si la deducción se limita a 9.000 euros o a 18.000."
-        },
-        {
-          "texto": "Se exige que las cantidades se inviertan en el ejercicio, pero no se dice cómo tratar las obras que se ejecutan en varios ejercicios ni si cabe la parte proporcional por días o meses.",
-          "caso": "Obras iniciadas en noviembre y acabadas en marzo siguiente con pagos en ambos años: el texto no resuelve qué parte de la inversión corresponde a cada ejercicio."
+          "texto": "El texto no aclara si el límite de 9.000 euros opera sobre el conjunto de la deducción del ejercicio o por cada inmueble rehabilitado.",
+          "caso": "Si se rehabilitan dos inmuebles en centros históricos con 60.000 euros invertidos en cada uno, se deducen 9.000 euros (límite único del ejercicio) o 18.000 euros (9.000 por inmueble)."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : rehabilitacionBienesInmueblesCentrosHistoricos.importe { gasto := euros 12000 } = euros 1800 := by decide",
-    "example : rehabilitacionBienesInmueblesCentrosHistoricos.importe { gasto := euros 60000, conjunta := true } = euros 9000 := by decide",
-    "example : rehabilitacionBienesInmueblesCentrosHistoricos.importe { gasto := eurosConCentimos 60000 10 } = euros 9000 := by decide",
-    "example : rehabilitacionBienesInmueblesCentrosHistoricos.importe { gasto := euros 80000, requisitos := false } = euros 0 := by decide"
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 60000 } = euros 9000 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := eurosConCentimos 60000 1 } = euros 9000 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 80000, conjunta := true } = euros 9000 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 45000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {

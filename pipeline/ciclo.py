@@ -21,6 +21,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from ciegos import ciegos_articulo
+from criterios import triar
 from comun import RAIZ, json_de, precepto, preguntar
 from extraer import extraer
 from normas import NORMAS
@@ -29,9 +30,11 @@ from validar import validar_articulo
 ADJUDICAR = """Eres el árbitro entre dos lecturas de una deducción autonómica del IRPF. No uses herramientas:
 decide SOLO con el texto oficial.
 
-La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos, 0;
+La FICHA es la formalización que se va a usar; se calcula así: si no se cumplen los requisitos o las
+condiciones del colectivo (`condiciones`: todos los grupos, y en cada grupo basta una), 0;
 cuantía (porcentaje del gasto con base máxima y topes, o importe fijo por unidad con tope, o tipo medio
-sobre el importe); tope en % de la cuota si lo hay; si la base imponible supera el límite de renta, 0
+sobre el importe); los `incrementos` cuya condición se cumple; tope en % de la cuota si lo hay; si la base imponible supera el límite de renta (subido por el primer
+`limite_renta.incrementos` cuya condición se cumpla), 0
 (o el porcentaje que se conserve); si `compartida` y la ficha se prorratea, la mitad.
 
 FICHA:
@@ -64,7 +67,8 @@ def adjudicar(clave: str, art: dict, caso: dict) -> dict:
     p = precepto(RAIZ / n["fuente"], art["articulo"])
     ficha = next(d for d in art["deducciones"] if d["id"] == caso["deduccion"])
     ficha_sin_ruido = {k: ficha.get(k) for k in ("id", "nombre", "cuantia", "limite_renta",
-                                                   "se_prorratea", "requisitos")}
+                                                   "se_prorratea", "condiciones", "incrementos",
+                                                   "requisitos")}
     prompt = ADJUDICAR.format(
         FICHA=json.dumps(ficha_sin_ruido, ensure_ascii=False, indent=1),
         CASO=json.dumps(caso.get("datos"), ensure_ascii=False), OBTENIDO=caso.get("obtenido"),
@@ -102,6 +106,7 @@ def ciclo_articulo(clave: str, articulo: str, rondas: int = 2) -> dict:
         print(f"  {articulo}: ronda {ronda + 1}, {len(ficha_mal)} fichas a corregir", file=sys.stderr)
         art = extraer(clave, articulo, observaciones="\n".join(observaciones))
     art["ciclo"] = historial
+    triar(clave, art)
     fallos = validar_articulo(clave, art, set())
     art["validacion"] = fallos
     return art

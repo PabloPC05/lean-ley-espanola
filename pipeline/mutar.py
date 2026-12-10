@@ -56,6 +56,37 @@ def mutantes(f: Ficha) -> list[tuple[str, Ficha]]:
         m = copy.deepcopy(f)
         m.incluye = not f.incluye
         out.append(("umbral incluido↔excluido", m))
+    for gi, g in enumerate(f.condiciones):
+        m = copy.deepcopy(f)
+        del m.condiciones[gi]
+        out.append((f"sin condiciones[{gi}]", m))
+        for ci, c in enumerate(g):
+            if c.dato in ("familia_numerosa", "familia_numerosa_especial", "monoparental"):
+                continue
+            for nombre, nv in ((f"condiciones[{gi}][{ci}]+1", c.valor + 1),
+                               (f"condiciones[{gi}][{ci}]-1", max(c.valor - 1, 0))):
+                m = copy.deepcopy(f)
+                m.condiciones[gi][ci].valor = nv
+                out.append((nombre, m))
+            m = copy.deepcopy(f)
+            cc = m.condiciones[gi][ci]
+            cc.comparacion = {"menor_que": "hasta", "hasta": "menor_que", "desde": "mayor_que",
+                              "mayor_que": "desde"}[cc.comparacion]
+            out.append((f"condiciones[{gi}][{ci}] estricta↔no estricta", m))
+    for ii, (si, p) in enumerate(f.incrementos):
+        m = copy.deepcopy(f)
+        del m.incrementos[ii]
+        out.append((f"sin incrementos[{ii}]", m))
+        m = copy.deepcopy(f)
+        m.incrementos[ii] = (si, p + 100)
+        out.append((f"incrementos[{ii}]+1pt", m))
+    for ii, (si, p) in enumerate(f.incLimite):
+        m = copy.deepcopy(f)
+        del m.incLimite[ii]
+        out.append((f"sin limite.incrementos[{ii}]", m))
+        m = copy.deepcopy(f)
+        m.incLimite[ii] = (si, p + 100)
+        out.append((f"limite.incrementos[{ii}]+1pt", m))
     if f.desde is not None:
         m = copy.deepcopy(f)
         m.desdeIncluido = not f.desdeIncluido

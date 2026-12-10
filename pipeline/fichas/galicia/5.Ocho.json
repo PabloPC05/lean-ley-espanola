@@ -2,7 +2,7 @@
   "articulo": "5.Ocho",
   "deducciones": [
     {
-      "id": "gastosUsoNuevasTecnologiasHogaresGallegos",
+      "id": "gastosNuevasTecnologiasHogar",
       "nombre": "Gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
       "apartados": [
         "5.Ocho"
@@ -22,19 +22,21 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "El contribuyente debe acceder a internet durante el ejercicio mediante la contratación de líneas de alta velocidad.",
-        "La deducción se aplica únicamente en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
+        "La deducción solo se aplica en el ejercicio en que se suscribe el contrato de conexión a líneas de alta velocidad.",
         "La línea de alta velocidad contratada debe estar destinada al uso exclusivo del hogar.",
-        "La línea contratada no puede estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
+        "La línea contratada no debe estar vinculada al ejercicio de cualquier actividad empresarial o profesional.",
         "No se aplica si el contrato de conexión supone simplemente un cambio de compañía prestadora del servicio y el contrato con la compañía anterior se realizó en otro ejercicio.",
-        "No se aplica cuando se contrata la conexión a una línea de alta velocidad y el contribuyente mantiene al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
-        "Los gastos deducibles son la cuota de alta y las cuotas mensuales satisfechas."
+        "No se aplica si, al contratar la conexión a una línea de alta velocidad, el contribuyente mantiene al mismo tiempo otras líneas contratadas en ejercicios anteriores.",
+        "El límite máximo de la deducción se aplica respecto a todas las cantidades satisfechas durante el ejercicio, ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "podrán deducir de la cuota íntegra autonómica el 30% de las cantidades satisfechas"
+          "literal": "el 30% de las cantidades satisfechas en concepto de cuota de alta y cuotas mensuales"
         },
         {
           "campo": "cuantia.tope_individual",
@@ -43,12 +45,28 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite máximo de 100 euros es por contribuyente o por hogar cuando dos contribuyentes de la misma familia presentan declaraciones individuales y ambos figuran como titulares del contrato.",
-          "caso": "Matrimonio en tributación individual, ambos titulares del contrato de alta velocidad: con tope por contribuyente deducen 100 euros cada uno; con tope por hogar solo 100 euros en total."
+          "texto": "El texto no aclara si el límite de 100 euros es por contribuyente o por hogar/declaración, ni si la deducción se reparte cuando varios contribuyentes del mismo hogar soportan el gasto.",
+          "caso": "Matrimonio en tributación individual que paga una única línea de alta velocidad del hogar: el texto no dice si cada cónyuge puede deducir hasta 100 euros o si el máximo es 100 euros entre ambos."
         },
         {
-          "texto": "El texto no dice si el 30 % se aplica a las cuotas mensuales devengadas en el mismo ejercicio de la firma del contrato o solo a las satisfechas en ese ejercicio.",
-          "caso": "Contrato firmado en diciembre: las cuotas mensuales de los meses siguientes se pagan ya en el ejercicio siguiente."
+          "texto": "El texto no concreta qué se entiende por «líneas de alta velocidad».",
+          "caso": "Contrato de conexión con una velocidad que no figure como alta velocidad en ninguna definición de la norma: el texto no permite decidir si hay derecho a la deducción."
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "topeDelLimitePorContribuyenteOHogar",
+          "pregunta": "Si el límite máximo de 100 euros es por contribuyente o por hogar/declaración, y cómo se reparte cuando varios contribuyentes del mismo hogar soportan el gasto.",
+          "lectura_adoptada": "El límite de 100 euros es individual: cada cónyuge que soporte el gasto puede deducir hasta 100 euros por su parte.",
+          "lectura_alternativa": "El límite de 100 euros es único por hogar/declaración: entre todos los contribuyentes del mismo hogar no se superan 100 euros, repartiéndose el tope.",
+          "cambios": {
+            "cuantia.tope_individual": null,
+            "cuantia.tope_por_unidad": 100,
+            "cuantia.unidad": "hogar"
+          },
+          "caso": "Matrimonio en tributación individual con una sola línea del hogar de 400 euros, soportada a partes iguales (200 cada uno): al 30% cada cónyuge tendría 60 euros, de modo que con el tope individual deducen 60 + 60 = 120 euros, mientras que con el tope único por hogar el total se queda en 100 euros."
         }
       ]
     }
@@ -56,16 +74,17 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : gastosUsoNuevasTecnologiasHogaresGallegos.importe { gasto := euros 330 } = euros 99 := by decide",
-    "example : gastosUsoNuevasTecnologiasHogaresGallegos.importe { gasto := eurosConCentimos 333 34 } = euros 100 := by decide",
-    "example : gastosUsoNuevasTecnologiasHogaresGallegos.importe { gasto := euros 450, requisitos := false } = euros 0 := by decide",
-    "example : gastosUsoNuevasTecnologiasHogaresGallegos.importe { gasto := euros 600, conjunta := true } = euros 100 := by decide"
+    "example : gastosNuevasTecnologiasHogar.importe { gasto := euros 200, baseImponible := euros 24000, tipoMedioPB := 1550 } = euros 60 := by decide",
+    "example : gastosNuevasTecnologiasHogar.importe { gasto := euros 500, baseImponible := euros 60000, tipoMedioPB := 3000 } = euros 100 := by decide",
+    "example : gastosNuevasTecnologiasHogar.importe { gasto := eurosConCentimos 333 33, baseImponible := euros 30000, tipoMedioPB := 1800 } = eurosConCentimos 99 99 := by decide",
+    "example : gastosNuevasTecnologiasHogar.importe { gasto := euros 450, baseImponible := euros 35000, unidades := 2, tipoMedioPB := 2000, conjunta := true } = euros 100 := by decide",
+    "example : gastosNuevasTecnologiasHogar.importe { gasto := euros 600, baseImponible := euros 28000, tipoMedioPB := 1600, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 4,
-      "coinciden": 4,
+      "casos": 5,
+      "coinciden": 5,
       "discrepan": 0,
       "veredictos": []
     }

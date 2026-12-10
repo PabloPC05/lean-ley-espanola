@@ -2,49 +2,10 @@
   "articulo": "3quinquies",
   "deducciones": [
     {
-      "id": "subvencionesGuerraOrienteMedioBaseGeneral",
-      "nombre": "Subvenciones por la guerra en Oriente Medio integradas en la base imponible general",
+      "id": "subvencionesGuerraOrienteMedio",
+      "nombre": "Subvenciones para paliar el impacto de la guerra en Oriente Medio",
       "apartados": [
-        "3quinquies.1"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "tipo_medio",
-        "tope": null,
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": null,
-      "se_prorratea": false,
-      "ejercicios": [
-        2026
-      ],
-      "requisitos": [
-        "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general del IRPF.",
-        "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
-        "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio."
-      ],
-      "evidencias": [
-        {
-          "campo": "ejercicios",
-          "literal": "durante el año 2026"
-        }
-      ],
-      "dudas": [
-        {
-          "texto": "El texto no aclara si el tipo medio de gravamen autonómico que se aplica es el de la base liquidable general o el de la base liquidable total del contribuyente.",
-          "caso": "Un contribuyente con 30.000 euros de base liquidable general y 50.000 euros de base del ahorro obtiene distinto resultado según se tome el tipo medio de la general o el del conjunto."
-        },
-        {
-          "texto": "El texto vincula la ayuda al año 2026 pero no precisa si la deducción se aplica en el ejercicio 2026 o en el ejercicio en que se integra efectivamente la subvención.",
-          "caso": "Una ayuda concedida en 2026 e integrada en la declaración de 2027: el texto no dice en cuál de los dos ejercicios se deduce."
-        }
-      ]
-    },
-    {
-      "id": "subvencionesGuerraOrienteMedioActividadesEconomicas",
-      "nombre": "Subvenciones por la guerra en Oriente Medio incluidas en rendimientos de actividades económicas",
-      "apartados": [
+        "3quinquies.1",
         "3quinquies.2"
       ],
       "encaja": true,
@@ -59,11 +20,15 @@
       "ejercicios": [
         2026
       ],
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "La subvención o ayuda debe formar parte de los rendimientos de actividades económicas del contribuyente.",
         "La subvención o ayuda debe haber sido otorgada por la Comunidad Autónoma de las Illes Balears.",
         "La subvención o ayuda debe tener por objeto paliar el impacto provocado por la guerra en Oriente Medio.",
-        "La base de la deducción es la parte proporcional del rendimiento neto reducido que corresponde a la ayuda respecto del total de ingresos íntegros."
+        "La subvención o ayuda debe corresponder al año 2026.",
+        "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general del IRPF.",
+        "Si la subvención forma parte de los rendimientos de actividades económicas, la deducción se calcula sobre la parte proporcional del rendimiento neto reducido que corresponda a la ayuda o subvención respecto del total de ingresos íntegros.",
+        "La deducción se aplica sobre el tipo medio de gravamen autonómico, no sobre el tipo medio estatal."
       ],
       "evidencias": [
         {
@@ -73,33 +38,26 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no detalla cómo se calcula la parte proporcional del rendimiento neto reducido que corresponde a la ayuda.",
-          "caso": "Un contribuyente con 100.000 euros de ingresos íntegros y una ayuda de 20.000 euros: el texto no dice si la proporción se calcula sobre ingresos íntegros o sobre rendimiento neto previo ni si se aplica antes o después de la reducción."
-        },
-        {
-          "texto": "El texto no aclara si el tipo medio de gravamen autonómico que se aplica es el de la base liquidable general o el de la base liquidable total del contribuyente.",
-          "caso": "Un contribuyente con rendimientos de actividades económicas y rentas del ahorro obtiene distinto resultado según se tome el tipo medio de la general o el del conjunto."
+          "texto": "El texto no aclara si la deducción se aplica en el ejercicio en que se concede la ayuda o en el ejercicio en que su importe se integra en la base imponible.",
+          "caso": "Ayuda concedida en diciembre de 2026 e integrada en la base imponible general de la declaración de 2027: el texto no permite decidir en cuál de los dos ejercicios se deduce."
         }
-      ]
+      ],
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 1500, tipoMedioPB := 1550 } = eurosConCentimos 232 50 := by decide",
-    "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 2400, tipoMedioPB := 1875, conjunta := true } = euros 450 := by decide",
-    "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 6000, tipoMedioPB := 2000 } = euros 1200 := by decide",
-    "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 3000, tipoMedioPB := 1600, requisitos := false } = euros 0 := by decide",
-    "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 2000, tipoMedioPB := 1550 } = euros 310 := by decide",
-    "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 4500, tipoMedioPB := 2100 } = euros 945 := by decide",
-    "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 1800, tipoMedioPB := 1250, conjunta := true } = euros 225 := by decide",
-    "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 7000, tipoMedioPB := 1700, requisitos := false } = euros 0 := by decide"
+    "example : subvencionesGuerraOrienteMedio.importe { gasto := euros 1500, baseImponible := euros 24000, tipoMedioPB := 1550 } = eurosConCentimos 232 50 := by decide",
+    "example : subvencionesGuerraOrienteMedio.importe { gasto := euros 3200, baseImponible := euros 61000, tipoMedioPB := 2140 } = eurosConCentimos 684 80 := by decide",
+    "example : subvencionesGuerraOrienteMedio.importe { gasto := euros 1200, baseImponible := euros 18000, tipoMedioPB := 1420, requisitos := false } = euros 0 := by decide",
+    "example : subvencionesGuerraOrienteMedio.importe { gasto := euros 250, baseImponible := euros 8000 } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 8,
-      "coinciden": 8,
+      "casos": 4,
+      "coinciden": 4,
       "discrepan": 0,
       "veredictos": []
     }

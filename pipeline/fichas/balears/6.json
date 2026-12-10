@@ -2,199 +2,322 @@
   "articulo": "6",
   "deducciones": [
     {
-      "id": "minusvaliaFisicaSensorial33a65",
-      "nombre": "Minusvalía física o sensorial del 33 % al 65 %",
+      "id": "minusvaliaFisicaOSensorialDe33A64",
+      "nombre": "Discapacidad física o sensorial del 33 % al 64 %",
       "apartados": [
         "6.1",
-        "6.2",
         "6.3"
       ],
       "encaja": true,
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
         "por_unidad": 88,
         "tope": null,
-        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %",
-        "tope_cuota_porcentaje": null
+        "tope_cuota_porcentaje": null,
+        "unidad": "contribuyente y, en su caso, cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física o sensorial"
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total (la cuantía resultante de la suma de su base imponible total)",
         "individual": 33000,
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 33
+          }
+        ],
+        [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "menor_que",
+            "valor": 65
+          }
+        ]
+      ],
+      "incrementos": [],
       "requisitos": [
-        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
-        "Debe tener la consideración legal de persona con discapacidad física o sensorial.",
-        "El grado de minusvalía debe ser igual o superior al 33 % e inferior al 65 %.",
-        "En tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
+        "La discapacidad ha de ser física o sensorial; el grado y la naturaleza se acreditan con la consideración legal de persona con discapacidad.",
+        "El grado de discapacidad es el de la persona con discapacidad (el contribuyente o el miembro de la unidad familiar), no el del contribuyente que deduce.",
+        "La persona con discapacidad debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros."
+          "literal": "Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros."
+        },
+        {
+          "campo": "condiciones[0][0].valor",
+          "literal": "grado igual o superior al 33 %"
+        },
+        {
+          "campo": "condiciones[1][0].valor",
+          "literal": "inferior al 65 %"
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "su base imponible total no supere el importe de 33.000 euros en caso de tributación individual"
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "de 52.800 euros en caso de tributación conjunta"
-        }
-      ],
-      "dudas": []
-    },
-    {
-      "id": "minusvaliaFisicaSensorial65",
-      "nombre": "Minusvalía física o sensorial del 65 % o superior",
-      "apartados": [
-        "6.1",
-        "6.2",
-        "6.3"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "por_unidad": 165,
-        "tope": null,
-        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con minusvalía física o sensorial de grado igual o superior al 65 %",
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 33000,
-        "conjunta": 52800,
-        "incluye_umbral": true,
-        "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
-      },
-      "se_prorratea": false,
-      "ejercicios": null,
-      "requisitos": [
-        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
-        "Debe tener la consideración legal de persona con discapacidad física o sensorial.",
-        "El grado de minusvalía debe ser igual o superior al 65 %.",
-        "En tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.por_unidad",
-          "literal": "b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros."
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "su base imponible total no supere el importe de 33.000 euros en caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "de 52.800 euros en caso de tributación conjunta"
+          "literal": "52.800 euros en caso de tributación conjunta"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si una misma persona con varias discapacidades de distinta naturaleza genera varias deducciones acumulables o solo una.",
-          "caso": "Persona con minusvalía física del 70 % y minusvalía psíquica del 40 %: ¿165 euros por el apartado 1.b), o 330 euros sumando 1.b) y 1.c)?"
+          "texto": "El texto no dice si esta deducción es acumulable con la de minusvalía psíquica cuando la misma persona tiene reconocidas ambas.",
+          "caso": "Persona con grado de discapacidad física del 40 % y psíquica del 40 %: ¿suma 88 + 165 euros o solo una de ellas?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "acumulacionPorNaturalezaDeLaMinusvalia",
+          "pregunta": "El texto establece deducciones «según la naturaleza y el grado» pero no dice si, cuando una misma persona tiene reconocidas varias naturalezas, se aplican todas o solo una.",
+          "lectura_adoptada": "Se reconoce una sola deducción por persona, la que corresponde a la naturaleza y grado acreditados, de modo que la minusvalía física del 40 % da 88 euros y la psíquica no añade nada.",
+          "lectura_alternativa": "Cada naturaleza de minusvalía genera su propia deducción, de modo que la misma persona suma los 88 euros del apartado a) y los 165 euros del apartado c).",
+          "cambios": {
+            "incrementos": [
+              {
+                "importe": 165,
+                "condiciones": [
+                  [
+                    {
+                      "dato": "grado_discapacidad_psiquica",
+                      "comparacion": "desde",
+                      "valor": 33
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          "caso": "Persona con minusvalía física del 40 % y psíquica del 40 %: si se toma la lectura de la ficha, la deducción es de 88 euros; si las deducciones por naturaleza se acumulan, es de 253 euros (88 + 165).",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     },
     {
-      "id": "minusvaliaPsiquica33",
-      "nombre": "Minusvalía psíquica del 33 % o superior",
+      "id": "minusvaliaFisicaOSensorialDesde65",
+      "nombre": "Discapacidad física o sensorial del 65 % o superior",
       "apartados": [
         "6.1",
-        "6.2",
         "6.3"
       ],
       "encaja": true,
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
         "por_unidad": 165,
         "tope": null,
-        "unidad": "contribuyente o miembro de la unidad familiar residente en las Illes Balears con minusvalía psíquica de grado igual o superior al 33 %",
-        "tope_cuota_porcentaje": null
+        "tope_cuota_porcentaje": null,
+        "unidad": "contribuyente y, en su caso, cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física o sensorial"
       },
       "limite_renta": {
-        "magnitud": "base imponible total",
+        "magnitud": "base imponible total (la cuantía resultante de la suma de su base imponible total)",
         "individual": 33000,
         "conjunta": 52800,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": null
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 65
+          }
+        ]
+      ],
+      "incrementos": [],
       "requisitos": [
-        "El contribuyente o el miembro de la unidad familiar debe residir en las Illes Balears.",
-        "Debe tener la consideración legal de persona con discapacidad psíquica.",
-        "El grado de minusvalía psíquica debe ser igual o superior al 33 %.",
-        "En tributación individual de los cónyuges con derecho al mínimo por descendientes, cada uno puede aplicarse íntegramente la deducción."
+        "La discapacidad ha de ser física o sensorial; el grado y la naturaleza se acreditan con la consideración legal de persona con discapacidad.",
+        "El grado de discapacidad es el de la persona con discapacidad (el contribuyente o el miembro de la unidad familiar), no el del contribuyente que deduce.",
+        "La persona con discapacidad debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros."
+          "literal": "Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros."
+        },
+        {
+          "campo": "condiciones[0][0].valor",
+          "literal": "grado igual o superior al 65 %"
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "su base imponible total no supere el importe de 33.000 euros en caso de tributación individual"
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "de 52.800 euros en caso de tributación conjunta"
+          "literal": "52.800 euros en caso de tributación conjunta"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si una misma persona con varias discapacidades de distinta naturaleza genera varias deducciones acumulables o solo una.",
-          "caso": "Persona con minusvalía psíquica del 40 % y minusvalía física del 70 %: ¿165 euros por el apartado 1.c), o 330 euros sumando 1.b) y 1.c)?"
+          "texto": "El texto no dice si esta deducción es acumulable con la de minusvalía psíquica cuando la misma persona tiene reconocidas ambas.",
+          "caso": "Persona con grado de discapacidad física del 70 % y psíquica del 40 %: ¿suma 165 + 165 euros o solo una de ellas?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "acumulacionDeDeduccionesPorNaturaleza",
+          "pregunta": "El texto no dice si las letras b) y c) se suman cuando la misma persona tiene reconocidas a la vez minusvalía física o sensorial y psíquica, o si solo se aplica una de ellas.",
+          "lectura_adoptada": "La ficha aplica una única deducción de 165 euros por persona, sin añadir el importe de la letra c) aunque coexista una minusvalía psíquica.",
+          "lectura_alternativa": "Las letras b) y c) son deducciones distintas y acumulables, de modo que la misma persona con minusvalía física de grado igual o superior al 65 % y psíquica de grado igual o superior al 33 % genera 165 + 165 = 330 euros.",
+          "cambios": {
+            "cuantia.por_unidad": 330
+          },
+          "caso": "Persona residente en Illes Balears con discapacidad física del 70 % y psíquica del 40 %: con la lectura de la ficha la deducción es de 165 euros; con la lectura acumulativa, de 330 euros.",
+          "rechazo": "cifras que no están en el texto: [('cuantia.por_unidad', 330)]"
+        }
+      ]
+    },
+    {
+      "id": "minusvaliaPsiquicaDesde33",
+      "nombre": "Discapacidad psíquica del 33 % o superior",
+      "apartados": [
+        "6.1",
+        "6.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 165,
+        "tope": null,
+        "tope_cuota_porcentaje": null,
+        "unidad": "contribuyente y, en su caso, cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad psíquica"
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total (la cuantía resultante de la suma de su base imponible total)",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "incrementos": [],
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": true
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "condiciones": [
+        [
+          {
+            "dato": "grado_discapacidad",
+            "comparacion": "desde",
+            "valor": 33
+          }
+        ]
+      ],
+      "incrementos": [],
+      "requisitos": [
+        "La discapacidad ha de ser psíquica; el grado y la naturaleza se acreditan con la consideración legal de persona con discapacidad.",
+        "El grado de discapacidad es el de la persona con discapacidad (el contribuyente o el miembro de la unidad familiar), no el del contribuyente que deduce.",
+        "La persona con discapacidad debe residir en las Illes Balears.",
+        "La deducción se aplica por cada contribuyente y, en su caso, por cada miembro de la unidad familiar que cumpla los requisitos."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Minusvalía psíquica de grado igual o superior al 33 %: 165 euros."
+        },
+        {
+          "campo": "condiciones[0][0].valor",
+          "literal": "Minusvalía psíquica de grado igual o superior al 33 %"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 33.000 euros en caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "52.800 euros en caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si esta deducción es acumulable con las de minusvalía física o sensorial cuando la misma persona tiene reconocidas varias.",
+          "caso": "Persona con grado de discapacidad psíquica del 40 % y física del 40 %: ¿suma 165 + 88 euros o solo una de ellas?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "deduccionUnicaPorPersonaSegunNaturalezaYGrado",
+          "pregunta": "El apartado 1 no aclara si las letras a), b) y c) son deducciones acumulables sobre una misma persona o una única deducción determinada por «la naturaleza y el grado» de la minusvalía.",
+          "lectura_adoptada": "Cada letra es una deducción autónoma, de modo que una persona con minusvalía psíquica del 40 % y física del 40 % genera 165 euros por la letra c) más 88 euros por la letra a).",
+          "lectura_alternativa": "La tabla fija una sola deducción por persona según la naturaleza y el grado, y quien tiene varias minusvalías reconocidas aplica únicamente la que corresponda (la psíquica, 165 euros), sin sumar la física o sensorial.",
+          "cambios": {
+            "cuantia.tope_por_unidad": 165
+          },
+          "caso": "Persona con grado de discapacidad psíquica del 40 % y física del 40 % residente en Illes Balears: con la lectura de la ficha suma 165 + 88 = 253 euros; con la alternativa solo 165 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
   ],
-  "apartados_no_formalizados": [],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "6.2",
+      "motivo": "Solo regula la atribución entre cónyuges en tributación individual con derecho al mínimo por descendientes (cada uno se aplica íntegramente la deducción); no fija ni cuantía ni límite de renta, por lo que no hay regla de cuantía comprobable que formalizar."
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 33000 } = euros 88 := by decide",
-    "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := eurosConCentimos 33000 1, unidades := 2 } = euros 0 := by decide",
-    "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 264 := by decide",
-    "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 25000 } = euros 88 := by decide",
-    "example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide",
-    "example : minusvaliaFisicaSensorial65.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide",
-    "example : minusvaliaFisicaSensorial65.importe { baseImponible := eurosConCentimos 32999 99, unidades := 3 } = euros 495 := by decide",
-    "example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide",
-    "example : minusvaliaPsiquica33.importe { baseImponible := euros 33000 } = euros 165 := by decide",
-    "example : minusvaliaPsiquica33.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
-    "example : minusvaliaPsiquica33.importe { baseImponible := euros 52800, unidades := 4, conjunta := true } = euros 660 := by decide",
-    "example : minusvaliaPsiquica33.importe { baseImponible := euros 30000, unidades := 2 } = euros 330 := by decide"
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 33, baseImponible := euros 33000 } = euros 88 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 45, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 64, baseImponible := euros 20000 } = euros 88 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 32, baseImponible := euros 20000 } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 40, hijos := 1, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 176 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 55, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 40, hijos := 2, baseImponible := euros 25000 } = euros 88 := by decide",
+    "example : minusvaliaFisicaOSensorialDe33A64.importe { gradoDiscapacidad := 50, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 65, baseImponible := euros 33000 } = euros 165 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 90, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 64, baseImponible := euros 20000 } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 70, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 70, baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide",
+    "example : minusvaliaFisicaOSensorialDesde65.importe { gradoDiscapacidad := 80, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 33, baseImponible := euros 33000 } = euros 165 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 33, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 32, baseImponible := euros 20000 } = euros 0 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 65, hijos := 1, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 65, baseImponible := euros 52801, unidades := 2, conjunta := true } = euros 0 := by decide",
+    "example : minusvaliaPsiquicaDesde33.importe { gradoDiscapacidad := 45, hijos := 2, baseImponible := euros 30000 } = euros 165 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 12,
-      "coinciden": 12,
+      "casos": 20,
+      "coinciden": 20,
       "discrepan": 0,
       "veredictos": []
     }

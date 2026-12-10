@@ -2,7 +2,7 @@
   "articulo": "5.Cuatro",
   "deducciones": [
     {
-      "id": "acogimiento",
+      "id": "acogimientoFamiliar",
       "nombre": "Deducción por acogimiento familiar de menores",
       "apartados": [
         "5.Cuatro"
@@ -11,17 +11,26 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "por_unidad": 300,
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 300,
         "tope": null,
-        "unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial"
+        "por_unidad": 300,
+        "unidad": "menor en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial, formalizado por el órgano competente en materia de menores de la Xunta de Galicia",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
         "El menor debe estar en régimen de acogimiento familiar simple, permanente, provisional o preadoptivo, administrativo o judicial.",
         "El acogimiento debe estar formalizado por el órgano competente en materia de menores de la Xunta de Galicia.",
-        "No da derecho a la deducción el acogimiento familiar preadoptivo cuando se produce la adopción del menor durante el periodo impositivo."
+        "No da lugar a la deducción el acogimiento familiar preadoptivo cuando se produzca la adopción del menor durante el período impositivo, sin perjuicio de la deducción por adopción.",
+        "En el caso de acogimiento por matrimonios o por parejas de hecho de la disposición adicional tercera de la Ley 2/2006, de 14 de junio, de derecho civil de Galicia, el importe se prorratea por partes iguales en la declaración de cada uno de ellos si optan por la declaración individual."
       ],
       "evidencias": [
         {
@@ -31,12 +40,26 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no dice si la deducción se reduce cuando el acogimiento no abarca todo el periodo impositivo ni cómo calcular la parte proporcional.",
-          "caso": "Menor acogido solo durante seis meses del año: el texto no aclara si corresponden 300 euros íntegros o su parte proporcional."
+          "texto": "El texto no dice si la deducción se prorratea por el tiempo en que el acogimiento ha estado vigente durante el período impositivo.",
+          "caso": "Menor en acogimiento familiar permanente solo tres meses del año: el texto no aclara si proceden los 300 euros íntegros o su parte proporcional."
         },
         {
-          "texto": "El prorrateo se menciona solo para matrimonios y parejas de hecho que optan por declaración individual, sin decir cómo se aplica el importe en tributación conjunta.",
-          "caso": "Matrimonio con un menor acogido que tributa conjuntamente: el texto no indica si la deducción es de 300 euros en la declaración única."
+          "texto": "El texto no resuelve qué ocurre si el acogimiento se formaliza en el período impositivo por varios contribuyentes que no forman matrimonio ni pareja de hecho de la disposición adicional tercera de la Ley 2/2006.",
+          "caso": "Dos personas no casadas ni pareja de hecho que acogen al mismo menor: el prorrateo solo se regula para matrimonios y parejas de hecho."
+        }
+      ],
+      "criterios": [
+        {
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "prorrateoSoloParaMatrimoniosYParejasDeHecho",
+          "pregunta": "El precepto no dice qué importe deduce cada uno cuando el mismo menor es acogido por dos contribuyentes que no son matrimonio ni pareja de hecho de la disposición adicional tercera de la Ley 2/2006.",
+          "lectura_adoptada": "El importe se prorratea por partes iguales entre los contribuyentes que tienen al menor en acogimiento, de modo que dos acogedores deducen 150 euros cada uno.",
+          "lectura_alternativa": "El prorrateo se aplica únicamente al acogimiento por matrimonios o parejas de hecho, por lo que dos acogedores no casados ni pareja de hecho deducen cada uno los 300 euros íntegros.",
+          "cambios": {
+            "se_prorratea": false
+          },
+          "caso": "Dos personas no casadas ni pareja de hecho acogen al mismo menor: con la ficha cada declaración resta 150 euros (300 repartidos); con la lectura alternativa cada una resta 300 euros, mientras que un matrimonio en declaración individual sigue restando 150 euros cada cónyuge."
         }
       ]
     }
@@ -44,10 +67,10 @@
   "apartados_no_formalizados": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : acogimiento.importe {} = euros 300 := by decide",
-    "example : acogimiento.importe { unidades := 4, conjunta := true } = euros 1200 := by decide",
-    "example : acogimiento.importe { unidades := 2, compartida := true } = euros 300 := by decide",
-    "example : acogimiento.importe { requisitos := false } = euros 0 := by decide"
+    "example : acogimientoFamiliar.importe { requisitos := false } = euros 0 := by decide",
+    "example : acogimientoFamiliar.importe { unidades := 3 } = euros 900 := by decide",
+    "example : acogimientoFamiliar.importe { unidades := 2, conjunta := true } = euros 600 := by decide",
+    "example : acogimientoFamiliar.importe { unidades := 2, compartida := true } = euros 300 := by decide"
   ],
   "ciclo": [
     {

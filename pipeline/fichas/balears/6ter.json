@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "primerHijo",
-      "nombre": "Nacimiento del primer hijo o hija",
+      "nombre": "Deducción por el nacimiento del primer hijo",
       "apartados": [
         "6ter.1",
         "6ter.2",
@@ -15,13 +15,9 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
         "por_unidad": 900,
         "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden primero en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
+        "unidad": "hijo o hija nacido en el periodo impositivo cuyo número de orden, contado con los hijos que convivan con el contribuyente y den derecho al mínimo por descendientes en la fecha de devengo, es el primero",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
@@ -30,21 +26,40 @@
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": 50
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa"
+              },
+              {
+                "dato": "monoparental"
+              }
+            ],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": 50,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
+        "El hijo o la hija debe nacer en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo o la hija nacido debe ser el primero por número de orden.",
         "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
+        "El número de orden del hijo nacido se determina contando los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendientes en la fecha de devengo del impuesto.",
+        "En el cómputo se incluyen tanto los hijos naturales como los adoptivos.",
+        "Cuando concurran dos progenitores con derecho a la deducción y no opten por la tributación conjunta entre ellos, el importe que corresponde a cada uno de los que tienen derecho es del 50 % de la deducción.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas por causa de nacimiento concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "Por el primer hijo o hija: 900 euros."
+          "literal": "a) Por el primer hijo o hija: 900 euros."
         },
         {
           "campo": "limite_renta.individual",
@@ -52,27 +67,81 @@
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
+          "literal": "de 84.480 euros en el de tributación conjunta"
         },
         {
           "campo": "limite_renta.porcentaje_si_supera",
           "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
+        },
+        {
+          "campo": "limite_renta.incrementos[0].aumento_porcentaje",
+          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el 50 % del último párrafo del apartado 3 se aplica sobre el importe ya reducido a la mitad del apartado 4 o si ambas reducciones son alternativas.",
-          "caso": "Dos progenitores con derecho a la deducción, declaración individual y base imponible total de 60.000 euros: ¿la deducción es de 450 euros (mitad de 900) o de 225 euros (mitad y luego el 50 %)?"
+          "texto": "El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.",
+          "caso": "Un único progenitor con derecho a la deducción del primer hijo: ¿deduce 900 euros o 450 euros?"
         },
         {
-          "texto": "El texto no aclara si, para fijar el número de orden, se cuentan los hijos convivientes que no dan derecho al mínimo por descendientes.",
-          "caso": "Un hijo previo de la pareja que convive pero no genera mínimo por descendientes: el hijo nacido, ¿es el primero (900 euros) o el segundo (1.200 euros)?"
+          "texto": "El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.",
+          "caso": "Nacen gemelos sin hijos previos: ¿se aplican 900 euros (orden 1) y 1.200 euros (orden 2), o dos veces 900 euros?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "repartoDel50TambienCuandoSoloUnoTieneDerecho",
+          "pregunta": "El apartado 4 dice que cuando concurren dos progenitores «con derecho ambos o solo uno de ellos» cada uno de los que tienen derecho aplica el 50 %, pero no aclara si ese 50 % es un reparto entre dos titulares o una minoración que soporta en solitario el único progenitor con derecho.",
+          "lectura_adoptada": "El 50 % solo opera cuando ambos progenitores tienen derecho y no tributan conjuntamente, de modo que si es el único con derecho deduce la totalidad de la deducción.",
+          "lectura_alternativa": "El 50 % se aplica siempre que concurran dos progenitores y no haya tributación conjunta, aunque solo uno de ellos tenga derecho, de modo que ese progenitor deduce la mitad de la deducción.",
+          "cambios": {
+            "condiciones": [
+              {
+                "si": [
+                  {
+                    "dato": "dos_progenitores_y_solo_uno_con_derecho"
+                  },
+                  {
+                    "dato": "no_tributacion_conjunta_entre_ellos"
+                  }
+                ],
+                "porcentaje_deduccion": 50
+              }
+            ]
+          },
+          "caso": "Matrimonio que presenta declaración individual: solo la madre cumple el requisito de residencia en Illes Balears el ejercicio anterior. Con el texto literal la madre deduce 450 euros (50 % de 900); con la lectura de la ficha deduce los 900 euros íntegros.",
+          "rechazo": "los cambios no dejan una ficha legible"
+        },
+        {
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "numeroDeOrdenEnNacimientoMultiple",
+          "pregunta": "El texto ordena contar los hijos que convivan y den derecho al mínimo por descendientes en la fecha de devengo, pero no dice si en un parto múltiple del mismo periodo todos los nacidos son de orden primero o si se numeran sucesivamente entre ellos.",
+          "lectura_adoptada": "El número de orden se cuenta con todos los hijos que convivan en la fecha de devengo, incluidos los nacidos ese mismo periodo, de modo que los gemelos ocupan los órdenes primero y segundo.",
+          "lectura_alternativa": "El número de orden se cuenta solo con los hijos preexistentes al nacimiento, de modo que en un parto múltiple sin hijos previos todos los nacidos son de orden primero.",
+          "cambios": {
+            "condiciones": [
+              {
+                "si": [
+                  {
+                    "dato": "nacimiento_multiple_en_el_periodo"
+                  }
+                ],
+                "computo_numero_de_orden": "solo_hijos_preexistentes"
+              }
+            ]
+          },
+          "caso": "Nacen gemelos sin hijos previos: la ficha suma 900 euros (orden 1) más 1.200 euros (orden 2), 2.100 euros; la lectura alternativa da 900 euros por cada gemelo, 1.800 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     },
     {
       "id": "segundoHijo",
-      "nombre": "Nacimiento del segundo hijo o hija",
+      "nombre": "Deducción por el nacimiento del segundo hijo",
       "apartados": [
         "6ter.1",
         "6ter.2",
@@ -84,13 +153,9 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
         "por_unidad": 1200,
         "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden segundo en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
+        "unidad": "hijo o hija nacido en el periodo impositivo cuyo número de orden, contado con los hijos que convivan con el contribuyente y den derecho al mínimo por descendientes en la fecha de devengo, es el segundo",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
@@ -99,21 +164,40 @@
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": 50
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa"
+              },
+              {
+                "dato": "monoparental"
+              }
+            ],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": 50,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
+        "El hijo o la hija debe nacer en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo o la hija nacido debe ser el segundo por número de orden.",
         "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
+        "El número de orden del hijo nacido se determina contando los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendientes en la fecha de devengo del impuesto.",
+        "En el cómputo se incluyen tanto los hijos naturales como los adoptivos.",
+        "Cuando concurran dos progenitores con derecho a la deducción y no opten por la tributación conjunta entre ellos, el importe que corresponde a cada uno de los que tienen derecho es del 50 % de la deducción.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas por causa de nacimiento concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "Por el segundo hijo o hija: 1.200 euros."
+          "literal": "b) Por el segundo hijo o hija: 1.200 euros."
         },
         {
           "campo": "limite_renta.individual",
@@ -121,23 +205,69 @@
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
+          "literal": "de 84.480 euros en el de tributación conjunta"
         },
         {
           "campo": "limite_renta.porcentaje_si_supera",
           "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
+        },
+        {
+          "campo": "limite_renta.incrementos[0].aumento_porcentaje",
+          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el 50 % del último párrafo del apartado 3 se aplica sobre el importe ya reducido a la mitad del apartado 4 o si ambas reducciones son alternativas.",
-          "caso": "Dos progenitores con derecho a la deducción, declaración individual y base imponible total de 60.000 euros: ¿la deducción es de 600 euros (mitad de 1.200) o de 300 euros (mitad y luego el 50 %)?"
+          "texto": "El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.",
+          "caso": "Un único progenitor con derecho a la deducción del segundo hijo: ¿deduce 1.200 euros o 600 euros?"
+        },
+        {
+          "texto": "El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.",
+          "caso": "Nacen gemelos habiendo un hijo previo: ¿1.200 y 1.500 euros, o dos veces 1.200 euros?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "repartoAlCincuentaPorCientoSiSoloUnoTieneDerecho",
+          "pregunta": "El apartado 4 incluye en el reparto al 50 % el caso de que solo uno de los progenitores tenga derecho, pero no dice si ese progenitor deduce la mitad o la totalidad, porque la condición de «no optar por la tributación conjunta entre ellos» presupone dos.",
+          "lectura_adoptada": "El 50 % solo opera cuando concurren dos progenitores con derecho, de modo que el progenitor único con derecho deduce los 1.200 euros íntegros.",
+          "lectura_alternativa": "El 50 % se aplica a cada progenitor con derecho también cuando solo hay uno, de modo que ningún contribuyente puede deducir más de 600 euros por el segundo hijo.",
+          "cambios": {
+            "cuantia.tope_individual": 600
+          },
+          "caso": "Familia monoparental en la que solo la madre tiene derecho a la deducción por el segundo hijo nacido en el ejercicio: la ficha le da 1.200 euros; la lectura literal del apartado 4 le daría 600 euros.",
+          "rechazo": "cifras que no están en el texto: [('cuantia.tope_individual', 600)]"
+        },
+        {
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "ordenDeLosHijosNacidosEnElMismoPeriodoImpositivo",
+          "pregunta": "El texto exige que el hijo nacido sea el segundo por número de orden y manda computar los hijos que convivan en la fecha de devengo, pero no dice cómo se ordenan entre sí los hijos nacidos a la vez.",
+          "lectura_adoptada": "Cada hijo nacido ocupa un número de orden distinto, de forma que en un parto múltiple solo uno de los gemelos es el segundo y el otro pasa a tercero, cuyo importe corresponde a la deducción por el tercer hijo.",
+          "lectura_alternativa": "Los hijos de un mismo parto se ordenan solo respecto de los hijos preexistentes, sin computarse entre ellos, de modo que los dos gemelos son «segundo hijo» y la deducción se aplica dos veces.",
+          "cambios": {
+            "incrementos": [
+              {
+                "si": [
+                  {
+                    "dato": "parto_multiple"
+                  }
+                ],
+                "importe": 1200
+              }
+            ]
+          },
+          "caso": "Nacen gemelos y ya había un hijo: la ficha da 1.200 euros por el segundo (los otros 1.500 del gemelo tercero van a la ficha del tercer hijo, 2.700 en total); la lectura alternativa daría 2.400 euros en esta misma ficha.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     },
     {
       "id": "tercerHijo",
-      "nombre": "Nacimiento del tercer hijo o hija",
+      "nombre": "Deducción por el nacimiento del tercer hijo",
       "apartados": [
         "6ter.1",
         "6ter.2",
@@ -149,13 +279,9 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
         "por_unidad": 1500,
         "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden tercero en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
+        "unidad": "hijo o hija nacido en el periodo impositivo cuyo número de orden, contado con los hijos que convivan con el contribuyente y den derecho al mínimo por descendientes en la fecha de devengo, es el tercero",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
@@ -164,21 +290,40 @@
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": 50
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa"
+              },
+              {
+                "dato": "monoparental"
+              }
+            ],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": 50,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
+        "El hijo o la hija debe nacer en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo o la hija nacido debe ser el tercero por número de orden.",
         "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
+        "El número de orden del hijo nacido se determina contando los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendientes en la fecha de devengo del impuesto.",
+        "En el cómputo se incluyen tanto los hijos naturales como los adoptivos.",
+        "Cuando concurran dos progenitores con derecho a la deducción y no opten por la tributación conjunta entre ellos, el importe que corresponde a cada uno de los que tienen derecho es del 50 % de la deducción.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas por causa de nacimiento concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "Por el tercer hijo o hija: 1.500 euros."
+          "literal": "c) Por el tercer hijo o hija: 1.500 euros."
         },
         {
           "campo": "limite_renta.individual",
@@ -186,23 +331,48 @@
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
+          "literal": "de 84.480 euros en el de tributación conjunta"
         },
         {
           "campo": "limite_renta.porcentaje_si_supera",
           "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
+        },
+        {
+          "campo": "limite_renta.incrementos[0].aumento_porcentaje",
+          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el 50 % del último párrafo del apartado 3 se aplica sobre el importe ya reducido a la mitad del apartado 4 o si ambas reducciones son alternativas.",
-          "caso": "Dos progenitores con derecho a la deducción, declaración individual y base imponible total de 60.000 euros: ¿la deducción es de 750 euros (mitad de 1.500) o de 375 euros (mitad y luego el 50 %)?"
+          "texto": "El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.",
+          "caso": "Un único progenitor con derecho a la deducción del tercer hijo: ¿deduce 1.500 euros o 750 euros?"
+        },
+        {
+          "texto": "El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.",
+          "caso": "Nacen gemelos habiendo dos hijos previos: ¿1.500 y 1.800 euros, o dos veces 1.500 euros?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "prorrateoCuandoSoloUnProgenitorTieneDerecho",
+          "pregunta": "El apartado 4 incluye el caso de que solo uno de los progenitores tenga derecho, pero no aclara si ese progenitor deduce la mitad o la totalidad.",
+          "lectura_adoptada": "El reparto al 50 % solo opera cuando concurren dos progenitores con derecho, de modo que el progenitor único con derecho deduce los 1.500 euros íntegros.",
+          "lectura_alternativa": "El 50 % se aplica a cada uno de los que tienen derecho aunque sea uno solo, de modo que el progenitor único con derecho deduce 750 euros.",
+          "cambios": {
+            "se_prorratea": true,
+            "se_prorratea_tambien_con_un_solo_progenitor": true
+          },
+          "caso": "Un único progenitor con derecho por el nacimiento de un tercer hijo: con la lectura de la ficha deduce 1.500 euros; con la literal del apartado 4 deduce 750 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     },
     {
       "id": "cuartoHijoYSiguientes",
-      "nombre": "Nacimiento del cuarto hijo o hija y siguientes",
+      "nombre": "Deducción por el nacimiento del cuarto hijo y siguientes",
       "apartados": [
         "6ter.1",
         "6ter.2",
@@ -214,13 +384,9 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
         "por_unidad": 1800,
         "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden cuarto o posterior en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
+        "unidad": "hijo o hija nacido en el periodo impositivo cuyo número de orden, contado con los hijos que convivan con el contribuyente y den derecho al mínimo por descendientes en la fecha de devengo, es el cuarto o uno posterior",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
@@ -229,21 +395,40 @@
         "conjunta": 84480,
         "incluye_umbral": true,
         "incremento_porcentaje": null,
-        "porcentaje_si_supera": 50
+        "incrementos": [
+          {
+            "si": [
+              {
+                "dato": "familia_numerosa"
+              },
+              {
+                "dato": "monoparental"
+              }
+            ],
+            "aumento_porcentaje": 20
+          }
+        ],
+        "porcentaje_si_supera": 50,
+        "desde": null,
+        "desde_incluido": true
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "condiciones": [],
+      "incrementos": [],
       "requisitos": [
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
+        "El hijo o la hija debe nacer en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "El hijo o la hija nacido debe ser el cuarto por número de orden o uno posterior.",
         "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
+        "El número de orden del hijo nacido se determina contando los hijos que convivan con el contribuyente y para los cuales se pueda aplicar el mínimo por descendientes en la fecha de devengo del impuesto.",
+        "En el cómputo se incluyen tanto los hijos naturales como los adoptivos.",
+        "Cuando concurran dos progenitores con derecho a la deducción y no opten por la tributación conjunta entre ellos, el importe que corresponde a cada uno de los que tienen derecho es del 50 % de la deducción.",
+        "La deducción es incompatible con la percepción de ayudas y prestaciones públicas por causa de nacimiento concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears."
       ],
       "evidencias": [
         {
           "campo": "cuantia.por_unidad",
-          "literal": "Por el cuarto hijo o hija y siguientes: 1.800 euros."
+          "literal": "d) Por el cuarto hijo o hija y siguientes: 1.800 euros."
         },
         {
           "campo": "limite_renta.individual",
@@ -251,344 +436,96 @@
         },
         {
           "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
+          "literal": "de 84.480 euros en el de tributación conjunta"
         },
         {
           "campo": "limite_renta.porcentaje_si_supera",
           "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
+        },
+        {
+          "campo": "limite_renta.incrementos[0].aumento_porcentaje",
+          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el 50 % del último párrafo del apartado 3 se aplica sobre el importe ya reducido a la mitad del apartado 4 o si ambas reducciones son alternativas.",
-          "caso": "Dos progenitores con derecho a la deducción, declaración individual y base imponible total de 60.000 euros: ¿la deducción es de 900 euros (mitad de 1.800) o de 450 euros (mitad y luego el 50 %)?"
+          "texto": "El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.",
+          "caso": "Un único progenitor con derecho a la deducción del cuarto hijo: ¿deduce 1.800 euros o 900 euros?"
+        },
+        {
+          "texto": "El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.",
+          "caso": "Nacen gemelos habiendo tres hijos previos: ¿1.800 euros por cada uno, o 1.800 y una cantidad distinta para el quinto?"
+        }
+      ],
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "repartoAlCincuentaSoloSiConcurrenDosProgenitores",
+          "pregunta": "El apartado 4 dice que «concurran dos progenitores con derecho ambos o solo uno de ellos» y que cada uno de los que tienen derecho aplica el 50 %, pero no aclara qué pasa cuando no hay un segundo progenitor con el que repartir.",
+          "lectura_adoptada": "La ficha prorratea siempre al 50 % (se_prorratea: true), de modo que un único progenitor con derecho deduce 900 euros del cuarto hijo.",
+          "lectura_alternativa": "El 50 % solo opera cuando concurren dos progenitores que no tributan conjuntamente; si hay un solo progenitor con derecho, este deduce la totalidad de los 1.800 euros.",
+          "cambios": {
+            "se_prorratea": false,
+            "condiciones": [
+              {
+                "tipo": "prorrateo",
+                "porcentaje": 50,
+                "si": [
+                  "concurren dos progenitores con derecho a la deducción o solo uno de ellos y no optan por la tributación conjunta"
+                ]
+              }
+            ]
+          },
+          "caso": "Familia monoparental de hecho: una única progenitora con derecho por el cuarto hijo nacido. Con la ficha deduce 900 euros (la mitad de 1.800); con la lectura alternativa deduce 1.800 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
-    },
-    {
-      "id": "primerHijoFamiliasNumerosasOMonoparentales",
-      "nombre": "Primer hijo o hija en familia numerosa o monoparental",
-      "apartados": [
-        "6ter.1",
-        "6ter.2",
-        "6ter.3",
-        "6ter.4",
-        "6ter.8"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "por_unidad": 900,
-        "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden primero en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 52800,
-        "conjunta": 84480,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 20,
-        "porcentaje_si_supera": 50
-      },
-      "se_prorratea": true,
-      "ejercicios": null,
-      "requisitos": [
-        "El contribuyente debe ser familia numerosa o familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.",
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
-        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.por_unidad",
-          "literal": "Por el primer hijo o hija: 900 euros."
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
-        },
-        {
-          "campo": "limite_renta.incremento_porcentaje",
-          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
-        },
-        {
-          "campo": "limite_renta.porcentaje_si_supera",
-          "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
-        }
-      ],
-      "dudas": [
-        {
-          "texto": "El texto no concreta desde qué momento del periodo impositivo debe acreditarse la condición de familia numerosa o monoparental.",
-          "caso": "Familia que obtiene el título de familia numerosa en diciembre del año del nacimiento: ¿se aplica el límite incrementado del 20 %? "
-        }
-      ]
-    },
-    {
-      "id": "segundoHijoFamiliasNumerosasOMonoparentales",
-      "nombre": "Segundo hijo o hija en familia numerosa o monoparental",
-      "apartados": [
-        "6ter.1",
-        "6ter.2",
-        "6ter.3",
-        "6ter.4",
-        "6ter.8"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "por_unidad": 1200,
-        "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden segundo en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 52800,
-        "conjunta": 84480,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 20,
-        "porcentaje_si_supera": 50
-      },
-      "se_prorratea": true,
-      "ejercicios": null,
-      "requisitos": [
-        "El contribuyente debe ser familia numerosa o familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.",
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
-        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.por_unidad",
-          "literal": "Por el segundo hijo o hija: 1.200 euros."
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
-        },
-        {
-          "campo": "limite_renta.incremento_porcentaje",
-          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
-        },
-        {
-          "campo": "limite_renta.porcentaje_si_supera",
-          "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
-        }
-      ],
-      "dudas": []
-    },
-    {
-      "id": "tercerHijoFamiliasNumerosasOMonoparentales",
-      "nombre": "Tercer hijo o hija en familia numerosa o monoparental",
-      "apartados": [
-        "6ter.1",
-        "6ter.2",
-        "6ter.3",
-        "6ter.4",
-        "6ter.8"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "por_unidad": 1500,
-        "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden tercero en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 52800,
-        "conjunta": 84480,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 20,
-        "porcentaje_si_supera": 50
-      },
-      "se_prorratea": true,
-      "ejercicios": null,
-      "requisitos": [
-        "El contribuyente debe ser familia numerosa o familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.",
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
-        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.por_unidad",
-          "literal": "Por el tercer hijo o hija: 1.500 euros."
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
-        },
-        {
-          "campo": "limite_renta.incremento_porcentaje",
-          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
-        },
-        {
-          "campo": "limite_renta.porcentaje_si_supera",
-          "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
-        }
-      ],
-      "dudas": []
-    },
-    {
-      "id": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
-      "nombre": "Cuarto hijo o hija y siguientes en familia numerosa o monoparental",
-      "apartados": [
-        "6ter.1",
-        "6ter.2",
-        "6ter.3",
-        "6ter.4",
-        "6ter.8"
-      ],
-      "encaja": true,
-      "motivo_no_encaja": null,
-      "cuantia": {
-        "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "por_unidad": 1800,
-        "tope": null,
-        "unidad": "hijo o hija nacido en el periodo impositivo que ocupa el número de orden cuarto o posterior en el cómputo de los hijos convivientes con derecho al mínimo por descendientes",
-        "tope_cuota_porcentaje": null
-      },
-      "limite_renta": {
-        "magnitud": "base imponible total",
-        "individual": 52800,
-        "conjunta": 84480,
-        "incluye_umbral": true,
-        "incremento_porcentaje": 20,
-        "porcentaje_si_supera": 50
-      },
-      "se_prorratea": true,
-      "ejercicios": null,
-      "requisitos": [
-        "El contribuyente debe ser familia numerosa o familia monoparental de las previstas en el artículo 7.7 de la Ley 8/2018, de 31 de julio.",
-        "El hijo o la hija debe haber nacido en el periodo impositivo y dar derecho a la aplicación del mínimo por descendientes del artículo 58 de la Ley 35/2006.",
-        "El hijo o la hija debe convivir con el contribuyente en la fecha de devengo del impuesto.",
-        "Se computan tanto los hijos naturales como los adoptivos.",
-        "El contribuyente debe haber sido residente fiscal en las Illes Balears el ejercicio anterior al del nacimiento.",
-        "No puede percibirse ayudas ni prestaciones públicas concedidas u otorgadas por la Comunidad Autónoma de las Illes Balears por causa de nacimiento."
-      ],
-      "evidencias": [
-        {
-          "campo": "cuantia.por_unidad",
-          "literal": "Por el cuarto hijo o hija y siguientes: 1.800 euros."
-        },
-        {
-          "campo": "limite_renta.individual",
-          "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"
-        },
-        {
-          "campo": "limite_renta.conjunta",
-          "literal": "84.480 euros en el de tributación conjunta"
-        },
-        {
-          "campo": "limite_renta.incremento_porcentaje",
-          "literal": "los límites de renta a los que hace referencia la letra b) anterior se incrementarán un 20 %"
-        },
-        {
-          "campo": "limite_renta.porcentaje_si_supera",
-          "literal": "tendrán derecho a aplicar el 50 % de la deducción correspondiente"
-        }
-      ],
-      "dudas": []
     }
   ],
   "apartados_no_formalizados": [
     {
       "apartado": "6ter.5",
-      "motivo": "Fija una regla de cálculo que combina dos importes (la mitad de la deducción de cada progenitor según sus hijos preexistentes y, en conjunta, la suma de lo que correspondería a cada uno en individual); no es un importe fijo, un porcentaje, una escala ni un tipo medio aplicable a una magnitud."
+      "motivo": "La regla exige sumar la mitad de la deducción que correspondería a cada progenitor según el número de hijos preexistente de cada uno; no es expresable con un importe único ni con un tope por unidad, porque el resultado es una suma de dos mitades calculadas con números de orden distintos."
     },
     {
       "apartado": "6ter.6",
-      "motivo": "Regula la solicitud del abono anticipado de la deducción y su regularización al presentar la declaración; no contiene cuantía ni límite de renta."
+      "motivo": "Regula la solicitud de abono anticipado de la deducción y su regularización, sin fijar cuantía ni límite comprobable."
     },
     {
       "apartado": "6ter.7",
-      "motivo": "Regula la prioridad de esta deducción frente a otras autonómicas y el abono del importe no deducible por insuficiencia de cuota; no contiene cuantía ni límite de renta."
+      "motivo": "Establece la prioridad de aplicación frente a otras deducciones autonómicas y el abono del importe no deducido por insuficiencia de cuota; es una regla de aplicación que se integra con el resto de deducciones."
     },
     {
       "apartado": "6ter.9",
-      "motivo": "Califica la renta imputable de los apartados 6 y 7 como prestación pública por nacimiento a efectos del artículo 7.h) de la Ley 35/2006; no establece cuantía ni límite."
+      "motivo": "Califica como prestación pública por nacimiento la renta imputable derivada de los apartados 6 y 7, a efectos del artículo 7.h) de la Ley 35/2006; no contiene regla de cuantía ni de límite."
     }
   ],
-  "reparaciones": 0,
+  "reparaciones": 1,
   "casos_ciegos": [
-    "example : primerHijo.importe { baseImponible := euros 52800 } = euros 900 := by decide",
-    "example : primerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 450 := by decide",
-    "example : primerHijo.importe { baseImponible := euros 84480, conjunta := true } = euros 900 := by decide",
-    "example : primerHijo.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide",
-    "example : segundoHijo.importe { baseImponible := euros 52800 } = euros 1200 := by decide",
-    "example : segundoHijo.importe { baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 600 := by decide",
-    "example : segundoHijo.importe { baseImponible := euros 40000, compartida := true } = euros 600 := by decide",
-    "example : segundoHijo.importe { baseImponible := euros 40000, requisitos := false } = euros 0 := by decide",
-    "example : tercerHijo.importe { baseImponible := euros 52800 } = euros 1500 := by decide",
-    "example : tercerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 750 := by decide",
-    "example : tercerHijo.importe { baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide",
-    "example : tercerHijo.importe { baseImponible := euros 35000, compartida := true } = euros 750 := by decide",
-    "example : cuartoHijoYSiguientes.importe { baseImponible := euros 52800 } = euros 1800 := by decide",
-    "example : cuartoHijoYSiguientes.importe { baseImponible := euros 52800, unidades := 3 } = euros 5400 := by decide",
-    "example : cuartoHijoYSiguientes.importe { baseImponible := euros 84480, unidades := 2, conjunta := true } = euros 3600 := by decide",
-    "example : cuartoHijoYSiguientes.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2 } = euros 1800 := by decide",
-    "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 900 := by decide",
-    "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 450 := by decide",
-    "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 60000 } = euros 900 := by decide",
-    "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide",
-    "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 1200 := by decide",
-    "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 600 := by decide",
-    "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, conjunta := true } = euros 1200 := by decide",
-    "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 70000, compartida := true } = euros 300 := by decide",
-    "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, conjunta := true } = euros 1500 := by decide",
-    "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 750 := by decide",
-    "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 60000, compartida := true } = euros 750 := by decide",
-    "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 30000, requisitos := false } = euros 0 := by decide",
-    "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 1800 := by decide",
-    "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, unidades := 2, conjunta := true } = euros 3600 := by decide",
-    "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1, unidades := 2 } = euros 1800 := by decide",
-    "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 40000, compartida := true } = euros 900 := by decide"
+    "example : primerHijo.importe { hijos := 1, baseImponible := euros 52800 } = euros 900 := by decide",
+    "example : primerHijo.importe { hijos := 1, baseImponible := eurosConCentimos 52800 1 } = euros 450 := by decide",
+    "example : primerHijo.importe { hijos := 1, baseImponible := euros 40000, compartida := true } = euros 450 := by decide",
+    "example : primerHijo.importe { hijos := 1, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide",
+    "example : segundoHijo.importe { hijos := 2, monoparental := true, baseImponible := euros 63360 } = euros 1200 := by decide",
+    "example : segundoHijo.importe { hijos := 2, monoparental := true, baseImponible := eurosConCentimos 63360 1 } = euros 600 := by decide",
+    "example : segundoHijo.importe { hijos := 2, baseImponible := euros 60000 } = euros 600 := by decide",
+    "example : segundoHijo.importe { hijos := 2, baseImponible := euros 30000, compartida := true } = euros 600 := by decide",
+    "example : tercerHijo.importe { hijos := 3, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide",
+    "example : tercerHijo.importe { hijos := 3, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 750 := by decide",
+    "example : tercerHijo.importe { hijos := 3, familiaNumerosa := true, baseImponible := euros 63360 } = euros 1500 := by decide",
+    "example : tercerHijo.importe { hijos := 3, baseImponible := euros 30000, compartida := true } = euros 750 := by decide",
+    "example : cuartoHijoYSiguientes.importe { hijos := 4, baseImponible := eurosConCentimos 52800 1 } = euros 900 := by decide",
+    "example : cuartoHijoYSiguientes.importe { hijos := 4, familiaNumerosa := true, baseImponible := euros 101376, conjunta := true } = euros 1800 := by decide",
+    "example : cuartoHijoYSiguientes.importe { hijos := 5, baseImponible := euros 50000, unidades := 2, conjunta := true } = euros 3600 := by decide",
+    "example : cuartoHijoYSiguientes.importe { hijos := 4, baseImponible := euros 45000, compartida := true } = euros 900 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 32,
-      "coinciden": 32,
+      "casos": 16,
+      "coinciden": 16,
       "discrepan": 0,
       "veredictos": []
     }

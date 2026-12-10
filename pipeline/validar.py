@@ -22,6 +22,31 @@ from comun import RAIZ, normalizar, precepto
 from normas import NORMAS
 
 
+UNI = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez",
+       "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho",
+       "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco",
+       "veintiséis", "veintisiete", "veintiocho", "veintinueve"]
+DEC = {30: "treinta", 40: "cuarenta", 50: "cincuenta", 60: "sesenta", 70: "setenta", 80: "ochenta",
+       90: "noventa"}
+
+
+def en_letras(n: int) -> list[str]:
+    """«36» → «treinta y seis» (y variantes «un»/«una»), para cifras de 0 a 100."""
+    if n < 30:
+        base = UNI[n]
+    elif n == 100:
+        return ["cien"]
+    elif n < 100:
+        d, u = divmod(n, 10)
+        base = DEC[d * 10] + (f" y {UNI[u]}" if u else "")
+    else:
+        return []
+    out = {base}
+    if base.endswith("uno"):
+        out |= {base[:-1], base[:-1] + "a"}
+    return sorted(out)
+
+
 def formas(valor: float, porcentaje: bool) -> list[str]:
     """Cómo puede aparecer un número en el texto del BOE."""
     entero = float(valor).is_integer()
@@ -33,15 +58,23 @@ def formas(valor: float, porcentaje: bool) -> list[str]:
         dec = f"{valor:.2f}".split(".")[1].rstrip("0") or "0"
         dec2 = f"{valor:.2f}".split(".")[1]
         base = {f"{ent},{dec}", f"{miles},{dec}", f"{ent},{dec2}", f"{miles},{dec2}"}
-    letras = {100: ["cien por cien", "ciento por ciento", "cien por ciento"], 50: ["la mitad"]}
+    letras = {100: ["cien por cien", "ciento por ciento", "cien por ciento", "doble", "duplic"],
+              50: ["la mitad"], 200: ["triple", "triplic"]}
+    if entero:
+        base |= set(en_letras(ent))
     if porcentaje:
         return sorted(base | set(letras.get(ent, []) if entero else []))
     return sorted(base | ({f"{miles},00", f"{ent},00"} if entero else set()))
 
 
 def contiene_numero(literal: str, valor: float, porcentaje: bool) -> bool:
+    low = literal.lower()
     for f in formas(valor, porcentaje):
-        if re.search(rf"(?<![\d.,]){re.escape(f)}(?![\d]|[.,]\d)", literal):
+        if f[0].isdigit():
+            if re.search(rf"(?<![\d.,]){re.escape(f)}(?![\d]|[.,]\d)", literal):
+                return True
+        elif re.search(rf"(?<![a-záéíóúñ])(?<!y ){re.escape(f)}(?![a-záéíóúñ])(?! y )", low) or \
+                (f in ("duplic", "triplic") and f in low):
             return True
     return False
 
@@ -63,6 +96,23 @@ def campos_numericos(d: dict) -> list[tuple[str, float, bool]]:
     for k in ("individual", "conjunta", "desde"):
         if lr.get(k) is not None:
             out.append((f"limite_renta.{k}", lr[k], False))
+    for gi, g in enumerate(d.get("condiciones") or []):
+        for ci, c in enumerate(g or []):
+            if c.get("dato") not in ("familia_numerosa", "familia_numerosa_especial", "monoparental") \
+                    and c.get("valor") is not None:
+                out.append((f"condiciones[{gi}][{ci}].valor", c["valor"],
+                            c.get("dato") == "grado_discapacidad"))
+    for ii, inc in enumerate(lr.get("incrementos") or []):
+        if inc.get("aumento_porcentaje") is not None:
+            out.append((f"limite_renta.incrementos[{ii}].aumento_porcentaje",
+                        inc["aumento_porcentaje"], True))
+        for ci, c in enumerate(inc.get("si") or []):
+            if c.get("dato") not in ("familia_numerosa", "familia_numerosa_especial", "monoparental") \
+                    and c.get("valor") is not None:
+                out.append((f"limite_renta.incrementos[{ii}].si[{ci}].valor", c["valor"], False))
+    for ii, inc in enumerate(d.get("incrementos") or []):
+        if inc.get("aumento_porcentaje") is not None:
+            out.append((f"incrementos[{ii}].aumento_porcentaje", inc["aumento_porcentaje"], True))
     for i, y in enumerate(d.get("ejercicios") or []):
         out.append((f"ejercicios[{i}]", y, True))
     for k in ("incremento_porcentaje", "porcentaje_si_supera"):
@@ -106,6 +156,13 @@ def validar_articulo(clave_norma: str, ficha: dict, ids: set[str]) -> list[str]:
             cubiertos.add(a)
             if a not in citables:
                 fallos.append(f"G3 {pre}: apartado {a} no existe (citables: {sorted(citables)})")
+        # G1 condiciones e incrementos legibles
+        if d.get("encaja"):
+            try:
+                from modelo import de_json
+                de_json(d)
+            except (ValueError, KeyError, TypeError) as e:
+                fallos.append(f"G1 {pre}: ficha ilegible ({e})")
         # G2
         evid = d.get("evidencias") or []
         for e in evid:
@@ -139,6 +196,10 @@ def validar_articulo(clave_norma: str, ficha: dict, ids: set[str]) -> list[str]:
         nums = [h for h in hastas if h is not None]
         if nums != sorted(nums) or (hastas and hastas[-1] is not None and c.get("tipo") == "escala"):
             fallos.append(f"G4 {pre}: tramos no crecientes o sin tramo final abierto")
+        if d.get("encaja") and lr.get("incremento_porcentaje") is not None and not d.get("condiciones"):
+            fallos.append(f"G6 {pre}: `incremento_porcentaje` sin colectivo: si el límite sube para un "
+                          "colectivo, ponlo en `limite_renta.incrementos` de la MISMA ficha (con su "
+                          "condición en `si`) y deja `incremento_porcentaje` en null")
         if not d.get("encaja") and not (d.get("motivo_no_encaja") or "").strip():
             fallos.append(f"G4 {pre}: no encaja y no dice por qué")
     for a in sorted(citables - cubiertos):
