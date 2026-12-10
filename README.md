@@ -53,6 +53,7 @@ Textos de [legalize-es](https://github.com/legalize-dev/legalize-es) fijados a u
 Reglamentos del Congreso y del Senado…).
 
 Reglas y forma de trabajar: [`AGENTS.md`](AGENTS.md). Ejemplo de referencia: `LeyEspanola/CE/TituloX.lean`.
+Plan maestro (qué está hecho, qué queda y cómo se reparte en paralelo): [`PLAN.md`](PLAN.md).
 Hoja de ruta de aplicaciones del IRPF: [`ROADMAP.md`](ROADMAP.md).
 
 ## Landing y explorador web
