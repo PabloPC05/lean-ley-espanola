@@ -1,0 +1,164 @@
+{
+  "articulo": "7ter",
+  "deducciones": [
+    {
+      "id": "gastosViviendaYTransporteTope2000",
+      "nombre": "Gastos de vivienda y transporte interinsular de personal de difícil cobertura (límite 2.000)",
+      "apartados": [
+        "7ter.1",
+        "7ter.2",
+        "7ter.3",
+        "7ter.4"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 2000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente percibe el complemento de difícil o de muy difícil cobertura, conforme a la legislación del sector público autonómico, durante todo el periodo impositivo o más de la mitad de este.",
+        "También tiene derecho quien ocupe un puesto de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.",
+        "Los gastos deducibles son los de adquisición, construcción o alquiler de la vivienda en las Illes Balears o los de transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción, solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda adquirida o construida.",
+        "Si hay destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "el límite máximo de la deducción es de 2.000 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en el de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice cuál de los dos límites del apartado 3 se aplica a quien cumple a la vez el umbral de 33.000 euros individuales y el de 52.800 euros individuales.",
+          "caso": "Base imponible total individual de 30.000 euros: cumple el umbral del límite de 2.000 y también el del límite de 1.000, y el precepto no fija preferencia entre ambos."
+        }
+      ]
+    },
+    {
+      "id": "gastosViviendaYTransporteTope1000",
+      "nombre": "Gastos de vivienda y transporte interinsular de personal de difícil cobertura (límite 1.000)",
+      "apartados": [
+        "7ter.1",
+        "7ter.2",
+        "7ter.3",
+        "7ter.4"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 40,
+        "base_maxima": null,
+        "tope_individual": 1000,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente percibe el complemento de difícil o de muy difícil cobertura, conforme a la legislación del sector público autonómico, durante todo el periodo impositivo o más de la mitad de este.",
+        "También tiene derecho quien ocupe un puesto de la Policía Nacional o de la Guardia Civil con destino efectivo en las Illes Balears durante todo el periodo impositivo o más de la mitad de este.",
+        "Los gastos deducibles son los de adquisición, construcción o alquiler de la vivienda en las Illes Balears o los de transporte aéreo o marítimo interinsular.",
+        "En el supuesto de adquisición o construcción, el inmueble debe constituir la vivienda habitual del contribuyente.",
+        "En el supuesto de adquisición o construcción, solo son deducibles los intereses inherentes a los préstamos con garantía hipotecaria de la vivienda adquirida o construida.",
+        "Si hay destino en diferentes islas en un mismo periodo impositivo, los límites máximos de la deducción se prorratean en función de los días de destino en cada isla."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "correspondiente al 40 % de los gastos satisfechos durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "el límite máximo de la deducción es de 1.000 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere el importe de 52.800 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 84.480 euros en el de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si este límite de 1.000 euros sustituye al de 2.000 euros cuando el contribuyente cumple los dos umbrales de renta.",
+          "caso": "Base imponible total individual de 30.000 euros con 6.000 euros de gastos: el 40 % son 2.400 euros y el texto no aclara si el tope aplicable es 2.000 o 1.000."
+        },
+        {
+          "texto": "El apartado 5 corrige los límites máximos del apartado 3 en un 30 % para destino en Mallorca o en Formentera y los prorratea por días si el destino es en varias islas, ajuste que esta ficha no recoge.",
+          "caso": "Guardia Civil destinado en Mallorca con base imponible total de 50.000 euros: el límite sería 700 euros (1.000 reducido un 30 %) en lugar de 1.000."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "7ter.5",
+      "motivo": "Modifica los límites máximos del apartado 3 según la isla de destino: los reduce un 30 % para Mallorca y los incrementa un 30 % para Formentera, y los prorratea por días si el destino es en varias islas en el mismo periodo impositivo. Es un ajuste porcentual del tope que depende de la isla y de los días, y el esquema de cuantía no tiene campo para un tope corregido de ese modo."
+    }
+  ],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 2000 := by decide",
+    "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 1200 := by decide",
+    "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 5500, baseImponible := euros 52800, conjunta := true } = euros 2000 := by decide",
+    "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 8000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide",
+    "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 1000 := by decide",
+    "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 2000, baseImponible := euros 40000 } = euros 800 := by decide",
+    "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := euros 84480, conjunta := true } = euros 1000 := by decide",
+    "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

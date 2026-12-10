@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Paso 1 del pipeline: el modelo extrae una ficha JSON por deducción de cada artículo.
+
+  python3 pipeline/extraer.py balears 3 3bis 4 4bis ...
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from comun import RAIZ, json_de, precepto, preguntar
+from normas import NORMAS
+from validar import validar_articulo
+
+REPARAR = """Tu respuesta anterior fue este JSON:
+
+{JSON}
+
+Un comprobador automático ha encontrado estos fallos:
+
+{FALLOS}
+
+Corrige SOLO lo que señalan (copia las evidencias carácter a carácter del texto, añade los apartados
+que faltan, pon `encaja: false` con su motivo si la cifra no está en el texto) y devuelve el JSON
+completo corregido, sin nada más."""
+
+PROMPT = (RAIZ / "pipeline" / "prompts" / "extraer.md").read_text(encoding="utf-8")
+
+
+OBSERVAR = """Un árbitro que comparó tu ficha anterior con casos calculados a mano ha visto estos errores.
+Tenlos en cuenta al hacer la ficha de nuevo:
+
+{OBS}"""
+
+
+def extraer(clave_norma: str, articulo: str, usar_cache: bool = True, thinking: str = "low",
+            observaciones: str = "") -> dict:
+    n = NORMAS[clave_norma]
+    p = precepto(RAIZ / n["fuente"], articulo)
+    prompt = (PROMPT.replace("{ARTICULO}", articulo)
+              .replace("{APARTADOS}", ", ".join(f'"{a}"' for a in p.apartados()))
+              .replace("{COMUNIDAD}", n["comunidad"]).replace("{NORMA}", n["titulo"])
+              .replace("{TEXTO}", p.texto))
+    if observaciones:
+        prompt += "\n\n" + OBSERVAR.replace("{OBS}", observaciones)
+    resp = preguntar(prompt, f"extraer-{clave_norma}-{articulo}", thinking=thinking,
+                     usar_cache=usar_cache)
+    ficha = json_de(resp)
+    ficha["articulo"] = articulo
+    ficha["reparaciones"] = 0
+    for intento in range(2):
+        fallos = validar_articulo(clave_norma, ficha, set())
+        if not fallos:
+            break
+        print(f"  {articulo}: reparación {intento + 1} por {len(fallos)} fallos", file=sys.stderr)
+        anterior = {k: v for k, v in ficha.items() if k != "reparaciones"}
+        reparar = (prompt + "\n\n" + REPARAR.replace("{JSON}", json.dumps(anterior, ensure_ascii=False))
+                   .replace("{FALLOS}", "\n".join(f"- {x}" for x in fallos)))
+        resp = preguntar(reparar, f"reparar-{clave_norma}-{articulo}", thinking=thinking,
+                         usar_cache=usar_cache)
+        n_rep = ficha["reparaciones"] + 1
+        ficha = json_de(resp)
+        ficha["articulo"] = articulo
+        ficha["reparaciones"] = n_rep
+    return ficha
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("norma")
+    ap.add_argument("articulos", nargs="+")
+    ap.add_argument("--sin-cache", action="store_true")
+    ap.add_argument("--thinking", default="low")
+    a = ap.parse_args()
+    destino = RAIZ / "pipeline" / "fichas" / a.norma
+    destino.mkdir(parents=True, exist_ok=True)
+    for art in a.articulos:
+        try:
+            f = extraer(a.norma, art, not a.sin_cache, a.thinking)
+        except (ValueError, json.JSONDecodeError) as e:
+            print(f"{art}: respuesta sin JSON válido ({e})", file=sys.stderr)
+            continue
+        (destino / f"{art}.json").write_text(json.dumps(f, ensure_ascii=False, indent=2) + "\n",
+                                             encoding="utf-8")
+        print(f"{art}: {len(f.get('deducciones', []))} fichas")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

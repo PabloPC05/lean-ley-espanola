@@ -1,0 +1,87 @@
+{
+  "articulo": "5.Trece",
+  "deducciones": [
+    {
+      "id": "climatizacionYACSrenovablesViviendaHabitual",
+      "nombre": "Inversión en climatización y agua caliente sanitaria con energías renovables en la vivienda habitual",
+      "apartados": [
+        "5.Trece.1",
+        "5.Trece.2",
+        "5.Trece.3",
+        "5.Trece.4"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 5,
+        "base_maxima": null,
+        "tope_individual": 280,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La instalación debe realizarse en la vivienda habitual del contribuyente.",
+        "Los sistemas de climatización y/o agua caliente sanitaria deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+        "La instalación debe destinarse exclusivamente al autoconsumo.",
+        "La base son las cantidades efectivamente satisfechas en el ejercicio por la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
+        "El pago debe hacerse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito a instaladores habilitados que realicen la instalación.",
+        "No dan derecho a deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas en edificios aprobado por Real decreto 1027/2007.",
+        "El titular o empresa que registró la instalación recibe un código de verificación de la instalación.",
+        "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que se sufragó la instalación debe aportarse a través de la OVI el presupuesto analizado, la factura o facturas del instalador habilitado y los justificantes de pago por la totalidad del coste.",
+        "En las inversiones de comunidades de propietarios debe aportarse además un certificado del representante legal de la comunidad con las aportaciones económicas de cada comunero.",
+        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo y en edificios en propiedad horizontal el representante legal de la comunidad o persona autorizada.",
+        "En edificios de viviendas en propiedad horizontal de nueva construcción o con sustitución de equipos de generación térmica por otros renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios.",
+        "Debe constar en la declaración tributaria la referencia al código de la instalación proporcionado por la OVI en el certificado de registro."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "podrán deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con un límite de 280 euros por sujeto pasivo"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto limita la deducción a 280 euros «por sujeto pasivo» pero no aclara si en tributación conjunta ese límite se aplica una sola vez a la unidad familiar o una vez por cada cónyuge que sea sujeto pasivo.",
+          "caso": "Matrimonio en declaración conjunta que instala paneles solares y paga 12.000 euros: si el tope es único la deducción es de 280 euros; si es por sujeto pasivo, podría llegar a 560 euros."
+        },
+        {
+          "texto": "En propiedad horizontal el texto atribuye a cada propietario la deducción «en el porcentaje que le corresponda en la comunidad de propietarios», sin decir si ese porcentaje es el coeficiente de participación ni cómo se coordina con el certificado de aportaciones de cada comunero.",
+          "caso": "Comunidad con dos vecinos que aportan 3.000 y 1.000 euros pero cuyo coeficiente de participación es 50 %/50 %: según se use la aportación certificada o el coeficiente, la base de cada uno cambia y con ella la deducción."
+        },
+        {
+          "texto": "La base se define por las cantidades satisfechas «en el ejercicio», sin precisar el tratamiento de instalaciones cuyo pago se fracciona entre varios períodos impositivos.",
+          "caso": "Instalación de 6.000 euros pagada 3.000 euros en 2024 y 3.000 euros en 2025: el texto no aclara si se deduce en cada año lo pagado en él o si la deducción se difiere al ejercicio de finalización."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 3200 } = euros 160 := by decide",
+    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := eurosConCentimos 5600 20 } = euros 280 := by decide",
+    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 2500, conjunta := true } = euros 125 := by decide",
+    "example : climatizacionYACSrenovablesViviendaHabitual.importe { gasto := euros 4800, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

@@ -1,0 +1,87 @@
+{
+  "articulo": "4ter",
+  "deducciones": [
+    {
+      "id": "descendientesEstudiosSuperioresFueraDeLaIsla",
+      "nombre": "Deducción por descendientes que cursan estudios superiores fuera de la isla de residencia",
+      "apartados": [
+        "4ter.1",
+        "4ter.2",
+        "4ter.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1800,
+        "tope": null,
+        "unidad": "descendente que depende económicamente del contribuyente y cursa estudios superiores fuera de la isla del archipiélago balear en que está su residencia habitual",
+        "tope_cuota_porcentaje": 50
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El descendiente debe depender económicamente del contribuyente.",
+        "El descendiente debe cursar estudios universitarios, enseñanzas artísticas superiores, formación profesional de grado superior, enseñanzas profesionales de artes plásticas y diseño de grado superior, enseñanzas deportivas de grado superior o cualquier otro estudio considerado educación superior por la legislación orgánica estatal en materia de educación.",
+        "Los estudios deben cursarse fuera de la isla del archipiélago balear en la que se encuentra la residencia habitual del contribuyente.",
+        "Solo se tienen en cuenta los descendientes que a su vez dan derecho al mínimo por descendientes del artículo 58 de la Ley 35/2006.",
+        "Los estudios deben completar un curso académico o un mínimo de treinta créditos.",
+        "El descendiente que genera el derecho no debe obtener durante el ejercicio rentas superiores a 8.000 euros."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "una deducción de 1.800 euros por cada descendente"
+        },
+        {
+          "campo": "cuantia.tope_cuota_porcentaje",
+          "literal": "con el límite del 50 % de la cuota íntegra autonómica"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "sea superior a 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "o a 52.800 en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si los 8.000 euros de rentas del descendiente se refieren a rentas brutas o netas, ni si incluyen rendimientos exentos.",
+          "caso": "Descendiente con 7.500 euros de rendimientos netos y 9.000 brutos: según el criterio, se pierde o se mantiene la deducción."
+        },
+        {
+          "texto": "El texto no aclara cómo se reparte la deducción cuando los ascendientes tributan de forma conjunta, ya que el prorrateo solo se prevé para tributación individual.",
+          "caso": "Dos ascendientes que conviven con el descendiente y tributan conjuntamente: no se sabe si la deducción es única o duplicada."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 10000, unidades := 2 } = euros 3600 := by decide",
+    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 52800 1, cuotaIntegraAutonomica := euros 20000, unidades := 2, conjunta := true } = euros 0 := by decide",
+    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 22000, cuotaIntegraAutonomica := euros 3000 } = euros 1500 := by decide",
+    "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 6000, compartida := true } = euros 900 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

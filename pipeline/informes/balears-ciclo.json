@@ -1,0 +1,353 @@
+[
+  {
+    "articulo": "3",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "3bis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 16,
+        "coinciden": 16,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "3quater",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 0,
+        "coinciden": 0,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "3quinquies",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "3sexties",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "3ter",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 16,
+        "coinciden": 16,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4bis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4quater",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 16,
+        "coinciden": 16,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4quinquies",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4sexties",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "4ter",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5bis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5quater",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5quinquies",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5sexties",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5ter",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 12,
+        "coinciden": 12,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6bis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 16,
+        "coinciden": 16,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6quater",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 48,
+        "coinciden": 48,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6quinquies",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6sexties",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "6ter",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 32,
+        "coinciden": 32,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "7",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "7bis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "7ter",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  }
+]

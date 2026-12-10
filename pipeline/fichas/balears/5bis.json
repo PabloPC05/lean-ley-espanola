@@ -1,0 +1,138 @@
+{
+  "articulo": "5bis",
+  "deducciones": [
+    {
+      "id": "donacionesMecenazgoCultural",
+      "nombre": "Deducción por donaciones y mecenazgo cultural, científico y de desarrollo tecnológico",
+      "apartados": [
+        "5bis.1",
+        "5bis.2",
+        "5bis.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Las donaciones, cesiones de uso o comodatos y los convenios de colaboración empresarial deben efectuarse de acuerdo con lo que dispone la Ley 3/2015, de 23 de marzo.",
+        "Cuando la cesión de uso o el contrato de comodato tenga una duración inferior a un año, la deducción debe prorratearse en función del número de días del periodo anual.",
+        "Cuando la duración de la cesión de uso o del comodato sea superior a un año, la deducción no puede aplicarse a más de tres ejercicios."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "Se establece una deducción del 15 % de las cuantías en que se valoren las donaciones"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no exceda de la cuantía de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el límite de 660 euros por ejercicio se aplica al importe ya prorrateado por días o al importe íntegro de la donación o cesión.",
+          "caso": "Comodato de seis meses por el que se valora una cesión de 8.000 euros: el 15 % son 1.200 euros; si primero se prorratea por 182 días la base baja a 3.989,04 euros y la deducción a 598,36 euros, sin alcanzar el tope; si se prorratea después, la deducción de 1.200 euros queda limitada a 660 euros y el prorrateo daría 329,05 euros."
+        },
+        {
+          "texto": "El texto no precisa si los tres ejercicios a los que puede aplicarse una cesión de más de un año han de ser consecutivos ni si el límite de 660 euros es por cada uno de ellos.",
+          "caso": "Comodato de cinco años sobre un inmueble: no se resuelve si el contribuyente puede elegir tres ejercicios no consecutivos y si en cada uno deduce hasta 660 euros o si ese tope se reparte entre los tres."
+        }
+      ]
+    },
+    {
+      "id": "donacionesMecenazgoAdministracionAutonomica",
+      "nombre": "Deducción por mecenazgo a favor de la Administración de la comunidad autónoma y sus entidades instrumentales",
+      "apartados": [
+        "5bis.4"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 25,
+        "base_maxima": null,
+        "tope_individual": 1200,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El beneficiario del mecenazgo debe ser la Administración de la comunidad autónoma de las Illes Balears o cualquiera de las entidades instrumentales a que hace referencia la letra b) del artículo 4.1 de la Ley 3/2015.",
+        "El proyecto o la actividad cultural objeto del mecenazgo debe constituir un proyecto propio de la Administración de la comunidad autónoma o de sus entidades instrumentales.",
+        "No resultan aplicables los límites relativos a la base imponible del apartado 3 del artículo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "se establece una deducción del 25% de las cuantías de las donaciones dinerarias"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "el límite máximo de la deducción aplicable será de 1.200 euros por ejercicio"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto remite al «resto de las condiciones del apartado 2» sin concretar si entre ellas está el prorrateo por días y la limitación a tres ejercicios, y esa remisión condiciona la cuantía cuando la cesión no es anual.",
+          "caso": "Donación dineraria a un ente instrumental de la comunidad autónoma de 6.000 euros: si solo se aplica el 25 % con el tope de 1.200 euros, la deducción es 1.200 euros; si además se prorratea por días del periodo, la cifra cambia."
+        },
+        {
+          "texto": "El texto no indica si la deducción del 25 % es acumulable con la del 15 % del apartado 1 sobre las mismas cuantías o si las sustituye.",
+          "caso": "Donación de 5.000 euros a la Administración autonómica: no se resuelve si el contribuyente deduce 1.200 euros (25 %, con su tope) o puede sumar además el 15 % del apartado 1 hasta 660 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : donacionesMecenazgoCultural.importe { gasto := euros 4000, baseImponible := euros 33000 } = euros 600 := by decide",
+    "example : donacionesMecenazgoCultural.importe { gasto := euros 4000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide",
+    "example : donacionesMecenazgoCultural.importe { gasto := euros 5000, baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide",
+    "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 3000, baseImponible := euros 100000 } = euros 750 := by decide",
+    "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 6000, baseImponible := euros 40000 } = euros 1200 := by decide",
+    "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 4800, baseImponible := euros 60000 } = euros 1200 := by decide",
+    "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 5000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

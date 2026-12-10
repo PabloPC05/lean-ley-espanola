@@ -1,0 +1,12 @@
+{
+  "total": 273,
+  "detectados": 267,
+  "sobreviven": [
+    "5.Veintidós/adecuacionInmuebleVacioParaArrendamiento: topePorUnidad+1€ (falta un caso que lo pruebe)",
+    "5.Veintidós/adecuacionInmuebleVacioParaArrendamiento: topePorUnidad-1€ (falta un caso que lo pruebe)",
+    "5.Veintidós/adecuacionInmuebleVacioParaArrendamiento: CIFRA SIN EFECTO (sin topePorUnidad): la ficha no la usa nunca; revisar en qué campo va",
+    "5.Veintidós/adecuacionInmuebleVacioVariasViviendas: topePorUnidad+1€ (falta un caso que lo pruebe)",
+    "5.Veintidós/adecuacionInmuebleVacioVariasViviendas: topePorUnidad-1€ (falta un caso que lo pruebe)",
+    "5.Veintidós/adecuacionInmuebleVacioVariasViviendas: CIFRA SIN EFECTO (sin topePorUnidad): la ficha no la usa nunca; revisar en qué campo va"
+  ]
+}

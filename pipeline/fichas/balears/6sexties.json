@@ -1,0 +1,90 @@
+{
+  "articulo": "6sexties",
+  "deducciones": [
+    {
+      "id": "esclerosisLateralAmiotrofica",
+      "nombre": "Gastos por esclerosis lateral amiotrófica",
+      "apartados": [
+        "6sexties.1",
+        "6sexties.2",
+        "6sexties.3",
+        "6sexties.4"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 100,
+        "base_maxima": null,
+        "tope_individual": 3500,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 52800,
+        "conjunta": 84480,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Los gastos deben derivarse de la esclerosis lateral amiotrófica del propio contribuyente o de sus descendientes o ascendientes a cargo.",
+        "Solo cuentan los descendientes y ascendientes que den derecho a aplicar el mínimo por descendientes o por ascendientes.",
+        "Los gastos deben justificarse mediante facturas o documentos equivalentes que se mantengan a disposición de la administración tributaria.",
+        "No se integran en la base de la deducción las primas de seguros de salud ni el resto de gastos que no lleven causa de la esclerosis lateral amiotrófica.",
+        "La deducción es compatible con la deducción por determinados gastos relativos a personas mayores de 65 años o con discapacidad."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "cien por cien de los gastos satisfechos durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con un límite máximo de 3.500 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "de 52.800 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "el importe de 84.480 euros en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto fija un límite máximo de 3.500 euros sin decir si es por unidad familiar, por contribuyente o por cada persona con esclerosis lateral amiotrófica.",
+          "caso": "Dos hijos a cargo con esclerosis lateral amiotrófica y 3.000 euros de gasto por cada uno: no se sabe si la deducción es de 3.500 euros en total o de 6.000 euros."
+        },
+        {
+          "texto": "El texto exige que los gastos los satisfaga el contribuyente pero no ordena prorrateo ni aclara qué parte corresponde a cada uno cuando varios contribuyentes comparten el gasto.",
+          "caso": "Dos hermanos que conviven y pagan a medias los 4.000 euros de gastos de la madre con esclerosis lateral amiotrófica: no hay regla para repartir la deducción entre ambos."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 3500, baseImponible := euros 52800 } = euros 3500 := by decide",
+    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 4000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide",
+    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 5000, baseImponible := euros 84480, conjunta := true } = euros 3500 := by decide",
+    "example : esclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

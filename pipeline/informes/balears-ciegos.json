@@ -1,0 +1,3760 @@
+[
+  {
+    "deduccion": "mejoraCalidadSostenibilidadVivienda",
+    "datos": {
+      "gasto": 10000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 5000.0,
+    "razonamiento": "Individual con base imponible igual al umbral (33.000 € no lo supera) y gasto exactamente en el tope: 50% × min(10.000, 10.000) = 5.000 €.",
+    "articulo": "3",
+    "obtenido": 5000.0,
+    "estado": "coincide",
+    "lean": "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 10000, baseImponible := euros 33000 } = euros 5000 := by decide"
+  },
+  {
+    "deduccion": "mejoraCalidadSostenibilidadVivienda",
+    "datos": {
+      "gasto": 10000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base imponible de 33.000,01 € supera en un céntimo el límite de 33.000 € en tributación individual, así que la deducción no procede.",
+    "articulo": "3",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 10000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "mejoraCalidadSostenibilidadVivienda",
+    "datos": {
+      "gasto": 18000.0,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 5000.0,
+    "razonamiento": "Conjunta con base imponible justo en el umbral (52.800 €) y gasto de 18.000 € que supera el tope: la base queda limitada a 10.000 € y 50% × 10.000 = 5.000 €.",
+    "articulo": "3",
+    "obtenido": 5000.0,
+    "estado": "coincide",
+    "lean": "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 18000, baseImponible := euros 52800, conjunta := true } = euros 5000 := by decide"
+  },
+  {
+    "deduccion": "mejoraCalidadSostenibilidadVivienda",
+    "datos": {
+      "gasto": 4000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000.0,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Arrendador que incumple un requisito no numérico (p. ej. no constituyó el depósito de la fianza del art. 36.1 LAU a favor del IBVI): aunque la renta (30.000 €) y el gasto (4.000 € → 2.000 €) están dentro de límites, la deducción no procede.",
+    "articulo": "3",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : mejoraCalidadSostenibilidadVivienda.importe { gasto := euros 4000, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitual",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Menor de 36; base individual igual a 33000 no supera el límite; 15% de 3000 = 450, inferior al tope 530.",
+    "articulo": "3bis",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := euros 33000 } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitual",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000
+    },
+    "importe_esperado": 530,
+    "razonamiento": "Mayor de 65 sin actividad; 15% de 4000 = 600 pero aplica el máximo anual de 530.",
+    "articulo": "3bis",
+    "obtenido": 530.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitual.importe { gasto := euros 4000, baseImponible := euros 20000 } = euros 530 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitual",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Base individual 33000.01 supera en un céntimo el límite de 33000, aunque 15% de 3000 daría 450.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitual.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitual",
+    "datos": {
+      "gasto": 6000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "compartida": false
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Conjunta en el límite exacto 52800; dos progenitores menores de 36 con derecho y 3000 efectivamente satisfechos por cada uno: 450 + 450 = 900; el texto no ordena partes iguales, así que no hay compartida.",
+    "articulo": "3bis",
+    "obtenido": 530.0,
+    "estado": "DISCREPA",
+    "lean": "example : arrendamientoViviendaHabitual.importe { gasto := euros 6000, baseImponible := euros 52800, conjunta := true } = euros 530 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualColectivos",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Menor de 30; 20% de 3000 = 600, inferior al tope 650 y base dentro de 33000.",
+    "articulo": "3bis",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := euros 20000 } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualColectivos",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 650,
+    "razonamiento": "Autónomo dado de alta 183 días; base igual a 33000 no supera el límite; 20% de 4000 = 800 pero tope 650.",
+    "articulo": "3bis",
+    "obtenido": 650.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 4000, baseImponible := euros 33000 } = euros 650 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualColectivos",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Discapacidad del 33%, pero base 33000.01 supera en un céntimo el límite individual de 33000.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualColectivos",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Incumple el requisito no numérico de duración del contrato igual o superior a un año, aunque 20% de 5000 tope daría 650.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualColectivos.importe { gasto := euros 5000, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Familia numerosa con varios hijos; límite individual incrementado 20%: 33000 x 1.2 = 39600, igual y permitido; 20% de 3000 = 600.",
+    "articulo": "3bis",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 3000, baseImponible := euros 39600 } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000
+    },
+    "importe_esperado": 650,
+    "razonamiento": "Familia monoparental; 20% de 4000 = 800 pero el máximo anual es 650.",
+    "articulo": "3bis",
+    "obtenido": 650.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 4000, baseImponible := euros 30000 } = euros 650 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Conjunta con límite incrementado 52800 x 1.2 = 63360; base 63360.01 lo supera en un céntimo y no procede deducción.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 3000, baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 6500,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360,
+      "compartida": false
+    },
+    "importe_esperado": 1300,
+    "razonamiento": "Dos progenitores de familia numerosa en conjunta al límite exacto 63360; 3250 satisfechos por cada uno dan 650 + 650 = 1300; no hay compartida porque el artículo no impone reparto por mitades.",
+    "articulo": "3bis",
+    "obtenido": 650.0,
+    "estado": "DISCREPA",
+    "lean": "example : arrendamientoViviendaHabitualFamiliasNumerosasMonoparentales.importe { gasto := euros 6500, baseImponible := euros 63360, conjunta := true } = euros 650 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 3250,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900
+    },
+    "importe_esperado": 650,
+    "razonamiento": "Familia numerosa de categoría especial; límite individual 33000 x 1.3 = 42900 exacto permitido; 20% de 3250 = 650, igual al tope.",
+    "articulo": "3bis",
+    "obtenido": 650.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 3250, baseImponible := euros 42900 } = euros 650 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Base 42900.01 supera en un céntimo el límite incrementado 30% de 33000, aunque 20% de 2000 sería 400.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 2000, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 68640
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Conjunta al límite incrementado exacto 52800 x 1.3 = 68640; 20% de 3000 = 600, inferior al tope 650.",
+    "articulo": "3bis",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 3000, baseImponible := euros 68640, conjunta := true } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Incumple el requisito de no tener otra vivienda a menos de 70 km durante más de la mitad del periodo, aunque 20% de 4000 tope sería 650.",
+    "articulo": "3bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : arrendamientoViviendaHabitualFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 4000, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+    "datos": {
+      "gasto": 10000.0,
+      "unidades": 1,
+      "conjunta": true,
+      "tipo_medio": 15.5
+    },
+    "importe_esperado": 1550.0,
+    "razonamiento": "Deducción = tipo medio de gravamen autonómico × subvención integrada en la base liquidable autonómica = 15,5% × 10.000 = 1.550,00 €; la tributación conjunta no altera el cálculo y la norma no fija tope ni umbral de renta.",
+    "articulo": "3quinquies",
+    "obtenido": 1550.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 10000, tipoMedioPB := 1550, conjunta := true } = euros 1550 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+    "datos": {
+      "gasto": 250000.0,
+      "unidades": 1,
+      "tipo_medio": 21.5
+    },
+    "importe_esperado": 53750.0,
+    "razonamiento": "Gasto que supera cualquier tope: el artículo 3quinquies.1 no fija importe máximo, así que 21,5% × 250.000 = 53.750,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 53750.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 250000, tipoMedioPB := 2150 } = euros 53750 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+    "datos": {
+      "gasto": 8000.0,
+      "unidades": 1,
+      "requisitos": false,
+      "tipo_medio": 15
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La ayuda no fue otorgada por la Comunidad Autónoma de las Illes Balears (requisito del apartado 1), así que no procede deducción: 0,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 8000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioBaseGeneral",
+    "datos": {
+      "gasto": 600.0,
+      "unidades": 1,
+      "base_imponible": 2500.0,
+      "tipo_medio": 9.5
+    },
+    "importe_esperado": 57.0,
+    "razonamiento": "Renta muy baja (2.500 €): la norma no exige renta mínima ni umbral alguno, deducción = 9,5% × 600 = 57,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 57.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioBaseGeneral.importe { gasto := euros 600, baseImponible := euros 2500, tipoMedioPB := 950 } = euros 57 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+    "datos": {
+      "gasto": 6000.0,
+      "unidades": 1,
+      "tipo_medio": 15
+    },
+    "importe_esperado": 900.0,
+    "razonamiento": "El 'gasto' es la parte proporcional del rendimiento neto reducido que corresponde a la ayuda (p. ej. rendimiento neto reducido 48.000 × ayuda 10.000 / ingresos íntegros 80.000 = 6.000 €); deducción = 15% × 6.000 = 900,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 6000, tipoMedioPB := 1500 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+    "datos": {
+      "gasto": 180000.0,
+      "unidades": 1,
+      "base_imponible": 500000.0,
+      "tipo_medio": 23
+    },
+    "importe_esperado": 41400.0,
+    "razonamiento": "Sin tope máximo ni umbral de renta en el apartado 2: 23% × 180.000 = 41.400,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 41400.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 180000, baseImponible := euros 500000, tipoMedioPB := 2300 } = euros 41400 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+    "datos": {
+      "gasto": 8000.0,
+      "unidades": 1,
+      "requisitos": false,
+      "tipo_medio": 15
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La subvención no forma parte de los rendimientos de actividades económicas (se integró en la base imponible general), incumple el requisito del apartado 2: 0,00 €.",
+    "articulo": "3quinquies",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 8000, tipoMedioPB := 1500, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "subvencionesGuerraOrienteMedioActividadesEconomicas",
+    "datos": {
+      "gasto": 3500.0,
+      "unidades": 1,
+      "conjunta": true,
+      "tipo_medio": 11.25
+    },
+    "importe_esperado": 393.75,
+    "razonamiento": "Deducción = 11,25% × 3.500 (parte proporcional del rendimiento neto reducido) = 393,75 €; la tributación conjunta no modifica el importe y el texto no ordena ningún reparto entre dos progenitores.",
+    "articulo": "3quinquies",
+    "obtenido": 393.75,
+    "estado": "coincide",
+    "lean": "example : subvencionesGuerraOrienteMedioActividadesEconomicas.importe { gasto := euros 3500, tipoMedioPB := 1125, conjunta := true } = eurosConCentimos 393 75 := by decide"
+  },
+  {
+    "deduccion": "ayudaTalidomida",
+    "datos": {
+      "gasto": 12000,
+      "unidades": 1,
+      "tipo_medio": 15.5
+    },
+    "importe_esperado": 1860.0,
+    "razonamiento": "12.000 € de ayuda integrada en la base imponible general × 15,5% de tipo medio = 1.860,00 €; el artículo no tiene tope de gasto ni límite de renta.",
+    "articulo": "3sexties",
+    "obtenido": 1860.0,
+    "estado": "coincide",
+    "lean": "example : ayudaTalidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide"
+  },
+  {
+    "deduccion": "ayudaTalidomida",
+    "datos": {
+      "gasto": 100,
+      "unidades": 1,
+      "tipo_medio": 5
+    },
+    "importe_esperado": 5.0,
+    "razonamiento": "100 € × 5% = 5,00 €; importe mínimo, sin umbral mínimo de gasto en la norma.",
+    "articulo": "3sexties",
+    "obtenido": 5.0,
+    "estado": "coincide",
+    "lean": "example : ayudaTalidomida.importe { gasto := euros 100, tipoMedioPB := 500 } = euros 5 := by decide"
+  },
+  {
+    "deduccion": "ayudaTalidomida",
+    "datos": {
+      "gasto": 50000,
+      "unidades": 1,
+      "tipo_medio": 21.5
+    },
+    "importe_esperado": 10750.0,
+    "razonamiento": "50.000 € × 21,5% = 10.750,00 €; gasto muy superior a cualquier cifra habitual y aun así no hay tope: la deducción es proporcional al importe de la ayuda.",
+    "articulo": "3sexties",
+    "obtenido": 10750.0,
+    "estado": "coincide",
+    "lean": "example : ayudaTalidomida.importe { gasto := euros 50000, tipoMedioPB := 2150 } = euros 10750 := by decide"
+  },
+  {
+    "deduccion": "ayudaTalidomida",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "tipo_medio": 20,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La ayuda percibida no es la destinada a los afectados por la talidomida en España en el periodo 1950-1985, así que no se integra con derecho a deducción: 0 € aunque exista tipo medio y gasto.",
+    "articulo": "3sexties",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : ayudaTalidomida.importe { gasto := euros 10000, tipoMedioPB := 2000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "subvencionesEmergenciasProteccionCivil",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": true,
+      "tipo_medio": 15.5
+    },
+    "importe_esperado": 1550.0,
+    "razonamiento": "El artículo ordena aplicar el tipo medio de gravamen al importe de la subvención: 10.000 € x 15,5% = 1.550,00 €; no existe tope de gasto ni límite de renta en el texto.",
+    "articulo": "3ter",
+    "obtenido": 1550.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 10000, tipoMedioPB := 1550 } = euros 1550 := by decide"
+  },
+  {
+    "deduccion": "subvencionesEmergenciasProteccionCivil",
+    "datos": {
+      "gasto": 120000,
+      "unidades": 1,
+      "conjunta": true,
+      "requisitos": true,
+      "tipo_medio": 23
+    },
+    "importe_esperado": 27600.0,
+    "razonamiento": "Gasto muy superior a cualquier cifra habitual para probar que no hay tope máximo: 120.000 € x 23% = 27.600,00 €; la tributación conjunta no altera la fórmula, la unidad familiar aplica su tipo medio a la subvención integrada en la base imponible general.",
+    "articulo": "3ter",
+    "obtenido": 27600.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 120000, tipoMedioPB := 2300, conjunta := true } = euros 27600 := by decide"
+  },
+  {
+    "deduccion": "subvencionesEmergenciasProteccionCivil",
+    "datos": {
+      "gasto": 8000,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": false,
+      "tipo_medio": 20
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Requisito incumplido: la subvención no ha sido otorgada por la comunidad autónoma de las Illes Balears (lo es de otra comunidad), así que no nace el derecho a la deducción aunque el tipo medio fuera del 20%.",
+    "articulo": "3ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 8000, tipoMedioPB := 2000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "subvencionesEmergenciasProteccionCivil",
+    "datos": {
+      "gasto": 6500,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": false,
+      "tipo_medio": 22
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Requisito incumplido: la ayuda no se ha integrado en la base imponible general (tampoco concurre la declaración de zona gravemente afectada por el Consejo de Ministros según el art. 23 de la Ley 17/2015), luego la deducción es 0 aunque exista la subvención.",
+    "articulo": "3ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 6500, tipoMedioPB := 2200, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTexto",
+    "datos": {
+      "gasto": 250,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000
+    },
+    "importe_esperado": 220,
+    "razonamiento": "Gasto 250 supera el tope de 220 €/hijo (art. 4.1): se deduce el máximo, 220 €.",
+    "articulo": "4",
+    "obtenido": 220.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTexto.importe { gasto := euros 250, baseImponible := euros 30000 } = euros 220 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTexto",
+    "datos": {
+      "gasto": 400,
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 400,
+    "razonamiento": "Base 33.000 no supera el límite individual (art. 4.3); 200 €/hijo < 220: se deducen los 400 € íntegramente.",
+    "articulo": "4",
+    "obtenido": 400.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTexto.importe { gasto := euros 400, baseImponible := euros 33000, unidades := 2 } = euros 400 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTexto",
+    "datos": {
+      "gasto": 500,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800
+    },
+    "importe_esperado": 220,
+    "razonamiento": "Base conjunta 52.800 está justo en el umbral (no lo supera); el tope de 220 €/hijo recorta el gasto de 500 a 220 €.",
+    "articulo": "4",
+    "obtenido": 220.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTexto.importe { gasto := euros 500, baseImponible := euros 52800, conjunta := true } = euros 220 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTexto",
+    "datos": {
+      "gasto": 150,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000,
+      "compartida": true
+    },
+    "importe_esperado": 110,
+    "razonamiento": "Ambos padres tributan por separado (art. 4.2): la deducción por el hijo (min(300, 220) = 220 €) se prorratea por mitad y este contribuyente declara 150 €, así que se deduce su parte tope, 110 €.",
+    "articulo": "4",
+    "obtenido": 75.0,
+    "estado": "DISCREPA",
+    "lean": "example : gastosLibrosTexto.importe { gasto := euros 150, baseImponible := euros 25000, compartida := true } = euros 75 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoLimiteReforzado",
+    "datos": {
+      "gasto": 400,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 350,
+    "razonamiento": "Menor de 30 años (art. 4.4): tope reforzado 350 €/hijo; base 33.000 justo en el límite, no lo supera: 350 €.",
+    "articulo": "4",
+    "obtenido": 350.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 400, baseImponible := euros 33000 } = euros 350 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoLimiteReforzado",
+    "datos": {
+      "gasto": 800,
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 32999.99
+    },
+    "importe_esperado": 700,
+    "razonamiento": "Trabajador autónomo dado de alta 183 días: 400 €/hijo supera el tope reforzado de 350; con 2 hijos el máximo es 2 × 350 = 700 €.",
+    "articulo": "4",
+    "obtenido": 700.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 800, baseImponible := eurosConCentimos 32999 99, unidades := 2 } = euros 700 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoLimiteReforzado",
+    "datos": {
+      "gasto": 200,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800
+    },
+    "importe_esperado": 200,
+    "razonamiento": "Discapacidad ≥ 33 %: límite de renta conjunto 52.800 no superado; el gasto (200) está por debajo del tope de 350: se deducen 200 €.",
+    "articulo": "4",
+    "obtenido": 200.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 200, baseImponible := euros 52800, conjunta := true } = euros 200 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoLimiteReforzado",
+    "datos": {
+      "gasto": 600,
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Aunque proceda el límite reforzado de 350 €/hijo, la base imponible 33.000,01 supera en un céntimo el límite de 33.000 € (art. 4.3): la deducción no procede.",
+    "articulo": "4",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoLimiteReforzado.importe { gasto := euros 600, baseImponible := eurosConCentimos 33000 1, unidades := 2 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 350,
+    "razonamiento": "Familia numerosa: límite de renta individual incrementado un 20% (33.000 × 1,20 = 39.600); 39.600 no lo supera; tope reforzado 350 €/hijo sobre gasto de 500: 350 €.",
+    "articulo": "4",
+    "obtenido": 350.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 500, baseImponible := euros 39600 } = euros 350 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 300,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Familia monoparental: el límite de renta sube a 39.600 €, pero 39.600,01 lo supera en un céntimo: la deducción queda excluida pese a tener derecho al límite reforzado.",
+    "articulo": "4",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 300, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 600,
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 63360
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Numerosa en conjunta: límite 52.800 × 1,20 = 63.360 €, justo en el umbral y no superado; 300 €/hijo < 350: se deducen los 600 €.",
+    "articulo": "4",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 600, baseImponible := euros 63360, unidades := 2, conjunta := true } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasMonoparentales",
+    "datos": {
+      "gasto": 1200,
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 35000
+    },
+    "importe_esperado": 1050,
+    "razonamiento": "Tres hijos con tope reforzado de 350 € cada uno (máx. 1.050 €); el gasto de 1.200 € se recorta al tope: 1.050 €.",
+    "articulo": "4",
+    "obtenido": 1050.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasMonoparentales.importe { gasto := euros 1200, baseImponible := euros 35000, unidades := 3 } = euros 1050 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+    "datos": {
+      "gasto": 350,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900
+    },
+    "importe_esperado": 350,
+    "razonamiento": "Categoría especial: límite individual 33.000 × 1,30 = 42.900 €, justo en el umbral (no superado); gasto igual al tope reforzado: 350 €.",
+    "articulo": "4",
+    "obtenido": 350.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 350, baseImponible := euros 42900 } = euros 350 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+    "datos": {
+      "gasto": 400,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Categoría especial con base 42.900,01 €: supera en un céntimo el límite incrementado del 30% (42.900 €): deducción no procede.",
+    "articulo": "4",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 400, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+    "datos": {
+      "gasto": 800,
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 68640
+    },
+    "importe_esperado": 700,
+    "razonamiento": "Conjunta categoría especial: límite 52.800 × 1,30 = 68.640 €, no superado; 2 hijos × 350 € = 700 € de tope sobre un gasto de 800: 700 €.",
+    "articulo": "4",
+    "obtenido": 700.0,
+    "estado": "coincide",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 800, baseImponible := euros 68640, unidades := 2, conjunta := true } = euros 700 := by decide"
+  },
+  {
+    "deduccion": "gastosLibrosTextoFamiliasNumerosasCategoriaEspecial",
+    "datos": {
+      "gasto": 200,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "compartida": true
+    },
+    "importe_esperado": 175,
+    "razonamiento": "Dos padres de familia numerosa de categoría especial tributan por separado (art. 4.2): la deducción por el hijo (min(400, 350) = 350 €) se prorratea por mitad; este contribuyente declara 200 €, por lo que se deduce 175 €.",
+    "articulo": "4",
+    "obtenido": 100.0,
+    "estado": "DISCREPA",
+    "lean": "example : gastosLibrosTextoFamiliasNumerosasCategoriaEspecial.importe { gasto := euros 200, baseImponible := euros 40000, compartida := true } = euros 100 := by decide"
+  },
+  {
+    "deduccion": "aprendizajeExtraescolarIdiomas",
+    "datos": {
+      "gasto": 400,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 60.0,
+    "razonamiento": "15% de 400 = 60 (bajo el tope de 110 por hijo) y base imponible 33.000 no supera el límite de 33.000 en individual, así que aplica integra: 60 €.",
+    "articulo": "4bis",
+    "obtenido": 60.0,
+    "estado": "coincide",
+    "lean": "example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 400, baseImponible := euros 33000 } = euros 60 := by decide"
+  },
+  {
+    "deduccion": "aprendizajeExtraescolarIdiomas",
+    "datos": {
+      "gasto": 400,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La base imponible 33.000,01 supera en un céntimo el límite de 33.000 para tributación individual, por lo que la deducción no procede: 0 €.",
+    "articulo": "4bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 400, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "aprendizajeExtraescolarIdiomas",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 3,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 330.0,
+    "razonamiento": "15% de 3.000 = 450, pero el tope es 110 € por hijo × 3 = 330; al estar la base conjunta en 52.800 justo (no supera el límite) prima el tope: 330 €.",
+    "articulo": "4bis",
+    "obtenido": 330.0,
+    "estado": "coincide",
+    "lean": "example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 3000, baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 330 := by decide"
+  },
+  {
+    "deduccion": "aprendizajeExtraescolarIdiomas",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 110.0,
+    "razonamiento": "Hijos que conviven con ambos padres en tributación individual: deducción total = min(15% de 2.000 = 300, tope 110 × 2 = 220) = 220, prorrateada por partes iguales entre los dos progenitores, parte de uno = 110 €.",
+    "articulo": "4bis",
+    "obtenido": 110.0,
+    "estado": "coincide",
+    "lean": "example : aprendizajeExtraescolarIdiomas.importe { gasto := euros 2000, baseImponible := euros 30000, unidades := 2, compartida := true } = euros 110 := by decide"
+  },
+  {
+    "deduccion": "seguroImpagoRentasArrendamiento",
+    "datos": {
+      "gasto": 300,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 225.0,
+    "razonamiento": "75% de 300 = 225, sin alcanzar el tope de 440 y con base 30.000 < 52.800 (individual).",
+    "articulo": "4quater",
+    "obtenido": 225.0,
+    "estado": "coincide",
+    "lean": "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 300, baseImponible := euros 30000 } = euros 225 := by decide"
+  },
+  {
+    "deduccion": "seguroImpagoRentasArrendamiento",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 440.0,
+    "razonamiento": "75% de 1.000 = 750 supera el máximo de 440, y la base 52.800 está justo en el umbral individual (no lo supera).",
+    "articulo": "4quater",
+    "obtenido": 440.0,
+    "estado": "coincide",
+    "lean": "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 1000, baseImponible := euros 52800 } = euros 440 := by decide"
+  },
+  {
+    "deduccion": "seguroImpagoRentasArrendamiento",
+    "datos": {
+      "gasto": 586.67,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 440.0,
+    "razonamiento": "75% de 586,67 = 440,0025, tope 440; base 84.480 conjunta justo en el límite, que no se supera.",
+    "articulo": "4quater",
+    "obtenido": 440.0,
+    "estado": "coincide",
+    "lean": "example : seguroImpagoRentasArrendamiento.importe { gasto := eurosConCentimos 586 67, baseImponible := euros 84480, conjunta := true } = euros 440 := by decide"
+  },
+  {
+    "deduccion": "seguroImpagoRentasArrendamiento",
+    "datos": {
+      "gasto": 500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base 52.800,01 supera en un céntimo el límite de 52.800 en individual (apartado 4), así que no procede la deducción.",
+    "articulo": "4quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : seguroImpagoRentasArrendamiento.importe { gasto := euros 500, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionViviendaArrendada",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": true
+    },
+    "importe_esperado": 500.0,
+    "razonamiento": "50% de 1.000 = 500, por debajo del tope de 1.500 y con base dentro de límite.",
+    "articulo": "4quater",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 1000, baseImponible := euros 40000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionViviendaArrendada",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 1500.0,
+    "razonamiento": "50% de 4.000 = 2.000 supera el máximo de 1.500; base 52.800 justo en el umbral individual.",
+    "articulo": "4quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 4000, baseImponible := euros 52800 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionViviendaArrendada",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 1500.0,
+    "razonamiento": "50% de 3.000 = 1.500, justo en el tope, con base conjunta 84.480 justo en el límite.",
+    "articulo": "4quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 3000, baseImponible := euros 84480, conjunta := true } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionViviendaArrendada",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base conjunta 84.480,01 supera en un céntimo los 84.480 del apartado 4, por lo que la deducción no procede.",
+    "articulo": "4quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionViviendaArrendada.importe { gasto := euros 2000, baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 1000.0,
+    "razonamiento": "50% de 2.000 = 1.000, por debajo del tope incrementado de 1.800 por arrendamiento a la Administración autonómica.",
+    "articulo": "4quater",
+    "obtenido": 1000.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 2000, baseImponible := euros 30000 } = euros 1000 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 1800.0,
+    "razonamiento": "50% de 5.000 = 2.500 supera el tope de 1.800; base 52.800 justo en el umbral individual.",
+    "articulo": "4quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 5000, baseImponible := euros 52800 } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+    "datos": {
+      "gasto": 3600,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 1800.0,
+    "razonamiento": "50% de 3.600 = 1.800, justo en el tope incrementado, con base conjunta 84.480 justo en el límite.",
+    "articulo": "4quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 3600, baseImponible := euros 84480, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "seguroDanosConservacionArrendamientoAdministracion",
+    "datos": {
+      "gasto": 1500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Incumple un requisito no numérico: la vivienda estuvo arrendada en uno de los dos ejercicios anteriores, vetado por el apartado 2.a).",
+    "articulo": "4quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : seguroDanosConservacionArrendamientoAdministracion.importe { gasto := euros 1500, baseImponible := euros 30000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "renovacionArrendamientoVivienda",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 500.0,
+    "razonamiento": "50% del rendimiento neto de 1.000 = 500, por debajo del tope de 800 por vivienda.",
+    "articulo": "4quater",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : renovacionArrendamientoVivienda.importe { gasto := euros 1000, baseImponible := euros 30000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "renovacionArrendamientoVivienda",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 800.0,
+    "razonamiento": "50% de 2.000 = 1.000 supera el tope de 800/año por vivienda; base 52.800 justo en el umbral individual.",
+    "articulo": "4quater",
+    "obtenido": 800.0,
+    "estado": "coincide",
+    "lean": "example : renovacionArrendamientoVivienda.importe { gasto := euros 2000, baseImponible := euros 52800 } = euros 800 := by decide"
+  },
+  {
+    "deduccion": "renovacionArrendamientoVivienda",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 50000,
+      "requisitos": true
+    },
+    "importe_esperado": 2000.0,
+    "razonamiento": "50% de 5.000 = 2.500; tope por 3 viviendas = 800×3 = 2.400; tope por contribuyente = 2.000, que es el que prevalece.",
+    "articulo": "4quater",
+    "obtenido": 2000.0,
+    "estado": "coincide",
+    "lean": "example : renovacionArrendamientoVivienda.importe { gasto := euros 5000, baseImponible := euros 50000, unidades := 3 } = euros 2000 := by decide"
+  },
+  {
+    "deduccion": "renovacionArrendamientoVivienda",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 1500.0,
+    "razonamiento": "50% de 3.000 = 1.500, por debajo del tope de 800×2 = 1.600 por las dos viviendas; base conjunta 84.480 justo en el límite.",
+    "articulo": "4quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : renovacionArrendamientoVivienda.importe { gasto := euros 3000, baseImponible := euros 84480, unidades := 2, conjunta := true } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 440.0,
+    "razonamiento": "BI de 33.000 € no supera el límite individual; 15% de 5.000 = 750 €, pero el máximo anual es 440 €, luego la deducción es 440 €.",
+    "articulo": "4quinquies",
+    "obtenido": 440.0,
+    "estado": "coincide",
+    "lean": "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 5000, baseImponible := euros 33000 } = euros 440 := by decide"
+  },
+  {
+    "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "La base imponible supera en 0,01 € el tope de 33.000 € de la letra c) en tributación individual, así que no procede deducción (0 €).",
+    "articulo": "4quinquies",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 1000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 28000,
+      "requisitos": true
+    },
+    "importe_esperado": 300.0,
+    "razonamiento": "BI dentro del límite; 15% de 2.000 € = 300 €, inferior al tope de 440 €, luego la deducción es 300 €.",
+    "articulo": "4quinquies",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := euros 28000 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+    "datos": {
+      "gasto": 6000,
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 880.0,
+    "razonamiento": "Conjunta con BI justo en el umbral de 52.800 €; al trasladarse los dos, cada uno aplica el 15% sobre 3.000 € = 450 €, limitado a 440 € cada uno, total unidad familiar 880 €.",
+    "articulo": "4quinquies",
+    "obtenido": 880.0,
+    "estado": "coincide",
+    "lean": "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 6000, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 880 := by decide"
+  },
+  {
+    "deduccion": "gastosInmuebleOcupadoIlegalmente",
+    "datos": {
+      "gasto": 2500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000
+    },
+    "importe_esperado": 500,
+    "razonamiento": "40% de 2.500 = 1.000 €, pero el límite máximo de la deducción es 500 €, así que se queda en 500; la base de 30.000 € está por debajo de 33.000 €.",
+    "articulo": "4sexties",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 2500, baseImponible := euros 30000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "gastosInmuebleOcupadoIlegalmente",
+    "datos": {
+      "gasto": 1250,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 500,
+    "razonamiento": "40% de 1.250 = 500 €, justo en el tope; la base de 33.000 € no supera el límite de 33.000 € en tributación individual, así que la deducción es válida y da 500 €.",
+    "articulo": "4sexties",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 1250, baseImponible := euros 33000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "gastosInmuebleOcupadoIlegalmente",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Aunque 40% de 1.000 = 400 € estaría dentro del tope, la base imponible de 33.000,01 € supera en un céntimo los 33.000 € de tributación individual, así que no se puede aplicar la deducción.",
+    "articulo": "4sexties",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 1000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosInmuebleOcupadoIlegalmente",
+    "datos": {
+      "gasto": 750,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800
+    },
+    "importe_esperado": 300,
+    "razonamiento": "En tributación conjunta el límite es 52.800 € y la base es justo 52.800 € (no lo supera), así que aplica: 40% de 750 = 300 €, inferior al tope de 500 €.",
+    "articulo": "4sexties",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : gastosInmuebleOcupadoIlegalmente.importe { gasto := euros 750, baseImponible := euros 52800, conjunta := true } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "cuota_integra_autonomica": 5000.0
+    },
+    "importe_esperado": 1800.0,
+    "razonamiento": "BI 33.000,00 € está justo en el umbral individual (≤ 33.000), 1 descendente × 1.800 = 1.800 € y no supera el 50 % de la cuota íntegra autonómica (2.500 €), luego la deducción es 1.800 €.",
+    "articulo": "4ter",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 33000, cuotaIntegraAutonomica := euros 5000 } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "cuota_integra_autonomica": 5000.0
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "BI 33.000,01 € supera en un céntimo el límite de 33.000 € de tributación individual (apartado 3.b), por lo que la deducción no es aplicable y el importe es 0 €.",
+    "articulo": "4ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := eurosConCentimos 33000 1, cuotaIntegraAutonomica := euros 5000 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+    "datos": {
+      "unidades": 3,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "cuota_integra_autonomica": 2000.0
+    },
+    "importe_esperado": 1000.0,
+    "razonamiento": "Conjunta con BI 52.800,00 € justo en el umbral (≤ 52.800); 3 descendientes × 1.800 = 5.400 €, pero el tope del 50 % de la cuota íntegra autonómica (50 % × 2.000 = 1.000 €) prevalece, luego 1.000 €.",
+    "articulo": "4ter",
+    "obtenido": 1000.0,
+    "estado": "coincide",
+    "lean": "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 52800, cuotaIntegraAutonomica := euros 2000, unidades := 3, conjunta := true } = euros 1000 := by decide"
+  },
+  {
+    "deduccion": "descendientesEstudiosSuperioresFueraDeLaIsla",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000.0,
+      "cuota_integra_autonomica": 3000.0,
+      "compartida": true
+    },
+    "importe_esperado": 900.0,
+    "razonamiento": "El descendiente convive con dos ascendientes que tributan individualmente, así que la deducción se prorratea por partes iguales: 1.800 / 2 = 900 € para cada progenitor, y 900 € no supera el 50 % de su cuota íntegra autonómica (1.500 €).",
+    "articulo": "4ter",
+    "obtenido": 750.0,
+    "estado": "DISCREPA",
+    "lean": "example : descendientesEstudiosSuperioresFueraDeLaIsla.importe { baseImponible := euros 25000, cuotaIntegraAutonomica := euros 3000, compartida := true } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+    "datos": {
+      "gasto": 1200,
+      "unidades": 1,
+      "conjunta": false,
+      "cuota_integra_autonomica": 10000
+    },
+    "importe_esperado": 300.0,
+    "razonamiento": "25% de 1.200 = 300,00; tope 15% de la cuota íntegra autonómica (10.000) = 1.500,00; al no superarse el tope, la deducción es 300,00.",
+    "articulo": "5",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 1200, cuotaIntegraAutonomica := euros 10000 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+    "datos": {
+      "gasto": 80000,
+      "unidades": 2,
+      "conjunta": false,
+      "cuota_integra_autonomica": 6000
+    },
+    "importe_esperado": 900.0,
+    "razonamiento": "25% de 80.000 (dos donaciones sumadas) = 20.000,00; tope 15% de 6.000 = 900,00; el gasto supera con creces el tope y la deducción queda limitada a 900,00.",
+    "articulo": "5",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 80000, cuotaIntegraAutonomica := euros 6000, unidades := 2 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+    "datos": {
+      "gasto": 3600,
+      "unidades": 1,
+      "conjunta": false,
+      "cuota_integra_autonomica": 6000
+    },
+    "importe_esperado": 900.0,
+    "razonamiento": "25% de 3.600 = 900,00, exactamente igual al tope 15% de 6.000 = 900,00 (caso justo en el umbral); la deducción es 900,00.",
+    "articulo": "5",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := euros 3600, cuotaIntegraAutonomica := euros 6000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "donacionesInvestigacionDesarrolloCientificoInnovacion",
+    "datos": {
+      "gasto": 3600.04,
+      "unidades": 3,
+      "conjunta": true,
+      "cuota_integra_autonomica": 6000
+    },
+    "importe_esperado": 900.0,
+    "razonamiento": "25% de 3.600,04 (tres donaciones en tributación conjunta) = 900,01, un céntimo por encima del tope 15% de 6.000 = 900,00; se aplica el límite y la deducción es 900,00. El texto no prevede reparto entre dos progenitores, así que no procede parte alguna.",
+    "articulo": "5",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : donacionesInvestigacionDesarrolloCientificoInnovacion.importe { gasto := eurosConCentimos 3600 4, cuotaIntegraAutonomica := euros 6000, unidades := 3, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoCultural",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000,
+      "requisitos": true
+    },
+    "importe_esperado": 660,
+    "razonamiento": "15% de 10.000 = 1.500, pero el apartado 2 impone un tope de 660 € por ejercicio → 660.",
+    "articulo": "5bis",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoCultural.importe { gasto := euros 10000, baseImponible := euros 25000 } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoCultural",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 300,
+    "razonamiento": "Base imponible de 33.000 no excede el límite individual de 33.000; 15% de 2.000 = 300, inferior al tope de 660 → 300.",
+    "articulo": "5bis",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoCultural.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoCultural",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "33.000,01 excede el límite de 33.000 € en tributación individual, un céntimo basta → la deducción no procede → 0.",
+    "articulo": "5bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoCultural.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoCultural",
+    "datos": {
+      "gasto": 6000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 660,
+    "razonamiento": "Conjunta: 52.800 no excede el límite de 52.800; 15% de 6.000 = 900, tope de 660 € → 660.",
+    "articulo": "5bis",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoCultural.importe { gasto := euros 6000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "25% de 10.000 = 2.500, pero el apartado 4 fija un tope de 1.200 € por ejercicio → 1.200.",
+    "articulo": "5bis",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 10000, baseImponible := euros 30000 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+    "datos": {
+      "gasto": 4800,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "25% de 4.800 = 1.200, justo en el tope del apartado 4 → 1.200.",
+    "articulo": "5bis",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 4800, baseImponible := euros 30000 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 150000,
+      "requisitos": true
+    },
+    "importe_esperado": 500,
+    "razonamiento": "El apartado 4 excluye expresamente los límites de base imponible del apartado 3, aunque la renta sea de 150.000; 25% de 2.000 = 500 → 500.",
+    "articulo": "5bis",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 2000, baseImponible := euros 150000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "donacionesMecenazgoAdministracionAutonomica",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Incumple el requisito sustantivo del apartado 4 (beneficiario no es la Administración autonómica o el proyecto no es propio) → la deducción del 25% no procede → 0.",
+    "articulo": "5bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : donacionesMecenazgoAdministracionAutonomica.importe { gasto := euros 5000, baseImponible := euros 40000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "donacionesFomentoLenguaCatalana",
+    "datos": {
+      "gasto": 2000.0,
+      "unidades": 1,
+      "cuota_integra_autonomica": 3000.0
+    },
+    "importe_esperado": 300.0,
+    "razonamiento": "15% de 2.000 = 300,00 y 10% de la cuota íntegra autonómica (3.000) = 300,00: justo en el umbral, no hay minoración, importe = 300,00.",
+    "articulo": "5quater",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : donacionesFomentoLenguaCatalana.importe { gasto := euros 2000, cuotaIntegraAutonomica := euros 3000 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "donacionesFomentoLenguaCatalana",
+    "datos": {
+      "gasto": 2000.0,
+      "unidades": 1,
+      "cuota_integra_autonomica": 3000.1
+    },
+    "importe_esperado": 300.0,
+    "razonamiento": "10% de 3.000,10 = 300,01 (un céntimo por encima del umbral); como el tope (300,01) supera el 15% del gasto (300,00), prevalece el 15%: importe = 300,00.",
+    "articulo": "5quater",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : donacionesFomentoLenguaCatalana.importe { gasto := euros 2000, cuotaIntegraAutonomica := eurosConCentimos 3000 10 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "donacionesFomentoLenguaCatalana",
+    "datos": {
+      "gasto": 80000.0,
+      "unidades": 1,
+      "conjunta": true,
+      "cuota_integra_autonomica": 12000.0
+    },
+    "importe_esperado": 1200.0,
+    "razonamiento": "15% de 80.000 = 12.000, pero el límite es el 10% de la cuota íntegra autonómica de la unidad familiar (12.000) = 1.200,00; la tributación conjunta no altera el cálculo: importe = 1.200,00.",
+    "articulo": "5quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : donacionesFomentoLenguaCatalana.importe { gasto := euros 80000, cuotaIntegraAutonomica := euros 12000, conjunta := true } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "donacionesFomentoLenguaCatalana",
+    "datos": {
+      "gasto": 5000.0,
+      "unidades": 1,
+      "cuota_integra_autonomica": 10000.0,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La donación es en especie y no dineraria, incumple el requisito esencial del apartado 1 (solo donaciones dinerarias), aunque 15% de 5.000 = 750 y el tope sería 1.000: importe = 0,00.",
+    "articulo": "5quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : donacionesFomentoLenguaCatalana.importe { gasto := euros 5000, cuotaIntegraAutonomica := euros 10000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+    "datos": {
+      "gasto": 80,
+      "unidades": 1,
+      "conjunta": true
+    },
+    "importe_esperado": 20.0,
+    "razonamiento": "Base 80 € inferior al tope de 165 €; la tributación conjunta no altera el artículo; 25 % × 80 = 20,00 €.",
+    "articulo": "5quinquies",
+    "obtenido": 20.0,
+    "estado": "coincide",
+    "lean": "example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 80, conjunta := true } = euros 20 := by decide"
+  },
+  {
+    "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+    "datos": {
+      "gasto": 165,
+      "unidades": 1
+    },
+    "importe_esperado": 41.25,
+    "razonamiento": "Gasto exactamente igual a la base máxima (165 €); 25 % × 165 = 41,25 €, deducción máxima.",
+    "articulo": "5quinquies",
+    "obtenido": 41.25,
+    "estado": "coincide",
+    "lean": "example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 165 } = eurosConCentimos 41 25 := by decide"
+  },
+  {
+    "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+    "datos": {
+      "gasto": 600,
+      "unidades": 1
+    },
+    "importe_esperado": 41.25,
+    "razonamiento": "Gasto de 600 € supera el tope, la base se limita a 165 €; 25 % × 165 = 41,25 €.",
+    "articulo": "5quinquies",
+    "obtenido": 41.25,
+    "estado": "coincide",
+    "lean": "example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 600 } = eurosConCentimos 41 25 := by decide"
+  },
+  {
+    "deduccion": "donacionesEntidadesSinAnimoDeLucroTercerSector",
+    "datos": {
+      "gasto": 300,
+      "unidades": 1,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La donación no es dineraria (o la entidad no está inscrita en el registro), incumple un requisito no numérico del apartado 1; deducción 0 €.",
+    "articulo": "5quinquies",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : donacionesEntidadesSinAnimoDeLucroTercerSector.importe { gasto := euros 300, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "donacionesUcrania",
+    "datos": {
+      "gasto": 80.0,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": true
+    },
+    "importe_esperado": 40.0,
+    "razonamiento": "50% de 80 € = 40 €, inferior al límite de 150 €, luego la deducción es 40 €.",
+    "articulo": "5sexties",
+    "obtenido": 40.0,
+    "estado": "coincide",
+    "lean": "example : donacionesUcrania.importe { gasto := euros 80 } = euros 40 := by decide"
+  },
+  {
+    "deduccion": "donacionesUcrania",
+    "datos": {
+      "gasto": 300.0,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": true
+    },
+    "importe_esperado": 150.0,
+    "razonamiento": "50% de 300 € = 150 €, justo en el tope: min(150, 150) = 150 €.",
+    "articulo": "5sexties",
+    "obtenido": 150.0,
+    "estado": "coincide",
+    "lean": "example : donacionesUcrania.importe { gasto := euros 300 } = euros 150 := by decide"
+  },
+  {
+    "deduccion": "donacionesUcrania",
+    "datos": {
+      "gasto": 300.01,
+      "unidades": 1,
+      "conjunta": true,
+      "requisitos": true
+    },
+    "importe_esperado": 150.0,
+    "razonamiento": "50% de 300,01 € = 150,005 €, un céntimo por encima del tope, pero el artículo lo limita a 150 €: min(150,005, 150) = 150 €.",
+    "articulo": "5sexties",
+    "obtenido": 150.0,
+    "estado": "coincide",
+    "lean": "example : donacionesUcrania.importe { gasto := eurosConCentimos 300 1, conjunta := true } = euros 150 := by decide"
+  },
+  {
+    "deduccion": "donacionesUcrania",
+    "datos": {
+      "gasto": 2000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Aunque 50% de 2.000 € = 1.000 € superaría el tope de 150 €, el caso incumple un requisito no numérico (la entidad no está prevista en la Ley 49/2002 o la donación no se destina a paliar la invasión de Ucrania), así que no nace el derecho a deducir: 0 €.",
+    "articulo": "5sexties",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : donacionesUcrania.importe { gasto := euros 2000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "mecenazgoDeportivo",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 660.0,
+    "razonamiento": "15% de 10.000 = 1.500 €, pero el límite del apartado 2 es 660 €, y la base imponible (30.000) no excede 33.000 en individual, así que la deducción es min(1.500, 660) = 660 €.",
+    "articulo": "5ter",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : mecenazgoDeportivo.importe { gasto := euros 10000, baseImponible := euros 30000 } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "mecenazgoDeportivo",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 300.0,
+    "razonamiento": "Base imponible exactamente 33.000 €: no excede el límite de tributación individual, así que procede; 15% de 2.000 = 300 €, inferior al tope de 660 €.",
+    "articulo": "5ter",
+    "obtenido": 300.0,
+    "estado": "coincide",
+    "lean": "example : mecenazgoDeportivo.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide"
+  },
+  {
+    "deduccion": "mecenazgoDeportivo",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La base imponible (33.000,01 €) excede en un céntimo el límite de 33.000 € del apartado 3 en tributación individual, por lo que la deducción no procede aunque el 15% de 5.000 (750 €) estuviera dentro del tope.",
+    "articulo": "5ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : mecenazgoDeportivo.importe { gasto := euros 5000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "mecenazgoDeportivo",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 660.0,
+    "razonamiento": "En tributación conjunta el límite de renta es 52.800 € y la base es justo esa cifra (no la excede); 15% de 5.000 = 750 €, pero el tope del apartado 2 es 660 €, así que la deducción es 660 €.",
+    "articulo": "5ter",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : mecenazgoDeportivo.importe { gasto := euros 5000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial33a65",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 88.0,
+    "razonamiento": "1 unidad (contribuyente con minusvalía física del 40%) × 88 €; base de 33.000,00 no supera el límite de 33.000 en tributación individual (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 88.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 33000 } = euros 88 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial33a65",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base de 33.000,01 supera por un céntimo el límite de 33.000 en individual (art. 6.3): no hay derecho a la deducción.",
+    "articulo": "6",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial33a65",
+    "datos": {
+      "unidades": 3,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 264.0,
+    "razonamiento": "3 unidades (cónyuge con 50% y dos hijos con 33% cada uno) × 88 € = 264 €; base conjunta de 52.800,00 no supera 52.800 (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 264.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 52800, unidades := 3, conjunta := true } = euros 264 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial33a65",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 18000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 88.0,
+    "razonamiento": "Cónyuge en tributación individual con derecho al mínimo por descendientes: el art. 6.2 le permite aplicarse íntegramente la deducción sin reparto (1 × 88 €), con base de 18.000 ≤ 33.000.",
+    "articulo": "6",
+    "obtenido": 88.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial33a65.importe { baseImponible := euros 18000 } = euros 88 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial65",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 165.0,
+    "razonamiento": "1 unidad (contribuyente con minusvalía sensorial del 70%) × 165 €; base de 33.000,00 no supera 33.000 en individual (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 165.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 33000 } = euros 165 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial65",
+    "datos": {
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Aunque hay 2 unidades con grado ≥65%, la base conjunta de 52.800,01 supera por un céntimo 52.800 (art. 6.3): sin derecho.",
+    "articulo": "6",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial65.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial65",
+    "datos": {
+      "unidades": 4,
+      "conjunta": true,
+      "base_imponible": 40000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 660.0,
+    "razonamiento": "4 unidades (ambos cónyuges con 65% y dos hijos con 80%) × 165 € = 660 €; base conjunta de 40.000 ≤ 52.800 (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 40000, unidades := 4, conjunta := true } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaFisicaSensorial65",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000.0,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Grado del 64%: no alcanza el 65% exigido en el art. 6.1.b (caería en la deducción del 33-65%, no en esta); al incumplir el requisito, 0 €.",
+    "articulo": "6",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaFisicaSensorial65.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaPsiquica33",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 32999.99,
+      "requisitos": true
+    },
+    "importe_esperado": 165.0,
+    "razonamiento": "1 unidad (contribuyente con minusvalía psíquica del 33%) × 165 €; base de 32.999,99 está por debajo de 33.000 en individual (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 165.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaPsiquica33.importe { baseImponible := eurosConCentimos 32999 99 } = euros 165 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaPsiquica33",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base de 33.000,01 supera el límite de 33.000 en tributación individual (art. 6.3): la deducción queda en 0 €.",
+    "articulo": "6",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaPsiquica33.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaPsiquica33",
+    "datos": {
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 330.0,
+    "razonamiento": "2 unidades (declarante con 40% y un hijo con 33%) × 165 € = 330 €; base conjunta de 52.800,00 no supera 52.800 (art. 6.3).",
+    "articulo": "6",
+    "obtenido": 330.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaPsiquica33.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 330 := by decide"
+  },
+  {
+    "deduccion": "minusvaliaPsiquica33",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 15000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 165.0,
+    "razonamiento": "Cónyuge en tributación individual con derecho al mínimo por descendientes: el art. 6.2 otorga la deducción íntegramente a cada uno, sin partes iguales (1 × 165 €), con base de 15.000 ≤ 33.000.",
+    "articulo": "6",
+    "obtenido": 165.0,
+    "estado": "coincide",
+    "lean": "example : minusvaliaPsiquica33.importe { baseImponible := euros 15000 } = euros 165 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaDescendientesMenoresSeisAnios",
+    "datos": {
+      "gasto": 500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 200,
+    "razonamiento": "40% de 500 = 200, bajo el tope de 660; base imponible 33.000 justo en el límite individual.",
+    "articulo": "6bis",
+    "obtenido": 200.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 500, baseImponible := euros 33000 } = euros 200 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaDescendientesMenoresSeisAnios",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "La base supera en 0,01 el límite individual de 33.000, luego no procede aunque 40% de 5.000 = 2.000 supere el tope.",
+    "articulo": "6bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 5000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaDescendientesMenoresSeisAnios",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 660,
+    "razonamiento": "40% de 3.000, gasto total sumado de varios descendientes, = 1.200; tope 660; base conjunta 52.800 justo en el límite y los hijos no multiplican.",
+    "articulo": "6bis",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaDescendientesMenoresSeisAnios",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 330,
+    "razonamiento": "40% de 4.000 = 1.600 con tope 660; al repartirse por partes iguales entre dos con derecho, la parte de uno es 660/2 = 330.",
+    "articulo": "6bis",
+    "obtenido": 330.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaDescendientesMenoresSeisAnios.importe { gasto := euros 4000, baseImponible := euros 25000, compartida := true } = euros 330 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaColectivosEspecificos",
+    "datos": {
+      "gasto": 1000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000,
+      "requisitos": true
+    },
+    "importe_esperado": 500,
+    "razonamiento": "50% de 1.000 = 500, bajo el tope de 900; base 33.000 justo en el límite individual, sin incremento para este colectivo.",
+    "articulo": "6bis",
+    "obtenido": 500.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 1000, baseImponible := euros 33000 } = euros 500 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaColectivosEspecificos",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "La base supera en 0,01 el límite individual de 33.000; no procede aunque 50% de 10.000 = 5.000 supere el tope.",
+    "articulo": "6bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 10000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaColectivosEspecificos",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "50% de 5.000 = 2.500; tope 900; base conjunta 52.800 justo en el límite.",
+    "articulo": "6bis",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 5000, baseImponible := euros 52800, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaColectivosEspecificos",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "50% de 2.000 = 1.000 con tope 900; reparto por partes iguales entre dos con derecho: 900/2 = 450.",
+    "articulo": "6bis",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaColectivosEspecificos.importe { gasto := euros 2000, baseImponible := euros 30000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliasNumerosasYMonoparentales",
+    "datos": {
+      "gasto": 1200,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600,
+      "requisitos": true
+    },
+    "importe_esperado": 600,
+    "razonamiento": "50% de 1.200 = 600, bajo el tope 900; límite individual incrementado un 20%: 33.000 × 1,20 = 39.600, justo.",
+    "articulo": "6bis",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 1200, baseImponible := euros 39600 } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliasNumerosasYMonoparentales",
+    "datos": {
+      "gasto": 8000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "La base supera en 0,01 el límite incrementado de 39.600; no procede aunque 50% de 8.000 = 4.000 supere el tope.",
+    "articulo": "6bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 8000, baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliasNumerosasYMonoparentales",
+    "datos": {
+      "gasto": 4000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "50% de 4.000, gasto total de varios hijos sumado, = 2.000; tope 900; límite conjunto 52.800 × 1,20 = 63.360, justo.",
+    "articulo": "6bis",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 4000, baseImponible := euros 63360, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliasNumerosasYMonoparentales",
+    "datos": {
+      "gasto": 2500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 35000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "50% de 2.500 = 1.250 con tope 900; dos contribuyentes con derecho reparten por partes iguales: 900/2 = 450.",
+    "articulo": "6bis",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliasNumerosasYMonoparentales.importe { gasto := euros 2500, baseImponible := euros 35000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 1500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900,
+      "requisitos": true
+    },
+    "importe_esperado": 750,
+    "razonamiento": "50% de 1.500 = 750, bajo el tope 900; límite individual incrementado un 30%: 33.000 × 1,30 = 42.900, justo.",
+    "articulo": "6bis",
+    "obtenido": 750.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 1500, baseImponible := euros 42900 } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 9000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 42900.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0,
+    "razonamiento": "La base supera en 0,01 el límite de 42.900; no procede aunque 50% de 9.000 = 4.500 supere el tope.",
+    "articulo": "6bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 9000, baseImponible := eurosConCentimos 42900 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 3000,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 68640,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "50% de 3.000 = 1.500; tope 900; límite conjunto 52.800 × 1,30 = 68.640, justo en el umbral.",
+    "articulo": "6bis",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 3000, baseImponible := euros 68640, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "gastosCustodiaFamiliaNumerosaCategoriaEspecial",
+    "datos": {
+      "gasto": 5000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "50% de 5.000 = 2.500 con tope 900; al repartir la deducción por partes iguales entre dos con derecho, la parte de uno es 900/2 = 450.",
+    "articulo": "6bis",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : gastosCustodiaFamiliaNumerosaCategoriaEspecial.importe { gasto := euros 5000, baseImponible := euros 40000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "adopcionPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000
+    },
+    "importe_esperado": 900,
+    "razonamiento": "1 unidad x 900 €; BI 20.000 <= 33.000 (individual) -> 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionPrimerHijo.importe { baseImponible := euros 20000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 900,
+    "razonamiento": "BI igual al umbral 33.000 no lo supera ('no supere') -> aplica 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionPrimerHijo.importe { baseImponible := euros 33000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "33.000,01 > 33.000 -> incumple límite de renta -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionPrimerHijo.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Dos contribuyentes con derecho sin conjunta: prorrateo a partes iguales -> 900/2 = 450 €.",
+    "articulo": "6quater",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : adopcionPrimerHijo.importe { baseImponible := euros 30000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "adopcionSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 22000
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "1 unidad x 1.200 €; BI dentro de 33.000 -> 1.200 €.",
+    "articulo": "6quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : adopcionSegundoHijo.importe { baseImponible := euros 22000 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "adopcionSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "Conjunta con BI total 52.800 igual al umbral (no lo supera) -> 1.200 €.",
+    "articulo": "6quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : adopcionSegundoHijo.importe { baseImponible := euros 52800, conjunta := true } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "adopcionSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "52.800,01 > 52.800 en conjunta -> fuera de límite -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionSegundoHijo.importe { baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionSegundoHijo",
+    "datos": {
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 25000
+    },
+    "importe_esperado": 2400,
+    "razonamiento": "2 unidades x 1.200 € = 2.400 €; BI 25.000 <= 33.000 -> 2.400 €.",
+    "articulo": "6quater",
+    "obtenido": 2400.0,
+    "estado": "coincide",
+    "lean": "example : adopcionSegundoHijo.importe { baseImponible := euros 25000, unidades := 2 } = euros 2400 := by decide"
+  },
+  {
+    "deduccion": "adopcionTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 28000
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "1 unidad x 1.500 €; BI 28.000 <= 33.000 -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionTercerHijo.importe { baseImponible := euros 28000 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "BI igual a 33.000 no supera el límite -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionTercerHijo.importe { baseImponible := euros 33000 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Un céntimo por encima de 33.000 -> no hay derecho -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionTercerHijo.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Requisito no numérico incumplido (adopción del hijo del cónyuge o percepción de ayudas autonómicas por nacimiento, apt. 8) -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionTercerHijo.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 31000
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "1 unidad (cuarto o posterior) x 1.800 €; BI 31.000 <= 33.000 -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 31000 } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "Conjunta al umbral exacto 52.800 -> aplica -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 52800, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "52.800,01 > 52.800 -> límite superado -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionCuartoHijoSiguientes.importe { baseImponible := eurosConCentimos 52800 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "compartida": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Reparto entre dos con derecho sin conjunta -> 1.800/2 = 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionCuartoHijoSiguientes.importe { baseImponible := euros 30000, compartida := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 35000
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Familia numerosa: límite individual 33.000 x 1,20 = 39.600; 35.000 <= 39.600 -> 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 35000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 900,
+    "razonamiento": "BI igual al límite incrementado 39.600 no lo supera -> 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 39600 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "39.600,01 > 39.600 (límite numerosa individual) -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 38000,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Dos con derecho sin conjunta -> mitad de 900 = 450 € (cada BI individual dentro de 39.600).",
+    "articulo": "6quater",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaPrimerHijo.importe { baseImponible := euros 38000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "1 unidad x 1.200 €; 30.000 <= 39.600 -> 1.200 €.",
+    "articulo": "6quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := euros 30000 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "Conjunta numerosa: límite 52.800 x 1,20 = 63.360; BI igual no supera -> 1.200 €.",
+    "articulo": "6quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := euros 63360, conjunta := true } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "63.360,01 > 63.360 -> fuera de límite -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaSegundoHijo",
+    "datos": {
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 36000
+    },
+    "importe_esperado": 2400,
+    "razonamiento": "2 unidades x 1.200 = 2.400 €; 36.000 <= 39.600 -> 2.400 €.",
+    "articulo": "6quater",
+    "obtenido": 2400.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaSegundoHijo.importe { baseImponible := euros 36000, unidades := 2 } = euros 2400 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39000
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "1 unidad x 1.500 €; 39.000 <= 39.600 (límite numerosa) -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 39000 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "BI 39.600 = límite incrementado -> aplica -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 39600 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "39.600,01 supera el límite incrementado -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Incumple requisito no numérico (incompatibilidad con ayudas autonómicas por nacimiento o adopción del hijo del cónyuge) -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaTercerHijo.importe { baseImponible := euros 25000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 37000
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "1 unidad x 1.800 €; 37.000 <= 39.600 -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 37000 } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "Conjunta al límite incrementado 63.360 -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 63360, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "63.360,01 > 63.360 -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaNumerosaCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 39500
+    },
+    "importe_esperado": 5400,
+    "razonamiento": "3 unidades (cuarto y siguientes) x 1.800 = 5.400 €; 39.500 <= 39.600 -> 5.400 €.",
+    "articulo": "6quater",
+    "obtenido": 5400.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaNumerosaCuartoHijoSiguientes.importe { baseImponible := euros 39500, unidades := 3 } = euros 5400 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Monoparental: límite 33.000 x 1,20 = 39.600; 33.000 <= 39.600 -> 900 € (en el caso normal aquí ya no aplicaría).",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := euros 33000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 900,
+    "razonamiento": "BI igual al límite incrementado 39.600 no lo supera -> 900 €.",
+    "articulo": "6quater",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := euros 39600 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "39.600,01 > 39.600 -> supera límite monoparental -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalPrimerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 35000,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Reparto a partes iguales entre dos con derecho sin conjunta -> 900/2 = 450 €.",
+    "articulo": "6quater",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalPrimerHijo.importe { baseImponible := euros 35000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000
+    },
+    "importe_esperado": 0,
+    "razonamiento": "40.000 > 39.600 (límite monoparental individual) -> 0 € (en deducción normal sí aplicaría).",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 40000 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "Conjunta monoparental al umbral 63.360 (=52.800 x 1,20) no superado -> 1.200 €.",
+    "articulo": "6quater",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 63360, conjunta := true } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalSegundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "63.360,01 > 63.360 -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalSegundoHijo",
+    "datos": {
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 2400,
+    "razonamiento": "2 unidades x 1.200 = 2.400 €; BI 39.600 = límite -> 2.400 €.",
+    "articulo": "6quater",
+    "obtenido": 2400.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalSegundoHijo.importe { baseImponible := euros 39600, unidades := 2 } = euros 2400 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "1 unidad x 1.500 €; BI 39.600 igual al límite incrementado -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 39600 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39600.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "39.600,01 > 39.600 -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := eurosConCentimos 39600 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 60000
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "Conjunta monoparental: 60.000 <= 63.360 -> 1.500 €.",
+    "articulo": "6quater",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 60000, conjunta := true } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalTercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Requisito no numérico incumplido (adopción del hijo del cónyuge/pareja o ayudas autonómicas por nacimiento) -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalTercerHijo.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 39000
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "1 unidad x 1.800 €; 39.000 <= 39.600 -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 39000 } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "Conjunta al límite incrementado 63.360 -> 1.800 €.",
+    "articulo": "6quater",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 63360, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 63360.01
+    },
+    "importe_esperado": 0,
+    "razonamiento": "63.360,01 > 63.360 -> 0 €.",
+    "articulo": "6quater",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := eurosConCentimos 63360 1, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "adopcionFamiliaMonoparentalCuartoHijoSiguientes",
+    "datos": {
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 39600,
+      "compartida": false
+    },
+    "importe_esperado": 5400,
+    "razonamiento": "3 unidades x 1.800 = 5.400 €; BI 39.600 = límite -> 5.400 €.",
+    "articulo": "6quater",
+    "obtenido": 5400.0,
+    "estado": "coincide",
+    "lean": "example : adopcionFamiliaMonoparentalCuartoHijoSiguientes.importe { baseImponible := euros 39600, unidades := 3 } = euros 5400 := by decide"
+  },
+  {
+    "deduccion": "gastosServiciosAscendientesMayores65",
+    "datos": {
+      "gasto": 1000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true,
+      "compartida": false
+    },
+    "importe_esperado": 400.0,
+    "razonamiento": "40 % de 1.000 € = 400 €, inferior al límite de 660 €, y la base imponible de 33.000 € está justo en el umbral permitido en tributación individual, así que la deducción es 400 €.",
+    "articulo": "6quinquies",
+    "obtenido": 400.0,
+    "estado": "coincide",
+    "lean": "example : gastosServiciosAscendientesMayores65.importe { gasto := euros 1000, baseImponible := euros 33000 } = euros 400 := by decide"
+  },
+  {
+    "deduccion": "gastosServiciosAscendientesMayores65",
+    "datos": {
+      "gasto": 1000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true,
+      "compartida": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La base imponible de 33.000,01 € supera en un céntimo el límite de 33.000 € para tributación individual (art. 6quinquies.2.a), por lo que no procede deducción alguna.",
+    "articulo": "6quinquies",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosServiciosAscendientesMayores65.importe { gasto := euros 1000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosServiciosAscendientesMayores65",
+    "datos": {
+      "gasto": 3000.0,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true,
+      "compartida": false
+    },
+    "importe_esperado": 660.0,
+    "razonamiento": "40 % de 3.000 € = 1.200 €, pero el límite máximo es 660 €; al estar la base imponible de 52.800 € justo en el umbral de tributación conjunta, la deducción queda topada en 660 €.",
+    "articulo": "6quinquies",
+    "obtenido": 660.0,
+    "estado": "coincide",
+    "lean": "example : gastosServiciosAscendientesMayores65.importe { gasto := euros 3000, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide"
+  },
+  {
+    "deduccion": "gastosServiciosAscendientesMayores65",
+    "datos": {
+      "gasto": 2000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000.0,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 330.0,
+    "razonamiento": "40 % de 2.000 € = 800 €, tope de 660 €; al haber dos contribuyentes con derecho y prorratearse por partes iguales (art. 6quinquies.5), la parte de cada uno es 660 / 2 = 330 €.",
+    "articulo": "6quinquies",
+    "obtenido": 330.0,
+    "estado": "coincide",
+    "lean": "example : gastosServiciosAscendientesMayores65.importe { gasto := euros 2000, baseImponible := euros 20000, compartida := true } = euros 330 := by decide"
+  },
+  {
+    "deduccion": "esclerosisLateralAmiotrofica",
+    "datos": {
+      "gasto": 3500,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": true
+    },
+    "importe_esperado": 3500.0,
+    "razonamiento": "100% de 3.500 € = 3.500 €, justo en el tope máximo; base imponible 40.000 € no supera 52.800 € en individual, así que procede la deducción íntegra.",
+    "articulo": "6sexties",
+    "obtenido": 3500.0,
+    "estado": "coincide",
+    "lean": "example : esclerosisLateralAmiotrofica.importe { gasto := euros 3500, baseImponible := euros 40000 } = euros 3500 := by decide"
+  },
+  {
+    "deduccion": "esclerosisLateralAmiotrofica",
+    "datos": {
+      "gasto": 6200,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 3500.0,
+    "razonamiento": "100% de 6.200 € = 6.200 €, pero el límite máximo es 3.500 €; base imponible 52.800 € no supera el umbral de 52.800 € en individual, luego se aplica el tope: 3.500 €.",
+    "articulo": "6sexties",
+    "obtenido": 3500.0,
+    "estado": "coincide",
+    "lean": "example : esclerosisLateralAmiotrofica.importe { gasto := euros 6200, baseImponible := euros 52800 } = euros 3500 := by decide"
+  },
+  {
+    "deduccion": "esclerosisLateralAmiotrofica",
+    "datos": {
+      "gasto": 2000,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Aunque el gasto daría 2.000 €, la base imponible 52.800,01 € supera en un céntimo los 52.800 € del límite en tributación individual, por lo que no procede la deducción.",
+    "articulo": "6sexties",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : esclerosisLateralAmiotrofica.importe { gasto := euros 2000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "esclerosisLateralAmiotrofica",
+    "datos": {
+      "gasto": 1800,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 1800.0,
+    "razonamiento": "100% de 1.800 € = 1.800 € (bajo el tope de 3.500 €); base imponible 84.480 € no supera el umbral de 84.480 € en conjunta; el texto no prevé reparto entre progenitores ni importe por descendiente, así que no hay prorrateo.",
+    "articulo": "6sexties",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : esclerosisLateralAmiotrofica.importe { gasto := euros 1800, baseImponible := euros 84480, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "primerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "30.000 ≤ 52.800 (individual): 100% de 900 = 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : primerHijo.importe { baseImponible := euros 30000 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "primerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "84.480 no supera el límite conjunto: 100% de 900 = 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : primerHijo.importe { baseImponible := euros 84480, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "primerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "52.800,01 > 52.800: 50% de 900 = 450.",
+    "articulo": "6ter",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : primerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "primerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Dos progenitores sin tributación conjunta (apartado 4): 50% de 900 = 450.",
+    "articulo": "6ter",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : primerHijo.importe { baseImponible := euros 40000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "segundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "52.800 no supera el umbral individual (es el límite exacto): 1200.",
+    "articulo": "6ter",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijo.importe { baseImponible := euros 52800 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "segundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480.01,
+      "requisitos": true
+    },
+    "importe_esperado": 600,
+    "razonamiento": "84.480,01 > 84.480 (conjunta): 50% de 1200 = 600.",
+    "articulo": "6ter",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijo.importe { baseImponible := eurosConCentimos 84480 1, conjunta := true } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "segundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Reparto por partes iguales entre dos progenitores: 50% de 1200 = 600.",
+    "articulo": "6ter",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijo.importe { baseImponible := euros 20000, compartida := true } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "segundoHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 10000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Incompatible con ayudas públicas de Illes Balears por nacimiento (apartado 8): 0.",
+    "articulo": "6ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijo.importe { baseImponible := euros 10000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "tercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 50000,
+      "requisitos": true
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "50.000 ≤ 84.480 (conjunta): 100% de 1500 = 1500.",
+    "articulo": "6ter",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijo.importe { baseImponible := euros 50000, conjunta := true } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "tercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 750,
+    "razonamiento": "Supera 52.800 individual: 50% de 1500 = 750.",
+    "articulo": "6ter",
+    "obtenido": 750.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijo.importe { baseImponible := eurosConCentimos 52800 1 } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "tercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 45000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 750,
+    "razonamiento": "Dos progenitores, reparto al 50%: 50% de 1500 = 750.",
+    "articulo": "6ter",
+    "obtenido": 750.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijo.importe { baseImponible := euros 45000, compartida := true } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "tercerHijo",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800,
+      "requisitos": true
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "Umbral individual exacto (no se supera): 1500.",
+    "articulo": "6ter",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijo.importe { baseImponible := euros 52800 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientes",
+    "datos": {
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 40000,
+      "requisitos": true
+    },
+    "importe_esperado": 3600,
+    "razonamiento": "2 hijos de orden cuarto o posterior × 1800 = 3600; renta dentro del límite.",
+    "articulo": "6ter",
+    "obtenido": 3600.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientes.importe { baseImponible := euros 40000, unidades := 2 } = euros 3600 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480,
+      "requisitos": true
+    },
+    "importe_esperado": 1800,
+    "razonamiento": "84.480 exacto (límite conjunto): 1 × 1800 = 1800.",
+    "articulo": "6ter",
+    "obtenido": 1800.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientes.importe { baseImponible := euros 84480, conjunta := true } = euros 1800 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientes",
+    "datos": {
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 2700,
+    "razonamiento": "3 × 1800 = 5400; al superar 52.800 aplica el 50%: 2700.",
+    "articulo": "6ter",
+    "obtenido": 2700.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientes.importe { baseImponible := eurosConCentimos 52800 1, unidades := 3 } = euros 2700 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientes",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 30000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Reparto entre dos progenitores: 50% de 1800 = 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientes.importe { baseImponible := euros 30000, compartida := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "Límite incrementado 20%: 52.800 × 1,2 = 63.360, no se supera: 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360.01,
+      "requisitos": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "63.360,01 > 63.360 (límite +20%): 50% de 900 = 450.",
+    "articulo": "6ter",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 101376,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "84.480 × 1,2 = 101.376 exacto (límite conjunto +20%): 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 101376, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "primerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 50000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Dos progenitores sin conjunta: 50% de 900 = 450.",
+    "articulo": "6ter",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : primerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 50000, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 60000,
+      "requisitos": true
+    },
+    "importe_esperado": 1200,
+    "razonamiento": "60.000 ≤ 63.360 (límite +20% individual): 1200.",
+    "articulo": "6ter",
+    "obtenido": 1200.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 60000 } = euros 1200 := by decide"
+  },
+  {
+    "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 101376.01,
+      "requisitos": true
+    },
+    "importe_esperado": 600,
+    "razonamiento": "101.376,01 > 101.376 (límite conjunto +20%): 50% de 1200 = 600.",
+    "articulo": "6ter",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 101376 1, conjunta := true } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360.01,
+      "requisitos": true
+    },
+    "importe_esperado": 600,
+    "razonamiento": "Supera el límite incrementado individual: 50% de 1200 = 600.",
+    "articulo": "6ter",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 600 := by decide"
+  },
+  {
+    "deduccion": "segundoHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 20000,
+      "requisitos": false
+    },
+    "importe_esperado": 0,
+    "razonamiento": "Percibe ayudas públicas baleares por nacimiento (apartado 8): deducción incompatible, 0.",
+    "articulo": "6ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : segundoHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 100000,
+      "requisitos": true
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "100.000 ≤ 101.376 (conjunta +20%): 1500.",
+    "articulo": "6ter",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 100000, conjunta := true } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360,
+      "requisitos": true
+    },
+    "importe_esperado": 1500,
+    "razonamiento": "63.360 exacto (límite individual +20%): 1500.",
+    "articulo": "6ter",
+    "obtenido": 1500.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360 } = euros 1500 := by decide"
+  },
+  {
+    "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360.01,
+      "requisitos": true
+    },
+    "importe_esperado": 750,
+    "razonamiento": "63.360,01 > 63.360: 50% de 1500 = 750.",
+    "articulo": "6ter",
+    "obtenido": 750.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1 } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "tercerHijoFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 55000,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 750,
+    "razonamiento": "Reparto al 50% entre dos progenitores: 50% de 1500 = 750.",
+    "articulo": "6ter",
+    "obtenido": 750.0,
+    "estado": "coincide",
+    "lean": "example : tercerHijoFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 55000, compartida := true } = euros 750 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 2,
+      "conjunta": false,
+      "base_imponible": 63360,
+      "requisitos": true
+    },
+    "importe_esperado": 3600,
+    "razonamiento": "2 × 1800 = 3600; 63.360 es el umbral +20% exacto: 100%.",
+    "articulo": "6ter",
+    "obtenido": 3600.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 63360, unidades := 2 } = euros 3600 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 101376.01,
+      "requisitos": true
+    },
+    "importe_esperado": 900,
+    "razonamiento": "101.376,01 > 101.376: 50% de 1800 = 900.",
+    "articulo": "6ter",
+    "obtenido": 900.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 101376 1, conjunta := true } = euros 900 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 3,
+      "conjunta": false,
+      "base_imponible": 50000,
+      "requisitos": true
+    },
+    "importe_esperado": 5400,
+    "razonamiento": "3 hijos de orden ≥4 × 1800 = 5400; 50.000 ≤ 63.360: 100%.",
+    "articulo": "6ter",
+    "obtenido": 5400.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := euros 50000, unidades := 3 } = euros 5400 := by decide"
+  },
+  {
+    "deduccion": "cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 63360.01,
+      "requisitos": true,
+      "compartida": true
+    },
+    "importe_esperado": 450,
+    "razonamiento": "Acumulación de reducciones: 50% por superar la renta (900) y 50% por reparto entre dos progenitores = 450.",
+    "articulo": "6ter",
+    "obtenido": 450.0,
+    "estado": "coincide",
+    "lean": "example : cuartoHijoYSiguientesFamiliasNumerosasOMonoparentales.importe { baseImponible := eurosConCentimos 63360 1, compartida := true } = euros 450 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesNuevasIllesBalears",
+    "datos": {
+      "gasto": 10000,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 3000.0,
+    "razonamiento": "30% de 10.000 = 3.000, inferior al tope de 6.000 € por ejercicio; importe = 3.000.",
+    "articulo": "7",
+    "obtenido": 3000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 10000 } = euros 3000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesNuevasIllesBalears",
+    "datos": {
+      "gasto": 20000,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 6000.0,
+    "razonamiento": "30% de 20.000 = 6.000, exactamente igual al tope anual de 6.000 €; no se recorta: 6.000.",
+    "articulo": "7",
+    "obtenido": 6000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 20000 } = euros 6000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesNuevasIllesBalears",
+    "datos": {
+      "gasto": 20000.01,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 6000.0,
+    "razonamiento": "30% de 20.000,01 = 6.000,003; al superar el tope de 6.000 € se aplica el máximo: 6.000.",
+    "articulo": "7",
+    "obtenido": 6000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesNuevasIllesBalears.importe { gasto := eurosConCentimos 20000 1 } = euros 6000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesNuevasIllesBalears",
+    "datos": {
+      "gasto": 40000,
+      "unidades": 2,
+      "conjunta": true
+    },
+    "importe_esperado": 12000.0,
+    "razonamiento": "Declaración conjunta con dos contribuyentes que invierten (20.000 cada uno, gasto total 40.000): 30% de 40.000 = 12.000 y el tope es 6.000 € por cada contribuyente que invierte (6.000 × 2 = 12.000); el texto no ordena reparto a partes iguales, así que el importe de la declaración conjunta es 12.000.",
+    "articulo": "7",
+    "obtenido": 12000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesNuevasIllesBalears.importe { gasto := euros 40000, unidades := 2, conjunta := true } = euros 12000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesInvestigacionUniversidades",
+    "datos": {
+      "gasto": 8000,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 4000.0,
+    "razonamiento": "Sociedad participada por centro de investigación/universidad: 50% de 8.000 = 4.000, inferior al tope de 12.000 €; importe = 4.000.",
+    "articulo": "7",
+    "obtenido": 4000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 8000 } = euros 4000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesInvestigacionUniversidades",
+    "datos": {
+      "gasto": 24000,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 12000.0,
+    "razonamiento": "50% de 24.000 = 12.000, exactamente igual al tope de 12.000 € por ejercicio y contribuyente; importe = 12.000.",
+    "articulo": "7",
+    "obtenido": 12000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 24000 } = euros 12000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesInvestigacionUniversidades",
+    "datos": {
+      "gasto": 24000.01,
+      "unidades": 1,
+      "conjunta": false
+    },
+    "importe_esperado": 12000.0,
+    "razonamiento": "50% de 24.000,01 = 12.000,005; supera el tope de 12.000 € y se recorta a 12.000.",
+    "articulo": "7",
+    "obtenido": 12000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := eurosConCentimos 24000 1 } = euros 12000 := by decide"
+  },
+  {
+    "deduccion": "inversionSociedadesInvestigacionUniversidades",
+    "datos": {
+      "gasto": 30000,
+      "unidades": 1,
+      "conjunta": true
+    },
+    "importe_esperado": 12000.0,
+    "razonamiento": "Declaración conjunta pero solo un contribuyente efectuó la inversión: 50% de 30.000 = 15.000, pero el tope es 12.000 € por cada contribuyente que invierte (solo 1, no 2); se recorta a 12.000.",
+    "articulo": "7",
+    "obtenido": 12000.0,
+    "estado": "coincide",
+    "lean": "example : inversionSociedadesInvestigacionUniversidades.importe { gasto := euros 30000, conjunta := true } = euros 12000 := by decide"
+  },
+  {
+    "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 1000.0,
+    "razonamiento": "Base imponible de 33.000 € igual al límite individual (la norma exige que no supere 33.000 €); una alta en el censo da 1 × 1.000 € = 1.000 €.",
+    "articulo": "7bis",
+    "obtenido": 1000.0,
+    "estado": "coincide",
+    "lean": "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 33000 } = euros 1000 := by decide"
+  },
+  {
+    "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+    "datos": {
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Base imponible de 33.000,01 € supera en un céntimo el límite de 33.000 € en tributación individual, por lo que no procede la deducción.",
+    "articulo": "7bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+    "datos": {
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 2000.0,
+    "razonamiento": "Tributación conjunta con base de 52.800 € igual al límite conjunto; el texto prevé la deducción íntegramente por cada miembro que cause alta: 2 × 1.000 € = 2.000 €.",
+    "articulo": "7bis",
+    "obtenido": 2000.0,
+    "estado": "coincide",
+    "lean": "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 2000 := by decide"
+  },
+  {
+    "deduccion": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+    "datos": {
+      "unidades": 2,
+      "conjunta": true,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Tributación conjunta con base de 52.800,01 € que supera el límite de 52.800 €, aunque dos miembros causen alta: la deducción no procede.",
+    "articulo": "7bis",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope2000",
+    "datos": {
+      "gasto": 6000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 2000.0,
+    "razonamiento": "40 % de 6.000 = 2.400; la base de 33.000 no supera el umbral individual de 33.000 €, así que el tope es 2.000 y prima sobre los 2.400 → 2.000.",
+    "articulo": "7ter",
+    "obtenido": 2000.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 6000, baseImponible := euros 33000 } = euros 2000 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope2000",
+    "datos": {
+      "gasto": 6000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 33000.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La base de 33.000,01 € supera en un céntimo los 33.000 €, por lo que ya no se cumple 'no supere 33.000' y no procede el tope de 2.000 € → 0.",
+    "articulo": "7ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 6000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope2000",
+    "datos": {
+      "gasto": 4000.0,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 1600.0,
+    "razonamiento": "Tributación conjunta con base de 52.800 € (no supera el umbral conjunto): tope 2.000; 40 % de 4.000 = 1.600 < 2.000 → 1.600.",
+    "articulo": "7ter",
+    "obtenido": 1600.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 4000, baseImponible := euros 52800, conjunta := true } = euros 1600 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope2000",
+    "datos": {
+      "gasto": 10000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 25000.0,
+      "requisitos": false
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "Aunque 40 % de 10.000 = 4.000 y la base está dentro del tramo, incumple el requisito de percibir el complemento durante todo el periodo o más de la mitad (requisitos=false) → 0.",
+    "articulo": "7ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope2000.importe { gasto := euros 10000, baseImponible := euros 25000, requisitos := false } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope1000",
+    "datos": {
+      "gasto": 3000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.0,
+      "requisitos": true
+    },
+    "importe_esperado": 1000.0,
+    "razonamiento": "Base de 52.800 € no supera el umbral individual del segundo tramo; 40 % de 3.000 = 1.200 > 1.000, prima el tope → 1.000.",
+    "articulo": "7ter",
+    "obtenido": 1000.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := euros 52800 } = euros 1000 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope1000",
+    "datos": {
+      "gasto": 3000.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 52800.01,
+      "requisitos": true
+    },
+    "importe_esperado": 0.0,
+    "razonamiento": "La base de 52.800,01 € supera en un céntimo el umbral máximo individual de 52.800 €, por lo que no entra en ningún tramo de la deducción → 0.",
+    "articulo": "7ter",
+    "obtenido": 0.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 3000, baseImponible := eurosConCentimos 52800 1 } = euros 0 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope1000",
+    "datos": {
+      "gasto": 2500.0,
+      "unidades": 1,
+      "conjunta": true,
+      "base_imponible": 84480.0,
+      "requisitos": true
+    },
+    "importe_esperado": 1000.0,
+    "razonamiento": "Conjunta con base de 84.480 € (no supera el umbral conjunto): 40 % de 2.500 = 1.000, exactamente igual al tope → 1.000.",
+    "articulo": "7ter",
+    "obtenido": 1000.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 2500, baseImponible := euros 84480, conjunta := true } = euros 1000 := by decide"
+  },
+  {
+    "deduccion": "gastosViviendaYTransporteTope1000",
+    "datos": {
+      "gasto": 1500.0,
+      "unidades": 1,
+      "conjunta": false,
+      "base_imponible": 40000.0,
+      "requisitos": true
+    },
+    "importe_esperado": 600.0,
+    "razonamiento": "Base de 40.000 € individual: supera 33.000 pero no 52.800, luego rige el tope de 1.000; 40 % de 1.500 = 600 < 1.000 → 600.",
+    "articulo": "7ter",
+    "obtenido": 600.0,
+    "estado": "coincide",
+    "lean": "example : gastosViviendaYTransporteTope1000.importe { gasto := euros 1500, baseImponible := euros 40000 } = euros 600 := by decide"
+  }
+]

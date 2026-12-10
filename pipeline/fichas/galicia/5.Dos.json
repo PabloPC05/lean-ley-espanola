@@ -1,0 +1,556 @@
+{
+  "articulo": "5.Dos",
+  "deducciones": [
+    {
+      "id": "nacimiento300RentaAlta",
+      "nombre": "Nacimiento o adopción: 300 euros (renta alta)",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo, con independencia del orden de nacimiento",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": null,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros"
+        },
+        {
+          "campo": "limite_renta.desde",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si en este tramo de renta el orden del hijo modifica la cuantía: la letra a) fija 300 euros sin variante por orden, mientras que la letra b) prevé 1.200 y 2.400 euros para el segundo y el tercer hijo.",
+          "caso": "Segundo hijo nacido en parto simple y base imponible menos mínimos de 25.000 euros: el texto solo permite leer 300 euros, pero no dice expresamente que no se apliquen las cuantías por orden."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoPartoMultiple360",
+      "nombre": "Nacimiento: parto múltiple",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido en un parto múltiple en el período impositivo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": null,
+        "conjunta": null,
+        "incluye_umbral": null,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo debe haber nacido en un parto múltiple en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "En caso de parto múltiple, esta deducción ascenderá a 360 euros por cada hijo."
+        },
+        {
+          "campo": "limite_renta.desde",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea mayor o igual de 22.000,01 euros"
+        }
+      ],
+      "dudas": []
+    },
+    {
+      "id": "nacimientoPrimerHijo360",
+      "nombre": "Nacimiento o adopción: 360 euros (renta baja)",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo que no es el segundo ni el tercero o siguiente",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "La cuantía de 360 euros es la que resulta cuando no procede la de 1.200 ni la de 2.400 euros por orden del hijo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": []
+    },
+    {
+      "id": "nacimientoSegundoHijo1200",
+      "nombre": "Nacimiento o adopción: segundo hijo",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo cuando es el segundo hijo",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El hijo nacido o adoptado debe ser el segundo hijo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si el orden del hijo se cuenta solo entre los hijos nacidos o adoptados en el período impositivo o entre todos los hijos del contribuyente.",
+          "caso": "Familia con dos hijos anteriores y un tercer hijo nacido en el período, con base imponible menos mínimos de 20.000 euros: no se aclara si la deducción es de 2.400 euros (tercer hijo) o de 360 euros (primer hijo nacido en el período)."
+        }
+      ]
+    },
+    {
+      "id": "nacimientoTercerHijoOSiguientes2400",
+      "nombre": "Nacimiento o adopción: tercer hijo o siguientes",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 2400,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo cuando es el tercer hijo o uno de los siguientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto.",
+        "El hijo nacido o adoptado debe ser el tercero o uno de los siguientes."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si la cuantía de 2.400 euros se aplica a cada uno de los hijos del tercero en adelante cuando el parto es múltiple.",
+          "caso": "Parto de gemelos que son el tercer y cuarto hijo, con base imponible menos mínimos de 18.000 euros: no se aclara si la deducción total es de 4.800 euros (2.400 por cada uno) o de 2.400 euros por el conjunto."
+        }
+      ]
+    },
+    {
+      "id": "dosEjerciciosSiguientes300",
+      "nombre": "Dos ejercicios siguientes: 300 euros",
+      "apartados": [
+        "5.Dos.2",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 300,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo de referencia, en cada uno de los dos períodos impositivos siguientes al del nacimiento o adopción",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 31000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": 22000.01,
+        "desde_incluido": true
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "Se aplica con independencia del orden de nacimiento del hijo en este tramo de renta."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros."
+        },
+        {
+          "campo": "limite_renta.desde",
+          "literal": "300 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF esté comprendida entre 22.000,01 y 31.000 euros."
+        }
+      ],
+      "dudas": []
+    },
+    {
+      "id": "dosEjerciciosSiguientesPrimerHijo360",
+      "nombre": "Dos ejercicios siguientes: 360 euros",
+      "apartados": [
+        "5.Dos.2",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 360,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo de referencia, en cada uno de los dos períodos impositivos siguientes, cuando no es el segundo ni el tercero o siguiente",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "La cuantía de 360 euros es la que resulta cuando no procede la de 1.200 ni la de 2.400 euros por orden del hijo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": []
+    },
+    {
+      "id": "dosEjerciciosSiguientesSegundoHijo1200",
+      "nombre": "Dos ejercicios siguientes: segundo hijo",
+      "apartados": [
+        "5.Dos.2",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1200,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo de referencia que es el segundo hijo, en cada uno de los dos períodos impositivos siguientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "El hijo debe ser el segundo hijo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si el orden del hijo se cuenta solo entre los hijos nacidos o adoptados en el período impositivo o entre todos los hijos del contribuyente.",
+          "caso": "Segundo hijo nacido tras un primer hijo anterior, con base imponible menos mínimos de 21.000 euros en el primer ejercicio siguiente: no se aclara si la deducción es de 1.200 euros o de 360 euros."
+        }
+      ]
+    },
+    {
+      "id": "dosEjerciciosSiguientesTercerHijoOSiguientes2400",
+      "nombre": "Dos ejercicios siguientes: tercer hijo o siguientes",
+      "apartados": [
+        "5.Dos.2",
+        "5.Dos.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 2400,
+        "tope": null,
+        "unidad": "hijo nacido o adoptado en el período impositivo de referencia que es el tercero o siguiente, en cada uno de los dos períodos impositivos siguientes",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total menos los mínimos personal y familiar",
+        "individual": 22000,
+        "conjunta": null,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null,
+        "desde": null,
+        "desde_incluido": null
+      },
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "La deducción se aplica en el primero y en el segundo período impositivo siguientes al del nacimiento o adopción.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto de cada uno de esos períodos.",
+        "El hijo debe ser el tercero o uno de los siguientes."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "Esta cuantía será de 1.200 euros si se trata del segundo hijo y de 2.400 si se trata del tercer hijo o siguientes."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "360 euros, siempre que la base imponible total menos los mínimos personal y familiar para los efectos del IRPF sea menor o igual a 22.000 euros."
+        }
+      ],
+      "dudas": []
+    },
+    {
+      "id": "incrementoMunicipiosPequenos20",
+      "nombre": "Incremento del 20 % para municipios pequeños",
+      "apartados": [
+        "5.Dos.1",
+        "5.Dos.3"
+      ],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía es un incremento del 20 % sobre la cuantía que corresponda por el apartado 1, no un porcentaje de una base de gasto o inversión, y el esquema de cuantía no tiene campo para un recargo sobre la propia deducción.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 20,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe ser residente en un municipio de menos de 5.000 habitantes o en los resultantes de procedimientos de fusión o incorporación.",
+        "El hijo debe haber nacido o haber sido adoptado en el período impositivo.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "La cuantía se incrementará en un 20 % para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de la fusión o incorporación."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no indica si el incremento del 20 % se aplica antes o después de la duplicación por discapacidad del apartado 4, ni si se extiende a las cuantías del apartado 2.",
+          "caso": "Hijo con discapacidad del 33 % y residencia en un municipio de 4.000 habitantes, con cuantía base de 2.400 euros: 2.400 x 1,2 x 2 = 5.760 euros, o 2.400 x 2 = 4.800 euros incrementados después en un 20 %."
+        }
+      ]
+    },
+    {
+      "id": "duplicacionDiscapacidad",
+      "nombre": "Duplicación por discapacidad del hijo",
+      "apartados": [
+        "5.Dos.4",
+        "5.Dos.3"
+      ],
+      "encaja": false,
+      "motivo_no_encaja": "La cuantía es el doble de las cuantías fijadas en los apartados 1 y 2: el texto no expresa ninguna cifra propia ni un porcentaje de una base de gasto o inversión, y el esquema de cuantía no tiene campo para un multiplicador de otra deducción.",
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": true,
+      "ejercicios": null,
+      "requisitos": [
+        "El hijo nacido o adoptado debe tener reconocido un grado de discapacidad igual o superior al 33 %.",
+        "El hijo debe convivir con el contribuyente en la fecha de devengo del impuesto."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto no fija el importe duplicado, sino que remite al doble de las cuantías de los apartados 1 y 2, y no aclara si la duplicación alcanza también a las cuantías del apartado 2 ni desde qué momento debe estar reconocido el grado de discapacidad.",
+          "caso": "Hijo con discapacidad del 33 % reconocida en el año siguiente al del nacimiento, con base imponible menos mínimos de 20.000 euros: no se aclara si la deducción de ese ejercicio es de 360 o de 720 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 1,
+  "casos_ciegos": [
+    "example : nacimiento300RentaAlta.importe { baseImponible := eurosConCentimos 22000 1 } = euros 300 := by decide",
+    "example : nacimiento300RentaAlta.importe { baseImponible := euros 22000 } = euros 0 := by decide",
+    "example : nacimiento300RentaAlta.importe { baseImponible := euros 30000, compartida := true } = euros 150 := by decide",
+    "example : nacimiento300RentaAlta.importe { baseImponible := euros 35000, unidades := 2, conjunta := true } = euros 600 := by decide",
+    "example : nacimientoPartoMultiple360.importe { baseImponible := eurosConCentimos 22000 1, unidades := 2 } = euros 720 := by decide",
+    "example : nacimientoPartoMultiple360.importe { baseImponible := euros 22000, unidades := 2 } = euros 0 := by decide",
+    "example : nacimientoPartoMultiple360.importe { baseImponible := euros 28000, unidades := 3, conjunta := true } = euros 1080 := by decide",
+    "example : nacimientoPartoMultiple360.importe { baseImponible := euros 24000, unidades := 2, compartida := true } = euros 360 := by decide",
+    "example : nacimientoPrimerHijo360.importe { baseImponible := euros 22000 } = euros 360 := by decide",
+    "example : nacimientoPrimerHijo360.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : nacimientoPrimerHijo360.importe { baseImponible := euros 12000, compartida := true } = euros 180 := by decide",
+    "example : nacimientoPrimerHijo360.importe { baseImponible := euros 19000, requisitos := false } = euros 0 := by decide",
+    "example : nacimientoSegundoHijo1200.importe { baseImponible := euros 22000 } = euros 1200 := by decide",
+    "example : nacimientoSegundoHijo1200.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : nacimientoSegundoHijo1200.importe { baseImponible := euros 15000, compartida := true } = euros 600 := by decide",
+    "example : nacimientoSegundoHijo1200.importe { baseImponible := euros 9000, conjunta := true } = euros 1200 := by decide",
+    "example : nacimientoTercerHijoOSiguientes2400.importe { baseImponible := euros 22000 } = euros 2400 := by decide",
+    "example : nacimientoTercerHijoOSiguientes2400.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : nacimientoTercerHijoOSiguientes2400.importe { baseImponible := euros 13000, compartida := true } = euros 1200 := by decide",
+    "example : nacimientoTercerHijoOSiguientes2400.importe { baseImponible := euros 18000, unidades := 2, conjunta := true } = euros 4800 := by decide",
+    "example : dosEjerciciosSiguientes300.importe { baseImponible := eurosConCentimos 22000 1 } = euros 300 := by decide",
+    "example : dosEjerciciosSiguientes300.importe { baseImponible := euros 31000 } = euros 300 := by decide",
+    "example : dosEjerciciosSiguientes300.importe { baseImponible := eurosConCentimos 31000 1 } = euros 0 := by decide",
+    "example : dosEjerciciosSiguientes300.importe { baseImponible := euros 25000, compartida := true } = euros 150 := by decide",
+    "example : dosEjerciciosSiguientesPrimerHijo360.importe { baseImponible := euros 22000 } = euros 360 := by decide",
+    "example : dosEjerciciosSiguientesPrimerHijo360.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : dosEjerciciosSiguientesPrimerHijo360.importe { baseImponible := euros 10000, compartida := true } = euros 180 := by decide",
+    "example : dosEjerciciosSiguientesPrimerHijo360.importe { baseImponible := euros 17000, conjunta := true } = euros 360 := by decide",
+    "example : dosEjerciciosSiguientesSegundoHijo1200.importe { baseImponible := euros 22000 } = euros 1200 := by decide",
+    "example : dosEjerciciosSiguientesSegundoHijo1200.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : dosEjerciciosSiguientesSegundoHijo1200.importe { baseImponible := euros 8000, compartida := true } = euros 600 := by decide",
+    "example : dosEjerciciosSiguientesSegundoHijo1200.importe { baseImponible := euros 14000, requisitos := false } = euros 0 := by decide",
+    "example : dosEjerciciosSiguientesTercerHijoOSiguientes2400.importe { baseImponible := euros 22000 } = euros 2400 := by decide",
+    "example : dosEjerciciosSiguientesTercerHijoOSiguientes2400.importe { baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : dosEjerciciosSiguientesTercerHijoOSiguientes2400.importe { baseImponible := euros 12000, compartida := true } = euros 1200 := by decide",
+    "example : dosEjerciciosSiguientesTercerHijoOSiguientes2400.importe { baseImponible := euros 16000, conjunta := true } = euros 2400 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 36,
+      "coinciden": 36,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

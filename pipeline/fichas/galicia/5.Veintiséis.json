@@ -1,0 +1,54 @@
+{
+  "articulo": "5.Veintiséis",
+  "deducciones": [
+    {
+      "id": "talidomida",
+      "nombre": "Ayudas a personas afectadas por la talidomida",
+      "apartados": [
+        "5.Veintiséis"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general el importe de la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La ayuda debe ser la percibida por las personas afectadas por la talidomida en España durante el periodo 1950-1985."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto dice «los tipos medios de gravamen» en plural sin precisar si comprende solo el tipo medio autonómico o también el estatal, ni cómo se combinan ambos sobre la misma ayuda.",
+          "caso": "Ayuda de 60.000 euros integrada en la base general con tipo medio autonómico del 10 % y tipo medio estatal del 15 %: la deducción sería de 6.000 euros si solo se aplica el autonómico y de 15.000 euros si se aplican ambos."
+        },
+        {
+          "texto": "El texto no fija tope ni límite de renta alguno para la deducción.",
+          "caso": "Una ayuda de importe elevado genera una deducción superior a la cuota íntegra autonómica; el texto no dice si la deducción se limita a esa cuota, cuestión que queda a las reglas generales de aplicación."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : talidomida.importe { gasto := euros 18000, tipoMedioPB := 1550 } = euros 2790 := by decide",
+    "example : talidomida.importe { gasto := eurosConCentimos 9250 50, baseImponible := euros 60000, tipoMedioPB := 2235 } = eurosConCentimos 2067 48 := by decide",
+    "example : talidomida.importe { gasto := euros 24000, baseImponible := euros 48000, tipoMedioPB := 2985, conjunta := true } = euros 7164 := by decide",
+    "example : talidomida.importe { gasto := euros 12000, tipoMedioPB := 1800, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

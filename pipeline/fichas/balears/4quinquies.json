@@ -1,0 +1,90 @@
+{
+  "articulo": "4quinquies",
+  "deducciones": [
+    {
+      "id": "alquilerPorTrasladoTemporalDeIslaDeResidencia",
+      "nombre": "Alquiler de vivienda por traslado temporal de isla de residencia",
+      "apartados": [
+        "4quinquies.1",
+        "4quinquies.2"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": 440,
+        "unidad": "contribuyente que traslada temporalmente su isla de residencia a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena",
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El traslado debe producirse de la isla de residencia del contribuyente a otra isla del archipiélago balear en el ámbito de una misma relación laboral por cuenta ajena.",
+        "El arrendamiento debe recaer sobre un inmueble destinado a vivienda del contribuyente y ocupado efectivamente por este.",
+        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994, de 24 de noviembre, de arrendamientos urbanos, a favor del Instituto Balear de la Vivienda.",
+        "El contribuyente debe identificar al arrendador en la autoliquidación del impuesto.",
+        "El contribuyente debe poder justificar documentalmente ante la administración tributaria el gasto constitutivo de la base de la deducción y el resto de requisitos exigibles.",
+        "El traslado temporal no puede superar los tres años de duración.",
+        "En tributación conjunta la deducción se aplica a cada uno de los contribuyentes que trasladen su residencia en los términos del apartado 1."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "Se establece una deducción del 15 % de los gastos satisfechos por el contribuyente durante el ejercicio"
+        },
+        {
+          "campo": "cuantia.tope_por_unidad",
+          "literal": "con un máximo de 440 euros anuales"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "no supere la cuantía de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no aclara si el máximo de 440 euros se aplica íntegro cuando el traslado y el alquiler solo cubren parte del ejercicio, ni si la deducción debe proporcionalizarse por días o meses.",
+          "caso": "Contribuyente que traslada su residencia el 1 de noviembre y paga 1.000 euros de renta en noviembre y diciembre: con el máximo íntegro deduce 150 euros; prorrateada por meses deduciría 25 euros."
+        },
+        {
+          "texto": "El texto no precisa si el arrendamiento debe ser la vivienda habitual ni si cabe cuando el contribuyente mantiene otra vivienda en la isla de origen.",
+          "caso": "Contribuyente que conserva su vivienda familiar en la isla de origen y alquila un inmueble en la isla de destino: el texto solo exige que el inmueble esté destinado a vivienda y ocupado efectivamente, sin aclarar la coexistencia de ambas."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := euros 33000 } = euros 300 := by decide",
+    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 2000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 5000, baseImponible := euros 20000 } = euros 440 := by decide",
+    "example : alquilerPorTrasladoTemporalDeIslaDeResidencia.importe { gasto := euros 4000, baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 600 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

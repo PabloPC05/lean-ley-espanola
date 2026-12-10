@@ -1,0 +1,22 @@
+{
+  "articulo": "5.Diecisiete",
+  "deducciones": [],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5.Diecisiete",
+      "motivo": "El apartado está suprimido («Diecisiete. (Suprimido)»): no contiene ninguna regla de deducción vigente, ni cuantía ni límite de renta, que pueda formalizarse."
+    }
+  ],
+  "reparaciones": 0,
+  "casos_ciegos": [],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 0,
+      "coinciden": 0,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

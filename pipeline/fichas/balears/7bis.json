@@ -1,0 +1,83 @@
+{
+  "articulo": "7bis",
+  "deducciones": [
+    {
+      "id": "altaInicialCensoEmpresariosProfesionalesRetenedores",
+      "nombre": "Deducción por alta inicial en el Censo de Empresarios, Profesionales y Retenedores",
+      "apartados": [
+        "7bis"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "fija",
+        "por_unidad": 1000,
+        "tope": null,
+        "unidad": "contribuyente que causa alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores; en tributación conjunta, cada miembro de la unidad familiar que genere el derecho en el mismo periodo impositivo",
+        "base_maxima": null,
+        "porcentaje": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "Causar alta por primera vez en el Censo de Empresarios, Profesionales y Retenedores previsto en el Real decreto 1065/2007.",
+        "Desarrollar la actividad principalmente en el territorio de la comunidad autónoma de las Illes Balears.",
+        "Mantenerse en el citado censo durante al menos un año desde el alta.",
+        "La deducción se practica en el periodo impositivo en que se produzca el alta en el censo."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.por_unidad",
+          "literal": "podrán aplicar una deducción en la cuota íntegra del impuesto sobre la renta de las personas físicas de 1.000 euros"
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "la base imponible total del contribuyente no puede superar el importe de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en el de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no concreta qué proporción de actividad en las Illes Balears convierte el desarrollo de la actividad en «principalmente» en ese territorio.",
+          "caso": "Un contribuyente que factura el 50 % en las Illes Balears y el 50 % en la península: el texto no permite decidir si cumple el requisito."
+        },
+        {
+          "texto": "No se regula qué ocurre si el contribuyente causa baja en el censo antes de transcurrir un año desde el alta, ni si procede regularizar la deducción ya aplicada.",
+          "caso": "Alta en marzo de 2025 con deducción aplicada en ese ejercicio y baja en el censo en junio de 2025: el texto no dice si hay que devolver los 1.000 euros."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 33000 } = euros 1000 := by decide",
+    "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := euros 52800, unidades := 2, conjunta := true } = euros 2000 := by decide",
+    "example : altaInicialCensoEmpresariosProfesionalesRetenedores.importe { baseImponible := eurosConCentimos 52800 1, unidades := 2, conjunta := true } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

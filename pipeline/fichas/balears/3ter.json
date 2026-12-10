@@ -1,0 +1,61 @@
+{
+  "articulo": "3ter",
+  "deducciones": [
+    {
+      "id": "subvencionesEmergenciasProteccionCivil",
+      "nombre": "Subvenciones por daños de emergencias de protección civil",
+      "apartados": [
+        "3ter"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "tope": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general rendimientos correspondientes a subvenciones o ayudas públicas.",
+        "Las subvenciones o ayudas deben haber sido otorgadas por la comunidad autónoma de las Illes Balears.",
+        "Las subvenciones o ayudas deben compensar daños que lleven causa de emergencias declaradas por el Consejo de Ministros como zonas afectadas gravemente por una emergencia de protección civil, de acuerdo con el artículo 23 de la Ley 17/2015, de 9 de julio."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.tipo",
+          "literal": "El importe de esta deducción será el resultado de aplicar el tipo mediano de gravamen al importe de la subvención en la base liquidable."
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no precisa si el tipo mediano de gravamen que debe aplicarse es el autonómico o el general, ni cómo se obtiene ese tipo mediano.",
+          "caso": "Un contribuyente con base liquidable general de 60.000 euros: el tipo mediano autonómico y el estatal difieren, y la deducción resulta de importe distinto según cuál se aplique."
+        },
+        {
+          "texto": "No se aclara si el tipo mediano se aplica sobre la subvención íntegra o solo sobre la parte de ella integrada en la base liquidable general.",
+          "caso": "Subvención de 10.000 euros de la que 4.000 euros quedan en la base general y 6.000 euros en la base del ahorro: aplicar el tipo mediano sobre 10.000 o sobre 4.000 da cuantías diferentes."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 3200, baseImponible := euros 28000, tipoMedioPB := 1550 } = euros 496 := by decide",
+    "example : subvencionesEmergenciasProteccionCivil.importe { gasto := eurosConCentimos 3333 33, baseImponible := euros 30000, tipoMedioPB := 1500 } = eurosConCentimos 499 99 := by decide",
+    "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 5000, baseImponible := euros 22000, tipoMedioPB := 2000, requisitos := false } = euros 0 := by decide",
+    "example : subvencionesEmergenciasProteccionCivil.importe { gasto := euros 9000, baseImponible := euros 45000, tipoMedioPB := 2150, conjunta := true } = euros 1935 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

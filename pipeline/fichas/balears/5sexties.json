@@ -1,0 +1,81 @@
+{
+  "articulo": "5sexties",
+  "deducciones": [
+    {
+      "id": "donacionesUcrania",
+      "nombre": "Donaciones para paliar los efectos de la invasión de Ucrania",
+      "apartados": [
+        "5sexties.1"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 50,
+        "base_maxima": null,
+        "tope_individual": 150,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": [
+        2022
+      ],
+      "requisitos": [
+        "La donación debe efectuarse a entidades de las previstas en la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin finalidades lucrativas y de los incentivos fiscales al mecenazgo.",
+        "Los bienes o cuantías dinerarias donados deben destinarse a actividades y programas para paliar los efectos sobre las personas generados por la invasión de Ucrania por parte del ejército ruso.",
+        "La efectividad de la donación se acredita mediante el certificado correspondiente expedido por la entidad receptora de la donación."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "se establece una deducción del 50% del valor de los bienes o cuantías dinerarias de las donaciones"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "con el límite de 150 euros"
+        },
+        {
+          "campo": "ejercicios",
+          "literal": "Durante el ejercicio fiscal de 2022"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no dice si el límite de 150 euros opera por declaración, por donación o por entidad receptora.",
+          "caso": "Un contribuyente que dona 200 euros a una entidad y 200 euros a otra: no se sabe si deduce 150 euros en total o hasta 150 euros por cada donación."
+        },
+        {
+          "texto": "El texto no ordena repartir la deducción entre los contribuyentes con derecho ni aclara el tratamiento en tributación conjunta.",
+          "caso": "Dos cónyuges que donan conjuntamente 400 euros y tributan de forma conjunta: no se resuelve si el tope es de 150 euros para la unidad o de 150 euros por contribuyente."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [
+    {
+      "apartado": "5sexties.2",
+      "motivo": "Solo regula la acreditación documental de la donación mediante certificado de la entidad receptora; no contiene cuantía ni límite comprobable y se recoge como requisito de la ficha del apartado 1."
+    }
+  ],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : donacionesUcrania.importe { gasto := euros 200 } = euros 100 := by decide",
+    "example : donacionesUcrania.importe { gasto := euros 300, conjunta := true } = euros 150 := by decide",
+    "example : donacionesUcrania.importe { gasto := eurosConCentimos 300 2 } = euros 150 := by decide",
+    "example : donacionesUcrania.importe { gasto := euros 1200, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

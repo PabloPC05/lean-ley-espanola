@@ -1,0 +1,92 @@
+{
+  "articulo": "5ter",
+  "deducciones": [
+    {
+      "id": "mecenazgoDeportivo",
+      "nombre": "Donaciones, cesiones de uso o comodato y convenios de colaboración en mecenazgo deportivo",
+      "apartados": [
+        "5ter.1",
+        "5ter.2",
+        "5ter.3"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "porcentual",
+        "porcentaje": 15,
+        "base_maxima": null,
+        "tope_individual": 660,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null
+      },
+      "limite_renta": {
+        "magnitud": "base imponible total",
+        "individual": 33000,
+        "conjunta": 52800,
+        "incluye_umbral": true,
+        "incremento_porcentaje": null,
+        "porcentaje_si_supera": null
+      },
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "La donación, la cesión de uso o el contrato de comodato, o el convenio de colaboración deben efectuarse de acuerdo con la Ley 6/2015, de 30 de marzo, de mecenazgo deportivo.",
+        "Solo se deduce el 15 % de las cuantías en que se valoren las donaciones, las cesiones de uso o los comodatos y de las cuantías satisfechas en virtud de convenios de colaboración.",
+        "Si la cesión de uso o el comodato dura menos de un año, la deducción se prorratea en función del número de días del período anual.",
+        "Si la duración del comodato o cesión de uso supera un año, la deducción no puede aplicarse a más de tres ejercicios."
+      ],
+      "evidencias": [
+        {
+          "campo": "cuantia.porcentaje",
+          "literal": "Se establece una deducción del 15% de las cuantías en que se valoren las donaciones"
+        },
+        {
+          "campo": "cuantia.tope_individual",
+          "literal": "El límite de la deducción aplicable es de 660 euros por ejercicio."
+        },
+        {
+          "campo": "limite_renta.individual",
+          "literal": "la base imponible total del contribuyente no exceda de la cuantía de 33.000 euros en el caso de tributación individual"
+        },
+        {
+          "campo": "limite_renta.conjunta",
+          "literal": "de 52.800 euros en el caso de tributación conjunta"
+        }
+      ],
+      "dudas": [
+        {
+          "texto": "El texto no concreta cómo se calcula la parte proporcional cuando la cesión de uso o el comodato dura menos de un año, ni si la base de la deducción se minora antes o después de aplicar el 15 %.",
+          "caso": "Comodato de 100 días valorado en 10.000 euros: no queda claro si el tope de 660 euros también se prorratea (660 × 100/365) o si el prorrateo solo afecta a la base."
+        },
+        {
+          "texto": "El tope de 660 euros se fija «por ejercicio» sin decir si en tributación conjunta es único para la unidad familiar o se aplica a cada contribuyente.",
+          "caso": "Matrimonio en tributación conjunta que realiza dos donaciones de 6.000 euros cada uno: el texto no resuelve si deducen 660 euros en total o 1.320 euros."
+        },
+        {
+          "texto": "No se aclara si los 660 euros son el límite conjunto de todas las modalidades del apartado 1 o un límite por cada una de ellas.",
+          "caso": "Contribuyente que hace una donación y además firma un convenio de colaboración: el texto no dice si el máximo es 660 euros entre ambos o 660 euros por cada uno."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : mecenazgoDeportivo.importe { gasto := euros 3000, baseImponible := euros 33000, tipoMedioPB := 1500 } = euros 450 := by decide",
+    "example : mecenazgoDeportivo.importe { gasto := euros 3000, baseImponible := eurosConCentimos 33000 1 } = euros 0 := by decide",
+    "example : mecenazgoDeportivo.importe { gasto := eurosConCentimos 4400 1, baseImponible := euros 52800, conjunta := true } = euros 660 := by decide",
+    "example : mecenazgoDeportivo.importe { gasto := euros 1500, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}

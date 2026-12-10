@@ -1,0 +1,638 @@
+[
+  {
+    "articulo": "5.Catorce",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Cinco",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Cuatro",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Diecinueve",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Dieciocho",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 6,
+        "coinciden": 5,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "obrasMejoraEficienciaEnergetica",
+            "datos": {
+              "gasto": 18000,
+              "unidades": 1,
+              "conjunta": true,
+              "requisitos": true,
+              "compartida": false
+            },
+            "esperado": 2700,
+            "obtenido": 1350.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base a 9.000 € «por sujeto pasivo», no por declaración: en tributación conjunta hay dos sujetos pasivos y cada uno puede aplicar su propio límite sobre las cantidades invertidas, por lo que la base alcanza 18.000 € y la deducción 2.700 €. La ficha ha convertido el límite «por sujeto pasivo» en un tope único por declaración.",
+            "correccion": "El campo `cuantia.base_maxima` (9000) debe quedar marcado como límite POR SUJETO PASIVO: añadir `base_maxima_por_sujeto: true` (o, si solo se usan los campos existentes, fijar `base_maxima` = 9000 por sujeto y 18000 cuando `conjunta` sea true, con `tope_individual` = 9000 y `tope_conjunta` = 18000); así 15 % × 18.000 = 2.700 €. Además, la ficha omite la letra b) del número 1: coste de honorarios del certificado y tasas de inscripción, con límite único de 150 € prorrateado según el porcentaje de titularidad."
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 5,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "obrasMejoraEficienciaEnergetica",
+            "datos": {
+              "gasto": 18000.01,
+              "unidades": 2,
+              "conjunta": true
+            },
+            "esperado": 2700,
+            "obtenido": 1350.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base a 9.000 € «por sujeto pasivo», no por declaración: con dos sujetos pasivos con derecho en tributación conjunta la base alcanza 18.000 € (15 % = 2.700) y el céntimo excedente queda absorbido por el tope de 9.000 € de cada sujeto, tal como el propio campo `unidad` de la ficha describe. El error está en que `base_maxima`: 9000 funciona como tope global y recorta la base a 9.000 €, dando 1.350 €.",
+            "correccion": "`base_maxima`: poner null (o 9.000 × número de sujetos pasivos, 18.000 en este caso) y dejar que el límite lo gobierne `tope_por_unidad`: 9000, que es por sujeto pasivo; así 2 sujetos pasivos × 9.000 = 18.000 de base y 15 % = 2.700 €."
+          },
+          {
+            "deduccion": "honorariosCertificadoEficienciaEnergetica",
+            "datos": {
+              "gasto": 90,
+              "unidades": 1,
+              "conjunta": false
+            },
+            "esperado": 90,
+            "obtenido": 150.0,
+            "veredicto": "ficha",
+            "motivo": "La letra b) del número 1 no fija un importe deducible de 150 €: deduce «el coste de los honorarios... así como las tasas», con un límite único de 150 €, es decir, un tope, no una cuantía fija. Con un gasto de 90 € la deducción es 90 €, como calculó el asesor.",
+            "correccion": "Cambiar `cuantia` de tipo fija a tipo que tome el gasto real: `{\"tipo\": \"coste\", \"base\": \"gasto\", \"tope\": 150, \"tope_es_por\": \"vivienda (prorrateado según porcentaje de titularidad)\"}`; eliminar `por_unidad: 150`, que convierte el límite en importe deducible. La unidad sigue siendo la vivienda objeto de la obra."
+          },
+          {
+            "deduccion": "honorariosCertificadoEficienciaEnergetica",
+            "datos": {
+              "gasto": 340,
+              "unidades": 2,
+              "conjunta": true
+            },
+            "esperado": 300,
+            "obtenido": 150.0,
+            "veredicto": "caso",
+            "motivo": "El artículo 5.Dieciocho.1.b fija un «límite único de 150 €» prorrateado solo en función del porcentaje de titularidad de la vivienda, no un límite por vivienda: el número de viviendas objeto de obra y la tributación conjunta no multiplican la deducción. El asesor inventó un 150 € por vivienda que el texto no recoge.",
+            "correccion": ""
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 5,
+        "coinciden": 5,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Diecisiete",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 0,
+        "coinciden": 0,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Dieciséis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Diez",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 12,
+        "coinciden": 12,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Doce",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Dos",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 36,
+        "coinciden": 36,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Nueve",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Ocho",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Once",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 1,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 12000,
+              "unidades": 1
+            },
+            "esperado": 450,
+            "obtenido": 1800.0,
+            "veredicto": "ficha",
+            "motivo": "El apartado 1 prorratea obligatoriamente la deducción total por partes iguales entre el ejercicio de la inversión y los tres siguientes, regla que la ficha no recoge (no hay campo de prorrateo ni cuantía anual). El asesor calcula bien: 15 % de 12.000 = 1.800, bajo el límite de 4.000, y 1.800/4 = 450 € por ejercicio.",
+            "correccion": "Añadir el prorrateo en cuatro ejercicios (el de la inversión y los tres siguientes): la cuantía imputable a cada ejercicio es 1/4 de la deducción calculada (15 % del gasto, con el tope de 4.000 € aplicado sobre la deducción total), es decir 450 €/año en el caso; formalizarlo como un campo de prorrateo (p. ej. \"prorrateo_ejercicios\": 4, o un multiplicador 0,25 sobre la cuantía anual), sin tocar el porcentaje 15 ni el tope 4.000."
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 26000,
+              "unidades": 1,
+              "conjunta": true
+            },
+            "esperado": 975,
+            "obtenido": 3900.0,
+            "veredicto": "ficha",
+            "motivo": "El apartado 1 in fine ordena que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», regla que la ficha no recoge (se_prorratea: false), de modo que la ficha da los 3.900 € íntegros en un solo ejercicio cuando solo caben 975 € anuales; el asesor acierta la cifra pero por un motivo equivocado, porque el texto no divide nada por declaración conjunta ni duplica el límite de 4.000 € por unidad familiar.",
+            "correccion": "Poner \"se_prorratea\": true e introducir la regla de prorrateo en cuatro ejercicios: la deducción total (15 % de la inversión, con tope de 4.000 €) se reparte por partes iguales entre el ejercicio de la inversión y los tres siguientes (25 % anual, máximo 1.000 €/año); el tope de 4.000 € se aplica a la deducción total, no a la cuota anual, y no se duplica ni se divide por tributación conjunta (limite_renta sigue null)."
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 40000,
+              "unidades": 1
+            },
+            "esperado": 1000,
+            "obtenido": 4000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto ordena expresamente que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»: el 15 % de 40.000 son 6.000, topados en 4.000, y esa cifra total se reparte en cuatro ejercicios, 1.000 por año. La ficha calcula los 4.000 íntegros en un solo ejercicio porque no recoge esa regla de prorrateo temporal (su campo se_prorratea se refiere al reparto entre cónyuges, no a este).",
+            "correccion": "Añadir a la ficha el prorrateo en cuatro ejercicios del importe total: un campo del tipo `prorrateo_ejercicios: 4` (o `porcentaje_anual: 25`) que se aplique después del tope. `tope_individual` sigue siendo 4.000, pero como límite de la deducción total, no del importe anual; el resultado por ejercicio es 1/4 de esa cifra (1.000 € en este caso)."
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 1,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 10000,
+              "unidades": 1,
+              "requisitos": true
+            },
+            "esperado": 375.0,
+            "obtenido": 1500.0,
+            "veredicto": "ficha",
+            "motivo": "El texto ordena que «la deducción total calculada... se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que en el ejercicio de la inversión solo es deducible 1/4 de 1.500 = 375 €; el asesor aplica bien el prorrateo y la ficha, aunque marca se_prorratea: true, no lo ejecuta y devuelve la deducción total.",
+            "correccion": "Añadir a la ficha el prorrateo en 4 ejercicios (campo tipo \"prorrateo_ejercicios\": 4, aplicando 1/4 de la cuantía en el ejercicio de la inversión y en los tres siguientes), de forma que la cuantía calculada sea 1.500 € (15 % de 10.000, sin alcanzar el tope de 4.000) y el importe deducible del ejercicio 375 €; el resto de campos (porcentaje 15, tope_individual 4000, limite_renta null) es correcto."
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 26000,
+              "unidades": 1,
+              "requisitos": true
+            },
+            "esperado": 975.0,
+            "obtenido": 3900.0,
+            "veredicto": "ficha",
+            "motivo": "El artículo 5.Once.1, párrafo segundo, ordena prorratear por partes iguales la deducción total (15 % de 26.000 = 3.900, bajo el límite de 4.000 euros) entre el ejercicio de la inversión y los tres siguientes, de modo que en este ejercicio solo proceden 975 euros. La ficha marca se_prorratea pero su regla de cálculo únicamente divide entre dos cuando la declaración es compartida, así que no recoge el prorrateo temporal en cuatro ejercicios y devuelve indebidamente 3.900 euros.",
+            "correccion": "Añadir el prorrateo temporal del texto (no ligado a declaración compartida): campo nuevo, p. ej., prorrateo_ejercicios: 4, aplicando cuantía/4 en cada uno de los ejercicios (ejercicio de la inversión y los tres siguientes); se_prorratea debe referirse solo al reparto entre cónyuges. Con ello el resultado del ejercicio es 3.900/4 = 975,00 euros, manteniendo porcentaje 15, tope_individual 4.000 y sin límite de renta."
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 26666.67,
+              "unidades": 1,
+              "requisitos": true
+            },
+            "esperado": 1000.0,
+            "obtenido": 4000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la deducción total a 4.000 euros, pero añade que esa deducción total se prorratea por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota anual es 4.000/4 = 1.000 euros, tal como calculó el asesor. La ficha aplica el tope y se detiene ahí: su campo `se_prorratea` solo modela el reparto entre cónyuges, no el prorrateo plurianual en cuatro ejercicios que impone el párrafo segundo del apartado 1.",
+            "correccion": "Añadir a la ficha el prorrateo obligatorio en 4 ejercicios (el de la inversión y los tres siguientes): el importe resultante del 15 % con tope de 4.000 euros debe dividirse por 4 para obtener la deducción anual (1.000 euros en este caso). Mantener `porcentaje: 15` y `tope_individual: 4000` como límites de la deducción total, y no usar `se_prorratea` para esto, que sigue reservado al reparto entre cónyuges."
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 4,
+        "coinciden": 1,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 26600.0,
+              "unidades": 1,
+              "requisitos": true
+            },
+            "esperado": 997.5,
+            "obtenido": 3990.0,
+            "veredicto": "caso",
+            "motivo": "El artículo fija la deducción en el 15 % de lo invertido con límite de 4.000 € (3.990 €, por debajo del tope) y solo después ordena prorratear esa deducción total entre el ejercicio de la inversión y los tres siguientes; 997,50 € es la cuota imputable a cada ejercicio, no la deducción. La ficha ya recoge la regla en `prorrateo_ejercicios: 4`, de modo que el asesor confundió el importe anual imputable con la deducción total.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 26666.67,
+              "unidades": 1,
+              "requisitos": true
+            },
+            "esperado": 1000.0,
+            "obtenido": 4000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto prorratea «la deducción total calculada conforme al párrafo anterior» —es decir, ya con el límite de 4.000 € aplicado— por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuantía imputable a cada ejercicio es 4.000 / 4 = 1.000 €. La ficha calcula bien el 15 % y el tope de 4.000 €, pero no divide: `se_prorratea` está en false pese a declarar `prorrateo_ejercicios`: 4.",
+            "correccion": "Poner `se_prorratea`: true (con `cuantia.prorrateo_ejercicios`: 4), de forma que la ficha devuelva 4.000 / 4 = 1.000 € por ejercicio; `porcentaje` (15), `tope_individual` (4.000), `base_maxima` (null), `limite_renta` (null) y los requisitos quedan como están."
+          },
+          {
+            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
+            "datos": {
+              "gasto": 12000.0,
+              "unidades": 1,
+              "conjunta": true,
+              "requisitos": true
+            },
+            "esperado": 450.0,
+            "obtenido": 1800.0,
+            "veredicto": "ficha",
+            "motivo": "El texto ordena expresamente que «la deducción total calculada... se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que la cuota anual es 1.800/4 = 450 €; la ficha recoge `prorrateo_ejercicios: 4` pero con `se_prorratea: false` no aplica esa división, y por eso devuelve 1.800 €. El asesor acierta también al no repartir entre cónyuges: el precepto no contiene ninguna regla de reparto por matrimonio, solo el prorrateo temporal.",
+            "correccion": "Poner `se_prorratea: true` (sin que `compartida` active ninguna división entre cónyuges) para que la cuantía imputable a cada ejercicio sea la cuarta parte de la deducción total: 15 % × 12.000 = 1.800, con el tope de 4.000 € sin agotar, y 1.800 / 4 = 450 € por ejercicio."
+          }
+        ]
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Quince",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Seis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Siete",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 12,
+        "coinciden": 10,
+        "discrepan": 2,
+        "veredictos": [
+          {
+            "deduccion": "alquilerViviendaHabitualDiscapacidad",
+            "datos": {
+              "gasto": 2500,
+              "unidades": 1,
+              "base_imponible": 12000
+            },
+            "esperado": 500.0,
+            "obtenido": 250.0,
+            "veredicto": "ficha",
+            "motivo": "El texto dice que «las cuantías fijadas por esta deducción se duplicarán» con grado de discapacidad ≥33 %, lo que afecta tanto al porcentaje (10 % → 20 %) como al límite (300 → 600 €). La ficha ya contempla el tope duplicado (600) y el requisito de discapacidad, pero dejó el porcentaje sin duplicar, por lo que 10 % × 2.500 = 250 € en lugar de 20 % × 2.500 = 500 €.",
+            "correccion": "En cuantia: porcentaje = 20 (con tope_por_unidad = 600 ya correcto); el resultado pasa a 500 €."
+          },
+          {
+            "deduccion": "alquilerViviendaHabitualDiscapacidad",
+            "datos": {
+              "gasto": 3500,
+              "unidades": 1,
+              "base_imponible": 22000
+            },
+            "esperado": 600.0,
+            "obtenido": 350.0,
+            "veredicto": "ficha",
+            "motivo": "El texto duplica «las cuantías fijadas por esta deducción» cuando el arrendatario tiene discapacidad ≥33 %, y la ficha solo duplicó el límite (300→600) dejando el porcentaje en el 10 %: duplicar únicamente el tope haría irrelevante la cláusula en casi todos los casos. Con la duplicación completa, 20 % × 3.500 = 700, con tope de 600 € por contrato, y la base imponible de 22.000 € no supera el umbral (el texto dice «no sea superior a 22.000 euros»), así que el asesor acierta en 600 €.",
+            "correccion": "Cambiar cuantia.porcentaje de 10 a 20 (mantener tope_por_unidad 600 y el resto igual); el campo «unidad» ya declara que se aplican las cuantías duplicadas por discapacidad."
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 12,
+        "coinciden": 12,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Trece",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Tres",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 12,
+        "coinciden": 12,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veinte",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 10,
+        "coinciden": 10,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veinticinco",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veinticuatro",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veintidós",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veintiséis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veintitrés",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": []
+      }
+    ],
+    "validacion": []
+  },
+  {
+    "articulo": "5.Veintiuno",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 3,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
+            "datos": {
+              "gasto": 25000,
+              "unidades": 2,
+              "conjunta": true
+            },
+            "esperado": 4000,
+            "obtenido": 2000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base máxima a 10.000 euros «para cada entidad», no a una cifra global; con dos entidades la base computable es 20.000 euros (los 5.000 de exceso por entidad no computan) y el 20 % da 4.000 euros, no 2.000. El asesor leyó bien el texto; la ficha está aplicando el tope de 10.000 una sola vez.",
+            "correccion": "El campo `base_maxima` (10.000) debe aplicarse por entidad, es decir, por unidad: 10.000 € × 2 entidades = 20.000 € de base, con el exceso de cada entidad excluido. Hay que hacer que el cálculo consuma `base_maxima` junto con `unidades` (o reflejarlo como `tope_por_unidad`: 10.000 € por entidad) en lugar de tratar los 10.000 € como límite único de la inversión; `se_prorratea` sigue en false y no hay tope de cuota."
+          }
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 2,
+        "discrepan": 2,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
+            "datos": {
+              "gasto": 32000,
+              "unidades": 3,
+              "base_imponible": 60000,
+              "cuota_integra_autonomica": 14000,
+              "tipo_medio": 23.33
+            },
+            "esperado": 5600,
+            "obtenido": 2000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base máxima a 10.000 euros «para cada entidad», no al conjunto de la inversión: el límite es por entidad y por contribuyente, con independencia de los periodos impositivos. La ficha recoge ese tope por unidad en su descripción pero al calcular lo aplica una sola vez sobre el total (10.000 x 20 % = 2.000), cuando debía trocear el gasto por entidad, limitar cada tramo a 10.000 y sumar las bases.",
+            "correccion": "En `cuantia`, la `base_maxima` de 10.000 debe aplicarse por cada entidad (por `unidad`), no sobre el total invertido: base = suma de min(inversión en cada entidad, 10.000). Con 32.000 euros en 3 entidades la base máxima alcanzable es 10.000 + 10.000 + 8.000 = 28.000 y la deducción 28.000 x 20 % = 5.600. Mantener `porcentaje` 20, `tope_por_unidad` 10.000 y `unidad` tal cual, y eliminar el tratamiento de base máxima como tope único global (`base_maxima` debe leerse por entidad o suprimirse en favor del tope por unidad)."
+          },
+          {
+            "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
+            "datos": {
+              "gasto": 15000,
+              "unidades": 2,
+              "conjunta": true,
+              "base_imponible": 52000,
+              "cuota_integra_autonomica": 11000,
+              "tipo_medio": 21.15
+            },
+            "esperado": 3000,
+            "obtenido": 2000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto dice «base máxima de 10.000 euros para cada entidad», no 10.000 para el total: con dos entidades distintas la base deducible puede llegar a 20.000, y el gasto de 15.000 (10.000 + 5.000) cabe entero, luego 20 % × 15.000 = 3.000. La ficha aplica su base_maxima de 10.000 al gasto agregado en vez de por entidad e ignora `unidades` = 2.",
+            "correccion": "En cuantia, la base máxima debe operar por unidad: base_maxima = 10.000 × unidades (aquí 20.000) y base deducible = min(gasto, 10.000 × unidades) = 15.000; o bien dejar base_maxima como límite por entidad y calcularla como suma de min(inversión en cada entidad, 10.000). Con ello la cuantía pasa de 2.000 a 3.000 €; el resto de la ficha (porcentaje 20, sin limite_renta, se_prorratea false) es correcto."
+          }
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 4,
+        "coinciden": 3,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesEntidadesProyectosInteresPublico",
+            "datos": {
+              "gasto": 15000,
+              "unidades": 1,
+              "conjunta": true
+            },
+            "esperado": 2000,
+            "obtenido": 3000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base, no la deducción: «se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos», de modo que 20 % × 10.000 = 2.000 (los 5.000 de exceso no deducen) y el tope opera igual en tributación conjunta porque es por entidad y no por declarante. La ficha coloca el límite en `tope_por_unidad` en lugar de en la base, por eso su motor calcula 20 % × 15.000 = 3.000.",
+            "correccion": "Poner `cuantia.base_maxima` = 10000 por entidad (límite sobre las cantidades invertidas, acumulable entre ejercicios por la misma entidad) y dejar `tope_por_unidad` en null; el resto —porcentaje 20, sin tope de cuota, sin límite de renta, sin prorrateo— queda como está."
+          }
+        ]
+      }
+    ],
+    "validacion": []
+  }
+]

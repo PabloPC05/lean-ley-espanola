@@ -1,0 +1,65 @@
+{
+  "articulo": "3sexties",
+  "deducciones": [
+    {
+      "id": "ayudaTalidomida",
+      "nombre": "Ayuda pública a personas afectadas por la talidomida",
+      "apartados": [
+        "3sexties"
+      ],
+      "encaja": true,
+      "motivo_no_encaja": null,
+      "cuantia": {
+        "tipo": "tipo_medio",
+        "porcentaje": null,
+        "base_maxima": null,
+        "tope_individual": null,
+        "tope_conjunta": null,
+        "tope_por_unidad": null,
+        "unidad": null,
+        "tope_cuota_porcentaje": null,
+        "tope": null
+      },
+      "limite_renta": null,
+      "se_prorratea": false,
+      "ejercicios": null,
+      "requisitos": [
+        "El contribuyente debe integrar en la base imponible general del IRPF el importe de la ayuda pública destinada a las personas afectadas por la talidomida en España.",
+        "La ayuda debe ser la percibida por los afectados por la talidomida en España en el periodo que delimita la norma."
+      ],
+      "evidencias": [],
+      "dudas": [
+        {
+          "texto": "El texto fija el año de inicio pero no un año final de vigencia de la deducción.",
+          "caso": "Un contribuyente que integre la ayuda en la base imponible general del ejercicio 2027: el texto no permite saber si la deducción sigue vigente ese año."
+        },
+        {
+          "texto": "No se precisa qué tipo medio de gravamen debe aplicarse ni cómo se determina la base liquidable sobre la que se calcula.",
+          "caso": "Un contribuyente con base liquidable general y base liquidable del ahorro que integra la ayuda en la base general: el importe deducible cambia según se aplique el tipo medio de la base general o el tipo medio de la base del ahorro."
+        },
+        {
+          "texto": "El texto no dice cómo se aplica la deducción en tributación conjunta ni si se reparte entre los contribuyentes de la unidad familiar.",
+          "caso": "Matrimonio en tributación conjunta en el que solo uno de los cónyuges es afectado por la talidomida: el texto no aclara si la deducción se calcula una sola vez ni si se prorratea."
+        }
+      ]
+    }
+  ],
+  "apartados_no_formalizados": [],
+  "reparaciones": 0,
+  "casos_ciegos": [
+    "example : ayudaTalidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide",
+    "example : ayudaTalidomida.importe { gasto := euros 20000, tipoMedioPB := 1800, conjunta := true } = euros 3600 := by decide",
+    "example : ayudaTalidomida.importe { gasto := euros 9500, tipoMedioPB := 1875 } = eurosConCentimos 1781 25 := by decide",
+    "example : ayudaTalidomida.importe { gasto := euros 30000, tipoMedioPB := 2200, conjunta := true, requisitos := false } = euros 0 := by decide"
+  ],
+  "ciclo": [
+    {
+      "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": []
+    }
+  ],
+  "validacion": []
+}
