@@ -18,6 +18,7 @@ Los textos vienen de [legalize-dev/legalize-es](https://github.com/legalize-dev/
 | Ley 50/1997, del Gobierno | `es/BOE-A-1997-25336.md` | `b8d18522…` | 2025-04-03 |
 | Ley 50/1981, Estatuto Orgánico del Ministerio Fiscal | `es/BOE-A-1982-837.md` | `b8d18522…` | 2025-04-03 |
 | LO 8/1980, de Financiación de las CCAA (LOFCA) | `es/BOE-A-1980-21166.md` | `b8d18522…` | 2022-08-29 |
+| RDL 2/2015, Estatuto de los Trabajadores (ET) | `es/BOE-A-2015-11430.md` | API BOE (`legislacion-consolidada`) | 2026-12-04 |
 
 Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), reutilizados
 conforme a sus condiciones de reutilización.
