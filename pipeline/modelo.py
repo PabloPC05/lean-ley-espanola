@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from fractions import Fraction
 
+SCHEMA_VERSION = "1.1.0"
+
 
 def cent(euros_: float | int | None) -> int | None:
     if euros_ is None:
@@ -44,6 +46,7 @@ class Situacion:
     baseImponible: int = 0
     requisitos: bool = True
     compartida: bool = False
+    cotitulares: int = 1
     cuotaIntegraAutonomica: int = 0
     tipoMedioPB: int = 0
     edad: int = 40
@@ -103,6 +106,7 @@ class Ficha:
     topeIndividual: int | None = None
     topeConjunto: int | None = None
     topePorUnidad: int | None = None
+    importeBase: int | None = None
     porUnidad: int | None = None
     tope: int | None = None
     tramos: list[tuple[int | None, bool, int | None]] = field(default_factory=list)
@@ -117,6 +121,8 @@ class Ficha:
     condiciones: list[list[Condicion]] = field(default_factory=list)
     incrementos: list[tuple[list[Condicion], int]] = field(default_factory=list)
     incLimite: list[tuple[list[Condicion], int]] = field(default_factory=list)
+    baseMaxPorUnidad: int | None = None
+    reparto: int = 1
 
     def bruta(self, s: Situacion) -> int:
         if self.tipo == "porcentual":
@@ -131,7 +137,7 @@ class Ficha:
             v = aplicar_pb(limitar(s.gasto, self.baseMaxima), self.porcentajePB)
             return v if t is None else min(v, t)
         if self.tipo == "fija":
-            return limitar(self.porUnidad * s.unidades, self.tope)
+            return limitar((self.importeBase or 0) + self.porUnidad * s.unidades, self.tope)
         if self.tipo == "escala":
             base_ded = limitar(s.gasto, self.baseMaxima)
             p = None
@@ -164,11 +170,17 @@ class Ficha:
         return all(any(c.cumple(s) for c in g) for g in self.condiciones)
 
     def con_incrementos(self, s: Situacion) -> int:
+        if self.baseMaxPorUnidad is not None:
+            s = Situacion(**{**vars(s), "gasto": min(s.gasto, self.baseMaxPorUnidad * s.unidades)})
         acc = self.bruta(s)
         for si, p in self.incrementos:
             if any(c.cumple(s) for c in si):
                 acc = aplicar_pb(acc, p)
         return acc
+
+    def tiene_derecho(self, s: Situacion) -> bool:
+        return (s.requisitos and self.cumple_condiciones(s) and self.alcanza(s)
+                and (self.cumple(s) or self.siSupera is not None))
 
     def importe(self, s: Situacion) -> int:
         if not s.requisitos or not self.cumple_condiciones(s) or not self.alcanza(s):
@@ -181,7 +193,16 @@ class Ficha:
             antes = aplicar_pb(con_tope, self.siSupera)
         else:
             antes = 0
-        return antes // 2 if (self.prorratea and s.compartida) else antes
+        if self.prorratea:
+            if s.cotitulares > 1:
+                v = antes // s.cotitulares
+            elif s.compartida:
+                v = antes // 2
+            else:
+                v = antes
+        else:
+            v = antes
+        return v // self.reparto if self.reparto else 0
 
 
 def incrementado(c: int | None, inc: float | None) -> int | None:
@@ -221,6 +242,7 @@ def de_json(d: dict) -> Ficha:
         topeIndividual=cent(c.get("tope_individual")),
         topeConjunto=cent(c.get("tope_conjunta")),
         topePorUnidad=cent(c.get("tope_por_unidad")),
+        importeBase=cent(c.get("importe_base")),
         porUnidad=cent(c.get("por_unidad")),
         tope=cent(c.get("tope")),
         tramos=[(cent(t.get("hasta")), bool(t.get("incluye_umbral")), pb(t.get("porcentaje")))
@@ -237,6 +259,8 @@ def de_json(d: dict) -> Ficha:
         incrementos=[([condicion_de_json(c) for c in i.get("si") or []],
                       pb(100 + Fraction(str(i["aumento_porcentaje"]))))
                      for i in d.get("incrementos") or []],
+        baseMaxPorUnidad=cent(d.get("base_maxima_por_unidad")),
+        reparto=int(d.get("reparto_ejercicios") or 1),
         incLimite=[([condicion_de_json(c) for c in i.get("si") or []],
                     pb(100 + Fraction(str(i["aumento_porcentaje"]))))
                    for i in lr.get("incrementos") or []],
@@ -265,7 +289,11 @@ def lean_ficha(f: Ficha) -> str:
                 campos.append(f"{nombre} := {lean_cent(v)}")
         cuantia = ".porcentual { " + ", ".join(campos) + " }"
     elif f.tipo == "fija":
-        cuantia = f".fija ({lean_cent_val(f.porUnidad)}) {paren(lean_cent(f.tope))}"
+        if f.importeBase:
+            cuantia = (f".fijaConBase ({lean_cent_val(f.importeBase)}) "
+                       f"({lean_cent_val(f.porUnidad)}) {paren(lean_cent(f.tope))}")
+        else:
+            cuantia = f".fija ({lean_cent_val(f.porUnidad)}) {paren(lean_cent(f.tope))}"
     elif f.tipo == "escala":
         tramos = ", ".join(
             "{ " + ", ".join(x for x in (
@@ -303,6 +331,10 @@ def lean_ficha(f: Ficha) -> str:
         partes.append("limite := { " + ", ".join(lim) + " }")
     if f.prorratea:
         partes.append("seProrratea := true")
+    if f.baseMaxPorUnidad is not None:
+        partes.append(f"baseMaximaPorUnidad := {lean_cent(f.baseMaxPorUnidad)}")
+    if f.reparto != 1:
+        partes.append(f"repartoEnEjercicios := {f.reparto}")
     if f.condiciones:
         partes.append("condiciones := [" + ",\n      ".join(
             "[" + ", ".join(lean_condicion(c) for c in g) + "]" for g in f.condiciones) + "]")
@@ -338,7 +370,7 @@ def lean_situacion(s: Situacion) -> str:
         v = getattr(s, k)
         if v != getattr(d, k):
             campos.append(f"{k} := {lean_cent_val(v)}")
-    for k in ("unidades", "tipoMedioPB"):
+    for k in ("unidades", "tipoMedioPB", "cotitulares"):
         v = getattr(s, k)
         if v != getattr(d, k):
             campos.append(f"{k} := {v}")

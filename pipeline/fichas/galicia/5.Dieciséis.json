@@ -2,8 +2,8 @@
   "articulo": "5.Dieciséis",
   "deducciones": [
     {
-      "id": "subvencionesIncendiosForestalesPeifoga2025",
-      "nombre": "Subvenciones y ayudas por daños de incendios forestales (Peifoga 2025)",
+      "id": "subvencionesIncendiosForestales",
+      "nombre": "Subvenciones y ayudas por incendios forestales",
       "apartados": [
         "5.Dieciséis"
       ],
@@ -11,31 +11,34 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "tipo_medio",
-        "tope": null,
-        "tope_cuota_porcentaje": null
+        "tope": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente debe integrar en la base imponible general el importe correspondiente a la subvención o ayuda pública.",
-        "La subvención o ayuda debe haber sido obtenida de la Administración general de la Comunidad Autónoma de Galicia.",
-        "La ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
-        "Los daños deben derivar de los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025.",
-        "La deducción se aplica en la cuota íntegra autonómica del impuesto sobre la renta de las personas físicas.",
-        "El importe de la deducción se obtiene aplicando los tipos medios de gravamen al importe de la subvención en la base liquidable."
+        "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+        "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+        "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales.",
+        "Los daños deben derivar de los incendios forestales que provocaron la activación del Peifoga en situación 2 acaecidos en Galicia en 2025."
       ],
       "evidencias": [],
       "dudas": [
         {
-          "texto": "El texto dice «los tipos medios de gravamen» en plural sin precisar cuál se aplica cuando la subvención queda en la base liquidable del ahorro.",
-          "caso": "Contribuyente que integra la subvención en la base imponible general pero cuya base liquidable del ahorro absorbe parte del importe: el texto no aclara si se aplica el tipo medio general o el del ahorro, y el resultado cambia."
+          "texto": "El texto no aclara si el importe sobre el que se aplican los tipos medios es el de la subvención integrada en la base liquidable general o su importe íntegro tal como figura en la base imponible.",
+          "caso": "Subvención de 10.000 euros integrada en la base imponible general, con reducciones que dejan la base liquidable general en 9.000 euros: la deducción difiere según se apliquen los tipos medios a 10.000 o a 9.000."
         },
         {
-          "texto": "El texto no fija en qué periodo impositivo se practica la deducción: solo identifica los incendios y el decreto de ayudas de 2025, no el ejercicio en que se aplica.",
-          "caso": "Ayuda de 2025 percibida e integrada en la base imponible general de la declaración presentada en 2026: el texto no resuelve si la deducción corresponde a 2025 o al ejercicio en que se integra la subvención."
+          "texto": "El texto no fija los periodos impositivos en los que se aplica la deducción, pese a referirse a incendios acaecidos en 2025 y a ayudas del Decreto 76/2025.",
+          "caso": "Subvención notificada en 2025 pero cobrada e integrada en la base imponible de 2026: el texto no permite saber si la deducción corresponde a 2025 o a 2026."
         }
       ],
       "criterios": [],
@@ -43,26 +46,32 @@
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "tipoMedioAplicableSegunBaseLiquidable",
-          "pregunta": "El texto no aclara si «los tipos medios de gravamen» se aplican ambos (el general a la parte de la subvención que queda en la base liquidable general y el del ahorro a la que queda en la base liquidable del ahorro) o solo el tipo medio general, y el importe cambia.",
-          "lectura_adoptada": "Se aplica un único tipo medio de gravamen (el general, ya que la subvención se integra en la base imponible general) al importe de la subvención que figure en la base liquidable.",
-          "lectura_alternativa": "Se aplican los dos tipos medios de gravamen, cada uno a la porción del importe de la subvención situada en su base liquidable respectiva (general y del ahorro).",
+          "criterio": "baseDeAplicacionDeLosTiposMedios",
+          "pregunta": "No queda claro si los tipos medios se aplican al importe de la subvención tal como se integra en la base imponible general o al importe de esa subvención que queda dentro de la base liquidable tras las reducciones.",
+          "lectura_adoptada": "Los tipos medios se aplican al importe íntegro de la subvención integrado en la base imponible general.",
+          "lectura_alternativa": "Los tipos medios se aplican solo al importe de la subvención que permanece en la base liquidable general una vez practicadas las reducciones.",
           "cambios": {
-            "cuantia.tipo": "tipo_medio_por_base_liquidable"
+            "cuantia.base_calculo": "importe_subvencion_en_base_liquidable"
           },
-          "caso": "Subvención de 10.000 euros, con tipo medio general del 20% y tipo medio del ahorro del 10%, de los cuales 4.000 euros quedan en la base liquidable general y 6.000 en la base liquidable del ahorro: con un solo tipo medio general la deducción es 2.000 euros; aplicando cada tipo a su base, 800 + 600 = 1.400 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
+          "caso": "Subvención de 10.000 euros integrada en la base imponible general y reducciones que dejan la base liquidable general en 9.000 euros: con un tipo medio del 20 % la deducción es 2.000 euros si se aplica a los 10.000 y 1.800 euros si se aplica a los 9.000.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "habitantes_municipio",
+      "motivo": "El texto menciona Galicia solo como territorio donde se produjeron los incendios que activaron el Peifoga en situación 2, sin umbral de habitantes ni condición referida a un municipio."
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : subvencionesIncendiosForestalesPeifoga2025.importe { gasto := euros 6000, tipoMedioPB := 1850 } = euros 1110 := by decide",
-    "example : subvencionesIncendiosForestalesPeifoga2025.importe { gasto := euros 24000, tipoMedioPB := 2475 } = euros 5940 := by decide",
-    "example : subvencionesIncendiosForestalesPeifoga2025.importe { gasto := eurosConCentimos 3450 55, tipoMedioPB := 2135, conjunta := true } = eurosConCentimos 736 69 := by decide",
-    "example : subvencionesIncendiosForestalesPeifoga2025.importe { gasto := euros 8000, tipoMedioPB := 1900, requisitos := false } = euros 0 := by decide"
+    "example : subvencionesIncendiosForestales.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide",
+    "example : subvencionesIncendiosForestales.importe { gasto := eurosConCentimos 3450 50, tipoMedioPB := 1825 } = eurosConCentimos 629 71 := by decide",
+    "example : subvencionesIncendiosForestales.importe { gasto := euros 30000, tipoMedioPB := 1940, conjunta := true } = euros 5820 := by decide",
+    "example : subvencionesIncendiosForestales.importe { gasto := euros 6000, tipoMedioPB := 1600, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
@@ -70,8 +79,73 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/subvenciones-ayudas-obtenidas-x-danos-forestales.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/subvenciones-ayudas-obtenidas-x-danos-forestales.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "subvencionesIncendiosForestales",
+          "criterio": "baseSobreImporteIntegrado",
+          "pregunta": "La ley dice que se aplican los tipos medios al «importe de la subvención en la base liquidable», pero no aclara si la base del cálculo es el importe íntegro de la subvención o solo la parte que efectivamente queda integrada en la base liquidable.",
+          "lectura_guia": "La base es únicamente el importe de la subvención que se integre en la base liquidable, de modo que si una parte no llega a integrarse no genera deducción.",
+          "lectura_otra": "La base es el importe íntegro de la subvención percibida, con independencia de la porción que finalmente quede integrada en la base liquidable.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "condiciones": [
+              "Aplicar el tipo medio de gravamen al importe íntegro de la subvención percibida, aunque solo una parte quede integrada en la base liquidable."
+            ]
+          },
+          "caso": "Subvención de 10.000 euros de la que solo 6.000 quedan integrados en la base liquidable general, con un tipo medio de gravamen del 20 %: según la guía la deducción es de 1.200 euros (20 % de 6.000) y según la otra lectura de 2.000 euros (20 % de 10.000).",
+          "cita_guia": "El importe de esta deducción será el resultado de aplicar los tipos medios de gravamen al importe de la subvención o ayuda que se integre en la base liquidable."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "subvencionesIncendiosForestales",
+          "criterio": "peifogaComoRequisito",
+          "pregunta": "La ley sitúa la activación del Peifoga en situación 2 solo en el enunciado del artículo, mientras que el párrafo dispositivo condiciona la deducción a que la ayuda esté incluida en el Decreto 76/2025, sin exigir expresamente acreditar la activación del Peifoga.",
+          "lectura_guia": "El requisito operativo es que la subvención esté incluida en el Decreto 76/2025 por daños de los incendios de Galicia de 2025; la mención al Peifoga en situación 2 es contexto del supuesto y no una condición autónoma que el contribuyente deba acreditar.",
+          "lectura_otra": "Es un requisito adicional e independiente que los daños deriven de los incendios que provocaron la activación del Peifoga en situación 2, además de la inclusión de la ayuda en el Decreto 76/2025.",
+          "cambios_para_guia": {
+            "requisitos": [
+              "El contribuyente debe integrar en la base imponible general el importe de la subvención o ayuda pública.",
+              "La subvención o ayuda debe proceder de la Administración general de la Comunidad Autónoma de Galicia.",
+              "La subvención o ayuda debe ser una de las incluidas en el Decreto 76/2025, de 29 de agosto, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Ayuda de 10.000 euros incluida en el Decreto 76/2025 por daños de un incendio de agosto de 2025 en el que el Peifoga se activó en situación 1, con tipo medio del 20 %: según la guía la deducción es de 2.000 euros y según la otra lectura de 0 euros.",
+          "cita_guia": "La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del período el importe correspondiente a una subvención o cualquier otra ayuda pública obtenida de la Administración general de la Comunidad Autónoma de Galicia, de las incluidas en el Decreto 76/2025, de 29 de agosto de 2025, de medidas urgentes de ayuda para la reparación de los daños causados por los incendios forestales producidos en Galicia durante el verano y el otoño de 2025."
+        },
+        "motivo": "no cambia el importe"
+      }
+    ]
+  },
+  "control_segundo_modelo": null,
+  "prioridad_alta": [],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "3d8633de3577a3fffc8b8cbcb123d6ea1c950655c7867e64d4c3a7e9f642552c",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto constitucional no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «derechos fundamentales» en los arts. 53, 81 y 86).
 
-Total: 1618 (314 criterios, 683 interpretaciones, 459 simplificaciones, 35 dudas, 64 lagunas, 63 fricciones). Sin caso concreto: 44. Sin fuente que la respalde: 42.
+Total: 1775 (352 criterios, 683 interpretaciones, 459 simplificaciones, 154 dudas, 64 lagunas, 63 fricciones). Sin caso concreto: 45. Sin fuente que la respalde: 43.
 
 Fuentes de contraste admitidas: Sinopsis de la Constitución del Congreso (https://constitucion.congreso.es/detalle-articulo?numero=N), LOTC, LO 4/1981, Reglamentos del Congreso y del Senado, demás leyes de desarrollo y jurisprudencia del Tribunal Constitucional.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 14488. Casos (`example`): 29304.
+Estado de `lake build`: compila. Teoremas: 14502. Casos (`example`): 30799.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -238,6 +238,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Pruebas/AdversarialesRLGS.lean` | 34 | 229 |
 | `LeyEspanola/Pruebas/AdversarialesSubvenciones.lean` | 28 | 224 |
 | `LeyEspanola/Pruebas/AdversarialesVerifactu.lean` | 28 | 146 |
+| `LeyEspanola/Pruebas/DiferencialFichaDeduccion.lean` | 0 | 176 |
+| `LeyEspanola/Pruebas/Fichas/Galicia.lean` | 0 | 163 |
+| `LeyEspanola/Pruebas/Fichas/IllesBalears.lean` | 0 | 184 |
 | `LeyEspanola/Pruebas/ValidacionExternaIRPF.lean` | 0 | 117 |
 | `LeyEspanola/Subvenciones/FlujosSubvenciones.lean` | 21 | 26 |
 | `LeyEspanola/Subvenciones/LeyGeneralSubvenciones.lean` | 159 | 376 |
@@ -256,6 +259,9 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Territorial/DeduccionesIRPFMurciaDonaciones.lean` | 50 | 41 |
 | `LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean` | 40 | 59 |
 | `LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean` | 51 | 127 |
+| `LeyEspanola/Territorial/FichaDeduccion.lean` | 14 | 32 |
+| `LeyEspanola/Territorial/Fichas/Galicia.lean` | 0 | 371 |
+| `LeyEspanola/Territorial/Fichas/IllesBalears.lean` | 0 | 569 |
 | `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean` | 19 | 33 |
 | `LeyEspanola/Territorial/IRPFAutonomico.lean` | 79 | 32 |
 | `LeyEspanola/Territorial/IRPFAutonomicoNorte.lean` | 42 | 34 |
@@ -280,7 +286,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 1618; con fuente verificable: 1576; sin ella: 42.
+- Decisiones interpretativas en el código: 1775; con fuente verificable: 1732; sin ella: 43.
 - Contraste con Sinopsis del Congreso y leyes de desarrollo (`fuentes/contraste/`): confirmada 123, zanjada por ley 27, opinable 24, sin fuente 2.
 - Revisión independiente de fidelidad (`revision/`): 5 informes; sus hallazgos se corrigieron y el estado de cada uno consta en los commits de corrección.
 
@@ -572,6 +578,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** una federación exenta de la gratuidad cuyos patronos participan en los resultados de una explotación no exenta incumple el número 5.º y no es entidad sin fines lucrativos.
 - **Fuente:** [LMec 3.5], párrafos primero, segundo y cuarto.
 
+#### Duda · [CE 2] · `def adecuacionInmuebleVacioAlquiler`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1741`
+- **Decisión:** El texto da dos plazos de arrastre distintos: dos ejercicios para el exceso de base y cuatro para el exceso por cuota íntegra autonómica insuficiente.
+- **Caso:** Contribuyente con 5.000 euros de gasto facturado y cuota suficiente: no se aclara si los 2.000 euros que exceden de 3.000 se arrastran a dos o a cuatro ejercicios.
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
+
+#### Duda · [CE 2] · `def adecuacionInmuebleVacioAlquiler`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1741`
+- **Decisión:** El texto no fija expresamente en el apartado 4 una duración mínima del contrato, que solo aparece de forma indirecta en el apartado 6.
+- **Caso:** Contrato de dos años que no se renueva ni vuelve a arrendarse en seis meses: el texto no dice si se pierde la deducción ya aplicada.
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
+
+#### Duda · [CE 2] [CE 9.3] · `def donacionesEntidadesSinAnimoDeLucroTercerSector`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:872`
+- **Decisión:** El texto no aclara si la base máxima de 165 euros opera por cada entidad donataria o como límite global de todas las donaciones del periodo impositivo.
+- **Caso:** Donaciones dinerarias de 165 euros a cada una de dos entidades que cumplen los requisitos: si la base máxima es global la deducción es de 41,25 euros; si es por entidad, de 82,50 euros.
+- **Fuente:** [Illes Balears 5quinquies.1].
+
 #### Simplificación · [CE 2] [CE 68.1] [CE 68] · `def estaEnLaRemision`
 
 - **Dónde:** `LeyEspanola/Territorial/IRPFAndaluciaConceptos.lean:631`
@@ -700,6 +727,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el art. 2.4 dice «la misma calificación» y el apartado inmediatamente anterior, el 2.3, califica la reserva de dominio como condición resolutoria.
 - **Caso:** una venta de solar sujeta a la obtención de licencia de edificación, cuya denegación no impide vender, se liquida desde luego y da derecho a devolución si la licencia se deniega; una venta de suelo rústico cuya denegación haría ilícita la venta no se liquida hasta que se otorgue.
 - **Fuente:** RITPAJD arts. 2.2, 2.3 y 2.4 (BOE-A-1995-15071).
+
+#### Duda · [CE 2.83] · `def donacionesInvestigacionDesarrollo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1323`
+- **Decisión:** El texto no dice si el 25 % se aplica sobre el total de donativos del ejercicio sumando varias entidades beneficiarias o donativo a donativo.
+- **Caso:** Un contribuyente dona 1.000 euros a un centro de una universidad gallega y 1.000 euros a una entidad acogida a la Ley 49/2002: no se aclara si la base es 2.000 euros o si cada donativo se computa por separado a efectos del límite del 10 % de la cuota.
+- **Fuente:** [Galicia 5.Doce.1] [Galicia 5.Doce.2].
+
+#### Duda · [CE 2.83] · `def donacionesInvestigacionDesarrollo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1323`
+- **Decisión:** El texto no fija dónde se computa el límite del 10 % de la cuota íntegra autonómica cuando concurren otras deducciones autonómicas con tope de cuota.
+- **Caso:** Un contribuyente con cuota íntegra autonómica de 3.000 euros y varias deducciones con límite porcentual de cuota: el resultado del tope del 10 % depende de la cuota sobre la que se calcule.
+- **Fuente:** [Galicia 5.Doce.1] [Galicia 5.Doce.2].
 
 
 ### Artículo 3
@@ -1011,6 +1052,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** vivienda habitual ganancial de 600.000 €, con una cuota del 50 % para cada cónyuge: con `true` cada uno exime 300.000 €, es decir los 600.000 € entre los dos; con `false` cada uno exime 150.000 €, es decir 300.000 € entre los dos.
 - **Fuente:** LIP art. 4.Nueve (BOE-A-1991-14392): «La vivienda habitual del contribuyente … hasta un importe máximo de 300.000 euros», y art. 7, párrafo tercero: los bienes comunes «se atribuirá por mitad a cada uno de ellos», que hace de cada cónyuge un contribuyente con su propia vivienda habitual.
 
+#### Duda · [CE 4] [CE 58] · `def aprendizajeExtraescolarIdiomasExtranjeros`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:445`
+- **Decisión:** El texto no dice si el límite de 110 euros es por hijo en cada declaración cuando la unidad familiar tributa conjuntamente con varios hijos.
+- **Caso:** Tributación conjunta con tres hijos: ¿el tope es de 330 euros (110 por cada hijo) o de 110 euros en total?
+- **Fuente:** [Illes Balears 4bis.1] [Illes Balears 4bis.2] [Illes Balears 4bis.3].
+
 #### Interpretación · [CE 4.2] · `def UsoConforme`
 
 - **Dónde:** `LeyEspanola/CE/TituloPreliminar.lean:485`
@@ -1083,6 +1131,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** el segundo menor acogido da 773,25 €; entre dos progenitores el modelo reparte 386,62 € a cada uno y el reparto exacto es 386,625 €, que redondeado al céntimo más próximo son 386,63 €.
 - **Fuente:** Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (redondeo al céntimo más próximo).
 
+#### Duda · [CE 4.8] · `def inversionEntidadesNuevas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1180`
+- **Decisión:** El texto no aclara si el límite de 6.000 euros opera sobre el importe de la deducción o sobre la base invertida; se ha entendido que limita la deducción, porque se intercala entre la cuota íntegra y el porcentaje.
+- **Caso:** Inversión de 30.000 euros: como límite de la deducción da 6.000 euros; si limitara la base, daría 9.000 euros (30 % de 30.000).
+- **Fuente:** [Galicia 5.Nueve.1].
+
 
 ### Artículo 5
 
@@ -1121,6 +1176,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el tope de 600 € del art. 5.Cinco solo computa los hijos de tres años o menos. El párrafo primero describe a los contribuyentes que dejan «a sus hijos menores ... en escuelas infantiles de 0-3 años» y la letra a) exige que los hijos tengan tres o menos años, de modo que los hijos que cuentan son los que generan el derecho; la AEAT lo dice expresamente: el tope es de «600 euros si se tienen dos o más hijos de 3 o menos años de edad» y la edad «se exige tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada». El criterio `topeCuidadoCuentaTodosLosHijos` conserva las dos lecturas y vale `false` por defecto, igual que el del 20 % del apartado Dos: las dos deducciones se leen con el mismo criterio, el que publica la AEAT.
 - **Caso:** dos hijos de 2 y 6 años con 2.000 € de escuela infantil: 400 €, porque solo el de 2 años cumple la letra a) del art. 5.Cinco, y 600 € con el criterio contrario, que cuenta los dos; `cuidadoHijos_topeDosLecturas` exhibe los dos importes.
 - **Fuente:** [Galicia 5.Cinco], párrafo primero y letra a), y [AEAT], «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html).
+
+#### Duda · [CE 5] · `def donacionesFomentoLenguaCatalana`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:846`
+- **Decisión:** El texto no aclara si el límite del 10 % de la cuota íntegra autonómica se aplica al conjunto de todas las donaciones del periodo impositivo o a cada donación o entidad donataria por separado.
+- **Caso:** Contribuyente que dona a dos entidades distintas del apartado 1 cantidades que suponen, cada una, un 8 % de su cuota íntegra autonómica: según se aplique el límite al conjunto, la deducción se recorta al 10 %; si se aplica a cada donación, se deduce el 15 % de ambas.
+- **Fuente:** [Illes Balears 5quater.1] [Illes Balears 5quater.2] [Illes Balears 5quater.3].
 
 #### Simplificación · [CE 5.1] · `(módulo)`
 
@@ -1409,6 +1471,41 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** los dos lemas de apoyo (`beqDeSiMismo` y `contieneDeSiMisma`) existen porque la lista de requisitos del art. 6 se comprueba con `List.contains` y el módulo no declara `LawfulBEq` para `RequisitoDeFactura`; con ellos se puede demostrar, para cualquier supuesto, que la factura que reúne todos los datos que el art. 6 le exige es factura a efectos del art. 97.Uno de la Ley del Impuesto.
 - **Caso:** _falta_
 - **Fuente:** _sin contrastar_
+
+#### Duda · [CE 6] · `def arrendamientoViviendaHabitualColectivosEspecificos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:180`
+- **Decisión:** El texto no precisa si el incremento del 30 % de las familias numerosas de categoría especial se suma al 20 % o lo sustituye.
+- **Caso:** Familia numerosa de categoría especial con base imponible de 38.000 euros en tributación individual: si el 30 % sustituye al 20 %, el límite es 42.900 euros y hay derecho; si se acumulan (50 %), el límite es 49.500 euros, también con derecho, pero el resultado difiere en el cálculo del margen.
+- **Fuente:** [Illes Balears 3bis.2] [Illes Balears 3bis.3].
+
+#### Duda · [CE 6] · `def arrendamientoViviendaHabitualColectivosEspecificos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:180`
+- **Decisión:** El texto no fija el grado de discapacidad exigido para el supuesto de tener derecho al mínimo por discapacidad de ascendientes o descendientes, ni a quién debe referirse ese mínimo.
+- **Caso:** Contribuyente de 40 años sin grado de discapacidad reconocido propio pero con un descendiente con discapacidad del 20 %: no se puede determinar con el texto si entra en la deducción del 20 %.
+- **Fuente:** [Illes Balears 3bis.2] [Illes Balears 3bis.3].
+
+#### Duda · [CE 6] [CE 58] · `def librosDeTextoLimiteIncrementado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:373`
+- **Decisión:** El apartado 4 enumera en alternativa supuestos que no se pueden expresar con los datos disponibles (tener derecho al mínimo por discapacidad de ascendientes o descendientes y ser autónomo con 183 días de alta), de modo que quedan en requisitos y pueden leerse como acumulativos en lugar de alternativos.
+- **Caso:** Contribuyente de 40 años, sin discapacidad ni familia numerosa, autónomo de alta 200 días: el texto le da el límite de 350 euros, pero la ficha solo lo reconoce si se interpreta la lista de requisitos como alternativa.
+- **Fuente:** [Illes Balears 4.1] [Illes Balears 4.2] [Illes Balears 4.3] [Illes Balears 4.4].
+
+#### Duda · [CE 6] [CE 7.7] · `def gastosDescendientesMenoresSeisAniosIncrementada`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1101`
+- **Decisión:** El apartado 6 dice que se aplica «sin perjuicio de tener en cuenta asimismo lo establecido en los apartados 3, 4 y 5», pero no aclara si el 50 % con máximo de 900 euros sustituye al 40 % con máximo de 660 euros o se acumula a él.
+- **Caso:** Contribuyente menor de 36 años con 2.000 euros de gasto: la ficha calcula 50 % x 2.000 = 1.000, limitado a 900, pero el texto no descarta que además proceda la deducción del 40 % con su tope de 660 euros.
+- **Fuente:** [Illes Balears 6bis.6] [Illes Balears 6bis.1] [Illes Balears 6bis.2].
+
+#### Duda · [CE 6] [CE 7.7] · `def gastosDescendientesMenoresSeisAniosIncrementada`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1101`
+- **Decisión:** El supuesto de familia numerosa de categoría especial se recoge en la misma lista de alternativas que la familia numerosa, porque la categoría especial lo es de familia numerosa; el texto no dice si esa asimilación opera también a efectos de la condición de acceso.
+- **Caso:** Familia numerosa de categoría especial con base imponible de 42.900 euros: la ficha la admite como colectivo y aplica el incremento del 30 % del límite, sin que el texto lo regule expresamente.
+- **Fuente:** [Illes Balears 6bis.6] [Illes Balears 6bis.1] [Illes Balears 6bis.2].
 
 #### Interpretación · [CE 6] [CE 7] [CE 6.2] [CE 6.1] [CE 6.6] · `def murcia`
 
@@ -3070,6 +3167,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un usufructo vitalicio sobre un piso de 300.000 € y una opción de compra se modelan con el importe que resulte de las reglas del ITP y AJD, que esta ley no reproduce.
 - **Fuente:** LIP arts. 17.Dos, 20, 21 y 23 (BOE-A-1991-14392), que remiten al «Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados».
 
+#### Duda · [CE 17] · `def inversionAccionesProyectosInteresPublico`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1705`
+- **Decisión:** El texto declara la incompatibilidad con «cualquier otra prevista en este artículo» por la misma inversión en capital, pero no identifica qué deducciones son.
+- **Caso:** Un contribuyente que aplica esta deducción y otra deducción del mismo artículo por la misma inversión en capital no puede saber, solo con este texto, cuál debe descartar.
+- **Fuente:** [Galicia 5.Veintiuno].
+
+#### Duda · [CE 17] · `def inversionAccionesProyectosInteresPublico`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1705`
+- **Decisión:** El texto no aclara cómo se computa el límite de 10.000 euros por entidad cuando la inversión se reparte entre varios periodos impositivos, ni si el exceso de un ejercicio puede trasladarse a otro.
+- **Caso:** Inversión de 6.000 euros en la entidad A en 2024 y otros 6.000 en 2025: el texto solo permite deducir 10.000 en total, pero no dice si los 2.000 sobrantes se pierden en 2025 o quedan para 2026.
+- **Fuente:** [Galicia 5.Veintiuno].
+
+#### Duda · [CE 17] · `def inversionAccionesProyectosInteresPublico`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1705`
+- **Decisión:** No se precisa qué integra la «cantidad invertida» (por ejemplo, si incluye la prima de asunción de las participaciones).
+- **Caso:** Suscripción de participaciones por 8.000 euros de valor nominal más 3.000 de prima: según se compute una u otra cifra, la base puede o no superar el máximo por entidad.
+- **Fuente:** [Galicia 5.Veintiuno].
+
 #### Criterio · [CE 17.1] [CE 110.2] · `Criterios.diasEnHabiles`
 
 - **Dónde:** `LeyEspanola/HaciendasLocales/TasasYContribuciones.lean:220`
@@ -3743,6 +3861,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 23
+
+#### Duda · [CE 23] · `def subvencionesEmergenciasProteccionCivil`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:252`
+- **Decisión:** El texto dice «tipo mediano de gravamen» y no aclara si se refiere al tipo medio de gravamen, a la mediana de los tipos de la escala o a otra magnitud, ni si ese tipo es solo el autonómico.
+- **Caso:** Un contribuyente con base liquidable general de 40.000 euros en el que el tipo medio efectivo y la mediana de los tipos de la escala autonómica dan resultados distintos: la deducción cambia según la lectura.
+- **Fuente:** [Illes Balears 3ter].
 
 #### Simplificación · [CE 23.1] · `(módulo)`
 
@@ -5230,6 +5355,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un menor de 36 años con renta de 70.000 € y una vivienda de 150.000 € no cumple el requisito de renta y tributa el 8 por 100 —12.000 €—, pero el modelo le aplica el 4 por 100 —6.000 €—.
 - **Fuente:** Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 39.1.b y 41.1.
 
+#### Duda · [CE 36.1] · `def alquilerViviendaHabitual`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1025`
+- **Decisión:** El texto fija el límite «por contrato de arrendamiento» sin aclarar si un contrato que abarca varios períodos impositivos permite aplicar 300 euros en cada uno o solo una vez por contrato.
+- **Caso:** Arrendatario con un contrato de 2023 con prórroga en 2024: ¿aplica 300 euros en cada declaración anual o 300 euros por todo el contrato?
+- **Fuente:** [Galicia 5.Siete].
+
 #### Criterio · [CE 36.2] · `Criterios.elDiezPorCientoDeLaProrrataEsRelativoYNoEnPuntos`
 
 - **Dónde:** `LeyEspanola/FinanciacionCCAA/RegimenCanarias.lean:309`
@@ -6352,6 +6484,146 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 58
 
+#### Duda · [CE 58] · `def deduccionEstudiosSuperioresFueraDeLaIsla`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:485`
+- **Decisión:** El texto no aclara si basta con completar un curso académico o si además hacen falta treinta créditos, al negar la deducción cuando los estudios «no completen un curso académico o un mínimo de treinta créditos».
+- **Caso:** Descendiente que cursa un curso completo de 24 créditos: si basta el curso, deduce 1.800 euros; si se exigen treinta créditos, no deduce nada.
+- **Fuente:** [Illes Balears 4ter.1] [Illes Balears 4ter.2] [Illes Balears 4ter.3].
+
+#### Duda · [CE 58] · `def deduccionEstudiosSuperioresFueraDeLaIsla`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:485`
+- **Decisión:** El texto no aclara si la deducción se aplica en todos los ejercicios en que se curse el estudio o solo en el del inicio del curso académico.
+- **Caso:** Grado empezado en 2021: si solo cuenta el ejercicio de inicio, en la declaración de 2022 (segundo curso) no hay deducción.
+- **Fuente:** [Illes Balears 4ter.1] [Illes Balears 4ter.2] [Illes Balears 4ter.3].
+
+#### Duda · [CE 58] · `def primerHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1178`
+- **Decisión:** El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.
+- **Caso:** Un único progenitor con derecho a la deducción del primer hijo: ¿deduce 900 euros o 450 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def primerHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1178`
+- **Decisión:** El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.
+- **Caso:** Nacen gemelos sin hijos previos: ¿se aplican 900 euros (orden 1) y 1.200 euros (orden 2), o dos veces 900 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def segundoHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1233`
+- **Decisión:** El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.
+- **Caso:** Un único progenitor con derecho a la deducción del segundo hijo: ¿deduce 1.200 euros o 600 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def segundoHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1233`
+- **Decisión:** El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.
+- **Caso:** Nacen gemelos habiendo un hijo previo: ¿1.200 y 1.500 euros, o dos veces 1.200 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def tercerHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1288`
+- **Decisión:** El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.
+- **Caso:** Un único progenitor con derecho a la deducción del tercer hijo: ¿deduce 1.500 euros o 750 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def tercerHijo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1288`
+- **Decisión:** El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.
+- **Caso:** Nacen gemelos habiendo dos hijos previos: ¿1.500 y 1.800 euros, o dos veces 1.500 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def cuartoHijoYSiguientes`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1343`
+- **Decisión:** El apartado 4 incluye en el reparto al 50 % el supuesto de que solo uno de los progenitores tenga derecho, sin aclarar si ese progenitor deduce la mitad o la totalidad.
+- **Caso:** Un único progenitor con derecho a la deducción del cuarto hijo: ¿deduce 1.800 euros o 900 euros?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def cuartoHijoYSiguientes`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1343`
+- **Decisión:** El texto no aclara cómo se asigna el número de orden cuando nacen varios hijos en el mismo periodo impositivo.
+- **Caso:** Nacen gemelos habiendo tres hijos previos: ¿1.800 euros por cada uno, o 1.800 y una cantidad distinta para el quinto?
+- **Fuente:** [Illes Balears 6ter.1] [Illes Balears 6ter.2] [Illes Balears 6ter.3] [Illes Balears 6ter.4] [Illes Balears 6ter.8].
+
+#### Duda · [CE 58] · `def primerHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1398`
+- **Decisión:** El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.
+- **Caso:** Adopción de un hijo por dos contribuyentes que no tributan conjuntamente: uno no tenía hijos (le corresponderían 900 euros como primer hijo) y el otro tenía un hijo (le corresponderían 1.200 euros como segundo); el apartado 3 daría 450 euros a cada uno y el apartado 4, 450 y 600 euros respectivamente.
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def primerHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1398`
+- **Decisión:** No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.
+- **Caso:** Familia numerosa que además es monoparental con base imponible de 38.000 euros: con un solo incremento el límite sería 39.600 euros (tiene derecho) y con dos acumulados, 46.200 euros (también tendría derecho, pero el resultado cambia en bases entre 39.600 y 46.200 euros).
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def segundoHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1452`
+- **Decisión:** El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.
+- **Caso:** Adopción de un hijo por dos contribuyentes que no tributan conjuntamente: uno no tenía hijos y el otro tenía uno, de modo que el hijo adoptado es segundo para este último (1.200 euros) y primero para el otro (900 euros).
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def segundoHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1452`
+- **Decisión:** No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.
+- **Caso:** Familia numerosa que además es monoparental con base imponible de 60.000 euros en tributación conjunta: con un solo incremento el límite sería 63.360 euros y con dos acumulados, 73.920 euros.
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def tercerHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1506`
+- **Decisión:** El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.
+- **Caso:** Dos contribuyentes que no tributan conjuntamente adoptan un hijo: para uno, con dos hijos previos, es el tercero (1.500 euros); para el otro, sin hijos previos, es el primero (900 euros).
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def tercerHijoAdoptado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1506`
+- **Decisión:** No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.
+- **Caso:** Familia numerosa que además es monoparental con base imponible de 38.000 euros en tributación individual: con un solo incremento el límite sería 39.600 euros y con dos acumulados, 46.200 euros.
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def cuartoYSiguientesHijosAdoptados`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1560`
+- **Decisión:** El apartado 4 prevé que, si el número de hijos de cada contribuyente da lugar a importes distintos, cada uno se aplique la mitad de la deducción que le corresponda en función de su número de hijos preexistente, lo que puede no coincidir con el prorrateo a partes iguales del apartado 3.
+- **Caso:** Dos contribuyentes que no tributan conjuntamente adoptan un hijo: para uno, con tres hijos previos, es el cuarto (1.800 euros); para el otro, sin hijos previos, es el primero (900 euros).
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] · `def cuartoYSiguientesHijosAdoptados`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1560`
+- **Decisión:** No se aclara si el incremento del 20 % se aplica una sola vez cuando concurren familia numerosa y familia monoparental o si se acumula.
+- **Caso:** Familia numerosa que además es monoparental con base imponible de 60.000 euros en tributación conjunta: con un solo incremento el límite sería 63.360 euros y con dos acumulados, 73.920 euros.
+- **Fuente:** [Illes Balears 6quater.1] [Illes Balears 6quater.2] [Illes Balears 6quater.3] [Illes Balears 6quater.5] [Illes Balears 6quater.7] [Illes Balears 6quater.8].
+
+#### Duda · [CE 58] [CE 6] · `def gastosEsclerosisLateralAmiotrofica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1668`
+- **Decisión:** El texto fija un límite máximo de 3.500 euros sin decir si es por contribuyente, por ejercicio ni por cada persona afectada, ni si en tributación conjunta se multiplica por el número de personas con derecho.
+- **Caso:** Matrimonio en tributación conjunta con dos descendientes a cargo afectados por ELA y 5.000 euros de gastos: el texto no aclara si la deducción es de 3.500 euros o de 7.000 euros.
+- **Fuente:** [Illes Balears 6sexties.1] [Illes Balears 6sexties.2] [Illes Balears 6sexties.3] [Illes Balears 6sexties.4].
+
+#### Duda · [CE 58] [CE 6] · `def gastosEsclerosisLateralAmiotrofica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1668`
+- **Decisión:** No se precisa si el límite de renta se compara con la base imponible total de cada contribuyente o con la de la unidad familiar en tributación individual, ni si los gastos de varios descendientes o ascendientes se acumulan en una sola base.
+- **Caso:** Contribuyente cuyos padres, ambos a cargo con ELA y con mínimos por ascendientes, generan 4.000 euros de gastos: el texto no dice si el tope de 3.500 euros se aplica una sola vez o por cada ascendiente.
+- **Fuente:** [Illes Balears 6sexties.1] [Illes Balears 6sexties.2] [Illes Balears 6sexties.3] [Illes Balears 6sexties.4].
+
 #### Criterio · [CE 58.1] · `Criterios.hijoDeCualquierEdadBasta`
 
 - **Dónde:** `LeyEspanola/Territorial/DeduccionesIRPFCatalunaViviendaHabitual.lean:149`
@@ -6429,6 +6701,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 60
+
+#### Duda · [CE 60] [CE 59] [CE 6] · `def gastosAscendientesMayores65ODiscapacidad`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1614`
+- **Decisión:** El apartado 5 prorratea la deducción entre dos contribuyentes «respecto de descendientes comunes», mientras que el artículo regula gastos de ascendientes y el apartado 3 permite a cada contribuyente aplicar la deducción íntegra sobre ascendientes comunes.
+- **Caso:** Dos hermanos que declaran individualmente y soportan gastos de un mismo ascendiente: la deducción íntegra para cada uno según el apartado 3, o el 50 % para cada uno según el apartado 5.
+- **Fuente:** [Illes Balears 6quinquies.1] [Illes Balears 6quinquies.2] [Illes Balears 6quinquies.3] [Illes Balears 6quinquies.4] [Illes Balears 6quinquies.5].
 
 #### Criterio · [CE 60.1] [CE 60] · `Criterios.testamentarioInvalidoCuentaComoNoNombrado`
 
@@ -12222,6 +12501,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** _falta_
 - **Fuente:** _sin contrastar_
 
+#### Criterio · — · `CriteriosDiferencial.lecturaCompleta`
+
+- **Dónde:** `LeyEspanola/Pruebas/DiferencialFichaDeduccion.lean:20`
+- **Bifurcación:** `true` = incluye importe base e incremento; `false` = solo importe por unidad.
+- **Lectura por defecto:** `true`
+- **Caso:** _falta_
+- **Fuente:** _sin contrastar_
+
 #### Duda · — · `(módulo)`
 
 - **Dónde:** `LeyEspanola/Territorial/DeduccionesAutonomicasVocabulario.lean:4`
@@ -12511,6 +12798,862 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Lectura por defecto:** `true`
 - **Caso:** con 39.000 € de base general y 1.790 € de ahorro, la lectura adoptada deduce y la de la suma no, porque 40.790 € no es inferior a 40.000 €.
 - **Fuente:** [Murcia 1.Uno.1], [Murcia 1.Trece.4] y [Murcia DT1.1], que usan la base general sola, frente a [Murcia 1.Cinco.5.a)] y [Murcia 1.Diecinueve.3.a)], que dicen «la cantidad resultante de la suma de la base imponible general y de la base imponible del ahorro».
+
+#### Criterio · — · `Criterios.acumulacionIncrementoYDuplicacion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:46`
+- **Bifurcación:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosRentaAlta`: La ley no dice si el 20 % por residir en municipio pequeño y la duplicación por discapacidad del apartado 4 se acumulan sobre la misma cuantía o si una absorbe a la otra. `true` = Se acumulan: la guía incrementa primero las cuantías un 20 % y después las duplica, de modo que 300 euros pasan a 720 euros. (la de la AEAT) (adoptada por defecto); `false` = La duplicación se aplica sobre la cuantía legal sin el incremento del 20 %, porque el apartado 4 duplica «las cuantías fijadas por esta deducción», de modo que el importe es de 600 euros. Caso: Hijo con discapacidad del 33 % en municipio de 3.000 habitantes, base imponible total menos mínimos de 25.000 euros: 720 euros con la guía (300 x 2 x 1,2) y 600 euros con la otra lectura. Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Hijo con discapacidad del 33 % en municipio de 3.000 habitantes, base imponible total menos mínimos de 25.000 euros: 720 euros con la guía (300 x 2 x 1,2) y 600 euros con la otra lectura.
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías fijadas para esta deducción en los puntos anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad ig» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.repartoEnConvivenciaParcial`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:50`
+- **Bifurcación:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosRentaAlta`: El texto ordena el reparto por partes iguales solo cuando los hijos conviven con ambos progenitores y no dice qué ocurre si la convivencia con ambos cesa antes del devengo. `true` = Basta que el hijo haya convivido con ambos progenitores para repartir la deducción al 50 % entre los dos. (adoptada por defecto); `false` = El reparto presupone la convivencia con ambos progenitores en la fecha de devengo, por lo que si solo convive con uno, ese progenitor deduce el importe íntegro. Caso: Un hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: con la ficha la madre deduce 150 euros (la mitad de 300) y con la otra lectura 300. Fuente: [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+- **Lectura por defecto:** `true`
+- **Caso:** Un hijo que convive con ambos progenitores hasta septiembre y solo con la madre después: con la ficha la madre deduce 150 euros (la mitad de 300) y con la otra lectura 300.
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Criterio · — · `Criterios.incrementoMunicipioEjerciciosSiguientes`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:54`
+- **Bifurcación:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4] `nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta`: La ley sitúa el incremento del 20 % dentro del apartado 1 (periodo del nacimiento) y no dice si alcanza también a las cuantías del apartado 2 para los dos ejercicios siguientes. `true` = El 20 % se aplica también en los dos ejercicios siguientes, porque la guía lo enuncia sobre «las cuantías anteriores» después de las dos tablas de importes. (la de la AEAT) (adoptada por defecto); `false` = El 20 % solo se aplica en el periodo impositivo del nacimiento o adopción, porque la ley lo encierra en el apartado 1 y el apartado 2 fija sus propias cuantías y límites. Caso: Hijo nacido en 2024, municipio de 3.000 habitantes; en 2025 la base imponible total menos mínimos es de 25.000 euros: 360 euros con la guía (300 + 20 %) y 300 euros con la otra lectura. Fuente: [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Hijo nacido en 2024, municipio de 3.000 habitantes; en 2025 la base imponible total menos mínimos es de 25.000 euros: 360 euros con la guía (300 + 20 %) y 300 euros con la otra lectura.
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4]; AEAT, Manual práctico de Renta 2025, «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.incrementoPorHijoSinCuantiaBase`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:58`
+- **Bifurcación:** [Galicia 5.Tres.2] [Galicia 5.Tres.3] `familiaNumerosaRestoCasos`: El «incremento adicional» de 250 euros por hijo del resto de casos, ¿se suma a una cuantía inicial de 250 o de 400 euros o es la única cuantía del supuesto, calculada por cada hijo? `true` = Es la única cuantía del supuesto: 250 euros por cada hijo, o 500 con discapacidad, sin cuantía base previa. (la de la AEAT) (adoptada por defecto); `false` = Hay una cuantía base de 250 euros a la que se añade el incremento de 250 por cada hijo. Caso: Familia numerosa con tres hijos y sin discapacidad: la guía da 750 euros (250 por 3); la otra lectura da 1.000 euros (250 de base más 250 por 3). Fuente: [Galicia 5.Tres.2] [Galicia 5.Tres.3]; AEAT, Manual práctico de Renta 2025, «Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Familia numerosa con tres hijos y sin discapacidad: la guía da 750 euros (250 por 3); la otra lectura da 1.000 euros (250 de base más 250 por 3).
+- **Fuente:** [Galicia 5.Tres.2] [Galicia 5.Tres.3]; AEAT, Manual práctico de Renta 2025, «Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.hijosComputablesTopeSeiscientos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:62`
+- **Bifurcación:** [Galicia 5.Cinco] `cuidadoHijosMenoresDosOMasHijos`: La ley eleva el tope a 600 euros «si tienen dos o más hijos» sin decir si esos hijos son solo los de tres o menos años o todos los hijos, incluidos los mayores. `true` = Solo computan los hijos de tres o menos años a la fecha de devengo, tanto para generar el derecho como para el tope incrementado. (la de la AEAT) (adoptada por defecto); `false` = Computan todos los hijos, de cualquier edad, de modo que basta un hijo de 2 años y otro de 8 para elevar el tope a 600 euros. Caso: Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450). Fuente: [Galicia 5.Cinco]; AEAT, Manual práctico de Renta 2025, «600 euros si se tienen dos o más hijos de 3 o menos años de edad.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Gastos de escuela infantil de 1.500 euros; un hijo de 2 años y otro de 8: la guía da 400 euros (30 % de 1.500 = 450, topado en 400 porque solo un hijo tiene tres o menos años); la otra lectura da 450 euros (tope de 600, luego 450).
+- **Fuente:** [Galicia 5.Cinco]; AEAT, Manual práctico de Renta 2025, «600 euros si se tienen dos o más hijos de 3 o menos años de edad.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/cuidado-hijos-menores.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limiteUnicoPorContratoProrrateado`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:66`
+- **Bifurcación:** [Galicia 5.Siete] `alquilerViviendaHabitual`: El texto no aclara si los 300 euros por contrato de arrendamiento limitan la deducción de cada arrendatario por separado o la suma de las deducciones de todos los que tienen derecho sobre el mismo contrato. `true` = El límite de 300 euros es un tope individual de cada arrendatario con derecho a la deducción, y el prorrateo por partes iguales solo reparte entre los cotitulares el importe de la deducción. (adoptada por defecto); `false` = El importe total de la deducción de todos los arrendatarios con derecho sobre el mismo contrato no puede exceder de 300 euros, y esa cifra única se prorratea por partes iguales entre ellos. Caso: Dos arrendatarios del mismo piso, cada uno con su contrato y 3.000 euros de alquiler pagados en el año: con la ficha cada uno deduce 300 euros y la suma es 600 euros; con el tope único por contrato la deducción total es 300 euros y cada uno deduce 150 euros. Fuente: [Galicia 5.Siete].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos arrendatarios del mismo piso, cada uno con su contrato y 3.000 euros de alquiler pagados en el año: con la ficha cada uno deduce 300 euros y la suma es 600 euros; con el tope único por contrato la deducción total es 300 euros y cada uno deduce 150 euros.
+- **Fuente:** [Galicia 5.Siete].
+
+#### Criterio · — · `Criterios.prorrateoEntreCotitulares`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:70`
+- **Bifurcación:** [Galicia 5.Ocho] `nuevasTecnologiasHogares`: Cómo se reparte la deducción cuando la línea y las cuotas las satisfacen varios contribuyentes con derecho a ella en declaraciones individuales. `true` = No se prorratea: quien aplica la deducción toma el 30 % de las cantidades satisfechas, con el tope de 100 euros sobre el total. (adoptada por defecto); `false` = La deducción se prorratea entre los cotitulares en proporción a lo que cada uno satisface, aplicando cada uno el 30 % y su propio tope de 100 euros sobre su parte. Caso: Dos personas no casadas, declaración individual cada una, comparten la titularidad de la única línea y pagan 600 euros: con la ficha una sola deduce 100 euros (30 % de 600 = 180, topado en 100); prorrateando por mitades cada una deduce 90 euros y el total es 180 euros. Fuente: [Galicia 5.Ocho].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos personas no casadas, declaración individual cada una, comparten la titularidad de la única línea y pagan 600 euros: con la ficha una sola deduce 100 euros (30 % de 600 = 180, topado en 100); prorrateando por mitades cada una deduce 90 euros y el total es 180 euros.
+- **Fuente:** [Galicia 5.Ocho].
+
+#### Criterio · — · `Criterios.topeDelIncrementoSumaOSustituyeLimiteConjunto`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:74`
+- **Bifurcación:** [Galicia 5.Diez.2] `inversionEntidadesInnovadoras`: el texto no dice si los 35.000 euros del número 2 son solo el tope de la deducción adicional del 15 % —que se añade a la del número 1 con su límite conjunto de 20.000— o si son el tope de la deducción total por los dos porcentajes, sustituyendo ese límite conjunto. `true` = los 35.000 euros limitan únicamente la deducción adicional del 15 %, que se suma a la del número 1 (30 % con límite conjunto de 20.000), de modo que el máximo conjuntamente alcanzable es 55.000 euros. (adoptada por defecto); `false` = los 35.000 euros son el límite de la deducción total resultante de aplicar el 30 % y el 15 % a la misma inversión, sin añadir además el límite conjunto de 20.000 euros del número 1. Caso: Con 300.000 euros invertidos en una pyme innovadora: según la ficha, el 30 % se queda en el límite conjunto de 20.000 euros y el 15 % adicional en su tope de 35.000, así que la deducción total es de 55.000 euros; si los 35.000 fueran el tope de la deducción total, serían solo 35.000 euros. Fuente: [Galicia 5.Diez.2].
+- **Lectura por defecto:** `true`
+- **Caso:** Con 300.000 euros invertidos en una pyme innovadora: según la ficha, el 30 % se queda en el límite conjunto de 20.000 euros y el 15 % adicional en su tope de 35.000, así que la deducción total es de 55.000 euros; si los 35.000 fueran el tope de la deducción total, serían solo 35.000 euros.
+- **Fuente:** [Galicia 5.Diez.2].
+
+#### Criterio · — · `Criterios.topeSobreTotalAntesDelProrrateo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:78`
+- **Bifurcación:** [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4] `inversionEmpresasEnExpansionMab`: La ley fija un límite de 4.000 euros y prorratea la deducción en el ejercicio de la inversión y los tres siguientes, pero no aclara si ese límite recae sobre la deducción total calculada o sobre el importe deducible en cada uno de los cuatro ejercicios. `true` = El límite de 4.000 euros recae sobre la deducción total calculada (el 15 % de lo invertido) y solo después esa deducción total así calculada se prorratea por partes iguales, de modo que el máximo deducible queda en 1.000 euros por ejercicio. (la de la AEAT) (adoptada por defecto); `false` = El límite de 4.000 euros se aplica al importe deducible de cada ejercicio, de modo que la deducción total calculada puede llegar a 16.000 euros repartidos en los cuatro ejercicios. Caso: Con una inversión de 40.000 euros la deducción calculada al 15 % es de 6.000 euros: siguiendo la guía el tope de 4.000 euros se aplica al total y se deducen 1.000 euros cada año (4.000 euros en los cuatro ejercicios); con la otra lectura se deducen 1.500 euros cada año (6.000 euros en total), porque 1.500 euros no alcanza el tope anual de 4.000 euros. Fuente: [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4]; AEAT, Manual práctico de Renta 2025, «El límite máximo de la deducción es de 4.000 euros. La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la i» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Con una inversión de 40.000 euros la deducción calculada al 15 % es de 6.000 euros: siguiendo la guía el tope de 4.000 euros se aplica al total y se deducen 1.000 euros cada año (4.000 euros en los cuatro ejercicios); con la otra lectura se deducen 1.500 euros cada año (6.000 euros en total), porque 1.500 euros no alcanza el tope anual de 4.000 euros.
+- **Fuente:** [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4]; AEAT, Manual práctico de Renta 2025, «El límite máximo de la deducción es de 4.000 euros. La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la i» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limitePorDeclaracionEnTributacionConjunta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:82`
+- **Bifurcación:** [Galicia 5.Trece.1] [Galicia 5.Trece.2] [Galicia 5.Trece.3] [Galicia 5.Trece.4] `instalacionesClimatizacionRenovables`: El texto fija el límite de 280 euros «por sujeto pasivo» sin aclarar si en tributación conjunta ese sujeto pasivo es la unidad familiar o cada contribuyente que cumple los requisitos. `true` = En tributación conjunta el límite de 280 euros se aplica a cada contribuyente que cumpla los requisitos, de modo que el matrimonio titular y pagador acumula dos límites. (adoptada por defecto); `false` = El sujeto pasivo es el declarante y en tributación conjunta hay un único límite de 280 euros para toda la declaración. Caso: Matrimonio que declara conjuntamente y paga 12.000 euros de instalación: el 5 % son 600 euros. Con el criterio de la ficha el tope es 280 por cada uno y deducen 560 euros; si el límite se entiende por declaración, deducen 280 euros. Fuente: [Galicia 5.Trece.1] [Galicia 5.Trece.2] [Galicia 5.Trece.3] [Galicia 5.Trece.4].
+- **Lectura por defecto:** `true`
+- **Caso:** Matrimonio que declara conjuntamente y paga 12.000 euros de instalación: el 5 % son 600 euros. Con el criterio de la ficha el tope es 280 por cada uno y deducen 560 euros; si el límite se entiende por declaración, deducen 280 euros.
+- **Fuente:** [Galicia 5.Trece.1] [Galicia 5.Trece.2] [Galicia 5.Trece.3] [Galicia 5.Trece.4].
+
+#### Criterio · — · `Criterios.atribucionTitularidadCotitulares`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:86`
+- **Bifurcación:** [Galicia 5.Catorce] `rehabilitacionCentrosHistoricos`: La ley no dice cómo se reparte la deducción entre cónyuges o cotitulares: si basta con que uno de ellos pague las obras para deducir todo lo pagado o si su derecho se limita a su cuota de titularidad. `true` = Se atribuye a quien paga las obras, con independencia del régimen económico matrimonial, pero la base de deducción no puede superar el porcentaje de titularidad del contribuyente sobre el inmueble. (la de la AEAT) (adoptada por defecto); `false` = Cada contribuyente deduce el 15 % de las cantidades que efectivamente paga, sin más tope que los 9.000 euros, aunque su cuota de titularidad sea menor. Caso: Inmueble ganancial al 50 %; obras por 60.000 euros pagadas íntegramente por el marido: la guía deduce 4.500 euros (15 % de 30.000) y la otra lectura 9.000 euros (15 % de 60.000, que coincide con el tope). Fuente: [Galicia 5.Catorce]; AEAT, Manual práctico de Renta 2025, «Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deduc» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Inmueble ganancial al 50 %; obras por 60.000 euros pagadas íntegramente por el marido: la guía deduce 4.500 euros (15 % de 30.000) y la otra lectura 9.000 euros (15 % de 60.000, que coincide con el tope).
+- **Fuente:** [Galicia 5.Catorce]; AEAT, Manual práctico de Renta 2025, «Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deduc» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limiteRecaeSobreLaDeduccion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:90`
+- **Bifurcación:** [Galicia 5.Catorce] `rehabilitacionCentrosHistoricos`: El texto no dice si los 9.000 euros topan las cantidades invertidas o el importe que se deduce de la cuota. `true` = Los 9.000 euros son un tope del importe de la deducción, aplicado al 15 % de lo invertido en el ejercicio. (adoptada por defecto); `false` = Los 9.000 euros topan la base de cantidades invertidas, con lo que la deducción máxima sería el 15 % de 9.000, es decir 1.350 euros. Caso: Con 100.000 euros invertidos, la ficha deduce el 15 % (15.000) limitado a 9.000 euros; con la otra lectura la base se topa en 9.000 euros y la deducción queda en 1.350 euros. Fuente: [Galicia 5.Catorce].
+- **Lectura por defecto:** `true`
+- **Caso:** Con 100.000 euros invertidos, la ficha deduce el 15 % (15.000) limitado a 9.000 euros; con la otra lectura la base se topa en 9.000 euros y la deducción queda en 1.350 euros.
+- **Fuente:** [Galicia 5.Catorce].
+
+#### Criterio · — · `Criterios.topeUnidadFamiliarVsPorDeclarante`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:94`
+- **Bifurcación:** [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: La ley dice «límite conjunto de 20.000 euros» sin precisar si el tope se comparte entre los miembros de la unidad familiar o se aplica a cada contribuyente. `true` = El tope es único para toda la unidad familiar, con independencia de cuántos miembros hayan invertido. (la de la AEAT) (adoptada por defecto); `false` = El tope es de 20.000 euros por declarante, de modo que dos cónyuges que tributan separadamente pueden deducir hasta 40.000 euros entre ambos. Caso: Matrimonio en separación de bienes en el que cada cónyuge aporta 60.000 euros a una sociedad de fomento forestal: el 20 % son 12.000 euros por cabeza (24.000 en total); con la guía la unidad familiar deduce 20.000 euros, con la otra lectura 24.000 euros. Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Matrimonio en separación de bienes en el que cada cónyuge aporta 60.000 euros a una sociedad de fomento forestal: el 20 % son 12.000 euros por cabeza (24.000 en total); con la guía la unidad familiar deduce 20.000 euros, con la otra lectura 24.000 euros.
+- **Fuente:** [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.topeConjuntoLimitaLaDeduccion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:98`
+- **Bifurcación:** [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: La ley no aclara si el límite conjunto de 20.000 euros acota la cuota que se deduce o la base de la inversión sobre la que se aplica el 20 %. `true` = Los 20.000 euros son el límite máximo de la deducción, de modo que la inversión puede llegar a 100.000 euros. (la de la AEAT) (adoptada por defecto); `false` = Los 20.000 euros acotan las cantidades invertidas con derecho a deducción, de modo que la cuota deducible máxima sería el 20 % de 20.000, es decir 4.000 euros. Caso: Aportación de 150.000 euros a una cooperativa agraria: el 20 % son 30.000 euros; con la guía la deducción queda en 20.000 euros, con la otra lectura la base se recorta a 20.000 euros y la deducible es 4.000 euros. Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Aportación de 150.000 euros a una cooperativa agraria: el 20 % son 30.000 euros; con la guía la deducción queda en 20.000 euros, con la otra lectura la base se recorta a 20.000 euros y la deducible es 4.000 euros.
+- **Fuente:** [Galicia 5.Quince.1] [Galicia 5.Quince.2]; AEAT, Manual práctico de Renta 2025, «El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-empresas-que-desarrollen-actividades-agrarias.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limiteConjuntoPorContribuyente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:102`
+- **Bifurcación:** [Galicia 5.Quince.1] [Galicia 5.Quince.2] `inversionEmpresasActividadesAgrarias`: El texto califica el límite de 20.000 euros de «conjunto» sin decir si se comparte entre todos los contribuyentes que invierten en la misma operación o si cada uno tiene el suyo. `true` = Los 20.000 euros son un tope único compartido por todos los contribuyentes que invierten, de modo que la unidad familiar en su conjunto no deduce más de 20.000 euros. (adoptada por defecto); `false` = «Conjunto» se refiere solo a la suma de las modalidades de inversión de las letras a), b) y c) de cada contribuyente, y cada contribuyente tiene su propio límite de 20.000 euros en su cuota íntegra autonómica. Caso: Dos hermanos no casados entre sí invierten 200.000 euros cada uno en la ampliación de capital de la misma cooperativa agraria y el 20 % son 40.000 euros por cabeza: con la ficha deducen 20.000 euros entre los dos; con la lectura alternativa cada uno deduce 20.000, es decir 40.000 euros en total. Fuente: [Galicia 5.Quince.1] [Galicia 5.Quince.2].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos hermanos no casados entre sí invierten 200.000 euros cada uno en la ampliación de capital de la misma cooperativa agraria y el 20 % son 40.000 euros por cabeza: con la ficha deducen 20.000 euros entre los dos; con la lectura alternativa cada uno deduce 20.000, es decir 40.000 euros en total.
+- **Fuente:** [Galicia 5.Quince.1] [Galicia 5.Quince.2].
+
+#### Criterio · — · `Criterios.prorrateoBasePorTitularidad`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:106`
+- **Bifurcación:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5] `obrasMejoraEficienciaEnergetica`: ¿La base del 15 % es todo lo efectivamente satisfecho por el contribuyente o solo la parte proporcional a su porcentaje de titularidad en el inmueble? `true` = La base no puede exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido, además del límite de 9.000 €. (la de la AEAT) (adoptada por defecto); `false` = La base es la totalidad de las cantidades efectivamente satisfechas por el contribuyente, con el único límite de 9.000 € por sujeto pasivo, porque la ley solo prorratea expresamente en la letra b). Caso: Dos cotitulares al 50 % de una vivienda invierten 12.000 € en las obras: con la guía cada uno deduce el 15 % de 6.000 € = 900 €; con la otra lectura cada uno deduce el 15 % de 9.000 € = 1.350 €. Fuente: [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5]; AEAT, Manual práctico de Renta 2025, «La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin q» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Dos cotitulares al 50 % de una vivienda invierten 12.000 € en las obras: con la guía cada uno deduce el 15 % de 6.000 € = 900 €; con la otra lectura cada uno deduce el 15 % de 9.000 € = 1.350 €.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5]; AEAT, Manual práctico de Renta 2025, «La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin q» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limitePorCertificadoIndependiente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:110`
+- **Bifurcación:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: ¿El límite único de 150 € es uno por contribuyente y ejercicio o uno por cada certificado con su inscripción independiente? `true` = Hay un límite de 150 € por cada certificado con su inscripción independiente: dos viviendas con dos certificados generan dos límites de 150 €. (la de la AEAT) (adoptada por defecto); `false` = El límite es único de 150 € por contribuyente y ejercicio, con independencia del número de certificados e inscripciones. Caso: Dos viviendas con dos certificados e inscripciones independientes y 300 € de honorarios: según la guía se deducen 300 € (150 € + 150 €); según la otra lectura solo se deducen 150 €. Fuente: [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5]; AEAT, Manual práctico de Renta 2025, «si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspo» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Dos viviendas con dos certificados e inscripciones independientes y 300 € de honorarios: según la guía se deducen 300 € (150 € + 150 €); según la otra lectura solo se deducen 150 €.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5]; AEAT, Manual práctico de Renta 2025, «si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspo» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.limiteBasePorViviendaOPorContribuyente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:114`
+- **Bifurcación:** [Galicia 5.Veinte.1] `aldeasModeloViviendaHabitual`: El texto no dice si los 9.000 euros anuales de base máxima se aplican una sola vez a la construcción o a cada contribuyente que la adquiere. `true` = El límite de 9.000 euros se ancla a la construcción («construcciones destinadas a constituir la vivienda habitual»), por lo que se agota una vez, sea cual sea el número de adquirentes o que tributen conjuntamente. (adoptada por defecto); `false` = Al ser el IRPF un impuesto individual y no decir el precepto «por contribuyente» ni «por vivienda», cada contribuyente aplica su propio tope de 9.000 euros anuales sobre las cantidades que él haya satisfecho. Caso: Dos cónyuges que adquieren y rehabilitan al 50 % la vivienda habitual en una aldea modelo y satisfacen 15.000 euros en el año: con la ficha la base se corta en 9.000 euros una sola vez y la deducción es 1.350 euros; con la lectura alternativa cada uno tiene su tope de 9.000 euros y la deducción total es 2.250 euros. Fuente: [Galicia 5.Veinte.1].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos cónyuges que adquieren y rehabilitan al 50 % la vivienda habitual en una aldea modelo y satisfacen 15.000 euros en el año: con la ficha la base se corta en 9.000 euros una sola vez y la deducción es 1.350 euros; con la lectura alternativa cada uno tiene su tope de 9.000 euros y la deducción total es 2.250 euros.
+- **Fuente:** [Galicia 5.Veinte.1].
+
+#### Criterio · — · `Criterios.limiteViviendaHabitualParteDelPeriodo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:118`
+- **Bifurcación:** [Galicia 5.Veinte.1] `aldeasModeloOtrasViviendas`: El texto no dice qué límite, 9.000 o 4.500 euros, ni en qué proporción se aplica cuando la misma vivienda es residencia habitual una parte del año y esporádica el resto. `true` = Si la vivienda no está destinada a constituir la vivienda habitual del contribuyente, la base máxima es 4.500 euros anuales para todo el ejercicio, sin prorrateo por meses de cada uso. (adoptada por defecto); `false` = Si la vivienda llegó a estar destinada a constituir la vivienda habitual durante el año, se aplica la base máxima de 9.000 euros prevista para ese supuesto. Caso: Una vivienda en aldea modelo se usa como residencia habitual seis meses y de forma esporádica los otros seis, con 8.000 euros satisfechos en el año. Con la lectura de la ficha la base queda en 4.500 euros y la deducción es 675 euros; con la otra lectura la base es 8.000 euros y la deducción 1.200 euros. Fuente: [Galicia 5.Veinte.1].
+- **Lectura por defecto:** `true`
+- **Caso:** Una vivienda en aldea modelo se usa como residencia habitual seis meses y de forma esporádica los otros seis, con 8.000 euros satisfechos en el año. Con la lectura de la ficha la base queda en 4.500 euros y la deducción es 675 euros; con la otra lectura la base es 8.000 euros y la deducción 1.200 euros.
+- **Fuente:** [Galicia 5.Veinte.1].
+
+#### Criterio · — · `Criterios.prorrateoEntreTitulares`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:122`
+- **Bifurcación:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] `adecuacionInmuebleVacioAlquiler`: La ley fija las bases de 9.000 y 3.000 euros por vivienda pero no dice si se reparten entre varios titulares o si cada uno aplica el tope completo. `true` = Los topes son únicos por vivienda y se prorratean entre los titulares en función del importe pagado por cada uno. (la de la AEAT) (adoptada por defecto); `false` = El tope se aplica íntegro a cada titular sobre su parte de gasto, sin prorrateo del límite. Caso: Dos titulares al 50 % que pagan 3.000 euros cada uno (6.000 euros de obras): la guía da 225 euros a cada uno (base de 1.500 euros), 450 euros en total, y la otra lectura 450 euros a cada uno, 900 euros en total. Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]; AEAT, Manual práctico de Renta 2025, «Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Dos titulares al 50 % que pagan 3.000 euros cada uno (6.000 euros de obras): la guía da 225 euros a cada uno (base de 1.500 euros), 450 euros en total, y la otra lectura 450 euros a cada uno, 900 euros en total.
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7]; AEAT, Manual práctico de Renta 2025, «Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.adecuacionInmuebleVacioAlquilerProrrateoEntreCotitulares`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:126`
+- **Bifurcación:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7] `adecuacionInmuebleVacioAlquiler`: El texto fija la base máxima «por vivienda», pero no dice si ese límite se reparte entre los cotitulares que pagan las obras o si cada uno aplica el límite entero a lo que él ha pagado. `true` = El límite de 3.000 euros anuales (y 9.000 en total) es de la vivienda y se prorratea entre los titulares según su participación, de modo que entre todos no se supera. (adoptada por defecto); `false` = El límite es «por vivienda» en el sentido de que cada contribuyente lo aplica íntegro a las cantidades que él ha satisfecho, sin dividirlo entre cotitulares. Caso: Dos hermanos titulares al 50 % que pagan 12.000 euros de obras: con prorrateo cada uno deduce 15 % de 1.500 = 225 euros (450 entre los dos); sin prorrateo cada uno deduce 15 % de 3.000 = 450 euros (900 entre los dos). Fuente: [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos hermanos titulares al 50 % que pagan 12.000 euros de obras: con prorrateo cada uno deduce 15 % de 1.500 = 225 euros (450 entre los dos); sin prorrateo cada uno deduce 15 % de 3.000 = 450 euros (900 entre los dos).
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.4] [Galicia 5.Veintidós.6] [Galicia 5.Veintidós.7].
+
+#### Criterio · — · `Criterios.prorrateoSoloEntreCoproprietarios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:130`
+- **Bifurcación:** [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5] `arrendamientoViviendasVacias`: El texto no dice si el prorrateo del apartado 2 se mide sobre la cuota de propiedad, que el usufructuario no tiene, o solo sirve para repartir la deducción entre varios titulares, de modo que un usufructuario único del inmueble no prorratea nada. `true` = El importe de 500 euros se pondera siempre por el porcentaje de participación en la propiedad del inmueble, también cuando el beneficiario es usufructuario. (adoptada por defecto); `false` = El prorrateo del apartado 2 solo opera cuando la titularidad está repartida entre varios contribuyentes, y quien es titular único del uso de la vivienda, aunque sea en usufructo, deduce los 500 euros íntegros. Caso: Usufructuario vitalicio del 100 % de una vivienda vacía en Galicia, con la nuda propiedad en manos de un tercero, que la arrienda por 650 euros al mes: como su participación en la propiedad es nula, con la ficha prorratea y deduce 0 euros, mientras que con la lectura alternativa deduce los 500 euros completos. Fuente: [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5].
+- **Lectura por defecto:** `true`
+- **Caso:** Usufructuario vitalicio del 100 % de una vivienda vacía en Galicia, con la nuda propiedad en manos de un tercero, que la arrienda por 650 euros al mes: como su participación en la propiedad es nula, con la ficha prorratea y deduce 0 euros, mientras que con la lectura alternativa deduce los 500 euros completos.
+- **Fuente:** [Galicia 5.Veintitrés.1] [Galicia 5.Veintitrés.2] [Galicia 5.Veintitrés.3] [Galicia 5.Veintitrés.4] [Galicia 5.Veintitrés.5].
+
+#### Criterio · — · `Criterios.ejercicioDeLaDeduccion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:134`
+- **Bifurcación:** [Galicia 5.Veinticuatro] `ayudasEsclerosisLateralAmiotrofica`: La ley no aclara si la deducción se aplica de una vez por el importe total de la ayuda o solo por la parte que cada año se integra en la base imponible general. `true` = La deducción se aplica en cada periodo por el importe de la ayuda que en ese mismo periodo se integra en la base imponible general, de modo que una ayuda imputada en varios ejercicios se deduce año a año. (la de la AEAT) (adoptada por defecto); `false` = La deducción se aplica íntegra en el ejercicio en que se recibe la ayuda, aplicando los tipos medios al importe total aunque la integración se reparta en ejercicios posteriores. Caso: Subvención de 30.000 € imputada por mitad en dos ejercicios con un tipo medio del 20 %: la guía deduce 3.000 € en cada ejercicio (20 % de los 15.000 € integrados ese año); la otra lectura deduce 6.000 € en el primer ejercicio (20 % de los 30.000 €) y nada en el segundo. Fuente: [Galicia 5.Veinticuatro]; AEAT, Manual práctico de Renta 2025, «La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a una subvención o cualqui» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Subvención de 30.000 € imputada por mitad en dos ejercicios con un tipo medio del 20 %: la guía deduce 3.000 € en cada ejercicio (20 % de los 15.000 € integrados ese año); la otra lectura deduce 6.000 € en el primer ejercicio (20 % de los 30.000 €) y nada en el segundo.
+- **Fuente:** [Galicia 5.Veinticuatro]; AEAT, Manual práctico de Renta 2025, «La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a una subvención o cualqui» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.prorrateoDelTopePorDescendiente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:138`
+- **Bifurcación:** [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6] `librosDeTextoYMaterialEscolar`: La ley remite al prorrateo estatal sin aclarar si lo que se reparte entre los contribuyentes con derecho es solo el límite de 105 euros por descendiente o la deducción entera. `true` = Solo se prorratea el límite de 105 euros por un mismo descendiente, de modo que cada contribuyente deduce el 15 % de los gastos que él mismo satisfizo aplicando su parte del tope. (la de la AEAT) (adoptada por defecto); `false` = No se prorratea el tope: cada progenitor deduce el 15 % de lo que pagó aplicando íntegro el límite de 105 euros por el mismo descendiente. Caso: Custodia compartida y un descendiente: el padre paga 700 euros de libros y la madre otros 700; con la guía cada uno topa en 52,50 euros (mitad de 105), frente a 105 euros cada uno en la otra lectura. Fuente: [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6]; AEAT, Manual práctico de Renta 2025, «El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfecho» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Custodia compartida y un descendiente: el padre paga 700 euros de libros y la madre otros 700; con la guía cada uno topa en 52,50 euros (mitad de 105), frente a 105 euros cada uno en la otra lectura.
+- **Fuente:** [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6]; AEAT, Manual práctico de Renta 2025, «El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfecho» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html, consultado el 2026-12-10).
+
+#### Criterio · — · `Criterios.ayudasDeEjerciciosAnterioresNoDeducidas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:142`
+- **Bifurcación:** [Galicia 5.Veintiséis] `talidomida`: La ley no dice qué ocurre con la ayuda integrada en la base general de un ejercicio ya autoliquidado sin aplicar la deducción, ni si puede recuperarse en la declaración de un ejercicio posterior. `true` = La deducción se aplica a las ayudas integradas en las bases imponibles generales de 2023 y sucesivos y, para 2023 y 2024, solo se recupera instando la rectificación de la autoliquidación, con la deducción en la casilla [1038] del Anexo B.5. (la de la AEAT) (adoptada por defecto); `false` = La ayuda no deducida en 2023 o 2024 se deduce en la declaración del ejercicio en que el contribuyente la advierte, acumulándose a la del ejercicio corriente. Caso: Ayuda de 12.000 € integrada en la base general de 2023 sin deducir y ayuda de 4.000 € integrada en 2025: la guía exige rectificar 2023 (12.000 €, casilla [1038]) y deducir solo los 4.000 € de 2025; la otra lectura permite deducir en 2025 los 16.000 € acumulados. Fuente: [Galicia 5.Veintiséis]; AEAT, Manual práctico de Renta 2025, «La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesi» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html, consultado el 2026-12-10).
+- **Lectura por defecto:** `true`
+- **Caso:** Ayuda de 12.000 € integrada en la base general de 2023 sin deducir y ayuda de 4.000 € integrada en 2025: la guía exige rectificar 2023 (12.000 €, casilla [1038]) y deducir solo los 4.000 € de 2025; la otra lectura permite deducir en 2025 los 16.000 € acumulados.
+- **Fuente:** [Galicia 5.Veintiséis]; AEAT, Manual práctico de Renta 2025, «La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesi» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html, consultado el 2026-12-10).
+
+#### Duda · — · `def nacimientoOAdopcionHijosRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:147`
+- **Decisión:** el texto extiende el incremento del 20 % a los residentes en municipios resultantes de procedimientos de fusión o incorporación, colectivo que no se puede comprobar con el dato habitantes_municipio
+- **Caso:** un contribuyente con base imponible total menos mínimos de 25.000 euros, un hijo nacido y residencia en un municipio fusionado de 40.000 habitantes tendría 360 euros según el texto y el kernel le aplicaría 300
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:147`
+- **Decisión:** el texto no fija la fecha a la que debe referirse el grado de discapacidad ni el modo de acreditarlo
+- **Caso:** un hijo con certificado de discapacidad del 35 % emitido en enero del año siguiente al devengo: el texto no aclara si la duplicación se aplica en ese ejercicio
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosPartoMultipleRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:221`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** parto múltiple con base imponible total menos mínimos de 25.000 euros y residencia en un municipio fusionado de 30.000 habitantes: el texto da 360 x 1,20 por hijo y el kernel daría 360 por hijo
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosPartoMultipleRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:221`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** uno de los gemelos con grado reconocido del 33 % en el año siguiente al devengo: no se sabe si la duplicación opera en este ejercicio
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosPrimerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:276`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** primer hijo con base imponible total menos mínimos de 18.000 euros y residencia en un municipio fusionado de 50.000 habitantes: 432 euros según el texto, 360 según el kernel
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosPrimerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:276`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** hijo con grado del 40 % reconocido con efectos desde el 1 de enero del año siguiente: no se sabe si este ejercicio se duplica
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:329`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** segundo hijo con base imponible total menos mínimos de 20.000 euros y residencia en un municipio fusionado de 45.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:329`
+- **Decisión:** el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad (solo menor, hasta, desde o mayor) y exigen que la cifra figure en cifras en la evidencia
+- **Caso:** contribuyente con tres hijos nacidos en ejercicios distintos que en 2025 nace el segundo: el dato hijos = 3 cumpliría la ficha del tercer hijo y no la del segundo
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:329`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** segundo hijo con grado del 33 % acreditado en el año posterior al devengo
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosTercerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:386`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** tercer hijo con base imponible total menos mínimos de 15.000 euros y residencia en un municipio fusionado de 60.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosTercerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:386`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** tercer hijo con grado del 33 % reconocido con efectos económicos desde el ejercicio siguiente
+- **Fuente:** [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:439`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** segundo ejercicio siguiente con base imponible total menos mínimos de 31.000 euros, un hijo y residencia en un municipio fusionado de 30.000 habitantes: 360 euros según el texto, 300 según el kernel
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:439`
+- **Decisión:** el apartado 2 no repite el incremento por parto múltiple del apartado 1, por lo que no se sabe si los 360 euros por hijo del parto múltiple se mantienen en los dos ejercicios siguientes
+- **Caso:** gemelos nacidos en 2024: en 2025 y 2026 el texto fija 300 euros por hijo en renta alta y la ficha no aplica los 360
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:439`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** hijo con grado del 33 % reconocido en el segundo ejercicio siguiente
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:511`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** primer ejercicio siguiente con base imponible total menos mínimos de 19.000 euros y residencia en un municipio fusionado de 25.000 habitantes: 432 euros según el texto, 360 según el kernel
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesPrimerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:511`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** hijo con grado del 45 % reconocido en el año posterior al devengo
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:559`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** segundo hijo en el primer ejercicio siguiente con base imponible total menos mínimos de 21.000 euros y residencia en un municipio fusionado de 35.000 habitantes: 1.440 euros según el texto, 1.200 según el kernel
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:559`
+- **Decisión:** el ordinal exacto del hijo no se puede expresar con los datos del kernel, que no admiten igualdad ni una cifra que no figure en cifras en la evidencia
+- **Caso:** familias con tres hijos donde el nacido en el ejercicio es el segundo: el dato hijos = 3 haría cumplir la ficha del tercer hijo
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:559`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** segundo hijo con grado del 33 % acreditado en el segundo ejercicio siguiente
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:616`
+- **Decisión:** el texto extiende el incremento del 20 % a los municipios resultantes de procedimientos de fusión o incorporación y ese colectivo no se puede comprobar con el dato habitantes_municipio
+- **Caso:** tercer hijo en el segundo ejercicio siguiente con base imponible total menos mínimos de 12.000 euros y residencia en un municipio fusionado de 70.000 habitantes: 2.880 euros según el texto, 2.400 según el kernel
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:616`
+- **Decisión:** el texto no fija la fecha de referencia ni la acreditación del grado de discapacidad
+- **Caso:** tercer hijo con grado del 60 % reconocido durante el segundo ejercicio siguiente
+- **Fuente:** [Galicia 5.Dos.2] [Galicia 5.Dos.1] [Galicia 5.Dos.3] [Galicia 5.Dos.4].
+
+#### Duda · — · `def familiaConDosDescendientes`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:664`
+- **Decisión:** el texto exige tener dos descendientes y fija una cantidad única de 250 euros, sin decir si la cifra crece cuando son más de dos
+- **Caso:** contribuyente con tres descendientes que generan el mínimo por descendientes: la ficha da 250 euros; el texto no aclara si deberían ser 250 o un importe por cada descendiente
+- **Fuente:** [Galicia 5.Tres.1] [Galicia 5.Tres.3].
+
+#### Duda · — · `def familiaNumerosaRestoCasos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:806`
+- **Decisión:** el apartado 2.b dice que la deducción «se incrementará en 250 euros adicionales por cada hijo/a» sin precisar sobre qué importe base se incrementa ni si el número que cuenta son todos los hijos/as o solo los que exceden de dos
+- **Caso:** familia numerosa con tres hijos/as: se formaliza como 250 euros por cada uno de los tres hijos/as, 750 euros; si el incremento se sumara a los 250 euros de la letra a), el resultado sería 500 euros
+- **Fuente:** [Galicia 5.Tres.2] [Galicia 5.Tres.3].
+
+#### Duda · — · `def acogimiento`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:856`
+- **Decisión:** El texto cierra la lista de modalidades con los nombres de 2011 (simple, permanente, provisional, preadoptivo, administrativo o judicial) y no dice si quedan incluidas otras modalidades de acogimiento familiar no citadas, como el acogimiento de urgencia.
+- **Caso:** Menor en acogimiento familiar de urgencia: atendiendo solo a la lista literal del texto no habría deducción, mientras que si se entiende que la norma se remite a las modalidades de acogimiento familiar vigentes la deducción sería de 300 euros.
+- **Fuente:** [Galicia 5.Cuatro].
+
+#### Duda · — · `def acogimiento`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:856`
+- **Decisión:** El texto solo regula el prorrateo cuando los cónyuges o miembros de la pareja de hecho optan por la declaración individual y no fija qué importe se aplica si tributan conjuntamente.
+- **Caso:** Matrimonio con un menor acogido que presenta declaración conjunta: el texto no aclara si la deducción es de 300 euros una sola vez en la conjunta o si se mantiene el reparto.
+- **Fuente:** [Galicia 5.Cuatro].
+
+#### Duda · — · `def cuidadoHijosMenores`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:885`
+- **Decisión:** el texto no precisa si el prorrateo entre varios contribuyentes con derecho se hace antes o después de aplicar el límite máximo de 400 euros
+- **Caso:** dos progenitores con derecho y 2.000 euros de gasto: ¿200 euros cada uno (se reparte el tope) o 400 euros cada uno (tope aplicado a cada uno)?
+- **Fuente:** [Galicia 5.Cinco].
+
+#### Duda · — · `def cuidadoHijosMenoresDosOMasHijos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:924`
+- **Decisión:** el texto no aclara si el tope de 600 euros se aplica al conjunto de la deducción o por cada hijo de tres o menos años
+- **Caso:** dos hijos de 2 años y 2.000 euros de gasto: ¿600 euros o 1.200 euros de deducción?
+- **Fuente:** [Galicia 5.Cinco].
+
+#### Duda · — · `def discapacidadMayores65AyudaTercerasPersonas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:981`
+- **Decisión:** El texto no precisa qué gastos o servicios cuentan como ayuda de terceras personas ni exige que sea continuada.
+- **Caso:** Quien paga 3.000 euros a una asistencia puntual y 4.000 a servicio doméstico: el texto no aclara si ambos importes suman para el 10 %.
+- **Fuente:** [Galicia 5.Seis].
+
+#### Duda · — · `def discapacidadMayores65AyudaTercerasPersonas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:981`
+- **Decisión:** El texto no dice cómo se acredita el grado de discapacidad ni la necesidad de la ayuda.
+- **Caso:** Un contribuyente con certificado de discapacidad del 65 % pero sin informe sobre la ayuda: el texto no resuelve si basta el certificado.
+- **Fuente:** [Galicia 5.Seis].
+
+#### Duda · — · `def alquilerViviendaHabitualDosOMasHijosMenores`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1082`
+- **Decisión:** El texto eleva la cuantía con «dos o más hijos menores de edad», pero el dato estructurado «hijos» no distingue la edad de los hijos, por lo que la comprobación de que sean menores de edad queda como requisito no comprobable por el kernel.
+- **Caso:** Arrendatario de 30 años con dos hijos de 25 y 27 años: la condición hijos ≥ 2 se cumple en la ficha, pero no debería dar derecho al 20 %.
+- **Fuente:** [Galicia 5.Siete].
+
+#### Duda · — · `def alquilerViviendaHabitualDosOMasHijosMenores`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1082`
+- **Decisión:** El texto no aclara si los hijos deben convivir con el arrendatario ni si deben depender de él, ni si se computan los hijos de ambos cónyuges en tributación conjunta.
+- **Caso:** Contribuyente de 33 años con dos hijos menores que no conviven con él: el texto no permite decidir si eleva el porcentaje al 20 %.
+- **Fuente:** [Galicia 5.Siete].
+
+#### Duda · — · `def alquilerViviendaHabitualDosOMasHijosMenores`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1082`
+- **Decisión:** El límite «por contrato de arrendamiento» no se aclara respecto de contratos que abarcan varios períodos impositivos.
+- **Caso:** Contrato plurianual con prórroga: ¿600 euros por cada declaración anual o 600 euros por todo el contrato?
+- **Fuente:** [Galicia 5.Siete].
+
+#### Duda · — · `def nuevasTecnologiasHogares`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1140`
+- **Decisión:** El texto fija un único límite de 100 euros sobre las cantidades satisfechas en el ejercicio y no aclara si en tributación conjunta cada cónyuge titular de su propia línea puede aplicar el límite completo.
+- **Caso:** Matrimonio en tributación conjunta, cada cónyuge titular de una línea contratada en el mismo ejercicio, 800 euros de gasto: la deducción sería 100 euros en total si el tope es único por unidad familiar y 200 euros si cada titular aplica su propio límite.
+- **Fuente:** [Galicia 5.Ocho].
+
+#### Duda · — · `def inversionEntidadesNuevasRecienteCreacion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1211`
+- **Decisión:** el texto no aclara si el límite de 35.000 euros del número 2 se acumula al límite conjunto de 20.000 euros del número 1 o si lo sustituye
+- **Caso:** con 200.000 euros invertidos en una pyme innovadora, la deducción sería 55.000 euros si los límites se acumulan y 35.000 euros si el de 35.000 sustituye al de 20.000
+- **Fuente:** [Galicia 5.Diez.1].
+
+#### Duda · — · `def inversionEntidadesInnovadoras`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1246`
+- **Decisión:** el texto no especifica si el incremento del 15 % adicional se aplica a las cantidades prestadas o garantizadas o solo a las invertidas en capital, pues las tres circunstancias del número 2 se refieren a la adquisición de acciones o participaciones
+- **Caso:** un préstamo de 100.000 euros a una pyme innovadora: la deducción sería 45.000 euros si el incremento alcanza al préstamo y 30.000 euros si solo alcanza a la adquisición de capital
+- **Fuente:** [Galicia 5.Diez.2].
+
+#### Duda · — · `def inversionEmpresasEnExpansionMab`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1279`
+- **Decisión:** El texto fija el límite de 4.000 euros sobre la deducción total calculada y a la vez ordena prorratearla en cuatro ejercicios, sin decir si el límite se aplica al total o a cada ejercicio.
+- **Caso:** Inversión de 40.000 euros: si el límite se aplica al total, la deducción es 4.000 y se deduce 1.000 al año; si se aplica a cada ejercicio, no opera, porque el 15 % prorrateado es 1.500 al año.
+- **Fuente:** [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4].
+
+#### Duda · — · `def inversionEmpresasEnExpansionMab`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1279`
+- **Decisión:** El texto no dice qué ocurre con las partes ya deducidas si se incumple el requisito de mantenimiento de tres años o si la deducción resulta incompatible con las de los apartados 9 y 10.
+- **Caso:** Contribuyente que deduce la primera anualidad y vende las acciones al segundo año: el texto solo dice que el incumplimiento comporta la pérdida del beneficio, sin regular la regularización.
+- **Fuente:** [Galicia 5.Once.1] [Galicia 5.Once.2] [Galicia 5.Once.4].
+
+#### Duda · — · `def rehabilitacionCentrosHistoricos`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1386`
+- **Decisión:** No queda claro si el exceso del 25 % del coste global se mide en cada ejercicio o sobre el conjunto de la obra, ni cómo se reparte la deducción cuando la obra dura varios ejercicios.
+- **Caso:** Una obra que en 2024 supone el 10 % del valor del inmueble y en 2025 el 30 % adicional: no se sabe si en 2024 ya hay derecho a deducir lo invertido ese ejercicio.
+- **Fuente:** [Galicia 5.Catorce].
+
+#### Duda · — · `def inversionEmpresasActividadesAgrarias`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1425`
+- **Decisión:** El texto no indica el efecto de incumplir el plazo de mantenimiento de cinco años ni de amortizar más del 20 % anual en las operaciones de financiación.
+- **Caso:** Un contribuyente que amortiza el 30 % del principal en el segundo año: el texto no dice si debe regularizar la deducción practicada ni en qué ejercicio.
+- **Fuente:** [Galicia 5.Quince.1] [Galicia 5.Quince.2].
+
+#### Duda · — · `def subvencionesIncendiosForestales`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1480`
+- **Decisión:** El texto no aclara si el importe sobre el que se aplican los tipos medios es el de la subvención integrada en la base liquidable general o su importe íntegro tal como figura en la base imponible.
+- **Caso:** Subvención de 10.000 euros integrada en la base imponible general, con reducciones que dejan la base liquidable general en 9.000 euros: la deducción difiere según se apliquen los tipos medios a 10.000 o a 9.000.
+- **Fuente:** [Galicia 5.Dieciséis].
+
+#### Duda · — · `def subvencionesIncendiosForestales`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1480`
+- **Decisión:** El texto no fija los periodos impositivos en los que se aplica la deducción, pese a referirse a incendios acaecidos en 2025 y a ayudas del Decreto 76/2025.
+- **Caso:** Subvención notificada en 2025 pero cobrada e integrada en la base imponible de 2026: el texto no permite saber si la deducción corresponde a 2025 o a 2026.
+- **Fuente:** [Galicia 5.Dieciséis].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergetica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1503`
+- **Decisión:** El texto anuda la deducción al ejercicio en que se finaliza la obra, pero no aclara si la base son solo las cantidades satisfechas en ese ejercicio o todas las invertidas en la obra con independencia de la anualidad en que se pagaron.
+- **Caso:** Obra de 20.000 euros pagados 10.000 en 2025 y 10.000 en 2026, finalizada en 2026: con base de todas las cantidades la deducción de 2026 es 1.350 euros (15 % de 9.000); si solo cuentan los pagos de 2026, la base es 10.000 y la deducción 1.500 euros.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergetica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1503`
+- **Decisión:** El artículo solo declara la incompatibilidad con la deducción por climatización y/o agua caliente sanitaria con renovables; la guía de la AEAT añade la incompatibilidad con la deducción por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo, extremo que no figura en este texto.
+- **Caso:** Contribuyente que instala climatización renovable y además ejecuta obras de eficiencia energética en la misma vivienda: según el artículo solo hay incompatibilidad por las instalaciones de climatización; según la guía también la hay si el gasto se imputa al proyecto de aldea modelo.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergetica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1503`
+- **Decisión:** El texto no precisa cómo se reparte el 15 % entre los cotitulares de una vivienda o entre los comuneros de un edificio en propiedad horizontal, aunque exige certificado de aportaciones de cada comunero.
+- **Caso:** Vivienda al 50 % entre dos contribuyentes con obra de 12.000 euros: no se dice si cada uno deduce 900 euros (15 % de su 50 % de la base de 9.000) o si uno solo aplica el límite íntegro de 9.000 euros.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.2] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergeticaCertificadoHonorarios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1550`
+- **Decisión:** El texto no fija un porcentaje del coste de los honorarios y tasas: describe la deducción como el propio coste con un límite único de 150 euros, de modo que la ficha se formaliza como importe fijo de 150 euros por certificado e inscripción y no admite expresar que, si el coste es menor, la deducción se reduce a ese coste.
+- **Caso:** Honorarios de 100 euros y tasas de 20 euros en una vivienda de titular único: el texto permite deducir 120 euros (el coste satisfecho), mientras que una ficha de importe fijo de 150 euros por certificado daría 150 euros.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergeticaCertificadoHonorarios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1550`
+- **Decisión:** El texto ordena prorratear el límite en función del porcentaje de titularidad, no por partes iguales entre los contribuyentes con derecho.
+- **Caso:** Dos cotitulares al 50 % con honorarios de 200 euros: cada uno deduce 75 euros (mitad de los 150 de límite único); con un reparto por partes iguales entre titulares al 90/10 el resultado difiere si uno de ellos no presenta declaración.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergeticaCertificadoHonorarios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1550`
+- **Decisión:** El texto no aclara si el límite de 150 euros se pierde en la parte que corresponde a un cotitular que no aplica la deducción o si el titular que sí deduce puede absorberla.
+- **Caso:** Tres comuneros al 33,33 % con honorarios de 300 euros y solo uno de ellos presenta declaración: no se sabe si deduce 50 euros (su tercio del límite) o los 150 euros íntegros.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def obrasMejoraEficienciaEnergeticaCertificadoHonorarios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1550`
+- **Decisión:** El artículo solo declara la incompatibilidad con la deducción por climatización y/o agua caliente sanitaria con renovables; la guía de la AEAT añade la incompatibilidad con la deducción por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo, extremo que no figura en este texto.
+- **Caso:** Comunidad de propietarios que ejecuta las obras de eficiencia energética y también obra de rehabilitación acogida a aldeas modelo: según el artículo no hay incompatibilidad expresa entre ambas; según la guía no pueden aplicarse sobre las mismas cantidades invertidas.
+- **Fuente:** [Galicia 5.Dieciocho.1] [Galicia 5.Dieciocho.3] [Galicia 5.Dieciocho.4] [Galicia 5.Dieciocho.5].
+
+#### Duda · — · `def subvencionesDeportistasAltoNivel`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1603`
+- **Decisión:** El texto no concreta qué tipos medios de gravamen deben aplicarse (estatal, autonómico o ambos) ni cómo se determina el importe de la subvención o ayuda en la base liquidable.
+- **Caso:** Una subvención de 10.000 euros integrada en la base imponible general con base liquidable distinta puede dar una deducción distinta según se aplique el tipo medio autonómico, el estatal o la media de ambos, y según se tome el importe íntegro de la subvención o su parte proporcional en la base liquidable.
+- **Fuente:** [Galicia 5.Diecinueve.1] [Galicia 5.Diecinueve.2].
+
+#### Duda · — · `def aldeasModeloViviendaHabitual`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1623`
+- **Decisión:** El texto fija la base máxima en términos anuales pero no dice si debe prorratearse por días o meses cuando la adquisición o las obras no abarcan todo el año.
+- **Caso:** Vivienda adquirida el 1 de diciembre por 9.000 euros: el texto no aclara si la base es 9.000 euros o su parte proporcional a un mes.
+- **Fuente:** [Galicia 5.Veinte.1].
+
+#### Duda · — · `def aldeasModeloOtrasViviendas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1665`
+- **Decisión:** El texto no aclara si el límite de base de 4.500 euros anuales es por vivienda o por contribuyente cuando la vivienda se adquiere por varios contribuyentes o en tributación conjunta.
+- **Caso:** Dos hermanos que adquieren una vivienda no habitual en una aldea modelo con 8.000 euros satisfechos en el ejercicio: no se sabe si la base máxima es 4.500 euros en total o 4.500 euros para cada uno.
+- **Fuente:** [Galicia 5.Veinte.1].
+
+#### Duda · — · `def adecuacionInmuebleVacioAlquilerVariasViviendas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1802`
+- **Decisión:** El texto no dice si la base máxima total anual de 6.000 euros se reparte entre las viviendas ni cómo se prorratea entre varios titulares.
+- **Caso:** Tres viviendas alquiladas con 4.000 euros de gasto en cada una: no se aclara cómo se imputan los 6.000 euros de base máxima total entre las viviendas y sus titulares.
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.5].
+
+#### Duda · — · `def adecuacionInmuebleVacioAlquilerVariasViviendas`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1802`
+- **Decisión:** El texto no aclara si el límite anual de 3.000 euros por vivienda sigue operando junto al total de 6.000 euros.
+- **Caso:** Dos viviendas con 5.000 euros de gasto cada una en el mismo ejercicio: el texto no resuelve si caben 6.000 euros (3.000 por vivienda) o más.
+- **Fuente:** [Galicia 5.Veintidós.1] [Galicia 5.Veintidós.2] [Galicia 5.Veintidós.3] [Galicia 5.Veintidós.5].
+
+#### Duda · — · `def ayudasEsclerosisLateralAmiotrofica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1883`
+- **Decisión:** El texto no aclara si el diagnóstico de esclerosis lateral amiotrófica debe ser el del contribuyente o basta con que sea el de la persona destinataria de la ayuda.
+- **Caso:** Un contribuyente sin diagnóstico que integra en su base imponible general una subvención percibida por un hijo con ELA: el texto no permite decidir si puede deducir.
+- **Fuente:** [Galicia 5.Veinticuatro].
+
+#### Duda · — · `def ayudasEsclerosisLateralAmiotrofica`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1883`
+- **Decisión:** El texto dice «los tipos medios de gravamen» en plural y no precisa si son los autonómicos, los estatales o ambos, ni fija tope alguno a la deducción.
+- **Caso:** Una subvención de 10.000 euros integrada en la base imponible general: según se aplique solo el tipo medio autonómico o también el estatal, el importe deducido difiere.
+- **Fuente:** [Galicia 5.Veinticuatro].
+
+#### Duda · — · `def librosDeTextoYMaterialEscolar`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1912`
+- **Decisión:** El apartado 1 remite a una orden de la consejería competente en materia de hacienda la concreción de las categorías o elementos de material escolar y de los límites aplicables, de modo que el texto legal no fija ningún tope al gasto en material escolar; la guía de la Comunidad establece un límite máximo del gasto total en material escolar de 300 euros por periodo impositivo y de 150 euros para la categoría de material escolar deportivo.
+- **Caso:** Un contribuyente con un descendiente que gasta 400 euros en material escolar: aplicando la guía solo deduce el 15 % de 300 euros (45 euros, por debajo del límite de 105 por descendiente); aplicando solo el texto legal no hay tope de gasto y la deducción sería el 15 % de 400 euros (60 euros).
+- **Fuente:** [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6].
+
+#### Duda · — · `def librosDeTextoYMaterialEscolar`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1912`
+- **Decisión:** El texto define el material escolar por su función con un «tales como» abierto y no excluye partidas concretas; la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo.
+- **Caso:** Una tableta o un ordenador portátil adquirido para el descendiente: conforme a la guía no es material escolar deducible; conforme al texto legal encaja en los «medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar».
+- **Fuente:** [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6].
+
+#### Duda · — · `def librosDeTextoYMaterialEscolar`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1912`
+- **Decisión:** El apartado 3 remite el prorrateo y la convivencia a la normativa estatal sin ordenar aquí un reparto por partes iguales ni fijar el criterio de imputación.
+- **Caso:** Dos progenitores con derecho a la deducción por el mismo descendiente y un gasto de 700 euros: el texto no resuelve si cada uno deduce la mitad del tope (52,50 euros) o si uno puede aplicar los 105 euros íntegros.
+- **Fuente:** [Galicia 5.Veinticinco.1] [Galicia 5.Veinticinco.2] [Galicia 5.Veinticinco.3] [Galicia 5.Veinticinco.4] [Galicia 5.Veinticinco.5] [Galicia 5.Veinticinco.6].
+
+#### Duda · — · `def talidomida`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1970`
+- **Decisión:** El texto no identifica qué «tipos medios de gravamen» deben aplicarse (autonómicos, estatal o el tipo medio general), ni si se refiere al tipo medio o al tipo mediano.
+- **Caso:** Un contribuyente con base liquidable general de 40.000 euros que integra una ayuda de 10.000 euros obtendría una deducción distinta según se aplique el tipo medio autonómico o el tipo medio estatal.
+- **Fuente:** [Galicia 5.Veintiséis].
+
+#### Duda · — · `def talidomida`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/Galicia.lean:1970`
+- **Decisión:** La nota de vigencia indica que el apartado surte efectos desde el 1 de enero de 2023, pero el texto del artículo no delimita los periodos impositivos a los que se aplica la deducción.
+- **Caso:** Un contribuyente que integró la ayuda en la base imponible general en 2022 no sabría, con solo el texto del artículo, si puede aplicar la deducción.
+- **Fuente:** [Galicia 5.Veintiséis].
+
+#### Criterio · — · `Criterios.limitePorContribuyenteYNoPorVivienda`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:50`
+- **Bifurcación:** [Illes Balears 3.1] [Illes Balears 3.2] [Illes Balears 3.3] [Illes Balears 3.4] `inversionesMejoraCalidadSostenibilidadVivienda`: El apartado 2 fija el máximo de 10.000 euros «por periodo impositivo» sin decir si ese tope se agota una sola vez por vivienda o inmueble cuando hay varios cotitulares, ni si debe prorratearse entre ellos. `true` = Los 10.000 euros son un tope único sobre la base de la deducción correspondiente a la vivienda, sin prorrateo, de modo que la inversión conjunta de todos los cotitulares se computa contra un solo límite de 10.000 euros. (adoptada por defecto); `false` = Los 10.000 euros son un tope por contribuyente y periodo impositivo, aplicable al importe que cada cotitular haya satisfecho realmente, sin que el límite se consuma por los demás titulares. Caso: Dos cotitulares de su vivienda habitual en Palma invierten 18.000 euros y paga 9.000 cada uno. Con la lectura de la ficha la base deducible total es 10.000 euros y la deducción conjunta 5.000 euros; con la lectura alternativa cada uno deduce el 50% de sus 9.000 euros, 4.500 cada uno, y la deducción total son 9.000 euros. Fuente: [Illes Balears 3.1] [Illes Balears 3.2] [Illes Balears 3.3] [Illes Balears 3.4].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos cotitulares de su vivienda habitual en Palma invierten 18.000 euros y paga 9.000 cada uno. Con la lectura de la ficha la base deducible total es 10.000 euros y la deducción conjunta 5.000 euros; con la lectura alternativa cada uno deduce el 50% de sus 9.000 euros, 4.500 cada uno, y la deducción total son 9.000 euros.
+- **Fuente:** [Illes Balears 3.1] [Illes Balears 3.2] [Illes Balears 3.3] [Illes Balears 3.4].
+
+#### Criterio · — · `Criterios.prorrateoDelTopePorHijoEntreLosPadres`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:54`
+- **Bifurcación:** [Illes Balears 4bis.1] [Illes Balears 4bis.2] [Illes Balears 4bis.3] `aprendizajeExtraescolarIdiomasExtranjeros`: El texto no dice si el prorrateo por partes iguales reduce también el tope de 110 euros por hijo o solo la base de gastos. `true` = El prorrateo alcanza a la deducción ya limitada, de modo que los 110 euros por hijo se reparten entre los padres y cada uno aplica como máximo 55 euros por hijo. (adoptada por defecto); `false` = El prorrateo solo reparte los importes destinados al aprendizaje, mientras que el tope de 110 euros por hijo se aplica íntegro en cada declaración. Caso: Matrimonio con dos hijos que tributa individualmente y gasta 2.000 euros por hijo: prorrateando el tope, cada cónyuge deduce 110 euros (55 por hijo); con el tope íntegro en cada declaración, cada cónyuge deduce 220 euros (110 por hijo). Fuente: [Illes Balears 4bis.1] [Illes Balears 4bis.2] [Illes Balears 4bis.3].
+- **Lectura por defecto:** `true`
+- **Caso:** Matrimonio con dos hijos que tributa individualmente y gasta 2.000 euros por hijo: prorrateando el tope, cada cónyuge deduce 110 euros (55 por hijo); con el tope íntegro en cada declaración, cada cónyuge deduce 220 euros (110 por hijo).
+- **Fuente:** [Illes Balears 4bis.1] [Illes Balears 4bis.2] [Illes Balears 4bis.3].
+
+#### Criterio · — · `Criterios.topeElevadoAlquilerAdministracion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:58`
+- **Bifurcación:** [Illes Balears 4quater.2] [Illes Balears 4quater.4] `gastosPrimerArrendamientoVivienda`: El texto no aclara si el arrendamiento al Instituto Balear de la Vivienda para subarrendamiento en Alquiler Seguro queda dentro del tope de 1.800 euros. `true` = Se aplica el tope general de 1.500 euros porque la ficha no puede expresar el colectivo del tope elevado. (adoptada por defecto); `false` = Se aplica el tope de 1.800 euros cuando la vivienda se arrienda al Instituto Balear de la Vivienda para subarrendamiento en Alquiler Seguro. Caso: Con 4.000 euros de gastos, el 50 % son 2.000 euros: la ficha limita la deducción a 1.500 euros y la lectura alternativa a 1.800 euros. Fuente: [Illes Balears 4quater.2] [Illes Balears 4quater.4].
+- **Lectura por defecto:** `true`
+- **Caso:** Con 4.000 euros de gastos, el 50 % son 2.000 euros: la ficha limita la deducción a 1.500 euros y la lectura alternativa a 1.800 euros.
+- **Fuente:** [Illes Balears 4quater.2] [Illes Balears 4quater.4].
+
+#### Criterio · — · `Criterios.prorrateoDeLaParteProporcionalAlPeriodoImpositivo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:62`
+- **Bifurcación:** [Illes Balears 4quater.3] [Illes Balears 4quater.4] `renovacionArrendamientoSinIncrementoRenta`: El texto manda aplicar «la parte proporcional correspondiente al periodo impositivo» pero no dice si esa parte se mide en días o en meses del ejercicio. `true` = La ficha no reduce el tope en ningún caso: mantiene el máximo anual íntegro de 800 € por vivienda (se_prorratea: false). (adoptada por defecto); `false` = El tope de 800 € por vivienda se reduce a la parte proporcional del periodo impositivo, calculada por días transcurridos desde la renovación (por meses daría una cifra distinta). Caso: Renovación firmada el 1 de octubre con 3.000 € de rendimiento neto: sin prorrateo la deducción es 800 € (el 50 % son 1.500 €, topados); prorrateando por días son 201,64 € (92/365 de 800 €) y prorrateando por meses 200 € (3/12 de 800 €). Fuente: [Illes Balears 4quater.3] [Illes Balears 4quater.4].
+- **Lectura por defecto:** `true`
+- **Caso:** Renovación firmada el 1 de octubre con 3.000 € de rendimiento neto: sin prorrateo la deducción es 800 € (el 50 % son 1.500 €, topados); prorrateando por días son 201,64 € (92/365 de 800 €) y prorrateando por meses 200 € (3/12 de 800 €).
+- **Fuente:** [Illes Balears 4quater.3] [Illes Balears 4quater.4].
+
+#### Criterio · — · `Criterios.topeAnualPorContribuyenteOTopeUnicoEnTributacionConjunta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:66`
+- **Bifurcación:** [Illes Balears 4quinquies.1] [Illes Balears 4quinquies.2] `alquilerPorTrasladoTemporalOtraIsla`: El texto fija el máximo de 440 euros anuales sin decir si ese tope es por cada contribuyente que traslada su residencia o por el conjunto de la declaración conjunta. `true` = El apartado 2 extiende la deducción, con su tope de 440 euros, a cada cónyuge que traslada su residencia, de modo que en conjunta el límite se multiplica por el número de contribuyentes que cumplen los requisitos. (adoptada por defecto); `false` = El apartado 2 solo aclara que cada cónyuge puede acceder a la deducción, pero el máximo de 440 euros anuales opera una sola vez sobre el conjunto de la tributación conjunta. Caso: Matrimonio en tributación conjunta en el que ambos cónyuges trasladan su residencia y pagan 4.000 euros de alquiler en total: el 15 % son 600 euros. Con la lectura adoptada el tope se aplica a cada uno y la deducción es de 880 euros (440 + 440); con la alternativa el tope se aplica una sola vez y la deducción queda en 440 euros. Fuente: [Illes Balears 4quinquies.1] [Illes Balears 4quinquies.2].
+- **Lectura por defecto:** `true`
+- **Caso:** Matrimonio en tributación conjunta en el que ambos cónyuges trasladan su residencia y pagan 4.000 euros de alquiler en total: el 15 % son 600 euros. Con la lectura adoptada el tope se aplica a cada uno y la deducción es de 880 euros (440 + 440); con la alternativa el tope se aplica una sola vez y la deducción queda en 440 euros.
+- **Fuente:** [Illes Balears 4quinquies.1] [Illes Balears 4quinquies.2].
+
+#### Criterio · — · `Criterios.limiteUnicoPorContribuyente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:70`
+- **Bifurcación:** [Illes Balears 4sexties.1] [Illes Balears 4sexties.2] [Illes Balears 4sexties.3] `propietarioInmuebleOcupadoIlegalmente`: El texto no dice si el 40 % y el tope de 500 euros se aplican una sola vez al contribuyente o a cada inmueble ocupado ilegalmente. `true` = El 40 % y el límite de 500 euros operan una sola vez sobre el conjunto de gastos del contribuyente en el ejercicio. (adoptada por defecto); `false` = El 40 % y el límite de 500 euros operan separadamente sobre los gastos de cada inmueble ocupado ilegalmente. Caso: Dos inmuebles ocupados con 3.000 euros de gastos deducibles en cada uno: la ficha aplica el 40 % al total (2.400 euros) y topa en 500 euros; la lectura por inmueble daría 500 euros por cada uno, es decir, 1.000 euros. Fuente: [Illes Balears 4sexties.1] [Illes Balears 4sexties.2] [Illes Balears 4sexties.3].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos inmuebles ocupados con 3.000 euros de gastos deducibles en cada uno: la ficha aplica el 40 % al total (2.400 euros) y topa en 500 euros; la lectura por inmueble daría 500 euros por cada uno, es decir, 1.000 euros.
+- **Fuente:** [Illes Balears 4sexties.1] [Illes Balears 4sexties.2] [Illes Balears 4sexties.3].
+
+#### Criterio · — · `Criterios.prorrateoDeduccionPorDias`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:74`
+- **Bifurcación:** [Illes Balears 5bis.1] [Illes Balears 5bis.2] [Illes Balears 5bis.3] `donacionesMecenazgoCultural`: El apartado 2 ordena prorratear «esta deducción» cuando la cesión de uso o el comodato dura menos de un año, pero no dice si el prorrateo se aplica a la base de la donación o a la deducción ya calculada con su tope de 660 euros. `true` = No se prorratea: la deducción es el 15 % de la cuantía valorada de la donación o cesión, con el límite de 660 euros por ejercicio. (adoptada por defecto); `false` = Se prorratea la deducción en función de los días del periodo anual, de modo que con 100 días de comodato solo resulta deducible la parte proporcional de los 660 euros de límite. Caso: Comodato de 100 días valorado en 4.400 euros: el 15 % son 660 euros, justo el tope. Sin prorratear se deducen 660 euros; prorrateando el tope por los días del periodo anual (660 × 100/365) solo se deducen 180,82 euros. Fuente: [Illes Balears 5bis.1] [Illes Balears 5bis.2] [Illes Balears 5bis.3].
+- **Lectura por defecto:** `true`
+- **Caso:** Comodato de 100 días valorado en 4.400 euros: el 15 % son 660 euros, justo el tope. Sin prorratear se deducen 660 euros; prorrateando el tope por los días del periodo anual (660 × 100/365) solo se deducen 180,82 euros.
+- **Fuente:** [Illes Balears 5bis.1] [Illes Balears 5bis.2] [Illes Balears 5bis.3].
+
+#### Criterio · — · `Criterios.topeProrrateadoPorDias`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:78`
+- **Bifurcación:** [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3] `mecenazgoDeportivo`: El texto no dice si el prorrateo por días de la cesión de uso o comodato inferior a un año alcanza también al límite de 660 euros o solo a la cuantía deducible. `true` = El límite de 660 euros por ejercicio queda intacto y el prorrateo por días se aplica únicamente a la cuantía deducible, que después se topa a 660 euros. (adoptada por defecto); `false` = El límite de 660 euros se entiende referido a un período anual completo y se prorratea también en función del número de días, de modo que el tope efectivo se reduce proporcionalmente. Caso: Comodato de seis meses valorado en 20.000 euros: el 15% son 3.000 euros, prorrateados por 183 días quedan 1.504 euros; con el tope intacto se deducen 660 euros y con el tope prorrateado unos 330 euros. Fuente: [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3].
+- **Lectura por defecto:** `true`
+- **Caso:** Comodato de seis meses valorado en 20.000 euros: el 15% son 3.000 euros, prorrateados por 183 días quedan 1.504 euros; con el tope intacto se deducen 660 euros y con el tope prorrateado unos 330 euros.
+- **Fuente:** [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3].
+
+#### Criterio · — · `Criterios.topePorOperacion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:82`
+- **Bifurcación:** [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3] `mecenazgoDeportivo`: El texto no precisa si los 660 euros por ejercicio son un límite único para el conjunto de donaciones, cesiones y convenios o un límite aplicable a cada una de esas operaciones. `true` = Los 660 euros por ejercicio constituyen un límite único y conjunto para el total de donaciones, cesiones de uso, comodatos y convenios de colaboración. (adoptada por defecto); `false` = Los 660 euros por ejercicio operan de forma separada para cada tipo de operación, de modo que donación, cesión o comodato y convenio de colaboración tienen cada uno su propio límite. Caso: Donación de 5.000 euros y convenio de colaboración de 5.000 euros en el mismo ejercicio: con el tope único se deducen 660 euros; con un tope por operación se deducen 1.320 euros (15% de cada 5.000 son 750 euros, topados a 660 en cada caso). Fuente: [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3].
+- **Lectura por defecto:** `true`
+- **Caso:** Donación de 5.000 euros y convenio de colaboración de 5.000 euros en el mismo ejercicio: con el tope único se deducen 660 euros; con un tope por operación se deducen 1.320 euros (15% de cada 5.000 son 750 euros, topados a 660 en cada caso).
+- **Fuente:** [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3].
+
+#### Criterio · — · `Criterios.limiteUnicoPorDeclaracion`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:86`
+- **Bifurcación:** [Illes Balears 5sexties.1] [Illes Balears 5sexties.2] `donacionesUcrania`: El texto fija «el límite de 150 euros» sin decir si es un tope único por declaración o un tope por contribuyente cuando la tributación es conjunta. `true` = El límite de 150 euros es único para la declaración, también en tributación conjunta, porque el precepto lo enuncia en singular sobre la deducción y no por contribuyente. (adoptada por defecto); `false` = El límite de 150 euros se aplica a cada contribuyente que dona, de modo que en tributación conjunta cada cónyuge tiene su propio tope de 150 euros. Caso: Matrimonio en tributación conjunta en el que cada cónyuge dona 300 euros a una entidad de la Ley 49/2002: el 50 % de los 600 euros donados son 300 euros, pero con el límite único por declaración la deducción se queda en 150 euros; con un tope por contribuyente serían 300 euros (150 por cada cónyuge). Fuente: [Illes Balears 5sexties.1] [Illes Balears 5sexties.2].
+- **Lectura por defecto:** `true`
+- **Caso:** Matrimonio en tributación conjunta en el que cada cónyuge dona 300 euros a una entidad de la Ley 49/2002: el 50 % de los 600 euros donados son 300 euros, pero con el límite único por declaración la deducción se queda en 150 euros; con un tope por contribuyente serían 300 euros (150 por cada cónyuge).
+- **Fuente:** [Illes Balears 5sexties.1] [Illes Balears 5sexties.2].
+
+#### Criterio · — · `Criterios.limite660UnicoOporPersona`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:90`
+- **Bifurcación:** [Illes Balears 6quinquies.1] [Illes Balears 6quinquies.2] [Illes Balears 6quinquies.3] [Illes Balears 6quinquies.4] [Illes Balears 6quinquies.5] `gastosAscendientesMayores65ODiscapacidad`: El apartado 1 fija «un límite de 660 euros» sin decir si ese tope es uno solo por declarante o se aplica a la deducción de cada persona (el contribuyente o cada ascendiente) por la que se satisfacen los gastos. `true` = El tope de 660 euros es por cada persona por la que se satisfacen los gastos, de modo que se suma un tope por el contribuyente y otro por cada ascendiente a cargo. (adoptada por defecto); `false` = El tope de 660 euros es único para toda la deducción del contribuyente, cualquiera que sea el número de personas por las que satisface gastos. Caso: Dos ascendientes a cargo con 2.000 euros de gastos cada uno: el 40 % son 800 euros por cada uno. Con tope por persona la deducción es 660 + 660 = 1.320 euros; con tope único por contribuyente son 660 euros. Fuente: [Illes Balears 6quinquies.1] [Illes Balears 6quinquies.2] [Illes Balears 6quinquies.3] [Illes Balears 6quinquies.4] [Illes Balears 6quinquies.5].
+- **Lectura por defecto:** `true`
+- **Caso:** Dos ascendientes a cargo con 2.000 euros de gastos cada uno: el 40 % son 800 euros por cada uno. Con tope por persona la deducción es 660 + 660 = 1.320 euros; con tope único por contribuyente son 660 euros.
+- **Fuente:** [Illes Balears 6quinquies.1] [Illes Balears 6quinquies.2] [Illes Balears 6quinquies.3] [Illes Balears 6quinquies.4] [Illes Balears 6quinquies.5].
+
+#### Criterio · — · `Criterios.sinMinimoDeParticipacionDelCentroOUniversidad`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:94`
+- **Bifurcación:** [Illes Balears 7.1] [Illes Balears 7.2] `inversionEnSociedadesParticipadasPorCentrosDeInvestigacionOUniversidades`: El texto exige que la sociedad esté «participada por centros de investigación o universidades», pero no fija qué porcentaje mínimo de participación de esos centros o universidades en el capital da acceso al tipo incrementado del 50 %. `true` = Basta con que exista cualquier participación de un centro de investigación o de una universidad en la sociedad, sin mínimo cuantificado, para aplicar el 50 % con tope de 12.000 euros por ejercicio y contribuyente. (adoptada por defecto); `false` = Se exige una participación significativa del centro o universidad (no cuantificada en el texto), de modo que una participación meramente simbólica como el 5 % no abre el tipo incrementado y se aplica el régimen general del 30 % con tope de 6.000 euros por ejercicio. Caso: Inversión de 20.000 euros en una sociedad cuyo 5 % del capital pertenece a una universidad pública: con la lectura adoptada la deducción es el 50 % de 20.000 = 10.000 euros (cabe en el tope de 12.000); con la alternativa es el 30 % de 20.000 = 6.000 euros, que además agota el tope de 6.000. Fuente: [Illes Balears 7.1] [Illes Balears 7.2].
+- **Lectura por defecto:** `true`
+- **Caso:** Inversión de 20.000 euros en una sociedad cuyo 5 % del capital pertenece a una universidad pública: con la lectura adoptada la deducción es el 50 % de 20.000 = 10.000 euros (cabe en el tope de 12.000); con la alternativa es el 30 % de 20.000 = 6.000 euros, que además agota el tope de 6.000.
+- **Fuente:** [Illes Balears 7.1] [Illes Balears 7.2].
+
+#### Duda · — · `def arrendamientoViviendaHabitual`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:138`
+- **Decisión:** El texto no aclara si el máximo de 530 euros anuales se aplica a cada contribuyente con derecho o al conjunto de la unidad familiar en tributación conjunta.
+- **Caso:** Matrimonio en tributación conjunta, ambos menores de 36 años y arrendatarios de la misma vivienda, que satisfacen 8.000 euros de alquiler: con tope por contribuyente la deducción sería 1.060 euros; con tope único de unidad, 530 euros.
+- **Fuente:** [Illes Balears 3bis.1] [Illes Balears 3bis.2].
+
+#### Duda · — · `def subvencionesGuerraOrienteMedio`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:271`
+- **Decisión:** El texto no aclara si la deducción se aplica en el ejercicio en que se concede la ayuda o en el ejercicio en que su importe se integra en la base imponible.
+- **Caso:** Ayuda concedida en diciembre de 2026 e integrada en la base imponible general de la declaración de 2027: el texto no permite decidir en cuál de los dos ejercicios se deduce.
+- **Fuente:** [Illes Balears 3quinquies.1] [Illes Balears 3quinquies.2].
+
+#### Duda · — · `def talidomida`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:297`
+- **Decisión:** El texto no aclara a qué importe se aplica el tipo medio: dice «al importe de la ayuda pública a la base liquidable», sin determinar si la base es el importe de la ayuda o la base liquidable del contribuyente.
+- **Caso:** Contribuyente con una ayuda de 6.000 euros y una base liquidable general de 40.000 euros: aplicar el tipo medio a 6.000 euros o a 40.000 euros da resultados muy distintos.
+- **Fuente:** [Illes Balears 3sexties].
+
+#### Duda · — · `def talidomida`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:297`
+- **Decisión:** El texto no precisa si el tipo medio de gravamen es el autonómico o el tipo medio resultante de la suma de la escala estatal y la autonómica.
+- **Caso:** Con el mismo importe de ayuda, el tipo medio autonómico y el tipo medio total difieren, y la deducción cambia según cuál se use.
+- **Fuente:** [Illes Balears 3sexties].
+
+#### Duda · — · `def seguroImpagoRentasArrendamiento`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:528`
+- **Decisión:** El texto no dice si el máximo de 440 euros es por vivienda arrendada, por contrato o por contribuyente.
+- **Caso:** Contribuyente con tres viviendas arrendadas y 800 euros de primas por cada una: el tope de la deducción es 440 euros en total o 1.320 euros sumando cada vivienda.
+- **Fuente:** [Illes Balears 4quater.1] [Illes Balears 4quater.4].
+
+#### Duda · — · `def gastosPrimerArrendamientoVivienda`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:560`
+- **Decisión:** El texto no concreta cómo se acredita el requisito de que la vivienda no se arrendó en los dos ejercicios anteriores.
+- **Caso:** Vivienda arrendada dieciocho meses antes: el texto no aclara si basta la declaración del contribuyente o hace falta prueba de la desocupación.
+- **Fuente:** [Illes Balears 4quater.2] [Illes Balears 4quater.4].
+
+#### Duda · — · `def renovacionArrendamientoSinIncrementoRenta`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:602`
+- **Decisión:** El texto no aclara si el máximo de 800 euros por vivienda se acumula por cada vivienda renovada hasta el límite de 2.000 euros por contribuyente, ni cómo se combinan ambos topes.
+- **Caso:** Contribuyente que renueva tres viviendas con rendimiento neto de 3.000 euros cada una: el resultado puede ser 800 euros por vivienda (2.000 con el tope por contribuyente) o un único tope global de 2.000 euros.
+- **Fuente:** [Illes Balears 4quater.3] [Illes Balears 4quater.4].
+
+#### Duda · — · `def propietarioInmuebleOcupadoIlegalmente`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:683`
+- **Decisión:** El texto no precisa si la deducción se prorratea cuando la situación de ocupación o de suspensión del lanzamiento solo existe durante una parte del periodo impositivo.
+- **Caso:** Inmueble ocupado ilegalmente del 1 de octubre al 31 de diciembre, con 1.000 euros de gastos en ese periodo: el texto no dice si deducen 400 euros o la parte proporcional (unos 100 euros).
+- **Fuente:** [Illes Balears 4sexties.1] [Illes Balears 4sexties.2] [Illes Balears 4sexties.3].
+
+#### Duda · — · `def mecenazgoDeportivo`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:799`
+- **Decisión:** No se precisa si los tres ejercicios en que puede aplicarse la deducción, cuando la duración supera un año, deben ser consecutivos
+- **Caso:** comodato de cuatro años: ¿cabe aplicar la deducción en 2024, 2026 y 2028, o solo en tres ejercicios seguidos?
+- **Fuente:** [Illes Balears 5ter.1] [Illes Balears 5ter.2] [Illes Balears 5ter.3].
+
+#### Duda · — · `def minusvaliaFisicaOSensorialDe33A64`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:923`
+- **Decisión:** El texto no dice si esta deducción es acumulable con la de minusvalía psíquica cuando la misma persona tiene reconocidas ambas.
+- **Caso:** Persona con grado de discapacidad física del 40 % y psíquica del 40 %: ¿suma 88 + 165 euros o solo una de ellas?
+- **Fuente:** [Illes Balears 6.1] [Illes Balears 6.3].
+
+#### Duda · — · `def minusvaliaFisicaOSensorialDesde65`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:964`
+- **Decisión:** El texto no dice si esta deducción es acumulable con la de minusvalía psíquica cuando la misma persona tiene reconocidas ambas.
+- **Caso:** Persona con grado de discapacidad física del 70 % y psíquica del 40 %: ¿suma 165 + 165 euros o solo una de ellas?
+- **Fuente:** [Illes Balears 6.1] [Illes Balears 6.3].
+
+#### Duda · — · `def minusvaliaPsiquicaDesde33`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1000`
+- **Decisión:** El texto no dice si esta deducción es acumulable con las de minusvalía física o sensorial cuando la misma persona tiene reconocidas varias.
+- **Caso:** Persona con grado de discapacidad psíquica del 40 % y física del 40 %: ¿suma 165 + 88 euros o solo una de ellas?
+- **Fuente:** [Illes Balears 6.1] [Illes Balears 6.3].
+
+#### Duda · — · `def gastosDescendientesMenoresSeisAnios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1036`
+- **Decisión:** El apartado 5 solo ordena el prorrateo del límite por días cuando TODOS los descendientes o acogidos dejan de ser menores de seis años; no dice qué ocurre si solo alguno de ellos cruza esa edad dentro del año.
+- **Caso:** Dos descendientes: uno cumple seis años en marzo y otro sigue siendo menor de seis todo el año; con 2.000 euros de gasto, el texto no permite saber si el prorrateo por días opera sobre la parte del mayor.
+- **Fuente:** [Illes Balears 6bis.1] [Illes Balears 6bis.2] [Illes Balears 6bis.3] [Illes Balears 6bis.4] [Illes Balears 6bis.5].
+
+#### Duda · — · `def gastosDescendientesMenoresSeisAnios`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1036`
+- **Decisión:** No se aclara si el límite de 660 euros es único por contribuyente o por cada descendiente o acogido.
+- **Caso:** Un contribuyente con dos hijos menores de seis años y 2.000 euros de gasto por cada uno: la ficha aplica un solo tope de 660 euros, pero el texto no lo dice expresamente.
+- **Fuente:** [Illes Balears 6bis.1] [Illes Balears 6bis.2] [Illes Balears 6bis.3] [Illes Balears 6bis.4] [Illes Balears 6bis.5].
+
+#### Duda · — · `def inversionEnAccionesOParticipacionesDeSociedades`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1703`
+- **Decisión:** El texto no aclara si el límite de 6.000 euros anuales es un tope que se repite en cada uno de los tres ejercicios de aplicación o si la inversión se reparte entre ellos.
+- **Caso:** Inversión de 40.000 euros: ¿se deducen 6.000 euros en el ejercicio de la inversión y 6.000 en cada uno de los dos siguientes hasta agotar los 12.000 que resultan del 30 %, o solo cabe deducir una vez con el tope de 6.000?
+- **Fuente:** [Illes Balears 7.1] [Illes Balears 7.2].
+
+#### Duda · — · `def altaCensoEmpresariosProfesionalesRetenedores`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1771`
+- **Decisión:** El texto no dice qué ocurre si el contribuyente causa baja en el censo antes de transcurrir un año desde el alta, ni si debe regularizarse la deducción ya aplicada.
+- **Caso:** Contribuyente que aplica la deducción de 1.000 euros en el periodo del alta y se da de baja en el censo a los seis meses: el texto no aclara si conserva la deducción.
+- **Fuente:** [Illes Balears 7bis].
+
+#### Duda · — · `def gastosViviendaTransporteInterinsular`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1801`
+- **Decisión:** la ficha no puede comprobar la condición de percibir el complemento de difícil o muy difícil cobertura ni el destino efectivo, porque no son datos del catálogo de condiciones
+- **Caso:** un contribuyente sin complemento de difícil cobertura y con 5.000 euros de gastos de alquiler: el kernel le aplicaría la deducción aunque el texto no se la reconoce
+- **Fuente:** [Illes Balears 7ter.1] [Illes Balears 7ter.2] [Illes Balears 7ter.3] [Illes Balears 7ter.4].
+
+#### Duda · — · `def gastosViviendaTransporteInterinsular`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1801`
+- **Decisión:** el apartado 5 rebaja un 30 % los límites máximos en Mallorca y los incrementa un 30 % en Formentera, pero no escribe los importes resultantes ni cómo se combina ese ajuste con el prorrateo por días de destino
+- **Caso:** guardia civil con destino 200 días en Mallorca y 165 días en Formentera y base imponible total de 30.000 euros: el texto no permite fijar si el tope aplicable es 2.000, 1.400 o una media prorrateada por días
+- **Fuente:** [Illes Balears 7ter.1] [Illes Balears 7ter.2] [Illes Balears 7ter.3] [Illes Balears 7ter.4].
+
+#### Duda · — · `def gastosViviendaTransporteInterinsularTramoSuperior`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1837`
+- **Decisión:** la ficha no puede comprobar la condición de percibir el complemento de difícil o muy difícil cobertura ni el destino efectivo, porque no son datos del catálogo de condiciones
+- **Caso:** un contribuyente sin complemento de difícil cobertura y con 4.000 euros de gastos de alquiler: el kernel le aplicaría la deducción aunque el texto no se la reconoce
+- **Fuente:** [Illes Balears 7ter.1] [Illes Balears 7ter.2] [Illes Balears 7ter.3] [Illes Balears 7ter.4].
+
+#### Duda · — · `def gastosViviendaTransporteInterinsularTramoSuperior`
+
+- **Dónde:** `LeyEspanola/Territorial/Fichas/IllesBalears.lean:1837`
+- **Decisión:** el tramo se abre con una base imponible total superior a 33.000 euros en individual y a 52.800 en conjunta, pero la ficha solo admite un umbral de entrada
+- **Caso:** matrimonio en tributación conjunta con base imponible total de 40.000 euros: supera el umbral de entrada individual tomado en la ficha (33.000) y quedaría en el tramo de 1.000 euros, aunque el texto lo sitúa en el tramo de 2.000 euros al no superar los 52.800 de la conjunta
+- **Fuente:** [Illes Balears 7ter.1] [Illes Balears 7ter.2] [Illes Balears 7ter.3] [Illes Balears 7ter.4].
 
 #### Laguna · — · `(módulo)`
 

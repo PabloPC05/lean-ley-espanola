@@ -25,7 +25,7 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": {
-        "magnitud": "renta per cápita de la unidad familiar, entendida como la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior dividida entre el número de miembros computables",
+        "magnitud": "renta per cápita de la unidad familiar, resultado de dividir la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables, computando por dos los miembros con discapacidad igual o superior al 33 % o con pensión por incapacidad permanente total, absoluta o gran invalidez o equivalente de clases pasivas",
         "individual": 30000,
         "conjunta": null,
         "incluye_umbral": true,
@@ -37,24 +37,32 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "Los libros de texto y el material escolar deben destinarse a educación primaria, educación secundaria obligatoria o educación especial.",
+        "Los libros de texto deben ser editados para educación primaria, educación secundaria obligatoria o educación especial, y el material escolar debe destinarse a esos mismos niveles educativos.",
         "Los descendientes deben estar matriculados en centros docentes sostenidos con fondos públicos.",
-        "Solo se tienen en cuenta los descendientes que den derecho al mínimo por descendientes, salvo que el pago de las facturas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
-        "El gasto debe acreditarse con factura detallada de los bienes adquiridos y justificante del pago efectuado por tarjeta de crédito o débito, transferencia, cheque nominativo, ingreso en cuenta o plataforma de pagos electrónicos instantáneos autorizada en España.",
-        "No dan derecho a la deducción las cantidades satisfechas en efectivo.",
-        "La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra los mismos libros de texto y material escolar y se refiera al mismo curso escolar.",
-        "Quienes participen en el fondo solidario de libros de texto o perciban ayudas de la consejería competente en educación no pueden deducir los gastos del mismo curso escolar.",
-        "El número de miembros computables a efectos de la renta per cápita cuenta por dos los miembros con discapacidad igual o superior al 33 % o con pensión de incapacidad permanente total, absoluta o gran invalidez, o su equivalente de clases pasivas; el dato de discapacidad es el del miembro de la unidad familiar, no necesariamente el contribuyente.",
-        "En caso de que más de un contribuyente tenga derecho, se aplican las reglas de prorrateo, convivencia y demás límites de la normativa estatal del impuesto.",
-        "Las categorías o elementos de material escolar incluibles y sus límites se concretarán por orden de la consejería competente en materia de hacienda."
+        "Solo se tienen en cuenta los descendientes que den derecho a la aplicación del mínimo por descendientes, salvo que el pago de las facturas justificativas lo realice la persona progenitora que no tenga derecho a aplicar ese mínimo.",
+        "Se entiende por material escolar el conjunto de medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar, tales como cuadernos, lápices o bolígrafos, así como la ropa y el calzado deportivo para la materia de educación física.",
+        "Las categorías o los elementos de material escolar y los límites aplicables se concretan mediante orden de la persona titular de la consejería competente en materia de hacienda.",
+        "La renta per cápita de la unidad familiar se calcula dividiendo la renta de la unidad familiar del ejercicio fiscal inmediatamente anterior entre el número de miembros computables.",
+        "Computan por dos los miembros de la unidad familiar que acrediten una discapacidad igual o superior al 33 %, la percepción de una pensión de la Seguridad Social por incapacidad permanente en los grados de total, absoluta o gran invalidez, o la equivalente de clases pasivas.",
+        "La acreditación del gasto se realiza mediante factura detallada de los bienes adquiridos y justificantes del pago efectuado mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo, ingreso en cuenta en entidades de crédito o plataformas de servicios de pagos electrónicos instantáneos autorizadas en España.",
+        "En ningún caso dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
+        "La deducción es incompatible con cualquier beca o ayuda pública percibida en el periodo impositivo que cubra la adquisición de libros de texto y material escolar y se refiera al mismo curso escolar.",
+        "Las personas beneficiarias de la participación en el fondo solidario de libros de texto y de la percepción de ayudas para libros de texto y material escolar de la consejería competente en materia de educación no pueden aplicar la deducción por los gastos del mismo curso escolar.",
+        "En caso de que más de un contribuyente tenga derecho a la deducción, se aplican las reglas de prorrateo, convivencia y demás límites previstos en la normativa estatal del impuesto sobre la renta de las personas físicas."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 15 % de las cantidades satisfechas en el periodo impositivo"
+          "literal": "podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el periodo impositivo"
         },
         {
           "campo": "cuantia.tope_por_unidad",
@@ -62,45 +70,307 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros"
+          "literal": "se exigirá que la renta per cápita de la unidad familiar sea igual o inferior a 30.000 euros"
+        },
+        {
+          "campo": "requisitos.grado_discapacidad",
+          "literal": "computarán por dos los miembros que acrediten una discapacidad igual o superior al 33 %"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no fija la cifra de renta de la unidad familiar ni el número de miembros computables: los fija el contribuyente y el cómputo doble por discapacidad o pensión de incapacidad permanente no es expresable en la ficha.",
-          "caso": "Familia de cuatro miembros con un hijo con discapacidad del 33 %: dividir entre 4 o entre 5 cambia el resultado de 32.000 euros de renta (8.000 frente a 6.400 de renta per cápita) y, con el primero, se pierde la deducción."
+          "texto": "El apartado 1 remite a una orden de la consejería competente en materia de hacienda la concreción de las categorías o elementos de material escolar y de los límites aplicables, de modo que el texto legal no fija ningún tope al gasto en material escolar; la guía de la Comunidad establece un límite máximo del gasto total en material escolar de 300 euros por periodo impositivo y de 150 euros para la categoría de material escolar deportivo.",
+          "caso": "Un contribuyente con un descendiente que gasta 400 euros en material escolar: aplicando la guía solo deduce el 15 % de 300 euros (45 euros, por debajo del límite de 105 por descendiente); aplicando solo el texto legal no hay tope de gasto y la deducción sería el 15 % de 400 euros (60 euros)."
         },
         {
-          "texto": "El apartado 3 remite al prorrateo de la normativa estatal sin decir si el reparto es por partes iguales ni en qué proporción.",
-          "caso": "Dos progenitores separados que conviven con el descendiente en periodos distintos: el texto no permite saber qué parte de los 105 euros corresponde a cada uno."
+          "texto": "El texto define el material escolar por su función con un «tales como» abierto y no excluye partidas concretas; la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo.",
+          "caso": "Una tableta o un ordenador portátil adquirido para el descendiente: conforme a la guía no es material escolar deducible; conforme al texto legal encaja en los «medios y recursos fungibles que facilitan la enseñanza y el aprendizaje escolar»."
         },
         {
-          "texto": "El alcance del material escolar deducible y sus límites quedan remitidos a una orden de la consejería competente en materia de hacienda.",
-          "caso": "Si la orden fija un límite propio para ropa y calzado deportivo, la base de la deducción cambia respecto de lo que resulta del apartado 1."
+          "texto": "El apartado 3 remite el prorrateo y la convivencia a la normativa estatal sin ordenar aquí un reparto por partes iguales ni fijar el criterio de imputación.",
+          "caso": "Dos progenitores con derecho a la deducción por el mismo descendiente y un gasto de 700 euros: el texto no resuelve si cada uno deduce la mitad del tope (52,50 euros) o si uno puede aplicar los 105 euros íntegros."
         }
       ],
-      "criterios": []
+      "criterios": [
+        {
+          "criterio": "prorrateoDelTopePorDescendiente",
+          "pregunta": "La ley remite al prorrateo estatal sin aclarar si lo que se reparte entre los contribuyentes con derecho es solo el límite de 105 euros por descendiente o la deducción entera.",
+          "lectura_adoptada": "Solo se prorratea el límite de 105 euros por un mismo descendiente, de modo que cada contribuyente deduce el 15 % de los gastos que él mismo satisfizo aplicando su parte del tope. (la de la AEAT)",
+          "lectura_alternativa": "No se prorratea el tope: cada progenitor deduce el 15 % de lo que pagó aplicando íntegro el límite de 105 euros por el mismo descendiente.",
+          "cambios": {
+            "se_prorratea": false
+          },
+          "caso": "Custodia compartida y un descendiente: el padre paga 700 euros de libros y la madre otros 700; con la guía cada uno topa en 52,50 euros (mitad de 105), frente a 105 euros cada uno en la otra lectura.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «El prorrateo está referido únicamente al límite de 105 euros respecto a un mismo descendiente, toda vez que la deducción se aplicará sobre los gastos satisfecho» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+          "fuente_fecha": "2026-12-10"
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [],
-  "reparaciones": 0,
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "el texto no fija un límite de renta ni un tope distinto para la tributación conjunta: el único umbral es la renta per cápita de la unidad familiar y el tope es por descendiente matriculado en ambos casos"
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "el apartado 3 remite las reglas de prorrateo y convivencia a la normativa estatal sin ordenar en este texto un reparto por partes iguales, por lo que no se marca se_prorratea"
+    },
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "la incompatibilidad del apartado 5 es con becas y ayudas públicas y con el fondo solidario de libros de texto, no con otra deducción de esta norma, por lo que no se rellena incompatible_con"
+    },
+    {
+      "disparador": "colectivo_discapacidad",
+      "motivo": "la discapacidad del apartado 4 no es un dato del contribuyente ni del descendiente que se compruebe con grado_discapacidad para tener derecho o para aumentar la cuantía: solo hace computar por dos a ese miembro de la unidad familiar al calcular la renta per cápita; la condición es de la unidad familiar y admite alternativas no cuantificables con ese dato (pensión por incapacidad permanente total, absoluta o gran invalidez o equivalente de clases pasivas), por lo que va como requisito y no como condición ni incremento; tampoco se puede marcar encaja como false porque la cifra de la deducción (15 % con tope de 105 euros) sí está en el texto"
+    },
+    {
+      "disparador": "medios_de_pago_factura",
+      "motivo": "el apartado 6 impone factura detallada y medios de pago concretos, pero no crea ninguna regla de cálculo de la cuantía ni del límite, por lo que se recoge como requisito"
+    }
+  ],
+  "reparaciones": 1,
   "casos_ciegos": [
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 700, baseImponible := euros 30000 } = euros 105 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 500, baseImponible := euros 30000 } = euros 75 := by decide",
     "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 500, baseImponible := eurosConCentimos 30000 1 } = euros 0 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 2, gasto := euros 1600, baseImponible := euros 24000, unidades := 2 } = euros 210 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 900, baseImponible := euros 15000, requisitos := false } = euros 0 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 800, baseImponible := euros 20000, compartida := true } = eurosConCentimos 52 50 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 2, gasto := euros 1200, baseImponible := euros 28000, unidades := 2, conjunta := true } = euros 180 := by decide",
-    "example : librosDeTextoYMaterialEscolar.importe { hijos := 3, gasto := euros 400, baseImponible := euros 21000, unidades := 3 } = euros 60 := by decide"
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 2, gasto := euros 1000, baseImponible := euros 20000, unidades := 2, conjunta := true } = euros 150 := by decide",
+    "example : librosDeTextoYMaterialEscolar.importe { hijos := 1, gasto := euros 900, baseImponible := euros 15000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija ningún tope al gasto en material escolar (cuantia.base_maxima y base_maxima_por_unidad quedan en null), mientras que la guía limita el gasto total en material escolar a 300 euros por período impositivo y a 150 euros en la categoría de material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.»."
+      ]
+    },
+    {
+      "ronda": 1,
       "casos": 7,
       "coinciden": 7,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija tope de gasto en material escolar (base_maxima_por_unidad y base_maxima nulas), mientras que la guía impone 300 euros por periodo impositivo y 150 euros para material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.».",
+        "- Ficha `librosDeTextoYMaterialEscolar`: La ficha describe el material escolar por su función sin excluir partidas, mientras que la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo. La guía dice: «No tendrán la consideración de material escolar a efectos de la deducción fiscal:»."
+      ]
+    },
+    {
+      "ronda": 2,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija ningún tope de base para el material escolar (base_maxima y base_maxima_por_unidad nulos), mientras que la guía limita el gasto total en material escolar a 300 euros por período impositivo y a 150 euros la categoría de material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.».",
+        "- Ficha `librosDeTextoYMaterialEscolar`: el ejemplo de la guía da 45 € y la ficha 60.0 € con {'gasto': 400, 'unidades': 1} («El límite máximo del gasto total en material escolar por período impositivo será de 300 euros.»).",
+        "- Ficha `librosDeTextoYMaterialEscolar`: el ejemplo de la guía da 22.5 € y la ficha 30.0 € con {'gasto': 200, 'unidades': 1} («En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.»)."
+      ]
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "que": "La ficha no fija ningún tope de base para el material escolar (base_maxima y base_maxima_por_unidad nulos), mientras que la guía limita el gasto total en material escolar a 300 euros por período impositivo y a 150 euros la categoría de material escolar deportivo.",
+        "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "que": "La ficha excluye en todo caso las cantidades pagadas en efectivo, mientras que la guía las admite excepcionalmente en el ejercicio 2025.",
+        "cita_guia": "Importante: de manera excepcional, en el año 2025 serán también admisibles las cuantías satisfechas mediante entregas de dinero de curso legal.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "que": "La ficha admite cualquier gasto satisfecho en el período impositivo, mientras que la guía reduce el gasto deducible en 2025 a las facturas emitidas entre el 1 de julio y el 31 de diciembre.",
+        "cita_guia": "Importante: únicamente darán derecho a la aplicación de la deducción en el ejercicio 2025 los importes correspondientes a las adquisiciones recogidas en las facturas emitidas entre el 1 de julio y el 31 de diciembre, ambos inclusive.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "datos": {
+          "gasto": 1000,
+          "unidades": 1
+        },
+        "importe": 105,
+        "cita_guia": "Se establece un límite máximo de la deducción de 105 euros por cada descendiente matriculado.",
+        "obtenido": 105.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10",
+        "lean": "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 1000 } = euros 105 := by decide"
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "datos": {
+          "gasto": 400,
+          "unidades": 1
+        },
+        "importe": 45,
+        "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros.",
+        "obtenido": 60.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10",
+        "lean": "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 400 } = euros 60 := by decide"
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "datos": {
+          "gasto": 200,
+          "unidades": 1
+        },
+        "importe": 22.5,
+        "cita_guia": "En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.",
+        "obtenido": 30.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html",
+        "fecha": "2026-12-10",
+        "lean": "example : librosDeTextoYMaterialEscolar.importe { gasto := euros 200 } = euros 30 := by decide"
+      }
+    ],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "criterio": "topeDeGastoEnMaterialEscolarPorDeclaracion",
+          "pregunta": "La ley deja a una orden los límites del material escolar y no dice si ese tope de gasto opera por declaración o por cada descendiente matriculado.",
+          "lectura_guia": "El tope de 300 euros (150 euros el deportivo) es un máximo de gasto total por período impositivo, no por descendiente.",
+          "lectura_otra": "El tope de 300 euros se aplica a cada descendiente matriculado, multiplicándose por el número de hijos.",
+          "cambios_para_guia": {
+            "cuantia.base_maxima": 300
+          },
+          "cambios_para_otra": {
+            "base_maxima_por_unidad": 300
+          },
+          "caso": "Dos descendientes con 250 euros de material escolar cada uno: con el tope global de la guía la base es 300 euros y la deducción 45 euros; con el tope por descendiente la base sería 500 euros y la deducción 75 euros.",
+          "cita_guia": "El límite máximo del gasto total en material escolar por período impositivo será de 300 euros."
+        },
+        "motivo": "cifras fuera de la ley: [('cuantia.base_maxima', 300), ('base_maxima_por_unidad', 300)]"
+      },
+      {
+        "criterio": {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "criterio": "contenidoDelMaterialEscolar",
+          "pregunta": "La ley define el material escolar por sus recursos fungibles pero remite las categorías y elementos concretos a una orden, sin cerrar qué bienes entran.",
+          "lectura_guia": "Entran mochilas, estuches, diccionarios, calculadoras básicas y libros de lectura del centro, y quedan fuera los dispositivos electrónicos, los uniformes no deportivos, el comedor, el transporte y las actividades extraescolares.",
+          "lectura_otra": "Solo entran los medios fungibles citados en el precepto (cuadernos, lápices, bolígrafos, ropa y calzado deportivo), al exigir la ley esa condición de fungibilidad.",
+          "cambios_para_guia": {
+            "requisitos": "sustituir la definición genérica por el catálogo de la orden: cuadernos, blocs, carpetas, archivadores, papel, instrumentos de escritura, material de dibujo y manualidades, mochilas, estuches, libros de lectura del centro, diccionarios, calculadoras básicas y material escolar deportivo; y excluir dispositivos electrónicos de uso general, uniformes no deportivos, comedor, transporte escolar, actividades extraescolares y material recreativo"
+          },
+          "cambios_para_otra": {
+            "requisitos": "limitar el material escolar a los recursos fungibles del precepto (cuadernos, lápices, bolígrafos, ropa y calzado deportivo para educación física)"
+          },
+          "caso": "Una mochila de 60 euros: con la guía da 9 euros de deducción; en la otra lectura da 0 euros.",
+          "cita_guia": "Dispositivos electrónicos de uso general (ordenadores, tabletas, teléfonos móviles)."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "criterio": "incompatibilidadPorDescendiente",
+          "pregunta": "La ley no precisa si el fondo solidario o una beca percibida por un hijo impide la deducción por todos los gastos del curso o solo por los de ese descendiente.",
+          "lectura_guia": "La incompatibilidad opera por descendiente: se deduce por el hijo sin ayuda aunque el otro hermano tenga el fondo solidario o una beca.",
+          "lectura_otra": "La incompatibilidad opera por curso escolar: percibir el fondo solidario o una ayuda para un descendiente excluye la deducción por todos los gastos del mismo curso.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "requisitos": "sustituir el requisito por: la condición de beneficiario del fondo solidario o de ayudas de la consejería por un descendiente impide aplicar la deducción por los gastos de todos los descendientes del mismo curso escolar"
+          },
+          "caso": "Dos hijos, con fondo solidario solo para el primero; se compran los libros del segundo por 400 euros: con la guía se deducen 60 euros, en la otra lectura 0 euros.",
+          "cita_guia": "La incompatibilidad es por descendiente. Es decir, si un contribuyente tiene dos hijos y sólo uno de ellos tiene derecho al fondo solidario de libros, pero compra los libros del otro hijo, podrá aplicar la deducción por el hijo al que sí compra los libros."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "criterio": "miembrosComputablesDeLaUnidadFamiliar",
+          "pregunta": "La ley divide la renta de la unidad familiar entre el número de miembros computables sin definir quiénes lo son.",
+          "lectura_guia": "Computan las progenitoras no separadas o tutoras, los hijos menores no emancipados y los tutelados o acogidos, los hijos mayores con curatela representativa o patria potestad prorrogada, los hijos solteros menores de 25 años convivientes y, en custodia compartida, ambas progenitoras con los hijos comunes; no computa la progenitora no conviviente salvo custodia compartida ni el agresor por violencia de género.",
+          "lectura_otra": "Computan todos los miembros de la unidad familiar del IRPF, incluidos los hijos emancipados y los mayores de 25 años que convivan en el domicilio.",
+          "cambios_para_guia": {
+            "limite_renta.magnitud": "renta per cápita de la unidad familiar, resultado de dividir la renta de la unidad familiar del ejercicio anterior entre los miembros computables definidos en la guía (progenitoras no separadas o tutoras; hijos menores no emancipados, tutelados o acogidos; hijos mayores con curatela representativa o patria potestad prorrogada; hijos solteros menores de 25 años convivientes; ambas progenitoras con los hijos comunes en custodia compartida; excluidas la progenitora no conviviente salvo custodia compartida y el agresor por violencia de género), computando por dos los miembros con discapacidad igual o superior al 33 % o pensión por incapacidad permanente total, absoluta o gran invalidez o equivalente de clases pasivas"
+          },
+          "cambios_para_otra": {},
+          "caso": "Renta de la unidad familiar de 100.000 euros con dos progenitoras, un hijo de 22 años y un hijo de 26 que convive: con los 3 miembros computables de la guía la renta per cápita es 33.333,33 euros y no hay deducción; computando también al hijo de 26 años son 4 miembros y 25.000 euros, con lo que sí se deduce.",
+          "cita_guia": "Los/las hijos/as solteros menores de 25 años y que convivan en el domicilio familiar."
+        },
+        "motivo": "no cambia el importe"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "severidad": "alta",
+        "motivo": "La ficha deja `incompatible_con` vacío pese al art. 5.Veinticinco.5, que declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar (en particular el fondo solidario de libros y las ayudas de la consejería de educación); sin modelarla se aprobarían deducciones indebidas."
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "severidad": "media",
+        "motivo": "La ficha deja `condiciones` vacío pese a los arts. 2 y 6: solo descendientes que den derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y acreditación mediante factura detallada con pago no en efectivo (tarjeta, transferencia, cheque nominativo, ingreso en cuenta o plataformas de pagos instantáneos autorizadas en España)."
+      },
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "severidad": "media",
+        "motivo": "El manual AEAT admite excepcionalmente en 2025 las entregas de dinero en curso legal, en contradicción con el art. 6 de la ley («en ningún caso»); la ficha guarda silencio (fiel al texto legal), pero antes del cierre debería documentarse la norma transitoria que habilita esa excepción."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "librosDeTextoYMaterialEscolar",
+        "criterio": "prorrateoDelTopePorDescendiente",
+        "valido": true,
+        "nota": "Ambigüedad real: el art. 3 remite a las reglas estatales de prorrateo sin precisar si recaen sobre el tope de 105 € o sobre la deducción entera; la lectura adoptada (solo se prorratea el límite por descendiente, pues la deducción se calcula sobre los gastos satisfechos por cada contribuyente) es la que sostiene expresamente la guía AEAT y la coherente con la remisión estatal, por lo que es correcta como lectura por defecto."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (alta): La ficha deja `incompatible_con` vacío pese al art. 5.Veinticinco.5, que declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar (en particular el fondo solidario de libros y las ayudas de la consejería de educación); sin modelarla se aprobarían deducciones indebidas.",
+    "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (media): La ficha deja `condiciones` vacío pese a los arts. 2 y 6: solo descendientes que den derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y acreditación mediante factura detallada con pago no en efectivo (tarjeta, transferencia, cheque nominativo, ingreso en cuenta o plataformas de pagos instantáneos autorizadas en España).",
+    "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (media): El manual AEAT admite excepcionalmente en 2025 las entregas de dinero en curso legal, en contradicción con el art. 6 de la ley («en ningún caso»); la ficha guarda silencio (fiel al texto legal), pero antes del cierre debería documentarse la norma transitoria que habilita esa excepción."
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "9174cf1129618203d340823c130ae9969f64eafe760059edf9e3f618c0e2f055",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

@@ -21,6 +21,9 @@ import LeyEspanola.Territorial.DeduccionesIRPFMurciaVivienda
 import LeyEspanola.Territorial.IRPFAndaluciaConceptos
 import LeyEspanola.Territorial.MinimosIRPFGalicia
 import LeyEspanola.Territorial.MinimosIRPFMadrid
+import LeyEspanola.Territorial.FichaDeduccion
+import LeyEspanola.Territorial.Fichas.Galicia
+import LeyEspanola.Territorial.Fichas.IllesBalears
 
 /-!
 # Capa territorial: parámetros autonómicos y forales

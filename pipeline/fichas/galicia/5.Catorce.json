@@ -20,45 +20,87 @@
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
-      "se_prorratea": false,
+      "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El inmueble rehabilitado debe estar situado en un centro histórico de los que se delimiten mediante orden.",
+        "El inmueble debe estar situado en un centro histórico de los que se determinen mediante orden.",
         "Las obras deben disponer de los permisos y autorizaciones administrativas correspondientes.",
         "Las obras deben tener por objeto principal la reconstrucción del inmueble mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
-        "El coste global de las operaciones de rehabilitación debe exceder del 25 % del precio de adquisición, si la adquisición se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o del valor de mercado del inmueble en el momento de ese inicio en otro caso.",
-        "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si no se conoce el valor del suelo, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
-        "Debe justificarse documentalmente la pertenencia del bien al centro histórico conforme a lo que establezca la orden que lo delimite.",
-        "Las cantidades invertidas son las del ejercicio en que se realiza la inversión."
+        "El coste global de las operaciones de rehabilitación debe exceder del 25 % ciento del precio de adquisición, si esta se efectuó durante los dos años inmediatamente anteriores al comienzo de las obras, o, en otro caso, del valor de mercado del inmueble en el momento de dicho inicio.",
+        "Del precio de adquisición o del valor de mercado del inmueble se descuenta la parte proporcional correspondiente al suelo; si no se conoce su valor, se calcula prorrateando el coste de adquisición satisfecho o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año.",
+        "Debe acreditarse documentalmente la pertenencia del bien al centro histórico, con la justificación que establezca la orden que delimite los centros históricos."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos"
+          "literal": "podrán deducir de la cuota íntegra autonómica el 15 % de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles situados en los centros históricos"
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "con un límite de 9.000 euros"
+          "literal": "que mediante orden se determinen, con un límite de 9.000 euros"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 9.000 euros opera sobre el conjunto de la deducción del ejercicio o por cada inmueble rehabilitado.",
-          "caso": "Si se rehabilitan dos inmuebles en centros históricos con 60.000 euros invertidos en cada uno, se deducen 9.000 euros (límite único del ejercicio) o 18.000 euros (9.000 por inmueble)."
+          "texto": "El texto dice «con un límite de 9.000 euros» sin precisar si el límite recae sobre la base de la inversión o sobre el importe de la deducción.",
+          "caso": "Con 100.000 euros invertidos: si el tope limita la deducción se deducen 9.000 euros; si limita la base, la deducción sería el 15 % de 9.000, es decir 1.350 euros."
+        },
+        {
+          "texto": "No queda claro si el exceso del 25 % del coste global se mide en cada ejercicio o sobre el conjunto de la obra, ni cómo se reparte la deducción cuando la obra dura varios ejercicios.",
+          "caso": "Una obra que en 2024 supone el 10 % del valor del inmueble y en 2025 el 30 % adicional: no se sabe si en 2024 ya hay derecho a deducir lo invertido ese ejercicio."
         }
       ],
-      "criterios": []
+      "criterios": [
+        {
+          "criterio": "atribucionTitularidadCotitulares",
+          "pregunta": "La ley no dice cómo se reparte la deducción entre cónyuges o cotitulares: si basta con que uno de ellos pague las obras para deducir todo lo pagado o si su derecho se limita a su cuota de titularidad.",
+          "lectura_adoptada": "Se atribuye a quien paga las obras, con independencia del régimen económico matrimonial, pero la base de deducción no puede superar el porcentaje de titularidad del contribuyente sobre el inmueble. (la de la AEAT)",
+          "lectura_alternativa": "Cada contribuyente deduce el 15 % de las cantidades que efectivamente paga, sin más tope que los 9.000 euros, aunque su cuota de titularidad sea menor.",
+          "cambios": {
+            "se_prorratea": false
+          },
+          "caso": "Inmueble ganancial al 50 %; obras por 60.000 euros pagadas íntegramente por el marido: la guía deduce 4.500 euros (15 % de 30.000) y la otra lectura 9.000 euros (15 % de 60.000, que coincide con el tope).",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «Las cantidades satisfechas se atribuirán a quien las pague con independencia del régimen económico matrimonial, sin que en ningún caso se pueda aplicar la deduc» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html",
+          "fuente_fecha": "2026-12-10"
+        },
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "limiteRecaeSobreLaDeduccion",
+          "pregunta": "El texto no dice si los 9.000 euros topan las cantidades invertidas o el importe que se deduce de la cuota.",
+          "lectura_adoptada": "Los 9.000 euros son un tope del importe de la deducción, aplicado al 15 % de lo invertido en el ejercicio.",
+          "lectura_alternativa": "Los 9.000 euros topan la base de cantidades invertidas, con lo que la deducción máxima sería el 15 % de 9.000, es decir 1.350 euros.",
+          "cambios": {
+            "cuantia.base_maxima": 9000,
+            "cuantia.tope_individual": null
+          },
+          "caso": "Con 100.000 euros invertidos, la ficha deduce el 15 % (15.000) limitado a 9.000 euros; con la otra lectura la base se topa en 9.000 euros y la deducción queda en 1.350 euros."
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "prorrateo",
+      "motivo": "El «prorrateo» y la «parte proporcional» del texto se refieren al cálculo del valor del suelo dentro de la base de la inversión, no al reparto de la deducción entre contribuyentes ni entre ejercicios."
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 60000 } = euros 9000 := by decide",
-    "example : rehabilitacionCentrosHistoricos.importe { gasto := eurosConCentimos 60000 1 } = euros 9000 := by decide",
-    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 80000, conjunta := true } = euros 9000 := by decide",
-    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 45000, requisitos := false } = euros 0 := by decide"
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 30000, baseImponible := euros 45000 } = euros 4500 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 60000, baseImponible := euros 52000 } = euros 9000 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := eurosConCentimos 60000 1, baseImponible := euros 60000, conjunta := true } = euros 9000 := by decide",
+    "example : rehabilitacionCentrosHistoricos.importe { gasto := euros 55000, baseImponible := euros 48000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
@@ -66,8 +108,113 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "rehabilitacionCentrosHistoricos",
+        "que": "La ficha no exige que el inmueble rehabilitado sea propiedad del contribuyente, mientras que la guía añade ese requisito y deja fuera a usufructuarios, arrendatarios u otros titulares de derechos que costeen las obras.",
+        "cita_guia": "El 15 por 100 de las cantidades invertidas en el ejercicio en la rehabilitación de inmuebles que sean propiedad del contribuyente situados en los centros históricos.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/rehabilitacion-bienes-inmuebles-situados-centros-historicos.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [],
+    "rechazados": [
+      {
+        "discrepancia": {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "que": "La ficha deja vacío el tope conjunto (tope_conjunta: null), de modo que en tributación conjunta cada miembro sumaría su propio límite de 9.000 euros, mientras que la guía fija un único límite de 9.000 euros para toda la unidad familiar.",
+          "cita_guia": "En tributación conjunta, el límite máximo de la deducción es de 9.000 euros, con independencia del número de miembros de la unidad familiar que tengan derecho a aplicar la deducción.",
+          "la_ley_apoya": "guia"
+        },
+        "motivo": "cita no literal"
+      },
+      {
+        "criterio": {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "criterio": "pruebaPertenenciaCentroHistorico",
+          "pregunta": "La ley no fija qué documento acredita que el inmueble está en un centro histórico y se remite a la orden de delimitación.",
+          "lectura_guia": "Solo vale el certificado del ayuntamiento correspondiente que acredite que el inmueble está dentro de la delimitación fijada en el anexo de la Orden de 1 de marzo de 2018.",
+          "lectura_otra": "Sirve cualquier medio de prueba de que el inmueble está en el centro histórico, como nota simple del Registro o certificado catastral, sin exigir certificado municipal.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "Certificado del ayuntamiento acreditando que el inmueble está situado dentro de la delimitación fijada en el anexo de la Orden de 1 de marzo de 2018"
+            ]
+          },
+          "cambios_para_otra": {
+            "condiciones": [
+              "Cualquier medio de prueba admitido en derecho de que el inmueble está situado en un centro histórico de los delimitados por orden"
+            ]
+          },
+          "caso": "Rehabilitación de 20.000 euros en un inmueble de un centro histórico: con el certificado municipal del anexo de la Orden de 1 de marzo de 2018 la guía admite 3.000 euros de deducción; con una nota simple del Registro, la guía no admite deducción alguna (0 euros).",
+          "cita_guia": "La pertenencia del bien inmueble a un centro histórico se acreditará, de acuerdo con lo establecido por el artículo único. 2 de la Orden de 1 de marzo de 2018 (DOG del 13), mediante certificado emitido por el ayuntamiento correspondiente de que el bien inmueble se encuentra situado dentro de la delimitación fijada en el anexo de la citada Orden de 1 de marzo de 2018."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "Criterios sin fuente AEAT: rehabilitacionCentrosHistoricos.limiteRecaeSobreLaDeduccion",
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "rehabilitacionCentrosHistoricos",
+        "severidad": "media",
+        "motivo": "La guía AEAT fija expresamente que en tributación conjunta el límite máximo de la deducción es de 9.000 euros 'con independencia del número de miembros de la unidad familiar', pero la ficha deja tope_conjunta en null, lo que podría interpretarse como tope por declarante."
+      },
+      {
+        "ficha": "rehabilitacionCentrosHistoricos",
+        "severidad": "media",
+        "motivo": "La ficha omite requisitos sustantivos de la ley con umbral cuantitativo: la exigencia de permisos administrativos, el objeto principal de reconstrucción y el umbral del 25 % del coste de rehabilitación sobre el valor del inmueble excluida la parte del suelo (condiciones: []); la guía AEAT además limita la deducción a inmuebles propiedad del contribuyente, extremo que tampoco recoge la ficha."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "rehabilitacionCentrosHistoricos",
+        "criterio": "atribucionTitularidadCotitulares",
+        "valido": true,
+        "nota": "Es un vacío real de la ley, que no regula el reparto entre cónyuges o cotitulares, y la lectura adoptada coincide literalmente con la guía AEAT: atribución a quien paga pero con la base limitada al porcentaje de titularidad (caso de 4.500 € correcto)."
+      },
+      {
+        "ficha": "rehabilitacionCentrosHistoricos",
+        "criterio": "limiteRecaeSobreLaDeduccion",
+        "valido": true,
+        "nota": "La ambigüedad es real en el texto aislado ('el 15 % de las cantidades invertidas... con un límite de 9.000 euros'), pero la lectura adoptada es la correcta y está resuelta expresamente por la guía AEAT ('El límite máximo de la deducción es de 9.000 euros'), de modo que el manual no contradice la ley sino que la aclara; la lectura alternativa (tope sobre la base, 1.350 €) es inviable por la sistemática del IRPF, donde esa fórmula limita siempre la deducción, y este criterio podría incorporar la fuente AEAT."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `rehabilitacionCentrosHistoricos` (media): La guía AEAT fija expresamente que en tributación conjunta el límite máximo de la deducción es de 9.000 euros 'con independencia del número de miembros de la unidad familiar', pero la ficha deja tope_conjunta en null, lo que podría interpretarse como tope por declarante.",
+    "[2º modelo mistral-large-4] `rehabilitacionCentrosHistoricos` (media): La ficha omite requisitos sustantivos de la ley con umbral cuantitativo: la exigencia de permisos administrativos, el objeto principal de reconstrucción y el umbral del 25 % del coste de rehabilitación sobre el valor del inmueble excluida la parte del suelo (condiciones: []); la guía AEAT además limita la deducción a inmuebles propiedad del contribuyente, extremo que tampoco recoge la ficha.",
+    "Criterio(s) sin fuente AEAT verificable: rehabilitacionCentrosHistoricos.limiteRecaeSobreLaDeduccion"
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "6af3b2f6b64277d8802b494ff40bb4e18115a0a10e69b6ae303f04776c981eb7",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

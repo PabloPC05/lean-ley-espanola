@@ -2,8 +2,8 @@
   "articulo": "5.Seis",
   "deducciones": [
     {
-      "id": "discapacitadosMayores65AyudaTercerasPersonas",
-      "nombre": "Deducción por discapacidad igual o superior al 65 % y edad igual o superior a 65 años con ayuda de terceras personas",
+      "id": "discapacidadMayores65AyudaTercerasPersonas",
+      "nombre": "Discapacitados de 65 años o más que precisan ayuda de terceras personas",
       "apartados": [
         "5.Seis"
       ],
@@ -32,6 +32,12 @@
       },
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [
         [
           {
@@ -50,11 +56,10 @@
       ],
       "incrementos": [],
       "requisitos": [
-        "La edad y el grado de discapacidad son los del propio contribuyente que deduce.",
         "El contribuyente debe precisar ayuda de terceras personas.",
-        "Se debe acreditar la necesidad de la ayuda de terceras personas.",
+        "Debe acreditarse la necesidad de la ayuda de terceras personas.",
         "El contribuyente no puede ser usuario de residencias públicas o concertadas de la Comunidad Autónoma de Galicia.",
-        "Las cantidades deducibles son las satisfechas a los terceros que prestan la ayuda."
+        "Las cantidades deducidas son las satisfechas a los terceros que prestan la ayuda."
       ],
       "evidencias": [
         {
@@ -67,7 +72,7 @@
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "no exceda de 22.000 euros en tributación individual"
+          "literal": "La base imponible total menos los mínimos personal y familiar a efectos del IRPF no exceda de 22.000 euros en tributación individual"
         },
         {
           "campo": "limite_renta.conjunta",
@@ -84,34 +89,38 @@
       ],
       "dudas": [
         {
-          "texto": "El texto fija un límite máximo de 600 euros sin decir si en tributación conjunta se aplica por contribuyente que cumpla los requisitos o una sola vez para la unidad familiar.",
-          "caso": "Matrimonio en tributación conjunta en el que ambos cónyuges tienen 67 años y un grado de discapacidad del 65 % y cada uno satisface 5.000 euros a una tercera persona: no se sabe si la deducción máxima es de 600 o de 1.200 euros."
+          "texto": "El texto no precisa qué gastos o servicios cuentan como ayuda de terceras personas ni exige que sea continuada.",
+          "caso": "Quien paga 3.000 euros a una asistencia puntual y 4.000 a servicio doméstico: el texto no aclara si ambos importes suman para el 10 %."
+        },
+        {
+          "texto": "El texto no dice cómo se acredita el grado de discapacidad ni la necesidad de la ayuda.",
+          "caso": "Un contribuyente con certificado de discapacidad del 65 % pero sin informe sobre la ayuda: el texto no resuelve si basta el certificado."
         }
       ],
-      "criterios": [
-        {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "topeIndividualPorContribuyenteFrenteATopeUnicoFamiliar",
-          "pregunta": "El texto no dice si el límite máximo de 600 euros se aplica a cada contribuyente que cumpla los requisitos o una sola vez para la unidad familiar cuando se tributa conjuntamente.",
-          "lectura_adoptada": "El límite de 600 euros es individual, de modo que cada cónyuge que cumpla los requisitos (65 años, 65 % de discapacidad) puede deducir hasta 600 euros y la unidad familiar conjunta hasta 1.200 euros.",
-          "lectura_alternativa": "El límite de 600 euros opera una sola vez para la unidad familiar, también en tributación conjunta, sin multiplicarse por el número de contribuyentes que cumplan los requisitos.",
-          "cambios": {
-            "cuantia.tope_individual": null,
-            "cuantia.tope_conjunta": 600
-          },
-          "caso": "Matrimonio en tributación conjunta: cada cónyuge tiene 67 años, un 65 % de discapacidad y satisface 8.000 euros a una tercera persona. El 10 % de cada uno son 800 euros, así que con el tope por contribuyente la deducción es de 1.200 euros (600 + 600) y con el tope único por unidad familiar, de 600 euros. En el caso de los 5.000 euros por cónyuge del enunciado ambas lecturas coinciden (500 + 500 = 1.000 euros), porque el tope ni siquiera llega a operar."
-        }
-      ]
+      "criterios": []
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "familia_numerosa",
+      "motivo": "el artículo no menciona familia numerosa ni incrementa por ello el límite de renta"
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "el texto no ordena repartir la deducción entre varios contribuyentes"
+    },
+    {
+      "disparador": "ejercicios_siguientes",
+      "motivo": "no se prevé arrastre de cantidades no deducidas a ejercicios posteriores"
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 5000, baseImponible := euros 22000 } = euros 500 := by decide",
-    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 70, gradoDiscapacidad := 80, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 68, gradoDiscapacidad := 70, hijos := 3, gasto := euros 6500, baseImponible := euros 31000, conjunta := true } = euros 600 := by decide",
-    "example : discapacitadosMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 80, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide"
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 65, gradoDiscapacidad := 65, gasto := euros 3000, baseImponible := euros 22000 } = euros 300 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 74, gradoDiscapacidad := 80, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 70, gradoDiscapacidad := 90, gasto := euros 7000, baseImponible := euros 31000, conjunta := true } = euros 600 := by decide",
+    "example : discapacidadMayores65AyudaTercerasPersonas.importe { edad := 64, gradoDiscapacidad := 90, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide"
   ],
   "ciclo": [
     {
@@ -119,8 +128,107 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+        "que": "La ficha exige un grado de discapacidad acreditado igual o superior al 65 % como condición cerrada, mientras que la guía considera acreditado ese grado, aunque no se alcance, en los casos de incapacidad declarada judicialmente, dependencia severa y gran dependencia, ampliando así el colectivo.",
+        "cita_guia": "Se considerará acreditado un grado de discapacidad igual o superior al 65 por 100 cuando se trate de personas cuya incapacidad sea declarada judicialmente, aunque no alcance dicho grado, así como en los casos de dependencia severa y gran dependencia, siempre que estas últimas situaciones fuesen reconocidas por el órgano competente, de acuerdo con lo establecido en el artículo 28 de la Ley 39/2006, de 14 de diciembre, de promoción de la autonomía personal y atención a las personas en situación de dependencia.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+        "que": "La ficha fija el umbral de grado en el 65 % para todos los contribuyentes, mientras que la guía declara acreditado un grado del 33 % a los pensionistas de incapacidad permanente total, absoluta o gran invalidez y a los pensionistas de clases pasivas con pensión por incapacidad permanente para el servicio o inutilidad.",
+        "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/contribuyentes-discapacidad-edad-igual-superior-anos.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+          "criterio": "topeEnConjuntaPorContribuyente",
+          "pregunta": "La ley fija un límite máximo de 600 euros sin decir si en tributación conjunta ese tope es único para la declaración o se aplica a cada cónyuge que cumpla los requisitos.",
+          "lectura_guia": "El tope de 600 euros se aplica a cada contribuyente que acredite los requisitos, de modo que un matrimonio en conjunta con los dos cónyuges en el supuesto puede deducir hasta 1.200 euros.",
+          "lectura_otra": "El tope de 600 euros es único por declaración, con independencia del número de cónyuges que cumplan los requisitos.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.tope_conjunta": 600
+          },
+          "caso": "Matrimonio en tributación conjunta, ambos de 70 años y con grado de discapacidad del 70 %, cada uno satisface 8.000 euros al asistente: con la guía el 10 % son 800 euros por cónyuge y, con el tope individual, deducen 600 + 600 = 1.200 euros; con la otra lectura la deducción se queda en 600 euros.",
+          "cita_guia": "El límite máximo de la deducción es de 600 euros."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+          "criterio": "minimosDescontadosDelLimiteDeRenta",
+          "pregunta": "La ley resta del límite de renta «los mínimos personal y familiar a efectos del IRPF» sin precisar si se descuenta el importe íntegro de los mínimos de la declaración o solo el mínimo personal del contribuyente.",
+          "lectura_guia": "Se descuenta el importe íntegro de los mínimos personal y familiar de la declaración, es decir la suma de las casillas [0435] y [0460] menos la casilla [0520].",
+          "lectura_otra": "Se descuenta únicamente el mínimo personal del contribuyente que aplica la deducción, sin añadir los mínimos por descendientes, discapacidad o dependencia.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "limite_renta.magnitud": "base imponible total menos el mínimo personal del contribuyente"
+          },
+          "caso": "Contribuyente de 68 años con grado del 70 % que paga 7.000 euros de ayuda, base imponible total de 28.000 euros y mínimos personal y familiar de 6.000 euros: con la guía la magnitud es 22.000 euros, está en el umbral y deduce 600 euros (10 % de 7.000 con el tope); descontando solo el mínimo personal de 5.550 euros la magnitud sería 22.450 euros y la deducción sería 0 euros.",
+          "cita_guia": "Que la suma de las bases imponibles general y del ahorro minorada en el importe de los mínimos personal y familiar, suma de las casillas [0435] y [0460] de la declaración menos el importe de la casilla [0520] de la declaración, no exceda de:"
+        },
+        "motivo": "no cambia el importe"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+        "severidad": "alta",
+        "motivo": "La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios."
+      },
+      {
+        "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+        "severidad": "media",
+        "motivo": "El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+      }
+    ],
+    "criterios_revisados": []
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (alta): La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios.",
+    "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (media): El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "beb830cfc02ae3263b6276d2d14a507bf643ac1a5fb531a00066e69dfca02b81",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

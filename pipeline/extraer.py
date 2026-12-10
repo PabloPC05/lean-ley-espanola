@@ -11,7 +11,7 @@ import sys
 
 from comun import RAIZ, json_de, precepto, preguntar
 from normas import NORMAS
-from validar import validar_articulo
+from validar import detectar_disparadores_lexicos, validar_articulo
 
 REPARAR = """Tu respuesta anterior fue este JSON:
 
@@ -21,14 +21,17 @@ Un comprobador automático ha encontrado estos fallos:
 
 {FALLOS}
 
-Corrige SOLO lo que señalan (copia las evidencias carácter a carácter del texto, añade los apartados
-que faltan, pon `encaja: false` con su motivo si la cifra no está en el texto) y devuelve el JSON
-completo corregido, sin nada más."""
+Corrige SOLO lo que señalan (copia las evidencias carácter a carácter del texto de ESTA unidad,
+asegúrate de que cada campo numérico tiene su propia evidencia con esa ruta exacta, no pongas campos
+de cuantía incompatibles con el tipo, añade los apartados que faltan, rellena los campos de
+integración o explica en `disparadores_no_aplicables` por qué un disparador léxico no aplica, y pon
+`encaja: false` con su motivo si la cifra no está en el texto) y devuelve el JSON completo corregido,
+sin nada más."""
 
 PROMPT = (RAIZ / "pipeline" / "prompts" / "extraer.md").read_text(encoding="utf-8")
 
 
-OBSERVAR = """Un árbitro que comparó tu ficha anterior con casos calculados a mano ha visto estos errores.
+OBSERVAR = """Un árbitro que comparó tu ficha anterior con casos calculados a mano o con la guía de la AEAT ha visto estos errores.
 Tenlos en cuenta al hacer la ficha de nuevo:
 
 {OBS}"""
@@ -51,12 +54,19 @@ def extraer(clave_norma: str, articulo: str, usar_cache: bool = True, thinking: 
     ficha["reparaciones"] = 0
     for intento in range(2):
         fallos = validar_articulo(clave_norma, ficha, set())
-        if not fallos:
+        lex = detectar_disparadores_lexicos(clave_norma, ficha) if intento == 0 else []
+        avisos = list(fallos) + [
+            f"DISPARADOR LÉXICO `{a['disparador']}` («{a['coincidencia']}»): {a['motivo']}. "
+            f"Rellena el campo correspondiente o añádelo a `disparadores_no_aplicables` con su motivo."
+            for a in lex
+        ]
+        if not avisos:
             break
-        print(f"  {articulo}: reparación {intento + 1} por {len(fallos)} fallos", file=sys.stderr)
+        print(f"  {articulo}: reparación {intento + 1} por {len(fallos)} fallos y "
+              f"{len(lex)} disparadores léxicos", file=sys.stderr)
         anterior = {k: v for k, v in ficha.items() if k != "reparaciones"}
         reparar = (prompt + "\n\n" + REPARAR.replace("{JSON}", json.dumps(anterior, ensure_ascii=False))
-                   .replace("{FALLOS}", "\n".join(f"- {x}" for x in fallos)))
+                   .replace("{FALLOS}", "\n".join(f"- {x}" for x in avisos)))
         resp = preguntar(reparar, f"reparar-{clave_norma}-{articulo}", thinking=thinking,
                          usar_cache=usar_cache)
         n_rep = ficha["reparaciones"] + 1

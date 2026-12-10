@@ -2,8 +2,8 @@
   "articulo": "5.Trece",
   "deducciones": [
     {
-      "id": "instalacionesClimatizacionAguaCalienteRenovables",
-      "nombre": "Instalación de climatización y agua caliente sanitaria con energías renovables",
+      "id": "instalacionesClimatizacionRenovables",
+      "nombre": "Inversión en instalaciones de climatización y/o agua caliente sanitaria con energías renovables en la vivienda habitual",
       "apartados": [
         "5.Trece.1",
         "5.Trece.2",
@@ -16,28 +16,34 @@
         "tipo": "porcentual",
         "porcentaje": 5,
         "base_maxima": null,
-        "tope_individual": 280,
+        "tope_individual": null,
         "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
+        "tope_por_unidad": 280,
+        "unidad": "sujeto pasivo que cumple los requisitos de la deducción; en tributación conjunta el límite se aplica a cada contribuyente que cumpla los requisitos",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La instalación debe realizarse en la vivienda habitual del contribuyente.",
-        "Los sistemas de climatización y/o agua caliente sanitaria instalados deben emplear fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
-        "La base son las cantidades efectivamente satisfechas en el ejercicio por la totalidad de la instalación: sistema de generación, sistema de emisión térmica y sistema de captación.",
-        "El pago debe realizarse mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, a los instaladores habilitados que realicen la instalación.",
-        "No dan derecho a la deducción las cantidades satisfechas mediante entregas de dinero de curso legal.",
-        "La instalación debe estar debidamente registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI), según el Reglamento de instalaciones térmicas aprobado por Real decreto 1027/2007.",
-        "Antes de que expire el plazo para presentar la autoliquidación del período impositivo en que se sufragó la instalación debe aportarse a través de la OVI el presupuesto analizado, la factura o facturas del instalador habilitado y los justificantes de pago por la totalidad del coste.",
-        "Si la inversión la efectúa una comunidad de propietarios, debe aportarse un certificado de su representante legal con las aportaciones económicas de cada comunero; en propiedad horizontal la documentación la aporta el representante legal o persona autorizada y en vivienda unifamiliar el sujeto pasivo.",
-        "Debe constar en la declaración tributaria la referencia al código de la instalación proporcionado por la OVI en el certificado de registro.",
-        "En edificios de viviendas en propiedad horizontal de nueva construcción o en los que se sustituyan los equipos de generación térmica por otros que empleen energías renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios."
+        "La instalación se realiza en la vivienda habitual del contribuyente.",
+        "Los sistemas de climatización y/o agua caliente sanitaria emplean fuentes de energía renovables en el sentido del artículo 2 de la Directiva 2009/28/CE.",
+        "La instalación está destinada exclusivamente al autoconsumo.",
+        "La base son las cantidades efectivamente satisfechas por la totalidad de la instalación (sistema de generación, sistema de emisión térmica y sistema de captación).",
+        "El pago se realiza mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas de entidades de crédito, a instaladores habilitados; no da derecho la deducción si se paga mediante entregas de dinero de curso legal.",
+        "La instalación está registrada por el instalador habilitado en la Oficina Virtual de Industria (OVI) según el Reglamento de instalaciones térmicas aprobado por Real decreto 1027/2007, con remisión de un código de verificación al titular o empresa que la registró.",
+        "Antes de que expire el plazo de presentación de la autoliquidación del período impositivo en que se sufragó la instalación se aporta a través de la OVI el presupuesto analizado, la factura o facturas del instalador habilitado, los justificantes de pago de la totalidad del coste y, si la inversión la realiza una comunidad de propietarios, un certificado de su representante legal con las aportaciones de cada comunero.",
+        "En edificios en régimen de propiedad horizontal, la documentación la aporta el representante legal de la comunidad o persona autorizada; en vivienda unifamiliar, el propio sujeto pasivo.",
+        "Debe constar en la declaración tributaria del sujeto pasivo la referencia al código de la instalación proporcionado por la OVI en el certificado de registro.",
+        "En edificios de viviendas en propiedad horizontal de nueva construcción o con sustitución de equipos de generación térmica por otros renovables, cada propietario aplica la deducción individualmente en el porcentaje que le corresponda en la comunidad de propietarios."
       ],
       "evidencias": [
         {
@@ -45,45 +51,66 @@
           "literal": "podrán deducir en la cuota íntegra autonómica el 5 % de las cantidades satisfechas en el ejercicio"
         },
         {
-          "campo": "cuantia.tope_individual",
-          "literal": "y con un límite de 280 euros por sujeto pasivo"
+          "campo": "cuantia.tope_por_unidad",
+          "literal": "con un límite de 280 euros por sujeto pasivo"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 280 euros por sujeto pasivo se aplica una sola vez por declaración o por cada miembro de la unidad familiar en tributación conjunta.",
-          "caso": "Matrimonio que tributa conjuntamente, instala el sistema en su vivienda habitual y satisface 11.200 euros: si el tope es por declaración la deducción es 280 euros; si es por cada cónyuge, 560 euros."
-        },
-        {
-          "texto": "El texto no aclara cómo se combina el límite de 280 euros por sujeto pasivo con la aplicación individual de cada propietario de un edificio en propiedad horizontal.",
-          "caso": "Tres propietarios de un edificio que sustituyen los equipos térmicos por 30.000 euros y a uno le corresponde el 50 % del coste: no se precisa si su base es 15.000 euros con su propio tope de 280 euros o si el tope se reparte entre los comuneros."
+          "texto": "El texto fija el límite «por sujeto pasivo» sin precisar cómo se aplica en tributación conjunta; la ficha lo trata como límite por cada contribuyente que cumple los requisitos, criterio que no se deduce del literal de la norma.",
+          "caso": "Matrimonio en declaración conjunta, ambos titulares y pagadores de una instalación de 12.000 euros: con el criterio de la ficha la deducción alcanza 560 euros (280 por cada uno); si el límite se entendiera por declaración, serían 280 euros."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
+      "criterios": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "tope280PorSujetoPasivoEnTributacionConjunta",
-          "pregunta": "Si el límite de 280 euros por sujeto pasivo se agota una sola vez en la declaración conjunta o se aplica a cada miembro de la unidad familiar.",
-          "lectura_adoptada": "El tope de 280 euros opera una sola vez por declaración, también en tributación conjunta.",
-          "lectura_alternativa": "Cada cónyuge es un sujeto pasivo distinto y el tope de 280 euros se aplica a cada uno, hasta 560 euros en la declaración conjunta.",
+          "criterio": "limitePorDeclaracionEnTributacionConjunta",
+          "pregunta": "El texto fija el límite de 280 euros «por sujeto pasivo» sin aclarar si en tributación conjunta ese sujeto pasivo es la unidad familiar o cada contribuyente que cumple los requisitos.",
+          "lectura_adoptada": "En tributación conjunta el límite de 280 euros se aplica a cada contribuyente que cumpla los requisitos, de modo que el matrimonio titular y pagador acumula dos límites.",
+          "lectura_alternativa": "El sujeto pasivo es el declarante y en tributación conjunta hay un único límite de 280 euros para toda la declaración.",
           "cambios": {
-            "cuantia.tope_conjunta": 560
+            "cuantia.tope_por_unidad": null,
+            "cuantia.tope_individual": 280,
+            "cuantia.tope_conjunta": 280
           },
-          "caso": "Matrimonio que tributa conjuntamente e instala el sistema en su vivienda habitual pagando 11.200 euros: el 5 % son 560 euros, así que con el tope de la ficha la deducción es 280 euros; si el tope se aplica a cada cónyuge, la deducción es 560 euros.",
-          "rechazo": "cifras que no están en el texto: [('cuantia.tope_conjunta', 560)]"
+          "caso": "Matrimonio que declara conjuntamente y paga 12.000 euros de instalación: el 5 % son 600 euros. Con el criterio de la ficha el tope es 280 por cada uno y deducen 560 euros; si el límite se entiende por declaración, deducen 280 euros."
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no menciona la declaración conjunta ni fija un límite distinto para ella; el límite de 280 euros se anota por sujeto pasivo que cumple los requisitos"
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "El reparto «en el porcentaje que le corresponda en la comunidad de propietarios» no reparte la deducción entre contribuyentes con derecho, sino que fija la base de cada propietario según su cuota"
+    },
+    {
+      "disparador": "medios_de_pago_factura",
+      "motivo": "Los medios de pago y la factura del instalador habilitado son requisitos de la deducción, no una regla de cálculo de la cuantía"
+    },
+    {
+      "disparador": "habitantes_municipio",
+      "motivo": "No hay ningún umbral de habitantes ni referencia al municipio de residencia"
+    },
+    {
+      "disparador": "familia_numerosa_monoparental_discapacidad",
+      "motivo": "El texto no menciona familia numerosa, monoparental ni discapacidad, ni para condiciones ni para límites de renta"
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5000 } = euros 250 := by decide",
-    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5600 } = euros 280 := by decide",
-    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 5601 } = euros 280 := by decide",
-    "example : instalacionesClimatizacionAguaCalienteRenovables.importe { gasto := euros 4000, requisitos := false } = euros 0 := by decide"
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 4000 } = euros 200 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 5600 } = euros 280 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := eurosConCentimos 5600 1 } = euros 280 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 9000 } = euros 280 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 12000, unidades := 2, conjunta := true } = euros 560 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 12000, conjunta := true } = euros 280 := by decide",
+    "example : instalacionesClimatizacionRenovables.importe { gasto := euros 5000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
@@ -91,8 +118,141 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `instalacionesClimatizacionRenovables`: La ficha recoge un único tope de 280 euros por sujeto pasivo en `cuantia.tope_individual` y deja `cuantia.tope_conjunta` vacío, mientras la guía dice que en declaración conjunta ese límite se aplica a cada contribuyente que cumpla los requisitos, es decir, hasta 560 euros por declaración. La guía dice: «En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.».",
+        "- Ficha `instalacionesClimatizacionRenovables`: el ejemplo de la guía da 560.0 € y la ficha 280.0 € con {'gasto': 12000, 'unidades': 1, 'conjunta': True, 'requisitos': True, 'cotitulares': 2} («En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.»)."
+      ]
+    },
+    {
+      "ronda": 1,
+      "casos": 4,
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `instalacionesClimatizacionRenovables`: La ficha formaliza la deducción sin ninguna condición de destino, mientras la guía mantiene en el propio título que la instalación debe estar destinada exclusivamente al autoconsumo, requisito que la ficha no recoge en «condiciones» ni en «requisitos». La guía dice: «Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo»."
+      ]
+    },
+    {
+      "ronda": 2,
+      "casos": 7,
+      "coinciden": 7,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `instalacionesClimatizacionRenovables`: el ejemplo de la guía da 560 € y la ficha 280.0 € con {'gasto': 12000, 'unidades': 1, 'conjunta': True, 'requisitos': True} («El límite máximo de la deducción es de 280 euros por contribuyente. En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.»)."
+      ]
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-instalaciones-climatizacion-y_o-agua-sanitaria.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-instalaciones-climatizacion-y_o-agua-sanitaria.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [
+      {
+        "ficha": "instalacionesClimatizacionRenovables",
+        "datos": {
+          "gasto": 12000,
+          "unidades": 1,
+          "conjunta": true,
+          "requisitos": true
+        },
+        "importe": 560,
+        "cita_guia": "El límite máximo de la deducción es de 280 euros por contribuyente. En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.",
+        "obtenido": 280.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-instalaciones-climatizacion-y_o-agua-sanitaria.html",
+        "fecha": "2026-12-10",
+        "lean": "example : instalacionesClimatizacionRenovables.importe { gasto := euros 12000, conjunta := true } = euros 280 := by decide"
+      }
+    ],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "instalacionesClimatizacionRenovables",
+          "criterio": "topeEnTributacionConjunta",
+          "pregunta": "La ley fija el límite en 280 euros «por sujeto pasivo», sin aclarar si en declaración conjunta ese sujeto pasivo es la unidad familiar y el tope se agota una sola vez o si cabe aplicarlo a cada cónyuge que cumpla los requisitos.",
+          "lectura_guia": "El tope de 280 euros es por contribuyente y en declaración conjunta se aplica a cada uno de los contribuyentes que cumplan los requisitos.",
+          "lectura_otra": "El tope de 280 euros es por sujeto pasivo y, siendo la unidad familiar el sujeto pasivo en tributación conjunta, se aplica una sola vez por declaración.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.unidad": "sujeto pasivo; en tributación conjunta el sujeto pasivo es la unidad familiar y el límite de 280 euros se aplica una sola vez por declaración, sea cual sea el número de contribuyentes que cumplan los requisitos"
+          },
+          "caso": "Matrimonio en declaración conjunta que instala climatización renovable por 12.000 euros y ambos cumplen los requisitos: según la guía deducen 280 euros cada uno (560 euros en total, porque el 5 por 100 de 12.000 son 300 y quedan topados en 280 por contribuyente); según la otra lectura la declaración deduce 280 euros en total.",
+          "cita_guia": "En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "instalacionesClimatizacionRenovables",
+          "criterio": "incompatibilidadConEficienciaEnergeticaYAldeasModelo",
+          "pregunta": "La ley no dice si, sobre las mismas cantidades invertidas, esta deducción puede acumularse con otras deducciones autonómicas que gravan la misma instalación.",
+          "lectura_guia": "La deducción es incompatible, sobre las mismas cantidades invertidas, con la deducción por obras de mejora de eficiencia energética en edificios de viviendas o viviendas unifamiliares y con la de adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo.",
+          "lectura_otra": "Al no prever la ley causa de incompatibilidad, el contribuyente puede aplicar esta deducción y además la de eficiencia energética sobre la misma instalación, cada una con su propio porcentaje y tope.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "Incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares y por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Instalación de 5.600 euros que cumple los requisitos de esta deducción y también los de la deducción por eficiencia energética: según la guía solo cabe deducir 280 euros (el 5 por 100 de 5.600 son 280, justo el tope) y nada por la otra vía; según la otra lectura se deducen esos 280 euros más la deducción por eficiencia energética sobre las mismas cantidades.",
+          "cita_guia": "Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas \"Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares\" y \"Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo\"."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "Criterios sin fuente AEAT: instalacionesClimatizacionRenovables.limitePorDeclaracionEnTributacionConjunta"
+    ],
+    "estado": "revisado",
+    "conforme": true,
+    "objeciones": [
+      {
+        "ficha": "instalacionesClimatizacionRenovables",
+        "severidad": "media",
+        "motivo": "La ficha deja incompatible_con vacío aunque la guía AEAT declara esta deducción incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas de obras de mejora de eficiencia energética en viviendas y de adquisición/rehabilitación en proyectos de aldeas modelo."
+      },
+      {
+        "ficha": "instalacionesClimatizacionRenovables",
+        "severidad": "media",
+        "motivo": "condiciones figura vacío pese a que la norma exige requisitos sustantivos (registro en la OVI por instalador habilitado, aporte de presupuesto/facturas/justificantes de pago antes del fin del plazo de autoliquidación, pago solo mediante medios bancarios y constancia del código de instalación en la casilla 1033); no afecta a cifras ni topes, pero el cierre no puede ignorarlos."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "instalacionesClimatizacionRenovables",
+        "criterio": "limitePorDeclaracionEnTributacionConjunta",
+        "valido": true,
+        "nota": "No es una ambigüedad abierta: la guía AEAT resuelve expresamente que el límite de 280 € es por contribuyente y que en declaración conjunta aplica a cada uno que cumpla los requisitos, por lo que la lectura adoptada (dos topes de 280 €) es correcta; el criterio está mal etiquetado como 'sin fuente AEAT' porque la AEAT sí lo aclara, y los cambios propuestos (tope_individual 280 / tope_conjunta 280) son coherentes con esa fuente."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `instalacionesClimatizacionRenovables` (media): La ficha deja incompatible_con vacío aunque la guía AEAT declara esta deducción incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas de obras de mejora de eficiencia energética en viviendas y de adquisición/rehabilitación en proyectos de aldeas modelo.",
+    "[2º modelo mistral-large-4] `instalacionesClimatizacionRenovables` (media): condiciones figura vacío pese a que la norma exige requisitos sustantivos (registro en la OVI por instalador habilitado, aporte de presupuesto/facturas/justificantes de pago antes del fin del plazo de autoliquidación, pago solo mediante medios bancarios y constancia del código de instalación en la casilla 1033); no afecta a cifras ni topes, pero el cierre no puede ignorarlos.",
+    "Criterio(s) sin fuente AEAT verificable: instalacionesClimatizacionRenovables.limitePorDeclaracionEnTributacionConjunta"
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "9c16d401c6a76be07d55ffea4bde2275f03a97d73cf2cf059d45ea652dcbdb2e",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

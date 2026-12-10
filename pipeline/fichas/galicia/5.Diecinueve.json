@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "subvencionesDeportistasAltoNivel",
-      "nombre": "Ayudas y subvenciones a deportistas de alto nivel",
+      "nombre": "Deducción por ayudas y subvenciones recibidas por deportistas de alto nivel",
       "apartados": [
         "5.Diecinueve.1",
         "5.Diecinueve.2"
@@ -12,29 +12,32 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "tipo_medio",
-        "tope": null
+        "tope": null,
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente integra en la base imponible general el importe de la subvención o ayuda pública.",
-        "La subvención o ayuda procede de la Administración general de la Comunidad Autónoma de Galicia o de las restantes entidades del sector público autonómico.",
-        "La subvención o ayuda se concede para el desarrollo de la actividad deportiva.",
-        "La actividad deportiva no genera rendimientos de actividades económicas.",
-        "El contribuyente tiene reconocida la condición de deportista de alto nivel mediante resolución del órgano superior de la Administración general de la Comunidad Autónoma con competencias en materia de deporte."
+        "La subvención o ayuda pública debe proceder de la Administración general de la Comunidad Autónoma de Galicia o de las restantes entidades del sector público autonómico.",
+        "La subvención o ayuda debe haberse obtenido para el desarrollo de la actividad deportiva.",
+        "El contribuyente debe integrar el importe de la subvención o ayuda en la base imponible general.",
+        "La actividad deportiva no puede generar rendimientos de actividades económicas.",
+        "El contribuyente debe tener reconocida la condición de deportista de alto nivel según resolución del órgano superior de la Administración general de la Comunidad Autónoma con competencias en materia de deporte."
       ],
       "evidencias": [],
       "dudas": [
         {
-          "texto": "El texto dice «los tipos medios de gravamen» en plural sin precisar si son el estatal, el autonómico o la suma de ambos.",
-          "caso": "Con una subvención de 10.000 euros y una base liquidable de 40.000, aplicar el tipo medio estatal, el autonómico o su suma da importes de deducción distintos."
-        },
-        {
-          "texto": "No queda claro si el importe al que se aplican los tipos medios es el de la subvención bruta o el que finalmente queda en la base liquidable tras las reducciones.",
-          "caso": "Subvención de 10.000 euros integrada en la base imponible general, con reducciones que dejan la base liquidable general en 8.000 euros: aplicar el tipo medio sobre 10.000 o sobre 8.000 cambia la deducción."
+          "texto": "El texto no concreta qué tipos medios de gravamen deben aplicarse (estatal, autonómico o ambos) ni cómo se determina el importe de la subvención o ayuda en la base liquidable.",
+          "caso": "Una subvención de 10.000 euros integrada en la base imponible general con base liquidable distinta puede dar una deducción distinta según se aplique el tipo medio autonómico, el estatal o la media de ambos, y según se tome el importe íntegro de la subvención o su parte proporcional en la base liquidable."
         }
       ],
       "criterios": [],
@@ -42,39 +45,28 @@
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "tiposMediosEstatalYAutonomico",
-          "pregunta": "El texto no dice si «los tipos medios de gravamen» son el estatal, el autonómico o la suma de ambos.",
-          "lectura_adoptada": "El plural se refiere a los dos tipos medios, estatal y autonómico, y la deducción se calcula aplicando su suma al importe de la subvención.",
-          "lectura_alternativa": "Al tratarse de una deducción de la cuota íntegra autonómica, se aplica únicamente el tipo medio de gravamen autonómico.",
+          "criterio": "tiposMediosYParteDeLaSubvencionEnBaseLiquidable",
+          "pregunta": "El texto no aclara si «los tipos medios de gravamen» son solo el autonómico, solo el estatal o la suma de ambos, ni si el importe sobre el que se aplican es la subvención íntegra o únicamente la parte de ella que queda en la base liquidable.",
+          "lectura_adoptada": "Se aplica únicamente el tipo medio autonómico al importe íntegro de la subvención, sin ningún prorrateo por base liquidable.",
+          "lectura_alternativa": "Se aplica la suma de los tipos medios de gravamen estatal y autonómico a la parte de la subvención que efectivamente queda en la base liquidable, una vez descontadas las reducciones.",
           "cambios": {
-            "cuantia.tipo": "tipo_medio_autonomico"
+            "cuantia.tipo": "tipo_medio_estatal_y_autonomico",
+            "se_prorratea": true
           },
-          "caso": "Con una subvención de 10.000 euros, un tipo medio estatal del 12 % y uno autonómico del 10 %, la ficha da 2.200 euros (22 % de 10.000) y la otra lectura 1.000 euros (10 % de 10.000).",
+          "caso": "Subvención de 10.000 euros con base imponible general de 40.000 y base liquidable de 30.000. Con la lectura adoptada, suponiendo un tipo medio autonómico del 18%, la deducción es de 1.800 euros. Con la alternativa, sumando el 18% autonómico y un 12% estatal y aplicándolos solo a los 7.500 euros de subvención que quedan en la base liquidable, la deducción es de 2.250 euros.",
           "rechazo": "los cambios no dejan una ficha legible"
-        },
-        {
-          "duda": 1,
-          "cambia_resultado": true,
-          "criterio": "importeEnBaseLiquidable",
-          "pregunta": "El texto no aclara si el importe sobre el que se aplican los tipos medios es la subvención bruta o la parte que queda en la base liquidable tras las reducciones.",
-          "lectura_adoptada": "Se aplican los tipos medios al importe bruto de la subvención integrado en la base imponible general.",
-          "lectura_alternativa": "Se aplican los tipos medios al importe de la subvención que efectivamente queda en la base liquidable, ya minorado por las reducciones.",
-          "cambios": {
-            "cuantia.base": "importe_en_base_liquidable"
-          },
-          "caso": "Subvención de 10.000 euros y base liquidable general de 8.000 euros: con un tipo medio del 20 %, la ficha deduce 2.000 euros y la otra lectura 1.600 euros.",
-          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 5000, baseImponible := euros 32000, tipoMedioPB := 1550 } = euros 775 := by decide",
-    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 8000, baseImponible := euros 45000, tipoMedioPB := 2000, requisitos := false } = euros 0 := by decide",
-    "example : subvencionesDeportistasAltoNivel.importe { gasto := eurosConCentimos 733 33, baseImponible := euros 21000, tipoMedioPB := 1550 } = eurosConCentimos 113 66 := by decide",
-    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 12000, baseImponible := euros 38000, tipoMedioPB := 1875, conjunta := true } = euros 2250 := by decide"
+    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 10000, baseImponible := euros 60000, tipoMedioPB := 1550 } = euros 1550 := by decide",
+    "example : subvencionesDeportistasAltoNivel.importe { gasto := eurosConCentimos 4500 50, baseImponible := euros 32000, tipoMedioPB := 2235 } = eurosConCentimos 1005 86 := by decide",
+    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 20000, baseImponible := euros 85000, tipoMedioPB := 1800, requisitos := false } = euros 0 := by decide",
+    "example : subvencionesDeportistasAltoNivel.importe { gasto := euros 12000, baseImponible := euros 54000, tipoMedioPB := 1975, conjunta := true } = euros 2370 := by decide"
   ],
   "ciclo": [
     {
@@ -82,8 +74,34 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-deportistas-alto-nivel.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-deportistas-alto-nivel.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [],
+    "rechazados": []
+  },
+  "control_segundo_modelo": null,
+  "prioridad_alta": [],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "675f93e80bbd4e9dc1e52fcea6c4beda0a8d5b083756e9e8eb4be2c8183ea2c5",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

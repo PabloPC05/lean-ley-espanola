@@ -3,12 +3,13 @@
   "deducciones": [
     {
       "id": "obrasMejoraEficienciaEnergetica",
-      "nombre": "Obras de mejora de eficiencia energética: 15 % de la inversión",
+      "nombre": "Obras de mejora de eficiencia energética en viviendas (15 % de la inversión)",
       "apartados": [
         "5.Dieciocho.1",
         "5.Dieciocho.2",
         "5.Dieciocho.3",
-        "5.Dieciocho.4"
+        "5.Dieciocho.4",
+        "5.Dieciocho.5"
       ],
       "encaja": true,
       "motivo_no_encaja": null,
@@ -19,29 +20,40 @@
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": null,
+        "unidad": "sujeto pasivo (la base de la deducción no puede exceder de 9.000 euros por sujeto pasivo)",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
-      "se_prorratea": false,
+      "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [
+        "inversionInstalacionesClimatizacionAguasCalientesRenovables",
+        "adquisicionRehabilitacionViviendasAldeasModelo"
+      ],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La deducción se practica en el ejercicio en que se finalice la obra de mejora de eficiencia energética del inmueble de uso residencial vivienda.",
+        "Las obras deben ejecutarse en inmuebles de uso residencial vivienda y finalizarse en el ejercicio en que se aplica la deducción.",
         "Las obras deben disponer de los permisos, autorizaciones o títulos habilitantes correspondientes.",
-        "Las obras deben mejorar el comportamiento energético reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas o incorporando equipos que utilicen fuentes de energía renovable, con el objeto principal de subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.",
-        "La base son las cantidades efectivamente satisfechas en las obras mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito; en ningún caso dan derecho las cantidades satisfechas mediante entregas de dinero de curso legal.",
-        "Antes de que expire el plazo para presentar la autoliquidación del período en que se finalice la obra debe presentarse, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, el certificado de eficiencia energética del edificio inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.",
-        "Debe presentarse también un informe firmado por un técnico competente que justifique el salto de letra conseguido, la totalidad de las facturas de las obras y los justificantes de pago de esas facturas.",
-        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo; en edificios en régimen de propiedad horizontal la aporta el representante legal de la comunidad de propietarios, adjuntando certificado de las aportaciones económicas de cada comunero.",
-        "Debe constar en la declaración tributaria del sujeto pasivo el número de inscripción del certificado de eficiencia energética tras la reforma, proporcionado por el Registro en la etiqueta de eficiencia energética del inmueble.",
+        "Las obras deben mejorar el comportamiento energético de la edificación reduciendo la demanda energética, mejorando el rendimiento de las instalaciones térmicas o incorporando equipos que utilicen fuentes de energía renovable.",
+        "Las obras deben tener por objeto principal subir una letra en la escala de calificación energética de emisiones de CO2 y en la escala de consumo de energía primaria no renovable.",
+        "La base son las cantidades efectivamente satisfechas en las obras, pagadas mediante tarjeta de crédito o débito, transferencia bancaria, cheque nominativo o ingreso en cuentas en entidades de crédito; no dan derecho las cantidades satisfechas en dinero de curso legal.",
+        "Antes de que expire el plazo de presentación de la autoliquidación del periodo impositivo en que finalice la obra debe presentarse, a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de Galicia, el certificado de eficiencia energética del edificio una vez ejecutadas las obras, inscrito en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.",
+        "Debe presentarse también un informe firmado por un técnico competente que justifique el salto de letra conseguido con las mejoras, según el modelo del Registro.",
+        "Deben presentarse la totalidad de las facturas de las obras y las relativas a la obtención del certificado de eficiencia energética, así como los justificantes de pago de esas facturas.",
+        "En vivienda unifamiliar la documentación la aporta el sujeto pasivo; en edificios en régimen de propiedad horizontal la aporta el representante legal de la comunidad de propietarios, que además adjunta certificado de las aportaciones económicas de cada comunero.",
+        "Debe constar en la declaración tributaria del sujeto pasivo el número de inscripción del certificado de eficiencia energética tras la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.",
         "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "El 15 % de las cantidades totales invertidas"
+          "literal": "El 15 % de las cantidades totales invertidas."
         },
         {
           "campo": "cuantia.base_maxima",
@@ -50,94 +62,173 @@
       ],
       "dudas": [
         {
-          "texto": "El texto limita la base a 9.000 € «por sujeto pasivo» pero no aclara cómo se aplica esa expresión en tributación conjunta.",
-          "caso": "Matrimonio en gananciales que tributa conjuntamente y paga la obra con cargo al patrimonio común: ¿la base máxima es 9.000 € en total o 9.000 € por cada cónyuge?"
+          "texto": "El texto anuda la deducción al ejercicio en que se finaliza la obra, pero no aclara si la base son solo las cantidades satisfechas en ese ejercicio o todas las invertidas en la obra con independencia de la anualidad en que se pagaron.",
+          "caso": "Obra de 20.000 euros pagados 10.000 en 2025 y 10.000 en 2026, finalizada en 2026: con base de todas las cantidades la deducción de 2026 es 1.350 euros (15 % de 9.000); si solo cuentan los pagos de 2026, la base es 10.000 y la deducción 1.500 euros."
+        },
+        {
+          "texto": "El artículo solo declara la incompatibilidad con la deducción por climatización y/o agua caliente sanitaria con renovables; la guía de la AEAT añade la incompatibilidad con la deducción por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo, extremo que no figura en este texto.",
+          "caso": "Contribuyente que instala climatización renovable y además ejecuta obras de eficiencia energética en la misma vivienda: según el artículo solo hay incompatibilidad por las instalaciones de climatización; según la guía también la hay si el gasto se imputa al proyecto de aldea modelo."
+        },
+        {
+          "texto": "El texto no precisa cómo se reparte el 15 % entre los cotitulares de una vivienda o entre los comuneros de un edificio en propiedad horizontal, aunque exige certificado de aportaciones de cada comunero.",
+          "caso": "Vivienda al 50 % entre dos contribuyentes con obra de 12.000 euros: no se dice si cada uno deduce 900 euros (15 % de su 50 % de la base de 9.000) o si uno solo aplica el límite íntegro de 9.000 euros."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
+      "criterios": [
         {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "limiteBasePorSujetoPasivoEnTributacionConjunta",
-          "pregunta": "El texto dice «9.000 € por sujeto pasivo» pero no aclara si ese límite se duplica cuando los cónyuges tributan conjuntamente.",
-          "lectura_adoptada": "La ficha toma 9.000 € como base máxima única de la declaración, también en tributación conjunta, porque el límite se anuda al sujeto pasivo que declara.",
-          "lectura_alternativa": "Cada cónyuge es un sujeto pasivo distinto, de modo que el límite de 9.000 € se aplica a cada uno y la base máxima de la declaración conjunta llega a 18.000 €.",
+          "criterio": "prorrateoBasePorTitularidad",
+          "pregunta": "¿La base del 15 % es todo lo efectivamente satisfecho por el contribuyente o solo la parte proporcional a su porcentaje de titularidad en el inmueble?",
+          "lectura_adoptada": "La base no puede exceder del resultado de aplicar el porcentaje de titularidad en el inmueble al importe total invertido, además del límite de 9.000 €. (la de la AEAT)",
+          "lectura_alternativa": "La base es la totalidad de las cantidades efectivamente satisfechas por el contribuyente, con el único límite de 9.000 € por sujeto pasivo, porque la ley solo prorratea expresamente en la letra b).",
           "cambios": {
-            "cuantia.tope_individual": 9000
+            "se_prorratea": false
           },
-          "caso": "Matrimonio en gananciales que tributa conjuntamente y paga con el patrimonio común 20.000 € de obra: con la lectura de la ficha deduce el 15 % de 9.000 € = 1.350 €; con la lectura alternativa deduce el 15 % de 18.000 € = 2.700 €.",
-          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
+          "caso": "Dos cotitulares al 50 % de una vivienda invierten 12.000 € en las obras: con la guía cada uno deduce el 15 % de 6.000 € = 900 €; con la otra lectura cada uno deduce el 15 % de 9.000 € = 1.350 €.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «La base de la deducción será el importe de las cantidades efectivamente satisfechas por el contribuyente (con el límite de 9.000 euros por contribuyente), sin q» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+          "fuente_fecha": "2026-12-10"
         }
       ]
     },
     {
-      "id": "honorariosYTasasCertificadoEficienciaEnergetica",
-      "nombre": "Honorarios y tasas del certificado de eficiencia energética",
+      "id": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+      "nombre": "Honorarios del certificado de eficiencia energética y tasas de inscripción",
       "apartados": [
         "5.Dieciocho.1",
         "5.Dieciocho.3",
-        "5.Dieciocho.4"
+        "5.Dieciocho.4",
+        "5.Dieciocho.5"
       ],
-      "encaja": false,
-      "motivo_no_encaja": "La cuantía es el coste efectivo de los honorarios del certificado y de las tasas de inscripción, no un porcentaje de un gasto, ni un importe fijo por unidad, ni un tipo medio: el texto solo fija un límite único de 150 €, sin porcentaje ni importe de partida expresable con las reglas de cuantía.",
+      "encaja": true,
+      "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "fija",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "por_unidad": null,
-        "tope": 150,
-        "tope_por_unidad": null,
-        "tope_cuota_porcentaje": null,
-        "unidad": "coste de los honorarios del certificado y de las tasas de inscripción en el Registro, con límite único prorrateado según el porcentaje de titularidad de la vivienda"
+        "por_unidad": 150,
+        "importe_base": null,
+        "tope": null,
+        "unidad": "certificado de eficiencia energética con su inscripción independiente en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia; el importe de 150 euros es el límite único por certificado e inscripción, que se prorratea entre los titulares según su porcentaje de titularidad",
+        "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
-      "se_prorratea": false,
+      "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [
+        "inversionInstalacionesClimatizacionAguasCalientesRenovables",
+        "adquisicionRehabilitacionViviendasAldeasModelo"
+      ],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "Se deduce el coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble.",
-        "Se deducen también las tasas relacionadas con la inscripción de ese certificado en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
-        "El límite se prorratea en función del porcentaje de titularidad de la vivienda.",
-        "La deducción se practica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.",
-        "Debe acreditarse la documentación prevista para la deducción por las obras, incluida la relativa a la obtención del certificado de eficiencia energética, presentada en plazo a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de Galicia.",
-        "Debe constar en la declaración tributaria el número de inscripción del certificado de eficiencia energética tras la reforma.",
+        "Se deduce el coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble; el texto no expresa un porcentaje, solo el límite único de 150 euros.",
+        "Se deducen también las tasas relacionadas con la inscripción de ese certificado en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.",
+        "El certificado debe acreditar el salto de letra en la calificación energética del inmueble, estar inscrito en el Registro y acompañarse de informe de técnico competente, facturas y justificantes de pago presentados antes de que expire el plazo de autoliquidación del periodo impositivo en que finalice la obra.",
+        "Debe constar en la declaración el número de inscripción del certificado de eficiencia energética tras la reforma en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia.",
+        "En edificios en régimen de propiedad horizontal la documentación la aporta el representante legal de la comunidad de propietarios, que además adjunta certificado de las aportaciones económicas de cada comunero.",
         "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."
       ],
       "evidencias": [
         {
-          "campo": "cuantia.tope",
-          "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda"
+          "campo": "cuantia.por_unidad",
+          "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda."
+        },
+        {
+          "campo": "se_prorratea",
+          "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda."
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no fija un porcentaje: se deduce el coste efectivo de honorarios y tasas con un tope, y no aclara si ese coste forma además parte de las «cantidades totales invertidas» de la letra a).",
-          "caso": "Factura de honorarios del certificado de 400 € en una obra de 8.000 €: con titularidad única, ¿la base de la letra a) es 8.000 € y además se deducen 150 €, o los 400 € se suman a la base del 15 % y se duplican?"
+          "texto": "El texto no fija un porcentaje del coste de los honorarios y tasas: describe la deducción como el propio coste con un límite único de 150 euros, de modo que la ficha se formaliza como importe fijo de 150 euros por certificado e inscripción y no admite expresar que, si el coste es menor, la deducción se reduce a ese coste.",
+          "caso": "Honorarios de 100 euros y tasas de 20 euros en una vivienda de titular único: el texto permite deducir 120 euros (el coste satisfecho), mientras que una ficha de importe fijo de 150 euros por certificado daría 150 euros."
         },
         {
-          "texto": "El texto ordena prorratear el límite por el porcentaje de titularidad, pero no dice cómo se combina ese prorrateo con la tributación conjunta.",
-          "caso": "Vivienda al 50 % entre dos cónyuges que tributan conjuntamente: ¿el tope aplicable es 150 € o 75 €?"
+          "texto": "El texto ordena prorratear el límite en función del porcentaje de titularidad, no por partes iguales entre los contribuyentes con derecho.",
+          "caso": "Dos cotitulares al 50 % con honorarios de 200 euros: cada uno deduce 75 euros (mitad de los 150 de límite único); con un reparto por partes iguales entre titulares al 90/10 el resultado difiere si uno de ellos no presenta declaración."
+        },
+        {
+          "texto": "El texto no aclara si el límite de 150 euros se pierde en la parte que corresponde a un cotitular que no aplica la deducción o si el titular que sí deduce puede absorberla.",
+          "caso": "Tres comuneros al 33,33 % con honorarios de 300 euros y solo uno de ellos presenta declaración: no se sabe si deduce 50 euros (su tercio del límite) o los 150 euros íntegros."
+        },
+        {
+          "texto": "El artículo solo declara la incompatibilidad con la deducción por climatización y/o agua caliente sanitaria con renovables; la guía de la AEAT añade la incompatibilidad con la deducción por adquisición y rehabilitación de viviendas en proyectos de aldeas modelo, extremo que no figura en este texto.",
+          "caso": "Comunidad de propietarios que ejecuta las obras de eficiencia energética y también obra de rehabilitación acogida a aldeas modelo: según el artículo no hay incompatibilidad expresa entre ambas; según la guía no pueden aplicarse sobre las mismas cantidades invertidas."
         }
       ],
-      "criterios": []
+      "criterios": [
+        {
+          "criterio": "limitePorCertificadoIndependiente",
+          "pregunta": "¿El límite único de 150 € es uno por contribuyente y ejercicio o uno por cada certificado con su inscripción independiente?",
+          "lectura_adoptada": "Hay un límite de 150 € por cada certificado con su inscripción independiente: dos viviendas con dos certificados generan dos límites de 150 €. (la de la AEAT)",
+          "lectura_alternativa": "El límite es único de 150 € por contribuyente y ejercicio, con independencia del número de certificados e inscripciones.",
+          "cambios": {
+            "cuantia": {
+              "tipo": "fija",
+              "por_unidad": 150,
+              "importe_base": null,
+              "tope": 150,
+              "unidad": "certificado de eficiencia energética con su inscripción independiente en el Registro de Certificados de Eficiencia Energética de Edificios de Galicia; el importe de 150 euros es el límite único por certificado e inscripción, que se prorratea entre los titulares según su porcentaje de titularidad",
+              "tope_cuota_porcentaje": null
+            }
+          },
+          "caso": "Dos viviendas con dos certificados e inscripciones independientes y 300 € de honorarios: según la guía se deducen 300 € (150 € + 150 €); según la otra lectura solo se deducen 150 €.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspo» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+          "fuente_fecha": "2026-12-10"
+        }
+      ],
+      "criterios_rechazados": [
+        {
+          "duda": 0,
+          "cambia_resultado": true,
+          "criterio": "costeEfectivoConTopeUnico",
+          "pregunta": "Si la deducción es el 100 % del coste de honorarios y tasas con techo de 150 euros, o directamente 150 euros fijos por certificado e inscripción.",
+          "lectura_adoptada": "Importe fijo de 150 euros por certificado con su inscripción, prorrateado entre los titulares, sin bajar al coste cuando este es menor.",
+          "lectura_alternativa": "100 % del coste efectivamente satisfecho en honorarios y tasas, con los 150 euros como límite único por certificado e inscripción.",
+          "cambios": {
+            "cuantia.tipo": "porcentaje",
+            "cuantia.porcentaje": 100,
+            "cuantia.por_unidad": null,
+            "cuantia.tope_por_unidad": 150
+          },
+          "caso": "Honorarios de 100 euros y tasas de 20 euros en vivienda de titular único: la ficha da 150 euros; leyendo el texto, que dice «el coste de los honorarios… así como las tasas… con un límite único de 150 €», se deducen 120 euros.",
+          "rechazo": "los cambios no dejan una ficha legible"
+        }
+      ]
     }
   ],
-  "apartados_no_formalizados": [
+  "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
     {
-      "apartado": "5.Dieciocho.5",
-      "motivo": "solo establece una incompatibilidad con otra deducción, sin cuantía, base ni límite que formalizar"
+      "disparador": "medios_de_pago_factura",
+      "motivo": "El apartado 2 exige tarjeta, transferencia, cheque nominativo o ingreso en cuenta y excluye el dinero de curso legal, y el apartado 3 exige facturas y justificantes de pago, pero son requisitos de prueba del gasto y no crean ninguna regla de cálculo."
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no distingue entre tributación individual y conjunta: el límite de 9.000 euros es por sujeto pasivo y el de 150 euros por certificado e inscripción, sin cifra distinta para la unidad familiar."
+    },
+    {
+      "disparador": "prorrateo",
+      "motivo": "El límite de 150 euros se prorratea en función del porcentaje de titularidad de la vivienda, no por partes iguales entre los contribuyentes con derecho; se recoge en la unidad de la cuantía y en la ficha, pero no genera un reparto igualitario entre declarantes."
+    },
+    {
+      "disparador": "familia_numerosa",
+      "motivo": "El texto no menciona familia numerosa ni categoría especial: no hay límite de renta ni cuantía que incrementar por ese colectivo."
     }
   ],
-  "reparaciones": 1,
+  "reparaciones": 2,
   "casos_ciegos": [
-    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 9000, baseImponible := euros 42000 } = euros 1350 := by decide",
-    "example : obrasMejoraEficienciaEnergetica.importe { gasto := eurosConCentimos 9000 1, baseImponible := euros 42000 } = euros 1350 := by decide",
-    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 5000, baseImponible := euros 300000, conjunta := true } = euros 750 := by decide",
-    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 7000, baseImponible := euros 55000, requisitos := false } = euros 0 := by decide"
+    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 9000 } = euros 1350 := by decide",
+    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 12000 } = euros 1350 := by decide",
+    "example : obrasMejoraEficienciaEnergetica.importe { gasto := euros 8000, requisitos := false } = euros 0 := by decide",
+    "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { gasto := euros 150 } = euros 150 := by decide",
+    "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { gasto := eurosConCentimos 210 50 } = euros 150 := by decide",
+    "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { gasto := euros 380, unidades := 2 } = euros 300 := by decide",
+    "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { gasto := euros 120, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
@@ -145,8 +236,271 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `obrasMejoraEficienciaEnergetica`: La ficha solo recoge el 15 % con base máxima de 9.000 € y omite por completo la deducción del 100 % de honorarios del certificado y tasas de inscripción con límite único de 150 € prorrateado por titularidad, que la guía sí recoge como segunda cuantía de la deducción. La guía dice: «El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.».",
+        "- Ficha `obrasMejoraEficienciaEnergetica`: La ficha no recoge ninguna incompatibilidad, y la guía la declara incompatible sobre las mismas cantidades invertidas con la deducción por climatización y/o agua caliente sanitaria con renovables y además con la deducción por adquisición y rehabilitación en proyectos de aldeas modelo, extremo este que no figura en el artículo. La guía dice: «Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas \"Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo\" y \"Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo\".».",
+        "- Ficha `obrasMejoraEficienciaEnergetica`: el ejemplo de la guía da 150 € y la ficha 30.0 € con {'gasto': 200, 'cotitulares': 1} («El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.»).",
+        "- Ficha `obrasMejoraEficienciaEnergetica`: el ejemplo de la guía da 300 € y la ficha 90.0 € con {'gasto': 600, 'unidades': 2} («Sin embargo, si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspondiente Registro, cada uno tendrá su propio límite de 150 euros.»)."
+      ]
+    },
+    {
+      "ronda": 1,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La ficha deja se_prorratea en false (y su requisito dice lo contrario), mientras que la guía configura los 150 € como límite único por certificado e inscripción que se reparte entre todos los comuneros según su porcentaje de titularidad. La guía dice: «El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.»."
+      ]
+    },
+    {
+      "ronda": 2,
+      "casos": 9,
+      "coinciden": 7,
+      "discrepan": 2,
+      "veredictos": [
+        {
+          "deduccion": "obrasMejoraEficienciaEnergetica",
+          "datos": {
+            "gasto": 14000,
+            "unidades": 2,
+            "conjunta": true
+          },
+          "esperado": 2100,
+          "obtenido": 1350.0,
+          "veredicto": "ficha",
+          "motivo": "El texto fija el límite de 9.000 € «por sujeto pasivo», no por declaración ni por vivienda: con dos sujetos pasivos en declaración conjunta el tope es 18.000 €, la base de 14.000 € no lo alcanza y la deducción es el 15 % de 14.000 = 2.100 €. La ficha mete ese límite como base_maxima global, que recorta la base a 9.000 € y produce 1.350 €.",
+          "correccion": "Poner \"base_maxima\": null y \"base_maxima_por_unidad\": 9000 (la unidad ya declarada es «sujeto pasivo»), de modo que el tope sea 9.000 × unidades (18.000 con unidades=2) y la cuantía salga 15 % × 14.000 = 2.100 €. se_prorratea debe seguir en false (el prorrateo por titularidad solo afecta al límite de 150 € de honorarios y tasas de la letra b), que además conviene añadir como componente aparte del importe fijo si se quiere formalizar completa."
+        },
+        {
+          "deduccion": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+          "datos": {
+            "gasto": 90,
+            "unidades": 1
+          },
+          "esperado": 90,
+          "obtenido": 150.0,
+          "veredicto": "ficha",
+          "motivo": "El texto dice «el coste de los honorarios… así como las tasas…, con un límite único de 150 €»: se deduce el gasto realmente satisfecho (90 €) y los 150 € son solo un techo, no una cuantía fija. La ficha lo ha modelado como importe fijo de 150 por unidad, por lo que deduzca 150 aunque el coste sea menor.",
+          "correccion": "En `cuantia`: poner `tipo: \"porcentaje\"` con `porcentaje: 100` (coste íntegro de honorarios y tasas), `por_unidad: null`, `importe_base: null`, y `base_maxima_por_unidad: 150` (límite único por certificado e inscripción, prorrateable). Mantener `se_prorratea: true` y `reparto_ejercicios: 1`."
+        }
+      ],
+      "observaciones_guia": [
+        "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La ficha configura este concepto como una cuantía fija de 150 € por certificado e inscripción, mientras que la guía deduce el 100 % del coste real de honorarios y tasas con el límite máximo de 150 € (si el coste es de 80 € se deducen 80 €, no 150 €). La guía dice: «El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.».",
+        "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: el ejemplo de la guía da 150 € y la ficha 75.0 € con {'gasto': 150, 'unidades': 1, 'compartida': True} («El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.»)."
+      ]
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "que": "La ficha configura este concepto como una cuantía fija de 150 € por certificado e inscripción, mientras que la guía deduce el 100 % del coste real de honorarios y tasas con el límite máximo de 150 € (si el coste es de 80 € se deducen 80 €, no 150 €).",
+        "cita_guia": "El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "que": "La ficha declara la deducción incompatible solo con la deducción por instalaciones de climatización y/o ACS que empleen energías renovables, mientras que la guía añade una segunda incompatibilidad (adquisición y rehabilitación de viviendas en aldeas modelo) y acota la incompatibilidad a las mismas cantidades invertidas; la ficha de honorarios arrastra el mismo requisito.",
+        "cita_guia": "Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas \"Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo\" y \"Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo\".",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "datos": {
+          "gasto": 150,
+          "unidades": 1,
+          "compartida": true
+        },
+        "importe": 150,
+        "cita_guia": "El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.",
+        "obtenido": 75.0,
+        "estado": "DISCREPA",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+        "fecha": "2026-12-10",
+        "lean": "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { gasto := euros 150, compartida := true } = euros 75 := by decide"
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "datos": {
+          "unidades": 2,
+          "compartida": false
+        },
+        "importe": 300,
+        "cita_guia": "si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspondiente Registro, cada uno tendrá su propio límite de 150 euros.",
+        "obtenido": 300.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/obras-mejora-eficiencia-energetica-edificios-viviendas.html",
+        "fecha": "2026-12-10",
+        "lean": "example : obrasMejoraEficienciaEnergeticaCertificadoHonorarios.importe { unidades := 2 } = euros 300 := by decide"
+      }
+    ],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "criterio": "sujetoQuePuedeDeducir",
+          "pregunta": "¿Puede deducir cualquier contribuyente que pague las obras (usufructuario, arrendatario) o solo quien es propietario del inmueble?",
+          "lectura_guia": "Solo el titular del pleno dominio o el nudo propietario que satisfaga el importe de las obras; ni el usufructuario ni el arrendatario, aunque paguen todo o parte.",
+          "lectura_otra": "Cualquier contribuyente que satisfaga efectivamente las cantidades, sea cual sea su título sobre el inmueble, ya que la ley solo exige que sean cantidades efectivamente satisfechas.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "Solo puede aplicar la deducción el titular del pleno dominio o el nudo propietario del inmueble que satisfaga el importe de las obras; no el usufructuario ni el arrendatario, aunque satisfagan la totalidad o parte del importe."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Un usufructuario paga 9.000 € de obras en la vivienda: según la guía deduce 0 € y solo el nudo propietario deduce 1.350 €; según la otra lectura el usufructuario deduce 1.350 €.",
+          "cita_guia": "La deducción solo es aplicable por el titular del pleno dominio o por el nudo propietario del inmueble que satisfaga el importe de las obras, no pudiendo aplicarla el usufructuario del inmueble ni el arrendatario, aunque satisfagan la totalidad o una parte del importe de las obras."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "criterio": "titularidadDeLaFactura",
+          "pregunta": "¿Basta acreditar el pago de las obras o hay que ser la persona a cuyo favor se expide la factura?",
+          "lectura_guia": "Solo aplica la deducción quien figura en la factura (salvo en propiedad horizontal) y, en comunidad de bienes o gananciales, se imputa a quien figura en la factura salvo prueba de pago con cargo a los comuneros o a la sociedad.",
+          "lectura_otra": "Basta acreditar el pago con los justificantes, aunque la factura se expida a nombre de otro cotitular o de la comunidad.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "La deducción solo la aplica la persona a cuyo favor se expidan las facturas, salvo en edificios en régimen de propiedad horizontal; en comunidad de bienes o sociedad legal de gananciales se imputa a quien figure en la factura salvo prueba de pago con cargo a los comuneros o a la sociedad."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Comunidad de bienes de dos comuneros con factura de 9.000 € a nombre de uno solo: según la guía ese comunero deduce 1.350 € y el otro 0 €; según la otra lectura cada uno deduce 675 € por su cuota.",
+          "cita_guia": "La justificación de las cantidades satisfechas por el contribuyente ha de realizarse mediante las facturas correspondientes a las obras realizadas y solo podrá aplicar la deducción la persona en cuyo favor se expidan, salvo en el caso de edificios en régimen de propiedad horizontal."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "criterio": "ambitoUsoResidencialVivienda",
+          "pregunta": "¿Qué usos del inmueble quedan dentro de «inmuebles de uso residencial vivienda» a efectos de la deducción?",
+          "lectura_guia": "Vale la vivienda habitual, la segunda residencia, la alquilada (salvo que las rentas tributen como actividad económica) e incluso la desocupada; quedan fuera despachos profesionales e inmuebles para actividad económica.",
+          "lectura_otra": "Cabe cualquier inmueble del contribuyente en el que se ejecuten las obras, incluidos despachos profesionales y locales afectos a actividad económica, ya que la ley no detalla los usos admitidos.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "El inmueble debe tener finalidad residencial: vivienda habitual, segunda residencia, alquilada para esos fines (salvo que las rentas tributen como actividad económica) o desocupada; quedan fuera los despachos profesionales y los inmuebles para el ejercicio de una actividad económica."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Obras por 9.000 € en un piso alquilado cuyas rentas tributan como actividad económica: según la guía la deducción es 0 €; según la otra lectura sería de 1.350 €.",
+          "cita_guia": "Se entiende por vivienda la edificación destinada a la residencia de las personas físicas. Por lo tanto, el inmueble sobre el que se aplique tendrá que tener dicha finalidad, pudiendo ser vivienda habitual, segunda residencia, estar alquilado para cualquiera de dichos fines salvo que las rentas percibidas por dicho alquiler tributen como actividad económica, e incluso estar desocupada pese a tener esa finalidad, quedando por tanto fuera del ámbito objetivo de la misma, los despachos profesionales o los inmuebles para el ejercicio de una actividad económica."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "criterio": "limitePorContribuyenteEnDeclaracionConjunta",
+          "pregunta": "¿El límite de 9.000 € de la base se aplica a cada contribuyente o una sola vez por declaración cuando la tributación es conjunta?",
+          "lectura_guia": "El límite es de 9.000 € por contribuyente, de modo que cada cónyuge de una declaración conjunta dispone de su propio límite.",
+          "lectura_otra": "El límite es de 9.000 € por sujeto pasivo, es decir, uno solo para la declaración conjunta, tal y como dice literalmente la ley.",
+          "cambios_para_guia": {
+            "cuantia.unidad": "sujeto pasivo (la base de la deducción no puede exceder de 9.000 euros por contribuyente)"
+          },
+          "cambios_para_otra": {},
+          "caso": "Matrimonio en gananciales que declara conjuntamente y paga 18.000 € de obras: según la guía cada cónyuge deduce el 15 % de 9.000 € = 1.350 € (2.700 € en la declaración); según la otra lectura la deducción de la declaración conjunta es de 1.350 €.",
+          "cita_guia": "El 15 por 100 de las cantidades totales invertidas, con una base máxima de la deducción de 9.000 euros por contribuyente."
+        },
+        "motivo": "no cambia el importe"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "severidad": "alta",
+        "motivo": "El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true)."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "severidad": "alta",
+        "motivo": "se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "severidad": "alta",
+        "motivo": "La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "severidad": "media",
+        "motivo": "incompatible_con incluye adquisicionRehabilitacionViviendasAldeasModelo, que no consta en el art. 5.Dieciocho (el número 5 solo declara la incompatibilidad con la deducción de instalaciones de climatización/ACS renovables); la segunda incompatibilidad solo aparece en la guía AEAT, con el matiz 'sobre las mismas cantidades invertidas', que la ficha no recoge."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "severidad": "media",
+        "motivo": "Misma incompatibilidad ampliada respecto del texto legal (solo la de climatización/ACS consta en el número 5 de la ley), sin el matiz de la guía de que opera 'sobre las mismas cantidades invertidas'."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "severidad": "media",
+        "motivo": "condiciones vacío: la ley impone requisitos esenciales que la ficha no recoge — medios de pago trazables y exclusión del efectivo (núm. 2), presentación previa en el Registro de certificado inscrito, informe técnico, facturas y justificantes (núm. 3), número de inscripción en la declaración (núm. 4) y requisitos de la obra: permisos y salto de una letra en ambas escalas (núm. 1.b)."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "severidad": "media",
+        "motivo": "condiciones vacío: omite los mismos requisitos documentales y de pago de los números 2, 3 y 4, además de que la letra b) solo cubre el certificado que justifica el salto de letra y sus tasas de inscripción."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "obrasMejoraEficienciaEnergetica",
+        "criterio": "prorrateoBasePorTitularidad",
+        "valido": true,
+        "nota": "Es una ambigüedad real: la ley no aborda el prorrateo en la letra a) (solo prorratea expresamente en la b)), pero la lectura adoptada proviene de la guía AEAT y no del texto legal, el caso planteado es impreciso porque el núm. 2 ('cantidades efectivamente satisfechas') ya limita la base a lo pagado por cada contribuyente, y el cambio se_prorratea: false contradice la lectura adoptada."
+      },
+      {
+        "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+        "criterio": "limitePorCertificadoIndependiente",
+        "valido": true,
+        "nota": "Ambigüedad real: 'límite único de 150 €' no precisa si el límite es por certificado o por contribuyente y ejercicio; la lectura adoptada (un límite de 150 € por certificado e inscripción independiente, según la guía AEAT) es razonable y coherente con 'del porcentaje de titularidad de la vivienda' en singular."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (alta): El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true).",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (alta): se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley.",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (alta): La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €.",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (media): incompatible_con incluye adquisicionRehabilitacionViviendasAldeasModelo, que no consta en el art. 5.Dieciocho (el número 5 solo declara la incompatibilidad con la deducción de instalaciones de climatización/ACS renovables); la segunda incompatibilidad solo aparece en la guía AEAT, con el matiz 'sobre las mismas cantidades invertidas', que la ficha no recoge.",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (media): Misma incompatibilidad ampliada respecto del texto legal (solo la de climatización/ACS consta en el número 5 de la ley), sin el matiz de la guía de que opera 'sobre las mismas cantidades invertidas'.",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (media): condiciones vacío: la ley impone requisitos esenciales que la ficha no recoge — medios de pago trazables y exclusión del efectivo (núm. 2), presentación previa en el Registro de certificado inscrito, informe técnico, facturas y justificantes (núm. 3), número de inscripción en la declaración (núm. 4) y requisitos de la obra: permisos y salto de una letra en ambas escalas (núm. 1.b).",
+    "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (media): condiciones vacío: omite los mismos requisitos documentales y de pago de los números 2, 3 y 4, además de que la letra b) solo cubre el certificado que justifica el salto de letra y sus tasas de inscripción."
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "f0608c8580d6256c585f55180e096c06ee21d9b39553901033a8352c26afe911",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

@@ -37,6 +37,12 @@ Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del J
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [
         [{"dato": "edad", "comparacion": "menor_que", "valor": 30},
          {"dato": "grado_discapacidad", "comparacion": "desde", "valor": 33},
@@ -57,6 +63,9 @@ Responde SOLO con un objeto JSON válido (sin comentarios, sin texto fuera del J
   ],
   "apartados_no_formalizados": [
     {"apartado": "{ARTICULO}.4", "motivo": "por qué no tiene regla comprobable"}
+  ],
+  "disparadores_no_aplicables": [
+    {"disparador": "tributacion_conjunta", "motivo": "el texto fija el mismo límite para individual y conjunta"}
   ]
 }
 
@@ -64,7 +73,7 @@ Reglas de la ficha:
 
 1. `cuantia.tipo` es uno de:
    - "porcentual": un porcentaje de un gasto o inversión. Campos: porcentaje, base_maxima (base de deducción máxima), tope_individual (importe máximo de la deducción), tope_conjunta (solo si el texto da otro tope para la tributación conjunta), tope_por_unidad (si el tope es «por hijo», «por descendiente», «por persona»…), unidad.
-   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, tope (importe máximo total, o null), unidad.
+   - "fija": un importe fijo por unidad («X euros por cada hijo»). Campos: por_unidad, importe_base (solo si la norma suma un importe fijo inicial más un complemento por unidad, p. ej. «250 euros más 250 euros adicionales por cada hijo»; si no, null), tope (importe máximo total, o null), unidad. NO pongas campos de "porcentual" (porcentaje, base_maxima, tope_individual, tope_conjunta, tope_por_unidad) en una ficha fija.
    - "escala": un porcentaje que cambia según la renta. Campos: tramos (lista ordenada de {"hasta": umbral o null en el último, "incluye_umbral": bool, "porcentaje": número o null si en ese tramo no hay derecho}), base_maxima, tope.
    - "tipo_medio": la deducción es el resultado de aplicar el tipo medio (o «mediano») de gravamen a un importe (una ayuda, una subvención). Campos: tope (o null).
    En cualquier tipo, si la deducción tiene un límite en porcentaje de la cuota íntegra autonómica («hasta el límite del 15 % de la cuota íntegra autonómica»), pon ese porcentaje en `tope_cuota_porcentaje`.
@@ -75,8 +84,14 @@ Reglas de la ficha:
 4 ter. `incrementos`: cuando la cuantía de la deducción se incrementa si se cumple una condición de las del punto anterior («se incrementará en un 20 % para los residentes en municipios de menos de 5.000 habitantes», «se duplicará cuando el hijo tenga un grado de discapacidad igual o superior al 33 %»): `aumento_porcentaje` es 20 para «un 20 %», 100 para «se duplicará». Se aplican en el orden de la lista. Si el incremento depende de algo que no es uno de esos datos, la ficha no encaja.
 5. `requisitos`: las condiciones que no son cifras (convivencia, residencia, justificación documental, destino del gasto, edad…). Una por frase.
 5 bis. Topes en tributación conjunta: si el texto dice que en conjunta el máximo es «por cada contribuyente» que cumple los requisitos (o «por ejercicio y por contribuyente»), pon ese importe SOLO en `tope_por_unidad`, con `unidad: "contribuyente de la unidad familiar que cumple los requisitos"`, y deja `tope_individual` y `tope_conjunta` en null (con una sola unidad el tope es el mismo). Si da otra cifra para la conjunta, usa `tope_conjunta`. Escribe en `unidad` qué cuenta como unidad con una frase precisa (por ejemplo «hijo nacido en el periodo de ese número de orden»), porque otros la leerán sin ver el texto.
+5 quater. Integración entre deducciones y variantes:
+   - `grupo_exclusion`: si esta ficha es una variante excluyente de otras de la MISMA deducción (por ejemplo la general y la de un colectivo con más cuantía, donde el contribuyente aplica una u otra, la más favorable, nunca la suma), pon el mismo identificador en lowerCamelCase en todas las variantes del grupo (p. ej. `"alquilerVivienda"`); si no, null. `variante_de` puede mantenerse igual al `id` de la ficha general por compatibilidad. Las fichas que se suman (p. ej. primer hijo y segundo hijo) no comparten `grupo_exclusion`.
+   - `incompatible_con`: lista de referencias a OTRAS deducciones o apartados de la misma norma cuando el texto diga expresamente que son incompatibles por el mismo gasto, descendiente o vivienda (p. ej. `["5.Tres.1"]` o `["5.Nueve", "5.Diez"]`); `[]` si no hay incompatibilidad expresa.
+   - `arrastre_ejercicios`: si la norma prevé expresamente que el exceso no deducido por insuficiencia de cuota íntegra autonómica (o por límite anual de base) puede aplicarse en los ejercicios siguientes («en los cuatro ejercicios siguientes» → 4), pon ese número entero; si no, null (con su evidencia en `evidencias`, campo `"arrastre_ejercicios"`). No lo confundas con `reparto_ejercicios`, que divide la propia deducción calculada en partes iguales entre varios ejercicios.
+5 quinquies. `base_maxima_por_unidad`: base máxima de la deducción por unidad («3.000 euros por vivienda»), además de la base máxima total de `cuantia.base_maxima`. `reparto_ejercicios`: si la deducción calculada se reparte por partes iguales entre varios ejercicios («en el ejercicio de la inversión y en los tres siguientes» = 4), ese número; si no, 1. El importe de la ficha es el de un ejercicio.
+5 sexies. `disparadores_no_aplicables`: si el texto de la unidad menciona conceptos sensibles (prorrateo, tributación conjunta, incompatibilidad, medios de pago/factura, ejercicios siguientes, discapacidad, familia numerosa, monoparental, habitantes/municipio, menor/mayor de edad, límite conjunto) y NO corresponde rellenar el campo estructurado porque en ese contexto no crea una regla de cálculo (p. ej., «tanto en tributación individual como conjunta» sin límite distinto, o «municipio de Galicia» sin umbral de habitantes), anótalo explícitamente aquí como `{"disparador": "...", "motivo": "..."}`.
 5 ter. `ejercicios`: si el texto limita la deducción a ciertos ejercicios («durante el ejercicio fiscal de 2022», «para los periodos impositivos 2024 y 2025»), la lista de años (con su evidencia, campo "ejercicios"); si no, null.
-6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, por_unidad, umbrales, cada tramo), un fragmento COPIADO LITERALMENTE del texto, carácter a carácter, que contenga esa cifra, escrita como en el texto (en cifras o en letra: «cien por cien»). Nombra el campo con su ruta: "cuantia.porcentaje", "cuantia.tope_por_unidad", "limite_renta.individual", "cuantia.tramos[0].hasta"… El fragmento debe ser corto (menos de 200 caracteres) y existir tal cual en el texto.
+6. `evidencias`: por CADA campo numérico distinto de null (porcentaje, base_maxima, topes, importe_base, por_unidad, umbrales, cada tramo, valores de `condiciones`, valores y porcentajes de `incrementos`, `base_maxima_por_unidad`, `reparto_ejercicios`, `arrastre_ejercicios`), un fragmento COPIADO LITERALMENTE de ESTA UNIDAD del texto, carácter a carácter, que contenga ESA cifra escrita como en el texto (en cifras o en letra: «cien por cien», «duplicará»). Nombra el campo con su ruta exacta: `"cuantia.porcentaje"`, `"cuantia.importe_base"`, `"cuantia.tope_por_unidad"`, `"limite_renta.individual"`, `"cuantia.tramos[0].hasta"`, `"incrementos[0].si[0].valor"`, `"arrastre_ejercicios"`… Cada campo numérico debe tener su PROPIA evidencia literal dentro de los apartados que declara la ficha (menos de 200 caracteres).
 7. Si un artículo tiene varias deducciones o variantes con cifras distintas (por ejemplo, un porcentaje general y otro mayor para jóvenes o familias numerosas), crea una ficha por variante, pon en `condiciones` el colectivo de cada una (la general también lleva sus condiciones, por ejemplo «menor de 36 años o mayor de 65») y describe en `requisitos` lo que no quepa en condiciones.
 8. No incluyas en la ficha el límite general de que la cuota líquida no puede ser negativa ni el orden de aplicación entre deducciones: se aplican al integrar todas. Si la cuantía se prorratea por días o meses del periodo («la parte proporcional»), escríbelo en `dudas` y en `requisitos`.
 9. `encaja`: false si la cuantía o el límite no se pueden expresar con las reglas 1 y 3 (por ejemplo: depende de dos magnitudes de renta a la vez, es una diferencia entre dos importes, o remite a otra norma para la cifra). Entonces explica el motivo en `motivo_no_encaja`, rellena lo que puedas y no inventes la parte que no cabe.

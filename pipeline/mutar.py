@@ -16,12 +16,12 @@ import json
 import re
 import sys
 
-from comun import RAIZ
+from comun import RAIZ, ficheros_fichas
 from generar import casos
 from modelo import Ficha, Situacion, de_json
 
-CAMPOS_CENT = ("baseMaxima", "topeIndividual", "topeConjunto", "topePorUnidad", "porUnidad", "tope",
-               "limInd", "limConj", "desde")
+CAMPOS_CENT = ("baseMaxima", "topeIndividual", "topeConjunto", "topePorUnidad", "importeBase",
+               "porUnidad", "tope", "limInd", "limConj", "desde", "baseMaxPorUnidad")
 
 
 def mutantes(f: Ficha) -> list[tuple[str, Ficha]]:
@@ -87,6 +87,10 @@ def mutantes(f: Ficha) -> list[tuple[str, Ficha]]:
         m = copy.deepcopy(f)
         m.incLimite[ii] = (si, p + 100)
         out.append((f"limite.incrementos[{ii}]+1pt", m))
+    if f.reparto != 1:
+        m = copy.deepcopy(f)
+        m.reparto = f.reparto + 1
+        out.append(("reparto+1", m))
     if f.desde is not None:
         m = copy.deepcopy(f)
         m.desdeIncluido = not f.desdeIncluido
@@ -120,7 +124,7 @@ def main() -> int:
     clave = sys.argv[1]
     total = muertos = 0
     vivos = []
-    for p in sorted((RAIZ / "pipeline" / "fichas" / clave).glob("*.json")):
+    for p in ficheros_fichas(RAIZ / "pipeline" / "fichas" / clave):
         art = json.loads(p.read_text(encoding="utf-8"))
         ciegos = art.get("casos_ciegos") or []
         for d in art["deducciones"]:

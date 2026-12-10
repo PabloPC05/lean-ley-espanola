@@ -1,62 +1,70 @@
 # Galicia: deducciones para formalizar a mano
 
-## [Galicia 5.Dieciocho] Honorarios y tasas del certificado de eficiencia energética (`honorariosYTasasCertificadoEficienciaEnergetica`)
+## [Galicia 5.Nueve] Inversión en entidades innovadoras, iniciativas de empleo de base tecnológica o participadas por universidades u organismos de investigación (`inversionEntidadesInnovadorasArt5Nueve`)
 
-La cuantía es el coste efectivo de los honorarios del certificado y de las tasas de inscripción, no un porcentaje de un gasto, ni un importe fijo por unidad, ni un tipo medio: el texto solo fija un límite único de 150 €, sin porcentaje ni importe de partida expresable con las reglas de cuantía.
+La cuantía de esta variante es la del apartado 1 más un incremento del 15 % adicional del apartado 2, es decir un 45 % que el texto no formula en ningún momento como cifra única: la regla 1 no permite sumar dos porcentajes con topes distintos ni usar `incrementos`, porque la circunstancia que lo activa (pyme innovadora, iniciativa de empleo de base tecnológica o sociedad participada por universidades u organismos de investigación) no es ninguno de los datos comprobables (edad, grado de discapacidad, hijos, habitantes del municipio, familia numerosa o monoparental) y el incremento es en puntos porcentuales, no un aumento relativo. Se recoge el 30 % y el límite de 9.000 euros, sin formalizar el 15 % adicional.
 
 Ficha parcial:
 
 ```json
 {
-  "id": "honorariosYTasasCertificadoEficienciaEnergetica",
-  "nombre": "Honorarios y tasas del certificado de eficiencia energética",
+  "id": "inversionEntidadesInnovadorasArt5Nueve",
+  "nombre": "Inversión en entidades innovadoras, iniciativas de empleo de base tecnológica o participadas por universidades u organismos de investigación",
   "apartados": [
-    "5.Dieciocho.1",
-    "5.Dieciocho.3",
-    "5.Dieciocho.4"
+    "5.Nueve.1",
+    "5.Nueve.2"
   ],
   "encaja": false,
-  "motivo_no_encaja": "La cuantía es el coste efectivo de los honorarios del certificado y de las tasas de inscripción, no un porcentaje de un gasto, ni un importe fijo por unidad, ni un tipo medio: el texto solo fija un límite único de 150 €, sin porcentaje ni importe de partida expresable con las reglas de cuantía.",
+  "motivo_no_encaja": "La cuantía de esta variante es la del apartado 1 más un incremento del 15 % adicional del apartado 2, es decir un 45 % que el texto no formula en ningún momento como cifra única: la regla 1 no permite sumar dos porcentajes con topes distintos ni usar `incrementos`, porque la circunstancia que lo activa (pyme innovadora, iniciativa de empleo de base tecnológica o sociedad participada por universidades u organismos de investigación) no es ninguno de los datos comprobables (edad, grado de discapacidad, hijos, habitantes del municipio, familia numerosa o monoparental) y el incremento es en puntos porcentuales, no un aumento relativo. Se recoge el 30 % y el límite de 9.000 euros, sin formalizar el 15 % adicional.",
   "cuantia": {
-    "tipo": "fija",
-    "porcentaje": null,
+    "tipo": "porcentual",
+    "porcentaje": 30,
     "base_maxima": null,
-    "tope_individual": null,
+    "tope_individual": 9000,
     "tope_conjunta": null,
-    "por_unidad": null,
-    "tope": 150,
     "tope_por_unidad": null,
-    "tope_cuota_porcentaje": null,
-    "unidad": "coste de los honorarios del certificado y de las tasas de inscripción en el Registro, con límite único prorrateado según el porcentaje de titularidad de la vivienda"
+    "unidad": null,
+    "tope_cuota_porcentaje": null
   },
   "limite_renta": null,
   "se_prorratea": false,
   "ejercicios": null,
+  "grupo_exclusion": "inversionEntidadesNuevas",
+  "variante_de": "inversionEntidadesNuevas",
+  "incompatible_con": [],
+  "arrastre_ejercicios": null,
+  "base_maxima_por_unidad": null,
+  "reparto_ejercicios": 1,
   "condiciones": [],
   "incrementos": [],
   "requisitos": [
-    "Se deduce el coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble.",
-    "Se deducen también las tasas relacionadas con la inscripción de ese certificado en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia.",
-    "El límite se prorratea en función del porcentaje de titularidad de la vivienda.",
-    "La deducción se practica en el ejercicio en que se finalice la obra de mejora de eficiencia energética.",
-    "Debe acreditarse la documentación prevista para la deducción por las obras, incluida la relativa a la obtención del certificado de eficiencia energética, presentada en plazo a través de la plataforma electrónica del Registro de Eficiencia Energética de Edificios de Galicia.",
-    "Debe constar en la declaración tributaria el número de inscripción del certificado de eficiencia energética tras la reforma.",
-    "La deducción es incompatible con la prevista por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo."
+    "Deben cumplirse todos los requisitos del número 1 del artículo.",
+    "La inversión se realiza como consecuencia de acuerdos de constitución de sociedades o de ampliación de capital en sociedades anónimas, limitadas, sociedades laborales y cooperativas.",
+    "Alternativamente, ha de darse una de estas circunstancias: que la entidad acredite ser pequeña y mediana empresa innovadora conforme a la Orden ECC/1087/2015, de 5 de junio; que acredite ser sociedad promotora de un proyecto empresarial calificado como iniciativa de empleo de base tecnológica conforme al Decreto 56/2007, de 15 de marzo, con inscripción en el Registro administrativo de Iniciativas Empresariales de Base Tecnológica; o que la sociedad esté participada por universidades u organismos de investigación.",
+    "El porcentaje aplicable es el 30 % del apartado 1 incrementado en un 15 % adicional por el apartado 2 (45 % en total), extremo que la ficha no formaliza en `cuantia.porcentaje` por las razones expuestas en `motivo_no_encaja`.",
+    "La participación del contribuyente, computada junto con la del cónyuge o personas unidas por razón de parentesco en línea directa o colateral, por consanguinidad o afinidad hasta el tercer grado incluido, no puede ser superior al 40 % ni inferior al 1 % del capital social o de los derechos de voto, en ningún momento y durante los tres años siguientes a la constitución o ampliación.",
+    "Las operaciones deben formalizarse en escritura pública, con la identidad de los inversores y el importe de la inversión respectiva.",
+    "Las participaciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo mínimo de tres años siguientes a la constitución o ampliación.",
+    "Para el cálculo de la plantilla media total de la empresa y de su incremento se toman las personas empleadas en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa."
   ],
   "evidencias": [
     {
-      "campo": "cuantia.tope",
-      "literal": "con un límite único de 150 € que será prorrateado en función del porcentaje de titularidad de la vivienda"
+      "campo": "cuantia.porcentaje",
+      "literal": "el 30 % de las cantidades invertidas durante el ejercicio"
+    },
+    {
+      "campo": "cuantia.tope_individual",
+      "literal": "podrá incrementarse en un 15 % adicional, con límite de 9.000 euros"
     }
   ],
   "dudas": [
     {
-      "texto": "El texto no fija un porcentaje: se deduce el coste efectivo de honorarios y tasas con un tope, y no aclara si ese coste forma además parte de las «cantidades totales invertidas» de la letra a).",
-      "caso": "Factura de honorarios del certificado de 400 € en una obra de 8.000 €: con titularidad única, ¿la base de la letra a) es 8.000 € y además se deducen 150 €, o los 400 € se suman a la base del 15 % y se duplican?"
+      "texto": "El texto no dice si el límite de 9.000 euros del apartado 2 sustituye al de 6.000 euros del apartado 1 o se acumula a él; se ha tomado como límite único de la deducción incrementada, pero el porcentaje total del 45 % (30 % + 15 %) no aparece formulado como tal en el texto.",
+      "caso": "Inversión de 25.000 euros en una pyme innovadora: con límite único la deducción queda en 9.000 euros; si los límites fueran acumulables, 15.000 euros."
     },
     {
-      "texto": "El texto ordena prorratear el límite por el porcentaje de titularidad, pero no dice cómo se combina ese prorrateo con la tributación conjunta.",
-      "caso": "Vivienda al 50 % entre dos cónyuges que tributan conjuntamente: ¿el tope aplicable es 150 € o 75 €?"
+      "texto": "No se fija porcentaje ni importe mínimo de participación de las universidades u organismos de investigación en la sociedad para entender que está «participada» por ellos.",
+      "caso": "Sociedad con una participación del 1 % de una universidad: el texto no permite decidir si da derecho al 45 %."
     }
   ],
   "criterios": []

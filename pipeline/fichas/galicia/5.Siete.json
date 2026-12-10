@@ -3,7 +3,7 @@
   "deducciones": [
     {
       "id": "alquilerViviendaHabitual",
-      "nombre": "Alquiler de vivienda habitual",
+      "nombre": "Deducción por alquiler de vivienda habitual",
       "apartados": [
         "5.Siete"
       ],
@@ -32,6 +32,12 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": "alquilerViviendaHabitual",
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [
         [
           {
@@ -54,30 +60,29 @@
         }
       ],
       "requisitos": [
-        "La vivienda arrendada debe ser la vivienda habitual del contribuyente.",
-        "El alquiler debe haberse satisfecho durante el período impositivo.",
+        "El contribuyente debe ser arrendatario de la vivienda en la que tenga su vivienda habitual.",
+        "La edad se refiere al contribuyente y se mide en la fecha de devengo del impuesto.",
+        "En caso de tributación conjunta, el requisito de edad debe cumplirlo al menos uno de los cónyuges o, en su caso, el padre o la madre.",
         "La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.",
-        "Debe haberse constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.",
-        "En caso de tributación conjunta, el requisito de edad debe cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.",
-        "La edad se refiere a la del contribuyente en la fecha de devengo del impuesto.",
-        "La discapacidad que duplica la cuantía es la del arrendatario y debe estar reconocida."
+        "Debe haberse constituido el depósito de la fianza del artículo 36.1 de la Ley 29/1994 en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregarle el justificante la persona arrendadora.",
+        "El grado de discapacidad que duplica las cuantías es el del arrendatario."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "deducir de la cuota íntegra autonómica el 10 %"
+          "literal": "podrá deducir de la cuota íntegra autonómica el 10 %"
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "un límite de 300 euros por contrato de arrendamiento"
+          "literal": "con un límite de 300 euros por contrato de arrendamiento"
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros"
+          "literal": "no sea superior a 22.000 euros"
         },
         {
           "campo": "condiciones[0][0].valor",
-          "literal": "Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años."
+          "literal": "sea igual o inferior a 35 años"
         },
         {
           "campo": "incrementos[0].aumento_porcentaje",
@@ -85,38 +90,42 @@
         },
         {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "grado de discapacidad igual o superior al 33 %"
+          "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "reparto_ejercicios",
+          "literal": "se prorrateará por partes iguales en la declaración de cada uno de ellos"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si la duplicación por discapacidad se acumula con la variante de dos o más hijos menores de edad ni si afecta también al límite por contrato.",
-          "caso": "Arrendatario con dos hijos menores de edad y grado de discapacidad reconocido del 33 % que paga 6.000 euros de alquiler: no se sabe si aplica el 20 % con tope de 600 euros o el 40 % con tope de 1.200 euros."
+          "texto": "El texto fija el límite «por contrato de arrendamiento» sin aclarar si un contrato que abarca varios períodos impositivos permite aplicar 300 euros en cada uno o solo una vez por contrato.",
+          "caso": "Arrendatario con un contrato de 2023 con prórroga en 2024: ¿aplica 300 euros en cada declaración anual o 300 euros por todo el contrato?"
         },
         {
-          "texto": "El texto no aclara si el límite por contrato de arrendamiento se comparte entre los contribuyentes que se prorratean la deducción o si cada uno puede aplicarlo íntegro.",
-          "caso": "Dos arrendatarios con derecho que pagan 2.500 euros al año: el texto dice que el importe total, sin exceder el límite, se prorratea, pero no precisa la cifra resultante por declaración si uno de ellos no consigna el alquiler."
+          "texto": "El texto no dice cómo se prorratea la deducción cuando los contratos de los dos contribuyentes con derecho son distintos, pues el prorrateo se ordena «sin exceder el límite establecido por contrato de arrendamiento».",
+          "caso": "Dos arrendatarios del mismo inmueble con contratos separados y 400 euros cada uno: ¿el límite de 300 euros opera por contrato o sobre la deducción total?"
         }
       ],
       "criterios": [
         {
-          "duda": 0,
+          "duda": 1,
           "cambia_resultado": true,
-          "criterio": "duplicacionPorDiscapacidadSeAcumulaALaVarianteDeDosOMasHijosYAlLimite",
-          "pregunta": "Si la duplicación por discapacidad del 33 % se acumula a la variante de dos o más hijos menores de edad y si también duplica el límite por contrato, o si solo eleva la cuantía básica.",
-          "lectura_adoptada": "La duplicación se aplica sobre la cuantía básica del 10 % con tope de 300 euros, de modo que el arrendatario con dos hijos y discapacidad queda en el 20 % con tope de 600 euros.",
-          "lectura_alternativa": "La duplicación se aplica sobre la cuantía ya elevada por tener dos o más hijos menores, de modo que el mismo arrendatario queda en el 40 % con tope de 1.200 euros.",
+          "criterio": "limiteUnicoPorContratoProrrateado",
+          "pregunta": "El texto no aclara si los 300 euros por contrato de arrendamiento limitan la deducción de cada arrendatario por separado o la suma de las deducciones de todos los que tienen derecho sobre el mismo contrato.",
+          "lectura_adoptada": "El límite de 300 euros es un tope individual de cada arrendatario con derecho a la deducción, y el prorrateo por partes iguales solo reparte entre los cotitulares el importe de la deducción.",
+          "lectura_alternativa": "El importe total de la deducción de todos los arrendatarios con derecho sobre el mismo contrato no puede exceder de 300 euros, y esa cifra única se prorratea por partes iguales entre ellos.",
           "cambios": {
-            "cuantia.porcentaje": 20,
-            "cuantia.tope_individual": 600
+            "cuantia.tope_por_unidad": 300,
+            "cuantia.tope_individual": null
           },
-          "caso": "Alquiler de 6.000 euros con dos hijos menores y un 33 % de discapacidad reconocida: con la ficha se deducen 600 euros (el 20 % son 1.200, pero topa en 600); con la otra lectura se deducen 1.200 euros (el 40 % son 2.400, pero topa en 1.200)."
+          "caso": "Dos arrendatarios del mismo piso, cada uno con su contrato y 3.000 euros de alquiler pagados en el año: con la ficha cada uno deduce 300 euros y la suma es 600 euros; con el tope único por contrato la deducción total es 300 euros y cada uno deduce 150 euros."
         }
       ]
     },
     {
       "id": "alquilerViviendaHabitualDosOMasHijosMenores",
-      "nombre": "Alquiler de vivienda habitual con dos o más hijos menores de edad",
+      "nombre": "Deducción por alquiler de vivienda habitual con dos o más hijos menores de edad",
       "apartados": [
         "5.Siete"
       ],
@@ -145,6 +154,12 @@
       },
       "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": "alquilerViviendaHabitual",
+      "variante_de": "alquilerViviendaHabitual",
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [
         [
           {
@@ -174,35 +189,32 @@
         }
       ],
       "requisitos": [
-        "Los hijos contados para el número mínimo deben ser menores de edad.",
-        "La vivienda arrendada debe ser la vivienda habitual del contribuyente.",
-        "El alquiler debe haberse satisfecho durante el período impositivo.",
-        "La fecha del contrato de arrendamiento debe ser posterior al 1 de enero de 2003.",
-        "Debe haberse constituido el depósito de la fianza a que se refiere el artículo 36.1 de la Ley 29/1994, de arrendamientos urbanos, en el Instituto Gallego de la Vivienda y Suelo, o poseerse copia compulsada de la denuncia presentada ante dicho organismo por no entregar el justificante la persona arrendadora.",
-        "En caso de tributación conjunta, el requisito de edad debe cumplirlo, por lo menos, uno de los cónyuges o, en su caso, el padre o la madre.",
-        "La edad se refiere a la del contribuyente en la fecha de devengo del impuesto.",
-        "La discapacidad que duplica la cuantía es la del arrendatario y debe estar reconocida."
+        "Se mantienen todos los requisitos de la deducción general: ser arrendatario de la vivienda habitual, contrato posterior al 1 de enero de 2003 y constitución del depósito de la fianza o copia compulsada de la denuncia ante el Instituto Gallego de la Vivienda y Suelo.",
+        "El contribuyente debe tener dos o más hijos y todos los hijos contados deben ser menores de edad; el dato «hijos» cuenta únicamente los hijos menores de edad del contribuyente.",
+        "La edad se refiere al contribuyente y se mide en la fecha de devengo del impuesto.",
+        "En caso de tributación conjunta, el requisito de edad debe cumplirlo al menos uno de los cónyuges o, en su caso, el padre o la madre.",
+        "El grado de discapacidad que duplica las cuantías es el del arrendatario."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "que será del 20 % con un límite de 600 euros"
+          "literal": "que será del 20 % con un límite de 600 euros si tiene dos o más hijos menores de edad"
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "un límite de 600 euros si tiene dos o más hijos menores de edad"
+          "literal": "con un límite de 600 euros si tiene dos o más hijos menores de edad"
         },
         {
           "campo": "limite_renta.individual",
-          "literal": "la base imponible del período, antes de la aplicación de las reducciones por mínimo personal o familiar, no sea superior a 22.000 euros"
+          "literal": "no sea superior a 22.000 euros"
         },
         {
           "campo": "condiciones[0][0].valor",
-          "literal": "Que su edad, en la fecha de devengo del impuesto, sea igual o inferior a 35 años."
+          "literal": "sea igual o inferior a 35 años"
         },
         {
           "campo": "condiciones[1][0].valor",
-          "literal": "dos o más hijos menores de edad"
+          "literal": "si tiene dos o más hijos menores de edad"
         },
         {
           "campo": "incrementos[0].aumento_porcentaje",
@@ -210,65 +222,275 @@
         },
         {
           "campo": "incrementos[0].si[0].valor",
-          "literal": "grado de discapacidad igual o superior al 33 %"
+          "literal": "un grado de discapacidad igual o superior al 33 %"
+        },
+        {
+          "campo": "reparto_ejercicios",
+          "literal": "se prorrateará por partes iguales en la declaración de cada uno de ellos"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si la duplicación por discapacidad se acumula con esta variante agravada ni si afecta también al límite por contrato.",
-          "caso": "Arrendatario con dos hijos menores de edad y grado de discapacidad reconocido del 33 % que paga 6.000 euros de alquiler: no se sabe si aplica el 20 % con tope de 600 euros o el 40 % con tope de 1.200 euros."
+          "texto": "El texto eleva la cuantía con «dos o más hijos menores de edad», pero el dato estructurado «hijos» no distingue la edad de los hijos, por lo que la comprobación de que sean menores de edad queda como requisito no comprobable por el kernel.",
+          "caso": "Arrendatario de 30 años con dos hijos de 25 y 27 años: la condición hijos ≥ 2 se cumple en la ficha, pero no debería dar derecho al 20 %."
         },
         {
-          "texto": "El texto no aclara si los dos hijos menores de edad deben convivir con el arrendatario ni si deben depender de él a efectos del mínimo por descendientes.",
-          "caso": "Contribuyente que paga el alquiler de su vivienda habitual y tiene dos hijos menores de edad que residen con la madre en otra vivienda: no se sabe si puede aplicar el 20 % con tope de 600 euros."
+          "texto": "El texto no aclara si los hijos deben convivir con el arrendatario ni si deben depender de él, ni si se computan los hijos de ambos cónyuges en tributación conjunta.",
+          "caso": "Contribuyente de 33 años con dos hijos menores que no conviven con él: el texto no permite decidir si eleva el porcentaje al 20 %."
+        },
+        {
+          "texto": "El límite «por contrato de arrendamiento» no se aclara respecto de contratos que abarcan varios períodos impositivos.",
+          "caso": "Contrato plurianual con prórroga: ¿600 euros por cada declaración anual o 600 euros por todo el contrato?"
         }
       ],
       "criterios": [],
       "criterios_rechazados": [
         {
-          "duda": 0,
+          "duda": 1,
           "cambia_resultado": true,
-          "criterio": "duplicacionDiscapacidadAlcanzaTambienElTopePorContrato",
-          "pregunta": "El texto dice que se duplican «las cuantías» por discapacidad, pero no aclara si esa duplicación alcanza también al límite de 600 euros por contrato o solo al porcentaje del 20 %.",
-          "lectura_adoptada": "La discapacidad del 33 % duplica solo el porcentaje (40 %), y el tope sigue siendo de 600 euros por contrato.",
-          "lectura_alternativa": "La duplicación alcanza a todas las cuantías fijadas por la deducción, también al límite: 40 % con un tope de 1.200 euros por contrato.",
+          "criterio": "convivenciaODependenciaDeLosHijos",
+          "pregunta": "El texto no dice si los hijos deben convivir con el arrendatario o depender de él para elevar el porcentaje.",
+          "lectura_adoptada": "Basta tener dos o más hijos menores de edad, sin exigir convivencia ni dependencia económica.",
+          "lectura_alternativa": "Solo se computan los hijos menores de edad que conviven con el arrendatario y dependen de él.",
           "cambios": {
-            "cuantia.tope_individual": 1200
+            "condiciones": [
+              [
+                {
+                  "dato": "edad",
+                  "comparacion": "hasta",
+                  "valor": 35
+                }
+              ],
+              [
+                {
+                  "dato": "hijos_menores_convivientes",
+                  "comparacion": "desde",
+                  "valor": 2
+                }
+              ]
+            ]
           },
-          "caso": "Arrendatario de 30 años, dos hijos menores y un 33 % de discapacidad reconocida, que paga 6.000 euros de alquiler: con la ficha (40 % limitado a 600) deduce 600 euros; con la otra lectura (40 % limitado a 1.200) deduce 1.200 euros.",
-          "rechazo": "cifras que no están en el texto: [('cuantia.tope_individual', 1200)]"
+          "caso": "Contribuyente de 33 años con dos hijos menores que no viven con él y 3.000 euros de alquiler: con la lectura de la ficha deduce 600 euros (20 %); si se exige convivencia, se queda en 300 euros (10 %).",
+          "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto solo aclara quién debe cumplir el requisito de edad en conjunta (uno de los cónyuges o el padre o la madre) y no fija un límite de renta ni un tope distinto para la tributación conjunta, por lo que no crea regla de cálculo y queda como requisito."
+    },
+    {
+      "disparador": "discapacidad",
+      "motivo": "El grado de discapacidad del 33 % sí se ha formalizado como incremento del 100 % de las cuantías; se anota aquí solo para constancia de que la duplicación se aplica igual en individual y en conjunta, sin regla adicional."
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 2400, baseImponible := euros 22000 } = euros 240 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 3500, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 4500, baseImponible := euros 20000 } = euros 300 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 36, gasto := euros 4000, baseImponible := euros 19000 } = euros 0 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 30, gradoDiscapacidad := 33, gasto := euros 2500, baseImponible := euros 18000 } = euros 500 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 2000, baseImponible := euros 21000, compartida := true } = euros 100 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 34, gasto := euros 2500, baseImponible := euros 21500, conjunta := true } = euros 250 := by decide",
-    "example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 4000, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 33, hijos := 2, gasto := euros 2000, baseImponible := euros 21000 } = euros 400 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 1, gasto := euros 3000, baseImponible := euros 20000 } = euros 0 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 3, gasto := euros 4000, baseImponible := euros 22000 } = euros 600 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 2, gasto := euros 1500, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 32, gradoDiscapacidad := 33, hijos := 2, gasto := euros 2000, baseImponible := euros 20000 } = euros 800 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 2, gasto := euros 3000, baseImponible := euros 21000, compartida := true } = euros 300 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 2, gasto := euros 1500, baseImponible := euros 20000, conjunta := true } = euros 300 := by decide",
-    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 2, gasto := euros 3000, baseImponible := euros 20000, requisitos := false } = euros 0 := by decide"
+    "example : alquilerViviendaHabitual.importe { edad := 35, gasto := euros 3000, baseImponible := euros 22000 } = euros 300 := by decide",
+    "example : alquilerViviendaHabitual.importe { edad := 36, gasto := euros 4000, baseImponible := euros 15000 } = euros 0 := by decide",
+    "example : alquilerViviendaHabitual.importe { edad := 30, gasto := euros 5000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : alquilerViviendaHabitual.importe { edad := 34, gradoDiscapacidad := 33, gasto := euros 4000, baseImponible := euros 21000, conjunta := true } = euros 600 := by decide",
+    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 35, hijos := 2, gasto := euros 3000, baseImponible := euros 22000 } = euros 600 := by decide",
+    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 30, hijos := 1, gasto := euros 3000, baseImponible := eurosConCentimos 22000 1 } = euros 0 := by decide",
+    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 34, gradoDiscapacidad := 33, hijos := 2, gasto := euros 4000, baseImponible := euros 21000, conjunta := true } = euros 1200 := by decide",
+    "example : alquilerViviendaHabitualDosOMasHijosMenores.importe { edad := 34, hijos := 2, gasto := euros 3000, baseImponible := euros 20000, compartida := true } = euros 300 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 16,
-      "coinciden": 16,
+      "casos": 8,
+      "coinciden": 8,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `alquilerViviendaHabitual`: La ficha exige que la edad de hasta 35 años la cumpla el contribuyente sin recoger la regla de la tributación conjunta, mientras que la guía dice que en conjunta basta con que la cumpla uno de los cónyuges o, en su caso, el padre o la madre. La guía dice: «En caso de tributación conjunta, deberá cumplir este requisito al menos uno de los cónyuges o, en su caso, el padre o la madre.».",
+        "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha pone la edad de hasta 35 años y los dos hijos como condiciones alternativas (basta cumplir una), mientras que la guía mantiene los mismos requisitos y solo eleva el porcentaje al 20 % cuando además se tienen dos o más hijos menores de edad. La guía dice: «Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta.».",
+        "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha admite «hijos desde 2» como condición estructurada sin límite de edad (los menores solo aparecen en el texto de requisitos), mientras que la guía exige que los dos o más hijos contados sean menores de edad. La guía dice: «Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta.»."
+      ]
+    },
+    {
+      "ronda": 1,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha agrupa la edad de 35 años o menos y los dos o más hijos como dos alternativas de las que basta cumplir una, mientras la guía mantiene el requisito de edad como condición general y solo eleva el porcentaje al 20 % cuando además hay dos o más hijos menores, de modo que un arrendatario de 40 años con dos hijos menores obtiene 600 euros con la ficha y 0 euros con la guía. La guía dice: «Que la edad del contribuyente sea igual o inferior a 35 años en la fecha de devengo del impuesto (normalmente, el 31 de diciembre). En caso de tributación conjunta, deberá cumplir este requisito al menos uno de los cónyuges o, en su caso, el padre o la madre.»."
+      ]
+    },
+    {
+      "ronda": 2,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `alquilerViviendaHabitual`: La ficha exige que el contribuyente sea arrendatario de la vivienda habitual, mientras la guía atribuye la deducción por partes iguales a los cónyuges en régimen de gananciales aunque el contrato esté solo a nombre de uno de ellos. La guía dice: «Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno de ellos.».",
+        "- Ficha `alquilerViviendaHabitual`: La ficha hace depender la duplicación de las cuantías del grado de discapacidad reconocido, sin recoger las presunciones de acreditación de la guía (33 % para pensionistas de incapacidad permanente total, absoluta o gran invalidez; 65 % para incapacidad declarada judicialmente y dependencia severa o gran dependencia). La guía dice: «En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.».",
+        "- Ficha `alquilerViviendaHabitual`: La ficha deja sin fijar el tope en tributación conjunta (tope_conjunta nulo), mientras la guía mantiene el mismo límite por contrato en individual y en conjunta, 300 euros (600 euros con dos o más hijos menores). La guía dice: «Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta.».",
+        "- Ficha `alquilerViviendaHabitual`: La ficha describe el umbral como «base imponible del período antes de las reducciones por mínimo personal o familiar» y deja nulo el de tributación conjunta, mientras la guía lo concreta en la suma de las bases imponibles general y del ahorro y lo fija en 22.000 euros también en conjunta. La guía dice: «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere el importe de 22.000 euros, tanto en tributación individual como en conjunta.»."
+      ]
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "que": "La ficha exige que el contribuyente sea arrendatario de la vivienda habitual, mientras la guía atribuye la deducción por partes iguales a los cónyuges en régimen de gananciales aunque el contrato esté solo a nombre de uno de ellos.",
+        "cita_guia": "Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno de ellos.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "que": "La ficha hace depender la duplicación de las cuantías del grado de discapacidad reconocido, sin recoger las presunciones de acreditación de la guía (33 % para pensionistas de incapacidad permanente total, absoluta o gran invalidez; 65 % para incapacidad declarada judicialmente y dependencia severa o gran dependencia).",
+        "cita_guia": "En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "que": "La ficha deja sin fijar el tope en tributación conjunta (tope_conjunta nulo), mientras la guía mantiene el mismo límite por contrato en individual y en conjunta, 300 euros (600 euros con dos o más hijos menores).",
+        "cita_guia": "Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta.",
+        "la_ley_apoya": "guia",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "que": "La ficha describe el umbral como «base imponible del período antes de las reducciones por mínimo personal o familiar» y deja nulo el de tributación conjunta, mientras la guía lo concreta en la suma de las bases imponibles general y del ahorro y lo fija en 22.000 euros también en conjunta.",
+        "cita_guia": "Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere el importe de 22.000 euros, tanto en tributación individual como en conjunta.",
+        "la_ley_apoya": "las_dos",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/alquiler-vivienda-habitual.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "alquilerViviendaHabitual",
+          "criterio": "alcanceDuplicacionPorDiscapacidad",
+          "pregunta": "La ley dice que «las cuantías fijadas por esta deducción se duplicarán» con discapacidad del 33 % o superior, pero no aclara si se duplica solo el porcentaje del 10 % o también el límite de 300 euros.",
+          "lectura_guia": "Se duplican porcentaje y límite máximo, de modo que la deducción pasa a 20 % con tope de 600 euros por contrato, porque la guía coloca la regla en el apartado «Cuantías y límites máximos».",
+          "lectura_otra": "Solo se duplica el porcentaje (20 %) y el tope sigue siendo 300 euros por contrato, porque el límite es una magnitud distinta de la cuantía porcentual.",
+          "cambios_para_guia": {
+            "incrementos.0.aumento_tope_porcentaje": 100
+          },
+          "cambios_para_otra": {},
+          "caso": "Arrendatario de 30 años con discapacidad del 40 % que paga 4.000 euros de alquiler: guía 600 euros (20 % de 4.000 = 800, con el tope duplicado en 600); otra lectura 300 euros (20 % de 4.000 = 800, pero tope de 300).",
+          "cita_guia": "Las cuantías fijadas para esta deducción se duplicarán en caso de que el arrendatario tenga reconocido un grado de discapacidad igual o superior al 33 por 100."
+        },
+        "motivo": "cambios ilegibles: list indices must be integers or slices, not str"
+      },
+      {
+        "criterio": {
+          "ficha": "alquilerViviendaHabitual",
+          "criterio": "plazoDepositoFianza",
+          "pregunta": "La ley exige haber constituido la fianza en el Instituto Gallego de la Vivienda y Suelo, pero no dice en qué momento debe estar constituida para tener derecho a la deducción.",
+          "lectura_guia": "El depósito o la denuncia deben estar hechos antes de presentar la autoliquidación o, como tarde, antes de que termine el plazo voluntario de presentación.",
+          "lectura_otra": "Basta con que la fianza esté constituida cuando la Administración compruebe la deducción, sin atarla al momento de presentar la autoliquidación.",
+          "cambios_para_guia": {
+            "requisitos": "Añadir: el depósito de la fianza o la denuncia deben haberse realizado antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+          },
+          "cambios_para_otra": {},
+          "caso": "Alquiler de 2.500 euros, fianza depositada el 20 de junio y autoliquidación presentada el 25 de junio: guía 0 euros (requisito incumplido en plazo); otra lectura 250 euros (10 % de 2.500, sin alcanzar el tope de 300).",
+          "cita_guia": "El contribuyente deberá acreditar, si es objeto de comprobación, que la fianza fue depositada o la denuncia fue presentada antes de la presentación de la autoliquidación o del fin del plazo voluntario de presentación."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+          "criterio": "hijosMenoresQueCuentan",
+          "pregunta": "La ley pide «dos o más hijos menores de edad» sin aclarar si basta con que dos sean menores o si hace falta que todos los hijos del contribuyente lo sean.",
+          "lectura_guia": "Cuentan solo los hijos menores de edad, de modo que dos menores dan derecho al 20 % y 600 euros aunque haya además hijos mayores.",
+          "lectura_otra": "El tipo elevado exige que todos los hijos del contribuyente sean menores de edad; con un hijo mayor se vuelve al 10 % y 300 euros.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "requisitos": "Sustituir «el dato hijos cuenta únicamente los hijos menores de edad» por: el 20 % y el tope de 600 euros exigen que todos los hijos del contribuyente sean menores de edad."
+          },
+          "caso": "Contribuyente de 32 años con tres hijos de 10, 15 y 22 años que paga 4.000 euros de alquiler: guía 600 euros (20 % de 4.000 = 800, con tope 600); otra lectura 300 euros (10 % de 4.000 = 400, con tope 300).",
+          "cita_guia": "Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta."
+        },
+        "motivo": "no cambia el importe"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "Criterios sin fuente AEAT: alquilerViviendaHabitual.limiteUnicoPorContratoProrrateado"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "severidad": "alta",
+        "motivo": "El tope de 300 € se modeló como tope_individual, pero el art. 5.Siete fija un 'límite de 300 euros por contrato de arrendamiento' sobre el importe total de la deducción, que luego se prorratea entre los cotitulares; la guía AEAT lo confirma ('el importe total de la misma, sin exceder del límite establecido por contrato de arrendamiento, se prorrateará por partes iguales')."
+      },
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "severidad": "media",
+        "motivo": "Faltan las condiciones legales b) fecha del contrato posterior al 1 de enero de 2003 y c) depósito de la fianza en el Instituto Gallego de la Vivienda y el Suelo o copia compulsada de la denuncia, ambas exigidas por el propio artículo."
+      },
+      {
+        "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+        "severidad": "alta",
+        "motivo": "Mismo error de tope: los 600 € son el límite por contrato de arrendamiento sobre el importe total (posteriormente prorrateado), no un tope individual de 600 € por arrendatario."
+      },
+      {
+        "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+        "severidad": "media",
+        "motivo": "Omitidas las mismas condiciones b) y c) (fecha del contrato posterior al 1-1-2003 y fianza depositada en el IGVS o denuncia compulsada)."
+      },
+      {
+        "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+        "severidad": "media",
+        "motivo": "El requisito legal es 'dos o más hijos menores de edad'; la ficha lo modela como 'hijos >= 2' sin reflejar expresamente la minoría de edad."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "alquilerViviendaHabitual",
+        "criterio": "limiteUnicoPorContratoProrrateado",
+        "valido": false,
+        "nota": "No es una ambigüedad real: el propio art. 5.Siete resuelve que 'el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento, se prorrateará por partes iguales en la declaración de cada uno de ellos', y la guía AEAT lo reitera; por tanto la lectura por defecto adoptada (tope individual de 300 € por arrendatario) es incorrecta y debe invertirse: tope único de 300 € por contrato prorrateado entre los cotitulares."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `alquilerViviendaHabitual` (alta): El tope de 300 € se modeló como tope_individual, pero el art. 5.Siete fija un 'límite de 300 euros por contrato de arrendamiento' sobre el importe total de la deducción, que luego se prorratea entre los cotitulares; la guía AEAT lo confirma ('el importe total de la misma, sin exceder del límite establecido por contrato de arrendamiento, se prorrateará por partes iguales').",
+    "[2º modelo mistral-large-4] `alquilerViviendaHabitual` (media): Faltan las condiciones legales b) fecha del contrato posterior al 1 de enero de 2003 y c) depósito de la fianza en el Instituto Gallego de la Vivienda y el Suelo o copia compulsada de la denuncia, ambas exigidas por el propio artículo.",
+    "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (alta): Mismo error de tope: los 600 € son el límite por contrato de arrendamiento sobre el importe total (posteriormente prorrateado), no un tope individual de 600 € por arrendatario.",
+    "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (media): Omitidas las mismas condiciones b) y c) (fecha del contrato posterior al 1-1-2003 y fianza depositada en el IGVS o denuncia compulsada).",
+    "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (media): El requisito legal es 'dos o más hijos menores de edad'; la ficha lo modela como 'hijos >= 2' sin reflejar expresamente la minoría de edad.",
+    "Criterio(s) sin fuente AEAT verificable: alquilerViviendaHabitual.limiteUnicoPorContratoProrrateado"
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "50e65a5a108633c4e358f3f2d9c0b0212b38a334db1a4d86f830817a26e7dc92",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

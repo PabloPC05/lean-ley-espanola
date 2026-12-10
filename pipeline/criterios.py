@@ -12,7 +12,7 @@ import copy
 import json
 import re
 
-from comun import RAIZ, json_de, normalizar, precepto, preguntar
+from comun import RAIZ, json_de, normalizar_estricto, precepto, preguntar
 from modelo import Situacion, de_json
 from normas import NORMAS
 
@@ -83,12 +83,13 @@ def triar(clave: str, art: dict) -> None:
     from validar import campos_numericos, contiene_numero
     n = NORMAS[clave]
     p = precepto(RAIZ / n["fuente"], art["articulo"])
-    texto = normalizar(p.texto)
+    texto = normalizar_estricto(p.texto)
     for d in art["deducciones"]:
         d["criterios"] = []
         if not d.get("encaja") or not d.get("dudas"):
             continue
         ficha = {k: d.get(k) for k in ("id", "cuantia", "limite_renta", "se_prorratea",
+                                       "base_maxima_por_unidad", "reparto_ejercicios",
                                        "condiciones", "incrementos", "requisitos")}
         prompt = PROMPT.format(FICHA=json.dumps(ficha, ensure_ascii=False, indent=1),
                                DUDAS="\n".join(f"{i}. {du['texto']} Caso: {du['caso']}"
@@ -109,7 +110,7 @@ def triar(clave: str, art: dict) -> None:
                 for ruta, v in r["cambios"].items():
                     poner(alt, ruta, v)
                 falt = de_json(alt)
-            except (ValueError, KeyError, TypeError, IndexError):
+            except (ValueError, KeyError, TypeError, IndexError, AttributeError):
                 r["rechazo"] = "los cambios no dejan una ficha legible"
                 d.setdefault("criterios_rechazados", []).append(r)
                 continue

@@ -2,8 +2,8 @@
   "articulo": "5.Veinticuatro",
   "deducciones": [
     {
-      "id": "ayudasSubvencionesElaFenotipos",
-      "nombre": "Deducción por ayudas y subvenciones a personas con diagnóstico de ELA o sus fenotipos",
+      "id": "ayudasEsclerosisLateralAmiotrofica",
+      "nombre": "Ayudas y subvenciones a personas con diagnóstico de ELA o sus fenotipos",
       "apartados": [
         "5.Veinticuatro"
       ],
@@ -11,72 +11,121 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "tipo_medio",
-        "porcentaje": null,
-        "base_maxima": null,
         "tope": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
-      "se_prorratea": false,
+      "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "El contribuyente debe tener diagnóstico de esclerosis lateral amiotrófica o de alguno de sus fenotipos.",
-        "La ayuda o subvención debe ser pública y estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.",
-        "El importe de la subvención o ayuda debe integrarse en la base imponible general del contribuyente.",
-        "La deducción se aplica sobre el importe de la subvención o ayuda pública en la base liquidable."
+        "El contribuyente debe integrar en la base imponible general el importe correspondiente a la subvención o ayuda pública.",
+        "La subvención o cualquier otra ayuda pública debe estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.",
+        "La ayuda debe ser pública."
       ],
       "evidencias": [],
       "dudas": [
         {
-          "texto": "No concreta cuáles son «los tipos medios de gravamen» que deben aplicarse: el tipo medio estatal, el autonómico o el agregado de la escala general.",
-          "caso": "Una ayuda de 6.000 euros deducible al 18 % de tipo medio autonómico da 1.080 euros, y al 30 % de tipo medio agregado da 1.800 euros."
+          "texto": "El texto no aclara si el diagnóstico de esclerosis lateral amiotrófica debe ser el del contribuyente o basta con que sea el de la persona destinataria de la ayuda.",
+          "caso": "Un contribuyente sin diagnóstico que integra en su base imponible general una subvención percibida por un hijo con ELA: el texto no permite decidir si puede deducir."
         },
         {
-          "texto": "No aclara si el tipo medio se aplica sobre el importe íntegro de la subvención o sobre la parte de ese importe efectivamente integrada en la base liquidable.",
-          "caso": "Una subvención de 10.000 euros integrada en la base imponible general con una reducción del 30 % da 2.100 euros al 30 % sobre 7.000, o 3.000 euros al 30 % sobre 10.000."
+          "texto": "El texto dice «los tipos medios de gravamen» en plural y no precisa si son los autonómicos, los estatales o ambos, ni fija tope alguno a la deducción.",
+          "caso": "Una subvención de 10.000 euros integrada en la base imponible general: según se aplique solo el tipo medio autonómico o también el estatal, el importe deducido difiere."
         }
       ],
-      "criterios": [],
+      "criterios": [
+        {
+          "criterio": "ejercicioDeLaDeduccion",
+          "pregunta": "La ley no aclara si la deducción se aplica de una vez por el importe total de la ayuda o solo por la parte que cada año se integra en la base imponible general.",
+          "lectura_adoptada": "La deducción se aplica en cada periodo por el importe de la ayuda que en ese mismo periodo se integra en la base imponible general, de modo que una ayuda imputada en varios ejercicios se deduce año a año. (la de la AEAT)",
+          "lectura_alternativa": "La deducción se aplica íntegra en el ejercicio en que se recibe la ayuda, aplicando los tipos medios al importe total aunque la integración se reparta en ejercicios posteriores.",
+          "cambios": {
+            "se_prorratea": false
+          },
+          "caso": "Subvención de 30.000 € imputada por mitad en dos ejercicios con un tipo medio del 20 %: la guía deduce 3.000 € en cada ejercicio (20 % de los 15.000 € integrados ese año); la otra lectura deduce 6.000 € en el primer ejercicio (20 % de los 30.000 €) y nada en el segundo.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «La deducción se podrá aplicar por los contribuyentes que integren en la base imponible general del periodo el importe correspondiente a una subvención o cualqui» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html",
+          "fuente_fecha": "2026-12-10"
+        }
+      ],
       "criterios_rechazados": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "tiposMediosAgregadoEstatalYAutonomico",
-          "pregunta": "El texto dice «los tipos medios de gravamen» en plural, pero no aclara si son los dos tipos medios de la base liquidable general (estatal y autonómico) o solo el autonómico, que es la cuota donde se aplica la deducción.",
-          "lectura_adoptada": "Se aplica un único tipo medio, el autonómico, porque la deducción se practica en la cuota íntegra autonómica y esa es la escala que le corresponde.",
-          "lectura_alternativa": "Se aplican «los tipos medios» en plural, es decir, la suma del tipo medio estatal y el autonómico (tipo medio agregado), porque la base liquidable general se grava con las dos escalas.",
+          "criterio": "diagnosticoDelContribuyente",
+          "pregunta": "El texto no aclara si el diagnóstico de ELA debe ser el del contribuyente que integra la ayuda en su base imponible general o basta con que lo tenga la persona destinataria de la subvención.",
+          "lectura_adoptada": "Basta con que la subvención esté destinada a una persona con diagnóstico de ELA o con sus fenotipos, aunque quien la integra y deduce no tenga ese diagnóstico.",
+          "lectura_alternativa": "El contribuyente que aplica la deducción debe ser él mismo la persona con diagnóstico de ELA o con sus fenotipos, de modo que quien no lo tenga no deduce nada.",
           "cambios": {
-            "cuantia.tipo": "tipo_medio_agregado"
+            "requisitos": [
+              "El contribuyente debe integrar en la base imponible general el importe correspondiente a la subvención o ayuda pública.",
+              "La subvención o cualquier otra ayuda pública debe estar destinada a personas con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos.",
+              "La ayuda debe ser pública.",
+              "El contribuyente debe ser la persona con diagnóstico de esclerosis lateral amiotrófica o con sus fenotipos."
+            ]
           },
-          "caso": "Una ayuda de 6.000 euros: con el tipo medio autonómico del 18 % la deducción es de 1.080 euros; con el tipo medio agregado del 30 % (estatal más autonómico) es de 1.800 euros.",
-          "rechazo": "los cambios no dejan una ficha legible"
+          "caso": "Un padre sin diagnóstico integra en su base imponible general una subvención de 10.000 euros percibida por su hijo con ELA: con la lectura adoptada deduce el importe de aplicar los tipos medios a esos 10.000 euros; con la alternativa deduce 0 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "discapacidad",
+      "motivo": "el texto se refiere a un diagnóstico de esclerosis lateral amiotrófica, sin grado ni porcentaje de discapacidad, por lo que no genera condición comprobable"
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 6000, baseImponible := euros 32000, tipoMedioPB := 1550 } = euros 930 := by decide",
-    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 12500, baseImponible := euros 68000, tipoMedioPB := 2450 } = eurosConCentimos 3062 50 := by decide",
-    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 6000, baseImponible := euros 32000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
-    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 9000, baseImponible := euros 45000, tipoMedioPB := 1820, conjunta := true } = euros 1638 := by decide",
-    "example : ayudasSubvencionesElaFenotipos.importe { gasto := euros 1500, baseImponible := euros 12000, tipoMedioPB := 900 } = euros 135 := by decide"
+    "example : ayudasEsclerosisLateralAmiotrofica.importe { gasto := euros 6000, tipoMedioPB := 1550 } = euros 930 := by decide",
+    "example : ayudasEsclerosisLateralAmiotrofica.importe { gasto := eurosConCentimos 25000 40, tipoMedioPB := 2250 } = eurosConCentimos 5625 9 := by decide",
+    "example : ayudasEsclerosisLateralAmiotrofica.importe { gasto := euros 6000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
+    "example : ayudasEsclerosisLateralAmiotrofica.importe { gasto := euros 9000, tipoMedioPB := 1850, conjunta := true } = euros 1665 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 5,
-      "coinciden": 5,
+      "casos": 4,
+      "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-subvenciones-recibidas-personas-diagnostico-ela.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [],
+    "rechazados": []
+  },
+  "control_segundo_modelo": null,
+  "prioridad_alta": [],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "983b8027e3b996ed4e6d8e20ec7a3baa30da3387351e9503b0d5d49ee5e8e1e2",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

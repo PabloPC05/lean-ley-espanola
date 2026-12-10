@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.1.0",
+  "norma": "galicia",
+  "comunidad": "Galicia",
+  "corte_vigencia": "2025-12-31",
+  "fuente": "fuentes/es/BOE-A-2011-18161.md",
+  "sha256_boe": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+  "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+  "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+  "aeat_fecha": "2026-12-10",
+  "aeat_paginas_total": 25,
+  "aeat_paginas_sin_emparejar": 0,
+  "unidades": {
+    "5.Catorce": {
+      "sha256_boe_unidad": "6af3b2f6b64277d8802b494ff40bb4e18115a0a10e69b6ae303f04776c981eb7",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Cinco": {
+      "sha256_boe_unidad": "b05246a75151ae897a535cbb25e54c173dace1dc4085efefaa38c73316a3908f",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Cuatro": {
+      "sha256_boe_unidad": "45fed6d78858bf988bb425ee18f2d9dcb34a74596b470547141487e4643bec47",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Diecinueve": {
+      "sha256_boe_unidad": "675f93e80bbd4e9dc1e52fcea6c4beda0a8d5b083756e9e8eb4be2c8183ea2c5",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Dieciocho": {
+      "sha256_boe_unidad": "f0608c8580d6256c585f55180e096c06ee21d9b39553901033a8352c26afe911",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Diecisiete": {
+      "sha256_boe_unidad": "5d60c6a39f86b450cf532a8ac7350f8d6ec6d296f2e75b5ebfef166dd372da6d",
+      "encajan": 0,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Dieciséis": {
+      "sha256_boe_unidad": "3d8633de3577a3fffc8b8cbcb123d6ea1c950655c7867e64d4c3a7e9f642552c",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Diez": {
+      "sha256_boe_unidad": "3ab0b7e1bb97d6b8ab47ca54b2f020397aebc18e2c3d5923e3e5d22539d36fd7",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Doce": {
+      "sha256_boe_unidad": "5e0e454b5aba4c32c2eaa6d8cdf10810dfc97e14647151d994254a8a62bfe348",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Dos": {
+      "sha256_boe_unidad": "5b9f6ea2dcccde099092ea4d038ec7bd78a1db10a9223992b7f7a413a40480f6",
+      "encajan": 9,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Nueve": {
+      "sha256_boe_unidad": "2e45834374ad13a20770b316cf341f05a5174acdbabc36001333811e169097a9",
+      "encajan": 1,
+      "manual": 1,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Ocho": {
+      "sha256_boe_unidad": "2ff7ddbedbaade128d290d1ffef6c6f7000345b6fc76c2e28a16bad23c1cbd0e",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Once": {
+      "sha256_boe_unidad": "d5ce7c7a62ca37feb28516c195186961cfd94a2e535d446908cd35fb5e368d37",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Quince": {
+      "sha256_boe_unidad": "294a47f8e38dc057e644e055f02774b07eb8982c67a953b5d0b19caee76d4408",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Seis": {
+      "sha256_boe_unidad": "beb830cfc02ae3263b6276d2d14a507bf643ac1a5fb531a00066e69dfca02b81",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Siete": {
+      "sha256_boe_unidad": "50e65a5a108633c4e358f3f2d9c0b0212b38a334db1a4d86f830817a26e7dc92",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Trece": {
+      "sha256_boe_unidad": "9c16d401c6a76be07d55ffea4bde2275f03a97d73cf2cf059d45ea652dcbdb2e",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Tres": {
+      "sha256_boe_unidad": "4b185695ee1c749e25b1d7e73ee832c3f757c100aa85e2b7628e29e6a16786bc",
+      "encajan": 4,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Veinte": {
+      "sha256_boe_unidad": "77b5bb242f29c81ef69c734a6c0ad15e1867640fcd39e1f549aaf4c6d780a998",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Veinticinco": {
+      "sha256_boe_unidad": "9174cf1129618203d340823c130ae9969f64eafe760059edf9e3f618c0e2f055",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Veinticuatro": {
+      "sha256_boe_unidad": "983b8027e3b996ed4e6d8e20ec7a3baa30da3387351e9503b0d5d49ee5e8e1e2",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Veintidós": {
+      "sha256_boe_unidad": "bfc2ecf1d6277770b9d95d10c370b4b09e2a7671ef5f026044b96d80a131fb5c",
+      "encajan": 2,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Veintiséis": {
+      "sha256_boe_unidad": "dfbce23d8537252672fa8b0d51737d6abde6839cf443a767848a5068ea32b07e",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": false
+    },
+    "5.Veintitrés": {
+      "sha256_boe_unidad": "7a3d8c8d09cfbf6e91e695546a88c9dcaa545642b150e7132bda587c6ad81d0b",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    },
+    "5.Veintiuno": {
+      "sha256_boe_unidad": "998f1f1abe6a0966b1dcc3e94a989a06bf836524034d37fe6ced1265b827c9bc",
+      "encajan": 1,
+      "manual": 0,
+      "alertas_lexicas": 0,
+      "alertas_vigencia_2025": 0,
+      "prioridad_alta": true
+    }
+  }
+}

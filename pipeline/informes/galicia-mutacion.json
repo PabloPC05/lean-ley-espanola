@@ -1,9 +1,14 @@
 {
-  "total": 352,
-  "detectados": 349,
+  "total": 359,
+  "detectados": 351,
   "sobreviven": [
-    "5.Cuatro/acogimientoFamiliar: topePorUnidad+1€ (falta un caso que lo pruebe)",
-    "5.Cuatro/acogimientoFamiliar: topePorUnidad-1€ (falta un caso que lo pruebe)",
-    "5.Cuatro/acogimientoFamiliar: CIFRA SIN EFECTO (sin topePorUnidad): la ficha no la usa nunca; revisar en qué campo va"
+    "5.Cinco/cuidadoHijosMenoresDosOMasHijos: CIFRA SIN EFECTO (sin condiciones[1]): la ficha no la usa nunca; revisar en qué campo va",
+    "5.Cinco/cuidadoHijosMenoresDosOMasHijos: condiciones[1][0]+1 (falta un caso que lo pruebe)",
+    "5.Cinco/cuidadoHijosMenoresDosOMasHijos: condiciones[1][0]-1 (falta un caso que lo pruebe)",
+    "5.Cinco/cuidadoHijosMenoresDosOMasHijos: condiciones[1][0] estricta↔no estricta (falta un caso que lo pruebe)",
+    "5.Cinco/cuidadoHijosMenoresDosOMasHijos: condiciones[1][1]+1 (falta un caso que lo pruebe)",
+    "5.Ocho/nuevasTecnologiasHogares: CIFRA SIN EFECTO (sin topeConjunto): la ficha no la usa nunca; revisar en qué campo va",
+    "5.Veintidós/adecuacionInmuebleVacioAlquiler: baseMaxima+1€ (falta un caso que lo pruebe)",
+    "5.Veintidós/adecuacionInmuebleVacioAlquiler: sin baseMaxima (falta un caso que lo pruebe)"
   ]
 }

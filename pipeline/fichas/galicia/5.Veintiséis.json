@@ -2,8 +2,8 @@
   "articulo": "5.Veintiséis",
   "deducciones": [
     {
-      "id": "ayudasTalidomida",
-      "nombre": "Deducción por las ayudas recibidas por las personas afectadas por la talidomida",
+      "id": "talidomida",
+      "nombre": "Ayudas a personas afectadas por la talidomida",
       "apartados": [
         "5.Veintiséis"
       ],
@@ -11,61 +11,76 @@
       "motivo_no_encaja": null,
       "cuantia": {
         "tipo": "tipo_medio",
-        "porcentaje": null,
-        "base_maxima": null,
-        "tope_individual": null,
-        "tope_conjunta": null,
-        "tope_por_unidad": null,
-        "unidad": null,
         "tope": null,
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
         "El contribuyente debe integrar en la base imponible general el importe correspondiente a la ayuda pública destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
-        "La ayuda pública debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
-        "La deducción se aplica sobre el importe de la ayuda pública en la base liquidable, aplicando los tipos medios de gravamen."
+        "La ayuda debe ser la destinada a las personas afectadas por la talidomida en España durante el periodo 1950-1985.",
+        "La deducción consiste en aplicar los tipos medios de gravamen al importe de la ayuda pública integrado en la base liquidable."
       ],
       "evidencias": [],
       "dudas": [
         {
-          "texto": "El texto no identifica qué «tipos medios de gravamen» deben aplicarse (los de la escala autonómica o los de la escala general) ni el ejercicio cuyo tipo medio se toma.",
-          "caso": "Un contribuyente con la misma ayuda en un ejercicio en que el tipo medio autonómico y el tipo medio general difieren obtendría una deducción distinta según la escala que se utilice."
+          "texto": "El texto no identifica qué «tipos medios de gravamen» deben aplicarse (autonómicos, estatal o el tipo medio general), ni si se refiere al tipo medio o al tipo mediano.",
+          "caso": "Un contribuyente con base liquidable general de 40.000 euros que integra una ayuda de 10.000 euros obtendría una deducción distinta según se aplique el tipo medio autonómico o el tipo medio estatal."
         },
         {
-          "texto": "El texto no fija si la deducción tiene algún límite ni si la ayuda debe estar efectivamente integrada en la base imponible general en su totalidad.",
-          "caso": "Un contribuyente que integre solo una parte de la ayuda en la base imponible general no sabría si el tipo medio se aplica al importe total de la ayuda o solo al importe integrado."
+          "texto": "La nota de vigencia indica que el apartado surte efectos desde el 1 de enero de 2023, pero el texto del artículo no delimita los periodos impositivos a los que se aplica la deducción.",
+          "caso": "Un contribuyente que integró la ayuda en la base imponible general en 2022 no sabría, con solo el texto del artículo, si puede aplicar la deducción."
         }
       ],
-      "criterios": [],
+      "criterios": [
+        {
+          "criterio": "ayudasDeEjerciciosAnterioresNoDeducidas",
+          "pregunta": "La ley no dice qué ocurre con la ayuda integrada en la base general de un ejercicio ya autoliquidado sin aplicar la deducción, ni si puede recuperarse en la declaración de un ejercicio posterior.",
+          "lectura_adoptada": "La deducción se aplica a las ayudas integradas en las bases imponibles generales de 2023 y sucesivos y, para 2023 y 2024, solo se recupera instando la rectificación de la autoliquidación, con la deducción en la casilla [1038] del Anexo B.5. (la de la AEAT)",
+          "lectura_alternativa": "La ayuda no deducida en 2023 o 2024 se deduce en la declaración del ejercicio en que el contribuyente la advierte, acumulándose a la del ejercicio corriente.",
+          "cambios": {
+            "reparto_ejercicios": 2
+          },
+          "caso": "Ayuda de 12.000 € integrada en la base general de 2023 sin deducir y ayuda de 4.000 € integrada en 2025: la guía exige rectificar 2023 (12.000 €, casilla [1038]) y deducir solo los 4.000 € de 2025; la otra lectura permite deducir en 2025 los 16.000 € acumulados.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «La deducción será aplicable a las ayudas públicas percibidas e integradas por el contribuyente en las bases imponibles generales de los ejercicios 2023 y sucesi» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html",
+          "fuente_fecha": "2026-12-10"
+        }
+      ],
       "criterios_rechazados": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "escalaDelTipoMedio",
-          "pregunta": "El texto no dice si «los tipos medios de gravamen» son los de la escala autonómica, los de la general o la suma de ambos, ni de qué ejercicio se toman.",
-          "lectura_adoptada": "La ficha toma un tipo medio de gravamen sin identificar escala, resumiendo en un solo tipo el gravamen que soporta la ayuda.",
-          "lectura_alternativa": "Solo se aplica el tipo medio de la escala autonómica, porque la deducción se hace en la cuota íntegra autonómica.",
+          "criterio": "tiposMediosDeGravamenNoIdentificados",
+          "pregunta": "El artículo no dice si los «tipos medios de gravamen» son los autonómicos, los estatales o el tipo medio general, pese a tratarse de una deducción en la cuota íntegra autonómica.",
+          "lectura_adoptada": "La ficha aplica un único tipo medio, el autonómico, al importe de la ayuda integrado en la base liquidable.",
+          "lectura_alternativa": "El plural «los tipos medios» admite aplicar el tipo medio general, sumando el estatal y el autonómico, sobre ese mismo importe.",
           "cambios": {
-            "cuantia.tipo": "tipo_medio_autonomico"
+            "cuantia.tipo": "tipo_medio_general"
           },
-          "caso": "Con una ayuda de 10.000 euros, si el tipo medio autonómico es el 12 % y el tipo medio conjunto (estatal más autonómico) es el 22 %, la deducción sale 1.200 euros con una lectura y 2.200 euros con la otra.",
+          "caso": "Con 40.000 euros de base liquidable general y 10.000 de ayuda, la deducción es 10.000 multiplicado por el tipo medio autonómico, o 10.000 multiplicado por el tipo medio general: dos importes distintos y el texto no elige entre ellos.",
           "rechazo": "los cambios no dejan una ficha legible"
         }
       ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : ayudasTalidomida.importe { gasto := euros 12000, baseImponible := euros 32000, tipoMedioPB := 1550 } = euros 1860 := by decide",
-    "example : ayudasTalidomida.importe { gasto := euros 12000, baseImponible := euros 32000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
-    "example : ayudasTalidomida.importe { gasto := euros 25000, baseImponible := euros 41000, cuotaIntegraAutonomica := euros 8200, unidades := 2, tipoMedioPB := 1825, conjunta := true } = eurosConCentimos 4562 50 := by decide",
-    "example : ayudasTalidomida.importe { gasto := eurosConCentimos 6750 40, baseImponible := euros 14200, tipoMedioPB := 1135 } = eurosConCentimos 766 17 := by decide"
+    "example : talidomida.importe { gasto := euros 12000, tipoMedioPB := 1550 } = euros 1860 := by decide",
+    "example : talidomida.importe { gasto := eurosConCentimos 45000 50, baseImponible := euros 95000, cuotaIntegraAutonomica := euros 28500, tipoMedioPB := 3020 } = eurosConCentimos 13590 15 := by decide",
+    "example : talidomida.importe { gasto := euros 12000, tipoMedioPB := 1550, requisitos := false } = euros 0 := by decide",
+    "example : talidomida.importe { gasto := euros 21800, tipoMedioPB := 2150, conjunta := true } = euros 4687 := by decide"
   ],
   "ciclo": [
     {
@@ -73,8 +88,34 @@
       "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/ayudas-recibidas-personas-afectadas-talidomida-1985.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [],
+    "rechazados": []
+  },
+  "control_segundo_modelo": null,
+  "prioridad_alta": [],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "dfbce23d8537252672fa8b0d51737d6abde6839cf443a767848a5068ea32b07e",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

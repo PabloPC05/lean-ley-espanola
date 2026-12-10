@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import os
 
-from comun import RAIZ, json_de, precepto, preguntar
+from comun import RAIZ, ficheros_fichas, json_de, precepto, preguntar
 from modelo import Situacion, cent, de_json, lean_cent_val, lean_situacion, pb
 from normas import NORMAS
 
@@ -50,6 +50,9 @@ con estos datos (los que no uses déjalos fuera):
 - "habitantes_municipio": habitantes del municipio de residencia (por defecto 100000).
 - "familia_numerosa", "familia_numerosa_especial", "monoparental": true o false (por defecto false).
 
+El importe esperado es el del ejercicio que se declara: si la deducción se reparte entre varios
+ejercicios, solo la parte de este. Si una deducción tiene variantes para colectivos, el importe es el
+de la ficha que se te pide, no el de la más favorable.
 No apliques el límite general de que la cuota líquida no puede ser negativa ni el orden entre
 deducciones: se aplican después, al sumar todas. No uses casos que dependan de prorrateos por días o
 meses ni de reglas que no puedas expresar con estos datos.
@@ -76,6 +79,7 @@ def situacion(datos: dict) -> Situacion:
         baseImponible=cent(round(float(datos.get("base_imponible", 0)), 2)),
         requisitos=bool(datos.get("requisitos", True)),
         compartida=bool(datos.get("compartida", False)),
+        cotitulares=int(datos.get("cotitulares", 1)),
         cuotaIntegraAutonomica=cent(round(float(datos.get("cuota_integra_autonomica", 0)), 2)),
         tipoMedioPB=pb(round(float(datos.get("tipo_medio", 0)), 2)),
         edad=int(datos.get("edad", 40)),
@@ -131,7 +135,7 @@ def ciegos_articulo(clave: str, art: dict, n_casos: int = 4) -> list[dict]:
 def main() -> int:
     clave = sys.argv[1]
     arts = [json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted((RAIZ / "pipeline" / "fichas" / clave).glob("*.json"))]
+            for p in ficheros_fichas(RAIZ / "pipeline" / "fichas" / clave)]
     with ThreadPoolExecutor(max_workers=8) as ex:
         res = [c for r in ex.map(lambda a: ciegos_articulo(clave, a), arts) for c in r]
     destino = RAIZ / "pipeline" / "informes" / f"{clave}-ciegos.json"

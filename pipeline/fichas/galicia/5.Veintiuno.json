@@ -2,7 +2,7 @@
   "articulo": "5.Veintiuno",
   "deducciones": [
     {
-      "id": "inversionEntidadesProyectosInteresPublico",
+      "id": "inversionAccionesProyectosInteresPublico",
       "nombre": "Inversión en acciones o participaciones de entidades con proyectos de especial interés público, social o económico",
       "apartados": [
         "5.Veintiuno"
@@ -12,63 +12,196 @@
       "cuantia": {
         "tipo": "porcentual",
         "porcentaje": 20,
-        "base_maxima": 10000,
+        "base_maxima": null,
         "tope_individual": null,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": null,
+        "unidad": "entidad beneficiaria de la inversión, con independencia del número de periodos impositivos en que se realice la inversión",
         "tope_cuota_porcentaje": null
       },
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": 10000,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La inversión consiste en la adquisición de acciones o participaciones sociales a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
+        "Las acciones o participaciones sociales deben adquirirse a consecuencia de acuerdos de constitución de sociedades o de ampliación de capital.",
         "La entidad debe tener por objeto social exclusivo la realización de proyectos declarados de especial interés público, social o económico a los que se refieren los artículos 17 y 20 de la Ley 2/2024, de 7 de noviembre.",
-        "La base máxima de 10.000 euros se aplica a cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.",
+        "Las cantidades deben invertirse durante el ejercicio.",
+        "La base máxima de 10.000 euros se aplica para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos.",
         "La deducción es incompatible con cualquier otra prevista en este artículo que resulte de aplicación por la misma inversión en capital."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 20 % de las cantidades invertidas durante el ejercicio"
+          "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 20 % de las cantidades invertidas durante el ejercicio"
         },
         {
-          "campo": "cuantia.base_maxima",
-          "literal": "base máxima de 10.000 euros para cada entidad"
+          "campo": "base_maxima_por_unidad",
+          "literal": "se aplicará sobre una base máxima de 10.000 euros para cada entidad, con independencia de que la inversión se realice en uno o en varios periodos impositivos"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto fija una base máxima de 10.000 euros «para cada entidad» y dice que se aplica «con independencia de que la inversión se realice en uno o en varios periodos impositivos», pero no aclara si el límite opera por entidad y por ejercicio o de forma acumulada entre ejercicios.",
-          "caso": "Un contribuyente invierte 6.000 euros en la entidad A en 2024 y 6.000 euros en la misma entidad A en 2025: si el límite es por ejercicio deduce 20 % sobre 6.000 cada año; si es acumulado, en 2025 solo podría deducir sobre 4.000."
+          "texto": "El texto declara la incompatibilidad con «cualquier otra prevista en este artículo» por la misma inversión en capital, pero no identifica qué deducciones son.",
+          "caso": "Un contribuyente que aplica esta deducción y otra deducción del mismo artículo por la misma inversión en capital no puede saber, solo con este texto, cuál debe descartar."
         },
         {
-          "texto": "El texto no aclara si el límite de 10.000 euros se suma por cada entidad distinta o constituye un máximo conjunto para todas ellas.",
-          "caso": "Un contribuyente invierte 8.000 euros en la entidad A y 8.000 euros en la entidad B en el mismo ejercicio: si el límite es por entidad la base es 16.000; si es conjunto, 10.000."
+          "texto": "El texto no aclara cómo se computa el límite de 10.000 euros por entidad cuando la inversión se reparte entre varios periodos impositivos, ni si el exceso de un ejercicio puede trasladarse a otro.",
+          "caso": "Inversión de 6.000 euros en la entidad A en 2024 y otros 6.000 en 2025: el texto solo permite deducir 10.000 en total, pero no dice si los 2.000 sobrantes se pierden en 2025 o quedan para 2026."
+        },
+        {
+          "texto": "No se precisa qué integra la «cantidad invertida» (por ejemplo, si incluye la prima de asunción de las participaciones).",
+          "caso": "Suscripción de participaciones por 8.000 euros de valor nominal más 3.000 de prima: según se compute una u otra cifra, la base puede o no superar el máximo por entidad."
         }
       ],
-      "criterios": []
+      "criterios": [],
+      "criterios_rechazados": [
+        {
+          "duda": 2,
+          "cambia_resultado": true,
+          "criterio": "baseComputableIncluyePrimaDeAsuncion",
+          "pregunta": "El texto no precisa si las «cantidades invertidas» comprenden solo el valor nominal de las acciones o participaciones o también la prima de asunción satisfecha en la ampliación.",
+          "lectura_adoptada": "La cantidad invertida es todo lo desembolsado por las participaciones, prima incluida: 11.000 euros, que quedan en la base máxima de 10.000, dan 2.000 euros de deducción.",
+          "lectura_alternativa": "La cantidad invertida sería solo el capital suscrito, es decir el valor nominal de 8.000 euros, sin la prima de asunción, y la deducción 1.600 euros.",
+          "cambios": {
+            "base_computable.incluye_prima_de_asuncion": false
+          },
+          "caso": "Suscripción de participaciones por 8.000 euros de valor nominal más 3.000 de prima: si la base es todo el desembolso son 11.000 euros, se aplica el máximo de 10.000 y la deducción es 2.000 euros; si solo cuenta el nominal son 8.000 euros y la deducción es 1.600 euros.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
+        }
+      ]
     }
   ],
   "apartados_no_formalizados": [],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "el texto no enumera las deducciones concretas con las que es incompatible, solo remite a «cualquier otra prevista en este artículo», por lo que la regla se recoge en requisitos y dudas y no en incompatible_con"
+    },
+    {
+      "disparador": "ejercicios siguientes",
+      "motivo": "la referencia a «uno o varios periodos impositivos» solo extiende el límite de base por entidad, sin prever arrastre de deducciones no aplicadas por insuficiencia de cuota"
+    },
+    {
+      "disparador": "tributación conjunta",
+      "motivo": "el texto fija el límite por entidad sin distinguir entre tributación individual y conjunta"
+    }
+  ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := euros 10000 } = euros 2000 := by decide",
-    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := eurosConCentimos 10000 1, conjunta := true } = euros 2000 := by decide",
-    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := eurosConCentimos 6250 50, baseImponible := euros 48000, tipoMedioPB := 1850 } = eurosConCentimos 1250 10 := by decide",
-    "example : inversionEntidadesProyectosInteresPublico.importe { gasto := euros 8000, requisitos := false } = euros 0 := by decide"
+    "example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 6000, baseImponible := euros 45000 } = euros 1200 := by decide",
+    "example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 10000, baseImponible := euros 320000 } = euros 2000 := by decide",
+    "example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 25000, baseImponible := euros 60000 } = euros 2000 := by decide",
+    "example : inversionAccionesProyectosInteresPublico.importe { gasto := euros 8000, baseImponible := euros 50000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
       "casos": 4,
+      "coinciden": 3,
+      "discrepan": 1,
+      "veredictos": [
+        {
+          "deduccion": "inversionAccionesProyectosInteresPublico",
+          "datos": {
+            "gasto": 25000,
+            "unidades": 2,
+            "conjunta": true
+          },
+          "esperado": 4000.0,
+          "obtenido": 2000.0,
+          "veredicto": "ficha",
+          "motivo": "El texto limita la base a 10.000 euros «para cada entidad», no a la inversión total del contribuyente; la ficha tiene además una base_maxima global de 10.000 en `cuantia` que recorta la inversión conjunta de dos entidades (25.000 → 10.000, 20 % = 2.000) cuando el tope por entidad ya está recogido en `base_maxima_por_unidad` (10.000 × 2 = 20.000, 20 % = 4.000). El asesor lee bien el texto: el tope es por entidad y no depende de que la declaración sea individual o conjunta.",
+          "correccion": "Poner `cuantia.base_maxima` a null (eliminar ese tope global) y mantener `base_maxima_por_unidad`: 10000, de modo que el gasto se limite a 10.000 por entidad (20.000 para dos entidades) y la deducción resultante sea 4.000 €."
+        }
+      ],
+      "observaciones_guia": [
+        "- Ficha `inversionAccionesProyectosInteresPublico`: La ficha deja `condiciones` vacía y no recoge ninguna regla de incompatibilidad, mientras que la guía la declara expresamente y enumera las cuatro deducciones autonómicas gallegas por inversión en capital con las que choca. La guía dice: «Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.»."
+      ]
+    },
+    {
+      "ronda": 1,
+      "casos": 4,
       "coinciden": 4,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales-interes.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales-interes.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "inversionAccionesProyectosInteresPublico",
+        "que": "La ficha limita la incompatibilidad a las deducciones «previstas en este artículo», mientras que la guía la extiende a cualquier otra deducción autonómica y, además, enumera cuatro concretas: nueva o reciente creación, nueva o reciente creación y su financiación, empresas en expansión del mercado alternativo bolsista y actividades agrarias.",
+        "cita_guia": "Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales-interes.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "inversionAccionesProyectosInteresPublico",
+          "criterio": "baseMaximaEnTributacionConjunta",
+          "pregunta": "La ley fija una base máxima de 10.000 euros «para cada entidad» pero no dice si en tributación conjunta ese límite se comparte entre los cónyuges o se aplica a cada uno de ellos.",
+          "lectura_guia": "El límite de 10.000 euros por entidad es uno solo y funciona igual en tributación individual que en conjunta, sin duplicarse por el hecho de declarar dos cónyuges.",
+          "lectura_otra": "Como la base máxima se anuda a «cada entidad» y la ley calla sobre la conjunta, cada cónyuge aplica su propio límite de 10.000 euros a la parte de inversión que le corresponda.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.tope_conjunta": 20000
+          },
+          "caso": "Matrimonio en tributación conjunta que invierte 8.000 euros cada uno, 16.000 euros en total, en la misma entidad: con la lectura de la guía la base se recorta a 10.000 euros y la deducción es 2.000 euros; con la otra lectura la base no se recorta y la deducción es 3.200 euros.",
+          "cita_guia": "La base máxima citada será similar en tributación individual y en tributación conjunta."
+        },
+        "motivo": "cifras fuera de la ley: [('cuantia.tope_conjunta', 20000)]"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": false,
+    "objeciones": [
+      {
+        "ficha": "inversionAccionesProyectosInteresPublico",
+        "severidad": "media",
+        "motivo": "El art. 5.Veintiuno declara expresamente la deducción incompatible con cualquier otra prevista en el mismo artículo que resulte de aplicación por la misma inversión en capital (el manual AEAT concreta cuatro deducciones); la ficha deja \"incompatible_con\" vacío, lo que permitiría acumular deducciones sobre una misma inversión. Por lo demás, cifras y topes son fieles: 20 %, base máxima de 10.000 € por entidad con independencia del número de periodos, sin prorrateo, sin límite de renta, sin reparto entre ejercicios ni arrastre; y no se aprecia contradicción sustantiva entre el manual y la ley (la coletilla sobre tributación conjunta es neutra, pues la ley guarda silencio y no cabe duplicar ni prorratear la base)."
+      }
+    ],
+    "criterios_revisados": []
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `inversionAccionesProyectosInteresPublico` (media): El art. 5.Veintiuno declara expresamente la deducción incompatible con cualquier otra prevista en el mismo artículo que resulte de aplicación por la misma inversión en capital (el manual AEAT concreta cuatro deducciones); la ficha deja \"incompatible_con\" vacío, lo que permitiría acumular deducciones sobre una misma inversión. Por lo demás, cifras y topes son fieles: 20 %, base máxima de 10.000 € por entidad con independencia del número de periodos, sin prorrateo, sin límite de renta, sin reparto entre ejercicios ni arrastre; y no se aprecia contradicción sustantiva entre el manual y la ley (la coletilla sobre tributación conjunta es neutra, pues la ley guarda silencio y no cabe duplicar ni prorratear la base)."
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "998f1f1abe6a0966b1dcc3e94a989a06bf836524034d37fe6ced1265b827c9bc",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

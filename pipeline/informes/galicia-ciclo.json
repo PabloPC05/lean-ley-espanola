@@ -7,23 +7,226 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "Criterios sin fuente AEAT: rehabilitacionCentrosHistoricos.limiteRecaeSobreLaDeduccion",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "severidad": "media",
+          "motivo": "La guía AEAT fija expresamente que en tributación conjunta el límite máximo de la deducción es de 9.000 euros 'con independencia del número de miembros de la unidad familiar', pero la ficha deja tope_conjunta en null, lo que podría interpretarse como tope por declarante."
+        },
+        {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "severidad": "media",
+          "motivo": "La ficha omite requisitos sustantivos de la ley con umbral cuantitativo: la exigencia de permisos administrativos, el objeto principal de reconstrucción y el umbral del 25 % del coste de rehabilitación sobre el valor del inmueble excluida la parte del suelo (condiciones: []); la guía AEAT además limita la deducción a inmuebles propiedad del contribuyente, extremo que tampoco recoge la ficha."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "criterio": "atribucionTitularidadCotitulares",
+          "valido": true,
+          "nota": "Es un vacío real de la ley, que no regula el reparto entre cónyuges o cotitulares, y la lectura adoptada coincide literalmente con la guía AEAT: atribución a quien paga pero con la base limitada al porcentaje de titularidad (caso de 4.500 € correcto)."
+        },
+        {
+          "ficha": "rehabilitacionCentrosHistoricos",
+          "criterio": "limiteRecaeSobreLaDeduccion",
+          "valido": true,
+          "nota": "La ambigüedad es real en el texto aislado ('el 15 % de las cantidades invertidas... con un límite de 9.000 euros'), pero la lectura adoptada es la correcta y está resuelta expresamente por la guía AEAT ('El límite máximo de la deducción es de 9.000 euros'), de modo que el manual no contradice la ley sino que la aclara; la lectura alternativa (tope sobre la base, 1.350 €) es inviable por la sistemática del IRPF, donde esa fórmula limita siempre la deducción, y este criterio podría incorporar la fuente AEAT."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `rehabilitacionCentrosHistoricos` (media): La guía AEAT fija expresamente que en tributación conjunta el límite máximo de la deducción es de 9.000 euros 'con independencia del número de miembros de la unidad familiar', pero la ficha deja tope_conjunta en null, lo que podría interpretarse como tope por declarante.",
+      "[2º modelo mistral-large-4] `rehabilitacionCentrosHistoricos` (media): La ficha omite requisitos sustantivos de la ley con umbral cuantitativo: la exigencia de permisos administrativos, el objeto principal de reconstrucción y el umbral del 25 % del coste de rehabilitación sobre el valor del inmueble excluida la parte del suelo (condiciones: []); la guía AEAT además limita la deducción a inmuebles propiedad del contribuyente, extremo que tampoco recoge la ficha.",
+      "Criterio(s) sin fuente AEAT verificable: rehabilitacionCentrosHistoricos.limiteRecaeSobreLaDeduccion"
+    ]
   },
   {
     "articulo": "5.Cinco",
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 10,
-        "coinciden": 10,
+        "casos": 8,
+        "coinciden": 7,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "cuidadoHijosMenoresDosOMasHijos",
+            "datos": {
+              "gasto": 2500,
+              "unidades": 1,
+              "conjunta": false,
+              "base_imponible": 25000,
+              "edad": 2,
+              "hijos": 3
+            },
+            "esperado": 600,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "La base imponible total menos mínimos (25.000 €) supera el límite de 22.000 € en tributación individual del apartado d), por lo que la deducción es 0; el asesor omitió ese requisito de renta. El tope de 600 € solo habría entrado en juego si se cumpliera el límite.",
+            "correccion": ""
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `cuidadoHijosMenores`: La ficha exige solo que la empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», mientras que la guía concreta que ese régimen es el Sistema Especial para Empleados del Hogar del Régimen General. La guía dice: «Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.».",
+          "- Ficha `cuidadoHijosMenoresDosOMasHijos`: La ficha exige solo que la empleada del hogar esté «dada de alta en el régimen correspondiente de la Seguridad Social», mientras que la guía concreta que ese régimen es el Sistema Especial para Empleados del Hogar del Régimen General. La guía dice: «Que cuando la deducción sea aplicable por gastos de una persona empleada en el hogar, esta esté dada de alta en el Sistema Especial para Empleados del Hogar del Régimen General de la Seguridad Social.».",
+          "- Ficha `cuidadoHijosMenoresDosOMasHijos`: el ejemplo de la guía da 600.0 € y la ficha 0.0 € con {'gasto': 2400, 'hijos': 2, 'edad': 2, 'conjunta': False, 'base_imponible': 25000, 'requisitos': True} («600 euros si se tienen dos o más hijos de 3 o menos años de edad.»)."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `cuidadoHijosMenoresDosOMasHijos`: La ficha eleva el tope a 600 euros con solo dos hijos computados, sin exigirles edad (su condición es únicamente «hijos desde 2»), mientras que la guía exige que esos dos o más hijos tengan 3 años o menos para aplicar el tope incrementado. La guía dice: «600 euros si se tienen dos o más hijos de 3 o menos años de edad.».",
+          "- Ficha `cuidadoHijosMenoresDosOMasHijos`: el ejemplo de la guía da 600 € y la ficha 0.0 € con {'gasto': 2500, 'hijos': 2, 'edad': 2, 'base_imponible': 25000, 'requisitos': True, 'conjunta': False} («- 600 euros si se tienen dos o más hijos de 3 o menos años de edad.»)."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 10,
+        "coinciden": 4,
+        "discrepan": 6,
+        "veredictos": [
+          {
+            "deduccion": "cuidadoHijosMenores",
+            "datos": {
+              "gasto": 1200,
+              "unidades": 1,
+              "base_imponible": 22000
+            },
+            "esperado": 360,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El texto condiciona la deducción a que la base imponible menos los mínimos «no exceda 22.000 euros», de modo que 22.000 exactos quedan dentro del límite y la deducción procede: 30 % de 1.200 = 360 €, por debajo del tope de 400 €. Si la ficha devuelve 0 es porque está aplicando el umbral como excluyente, contra el tenor literal del artículo.",
+            "correccion": "Asegurar que el umbral individual es incluyente: `limite_renta.incluye_umbral` = true (y `desde_incluido` = true), esto es, 0 solo si la base imponible menos mínimos es estrictamente superior a 22.000 (individual) o 31.000 (conjunta). Además, la ficha no recoge el tope elevado del texto: añadir un incremento al tope (400 → 600) condicionado a dos o más hijos, para no perder esa regla."
+          },
+          {
+            "deduccion": "cuidadoHijosMenores",
+            "datos": {
+              "gasto": 2000,
+              "unidades": 1,
+              "conjunta": true,
+              "base_imponible": 30000
+            },
+            "esperado": 400,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El asesor da por cumplido el requisito a) sin dato alguno: el caso no indica la edad de los hijos, y el texto exige que en la fecha de devengo tengan tres o menos años. El 0 de la ficha no viene del umbral ni del tope (en conjunta 30.000 no excede 31.000, y el 30 % de 2.000 con límite de 400 daría 400), sino de esa condición no acreditada.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "cuidadoHijosMenores",
+            "datos": {
+              "gasto": 1800,
+              "unidades": 1,
+              "base_imponible": 21500,
+              "compartida": true
+            },
+            "esperado": 200,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El texto fija un único límite de 400 € sobre la deducción, sin distinguir tributación individual de conjunta, y solo después se prorratea entre los cotitulares; el caso (1.800 € de gasto, base imponible 21.500 ≤ 22.000/31.000, dos progenitores con derecho) da 540 → tope 400 → /2 = 200 €, exactamente como calculó el asesor, así que el 0 de la ficha viene de un campo mal puesto, no del texto.",
+            "correccion": "Poner tope_conjunta = 400 (o un único tope de 400 aplicable en ambos supuestos): al estar en null, cuando compartida = true el motor aplica tope 0 y anula la deducción. Añadir además como incremento el límite de 600 € del texto cuando haya dos o más hijos (condición hijos ≥ 2), que la ficha no recoge; el prorrateo se aplica después del tope, no antes."
+          },
+          {
+            "deduccion": "cuidadoHijosMenoresDosOMasHijos",
+            "datos": {
+              "gasto": 2500,
+              "unidades": 1,
+              "hijos": 2,
+              "conjunta": true,
+              "base_imponible": 31000
+            },
+            "esperado": 600,
+            "obtenido": 0.0,
+            "veredicto": "ficha",
+            "motivo": "El texto fija el límite en 400 euros, y 600 solo «si tienen dos o más hijos»: el tope de 600 es condicional, no general. La ficha pone tope_individual 600 sin condición y, además, convierte «dos o más hijos» en requisito del colectivo, cuando el número de hijos solo eleva el tope (el asesor calcula bien: 30 % de 2.500 = 750, tope 600 con dos hijos, y 31.000 no excede el límite conjunto, que es «no exceda»).",
+            "correccion": "Poner tope_individual: 400 (tope base) y añadir un incremento de +200 en el tope cuya condición sea hijos >= 2 —o bien tope_individual: 600 condicionado a hijos >= 2—; y quitar el grupo {\"dato\": \"hijos\", \"comparacion\": \"desde\", \"valor\": 2} de `condiciones`, porque tener dos o más hijos no es requisito de la deducción sino solo del tope de 600 (dejando únicamente la condición de edad <= 3 en la fecha de devengo). Con ello el caso da 400 + 200 = 600 €, siempre que se acredite la edad de los hijos, dato que el caso no aporta."
+          },
+          {
+            "deduccion": "cuidadoHijosMenoresDosOMasHijos",
+            "datos": {
+              "gasto": 1500,
+              "unidades": 1,
+              "hijos": 3,
+              "base_imponible": 21000
+            },
+            "esperado": 450,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El texto exige como requisito propio (letra a) que en la fecha de devengo los hijos tengan tres o menos años, y el caso solo aporta el número de hijos (3), sin dato alguno de edad: sin ese dato la condición «edad hasta 3» no se cumple y la ficha devuelve 0. El asesor da por acreditados requisitos que no constan (edad de los hijos y alta de ambos padres en la Seguridad Social) y solo comprueba el umbral de renta; además, la ficha codifica el tope de 600 como incondicional en lugar de 400 elevable a 600 con dos o más hijos, pero esa deficiencia no altera este cálculo (con tres hijos el tope sería 600 en todo caso).",
+            "correccion": ""
+          },
+          {
+            "deduccion": "cuidadoHijosMenoresDosOMasHijos",
+            "datos": {
+              "gasto": 2400,
+              "unidades": 1,
+              "hijos": 2,
+              "base_imponible": 20000,
+              "compartida": true
+            },
+            "esperado": 300,
+            "obtenido": 0.0,
+            "veredicto": "caso",
+            "motivo": "El texto exige como requisito (letra a) que en la fecha de devengo los hijos tengan tres años o menos, y el asesor aplicó el 30 % con tope de 600 sin acreditar ese dato; con los datos del caso la condición de edad no se cumple y la deducción es 0. El resto de su cálculo sí es correcto: 30 % de 2.400 = 720, tope de 600 por tener dos o más hijos, base imponible de 20.000 por debajo de 22.000 y prorrateo entre dos contribuyentes (300 cada uno).",
+            "correccion": ""
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `cuidadoHijosMenoresDosOMasHijos`: La ficha eleva el tope a 600 euros con dos o más hijos sin filtrar la edad de los hijos computados (solo exige edad hasta 3 en una condición general), mientras la guía exige que esos dos o más hijos tengan los tres o menos años para hacer cómputo. La guía dice: «Que los hijos tengan tres o menos años de edad (tanto para generar el derecho a la deducción como para hacer cómputo para la deducción incrementada), a la fecha de devengo del impuesto (normalmente, el 31 de diciembre).».",
+          "- Ficha `cuidadoHijosMenores`: La ficha se formaliza como deducción autónoma de 400 euros que no excluye a quien tiene dos o más hijos de 3 o menos años, de modo que podría acumularse a los 600 de la otra ficha (hasta 1.000 euros), mientras la guía fija un único límite máximo alternativo por declarante, 400 o 600. La guía dice: «El límite máximo de la deducción es de:»."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "cuidadoHijosMenoresDosOMasHijos",
+          "severidad": "alta",
+          "motivo": "La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3."
+        },
+        {
+          "ficha": "cuidadoHijosMenores",
+          "severidad": "media",
+          "motivo": "Ninguna de las dos fichas recoge los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar), que también condicionan el derecho a la deducción; solo consta el requisito de edad y el prorrateo."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "cuidadoHijosMenoresDosOMasHijos",
+          "criterio": "hijosComputablesTopeSeiscientos",
+          "valido": true,
+          "nota": "Es una ambigüedad real del texto legal («dos o más hijos» sin cualificar la edad), pero la guía AEAT la resuelve expresamente: solo computan los hijos de 3 o menos años para el tope de 600 €, tanto para generar el derecho como para el cómputo incrementado; la lectura adoptada es la correcta."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `cuidadoHijosMenoresDosOMasHijos` (alta): La primera rama de condiciones ([edad ≤ 3]) no exige dos hijos, por lo que el tope de 600 € podría aplicarse con un solo hijo de tres o menos años. El art. 5.Cinco exige «600 euros si tienen dos o más hijos» y la guía de la AEAT precisa «dos o más hijos de 3 o menos años de edad»; la vía incrementada debe condicionarse a hijos ≥ 2 con edad ≤ 3.",
+      "[2º modelo mistral-large-4] `cuidadoHijosMenores` (media): Ninguna de las dos fichas recoge los requisitos b) y c) del art. 5.Cinco (alta en Seguridad Social o mutualidad de ambos padres y, en su caso, del empleado del hogar), que también condicionan el derecho a la deducción; solo consta el requisito de edad y el prorrateo."
+    ]
   },
   {
     "articulo": "5.Cuatro",
@@ -33,10 +236,40 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `acogimiento`: La ficha enumera las modalidades con los nombres de 2011 (simple, permanente, provisional, preadoptivo, administrativo o judicial), mientras que la guía extiende la deducción a cualquiera de las modalidades del artículo 173 bis del Código Civil, lo que añade el acogimiento de urgencia y equipara simple a temporal y preadoptivo a delegación de guarda. La guía dice: «Por todo ello, la deducción se entiende aplicable a cualquiera de las modalidades de acogimiento familiar de las contempladas en el artículo 173 bis del Código Civil y la delegación de guarda para la convivencia preadoptiva prevista en el artículo 176 bis del Código Civil.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "acogimiento",
+          "severidad": "alta",
+          "motivo": "El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+        }
+      ],
+      "criterios_revisados": []
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `acogimiento` (alta): El art. 5.Cuatro párrafo 2 excluye expresamente la deducción cuando el acogimiento preadoptivo se convierte en adopción durante el período impositivo (sin perjuicio de la deducción por adopción), pero la ficha deja condiciones e incompatible_con vacíos y no recoge esa regla de exclusión."
+    ]
   },
   {
     "articulo": "5.Diecinueve",
@@ -46,10 +279,13 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
   },
   {
     "articulo": "5.Dieciocho",
@@ -59,10 +295,132 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `obrasMejoraEficienciaEnergetica`: La ficha solo recoge el 15 % con base máxima de 9.000 € y omite por completo la deducción del 100 % de honorarios del certificado y tasas de inscripción con límite único de 150 € prorrateado por titularidad, que la guía sí recoge como segunda cuantía de la deducción. La guía dice: «El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.».",
+          "- Ficha `obrasMejoraEficienciaEnergetica`: La ficha no recoge ninguna incompatibilidad, y la guía la declara incompatible sobre las mismas cantidades invertidas con la deducción por climatización y/o agua caliente sanitaria con renovables y además con la deducción por adquisición y rehabilitación en proyectos de aldeas modelo, extremo este que no figura en el artículo. La guía dice: «Esta deducción resulta incompatible, sobre las mismas cantidades invertidas, con la aplicación de las deducciones autonómicas \"Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinada exclusivamente al autoconsumo\" y \"Por adquisición y rehabilitación de viviendas en los proyectos de aldeas modelo\".».",
+          "- Ficha `obrasMejoraEficienciaEnergetica`: el ejemplo de la guía da 150 € y la ficha 30.0 € con {'gasto': 200, 'cotitulares': 1} («El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.»).",
+          "- Ficha `obrasMejoraEficienciaEnergetica`: el ejemplo de la guía da 300 € y la ficha 90.0 € con {'gasto': 600, 'unidades': 2} («Sin embargo, si las obras se hacen en dos viviendas separadas para lo cual se requieren dos certificados con sus correspondientes inscripciones independientes en el correspondiente Registro, cada uno tendrá su propio límite de 150 euros.»)."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La ficha deja se_prorratea en false (y su requisito dice lo contrario), mientras que la guía configura los 150 € como límite único por certificado e inscripción que se reparte entre todos los comuneros según su porcentaje de titularidad. La guía dice: «El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 9,
+        "coinciden": 7,
+        "discrepan": 2,
+        "veredictos": [
+          {
+            "deduccion": "obrasMejoraEficienciaEnergetica",
+            "datos": {
+              "gasto": 14000,
+              "unidades": 2,
+              "conjunta": true
+            },
+            "esperado": 2100,
+            "obtenido": 1350.0,
+            "veredicto": "ficha",
+            "motivo": "El texto fija el límite de 9.000 € «por sujeto pasivo», no por declaración ni por vivienda: con dos sujetos pasivos en declaración conjunta el tope es 18.000 €, la base de 14.000 € no lo alcanza y la deducción es el 15 % de 14.000 = 2.100 €. La ficha mete ese límite como base_maxima global, que recorta la base a 9.000 € y produce 1.350 €.",
+            "correccion": "Poner \"base_maxima\": null y \"base_maxima_por_unidad\": 9000 (la unidad ya declarada es «sujeto pasivo»), de modo que el tope sea 9.000 × unidades (18.000 con unidades=2) y la cuantía salga 15 % × 14.000 = 2.100 €. se_prorratea debe seguir en false (el prorrateo por titularidad solo afecta al límite de 150 € de honorarios y tasas de la letra b), que además conviene añadir como componente aparte del importe fijo si se quiere formalizar completa."
+          },
+          {
+            "deduccion": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+            "datos": {
+              "gasto": 90,
+              "unidades": 1
+            },
+            "esperado": 90,
+            "obtenido": 150.0,
+            "veredicto": "ficha",
+            "motivo": "El texto dice «el coste de los honorarios… así como las tasas…, con un límite único de 150 €»: se deduce el gasto realmente satisfecho (90 €) y los 150 € son solo un techo, no una cuantía fija. La ficha lo ha modelado como importe fijo de 150 por unidad, por lo que deduzca 150 aunque el coste sea menor.",
+            "correccion": "En `cuantia`: poner `tipo: \"porcentaje\"` con `porcentaje: 100` (coste íntegro de honorarios y tasas), `por_unidad: null`, `importe_base: null`, y `base_maxima_por_unidad: 150` (límite único por certificado e inscripción, prorrateable). Mantener `se_prorratea: true` y `reparto_ejercicios: 1`."
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: La ficha configura este concepto como una cuantía fija de 150 € por certificado e inscripción, mientras que la guía deduce el 100 % del coste real de honorarios y tasas con el límite máximo de 150 € (si el coste es de 80 € se deducen 80 €, no 150 €). La guía dice: «El 100 por 100 del coste de los honorarios para la obtención del certificado que justifique el salto de letra en la calificación energética del inmueble, así como las tasas relacionadas con su inscripción en el Registro de Certificados de Eficiencia Energética de Edificios de la Comunidad Autónoma de Galicia, con un límite único de 150 euros que será prorrateado en función del porcentaje de titularidad de la vivienda.».",
+          "- Ficha `obrasMejoraEficienciaEnergeticaCertificadoHonorarios`: el ejemplo de la guía da 150 € y la ficha 75.0 € con {'gasto': 150, 'unidades': 1, 'compartida': True} («El límite es único por certificado e inscripción. Es decir, si el certificado es relativo a un edificio de viviendas el límite será de 150 euros, y deberá prorratearse entre todos los comuneros en función del porcentaje de titularidad de las mismas.»)."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "severidad": "alta",
+          "motivo": "El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true)."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "severidad": "alta",
+          "motivo": "se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+          "severidad": "alta",
+          "motivo": "La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "severidad": "media",
+          "motivo": "incompatible_con incluye adquisicionRehabilitacionViviendasAldeasModelo, que no consta en el art. 5.Dieciocho (el número 5 solo declara la incompatibilidad con la deducción de instalaciones de climatización/ACS renovables); la segunda incompatibilidad solo aparece en la guía AEAT, con el matiz 'sobre las mismas cantidades invertidas', que la ficha no recoge."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+          "severidad": "media",
+          "motivo": "Misma incompatibilidad ampliada respecto del texto legal (solo la de climatización/ACS consta en el número 5 de la ley), sin el matiz de la guía de que opera 'sobre las mismas cantidades invertidas'."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "severidad": "media",
+          "motivo": "condiciones vacío: la ley impone requisitos esenciales que la ficha no recoge — medios de pago trazables y exclusión del efectivo (núm. 2), presentación previa en el Registro de certificado inscrito, informe técnico, facturas y justificantes (núm. 3), número de inscripción en la declaración (núm. 4) y requisitos de la obra: permisos y salto de una letra en ambas escalas (núm. 1.b)."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+          "severidad": "media",
+          "motivo": "condiciones vacío: omite los mismos requisitos documentales y de pago de los números 2, 3 y 4, además de que la letra b) solo cubre el certificado que justifica el salto de letra y sus tasas de inscripción."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "obrasMejoraEficienciaEnergetica",
+          "criterio": "prorrateoBasePorTitularidad",
+          "valido": true,
+          "nota": "Es una ambigüedad real: la ley no aborda el prorrateo en la letra a) (solo prorratea expresamente en la b)), pero la lectura adoptada proviene de la guía AEAT y no del texto legal, el caso planteado es impreciso porque el núm. 2 ('cantidades efectivamente satisfechas') ya limita la base a lo pagado por cada contribuyente, y el cambio se_prorratea: false contradice la lectura adoptada."
+        },
+        {
+          "ficha": "obrasMejoraEficienciaEnergeticaCertificadoHonorarios",
+          "criterio": "limitePorCertificadoIndependiente",
+          "valido": true,
+          "nota": "Ambigüedad real: 'límite único de 150 €' no precisa si el límite es por certificado o por contribuyente y ejercicio; la lectura adoptada (un límite de 150 € por certificado e inscripción independiente, según la guía AEAT) es razonable y coherente con 'del porcentaje de titularidad de la vivienda' en singular."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (alta): El criterio prorrateoBasePorTitularidad declara como lectura_adoptada la de la AEAT (prorratear la base por el porcentaje de titularidad), pero su bloque 'cambios' fija se_prorratea: false, contradiciendo la lectura adoptada y el valor base de la propia ficha (se_prorratea: true).",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (alta): se_prorratea: true para la base del 15 % no se deriva del texto legal: la letra a) solo fija el límite de 9.000 € por sujeto pasivo y el número 2 habla de 'cantidades efectivamente satisfechas'; el prorrateo por titularidad solo aparece expresamente en la letra b) y en la guía AEAT, no en la ley.",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (alta): La cuantía está modelada como fija de 150 € por unidad, pero la ley prevé el coste real de los honorarios y tasas (la guía precisa el 100 %) con un 'límite único de 150 €': si el coste es de 80 €, la deducción es 80 €, no 150 €.",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (media): incompatible_con incluye adquisicionRehabilitacionViviendasAldeasModelo, que no consta en el art. 5.Dieciocho (el número 5 solo declara la incompatibilidad con la deducción de instalaciones de climatización/ACS renovables); la segunda incompatibilidad solo aparece en la guía AEAT, con el matiz 'sobre las mismas cantidades invertidas', que la ficha no recoge.",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (media): Misma incompatibilidad ampliada respecto del texto legal (solo la de climatización/ACS consta en el número 5 de la ley), sin el matiz de la guía de que opera 'sobre las mismas cantidades invertidas'.",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergetica` (media): condiciones vacío: la ley impone requisitos esenciales que la ficha no recoge — medios de pago trazables y exclusión del efectivo (núm. 2), presentación previa en el Registro de certificado inscrito, informe técnico, facturas y justificantes (núm. 3), número de inscripción en la declaración (núm. 4) y requisitos de la obra: permisos y salto de una letra en ambas escalas (núm. 1.b).",
+      "[2º modelo mistral-large-4] `obrasMejoraEficienciaEnergeticaCertificadoHonorarios` (media): condiciones vacío: omite los mismos requisitos documentales y de pago de los números 2, 3 y 4, además de que la letra b) solo cubre el certificado que justifica el salto de letra y sus tasas de inscripción."
+    ]
   },
   {
     "articulo": "5.Diecisiete",
@@ -72,10 +430,13 @@
         "casos": 0,
         "coinciden": 0,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
   },
   {
     "articulo": "5.Dieciséis",
@@ -85,36 +446,127 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
   },
   {
     "articulo": "5.Diez",
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 12,
-        "coinciden": 12,
+        "casos": 8,
+        "coinciden": 8,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `incrementoInversionEntidadesInnovadoras`: La ficha mantiene el 30 % con base topada en 20.000 euros y añade el 15 % como deducción aparte con tope propio de 35.000 euros (11.250 euros con 35.000 invertidos), mientras que la guía aplica un 45 % único sobre una base de hasta 35.000 euros (15.750 euros con la misma inversión). La guía dice: «Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 10,
+        "coinciden": 10,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEntidadesNuevasRecienteCreacion`: La ficha fija el tope en cuantia.tope_individual = 20.000 euros y deja tope_conjunta vacío, como si cada modalidad tuviera su propio tope, mientras que la guía habla de un límite conjunto de 20.000 euros para la inversión y para el préstamo o garantía. La guía dice: «Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, las siguientes cantidades:».",
+          "- Ficha `prestamoGarantiaEntidadesNuevas`: La ficha vuelve a poner 20.000 euros como tope_individual propio y tope_conjunta null, de forma que sumada a la ficha de inversión permitiría 40.000 euros, cuando la guía y la ley fijan un único límite conjunto de 20.000 euros para las dos modalidades del mismo número. La guía dice: «Los contribuyentes podrán deducir en la cuota íntegra autonómica, y con un límite conjunto de 20.000 euros, las siguientes cantidades:».",
+          "- Ficha `inversionEntidadesNuevasRecienteCreacion`: La ficha se queda en el 30 % con tope de 20.000 euros y deja incrementos vacío, mientras que la guía aplica un 45 % con un límite de 35.000 euros cuando la sociedad es pyme innovadora, iniciativa de empleo de base tecnológica o está participada por universidades u organismos de investigación. La guía dice: «Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.».",
+          "- Ficha `inversionEntidadesNuevasRecienteCreacion`: La ficha pide incrementar la plantilla media en al menos una persona respecto de los doce meses anteriores y mantenerla otro periodo de doce meses, pero no fija la ventana de veinticuatro meses siguientes al inicio del periodo impositivo del Impuesto sobre Sociedades en que se hizo la ampliación. La guía dice: «durante los veinticuatro meses siguientes a la fecha del inicio del período impositivo del Impuesto sobre Sociedades en el que se realizó la ampliación, su plantilla media con residencia habitual en Galicia debió haberse incrementado, al menos, en una persona respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores».",
+          "- Ficha `inversionEntidadesNuevasRecienteCreacion`: el ejemplo de la guía da 55000 € y la ficha 20000.0 € con {'gasto': 200000, 'requisitos': True} («el límite de 35.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 20.000 euros.»)."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEntidadesInnovadoras`: el ejemplo de la guía da 35000 € y la ficha 15000.0 € con {'gasto': 100000, 'requisitos': ['sociedad anónima, limitada, laboral o cooperativa que acredita ser pequeña y mediana empresa innovadora (Orden ECC/1087/2015)']} («El límite máximo de la deducción en estos casos es de 35.000 euros.»)."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: inversionEntidadesInnovadoras.topeDelIncrementoSumaOSustituyeLimiteConjunto",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "inversionEntidadesNuevasRecienteCreacion",
+          "severidad": "alta",
+          "motivo": "La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años)."
+        },
+        {
+          "ficha": "inversionEntidadesInnovadoras",
+          "severidad": "alta",
+          "motivo": "La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "inversionEntidadesInnovadoras",
+          "criterio": "topeDelIncrementoSumaOSustituyeLimiteConjunto",
+          "valido": true,
+          "nota": "La ambigüedad es real en la ley ('con límite de 35.000 euros' admite ambas lecturas) y el texto legal no la cierra, pero la guía AEAT la resuelve: el límite de 35.000 es el de la deducción total (45 %) en estos casos, independiente del de 20.000; por tanto la lectura por defecto de la ficha (suma, 55.000) es incorrecta y debería adoptarse la alternativa."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `inversionEntidadesNuevasRecienteCreacion` (alta): La ficha deja condiciones e incrementos vacíos: omite todos los requisitos del número 1 del art. 5.Diez (participación entre el 1 % y el 40 % —y, en préstamos/garantías, importe superior al 1 % del patrimonio neto—, domicilio social y fiscal en Galicia, actividad económica, un empleado a jornada completa residente en Galicia, incremento de plantilla en ampliaciones, veto de funciones ejecutivas/dirección y relación laboral durante 10 años, escritura pública, mantenimiento de las participaciones 3 años, préstamos a más de 5 años con amortización máxima del 20 % anual y garantías de al menos 5 años).",
+      "[2º modelo mistral-large-4] `inversionEntidadesInnovadoras` (alta): La lectura adoptada del criterio (30 % con tope de 20.000 más 15 % adicional con tope propio de 35.000, máximo conjunto 55.000) contradice la guía AEAT, que afirma que en estos casos el porcentaje es del 45 % y el límite máximo de la deducción es de 35.000 euros, independiente del límite general de 20.000; modelar el 15 % con tope_individual 35.000 induce a la suma incorrecta.",
+      "Criterio(s) sin fuente AEAT verificable: inversionEntidadesInnovadoras.topeDelIncrementoSumaOSustituyeLimiteConjunto"
+    ]
   },
   {
     "articulo": "5.Doce",
     "ciclo": [
       {
         "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
+        "casos": 6,
+        "coinciden": 6,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "donacionesInvestigacionDesarrollo",
+          "severidad": "alta",
+          "motivo": "La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos."
+        },
+        {
+          "ficha": "donacionesInvestigacionDesarrollo",
+          "severidad": "media",
+          "motivo": "Omite la condición del apartado 2: justificación documental adecuada y suficiente, y la obligación de la entidad beneficiaria de remitir a la Agencia Tributaria de Galicia, dentro de los veinte primeros días de cada año, la relación de donantes y cantidades del año anterior."
+        }
+      ],
+      "criterios_revisados": []
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (alta): La ficha no registra los colectivos de entidades beneficiarias que el art. 5.Doce.1 exige (centros de investigación adscritos a universidades gallegas; centros promovidos o participados por la Comunidad Autónoma de Galicia; entidades acogidas a la Ley 49/2002 con la condición del art. 2.83 del Reglamento (UE) 651/2014), ni el carácter exclusivamente monetario de los donativos: 'condiciones' y 'criterios' llegan vacíos.",
+      "[2º modelo mistral-large-4] `donacionesInvestigacionDesarrollo` (media): Omite la condición del apartado 2: justificación documental adecuada y suficiente, y la obligación de la entidad beneficiaria de remitir a la Agencia Tributaria de Galicia, dentro de los veinte primeros días de cada año, la relación de donantes y cantidades del año anterior."
+    ]
   },
   {
     "articulo": "5.Dos",
@@ -122,12 +574,129 @@
       {
         "ronda": 0,
         "casos": 36,
+        "coinciden": 33,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+            "datos": {
+              "unidades": 2,
+              "base_imponible": 31000.0,
+              "habitantes_municipio": 4999,
+              "conjunta": true
+            },
+            "esperado": 720.0,
+            "obtenido": 600.0,
+            "veredicto": "ficha",
+            "motivo": "El párrafo final del apartado 1 incrementa la cuantía un 20 % para residentes en municipios de menos de 5.000 habitantes, y la ficha no recoge ese incremento: sus únicos incrementos son la duplicación por discapacidad. Con BI-mínimos = 31.000 (umbral incluido, luego dentro de 22.000,01-31.000) y 2 hijos, la cuantía correcta es 300 × 2 × 1,20 = 720, y en declaración conjunta no hay reparto entre progenitores.",
+            "correccion": "Añadir a `incrementos` un elemento {\"si\": [{\"dato\": \"habitantes_municipio\", \"comparacion\": \"menor\", \"valor\": 5000}], \"aumento_porcentaje\": 20}, que se aplica sobre la cuantía ya fijada (600 → 720)."
+          },
+          {
+            "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesSegundoHijoRentaBaja",
+            "datos": {
+              "unidades": 1,
+              "base_imponible": 9000.0,
+              "grado_discapacidad": 33,
+              "habitantes_municipio": 4999,
+              "compartida": true
+            },
+            "esperado": 1440.0,
+            "obtenido": 1200.0,
+            "veredicto": "caso",
+            "motivo": "El incremento del 20 % para residentes en municipios de menos de 5.000 habitantes está previsto solo en el apartado 1 (período impositivo del nacimiento o adopción); el apartado 2, aplicable a los dos ejercicios siguientes, fija las cuantías (1.200 euros para el segundo hijo) sin ese incremento. Lo que sí opera es el apartado 4, que duplica la cuantía por discapacidad del hijo ≥33 %: 1.200 × 2 = 2.400, y por el apartado 3 se reparte por partes iguales entre ambos progenitores (compartida), 1.200 para cada uno, que es exactamente lo que da la ficha.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "nacimientoOAdopcionHijosEjerciciosSiguientesTercerHijoRentaBaja",
+            "datos": {
+              "unidades": 1,
+              "base_imponible": 5000.0,
+              "grado_discapacidad": 33,
+              "habitantes_municipio": 4999,
+              "compartida": true
+            },
+            "esperado": 2880.0,
+            "obtenido": 2400.0,
+            "veredicto": "caso",
+            "motivo": "El incremento del 20 % por residir en municipios de menos de 5.000 habitantes está en el apartado 1 y se refiere a «la cuantía» de ese apartado, mientras que el apartado 2 fija «las siguientes cuantías y límites de renta» para los dos ejercicios siguientes sin recoger ese incremento; solo la duplicación por discapacidad (apartado 4) alcanza a todas las cuantías de la deducción. El asesor aplicó un incremento que el texto no extiende a los ejercicios posteriores, así que 2.400 × 2 = 4.800, /2 progenitores = 2.400 €.",
+            "correccion": ""
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `nacimientoOAdopcionHijosRentaAlta`: La ficha condiciona el incremento del 20 % a residir en un municipio de menos de 5.000 habitantes (única condición: habitantes_municipio < 5.000) y olvida el segundo colectivo que la guía y la ley incluyen sin umbral de población, los municipios resultantes de procedimientos de fusión o incorporación; el mismo defecto arrastra la ficha de parto múltiple. La guía dice: «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.».",
+          "- Ficha `nacimientoOAdopcionHijosPrimerHijoRentaBaja`: Igual que en la ficha de renta alta: el incremento del 20 % se limita a municipios de menos de 5.000 habitantes y no alcanza a los residentes en municipios fusionados o incorporados, que sí lo perciben según la guía y según la ley; el defecto se repite en las fichas del segundo y del tercer hijo con renta baja. La guía dice: «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.».",
+          "- Ficha `nacimientoOAdopcionHijosRentaAlta`: La ficha duplica la cuantía con que el hijo tenga un grado de discapacidad del 33 % o más, sin más precisiones, mientras la guía exige que el grado esté referido a la fecha de devengo y reconocido por resolución del órgano competente en servicios sociales, y amplía el colectivo de discapacitados acreditados (pensionistas de incapacidad permanente total, absoluta o gran invalidez; incapacidad declarada judicialmente, dependencia severa y gran dependencia), de modo que hay hijos que la ficha no duplicaría y la guía sí; la omisión afecta a las nueve fichas. La guía dice: «El grado de discapacidad deberá estar referido a la fecha de devengo del impuesto (normalmente, el 31 de diciembre) y reconocido mediante resolución expedida por el órgano competente en materia de servicios sociales.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 36,
         "coinciden": 36,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `nacimientoOAdopcionHijosRentaAlta`: La ficha (y las otras ocho) exige que el grado de discapacidad del hijo conste por resolución del órgano competente en servicios sociales, mientras la guía da por acreditado el grado sin esa resolución en los supuestos del art. 3.Tres (pensionistas de incapacidad permanente total, absoluta o gran invalidez, clases pasivas, incapacidad declarada judicialmente, dependencia severa y gran dependencia). La guía dice: «También se considerará acreditado el grado y la condición de persona con discapacidad en los supuestos que establece el artículo 3.Tres del Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado».",
+          "- Ficha `nacimientoOAdopcionHijosPartoMultipleRentaAlta`: el ejemplo de la guía da 720 € y la ficha 360.0 € con {'base_imponible': 25000, 'hijos': 2} («360 euros por hijo en caso de parto múltiple»)."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 36,
+        "coinciden": 36,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `nacimientoOAdopcionHijosRentaAlta`: La ficha concede el incremento del 20 % solo a los residentes en municipios de menos de 5.000 habitantes, mientras que la guía lo extiende también a los municipios resultantes de procedimientos de fusión o incorporación con independencia de su población (el defecto se repite en las nueve fichas, que solo miran «habitantes_municipio < 5000»). La guía dice: «Las cuantías anteriores se incrementarán en un 20 por 100 para los contribuyentes residentes en municipios de menos de 5.000 habitantes y en los resultantes de procedimientos de fusión o incorporación.»."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "nacimientoOAdopcionHijosRentaAlta",
+          "severidad": "alta",
+          "motivo": "El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €."
+        },
+        {
+          "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+          "severidad": "media",
+          "motivo": "La ficha incluye el incremento del 20 % por municipio de menos de 5.000 habitantes en los dos ejercicios siguientes, pero el texto legal lo encierra en el apartado 1 (período de nacimiento) y la guía lo enuncia una sola vez, tras la primera tabla («las cuantías anteriores»), no tras las dos; la cita de la ficha («después de las dos tablas de importes») no se corresponde con el texto de la guía. Lo mismo ocurre en las tres fichas de ejercicios siguientes de renta baja, que arrastran el mismo incremento sin criterio ni fuente."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "nacimientoOAdopcionHijosRentaAlta",
+          "criterio": "acumulacionIncrementoYDuplicacion",
+          "valido": true,
+          "nota": "Ambigüedad real (si el 20 % y la duplicación se acumulan sobre la misma base); la lectura adoptada (300 × 1,2 × 2 = 720 €) es la que sigue la guía de la AEAT, que incrementa primero y duplica después."
+        },
+        {
+          "ficha": "nacimientoOAdopcionHijosRentaAlta",
+          "criterio": "repartoEnConvivenciaParcial",
+          "valido": false,
+          "nota": "No es una ambigüedad que permita la lectura adoptada: el requisito de convivencia en la fecha de devengo de los apartados 1 y 2 ya resuelve que solo quien convive con el hijo en devengo puede deducir, de modo que el reparto por mitad del apartado 3 solo procede cuando ambos progenitores reúnen ese requisito en devengo; la lectura por defecto (se_prorratea incondicional) es incorrecta y el planteamiento binario (siempre prorratear vs. nunca) está mal formulado."
+        },
+        {
+          "ficha": "nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta",
+          "criterio": "incrementoMunicipioEjerciciosSiguientes",
+          "valido": false,
+          "nota": "La ambigüedad existe (el 20 % está redactado dentro del apartado 1), pero la fuente AEAT citada no avala la lectura adoptada: en la guía el incremento aparece después de la primera tabla, no de las dos, y la segunda sección no lo repite; la lectura más fiel al texto legal es que el 20 % solo aplica en el período de nacimiento o adopción."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosRentaAlta` (alta): El criterio repartoEnConvivenciaParcial adopta como lectura por defecto que basta la convivencia pasada con ambos progenitores para repartir la deducción al 50 %, pero los apartados 1 y 2 supeditan el derecho a que el hijo conviva con el contribuyente en la fecha de devengo: si en esa fecha solo convive con un progenitor, el otro no puede deducir nada y el primero deduce el importe íntegro (300 €), no 150 €.",
+      "[2º modelo mistral-large-4] `nacimientoOAdopcionHijosEjerciciosSiguientesRentaAlta` (media): La ficha incluye el incremento del 20 % por municipio de menos de 5.000 habitantes en los dos ejercicios siguientes, pero el texto legal lo encierra en el apartado 1 (período de nacimiento) y la guía lo enuncia una sola vez, tras la primera tabla («las cuantías anteriores»), no tras las dos; la cita de la ficha («después de las dos tablas de importes») no se corresponde con el texto de la guía. Lo mismo ocurre en las tres fichas de ejercicios siguientes de renta baja, que arrastran el mismo incremento sin criterio ni fuente.",
+      "Criterio(s) sin fuente AEAT verificable: nacimientoOAdopcionHijosRentaAlta.repartoEnConvivenciaParcial"
+    ]
   },
   {
     "articulo": "5.Nueve",
@@ -137,10 +706,69 @@
         "casos": 8,
         "coinciden": 8,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEntidadesNuevas`: La ficha no incorpora ninguna regla de cómputo de la plantilla media, mientras que la guía obliga a contar las personas empleadas ponderando la jornada contratada respecto de la jornada completa. La guía dice: «Para el cálculo de la plantilla media total de la empresa y de su incremento se tomarán las personas empleadas, en los términos que disponga la legislación laboral, teniendo en cuenta la jornada contratada en relación con la jornada completa.».",
+          "- Ficha `inversionEntidadesInnovadoras`: el ejemplo de la guía da 9000 € y la ficha 3000.0 € con {'gasto': 20000, 'requisitos': True} («el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros.»)."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEntidadesNuevas`: La ficha se queda en un tipo único del 30 % con tope de 6.000 euros y con `incrementos` vacío, mientras la guía añade el incremento adicional del apartado 2 —15 % más, es decir 45 % en total, con un límite de 9.000 euros— para pymes innovadoras, iniciativas de empleo de base tecnológica y sociedades participadas por universidades u organismos de investigación. La guía dice: «Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100)».",
+          "- Ficha `inversionEntidadesNuevas`: La ficha computa la participación del cónyuge y de las personas unidas «por razón de parentesco» sin cualificar, mientras la guía —igual que la ley— circunscribe ese cómputo al parentesco en línea directa o colateral por consanguinidad o afinidad hasta el tercer grado incluido. La guía dice: «por consanguinidad o afinidad hasta el tercer grado incluido»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEntidadesNuevas`: La ficha solo recoge el 30 % con tope de 6.000 euros y deja «incrementos» vacío, mientras que la guía añade un incremento del 15 por 100 adicional, con límite de 9.000 euros, para pymes innovadoras, iniciativas de empleo de base tecnológica y sociedades participadas por universidades u organismos de investigación. La guía dice: «La deducción podrá incrementarse en un 15 por 100 adicional cuando, además de cum­plir los requisitos establecidos para la deducción en general, se dé una de las siguientes cir­cunstancias:».",
+          "- Ficha `inversionEntidadesNuevas`: La ficha exige que la plantilla media con residencia habitual en Galicia crezca al menos una persona en los veinticuatro meses siguientes al inicio del periodo impositivo del Impuesto sobre Sociedades, pero omite la magnitud con la que se compara —la plantilla media en Galicia de los doce meses anteriores—, que sí figura en la ley y que la guía reproduce. La guía dice: «durante los veinticuatro meses siguientes a la fecha del inicio del período impositivo del Impuesto sobre Sociedades en el que se realizase la ampliación de su plantilla media con residencia habitual en Galicia se hubiera incrementado, al menos, en una persona con respecto a la plantilla media con residencia habitual en Galicia en los doce meses anteriores, y que dicho incremento se mantenga durante un período adicio­nal de otros veinticuatro meses.».",
+          "- Ficha `inversionEntidadesNuevas`: el ejemplo de la guía da 6000 € y la ficha 0.0 € con {'gasto': 25000, 'requisitos': []} («El límite máximo de la deducción es de 6.000 euros.»).",
+          "- Ficha `inversionEntidadesNuevas`: el ejemplo de la guía da 9000 € y la ficha 6000.0 € con {'gasto': 25000, 'requisitos': ['pyme_innovadora_o_iebt_o_participada_por_universidad']} («Atención: el porcentaje de deducción aplicable para las inversiones en las que se den estas circunstancias será del 45 por 100 (30 por 100 + 15 por 100) y el límite de 9.000 euros aplicable para el cálculo de la deducción, en estos casos, es independiente del límite general de 6.000 euros.»)."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "inversionEntidadesNuevas",
+          "severidad": "alta",
+          "motivo": "Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000."
+        },
+        {
+          "ficha": "inversionEntidadesNuevas",
+          "severidad": "media",
+          "motivo": "El campo 'condiciones' está vacío pese a que la ley impone requisitos sustantivos: participación entre el 1 % y el 40 % (con exención del máximo en laborales/cooperativas de dos socios), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa en Galicia, formalización en escritura pública, mantenimiento de las participaciones 3 años e incremento de plantilla en ampliaciones de capital."
+        },
+        {
+          "ficha": "inversionEntidadesNuevas",
+          "severidad": "media",
+          "motivo": "El campo 'incompatible_con' está vacío; según la guía AEAT la deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas (financiación de entidades nuevas, segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público)."
+        }
+      ],
+      "criterios_revisados": []
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (alta): Falta el incremento del apartado 2 de la norma: 15 % adicional (45 % total) con límite propio de 9.000 euros para PYMEs innovadoras (Orden ECC/1087/2015), iniciativas de empleo de base tecnológica (Decreto 56/2007) o sociedades participadas por universidades u organismos de investigación; el campo 'incrementos' está vacío y el tope queda solo en 6.000.",
+      "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (media): El campo 'condiciones' está vacío pese a que la ley impone requisitos sustantivos: participación entre el 1 % y el 40 % (con exención del máximo en laborales/cooperativas de dos socios), domicilio social y fiscal en Galicia, actividad económica real, un empleado a jornada completa en Galicia, formalización en escritura pública, mantenimiento de las participaciones 3 años e incremento de plantilla en ampliaciones de capital.",
+      "[2º modelo mistral-large-4] `inversionEntidadesNuevas` (media): El campo 'incompatible_con' está vacío; según la guía AEAT la deducción es incompatible, para las mismas inversiones, con otras cuatro deducciones autonómicas (financiación de entidades nuevas, segmento de empresas en expansión del MAB, actividades agrarias y proyectos de especial interés público)."
+    ]
   },
   {
     "articulo": "5.Ocho",
@@ -150,492 +778,10 @@
         "casos": 5,
         "coinciden": 5,
         "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Once",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 4,
-        "coinciden": 1,
-        "discrepan": 3,
-        "veredictos": [
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 12000,
-              "unidades": 1,
-              "requisitos": true
-            },
-            "esperado": 450.0,
-            "obtenido": 1800.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1 del artículo prorratea la deducción total (1.800 €, tope 4.000 €) por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota anual es 450 €; la ficha calcula el importe total sin dividirlo entre cuatro, porque su única regla de prorrateo (la mitad) exige `compartida`, que aquí no concurre.",
-            "correccion": "Añadir un campo de prorrateo temporal, p. ej. `prorrateo_ejercicios: 4` (o `se_prorratea` con el divisor 4 en lugar del criterio de `compartida`), para que la cuantía aplicable en el ejercicio sea 1.800 / 4 = 450 €; el resto de campos (15 %, tope individual 4.000 €, sin límite de renta) son correctos."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26666.67,
-              "unidades": 1,
-              "requisitos": true
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El texto ordena que «la deducción total calculada» (15 % con límite de 4.000 €) «se prorratee por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que la cuota anual es 4.000 / 4 = 1.000 €. La ficha no recoge ese prorrateo temporal —`se_prorratea` solo actúa cuando la ficha es `compartida`—, así que devuelve el total de 4.000 € y no el importe anual.",
-            "correccion": "Añadir a la ficha un campo de prorrateo en cuatro ejercicios (por ejemplo `prorrateo_ejercicios: 4`, o `porcentaje_anual: 25`) que divida por 4 la deducción total ya topada: 4.000 / 4 = 1.000 € por ejercicio. Mantener `porcentaje: 15` y `tope_individual: 4000` como límite del total de la deducción, no de cada año."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 60000,
-              "unidades": 1,
-              "conjunta": true,
-              "hijos": 2,
-              "requisitos": true
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El texto ordena prorratear «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes» la deducción total ya limitada a 4.000 euros, de modo que en el ejercicio corresponde 4.000/4 = 1.000 euros; la ficha no recoge ese prorrateo en cuatro ejercicios (su campo `se_prorratea` se está usando como reparto entre cónyuges, cosa que la ley no prevé), por eso devuelve 4.000 €. El asesor aplicó bien el tope y el prorrateo, y acertó al decir que la conjunta y los hijos no alteran nada.",
-            "correccion": "Sustituir el flag `se_prorratea` por un prorrateo plurianual explícito aplicado DESPUÉS del tope: p. ej. `prorrateo: {\"ejercicios\": 4, \"fraccion\": 0.25, \"regla\": \"ejercicio de la inversión y los tres siguientes, partes iguales\"}`, sin minoración por declaración conjunta (no es un reparto entre cónyuges). Mantener `porcentaje: 15` y `tope_individual: 4000` como están, y no tocar `compartida`."
-          }
-        ]
-      },
-      {
-        "ronda": 1,
-        "casos": 11,
-        "coinciden": 3,
-        "discrepan": 8,
-        "veredictos": [
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 20000,
-              "unidades": 1
-            },
-            "esperado": 750.0,
-            "obtenido": 3000.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1 del artículo prorratea la deducción total «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», y la propia ficha lo repite en sus requisitos, pero no lo recoge en ningún campo: la cuantía anual es 3.000/4 = 750 €, no 3.000 €. El tope de 4.000 € y el 15 % sí están bien (3.000 € < 4.000 €), de modo que el error está en la falta del prorrateo temporal, no en el asesor.",
-            "correccion": "Incorporar el prorrateo temporal en cuatro ejercicios (el de la inversión y los tres siguientes) con un factor de 1/4 sobre la cuantía calculada: `se_prorratea` debe reflejar ese prorrateo de la deducción (3.000 → 750 € por ejercicio), sin confundirlo con el prorrateo entre cónyuges (la ficha mantiene `compartida`/sin minoración por declaración conjunta)."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 40000,
-              "unidades": 1
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1 dice que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»: el tope de 4.000 € se aplica sobre el total (15 % de 40.000 = 6.000 €, limitado a 4.000 €) y luego se divide en cuatro ejercicios, 1.000 € por año. La ficha recoge ese prorrateo solo como requisito descriptivo y lo desactiva en el cálculo (`se_prorratea: false`), por eso devuelve 4.000 €.",
-            "correccion": "Poner `\"se_prorratea\": true` (prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes: 4.000 € / 4 = 1.000 € por ejercicio), de modo que el resultado de la ficha sea 1.000 € y no 4.000 €."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26666.67,
-              "unidades": 1
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El texto no permite deducir los 4.000 € en un solo ejercicio: la deducción total (15 % de lo invertido, con límite de 4.000 €) «se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que en el ejercicio solo caben 1.000 €. La ficha calcula el total e ignora ese prorrateo, aunque lo enumera como requisito.",
-            "correccion": "Incorporar el prorrateo en cuatro partes iguales al cálculo: `se_prorratea` debe ser true y el prorrateo ha de ser /4 (no la mitad de `compartida`), es decir, cuantía del ejercicio = 15 % del gasto con tope de 1.000 € por ejercicio (4.000/4), manteniendo `tope_individual`: 4000 como límite de la deducción total."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26666.66,
-              "unidades": 1
-            },
-            "esperado": 1000.0,
-            "obtenido": 3999.99,
-            "veredicto": "ficha",
-            "motivo": "El texto (apartado 1, párrafo 2.º) ordena prorratear por partes iguales la deducción total —15 % de lo invertido, con límite de 4.000 euros— entre el ejercicio de la inversión y los tres siguientes, de modo que en cada declaración solo entra un cuarto: 3.999,999/4 = 999,99975 ≈ 1.000,00 €, como calculó el asesor. La ficha recoge ese prorrateo en el texto de `requisitos` pero no lo aplica en el cálculo (`se_prorratea: false`, sin divisor), por eso devuelve el total 3.999,99 €.",
-            "correccion": "Añadir al cálculo el prorrateo cuatrienal: un campo tipo `prorrateo_ejercicios: 4` (o `se_prorratea: true` con divisor 4), de forma que la cuantía sea 15 % del gasto con tope de 4.000 € sobre la deducción TOTAL y después dividida por 4 (máximo 1.000 €/año). No cambiar `porcentaje` (15) ni `tope_individual` (4000), que son correctos y se aplican antes del prorrateo."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26600,
-              "unidades": 1
-            },
-            "esperado": 997.5,
-            "obtenido": 3990.0,
-            "veredicto": "ficha",
-            "motivo": "El texto limita la deducción total a 4.000 € y ordena expresamente que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»; la ficha calcula 3.990 € sin aplicar ese prorrateo, que no es un mero requisito sino una regla de cuantificación. El asesor sí lo aplica (3.990/4 = 997,50 €).",
-            "correccion": "Añadir a la ficha el prorrateo obligatorio en cuatro ejercicios iguales (campo tipo «se_prorratea»/«prorrateo»: 4 partes, 25 % de la deducción total en el ejercicio de la inversión y en los tres siguientes), de modo que la cuantía anual sea 15 % del gasto con el tope de 4.000 € aplicado al total antes de prorratear: 3.990/4 = 997,50 €; el tope de 4.000 € y el 15 % están correctos."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 30000,
-              "unidades": 1,
-              "conjunta": true
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El artículo 5.Once.1 prorratea la deducción «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», regla que la ficha recoge solo en los requisitos pero no aplica: con 15 % de 30.000 = 4.500, topado en 4.000, cada ejercicio deduce 1.000, no 4.000. El asesor aplicó correctamente el tope y el prorrateo en cuatro partes.",
-            "correccion": "Poner \"se_prorratea\": true y aplicar el prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes (dividir por 4 la cuantía ya topada: 4.000 / 4 = 1.000 € por ejercicio), sin minoración por declaración conjunta."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 15000,
-              "unidades": 1,
-              "conjunta": false,
-              "compartida": false
-            },
-            "esperado": 562.5,
-            "obtenido": 2250.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1, párrafo segundo, ordena prorratear la deducción total por partes iguales en el ejercicio de la inversión y los tres siguientes; la ficha no recoge ese prorrateo temporal (lo deja solo como «requisito» y con se_prorratea=false, que además se refiere al reparto entre cónyuges). El asesor leyó bien el texto: 15 % de 15.000 = 2.250, con límite de 4.000 no aplicable, y 2.250/4 = 562,50 € imputables al ejercicio.",
-            "correccion": "Añadir a la ficha una regla de prorrateo temporal: la deducción aplicable en cada ejercicio es el 25 % de la deducción total (4 ejercicios: el de la inversión y los tres siguientes), es decir, 2.250/4 = 562,50 €; el tope de 4.000 € (tope_individual) se aplica a la deducción total antes de prorratear, y la línea de prorrateo debe salir de `requisitos` para figurar como regla de cálculo."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 1000,
-              "unidades": 1
-            },
-            "esperado": 37.5,
-            "obtenido": 150.0,
-            "veredicto": "ficha",
-            "motivo": "El artículo 5.Once.1 dice expresamente que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»: la ficha lo omite (se_prorratea: false) y por eso aplica los 150 € completos en un solo ejercicio, cuando el importe imputable al año es 150/4 = 37,50 €.",
-            "correccion": "Poner \"se_prorratea\": true (prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes). La cuantía es correcta: 15 % de 1.000 = 150 €, muy por debajo del tope de 4.000 €."
-          }
-        ]
-      },
-      {
-        "ronda": 2,
-        "casos": 4,
-        "coinciden": 1,
-        "discrepan": 3,
-        "veredictos": [
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 500,
-              "unidades": 1,
-              "conjunta": true,
-              "requisitos": true
-            },
-            "esperado": 18.75,
-            "obtenido": 75.0,
-            "veredicto": "ficha",
-            "motivo": "El artículo 5.Once.1 ordena prorratear la deducción total (el 15 % de 500 = 75 €) por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota de cada ejercicio es 18,75 €; la ficha recoge esa regla en `requisitos` pero no la aplica al cálculo, y la tributación conjunta no la altera porque la inversión es de un solo contribuyente.",
-            "correccion": "Añadir a la ficha un campo de prorrateo temporal (por ejemplo `prorrateo_ejercicios`: 4, o `factor_prorrateo`: 0.25) que divida la cuantía calculada: 15 % de 500 = 75 € de deducción total, tope individual de 4.000 € no aplicado, y 75/4 = 18,75 € imputables al ejercicio. Mantener `se_prorratea`: false, ya que esta ficha no se reparte entre cónyuges."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26664,
-              "unidades": 1,
-              "requisitos": true
-            },
-            "esperado": 999.9,
-            "obtenido": 3999.6,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1 prorratea la deducción total por partes iguales entre el ejercicio de la inversión y los tres siguientes, regla que la ficha enumera en `requisitos` pero no refleja en `se_prorratea`, por lo que aplica el 15 % íntegro (3.999,60) en vez del 25 % anual (999,90).",
-            "correccion": "Poner `se_prorratea`: true (prorrateo en cuatro ejercicios, 25 % de la deducción total en cada uno); el resto de campos —15 %, base máxima null y tope individual de 4.000 €— es correcto."
-          },
-          {
-            "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-            "datos": {
-              "gasto": 26668,
-              "unidades": 1,
-              "requisitos": true
-            },
-            "esperado": 1000.0,
-            "obtenido": 4000.0,
-            "veredicto": "ficha",
-            "motivo": "El texto no permite deducir 4.000 € en un solo ejercicio: el apartado 1 fija el 15 % «con un límite de 4.000 euros» y añade que «la deducción total calculada conforme al párrafo anterior» —es decir, ya limitada a 4.000— «se prorrateará por partes iguales» entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota anual solo admite 1.000 €. La ficha recoge el tope pero ignora esa regla de prorrateo temporal (su campo `se_prorratea` se refiere al reparto entre cónyuges, no a los cuatro ejercicios), por eso devuelve 4.000 €.",
-            "correccion": "Incorporar el prorrateo temporal del apartado 1: la cuantía es 15 % de la inversión con tope de 4.000 € como deducción TOTAL, aplicable al 25 % en el ejercicio de la inversión y en los tres siguientes. En la práctica, añadir un campo de prorrateo (4 ejercicios, 25 % cada uno) o consignar el tope aplicable por ejercicio en 1.000 € (tope_individual: 1000), no 4.000 €."
-          }
-        ]
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Quince",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Seis",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Siete",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 16,
-        "coinciden": 16,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Trece",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 4,
-        "coinciden": 4,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Tres",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 20,
-        "coinciden": 16,
-        "discrepan": 4,
-        "veredictos": [
-          {
-            "deduccion": "familiasConDosDescendientes",
-            "datos": {
-              "unidades": 1,
-              "base_imponible": 300000,
-              "conjunta": true
-            },
-            "esperado": 250,
-            "obtenido": 0.0,
-            "veredicto": "caso",
-            "motivo": "El texto respalda los 250 euros del asesor: el apartado 1 no fija límite de renta ni tope de cuota, el prorrateo del apartado 3 solo opera si más de un contribuyente tiene derecho (no por tributar conjuntamente) y la deducción es única por los dos descendientes, no por descendiente. La ficha llega a 0 porque el caso no aporta el dato `hijos`, de modo que la condición «desde 2» no puede cumplirse; el error está en el cálculo del asesor al afirmar el hecho sin pasarlo como dato, no en la ficha.",
-            "correccion": ""
-          },
-          {
-            "deduccion": "familiasConDosDescendientes",
-            "datos": {
-              "unidades": 1,
-              "grado_discapacidad": 65
-            },
-            "esperado": 500,
-            "obtenido": 0.0,
-            "veredicto": "caso",
-            "motivo": "El umbral está bien leído: «igual o superior al 65 %» incluye el 65 % y el incremento del 100 % duplica los 250 €, de modo que con dos descendientes el resultado sería 500 €. El 0 € no procede del incremento ni de un tope, sino de que el caso no aporta el dato `hijos`: la ficha exige dos descendientes que generen el mínimo por descendientes —requisito del texto— y sin ese dato la condición no se cumple.",
-            "correccion": ""
-          },
-          {
-            "deduccion": "familiasConDosDescendientes",
-            "datos": {
-              "unidades": 1,
-              "grado_discapacidad": 64
-            },
-            "esperado": 250,
-            "obtenido": 0.0,
-            "veredicto": "ficha",
-            "motivo": "El texto concede 250 € a todo contribuyente que tenga dos descendientes con derecho al mínimo por descendientes, sin exigir discapacidad alguna; el 64 % solo impide duplicar (la ficha lo codifica bien con «desde 65»). El 0 € no viene del incremento sino de la condición sobre `hijos`, un dato que el caso no aporta y que ya está incorporado en la definición de la unidad («se aplica una sola vez, no por descendiente»), por lo que la ficha anula una deducción que el texto reconoce.",
-            "correccion": "Vaciar `condiciones` (dejarla en []) y mantener el requisito de los dos descendientes solo en `cuantia.unidad` con `por_unidad: 250`; el umbral de discapacidad se queda únicamente en `incrementos` (`grado_discapacidad` desde 65, aumento 100 %), que con 64 % correctamente no se aplica. Resultado esperado del caso: 250 €."
-          },
-          {
-            "deduccion": "familiasConDosDescendientes",
-            "datos": {
-              "unidades": 1,
-              "compartida": true
-            },
-            "esperado": 125,
-            "obtenido": 0.0,
-            "veredicto": "caso",
-            "motivo": "El artículo 5.Tres.1 da 250 € al contribuyente con dos descendientes que generen el mínimo por descendientes y el apartado 3 ordena prorratear por partes iguales cuando varios contribuyentes tienen derecho sobre los mismos descendientes: la ficha ya lo recoge (250, se_prorratea) y daría 125 €. El 0 € no viene de la ficha sino de que el caso solo aporta {unidades: 1, compartida: true} y omite el dato `hijos`, sin el cual no puede acreditarse la condición de dos descendientes.",
-            "correccion": ""
-          }
-        ]
-      },
-      {
-        "ronda": 1,
-        "casos": 12,
-        "coinciden": 10,
-        "discrepan": 2,
-        "veredictos": [
-          {
-            "deduccion": "familiasConDosDescendientes",
-            "datos": {
-              "unidades": 1,
-              "hijos": 1
-            },
-            "esperado": 0,
-            "obtenido": 250.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 1 exige que el contribuyente tenga dos descendientes con derecho al mínimo por descendientes, y el caso solo declara uno; la ficha deja `condiciones` vacía y por eso aplica los 250 € sin filtrar el número de descendientes.",
-            "correccion": "Añadir a `condiciones` el grupo [{\"dato\": \"numero_descendientes\", \"comparacion\": \"desde\", \"valor\": 2}] (descendientes que generan derecho al mínimo por descendientes), de modo que con un solo descendiente la deducción sea 0."
-          },
-          {
-            "deduccion": "familiaNumerosaHastaDosHijos",
-            "datos": {
-              "unidades": 1,
-              "hijos": 3,
-              "familia_numerosa": true
-            },
-            "esperado": 0,
-            "obtenido": 250.0,
-            "veredicto": "ficha",
-            "motivo": "La ficha solo recoge la letra a) del apartado 2 (título de hasta dos hijos, no especial: 250 €) y no exige que el número de hijos sea como máximo dos, por lo que aplica 250 € a un título de tres hijos; el asesor tampoco acierta, porque la letra b) cubre expresamente «el resto de los casos» y no da 0 €, sino la deducción incrementada en 250 € adicionales por cada hijo/a (1.000 € con tres hijos).",
-            "correccion": "Añadir a 'condiciones' el dato del número de descendientes con el límite incluido: familia_numerosa Y hijos <= 2 (así esta ficha devuelve 0 con tres hijos), y crear la ficha hermana del resto de casos del 5.Tres.2.b con cuantía fija de 250 € por hijo/a adicional (1.000 € para tres hijos, con el mismo incremento del 100 % por discapacidad >= 65 % y la misma regla de prorrateo)."
-          }
-        ]
-      },
-      {
-        "ronda": 2,
-        "casos": 16,
-        "coinciden": 13,
-        "discrepan": 3,
-        "veredictos": [
-          {
-            "deduccion": "familiaNumerosaRestoDeCasos",
-            "datos": {
-              "hijos": 3,
-              "unidades": 3,
-              "familia_numerosa": true
-            },
-            "esperado": 1000.0,
-            "obtenido": 750.0,
-            "veredicto": "ficha",
-            "motivo": "La letra b) no fija una cuantía autónoma de 250 € por hijo/a: dice que «la deducción se incrementará en 250 euros adicionales por cada hijo/a», es decir, un incremento de 250 € por hijo/a sobre el importe base de 250 € de la letra a) (los 250 € no desaparecen, solo se excluye la doble aplicación de a) y b) por la incompatibilidad del apartado 4). La propia ficha lo reconoce en su requisito 3 («se añaden al importe base de la letra a)») pero su `cuantia` solo cuenta 250 € por unidad, omitiendo la base, de ahí los 750 € en lugar de 1.000 €.",
-            "correccion": "En `cuantia` añadir el importe base de 250 € al que se suman los 250 € por unidad: p. ej. `{\"tipo\":\"fija\",\"importe_base\":250,\"por_unidad\":250,\"tope\":null}` (mantener el tope nulo y el incremento del 100 % por discapacidad ≥ 65 %, que duplica el total). Con 3 hijos el resultado pasa a 250 + 250 × 3 = 1.000 €."
-          },
-          {
-            "deduccion": "familiaNumerosaRestoDeCasos",
-            "datos": {
-              "hijos": 3,
-              "unidades": 3,
-              "familia_numerosa": true,
-              "grado_discapacidad": 65,
-              "conjunta": true
-            },
-            "esperado": 2000.0,
-            "obtenido": 1500.0,
-            "veredicto": "ficha",
-            "motivo": "La letra b) no fija una cuantía autónoma de 250 € por hijo, sino que «la deducción se incrementará en 250 euros adicionales por cada hijo/a»: el incremento se suma al importe de la letra a) (250 €), tal como reconoce la propia `unidad` de la ficha («se añaden al importe de la letra a)»). Con 3 hijos son 250 + 750 = 1.000 € y, duplicados por discapacidad ≥ 65 % (la conjunta no prorratea porque el prorrateo solo opera entre varios contribuyentes), 2.000 €.",
-            "correccion": "Cambiar `cuantia`: hoy solo aplica 250 € por unidad (750 €) y omite el importe base de la letra a) al que la letra b) añade los 250 € por hijo. Debe recoger 250 € fijos más 250 € por hijo/a (p. ej. un campo de importe base de 250 junto a `por_unidad: 250`, o un `por_unidad` que se sume al fijo de la letra a)), de forma que el cálculo previo al incremento sea 250 + 250 × hijos = 1.000 € y, con `aumento_porcentaje: 100` por grado ≥ 65, 2.000 €."
-          },
-          {
-            "deduccion": "familiaNumerosaRestoDeCasos",
-            "datos": {
-              "hijos": 3,
-              "unidades": 3,
-              "familia_numerosa": true,
-              "compartida": true
-            },
-            "esperado": 500.0,
-            "obtenido": 375.0,
-            "veredicto": "ficha",
-            "motivo": "El texto dice que en el resto de los casos «la deducción se incrementará en 250 euros adicionales por cada hijo/a», es decir, sobre los 250 euros de la letra a): 250 + 250 x 3 = 1.000 €, que prorrateados entre dos progenitores son 500 €. La ficha solo computa el incremento (250 x 3 = 750 €) y pierde el importe base de 250 €, de ahí los 375 €.",
-            "correccion": "La cuantía debe incluir el importe fijo de 250 € de la letra a) al que se añaden los 250 € por unidad, no solo los 250 € por unidad: p. ej. cuantía fija con importe base 250 más 250 por unidad (250 + 250 x unidades), de modo que con 3 hijos dé 1.000 € y 500 € tras el prorrateo. El resto de campos (condiciones, ausencia de límite de renta y de tope, incremento del 100 % por discapacidad ≥ 65 %, prorrateo) está bien."
-          }
-        ]
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Veinte",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 10,
-        "coinciden": 10,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Veinticinco",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 7,
-        "coinciden": 7,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Veinticuatro",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 5,
-        "coinciden": 5,
-        "discrepan": 0,
-        "veredictos": []
-      }
-    ],
-    "validacion": []
-  },
-  {
-    "articulo": "5.Veintidós",
-    "ciclo": [
-      {
-        "ronda": 0,
-        "casos": 4,
-        "coinciden": 2,
-        "discrepan": 2,
-        "veredictos": [
-          {
-            "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
-            "datos": {
-              "gasto": 10500,
-              "unidades": 3
-            },
-            "esperado": 900.0,
-            "obtenido": 450.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 5 establece que, cuando conviven en el tiempo las deducciones de dos o tres viviendas, la base máxima total anual se eleva a 6.000 euros (no a 9.000), y el exceso se arrastra cuatro ejercicios; la ficha no recoge esa regla y aplica solo los 3.000 euros del apartado 3, de ahí los 450 € en lugar de los 900 € (15 % × 6.000).",
-            "correccion": "Añadir en `incrementos` la regla de convivencia del apartado 5, aplicable cuando el número de viviendas con deducción que conviven en el tiempo sea 2 o 3: la base máxima total anual pasa de 3.000 € a 6.000 € (nunca 9.000 €, que es el límite por vivienda del apartado 2 y no se multiplica), con arrastre del exceso durante los cuatro ejercicios siguientes en lugar de dos; en consecuencia, ajustar el requisito 12 para distinguir los dos ejercicios del apartado 3 (una sola vivienda) de los cuatro del apartado 5 (convivencia), y dejar `cuantia.base_maxima` = 3.000 € por vivienda como límite individual y el tope conjunto 6.000 € en la regla de convivencia."
-          },
-          {
-            "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
-            "datos": {
-              "gasto": 6000,
-              "unidades": 2,
-              "conjunta": true
-            },
-            "esperado": 900.0,
-            "obtenido": 450.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 5 eleva la base máxima total anual a 6.000 euros cuando conviven en el tiempo la deducción por dos o tres viviendas, regla que la ficha no recoge (solo tiene 3.000 por vivienda y topes a null); con gasto de 6.000 € y dos viviendas el 15 % es 900 €, y la tributación conjunta no prorratea, como el propio texto indica.",
-            "correccion": "Añadir la regla del apartado 5 en cuantia: base máxima total anual de 6.000 euros cuando la deducción se aplique simultáneamente a dos o tres viviendas (p. ej. tope_conjunta/unidades_agregadas = 6000, o un incremento que active base_maxima 6000 con dos o tres unidades), manteniendo 3.000 por vivienda como límite individual y sin prorrateo por tributación conjunta; recoger también el arrastre de las cantidades no deducidas a los cuatro ejercicios siguientes en ese supuesto (y a los dos ejercicios en el supuesto de una sola vivienda)."
-          }
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `nuevasTecnologiasHogares`: La ficha deja el tope conjunto en null (cuantia.tope_conjunta), de modo que dos cónyuges podrían deducir 100 euros cada uno, mientras que la guía mantiene el máximo de 100 euros también en tributación conjunta, salvo que cada cónyuge sea titular de una línea. La guía dice: «El límite máximo de la deducción es de 100 euros, tanto en tributación individual como en conjunta.».",
+          "- Ficha `nuevasTecnologiasHogares`: el ejemplo de la guía da 200 € y la ficha 100.0 € con {'gasto': 800, 'unidades': 2, 'conjunta': True, 'cotitulares': False} («No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción.»)."
         ]
       },
       {
@@ -645,54 +791,782 @@
         "discrepan": 1,
         "veredictos": [
           {
-            "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
+            "deduccion": "nuevasTecnologiasHogares",
             "datos": {
-              "gasto": 6000.01,
+              "gasto": 500,
               "unidades": 2,
-              "conjunta": true
+              "conjunta": true,
+              "base_imponible": 28000
             },
-            "esperado": 900.0,
-            "obtenido": 450.0,
+            "esperado": 100.0,
+            "obtenido": 150.0,
             "veredicto": "ficha",
-            "motivo": "El apartado 3 limita la base a 3.000 € por vivienda y el apartado 5 eleva la base máxima total anual a 6.000 € cuando conviven en el tiempo las deducciones de dos viviendas, sin que la tributación conjunta reduzca nada («tanto en tributación individual como en tributación conjunta»). Con 2 viviendas y gasto de 6.000,01 € la base es 6.000 € y la deducción 15 % × 6.000 = 900 €, no 450 € (que es el 15 % de un único límite de 3.000 € aplicado al total).",
-            "correccion": "Los 3.000 € de `base_maxima` son por vivienda y deben multiplicarse por `unidades` (2 → 6.000 €), quedando el total limitado por `base_maxima_agregada`: 6000, que actúa sobre la base total y no en lugar de ella ni prorrateado por tributación conjunta (`se_prorratea` debe seguir en false); con 2 viviendas la base aplicable es 6.000 € y la cuantía 900 €."
+            "motivo": "La letra d) fija el límite de 100 euros sobre todas las cantidades satisfechas en el ejercicio, «ya correspondan a un solo contrato de conexión, ya a varios que se mantengan simultáneamente»; el tope es único y global, no por línea contratada, por lo que con 500 € de gasto la deducción es 100 € y no 150 €.",
+            "correccion": "En «cuantia»: poner \"tope_por_unidad\": null y \"tope_individual\": 100 (tope global sobre el total de cantidades satisfechas en el ejercicio, independiente de las unidades); eliminar el texto del campo \"unidad\" que invita a multiplicar el tope por cada línea contratada."
           }
+        ],
+        "observaciones_guia": [
+          "- Ficha `nuevasTecnologiasHogares`: el ejemplo de la guía da 100 € y la ficha 120.0 € con {'gasto': 400, 'unidades': 2, 'conjunta': False, 'compartida': True, 'cotitulares': 2, 'requisitos': True} («No obstante, si cada uno de los cónyuges es titular de una línea, cada uno de ellos podrá aplicar la totalidad de la deducción.»)."
         ]
       },
       {
         "ronda": 2,
-        "casos": 6,
+        "casos": 4,
         "coinciden": 4,
-        "discrepan": 2,
-        "veredictos": [
-          {
-            "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
-            "datos": {
-              "gasto": 6000.0,
-              "unidades": 2
-            },
-            "esperado": 900.0,
-            "obtenido": 450.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 3 fija la base máxima en 3.000 euros por vivienda y año, y el apartado 5 la eleva a 6.000 euros de base máxima total anual cuando conviven las deducciones de dos o tres viviendas: con 6.000 euros de gasto repartidos en 2 viviendas la base es 6.000 y la deducción 900. La ficha aplica los 3.000 como tope global único y no multiplica la base máxima por el número de viviendas, por eso da 450.",
-            "correccion": "La base máxima debe ser por vivienda: base = min(gasto, 3.000 × unidades) con un tope conjunto de 6.000 euros cuando unidades = 2 o 3 (apartados 3 y 5). Es decir, base_maxima = 3.000 por vivienda y año y tope_conjunta = 6.000 de base máxima total anual (no 'null'), de modo que con unidades = 2 y gasto 6.000 la base sea 6.000 y la cuantía 15 % × 6.000 = 900 euros; el campo 'unidad' ya describe esta regla pero la cuantía no la ejecuta."
-          },
-          {
-            "deduccion": "adecuacionInmuebleVacioParaArrendamiento",
-            "datos": {
-              "gasto": 9000.0,
-              "unidades": 3
-            },
-            "esperado": 900.0,
-            "obtenido": 450.0,
-            "veredicto": "ficha",
-            "motivo": "El apartado 5 eleva la base máxima total anual a 6.000 euros cuando conviven en el tiempo las deducciones de dos o tres viviendas, de modo que con 9.000 euros de gasto y 3 viviendas la base es 6.000 (no 3.000) y la deducción 900 euros; los 3.000 euros de exceso se arrastran cuatro ejercicios. La ficha lo menciona en el texto de `unidad` pero deja `tope_conjunta` a null, así que su cálculo se queda en 15 % × 3.000 = 450.",
-            "correccion": "Poner cuantia.tope_conjunta = 6000 (base máxima total anual cuando conviven dos o tres viviendas, art. 5.Veintidós.5), aplicable junto con base_maxima 3.000 por vivienda: base = min(gasto, 6.000) → 15 % = 900 euros; el exceso sobre 6.000 se deduce en los cuatro ejercicios siguientes con el mismo límite."
-          }
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: nuevasTecnologiasHogares.prorrateoEntreCotitulares"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "nuevasTecnologiasHogares",
+          "severidad": "alta",
+          "motivo": "La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado."
+        },
+        {
+          "ficha": "nuevasTecnologiasHogares",
+          "severidad": "media",
+          "motivo": "La ficha omite la única regla de prorrateo que sí está resuelta por la guía AEAT: en matrimonios en régimen de gananciales el tope es de 50 € por cónyuge con prorrateo obligatorio, salvo que cada cónyuge sea titular de su propia línea."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "nuevasTecnologiasHogares",
+          "criterio": "prorrateoEntreCotitulares",
+          "valido": false,
+          "nota": "No es una ambigüedad abierta: fuera de gananciales no hay prorrateo, pero cada contribuyente deduce únicamente el 30% de lo que él satisface con su tope de 100 €; la guía AEAT solo impone prorrateo en gananciales, así que la lectura adoptada (no prorratear y tomar el total satisfecho por todos) es incorrecta."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (alta): La lectura por defecto del criterio prorrateoEntreCotitulares (un solo cotitular puede aplicar el 30% sobre todas las cantidades satisfechas por varios contribuyentes, topado en 100 €) carece de respaldo en el art. 5.Ocho y en la guía AEAT: la deducción recae sobre las cantidades satisfechas por cada contribuyente, y si ambos aplicaran sobre el total se produciría una deducción agregada superior al 30% real de lo pagado.",
+      "[2º modelo mistral-large-4] `nuevasTecnologiasHogares` (media): La ficha omite la única regla de prorrateo que sí está resuelta por la guía AEAT: en matrimonios en régimen de gananciales el tope es de 50 € por cónyuge con prorrateo obligatorio, salvo que cada cónyuge sea titular de su propia línea.",
+      "Criterio(s) sin fuente AEAT verificable: nuevasTecnologiasHogares.prorrateoEntreCotitulares"
+    ]
+  },
+  {
+    "articulo": "5.Once",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEmpresasEnExpansionMab`: La ficha marca se_prorratea=false (deducción íntegra en el ejercicio de la inversión, pese a declarar reparto_ejercicios=4), mientras la guía reparte por partes iguales la deducción total entre el ejercicio de la inversión y los tres siguientes. La guía dice: «La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la inversión y en los tres ejercicios siguientes.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
+  },
+  {
+    "articulo": "5.Quince",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `inversionEmpresasActividadesAgrarias`: La ficha registra los 20.000 euros como tope individual de cada contribuyente (cuantia.tope_individual: 20000) y deja vacío el tope conjunto, mientras que la guía lo califica de límite máximo conjunto de la deducción, cualquiera que sea el número de miembros de la unidad familiar que hayan invertido. La guía dice: «El límite máximo conjunto de la deducción es de 20.000 euros, con independencia del número de miembros de la unidad familiar que satisfagan los importes que dan derecho a ella.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "Criterios sin fuente AEAT: inversionEmpresasActividadesAgrarias.limiteConjuntoPorContribuyente"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "inversionEmpresasActividadesAgrarias",
+          "severidad": "alta",
+          "motivo": "El criterio limiteConjuntoPorContribuyente plantea una falsa dicotomía y adopta una lectura por defecto (tope único de 20.000 € compartido por todos los contribuyentes que invierten en la misma operación) que no se sostiene: la AEAT delimita el «conjunto» a la unidad familiar, de modo que dos hermanos de unidades familiares distintas deducen 20.000 € cada uno, no 20.000 € entre ambos."
+        },
+        {
+          "ficha": "inversionEmpresasActividadesAgrarias",
+          "severidad": "media",
+          "motivo": "La ficha deja condiciones vacías pese a que el art. 5.Quince.2 impone requisitos sustantivos: escritura pública con identidad de los contribuyentes e importe, mantenimiento de la inversión 5 años, vencimiento ≥5 años y amortización ≤20 % anual en préstamos, mantenimiento de garantías 5 años, y veto de funciones ejecutivas/dirección y relación laboral durante 10 años (salvo sociedades laborales o cooperativas)."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "inversionEmpresasActividadesAgrarias",
+          "criterio": "topeUnidadFamiliarVsPorDeclarante",
+          "valido": true,
+          "nota": "La guía AEAT resuelve expresamente que el límite es único para la unidad familiar «con independencia del número de miembros de la unidad familiar que satisfagan los importes», así que la lectura adoptada coincide con la fuente."
+        },
+        {
+          "ficha": "inversionEmpresasActividadesAgrarias",
+          "criterio": "topeConjuntoLimitaLaDeduccion",
+          "valido": true,
+          "nota": "Ley y AEAT califican el límite de «de la deducción»: los 20.000 € acotan la cuota deducible (el 20 % de la inversión, que puede superar los 100.000 €), no la base; la lectura adoptada es la correcta."
+        },
+        {
+          "ficha": "inversionEmpresasActividadesAgrarias",
+          "criterio": "limiteConjuntoPorContribuyente",
+          "valido": false,
+          "nota": "No es una ambigüedad abierta: la AEAT fija el ámbito del «conjunto» en la unidad familiar y cada unidad familiar/declaración tiene su propio límite de 20.000 €; la lectura adoptada de un tope compartido por todos los que invierten en la misma operación (caso de los dos hermanos) es incorrecta y el ejemplo queda mal resuelto."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `inversionEmpresasActividadesAgrarias` (alta): El criterio limiteConjuntoPorContribuyente plantea una falsa dicotomía y adopta una lectura por defecto (tope único de 20.000 € compartido por todos los contribuyentes que invierten en la misma operación) que no se sostiene: la AEAT delimita el «conjunto» a la unidad familiar, de modo que dos hermanos de unidades familiares distintas deducen 20.000 € cada uno, no 20.000 € entre ambos.",
+      "[2º modelo mistral-large-4] `inversionEmpresasActividadesAgrarias` (media): La ficha deja condiciones vacías pese a que el art. 5.Quince.2 impone requisitos sustantivos: escritura pública con identidad de los contribuyentes e importe, mantenimiento de la inversión 5 años, vencimiento ≥5 años y amortización ≤20 % anual en préstamos, mantenimiento de garantías 5 años, y veto de funciones ejecutivas/dirección y relación laboral durante 10 años (salvo sociedades laborales o cooperativas).",
+      "Criterio(s) sin fuente AEAT verificable: inversionEmpresasActividadesAgrarias.limiteConjuntoPorContribuyente"
+    ]
+  },
+  {
+    "articulo": "5.Seis",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+          "severidad": "alta",
+          "motivo": "La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios."
+        },
+        {
+          "ficha": "discapacidadMayores65AyudaTercerasPersonas",
+          "severidad": "media",
+          "motivo": "El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+        }
+      ],
+      "criterios_revisados": []
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (alta): La ficha solo modela edad ≥65 y grado de discapacidad ≥65, pero omite los requisitos legales b) acreditar la necesidad de ayuda de terceras personas y c) no ser usuario de residencias públicas o concertadas de Galicia; solo aparecen en el nombre, no como condiciones operativas ni en criterios.",
+      "[2º modelo mistral-large-4] `discapacidadMayores65AyudaTercerasPersonas` (media): El texto legal fija un único 'límite máximo de 600 euros' sin distinguir tributación, y la guía AEAT lo confirma sin salvedades; poner tope_conjunta = null puede interpretarse como ausencia de tope en tributación conjunta, lo que contradice la ley."
+    ]
+  },
+  {
+    "articulo": "5.Siete",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `alquilerViviendaHabitual`: La ficha exige que la edad de hasta 35 años la cumpla el contribuyente sin recoger la regla de la tributación conjunta, mientras que la guía dice que en conjunta basta con que la cumpla uno de los cónyuges o, en su caso, el padre o la madre. La guía dice: «En caso de tributación conjunta, deberá cumplir este requisito al menos uno de los cónyuges o, en su caso, el padre o la madre.».",
+          "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha pone la edad de hasta 35 años y los dos hijos como condiciones alternativas (basta cumplir una), mientras que la guía mantiene los mismos requisitos y solo eleva el porcentaje al 20 % cuando además se tienen dos o más hijos menores de edad. La guía dice: «Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta.».",
+          "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha admite «hijos desde 2» como condición estructurada sin límite de edad (los menores solo aparecen en el texto de requisitos), mientras que la guía exige que los dos o más hijos contados sean menores de edad. La guía dice: «Si se tienen dos o más hijos menores de edad, el porcentaje anterior de deducción se eleva al 20 por 100, con un límite máximo de la deducción de 600 euros por contrato y año, tanto en tributación individual como en conjunta.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `alquilerViviendaHabitualDosOMasHijosMenores`: La ficha agrupa la edad de 35 años o menos y los dos o más hijos como dos alternativas de las que basta cumplir una, mientras la guía mantiene el requisito de edad como condición general y solo eleva el porcentaje al 20 % cuando además hay dos o más hijos menores, de modo que un arrendatario de 40 años con dos hijos menores obtiene 600 euros con la ficha y 0 euros con la guía. La guía dice: «Que la edad del contribuyente sea igual o inferior a 35 años en la fecha de devengo del impuesto (normalmente, el 31 de diciembre). En caso de tributación conjunta, deberá cumplir este requisito al menos uno de los cónyuges o, en su caso, el padre o la madre.»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `alquilerViviendaHabitual`: La ficha exige que el contribuyente sea arrendatario de la vivienda habitual, mientras la guía atribuye la deducción por partes iguales a los cónyuges en régimen de gananciales aunque el contrato esté solo a nombre de uno de ellos. La guía dice: «Tratándose de matrimonios en régimen de gananciales, la deducción corresponderá a los cónyuges por partes iguales, aunque el contrato esté solo a nombre de uno de ellos.».",
+          "- Ficha `alquilerViviendaHabitual`: La ficha hace depender la duplicación de las cuantías del grado de discapacidad reconocido, sin recoger las presunciones de acreditación de la guía (33 % para pensionistas de incapacidad permanente total, absoluta o gran invalidez; 65 % para incapacidad declarada judicialmente y dependencia severa o gran dependencia). La guía dice: «En particular, se considerará acreditado un grado de discapacidad igual o superior al 33 por 100 en el caso de los pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente total, absoluta o gran invalidez y en el caso de los pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o retiro por incapacidad permanente para el servicio o inutilidad.».",
+          "- Ficha `alquilerViviendaHabitual`: La ficha deja sin fijar el tope en tributación conjunta (tope_conjunta nulo), mientras la guía mantiene el mismo límite por contrato en individual y en conjunta, 300 euros (600 euros con dos o más hijos menores). La guía dice: «Límite máximo de la deducción: 300 euros por contrato y año, tanto en tributación individual como en conjunta.».",
+          "- Ficha `alquilerViviendaHabitual`: La ficha describe el umbral como «base imponible del período antes de las reducciones por mínimo personal o familiar» y deja nulo el de tributación conjunta, mientras la guía lo concreta en la suma de las bases imponibles general y del ahorro y lo fija en 22.000 euros también en conjunta. La guía dice: «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere el importe de 22.000 euros, tanto en tributación individual como en conjunta.»."
         ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: alquilerViviendaHabitual.limiteUnicoPorContratoProrrateado"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "alquilerViviendaHabitual",
+          "severidad": "alta",
+          "motivo": "El tope de 300 € se modeló como tope_individual, pero el art. 5.Siete fija un 'límite de 300 euros por contrato de arrendamiento' sobre el importe total de la deducción, que luego se prorratea entre los cotitulares; la guía AEAT lo confirma ('el importe total de la misma, sin exceder del límite establecido por contrato de arrendamiento, se prorrateará por partes iguales')."
+        },
+        {
+          "ficha": "alquilerViviendaHabitual",
+          "severidad": "media",
+          "motivo": "Faltan las condiciones legales b) fecha del contrato posterior al 1 de enero de 2003 y c) depósito de la fianza en el Instituto Gallego de la Vivienda y el Suelo o copia compulsada de la denuncia, ambas exigidas por el propio artículo."
+        },
+        {
+          "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+          "severidad": "alta",
+          "motivo": "Mismo error de tope: los 600 € son el límite por contrato de arrendamiento sobre el importe total (posteriormente prorrateado), no un tope individual de 600 € por arrendatario."
+        },
+        {
+          "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+          "severidad": "media",
+          "motivo": "Omitidas las mismas condiciones b) y c) (fecha del contrato posterior al 1-1-2003 y fianza depositada en el IGVS o denuncia compulsada)."
+        },
+        {
+          "ficha": "alquilerViviendaHabitualDosOMasHijosMenores",
+          "severidad": "media",
+          "motivo": "El requisito legal es 'dos o más hijos menores de edad'; la ficha lo modela como 'hijos >= 2' sin reflejar expresamente la minoría de edad."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "alquilerViviendaHabitual",
+          "criterio": "limiteUnicoPorContratoProrrateado",
+          "valido": false,
+          "nota": "No es una ambigüedad real: el propio art. 5.Siete resuelve que 'el importe total de esta, sin exceder el límite establecido por contrato de arrendamiento, se prorrateará por partes iguales en la declaración de cada uno de ellos', y la guía AEAT lo reitera; por tanto la lectura por defecto adoptada (tope individual de 300 € por arrendatario) es incorrecta y debe invertirse: tope único de 300 € por contrato prorrateado entre los cotitulares."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `alquilerViviendaHabitual` (alta): El tope de 300 € se modeló como tope_individual, pero el art. 5.Siete fija un 'límite de 300 euros por contrato de arrendamiento' sobre el importe total de la deducción, que luego se prorratea entre los cotitulares; la guía AEAT lo confirma ('el importe total de la misma, sin exceder del límite establecido por contrato de arrendamiento, se prorrateará por partes iguales').",
+      "[2º modelo mistral-large-4] `alquilerViviendaHabitual` (media): Faltan las condiciones legales b) fecha del contrato posterior al 1 de enero de 2003 y c) depósito de la fianza en el Instituto Gallego de la Vivienda y el Suelo o copia compulsada de la denuncia, ambas exigidas por el propio artículo.",
+      "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (alta): Mismo error de tope: los 600 € son el límite por contrato de arrendamiento sobre el importe total (posteriormente prorrateado), no un tope individual de 600 € por arrendatario.",
+      "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (media): Omitidas las mismas condiciones b) y c) (fecha del contrato posterior al 1-1-2003 y fianza depositada en el IGVS o denuncia compulsada).",
+      "[2º modelo mistral-large-4] `alquilerViviendaHabitualDosOMasHijosMenores` (media): El requisito legal es 'dos o más hijos menores de edad'; la ficha lo modela como 'hijos >= 2' sin reflejar expresamente la minoría de edad.",
+      "Criterio(s) sin fuente AEAT verificable: alquilerViviendaHabitual.limiteUnicoPorContratoProrrateado"
+    ]
+  },
+  {
+    "articulo": "5.Trece",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `instalacionesClimatizacionRenovables`: La ficha recoge un único tope de 280 euros por sujeto pasivo en `cuantia.tope_individual` y deja `cuantia.tope_conjunta` vacío, mientras la guía dice que en declaración conjunta ese límite se aplica a cada contribuyente que cumpla los requisitos, es decir, hasta 560 euros por declaración. La guía dice: «En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.».",
+          "- Ficha `instalacionesClimatizacionRenovables`: el ejemplo de la guía da 560.0 € y la ficha 280.0 € con {'gasto': 12000, 'unidades': 1, 'conjunta': True, 'requisitos': True, 'cotitulares': 2} («En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.»)."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `instalacionesClimatizacionRenovables`: La ficha formaliza la deducción sin ninguna condición de destino, mientras la guía mantiene en el propio título que la instalación debe estar destinada exclusivamente al autoconsumo, requisito que la ficha no recoge en «condiciones» ni en «requisitos». La guía dice: «Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 7,
+        "coinciden": 7,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `instalacionesClimatizacionRenovables`: el ejemplo de la guía da 560 € y la ficha 280.0 € con {'gasto': 12000, 'unidades': 1, 'conjunta': True, 'requisitos': True} («El límite máximo de la deducción es de 280 euros por contribuyente. En declaración conjunta el límite será aplicable respecto a cada uno de los contribuyentes que cumplan los requisitos para poder aplicar la deducción.»)."
+        ]
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: instalacionesClimatizacionRenovables.limitePorDeclaracionEnTributacionConjunta"
+      ],
+      "estado": "revisado",
+      "conforme": true,
+      "objeciones": [
+        {
+          "ficha": "instalacionesClimatizacionRenovables",
+          "severidad": "media",
+          "motivo": "La ficha deja incompatible_con vacío aunque la guía AEAT declara esta deducción incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas de obras de mejora de eficiencia energética en viviendas y de adquisición/rehabilitación en proyectos de aldeas modelo."
+        },
+        {
+          "ficha": "instalacionesClimatizacionRenovables",
+          "severidad": "media",
+          "motivo": "condiciones figura vacío pese a que la norma exige requisitos sustantivos (registro en la OVI por instalador habilitado, aporte de presupuesto/facturas/justificantes de pago antes del fin del plazo de autoliquidación, pago solo mediante medios bancarios y constancia del código de instalación en la casilla 1033); no afecta a cifras ni topes, pero el cierre no puede ignorarlos."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "instalacionesClimatizacionRenovables",
+          "criterio": "limitePorDeclaracionEnTributacionConjunta",
+          "valido": true,
+          "nota": "No es una ambigüedad abierta: la guía AEAT resuelve expresamente que el límite de 280 € es por contribuyente y que en declaración conjunta aplica a cada uno que cumpla los requisitos, por lo que la lectura adoptada (dos topes de 280 €) es correcta; el criterio está mal etiquetado como 'sin fuente AEAT' porque la AEAT sí lo aclara, y los cambios propuestos (tope_individual 280 / tope_conjunta 280) son coherentes con esa fuente."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `instalacionesClimatizacionRenovables` (media): La ficha deja incompatible_con vacío aunque la guía AEAT declara esta deducción incompatible, sobre las mismas cantidades invertidas, con las deducciones autonómicas de obras de mejora de eficiencia energética en viviendas y de adquisición/rehabilitación en proyectos de aldeas modelo.",
+      "[2º modelo mistral-large-4] `instalacionesClimatizacionRenovables` (media): condiciones figura vacío pese a que la norma exige requisitos sustantivos (registro en la OVI por instalador habilitado, aporte de presupuesto/facturas/justificantes de pago antes del fin del plazo de autoliquidación, pago solo mediante medios bancarios y constancia del código de instalación en la casilla 1033); no afecta a cifras ni topes, pero el cierre no puede ignorarlos.",
+      "Criterio(s) sin fuente AEAT verificable: instalacionesClimatizacionRenovables.limitePorDeclaracionEnTributacionConjunta"
+    ]
+  },
+  {
+    "articulo": "5.Tres",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 16,
+        "coinciden": 13,
+        "discrepan": 3,
+        "veredictos": [
+          {
+            "deduccion": "familiaNumerosaRestoCasos",
+            "datos": {
+              "unidades": 3,
+              "hijos": 3,
+              "familia_numerosa": true,
+              "familia_numerosa_especial": false
+            },
+            "esperado": 750,
+            "obtenido": 1000.0,
+            "veredicto": "caso",
+            "motivo": "El apartado 2.b) no fija la deducción en 250 € por hijo, sino que «la deducción se incrementará en 250 euros adicionales por cada hijo/a», es decir, parte de los 250 € del apartado 1 y suma 250 € por cada hijo: 250 + 3×250 = 1.000 €, que es lo que calcula la ficha (importe_base 250 + por_unidad 250 × 3 unidades). El asesor contó solo los 3 × 250 del incremento y omitió la base de 250 €.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "familiaNumerosaRestoCasos",
+            "datos": {
+              "unidades": 3,
+              "hijos": 3,
+              "familia_numerosa": true,
+              "familia_numerosa_especial": false,
+              "grado_discapacidad": 66
+            },
+            "esperado": 1500,
+            "obtenido": 2000.0,
+            "veredicto": "caso",
+            "motivo": "El apartado 2.b) no sustituye la deducción de 250 € del apartado 2.a), sino que la «incrementa en 250 euros adicionales por cada hijo/a»: 250 + (3 × 250) = 1.000 €, que se duplican por el grado de discapacidad del 66 % (apartado 2, párrafo final) hasta 2.000 €. El asesor aplicó solo el incremento por hijo y omitió el importe base de 250 €, que es precisamente el `importe_base` de la ficha; el prorrateo no altera nada porque no constan otros cotitulares.",
+            "correccion": ""
+          },
+          {
+            "deduccion": "familiaNumerosaRestoCasos",
+            "datos": {
+              "unidades": 4,
+              "hijos": 4,
+              "familia_numerosa": true,
+              "familia_numerosa_especial": false,
+              "compartida": true
+            },
+            "esperado": 500,
+            "obtenido": 625.0,
+            "veredicto": "caso",
+            "motivo": "El apartado 2.b) no fija 250 € por hijo sin más: incrementa en 250 € adicionales por cada hijo/a la deducción de 250 € del apartado 2.a), es decir, 250 + 250 × 4 = 1.250 €, prorrateados por partes iguales entre los dos progenitores (art. 5.Tres.3) = 625 €. El asesor omitió el importe_base de 250 € y aplicó un 250 € por hijo que el texto no dice; además no hay discapacidad ≥ 65 % que duplique nada.",
+            "correccion": ""
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `familiaNumerosaRestoCasos`: el ejemplo de la guía da 750 € y la ficha 500.0 € con {'familia_numerosa': True, 'hijos': 3} («- Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as).»).",
+          "- Ficha `familiaNumerosaRestoCasos`: el ejemplo de la guía da 1500 € y la ficha 1000.0 € con {'familia_numerosa': True, 'hijos': 3, 'grado_discapacidad': 65} («- Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.»)."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 16,
+        "coinciden": 15,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "familiaNumerosaHastaDosHijos",
+            "datos": {
+              "unidades": 1,
+              "hijos": 2,
+              "familia_numerosa": true,
+              "familia_numerosa_especial": true
+            },
+            "esperado": 0,
+            "obtenido": 250.0,
+            "veredicto": "ficha",
+            "motivo": "El artículo 5.Tres.2.a no excluye a las familias de categoría especial: les asigna 400 € en lugar de 250 €, así que el asesor yerra al poner 0, pero la ficha también yerra al dar 250 a quien disfruta el título especial, pues le faltan los 400 € que el texto prevé para ese supuesto.",
+            "correccion": "Añadir en `cuantia`/`incrementos` la regla de categoría especial: cuando `familia_numerosa_especial` sea cierto, la cuantía pasa a 400 € (importe fijo 400 para hasta dos hijos/as, en vez de 250), sin que la especial se trate como exclusión. También conviene registrar en `requisitos` que las deducciones de los apartados 1 y 2 son incompatibles entre sí, y quitar la lectura de «excluido» que sugiere el requisito «No debe disfrutar del título de categoría especial»."
+          }
+        ],
+        "observaciones_guia": []
+      },
+      {
+        "ronda": 2,
+        "casos": 16,
+        "coinciden": 15,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "familiaNumerosaRestoCasos",
+            "datos": {
+              "unidades": 2,
+              "hijos": 2,
+              "familia_numerosa": true
+            },
+            "esperado": 0,
+            "obtenido": 500.0,
+            "veredicto": "ficha",
+            "motivo": "El apartado 2.b) solo cubre el «resto de los casos», es decir, familias numerosas de más de dos hijos/as, frente a las de «hasta dos hijos/as» del 2.a); con dos hijos/as la ficha de «resto de casos» no procede (corresponderían 250 €, o 400 € si es categoría especial). La ficha lo reconoce en sus requisitos pero no lo recoge en las condiciones, por lo que aplica 250 × 2 = 500 € a un caso que no le corresponde.",
+            "correccion": "Añadir a `condiciones` un grupo que exija más de dos hijos/as, p. ej. una condición [{\"dato\": \"hijos\", \"comparacion\": \"desde\", \"valor\": 3}] (o \"mas_de\": 2), de modo que con `hijos` = 2 la cuantía sea 0; `unidades` debe ser el número de hijos/as de la unidad familiar (el multiplicador de los 250 €)."
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `familiaNumerosaHastaDosHijos`: Las condiciones de la ficha no excluyen el título de categoría especial, de modo que una familia de hasta dos hijos/as con título especial acumularía los 250 euros de esta ficha y los 400 de la ficha de categoría especial (650 en total), cuando la guía fija 400 euros para ese supuesto. La guía dice: «400 euros, en caso de que se trate de familias de hasta dos hijos/as que disfruten del título de categoría especial.».",
+          "- Ficha `familiaNumerosaRestoCasos`: La ficha del resto de casos no exige más de dos hijos/as en «condiciones», por lo que también se aplica a una familia numerosa de dos hijos/as (título obtenido, por ejemplo, por discapacidad de un hijo) y se acumula a la ficha de 250 euros, dando 750 euros, mientras la guía reserva el importe por hijo a las familias numerosas con más de dos hijos/as (250 euros en ese caso). La guía dice: «Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as).».",
+          "- Ficha `familiaNumerosaRestoCasos`: el ejemplo de la guía da 750 € y la ficha 250.0 € con {'familia_numerosa': True, 'hijos': 3, 'grado_discapacidad': 0} («Incremento adicional de 250 euros por cada hijo/ja en el resto de los casos (familias numerosas con más de dos hijos/as).»).",
+          "- Ficha `familiaNumerosaRestoCasos`: el ejemplo de la guía da 1500 € y la ficha 500.0 € con {'familia_numerosa': True, 'hijos': 3, 'grado_discapacidad': 65} («Incremento adicional de 500 euros por cada hijo/a en el resto de los casos.»)."
+        ]
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "familiaNumerosaRestoCasos",
+          "severidad": "media",
+          "motivo": "El supuesto legal del art. 5.Tres.2.b es «el resto de los casos», es decir, familias numerosas con MÁS de dos hijos/as, pero la ficha solo exige «familia_numerosa» sin condición de hijos ≥ 3, solapándose con las fichas de hasta dos hijos (2.a). Además, el art. 5.Tres.4 declara incompatibles entre sí todas las deducciones del apartado, y las fichas 2.a/2.b no se declaran incompatibles entre sí; debería añadirse la condición «hijos desde 3» (o la incompatibilidad mutua) para que el colectivo quede fielmente delimitado."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "familiaNumerosaRestoCasos",
+          "criterio": "incrementoPorHijoSinCuantiaBase",
+          "valido": true,
+          "nota": "Es una ambigüedad real del texto («la deducción se incrementará en 250 euros adicionales por cada hijo/a» no explicita la base), pero la lectura adoptada es la correcta: el apartado 2.a solo fija cuantía para familias de hasta dos hijos, so en el resto de casos no existe cuantía base previa y la deducción es 250 € por cada hijo/a (500 € con discapacidad ≥ 65 %), tal como resuelve el Manual de la AEAT; la lectura alternativa (250 de base + 250 × hijos) carece de fundamento legal."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `familiaNumerosaRestoCasos` (media): El supuesto legal del art. 5.Tres.2.b es «el resto de los casos», es decir, familias numerosas con MÁS de dos hijos/as, pero la ficha solo exige «familia_numerosa» sin condición de hijos ≥ 3, solapándose con las fichas de hasta dos hijos (2.a). Además, el art. 5.Tres.4 declara incompatibles entre sí todas las deducciones del apartado, y las fichas 2.a/2.b no se declaran incompatibles entre sí; debería añadirse la condición «hijos desde 3» (o la incompatibilidad mutua) para que el colectivo quede fielmente delimitado."
+    ]
+  },
+  {
+    "articulo": "5.Veinte",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `aldeasModeloViviendaHabitual`: La ficha deja vacío el campo condiciones y no recoge incompatibilidad alguna, mientras que la guía (igual que la ley, que remite a los números trece y dieciocho) la declara incompatible para las mismas inversiones con las deducciones por climatización y agua caliente sanitaria con energías renovables y por obras de mejora de eficiencia energética. La guía dice: «Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”.».",
+          "- Ficha `aldeasModeloOtrasViviendas`: La ficha no recoge el umbral que define las obras de rehabilitación (coste global superior al 25 % del precio de adquisición o del valor de mercado, descontando el suelo), que la guía reproduce y sin el cual la ficha admitiría como rehabilitación cualquier obra. La guía dice: «Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `aldeasModeloViviendaHabitual`: La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003. La guía dice: «el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica».",
+          "- Ficha `aldeasModeloOtrasViviendas`: La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003. La guía dice: «el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: aldeasModeloViviendaHabitual.limiteBasePorViviendaOPorContribuyente, aldeasModeloOtrasViviendas.limiteViviendaHabitualParteDelPeriodo",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": true,
+      "objeciones": [
+        {
+          "ficha": "aldeasModeloViviendaHabitual",
+          "severidad": "media",
+          "motivo": "La ficha deja condiciones vacías: no recoge la exigencia legal de que la vivienda se sitúe en terrenos de un proyecto de aldeas modelo (Ley 11/2021) ni, según la guía AEAT, que la adquisición u obras de rehabilitación sean posteriores al 1-1-2021."
+        },
+        {
+          "ficha": "aldeasModeloOtrasViviendas",
+          "severidad": "media",
+          "motivo": "Mismo defecto que la ficha anterior: faltan las condiciones de ubicación en proyecto de aldeas modelo y de fecha mínima (adquisición u obras desde el 1-1-2021) que la guía AEAT exige para aplicar la deducción."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "aldeasModeloViviendaHabitual",
+          "criterio": "limiteBasePorViviendaOPorContribuyente",
+          "valido": true,
+          "nota": "Es una ambigüedad real del texto legal, que ancla el tope a las «construcciones» sin decir «por contribuyente»; la guía AEAT la resuelve expresamente («tanto en tributación individual como en conjunta»), confirmando la lectura adoptada de un único tope de 9.000 € que no se duplica en tributación conjunta."
+        },
+        {
+          "ficha": "aldeasModeloOtrasViviendas",
+          "criterio": "limiteViviendaHabitualParteDelPeriodo",
+          "valido": true,
+          "nota": "El texto no prevede ningún prorrateo y fija topes «anuales» según la destinación de la construcción («destinadas a constituir la vivienda habitual»), por lo que la lectura adoptada (4.500 € para todo el ejercicio sin prorrateo si la vivienda no está destinada a habitual) es la más fiel; la alternativa carece de base en el texto."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `aldeasModeloViviendaHabitual` (media): La ficha deja condiciones vacías: no recoge la exigencia legal de que la vivienda se sitúe en terrenos de un proyecto de aldeas modelo (Ley 11/2021) ni, según la guía AEAT, que la adquisición u obras de rehabilitación sean posteriores al 1-1-2021.",
+      "[2º modelo mistral-large-4] `aldeasModeloOtrasViviendas` (media): Mismo defecto que la ficha anterior: faltan las condiciones de ubicación en proyecto de aldeas modelo y de fecha mínima (adquisición u obras desde el 1-1-2021) que la guía AEAT exige para aplicar la deducción.",
+      "Criterio(s) sin fuente AEAT verificable: aldeasModeloViviendaHabitual.limiteBasePorViviendaOPorContribuyente, aldeasModeloOtrasViviendas.limiteViviendaHabitualParteDelPeriodo"
+    ]
+  },
+  {
+    "articulo": "5.Veinticinco",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija ningún tope al gasto en material escolar (cuantia.base_maxima y base_maxima_por_unidad quedan en null), mientras que la guía limita el gasto total en material escolar a 300 euros por período impositivo y a 150 euros en la categoría de material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 7,
+        "coinciden": 7,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija tope de gasto en material escolar (base_maxima_por_unidad y base_maxima nulas), mientras que la guía impone 300 euros por periodo impositivo y 150 euros para material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.».",
+          "- Ficha `librosDeTextoYMaterialEscolar`: La ficha describe el material escolar por su función sin excluir partidas, mientras que la guía excluye del concepto los dispositivos electrónicos de uso general, los uniformes no deportivos, los servicios complementarios y el material recreativo. La guía dice: «No tendrán la consideración de material escolar a efectos de la deducción fiscal:»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `librosDeTextoYMaterialEscolar`: La ficha no fija ningún tope de base para el material escolar (base_maxima y base_maxima_por_unidad nulos), mientras que la guía limita el gasto total en material escolar a 300 euros por período impositivo y a 150 euros la categoría de material escolar deportivo. La guía dice: «El límite máximo del gasto total en material escolar por período impositivo será de 300 euros. En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.».",
+          "- Ficha `librosDeTextoYMaterialEscolar`: el ejemplo de la guía da 45 € y la ficha 60.0 € con {'gasto': 400, 'unidades': 1} («El límite máximo del gasto total en material escolar por período impositivo será de 300 euros.»).",
+          "- Ficha `librosDeTextoYMaterialEscolar`: el ejemplo de la guía da 22.5 € y la ficha 30.0 € con {'gasto': 200, 'unidades': 1} («En el caso de la categoría de material escolar deportivo, ese límite será de 150 euros.»)."
+        ]
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "severidad": "alta",
+          "motivo": "La ficha deja `incompatible_con` vacío pese al art. 5.Veinticinco.5, que declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar (en particular el fondo solidario de libros y las ayudas de la consejería de educación); sin modelarla se aprobarían deducciones indebidas."
+        },
+        {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "severidad": "media",
+          "motivo": "La ficha deja `condiciones` vacío pese a los arts. 2 y 6: solo descendientes que den derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y acreditación mediante factura detallada con pago no en efectivo (tarjeta, transferencia, cheque nominativo, ingreso en cuenta o plataformas de pagos instantáneos autorizadas en España)."
+        },
+        {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "severidad": "media",
+          "motivo": "El manual AEAT admite excepcionalmente en 2025 las entregas de dinero en curso legal, en contradicción con el art. 6 de la ley («en ningún caso»); la ficha guarda silencio (fiel al texto legal), pero antes del cierre debería documentarse la norma transitoria que habilita esa excepción."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "librosDeTextoYMaterialEscolar",
+          "criterio": "prorrateoDelTopePorDescendiente",
+          "valido": true,
+          "nota": "Ambigüedad real: el art. 3 remite a las reglas estatales de prorrateo sin precisar si recaen sobre el tope de 105 € o sobre la deducción entera; la lectura adoptada (solo se prorratea el límite por descendiente, pues la deducción se calcula sobre los gastos satisfechos por cada contribuyente) es la que sostiene expresamente la guía AEAT y la coherente con la remisión estatal, por lo que es correcta como lectura por defecto."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (alta): La ficha deja `incompatible_con` vacío pese al art. 5.Veinticinco.5, que declara la deducción incompatible con cualquier beca o ayuda pública del mismo curso escolar (en particular el fondo solidario de libros y las ayudas de la consejería de educación); sin modelarla se aprobarían deducciones indebidas.",
+      "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (media): La ficha deja `condiciones` vacío pese a los arts. 2 y 6: solo descendientes que den derecho al mínimo por descendientes (salvo que pague el progenitor sin derecho a ese mínimo) y acreditación mediante factura detallada con pago no en efectivo (tarjeta, transferencia, cheque nominativo, ingreso en cuenta o plataformas de pagos instantáneos autorizadas en España).",
+      "[2º modelo mistral-large-4] `librosDeTextoYMaterialEscolar` (media): El manual AEAT admite excepcionalmente en 2025 las entregas de dinero en curso legal, en contradicción con el art. 6 de la ley («en ningún caso»); la ficha guarda silencio (fiel al texto legal), pero antes del cierre debería documentarse la norma transitoria que habilita esa excepción."
+    ]
+  },
+  {
+    "articulo": "5.Veinticuatro",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": []
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
+  },
+  {
+    "articulo": "5.Veintidós",
+    "ciclo": [
+      {
+        "ronda": 0,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha reparte el exceso de base en un solo ejercicio (reparto_ejercicios: 1), mientras que la guía permite deducir lo que exceda de los 3.000 euros anuales en los 2 ejercicios siguientes. La guía dice: «Las cantidades satisfechas no deducidas por exceder la base este límite máximo podrán deducirse con el mismo límite en los 2 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha marca se_prorratea: false, mientras que la guía prorratea la base máxima de 9.000 euros y la base máxima anual de 3.000 euros en función del importe pagado por cada uno de los titulares de la vivienda. La guía dice: «Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.».",
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha deja tope_cuota_porcentaje en null (sin límite de cuota), mientras que la guía limita la deducción a la cuota íntegra autonómica disponible, con arrastre de lo no aplicado a 4 ejercicios. La guía dice: «La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha reparte el exceso en un solo ejercicio (reparto_ejercicios: 1), mientras que la guía, para la base máxima total anual de 6.000 euros de dos o tres viviendas, permite deducir el exceso en los 4 ejercicios siguientes. La guía dice: «En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros y las cantidades satisfechas no deducidas por exceder este importe podrán deducirse con el mismo límite en los 4 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha marca se_prorratea: false, mientras que la guía prorratea la base máxima y la base máxima anual (también la total de 6.000 euros) en función del importe pagado por cada titular de las viviendas. La guía dice: «Importante: la base máxima y la base máxima anual de la deducción se prorratearán en función del importe pagado por cada uno de los titulares de la vivienda.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha deja tope_cuota_porcentaje en null (sin límite de cuota), mientras que la guía exige que la deducción se aplique solo con cuota íntegra autonómica suficiente, sin poder generar cuota negativa. La guía dice: «Dicha aplicación tendrá lugar, siempre que exista cuota íntegra autonómica suficiente, una vez practicadas la parte autonómica de las deducciones estatales y el resto de las deducciones autonómicas del ejercicio.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha concentra la deducción en un solo ejercicio (reparto_ejercicios: 1) y no recoge el arrastre del exceso sobre el límite anual, mientras que la guía permite deducir lo que exceda de 3.000 € con el mismo límite en los 2 ejercicios siguientes. La guía dice: «Las cantidades satisfechas no deducidas por exceder la base este límite máximo podrán deducirse con el mismo límite en los 2 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha vuelve a fijar reparto_ejercicios: 1 aunque su propio requisito habla de cuatro ejercicios, mientras que la guía da 4 ejercicios siguientes para el exceso sobre los 6.000 €. La guía dice: «En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros y las cantidades satisfechas no deducidas por exceder este importe podrán deducirse con el mismo límite en los 4 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha pone la base máxima del conjunto en 6.000 € (cuantia.base_maxima: 6000), mientras que la guía solo eleva a 6.000 € la base máxima total anual y mantiene la base máxima de 9.000 € por vivienda. La guía dice: «La base máxima de la deducción ascenderá a 9.000 euros por vivienda, tanto en tributación individual como en tributación conjunta y estará constituida por las cantidades justificadas con factura».",
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha solo recoge la regla de no pérdida cuando el arrendamiento dura menos de tres años, sin exigir duración alguna, mientras que la guía impone que el contrato tenga una duración efectiva mínima de tres años. La guía dice: «El contrato de arrendamiento deberá tener una duración efectiva de al menos tres años.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: La ficha exige que la vivienda continúe arrendada para deducir el exceso sobre los 6.000 € (requisito 3), condición que la guía no impone al exceso de base y que la ley solo prevé para el saldo por cuota autonómica negativa. La guía dice: «En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros y las cantidades satisfechas no deducidas por exceder este importe podrán deducirse con el mismo límite en los 4 ejercicios siguientes.»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 8,
+        "coinciden": 8,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: El campo reparto_ejercicios fija en 1 solo ejercicio la aplicación del exceso sobre la base máxima anual de 3.000 euros, cuando la guía lo extiende a los 2 ejercicios siguientes. La guía dice: «Las cantidades satisfechas no deducidas por exceder la base este límite máximo podrán deducirse con el mismo límite en los 2 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquilerVariasViviendas`: El campo reparto_ejercicios fija en 1 solo ejercicio la aplicación del exceso sobre la base máxima total anual de 6.000 euros, cuando la guía lo extiende a los 4 ejercicios siguientes. La guía dice: «En el caso de que convivan en el tiempo la deducción prevista para 2 o para 3 viviendas, la base máxima total anual ascenderá a 6.000 euros y las cantidades satisfechas no deducidas por exceder este importe podrán deducirse con el mismo límite en los 4 ejercicios siguientes.».",
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha exige ser propietario de un máximo de tres viviendas «destinables al arrendamiento» sin precisar que se computan también las radicadas fuera de Galicia, mientras que la guía lo dice expresamente. La guía dice: «El contribuyente deberá ser propietario de un máximo de tres viviendas, con independencia de donde estén estas radicadas, que puedan ser destinadas al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.».",
+          "- Ficha `adecuacionInmuebleVacioAlquiler`: La ficha toma el valor de referencia catastral sin fijar fecha a efectos del umbral de 250.000 euros, mientras que la guía lo refiere al devengo del ejercicio en que finalizan las obras. La guía dice: «A estos efectos, se tomará como valor del bien inmueble el valor de referencia previsto en la normativa reguladora del catastro inmobiliario, en la fecha de devengo del impuesto en el período impositivo en que finalicen las obras.»."
+        ]
+      }
+    ],
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: adecuacionInmuebleVacioAlquiler.prorrateoEntreCotitulares"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "adecuacionInmuebleVacioAlquiler",
+          "severidad": "alta",
+          "motivo": "reparto_ejercicios figura como 1, pero el apartado 3 de la ley permite deducir el exceso de la base anual en los dos ejercicios siguientes; debe ser 2 (el arrastre de 4 solo es el del apartado 7 por cuota negativa)."
+        },
+        {
+          "ficha": "adecuacionInmuebleVacioAlquiler",
+          "severidad": "alta",
+          "motivo": "Ambos criterios codifican cambios.se_prorratea=false, lo que invierte la lectura adoptada y contradice la propia fuente AEAT citada en prorrateoEntreTitulares («la base máxima y la base máxima anual se prorratearán en función del importe pagado por cada titular»); el cambio debe ser se_prorratea=true o eliminarse."
+        },
+        {
+          "ficha": "adecuacionInmuebleVacioAlquiler",
+          "severidad": "alta",
+          "motivo": "condiciones e incrementos van vacíos y omiten requisitos esenciales del apartado 4: vacío ≥1 año, obras ≤2 años, arrendamiento ≤6 meses, valor del inmueble ≤250.000 € (umbral no modelado), arrendatario no pariente hasta 3.º grado, declaración de NIF de prestadores, máximo 3 viviendas, y la duración mínima de 3 años del contrato."
+        },
+        {
+          "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+          "severidad": "alta",
+          "motivo": "La ficha fija base_maxima 9.000 € para el conjunto de 2-3 viviendas y 6.000 € como base 'por unidad', pero el apartado 5 solo eleva a 6.000 € la base máxima ANUAL total; la base máxima sigue siendo 9.000 € por vivienda (hasta 18.000/27.000 € en total), so pena de infravalorar la deducción."
+        },
+        {
+          "ficha": "adecuacionInmuebleVacioAlquilerVariasViviendas",
+          "severidad": "alta",
+          "motivo": "reparto_ejercicios figura como 1, pero el apartado 5 prevé cuatro ejercicios siguientes para el exceso de la base máxima total anual de 6.000 €; debe ser 4."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "adecuacionInmuebleVacioAlquiler",
+          "criterio": "prorrateoEntreTitulares",
+          "valido": true,
+          "nota": "Ambigüedad real del texto legal ('por vivienda' no aclara el prorrateo entre cotitulares), ya resuelta expresamente por la AEAT en el 'Importante' citado; la lectura adoptada (prorrateo según importe pagado por cada titular) es la correcta, pero el cambio registrado (se_prorratea=false) la contradice y debe corregirse a true."
+        },
+        {
+          "ficha": "adecuacionInmuebleVacioAlquiler",
+          "criterio": "prorrateoEntreCotitulares",
+          "valido": true,
+          "nota": "Es la misma ambigüedad que prorrateoEntreTitulares, ya resuelta por la guía AEAT ('se prorratearán en función del importe pagado por cada uno de los titulares'); la lectura por defecto (prorrateo) es correcta, pero al no citar esa fuente y llevar cambios.se_prorratea=false resulta redundante ypeligroso: debe adoptar la fuente AEAT y fijar se_prorratea=true."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `adecuacionInmuebleVacioAlquiler` (alta): reparto_ejercicios figura como 1, pero el apartado 3 de la ley permite deducir el exceso de la base anual en los dos ejercicios siguientes; debe ser 2 (el arrastre de 4 solo es el del apartado 7 por cuota negativa).",
+      "[2º modelo mistral-large-4] `adecuacionInmuebleVacioAlquiler` (alta): Ambos criterios codifican cambios.se_prorratea=false, lo que invierte la lectura adoptada y contradice la propia fuente AEAT citada en prorrateoEntreTitulares («la base máxima y la base máxima anual se prorratearán en función del importe pagado por cada titular»); el cambio debe ser se_prorratea=true o eliminarse.",
+      "[2º modelo mistral-large-4] `adecuacionInmuebleVacioAlquiler` (alta): condiciones e incrementos van vacíos y omiten requisitos esenciales del apartado 4: vacío ≥1 año, obras ≤2 años, arrendamiento ≤6 meses, valor del inmueble ≤250.000 € (umbral no modelado), arrendatario no pariente hasta 3.º grado, declaración de NIF de prestadores, máximo 3 viviendas, y la duración mínima de 3 años del contrato.",
+      "[2º modelo mistral-large-4] `adecuacionInmuebleVacioAlquilerVariasViviendas` (alta): La ficha fija base_maxima 9.000 € para el conjunto de 2-3 viviendas y 6.000 € como base 'por unidad', pero el apartado 5 solo eleva a 6.000 € la base máxima ANUAL total; la base máxima sigue siendo 9.000 € por vivienda (hasta 18.000/27.000 € en total), so pena de infravalorar la deducción.",
+      "[2º modelo mistral-large-4] `adecuacionInmuebleVacioAlquilerVariasViviendas` (alta): reparto_ejercicios figura como 1, pero el apartado 5 prevé cuatro ejercicios siguientes para el exceso de la base máxima total anual de 6.000 €; debe ser 4.",
+      "Criterio(s) sin fuente AEAT verificable: adecuacionInmuebleVacioAlquiler.prorrateoEntreCotitulares"
+    ]
   },
   {
     "articulo": "5.Veintiséis",
@@ -702,10 +1576,13 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": null,
+    "prioridad_alta": []
   },
   {
     "articulo": "5.Veintitrés",
@@ -715,10 +1592,76 @@
         "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `arrendamientoViviendasVacias`: La ficha marca «se_prorratea: false» (aunque su propio requisito 8 dice que la deducción se prorratea por el porcentaje de propiedad), mientras que la guía prorratea el importe en función del porcentaje de participación en la plena propiedad o en el usufructo. La guía dice: «El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.».",
+          "- Ficha `arrendamientoViviendasVacias`: La ficha solo recoge la excepción del apartado 4 (contrato inferior a tres años que se vuelve a arrendar en seis meses) y no exige una duración mínima de tres años, mientras que la guía eleva los tres años a requisito autónomo de duración efectiva del contrato. La guía dice: «El contrato de arrendamiento deberá tener una duración efectiva de al menos tres años.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `arrendamientoViviendasVacias`: La ficha agota la deducción en un único ejercicio (reparto_ejercicios: 1), mientras que la guía permite arrastrar la cantidad no deducida por insuficiencia de cuota a los cuatro ejercicios siguientes. La guía dice: «Si, como consecuencia de ello, el contribuyente no pudiera aplicar la deducción en su totalidad, podrá deducirse la cantidad no deducida en los cuatro ejercicios siguientes hasta su agotamiento, siempre que la vivienda continúe arrendada durante ese período con los mismos requisitos citados con anterioridad, a excepción del relativo a que deberán haber estado vacíos durante, por lo menos, un año anterior a la formalización del contrato de arrendamiento.».",
+          "- Ficha `arrendamientoViviendasVacias`: La ficha no fija tope de cuota (cuantia.tope_cuota_porcentaje: null), mientras que la guía limita la deducción a la cuota íntegra autonómica disponible, sin permitir cuota negativa. La guía dice: «La aplicación de la deducción no podrá dar como resultado una cuota autonómica negativa.».",
+          "- Ficha `arrendamientoViviendasVacias`: La ficha cuenta las «viviendas destinables al arrendamiento» sin precisar su radicación, mientras que la guía obliga a computar el máximo de tres viviendas con independencia de dónde estén radicadas. La guía dice: «Sólo podrán aplicar esta deducción los contribuyentes que sean propietarios o usufructuarios de un máximo de tres viviendas, con independencia de donde estén estas radicadas, que puedan ser destinadas al arrendamiento, excluidos garajes y trasteros y sin tener en cuenta su vivienda habitual.»."
+        ]
+      },
+      {
+        "ronda": 2,
+        "casos": 4,
+        "coinciden": 4,
+        "discrepan": 0,
+        "veredictos": [],
+        "observaciones_guia": [
+          "- Ficha `arrendamientoViviendasVacias`: La ficha prorratea los 500 euros sólo por el porcentaje de participación en la propiedad del inmueble, mientras que la guía extiende el prorrateo al porcentaje de participación en la plena propiedad o en el usufructo, de modo que un usufructuario con el 100 % del usufructo deduce 500 euros y con el 50 % deduce 250 euros. La guía dice: «El importe de la deducción se prorrateará en función del porcentaje de participación en la plena propiedad o en el usufructo del inmueble.»."
+        ]
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el bloque llegó a segunda ronda de re-extracción del árbitro",
+        "Criterios sin fuente AEAT: arrendamientoViviendasVacias.prorrateoSoloEntreCoproprietarios"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "arrendamientoViviendasVacias",
+          "severidad": "alta",
+          "motivo": "La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios."
+        },
+        {
+          "ficha": "arrendamientoViviendasVacias",
+          "severidad": "media",
+          "motivo": "La ficha declara condiciones vacías y omite los requisitos del apartado 3: vivienda vacía al menos un año antes del contrato, precio mensual máximo de 700 € (incluidos anejos), arrendatario que no sea cónyuge ni pariente hasta tercer grado inclusive, y tope de tres viviendas arrendables por contribuyente (excluidos garajes, trasteros y vivienda habitual), además de la regla del apartado 4 sobre duración mínima de tres años."
+        },
+        {
+          "ficha": "arrendamientoViviendasVacias",
+          "severidad": "media",
+          "motivo": "incompatible_con está vacío aunque la guía AEAT establece un orden de aplicación entre esta deducción y la deducción gallega por gastos de adecuación de un inmueble vacío con destino al arrendamiento (se aplica primero la de importe inferior)."
+        }
+      ],
+      "criterios_revisados": [
+        {
+          "ficha": "arrendamientoViviendasVacias",
+          "criterio": "prorrateoSoloEntreCoproprietarios",
+          "valido": false,
+          "nota": "La ambigüedad es real en el texto legal (el apartado 2 solo menciona la propiedad, en tensión con el apartado 1 que incluye a usufructuarios), pero no es un criterio sin fuente AEAT: la guía resuelve que el prorrateo se hace por el porcentaje de participación en la plena propiedad o en el usufructo; la lectura por defecto de la ficha (y su cambio a se_prorratea=false) es incorrecta, y la lectura alternativa tampoco es exacta, porque un usufructuario parcial prorratea por su porcentaje de usufructo (p. ej., 60 % → 300 €), no deduce siempre los 500 € íntegros."
+        }
+      ]
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (alta): La lectura adoptada del criterio prorrateoSoloEntreCoproprietarios (prorratear siempre por la participación en la propiedad, lo que da 0 € al usufructuario) contradice la guía AEAT, que prorratea por el porcentaje de participación en la plena propiedad o en el usufructo, y vacía de efecto el apartado 1 de la ley, que admite expresamente a los usufructuarios como beneficiarios.",
+      "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): La ficha declara condiciones vacías y omite los requisitos del apartado 3: vivienda vacía al menos un año antes del contrato, precio mensual máximo de 700 € (incluidos anejos), arrendatario que no sea cónyuge ni pariente hasta tercer grado inclusive, y tope de tres viviendas arrendables por contribuyente (excluidos garajes, trasteros y vivienda habitual), además de la regla del apartado 4 sobre duración mínima de tres años.",
+      "[2º modelo mistral-large-4] `arrendamientoViviendasVacias` (media): incompatible_con está vacío aunque la guía AEAT establece un orden de aplicación entre esta deducción y la deducción gallega por gastos de adecuación de un inmueble vacío con destino al arrendamiento (se aplica primero la de importe inferior).",
+      "Criterio(s) sin fuente AEAT verificable: arrendamientoViviendasVacias.prorrateoSoloEntreCoproprietarios"
+    ]
   },
   {
     "articulo": "5.Veintiuno",
@@ -726,11 +1669,55 @@
       {
         "ronda": 0,
         "casos": 4,
+        "coinciden": 3,
+        "discrepan": 1,
+        "veredictos": [
+          {
+            "deduccion": "inversionAccionesProyectosInteresPublico",
+            "datos": {
+              "gasto": 25000,
+              "unidades": 2,
+              "conjunta": true
+            },
+            "esperado": 4000.0,
+            "obtenido": 2000.0,
+            "veredicto": "ficha",
+            "motivo": "El texto limita la base a 10.000 euros «para cada entidad», no a la inversión total del contribuyente; la ficha tiene además una base_maxima global de 10.000 en `cuantia` que recorta la inversión conjunta de dos entidades (25.000 → 10.000, 20 % = 2.000) cuando el tope por entidad ya está recogido en `base_maxima_por_unidad` (10.000 × 2 = 20.000, 20 % = 4.000). El asesor lee bien el texto: el tope es por entidad y no depende de que la declaración sea individual o conjunta.",
+            "correccion": "Poner `cuantia.base_maxima` a null (eliminar ese tope global) y mantener `base_maxima_por_unidad`: 10000, de modo que el gasto se limite a 10.000 por entidad (20.000 para dos entidades) y la deducción resultante sea 4.000 €."
+          }
+        ],
+        "observaciones_guia": [
+          "- Ficha `inversionAccionesProyectosInteresPublico`: La ficha deja `condiciones` vacía y no recoge ninguna regla de incompatibilidad, mientras que la guía la declara expresamente y enumera las cuatro deducciones autonómicas gallegas por inversión en capital con las que choca. La guía dice: «Esta deducción resulta incompatible con cualquier otra deducción autonómica que resulte de aplicación por la misma inversión en capital.»."
+        ]
+      },
+      {
+        "ronda": 1,
+        "casos": 4,
         "coinciden": 4,
         "discrepan": 0,
-        "veredictos": []
+        "veredictos": [],
+        "observaciones_guia": []
       }
     ],
-    "validacion": []
+    "validacion": [],
+    "control_segundo_modelo": {
+      "modelo": "mistral-large-4",
+      "motivos_disparo": [
+        "el Manual AEAT contradice la ley según el contraste"
+      ],
+      "estado": "revisado",
+      "conforme": false,
+      "objeciones": [
+        {
+          "ficha": "inversionAccionesProyectosInteresPublico",
+          "severidad": "media",
+          "motivo": "El art. 5.Veintiuno declara expresamente la deducción incompatible con cualquier otra prevista en el mismo artículo que resulte de aplicación por la misma inversión en capital (el manual AEAT concreta cuatro deducciones); la ficha deja \"incompatible_con\" vacío, lo que permitiría acumular deducciones sobre una misma inversión. Por lo demás, cifras y topes son fieles: 20 %, base máxima de 10.000 € por entidad con independencia del número de periodos, sin prorrateo, sin límite de renta, sin reparto entre ejercicios ni arrastre; y no se aprecia contradicción sustantiva entre el manual y la ley (la coletilla sobre tributación conjunta es neutra, pues la ley guarda silencio y no cabe duplicar ni prorratear la base)."
+        }
+      ],
+      "criterios_revisados": []
+    },
+    "prioridad_alta": [
+      "[2º modelo mistral-large-4] `inversionAccionesProyectosInteresPublico` (media): El art. 5.Veintiuno declara expresamente la deducción incompatible con cualquier otra prevista en el mismo artículo que resulte de aplicación por la misma inversión en capital (el manual AEAT concreta cuatro deducciones); la ficha deja \"incompatible_con\" vacío, lo que permitiría acumular deducciones sobre una misma inversión. Por lo demás, cifras y topes son fieles: 20 %, base máxima de 10.000 € por entidad con independencia del número de periodos, sin prorrateo, sin límite de renta, sin reparto entre ejercicios ni arrastre; y no se aprecia contradicción sustantiva entre el manual y la ley (la coletilla sobre tributación conjunta es neutra, pues la ley guarda silencio y no cabe duplicar ni prorratear la base)."
+    ]
   }
 ]

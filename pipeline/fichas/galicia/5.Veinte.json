@@ -2,8 +2,8 @@
   "articulo": "5.Veinte",
   "deducciones": [
     {
-      "id": "adquisicionRehabilitacionViviendaHabitualAldeaModelo",
-      "nombre": "Adquisición o rehabilitación de vivienda habitual en aldea modelo",
+      "id": "aldeasModeloViviendaHabitual",
+      "nombre": "Adquisición o rehabilitación de vivienda habitual en aldeas modelo",
       "apartados": [
         "5.Veinte.1"
       ],
@@ -22,56 +22,66 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": "aldeasModeloVivienda",
+      "variante_de": null,
+      "incompatible_con": [
+        "5.Trece",
+        "5.Dieciocho"
+      ],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "La vivienda debe situarse en terrenos integrados en proyectos de aldea modelo de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
         "La vivienda debe estar destinada a residencia habitual del contribuyente que la adquiere o rehabilita.",
-        "La base está constituida por las cantidades satisfechas para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios del artículo décimo noveno de la Ley 36/2003 y los demás gastos derivados.",
-        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por su aplicación.",
-        "En el caso de rehabilitación, las obras deben disponer de los permisos y autorizaciones administrativas correspondientes y tener por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
-        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones de los números trece y dieciocho."
+        "Solo se consideran obras de rehabilitación las que dispongan de los permisos y autorizaciones administrativas correspondientes.",
+        "Solo se consideran obras de rehabilitación las que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones exceda del 25 % del precio de adquisición (si la adquisición se efectuó en los dos años inmediatamente anteriores al inicio de las obras) o, en otro caso, del 25 % del valor de mercado del inmueble en el momento de ese inicio, descontando del precio de adquisición o del valor de mercado la parte proporcional correspondiente al suelo (si no se conoce el valor del suelo, se prorratea el coste de adquisición o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año).",
+        "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos derivados.",
+        "El coste de los instrumentos de cobertura solo se incluye en la base cuando se trata de los regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables y por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 15 % de las cantidades satisfechas en el ejercicio"
+          "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas"
         },
         {
           "campo": "cuantia.base_maxima",
-          "literal": "no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual"
+          "literal": "La base de esta deducción no podrá exceder de 9.000 euros anuales para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes."
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si la base máxima de 9.000 euros anuales se aplica por vivienda o por contribuyente cuando la vivienda se adquiere o rehabilita por varios contribuyentes.",
-          "caso": "Dos cónyuges que adquieren conjuntamente una vivienda habitual en una aldea modelo y satisfacen 12.000 euros: la base sería 9.000 euros en total o 9.000 euros para cada uno."
+          "texto": "El texto no aclara si el límite de base de 9.000 euros anuales es por vivienda o por contribuyente cuando la vivienda se adquiere por varios contribuyentes o en tributación conjunta.",
+          "caso": "Dos cónyuges que adquieren y rehabilitan una vivienda habitual en una aldea modelo con 15.000 euros satisfechos en el ejercicio: no se sabe si la base máxima es 9.000 euros en total o 9.000 euros para cada uno."
         },
         {
-          "texto": "El texto no dice si la base máxima se prorratea por días o meses cuando la adquisición o rehabilitación no abarca todo el año.",
-          "caso": "Adquisición de la vivienda habitual en aldea modelo en octubre, con 8.000 euros satisfechos: no se aclara si la base máxima anual se reduce o se aplica íntegra."
+          "texto": "El texto fija la base máxima en términos anuales pero no dice si debe prorratearse por días o meses cuando la adquisición o las obras no abarcan todo el año.",
+          "caso": "Vivienda adquirida el 1 de diciembre por 9.000 euros: el texto no aclara si la base es 9.000 euros o su parte proporcional a un mes."
         }
       ],
-      "criterios": [],
-      "criterios_rechazados": [
+      "criterios": [
         {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "limiteBasePorContribuyente",
-          "pregunta": "El texto no aclara si el límite de 9.000 euros se aplica una sola vez por vivienda o a cada contribuyente que la adquiere.",
-          "lectura_adoptada": "El límite de 9.000 euros se aplica una sola vez por vivienda, con independencia del número de contribuyentes.",
-          "lectura_alternativa": "El límite de 9.000 euros se aplica a cada contribuyente, de modo que cada uno puede aplicar su propio límite.",
+          "criterio": "limiteBasePorViviendaOPorContribuyente",
+          "pregunta": "El texto no dice si los 9.000 euros anuales de base máxima se aplican una sola vez a la construcción o a cada contribuyente que la adquiere.",
+          "lectura_adoptada": "El límite de 9.000 euros se ancla a la construcción («construcciones destinadas a constituir la vivienda habitual»), por lo que se agota una vez, sea cual sea el número de adquirentes o que tributen conjuntamente.",
+          "lectura_alternativa": "Al ser el IRPF un impuesto individual y no decir el precepto «por contribuyente» ni «por vivienda», cada contribuyente aplica su propio tope de 9.000 euros anuales sobre las cantidades que él haya satisfecho.",
           "cambios": {
+            "cuantia.base_maxima": null,
             "cuantia.tope_individual": 9000
           },
-          "caso": "Dos cónyuges adquieren la vivienda y pagan 6.000 euros cada uno: con la lectura adoptada la base conjunta se limita a 9.000 euros y la deducción total es de 1.350 euros; con la alternativa cada cónyuge parte de 6.000 euros, deduce 900 euros y el total es de 1.800 euros.",
-          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
+          "caso": "Dos cónyuges que adquieren y rehabilitan al 50 % la vivienda habitual en una aldea modelo y satisfacen 15.000 euros en el año: con la ficha la base se corta en 9.000 euros una sola vez y la deducción es 1.350 euros; con la lectura alternativa cada uno tiene su tope de 9.000 euros y la deducción total es 2.250 euros."
         }
       ]
     },
     {
-      "id": "adquisicionRehabilitacionViviendaNoHabitualAldeaModelo",
-      "nombre": "Adquisición o rehabilitación de vivienda no habitual en aldea modelo",
+      "id": "aldeasModeloOtrasViviendas",
+      "nombre": "Adquisición o rehabilitación de otras viviendas en aldeas modelo",
       "apartados": [
         "5.Veinte.1"
       ],
@@ -90,20 +100,31 @@
       "limite_renta": null,
       "se_prorratea": false,
       "ejercicios": null,
+      "grupo_exclusion": "aldeasModeloVivienda",
+      "variante_de": null,
+      "incompatible_con": [
+        "5.Trece",
+        "5.Dieciocho"
+      ],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 1,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
-        "La vivienda debe estar situada en terrenos integrados en proyectos de aldeas modelo conforme a la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
-        "La vivienda debe estar destinada a residencia del contribuyente que la adquiere o rehabilita con carácter esporádico, es decir, sin constituir su vivienda habitual.",
-        "La base está constituida por las cantidades satisfechas para la adquisición o rehabilitación, incluidos los gastos a cargo del adquirente y, si hay financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios del artículo décimo noveno de la Ley 36/2003 y los demás gastos derivados.",
-        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable, los intereses satisfechos se aminoran en las cantidades obtenidas por su aplicación.",
-        "En el caso de rehabilitación, las obras deben disponer de los permisos y autorizaciones administrativas correspondientes y tener por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas.",
-        "La deducción resulta incompatible, para las mismas inversiones, con las deducciones de los números trece y dieciocho."
+        "La vivienda debe situarse en terrenos integrados en proyectos de aldea modelo de conformidad con la Ley 11/2021, de 14 de mayo, de recuperación de la tierra agraria de Galicia.",
+        "La vivienda debe estar destinada a residencia del contribuyente que la adquiere o rehabilita con carácter esporádico, es decir, no destinada a constituir su vivienda habitual.",
+        "Solo se consideran obras de rehabilitación las que dispongan de los permisos y autorizaciones administrativas correspondientes.",
+        "Solo se consideran obras de rehabilitación las que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones exceda del 25 % del precio de adquisición (si la adquisición se efectuó en los dos años inmediatamente anteriores al inicio de las obras) o, en otro caso, del 25 % del valor de mercado del inmueble en el momento de ese inicio, descontando del precio de adquisición o del valor de mercado la parte proporcional correspondiente al suelo (si no se conoce el valor del suelo, se prorratea el coste de adquisición o el valor de mercado entre los valores catastrales del suelo y de la construcción de cada año).",
+        "La base de la deducción son las cantidades satisfechas para la adquisición o rehabilitación de la vivienda, incluidos los gastos originados a cargo del adquirente y, en el caso de financiación ajena, la amortización, los intereses, el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, y demás gastos derivados.",
+        "El coste de los instrumentos de cobertura solo se incluye en la base cuando se trata de los regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica.",
+        "Si se aplican instrumentos de cobertura del riesgo de tipo de interés variable de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, los intereses satisfechos por el contribuyente se aminoran en las cantidades obtenidas por la aplicación del citado instrumento.",
+        "La deducción es incompatible, para las mismas inversiones, con las deducciones por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables y por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares."
       ],
       "evidencias": [
         {
           "campo": "cuantia.porcentaje",
-          "literal": "el 15 % de las cantidades satisfechas en el ejercicio"
+          "literal": "Los contribuyentes podrán deducir en la cuota íntegra autonómica el 15 % de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas"
         },
         {
           "campo": "cuantia.base_maxima",
@@ -112,27 +133,41 @@
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si la base máxima de 4.500 euros anuales se aplica por vivienda o por contribuyente cuando la adquiere o rehabilita más de uno.",
-          "caso": "Dos hermanos que adquieren conjuntamente una vivienda de uso esporádico en una aldea modelo satisfaciendo 6.000 euros cada uno: la base sería 4.500 euros en total o 4.500 euros para cada uno."
+          "texto": "El texto no aclara si el límite de base de 4.500 euros anuales es por vivienda o por contribuyente cuando la vivienda se adquiere por varios contribuyentes o en tributación conjunta.",
+          "caso": "Dos hermanos que adquieren una vivienda no habitual en una aldea modelo con 8.000 euros satisfechos en el ejercicio: no se sabe si la base máxima es 4.500 euros en total o 4.500 euros para cada uno."
         },
         {
-          "texto": "El texto no precisa el criterio para determinar cuándo la residencia es esporádica y no habitual, ni exige un número mínimo de días de uso.",
-          "caso": "Contribuyente que usa la vivienda dos meses al año: no se aclara si su base máxima es la de 4.500 euros o la de 9.000 euros."
+          "texto": "El texto no precisa cómo se reparte la base entre la vivienda habitual y la no habitual cuando el contribuyente destina la misma vivienda a ambos usos a lo largo del año.",
+          "caso": "Vivienda en aldea modelo usada como residencia habitual seis meses y esporádica el resto: el texto no dice si se aplica el límite de 9.000 o el de 4.500 euros ni en qué proporción."
         }
       ],
       "criterios": [
         {
+          "duda": 1,
+          "cambia_resultado": true,
+          "criterio": "limiteViviendaHabitualParteDelPeriodo",
+          "pregunta": "El texto no dice qué límite, 9.000 o 4.500 euros, ni en qué proporción se aplica cuando la misma vivienda es residencia habitual una parte del año y esporádica el resto.",
+          "lectura_adoptada": "Si la vivienda no está destinada a constituir la vivienda habitual del contribuyente, la base máxima es 4.500 euros anuales para todo el ejercicio, sin prorrateo por meses de cada uso.",
+          "lectura_alternativa": "Si la vivienda llegó a estar destinada a constituir la vivienda habitual durante el año, se aplica la base máxima de 9.000 euros prevista para ese supuesto.",
+          "cambios": {
+            "cuantia.base_maxima": 9000
+          },
+          "caso": "Una vivienda en aldea modelo se usa como residencia habitual seis meses y de forma esporádica los otros seis, con 8.000 euros satisfechos en el año. Con la lectura de la ficha la base queda en 4.500 euros y la deducción es 675 euros; con la otra lectura la base es 8.000 euros y la deducción 1.200 euros."
+        }
+      ],
+      "criterios_rechazados": [
+        {
           "duda": 0,
           "cambia_resultado": true,
-          "criterio": "baseMaximaPorContribuyente",
-          "pregunta": "El texto fija la base máxima en 4.500 euros anuales sin decir si ese límite se agota por vivienda o se aplica a cada contribuyente que la adquiere o rehabilita.",
-          "lectura_adoptada": "Los 4.500 euros son un tope único de la vivienda, con independencia de cuántos contribuyentes la adquieran, de modo que la base conjunta no pasa de 4.500 euros.",
-          "lectura_alternativa": "Los 4.500 euros son un tope por contribuyente, de modo que cada uno de los que adquiere la vivienda aplica su propio límite de 4.500 euros.",
+          "criterio": "limiteBasePorViviendaFrenteAPorContribuyente",
+          "pregunta": "El texto fija la base máxima en 4.500 euros anuales sin decir si ese tope es por contribuyente o por vivienda cuando varias personas adquieren la misma vivienda.",
+          "lectura_adoptada": "Los 4.500 euros son un límite por contribuyente, de modo que cada cotitular aplica el 15 % sobre las cantidades que ha satisfecho, hasta 4.500 euros.",
+          "lectura_alternativa": "Los 4.500 euros son un límite por vivienda y se comparten entre los copropietarios, de modo que la base conjunta de esa vivienda no supera 4.500 euros.",
           "cambios": {
-            "cuantia.base_maxima": null,
-            "cuantia.tope_individual": 4500
+            "cuantia.tope_por_unidad": 4500
           },
-          "caso": "Dos hermanos adquieren conjuntamente una vivienda de uso esporádico en una aldea modelo y satisfacen 6.000 euros cada uno: con la lectura adoptada la base es 4.500 euros y la deducción 675 euros en total; con la alternativa cada hermano deduce el 15 % de 4.500 euros, 675 euros cada uno, 1.350 euros entre los dos."
+          "caso": "Dos hermanos compran al 50 % una vivienda no habitual en una aldea modelo y satisfacen 8.000 euros en el año (4.000 cada uno). Con la lectura de la ficha cada hermano deduce el 15 % de 4.000 euros, 600 euros, y entre los dos 1.200 euros. Con la otra lectura la vivienda solo admite 4.500 euros de base, 2.250 euros por hermano, esto es 337,50 euros cada uno y 675 euros en total.",
+          "rechazo": "la lectura alternativa no cambia el importe en ningún caso"
         }
       ]
     }
@@ -140,30 +175,275 @@
   "apartados_no_formalizados": [
     {
       "apartado": "5.Veinte.2",
-      "motivo": "Solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones, objeto principal y superación del 25 % del precio de adquisición o del valor de mercado descontado el suelo, con regla de cálculo del valor del suelo), sin fijar ninguna cuantía ni límite de la deducción que pueda expresarse como porcentaje, importe o tramo."
+      "motivo": "Solo define qué obras tienen la consideración de rehabilitación (permisos y autorizaciones administrativas y coste global superior al 25 % del precio de adquisición o del valor de mercado, descontando el suelo) y declara la incompatibilidad con los números trece y dieciocho; no fija cuantía ni límite de renta, por lo que sus exigencias se recogen como requisitos de las dos fichas, sin regla de cálculo propia."
     }
   ],
-  "reparaciones": 0,
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "prorrateo",
+      "motivo": "El «prorrateando» del apartado 2 se refiere a calcular el valor del suelo repartiendo el coste de adquisición o el valor de mercado entre los valores catastrales del suelo y de la construcción; no ordena repartir la deducción entre contribuyentes ni entre ejercicios, por lo que no rellena `se_prorratea` ni `reparto_ejercicios`."
+    },
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "La incompatibilidad con los números trece y dieciocho se declara para las mismas inversiones y se recoge en `incompatible_con` de ambas fichas; no crea regla de cálculo ni variante adicional."
+    },
+    {
+      "disparador": "tributacion_conjunta",
+      "motivo": "El texto no distingue límites ni cuantías entre tributación individual y conjunta; solo fija bases máximas anuales por vivienda."
+    }
+  ],
+  "reparaciones": 1,
   "casos_ciegos": [
-    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 6000 } = euros 900 := by decide",
-    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 9000 } = euros 1350 := by decide",
-    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := eurosConCentimos 9000 1 } = euros 1350 := by decide",
-    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 25000, conjunta := true } = euros 1350 := by decide",
-    "example : adquisicionRehabilitacionViviendaHabitualAldeaModelo.importe { gasto := euros 7000, requisitos := false } = euros 0 := by decide",
-    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 3000 } = euros 450 := by decide",
-    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 4500 } = euros 675 := by decide",
-    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := eurosConCentimos 4500 1 } = euros 675 := by decide",
-    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 12000, conjunta := true } = euros 675 := by decide",
-    "example : adquisicionRehabilitacionViviendaNoHabitualAldeaModelo.importe { gasto := euros 4000, requisitos := false } = euros 0 := by decide"
+    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 6000 } = euros 900 := by decide",
+    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 9000 } = euros 1350 := by decide",
+    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 12000, conjunta := true } = euros 1350 := by decide",
+    "example : aldeasModeloViviendaHabitual.importe { gasto := euros 8000, requisitos := false } = euros 0 := by decide",
+    "example : aldeasModeloOtrasViviendas.importe { gasto := euros 3000 } = euros 450 := by decide",
+    "example : aldeasModeloOtrasViviendas.importe { gasto := euros 4500 } = euros 675 := by decide",
+    "example : aldeasModeloOtrasViviendas.importe { gasto := euros 5000, conjunta := true } = euros 675 := by decide",
+    "example : aldeasModeloOtrasViviendas.importe { gasto := euros 4000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
-      "casos": 10,
-      "coinciden": 10,
+      "casos": 8,
+      "coinciden": 8,
       "discrepan": 0,
-      "veredictos": []
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `aldeasModeloViviendaHabitual`: La ficha deja vacío el campo condiciones y no recoge incompatibilidad alguna, mientras que la guía (igual que la ley, que remite a los números trece y dieciocho) la declara incompatible para las mismas inversiones con las deducciones por climatización y agua caliente sanitaria con energías renovables y por obras de mejora de eficiencia energética. La guía dice: «Esta deducción resulta incompatible, para las mismas inversiones, con la aplicación de las deducciones autonómicas “Por inversión en instalaciones de climatización y/o agua caliente sanitaria que empleen energías renovables en la vivienda habitual y destinadas exclusivamente al autoconsumo” y “Por obras de mejora de eficiencia energética en edificios de viviendas o en viviendas unifamiliares”.».",
+        "- Ficha `aldeasModeloOtrasViviendas`: La ficha no recoge el umbral que define las obras de rehabilitación (coste global superior al 25 % del precio de adquisición o del valor de mercado, descontando el suelo), que la guía reproduce y sin el cual la ficha admitiría como rehabilitación cualquier obra. La guía dice: «Que tengan por objeto principal la reconstrucción de la vivienda mediante la consolidación y el tratamiento de las estructuras, fachadas o cubiertas y otras obras análogas, siempre que el coste global de las operaciones de rehabilitación exceda del 25 % del precio de adquisición»."
+      ]
+    },
+    {
+      "ronda": 1,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `aldeasModeloViviendaHabitual`: La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003. La guía dice: «el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica».",
+        "- Ficha `aldeasModeloOtrasViviendas`: La ficha incluye en la base el coste de cualquier instrumento de cobertura del riesgo de tipo de interés variable, mientras que la guía lo limita a los de préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003. La guía dice: «el coste de los instrumentos de cobertura del riesgo de tipo de interés variable de los préstamos hipotecarios regulados en el artículo décimo noveno de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica»."
+      ]
+    },
+    {
+      "ronda": 2,
+      "casos": 8,
+      "coinciden": 8,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html": "2026-12-10"
+    },
+    "discrepancias": [
+      {
+        "ficha": "aldeasModeloViviendaHabitual",
+        "que": "La ficha no incorpora ninguna condición temporal (condiciones vacías) mientras que la guía limita la deducción por adquisición a las viviendas compradas a partir del 1 de enero de 2021 y por rehabilitación a las obras iniciadas desde esa fecha, sin que el precepto transcrito fije fecha alguna.",
+        "cita_guia": "En el caso de adquisición de vivienda, por viviendas adquiridas a partir 1 de enero de 2021.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html",
+        "fecha": "2026-12-10"
+      },
+      {
+        "ficha": "aldeasModeloOtrasViviendas",
+        "que": "La ficha tampoco recoge aquí el umbral temporal que la guía añade para las obras de rehabilitación (inicio a partir del 1 de enero de 2021), umbral que el artículo no menciona.",
+        "cita_guia": "En el caso de rehabilitación de vivienda, por obras de rehabilitación iniciadas a partir del 1 de enero de 2021.",
+        "la_ley_apoya": "ficha",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html",
+        "fecha": "2026-12-10"
+      }
+    ],
+    "ejemplos": [
+      {
+        "ficha": "aldeasModeloViviendaHabitual",
+        "datos": {
+          "gasto": 12000,
+          "unidades": 1,
+          "conjunta": false,
+          "base_imponible": 30000,
+          "requisitos": true,
+          "compartida": false,
+          "cotitulares": 1
+        },
+        "importe": 1350,
+        "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta.",
+        "obtenido": 1350.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html",
+        "fecha": "2026-12-10",
+        "lean": "example : aldeasModeloViviendaHabitual.importe { gasto := euros 12000, baseImponible := euros 30000 } = euros 1350 := by decide"
+      },
+      {
+        "ficha": "aldeasModeloOtrasViviendas",
+        "datos": {
+          "gasto": 6000,
+          "unidades": 1,
+          "conjunta": false,
+          "base_imponible": 30000,
+          "requisitos": true,
+          "compartida": false,
+          "cotitulares": 1
+        },
+        "importe": 675,
+        "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta.",
+        "obtenido": 675.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html",
+        "fecha": "2026-12-10",
+        "lean": "example : aldeasModeloOtrasViviendas.importe { gasto := euros 6000, baseImponible := euros 30000 } = euros 675 := by decide"
+      },
+      {
+        "ficha": "aldeasModeloViviendaHabitual",
+        "datos": {
+          "gasto": 18000,
+          "unidades": 1,
+          "conjunta": true,
+          "base_imponible": 45000,
+          "requisitos": true,
+          "compartida": true,
+          "cotitulares": 2
+        },
+        "importe": 1350,
+        "cita_guia": "El 15 por 100 de las cantidades satisfechas en el ejercicio para la adquisición o rehabilitación de viviendas.",
+        "obtenido": 1350.0,
+        "estado": "coincide",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-rehabilitacion-viviendas-proyectos-aldeas-modelo.html",
+        "fecha": "2026-12-10",
+        "lean": "example : aldeasModeloViviendaHabitual.importe { gasto := euros 18000, baseImponible := euros 45000, cotitulares := 2, conjunta := true, compartida := true } = euros 1350 := by decide"
+      }
+    ],
+    "rechazados": [
+      {
+        "criterio": {
+          "ficha": "aldeasModeloViviendaHabitual",
+          "criterio": "limiteConjuntaViviendaHabitual",
+          "pregunta": "El artículo fija un máximo de 9.000 euros anuales sin decir si en tributación conjunta ese límite se comparte o se duplica por cada cónyuge.",
+          "lectura_guia": "El límite es único por declaración: 9.000 euros tanto en tributación individual como en conjunta.",
+          "lectura_otra": "El límite es por contribuyente, de modo que dos cónyuges que declaran conjuntamente pueden sumar 18.000 euros de base.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.tope_individual": 9000,
+            "cuantia.tope_conjunta": 18000
+          },
+          "caso": "Matrimonio en declaración conjunta que satisface 18.000 euros por su vivienda habitual en una aldea modelo: con la guía la base se queda en 9.000 euros y la cuota en 1.350 euros; con la otra lectura la base sería 18.000 euros y la cuota 2.700 euros.",
+          "cita_guia": "Para el caso de construcciones destinadas a constituir la vivienda habitual de los contribuyentes, la base de esta deducción no podrá exceder de 9.000 euros anuales, tanto en tributación individual como en conjunta."
+        },
+        "motivo": "cifras fuera de la ley: [('cuantia.tope_conjunta', 18000)]"
+      },
+      {
+        "criterio": {
+          "ficha": "aldeasModeloOtrasViviendas",
+          "criterio": "limiteConjuntaOtrasViviendas",
+          "pregunta": "El artículo fija un máximo de 4.500 euros anuales para las viviendas no habituales sin precisar si en tributación conjunta el tope se comparte o se duplica.",
+          "lectura_guia": "El tope de 4.500 euros es único por declaración, igual en individual que en conjunta.",
+          "lectura_otra": "El tope es por contribuyente, de modo que en conjunta la base puede llegar a 9.000 euros.",
+          "cambios_para_guia": {},
+          "cambios_para_otra": {
+            "cuantia.tope_individual": 4500,
+            "cuantia.tope_conjunta": 9000
+          },
+          "caso": "Matrimonio en conjunta que paga 9.000 euros por una vivienda de uso esporádico en una aldea modelo: la guía da base 4.500 euros y cuota 675 euros; la otra lectura, base 9.000 euros y cuota 1.350 euros.",
+          "cita_guia": "En otro caso, la base de la deducción no podrá exceder de 4.500 euros anuales, tanto en tributación individual como en conjunta."
+        },
+        "motivo": "no cambia el importe"
+      },
+      {
+        "criterio": {
+          "ficha": "aldeasModeloViviendaHabitual",
+          "criterio": "conceptoObrasRehabilitacionIva",
+          "pregunta": "El apartado 2 define las obras de rehabilitación solo con dos requisitos (permisos y reconstrucción estructural con el umbral del 25 %) y no dice qué norma completa el concepto en lo demás.",
+          "lectura_guia": "En todo lo no establecido expresamente, el concepto de obras de rehabilitación se completa con la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011).",
+          "lectura_otra": "El concepto se agota en los dos requisitos del apartado 2, sin remisión alguna a la normativa del IVA.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "Para determinar el concepto de obras de rehabilitación, en todo lo no previsto expresamente se aplica la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011)."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Obra de consolidación estructural de 5.000 euros más obras de adecuación interior de 4.000 euros: si la remisión al IVA hace entrar también las de adecuación, la base son 9.000 euros y la cuota 1.350 euros; sin la remisión solo cuentan las estructurales, base 5.000 euros y cuota 750 euros.",
+          "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      },
+      {
+        "criterio": {
+          "ficha": "aldeasModeloOtrasViviendas",
+          "criterio": "conceptoObrasRehabilitacionIvaOtrasViviendas",
+          "pregunta": "La ley tampoco precisa, para las viviendas de uso esporádico, qué norma define las obras de rehabilitación al margen de los dos requisitos del apartado 2.",
+          "lectura_guia": "Se aplica supletoriamente la normativa del IVA para determinar qué es obra de rehabilitación.",
+          "lectura_otra": "Solo valen las obras que cumplan literalmente los requisitos a) y b) del apartado 2.",
+          "cambios_para_guia": {
+            "condiciones": [
+              "Para determinar el concepto de obras de rehabilitación, en todo lo no previsto expresamente se aplica la normativa reguladora del IVA (art. 3.Seis del Decreto Legislativo 1/2011)."
+            ]
+          },
+          "cambios_para_otra": {},
+          "caso": "Rehabilitación de 4.500 euros en vivienda esporádica, de los que 1.500 son obras no estructurales admitidas por el concepto del IVA: con la guía la base son 4.500 euros (tope) y la cuota 675 euros; sin remisión, base 3.000 euros y cuota 450 euros.",
+          "cita_guia": "Atención: en todo aquello que no venga expresamente establecido, para determinar el concepto de obras de rehabilitación, será de aplicación lo previsto en la normativa reguladora del Impuesto sobre el Valor Añadido (artículo 3.Seis Texto Refundido de las disposiciones legales de la Comunidad Autónoma de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio)."
+        },
+        "motivo": "cambios ilegibles: string indices must be integers, not 'str'"
+      }
+    ]
+  },
+  "control_segundo_modelo": {
+    "modelo": "mistral-large-4",
+    "motivos_disparo": [
+      "el bloque llegó a segunda ronda de re-extracción del árbitro",
+      "Criterios sin fuente AEAT: aldeasModeloViviendaHabitual.limiteBasePorViviendaOPorContribuyente, aldeasModeloOtrasViviendas.limiteViviendaHabitualParteDelPeriodo",
+      "el Manual AEAT contradice la ley según el contraste"
+    ],
+    "estado": "revisado",
+    "conforme": true,
+    "objeciones": [
+      {
+        "ficha": "aldeasModeloViviendaHabitual",
+        "severidad": "media",
+        "motivo": "La ficha deja condiciones vacías: no recoge la exigencia legal de que la vivienda se sitúe en terrenos de un proyecto de aldeas modelo (Ley 11/2021) ni, según la guía AEAT, que la adquisición u obras de rehabilitación sean posteriores al 1-1-2021."
+      },
+      {
+        "ficha": "aldeasModeloOtrasViviendas",
+        "severidad": "media",
+        "motivo": "Mismo defecto que la ficha anterior: faltan las condiciones de ubicación en proyecto de aldeas modelo y de fecha mínima (adquisición u obras desde el 1-1-2021) que la guía AEAT exige para aplicar la deducción."
+      }
+    ],
+    "criterios_revisados": [
+      {
+        "ficha": "aldeasModeloViviendaHabitual",
+        "criterio": "limiteBasePorViviendaOPorContribuyente",
+        "valido": true,
+        "nota": "Es una ambigüedad real del texto legal, que ancla el tope a las «construcciones» sin decir «por contribuyente»; la guía AEAT la resuelve expresamente («tanto en tributación individual como en conjunta»), confirmando la lectura adoptada de un único tope de 9.000 € que no se duplica en tributación conjunta."
+      },
+      {
+        "ficha": "aldeasModeloOtrasViviendas",
+        "criterio": "limiteViviendaHabitualParteDelPeriodo",
+        "valido": true,
+        "nota": "El texto no prevede ningún prorrateo y fija topes «anuales» según la destinación de la construcción («destinadas a constituir la vivienda habitual»), por lo que la lectura adoptada (4.500 € para todo el ejercicio sin prorrateo si la vivienda no está destinada a habitual) es la más fiel; la alternativa carece de base en el texto."
+      }
+    ]
+  },
+  "prioridad_alta": [
+    "[2º modelo mistral-large-4] `aldeasModeloViviendaHabitual` (media): La ficha deja condiciones vacías: no recoge la exigencia legal de que la vivienda se sitúe en terrenos de un proyecto de aldeas modelo (Ley 11/2021) ni, según la guía AEAT, que la adquisición u obras de rehabilitación sean posteriores al 1-1-2021.",
+    "[2º modelo mistral-large-4] `aldeasModeloOtrasViviendas` (media): Mismo defecto que la ficha anterior: faltan las condiciones de ubicación en proyecto de aldeas modelo y de fecha mínima (adquisición u obras desde el 1-1-2021) que la guía AEAT exige para aplicar la deducción.",
+    "Criterio(s) sin fuente AEAT verificable: aldeasModeloViviendaHabitual.limiteBasePorViviendaOPorContribuyente, aldeasModeloOtrasViviendas.limiteViviendaHabitualParteDelPeriodo"
+  ],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "77b5bb242f29c81ef69c734a6c0ad15e1867640fcd39e1f549aaf4c6d780a998",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

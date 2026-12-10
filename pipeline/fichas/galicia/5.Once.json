@@ -2,11 +2,12 @@
   "articulo": "5.Once",
   "deducciones": [
     {
-      "id": "inversionAccionesEmpresasEnExpansionMab",
-      "nombre": "Inversión en acciones del segmento de empresas en expansión del mercado alternativo bolsista",
+      "id": "inversionEmpresasEnExpansionMab",
+      "nombre": "Inversión en acciones de entidades del segmento de empresas en expansión del mercado alternativo bolsista",
       "apartados": [
         "5.Once.1",
-        "5.Once.2"
+        "5.Once.2",
+        "5.Once.4"
       ],
       "encaja": true,
       "motivo_no_encaja": null,
@@ -17,23 +18,32 @@
         "tope_individual": 4000,
         "tope_conjunta": null,
         "tope_por_unidad": null,
-        "unidad": null,
+        "unidad": "deducción total calculada, prorrateada en cuatro ejercicios",
         "tope_cuota_porcentaje": null
       },
-      "prorrateo_ejercicios": 4,
       "limite_renta": null,
-      "se_prorratea": false,
+      "se_prorratea": true,
       "ejercicios": null,
+      "grupo_exclusion": null,
+      "variante_de": null,
+      "incompatible_con": [
+        "5.Nueve",
+        "5.Diez"
+      ],
+      "arrastre_ejercicios": null,
+      "base_maxima_por_unidad": null,
+      "reparto_ejercicios": 4,
       "condiciones": [],
       "incrementos": [],
       "requisitos": [
         "La inversión consiste en la adquisición de acciones como consecuencia de acuerdos de ampliación de capital suscritos por medio del segmento de empresas en expansión del mercado alternativo bolsista, aprobado por acuerdo del Consejo de Ministros de 30 de diciembre de 2005.",
         "La participación conseguida por el contribuyente en la sociedad objeto de la inversión no puede ser superior al 10 % de su capital social.",
         "Las acciones adquiridas deben mantenerse en el patrimonio del contribuyente durante un periodo de tres años, como mínimo.",
-        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia y no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
-        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento, contado desde la fecha de adquisición de la participación.",
-        "Las operaciones deben formalizarse en escritura pública, en la que ha de especificarse la identidad de los inversores y el importe de la inversión respectiva.",
-        "La deducción total calculada se prorratea por partes iguales entre el ejercicio en que se realiza la inversión y los tres ejercicios siguientes (25 % de la deducción total en cada uno)."
+        "La sociedad objeto de la inversión debe tener el domicilio social y fiscal en Galicia.",
+        "La sociedad objeto de la inversión no debe tener como actividad principal la gestión de un patrimonio mobiliario o inmobiliario.",
+        "Los requisitos de participación máxima y de domicilio y actividad de la sociedad deben cumplirse durante todo el plazo de mantenimiento de tres años, contado desde la fecha de adquisición de la participación.",
+        "Las operaciones deben formalizarse en escritura pública, en la que se especifique la identidad de los inversores y el importe de la inversión respectiva.",
+        "El incumplimiento de los requisitos comporta la pérdida del beneficio fiscal."
       ],
       "evidencias": [
         {
@@ -42,38 +52,45 @@
         },
         {
           "campo": "cuantia.tope_individual",
-          "literal": "con un límite de 4.000 euros"
+          "literal": "y con un límite de 4.000 euros"
         },
         {
-          "campo": "prorrateo_ejercicios",
+          "campo": "reparto_ejercicios",
           "literal": "se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes"
         }
       ],
       "dudas": [
         {
-          "texto": "El texto no aclara si el límite de 4.000 euros se aplica a la deducción total antes de prorratear o a cada ejercicio.",
-          "caso": "15 % de 40.000 euros = 6.000 euros: con el tope sobre el total se deducen 1.000 euros al año; con el tope por ejercicio se deducirían 4.000 euros al año."
+          "texto": "El texto fija el límite de 4.000 euros sobre la deducción total calculada y a la vez ordena prorratearla en cuatro ejercicios, sin decir si el límite se aplica al total o a cada ejercicio.",
+          "caso": "Inversión de 40.000 euros: si el límite se aplica al total, la deducción es 4.000 y se deduce 1.000 al año; si se aplica a cada ejercicio, no opera, porque el 15 % prorrateado es 1.500 al año."
         },
         {
-          "texto": "El texto no regula cómo se regulariza la deducción ya aplicada si se incumplen los requisitos de mantenimiento en un ejercicio posterior, más allá de la pérdida del beneficio.",
-          "caso": "Se venden las acciones en el segundo año: el texto no dice si se devuelven solo las cuotas de ese año o también las de los ejercicios ya prorrateados."
+          "texto": "El texto no dice qué ocurre con las partes ya deducidas si se incumple el requisito de mantenimiento de tres años o si la deducción resulta incompatible con las de los apartados 9 y 10.",
+          "caso": "Contribuyente que deduce la primera anualidad y vende las acciones al segundo año: el texto solo dice que el incumplimiento comporta la pérdida del beneficio, sin regular la regularización."
         }
       ],
       "criterios": [
         {
-          "duda": 0,
-          "cambia_resultado": true,
-          "criterio": "topeDeMilAplicadoAlTotalAntesDeProrratearOACadaEjercicio",
-          "pregunta": "Si el límite de 4.000 euros grava la deducción total calculada antes de prorratear o la cuota que se deduce en cada uno de los cuatro ejercicios.",
-          "lectura_adoptada": "El límite de 4.000 euros se aplica a la deducción total (15 % de lo invertido) y el resultado, ya topeado, se prorratea al 25 % en cuatro años.",
-          "lectura_alternativa": "El límite de 4.000 euros se aplica a la cuota de cada ejercicio, de modo que el 15 % se prorratea sin tope previo y solo se recorta lo que exceda de 4.000 euros en un año.",
+          "criterio": "topeSobreTotalAntesDelProrrateo",
+          "pregunta": "La ley fija un límite de 4.000 euros y prorratea la deducción en el ejercicio de la inversión y los tres siguientes, pero no aclara si ese límite recae sobre la deducción total calculada o sobre el importe deducible en cada uno de los cuatro ejercicios.",
+          "lectura_adoptada": "El límite de 4.000 euros recae sobre la deducción total calculada (el 15 % de lo invertido) y solo después esa deducción total así calculada se prorratea por partes iguales, de modo que el máximo deducible queda en 1.000 euros por ejercicio. (la de la AEAT)",
+          "lectura_alternativa": "El límite de 4.000 euros se aplica al importe deducible de cada ejercicio, de modo que la deducción total calculada puede llegar a 16.000 euros repartidos en los cuatro ejercicios.",
           "cambios": {
-            "cuantia.tope_individual": null,
-            "cuantia.tope_por_unidad": 4000,
-            "cuantia.unidad": "ejercicio",
-            "se_prorratea": true
+            "cuantia": {
+              "tipo": "porcentual",
+              "porcentaje": 15,
+              "base_maxima": null,
+              "tope_individual": null,
+              "tope_conjunta": null,
+              "tope_por_unidad": 4000,
+              "unidad": "deducción total calculada, prorrateada en cuatro ejercicios",
+              "tope_cuota_porcentaje": null
+            }
           },
-          "caso": "Con 40.000 euros invertidos la deducción total es 6.000 euros: con el tope sobre el total se deducen 1.000 euros al año (4.000 entre 4); con el tope por ejercicio se deducen 1.500 euros al año (6.000 entre 4), porque no se llega a los 4.000."
+          "caso": "Con una inversión de 40.000 euros la deducción calculada al 15 % es de 6.000 euros: siguiendo la guía el tope de 4.000 euros se aplica al total y se deducen 1.000 euros cada año (4.000 euros en los cuatro ejercicios); con la otra lectura se deducen 1.500 euros cada año (6.000 euros en total), porque 1.500 euros no alcanza el tope anual de 4.000 euros.",
+          "fuente": "AEAT, Manual práctico de Renta 2025, «El límite máximo de la deducción es de 4.000 euros. La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la i» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html, consultado el 2026-12-10)",
+          "fuente_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html",
+          "fuente_fecha": "2026-12-10"
         }
       ]
     }
@@ -81,222 +98,70 @@
   "apartados_no_formalizados": [
     {
       "apartado": "5.Once.3",
-      "motivo": "Solo establece la pérdida del beneficio fiscal por incumplimiento de los requisitos; no contiene regla de cuantía ni de límite de renta comprobable."
+      "motivo": "Solo establece la pérdida del beneficio fiscal por incumplimiento de los requisitos, sin contener una regla de cuantía, base o límite comprobable."
+    }
+  ],
+  "disparadores_no_aplicables": [
+    {
+      "disparador": "incompatibilidad",
+      "motivo": "Se recoge en incompatible_con con las deducciones de los apartados 9 y 10; no genera ninguna regla de cálculo."
     },
     {
-      "apartado": "5.Once.4",
-      "motivo": "Solo establece la incompatibilidad, para las mismas inversiones, con las deducciones de los apartados 9 y 10; no fija cuantía ni límite de esta deducción y remite a otras deducciones."
+      "disparador": "ejercicios siguientes",
+      "motivo": "El reenvío a los tres ejercicios siguientes es un prorrateo de la deducción (reparto_ejercicios), no un arrastre de excesos por insuficiencia de cuota."
     }
   ],
   "reparaciones": 0,
   "casos_ciegos": [
-    "example : inversionAccionesEmpresasEnExpansionMab.importe { gasto := euros 20000, requisitos := false } = euros 0 := by decide"
+    "example : inversionEmpresasEnExpansionMab.importe { gasto := euros 10000 } = euros 375 := by decide",
+    "example : inversionEmpresasEnExpansionMab.importe { gasto := euros 26640 } = euros 999 := by decide",
+    "example : inversionEmpresasEnExpansionMab.importe { gasto := euros 26680 } = euros 1000 := by decide",
+    "example : inversionEmpresasEnExpansionMab.importe { gasto := euros 16000, requisitos := false } = euros 0 := by decide"
   ],
   "ciclo": [
     {
       "ronda": 0,
       "casos": 4,
-      "coinciden": 1,
-      "discrepan": 3,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 12000,
-            "unidades": 1,
-            "requisitos": true
-          },
-          "esperado": 450.0,
-          "obtenido": 1800.0,
-          "veredicto": "ficha",
-          "motivo": "El apartado 1 del artículo prorratea la deducción total (1.800 €, tope 4.000 €) por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota anual es 450 €; la ficha calcula el importe total sin dividirlo entre cuatro, porque su única regla de prorrateo (la mitad) exige `compartida`, que aquí no concurre.",
-          "correccion": "Añadir un campo de prorrateo temporal, p. ej. `prorrateo_ejercicios: 4` (o `se_prorratea` con el divisor 4 en lugar del criterio de `compartida`), para que la cuantía aplicable en el ejercicio sea 1.800 / 4 = 450 €; el resto de campos (15 %, tope individual 4.000 €, sin límite de renta) son correctos."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26666.67,
-            "unidades": 1,
-            "requisitos": true
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto ordena que «la deducción total calculada» (15 % con límite de 4.000 €) «se prorratee por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que la cuota anual es 4.000 / 4 = 1.000 €. La ficha no recoge ese prorrateo temporal —`se_prorratea` solo actúa cuando la ficha es `compartida`—, así que devuelve el total de 4.000 € y no el importe anual.",
-          "correccion": "Añadir a la ficha un campo de prorrateo en cuatro ejercicios (por ejemplo `prorrateo_ejercicios: 4`, o `porcentaje_anual: 25`) que divida por 4 la deducción total ya topada: 4.000 / 4 = 1.000 € por ejercicio. Mantener `porcentaje: 15` y `tope_individual: 4000` como límite del total de la deducción, no de cada año."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 60000,
-            "unidades": 1,
-            "conjunta": true,
-            "hijos": 2,
-            "requisitos": true
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto ordena prorratear «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes» la deducción total ya limitada a 4.000 euros, de modo que en el ejercicio corresponde 4.000/4 = 1.000 euros; la ficha no recoge ese prorrateo en cuatro ejercicios (su campo `se_prorratea` se está usando como reparto entre cónyuges, cosa que la ley no prevé), por eso devuelve 4.000 €. El asesor aplicó bien el tope y el prorrateo, y acertó al decir que la conjunta y los hijos no alteran nada.",
-          "correccion": "Sustituir el flag `se_prorratea` por un prorrateo plurianual explícito aplicado DESPUÉS del tope: p. ej. `prorrateo: {\"ejercicios\": 4, \"fraccion\": 0.25, \"regla\": \"ejercicio de la inversión y los tres siguientes, partes iguales\"}`, sin minoración por declaración conjunta (no es un reparto entre cónyuges). Mantener `porcentaje: 15` y `tope_individual: 4000` como están, y no tocar `compartida`."
-        }
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": [
+        "- Ficha `inversionEmpresasEnExpansionMab`: La ficha marca se_prorratea=false (deducción íntegra en el ejercicio de la inversión, pese a declarar reparto_ejercicios=4), mientras la guía reparte por partes iguales la deducción total entre el ejercicio de la inversión y los tres siguientes. La guía dice: «La deducción total así calculada se prorrateará por partes iguales en el ejercicio en el que se realice la inversión y en los tres ejercicios siguientes.»."
       ]
     },
     {
       "ronda": 1,
-      "casos": 11,
-      "coinciden": 3,
-      "discrepan": 8,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 20000,
-            "unidades": 1
-          },
-          "esperado": 750.0,
-          "obtenido": 3000.0,
-          "veredicto": "ficha",
-          "motivo": "El apartado 1 del artículo prorratea la deducción total «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», y la propia ficha lo repite en sus requisitos, pero no lo recoge en ningún campo: la cuantía anual es 3.000/4 = 750 €, no 3.000 €. El tope de 4.000 € y el 15 % sí están bien (3.000 € < 4.000 €), de modo que el error está en la falta del prorrateo temporal, no en el asesor.",
-          "correccion": "Incorporar el prorrateo temporal en cuatro ejercicios (el de la inversión y los tres siguientes) con un factor de 1/4 sobre la cuantía calculada: `se_prorratea` debe reflejar ese prorrateo de la deducción (3.000 → 750 € por ejercicio), sin confundirlo con el prorrateo entre cónyuges (la ficha mantiene `compartida`/sin minoración por declaración conjunta)."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 40000,
-            "unidades": 1
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El apartado 1 dice que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»: el tope de 4.000 € se aplica sobre el total (15 % de 40.000 = 6.000 €, limitado a 4.000 €) y luego se divide en cuatro ejercicios, 1.000 € por año. La ficha recoge ese prorrateo solo como requisito descriptivo y lo desactiva en el cálculo (`se_prorratea: false`), por eso devuelve 4.000 €.",
-          "correccion": "Poner `\"se_prorratea\": true` (prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes: 4.000 € / 4 = 1.000 € por ejercicio), de modo que el resultado de la ficha sea 1.000 € y no 4.000 €."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26666.67,
-            "unidades": 1
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto no permite deducir los 4.000 € en un solo ejercicio: la deducción total (15 % de lo invertido, con límite de 4.000 €) «se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», de modo que en el ejercicio solo caben 1.000 €. La ficha calcula el total e ignora ese prorrateo, aunque lo enumera como requisito.",
-          "correccion": "Incorporar el prorrateo en cuatro partes iguales al cálculo: `se_prorratea` debe ser true y el prorrateo ha de ser /4 (no la mitad de `compartida`), es decir, cuantía del ejercicio = 15 % del gasto con tope de 1.000 € por ejercicio (4.000/4), manteniendo `tope_individual`: 4000 como límite de la deducción total."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26666.66,
-            "unidades": 1
-          },
-          "esperado": 1000.0,
-          "obtenido": 3999.99,
-          "veredicto": "ficha",
-          "motivo": "El texto (apartado 1, párrafo 2.º) ordena prorratear por partes iguales la deducción total —15 % de lo invertido, con límite de 4.000 euros— entre el ejercicio de la inversión y los tres siguientes, de modo que en cada declaración solo entra un cuarto: 3.999,999/4 = 999,99975 ≈ 1.000,00 €, como calculó el asesor. La ficha recoge ese prorrateo en el texto de `requisitos` pero no lo aplica en el cálculo (`se_prorratea: false`, sin divisor), por eso devuelve el total 3.999,99 €.",
-          "correccion": "Añadir al cálculo el prorrateo cuatrienal: un campo tipo `prorrateo_ejercicios: 4` (o `se_prorratea: true` con divisor 4), de forma que la cuantía sea 15 % del gasto con tope de 4.000 € sobre la deducción TOTAL y después dividida por 4 (máximo 1.000 €/año). No cambiar `porcentaje` (15) ni `tope_individual` (4000), que son correctos y se aplican antes del prorrateo."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26600,
-            "unidades": 1
-          },
-          "esperado": 997.5,
-          "obtenido": 3990.0,
-          "veredicto": "ficha",
-          "motivo": "El texto limita la deducción total a 4.000 € y ordena expresamente que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»; la ficha calcula 3.990 € sin aplicar ese prorrateo, que no es un mero requisito sino una regla de cuantificación. El asesor sí lo aplica (3.990/4 = 997,50 €).",
-          "correccion": "Añadir a la ficha el prorrateo obligatorio en cuatro ejercicios iguales (campo tipo «se_prorratea»/«prorrateo»: 4 partes, 25 % de la deducción total en el ejercicio de la inversión y en los tres siguientes), de modo que la cuantía anual sea 15 % del gasto con el tope de 4.000 € aplicado al total antes de prorratear: 3.990/4 = 997,50 €; el tope de 4.000 € y el 15 % están correctos."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 30000,
-            "unidades": 1,
-            "conjunta": true
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El artículo 5.Once.1 prorratea la deducción «por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes», regla que la ficha recoge solo en los requisitos pero no aplica: con 15 % de 30.000 = 4.500, topado en 4.000, cada ejercicio deduce 1.000, no 4.000. El asesor aplicó correctamente el tope y el prorrateo en cuatro partes.",
-          "correccion": "Poner \"se_prorratea\": true y aplicar el prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes (dividir por 4 la cuantía ya topada: 4.000 / 4 = 1.000 € por ejercicio), sin minoración por declaración conjunta."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 15000,
-            "unidades": 1,
-            "conjunta": false,
-            "compartida": false
-          },
-          "esperado": 562.5,
-          "obtenido": 2250.0,
-          "veredicto": "ficha",
-          "motivo": "El apartado 1, párrafo segundo, ordena prorratear la deducción total por partes iguales en el ejercicio de la inversión y los tres siguientes; la ficha no recoge ese prorrateo temporal (lo deja solo como «requisito» y con se_prorratea=false, que además se refiere al reparto entre cónyuges). El asesor leyó bien el texto: 15 % de 15.000 = 2.250, con límite de 4.000 no aplicable, y 2.250/4 = 562,50 € imputables al ejercicio.",
-          "correccion": "Añadir a la ficha una regla de prorrateo temporal: la deducción aplicable en cada ejercicio es el 25 % de la deducción total (4 ejercicios: el de la inversión y los tres siguientes), es decir, 2.250/4 = 562,50 €; el tope de 4.000 € (tope_individual) se aplica a la deducción total antes de prorratear, y la línea de prorrateo debe salir de `requisitos` para figurar como regla de cálculo."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 1000,
-            "unidades": 1
-          },
-          "esperado": 37.5,
-          "obtenido": 150.0,
-          "veredicto": "ficha",
-          "motivo": "El artículo 5.Once.1 dice expresamente que «la deducción total calculada conforme al párrafo anterior se prorrateará por partes iguales en el ejercicio en que se realice la inversión y en los tres ejercicios siguientes»: la ficha lo omite (se_prorratea: false) y por eso aplica los 150 € completos en un solo ejercicio, cuando el importe imputable al año es 150/4 = 37,50 €.",
-          "correccion": "Poner \"se_prorratea\": true (prorrateo por partes iguales entre el ejercicio de la inversión y los tres siguientes). La cuantía es correcta: 15 % de 1.000 = 150 €, muy por debajo del tope de 4.000 €."
-        }
-      ]
-    },
-    {
-      "ronda": 2,
       "casos": 4,
-      "coinciden": 1,
-      "discrepan": 3,
-      "veredictos": [
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 500,
-            "unidades": 1,
-            "conjunta": true,
-            "requisitos": true
-          },
-          "esperado": 18.75,
-          "obtenido": 75.0,
-          "veredicto": "ficha",
-          "motivo": "El artículo 5.Once.1 ordena prorratear la deducción total (el 15 % de 500 = 75 €) por partes iguales entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota de cada ejercicio es 18,75 €; la ficha recoge esa regla en `requisitos` pero no la aplica al cálculo, y la tributación conjunta no la altera porque la inversión es de un solo contribuyente.",
-          "correccion": "Añadir a la ficha un campo de prorrateo temporal (por ejemplo `prorrateo_ejercicios`: 4, o `factor_prorrateo`: 0.25) que divida la cuantía calculada: 15 % de 500 = 75 € de deducción total, tope individual de 4.000 € no aplicado, y 75/4 = 18,75 € imputables al ejercicio. Mantener `se_prorratea`: false, ya que esta ficha no se reparte entre cónyuges."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26664,
-            "unidades": 1,
-            "requisitos": true
-          },
-          "esperado": 999.9,
-          "obtenido": 3999.6,
-          "veredicto": "ficha",
-          "motivo": "El apartado 1 prorratea la deducción total por partes iguales entre el ejercicio de la inversión y los tres siguientes, regla que la ficha enumera en `requisitos` pero no refleja en `se_prorratea`, por lo que aplica el 15 % íntegro (3.999,60) en vez del 25 % anual (999,90).",
-          "correccion": "Poner `se_prorratea`: true (prorrateo en cuatro ejercicios, 25 % de la deducción total en cada uno); el resto de campos —15 %, base máxima null y tope individual de 4.000 €— es correcto."
-        },
-        {
-          "deduccion": "inversionAccionesEmpresasEnExpansionMab",
-          "datos": {
-            "gasto": 26668,
-            "unidades": 1,
-            "requisitos": true
-          },
-          "esperado": 1000.0,
-          "obtenido": 4000.0,
-          "veredicto": "ficha",
-          "motivo": "El texto no permite deducir 4.000 € en un solo ejercicio: el apartado 1 fija el 15 % «con un límite de 4.000 euros» y añade que «la deducción total calculada conforme al párrafo anterior» —es decir, ya limitada a 4.000— «se prorrateará por partes iguales» entre el ejercicio de la inversión y los tres siguientes, de modo que la cuota anual solo admite 1.000 €. La ficha recoge el tope pero ignora esa regla de prorrateo temporal (su campo `se_prorratea` se refiere al reparto entre cónyuges, no a los cuatro ejercicios), por eso devuelve 4.000 €.",
-          "correccion": "Incorporar el prorrateo temporal del apartado 1: la cuantía es 15 % de la inversión con tope de 4.000 € como deducción TOTAL, aplicable al 25 % en el ejercicio de la inversión y en los tres siguientes. En la práctica, añadir un campo de prorrateo (4 ejercicios, 25 % cada uno) o consignar el tope aplicable por ejercicio en 1.000 € (tope_individual: 1000), no 4.000 €."
-        }
-      ]
+      "coinciden": 4,
+      "discrepan": 0,
+      "veredictos": [],
+      "observaciones_guia": []
     }
   ],
-  "validacion": []
+  "contraste": {
+    "guia": [
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html"
+    ],
+    "guia_fechas": {
+      "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-acciones-entidades-que-cotizan-segmento.html": "2026-12-10"
+    },
+    "discrepancias": [],
+    "ejemplos": [],
+    "rechazados": []
+  },
+  "control_segundo_modelo": null,
+  "prioridad_alta": [],
+  "validacion": [],
+  "schema_version": "1.1.0",
+  "corte_vigencia": "2025-12-31",
+  "trazabilidad": {
+    "fuente": "fuentes/es/BOE-A-2011-18161.md",
+    "sha256_boe_fichero": "6271fa5f0821fba76cde4f51f68321bc5ae1a150ecc53f6f7754fa68256f51ea",
+    "sha256_boe_unidad": "d5ce7c7a62ca37feb28516c195186961cfd94a2e535d446908cd35fb5e368d37",
+    "aeat_fichero": "fuentes/contraste/aeat-irpf-2025-galicia.md",
+    "sha256_aeat": "b4f6aba573b8bcbb4d28a65b7a152299e228a93de019139be3590ba65e327ca4",
+    "aeat_fecha": "2026-12-10"
+  },
+  "alertas_lexicas": [],
+  "alertas_vigencia_2025": []
 }

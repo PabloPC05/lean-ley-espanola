@@ -82,6 +82,9 @@ import LeyEspanola.Pruebas.AdversarialesCCAA
 import LeyEspanola.Pruebas.AdversarialesNavarra
 import LeyEspanola.Pruebas.AdversarialesCanarias
 import LeyEspanola.Territorial
+import LeyEspanola.Pruebas.DiferencialFichaDeduccion
+import LeyEspanola.Pruebas.Fichas.Galicia
+import LeyEspanola.Pruebas.Fichas.IllesBalears
 import LeyEspanola.Internacional
 import LeyEspanola.LGT.InteraccionImpuestos
 import LeyEspanola.Presupuestaria

@@ -90,6 +90,10 @@ structure Situacion where
   requisitos : Bool := true
   /-- ¿Tienen derecho a la misma deducción dos contribuyentes que la prorratean? -/
   compartida : Bool := false
+  /-- Número de contribuyentes con derecho entre los que se prorratea por partes iguales
+  (1 = sin reparto; si es > 1 prevalece sobre `compartida`, permitiendo prorrateos entre 2, 3 o más
+  cotitulares). -/
+  cotitulares : Nat := 1
   /-- Cuota íntegra autonómica, para las deducciones con tope en porcentaje de la cuota. -/
   cuotaIntegraAutonomica : Centimos := 0
   /-- Tipo medio de gravamen que corresponde al contribuyente, en puntos básicos, para las
@@ -271,6 +275,9 @@ inductive Cuantia where
   | porcentual (d : DeduccionPorcentual)
   /-- Importe fijo por unidad (por hijo, por persona), con tope opcional de la deducción. -/
   | fija (porUnidad : Centimos) (tope : Option Centimos)
+  /-- Importe fijo inicial más un complemento por unidad (p. ej. 250 € más 250 € por hijo), con
+  tope opcional de la deducción. -/
+  | fijaConBase (base : Centimos) (porUnidad : Centimos) (tope : Option Centimos)
   /-- Porcentaje escalonado por renta sobre el gasto, con base máxima y tope opcionales. -/
   | escala (tramos : List TramoPorBaseImponible) (baseMaxima : Option Centimos)
       (tope : Option Centimos)
@@ -283,6 +290,7 @@ inductive Cuantia where
 def Cuantia.bruta : Cuantia → Situacion → Centimos
   | .porcentual d, s => d.importe s.gasto s.unidades s.conjunta
   | .fija u t, s => limitarBase (u * s.unidades) t
+  | .fijaConBase b u t, s => limitarBase (b + u * s.unidades) t
   | .escala ts bm t, s =>
       limitarBase (importeDeLaEscala ts (limitarBase s.gasto bm) s.baseImponible) t
   | .tipoMedio t, s => limitarBase (aplicarPB s.gasto s.tipoMedioPB) t
@@ -303,6 +311,13 @@ structure Ficha where
   condiciones : List (List Condicion) := []
   /-- Incrementos de la cuantía bajo condición, en el orden en que se aplican. -/
   incrementos : List Incremento := []
+  /-- Base máxima de la deducción por unidad («3.000 euros por vivienda»), que se suma a la base
+  máxima total de la cuantía; `none` = sin base por unidad. -/
+  baseMaximaPorUnidad : Option Centimos := none
+  /-- Número de ejercicios entre los que se reparte por partes iguales la deducción calculada («se
+  prorrateará por partes iguales en el ejercicio de la inversión y en los tres siguientes» = 4). El
+  importe de la ficha es el de un ejercicio. -/
+  repartoEnEjercicios : Nat := 1
   deriving Repr
 
 /-- ¿Cumple la situación las condiciones del colectivo? -/
@@ -327,11 +342,15 @@ instance Ficha.instDecidableTieneDerecho (f : Ficha) (s : Situacion) :
     Decidable (f.TieneDerecho s) :=
   inferInstanceAs (Decidable (f.tieneDerecho s = true))
 
+/-- La situación con el gasto recortado a la base máxima por unidad, si la hay. -/
+def Ficha.gastoLimitado (f : Ficha) (s : Situacion) : Situacion :=
+  { s with gasto := limitarBase s.gasto (f.baseMaximaPorUnidad.map (· * s.unidades)) }
+
 /-- La cuantía con los incrementos cuyas condiciones se cumplen, en orden. -/
 def Ficha.conIncrementos (f : Ficha) (s : Situacion) : Centimos :=
   f.incrementos.foldl
     (fun acc i => if i.si.any (fun c => c.cumple s) then aplicarPB acc i.porcentajePB else acc)
-    (f.cuantia.bruta s)
+    (f.cuantia.bruta (f.gastoLimitado s))
 
 /-- La cuantía incrementada con el tope en porcentaje de la cuota íntegra autonómica. -/
 def Ficha.conTopeDeCuota (f : Ficha) (s : Situacion) : Centimos :=
@@ -345,12 +364,31 @@ def Ficha.antesDelReparto (f : Ficha) (s : Situacion) : Centimos :=
     | some pb => aplicarPB (f.conTopeDeCuota s) pb
     | none => 0
 
+/-- Reparto por partes iguales entre los contribuyentes con derecho: si `cotitulares > 1` divide
+por `cotitulares` (truncando al céntimo inferior); si no, aplica `repartoPorMitad` cuando
+`compartida = true`. -/
+def repartoIgualitario (importe : Centimos) (compartida : Bool) (cotitulares : Nat) : Centimos :=
+  if cotitulares > 1 then importe / cotitulares
+  else if compartida then repartoPorMitad importe
+  else importe
+
+/-- El reparto por partes iguales nunca supera el importe inicial. -/
+theorem repartoIgualitario_le (importe : Centimos) (compartida : Bool) (cotitulares : Nat) :
+    repartoIgualitario importe compartida cotitulares ≤ importe := by
+  unfold repartoIgualitario
+  split
+  · exact Nat.div_le_self _ _
+  · split
+    · exact repartoPorMitad_le _
+    · exact Nat.le_refl _
+
 /-- Importe de la deducción: cero sin los requisitos; si no, la deducción antes del reparto, partida
-por la mitad cuando se prorratea entre dos contribuyentes. -/
+por partes iguales cuando se prorratea entre varios contribuyentes, y dividida entre los ejercicios
+de reparto. -/
 def Ficha.importe (f : Ficha) (s : Situacion) : Centimos :=
   if f.admitida s then
-    if f.seProrratea && s.compartida then repartoPorMitad (f.antesDelReparto s)
-    else f.antesDelReparto s
+    (if f.seProrratea then repartoIgualitario (f.antesDelReparto s) s.compartida s.cotitulares
+     else f.antesDelReparto s) / f.repartoEnEjercicios
   else 0
 
 /-- Con requisitos sin acreditar, la deducción es cero aunque la renta esté dentro del límite. -/
@@ -367,7 +405,12 @@ theorem Ficha.importe_fueraDelColectivo (f : Ficha) (s : Situacion)
 theorem Ficha.importe_fueraDelLimite (f : Ficha) (s : Situacion)
     (h : f.limite.cumpleEn s = false)
     (hp : f.limite.porcentajeSiSupera = none) : f.importe s = 0 := by
-  simp [Ficha.importe, Ficha.antesDelReparto, h, hp, repartoPorMitad]
+  have hrep : repartoIgualitario 0 s.compartida s.cotitulares = 0 := by
+    unfold repartoIgualitario
+    split
+    · simp
+    · split <;> simp [repartoPorMitad]
+  simp [Ficha.importe, Ficha.antesDelReparto, h, hp, hrep]
 
 /-- Por debajo de la renta mínima del tramo, la deducción es cero. -/
 theorem Ficha.importe_bajoElMinimo (f : Ficha) (s : Situacion)
@@ -396,8 +439,9 @@ theorem Ficha.importe_le_conTope (f : Ficha) (s : Situacion)
     · rw [hp]; exact Nat.zero_le _
   unfold Ficha.importe
   split
-  · split
-    · exact Nat.le_trans (repartoPorMitad_le _) ha
+  · refine Nat.le_trans (Nat.div_le_self _ _) ?_
+    split
+    · exact Nat.le_trans (repartoIgualitario_le _ _ _) ha
     · exact ha
   · exact Nat.zero_le _
 
@@ -510,5 +554,39 @@ example : pruebaLimiteColectivo.importe { baseImponible := euros 60000, familiaN
     = euros 900 := by decide
 example : pruebaLimiteColectivo.importe { baseImponible := euros 63361, monoparental := true }
     = 0 := by decide
+
+/-- El mejor importe entre variantes excluyentes de una misma deducción (la general y la de un
+colectivo con más cuantía): el contribuyente aplica una sola, la más favorable. -/
+def mejorDe (fs : List Ficha) (s : Situacion) : Centimos :=
+  fs.foldl (fun m f => max m (f.importe s)) 0
+
+/-- El mejor importe nunca es menor que el de ninguna de las variantes. -/
+theorem le_mejorDe (fs : List Ficha) (s : Situacion) (f : Ficha) (h : f ∈ fs) :
+    f.importe s ≤ mejorDe fs s := by
+  unfold mejorDe
+  suffices ∀ (m : Centimos) (gs : List Ficha), (f ∈ gs ∨ f.importe s ≤ m) →
+      f.importe s ≤ gs.foldl (fun m g => max m (g.importe s)) m from this 0 fs (Or.inl h)
+  intro m gs
+  induction gs generalizing m with
+  | nil => intro h'; simpa using h'
+  | cons g gs ih =>
+    intro h'
+    apply ih
+    rcases h' with h' | h'
+    · rcases List.mem_cons.mp h' with rfl | h''
+      · exact Or.inr (Nat.le_max_right _ _)
+      · exact Or.inl h''
+    · exact Or.inr (Nat.le_trans h' (Nat.le_max_left _ _))
+
+/-- Ficha de prueba con base por unidad y reparto: 15 % con base de 3.000 € por vivienda y 6.000 € en
+total, repartida en cuatro ejercicios. -/
+private def pruebaReparto : Ficha :=
+  { cuantia := .porcentual { porcentajePB := 1500, baseMaxima := some (euros 6000) }
+    baseMaximaPorUnidad := some (euros 3000), repartoEnEjercicios := 4 }
+
+example : pruebaReparto.importe { gasto := euros 9000 } = euros 112 + 50 := by decide
+example : pruebaReparto.importe { gasto := euros 9000, unidades := 3 } = euros 225 := by decide
+
+example : mejorDe [pruebaFija, pruebaReduce] { unidades := 2 } = euros 1800 := by decide
 
 end LeyEspanola.Territorial.FichaDeduccion
