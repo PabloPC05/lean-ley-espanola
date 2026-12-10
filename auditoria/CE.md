@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 14488. Casos (`example`): 29304.
+Estado de `lake build`: **NO COMPILA**. Teoremas: 14489. Casos (`example`): 29312.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -263,7 +263,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/Territorial/ISDyIPAutonomico.lean` | 46 | 7 |
 | `LeyEspanola/Territorial/ISDyIPAutonomicoResto.lean` | 59 | 38 |
 | `LeyEspanola/Territorial/ITPAJDAutonomico.lean` | 41 | 58 |
-| `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean` | 20 | 79 |
+| `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean` | 21 | 87 |
 | `LeyEspanola/Territorial/MinimosIRPFGalicia.lean` | 11 | 57 |
 | `LeyEspanola/Territorial/MinimosIRPFMadrid.lean` | 25 | 1 |
 | `LeyEspanola/Territorial/RegimenesForales.lean` | 65 | 19 |
@@ -1412,14 +1412,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 6] [CE 7] [CE 6.2] [CE 6.1] [CE 6.6] · `def murcia`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:737`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:797`
 - **Decisión:** el 4 por 100 del art. 6.2 se reserva a las viviendas de protección oficial de régimen especial por la calificación del inmueble y no exige que sea la vivienda habitual del adquirente, de modo que se modela con `exigeViviendaHabitual := false`.
 - **Caso:** una vivienda de protección oficial de régimen especial de 100.000 € adquirida como segunda residencia tributa 4.000 € —el 4 por 100— y no los 7.750 € del tipo general.
 - **Fuente:** Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.1 y 6.2.
 
 #### Interpretación · [CE 6] [CE 7] [CE 6.2] [CE 6.1] [CE 6.6] · `def murcia`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:737`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:797`
 - **Decisión:** el 3 por 100 murciano de los jóvenes alcanza a los adquirentes de «edad inferior o igual a 40 años», de modo que el límite del modelo es 40 y no 39 como en las normas que exigen «menos de 40».
 - **Caso:** un comprador de 40 años que adquiere su vivienda habitual por 200.000 € tributa 6.000 € —el 3 por 100— y no los 15.500 € del tipo general; el de 41 años no accede al tipo y tributa 15.500 €.
 - **Fuente:** Decreto Legislativo 1/2010 (BOE-A-2011-10542), art. 6.6.
@@ -1794,21 +1794,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 9] [CE 13] [CE 9.3] [CE 13.3] [CE 9.6] · `def cantabria`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:530`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:590`
 - **Decisión:** el apartado 7 del art. 9 limita los tipos reducidos a los primeros 300.000 € del valor del inmueble y manda aplicar el tipo general al exceso, de modo que el 4 por 100 cántabro no es un tipo único con tope sino una escala de dos tramos: 4 por 100 hasta 300.000 € y 9 por 100 en adelante. El modelo la expresa con `escalaHastaYGeneral`.
 - **Caso:** un menor de 40 años que compra por 400.000 € tributa 21.000 € —12.000 € de los primeros 300.000 al 4 por 100 y 9.000 € de los 100.000 restantes al 9 por 100— y no 16.000 € —el 4 por 100 de toda la base— ni 36.000 € —el 9 por 100 de toda la base—.
 - **Fuente:** Decreto Legislativo 62/2008 (BOCT-c-2008-90028), arts. 9.3 y 9.7.
 
 #### Interpretación · [CE 9] [CE 13] [CE 9.3] [CE 13.3] [CE 9.6] · `def cantabria`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:530`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:590`
 - **Decisión:** el 1 por 100 del art. 13.3 para los documentos que protocolicen la adquisición de vivienda habitual se modela como tipo único y sin tope, porque la norma lo enuncia como el tipo de esos documentos y no entre los tipos reducidos de los apartados 4 a 8 a los que el apartado 9 limita a 300.000 €.
 - **Caso:** una vivienda habitual de 200.000 € soporta 2.000 € de cuota gradual y no los 3.000 € del 1,5 por 100 general; la duda sobre el exceso de 300.000 € está en el apartado «Duda» del módulo.
 - **Fuente:** Decreto Legislativo 62/2008 (BOCT-c-2008-90028), arts. 13.3, 13.4 y 13.9.
 
 #### Interpretación · [CE 9] [CE 13] [CE 9.3] [CE 13.3] [CE 9.6] · `def cantabria`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:530`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:590`
 - **Decisión:** el 3 por 100 del art. 9.6 para las personas con discapacidad del 65 por 100 o más convive con el 4 por 100 del art. 9.3.b para las del 33 al 65 por 100, y el hecho gravado no declara el grado; el modelo reserva la entrada `.discapacidad` al 4 por 100, que es el tipo del grado mínimo que la norma exige, y deja el 3 por 100 fuera del registro.
 - **Caso:** un comprador con discapacidad del 70 por 100 de una vivienda de 200.000 € liquida 6.000 € con el 3 por 100 del art. 9.6 y el modelo le aplica 8.000 € con el 4 por 100 del art. 9.3.b.
 - **Fuente:** Decreto Legislativo 62/2008 (BOCT-c-2008-90028), arts. 9.3.b y 9.6.
@@ -2036,20 +2036,6 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Lectura por defecto:** `true`
 - **Caso:** piso con valor catastral de 100.000 €, valor de referencia de 180.000 € y precio de adquisición de 150.000 €: con `true` el bien se computa por 180.000 €; con `false`, por 150.000 €.
 - **Fuente:** LIP art. 10.Uno (BOE-A-1991-14392): «Por el mayor valor de los tres siguientes: El valor catastral, el determinado o comprobado por la Administración a efectos de otros tributos o el precio, contraprestación o valor de la adquisición»; la nota de revisión del propio texto atribuye el apartado al art. 5.1 de la Ley 11/2021, de 9 de julio, que introdujo en él las palabras «determinado o».
-
-#### Interpretación · [CE 10] [CE 15] [CE 17] [CE 17.1] · `def illesBalears`
-
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:415`
-- **Decisión:** la tarifa balear se publica como **tipo medio** —cuota de la tarifa sobre el valor total, dividida por ese valor y aplicada a la base—, y el modelo la parametriza como la escala progresiva que da el mismo resultado cuando la base es el valor total; los dos coinciden en los puntos de la propia tarifa.
-- **Caso:** un inmueble de 1.000.000 € tributa 90.000 € —32.000 € de los primeros 400.000 al 8 por 100, 18.000 € de los 200.000 siguientes al 9 por 100 y 40.000 € de los 400.000 siguientes al 10 por 100—, que es la cuota íntegra que la norma escribe en su tarifa para ese valor.
-- **Fuente:** Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.a).
-
-#### Interpretación · [CE 10] [CE 15] [CE 17] [CE 17.1] · `def illesBalears`
-
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:415`
-- **Decisión:** el 2 por 100 de la letra d) se aplica a la base entera cuando el valor no pasa de 270.151,20 €, y el modelo lo parametriza como tipo único con ese tope; para las familias numerosas y monoparentales, en cambio, la norma escalona el tipo —2 por 100 hasta 270.151,20 € y 8 por 100 para el exceso— y el modelo usa `escala`, con el tope del 115 por 100 del importe de la orden en vez del 270.151,20 € de las demás letras.
-- **Caso:** un menor de 36 años que compra su primera vivienda por 200.000 € tributa 4.000 € —el 2 por 100— y no los 8.000 € del 4 por 100 de la letra c); el mismo menor por 400.000 € no accede al 2 por 100, porque su letra se remite al tope fijo de 270.151,20 €, y tributa los 32.000 € de la tarifa.
-- **Fuente:** Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.c) y d), y art. 17.1 y 2.
 
 #### Criterio · [CE 10.1] [CE 2.1] [CE 5.1] · `Criterios.aplicaDesdeElDiaEnQueSeCumplen`
 
@@ -2404,14 +2390,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 12] [CE 2.1] · `def aragon`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:298`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:320`
 - **Decisión:** la escala aragonesa es **progresiva**, no un tipo por escalón de valor: el tipo de cada tramo grava solo la porción de base comprendida en él. La propia norma lo confirma con su columna de «cuota íntegra» —32.000 € al llegar a 400.000, 36.250 € a 450.000, 40.750 € a 500.000 y 64.500 € a 750.000—, que son exactamente los acumulados de la escala por tramos y no los del tipo del escalón aplicado a la base entera.
 - **Caso:** un inmueble de 800.000 € tributa 69.500 € (400.000 al 8 por 100, 50.000 al 8,5 por 100, 50.000 al 9 por 100, 250.000 al 9,5 por 100 y los últimos 50.000 al 10 por 100) y no los 80.000 € del 10 por 100 sobre la base entera.
 - **Fuente:** Decreto Legislativo 1/2005 (BOA-d-2005-90006), art. 121-1.
 
 #### Interpretación · [CE 12] [CE 2.1] · `def aragon`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:298`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:320`
 - **Decisión:** Aragón no reserva ningún tipo reducido de TPO ni de AJD a los colectivos protegidos; su ventaja para la vivienda habitual es una **bonificación sobre la cuota** —el 12,5 por 100 para los menores de 35 años, las personas con discapacidad del 65 por 100 y las mujeres víctimas de violencia hasta 100.000 € de valor, el 50 por 100 para las familias numerosas y el 30 por 100 del concepto de AJD para los mismos colectivos—, que esta capa no recoge porque no es un tipo. Por eso las dos listas del registro quedan vacías.
 - **Caso:** un menor de 35 años que compra su vivienda habitual por 100.000 € en Aragón liquida 8.000 € de TPO —el 8 por 100 de la escala— y después resta la bonificación de 1.000 € del art. 121-4; el modelo devuelve 8.000 €.
 - **Fuente:** Decreto Legislativo 1/2005 (BOA-d-2005-90006), arts. 121-3, 121-4, 121-5, 121-8, 122-3 y 122-10.
@@ -2931,6 +2917,20 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** con 3.200 € de alquiler, un canario de 35 años deduce 760 € y uno de 45 años 740 €; con 3.000 € de alquiler y 50.000 € de base imponible, ninguno de los dos deduce. Con 1.000 € de alquiler y 30.000 € de base imponible no deduce nada, porque el alquiler no supera el 10 por 100 de las rentas.
 - **Fuente:** [Canarias] art. 15.1 («el 24% de las cantidades satisfechas …, con un máximo de 740 euros anuales o de 760 euros anuales si el contribuyente tiene una edad inferior a 40 años o igual o superior a 75 años»), 15.1.a) y 15.1.b) («que las cantidades satisfechas en concepto de alquiler excedan del 10% de las rentas obtenidas en el periodo impositivo»), art. 10.1.a) («928 euros, cuando se trate del quinto o sucesivos»), art. 10.2, art. 12.1, art. 12.2 y art. 13.1 («597 euros … categoría general» y «796 euros … categoría especial»).
 
+#### Interpretación · [CE 15] [CE 10] [CE 17] [CE 17.1] [CE 17.2] [CE 2.3] · `def illesBalears`
+
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:468`
+- **Decisión:** la tarifa balear se publica como **tipo medio** —cuota de la tarifa sobre el valor total, dividida por ese valor y aplicada a la base—, y el modelo la parametriza como la escala progresiva que da el mismo resultado cuando la base es el valor total; los dos coinciden en los puntos de la propia tarifa.
+- **Caso:** un inmueble de 1.000.000 € tributa 90.000 € —32.000 € de los primeros 400.000 al 8 por 100, 18.000 € de los 200.000 siguientes al 9 por 100 y 40.000 € de los 400.000 siguientes al 10 por 100—, que es la cuota íntegra que la norma escribe en su tarifa para ese valor.
+- **Fuente:** Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.a).
+
+#### Interpretación · [CE 15] [CE 10] [CE 17] [CE 17.1] [CE 17.2] [CE 2.3] · `def illesBalears`
+
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:468`
+- **Decisión:** el escalón de valor de la disposición adicional quinta 2.a) y 2.c) es **el mismo en las cinco entradas** —los primeros 270.151,20 € al tipo reducido y el exceso al tipo general, el 8 por 100 en la modalidad de TPO y el 1,5 por 100 del art. 15 en la cuota gradual— y lo que cambia de una letra a otra es el **techo**: el importe de la orden, 331.859,70 €, en la letra c) del art. 10 y en el art. 17.1, en las letras d).1.ª y 2.ª y en el art. 17.2.a) y b), que se remiten a la letra c) anterior, y el 115 por 100 de ese importe, 381.638,65 €, en la letra d).3.ª y en el art. 17.2.c), que lo enuncian. Ninguna de las cinco grava, por tanto, la base entera con un tipo único.
+- **Caso:** un menor de 36 años que compra su primera vivienda por 300.000 € en Mallorca tributa 7.790,92 € —el 2 por 100 de 270.151,20 más el 8 por 100 de 29.848,80— y no los 24.000 € del 2 por 100 sobre la base entera; por 400.000 € no accede al tipo reducido y tributa los 32.000 € de la tarifa.
+- **Fuente:** Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.c) y d), art. 17.1 y 2 y disposición adicional quinta 1 y 2.a) y 2.c), y Orden 13/2026, de 22 de junio (BOIB núm. 80, de 25 de junio de 2026), art. 2.3 y 4.
+
 #### Criterio · [CE 15.1] · `Criterios.elDiaDeLaComisionAbreElComputo`
 
 - **Dónde:** `LeyEspanola/OtrosTributos/Contrabando.lean:198`
@@ -3283,14 +3283,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 19] [CE 21] [CE 22] [CE 19.6] [CE 19.2] [CE 21.2] [CE 12] · `def castillaLaMancha`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:590`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:650`
 - **Decisión:** los cuatro tipos reducidos manchegos comparten el tope de 240.000 € del valor de la vivienda pero el modelo los ordena del más favorable al más general —3, 5, 5, 5 y 6 por 100— para que el 6 por 100 de cualquier adquirente no absorba a los colectivos que la norma quiere favorecer; el texto no fija ese orden.
 - **Caso:** una familia numerosa que compra su primera vivienda habitual por 200.000 € declara `.familiaNumerosa` y tributa 10.000 € —el 5 por 100 del art. 19.6— y no los 12.000 € del 6 por 100.
 - **Fuente:** Ley 8/2013 (BOE-A-2014-1368), art. 19.2, 19.6 y 19.9.
 
 #### Interpretación · [CE 19] [CE 21] [CE 22] [CE 19.6] [CE 19.2] [CE 21.2] [CE 12] · `def castillaLaMancha`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:590`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:650`
 - **Decisión:** la gradación por zonas de despoblación del art. 19.2 —5, 4 y 3 por 100— y la del art. 21.2 —0,5, 0,25 y 0,15 por 100— no se modelan porque el hecho gravado declara la circunstancia «municipio con despoblación» pero no su grado; queda en el apartado «No formalizado».
 - **Caso:** una primera vivienda habitual de 150.000 € en un municipio de extrema despoblación tributa el 3 por 100 —4.500 €— y el modelo le aplica el 6 por 100 —9.000 €—.
 - **Fuente:** Ley 8/2013 (BOE-A-2014-1368), arts. 19.2 y 21.2, y Ley 2/2021, de 7 de mayo (BOE-A-2021-11513), arts. 12 y 13.
@@ -3851,14 +3851,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 24] [CE 25] [CE 26] [CE 7.1] [CE 24.1] [CE 25.1] [CE 25.3] · `def castillaYLeon`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:642`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:702`
 - **Decisión:** el tipo general castellano-leonés del 8 por 100 del art. 24.1.a) no es único: el art. 25.1 manda aplicar «el tipo general a esta cantidad [250.000 €] y un tipo incrementado del 10 por 100 a la parte de la base que exceda», de modo que la regla general es una escala progresiva de dos tramos y el modelo la parametriza como tal.
 - **Caso:** un inmueble de 500.000 € tributa 45.000 € —20.000 € de los primeros 250.000 al 8 por 100 y 25.000 € de los 250.000 restantes al 10 por 100— y no 40.000 € —el 8 por 100 de toda la base— ni 50.000 € —el 10 por 100 de toda la base—.
 - **Fuente:** Decreto Legislativo 1/2013 (BOCL-h-2013-90254), arts. 24.1.a y 25.1.
 
 #### Interpretación · [CE 24] [CE 25] [CE 26] [CE 7.1] [CE 24.1] [CE 25.1] [CE 25.3] · `def castillaYLeon`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:642`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:702`
 - **Decisión:** el 0,01 por 100 de los apartados 4 del art. 25 y 3 del art. 26 exige dos condiciones —menos de 36 años y vivienda en un municipio del art. 7.1.c)— que el modelo expresa con una entrada `.municipioConDespoblacion` a la que añade el límite de edad del adquirente, de modo que no basta con declarar el municipio.
 - **Caso:** un comprador de 45 años de una vivienda de 200.000 € en un municipio en riesgo de despoblación no accede al 0,01 por 100 y tributa el 8 por 100, 16.000 €; el de 30 años tributa 20 €.
 - **Fuente:** Decreto Legislativo 1/2013 (BOCL-h-2013-90254), arts. 25.3, 25.4, 26.2 y 26.3.
@@ -4162,14 +4162,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 26] [CE 27] [CE 32] [CE 34] [CE 35] · `def asturias`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:343`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:365`
 - **Decisión:** la tarifa asturiana es un **tipo por escalón de valor**, no una escala progresiva: el art. 26 manda aplicar «el tipo de gravamen que resulte de la siguiente tarifa atendiendo al valor íntegro del bien», de modo que el 9 por 100 grava toda la base cuando el inmueble pasa de 300.000 € y no solo el exceso.
 - **Caso:** un inmueble de 400.000 € tributa 36.000 € —el 9 por 100 de la base entera— y no 33.000 € (el 8 por 100 de 300.000 más el 9 por 100 de 100.000, que es lo que daría una escala).
 - **Fuente:** Decreto Legislativo 2/2014 (BOE-A-2015-945), art. 26.
 
 #### Interpretación · [CE 26] [CE 27] [CE 32] [CE 34] [CE 35] · `def asturias`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:343`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:365`
 - **Decisión:** los tipos reducidos del art. 32 bis vuelven a ser un tipo por escalón de valor —4 por 100 hasta 150.000 € y 6 por 100 por encima, sobre el valor del inmueble—, de modo que el modelo los parametriza con `tipoPorTramo` y no con `escala`.
 - **Caso:** un menor de 35 años que compra su vivienda habitual por 200.000 € tributa 12.000 € —el 6 por 100 de la base entera— y no los 9.000 € que daría el 4 por 100 de 150.000 más el 6 por 100 de 50.000.
 - **Fuente:** Decreto Legislativo 2/2014 (BOE-A-2015-945), art. 32 bis, y Ley 5/2025 (BOE-A-2026-2888), que modificó su rúbrica y su apartado 1.
@@ -4772,14 +4772,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 31.1] [CE 32] [CE 33] [CE 34] [CE 36] [CE 37.1] [CE 35] · `def canarias`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:480`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:540`
 - **Decisión:** el 0 por 100 del art. 34 es un tipo reducido y no una exención: la norma lo enuncia como «el tipo de gravamen aplicable ... será del 0%», de modo que la cuota es cero pero el hecho sigue sujeto y declarado.
 - **Caso:** una vivienda protegida de 150.000 € adquirida como primera vivienda habitual liquida 0 €; la misma vivienda como segunda residencia no accede al art. 34 —exige ese destino— y tributa el 6,5 por 100, 9.750 €.
 - **Fuente:** Decreto Legislativo 1/2009 (BOC-j-2009-90008), art. 34.
 
 #### Interpretación · [CE 31.1] [CE 32] [CE 33] [CE 34] [CE 36] [CE 37.1] [CE 35] · `def canarias`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:480`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:540`
 - **Decisión:** la bonificación del 20 por 100 del art. 35 opera sobre la cuota del 5 por 100 y no es un tipo; el modelo no la incorpora al tipo del 4 por 100 aunque el resultado coincida, porque la norma la configura como minoración de una cuota ya calculada.
 - **Caso:** un menor de 40 años que compra su primera vivienda por 150.000 € liquida 7.500 € por el 5 por 100 y 1.500 € de bonificación —6.000 €—, y el modelo devuelve los 7.500 € del tipo.
 - **Fuente:** Decreto Legislativo 1/2009 (BOC-j-2009-90008), arts. 31.1.a y 35, en la redacción de la Ley 9/2025, de 23 de diciembre (BOE-A-2026-7560).
@@ -5218,14 +5218,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 36] [CE 39] [CE 41] [CE 46] [CE 47] [CE 39.1] · `def extremadura`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:687`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:747`
 - **Decisión:** la tarifa extremeña es una escala progresiva explícita: el apartado 2 del art. 36 define la cuota íntegra como «la suma de las cuotas correspondientes a las cantidades situadas dentro de cada escalón».
 - **Caso:** un inmueble de 700.000 € tributa 63.800 € —28.800 € de los primeros 360.000 al 8 por 100, 24.000 € de los 240.000 siguientes al 10 por 100 y 11.000 € de los 100.000 restantes al 11 por 100— y no los 77.000 € del 11 por 100 sobre la base entera.
 - **Fuente:** Decreto Legislativo 1/2018 (BOE-A-2018-8159), art. 36.
 
 #### Interpretación · [CE 36] [CE 39] [CE 41] [CE 46] [CE 47] [CE 39.1] · `def extremadura`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:687`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:747`
 - **Decisión:** el 4 por 100 extremeño del art. 41 exige, además de la vivienda habitual y del tope de 200.000 € del art. 39, que la renta de la unidad familiar no pase de 30.000 € individuales o 55.000 € conjuntos; el modelo solo comprueba valor, colectivo y destino, como en el resto de comunidades.
 - **Caso:** un menor de 36 años con renta de 70.000 € y una vivienda de 150.000 € no cumple el requisito de renta y tributa el 8 por 100 —12.000 €—, pero el modelo le aplica el 4 por 100 —6.000 €—.
 - **Fuente:** Decreto Legislativo 1/2018 (BOE-A-2018-8159), arts. 39.1.b y 41.1.
@@ -5704,14 +5704,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [CE 44] [CE 45] [CE 48] [CE 49] [CE 45.1] [CE 45.3] · `def laRioja`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:776`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:836`
 - **Decisión:** el art. 45.1 riojano fija el 5 por 100 para las familias numerosas y reserva el 3 por 100 a las que además cumplan cuatro requisitos —adquisición dentro de los cinco años siguientes a la condición de numerosa, venta de la vivienda anterior, aumento de superficie y renta de 30.600 €—; el modelo registra el 5 por 100 y deja el 3 por 100 fuera porque exige requisitos que el hecho gravado no declara.
 - **Caso:** una familia numerosa que compra su vivienda habitual por 200.000 € dentro del plazo y con renta de 25.000 € tributa el 3 por 100 —6.000 €— y el modelo le aplica el 5 por 100 —10.000 €—.
 - **Fuente:** Ley 10/2017 (BOE-A-2017-13750), art. 45.1.
 
 #### Interpretación · [CE 44] [CE 45] [CE 48] [CE 49] [CE 45.1] [CE 45.3] · `def laRioja`
 
-- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:776`
+- **Dónde:** `LeyEspanola/Territorial/ITPAJDAutonomicoResto.lean:836`
 - **Decisión:** el 3 por 100 del art. 45.3 para los municipios del anexo I se modela como una entrada `.municipioConDespoblacion` limitada a los menores de 40 años. La norma enuncia la edad una sola vez para los dos tipos —el 4 por 100 de la primera vivienda habitual de los jóvenes menores de 40 años y el 3 por 100 «no obstante, cuando la adquisición ... tenga lugar en alguno de los municipios relacionados en el anexo I»—, de modo que la condición de edad rige también para el 3 por 100; la entrada va antes del 4 por 100 en la lista porque el municipio del anexo I es la circunstancia más específica de las dos, no porque el 3 por 100 carezca de edad.
 - **Caso:** un comprador de 30 años de una primera vivienda de 200.000 € en un municipio del anexo I tributa 6.000 € —el 3 por 100— y no los 8.000 € del 4 por 100; el de 45 años, en el mismo municipio, no accede a ninguno de los dos y tributa los 14.000 € del 7 por 100 general.
 - **Fuente:** Ley 10/2017 (BOE-A-2017-13750), art. 45.3 y anexo I, en la redacción de la Ley 1/2025, de 28 de febrero (BOE-A-2025-5052).

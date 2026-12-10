@@ -22,9 +22,10 @@ Formalizado:
   (8, 9 y 10 por 100 sobre el valor íntegro), que es también la forma de sus tipos reducidos del 4 y
   el 6 por 100: el modelo separa las dos con `FormaDelTipo.escala` y `FormaDelTipo.tipoPorTramo`;
 * la escala de dos tramos «reducido hasta el tope y general en el exceso» que usa Cantabria en su tipo
-  reducido y en su cuota gradual —los primeros 300.000 euros del valor— y que también describe el tipo
-  general castellano-leonés y la escala de las familias numerosas balear, como `escalaHastaYGeneral`,
-  con su aritmética y sus teoremas;
+  reducido y en su cuota gradual —los primeros 300.000 euros del valor—, que describe el tipo general
+  castellano-leonés y que la disposición adicional quinta balear impone a los tipos reducidos del 4, el
+  2, el 1 y el 0,5 por 100 sobre los primeros 270.151,20 euros, como `escalaHastaYGeneral`, con su
+  aritmética y sus teoremas;
 * la selección por comunidad (`parametrosDeResto`), que devuelve el registro propio de las diez y
   delega en `ITPAJDAutonomico.parametrosDe` las cinco ya modeladas, de modo que la función es total
   sobre las diecisiete comunidades sin duplicar parámetros;
@@ -53,26 +54,45 @@ Simplificaciones:
   resultado, y por eso Aragón figura sin tipos reducidos.
   Fuente: LITPAJD art. 58 (BOE-A-1993-25359) y Decreto Legislativo 1/2005 de Aragón
   (BOA-d-2005-90006), arts. 121-4, 121-5, 122-3 y 122-10.
-* El tope de valor de Illes Balears **no es único**. Las letras c) y d).1.ª y 2.ª del art. 10 —y el
-  art. 17.1 y 2, para la cuota gradual— exigen que el valor no pase de 270.151,20 €, que es la cifra
-  que la propia norma escribe. La letra d).3.ª, en cambio, reservada a la vivienda habitual del padre,
-  la madre o los padres que convivan con hijos en familia numerosa o monoparental, admite el tipo si el
-  valor no pasa del **115 por 100 del importe que fije para el inmueble la orden de la disposición
-  adicional quinta** —móvil por islas y revisable cada año—, y solo para la familia monoparental de
-  categoría general vuelve al límite fijo de 270.151,20 €. El modelo toma ese 115 por 100 en un
-  parámetro, `topeBalearDeLasFamilias`, y no puede distinguir la monoparental de categoría general,
-  porque `Colectivo` no la separa de la ordinaria: la entrada `.familiaMonoparental` usa el tope de las
-  familias, que es el más favorable de los dos.
-  Caso: una familia numerosa que compra su vivienda habitual por 280.000 € en Mallorca —donde la orden
-  en vigor garantiza 331.859,70 €, de modo que el tope es 381.638,65 €— grava al 2 por 100 los primeros
-  270.151,20 € y al 8 por 100 los 9.848,80 € restantes, 6.190,92 €. La misma compra por 400.000 € no
-  cumple el tope y tributa la tarifa del art. 10.a) —el 8 por 100 de la base, 32.000 €—. Y un menor de
-  36 años que compra por 400.000 € tampoco accede al 2 por 100 de la letra d).1.ª, porque esa letra se
-  remite al tope fijo de la letra c).
-  Fuente: Decreto Legislativo 1/2014 de Illes Balears (BOE-A-2014-6925), art. 10.c) y d), art. 17 y
-  disposición adicional quinta, y Orden 5/2026, de 16 de marzo, del consejero de Economía, Hacienda e
-  Innovación, por la que se desarrolla esa disposición adicional (BOIB núm. 34, de 17 de marzo de 2026),
-  modificada por la Orden 13/2026, de 22 de junio.
+* El tope de valor de Illes Balears **lo mueve la orden de la disposición adicional quinta**, y esa
+  habilitación no se limita a la letra de las familias. La disposición adicional quinta 1 permite al
+  consejero incrementar «la cuantía de 270.151,20 euros a que se refieren los artículos 10, 14 quater,
+  17, 19 quater, 23, 48 y 50» —todos los topes y escalones de esos preceptos— hasta el 140 por 100, y
+  le pone un suelo: «los importes que se establezcan en la orden … no podrán ser inferiores» al valor
+  de una vivienda de precio limitado de 90 metros cuadrados a 1 de enero de 2026, 331.859,70 €. El
+  apartado 2 fija además, «en todo caso», la forma del tipo: el 4 y el 2 por 100 gravan los primeros
+  270.151,20 € y el resto de la base va al 8 por 100, y el 1 y el 0,5 por 100 los primeros 270.151,20 €
+  y el resto al tipo general del art. 15, 1,5 por 100. La Orden 5/2026 fijó 307.089 € en Mallorca y
+  270.151,20 € en Menorca —los dos por debajo del suelo— y 378.212 € en Eivissa y Formentera; la Orden
+  13/2026, con efectos desde el 14 de junio de 2026, escribe 331.859,70 € en las dos primeras y
+  378.211,68 € —el 140 por 100 exacto— en las dos últimas. El modelo toma el importe de Mallorca y
+  Menorca en `importeDeLaOrdenBalear` y el 115 por 100 de ese importe, que es lo que enuncian las
+  letras de las familias, en `topeBalearDeLasFamilias`.
+  Caso: una vivienda habitual de 331.859,70 € en Mallorca accede al 4 por 100 del art. 10.c) y tributa
+  15.742,72 € —el 4 por 100 de 270.151,20 más el 8 por 100 de 61.708,50—, y un céntimo más, 331.859,71 €,
+  ya no accede y tributa los 26.548,77 € de la tarifa del art. 10.a).
+  Fuente: Decreto Legislativo 1/2014 de Illes Balears (BOE-A-2014-6925), art. 10.c) y d), art. 15, art.
+  17 y disposición adicional quinta 1 y 2, en la redacción de las disposiciones finales 67.4, 67.6 y
+  67.9 de la Ley 4/2026, de 11 de junio (BOE-A-2026-15579, en vigor desde el 14 de junio de 2026); Orden
+  5/2026, de 16 de marzo (BOIB núm. 34, de 17 de marzo de 2026, con efectos desde el 1 de marzo de
+  2026), art. 3, y Orden 13/2026, de 22 de junio (BOIB núm. 80, de 25 de junio de 2026, con efectos
+  desde el 14 de junio de 2026), arts. 2 y 3.
+* La familia monoparental de categoría general y el importe de Eivissa y Formentera **no se separan**
+  en el modelo. El art. 10.d).3.ª y el art. 17.2.c) reservan a la monoparental de categoría general un
+  límite fijo de 270.151,20 €, más estrecho que el 115 por 100 de las demás familias, y `Colectivo` no
+  la distingue de la ordinaria: la entrada `.familiaMonoparental` usa el tope de las familias, que es
+  el más favorable de los dos. Y el hecho gravado tampoco lleva la isla: el modelo toma el importe de
+  Mallorca y Menorca, que es el más bajo de los cuatro y el suelo que la ley garantiza, de modo que en
+  Eivissa y Formentera —donde la orden fija 378.211,68 €— sobrestima la cuota de las compras que pasan
+  del tope de Mallorca y no llegan al de Eivissa.
+  Caso: una familia monoparental de categoría general que compra su vivienda habitual por 380.000 € en
+  Mallorca no cumple el límite de 270.151,20 € que le fija el art. 10.d).3.ª y tributa los 30.400 € de
+  la tarifa del art. 10.a), pero el modelo le aplica el tope de las familias y le liquida 14.190,92 €.
+  Una compra de 400.000 € en Eivissa sí accede al tipo reducido —el tope insular es el 115 por 100 de
+  378.211,68 €, 434.943,43 €— y liquida 15.790,92 €, mientras que el modelo, con el tope de Mallorca,
+  le aplica la tarifa del art. 10.a), 32.000 €.
+  Fuente: Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.d).3.ª y art. 17.2.c), y Orden 13/2026,
+  de 22 de junio (BOIB núm. 80, de 25 de junio de 2026), art. 3.
 * La tarifa balear es un **tipo medio**: el art. 10 manda calcular la cuota de la tarifa sobre el
   valor total del inmueble, dividirla por ese valor y aplicar el cociente a la base del sujeto pasivo.
   Con la base igual al valor total, el resultado coincide con la escala progresiva que el modelo usa,
@@ -227,8 +247,10 @@ open LeyEspanola.Territorial.ITPAJDAutonomico
 
 /-- Escala de dos tramos que usan las normas que reducen el tipo hasta un tope de base y aplican el
 tipo general al exceso: el tipo reducido grava la porción de base que no pasa del tope y el general, la
-que lo excede. Cantabria la enuncia así en los apartados 2, 3 y 7 del art. 9 y en el 9 del art. 13, y
-es la forma que toma la escala reducida balear de las familias numerosas. -/
+que lo excede. Cantabria la enuncia así en los apartados 2, 3 y 7 del art. 9 y en el 9 del art. 13; la
+disposición adicional quinta balear, en sus apartados 2.a y 2.c, la impone a los tipos reducidos de sus
+arts. 10 y 17 sobre los primeros 270.151,20 euros, con el tope de valor que fije la orden; y es también
+la forma del tipo general castellano-leonés. -/
 def escalaHastaYGeneral (tope : Centimos) (pb : PuntosBasicos) (pbGeneral : PuntosBasicos) :
     FormaDelTipo :=
   .escala [{ hasta := some tope, tipo := pb }, { hasta := none, tipo := pbGeneral }]
@@ -396,33 +418,67 @@ def asturias : ParametrosITPAJDAutonomico where
   tipoGeneralAJD := 120
   tiposReducidosAJD := [{ colectivo := .viviendaDeProteccionOficial, tipo := .fijo 30 }]
 
+/-- Importe que la orden de la disposición adicional quinta fija para el inmueble en Mallorca y Menorca:
+331.859,70 €. La Ley 4/2026 lo escribe como **suelo** —los importes de la orden «no podrán ser
+inferiores al valor de una vivienda de precio limitado de 90 metros cuadrados útiles tipo 2 en un
+municipio A y calificación energética A, a 1 de enero de 2026»— y la Orden 13/2026 lo escribe además
+como el importe de la tabla de su art. 3 para las dos islas, porque los de la Orden 5/2026 —307.089 €
+en Mallorca y 270.151,20 € en Menorca— quedaban por debajo y no pueden prevalecer frente a la ley. En
+Eivissa y Formentera la orden fija 378.211,68 €, el 140 por 100 exacto de 270.151,20 € que la Orden
+13/2026 corrige del redondeo anterior; el modelo parametriza el importe de Mallorca y Menorca, que es
+el más bajo de los dos, y por eso no lo necesita.
+Caso: una vivienda habitual de 331.859,70 € en Mallorca accede al 4 por 100 del art. 10.c) y tributa
+15.742,72 € —el 4 por 100 de 270.151,20 más el 8 por 100 de 61.708,50—, y un céntimo más, 331.859,71 €,
+no accede y tributa los 26.548,77 € de la tarifa del art. 10.a).
+Fuente: Decreto Legislativo 1/2014 de Illes Balears (BOE-A-2014-6925), disposición adicional quinta 1,
+párrafo segundo, en la redacción de la disposición final 67.9 de la Ley 4/2026, de 11 de junio
+(BOE-A-2026-15579, en vigor desde el 14 de junio de 2026); Orden 5/2026, de 16 de marzo (BOIB núm. 34,
+de 17 de marzo de 2026, con efectos desde el 1 de marzo de 2026), art. 3, y Orden 13/2026, de 22 de
+junio (BOIB núm. 80, de 25 de junio de 2026, con efectos desde el 14 de junio de 2026), arts. 2 y 3. -/
+def importeDeLaOrdenBalear : Centimos := eurosC 331859 70
+
 /-- Tope de valor del tipo reducido de las familias numerosas y monoparentales de Illes Balears: el 115
-por 100 del importe que la orden de la disposición adicional quinta fija para el inmueble, tomado aquí
-sobre el mínimo de 331.859,70 € que la Ley 4/2026 garantiza en Mallorca y Menorca (331.859,70 × 1,15 =
-381.638,65 €). Es un parámetro y no una constante del texto porque la orden lo fija por islas y lo
-revisa cada año: en Eivissa y Formentera el mismo cálculo sobre los 378.211,68 € de la orden da
-434.943,43 €. La familia monoparental de categoría general tiene, en cambio, un límite fijo de
-270.151,20 € que el registro no puede separar del de la ordinaria.
+por 100 del importe que la orden de la disposición adicional quinta fija para el inmueble —así lo
+enuncian el art. 10.d).3.ª y el art. 17.2.c)—, que en Mallorca y Menorca es `importeDeLaOrdenBalear`,
+331.859,70 €, de modo que el tope es 381.638,655 € y el modelo lo recorta al céntimo entero: 381.638,65 €
+lo cumple y 381.638,66 € ya no, porque supera el 115 por 100. Es un parámetro y no una constante del
+texto porque la orden lo fija por islas y lo revisa cada año: en Eivissa y Formentera el mismo cálculo
+sobre los 378.211,68 € de la orden da 434.943,43 €. La familia monoparental de categoría general tiene,
+en cambio, un límite fijo de 270.151,20 € que el registro no puede separar del de la ordinaria.
 Caso: una familia numerosa que compra su vivienda habitual por 280.000 € en Mallorca cumple el tope y
 tributa 6.190,92 € —el 2 por 100 de 270.151,20 más el 8 por 100 de 9.848,80—; la misma compra por
 400.000 € no lo cumple y tributa la tarifa del art. 10.a), 32.000 €.
-Fuente: Decreto Legislativo 1/2014 de Illes Balears (BOE-A-2014-6925), art. 10.d).3.ª y disposición
-adicional quinta, y Orden 5/2026, de 16 de marzo, del consejero de Economía, Hacienda e Innovación, por
-la que se desarrolla esa disposición adicional (BOIB núm. 34, de 17 de marzo de 2026), modificada por la
-Orden 13/2026, de 22 de junio. -/
+Fuente: Decreto Legislativo 1/2014 de Illes Balears (BOE-A-2014-6925), art. 10.d).3.ª, art. 17.2.c) y
+disposición adicional quinta 1, párrafo segundo, en la redacción de las disposiciones finales 67.4, 67.6
+y 67.9 de la Ley 4/2026, de 11 de junio (BOE-A-2026-15579, en vigor desde el 14 de junio de 2026);
+Orden 5/2026, de 16 de marzo (BOIB núm. 34, de 17 de marzo de 2026, con efectos desde el 1 de marzo de
+2026), y Orden 13/2026, de 22 de junio (BOIB núm. 80, de 25 de junio de 2026, con efectos desde el 14
+de junio de 2026). -/
 def topeBalearDeLasFamilias : Centimos := eurosC 381638 65
 
-/-- Illes Balears: escala progresiva del 8, el 9, el 10, el 12 y el 13 por 100 en TPO de inmuebles, 4
-por 100 para la vivienda habitual de hasta 270.151,20 € y 2 por 100 para la de los menores de 36 años,
-las personas con discapacidad y las familias numerosas y monoparentales; 1,5 por 100 en AJD notarial,
-1 por 100 para la primera vivienda habitual y 0,5 por 100 para la de esos mismos colectivos.
+/-- El tope de las familias es el mayor importe en céntimos que no supera el 115 por 100 del importe de
+la orden: 381.638,65 € lo cumple y 381.638,66 € ya lo supera. El medio céntimo que sobra no es un
+redondeo del modelo sino el resultado de truncar, porque la ley habla de un valor en euros y la cuota se
+liquida en céntimos enteros. -/
+theorem topeBalearDeLasFamilias_es_el_mayor_del_115_por_100 :
+    topeBalearDeLasFamilias * 100 ≤ importeDeLaOrdenBalear * 115 ∧
+      importeDeLaOrdenBalear * 115 < (topeBalearDeLasFamilias + 1) * 100 := by
+  decide
+
+/-- Illes Balears: escala progresiva del 8, el 9, el 10, el 12 y el 13 por 100 en TPO de inmuebles; 4
+por 100 —sobre los primeros 270.151,20 € y al 8 por 100 en el exceso— para la vivienda habitual de
+hasta el importe de la orden, 2 por 100 con el mismo escalón para la de los menores de 36 años, las
+personas con discapacidad y las familias numerosas y monoparentales; 1,5 por 100 en AJD notarial, 1 por
+100 —sobre los primeros 270.151,20 € y al 1,5 por 100 del art. 15 en el exceso— para la primera
+vivienda habitual y 0,5 por 100 con el mismo escalón para la de esos mismos colectivos.
 
 Norma: Decreto Legislativo 1/2014, de 6 de junio, por el que se aprueba el texto refundido de las
 disposiciones legales de la Comunidad Autónoma de las Illes Balears en materia de tributos cedidos por
 el Estado (BOE-A-2014-6925), art. 10 (tarifa de inmuebles y tipos reducidos de la vivienda habitual, en
 la redacción de la Ley 4/2026, de 11 de junio, para la letra d.3.ª), art. 15 (1,5 por 100 general de
-AJD) y art. 17 (1 por 100 de la primera vivienda habitual y 0,5 por 100 de los colectivos, en la
-redacción de la Ley 4/2026, que sustituyó el 1,2 por 100 anterior).
+AJD), art. 17 (1 por 100 de la primera vivienda habitual y 0,5 por 100 de los colectivos, en la
+redacción de la Ley 4/2026, que sustituyó el 1,2 por 100 anterior) y disposición adicional quinta 1 y 2
+(habilitación de la orden, su suelo de 331.859,70 € y el escalón del 8 y del 1,5 por 100).
 
 Interpretación: la tarifa balear se publica como **tipo medio** —cuota de la tarifa sobre el valor
 total, dividida por ese valor y aplicada a la base—, y el modelo la parametriza como la escala
@@ -433,15 +489,19 @@ Caso: un inmueble de 1.000.000 € tributa 90.000 € —32.000 € de los prime
 que es la cuota íntegra que la norma escribe en su tarifa para ese valor.
 Fuente: Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.a).
 
-Interpretación: el 2 por 100 de la letra d) se aplica a la base entera cuando el valor no pasa de
-270.151,20 €, y el modelo lo parametriza como tipo único con ese tope; para las familias numerosas y
-monoparentales, en cambio, la norma escalona el tipo —2 por 100 hasta 270.151,20 € y 8 por 100 para el
-exceso— y el modelo usa `escala`, con el tope del 115 por 100 del importe de la orden en vez del
-270.151,20 € de las demás letras.
-Caso: un menor de 36 años que compra su primera vivienda por 200.000 € tributa 4.000 € —el 2 por 100—
-y no los 8.000 € del 4 por 100 de la letra c); el mismo menor por 400.000 € no accede al 2 por 100,
-porque su letra se remite al tope fijo de 270.151,20 €, y tributa los 32.000 € de la tarifa.
-Fuente: Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.c) y d), y art. 17.1 y 2. -/
+Interpretación: el escalón de valor de la disposición adicional quinta 2.a) y 2.c) es **el mismo en las
+cinco entradas** —los primeros 270.151,20 € al tipo reducido y el exceso al tipo general, el 8 por 100
+en la modalidad de TPO y el 1,5 por 100 del art. 15 en la cuota gradual— y lo que cambia de una letra a
+otra es el **techo**: el importe de la orden, 331.859,70 €, en la letra c) del art. 10 y en el art. 17.1,
+en las letras d).1.ª y 2.ª y en el art. 17.2.a) y b), que se remiten a la letra c) anterior, y el 115
+por 100 de ese importe, 381.638,65 €, en la letra d).3.ª y en el art. 17.2.c), que lo enuncian. Ninguna
+de las cinco grava, por tanto, la base entera con un tipo único.
+Caso: un menor de 36 años que compra su primera vivienda por 300.000 € en Mallorca tributa 7.790,92 €
+—el 2 por 100 de 270.151,20 más el 8 por 100 de 29.848,80— y no los 24.000 € del 2 por 100 sobre la
+base entera; por 400.000 € no accede al tipo reducido y tributa los 32.000 € de la tarifa.
+Fuente: Decreto Legislativo 1/2014 (BOE-A-2014-6925), art. 10.c) y d), art. 17.1 y 2 y disposición
+adicional quinta 1 y 2.a) y 2.c), y Orden 13/2026, de 22 de junio (BOIB núm. 80, de 25 de junio de
+2026), art. 2.3 y 4. -/
 def illesBalears : ParametrosITPAJDAutonomico where
   comunidad := .illesBalears
   norma := "Decreto Legislativo 1/2014 (BOE-A-2014-6925), arts. 10, 15 y 17"
@@ -452,30 +512,30 @@ def illesBalears : ParametrosITPAJDAutonomico where
              { hasta := some (euros 2000000), tipo := 1200 },
              { hasta := none, tipo := 1300 }]
   tiposReducidosViviendaHabitual :=
-    [{ colectivo := .joven, tipo := .fijo 200,
-       valorMaximoDelInmueble := some (eurosC 270151 20), edadMaximaDelAdquirente := some 35 },
-     { colectivo := .discapacidad, tipo := .fijo 200,
-       valorMaximoDelInmueble := some (eurosC 270151 20) },
+    [{ colectivo := .joven, tipo := escalaHastaYGeneral (eurosC 270151 20) 200 800,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear, edadMaximaDelAdquirente := some 35 },
+     { colectivo := .discapacidad, tipo := escalaHastaYGeneral (eurosC 270151 20) 200 800,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear },
      { colectivo := .familiaNumerosa,
        tipo := escalaHastaYGeneral (eurosC 270151 20) 200 800,
        valorMaximoDelInmueble := some topeBalearDeLasFamilias },
      { colectivo := .familiaMonoparental,
        tipo := escalaHastaYGeneral (eurosC 270151 20) 200 800,
        valorMaximoDelInmueble := some topeBalearDeLasFamilias },
-     { colectivo := .viviendaHabitual, tipo := .fijo 400,
-       valorMaximoDelInmueble := some (eurosC 270151 20) }]
+     { colectivo := .viviendaHabitual, tipo := escalaHastaYGeneral (eurosC 270151 20) 400 800,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear }]
   tipoGeneralAJD := 150
   tiposReducidosAJD :=
-    [{ colectivo := .joven, tipo := .fijo 50,
-       valorMaximoDelInmueble := some (eurosC 270151 20), edadMaximaDelAdquirente := some 35 },
-     { colectivo := .discapacidad, tipo := .fijo 50,
-       valorMaximoDelInmueble := some (eurosC 270151 20) },
+    [{ colectivo := .joven, tipo := escalaHastaYGeneral (eurosC 270151 20) 50 150,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear, edadMaximaDelAdquirente := some 35 },
+     { colectivo := .discapacidad, tipo := escalaHastaYGeneral (eurosC 270151 20) 50 150,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear },
      { colectivo := .familiaNumerosa, tipo := escalaHastaYGeneral (eurosC 270151 20) 50 150,
        valorMaximoDelInmueble := some topeBalearDeLasFamilias },
      { colectivo := .familiaMonoparental, tipo := escalaHastaYGeneral (eurosC 270151 20) 50 150,
        valorMaximoDelInmueble := some topeBalearDeLasFamilias },
-     { colectivo := .viviendaHabitual, tipo := .fijo 100,
-       valorMaximoDelInmueble := some (eurosC 270151 20) }]
+     { colectivo := .viviendaHabitual, tipo := escalaHastaYGeneral (eurosC 270151 20) 100 150,
+       valorMaximoDelInmueble := some importeDeLaOrdenBalear }]
 
 /-- Canarias: 6,5 por 100 general en TPO de inmuebles, 5 por 100 para la vivienda habitual de hasta
 200.000 € de base, 1 por 100 para las familias numerosas, las personas con discapacidad del 65 por 100
@@ -902,11 +962,29 @@ example : (parametrosDeResto .illesBalears).cuotaTPO
 example : (parametrosDeResto .illesBalears).cuotaTPO
     { base := euros 200000, viviendaHabitual := true, colectivo := some .joven, edad := some 30 } =
       euros 4000 := by decide
--- El 2 por 100 de los jóvenes se remite al tope fijo de la letra c): por encima de 270.151,20 € el
--- hecho no accede a él y vuelve a la tarifa.
+-- El 2 por 100 de los jóvenes se remite al tope de valor de la letra c) —el importe de la orden,
+-- 331.859,70 €— y se escala sobre los primeros 270.151,20 €: por 300.000 € el exceso va al 8 por 100
+-- y solo por encima del tope se vuelve a la tarifa del art. 10.a).
 example : (parametrosDeResto .illesBalears).cuotaTPO
     { base := euros 300000, viviendaHabitual := true, colectivo := some .joven, edad := some 30 } =
-      euros 24000 := by decide
+      eurosC 7790 92 := by decide
+example : (parametrosDeResto .illesBalears).cuotaTPO
+    { base := euros 400000, viviendaHabitual := true, colectivo := some .joven, edad := some 30 } =
+      euros 32000 := by decide
+-- El umbral de la letra c) del art. 10 y del art. 17.1, céntimo a céntimo: 331.859,70 € dentro y
+-- 331.859,71 € fuera, que devuelve la operación a la tarifa del art. 10.a) y al 1,5 por 100 del art. 15.
+example : (parametrosDeResto .illesBalears).cuotaTPO
+    { base := eurosC 331859 70, viviendaHabitual := true, colectivo := some .viviendaHabitual } =
+      eurosC 15742 72 := by decide
+example : (parametrosDeResto .illesBalears).cuotaTPO
+    { base := eurosC 331859 71, viviendaHabitual := true, colectivo := some .viviendaHabitual } =
+      eurosC 26548 77 := by decide
+example : (parametrosDeResto .illesBalears).cuotaAJD
+    { base := eurosC 331859 70, viviendaHabitual := true, colectivo := some .viviendaHabitual } =
+      eurosC 3627 13 := by decide
+example : (parametrosDeResto .illesBalears).cuotaAJD
+    { base := eurosC 331859 71, viviendaHabitual := true, colectivo := some .viviendaHabitual } =
+      eurosC 4977 89 := by decide
 -- Las familias numerosas y monoparentales, en cambio, se remiten al 115 por 100 del importe de la
 -- orden: por 280.000 € sí acceden, y liquidan el 2 por 100 de los primeros 270.151,20 € más el 8 por
 -- 100 del exceso.
@@ -916,6 +994,14 @@ example : (parametrosDeResto .illesBalears).cuotaTPO
 example : (parametrosDeResto .illesBalears).cuotaTPO
     { base := euros 280000, viviendaHabitual := true, colectivo := some .familiaMonoparental } =
       eurosC 6190 92 := by decide
+-- El umbral de la letra d).3.ª y del art. 17.2.c), también céntimo a céntimo: el 115 por 100 de
+-- 331.859,70 € son 381.638,655 €, de modo que 381.638,65 € cabe y 381.638,66 € ya lo supera.
+example : (parametrosDeResto .illesBalears).cuotaTPO
+    { base := eurosC 381638 65, viviendaHabitual := true, colectivo := some .familiaNumerosa } =
+      eurosC 14322 1 := by decide
+example : (parametrosDeResto .illesBalears).cuotaTPO
+    { base := eurosC 381638 66, viviendaHabitual := true, colectivo := some .familiaNumerosa } =
+      eurosC 30531 9 := by decide
 -- El tope, aunque mayor, sigue siendo un tope: por 400.000 € la familia numerosa vuelve a la tarifa
 -- del art. 10.a).
 example : (parametrosDeResto .illesBalears).cuotaTPO
@@ -927,9 +1013,13 @@ example : (parametrosDeResto .illesBalears).cuotaAJD
 example : (parametrosDeResto .illesBalears).cuotaAJD
     { base := euros 200000, viviendaHabitual := true, colectivo := some .familiaNumerosa } =
       euros 1000 := by decide
--- Y también en la cuota gradual: el 0,5 por 100 del art. 17.2.c) se escala hasta el mismo tope.
+-- Y también en la cuota gradual: el 0,5 por 100 del art. 17.2.c) se escala hasta el mismo tope, y el
+-- 0,5 por 100 de los jóvenes y el 1 por 100 de la vivienda habitual, hasta el importe de la orden.
 example : (parametrosDeResto .illesBalears).cuotaAJD
     { base := euros 300000, viviendaHabitual := true, colectivo := some .familiaNumerosa } =
+      eurosC 1798 48 := by decide
+example : (parametrosDeResto .illesBalears).cuotaAJD
+    { base := euros 300000, viviendaHabitual := true, colectivo := some .joven, edad := some 30 } =
       eurosC 1798 48 := by decide
 
 /-! ### Canarias -/
